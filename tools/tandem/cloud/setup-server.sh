@@ -90,6 +90,10 @@ systemctl daemon-reload
 systemctl enable --now wallys-server >/dev/null
 systemctl enable --now wallys-update.timer >/dev/null
 
+# the game the server gives out (for the games' self-update): fetched now, not only at the timer's first run
+echo "Fetching the newest release for the game updates (a minute or two)..."
+/usr/local/bin/wallys-update-from-github || true
+
 sleep 2
 INVITE=$(grep '^invite=' "$DIR/WallysJourneyServer.cfg" | cut -d= -f2)
 IP=$(curl -s --max-time 5 https://ifconfig.me 2>/dev/null || true)
