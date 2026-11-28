@@ -24,6 +24,15 @@
  *               server -> player: 0) - then SAVE_PART u32 offset + up to SAVE_PART_LEN bytes, in order, then
  *               SAVE_END u64 hash (a SAVE_END with no SAVE_BEGIN: the server has none)
  *   SAVE_STORED server -> player: u8 stored (0: refused - its save isn't the one the player thought), u64 hash
+ * Online from the game's menus (Brennan 2026-11-28: "connect online" in the pause menu, Host gives a code, Join types
+ * it; an account is your name + a password; the host's time for everyone):
+ *   ACCOUNT        player -> server: u8 (1 new, 2 I have one), name[16], u8[32] SHA-256 of the password (with the name)
+ *   ACCOUNT_REPLY  server -> player: u8 ok, key[40], text[96] (why not)
+ *   ROOM           player -> server: u8 (1 host - make a code, 2 join, 0 leave), code[8]
+ *   ROOM_REPLY     server -> player: u8 what (1 hosting, 2 joined, 0 left or ended), u8 ok, code[8], host's name[16],
+ *                  text[96] (why not / why it ended). In a room the server passes places, cards and P2P messages only
+ *                  between the players in it (PEER news: who is in it).
+ *   CLOCK          a host -> everyone in its game: s64 its time (seconds since 1970), s32 its time zone's offset (s)
  * A connection that sends nothing for TIMEOUT_MS (pings go every PING_MS) is closed.
  */
 #include "tandem_net.h"
@@ -66,8 +75,9 @@ typedef int TSocket;
 static void PutU16(uint8_t *p, unsigned v);
 static unsigned GetU16(const uint8_t *p);
 
-#define PROTOCOL 8   /* (2: STATE; 3: the following Pokemon in STATE; 4: CARD; 5: the outfit in STATE; 6: invite codes;
-                        * 7: P2P - one player to another, for trades and battles; 8: SAVE_* - saves on the server) */
+#define PROTOCOL 9   /* (2: STATE; 3: the following Pokemon in STATE; 4: CARD; 5: the outfit in STATE; 6: invite codes;
+                        * 7: P2P - one player to another, for trades and battles; 8: SAVE_* - saves on the server;
+                        * 9: accounts, rooms with codes, the host's clock) */
 #define BUILD_LEN 40
 #define NAME_LEN 16
 #define INVITE_LEN 16
@@ -81,7 +91,13 @@ static unsigned GetU16(const uint8_t *p);
 #define BUF_SIZE 4096
 
 enum { MSG_HELLO = 1, MSG_WELCOME, MSG_REFUSE, MSG_PEER, MSG_TEXT, MSG_PING, MSG_PONG, MSG_BYE, MSG_STATE, MSG_CARD, MSG_P2P,
-       MSG_SAVE_STATE, MSG_SAVE_GET, MSG_SAVE_BEGIN, MSG_SAVE_PART, MSG_SAVE_END, MSG_SAVE_STORED };
+       MSG_SAVE_STATE, MSG_SAVE_GET, MSG_SAVE_BEGIN, MSG_SAVE_PART, MSG_SAVE_END, MSG_SAVE_STORED,
+       MSG_ACCOUNT, MSG_ACCOUNT_REPLY, MSG_ROOM, MSG_ROOM_REPLY, MSG_CLOCK };
+#define CODE_LEN 8
+#define ROOM_CODE_CHARS 5
+#define PASS_LEN 32
+#define CLOCK_RESEND_MS 30000
+#define SERVER_KEEP_SAVES 10   /* (Brennan 2026-11-28: "keep only the last 10 saves") */
 #define SAVE_PART_LEN 240
 #define SAVE_PARTS_PER_TURN 16   /* (4 KB each turn of the loop, a turn every millisecond while a save is moving) */
 #define STATE_LEN 24
@@ -109,6 +125,10 @@ typedef struct
     unsigned inSize, inGot;
     uint64_t inHash, inBase;
     int64_t inTime;
+    char room[CODE_LEN];   /* (server: the code of the game it's in, "" none) */
+    bool roomHost;         /* (server: it made that code) */
+    uint8_t clock[12];     /* (server: a host's last CLOCK, for whoever joins later) */
+    bool hasClock;
 } Peer;
 
 static int sMode = MODE_OFF;
@@ -121,7 +141,7 @@ static char sKey[KEY_LEN];
 static bool sConfigChanged;   /* (the key came: the settings file is written again) */
 /* server: its invite code, and the players it knows (key, name), kept in sAccountsPath */
 static char sServerInvite[INVITE_LEN];
-static struct { char key[KEY_LEN]; char name[NAME_LEN]; } sAccounts[MAX_ACCOUNTS];
+static struct { char key[KEY_LEN]; char name[NAME_LEN]; char pass[65]; } sAccounts[MAX_ACCOUNTS];   /* (pass: hex, "" none) */
 static unsigned sAccountCount;
 static char sAccountsPath[1100];
 static bool sEcho;   /* (server: the log also to its window) */
@@ -177,6 +197,25 @@ static bool sPutGoing;           /* (sent, waiting for SAVE_STORED) */
 static int sPutResult;           /* 0 none, 1 stored, -1 refused or failed */
 static uint64_t sPutHash, sPutStoredHash;
 static char sSavesDir[1100];
+
+/* online from the menus (under sLock): the server's address, a request and its answer, the game I'm in, the host's
+ * clock */
+static char sServerAddr[128] = TANDEM_SERVER_ADDRESS;
+static char sLogPathSaved[1100];
+static uint8_t sReqType, sReqOp;          /* (waiting to go: MSG_ACCOUNT or MSG_ROOM) */
+static char sReqName[NAME_LEN], sReqCode[CODE_LEN];
+static uint8_t sReqPass[PASS_LEN];
+static int sReplyState;                   /* 0 none, 1 waiting, 2 ok, -1 no */
+static char sReplyText[TEXT_LEN];
+static char sRoomCode[CODE_LEN], sRoomHostName[NAME_LEN];
+static int sRoomKind;                     /* 0 none, 1 I host it, 2 I joined it */
+static char sRoomEnded[TEXT_LEN];         /* (why the game I was in ended, once) */
+static bool sClockValid;
+static int64_t sClockDelta;               /* (host's time - mine, seconds) */
+static int32_t sClockZone;                /* (the host's time zone offset) */
+static uint32_t sClockSentAt;
+static bool sOnlineFlow;                  /* (joined the server from the menus, or at start with an account) */
+static bool sServerOverride;              /* (tandemServer= in the settings: a test server) */
 
 /* ── settings ─────────────────────────────────────────────────────────── */
 
@@ -244,6 +283,19 @@ bool TandemNet_ConfigLine(const char *line)
         SetJoin(line + 11);
         return true;
     }
+    if (strncmp(line, "tandemServer=", 13) == 0)
+    {
+        /* (a test server instead of the one built in) */
+        char save[sizeof(sJoinAddr)];
+        int mode = sMode;
+        memcpy(save, sJoinAddr, sizeof(save));
+        SetJoin(line + 13);
+        memcpy(sServerAddr, sJoinAddr, sizeof(sServerAddr));
+        memcpy(sJoinAddr, save, sizeof(sJoinAddr));
+        sMode = mode;
+        sServerOverride = sServerAddr[0] != '\0';
+        return true;
+    }
     if (strncmp(line, "tandemInvite=", 13) == 0)
     {
         CopyCode(sInvite, line + 13, INVITE_LEN);
@@ -269,8 +321,10 @@ void TandemNet_WriteConfig(FILE *configFile)
 {
     if (sMode == MODE_HOST)
         fprintf(configFile, "tandemHost=%u\n", sPort);
-    else if (sMode == MODE_JOIN)
+    else if (sMode == MODE_JOIN && !sOnlineFlow)
         fprintf(configFile, "tandemJoin=%s\n", sJoinAddr);
+    if (sServerOverride)
+        fprintf(configFile, "tandemServer=%s\n", sServerAddr);
     if (strcmp(sName, "Player") != 0)
         fprintf(configFile, "tandemName=%s\n", sName);
     if (sKey[0] != '\0')
@@ -315,6 +369,8 @@ static void ReadEnv(void)
         CopyCode(sInvite, e, INVITE_LEN);
     if ((e = getenv("WJPC_TANDEM_KEY")) != NULL)
         CopyCode(sKey, e, KEY_LEN);
+    if ((e = getenv("WJPC_TANDEM_SERVER")) != NULL)
+        snprintf(sServerAddr, sizeof(sServerAddr), "%s", e);
 }
 
 /* ── log and status ───────────────────────────────────────────────────── */
@@ -721,6 +777,10 @@ static void GetText(char *dst, const uint8_t *p, unsigned len)
 
 static void ClosePeer(Peer *p, const char *why);
 static void EndTransfers(Peer *p);
+static void LeaveRoom(Peer *p, const char *why);
+static bool Together(const Peer *a, const Peer *b);
+static void SendAccountReply(Peer *p, bool ok, const char *key, const char *why);
+static void HandleOnlineMessage(Peer *p, unsigned type, const uint8_t *d, unsigned len);
 
 /* send a whole message (small: the socket's buffer takes it at once; if not, the connection is too far behind) */
 static bool Send(Peer *p, unsigned type, const uint8_t *payload, unsigned len)
@@ -765,6 +825,12 @@ static void SendText(Peer *p, const char *fmt, ...)
     Send(p, MSG_TEXT, payload, TEXT_LEN);
 }
 
+/* two players pass things to each other: always in a friend's game; on the server only in the same game (code) */
+static bool Together(const Peer *a, const Peer *b)
+{
+    return sMode != MODE_SERVER || (a->room[0] != '\0' && strcmp(a->room, b->room) == 0);
+}
+
 static void SendPeerNews(unsigned slot, bool joined)
 {
     uint8_t payload[2 + NAME_LEN];
@@ -773,7 +839,7 @@ static void SendPeerNews(unsigned slot, bool joined)
     payload[1] = joined ? 1 : 0;
     PutText(payload + 2, sPeerNames[slot], NAME_LEN);
     for (unsigned i = FirstFriendSlot(); i < TANDEM_MAX_PLAYERS; i++)
-        if (i != slot && sPeers[i].used && sPeers[i].hello)
+        if (i != slot && sPeers[i].used && sPeers[i].hello && Together(&sPeers[i], &sPeers[slot]))
             Send(&sPeers[i], MSG_PEER, payload, sizeof(payload));
 }
 
@@ -788,6 +854,22 @@ static void ClosePeer(Peer *p, const char *why)
     TCloseSocket(p->sock);
     p->used = false;
     EndTransfers(p);
+    if (sMode == MODE_SERVER && p->hello)
+        LeaveRoom(p, "the host left");
+    if (sMode == MODE_JOIN && sLock != NULL)
+    {
+        SDL_LockMutex(sLock);
+        if (sRoomKind != 0)
+            snprintf(sRoomEnded, sizeof(sRoomEnded), "the connection to the server broke");
+        sRoomKind = 0;
+        sClockValid = false;
+        if (sReplyState == 1)
+        {
+            sReplyState = -1;
+            snprintf(sReplyText, sizeof(sReplyText), "the connection to the server broke");
+        }
+        SDL_UnlockMutex(sLock);
+    }
     if (IsHub() && p->hello)
     {
         unsigned slot = p->slot;
@@ -809,6 +891,131 @@ static void ClosePeer(Peer *p, const char *why)
     p->hello = false;
 }
 
+/* ── SHA-256 (passwords: only their hash goes over the network, and the server keeps a hash of that) ── */
+
+typedef struct { uint32_t h[8]; uint8_t buf[64]; uint64_t len; unsigned n; } Sha256;
+
+static const uint32_t sShaK[64] = {
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5, 0xd807aa98, 0x12835b01,
+    0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174, 0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc,
+    0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da, 0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147,
+    0x06ca6351, 0x14292967, 0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070, 0x19a4c116, 0x1e376c08,
+    0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3, 0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208,
+    0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2 };
+
+#define ROR(x, n) (((x) >> (n)) | ((x) << (32 - (n))))
+
+static void ShaBlock(Sha256 *c, const uint8_t *b)
+{
+    uint32_t w[64], v[8];
+
+    for (unsigned i = 0; i < 16; i++)
+        w[i] = ((uint32_t)b[4 * i] << 24) | ((uint32_t)b[4 * i + 1] << 16) | ((uint32_t)b[4 * i + 2] << 8) | b[4 * i + 3];
+    for (unsigned i = 16; i < 64; i++)
+        w[i] = w[i - 16] + (ROR(w[i - 15], 7) ^ ROR(w[i - 15], 18) ^ (w[i - 15] >> 3)) + w[i - 7]
+             + (ROR(w[i - 2], 17) ^ ROR(w[i - 2], 19) ^ (w[i - 2] >> 10));
+    memcpy(v, c->h, sizeof(v));
+    for (unsigned i = 0; i < 64; i++)
+    {
+        uint32_t t1 = v[7] + (ROR(v[4], 6) ^ ROR(v[4], 11) ^ ROR(v[4], 25)) + ((v[4] & v[5]) ^ (~v[4] & v[6])) + sShaK[i] + w[i];
+        uint32_t t2 = (ROR(v[0], 2) ^ ROR(v[0], 13) ^ ROR(v[0], 22)) + ((v[0] & v[1]) ^ (v[0] & v[2]) ^ (v[1] & v[2]));
+        memmove(v + 1, v, 7 * sizeof(uint32_t));
+        v[4] += t1;
+        v[0] = t1 + t2;
+    }
+    for (unsigned i = 0; i < 8; i++)
+        c->h[i] += v[i];
+}
+
+static void ShaInit(Sha256 *c)
+{
+    static const uint32_t h0[8] = { 0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19 };
+    memcpy(c->h, h0, sizeof(h0));
+    c->len = 0;
+    c->n = 0;
+}
+
+static void ShaAdd(Sha256 *c, const void *data, size_t len)
+{
+    const uint8_t *d = data;
+
+    for (size_t i = 0; i < len; i++)
+    {
+        c->buf[c->n++] = d[i];
+        if (c->n == 64)
+        {
+            ShaBlock(c, c->buf);
+            c->n = 0;
+        }
+    }
+    c->len += len;
+}
+
+static void ShaEnd(Sha256 *c, uint8_t out[32])
+{
+    uint64_t bits = c->len * 8;
+    uint8_t pad = 0x80, zero = 0, lenBytes[8];
+
+    ShaAdd(c, &pad, 1);
+    while (c->n != 56)
+        ShaAdd(c, &zero, 1);
+    for (unsigned i = 0; i < 8; i++)
+        lenBytes[i] = (uint8_t)(bits >> (56 - 8 * i));
+    ShaAdd(c, lenBytes, 8);
+    for (unsigned i = 0; i < 8; i++)
+    {
+        out[4 * i] = (uint8_t)(c->h[i] >> 24);
+        out[4 * i + 1] = (uint8_t)(c->h[i] >> 16);
+        out[4 * i + 2] = (uint8_t)(c->h[i] >> 8);
+        out[4 * i + 3] = (uint8_t)c->h[i];
+    }
+}
+
+/* (tools/tandem: checked against Python's hashlib) */
+void TandemNet_Sha256(const void *data, unsigned len, unsigned char out[32])
+{
+    Sha256 c;
+    ShaInit(&c);
+    ShaAdd(&c, data, len);
+    ShaEnd(&c, out);
+}
+
+/* the player's side: what goes over the network for a password (the name in it, small letters) */
+static void PasswordHash(const char *name, const char *password, uint8_t out[PASS_LEN])
+{
+    Sha256 c;
+    ShaInit(&c);
+    ShaAdd(&c, "WallysJourney|", 14);
+    for (const char *n = name; *n; n++)
+    {
+        char l = (*n >= 'A' && *n <= 'Z') ? (char)(*n + 32) : *n;
+        ShaAdd(&c, &l, 1);
+    }
+    ShaAdd(&c, "|", 1);
+    ShaAdd(&c, password, strlen(password));
+    ShaEnd(&c, out);
+}
+
+/* the server's side: what it keeps (hex) - the account's key mixed in, so two equal passwords don't look equal */
+static void KeptHash(const char *key, const uint8_t sent[PASS_LEN], char out[65])
+{
+    static const char hex[] = "0123456789abcdef";
+    uint8_t h[32];
+    Sha256 c;
+
+    ShaInit(&c);
+    ShaAdd(&c, key, strlen(key));
+    ShaAdd(&c, sent, PASS_LEN);
+    ShaEnd(&c, h);
+    for (unsigned i = 0; i < 32; i++)
+    {
+        out[2 * i] = hex[h[i] >> 4];
+        out[2 * i + 1] = hex[h[i] & 15];
+    }
+    out[64] = '\0';
+}
+
 /* ── the server's players (invite codes and keys) ─────────────────────── */
 
 static void LoadAccounts(void)
@@ -826,6 +1033,14 @@ static void LoadAccounts(void)
             continue;
         *space = '\0';
         CopyCode(sAccounts[sAccountCount].key, line, KEY_LEN);
+        sAccounts[sAccountCount].pass[0] = '\0';
+        /* ("key name" - let in by the invite code; "key =HASH name" - an account with a password) */
+        if (space[1] == '=' && strlen(space + 2) > 65 && space[66] == ' ')
+        {
+            memcpy(sAccounts[sAccountCount].pass, space + 2, 64);
+            sAccounts[sAccountCount].pass[64] = '\0';
+            space += 65;
+        }
         CopyName(sAccounts[sAccountCount].name, space + 1);
         if (sAccounts[sAccountCount].key[0] != '\0')
             sAccountCount++;
@@ -843,8 +1058,9 @@ static int FindAccount(const char *key)
     return -1;
 }
 
-/* a new player let in by the invite code: a key of their own, kept for next time */
-static bool NewAccount(const char *name, char *key)
+/* a new player (let in by the invite code, or an account with a password - `sent`, NULL none): a key of their own,
+ * kept for next time */
+static bool NewAccount(const char *name, char *key, const uint8_t *sent)
 {
     static uint64_t x;
     static const char hex[] = "0123456789abcdef";
@@ -863,14 +1079,28 @@ static bool NewAccount(const char *name, char *key)
     key[32] = '\0';
     memcpy(sAccounts[sAccountCount].key, key, KEY_LEN);
     memcpy(sAccounts[sAccountCount].name, name, NAME_LEN);
-    sAccountCount++;
+    sAccounts[sAccountCount].pass[0] = '\0';
+    if (sent != NULL)
+        KeptHash(key, sent, sAccounts[sAccountCount].pass);
     f = fopen(sAccountsPath, "a");
     if (f != NULL)
     {
-        fprintf(f, "%s %s\n", key, name);
+        if (sent != NULL)
+            fprintf(f, "%s =%s %s\n", key, sAccounts[sAccountCount].pass, name);
+        else
+            fprintf(f, "%s %s\n", key, name);
         fclose(f);
     }
+    sAccountCount++;
     return true;
+}
+
+static int FindAccountByName(const char *name)
+{
+    for (unsigned i = 0; i < sAccountCount; i++)
+        if (SameCode(sAccounts[i].name, name) || strcmp(sAccounts[i].name, name) == 0)
+            return (int)i;
+    return -1;
 }
 
 static bool KeyInUse(const char *key)
@@ -1055,7 +1285,7 @@ static bool SendSaveParts(Peer *p)
 }
 
 /* the server's files for a player: KEY.sav, KEY.info ("hash size savedAt name"), and every one it replaced as
- * KEY.YYYYMMDD-HHMMSS.sav (never deleted) */
+ * KEY.YYYYMMDD-HHMMSS.sav (the last 10 kept - KeepLastSaves) */
 static void SavePath(char *out, size_t size, const char *key, const char *ending)
 {
     snprintf(out, size, "%s/%s%s", sSavesDir[0] ? sSavesDir : ".", key, ending);
@@ -1131,6 +1361,41 @@ static void ServerSendSave(Peer *p)
     StartSaveOut(p, data, size, hash, savedAt, 0);
 }
 
+/* the server: the saves it replaced, by date - only the last SERVER_KEEP_SAVES (Brennan 2026-11-28: "keep only the
+ * last 10 saves"); KEY.history lists them, oldest first */
+static void KeepLastSaves(const char *key, const char *newest)
+{
+    char path[1200], names[SERVER_KEEP_SAVES + 64][40], line[64];
+    unsigned n = 0, first;
+    FILE *f;
+
+    SavePath(path, sizeof(path), key, ".history");
+    if ((f = fopen(path, "r")) != NULL)
+    {
+        while (fgets(line, sizeof(line), f) != NULL && n < SERVER_KEEP_SAVES + 63)
+        {
+            line[strcspn(line, "\r\n")] = '\0';
+            if (line[0] == '.')
+                snprintf(names[n++], sizeof(names[0]), "%s", line);
+        }
+        fclose(f);
+    }
+    snprintf(names[n++], sizeof(names[0]), "%s", newest);
+    first = n > SERVER_KEEP_SAVES ? n - SERVER_KEEP_SAVES : 0;
+    for (unsigned i = 0; i < first; i++)
+    {
+        char old[1200];
+        SavePath(old, sizeof(old), key, names[i]);
+        remove(old);
+    }
+    if ((f = fopen(path, "w")) != NULL)
+    {
+        for (unsigned i = first; i < n; i++)
+            fprintf(f, "%s\n", names[i]);
+        fclose(f);
+    }
+}
+
 /* the server: a whole save came; keep it (the one it replaces kept too, by date) */
 static void ServerStoreSave(Peer *p)
 {
@@ -1167,6 +1432,8 @@ static void ServerStoreSave(Peer *p)
             strftime(stamp, sizeof(stamp), ".%Y%m%d-%H%M%S.sav", t);
             SavePath(old, sizeof(old), p->key, stamp);
             ok = rename(path, old) == 0;
+            if (ok)
+                KeepLastSaves(p->key, stamp);
         }
         if (ok)
             ok = rename(tmp, path) == 0;
@@ -1333,6 +1600,546 @@ static void SaveRequests(Peer *p)
     }
 }
 
+/* ── online from the menus: accounts, games with codes, the host's clock ── */
+
+static void SendAccountReply(Peer *p, bool ok, const char *key, const char *why)
+{
+    uint8_t b[1 + KEY_LEN + TEXT_LEN];
+
+    b[0] = ok ? 1 : 0;
+    PutText(b + 1, key, KEY_LEN);
+    PutText(b + 1 + KEY_LEN, why, TEXT_LEN);
+    Send(p, MSG_ACCOUNT_REPLY, b, sizeof(b));
+}
+
+static void SendRoomReply(Peer *p, unsigned what, bool ok, const char *code, const char *host, const char *why)
+{
+    uint8_t b[2 + CODE_LEN + NAME_LEN + TEXT_LEN];
+
+    b[0] = (uint8_t)what;
+    b[1] = ok ? 1 : 0;
+    PutText(b + 2, code, CODE_LEN);
+    PutText(b + 2 + CODE_LEN, host, NAME_LEN);
+    PutText(b + 2 + CODE_LEN + NAME_LEN, why, TEXT_LEN);
+    Send(p, MSG_ROOM_REPLY, b, sizeof(b));
+}
+
+/* the server: a player and the others in their game see each other come or go */
+static void RoomNews(Peer *p, bool joined)
+{
+    for (unsigned i = 0; i < TANDEM_MAX_PLAYERS; i++)
+    {
+        Peer *q = &sPeers[i];
+        uint8_t n[2 + NAME_LEN];
+
+        if (q == p || !q->used || !q->hello || !Together(q, p))
+            continue;
+        n[0] = (uint8_t)q->slot;
+        n[1] = joined ? 1 : 0;
+        PutText(n + 2, q->name, NAME_LEN);
+        if (p->used)   /* (not to one whose connection just closed) */
+            Send(p, MSG_PEER, n, sizeof(n));
+    }
+    SendPeerNews(p->slot, joined);
+}
+
+/* the server: out of the game it's in; a host leaving ends that game for everyone in it */
+static void LeaveRoom(Peer *p, const char *why)
+{
+    char code[CODE_LEN];
+    bool host = p->roomHost;
+
+    if (p->room[0] == '\0')
+        return;
+    memcpy(code, p->room, CODE_LEN);
+    RoomNews(p, false);
+    p->room[0] = '\0';
+    p->roomHost = p->hasClock = false;
+    Log("%s left the game %s", p->name, code);
+    if (!host)
+        return;
+    for (unsigned i = 0; i < TANDEM_MAX_PLAYERS; i++)
+    {
+        Peer *q = &sPeers[i];
+        if (q->used && q->hello && strcmp(q->room, code) == 0)
+        {
+            RoomNews(q, false);
+            q->room[0] = '\0';
+            SendRoomReply(q, 0, true, code, "", why);
+        }
+    }
+    Log("the game %s ended (its host left)", code);
+}
+
+static void NewRoomCode(char *code)
+{
+    static const char letters[] = "ABCDEFGHJKLMNPQRSTUVWXYZ";   /* (no I or O: not mistaken for 1 and 0) */
+    static uint64_t x;
+    bool used;
+
+    do
+    {
+        x ^= SDL_GetPerformanceCounter() ^ ((uint64_t)time(NULL) << 24) ^ (uintptr_t)&x;
+        for (unsigned i = 0; i < ROOM_CODE_CHARS; i++)
+        {
+            x ^= x << 13;
+            x ^= x >> 7;
+            x ^= x << 17;
+            code[i] = letters[(x >> 33) % (sizeof(letters) - 1)];
+        }
+        code[ROOM_CODE_CHARS] = '\0';
+        used = false;
+        for (unsigned i = 0; i < TANDEM_MAX_PLAYERS; i++)
+            if (sPeers[i].used && SameCode(sPeers[i].room, code))
+                used = true;
+    } while (used);
+}
+
+/* my time and my time zone's offset (seconds) */
+static void MyClock(int64_t *now, int32_t *zone)
+{
+    time_t t = time(NULL);
+    struct tm lt = *localtime(&t), gt = *gmtime(&t);
+
+    gt.tm_isdst = lt.tm_isdst;
+    *now = (int64_t)t;
+    *zone = (int32_t)difftime(t, mktime(&gt));
+}
+
+static void HandleOnlineMessage(Peer *p, unsigned type, const uint8_t *d, unsigned len)
+{
+    char name[NAME_LEN], code[CODE_LEN], text[TEXT_LEN];
+
+    if (!p->hello)
+        return;
+    switch (type)
+    {
+    case MSG_ACCOUNT:   /* (server) */
+    {
+        int a;
+        char key[KEY_LEN] = "", kept[65];
+
+        if (sMode != MODE_SERVER || len < 1 + NAME_LEN + PASS_LEN)
+            break;
+        GetText(text, d + 1, NAME_LEN);
+        CopyName(name, text);
+        if (p->key[0] != '\0')
+        {
+            SendAccountReply(p, false, "", "this game is already signed in");
+            break;
+        }
+        if (name[0] == '\0')
+        {
+            SendAccountReply(p, false, "", "type a name");
+            break;
+        }
+        a = FindAccountByName(name);
+        if (d[0] == 1)
+        {
+            if (a >= 0)
+            {
+                SendAccountReply(p, false, "", "that name is already used online - if it's yours, choose I HAVE ONE");
+                break;
+            }
+            if (!NewAccount(name, key, d + 1 + NAME_LEN))
+            {
+                SendAccountReply(p, false, "", "the server has no room for new players");
+                break;
+            }
+            Log("%s made an online account", name);
+        }
+        else
+        {
+            if (a < 0 || sAccounts[a].pass[0] == '\0')
+            {
+                SendAccountReply(p, false, "", "no online account with that name");
+                break;
+            }
+            KeptHash(sAccounts[a].key, d + 1 + NAME_LEN, kept);
+            if (strcmp(kept, sAccounts[a].pass) != 0)
+            {
+                Log("%s: wrong password", name);
+                SendAccountReply(p, false, "", "wrong password");
+                break;
+            }
+            if (KeyInUse(sAccounts[a].key))
+            {
+                SendAccountReply(p, false, "", "that account is online on another PC right now");
+                break;
+            }
+            memcpy(key, sAccounts[a].key, KEY_LEN);
+            CopyName(name, sAccounts[a].name);
+            Log("%s signed in", name);
+        }
+        memcpy(p->key, key, KEY_LEN);
+        memcpy(p->name, name, NAME_LEN);
+        memcpy(sPeerNames[p->slot], name, NAME_LEN);
+        SendAccountReply(p, true, key, "");
+        SendSaveState(p);   /* (S2: their save on the server) */
+        StatusFromPlayers();
+        break;
+    }
+    case MSG_ROOM:   /* (server) */
+        if (sMode != MODE_SERVER || len < 1 + CODE_LEN)
+            break;
+        GetText(text, d + 1, CODE_LEN);
+        CopyCode(code, text, CODE_LEN);
+        if (d[0] == 0)
+        {
+            memcpy(code, p->room, CODE_LEN);
+            LeaveRoom(p, "the host left");
+            SendRoomReply(p, 0, true, code, "", "");
+            break;
+        }
+        if (p->key[0] == '\0')
+        {
+            SendRoomReply(p, d[0], false, "", "", "make an online account first");
+            break;
+        }
+        if (p->room[0] != '\0')
+            LeaveRoom(p, "the host left");
+        if (d[0] == 1)
+        {
+            NewRoomCode(code);
+            memcpy(p->room, code, CODE_LEN);
+            p->roomHost = true;
+            Log("%s hosts a game: %s", p->name, p->room);
+            SendRoomReply(p, 1, true, p->room, p->name, "");
+            break;
+        }
+        {
+            Peer *host = NULL;
+            for (unsigned i = 0; i < TANDEM_MAX_PLAYERS; i++)
+                if (sPeers[i].used && sPeers[i].hello && sPeers[i].roomHost && SameCode(sPeers[i].room, code))
+                    host = &sPeers[i];
+            if (host == NULL)
+            {
+                SendRoomReply(p, 2, false, "", "", "no game with that code - check it with your friend");
+                break;
+            }
+            memcpy(p->room, host->room, CODE_LEN);
+            p->roomHost = false;
+            Log("%s joined %s's game %s", p->name, host->name, p->room);
+            SendRoomReply(p, 2, true, p->room, host->name, "");
+            RoomNews(p, true);
+            if (host->hasClock)
+                Send(p, MSG_CLOCK, host->clock, sizeof(host->clock));
+        }
+        break;
+    case MSG_CLOCK:
+        if (len < 12)
+            break;
+        if (sMode == MODE_SERVER)
+        {
+            /* (only a game's host sets its time; passed on to the others in it, and kept for who joins later) */
+            if (!p->roomHost)
+                break;
+            memcpy(p->clock, d, 12);
+            p->hasClock = true;
+            for (unsigned i = 0; i < TANDEM_MAX_PLAYERS; i++)
+                if (&sPeers[i] != p && sPeers[i].used && sPeers[i].hello && Together(&sPeers[i], p))
+                    Send(&sPeers[i], MSG_CLOCK, d, 12);
+        }
+        else if (sMode == MODE_JOIN)
+        {
+            int64_t now;
+            int32_t zone;
+
+            MyClock(&now, &zone);
+            SDL_LockMutex(sLock);
+            if (sRoomKind != 1)   /* (a host keeps its own) */
+            {
+                if (!sClockValid)
+                    Log("using the host's clock");
+                sClockDelta = (int64_t)GetU64(d) - now;
+                sClockZone = (int32_t)GetU32(d + 8);
+                sClockValid = true;
+            }
+            SDL_UnlockMutex(sLock);
+        }
+        break;
+    case MSG_ACCOUNT_REPLY:   /* (player) */
+        if (sMode != MODE_JOIN || len < 1 + KEY_LEN + TEXT_LEN)
+            break;
+        GetText(text, d + 1 + KEY_LEN, TEXT_LEN);
+        SDL_LockMutex(sLock);
+        if (d[0])
+        {
+            char key[KEY_LEN];
+            GetText(key, d + 1, KEY_LEN);
+            CopyCode(sKey, key, KEY_LEN);
+            sInvite[0] = '\0';
+            memcpy(sName, sReqName, NAME_LEN);
+            memcpy(sPeerNames[sMySlot], sName, NAME_LEN);
+            sConfigChanged = true;
+            Log("signed in to the server as %s", sName);
+        }
+        else if (sReplyState != 1)
+        {
+            /* (not asked: the server doesn't know this PC's key any more - make an account or sign in again) */
+            sKey[0] = '\0';
+            sConfigChanged = true;
+            Log("the server: %s", text);
+        }
+        if (sReplyState == 1)
+        {
+            sReplyState = d[0] ? 2 : -1;
+            memcpy(sReplyText, text, TEXT_LEN);
+        }
+        SDL_UnlockMutex(sLock);
+        break;
+    case MSG_ROOM_REPLY:   /* (player) */
+        if (sMode != MODE_JOIN || len < 2 + CODE_LEN + NAME_LEN + TEXT_LEN)
+            break;
+        GetText(code, d + 2, CODE_LEN);
+        GetText(name, d + 2 + CODE_LEN, NAME_LEN);
+        GetText(text, d + 2 + CODE_LEN + NAME_LEN, TEXT_LEN);
+        SDL_LockMutex(sLock);
+        if (d[0] != 0 && d[1])
+        {
+            sRoomKind = d[0] == 1 ? 1 : 2;
+            memcpy(sRoomCode, code, CODE_LEN);
+            memcpy(sRoomHostName, name, NAME_LEN);
+            sClockValid = false;
+            sClockSentAt = 0;
+            sMySentAt = sMyCardSentAt = 0;
+            Log(d[0] == 1 ? "hosting a game: code %s" : "joined %s's game", d[0] == 1 ? code : name);
+        }
+        else if (d[0] == 0)
+        {
+            if (sRoomKind != 0 && sReplyState != 1)
+                memcpy(sRoomEnded, text, TEXT_LEN);
+            sRoomKind = 0;
+            sClockValid = false;
+            Log("out of the game%s%s", text[0] ? ": " : "", text);
+        }
+        if (sReplyState == 1)
+        {
+            sReplyState = d[1] ? 2 : -1;
+            memcpy(sReplyText, text, TEXT_LEN);
+        }
+        SDL_UnlockMutex(sLock);
+        break;
+    default:
+        break;
+    }
+}
+
+/* a joining game, each turn of the loop: a request from the menus; a host's clock */
+static void OnlineRequests(Peer *p)
+{
+    uint8_t b[1 + NAME_LEN + PASS_LEN];
+    uint8_t type = 0;
+    unsigned n = 0;
+    bool clock;
+    uint32_t now = SDL_GetTicks();
+
+    if (!p->used || !p->hello || sLock == NULL)
+        return;
+    SDL_LockMutex(sLock);
+    if (sReqType == MSG_ACCOUNT)
+    {
+        b[0] = sReqOp;
+        PutText(b + 1, sReqName, NAME_LEN);
+        memcpy(b + 1 + NAME_LEN, sReqPass, PASS_LEN);
+        n = 1 + NAME_LEN + PASS_LEN;
+        memset(sReqPass, 0, PASS_LEN);
+    }
+    else if (sReqType == MSG_ROOM)
+    {
+        b[0] = sReqOp;
+        PutText(b + 1, sReqCode, CODE_LEN);
+        n = 1 + CODE_LEN;
+    }
+    type = sReqType;
+    sReqType = 0;
+    /* (a host - a hosting game, or the one who made the code - sends its clock now and then) */
+    clock = (sMode == MODE_HOST || sRoomKind == 1) && (sClockSentAt == 0 || now - sClockSentAt >= CLOCK_RESEND_MS);
+    if (clock)
+        sClockSentAt = now ? now : 1;
+    SDL_UnlockMutex(sLock);
+    if (type != 0)
+        Send(p, type, b, n);
+    if (clock && sMode == MODE_JOIN)
+    {
+        uint8_t c[12];
+        int64_t t;
+        int32_t zone;
+        MyClock(&t, &zone);
+        PutU64(c, (uint64_t)t);
+        PutU32(c + 8, (uint32_t)zone);
+        Send(p, MSG_CLOCK, c, sizeof(c));
+    }
+}
+
+/* a hosting game: its clock to everyone */
+static void HostClock(void)
+{
+    uint8_t c[12];
+    int64_t t;
+    int32_t zone;
+    uint32_t now = SDL_GetTicks();
+    bool send;
+
+    SDL_LockMutex(sLock);
+    send = sClockSentAt == 0 || now - sClockSentAt >= CLOCK_RESEND_MS;
+    if (send)
+        sClockSentAt = now ? now : 1;
+    SDL_UnlockMutex(sLock);
+    if (!send)
+        return;
+    MyClock(&t, &zone);
+    PutU64(c, (uint64_t)t);
+    PutU32(c + 8, (uint32_t)zone);
+    for (unsigned i = 1; i < TANDEM_MAX_PLAYERS; i++)
+        if (sPeers[i].used && sPeers[i].hello)
+            Send(&sPeers[i], MSG_CLOCK, c, sizeof(c));
+}
+
+int TandemNet_OnlineState(void)
+{
+    int r;
+
+    if (sThread != NULL && !sOnlineFlow)
+        return TANDEM_ONLINE_OTHER;
+    if (sServerAddr[0] == '\0')
+        return TANDEM_ONLINE_NO_SERVER;
+    if (sThread == NULL || sLock == NULL)
+        return TANDEM_ONLINE_OFF;
+    SDL_LockMutex(sLock);
+    if (sMode != MODE_JOIN)
+        r = TANDEM_ONLINE_OFF;   /* (refused: a different game version) */
+    else if (!sPeers[0].used || !sPeers[0].hello)
+        r = TANDEM_ONLINE_CONNECTING;
+    else if (sKey[0] == '\0')
+        r = TANDEM_ONLINE_NO_ACCOUNT;
+    else
+        r = sRoomKind == 1 ? TANDEM_ONLINE_HOSTING : sRoomKind == 2 ? TANDEM_ONLINE_IN_GAME : TANDEM_ONLINE_READY;
+    SDL_UnlockMutex(sLock);
+    return r;
+}
+
+const char *TandemNet_StatusLine(void)
+{
+    return sStatus;
+}
+
+bool TandemNet_GoOnline(void)
+{
+    if (sServerAddr[0] == '\0')
+        return false;
+    if (sThread != NULL)
+    {
+        if (!sOnlineFlow)
+            return false;
+        if (sMode == MODE_OFF)
+        {
+            /* (refused before - a different version: try again) */
+            TandemNet_Stop();
+        }
+        else
+            return true;
+    }
+    snprintf(sJoinAddr, sizeof(sJoinAddr), "%s", sServerAddr);
+    sMode = MODE_JOIN;
+    sOnlineFlow = true;
+    TandemNet_Start(sLogPathSaved[0] ? sLogPathSaved : NULL);
+    return sThread != NULL;
+}
+
+bool TandemNet_Account(bool create, const char *name, const char *password)
+{
+    if (sLock == NULL)
+        return false;
+    SDL_LockMutex(sLock);
+    sReqType = MSG_ACCOUNT;
+    sReqOp = create ? 1 : 2;
+    CopyName(sReqName, name);
+    PasswordHash(sReqName, password, sReqPass);
+    sReplyState = 1;
+    sReplyText[0] = '\0';
+    SDL_UnlockMutex(sLock);
+    return true;
+}
+
+bool TandemNet_Room(int op, const char *code)
+{
+    if (sLock == NULL)
+        return false;
+    SDL_LockMutex(sLock);
+    sReqType = MSG_ROOM;
+    sReqOp = (uint8_t)op;
+    CopyCode(sReqCode, code != NULL ? code : "", CODE_LEN);
+    sReplyState = 1;
+    sReplyText[0] = '\0';
+    SDL_UnlockMutex(sLock);
+    return true;
+}
+
+int TandemNet_Reply(char *text, unsigned max)
+{
+    int r;
+
+    if (sLock == NULL)
+        return -1;
+    SDL_LockMutex(sLock);
+    r = sReplyState == 2 ? 1 : sReplyState == -1 ? -1 : 0;
+    if (r != 0)
+    {
+        if (text != NULL && max > 0)
+            snprintf(text, max, "%s", sReplyText);
+        sReplyState = 0;
+    }
+    SDL_UnlockMutex(sLock);
+    return r;
+}
+
+void TandemNet_RoomInfo(char *code, unsigned codeMax, char *host, unsigned hostMax)
+{
+    if (sLock == NULL)
+        return;
+    SDL_LockMutex(sLock);
+    snprintf(code, codeMax, "%s", sRoomCode);
+    snprintf(host, hostMax, "%s", sRoomHostName);
+    SDL_UnlockMutex(sLock);
+}
+
+bool TandemNet_TakeRoomEnded(char *text, unsigned max)
+{
+    bool r;
+
+    if (sLock == NULL)
+        return false;
+    SDL_LockMutex(sLock);
+    r = sRoomEnded[0] != '\0';
+    if (r)
+    {
+        snprintf(text, max, "%s", sRoomEnded);
+        sRoomEnded[0] = '\0';
+    }
+    SDL_UnlockMutex(sLock);
+    return r;
+}
+
+bool TandemNet_HostClock(long long *delta, int *zone)
+{
+    bool r;
+
+    if (sLock == NULL)
+        return false;
+    SDL_LockMutex(sLock);
+    r = sClockValid;
+    *delta = sClockDelta;
+    *zone = sClockZone;
+    SDL_UnlockMutex(sLock);
+    return r;
+}
+
+const char *TandemNet_AccountName(void)
+{
+    return sName;
+}
+
 /* ── messages ─────────────────────────────────────────────────────────── */
 
 static void Refuse(Peer *p, const char *fmt, ...)
@@ -1361,11 +2168,17 @@ static void HandleMessage(Peer *p, unsigned type, const uint8_t *d, unsigned len
         HandleSaveMessage(p, type, d, len);
         return;
     }
+    if (type >= MSG_ACCOUNT && type <= MSG_CLOCK)
+    {
+        HandleOnlineMessage(p, type, d, len);
+        return;
+    }
     switch (type)
     {
     case MSG_HELLO:
     {
         char invite[INVITE_LEN], key[KEY_LEN], newKey[KEY_LEN] = "";
+        bool unknownKey = false;
 
         if (!IsHub() || p->hello || len < 2 + BUILD_LEN + NAME_LEN)
             break;
@@ -1396,23 +2209,26 @@ static void HandleMessage(Peer *p, unsigned type, const uint8_t *d, unsigned len
         {
             if (FindAccount(key) < 0)
             {
-                if (invite[0] == '\0')
+                bool hadKey = key[0] != '\0';
+
+                key[0] = '\0';
+                if (invite[0] != '\0' && SameCode(invite, sServerInvite))
                 {
-                    Refuse(p, "this server needs an invite code the first time - ask the host for it");
-                    return;
+                    if (!NewAccount(name, newKey, NULL))
+                    {
+                        Refuse(p, "the server has no room for new players");
+                        return;
+                    }
+                    memcpy(key, newKey, KEY_LEN);
+                    Log("%s used the invite code - remembered as a player of this server", name);
                 }
-                if (!SameCode(invite, sServerInvite))
+                else
                 {
-                    Refuse(p, "wrong invite code - ask the host for it");
-                    return;
+                    /* (no account yet: in, only to make one or sign in - the game's Connect Online menu) */
+                    Log("%s connected without an online account%s", name, hadKey ? " (its key isn't known here)" : "");
+                    if (hadKey)
+                        unknownKey = true;
                 }
-                if (!NewAccount(name, newKey))
-                {
-                    Refuse(p, "the server has no room for new players");
-                    return;
-                }
-                memcpy(key, newKey, KEY_LEN);
-                Log("%s used the invite code - remembered as a player of this server", name);
             }
             else if (KeyInUse(key))
             {
@@ -1435,9 +2251,10 @@ static void HandleMessage(Peer *p, unsigned type, const uint8_t *d, unsigned len
             PutText(w + 3 + BUILD_LEN + NAME_LEN, newKey, KEY_LEN);
             Send(p, MSG_WELCOME, w, sizeof(w));
         }
-        /* everyone already here, to the newcomer; the newcomer, to everyone */
+        /* everyone already here, to the newcomer; the newcomer, to everyone (the server: only those in the same game -
+         * none yet) */
         for (unsigned i = 0; i < TANDEM_MAX_PLAYERS; i++)
-            if (i != p->slot && sPeerNames[i][0] != '\0')
+            if (i != p->slot && sPeerNames[i][0] != '\0' && Together(&sPeers[i], p))
             {
                 uint8_t n[2 + NAME_LEN];
                 n[0] = (uint8_t)i;
@@ -1450,8 +2267,11 @@ static void HandleMessage(Peer *p, unsigned type, const uint8_t *d, unsigned len
         sMySentAt = 0;   /* (my place to the newcomer at once) */
         Log("%s joined (player %u of %u, same build %s)", name, p->slot + 1, TANDEM_MAX_PLAYERS, TANDEM_BUILD);
         SendText(p, sMode == MODE_SERVER ? "welcome to %s" : "hello from %s, the host", sName);
-        if (sMode == MODE_SERVER)
+        if (sMode == MODE_SERVER && p->key[0] != '\0')
             SendSaveState(p);   /* (S2: whether it has their save, and which) */
+        if (unknownKey)
+            SendAccountReply(p, false, "", "your online account isn't on this server any more");
+        sClockSentAt = 0;   /* (a hosting game: its clock to the newcomer at once) */
         StatusFromPlayers();
         break;
     }
@@ -1585,7 +2405,7 @@ static void HandleMessage(Peer *p, unsigned type, const uint8_t *d, unsigned len
                 memcpy(fwd, d, STATE_LEN);
                 fwd[0] = (uint8_t)slot;
                 for (unsigned i = FirstFriendSlot(); i < TANDEM_MAX_PLAYERS; i++)
-                    if (&sPeers[i] != p && sPeers[i].used && sPeers[i].hello)
+                    if (&sPeers[i] != p && sPeers[i].used && sPeers[i].hello && Together(&sPeers[i], p))
                         Send(&sPeers[i], MSG_STATE, fwd, STATE_LEN);
             }
         }
@@ -1607,7 +2427,7 @@ static void HandleMessage(Peer *p, unsigned type, const uint8_t *d, unsigned len
                 memcpy(fwd, d, len);
                 fwd[0] = (uint8_t)slot;
                 for (unsigned i = FirstFriendSlot(); i < TANDEM_MAX_PLAYERS; i++)
-                    if (&sPeers[i] != p && sPeers[i].used && sPeers[i].hello)
+                    if (&sPeers[i] != p && sPeers[i].used && sPeers[i].hello && Together(&sPeers[i], p))
                         Send(&sPeers[i], MSG_CARD, fwd, len);
             }
         }
@@ -1630,7 +2450,7 @@ static void HandleMessage(Peer *p, unsigned type, const uint8_t *d, unsigned len
                 P2PPush(sP2PIn, &sP2PInHead, &sP2PInLen, &m);
                 SDL_UnlockMutex(sLock);
             }
-            else if (IsHub() && sPeers[m.to].used && sPeers[m.to].hello)
+            else if (IsHub() && sPeers[m.to].used && sPeers[m.to].hello && Together(&sPeers[m.to], p))
             {
                 uint8_t fwd[3 + TANDEM_P2P_MAX];
                 fwd[0] = m.from;
@@ -1755,6 +2575,8 @@ static void AcceptFriend(void)
     }
     memset(p->name, 0, NAME_LEN);
     memset(p->key, 0, KEY_LEN);
+    p->room[0] = '\0';
+    p->roomHost = p->hasClock = false;
     p->sock = s;
     p->used = true;
     p->hello = false;
@@ -1897,6 +2719,10 @@ static int TandemThread(void *unused)
 
         /* (S2: a save moving, or one asked for: a turn every millisecond until it's done) */
         SaveRequests(&sPeers[0]);
+        if (sMode == MODE_JOIN)
+            OnlineRequests(&sPeers[0]);
+        else if (sMode == MODE_HOST && CountPlayers() > 1)
+            HostClock();
         for (unsigned i = 0; i < TANDEM_MAX_PLAYERS; i++)
             if (sPeers[i].used && sPeers[i].outSave != NULL && SendSaveParts(&sPeers[i]))
                 tv.tv_usec = 1000;
@@ -2063,7 +2889,16 @@ static int TandemThread(void *unused)
 
 void TandemNet_Start(const char *logPath)
 {
+    if (logPath != NULL && logPath != sLogPathSaved)
+        snprintf(sLogPathSaved, sizeof(sLogPathSaved), "%s", logPath);
     ReadEnv();
+    /* (an online account on this PC: to the server at start - its save first, S2; Host/Join from the menus) */
+    if (sMode == MODE_OFF && sKey[0] != '\0' && sServerAddr[0] != '\0')
+    {
+        snprintf(sJoinAddr, sizeof(sJoinAddr), "%s", sServerAddr);
+        sMode = MODE_JOIN;
+        sOnlineFlow = true;
+    }
     if (sMode == MODE_OFF || sThread != NULL)
         return;
     snprintf(sLogPath, sizeof(sLogPath), "%s", logPath != NULL ? logPath : "WallysJourney_tandem.log");

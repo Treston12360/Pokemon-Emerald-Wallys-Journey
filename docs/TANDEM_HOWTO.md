@@ -87,7 +87,7 @@ A game that joins **the server** keeps your save there too: a backup, and the sa
 (A game that hosts, or joins a friend's hosting game, doesn't do this - only the server keeps saves.)
 - **Every time you save in the game**, the save goes to the server a few seconds later. The server keeps every
   save it replaces too, by date (`WallysJourneyServer_saves`, next to the server - on the cloud computer
-  `/opt/wallys-server/WallysJourneyServer_saves`). Nothing there is ever deleted.
+  `/opt/wallys-server/WallysJourneyServer_saves`). It keeps the last 10 (Brennan 2026-11-28).
 - **When the game starts** it checks with the server first (a few seconds, "checking your save on the server" in the
   window's title):
   - the same save on both: play;

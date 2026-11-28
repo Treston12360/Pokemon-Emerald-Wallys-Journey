@@ -160,7 +160,7 @@ int main(int argc, char **argv)
     fflush(stdout);
 
     printf("  Players' saves are kept in the folder WallysJourneyServer_saves\n");
-    printf("  (each one they replace too, by date - back that folder up).\n\n");
+    printf("  (and the last 10 each one replaced, by date).\n\n");
     fflush(stdout);
     /* (S2, Brennan 18:23: "both" - a backup of every save, and the same save on any PC) */
     TandemNet_SetServerSaves("WallysJourneyServer_saves");

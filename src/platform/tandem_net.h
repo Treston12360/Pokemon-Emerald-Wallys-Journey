@@ -24,6 +24,9 @@
 
 #define TANDEM_MAX_PLAYERS 3
 #define TANDEM_DEFAULT_PORT 27015
+/* the server every game connects to from the Connect Online menu (Brennan's Oracle server, once it runs: its address
+ * goes here, so no player types it; tandemServer= in WallysJourney.cfg or WJPC_TANDEM_SERVER for a test server) */
+#define TANDEM_SERVER_ADDRESS ""
 
 /* a line of the settings file: TRUE if it was one of Tandem's (and taken) */
 bool TandemNet_ConfigLine(const char *line);
@@ -116,6 +119,32 @@ bool TandemNet_SavePut(const void *data, unsigned size, long long savedAt, unsig
 int TandemNet_SavePutResult(unsigned long long *hash);
 /* the server program: where it keeps everyone's saves (a folder; made if missing) */
 void TandemNet_SetServerSaves(const char *dir);
+/* Online from the game's menus (Brennan 2026-11-28): Connect Online in the pause menu - an account (name + password),
+ * then Host (the server gives a code) or Join (type the code). Everything goes through the server. */
+enum
+{
+    TANDEM_ONLINE_NO_SERVER,   /* no server address in this game yet */
+    TANDEM_ONLINE_OFF,         /* not connected (TandemNet_GoOnline), or refused (a different game version) */
+    TANDEM_ONLINE_CONNECTING,
+    TANDEM_ONLINE_NO_ACCOUNT,  /* connected; this PC has no account yet */
+    TANDEM_ONLINE_READY,       /* signed in, in no game */
+    TANDEM_ONLINE_HOSTING,     /* in a game I host (my code) */
+    TANDEM_ONLINE_IN_GAME,     /* in a friend's game */
+    TANDEM_ONLINE_OTHER,       /* hosting or joining by WallysJourney.cfg (tandemHost= / tandemJoin=) - the old way */
+};
+int TandemNet_OnlineState(void);
+bool TandemNet_GoOnline(void);
+/* requests (one at a time); then TandemNet_Reply: 0 waiting, 1 yes, -1 no (text: why) */
+bool TandemNet_Account(bool create, const char *name, const char *password);
+bool TandemNet_Room(int op, const char *code);   /* 1 host, 2 join (code), 0 leave */
+int TandemNet_Reply(char *text, unsigned max);
+void TandemNet_RoomInfo(char *code, unsigned codeMax, char *host, unsigned hostMax);
+bool TandemNet_TakeRoomEnded(char *text, unsigned max);   /* the game I was in ended (the host left...), once */
+const char *TandemNet_AccountName(void);
+const char *TandemNet_StatusLine(void);
+/* the host's clock while in a game it hosts (T7, Brennan: "use host time"): its time - mine, and its time zone */
+bool TandemNet_HostClock(long long *delta, int *zone);
+void TandemNet_Sha256(const void *data, unsigned len, unsigned char out[32]);
 /* TRUE when this game joins (a server or a friend's game) */
 bool TandemNet_IsJoining(void);
 /* a line in Tandem's log (WallysJourney_tandem.log) */
