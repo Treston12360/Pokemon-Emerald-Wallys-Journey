@@ -1653,12 +1653,60 @@ float VoxelRelief_CellShift(const VoxelMapInstance *inst, int x, int y)
 
 static float Sample(const int16_t *g, float worldX, float worldZ);
 
+/*
+ * POL-61 (Brennan 2026-11-28 12:57 + picture 14:17, Route 112's flight up to the cable car: "you phase through part of
+ * it"): a flight laid half and half (POL-44) stands half out over the ground in front of its face - its lowest steps
+ * over the cells south of it, which the 2D game has as flat ground. Whoever stands there (the player, a follower) was
+ * placed at that ground's height, inside the steps. Now someone on a cell in front of such a flight, inside its
+ * columns, stands on the steps there: the flight's own profile (sLaid) at their place, where it is higher.
+ */
+static bool FlightFrontLift(const VoxelMapInstance *inst, int x, int y, float worldZ, float *lift)
+{
+    int lx, ly;
+
+    if (inst == NULL || getenv("WJPC_STAIRS_FRONT_OLD") != NULL)
+        return false;
+    lx = x - inst->originX;
+    ly = y - inst->originY;
+    for (unsigned f = 0; f < sLaidCount; ++f)
+    {
+        const LaidFlight *L = &sLaid[f];
+        float zpx, best = -1.0f;
+
+        if (L->layoutId != (uint16_t)inst->layoutId || !L->half || lx < L->x0 || lx > L->x1
+            || ly < L->row + L->rows || ly > L->row + L->rows + 3 || L->n < 2)
+            continue;
+        zpx = (worldZ - (float)inst->originY) * 16.0f;
+        for (unsigned q = 0; q + 1 < L->n; ++q)
+        {
+            float za = L->z[q], zb = L->z[q + 1], h;
+            if (zpx < za || zpx > zb)
+                continue;
+            if (zb - za < 0.5f)   /* (a riser: the step's top) */
+                h = L->h[q] > L->h[q + 1] ? L->h[q] : L->h[q + 1];
+            else
+                h = L->h[q] + (L->h[q + 1] - L->h[q]) * (zpx - za) / (zb - za);
+            if (h > best)
+                best = h;
+        }
+        if (best >= 0.0f)
+        {
+            *lift = best / 16.0f;
+            return true;
+        }
+    }
+    return false;
+}
+
 float VoxelRelief_LiftAt(float worldX, float worldZ)
 {
     int x = FloorI(worldX), y = FloorI(worldZ);
     const VoxelMapInstance *inst = VoxelWorld_GetInstanceAt(x, y);
+    float lift = VoxelRelief_Base(inst) + Sample(VoxelRelief_Cell(inst, x, y), worldX, worldZ), step;
 
-    return VoxelRelief_Base(inst) + Sample(VoxelRelief_Cell(inst, x, y), worldX, worldZ);
+    if (FlightFrontLift(inst, x, y, worldZ, &step) && VoxelRelief_Base(inst) + step > lift)
+        return VoxelRelief_Base(inst) + step;
+    return lift;
 }
 
 float VoxelRelief_ShiftAt(float worldX, float worldZ)
