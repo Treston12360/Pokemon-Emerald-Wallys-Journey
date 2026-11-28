@@ -56,18 +56,45 @@ RestartSec=5
 [Install]
 WantedBy=multi-user.target
 EOF
+# S3 (Brennan 2026-11-28): every 15 minutes, the newest GitHub Release - the server and the game it gives out
+if ! command -v unzip >/dev/null || ! command -v python3 >/dev/null || ! command -v gcc >/dev/null; then
+    apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq unzip python3 gcc libc6-dev >/dev/null || true
+fi
+install -m 755 update-from-github.sh /usr/local/bin/wallys-update-from-github
+cat > /etc/systemd/system/wallys-update.service <<EOF
+[Unit]
+Description=Wally's Journey: the newest GitHub Release for the server (Project Tandem S3)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/wallys-update-from-github
+EOF
+cat > /etc/systemd/system/wallys-update.timer <<EOF
+[Unit]
+Description=Wally's Journey: look for a new release every 15 minutes
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=15min
+
+[Install]
+WantedBy=timers.target
+EOF
 systemctl daemon-reload
 systemctl enable --now wallys-server >/dev/null
+systemctl enable --now wallys-update.timer >/dev/null
+
 sleep 2
 INVITE=$(grep '^invite=' "$DIR/WallysJourneyServer.cfg" | cut -d= -f2)
 IP=$(curl -s --max-time 5 https://ifconfig.me 2>/dev/null || true)
 echo
 echo "=============================================================="
 echo "  The Wally's Journey server is running."
-echo "  Invite code:  $INVITE"
-echo "  Everyone puts in WallysJourney.cfg:"
-echo "      tandemJoin=${IP:-THIS-COMPUTERS-PUBLIC-IP}:$PORT"
-echo "      tandemInvite=$INVITE"
-echo "      tandemName=THEIR NAME"
+echo "  Its address:  ${IP:-THIS-COMPUTERS-PUBLIC-IP}:$PORT"
+echo "  (built into the game, so players just use Online in the pause menu - send the address to whoever builds"
+echo "   the game; the old way still works: tandemJoin=ADDRESS + tandemInvite=$INVITE in WallysJourney.cfg)"
+echo "  New versions: the newest GitHub Release is fetched every 15 minutes (wallys-update.timer)."
 echo "  Who is playing:   sudo journalctl -u wallys-server -f   (Ctrl+C to stop watching)"
 echo "=============================================================="

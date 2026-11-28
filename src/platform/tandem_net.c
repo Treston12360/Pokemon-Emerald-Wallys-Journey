@@ -33,6 +33,14 @@
  *                  text[96] (why not / why it ended). In a room the server passes places, cards and P2P messages only
  *                  between the players in it (PEER news: who is in it).
  *   CLOCK          a host -> everyone in its game: s64 its time (seconds since 1970), s32 its time zone's offset (s)
+ * Updates (S3, Brennan 2026-11-28: "when you open the game it auto updates yourself"; new versions come from GitHub
+ * Releases to the server). Their own small protocol, never changed, so an old game can always ask a newer server:
+ *   UPD_HELLO  game -> server, instead of HELLO: u16 update protocol (1)
+ *   UPD_INFO   server -> game: u8 has a game to give, build[40], u32 files - then one UPD_FILE each:
+ *   UPD_FILE   server -> game: u32 index, u32 size, u64 hash, path (text, '/' between folders)
+ *   UPD_GET    game -> server: path - the file comes as SAVE_BEGIN / SAVE_PART / SAVE_END (as a save does)
+ * The server's game is the folder WallysJourneyServer_game next to it (the cloud computer fills it from the latest
+ * GitHub Release: tools/tandem/cloud/update-from-github.sh); its build.txt says which build it is.
  * A connection that sends nothing for TIMEOUT_MS (pings go every PING_MS) is closed.
  */
 #include "tandem_net.h"
@@ -46,6 +54,7 @@
 #include <SDL.h>
 
 #ifdef _WIN32
+#include <sys/stat.h>   /* (_stat64: S3's build.txt) */
 #include <direct.h>   /* (_mkdir: S2's saves folder) */
 #include <winsock2.h>
 #include <ws2tcpip.h>
@@ -61,6 +70,7 @@ typedef SOCKET TSocket;
 #include <netinet/in.h>
 #include <netinet/tcp.h>
 #include <sys/select.h>
+#include <dirent.h>
 #include <sys/socket.h>
 #include <sys/stat.h>
 #include <unistd.h>
@@ -92,7 +102,12 @@ static unsigned GetU16(const uint8_t *p);
 
 enum { MSG_HELLO = 1, MSG_WELCOME, MSG_REFUSE, MSG_PEER, MSG_TEXT, MSG_PING, MSG_PONG, MSG_BYE, MSG_STATE, MSG_CARD, MSG_P2P,
        MSG_SAVE_STATE, MSG_SAVE_GET, MSG_SAVE_BEGIN, MSG_SAVE_PART, MSG_SAVE_END, MSG_SAVE_STORED,
-       MSG_ACCOUNT, MSG_ACCOUNT_REPLY, MSG_ROOM, MSG_ROOM_REPLY, MSG_CLOCK };
+       MSG_ACCOUNT, MSG_ACCOUNT_REPLY, MSG_ROOM, MSG_ROOM_REPLY, MSG_CLOCK,
+       MSG_UPD_HELLO = 200, MSG_UPD_INFO, MSG_UPD_FILE, MSG_UPD_GET };
+#define UPD_PROTOCOL 1
+#define UPD_MAX_FILES 4096
+#define UPD_FILE_MAX (512u * 1024 * 1024)
+#define UPD_PARTS_PER_TURN 64
 #define CODE_LEN 8
 #define ROOM_CODE_CHARS 5
 #define PASS_LEN 32
@@ -129,6 +144,7 @@ typedef struct
     bool roomHost;         /* (server: it made that code) */
     uint8_t clock[12];     /* (server: a host's last CLOCK, for whoever joins later) */
     bool hasClock;
+    bool updater;          /* (server: a game asking for the newest version, UPD_HELLO - not a player) */
 } Peer;
 
 static int sMode = MODE_OFF;
@@ -197,6 +213,7 @@ static bool sPutGoing;           /* (sent, waiting for SAVE_STORED) */
 static int sPutResult;           /* 0 none, 1 stored, -1 refused or failed */
 static uint64_t sPutHash, sPutStoredHash;
 static char sSavesDir[1100];
+static char sGameDir[1100] = "WallysJourneyServer_game";   /* (server: the newest game, S3) */
 
 /* online from the menus (under sLock): the server's address, a request and its answer, the game I'm in, the host's
  * clock */
@@ -1259,7 +1276,11 @@ static void StartSaveOut(Peer *p, uint8_t *data, unsigned size, uint64_t hash, i
 /* a few more parts of what goes out; the end when all went. TRUE while there is more. */
 static bool SendSaveParts(Peer *p)
 {
-    for (unsigned n = 0; n < SAVE_PARTS_PER_TURN && p->used && p->outSave != NULL; n++)
+    unsigned perTurn = p->updater ? UPD_PARTS_PER_TURN : SAVE_PARTS_PER_TURN;
+
+    if (p->updater)
+        p->lastHeard = SDL_GetTicks();   /* (a game being sent a file says nothing meanwhile) */
+    for (unsigned n = 0; n < perTurn && p->used && p->outSave != NULL; n++)
     {
         uint8_t b[4 + SAVE_PART_LEN];
         unsigned len = p->outSize - p->outAt;
@@ -2173,6 +2194,221 @@ const char *TandemNet_AccountName(void)
     return sName;
 }
 
+/* the server's address (built in, or a test server's) - S3's updater connects there at start */
+const char *TandemNet_ServerAddress(void)
+{
+    ReadEnv();
+    return sServerAddr;
+}
+
+/* ── S3: the server hands out the newest game ─────────────────────────── */
+
+typedef struct { char path[200]; uint32_t size; uint64_t hash; } UpdFile;
+static UpdFile *sUpdFiles;
+static unsigned sUpdCount;
+static char sUpdBuild[BUILD_LEN];
+static long long sUpdStamp = -1;   /* (build.txt's time: the list is made again when it changes) */
+
+#ifdef _WIN32
+#define UPD_STAT _stat64
+#define UPD_STAT_T struct __stat64
+#else
+#define UPD_STAT stat
+#define UPD_STAT_T struct stat
+#endif
+
+static bool HashFile(const char *path, uint32_t *size, uint64_t *hash)
+{
+    FILE *f = fopen(path, "rb");
+    uint8_t buf[65536];
+    size_t n;
+    uint64_t h = 0xcbf29ce484222325ull, total = 0;
+
+    if (f == NULL)
+        return false;
+    while ((n = fread(buf, 1, sizeof(buf), f)) > 0)
+    {
+        for (size_t i = 0; i < n; i++)
+        {
+            h ^= buf[i];
+            h *= 0x100000001b3ull;
+        }
+        total += n;
+    }
+    fclose(f);
+    if (total > UPD_FILE_MAX)
+        return false;
+    *size = (uint32_t)total;
+    *hash = h;
+    return true;
+}
+
+static void UpdAdd(const char *dir, const char *rel)
+{
+    char full[1400];
+    UpdFile *f;
+
+    if (sUpdCount >= UPD_MAX_FILES || strlen(rel) >= sizeof(f->path) || strcmp(rel, "build.txt") == 0)
+        return;
+    snprintf(full, sizeof(full), "%s/%s", dir, rel);
+    f = &sUpdFiles[sUpdCount];
+    snprintf(f->path, sizeof(f->path), "%s", rel);
+    if (HashFile(full, &f->size, &f->hash))
+        sUpdCount++;
+}
+
+/* every file under the game's folder (its folders too) */
+static void UpdScan(const char *dir, const char *sub, unsigned depth)
+{
+    char here[1400];
+
+    if (depth > 6)
+        return;
+    snprintf(here, sizeof(here), "%s%s%s", dir, sub[0] ? "/" : "", sub);
+#ifdef _WIN32
+    {
+        char pattern[1500];
+        WIN32_FIND_DATAA fd;
+        HANDLE h;
+
+        snprintf(pattern, sizeof(pattern), "%s/*", here);
+        if ((h = FindFirstFileA(pattern, &fd)) == INVALID_HANDLE_VALUE)
+            return;
+        do
+        {
+            char rel[400];
+            if (fd.cFileName[0] == '.')
+                continue;
+            snprintf(rel, sizeof(rel), "%s%s%s", sub, sub[0] ? "/" : "", fd.cFileName);
+            if (fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY)
+                UpdScan(dir, rel, depth + 1);
+            else
+                UpdAdd(dir, rel);
+        } while (FindNextFileA(h, &fd));
+        FindClose(h);
+    }
+#else
+    {
+        DIR *d = opendir(here);
+        struct dirent *e;
+
+        if (d == NULL)
+            return;
+        while ((e = readdir(d)) != NULL)
+        {
+            char rel[400], full[1500];
+            struct stat st;
+            if (e->d_name[0] == '.')
+                continue;
+            snprintf(rel, sizeof(rel), "%s%s%s", sub, sub[0] ? "/" : "", e->d_name);
+            snprintf(full, sizeof(full), "%s/%s", dir, rel);
+            if (stat(full, &st) != 0)
+                continue;
+            if (S_ISDIR(st.st_mode))
+                UpdScan(dir, rel, depth + 1);
+            else if (S_ISREG(st.st_mode))
+                UpdAdd(dir, rel);
+        }
+        closedir(d);
+    }
+#endif
+}
+
+/* the list of the newest game's files - made again when its build.txt changed (a new version came) */
+static void UpdRefresh(void)
+{
+    char path[1200], line[BUILD_LEN + 8];
+    UPD_STAT_T st;
+    long long stamp;
+    FILE *f;
+
+    snprintf(path, sizeof(path), "%s/build.txt", sGameDir);
+    stamp = UPD_STAT(path, &st) == 0 ? (long long)st.st_mtime : 0;
+    if (stamp == sUpdStamp)
+        return;
+    sUpdStamp = stamp;
+    sUpdCount = 0;
+    sUpdBuild[0] = '\0';
+    if (stamp == 0)
+        return;
+    if ((f = fopen(path, "r")) != NULL)
+    {
+        if (fgets(line, sizeof(line), f) != NULL)
+        {
+            line[strcspn(line, "\r\n ")] = '\0';
+            snprintf(sUpdBuild, sizeof(sUpdBuild), "%s", line);
+        }
+        fclose(f);
+    }
+    if (sUpdFiles == NULL)
+        sUpdFiles = malloc(sizeof(UpdFile) * UPD_MAX_FILES);
+    if (sUpdFiles == NULL)
+        return;
+    UpdScan(sGameDir, "", 0);
+    Log("the newest game to give out: build %s, %u files", sUpdBuild, sUpdCount);
+}
+
+void TandemNet_SetServerGame(const char *dir)
+{
+    snprintf(sGameDir, sizeof(sGameDir), "%s", dir);
+}
+
+/* (server) a game asks: UPD_HELLO, UPD_GET */
+static void HandleUpdateMessage(Peer *p, unsigned type, const uint8_t *d, unsigned len)
+{
+    if (sMode != MODE_SERVER)
+        return;
+    if (type == MSG_UPD_HELLO)
+    {
+        uint8_t b[1 + BUILD_LEN + 4];
+
+        p->updater = true;
+        UpdRefresh();
+        b[0] = sUpdCount > 0 && sUpdBuild[0] != '\0';
+        PutText(b + 1, sUpdBuild, BUILD_LEN);
+        PutU32(b + 1 + BUILD_LEN, b[0] ? sUpdCount : 0);
+        Send(p, MSG_UPD_INFO, b, sizeof(b));
+        for (unsigned i = 0; b[0] && i < sUpdCount && p->used; i++)
+        {
+            uint8_t e[20 + 200];
+            unsigned n = (unsigned)strlen(sUpdFiles[i].path);
+            PutU32(e, i);
+            PutU32(e + 4, sUpdFiles[i].size);
+            PutU64(e + 8, sUpdFiles[i].hash);
+            memcpy(e + 16, sUpdFiles[i].path, n);
+            Send(p, MSG_UPD_FILE, e, 16 + n);
+        }
+        return;
+    }
+    if (type == MSG_UPD_GET && p->updater && p->outSave == NULL && len > 0 && len < 200)
+    {
+        char path[200], full[1400];
+        uint8_t *data;
+        FILE *f;
+
+        memcpy(path, d, len);
+        path[len] = '\0';
+        for (unsigned i = 0; i < sUpdCount; i++)
+            if (strcmp(sUpdFiles[i].path, path) == 0)
+            {
+                snprintf(full, sizeof(full), "%s/%s", sGameDir, path);
+                if ((f = fopen(full, "rb")) == NULL)
+                    break;
+                data = sUpdFiles[i].size ? malloc(sUpdFiles[i].size) : malloc(1);
+                if (data != NULL && fread(data, 1, sUpdFiles[i].size, f) == sUpdFiles[i].size)
+                    StartSaveOut(p, data, sUpdFiles[i].size, TandemNet_Hash(data, sUpdFiles[i].size), 0, 0);
+                else
+                    free(data);
+                fclose(f);
+                return;
+            }
+        {
+            uint8_t e[8] = { 0 };
+            Send(p, MSG_SAVE_END, e, sizeof(e));   /* (no such file: an END with no BEGIN) */
+        }
+    }
+}
+
 /* ── messages ─────────────────────────────────────────────────────────── */
 
 static void Refuse(Peer *p, const char *fmt, ...)
@@ -2204,6 +2440,11 @@ static void HandleMessage(Peer *p, unsigned type, const uint8_t *d, unsigned len
     if (type >= MSG_ACCOUNT && type <= MSG_CLOCK)
     {
         HandleOnlineMessage(p, type, d, len);
+        return;
+    }
+    if (type >= MSG_UPD_HELLO && type <= MSG_UPD_GET)
+    {
+        HandleUpdateMessage(p, type, d, len);
         return;
     }
     switch (type)
@@ -2609,7 +2850,7 @@ static void AcceptFriend(void)
     memset(p->name, 0, NAME_LEN);
     memset(p->key, 0, KEY_LEN);
     p->room[0] = '\0';
-    p->roomHost = p->hasClock = false;
+    p->roomHost = p->hasClock = p->updater = false;
     p->sock = s;
     p->used = true;
     p->hello = false;

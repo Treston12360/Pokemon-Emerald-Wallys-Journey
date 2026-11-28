@@ -17,7 +17,7 @@ if [ -f WallysJourneyServer.exe ]; then cp WallysJourneyServer.exe "$D/"; i686-w
 # ... and for a Linux cloud computer, with its setup script (docs/TANDEM_HOWTO.md "A free cloud computer")
 if [ -f WallysJourneyServer-linux ]; then
     mkdir -p "$D/cloud-server/src/server/linux_sdl"
-    cp WallysJourneyServer-linux tools/tandem/cloud/setup-server.sh "$D/cloud-server/"; strip "$D/cloud-server/WallysJourneyServer-linux" 2>/dev/null || true
+    cp WallysJourneyServer-linux tools/tandem/cloud/setup-server.sh tools/tandem/cloud/update-from-github.sh "$D/cloud-server/"; strip "$D/cloud-server/WallysJourneyServer-linux" 2>/dev/null || true
     # (the server's source, for ARM cloud computers: setup-server.sh builds it there, with this build's id)
     cp src/platform/tandem_net.c src/platform/tandem_net.h build/pc-win32/gen/tandem_build.h "$D/cloud-server/src/"
     cp src/platform/server/tandem_server.c "$D/cloud-server/src/server/"
@@ -39,6 +39,8 @@ music folder = optional MP3 songs that replace the game's music (see music/READM
 Your files: copy your WallysJourney.cfg (settings) and WallysJourney.sav (save) into this folder.
 Old GBA .sav files import: name it WallysJourney.sav and put it next to the exe.
 R
+# Project Tandem S3: which build this is (the server gives this folder out; games compare files, this names it)
+sed -n 's/^#define TANDEM_BUILD "\(.*\)"/\1/p' build/pc-win32/gen/tandem_build.h > "$D/build.txt"
 (cd "$OUT" && zip -qr "$NAME.zip" "$NAME")
 for f in WallysJourney.exe $DLLS voxel/buildings.bin voxel/relief.bin voxel/regions.bin \
          voxel/signposts.bin voxel/trees.rgba5551 voxel/gamma_clouds.bin README.txt music/README.txt; do

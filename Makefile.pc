@@ -136,6 +136,9 @@ $(TANDEM_BUILD_H): FORCE
 FORCE:
 $(OBJ_DIR)/src/platform/tandem_net.o: src/platform/tandem_net.c src/platform/tandem_net.h $(TANDEM_BUILD_H)
 	$(CC) $(CFLAGS) -I$(OBJ_DIR)/gen -c $< -o $@
+# (S3, the game updating itself: plain C too)
+$(OBJ_DIR)/src/platform/tandem_update.o: src/platform/tandem_update.c src/platform/tandem_update.h src/platform/tandem_net.h
+	$(CC) $(CFLAGS) -c $< -o $@
 # (S2, saves on the server: plain C as well - it reads the save file as bytes)
 $(OBJ_DIR)/src/platform/tandem_save.o: src/platform/tandem_save.c src/platform/tandem_save.h src/platform/tandem_net.h
 	$(CC) $(CFLAGS) -c $< -o $@

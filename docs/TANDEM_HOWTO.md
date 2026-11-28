@@ -96,6 +96,15 @@ Open the pause menu and choose **Online** (the globe, the last icon).
 - **Save backups** (always, online or not): every save is copied into the folder **Save backups** next to the game,
   the last 10.
 
+### New versions (step S3, 2026-11-28)
+The game updates itself when it starts: it asks the server for the newest version and fetches only what changed (a bar
+shows it), keeps the old files in the folder **old-version**, and starts again. Nothing to download or move by hand.
+Your settings, your save and Save backups are never touched. No server, or anything goes wrong: you play the version
+you have and it tries again next time.
+A new version reaches the server from **GitHub Releases** on Treston's repo: `tools/pc/make_release.sh TAG` builds the
+whole game and makes the release; the cloud server looks every 15 minutes, takes it, and updates its own server program
+from the same release.
+
 ### Your save on the server (step S2)
 A game that joins **the server** keeps your save there too: a backup, and the same save on any PC. Nothing to set up.
 (A game that hosts, or joins a friend's hosting game, doesn't do this - only the server keeps saves.)

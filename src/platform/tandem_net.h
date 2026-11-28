@@ -141,10 +141,13 @@ int TandemNet_Reply(char *text, unsigned max);
 void TandemNet_RoomInfo(char *code, unsigned codeMax, char *host, unsigned hostMax);
 bool TandemNet_TakeRoomEnded(char *text, unsigned max);   /* the game I was in ended (the host left...), once */
 const char *TandemNet_AccountName(void);
+const char *TandemNet_ServerAddress(void);
 const char *TandemNet_StatusLine(void);
 /* the host's clock while in a game it hosts (T7, Brennan: "use host time"): its time - mine, and its time zone */
 bool TandemNet_HostClock(long long *delta, int *zone);
 void TandemNet_Sha256(const void *data, unsigned len, unsigned char out[32]);
+/* the server program: the folder with the newest game it gives out (S3) */
+void TandemNet_SetServerGame(const char *dir);
 /* TRUE when this game joins (a server or a friend's game) */
 bool TandemNet_IsJoining(void);
 /* a line in Tandem's log (WallysJourney_tandem.log) */

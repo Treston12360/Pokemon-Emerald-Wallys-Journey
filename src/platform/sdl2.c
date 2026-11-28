@@ -27,6 +27,7 @@
 #include <string.h>
 #include "tandem_net.h"   /* Project Tandem T1 (docs/TANDEM_TASKS.md) */
 #include "tandem_save.h"  /* Project Tandem S2: saves on the server */
+#include "tandem_update.h"  /* Project Tandem S3: the game updates itself */
 #include "global.h"
 #include "battle_setup.h"
 #include "battle_transition.h"
@@ -1875,6 +1876,18 @@ int main(int argc, char **argv)
         int stem = dot != NULL ? (int)(dot - sConfigPath) : (int)strlen(sConfigPath);
         SDL_snprintf(tandemLog, sizeof(tandemLog), "%.*s_tandem.log", stem, sConfigPath);
         TandemNet_Start(tandemLog);
+    }
+    /* Project Tandem S3 (Brennan 2026-11-28: "when you open the game it auto updates yourself"): the newest game from
+     * the server, before anything else - when it put a new version in, the game starts again (src/platform/
+     * tandem_update.c). Nothing happens without a server address. */
+    if (TandemUpdate_Check(sdlWindow, sdlRenderer))
+    {
+        TandemNet_Stop();
+        CloseSaveFile();
+        SDL_DestroyWindow(sdlWindow);
+        SDL_Quit();
+        StartAgain(argv);
+        return 0;
     }
     /* Project Tandem S2 (saves on the server; src/platform/tandem_save.h): joining the server program, the save on
      * this PC and the one on the server are compared before the game reads it - the server's may be taken (this PC's
