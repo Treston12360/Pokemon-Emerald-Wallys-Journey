@@ -112,6 +112,12 @@ bool32 WJPC_TestAutoReel(void)
     return getenv("WJPC_TEST_AUTO_REEL") != NULL;
 }
 
+// Test aid (sdl2.c WJPC_TEST_WINDOW_NOBATTLE): in a battle.
+bool32 WJPC_TestInBattle(void)
+{
+    return gMain.inBattle;
+}
+
 // Test aid (sdl2.c "state"): game state read or written from a test script.
 int WJPC_TestState(const char *what, int id, int set, int value)
 {
@@ -139,6 +145,77 @@ int WJPC_TestState(const char *what, int id, int set, int value)
     }
     if (!strcmp(what, "save"))
         return TrySavingData(SAVE_NORMAL);
+    if (!strcmp(what, "hp"))
+    {
+        // "state hp SLOT [VALUE]": that party Pokemon's HP, set first if VALUE is given (test aid, Project Tandem T6:
+        // battles with a friend put the party back as it was)
+        if (id < 0 || id >= PARTY_SIZE)
+            return -1;
+        if (set)
+        {
+            u16 hp = value;
+            SetMonData(&gParties[B_TRAINER_PLAYER][id], MON_DATA_HP, &hp);
+        }
+        return GetMonData(&gParties[B_TRAINER_PLAYER][id], MON_DATA_HP);
+    }
+    if (!strcmp(what, "party"))
+    {
+        // "state party SLOT": that party Pokemon's species, 0 if none (test aid, Project Tandem T5: after a trade)
+        if (id < 0 || id >= PARTY_SIZE)
+            return -1;
+        return GetMonData(&gParties[B_TRAINER_PLAYER][id], MON_DATA_SPECIES);
+    }
+    if (!strcmp(what, "rematch"))
+    {
+        // "state rematch TRAINER [0/1]": that first-battle trainer's rematch is ready (Match Call; test aid, Project
+        // Tandem T6b: team-up rematches)
+        extern s32 FirstBattleTrainerIdToRematchTableId(const struct RematchTrainer *table, u16 trainerId);
+        s32 t = FirstBattleTrainerIdToRematchTableId(gRematchTable, id);
+        if (t < 0)
+            return -1;
+        if (set)
+            gSaveBlock1Ptr->trainerRematches[t] = value;
+        {
+            extern bool8 ShouldTryRematchBattleForTrainerId(u16 trainerId);
+            FILE *f = fopen("state.log", "a");
+            if (f != NULL)
+            {
+                extern bool8 ShouldTryRematchBattle(void);
+                fprintf(f, "  (rematch table %d, should try %d; battle param opponent %u: %d)\n", (int)t,
+                        ShouldTryRematchBattleForTrainerId(id), TRAINER_BATTLE_PARAM.opponentA, ShouldTryRematchBattle());
+                fclose(f);
+            }
+        }
+        return gSaveBlock1Ptr->trainerRematches[t];
+    }
+    if (!strcmp(what, "clock"))
+    {
+        // "state clock 0": the game's time, hours * 100 + minutes (test aid, Project Tandem T7: the host's time)
+        extern void RtcCalcLocalTime(void);
+        extern struct Time gLocalTime;
+        RtcCalcLocalTime();
+        return gLocalTime.hours * 100 + gLocalTime.minutes;
+    }
+    if (!strcmp(what, "money"))
+    {
+        // "state money 0 [VALUE]": the player's money, set first if VALUE is given (test aid, Project Tandem T6b: a
+        // lost team-up costs it; S2: tells saves apart)
+        extern u32 GetMoney(u32 *moneyPtr);
+        extern void SetMoney(u32 *moneyPtr, u32 newValue);
+        if (set)
+            SetMoney(&gSaveBlock1Ptr->money, value);
+        return GetMoney(&gSaveBlock1Ptr->money);
+    }
+    if (!strcmp(what, "level") || !strcmp(what, "exp") || !strcmp(what, "move"))
+    {
+        // "state level SLOT" / "state exp SLOT": that party Pokemon's level or Exp. points; "state move N": party
+        // Pokemon N/4's move N%4 (test aid, Project Tandem T6b: the Exp. after a team-up)
+        if (!strcmp(what, "move"))
+            return (id >= 0 && id < PARTY_SIZE * MAX_MON_MOVES) ? (int)GetMonData(&gParties[B_TRAINER_PLAYER][id / MAX_MON_MOVES], MON_DATA_MOVE1 + id % MAX_MON_MOVES) : -1;
+        if (id < 0 || id >= PARTY_SIZE)
+            return -1;
+        return GetMonData(&gParties[B_TRAINER_PLAYER][id], !strcmp(what, "level") ? MON_DATA_LEVEL : MON_DATA_EXP);
+    }
     if (!strcmp(what, "setmove"))
     {
         // "state setmove SLOT MOVE": the first party Pokemon's move in that slot (test aid, POL-25).

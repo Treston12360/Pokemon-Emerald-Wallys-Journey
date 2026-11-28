@@ -1835,7 +1835,9 @@ static void (*const sDrawTextEntryBoxFuncs[])(void) =
     [NAMING_SCREEN_NICKNAME]   = DrawMonTextEntryBox,
     [NAMING_SCREEN_WALDA]      = DrawNormalTextEntryBox,
     [NAMING_SCREEN_CODE]       = DrawNormalTextEntryBox,
-    [NAMING_SCREEN_RIVAL]      = DrawNormalTextEntryBox
+    [NAMING_SCREEN_RIVAL]      = DrawNormalTextEntryBox,
+    [NAMING_SCREEN_TANDEM_NAME]     = DrawNormalTextEntryBox,
+    [NAMING_SCREEN_TANDEM_PASSWORD] = DrawNormalTextEntryBox,
 };
 
 static void DrawTextEntryBox(void)
@@ -2246,6 +2248,27 @@ static const struct NamingScreenTemplate sCodeScreenTemplate =
     .title = COMPOUND_STRING("Enter code:"),
 };
 
+// Project Tandem (Brennan 2026-11-28): an online account is your name + a password (src/tandem_online.c)
+static const struct NamingScreenTemplate sTandemNameTemplate =
+{
+    .copyExistingString = TRUE,
+    .maxChars = PLAYER_NAME_LENGTH,
+    .iconFunction = 1,
+    .addGenderIcon = FALSE,
+    .initialPage = KBPAGE_LETTERS_UPPER,
+    .title = COMPOUND_STRING("Online name?"),
+};
+
+static const struct NamingScreenTemplate sTandemPasswordTemplate =
+{
+    .copyExistingString = FALSE,
+    .maxChars = 10,
+    .iconFunction = 5,
+    .addGenderIcon = FALSE,
+    .initialPage = KBPAGE_LETTERS_LOWER,
+    .title = COMPOUND_STRING("Password?"),
+};
+
 static const struct NamingScreenTemplate sRivalNamingScreenTemplate =
 {
     .copyExistingString = FALSE,
@@ -2265,6 +2288,8 @@ static const struct NamingScreenTemplate *const sNamingScreenTemplates[] =
     [NAMING_SCREEN_WALDA]      = &sWaldaWordsScreenTemplate,
     [NAMING_SCREEN_CODE]       = &sCodeScreenTemplate,
     [NAMING_SCREEN_RIVAL]      = &sRivalNamingScreenTemplate,
+    [NAMING_SCREEN_TANDEM_NAME]     = &sTandemNameTemplate,
+    [NAMING_SCREEN_TANDEM_PASSWORD] = &sTandemPasswordTemplate,
 };
 
 static const struct OamData sOam_8x8 =

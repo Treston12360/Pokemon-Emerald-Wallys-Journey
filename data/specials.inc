@@ -664,3 +664,37 @@ gSpecials::
 	def_special WallyJourney_WallySurfEnd
 	def_special StartGacha
 	def_special IsInKantoMap
+	@ Project Tandem (src/tandem_overworld.c): a friend's menu and card
+	def_special Tandem_BufferFriendName
+	def_special Tandem_ShowFriendCard
+	def_special Tandem_Ask
+	def_special Tandem_WaitAnswer
+	def_special Tandem_Answer
+	def_special Tandem_WaitGo
+	def_special Tandem_Start
+	def_special Tandem_BufferAsker
+	def_special Tandem_CanBattle
+	def_special Tandem_PartnerState
+	def_special Tandem_SetPartner
+	def_special Tandem_StopPartner
+	def_special Tandem_TeamUpCheck
+	def_special Tandem_TeamUpAsk
+	def_special Tandem_TeamUpGo
+	def_special Tandem_TeamUpAfter
+	def_special Tandem_TeamUpExpStart
+	def_special Tandem_TeamUpExpNext
+	def_special Tandem_TeamUpForgetMove
+	def_special Tandem_TeamUpForgotMove
+	def_special Tandem_TeamUpSkipMove
+	def_special Tandem_TeamUpEvolve
+	def_special Tandem_OnlineState
+	def_special Tandem_GoOnline
+	def_special Tandem_WaitOnline
+	def_special Tandem_EnterOnlineName
+	def_special Tandem_EnterPassword
+	def_special Tandem_EnterGameCode
+	def_special Tandem_SendAccount
+	def_special Tandem_SendGame
+	def_special Tandem_WaitReply
+	def_special Tandem_CheckServerSave
+	def_special Tandem_RestartGame

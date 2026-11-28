@@ -1,4 +1,5 @@
 #include "global.h"
+#include "tandem_overworld.h"   /* (Project Tandem) */
 #include "wj_outfit.h"
 #include "wally_journey.h"
 #include "tilesets.h"
@@ -515,6 +516,9 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_Npc4Reflection,        OBJ_EVENT_PAL_TAG_NPC_4_REFLECTION},
     {gObjectEventPal_Brendan,               OBJ_EVENT_PAL_TAG_BRENDAN},
     {gWJPlayerOwPal,                        OBJ_EVENT_PAL_TAG_WJ_PLAYER}, // Wally's Journey: player outfit
+    {gTandemFriendOwPal[0],                 OBJ_EVENT_PAL_TAG_TANDEM_FRIEND + 0}, // Project Tandem: friends' outfits
+    {gTandemFriendOwPal[1],                 OBJ_EVENT_PAL_TAG_TANDEM_FRIEND + 1},
+    {gTandemFriendOwPal[2],                 OBJ_EVENT_PAL_TAG_TANDEM_FRIEND + 2},
     {gObjectEventPal_BrendanReflection,     OBJ_EVENT_PAL_TAG_BRENDAN_REFLECTION},
     {gObjectEventPal_BridgeReflection,      OBJ_EVENT_PAL_TAG_BRIDGE_REFLECTION},
     {gObjectEventPal_PlayerUnderwater,      OBJ_EVENT_PAL_TAG_PLAYER_UNDERWATER},
@@ -3231,6 +3235,15 @@ const struct ObjectEventGraphicsInfo *GetObjectEventGraphicsInfo(u16 graphicsId)
 
     if (graphicsId & OBJ_EVENT_MON)
         return SpeciesToGraphicsInfo(graphicsId & OBJ_EVENT_MON_SPECIES_MASK, graphicsId & OBJ_EVENT_MON_SHINY, graphicsId & OBJ_EVENT_MON_FEMALE);
+
+    // Project Tandem: a friend's own look - their outfit, or plain Brendan/May - never my outfit
+    if (TandemOverworld_IsGhostGfx(graphicsId))
+    {
+        const struct ObjectEventGraphicsInfo *friendInfo = TandemOverworld_GhostGfxInfo(&graphicsId);
+        if (friendInfo != NULL)
+            return friendInfo;
+        return gObjectEventGraphicsInfoPointers[graphicsId];
+    }
 
     if (graphicsId >= NUM_OBJ_EVENT_GFX)
         graphicsId = OBJ_EVENT_GFX_NINJA_BOY;
@@ -6568,6 +6581,10 @@ u32 GetObjectObjectCollidesWith(struct ObjectEvent *objectEvent, s16 x, s16 y, b
 
     if (objectEvent->localId == OBJ_EVENT_ID_FOLLOWER)
         return OBJECT_EVENTS_COUNT; // follower cannot collide with other objects, but they can collide with it
+    // Project Tandem (Brennan 2026-11-27: friends walk through each other): a friend's ghost blocks nobody and is
+    // blocked by nobody
+    if (TandemOverworld_IsGhost(objectEvent))
+        return OBJECT_EVENTS_COUNT;
 
     if (addCoords)
     {
@@ -6580,6 +6597,7 @@ u32 GetObjectObjectCollidesWith(struct ObjectEvent *objectEvent, s16 x, s16 y, b
         curObject = &gObjectEvents[i];
         if (curObject->active && (curObject->movementType != MOVEMENT_TYPE_FOLLOW_PLAYER || objectEvent != &gObjectEvents[gPlayerAvatar.objectEventId]) && curObject != objectEvent
          && !FollowerNPC_IsCollisionExempt(curObject, objectEvent)
+         && !TandemOverworld_IsGhost(curObject)
          )
         {
             // check for collision if curObject is active, not the object in question, and not exempt from collisions

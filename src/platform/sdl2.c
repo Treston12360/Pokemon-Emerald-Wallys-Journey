@@ -6,6 +6,9 @@
 #include <math.h>
 #include <time.h>
 
+#ifndef _WIN32
+#include <unistd.h>   /* (execv: Platform_RestartGame) */
+#endif
 #ifdef _WIN32
 #include <windows.h>
 #include <xinput.h>
@@ -22,6 +25,9 @@
 #endif
 
 #include <string.h>
+#include "tandem_net.h"   /* Project Tandem T1 (docs/TANDEM_TASKS.md) */
+#include "tandem_save.h"  /* Project Tandem S2: saves on the server */
+#include "tandem_update.h"  /* Project Tandem S3: the game updates itself */
 #include "global.h"
 #include "battle_setup.h"
 #include "battle_transition.h"
@@ -49,6 +55,8 @@
 #include "constants/event_objects.h"
 #include "script.h"
 #include "pokemon_storage_system.h"
+#include "tandem_link.h"   /* (Project Tandem T5: no fast forward while linked with a friend) */
+#include "link.h"
 
 extern void (*const gIntrTable[])(void);
 
@@ -193,6 +201,8 @@ void ProcessEvents(void);
 void VDraw(SDL_Texture *texture);
 
 static void ReadSaveFile(const char *path);
+static void StartAgain(char **argv);
+static SDL_atomic_t sRestartRequested;
 static void ReadConfigFile(void);
 static void StoreConfigFile(void);
 static void ApplyPlatformSettings(void);
@@ -409,6 +419,10 @@ static unsigned int sTestFfSpeed; // test script "ff N": fast forward without a 
 static unsigned int sTestFfRealtime; // the same with WJPC_SCRIPT_REALTIME: the real loop's fast forward at N
 static u16 sTestKeys;
 static int sTestHold;
+// "waitfor WHAT MAX" (test aid, Project Tandem T5 - two games linked keep in step): frames left, and what for
+static int sTestWaitFor, sTestWaitForMax;
+enum { WAITFOR_NONE, WAITFOR_LOCKED, WAITFOR_FREE, WAITFOR_LINK, WAITFOR_NOLINK, WAITFOR_ACTION };
+extern bool32 WJPC_TestChoosingAction(void);
 static u32 sTestFrame;
 static u16 *sTestLastGbaImage;
 static bool sTestLockRng;
@@ -469,6 +483,26 @@ static bool TestStep(void)
         sTestHold--;
         return true;
     }
+    if (sTestWaitFor != WAITFOR_NONE)
+    {
+        bool met = false;
+        switch (sTestWaitFor)
+        {
+        case WAITFOR_LOCKED: met = ArePlayerFieldControlsLocked(); break;
+        case WAITFOR_FREE: met = TandemLink_PlayerFree(); break;
+        case WAITFOR_LINK: met = gReceivedRemoteLinkPlayers != 0; break;
+        case WAITFOR_NOLINK: met = gReceivedRemoteLinkPlayers == 0; break;
+        case WAITFOR_ACTION: met = WJPC_TestChoosingAction(); break;
+        }
+        if (!met && --sTestWaitForMax > 0)
+        {
+            sTestKeys = 0;
+            return true;
+        }
+        printf("waitfor %s at frame %u\n", met ? "met" : "timed out", sTestFrame);
+        fflush(stdout);
+        sTestWaitFor = WAITFOR_NONE;
+    }
     sTestKeys = 0;
     while (fgets(line, sizeof(line), sTestScript))
     {
@@ -479,6 +513,17 @@ static bool TestStep(void)
         if (!strcmp(cmd, "wait"))
         {
             sTestHold = atoi(arg1) - 1;
+            return true;
+        }
+        if (!strcmp(cmd, "waitfor"))
+        {
+            // waitfor locked|free|link|nolink|action MAX (test aid): until a script holds the player (a question came
+            // up) / the player is free in the overworld / the game's link has the friend (the trade screen is coming) /
+            // it hasn't / a battle waits for the player's FIGHT-BAG-POKEMON-RUN choice - at most MAX frames
+            sTestWaitFor = !strcmp(arg1, "locked") ? WAITFOR_LOCKED : !strcmp(arg1, "free") ? WAITFOR_FREE
+                         : !strcmp(arg1, "link") ? WAITFOR_LINK : !strcmp(arg1, "nolink") ? WAITFOR_NOLINK
+                         : !strcmp(arg1, "action") ? WAITFOR_ACTION : WAITFOR_NONE;
+            sTestWaitForMax = n > 0 ? n : 3600;
             return true;
         }
         if (!strcmp(cmd, "press"))
@@ -1824,6 +1869,32 @@ int main(int argc, char **argv)
      * the reading taken before this memset was kept, so the zeroed date stayed for up to 100 ms. Set up first now,
      * with a fresh reading. */
     ResetInternalClock();
+    /* Project Tandem T1 (Brennan's multiplayer, docs/TANDEM_TASKS.md): host or join if the settings ask - its own
+     * thread, never the game's; nothing starts otherwise. Its log beside the settings file. */
+    {
+        char tandemLog[1100];
+        const char *dot = strrchr(sConfigPath, '.');
+        int stem = dot != NULL ? (int)(dot - sConfigPath) : (int)strlen(sConfigPath);
+        SDL_snprintf(tandemLog, sizeof(tandemLog), "%.*s_tandem.log", stem, sConfigPath);
+        TandemNet_Start(tandemLog);
+    }
+    /* Project Tandem S3 (Brennan 2026-11-28: "when you open the game it auto updates yourself"): the newest game from
+     * the server, before anything else - when it put a new version in, the game starts again (src/platform/
+     * tandem_update.c). Nothing happens without a server address. */
+    if (TandemUpdate_Check(sdlWindow, sdlRenderer))
+    {
+        TandemNet_Stop();
+        CloseSaveFile();
+        SDL_DestroyWindow(sdlWindow);
+        SDL_Quit();
+        StartAgain(argv);
+        return 0;
+    }
+    /* Project Tandem S2 (saves on the server; src/platform/tandem_save.h): joining the server program, the save on
+     * this PC and the one on the server are compared before the game reads it - the server's may be taken (this PC's
+     * kept beside it). Nothing happens otherwise. */
+    if (TandemSave_BootCheck(sSavePath, sdlWindow, CloseSaveFile))
+        ReadSaveFile(sSavePath);
     mainLoopThread = SDL_CreateThread(DoMain, "AgbMain", NULL);
 
     double accumulator = 0.0;
@@ -1831,6 +1902,30 @@ int main(int argc, char **argv)
     while (isRunning)
     {
         ApplyChangedWindowSettings();
+        /* (S2: this PC's save to the server after each save in the game; the backup copy in "Save backups" - always) */
+        TandemSave_Update();
+        /* (Project Tandem: who is connected, in the window's title) */
+        if (TandemNet_Active())
+        {
+            static unsigned sTandemGen, sSaveNoteGen;
+            unsigned gen, noteGen;
+            const char *status = TandemNet_StatusText(&gen);
+            const char *note;
+
+            note = TandemSave_Note(&noteGen);
+            if (gen != sTandemGen || noteGen != sSaveNoteGen)
+            {
+                char title[400];
+                sTandemGen = gen;
+                sSaveNoteGen = noteGen;
+                /* (a note about the save - it needs the player - shows instead of who is connected) */
+                SDL_snprintf(title, sizeof(title), "Pokemon Wally's Journey - %s", note[0] ? note : status);
+                SDL_SetWindowTitle(sdlWindow, title);
+            }
+            /* (the server gave this PC its key: kept in the settings, the invite code dropped) */
+            if (TandemNet_TakeConfigChanged())
+                StoreConfigFile();
+        }
         if (sTestScript != NULL && !sScriptRealtime)
         {
             while (!SDL_AtomicGet(&isFrameAvailable))
@@ -1843,7 +1938,28 @@ int main(int argc, char **argv)
                 gRngValue.c = sTestLockValue[2]; gRngValue.ctr = sTestLockValue[3];
             }
             keyboardKeys = sTestKeys;
-            if (sTestWinShot[0] != '\0' || getenv("WJPC_TEST_WINDOW"))
+            /* (test aid WJPC_TEST_PACE=1: at most 60 game frames a second, as in real play - for two games linked
+             * together, Project Tandem T5; the test loop otherwise runs as fast as the PC can) */
+            {
+                static int sPace = -1;
+                static Uint64 sPaceLast;
+                if (sPace < 0)
+                    sPace = getenv("WJPC_TEST_PACE") != NULL;
+                if (sPace)
+                {
+                    Uint64 period = SDL_GetPerformanceFrequency() / 60;
+                    while (sPaceLast != 0 && SDL_GetPerformanceCounter() - sPaceLast < period)
+                        SDL_Delay(1);
+                    sPaceLast = SDL_GetPerformanceCounter();
+                }
+            }
+            /* (test aid WJPC_TEST_WINDOW_NOBATTLE=1 with WJPC_TEST_WINDOW: not every battle frame - drawing a
+             * battle under the test machine's software OpenGL takes seconds a frame; "winshot" still draws one) */
+            static int sNoBattleDraw = -1;
+            extern bool32 WJPC_TestInBattle(void);
+            if (sNoBattleDraw < 0)
+                sNoBattleDraw = getenv("WJPC_TEST_WINDOW_NOBATTLE") != NULL;
+            if (sTestWinShot[0] != '\0' || (getenv("WJPC_TEST_WINDOW") && !(sNoBattleDraw && WJPC_TestInBattle())))
             {
                 // Test aid: draw exactly like a normal frame (zoom, UI layer, screen options),
                 // and with "winshot FILE" save the whole window.
@@ -2108,7 +2224,9 @@ int main(int argc, char **argv)
     }
 
     //StoreSaveFile();
+    TandemSave_Quit();   /* (Project Tandem S2: a save made just before closing still goes to the server) */
     CloseSaveFile();
+    TandemNet_Stop();   /* (Project Tandem: tells friends it is leaving) */
 
 #if defined(NATIVE_LINUX) || defined(_WIN32)
     for (int i = 0; i < sBorderBackgroundCount; i++)
@@ -2120,7 +2238,40 @@ int main(int argc, char **argv)
 #endif
     SDL_DestroyWindow(sdlWindow);
     SDL_Quit();
+    if (SDL_AtomicGet(&sRestartRequested))
+        StartAgain(argv);
     return 0;
+}
+
+/* Project Tandem (2026-11-28): the game starts itself again - to load the save from the server after signing in on
+ * another PC, and after it updated itself. Called from the game thread; the game closes as usual first. */
+void Platform_RestartGame(void)
+{
+    SDL_AtomicSet(&sRestartRequested, 1);
+    isRunning = false;
+}
+
+static void StartAgain(char **argv)
+{
+#ifdef _WIN32
+    char path[MAX_PATH];
+    STARTUPINFOA si;
+    PROCESS_INFORMATION pi;
+    char *cmd = _strdup(GetCommandLineA());
+
+    (void)argv;
+    memset(&si, 0, sizeof(si));
+    si.cb = sizeof(si);
+    if (GetModuleFileNameA(NULL, path, sizeof(path)) > 0 && cmd != NULL
+        && CreateProcessA(path, cmd, NULL, NULL, FALSE, 0, NULL, NULL, &si, &pi))
+    {
+        CloseHandle(pi.hThread);
+        CloseHandle(pi.hProcess);
+    }
+    free(cmd);
+#else
+    execv("/proc/self/exe", argv);
+#endif
 }
 
 static void ReadSaveFile(const char *path)
@@ -2203,6 +2354,8 @@ static void ReadConfigFile(void)
             sGammaWanted = value != 0;
         else if (sscanf(line, "antialias=%u", &value) == 1)
             sAntiAlias = value > 8 ? 8 : value;
+        else if (TandemNet_ConfigLine(line))
+            ;   /* (Project Tandem: tandemHost / tandemJoin / tandemName) */
         else if (sscanf(line, "widescreen=%u", &value) == 1)
             WideView_SetEnabled(value != 0);
         else if (strncmp(line, "key", 3) == 0)
@@ -2288,6 +2441,7 @@ static void StoreConfigFile(void)
     fprintf(configFile, "battle3d=%u\n", s3DBattleWanted ? 1 : 0);
     fprintf(configFile, "gammaLight=%u\n", sGammaWanted ? 1 : 0);
     fprintf(configFile, "antialias=%u\n", sAntiAlias);
+    TandemNet_WriteConfig(configFile);
     fprintf(configFile, "fastForwardToggle=%u\n", sPlatformSettings[PLATFORM_SETTING_FF_TOGGLE]);
     fprintf(configFile, "frameRate=%u\n", gPlatformFrameRates[sPlatformSettings[PLATFORM_SETTING_SMOOTH] % FRAME_RATE_COUNT]);
     fprintf(configFile, "filter=%u\n", sPlatformSettings[PLATFORM_SETTING_FILTER]);
@@ -2346,6 +2500,7 @@ static void FlushSaveIfDirty(void)
     {
         gWjFlashDirty = FALSE;
         StoreSaveFile();
+        TandemSave_Touched();   /* (Project Tandem S2: sent to the server once the save settles) */
     }
 }
 
@@ -2369,6 +2524,7 @@ void Platform_WriteExtraSave(const void *src, u32 size)
     fwrite(&size, 1, 4, sSaveFile);
     fwrite(src, 1, size, sSaveFile);
     fflush(sSaveFile);
+    TandemSave_Touched();
 }
 
 void Platform_StoreSaveFile(void)
@@ -2533,6 +2689,7 @@ static void CloseSaveFile()
     if (sSaveFile != NULL)
     {
         fclose(sSaveFile);
+        sSaveFile = NULL;   /* (Project Tandem S2 closes it at start, before the server's save replaces the file) */
     }
 }
 
@@ -3113,6 +3270,13 @@ static void ApplyFastForward(void)
     {
         on = true;
         scale = (double)sTestFfRealtime;
+    }
+    /* Project Tandem T5: linked with a friend (a trade), both games run at the same speed - the game's link code
+     * counts frames, and a game running 4x would leave the friend's far behind */
+    if (TandemLink_InSession())
+    {
+        on = false;
+        scale = 1.0;
     }
 
     if (on != speedUp || scale != timeScale)
@@ -4168,6 +4332,29 @@ static void UpdateInternalClock(void)
         internalClock.minute = BinToBcd(tm->tm_min);
         internalClock.second = BinToBcd(tm->tm_sec);
         return;
+    }
+    {
+        // Project Tandem T7 (Brennan 2026-11-28: "use host time"): in a friend's game, the host's time - its clock
+        // (TandemNet_HostClock: its time - mine) in its time zone. Day and night, berries and daily events follow it;
+        // back to this PC's own time when the game ends.
+        long long delta;
+        int zone;
+        if (TandemNet_HostClock(&delta, &zone))
+        {
+            time_t hostLocal = (time_t)((long long)time(NULL) + delta + zone);
+            struct tm *tm = gmtime(&hostLocal);
+            if (tm != NULL)
+            {
+                internalClock.year = BinToBcd(tm->tm_year - 100);
+                internalClock.month = BinToBcd(tm->tm_mon + 1);
+                internalClock.day = BinToBcd(tm->tm_mday);
+                internalClock.dayOfWeek = BinToBcd(tm->tm_wday);
+                internalClock.hour = BinToBcd(tm->tm_hour);
+                internalClock.minute = BinToBcd(tm->tm_min);
+                internalClock.second = BinToBcd(tm->tm_sec);
+                return;
+            }
+        }
     }
 #ifdef _WIN32
     // Ask Windows for the local time: msvcrt's localtime() trusts a TZ variable when one is set,

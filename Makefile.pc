@@ -58,7 +58,7 @@ ifeq ($(LLVM_MINGW),1)
 # clang has no -mno-align-double; include/gba/types.h keeps u64/s64 4-byte aligned instead.
 SDL_CFLAGS := $(filter-out -mno-align-double,$(SDL_CFLAGS)) -Wno-error=int-conversion -Wno-error=incompatible-function-pointer-types -Wno-error=implicit-function-declaration -Wno-error=implicit-int -Wno-error=return-type
 endif
-SDL_LIBS   := -L$(SDL_DIR)/lib -lmingw32 -lSDL2main -lSDL2_image -lSDL2 -lwinmm -limm32 -lversion -lsetupapi -lole32 -loleaut32 -lcomdlg32 -lxinput9_1_0 -mwindows -static-libgcc
+SDL_LIBS   := -L$(SDL_DIR)/lib -lmingw32 -lSDL2main -lSDL2_image -lSDL2 -lwinmm -limm32 -lversion -lsetupapi -lole32 -loleaut32 -lcomdlg32 -lxinput9_1_0 -lws2_32 -mwindows -static-libgcc
 ifeq ($(LLVM_MINGW),1)
 SDL_LIBS   += -lgdi32 -luser32 -lshell32 -luuid -ladvapi32 -lcfgmgr32 -static -Wl,--allow-multiple-definition
 endif
@@ -94,7 +94,12 @@ LINUX_DATA_OBJS := $(patsubst data/%.s,build/pc-linux32/data/%.o,$(DATA_SRCS))
 EFFECT_C := $(OBJ_DIR)/gen/effect_funcs.c
 EFFECT_O := $(OBJ_DIR)/gen/effect_funcs.o
 
-OBJS := $(C_OBJS) $(DATA_OBJS) $(MID_OBJS) $(EFFECT_O)
+# PC port: the specials that return 8 bits (scrcmd.c ScrCmd_specialvar keeps only those bits on x86) - remade from
+# data/specials.inc and the sources every build (tools/pc/gen_special_widths.py)
+SPECIAL_WIDTHS_C := $(OBJ_DIR)/gen/special_widths.c
+SPECIAL_WIDTHS_O := $(OBJ_DIR)/gen/special_widths.o
+
+OBJS := $(C_OBJS) $(DATA_OBJS) $(MID_OBJS) $(EFFECT_O) $(SPECIAL_WIDTHS_O)
 ifeq ($(WIN),1)
 OBJS += $(OBJ_DIR)/icon.o
 # 32-bit Windows C symbols carry a leading underscore; give asm data objects the same.
@@ -117,6 +122,45 @@ $(OBJ_DIR)/src/platform/voxel3d/%.o: CPPFLAGS += -iquote src/platform/voxel3d -i
 # ENG-MP3: the MP3 decoder (dr_mp3, public domain/MIT-0) is plain C, so it skips the game's text preprocessor.
 $(OBJ_DIR)/src/platform/mp3_music.o: src/platform/mp3_music.c src/platform/mp3_music.h src/platform/dr_mp3.h
 	$(CC) $(CFLAGS) -c $< -o $@
+
+# Project Tandem (docs/TANDEM_TASKS.md): the network link is plain C too (Winsock's headers and the game's clash), and
+# carries the game's build - the git commit, "-dirty" with uncommitted changes - so friends on different builds are
+# refused. The header is rewritten only when the build changes.
+TANDEM_BUILD_H := $(OBJ_DIR)/gen/tandem_build.h
+$(TANDEM_BUILD_H): FORCE
+	@mkdir -p $(dir $@); b=$$(git rev-parse --short=12 HEAD 2>/dev/null || echo unknown)$$(git diff --quiet HEAD -- src include data 2>/dev/null || echo -dirty); \
+	 printf '#define TANDEM_BUILD "%s"\n' "$$b" > $@.tmp; cmp -s $@.tmp $@ && rm -f $@.tmp || mv $@.tmp $@
+# (phony: as a plain empty target make took FORCE for a missing in-between file and never ran the rule above - the
+# build stayed the one of the first build)
+.PHONY: FORCE
+FORCE:
+$(OBJ_DIR)/src/platform/tandem_net.o: src/platform/tandem_net.c src/platform/tandem_net.h $(TANDEM_BUILD_H)
+	$(CC) $(CFLAGS) -I$(OBJ_DIR)/gen -c $< -o $@
+# (S3, the game updating itself: plain C too)
+$(OBJ_DIR)/src/platform/tandem_update.o: src/platform/tandem_update.c src/platform/tandem_update.h src/platform/tandem_net.h
+	$(CC) $(CFLAGS) -c $< -o $@
+# (S2, saves on the server: plain C as well - it reads the save file as bytes)
+$(OBJ_DIR)/src/platform/tandem_save.o: src/platform/tandem_save.c src/platform/tandem_save.h src/platform/tandem_net.h
+	$(CC) $(CFLAGS) -c $< -o $@
+
+# Project Tandem: the server program (Brennan 2026-11-27: "click a .exe and launch the server") - the same network
+# code with no game, in a console window (src/platform/server/tandem_server.c). Built with the game; same build id.
+ifeq ($(WIN),1)
+SERVER      := WallysJourneyServer.exe
+SERVER_LIBS := $(filter-out -mwindows -lSDL2main -lSDL2_image,$(SDL_LIBS)) -mconsole
+all: $(SERVER)
+$(OBJ_DIR)/server/tandem_server.o: src/platform/server/tandem_server.c src/platform/tandem_net.h
+	@mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) -c $< -o $@
+$(SERVER): $(OBJ_DIR)/server/tandem_server.o $(OBJ_DIR)/src/platform/tandem_net.o
+	$(CC) -m32 $^ $(SERVER_LIBS) -o $@
+endif
+# ... and for a Linux cloud computer (x86-64, e.g. Oracle Cloud's free VM.Standard.E2.1.Micro): one static file, built
+# with this PC's own gcc, same build id as the game (make -f Makefile.pc WIN=1 tandem-linux-server, after the game)
+.PHONY: tandem-linux-server
+tandem-linux-server: WallysJourneyServer-linux
+WallysJourneyServer-linux: src/platform/server/tandem_server.c src/platform/tandem_net.c src/platform/tandem_net.h src/platform/server/linux_sdl/SDL.h $(TANDEM_BUILD_H)
+	gcc -O2 -static -pthread -Isrc/platform/server/linux_sdl -I$(OBJ_DIR)/gen src/platform/server/tandem_server.c src/platform/tandem_net.c -o $@
 
 # POL-64: the recorded rain and thunder use the same decoder: plain C too.
 $(OBJ_DIR)/src/platform/weather_sound.o: src/platform/weather_sound.c src/platform/weather_sound.h src/platform/dr_mp3.h
@@ -168,6 +212,12 @@ $(EFFECT_C): $(LINUX_DATA_OBJS) tools/pc/effect_funcs.sh
 	tools/pc/effect_funcs.sh $@ $(LINUX_DATA_OBJS)
 
 $(EFFECT_O): $(EFFECT_C)
+	$(CC) -m32 -O2 -c $< -o $@
+
+$(SPECIAL_WIDTHS_C): FORCE tools/pc/gen_special_widths.py
+	@mkdir -p $(dir $@); python3 tools/pc/gen_special_widths.py $@.tmp; cmp -s $@.tmp $@ && rm -f $@.tmp || mv $@.tmp $@
+
+$(SPECIAL_WIDTHS_O): $(SPECIAL_WIDTHS_C)
 	$(CC) -m32 -O2 -c $< -o $@
 
 $(OBJ_DIR)/icon.o: resources/pokemon_emerald.rc resources/pokemon_emerald.ico

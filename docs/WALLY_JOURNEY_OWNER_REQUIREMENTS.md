@@ -1833,7 +1833,92 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   Order: "lets work on lavaridge and the rest of these fixes after we start on the Project Tandem audit/beginning."
   So: start Project Tandem (T1) now; Lavaridge wall + bigger pond, then switching the #13 ideas on (cleanup, gap
   tests 1920/2560) come after.
+- 2026-11-27 13:35-13:39 Brennan: zip of the current game before Tandem (sent: WallysJourney-2026-11-27-polish-01349efa,
+  no Tandem code, #13 ideas off). Tandem: each player sees their own world at different story points: "yes"; trades:
+  "trust your friends" (no check on edited Pokemon). T1 (connecting) done on branch `tandem` - docs/TANDEM_TASKS.md.
 
+- 2026-11-27 13:48 Brennan: "continue to step 2". T2 done (friends drawn on the same map, walk through each other) -
+  docs/TANDEM_TASKS.md. 15:05 Brennan, asked whether a friend's following Pokemon should show on everyone's screen:
+  "yes we do want the pokemon to follow on everyones screen." Done: the place message carries the follower (graphics,
+  tile, facing); each friend's Pokemon is drawn and walked behind them (local ids 232-234, spare slots).
+- 2026-11-27 15:34 Brennan: "continue to step 3". T3 done: friends seen across a map border (the next route or town),
+  kept on screen when either player crosses, gone through doors / warps and back when they come out; checked in both
+  regions. The build id in the Tandem same-build check was stuck on the first build (Makefile FORCE not phony) - fixed.
+- 2026-11-27 17:34 Brennan: "Continue to step 4". T4 done: A on a friend opens Trade / Player Card / Battle / Team Up /
+  Cancel (Trade, Battle, Team Up say "not ready yet" until steps 5-6); Player Card shows the friend's card with their
+  badges (where the link card had the profile phrase) and their outfit. Found and fixed: friends were drawn in YOUR
+  outfit; now everyone shows in their own outfit and colours on every screen.
+- 2026-11-27 18:20 Brennan: "See if there's a way to where I can click a .exe and launch the server, if the server is
+  offline people can still play offline singleplayer and when they reconnect the server syncs with their saves and
+  stuff when it updates, that way I can just host the server via my pc for now without having to setup tailscale for
+  everyone". 18:23 answers: saves - back up saves, the same save on any PC, push game updates (all three); a password:
+  "initial invite code, no password required after"; order: server first. How friends reach it: he asked whether a
+  free MongoDB account would work - answered no (a database, not a way in; 100 operations/s on the free tier, the game
+  would carry its password); options left: port forwarding, playit.gg Premium, Tailscale, a free cloud computer -
+  his choice pending. S1 done: WallysJourneyServer.exe (docs/TANDEM_HOWTO.md).
+- 2026-11-27 18:39 Brennan: "1. lets try the oracle cloud, tell me how this works and what i need to do to accomplish
+  this. 2. yes ask them which one to use" (a save played offline on two PCs: the game asks the player which to keep).
+  Done on our side: the Linux server and its setup script; his steps (account, computer, port, upload) in
+  docs/TANDEM_HOWTO.md.
+- 2026-11-27 18:51-18:53 Brennan (Oracle shapes): E5.Flex is not free (told him); his region shows nothing under
+  "Specialty and previous generation", so VM.Standard.A1.Flex (Always Free-eligible) at 1 OCPU / 6 GB - yes. The
+  setup script now builds the server on ARM computers from the packaged source.
+- 2026-11-27 19:11-19:15 Oracle: "Out of capacity" for VM.Standard.A1.Flex in AD 1, 2 and 3 (Chicago); no other
+  Always Free shape offered. Left for later (retry, or Pay As You Go). 19:17 Brennan: "keep all the info about setting
+  up oracle in a list or steps and when i ask about how to set up oracle again provide me that list" - kept in
+  docs/TANDEM_ORACLE_SETUP.md (and in memory).
+- 2026-11-27 19:20 Brennan: "continue step 5". T5 done: trading through the game's own trade screen (the Cable Club's),
+  anywhere, by facing a friend > Trade; the friend says yes or no; both come back where they stood; both pick Cancel
+  to leave (as at the Cable Club); the game saves after each trade where the player stands. If the connection breaks:
+  "The connection to your friend was lost" and A carries on (from the last save only if it broke mid-swap). Friends'
+  Pokemon are trusted (13:39) - no extra checks beyond the game's own trade rules.
+- 2026-11-27 20:18-20:46 Brennan asked for a script that keeps trying to make the Oracle computer for him:
+  tools/tandem/cloud/oracle-keep-trying.bat/.ps1 (runs on his PC; docs/TANDEM_ORACLE_SETUP.md). 20:36: every 30 seconds.
+  20:46: Oracle asked to slow down after 3 tries - each try was ~7 requests (the CLI's own retries); now --no-retry.
+- 2026-11-27 21:17 Brennan: "continue to step 6". 21:20 answers (Tandem battles): Battle on a friend - "Choose each
+  time" (the one asking picks Single or Double; the friend sees which before saying yes); health - "Full, then put
+  back" (everyone battles at full health; afterwards the Pokemon are exactly as before - no free healing anywhere);
+  Team Up - "Ask each time" (when a regular trainer spots one of you, the other is asked "Join the battle?"; one-player
+  if they say no); team-up rewards - "Exp. for both, rest for one" (both get Exp.; only the one the trainer spotted
+  gets the prize money and the trainer marked as beaten).
+- 2026-11-27 23:3x Brennan (Team Up, T6b): the Team Up choice in the friend menu - "Partner up first" (Team Up on a
+  friend makes you partners; only your partner gets "Join the battle?", and only when near you; Team Up again to
+  stop); how near - "On your screen" (same map or the one just across the border, close enough to see each other).
+- 2026-11-28 T6b built (Claude, from the answers above; NOT yet confirmed by Brennan - asked him): Team Up asks the
+  friend first ("NAME wants to team up!"; one partner at a time; the other is told when it stops). "Join the battle?"
+  comes when a regular trainer spots you OR you talk to one (both start the same trainer battle). Each player uses
+  their whole team. Open points asked of Brennan: (1) the Exp. is given after the battle, back on the map (link battles
+  give none in battle, and in-battle Exp. would need `battle_script_commands.c`, Project ARIA's EXP claim); (2) a lost
+  team-up sends both to the Pokemon Center with no money taken; (3) no Bag in a team-up (link battles have none);
+  (4) Match Call / VS Seeker rematches stay one-player for now.
+- 2026-11-28 02:05 Brennan (T6b answers): (1) Exp. after the battle - "after battle is okay for now"; (2) a lost
+  team-up - "should cost money like a normal loss yes" (each player pays as for a normal loss: badges x highest level,
+  "You gave N to the winner"); (3) items - "yes items if possible" (the Bag in team-up battles); (4) rematches staying
+  one-player - "thats fine for now", asked how hard it would be to make more battles team-up.
+- 2026-11-28 03:26 Brennan: items - "can these problems be fixed where they work correctly?" (yes - it needs the item
+  code in Project ARIA's battle_script_commands.c: request written in WORK_CLAIMS.md); more team-up battles - "just for
+  rematches not for the one player battles" (Gyms, rival, Aqua/Magma, Elite Four, Champion, story stay one-player).
+  03:27: "continue on project tandem and work on all things and steps and leave the questions until i message you
+  saying i am awake."
+- 2026-11-28 12:28 Brennan (Project Tandem, answers to the morning questions):
+  - S2 a save on another PC: "do it the other way" - the invite code plus your name finds your save, not copying the
+    key line (he was told anyone with the code who types your name would get it).
+  - S2 server backups: "keep only the last 10 saves" (the server deletes older replaced ones beyond 10).
+  - Connecting, all in the game, no settings-file editing: "When you open the start menu there should be a connect
+    online button and when you click it it says host or join and if you click host you generate a code and share that
+    and others can click join and connect to you that way all ingame with menus ... no line editing ... it needs to be
+    intuitive and easy."
+  - Updates: "when you open the game it auto updates yourself so the player never has to go redownload anything or
+    move folders around ... needs to be easy for the player" (the game updates itself at start; no separate launcher).
+  - T7 clock: "use host time". T7 backup: "use google drive".
+- 2026-11-28 12:3x Brennan (Tandem, follow-up form): the "Connect Online" button goes in the **pause (START) menu**.
+  The Oracle server is **not running yet** (build and test with a server on the test machine; he puts it on Oracle
+  later). A save on another PC: **your name + a password you pick** (replaces "the other way" above). Backups:
+  instead of Google Drive, "lets just keep it in a folder on my computer, this will be easier to accomplish."
+- 2026-11-28 12:34 Brennan (Tandem, updates): new versions reach the server by "(b) The server downloads it from
+  GitHub. That means a 'Release' gets made on Treston's repo for each new version." (Plan: the cloud server checks the
+  repo's latest Release and unpacks the game zip next to the server program; games update themselves from the server
+  at start.)
 - 2026-11-28 12:57 Brennan (Polish fixes): "after catching a pokemon it keep the background from the fight up and cant
   see any words or letters to rename or anything. the stairs in route 112 right of lavaridge dont work correctly you
   phase through part of it. the lightning doesnt flash the whole map only the npcs this needs changed to something
@@ -1848,3 +1933,8 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
 - 2026-11-28 15:13 Brennan sent "rain and thunders" (kindland, CC0) for the rain: "from listening to the audio its base
   volumne is very loud, try lowering this so that when start up of rain happens it doesnt bust your eardrums." And a
   picture: "after catching something the 3D background stays this doesnt need to happen." (POL-64, POL-60.)
+- 2026-11-28 15:40-15:45 Brennan (Project Tandem): "continue on project tandem so we can get it all complete and pushed
+  to be playable." Form answers: Releases - "you make them, treston said it is okay with him for you to make them."
+  (Claude 014PwRDj makes the GitHub Releases on Treston's repo, tools/pc/make_release.sh.) Merge - "treston said it is
+  fine to add to the main game." Server - asked about "a paid server option that is cheap, like the 3$ one" instead of
+  waiting for Oracle's free one (options researched and sent; his pick pending).

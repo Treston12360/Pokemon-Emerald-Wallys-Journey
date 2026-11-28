@@ -177,11 +177,15 @@ EventSnippet_GotoPostBattleScript::
 	return
 
 EventSnippet_DoTrainerBattle::
+	call Tandem_EventScript_BeforeTrainerBattle  @ Project Tandem T6b: my partner may join (data/scripts/tandem.inc)
 	dotrainerbattle
+	call Tandem_EventScript_AfterTrainerBattle   @ ... the Exp. after a team-up
 	return
 
 EventSnippet_DoRematchTrainerBattle::
+	call Tandem_EventScript_BeforeTrainerBattle  @ Project Tandem T6b: rematches too (Brennan 2026-11-28 02:40)
 	special BattleSetup_StartRematchBattle
+	call Tandem_EventScript_AfterTrainerBattle
 	return
 
 EventSnippet_EndTrainerBattle::
