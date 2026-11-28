@@ -1911,3 +1911,7 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   - Updates: "when you open the game it auto updates yourself so the player never has to go redownload anything or
     move folders around ... needs to be easy for the player" (the game updates itself at start; no separate launcher).
   - T7 clock: "use host time". T7 backup: "use google drive".
+- 2026-11-28 12:3x Brennan (Tandem, follow-up form): the "Connect Online" button goes in the **pause (START) menu**.
+  The Oracle server is **not running yet** (build and test with a server on the test machine; he puts it on Oracle
+  later). A save on another PC: **your name + a password you pick** (replaces "the other way" above). Backups:
+  instead of Google Drive, "lets just keep it in a folder on my computer, this will be easier to accomplish."
