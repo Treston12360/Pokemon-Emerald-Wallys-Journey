@@ -24,9 +24,11 @@
 
 #define TANDEM_MAX_PLAYERS 3
 #define TANDEM_DEFAULT_PORT 27015
-/* the server every game connects to from the Connect Online menu (Brennan's Oracle server, once it runs: its address
- * goes here, so no player types it; tandemServer= in WallysJourney.cfg or WJPC_TANDEM_SERVER for a test server) */
-#define TANDEM_SERVER_ADDRESS ""
+/* the server every game connects to from the Online menu, so no player types it (tandemServer= in WallysJourney.cfg
+ * or WJPC_TANDEM_SERVER for a test server). Brennan 2026-11-28 16:23: his Bluehost VPS (Standard VPS - NVMe 2,
+ * Ashburn, Ubuntu), in place of the Oracle one that had no free room. A new address here means a new build that
+ * players install by hand: games before it can't find the new server. */
+#define TANDEM_SERVER_ADDRESS "50.6.198.124:27015"
 
 /* a line of the settings file: TRUE if it was one of Tandem's (and taken) */
 bool TandemNet_ConfigLine(const char *line);
