@@ -15,6 +15,9 @@
  *   - Connected only later (the server was down at start): it never sends over a newer save on the server; the window
  *     title says to restart the game to choose.
  * Test aids: WJPC_TEST_SAVE_CHOICE=pc|server answers the "which one" question.
+ * Backups on this PC (Brennan 2026-11-28: "lets just keep it in a folder on my computer"): every save, once it has
+ * settled, is copied into "Save backups" next to the game (WallysJourney YYYY-MM-DD HH-MM-SS.sav) - the last 10
+ * (backups.txt lists them). Always, online or not.
  */
 #ifndef GUARD_TANDEM_SAVE_H
 #define GUARD_TANDEM_SAVE_H
@@ -32,6 +35,9 @@ void TandemSave_Touched(void);
 void TandemSave_Update(void);
 /* closing the game: a save made in the last seconds is sent now (waits up to 5 s for the server) */
 void TandemSave_Quit(void);
+/* signed in from the menus on this PC: the server has a save this PC doesn't (and didn't agree on) - TRUE: restart the
+ * game to load it (the start check takes it, or asks which if this PC has one too) */
+bool TandemSave_ServerHasOther(void);
 /* a line for the window title ("" none); *gen changes when it does */
 const char *TandemSave_Note(unsigned *gen);
 

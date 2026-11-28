@@ -12,6 +12,8 @@ enum {
     NAMING_SCREEN_WALDA,
     NAMING_SCREEN_CODE,
     NAMING_SCREEN_RIVAL,
+    NAMING_SCREEN_TANDEM_NAME,       // Project Tandem: your online account's name (src/tandem_online.c)
+    NAMING_SCREEN_TANDEM_PASSWORD,   // Project Tandem: its password
 };
 
 extern void BattleMainCB2(void);

@@ -46,6 +46,7 @@
 #include "constants/songs.h"
 #include "constants/field_weather.h"
 #include "platform/tandem_net.h"
+#include "tandem_online.h"
 #include "battle_pyramid.h"
 #include "battle_util.h"
 #include "caps.h"
@@ -145,6 +146,7 @@ static u8 sOppSeen;                     /* the trainer's Pokemon that were out *
 static struct { u16 species; u8 level; bool8 fainted; } sOpp[PARTY_SIZE];   /* the trainer's, as the battle ended */
 static s32 sLossMoney = -1;             /* a lost team-up: what I pay, as a normal loss (worked out once) */
 extern const u8 Tandem_EventScript_PartnerEnded[];   /* data/scripts/tandem.inc */
+extern const u8 Tandem_EventScript_OnlineEnded[];
 static void StartTeamUpAsPartner(void);
 static const u8 sText_ABoosted[] = _(" a boosted");
 
@@ -648,6 +650,13 @@ void TandemLink_OverworldUpdate(void)
 {
     if (sPartner >= 0 && !TandemNet_SlotConnected(sPartner))
         sPartner = -1;   /* (T6b: my partner left the game - partners no more) */
+    TandemOnline_ClockUpdate();   /* (T7: the host's time - day and night follow at once) */
+    /* (online from the menus: the game I was in ended - its host left, or the connection broke) */
+    if (sAskedBy < 0 && TandemLink_PlayerFree() && TandemOnline_TakeEndedNotice())
+    {
+        ScriptContext_SetupScript(Tandem_EventScript_OnlineEnded);
+        return;
+    }
     if (sPartnerEndNotice && sAskedBy < 0 && TandemLink_PlayerFree())
     {
         sPartnerEndNotice = FALSE;

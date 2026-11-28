@@ -517,3 +517,273 @@ Tandem_Text_ExpForgot:
 Tandem_Text_ExpDidNotLearn:
 	.string "{STR_VAR_1} did not learn\n"
 	.string "{STR_VAR_2}.$"
+
+@ ---------------------------------------------------------------------------------------------------------------------
+@ Online in the pause menu (Brennan 2026-11-28 12:28: "a connect online button ... host or join ... if you click host
+@ you generate a code and share that and others can click join and connect to you that way all ingame with menus").
+@ An online account is a name + a password (your save is kept on the server too). src/tandem_online.c has the specials;
+@ VAR_RESULT from Tandem_OnlineState: TANDEM_ONLINE_* (src/platform/tandem_net.h) - 0 no server in this game, 1 not
+@ connected, 2 connecting, 3 no account, 4 signed in, 5 hosting, 6 in a friend's game, 7 set up in WallysJourney.cfg.
+@ STR_VAR_1 the account's name, STR_VAR_2 the game's code, STR_VAR_3 its host.
+Tandem_EventScript_Online::
+	lockall
+Tandem_EventScript_OnlineMenu::
+	special Tandem_OnlineState
+	switch VAR_RESULT
+	case 0, Tandem_EventScript_OnlineNoServer
+	case 1, Tandem_EventScript_OnlineConnect
+	case 2, Tandem_EventScript_OnlineConnect
+	case 3, Tandem_EventScript_OnlineAccount
+	case 4, Tandem_EventScript_OnlineReady
+	case 5, Tandem_EventScript_OnlineHosting
+	case 6, Tandem_EventScript_OnlineInGame
+	msgbox Tandem_Text_OnlineOther, MSGBOX_DEFAULT
+	goto Tandem_EventScript_OnlineEnd
+
+Tandem_EventScript_OnlineNoServer::
+	msgbox Tandem_Text_OnlineNoServer, MSGBOX_DEFAULT
+	goto Tandem_EventScript_OnlineEnd
+
+Tandem_EventScript_OnlineConnect::
+	special Tandem_GoOnline
+	message Tandem_Text_Connecting
+	waitmessage
+	special Tandem_WaitOnline
+	waitstate
+	goto_if_eq VAR_RESULT, 1, Tandem_EventScript_OnlineCantConnect
+	goto_if_eq VAR_RESULT, 2, Tandem_EventScript_OnlineCantConnect
+	goto Tandem_EventScript_OnlineMenu
+
+Tandem_EventScript_OnlineCantConnect::
+	msgbox gStringVar4, MSGBOX_DEFAULT
+	goto Tandem_EventScript_OnlineEnd
+
+@ no account on this PC yet: a new one, or sign in to yours (another PC: your save comes here)
+Tandem_EventScript_OnlineAccount::
+	message Tandem_Text_NeedAccount
+	waitmessage
+	dynmultichoice 0, 0, FALSE, 3, 0, DYN_MULTICHOICE_CB_NONE, Tandem_Text_NewAccount, Tandem_Text_HaveAccount, Tandem_Text_Cancel
+	switch VAR_RESULT
+	case 0, Tandem_EventScript_OnlineNewAccount
+	case 1, Tandem_EventScript_OnlineSignIn
+	goto Tandem_EventScript_OnlineEnd
+
+Tandem_EventScript_OnlineNewAccount::
+	setvar VAR_0x8004, 1
+	msgbox Tandem_Text_NewAccountHow, MSGBOX_DEFAULT
+	goto Tandem_EventScript_OnlineNameAndPassword
+
+Tandem_EventScript_OnlineSignIn::
+	setvar VAR_0x8004, 2
+	msgbox Tandem_Text_SignInHow, MSGBOX_DEFAULT
+Tandem_EventScript_OnlineNameAndPassword::
+	closemessage
+	fadescreen FADE_TO_BLACK
+	special Tandem_EnterOnlineName
+	waitstate
+	fadescreen FADE_TO_BLACK
+	special Tandem_EnterPassword
+	waitstate
+	special Tandem_SendAccount
+	goto_if_eq VAR_RESULT, FALSE, Tandem_EventScript_OnlineNeedBoth
+	message Tandem_Text_TalkingToServer
+	waitmessage
+	special Tandem_WaitReply
+	waitstate
+	goto_if_eq VAR_RESULT, FALSE, Tandem_EventScript_OnlineNo
+	special Tandem_OnlineState
+	goto_if_eq VAR_0x8004, 1, Tandem_EventScript_OnlineAccountMade
+	msgbox Tandem_Text_SignedIn, MSGBOX_DEFAULT
+	special Tandem_CheckServerSave
+	waitstate
+	goto_if_eq VAR_RESULT, TRUE, Tandem_EventScript_OnlineRestart
+	goto Tandem_EventScript_OnlineReady
+
+Tandem_EventScript_OnlineAccountMade::
+	msgbox Tandem_Text_AccountMade, MSGBOX_DEFAULT
+	goto Tandem_EventScript_OnlineReady
+
+Tandem_EventScript_OnlineNeedBoth::
+	msgbox Tandem_Text_NeedBoth, MSGBOX_DEFAULT
+	goto Tandem_EventScript_OnlineEnd
+
+Tandem_EventScript_OnlineNo::
+	msgbox gStringVar4, MSGBOX_DEFAULT
+	goto Tandem_EventScript_OnlineEnd
+
+@ signed in on another PC: the save on the server loads when the game starts again
+Tandem_EventScript_OnlineRestart::
+	msgbox Tandem_Text_RestartForSave, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Tandem_EventScript_OnlineRestartLater
+	msgbox Tandem_Text_Restarting, MSGBOX_DEFAULT
+	special Tandem_RestartGame
+	waitstate
+	end
+
+Tandem_EventScript_OnlineRestartLater::
+	msgbox Tandem_Text_RestartLater, MSGBOX_DEFAULT
+	goto Tandem_EventScript_OnlineEnd
+
+@ signed in, in no game: Host or Join
+Tandem_EventScript_OnlineReady::
+	message Tandem_Text_HostOrJoin
+	waitmessage
+	dynmultichoice 0, 0, FALSE, 3, 0, DYN_MULTICHOICE_CB_NONE, Tandem_Text_Host, Tandem_Text_Join, Tandem_Text_Cancel
+	switch VAR_RESULT
+	case 0, Tandem_EventScript_OnlineHost
+	case 1, Tandem_EventScript_OnlineJoin
+	goto Tandem_EventScript_OnlineEnd
+
+Tandem_EventScript_OnlineHost::
+	setvar VAR_0x8004, 1
+	special Tandem_SendGame
+	message Tandem_Text_TalkingToServer
+	waitmessage
+	special Tandem_WaitReply
+	waitstate
+	goto_if_eq VAR_RESULT, FALSE, Tandem_EventScript_OnlineNo
+	special Tandem_OnlineState
+	msgbox Tandem_Text_YourCode, MSGBOX_DEFAULT
+	goto Tandem_EventScript_OnlineEnd
+
+Tandem_EventScript_OnlineJoin::
+	closemessage
+	fadescreen FADE_TO_BLACK
+	special Tandem_EnterGameCode
+	waitstate
+	setvar VAR_0x8004, 2
+	special Tandem_SendGame
+	goto_if_eq VAR_RESULT, FALSE, Tandem_EventScript_OnlineEnd
+	message Tandem_Text_TalkingToServer
+	waitmessage
+	special Tandem_WaitReply
+	waitstate
+	goto_if_eq VAR_RESULT, FALSE, Tandem_EventScript_OnlineNo
+	special Tandem_OnlineState
+	msgbox Tandem_Text_Joined, MSGBOX_DEFAULT
+	goto Tandem_EventScript_OnlineEnd
+
+@ in a game: its code again, or leave it
+Tandem_EventScript_OnlineHosting::
+	message Tandem_Text_Hosting
+	waitmessage
+	dynmultichoice 0, 0, FALSE, 2, 0, DYN_MULTICHOICE_CB_NONE, Tandem_Text_EndGame, Tandem_Text_Cancel
+	goto_if_eq VAR_RESULT, 0, Tandem_EventScript_OnlineLeave
+	goto Tandem_EventScript_OnlineEnd
+
+Tandem_EventScript_OnlineInGame::
+	message Tandem_Text_InGame
+	waitmessage
+	dynmultichoice 0, 0, FALSE, 2, 0, DYN_MULTICHOICE_CB_NONE, Tandem_Text_LeaveGame, Tandem_Text_Cancel
+	goto_if_eq VAR_RESULT, 0, Tandem_EventScript_OnlineLeave
+	goto Tandem_EventScript_OnlineEnd
+
+Tandem_EventScript_OnlineLeave::
+	setvar VAR_0x8004, 0
+	special Tandem_SendGame
+	special Tandem_WaitReply
+	waitstate
+	msgbox Tandem_Text_Left, MSGBOX_DEFAULT
+Tandem_EventScript_OnlineEnd::
+	closemessage
+	releaseall
+	end
+
+@ the game I was in ended (src/tandem_link.c, once I'm free)
+Tandem_EventScript_OnlineEnded::
+	lockall
+	msgbox gStringVar4, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Tandem_Text_OnlineNoServer:
+	.string "There's no online server in this\n"
+	.string "version of the game yet.$"
+
+Tandem_Text_OnlineOther:
+	.string "Online play is set up in this PC's\n"
+	.string "WallysJourney.cfg (the old way).$"
+
+Tandem_Text_Connecting:
+	.string "Connecting to the server…$"
+
+Tandem_Text_NeedAccount:
+	.string "To play online you need an online\n"
+	.string "account. Is this your first time?$"
+
+Tandem_Text_NewAccount:
+	.string "New account$"
+
+Tandem_Text_HaveAccount:
+	.string "I have one$"
+
+Tandem_Text_NewAccountHow:
+	.string "Pick your online name and a\n"
+	.string "password.\p"
+	.string "Your save is kept on the server\n"
+	.string "too, so you can play it on any PC.$"
+
+Tandem_Text_SignInHow:
+	.string "Type your online name and your\n"
+	.string "password.$"
+
+Tandem_Text_NeedBoth:
+	.string "It needs a name and a password.$"
+
+Tandem_Text_TalkingToServer:
+	.string "Talking to the server…$"
+
+Tandem_Text_AccountMade:
+	.string "Your online account is ready,\n"
+	.string "{STR_VAR_1}!$"
+
+Tandem_Text_SignedIn:
+	.string "Welcome back, {STR_VAR_1}!$"
+
+Tandem_Text_RestartForSave:
+	.string "Your save from the server loads\n"
+	.string "when the game starts again.\p"
+	.string "If this PC has a save of its own,\n"
+	.string "you'll be asked which one to play.\p"
+	.string "Restart the game now?$"
+
+Tandem_Text_Restarting:
+	.string "Restarting…$"
+
+Tandem_Text_RestartLater:
+	.string "It loads the next time you start\n"
+	.string "the game.$"
+
+Tandem_Text_HostOrJoin:
+	.string "Host a game for your friends, or\n"
+	.string "join a friend's game?$"
+
+Tandem_Text_Host:
+	.string "Host$"
+
+Tandem_Text_Join:
+	.string "Join$"
+
+Tandem_Text_YourCode:
+	.string "Your game's code is {STR_VAR_2}.\p"
+	.string "Tell your friends to choose Join\n"
+	.string "and type it.$"
+
+Tandem_Text_Joined:
+	.string "You joined {STR_VAR_3}'s game!$"
+
+Tandem_Text_Hosting:
+	.string "You're hosting a game.\n"
+	.string "Its code is {STR_VAR_2}.$"
+
+Tandem_Text_InGame:
+	.string "You're in {STR_VAR_3}'s game.$"
+
+Tandem_Text_EndGame:
+	.string "End game$"
+
+Tandem_Text_LeaveGame:
+	.string "Leave$"
+
+Tandem_Text_Left:
+	.string "You're no longer in an online game.$"

@@ -1677,6 +1677,20 @@ static void NewRoomCode(char *code)
     static uint64_t x;
     bool used;
 
+    /* (test aid: WJPC_TANDEM_TEST_CODE - the first game hosted gets that code, so a test script can type it) */
+    {
+        const char *test = getenv("WJPC_TANDEM_TEST_CODE");
+        bool taken = false;
+        if (test != NULL && test[0] != '\0')
+        {
+            CopyCode(code, test, CODE_LEN);
+            for (unsigned i = 0; i < TANDEM_MAX_PLAYERS; i++)
+                if (sPeers[i].used && SameCode(sPeers[i].room, code))
+                    taken = true;
+            if (!taken && code[0] != '\0')
+                return;
+        }
+    }
     do
     {
         x ^= SDL_GetPerformanceCounter() ^ ((uint64_t)time(NULL) << 24) ^ (uintptr_t)&x;
@@ -1695,15 +1709,34 @@ static void NewRoomCode(char *code)
     } while (used);
 }
 
-/* my time and my time zone's offset (seconds) */
+/* my time and my time zone's offset (seconds) - on Windows from Windows itself (as sdl2.c UpdateInternalClock: the C
+ * library's localtime trusts a TZ variable, which can be wrong) */
 static void MyClock(int64_t *now, int32_t *zone)
 {
     time_t t = time(NULL);
+#ifdef _WIN32
+    SYSTEMTIME ls, us;
+    FILETIME lf, uf;
+    ULARGE_INTEGER l, u;
+
+    GetLocalTime(&ls);
+    GetSystemTime(&us);
+    SystemTimeToFileTime(&ls, &lf);
+    SystemTimeToFileTime(&us, &uf);
+    l.LowPart = lf.dwLowDateTime;
+    l.HighPart = lf.dwHighDateTime;
+    u.LowPart = uf.dwLowDateTime;
+    u.HighPart = uf.dwHighDateTime;
+    *now = (int64_t)t;
+    /* (100-ns steps; rounded to whole minutes - the two were read a moment apart) */
+    *zone = (int32_t)((((int64_t)l.QuadPart - (int64_t)u.QuadPart) / 10000000 + (l.QuadPart >= u.QuadPart ? 30 : -30)) / 60 * 60);
+#else
     struct tm lt = *localtime(&t), gt = *gmtime(&t);
 
     gt.tm_isdst = lt.tm_isdst;
     *now = (int64_t)t;
     *zone = (int32_t)difftime(t, mktime(&gt));
+#endif
 }
 
 static void HandleOnlineMessage(Peer *p, unsigned type, const uint8_t *d, unsigned len)

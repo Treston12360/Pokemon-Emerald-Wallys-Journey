@@ -687,3 +687,14 @@ gSpecials::
 	def_special Tandem_TeamUpForgotMove
 	def_special Tandem_TeamUpSkipMove
 	def_special Tandem_TeamUpEvolve
+	def_special Tandem_OnlineState
+	def_special Tandem_GoOnline
+	def_special Tandem_WaitOnline
+	def_special Tandem_EnterOnlineName
+	def_special Tandem_EnterPassword
+	def_special Tandem_EnterGameCode
+	def_special Tandem_SendAccount
+	def_special Tandem_SendGame
+	def_special Tandem_WaitReply
+	def_special Tandem_CheckServerSave
+	def_special Tandem_RestartGame

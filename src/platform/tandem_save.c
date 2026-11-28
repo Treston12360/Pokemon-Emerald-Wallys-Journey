@@ -25,6 +25,7 @@
 #define FETCH_WAIT_MS 60000     /* the save itself */
 #define SETTLE_MS 3000          /* after the last write of a save, before sending it */
 #define QUIT_WAIT_MS 5000       /* closing the game: the last save to the server */
+#define KEEP_BACKUPS 10         /* "Save backups" next to the game */
 
 /* the game's save file: flash sectors of 0x1000 bytes (include/save.h struct SaveSector: id at 0xFF4, signature at
  * 0xFF8, counter at 0xFFC), 2 slots of 14, then the PC save block */
@@ -42,6 +43,8 @@ static unsigned sHandledConnection;
 static bool sPutInFlight;
 static uint64_t sPutHash;
 static SDL_atomic_t sTouchedAt;
+static SDL_atomic_t sBackupAt;   /* (the backup copy: its own settle time - online or not) */
+static uint64_t sLastBackup;
 static char sNote[160];
 static unsigned sNoteGen;
 
@@ -195,6 +198,92 @@ void TandemSave_Touched(void)
 {
     uint32_t now = SDL_GetTicks();
     SDL_AtomicSet(&sTouchedAt, (int)(now ? now : 1));
+    SDL_AtomicSet(&sBackupAt, (int)(now ? now : 1));
+}
+
+/* ── backups on this PC ───────────────────────────────────────────────── */
+
+#ifdef _WIN32
+#include <direct.h>
+#define MakeDir(p) _mkdir(p)
+#else
+#define MakeDir(p) mkdir(p, 0755)
+#endif
+
+/* the folder next to the save: "Save backups" */
+static void BackupDir(char *out, size_t size)
+{
+    const char *slash = strrchr(sPath, '/'), *back = strrchr(sPath, '\\');
+    size_t n;
+
+    if (back != NULL && (slash == NULL || back > slash))
+        slash = back;
+    n = slash != NULL ? (size_t)(slash - sPath + 1) : 0;
+    snprintf(out, size, "%.*sSave backups", (int)n, sPath);
+}
+
+static void Backup(void)
+{
+    char dir[1100], path[1200], list[1200], name[64], names[KEEP_BACKUPS + 64][64], line[96], stamp[40];
+    unsigned size, n = 0, first;
+    uint8_t *data = ReadWhole(sPath, &size);
+    uint64_t hash;
+    time_t now = time(NULL);
+    FILE *f;
+
+    if (!RealSave(data, size) || (hash = TandemNet_Hash(data, size)) == sLastBackup)
+    {
+        free(data);
+        return;
+    }
+    BackupDir(dir, sizeof(dir));
+    MakeDir(dir);
+    strftime(stamp, sizeof(stamp), "%Y-%m-%d %H-%M-%S", localtime(&now));
+    snprintf(name, sizeof(name), "WallysJourney %s.sav", stamp);
+    snprintf(path, sizeof(path), "%s/%s", dir, name);
+    if ((f = fopen(path, "wb")) == NULL)
+    {
+        free(data);
+        return;
+    }
+    fwrite(data, 1, size, f);
+    fclose(f);
+    free(data);
+    sLastBackup = hash;
+    /* (only the last KEEP_BACKUPS; backups.txt lists them, oldest first) */
+    snprintf(list, sizeof(list), "%s/backups.txt", dir);
+    if ((f = fopen(list, "r")) != NULL)
+    {
+        while (fgets(line, sizeof(line), f) != NULL && n < KEEP_BACKUPS + 63)
+        {
+            line[strcspn(line, "\r\n")] = '\0';
+            if (line[0] != '\0' && strcmp(line, name) != 0)
+                snprintf(names[n++], sizeof(names[0]), "%s", line);
+        }
+        fclose(f);
+    }
+    snprintf(names[n++], sizeof(names[0]), "%s", name);
+    first = n > KEEP_BACKUPS ? n - KEEP_BACKUPS : 0;
+    for (unsigned i = 0; i < first; i++)
+    {
+        snprintf(path, sizeof(path), "%s/%s", dir, names[i]);
+        remove(path);
+    }
+    if ((f = fopen(list, "w")) != NULL)
+    {
+        for (unsigned i = first; i < n; i++)
+            fprintf(f, "%s\n", names[i]);
+        fclose(f);
+    }
+}
+
+/* every frame: the backup copy once a save settled */
+static void BackupUpdate(void)
+{
+    uint32_t at = (uint32_t)SDL_AtomicGet(&sBackupAt);
+
+    if (at != 0 && sPath[0] != '\0' && SDL_GetTicks() - at >= SETTLE_MS && SDL_AtomicCAS(&sBackupAt, (int)at, 0))
+        Backup();
 }
 
 /* send this PC's save; `base`: the server's save it replaces (0: none) */
@@ -449,6 +538,13 @@ void TandemSave_Update(void)
     int r;
     uint32_t touched;
 
+    BackupUpdate();
+    if (!sJoining && TandemNet_IsJoining() && sPath[0] != '\0')
+    {
+        /* (connected from the menus after the start: the rules for a connection after the start, Connected) */
+        sJoining = true;
+        ReadSync();
+    }
     if (!sJoining)
         return;
     TandemNet_GetServerSave(&srv);
@@ -488,11 +584,32 @@ void TandemSave_Update(void)
     }
 }
 
+bool TandemSave_ServerHasOther(void)
+{
+    TandemServerSave srv;
+    unsigned size;
+    uint8_t *local;
+    bool other;
+
+    TandemNet_GetServerSave(&srv);
+    if (srv.kind != 2 || !srv.has || (sSyncHas && srv.hash == sSynced))
+        return false;
+    local = ReadWhole(sPath, &size);
+    other = !RealSave(local, size) || TandemNet_Hash(local, size) != srv.hash;
+    free(local);
+    return other;
+}
+
 void TandemSave_Quit(void)
 {
     uint32_t start = SDL_GetTicks();
     TandemServerSave srv;
 
+    if (SDL_AtomicGet(&sBackupAt) != 0)
+    {
+        SDL_AtomicSet(&sBackupAt, 0);
+        Backup();   /* (saved and closed at once) */
+    }
     if (!sJoining)
         return;
     /* (saved and closed at once: not settled yet - sent now; the game has stopped writing) */

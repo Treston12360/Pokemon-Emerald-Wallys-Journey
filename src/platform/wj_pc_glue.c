@@ -188,6 +188,14 @@ int WJPC_TestState(const char *what, int id, int set, int value)
         }
         return gSaveBlock1Ptr->trainerRematches[t];
     }
+    if (!strcmp(what, "clock"))
+    {
+        // "state clock 0": the game's time, hours * 100 + minutes (test aid, Project Tandem T7: the host's time)
+        extern void RtcCalcLocalTime(void);
+        extern struct Time gLocalTime;
+        RtcCalcLocalTime();
+        return gLocalTime.hours * 100 + gLocalTime.minutes;
+    }
     if (!strcmp(what, "money"))
     {
         // "state money 0 [VALUE]": the player's money, set first if VALUE is given (test aid, Project Tandem T6b: a

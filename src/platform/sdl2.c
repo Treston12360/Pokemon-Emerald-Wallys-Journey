@@ -6,6 +6,9 @@
 #include <math.h>
 #include <time.h>
 
+#ifndef _WIN32
+#include <unistd.h>   /* (execv: Platform_RestartGame) */
+#endif
 #ifdef _WIN32
 #include <windows.h>
 #include <xinput.h>
@@ -196,6 +199,8 @@ void ProcessEvents(void);
 void VDraw(SDL_Texture *texture);
 
 static void ReadSaveFile(const char *path);
+static void StartAgain(char **argv);
+static SDL_atomic_t sRestartRequested;
 static void ReadConfigFile(void);
 static void StoreConfigFile(void);
 static void ApplyPlatformSettings(void);
@@ -1876,6 +1881,8 @@ int main(int argc, char **argv)
     while (isRunning)
     {
         ApplyChangedWindowSettings();
+        /* (S2: this PC's save to the server after each save in the game; the backup copy in "Save backups" - always) */
+        TandemSave_Update();
         /* (Project Tandem: who is connected, in the window's title) */
         if (TandemNet_Active())
         {
@@ -1884,7 +1891,6 @@ int main(int argc, char **argv)
             const char *status = TandemNet_StatusText(&gen);
             const char *note;
 
-            TandemSave_Update();   /* (S2: this PC's save to the server after each save in the game) */
             note = TandemSave_Note(&noteGen);
             if (gen != sTandemGen || noteGen != sSaveNoteGen)
             {
@@ -2211,7 +2217,40 @@ int main(int argc, char **argv)
 #endif
     SDL_DestroyWindow(sdlWindow);
     SDL_Quit();
+    if (SDL_AtomicGet(&sRestartRequested))
+        StartAgain(argv);
     return 0;
+}
+
+/* Project Tandem (2026-11-28): the game starts itself again - to load the save from the server after signing in on
+ * another PC, and after it updated itself. Called from the game thread; the game closes as usual first. */
+void Platform_RestartGame(void)
+{
+    SDL_AtomicSet(&sRestartRequested, 1);
+    isRunning = false;
+}
+
+static void StartAgain(char **argv)
+{
+#ifdef _WIN32
+    char path[MAX_PATH];
+    STARTUPINFOA si;
+    PROCESS_INFORMATION pi;
+    char *cmd = _strdup(GetCommandLineA());
+
+    (void)argv;
+    memset(&si, 0, sizeof(si));
+    si.cb = sizeof(si);
+    if (GetModuleFileNameA(NULL, path, sizeof(path)) > 0 && cmd != NULL
+        && CreateProcessA(path, cmd, NULL, NULL, FALSE, 0, NULL, NULL, &si, &pi))
+    {
+        CloseHandle(pi.hThread);
+        CloseHandle(pi.hProcess);
+    }
+    free(cmd);
+#else
+    execv("/proc/self/exe", argv);
+#endif
 }
 
 static void ReadSaveFile(const char *path)
@@ -4256,6 +4295,29 @@ static void UpdateInternalClock(void)
         internalClock.minute = BinToBcd(tm->tm_min);
         internalClock.second = BinToBcd(tm->tm_sec);
         return;
+    }
+    {
+        // Project Tandem T7 (Brennan 2026-11-28: "use host time"): in a friend's game, the host's time - its clock
+        // (TandemNet_HostClock: its time - mine) in its time zone. Day and night, berries and daily events follow it;
+        // back to this PC's own time when the game ends.
+        long long delta;
+        int zone;
+        if (TandemNet_HostClock(&delta, &zone))
+        {
+            time_t hostLocal = (time_t)((long long)time(NULL) + delta + zone);
+            struct tm *tm = gmtime(&hostLocal);
+            if (tm != NULL)
+            {
+                internalClock.year = BinToBcd(tm->tm_year - 100);
+                internalClock.month = BinToBcd(tm->tm_mon + 1);
+                internalClock.day = BinToBcd(tm->tm_mday);
+                internalClock.dayOfWeek = BinToBcd(tm->tm_wday);
+                internalClock.hour = BinToBcd(tm->tm_hour);
+                internalClock.minute = BinToBcd(tm->tm_min);
+                internalClock.second = BinToBcd(tm->tm_sec);
+                return;
+            }
+        }
     }
 #ifdef _WIN32
     // Ask Windows for the local time: msvcrt's localtime() trusts a TZ variable when one is set,

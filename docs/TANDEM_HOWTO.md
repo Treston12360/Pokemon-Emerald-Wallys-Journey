@@ -82,6 +82,20 @@ SERVER-ADDRESS:
   - **A free cloud computer** runs the server instead of your PC (Brennan 2026-11-27: Oracle Cloud) - up even when
     your PC is off; no router changes. See below.
 
+### Online from the game's pause menu (2026-11-28)
+Open the pause menu and choose **Online** (the globe, the last icon).
+- **The first time:** *New account* - your online name (it starts as your player's name) and a password. Your save
+  is kept on the server too. On another PC choose *I have one* and type the same name and password: the game offers
+  to restart and load your save from the server.
+- **Host:** the game shows a code (5 letters). Tell it to your friends.
+- **Join:** type your friend's code (small or capital letters, either is fine).
+- In a game everyone uses the **host's time** (day and night, berries, daily events); your own time comes back when
+  you leave. *Online* again: *End game* (host) or *Leave*. If the host leaves, the game ends for everyone in it.
+- Nothing to edit in WallysJourney.cfg. (The server's address is built into the game once the Oracle server runs;
+  until then a test server goes in `tandemServer=ADDRESS:PORT`.)
+- **Save backups** (always, online or not): every save is copied into the folder **Save backups** next to the game,
+  the last 10.
+
 ### Your save on the server (step S2)
 A game that joins **the server** keeps your save there too: a backup, and the same save on any PC. Nothing to set up.
 (A game that hosts, or joins a friend's hosting game, doesn't do this - only the server keeps saves.)

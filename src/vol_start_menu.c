@@ -72,6 +72,7 @@ static void SpriteCB_IconBag(struct Sprite* sprite);
 static void SpriteCB_IconTrainerCard(struct Sprite* sprite);
 static void SpriteCB_IconSave(struct Sprite* sprite);
 static void SpriteCB_IconOptions(struct Sprite* sprite);
+static void SpriteCB_IconOnline(struct Sprite* sprite);
 static void SpriteCB_IconFlag(struct Sprite* sprite);
 
 /* TASKs */
@@ -86,6 +87,7 @@ static bool32 Vol_UnlockedFunc_Pokemon(void);
 static bool32 Vol_UnlockedFunc_PokeNav(void);
 static bool32 Vol_UnlockedFunc_Save(void);
 static bool32 Vol_UnlockedFunc_SafariFlag(void);
+static bool32 Vol_UnlockedFunc_Online(void);
 
 /* SELECTED FUNC */
 static void Vol_SelectedFunc_Pokedex(void);
@@ -96,6 +98,7 @@ static void Vol_SelectedFunc_Trainer(void);
 static void Vol_SelectedFunc_Save(void);
 static void Vol_SelectedFunc_Settings(void);
 static void Vol_SelectedFunc_SafariFlag(void);
+static void Vol_SelectedFunc_Online(void);
 
 /* OTHER FUNCTIONS */
 static void Vol_StartMenu_LoadSprites(void);
@@ -116,6 +119,7 @@ enum VolMenuItems
     VOL_START_MENU_TRAINER_CARD,
     VOL_START_MENU_SAVE,
     VOL_START_MENU_OPTIONS,
+    VOL_START_MENU_ONLINE,   // Project Tandem (Brennan 2026-11-28): Online - an 8th icon, a globe ("New 8th icon")
     VOL_START_MENU_COUNT,
 };
 #define VOL_START_MENU_FIRST_OPTION VOL_START_MENU_COUNT - VOL_START_MENU_COUNT
@@ -129,6 +133,7 @@ enum VolSmallOptions
     VOL_START_MENU_OPTION_5,
     VOL_START_MENU_OPTION_6,
     VOL_START_MENU_OPTION_7,
+    VOL_START_MENU_OPTION_8,
     VOL_START_MENU_OPTION_COUNT,
 };
 
@@ -146,6 +151,7 @@ struct VolMenuOptions
     void (*selectedFunc)(void);
     const struct SpriteTemplate *iconTemplate;
     s32 yOffset;
+    u8 artHeight;   // (the icon's picture, in pixels: 8 icons are packed by it - Vol_StartMenu_CreateAllSprites)
 };
 
 struct Vol_StartMenu
@@ -230,7 +236,7 @@ static const struct SpritePalette sSpritePal_Icon[] =
 
 static const struct CompressedSpriteSheet sSpriteSheet_Icon[] = 
 {
-    {sIconGfx, 32*512/2 , TAG_ICON_GFX},
+    {sIconGfx, 32*576/2 , TAG_ICON_GFX},   // (18 pictures: the globe's two at the end - Project Tandem)
     {NULL},
 };
 
@@ -366,6 +372,21 @@ static const union AnimCmd gAnimCmdFlag_Selected[] = {
 static const union AnimCmd *const gIconFlagAnim[] = {
     gAnimCmdFlag_NotSelected,
     gAnimCmdFlag_Selected,
+};
+
+static const union AnimCmd gAnimCmdOnline_NotSelected[] = {
+    ANIMCMD_FRAME(272, 0),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd gAnimCmdOnline_Selected[] = {
+    ANIMCMD_FRAME(256, 0),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd *const gIconOnlineAnim[] = {
+    gAnimCmdOnline_NotSelected,
+    gAnimCmdOnline_Selected,
 };
 
 static const union AffineAnimCmd sAffineAnimIcon_NoAnim[] =
@@ -586,6 +607,31 @@ static void SpriteCB_IconOptions(struct Sprite* sprite)
     } 
 }
 
+static const struct SpriteTemplate gSpriteIconOnline = {
+    .tileTag = TAG_ICON_GFX,
+    .paletteTag = TAG_ICON_PAL,
+    .oam = &gOamIcon,
+    .anims = gIconOnlineAnim,
+    .images = NULL,
+    .affineAnims = sAffineAnimsIcon,
+    .callback = SpriteCB_IconOnline,
+};
+
+static void SpriteCB_IconOnline(struct Sprite* sprite)
+{
+    if (menuSelected == VOL_START_MENU_ONLINE && sVol_StartMenu->spriteFlag == FALSE)
+    {
+        sVol_StartMenu->spriteFlag = TRUE;
+        StartSpriteAnim(sprite, SPRITE_ACTIVE);
+        StartSpriteAffineAnim(sprite, SPRITE_ACTIVE);
+    }
+    else if (menuSelected != VOL_START_MENU_ONLINE)
+    {
+        StartSpriteAnim(sprite, SPRITE_INACTIVE);
+        StartSpriteAffineAnim(sprite, SPRITE_INACTIVE);
+    }
+}
+
 static void SpriteCB_IconFlag(struct Sprite* sprite)
 {
     if (menuSelected == VOL_START_MENU_FLAG && sVol_StartMenu->spriteFlag == FALSE)
@@ -610,6 +656,7 @@ static struct VolMenuOptions sVolOptions[VOL_START_MENU_COUNT] =
         .selectedFunc = Vol_SelectedFunc_Pokedex,
         .iconTemplate = &gSpriteIconPokedex,
         .yOffset = 7,
+        .artHeight = 18,
     },
     [VOL_START_MENU_PARTY] =
     {
@@ -618,6 +665,7 @@ static struct VolMenuOptions sVolOptions[VOL_START_MENU_COUNT] =
         .selectedFunc = Vol_SelectedFunc_Pokemon,
         .iconTemplate = &gSpriteIconParty,
         .yOffset = 7,
+        .artHeight = 19,
     },
     [VOL_START_MENU_BAG] =
     {
@@ -626,6 +674,7 @@ static struct VolMenuOptions sVolOptions[VOL_START_MENU_COUNT] =
         .selectedFunc = Vol_SelectedFunc_Bag,
         .iconTemplate = &gSpriteIconBag,
         .yOffset = 4,
+        .artHeight = 22,
     },
     [VOL_START_MENU_POKENAV] =
     {
@@ -634,6 +683,7 @@ static struct VolMenuOptions sVolOptions[VOL_START_MENU_COUNT] =
         .selectedFunc = Vol_SelectedFunc_PokeNav,
         .iconTemplate = &gSpriteIconPoketch,
         .yOffset = 4,
+        .artHeight = 24,
     },
     [VOL_START_MENU_TRAINER_CARD] =
     {
@@ -642,6 +692,7 @@ static struct VolMenuOptions sVolOptions[VOL_START_MENU_COUNT] =
         .selectedFunc = Vol_SelectedFunc_Trainer,
         .iconTemplate = &gSpriteIconTrainerCard,
         .yOffset = 8,
+        .artHeight = 16,
     },
     [VOL_START_MENU_SAVE] =
     {
@@ -650,6 +701,7 @@ static struct VolMenuOptions sVolOptions[VOL_START_MENU_COUNT] =
         .selectedFunc = Vol_SelectedFunc_Save,
         .iconTemplate = &gSpriteIconSave,
         .yOffset = 6,
+        .artHeight = 20,
     },
     [VOL_START_MENU_OPTIONS] =
     {
@@ -658,6 +710,7 @@ static struct VolMenuOptions sVolOptions[VOL_START_MENU_COUNT] =
         .selectedFunc = Vol_SelectedFunc_Settings,
         .iconTemplate = &gSpriteIconOptions,
         .yOffset = 9,
+        .artHeight = 13,
     },
     [VOL_START_MENU_FLAG] =
     {
@@ -666,6 +719,16 @@ static struct VolMenuOptions sVolOptions[VOL_START_MENU_COUNT] =
         .selectedFunc = Vol_SelectedFunc_SafariFlag,
         .iconTemplate = &gSpriteIconFlag,
         .yOffset = 5,
+        .artHeight = 21,
+    },
+    [VOL_START_MENU_ONLINE] =
+    {
+        .menuName = COMPOUND_STRING("Online"),
+        .unlockedFunc = Vol_UnlockedFunc_Online,
+        .selectedFunc = Vol_SelectedFunc_Online,
+        .iconTemplate = &gSpriteIconOnline,
+        .yOffset = 7,
+        .artHeight = 19,
     },
 };
 
@@ -821,6 +884,26 @@ static void Vol_StartMenu_CreateAllSprites(void)
             Vol_StartMenu_CreateSprite(menuId, optionSlot);
             sVol_StartMenu->menuSmallOptions[optionSlot] = menuId;
             drawn++;
+        }
+    }
+
+    // Project Tandem (2026-11-28, Brennan: "New 8th icon" - "all 8 icons sit a little closer together"): with 8
+    // the pictures are packed down the screen's height by their own heights, evenly spaced (with 7 or fewer they stay
+    // as they were).
+    if (drawn == VOL_START_MENU_OPTION_COUNT)
+    {
+        s32 total = 0, gap, top;
+        for (enum VolSmallOptions i = VOL_START_MENU_OPTION_1; i < drawn; i++)
+            total += sVolOptions[sVol_StartMenu->menuSmallOptions[i]].artHeight;
+        gap = (DISPLAY_HEIGHT - total) / ((s32)drawn + 1);
+        if (gap < 0)
+            gap = 0;
+        top = gap;
+        for (enum VolSmallOptions i = VOL_START_MENU_OPTION_1; i < drawn; i++)
+        {
+            s32 h = sVolOptions[sVol_StartMenu->menuSmallOptions[i]].artHeight;
+            gSprites[sVol_StartMenu->menuSmallSpriteId[i]].y = top + h / 2;
+            top += h + gap;
         }
     }
 
@@ -1008,6 +1091,12 @@ static bool32 Vol_UnlockedFunc_SafariFlag(void)
     return GetSafariZoneFlag();
 }
 
+// (not in the Safari Zone: its Retire flag takes the 8th place there)
+static bool32 Vol_UnlockedFunc_Online(void)
+{
+    return !GetSafariZoneFlag();
+}
+
 static void Vol_SelectedFunc_Pokedex(void)
 {
     DoCleanUpAndChangeCallback(CB2_OpenPokedex);
@@ -1158,6 +1247,20 @@ static void Vol_SelectedFunc_Settings(void)
     DoCleanUpAndChangeCallback(CB2_InitOptionMenu);
 }
 
+// Project Tandem: Online - an account, then Host (a code) or Join (data/scripts/tandem.inc, src/tandem_online.c)
+extern const u8 Tandem_EventScript_Online[];
+static void Vol_SelectedFunc_Online(void)
+{
+    if (!gPaletteFade.active)
+    {
+        Vol_StartMenu_ExitAndClearTilemap();
+        FreezeObjectEvents();
+        LockPlayerFieldControls();
+        DestroyTask(FindTaskIdByFunc(Task_Vol_StartMenu_HandleMainInput));
+        ScriptContext_SetupScript(Tandem_EventScript_Online);
+    }
+}
+
 static void Vol_SelectedFunc_SafariFlag(void)
 {
     if (!gPaletteFade.active)
@@ -1223,7 +1326,8 @@ static void Task_Vol_StartMenu_HandleMainInput(u8 taskId)
         }
         else if (sVol_StartMenu->isLoading == FALSE)
         {
-            if (menuSelected != VOL_START_MENU_SAVE && menuSelected != VOL_START_MENU_FLAG)
+            if (menuSelected != VOL_START_MENU_SAVE && menuSelected != VOL_START_MENU_FLAG
+             && menuSelected != VOL_START_MENU_ONLINE)
                 FadeScreen(FADE_TO_BLACK, 0);
             
             sVol_StartMenu->isLoading = TRUE;
