@@ -21,9 +21,14 @@
 #include <stdlib.h>
 #include <string.h>
 
-#define RAIN_RMS 0.10f      // the rain's loudness after levelling (the GBA mix's scale)
-#define THUNDER_PEAK 0.70f  // the thunder's loudest point
-#define FADE_SECONDS 1.5f   // the rain coming in or going
+// Brennan 2026-11-28 15:13 (the first try, rain RMS 0.10 / thunder peak 0.70, was far too loud: "when start up of
+// rain happens it doesnt bust your eardrums"): an MP3 song plays at volume 0.15 (mp3_music.c, "about the level of
+// the game's music") - roughly RMS 0.03 for a typical track (estimated, not measured in the game); the rain now sits
+// under that and the thunder stays short of a shock. The Weather volume setting turns both down further.
+#define RAIN_RMS 0.018f     // the rain's loudness after levelling (the GBA mix's scale), at full rain
+#define THUNDER_PEAK 0.35f  // the thunder's loudest point
+#define FADE_IN_SECONDS 4.0f   // the rain coming in: slowly, never a burst
+#define FADE_OUT_SECONDS 2.0f  // the rain going
 #define LOOP_BLEND 0.5f     // seconds blended at a loop's join (no click)
 
 typedef struct
@@ -172,15 +177,15 @@ static void AddClip(Clip *c, float *out, int frames, int outRate, float gain, in
 
 void WeatherSound_Mix(float *out, int frames, int outRate, float rainTarget, int heavy, float gain)
 {
-    float fadeStep = (float)frames / (FADE_SECONDS * outRate);
+    float fadeIn = (float)frames / (FADE_IN_SECONDS * outRate), fadeOut = (float)frames / (FADE_OUT_SECONDS * outRate);
     Clip *rain = &sRain;
 
     if (heavy && Load(&sRainHeavy, "sounds/rain_heavy.mp3", 1, RAIN_RMS))
         rain = &sRainHeavy;
     if (sRainLevel < rainTarget)
-        sRainLevel = sRainLevel + fadeStep > rainTarget ? rainTarget : sRainLevel + fadeStep;
+        sRainLevel = sRainLevel + fadeIn > rainTarget ? rainTarget : sRainLevel + fadeIn;
     else if (sRainLevel > rainTarget)
-        sRainLevel = sRainLevel - fadeStep < rainTarget ? rainTarget : sRainLevel - fadeStep;
+        sRainLevel = sRainLevel - fadeOut < rainTarget ? rainTarget : sRainLevel - fadeOut;
     if (sRainLevel > 0.0f && WeatherSound_HaveRain() && rain->ok)
     {
         int done = 0;

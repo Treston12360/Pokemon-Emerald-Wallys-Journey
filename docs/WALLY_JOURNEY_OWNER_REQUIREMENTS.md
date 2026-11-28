@@ -1845,3 +1845,6 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   Lavaridge, follower on the bottom steps). 14:19: "add a weather volume in the settings to turn down weather incase
   its ever too loud". (POLISH_TASKS POL-61, POL-64, POL-65.) Recorded sounds must be real recordings with a free
   licence (CC0 preferred); Claude can't download them - Brennan gets/approves them.
+- 2026-11-28 15:13 Brennan sent "rain and thunders" (kindland, CC0) for the rain: "from listening to the audio its base
+  volumne is very loud, try lowering this so that when start up of rain happens it doesnt bust your eardrums." And a
+  picture: "after catching something the 3D background stays this doesnt need to happen." (POL-64, POL-60.)

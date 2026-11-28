@@ -1199,6 +1199,10 @@ make it to where if you go all the way to the top and hit up one more time itll 
   `battle_main.c` PcBattle_OwnScreen (the battle's own callbacks: BattleMainCB2, the start-up ones,
   ReshowBattleScreenAfterMenu, the link end ones); `sdl2.c` draws the 3D scenery only then. In 2D battles the screen
   was always right (checked: catch, Pokedex page, "nickname?", the keyboard).
+  15:13 Brennan sent a picture: the nickname screen with the 3D world behind it and no "nickname?" box - what the
+  screen looked like before this fix. Checked again with the test aid WJPC_LOG_BATTLE3D=1 (sdl2.c: logs when the 3D
+  scenery would be used): in the battle "yes", then "no" from the Pokedex page on, through the nickname screen.
+  Asked Brennan which build his picture came from (the fix is in builds from 8daafef9 on).
 - [x] **POL-61 Route 112 stairs (the flight north-east of Lavaridge, x 20-21, y 41-45).** Brennan 14:17 sent a picture
   (the follower on the bottom steps). Cause: this flight is laid half out of the cliff - its lowest steps stick out over
   the ground rows 44-45, but a person standing on those rows was drawn at the ground's height, so the steps covered
@@ -1225,8 +1229,13 @@ make it to where if you go all the way to the top and hit up one more time itll 
   out over 1.5 s); SE_THUNDER / SE_THUNDER2 starting on SE1 plays thunder1/thunder2. When a file is there the GBA
   song still runs (game checks unchanged) but silent. Log lines "[weather] ..." show what plays. Checked: files load,
   Route 112's storm gives "rain 1.00 (heavy)" and "thunder 1"; a small test (/tmp, throwaway noise files) showed the
-  level, the half-volume setting, the 1.5 s fade and the thunder ending. **Still needed: the real recordings** -
-  Claude can't download; Brennan picks/attaches CC0 files (candidates sent: OpenGameArt "Rain (loopable)" CC0).
+  level, the half-volume setting, the fade and the thunder ending.
+  **15:13 Brennan sent kindland's "rain and thunders" (CC0) and: "its base volumne is very loud, try lowering this so
+  that when start up of rain happens it doesnt bust your eardrums."** Cut into pc_data/sounds rain.mp3 (12 s with no
+  thunder), thunder1.mp3, thunder2.mp3 (times in its README). Levels lowered: rain RMS 0.10 -> 0.018 (under an MP3
+  song at its default 0.15), thunder peak 0.70 -> 0.35; rain fades in over 4 s (was 1.5), out over 2 s. Measured
+  (small test, full storm): rain RMS ~0.015-0.02, thunder peak ~0.28. In game: Route 112's storm loads all three and
+  plays them. Not heard by Claude (no speaker) - Brennan to say if the level is right.
 - [x] **POL-65 Weather volume setting.** Brennan 14:19: "add a weather volume in the settings to turn down weather incase
   its ever too loud". PLATFORM_SETTING_WEATHER_VOLUME (0-10, default 10, cfg `weatherVolume=`), Options > Settings >
   Audio > "Weather volume" (option_menu.c MENUITEM_PC_WEATHERVOL). Applies to the recorded rain/thunder and, when a
