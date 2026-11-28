@@ -4062,6 +4062,7 @@ typedef struct
     uint16_t backdrop;
     bool tintOk, fadeOk;
     float fadeAmount, fadeRgb[3];
+    float bolt;   // a lightning bolt now (0-1, VoxelWorld_Lightning)
 } WorldDrawInputs;
 
 static bool DrawWorld(unsigned colorTexture, int w, int h, SavedGl *savedP, WorldDrawInputs *in, bool redraw)
@@ -4235,9 +4236,29 @@ static bool DrawWorld(unsigned colorTexture, int w, int h, SavedGl *savedP, Worl
     fadeRgb[1] = in->fadeRgb[1];
     fadeRgb[2] = in->fadeRgb[2];
     fieldFadeInShader = in->fadeOk && !gVoxelGammaLight;
-    wj_glUniform3f(sUniTintMul, sTintMul[0], sTintMul[1], sTintMul[2]);
-    wj_glUniform3f(sUniTintAdd, sTintAdd[0], sTintAdd[1], sTintAdd[2]);
-    wj_glUniform3f(sUniHazeMul, sTintMul[0] + sTintAdd[0], sTintMul[1] + sTintAdd[1], sTintMul[2] + sTintAdd[2]);
+    {
+        /* Brennan 2026-11-28 ("the lightning doesnt flash the whole map only the npcs this needs changed to something
+         * better"): a bolt lights the whole world cold white for a moment, as Emerald 3DS does it (ctr_voxel.c, rain:
+         * "A bolt: the world lit cold white for a moment" - its sun and shade light go towards 1.55 / 1.45, the haze
+         * towards 0.92). Here the world's colour (tintMul / tintAdd, the time of day's tint) goes towards that cold
+         * white, night or day; the people flash with their palettes as before (the 2D game's colour map 19). */
+        static const float sBoltLight[3] = {1.50f, 1.55f, 1.65f};
+        float mul[3], add[3], bolt;
+
+        if (!redraw)
+            in->bolt = VoxelWorld_Weather() == VOXEL_WEATHER_RAIN ? VoxelWorld_Lightning() : 0.0f;
+        bolt = (sBattleMode || inst0->indoor || inst0->underground) ? 0.0f : in->bolt;
+        if (getenv("WJPC_3D_BOLT") != NULL)   // (test aid: a bolt held, 0-1)
+            bolt = (float)atof(getenv("WJPC_3D_BOLT"));
+        for (int c = 0; c < 3; c++)
+        {
+            mul[c] = sTintMul[c] + (sBoltLight[c] - sTintMul[c]) * bolt;
+            add[c] = sTintAdd[c] * (1.0f - bolt);
+        }
+        wj_glUniform3f(sUniTintMul, mul[0], mul[1], mul[2]);
+        wj_glUniform3f(sUniTintAdd, add[0], add[1], add[2]);
+        wj_glUniform3f(sUniHazeMul, mul[0] + add[0], mul[1] + add[1], mul[2] + add[2]);
+    }
     // the lit window colour in the Gamma path's linear light: c * c / exposure comes out of the screen pass as
     // c (as the backdrop above)
     wj_glUniform3f(sUniGlowLin, 1.0f / sExposure, 0.847f * 0.847f / sExposure, 0.627f * 0.627f / sExposure);
@@ -5244,6 +5265,7 @@ bool Voxel3D_Render(unsigned colorTexture, int w, int h)
         sLastDraw.backdrop = *(const uint16_t *)PLTT;
         sLastDraw.tintOk = !sBattleMode && VoxelWorld_TimeTint(sTintMul, sTintAdd);
         sLastDraw.fadeOk = VoxelWorld_ScreenFade(&sLastDraw.fadeAmount, sLastDraw.fadeRgb);
+        sLastDraw.bolt = VoxelWorld_Weather() == VOXEL_WEATHER_RAIN ? VoxelWorld_Lightning() : 0.0f;
         RestoreGl(&saved);
         return true;
     }

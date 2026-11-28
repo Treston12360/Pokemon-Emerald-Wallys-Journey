@@ -889,6 +889,13 @@ static bool TestStep(void)
                 ToggleFx(10);
             continue;
         }
+        if (!strcmp(cmd, "set3d"))
+        {
+            // "set3d 0|1": the 3D world off or on from the next frame (test aid: a fast 2D start, then 3D - under
+            // Wine's software drawing a 3D frame takes seconds)
+            s3DWanted = atoi(arg1) != 0;
+            continue;
+        }
         if (!strcmp(cmd, "typekey"))
         {
             // "typekey NAME": a keyboard key press for the Settings "Press a key" rows (SDL key name).
@@ -3599,7 +3606,10 @@ void VDraw(SDL_Texture *texture)
     {
         extern bool8 PcBattleIntro_Sliding(void);
         extern bool8 PcBattleBg_MoveBgShown(void);
-        bool battle = s3DReady && s3DBattleWanted && !s3DTransition && VoxelBattle_GameInBattle()
+        extern bool8 PcBattle_OwnScreen(void);
+        // (only on the battle's own screen: a screen opened from it - the nickname screen after a catch, the
+        // Pokédex page, the Bag - is drawn whole, in 2D; PcBattle_OwnScreen, Brennan 2026-11-28)
+        bool battle = s3DReady && s3DBattleWanted && !s3DTransition && VoxelBattle_GameInBattle() && PcBattle_OwnScreen()
                    && sFrameInfo.mode != WIDE_VIEW_FIELD
                    && sFrameInfo.width == DISPLAY_WIDTH && sFrameInfo.height == DISPLAY_HEIGHT;
         Voxel3D_SetBattle(battle);

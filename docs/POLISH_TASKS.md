@@ -1187,3 +1187,26 @@ runner: scratch `cx/body_b7_0..3.txt`, `run_b7.sh` (warps listed in the overnigh
   dark diagonal line in the sea (being checked).
 - Small, not touched: tiny dark notches at cliff feet on Routes 106 (x~500,500 of its picture), 127 (left cliff
   foot) and 133 (left island).
+
+## Brennan 2026-11-28 12:57 and 13:43 (four fixes; session 014PwRDj, worked from the Tandem session)
+His words: "after catching a pokemon it keep the background from the fight up and cant see any words or letters to
+rename or anything. the stairs in route 112 right of lavaridge dont work correctly you phase through part of it. the
+lightning doesnt flash the whole map only the npcs this needs changed to something better." 13:43: "in the pause menu
+make it to where if you go all the way to the top and hit up one more time itll go to the bottom".
+- [x] **POL-60 catch: nickname screen hidden.** With 3D battles the battle's 3D scenery was drawn whenever
+  gMain.inBattle was set - also over screens opened from the battle (the caught Pokemon's Pokedex page, the nickname
+  screen; the Bag and party too), which lost their own backgrounds and text (only sprites came through). Fix:
+  `battle_main.c` PcBattle_OwnScreen (the battle's own callbacks: BattleMainCB2, the start-up ones,
+  ReshowBattleScreenAfterMenu, the link end ones); `sdl2.c` draws the 3D scenery only then. In 2D battles the screen
+  was always right (checked: catch, Pokedex page, "nickname?", the keyboard).
+- [ ] **POL-61 Route 112 stairs (the flight north-east of Lavaridge, x 20, y 41-43).** Walked up it in 3D straight
+  (pictures `polish_reports/POL-61_*`) - no clipping seen; asked Brennan where/how he phases through (a picture).
+- [x] **POL-62 lightning lights the whole 3D world.** Before, a bolt only lit the people (their palettes: the 2D colour
+  map 19) and the rain streaks. Now a bolt lights the world cold white for a moment, as Emerald 3DS does (ctr_voxel.c
+  rain: "A bolt: the world lit cold white for a moment", sun/shade light towards 1.55/1.45): `voxel_gl.c` DrawWorld
+  moves the world's colour (tintMul/tintAdd, the time-of-day tint) towards (1.50, 1.55, 1.65) by the bolt
+  (VoxelWorld_Lightning, kept in WorldDrawInputs.bolt for the in-between refreshes); outdoors only, not in battles.
+  Test aid WJPC_3D_BOLT=0..1 holds a bolt.
+- [x] **POL-63 pause menu wraps round.** `vol_start_menu.c` Vol_StartMenu_HandleInput: up from the top icon goes to
+  the bottom one, and down from the bottom to the top (it used to stop with a bump).
+- Test aid: script command `set3d 0|1` (sdl2.c) - a fast 2D start, then the 3D world (under Wine a 3D frame is slow).

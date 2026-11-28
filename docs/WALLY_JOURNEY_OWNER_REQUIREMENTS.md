@@ -1834,3 +1834,8 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   So: start Project Tandem (T1) now; Lavaridge wall + bigger pond, then switching the #13 ideas on (cleanup, gap
   tests 1920/2560) come after.
 
+- 2026-11-28 12:57 Brennan (Polish fixes): "after catching a pokemon it keep the background from the fight up and cant
+  see any words or letters to rename or anything. the stairs in route 112 right of lavaridge dont work correctly you
+  phase through part of it. the lightning doesnt flash the whole map only the npcs this needs changed to something
+  better." 13:43: "in the pause menu make it to where if you go all the way to the top and hit up one more time itll
+  go to the bottom". (POLISH_TASKS POL-60..63.)
