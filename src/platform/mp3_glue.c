@@ -10,6 +10,10 @@
 #include "mp3_music.h"
 #include "mp3_song_names.h"
 #include "platform.h"
+#include "constants/songs.h"
+#include "weather_sound.h"
+#include "m4a.h"
+#include <stdio.h>
 
 extern struct MusicPlayerInfo gMPlayInfo_BGM;
 extern struct MusicPlayerTrack gMPlayTrack_BGM[10];
@@ -22,6 +26,23 @@ float gCgbGain[4] = {1, 1, 1, 1}; // POL-29: music or sound volume of each GB ch
 // and fanfares); everything else (sound effects, cries) is sound. The main Volume still scales both, in sdl2.c.
 static float sMusicGain = 1, sSoundGain = 1;
 static bool8 sPlayerIsMusic[8];
+// Brennan 2026-11-28 14:17/14:19 (weather_sound.c): the rain and thunder songs have their own volume (Weather volume),
+// and are silent when a recorded sound plays instead
+static float sWeatherGain = 1;
+static float sPlayerWeatherGain[8];   // < 0: not a weather song
+static bool8 sRainFile, sThunderFile, sFilesChecked;
+
+static bool32 IsRainSong(const struct SongHeader *h)
+{
+    return h != NULL && (h == gSongTable[SE_RAIN].header || h == gSongTable[SE_DOWNPOUR].header
+                      || h == gSongTable[SE_THUNDERSTORM].header || h == gSongTable[SE_RAIN_STOP].header
+                      || h == gSongTable[SE_DOWNPOUR_STOP].header || h == gSongTable[SE_THUNDERSTORM_STOP].header);
+}
+
+static bool32 IsThunderSong(const struct SongHeader *h)
+{
+    return h != NULL && (h == gSongTable[SE_THUNDER].header || h == gSongTable[SE_THUNDER2].header);
+}
 
 static const struct SongHeader *sLastHeader;
 static bool8 sMp3On;
@@ -37,7 +58,7 @@ static int FindSong(const struct SongHeader *header)
     return -1;
 }
 
-static bool32 IsMusicTrack(const void *track)
+static int PlayerOfTrack(const void *track)
 {
     const u8 *t = track;
     u32 p;
@@ -45,15 +66,24 @@ static bool32 IsMusicTrack(const void *track)
     {
         const u8 *first = (const u8 *)gMPlayTable[p].track;
         if (t >= first && t < first + gMPlayTable[p].numTracks * sizeof(struct MusicPlayerTrack))
-            return sPlayerIsMusic[p];
+            return (int)p;
     }
-    return FALSE; // cries and anything else: sound
+    return -1;
+}
+
+// volume of one track: music, sound (cries and anything else) or, for the weather songs, the Weather volume
+static float TrackGain(const void *track)
+{
+    int p = PlayerOfTrack(track);
+    if (p >= 0 && sPlayerWeatherGain[p] >= 0)
+        return sPlayerWeatherGain[p];
+    return p >= 0 && sPlayerIsMusic[p] ? sMusicGain : sSoundGain;
 }
 
 // SampleMixer: volume factor for one DirectSound channel
 float Audio_ChannelGain(const struct MixerSource *chan)
 {
-    return IsMusicTrack(chan->track) ? sMusicGain : sSoundGain;
+    return TrackGain(chan->track);
 }
 
 static bool32 IsBgmTrack(const void *track)
@@ -78,6 +108,13 @@ void Mp3Glue_BeforeMix(struct SoundMixerState *mixer)
     }
     sMusicGain = Platform_GetSetting(PLATFORM_SETTING_MUSIC_VOLUME) / 10.0f;
     sSoundGain = Platform_GetSetting(PLATFORM_SETTING_SOUND_VOLUME) / 10.0f;
+    sWeatherGain = Platform_GetSetting(PLATFORM_SETTING_WEATHER_VOLUME) / 10.0f;
+    if (!sFilesChecked)
+    {
+        sFilesChecked = TRUE;
+        sRainFile = WeatherSound_HaveRain() != 0;
+        sThunderFile = WeatherSound_HaveThunder() != 0;
+    }
     for (i = 0; i < NUM_MUSIC_PLAYERS && i < ARRAY_COUNT(sPlayerIsMusic); i++)
     {
         const struct SongHeader *h = gMPlayTable[i].info->songHeader;
@@ -87,12 +124,14 @@ void Mp3Glue_BeforeMix(struct SoundMixerState *mixer)
             sPlayerIsMusic[i] = TRUE; // the background music player
         else
             sPlayerIsMusic[i] = FindSong(h) >= 0; // a MUS_ song (fanfare) on another player
+        sPlayerWeatherGain[i] = IsRainSong(h) ? (sRainFile ? 0.0f : sWeatherGain)
+                              : IsThunderSong(h) ? (sThunderFile ? 0.0f : sWeatherGain) : -1.0f;
     }
     gCgbMuteMask = 0;
     for (i = 0; i < 4; i++)
     {
         const void *track = mixer->cgbChans != NULL ? mixer->cgbChans[i].track : NULL;
-        gCgbGain[i] = (track != NULL && !IsMusicTrack(track)) ? sSoundGain : sMusicGain;
+        gCgbGain[i] = track != NULL ? TrackGain(track) : sMusicGain;
         if (sMp3On && track != NULL && IsBgmTrack(track))
             gCgbMuteMask |= 1 << i;
     }
@@ -131,4 +170,41 @@ void Mp3Glue_AddToFrame(float *out, s32 frames)
     if (vol > 1.0f)
         vol = 1.0f;
     Mp3Music_Mix(out, frames, 42048, vol * sMusicGain);
+}
+
+// Brennan 2026-11-28 14:17 (weather_sound.c): the recorded rain and thunder, added to each finished frame - in real
+// time, never sped up by fast forward. The rain follows the GBA rain song (SE3): rain, downpour, thunderstorm; its
+// stop songs or none: it fades out. A thunder song starting (SE1) plays the recorded thunder.
+void WeatherGlue_AddToFrame(float *out, s32 frames)
+{
+    static bool8 sThunderWas;
+    const struct SongHeader *rain = gMPlayInfo_SE3.songHeader, *thunder = gMPlayInfo_SE1.songHeader;
+    bool32 rainOn = (gMPlayInfo_SE3.status & MUSICPLAYER_STATUS_TRACK) && !(gMPlayInfo_SE3.status & MUSICPLAYER_STATUS_PAUSE);
+    bool32 thunderOn = (gMPlayInfo_SE1.status & MUSICPLAYER_STATUS_TRACK) && IsThunderSong(thunder);
+    float target = 0.0f;
+    int heavy = 0;
+
+    if (!sRainFile && !sThunderFile)
+        return;
+    if (rainOn && rain == gSongTable[SE_RAIN].header)
+        target = 0.6f;
+    else if (rainOn && rain == gSongTable[SE_DOWNPOUR].header)
+        target = 0.85f, heavy = 1;
+    else if (rainOn && rain == gSongTable[SE_THUNDERSTORM].header)
+        target = 1.0f, heavy = 1;
+    if (!sRainFile)
+        target = 0.0f;
+    {
+        static float sTargetWas = -1;
+        if (target != sTargetWas)
+            fprintf(stderr, "[weather] rain %.2f%s\n", (double)target, heavy ? " (heavy)" : "");
+        sTargetWas = target;
+    }
+    if (thunderOn && !sThunderWas && sThunderFile)
+    {
+        fprintf(stderr, "[weather] thunder %d\n", thunder == gSongTable[SE_THUNDER2].header ? 2 : 1);
+        WeatherSound_Thunder(thunder == gSongTable[SE_THUNDER2].header ? 1 : 0);
+    }
+    sThunderWas = thunderOn;
+    WeatherSound_Mix(out, frames, 42048, target, heavy, sWeatherGain);
 }

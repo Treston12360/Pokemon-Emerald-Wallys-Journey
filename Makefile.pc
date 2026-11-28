@@ -118,6 +118,10 @@ $(OBJ_DIR)/src/platform/voxel3d/%.o: CPPFLAGS += -iquote src/platform/voxel3d -i
 $(OBJ_DIR)/src/platform/mp3_music.o: src/platform/mp3_music.c src/platform/mp3_music.h src/platform/dr_mp3.h
 	$(CC) $(CFLAGS) -c $< -o $@
 
+# POL-64: the recorded rain and thunder use the same decoder: plain C too.
+$(OBJ_DIR)/src/platform/weather_sound.o: src/platform/weather_sound.c src/platform/weather_sound.h src/platform/dr_mp3.h
+	$(CC) $(CFLAGS) -c $< -o $@
+
 # ENG-MP3: song number -> MUS_ name table, regenerated when the song list changes
 src/platform/mp3_song_names.h: include/constants/songs.h tools/pc/gen_mp3_song_names.py
 	python3 tools/pc/gen_mp3_song_names.py $@
