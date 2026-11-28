@@ -1761,6 +1761,22 @@ static void CB2_HandleStartMultiBattle(void)
     }
 }
 
+#ifdef PORTABLE
+// PC 3D battles (sdl2.c): the battle's own screen is up - not a screen opened from the battle (the caught Pokémon's
+// nickname screen, its Pokédex page, the Bag, the party). Brennan 2026-11-28 12:57: "after catching a pokemon it keep
+// the background from the fight up and cant see any words or letters to rename or anything" - the 3D scenery was
+// drawn over whatever screen came up while gMain.inBattle was still set.
+bool8 PcBattle_OwnScreen(void)
+{
+    MainCallback cb = gMain.callback2;
+
+    return cb == BattleMainCB2 || cb == CB2_InitBattle || cb == CB2_InitBattleInternal || cb == CB2_HandleStartBattle
+        || cb == CB2_HandleStartMultiBattle || cb == CB2_HandleStartMultiPartnerBattle || cb == CB2_PreInitMultiBattle
+        || cb == CB2_PreInitIngamePlayerPartnerBattle || cb == CB2_EndLinkBattle || cb == CB2_InitEndLinkBattle
+        || cb == ReshowBattleScreenAfterMenu || cb == CB2_QuitRecordedBattle;
+}
+#endif
+
 void BattleMainCB2(void)
 {
     u32 extra, i;

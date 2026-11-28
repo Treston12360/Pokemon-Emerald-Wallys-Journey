@@ -1291,13 +1291,19 @@ static void Vol_StartMenu_HandleInput(bool32 down)
         }
     }
 
-    nextIndex = optionCurrent + offset;
-    if (nextIndex >= VOL_START_MENU_OPTION_COUNT
-        || nextIndex < VOL_START_MENU_OPTION_1
-        || sVol_StartMenu->menuSmallOptions[nextIndex] == VOL_START_MENU_COUNT)
+    // Wally's Journey (Brennan 2026-11-28 13:43: "if you go all the way to the top and hit up one more time itll go
+    // to the bottom"): the icons wrap round - up from the top to the bottom, and down from the bottom to the top
     {
-        PlaySE(SE_WALL_HIT);
-        return;
+        u32 drawn = 0;
+
+        while (drawn < VOL_START_MENU_OPTION_COUNT && sVol_StartMenu->menuSmallOptions[drawn] != VOL_START_MENU_COUNT)
+            drawn++;
+        if (drawn <= 1)
+        {
+            PlaySE(SE_WALL_HIT);
+            return;
+        }
+        nextIndex = ((s32)optionCurrent + offset + (s32)drawn) % (s32)drawn;
     }
 
     PlaySE(SE_SELECT);
