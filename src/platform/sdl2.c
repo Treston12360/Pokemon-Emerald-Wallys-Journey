@@ -3781,6 +3781,16 @@ void VDraw(SDL_Texture *texture)
                    && sFrameInfo.mode != WIDE_VIEW_FIELD
                    && sFrameInfo.width == DISPLAY_WIDTH && sFrameInfo.height == DISPLAY_HEIGHT;
         Voxel3D_SetBattle(battle);
+        if (getenv("WJPC_LOG_BATTLE3D") != NULL)
+        {
+            // (test aid: when the 3D battle scenery would be used - in a battle, on the battle's own screen)
+            static int sWas = -1;
+            int now = (VoxelBattle_GameInBattle() ? 1 : 0) | (PcBattle_OwnScreen() ? 2 : 0);
+            if (now != sWas)
+                fprintf(stderr, "[battle3d] in battle %d, battle's own screen %d -> 3D scenery %s\n", now & 1, now >> 1 & 1,
+                        now == 3 ? "yes" : "no");
+            sWas = now;
+        }
         if (battle)
         {
             bool sliding = PcBattleIntro_Sliding() != 0, moveBg = PcBattleBg_MoveBgShown() != 0;
