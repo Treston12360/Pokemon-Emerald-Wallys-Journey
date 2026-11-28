@@ -38,6 +38,10 @@ if ! iptables -C INPUT -p tcp --dport "$PORT" -j ACCEPT 2>/dev/null; then
     iptables -I INPUT 1 -p tcp --dport "$PORT" -j ACCEPT
 fi
 if command -v netfilter-persistent >/dev/null; then netfilter-persistent save >/dev/null 2>&1 || true; fi
+# paid hosts' Ubuntu images (Vultr, others) turn on ufw instead, letting in only SSH: open the port there too
+if command -v ufw >/dev/null && ufw status 2>/dev/null | grep -q "Status: active"; then
+    ufw allow "$PORT"/tcp >/dev/null
+fi
 
 # started with the computer, restarted if it ever stops
 cat > /etc/systemd/system/wallys-server.service <<EOF

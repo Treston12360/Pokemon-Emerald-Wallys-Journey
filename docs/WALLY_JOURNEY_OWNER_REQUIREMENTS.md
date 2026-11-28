@@ -1933,3 +1933,8 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
 - 2026-11-28 15:13 Brennan sent "rain and thunders" (kindland, CC0) for the rain: "from listening to the audio its base
   volumne is very loud, try lowering this so that when start up of rain happens it doesnt bust your eardrums." And a
   picture: "after catching something the 3D background stays this doesnt need to happen." (POL-64, POL-60.)
+- 2026-11-28 15:40-15:45 Brennan (Project Tandem): "continue on project tandem so we can get it all complete and pushed
+  to be playable." Form answers: Releases - "you make them, treston said it is okay with him for you to make them."
+  (Claude 014PwRDj makes the GitHub Releases on Treston's repo, tools/pc/make_release.sh.) Merge - "treston said it is
+  fine to add to the main game." Server - asked about "a paid server option that is cheap, like the 3$ one" instead of
+  waiting for Oracle's free one (options researched and sent; his pick pending).
