@@ -1187,3 +1187,49 @@ runner: scratch `cx/body_b7_0..3.txt`, `run_b7.sh` (warps listed in the overnigh
   dark diagonal line in the sea (being checked).
 - Small, not touched: tiny dark notches at cliff feet on Routes 106 (x~500,500 of its picture), 127 (left cliff
   foot) and 133 (left island).
+
+## Brennan 2026-11-28 12:57 and 13:43 (four fixes; session 014PwRDj, worked from the Tandem session)
+His words: "after catching a pokemon it keep the background from the fight up and cant see any words or letters to
+rename or anything. the stairs in route 112 right of lavaridge dont work correctly you phase through part of it. the
+lightning doesnt flash the whole map only the npcs this needs changed to something better." 13:43: "in the pause menu
+make it to where if you go all the way to the top and hit up one more time itll go to the bottom".
+- [x] **POL-60 catch: nickname screen hidden.** With 3D battles the battle's 3D scenery was drawn whenever
+  gMain.inBattle was set - also over screens opened from the battle (the caught Pokemon's Pokedex page, the nickname
+  screen; the Bag and party too), which lost their own backgrounds and text (only sprites came through). Fix:
+  `battle_main.c` PcBattle_OwnScreen (the battle's own callbacks: BattleMainCB2, the start-up ones,
+  ReshowBattleScreenAfterMenu, the link end ones); `sdl2.c` draws the 3D scenery only then. In 2D battles the screen
+  was always right (checked: catch, Pokedex page, "nickname?", the keyboard).
+- [x] **POL-61 Route 112 stairs (the flight north-east of Lavaridge, x 20-21, y 41-45).** Brennan 14:17 sent a picture
+  (the follower on the bottom steps). Cause: this flight is laid half out of the cliff - its lowest steps stick out over
+  the ground rows 44-45, but a person standing on those rows was drawn at the ground's height, so the steps covered
+  them (the player vanished into the stairs). Fix: `voxel_relief.c` FlightFrontLift, used by VoxelRelief_LiftAt: a
+  cell in front of a half-laid flight (inside its columns, up to 3 rows below it) takes the higher of the ground and
+  the flight's own step height at the sprite's depth. Old way for comparison: WJPC_STAIRS_FRONT_OLD=1. Pictures
+  `polish_reports/POL-61_*` (before/after, rows 45 and 44, full size + close-ups).
+- [x] **POL-62 lightning lights the whole 3D world.** Before, a bolt only lit the people (their palettes: the 2D colour
+  map 19) and the rain streaks. Now a bolt lights the world cold white for a moment, as Emerald 3DS does (ctr_voxel.c
+  rain: "A bolt: the world lit cold white for a moment", sun/shade light towards 1.55/1.45): `voxel_gl.c` DrawWorld
+  moves the world's colour (tintMul/tintAdd, the time-of-day tint) towards (1.50, 1.55, 1.65) by the bolt
+  (VoxelWorld_Lightning, kept in WorldDrawInputs.bolt for the in-between refreshes); outdoors only, not in battles.
+  Test aid WJPC_3D_BOLT=0..1 holds a bolt.
+- [x] **POL-63 pause menu wraps round.** `vol_start_menu.c` Vol_StartMenu_HandleInput: up from the top icon goes to
+  the bottom one, and down from the bottom to the top (it used to stop with a bump).
+- [x] **POL-64 rain and thunder sound real, and never speed up.** Brennan 14:17: "the rain audio sounds like static,
+  lets try and find a different audio for this that sounds more realistic and doesnt get sped up when speeding up. and
+  dont speed up lightning sound as well, maybe try and find a better lightning audio." The game's rain is the Game Boy
+  noise channel (static). New `src/platform/weather_sound.c`: recorded MP3s in the `sounds` folder (pc_data/sounds,
+  README there): rain.mp3 (loop), optional rain_heavy.mp3, thunder1.mp3, optional thunder2.mp3. Levelled on load
+  (rain RMS 0.10, thunder peak 0.70), loop end blended into its start. `mp3_glue.c` WeatherGlue_AddToFrame (called
+  from music_player.c after the MP3 music, per real sound frame - fast forward never speeds it up): the rain follows
+  the GBA rain song on SE3 (SE_RAIN 0.6, SE_DOWNPOUR 0.85 heavy, SE_THUNDERSTORM 1.0 heavy, stop songs / none: fades
+  out over 1.5 s); SE_THUNDER / SE_THUNDER2 starting on SE1 plays thunder1/thunder2. When a file is there the GBA
+  song still runs (game checks unchanged) but silent. Log lines "[weather] ..." show what plays. Checked: files load,
+  Route 112's storm gives "rain 1.00 (heavy)" and "thunder 1"; a small test (/tmp, throwaway noise files) showed the
+  level, the half-volume setting, the 1.5 s fade and the thunder ending. **Still needed: the real recordings** -
+  Claude can't download; Brennan picks/attaches CC0 files (candidates sent: OpenGameArt "Rain (loopable)" CC0).
+- [x] **POL-65 Weather volume setting.** Brennan 14:19: "add a weather volume in the settings to turn down weather incase
+  its ever too loud". PLATFORM_SETTING_WEATHER_VOLUME (0-10, default 10, cfg `weatherVolume=`), Options > Settings >
+  Audio > "Weather volume" (option_menu.c MENUITEM_PC_WEATHERVOL). Applies to the recorded rain/thunder and, when a
+  file is missing, to the GBA rain/downpour/thunderstorm/thunder songs (mp3_glue.c TrackGain). Picture
+  `polish_reports/POL-65_weather_volume.png`.
+- Test aid: script command `set3d 0|1` (sdl2.c) - a fast 2D start, then the 3D world (under Wine a 3D frame is slow).

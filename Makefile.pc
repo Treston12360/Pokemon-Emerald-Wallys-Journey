@@ -162,6 +162,10 @@ tandem-linux-server: WallysJourneyServer-linux
 WallysJourneyServer-linux: src/platform/server/tandem_server.c src/platform/tandem_net.c src/platform/tandem_net.h src/platform/server/linux_sdl/SDL.h $(TANDEM_BUILD_H)
 	gcc -O2 -static -pthread -Isrc/platform/server/linux_sdl -I$(OBJ_DIR)/gen src/platform/server/tandem_server.c src/platform/tandem_net.c -o $@
 
+# POL-64: the recorded rain and thunder use the same decoder: plain C too.
+$(OBJ_DIR)/src/platform/weather_sound.o: src/platform/weather_sound.c src/platform/weather_sound.h src/platform/dr_mp3.h
+	$(CC) $(CFLAGS) -c $< -o $@
+
 # ENG-MP3: song number -> MUS_ name table, regenerated when the song list changes
 src/platform/mp3_song_names.h: include/constants/songs.h tools/pc/gen_mp3_song_names.py
 	python3 tools/pc/gen_mp3_song_names.py $@

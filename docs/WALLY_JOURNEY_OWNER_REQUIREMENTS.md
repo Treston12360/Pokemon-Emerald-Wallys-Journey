@@ -1919,3 +1919,14 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   GitHub. That means a 'Release' gets made on Treston's repo for each new version." (Plan: the cloud server checks the
   repo's latest Release and unpacks the game zip next to the server program; games update themselves from the server
   at start.)
+- 2026-11-28 12:57 Brennan (Polish fixes): "after catching a pokemon it keep the background from the fight up and cant
+  see any words or letters to rename or anything. the stairs in route 112 right of lavaridge dont work correctly you
+  phase through part of it. the lightning doesnt flash the whole map only the npcs this needs changed to something
+  better." 13:43: "in the pause menu make it to where if you go all the way to the top and hit up one more time itll
+  go to the bottom". (POLISH_TASKS POL-60..63.)
+- 2026-11-28 14:17 Brennan (Polish): "the rain audio sounds like static, lets try and find a different audio for this
+  that sounds more realistic and doesnt get sped up when speeding up. and dont speed up lightning sound as well, maybe
+  try and find a better lightning audio." Same time: "route 112 stairs" with a picture (the flight north-east of
+  Lavaridge, follower on the bottom steps). 14:19: "add a weather volume in the settings to turn down weather incase
+  its ever too loud". (POLISH_TASKS POL-61, POL-64, POL-65.) Recorded sounds must be real recordings with a free
+  licence (CC0 preferred); Claude can't download them - Brennan gets/approves them.

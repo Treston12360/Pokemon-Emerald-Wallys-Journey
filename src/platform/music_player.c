@@ -790,6 +790,10 @@ void m4aSoundVSync(void)
             // ENG-MP3: an MP3 background song is added on top of the GBA mix
             extern void Mp3Glue_AddToFrame(float *out, s32 frames);
             Mp3Glue_AddToFrame(audioBuffer, mixer->samplesPerFrame);
+            {
+                extern void WeatherGlue_AddToFrame(float *out, s32 frames);
+                WeatherGlue_AddToFrame(audioBuffer, mixer->samplesPerFrame);   // recorded rain and thunder
+            }
             for (u32 i = 0; i < samplesPerFrame; i++)
             {
                 if (audioBuffer[i] > 1.0f)
