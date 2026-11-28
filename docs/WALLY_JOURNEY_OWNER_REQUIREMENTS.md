@@ -1900,3 +1900,14 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   rematches not for the one player battles" (Gyms, rival, Aqua/Magma, Elite Four, Champion, story stay one-player).
   03:27: "continue on project tandem and work on all things and steps and leave the questions until i message you
   saying i am awake."
+- 2026-11-28 12:28 Brennan (Project Tandem, answers to the morning questions):
+  - S2 a save on another PC: "do it the other way" - the invite code plus your name finds your save, not copying the
+    key line (he was told anyone with the code who types your name would get it).
+  - S2 server backups: "keep only the last 10 saves" (the server deletes older replaced ones beyond 10).
+  - Connecting, all in the game, no settings-file editing: "When you open the start menu there should be a connect
+    online button and when you click it it says host or join and if you click host you generate a code and share that
+    and others can click join and connect to you that way all ingame with menus ... no line editing ... it needs to be
+    intuitive and easy."
+  - Updates: "when you open the game it auto updates yourself so the player never has to go redownload anything or
+    move folders around ... needs to be easy for the player" (the game updates itself at start; no separate launcher).
+  - T7 clock: "use host time". T7 backup: "use google drive".
