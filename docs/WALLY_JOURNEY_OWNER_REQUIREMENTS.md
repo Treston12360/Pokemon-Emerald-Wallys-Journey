@@ -1915,3 +1915,7 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   The Oracle server is **not running yet** (build and test with a server on the test machine; he puts it on Oracle
   later). A save on another PC: **your name + a password you pick** (replaces "the other way" above). Backups:
   instead of Google Drive, "lets just keep it in a folder on my computer, this will be easier to accomplish."
+- 2026-11-28 12:34 Brennan (Tandem, updates): new versions reach the server by "(b) The server downloads it from
+  GitHub. That means a 'Release' gets made on Treston's repo for each new version." (Plan: the cloud server checks the
+  repo's latest Release and unpacks the game zip next to the server program; games update themselves from the server
+  at start.)
