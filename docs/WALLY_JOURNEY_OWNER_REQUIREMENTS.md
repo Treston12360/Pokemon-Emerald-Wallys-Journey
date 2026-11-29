@@ -1981,3 +1981,4 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   WallyJourney_FallingLeavesForOverlay, voxel3d_pc.c, wide_view.c - the 2D wide view repeats them into its margins
   too). Same thickness as before (10 per 240x160), so a wider view has more. Pictures/video sent; not published
   until he OKs it.
+- 2026-11-28 22:51 Brennan: "publish" - v0.12.3 (falling leaves over the 3D view, build 3e678c61bd08) published by Claude.
