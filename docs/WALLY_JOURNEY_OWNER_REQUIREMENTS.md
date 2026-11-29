@@ -2035,3 +2035,8 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   Scarlet/Violet is dropped. On the 157 Black/White sprites that don't move he asked "how does pokemon showdown handle
   this?" - answered from the Showdown client (battle-dex.ts getSpriteData): with Black/White sprites on, it uses the
   animated gen5ani GIF when one exists, otherwise the still gen5 PNG - no added movement.
+- 2026-11-29 16:2x Brennan (Prism): Black/White sprites with no animation (157 fronts / 207 backs, mostly Gen 9) get
+  **"Script-made breathing"** when the Black/White style is on (the still picture rises and settles from its feet,
+  rows of the body repeated 0-2 times on a ~1.6 s loop; nothing drawn or recoloured - tools/prism/mockup_breathing.py,
+  video 22_breathing_animated.mp4). He asked first "how hard would it be to turn those pokemon into animated
+  versions?" - told: hand animation needs an artist (Claude does not draw Pokemon art); script movement is easy.

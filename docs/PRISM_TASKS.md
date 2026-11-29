@@ -106,4 +106,15 @@ anything until we have a finished product"
   (Cries, trainers/player/NPCs and followers come next, with their own pictures.)
 - 2026-11-29 16:1x (P1, toggle): Scarlet/Violet questions closed (dropped). Black/White sprites with no animation
   (157 fronts / 207 backs): Brennan asked how Showdown does it - it shows the still Black/White picture (battle-dex.ts
-  getSpriteData: gen5ani GIF if any, else gen5 PNG). Asked: do the same?
+  getSpriteData: gen5ani GIF if any, else gen5 PNG). Then "how hard would it be to turn those pokemon into animated
+  versions?" -> mock-up 22 -> **"Script-made breathing"** (16:2x).
+
+## Decided so far (battle Pokémon)
+- Options toggle **Pokémon sprites: Now / Black-White** (next to the Text Box / Bag / Summary Classic toggles,
+  `WJ_ClassicGfx`, src/option_menu.c).
+- Black-White = PokeAPI `versions/generation-v/black-white` (96x96): animated GIF front/back/shiny where one exists,
+  else the still PNG with **script-made breathing** (mockup_breathing.py).
+- New sprites at their **true shape** (not the battle picture's 8 x 6.75 stretch); size on screen: the game's sprite
+  of that Pokemon gives the height (mock-ups) - to confirm with pictures in P2.
+- Still open: alternate forms (megas, regional forms, ...) - map the game's forms to the BW set, list any missing for
+  Brennan; trainers/player/NPCs, followers and cries - whether they stay in Prism's scope.
