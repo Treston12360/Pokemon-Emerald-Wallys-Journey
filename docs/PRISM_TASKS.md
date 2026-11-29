@@ -123,3 +123,12 @@ anything until we have a finished product"
 - In: battle Pokémon (above), **trainer battle pictures** (Black/White style; pictures first), **cries** (samples
   first).
 - To decide after examples: **player + NPC overworld sprites** and **follower Pokémon** in Black/White style.
+  Found 2026-11-29 16:3x: Black/White had no following Pokémon (only a few overworld Pokémon), so there is no
+  Black/White follower set; the game's followers are already DS-size walking sprites (32x32 frames, picture 24).
+  Black/White overworld people exist as sheets on The Spriters Resource (and fan packs on Eevee Expo/PokéCommunity),
+  which this machine cannot download from - asked Brennan to attach the sheets. Not on GitHub: the Black/White
+  decompilations carry no graphics (checked squiddonaut/pokeblack, nds197/pokeblack2); pret/pokeheartgold has no
+  overworld PNGs.
+- Trainer pictures: the game's are already DS-style art at 64x64 (some a different design from B2W2/BW); the BW/B2W2
+  originals have more pixels (Roxanne 40x74 vs 33x54 today). Showdown's are stills; B2W2's animated trainer pictures
+  are not on GitHub either. Picture 23.

@@ -47,3 +47,9 @@ styles at their true shape. Scarlet/Violet WebP frame times are read from the fi
            -c:v libx264 -pix_fmt yuv420p -crf 16 OUTDIR/breathing_animated.mp4
 Rows of the body (35-75% of the sprite's height) are repeated 0-2 times on a 1.6 s loop, feet fixed: the still
 picture rises and settles; nothing is drawn or recoloured. Beside it a real hand-animated Black/White sprite.
+
+## mockup_trainers.py - trainer pictures now vs Black/White; the game's follower sheets
+    python3 -I mockup_trainers.py REPO SMOGON_DIR OUTDIR
+Trainer pictures: the game's front_pics (cropped to the person) beside smogon/sprites' Black/White and Black 2/White 2
+pictures (Hoenn leaders and Steven from B2W2's World Tournament; Wally is a fan-made BW-style picture). 4x, nearest.
+Followers: graphics/pokemon/<mon>/overworld.png with overworld_normal.pal, 4x.
