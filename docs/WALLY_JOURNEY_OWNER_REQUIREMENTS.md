@@ -1971,3 +1971,13 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   Emerald 3DS draws falling weather (snow, rain, ash) over the 3D view at its screen place, under the text boxes,
   repeated across the wide screen (3ds_video.c ComposeVoxelOverlay, sprite.c IsVoxelWeatherSprite) - the PC port has
   no such over-the-view weather layer yet. Open: port it for the leaves; this build machine cannot draw the 3D view.
+- 2026-11-28 22:22 Brennan: "show me pictures or videos first before we publish"; "there is a mod thats not emerald
+  3DS that we used fro for the autumn leaves, like a seasons mod" (asked which: the recorded seasons mod,
+  BelialClover/pokeemerald `seasons`, has only seasonal palettes, no falling leaves; our leaves were made 2026-10-17 -
+  no answer yet). 22:26: "yes you can do 3D, dont lie" - he was right: GitHub release downloads work here (only the
+  source-archive URL was refused), Wine 10 installed, 3D runs under Wine with software OpenGL. Leaves done the
+  Emerald 3DS way (as its snow): not cards in the 3D world; drawn over the 3D view at their screen place, under the
+  text, every 240x160 across the whole view (sdl2.c DrawLeafOverlay, wally_journey.c
+  WallyJourney_FallingLeavesForOverlay, voxel3d_pc.c, wide_view.c - the 2D wide view repeats them into its margins
+  too). Same thickness as before (10 per 240x160), so a wider view has more. Pictures/video sent; not published
+  until he OKs it.

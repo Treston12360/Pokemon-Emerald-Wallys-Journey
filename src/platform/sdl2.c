@@ -1148,6 +1148,92 @@ static void ResTargetAverage(SDL_Texture *texture, int texW, int outW)
     SDL_GL_UnbindTexture(texture);
 }
 
+/* POLISH (Brennan 2026-11-28 22:11 / 22:15, the falling leaves in 3D, "do it how ever the mod does it"): Emerald 3DS
+ * draws the game's own drifting weather sprites over the 3D view at their screen place, under the text, carried
+ * across the whole view (wally_journey.c WallyJourney_FallingLeavesForOverlay). Taken in VDraw (the game is still
+ * then), drawn in DrawFieldScene over the 3D world, every 240x160 across the screen, slid with the camera between
+ * game frames as the 2D map is. (No longer cards in the world: voxel3d_pc.c.) */
+#define LEAF_OVERLAY_MAX 32
+static s16 sLeafXY[2 * LEAF_OVERLAY_MAX];
+static u8 sLeafLook[LEAF_OVERLAY_MAX];
+static u32 sLeafCount;
+static u16 sLeafColours[16], sLeafColoursDrawn[16];
+static const u8 *sLeafGfx;
+static int sLeafGbaX, sLeafGbaY, sLeafCamX, sLeafCamY, sLeafPrevCamX, sLeafPrevCamY;
+static bool sLeafCamOk;
+static SDL_Texture *sLeafTexture;
+
+static void TakeLeafOverlay(void)
+{
+    extern u32 WallyJourney_FallingLeavesForOverlay(s16 *xy, u8 *look, u32 max, const u8 **gfx, u16 *colours);
+    sLeafCount = sFrameInfo.mode == WIDE_VIEW_FIELD
+               ? WallyJourney_FallingLeavesForOverlay(sLeafXY, sLeafLook, LEAF_OVERLAY_MAX, &sLeafGfx, sLeafColours) : 0;
+    sLeafGbaX = sFrameInfo.gbaX;
+    sLeafGbaY = sFrameInfo.gbaY;
+    sLeafPrevCamX = sLeafCamX;
+    sLeafPrevCamY = sLeafCamY;
+    sLeafCamX = sFrameInfo.camX;
+    sLeafCamY = sFrameInfo.camY;
+    sLeafCamOk = abs(sLeafCamX - sLeafPrevCamX) <= 16 && abs(sLeafCamY - sLeafPrevCamY) <= 16;
+}
+
+static void DrawLeafOverlay(double t, int outW, int outH, float z, float baseX, float baseY)
+{
+    float shiftX = 0, shiftY = 0;
+    if (sLeafCount == 0 || sLeafGfx == NULL || z <= 0.0f)
+        return;
+    if (sLeafTexture == NULL)
+    {
+        sLeafTexture = SDL_CreateTexture(sdlRenderer, SDL_PIXELFORMAT_ARGB8888, SDL_TEXTUREACCESS_STREAMING, 16, 8);
+        if (sLeafTexture == NULL)
+            return;
+        SDL_SetTextureBlendMode(sLeafTexture, SDL_BLENDMODE_BLEND);
+        SDL_SetTextureScaleMode(sLeafTexture, SDL_ScaleModeNearest);
+        memset(sLeafColoursDrawn, 0xFF, sizeof(sLeafColoursDrawn));
+    }
+    if (memcmp(sLeafColours, sLeafColoursDrawn, sizeof(sLeafColours)) != 0)
+    {
+        // the two 8x8 4bpp pictures side by side, colour 0 see-through
+        Uint32 px[16 * 8];
+        for (int f = 0; f < 2; f++)
+            for (int y = 0; y < 8; y++)
+                for (int x = 0; x < 8; x++)
+                {
+                    u8 b = sLeafGfx[f * 32 + y * 4 + x / 2];
+                    u8 c = (x & 1) ? b >> 4 : b & 15;
+                    u16 col = sLeafColours[c];
+                    Uint32 r = (col & 31) << 3, g = ((col >> 5) & 31) << 3, bl = ((col >> 10) & 31) << 3;
+                    px[y * 16 + f * 8 + x] = c == 0 ? 0 : 0xFF000000u | (r | r >> 5) << 16 | (g | g >> 5) << 8 | (bl | bl >> 5);
+                }
+        SDL_UpdateTexture(sLeafTexture, NULL, px, 16 * sizeof(Uint32));
+        memcpy(sLeafColoursDrawn, sLeafColours, sizeof(sLeafColours));
+    }
+    if (sLeafCamOk && sPlatformSettings[PLATFORM_SETTING_SMOOTH])
+    {
+        shiftX = (float)((1.0 - t) * (sLeafCamX - sLeafPrevCamX));
+        shiftY = (float)((1.0 - t) * (sLeafCamY - sLeafPrevCamY));
+    }
+    {
+        // the GBA screen's top-left on the output, and the screen's edges in GBA pixels
+        float ox = baseX + (sLeafGbaX + shiftX) * z, oy = baseY + (sLeafGbaY + shiftY) * z;
+        float left = -ox / z - 8, right = (outW - ox) / z, top = -oy / z - 8, bottom = (outH - oy) / z;
+        for (u32 i = 0; i < sLeafCount; i++)
+        {
+            int x0 = ((sLeafXY[2 * i] % DISPLAY_WIDTH) + DISPLAY_WIDTH) % DISPLAY_WIDTH;
+            int y0 = ((sLeafXY[2 * i + 1] % DISPLAY_HEIGHT) + DISPLAY_HEIGHT) % DISPLAY_HEIGHT;
+            SDL_Rect src = {(sLeafLook[i] & 1) * 8, 0, 8, 8};
+            SDL_RendererFlip flip = ((sLeafLook[i] & 2) ? SDL_FLIP_HORIZONTAL : 0) | ((sLeafLook[i] & 4) ? SDL_FLIP_VERTICAL : 0);
+            int kx0 = (int)floorf((left - x0) / DISPLAY_WIDTH), ky0 = (int)floorf((top - y0) / DISPLAY_HEIGHT);
+            for (int ky = ky0; y0 + ky * DISPLAY_HEIGHT < bottom; ky++)
+                for (int kx = kx0; x0 + kx * DISPLAY_WIDTH < right; kx++)
+                {
+                    SDL_FRect dst = {ox + (x0 + kx * DISPLAY_WIDTH) * z, oy + (y0 + ky * DISPLAY_HEIGHT) * z, 8 * z, 8 * z};
+                    SDL_RenderCopyExF(sdlRenderer, sLeafTexture, &src, &dst, 0.0, NULL, flip);
+                }
+        }
+    }
+}
+
 static void DrawFieldScene(double t, int outW, int outH)
 {
     float z = sFieldZ;
@@ -1184,6 +1270,7 @@ static void DrawFieldScene(double t, int outW, int outH)
         // The 3D world fills the screen; the UI layer goes over it below.
         SDL_Rect whole = {0, 0, outW, outH};
         SDL_RenderCopy(sdlRenderer, sdl3DTexture, NULL, &whole);
+        DrawLeafOverlay(t, outW, outH, z, baseX, baseY);   // (the falling leaves over it, as Emerald 3DS's snow)
     }
     else
     {
@@ -3918,6 +4005,7 @@ void VDraw(SDL_Texture *texture)
         STALL_GL(SDL_UpdateTexture(sdlUiTexture, &area, uiImage, fullW * sizeof(Uint32)));
         }
     }
+    TakeLeafOverlay();
     if (sFrameInfo.margin > 0)
     {
         for (int i = 0; i < fullW * fullH; i++)

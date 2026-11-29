@@ -217,10 +217,12 @@ void Voxel3D_SetSettings(bool on, int pitch, int zoom)
         sVoxelZoom = zoom;
 }
 
-// Weather sprites are drawn over the view, not as cards in the world: on PC the screen-space ones.
+// Weather sprites are drawn over the view, not as cards in the world: on PC the screen-space ones, and the falling
+// leaves (Brennan 2026-11-28 22:11; drawn over the view by sdl2.c as Emerald 3DS draws its snow - wally_journey.c).
+bool8 WallyJourney_IsFallingLeafSprite(const struct Sprite *sprite);
 bool8 CtrSprite_IsVoxelWeather(const struct Sprite *sprite)
 {
-    return !sprite->coordOffsetEnabled;
+    return !sprite->coordOffsetEnabled || WallyJourney_IsFallingLeafSprite(sprite);
 }
 
 bool8 CtrSprite_IsVoxelCloud(const struct Sprite *sprite)

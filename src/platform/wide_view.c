@@ -628,9 +628,18 @@ static void SortKeys(u64 *keys, int n)
 // Weather particles (rain, snow, ash, fog, sandstorm) are made for the 240x160 screen. They are
 // laid out in a repeating pattern, so the wide view repeats them into the margins. Clouds and
 // bubbles follow the map and are left alone.
+bool8 WallyJourney_IsFallingLeafSprite(const struct Sprite *sprite); // wally_journey.c
 static bool GetWeatherRepeat(const struct Sprite *sprite, s32 *periodX, s32 *periodY)
 {
     const struct SpriteTemplate *t = sprite->template;
+    // The falling leaves too (Brennan 2026-11-28 22:11, as Emerald 3DS carries its snow across the view): they drift
+    // over the GBA screen only, so a wide view had them in its middle alone.
+    if (WallyJourney_IsFallingLeafSprite(sprite))
+    {
+        *periodX = DISPLAY_WIDTH;
+        *periodY = DISPLAY_HEIGHT;
+        return true;
+    }
     if (t == NULL || sprite->coordOffsetEnabled)
         return false;
     if (t->paletteTag != PALTAG_WEATHER && t->paletteTag != PALTAG_WEATHER_2)
@@ -938,10 +947,14 @@ static void BuildWideSprites(void)
             if (y >= DISPLAY_HEIGHT)
                 y -= 256;
             AddSpriteOam(sprite, &oam, x, y, false);
-            for (int ry = -1; ry <= 1; ry++)
-                for (int rx = -1; rx <= 1; rx++)
-                    if (rx || ry)
-                        AddSpriteOam(sprite, &oam, x + rx * px, y + ry * py, true);
+            {
+                // as many repeats as the view's margins need (a view zoomed far out is wider than 3 screens)
+                int nx = 1 + (gWjPcViewPadX + WIDE_VIEW_SMOOTH_MARGIN) / px, ny = 1 + (gWjPcViewPadY + WIDE_VIEW_SMOOTH_MARGIN) / py;
+                for (int ry = -ny; ry <= ny; ry++)
+                    for (int rx = -nx; rx <= nx; rx++)
+                        if (rx || ry)
+                            AddSpriteOam(sprite, &oam, x + rx * px, y + ry * py, true);
+            }
         }
         else
         {

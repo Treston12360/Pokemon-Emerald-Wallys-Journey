@@ -2071,6 +2071,46 @@ void WallyJourney_UpdateFallingLeaves(void)
 #undef tLeafBreeze
 
 #ifdef PORTABLE
+/* POLISH (Brennan 2026-11-28 22:11: "add where more leaves appear and whenever sped up they dont disappear or look
+ * like teleporting across the screen"; 22:15 "do it how ever the mod does it"): in the 3D view the leaves were
+ * cards stood in the world (voxel_entities.c), so they slid along the ground, jumped back ahead of the player and
+ * were dropped when the cards ran out. Emerald 3DS draws the game's own drifting weather sprites (its snow) over the
+ * 3D view at their screen place, under the text, carried across the whole wide view (sprite.c IsVoxelWeatherSprite,
+ * 3ds_video.c ComposeVoxelOverlay; voxel_world.c: snow is VOXEL_WEATHER_PARTICLES, "the weather's own snow fills
+ * the air instead"). The leaves do the same now: not cards (voxel3d_pc.c CtrSprite_IsVoxelWeather), drawn over the
+ * 3D view by sdl2.c from this list, and repeated every 240x160 across the view (2D: wide_view.c, as rain and snow),
+ * so a wider view has more of them at the same thickness. */
+bool8 WallyJourney_IsFallingLeafSprite(const struct Sprite *sprite)
+{
+    return sprite->inUse && sprite->callback == UpdateFallingLeaf;
+}
+
+// The leaves for the 3D view's overlay: screen place (the GBA screen's, camera included), picture 0/1, flips; their
+// 4bpp pictures (2 of 8x8) and 16 colours as the screen shows them now (day/night and weather tints).
+u32 WallyJourney_FallingLeavesForOverlay(s16 *xy, u8 *look, u32 max, const u8 **gfx, u16 *colours)
+{
+    u32 i, n = 0;
+    u8 pal = IndexOfSpritePaletteTag(TAG_WALLY_FALLING_LEAF);
+    *gfx = (const u8 *)sFallingLeafGfx;
+    if (pal == 0xFF)
+        return 0;
+    for (i = 0; i < 16; i++)
+        colours[i] = gPlttBufferFaded[OBJ_PLTT_ID(pal) + i];
+    for (i = 0; i < MAX_SPRITES && n < max; i++)
+    {
+        struct Sprite *sprite = &gSprites[i];
+        const union AnimCmd *cmd;
+        if (!sprite->inUse || sprite->invisible || sprite->callback != UpdateFallingLeaf)
+            continue;
+        xy[2 * n] = sprite->x + sprite->x2 + sprite->centerToCornerVecX + gSpriteCoordOffsetX;
+        xy[2 * n + 1] = sprite->y + sprite->y2 + sprite->centerToCornerVecY + gSpriteCoordOffsetY;
+        cmd = &sprite->anims[sprite->animNum][sprite->animCmdIndex];
+        look[n] = (cmd->frame.imageValue & 1) | ((sprite->oam.matrixNum & 8) ? 2 : 0) | ((sprite->oam.matrixNum & 16) ? 4 : 0);
+        n++;
+    }
+    return n;
+}
+
 // (test aid, POLISH: the falling leaves on screen, for the test script's "leaflog")
 u32 WallyJourney_FallingLeafLog(s16 *xy, u32 max)
 {
