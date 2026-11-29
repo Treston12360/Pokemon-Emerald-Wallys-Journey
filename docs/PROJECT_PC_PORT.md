@@ -202,6 +202,17 @@ controller mapping (owner confirmed it works) and the bad-read fixes. **Next: st
 - Wine for testing: `curl -L` the Kron4ek/Wine-Builds `wine-10.0-amd64-wow64.tar.xz` release (runs 32-bit .exe with
   no 32-bit Linux libraries), `WINEDLLOVERRIDES="mscoree,mshtml="` to skip Mono/Gecko, run under `xvfb-run`.
 - If a machine has gcc-multilib + 32-bit SDL2 and mingw-w64 + Wine, the original commands still work.
+- **Rebuilt 2026-11-28 on a machine with Ubuntu's clang/lld 18 and no Wine (only GitHub reachable, by git):** musl
+  1.2.5 (kraj/musl) built with `clang --target=i686-linux-musl` into /opt/xtc/i686-musl (PAGE_SIZE/PAGESIZE defines
+  removed), compiler-rt builtins (llvm-project llvmorg-18.1.3, sparse clone of `compiler-rt`, `cmake` on
+  `compiler-rt/lib/builtins`) copied as `lib/fakegcc/libgcc.a` (+ empty libgcc_eh.a, crtbegin/crtend from the same
+  build); SDL2 2.30.9 (X11/Wayland/sound servers off; `SDL_OPENGL/OPENGLES=ON` so the headers carry GL) and SDL2_image
+  2.8.2 (stb backend) static. Windows: no llvm-mingw build - mingw-w64 v12.0.0 headers + CRT (i686, msvcrt) built with
+  the system clang into /opt/llvm-mingw/i686-w64-mingw32, compiler-rt builtins for i686-w64-mingw32 as its libgcc.a,
+  wrappers /opt/llvm-mingw/bin/i686-w64-mingw32-{clang,gcc,windres,ar,...} (`clang --target=i686-w64-mingw32
+  --sysroot=... -fuse-ld=lld -rtlib=libgcc`), SDL2/SDL2_image static into /opt/xtc/i686-mingw. The GBA data step with
+  no arm-none-eabi: a shim `arm-none-eabi-cpp` -> `cpp` and `make -k release` (only the ROM's own compiles fail).
+  With no Wine, two-game tests run on the Linux build: `tools/tandem/t5/run_t6_linux.sh`.
 
 ## Rules (same as the main project, plus PC ones)
 - **The game is `WallysJourney.exe` (owner 2026-11-13).** No GBA ROM is made, tested, compared or sent. `make

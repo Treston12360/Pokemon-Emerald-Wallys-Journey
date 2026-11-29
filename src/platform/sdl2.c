@@ -28,6 +28,9 @@
 #include "tandem_net.h"   /* Project Tandem T1 (docs/TANDEM_TASKS.md) */
 #include "tandem_save.h"  /* Project Tandem S2: saves on the server */
 #include "tandem_update.h"  /* Project Tandem S3: the game updates itself */
+#ifndef APIENTRY   /* (Windows has it from windows.h; the Linux build needs it for the GL function pointers below) */
+#define APIENTRY
+#endif
 #include "global.h"
 #include "battle_setup.h"
 #include "battle_transition.h"
