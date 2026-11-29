@@ -31,6 +31,8 @@ void TandemLink_SetTradeUnsaved(bool8 unsaved);
 bool8 TandemLink_FirstPlayers(void);
 /* link.c: the game has the link open */
 bool8 Link_PCIsOpen(void);
+bool8 Link_PCBlockRecvIdle(u8 who);       /* link.c: no 14-byte block of that player half in */
+void Link_PCSetBlockReceived(u8 who);    /* link.c: a whole block of that player is in gBlockRecvBuffer */
 bool8 TandemLink_StandbyText(u8 *dst);   /* "Waiting for NAME to choose..." in a battle with a friend */
 
 /* specials (data/specials.inc, data/scripts/tandem.inc) */

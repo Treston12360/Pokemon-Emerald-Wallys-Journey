@@ -1011,10 +1011,29 @@ u8 BitmaskAllOtherLinkPlayers(void)
     return ((1 << MAX_LINK_PLAYERS) - 1) ^ (1 << mpId);
 }
 
+#ifdef PORTABLE
+// Project Tandem (tandem_link.c TandemLink_FastBlock): a battle's block goes to the friend whole, not 14 bytes a frame
+bool8 TandemLink_FastBlock(const void *src, u16 size);
+// ... and comes in whole: a player's block is put in as the last of its 14-byte pieces would (ProcessRecvCmds), once
+// the one before it was taken and no piece-by-piece block of that player is half in
+bool8 Link_PCBlockRecvIdle(u8 who)
+{
+    return who < MAX_LINK_PLAYERS && sBlockRecv[who].pos >= sBlockRecv[who].size;
+}
+void Link_PCSetBlockReceived(u8 who)
+{
+    SetBlockReceivedFlag(who);
+}
+#endif
+
 bool8 SendBlock(u8 unused, const void *src, u16 size)
 {
     if (gWirelessCommType == TRUE)
         return Rfu_InitBlockSend(src, size);
+#ifdef PORTABLE
+    if (gLinkCallback == NULL && TandemLink_FastBlock(src, size))
+        return TRUE;
+#endif
 
     return InitBlockSend(src, size);
 }

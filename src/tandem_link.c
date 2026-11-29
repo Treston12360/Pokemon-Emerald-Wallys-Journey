@@ -86,6 +86,7 @@ enum
     P2P_LINK_CLOSE,     /* ... closed it: [my open count] */
     P2P_LINK_CMD,       /* the other game's command, to the master: [my open count][the one I know of yours][8 numbers] */
     P2P_LINK_REC,       /* a record, from the master: [my open count][yours][the master's 8 numbers][the other's 8] */
+    P2P_LINK_BLOCK,     /* a piece of a battle's block, whole blocks in order: [my open count][yours][where][block size][bytes] */
 };
 
 #define ASK_TIMEOUT (30 * 60)   /* frames waiting for a yes or no */
@@ -120,6 +121,26 @@ static struct
     u16 mineHead, mineLen, theirsHead, theirsLen;
     u16 mine[LINK_QUEUE][CMD_LENGTH], theirs[LINK_QUEUE][2 * CMD_LENGTH];
 } sLink;
+
+/* Team-up latency (Brennan 2026-11-28 20:07 "any way to improve latency when doing team up battles", 22:53 "continue
+ * on that task"). Each battle message is a link block, and the game sends a block as the GBA cable did: a start, two
+ * frames' wait, then 14 bytes a frame - a move list's block took 10 frames to cross before the network's own delay,
+ * and every message of a turn waited for the one before it. In a link battle a block now goes whole: SendBlock (link.c)
+ * hands it here, it goes to the friend in pieces of the network's message size at once (TandemNet_SendTo; messages from
+ * one player come in the order they were sent), and each game puts it in as the cable's last piece would - mine at once,
+ * as the cable gives the sender its own block too - one block of each player a frame, once the one before was taken
+ * (TryReceiveLinkBattleData takes them every frame). Commands (the records) go as before. WJPC_TANDEM_SLOW_BLOCKS=1:
+ * blocks as before (test aid; both games must use the same). */
+#define FAST_BLOCK_QUEUE 64
+#define FAST_PIECE (TANDEM_P2P_MAX - 8)
+static struct
+{
+    u16 head[2], len[2], waited[2];
+    u16 size[2][FAST_BLOCK_QUEUE];
+    u8 data[2][FAST_BLOCK_QUEUE][BLOCK_BUFFER_SIZE];
+    u16 asmLen, asmSize;              /* the friend's block coming in */
+    u8 asmData[BLOCK_BUFFER_SIZE];
+} sFast;
 
 static u8 sAskActivity;                 /* what a friend asking me wants (TANDEM_ACTIVITY_*) */
 static u8 sSessionActivity;             /* what the link being set up is for */
@@ -176,6 +197,79 @@ static void SendGen(u8 kind)
     TandemNet_SendTo(sLink.peer, kind, b, sizeof(b));
 }
 
+static void ResetFastBlocks(void)
+{
+    memset(sFast.head, 0, sizeof(sFast.head));
+    memset(sFast.len, 0, sizeof(sFast.len));
+    memset(sFast.waited, 0, sizeof(sFast.waited));
+    sFast.asmLen = sFast.asmSize = 0;
+}
+
+static void QueueFastBlock(u8 who, const u8 *data, u16 size)
+{
+    u16 at;
+    if (who > 1 || size == 0 || size > BLOCK_BUFFER_SIZE)
+        return;
+    if (sFast.len[who] >= FAST_BLOCK_QUEUE)
+    {
+        sLink.overflow = TRUE;
+        return;
+    }
+    at = (sFast.head[who] + sFast.len[who]) % FAST_BLOCK_QUEUE;
+    memcpy(sFast.data[who][at], data, size);
+    sFast.size[who][at] = size;
+    sFast.len[who]++;
+}
+
+bool8 TandemLink_FastBlock(const void *src, u16 size)
+{
+    static int sSlow = -1;
+    u8 b[TANDEM_P2P_MAX];
+    u16 off;
+    if (sSlow < 0)
+        sSlow = getenv("WJPC_TANDEM_SLOW_BLOCKS") != NULL;
+    if (sSlow || !sLink.active || !sLink.established || !(gBattleTypeFlags & BATTLE_TYPE_LINK_IN_BATTLE)
+     || size == 0 || size > BLOCK_BUFFER_SIZE)
+        return FALSE;
+    for (off = 0; off < size; off += FAST_PIECE)
+    {
+        u16 n = size - off < FAST_PIECE ? size - off : FAST_PIECE;
+        Put16(b, sLink.myGen);
+        Put16(b + 2, sLink.peerGen);
+        Put16(b + 4, off);
+        Put16(b + 6, size);
+        memcpy(b + 8, (const u8 *)src + off, n);
+        if (!TandemNet_SendTo(sLink.peer, P2P_LINK_BLOCK, b, 8 + n))
+            sLink.overflow = TRUE;
+    }
+    QueueFastBlock(sLink.myId, src, size);   /* (mine, as the cable gives the sender its own block) */
+    LINK_LOG("block %u bytes sent whole: buffer %u battler %u cmd %u\n", size, ((const u8 *)src)[0], ((const u8 *)src)[1],
+             size > 8 ? ((const u8 *)src)[8] : 0);
+    return TRUE;
+}
+
+/* each player's next whole block, when the game took the one before (and no 14-byte one of theirs is half in) */
+static void DeliverFastBlocks(void)
+{
+    u8 who;
+    for (who = 0; who < 2; who++)
+    {
+        u16 at;
+        if (sFast.len[who] == 0 || (GetBlockReceivedStatus() & (1 << who)))
+            continue;
+        if (!Link_PCBlockRecvIdle(who) && ++sFast.waited[who] < 30)
+            continue;
+        at = sFast.head[who];
+        LINK_LOG("block of player %u in: buffer %u battler %u cmd %u (%u waiting)\n", who, sFast.data[who][at][0],
+                 sFast.data[who][at][1], sFast.size[who][at] > 8 ? sFast.data[who][at][8] : 0, sFast.len[who] - 1);
+        memcpy(gBlockRecvBuffer[who], sFast.data[who][at], sFast.size[who][at]);
+        Link_PCSetBlockReceived(who);
+        sFast.head[who] = (at + 1) % FAST_BLOCK_QUEUE;
+        sFast.len[who]--;
+        sFast.waited[who] = 0;
+    }
+}
+
 /* everything that came: trade questions and answers, the friend's link */
 static void Pump(void)
 {
@@ -187,7 +281,7 @@ static void Pump(void)
     {
         if (from >= TANDEM_MAX_PLAYERS)
             continue;
-        if (kind != P2P_LINK_CMD && kind != P2P_LINK_REC)
+        if (kind != P2P_LINK_CMD && kind != P2P_LINK_REC && kind != P2P_LINK_BLOCK)
             LINK_LOG("from %u: kind %u (%d bytes)\n", from, kind, len);
         switch (kind)
         {
@@ -252,6 +346,29 @@ static void Pump(void)
             if (sLink.active && from == sLink.peer && len >= 2 && Get16(buf) == sLink.peerGen)
                 sLink.peerOpen = FALSE;
             break;
+        case P2P_LINK_BLOCK:
+            /* (a piece of the friend's block, from their latest opening, sent connected to my current one) */
+            if (sLink.active && sLink.myOpen && from == sLink.peer && len >= 8
+             && Get16(buf) == sLink.peerGen && Get16(buf + 2) == sLink.myGen)
+            {
+                u16 off = Get16(buf + 4), size = Get16(buf + 6), n = len - 8;
+                if (off == 0)
+                    sFast.asmLen = 0, sFast.asmSize = size;
+                if (off != sFast.asmLen || size != sFast.asmSize || size > BLOCK_BUFFER_SIZE || off + n > size)
+                {
+                    LINK_LOG("block piece out of order (at %u, have %u of %u)\n", off, sFast.asmLen, sFast.asmSize);
+                    sLink.overflow = TRUE;
+                    break;
+                }
+                memcpy(sFast.asmData + off, buf + 8, n);
+                sFast.asmLen += n;
+                if (sFast.asmLen == size)
+                {
+                    QueueFastBlock(sLink.myId ^ 1, sFast.asmData, size);
+                    sFast.asmLen = sFast.asmSize = 0;
+                }
+            }
+            break;
         case P2P_LINK_CMD:
         case P2P_LINK_REC:
             /* (only from the friend's latest opening, sent connected to my current one; commands to the master,
@@ -303,6 +420,7 @@ static void LinkFrame(void)
         sLink.established = FALSE;
         sLink.openWait = 0;
         sLink.mineLen = sLink.theirsLen = 0;
+        ResetFastBlocks();
         SendGen(P2P_LINK_OPEN);
         LINK_LOG("my link opened (%u)\n", sLink.myGen);
     }
@@ -435,6 +553,7 @@ static void LinkFrame(void)
         sLink.theirsLen--;
         nothing = !RecordHasCommand(&gRecvCmds[0][0]);
     }
+    DeliverFastBlocks();
     status = sLink.myId | (2 << LINK_STAT_PLAYER_COUNT_SHIFT) | LINK_STAT_CONN_ESTABLISHED;
     if (sLink.myId == 0)
         status |= LINK_STAT_MASTER;
