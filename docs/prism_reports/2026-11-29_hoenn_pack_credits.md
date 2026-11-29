@@ -26,3 +26,14 @@ the full packs need a log-in to download, so nothing below is a pixel match.
 ## Not done / needs Brennan
 - A pixel match needs the full izzyvicious pack (and Kyle-Dove's sheet at full size): DeviantArt log-in.
 - No credit line is final until Brennan decides.
+
+## Better lead (17:4x): PokeCommunity "Playable Character Community Project" (thread 414973)
+- A base commissioned from **iametrine** with walking, running, cycling, fishing, **watering**, field move and surfing
+  frames in Gen IV (DS) style; no acro bike (27 more frames per character), diving left to a palette tint. Made for
+  pokeemerald (links the pret/pokeemerald "Adding new overworlds" wiki page).
+- "Unless otherwise stated, all these overworlds were create by **Kyle-Dove**." No other terms written on the page.
+- Complete characters include **Brendan (E and RS), May (E and RS)**, Wally, Prof Birch, Mr Stone, Mr Briney, Scott,
+  Lanette, Mom, every Hoenn gym leader (Winona too), the Elite Four, Team Aqua and Magma (**Archie, Maxie**, admins,
+  grunts), the Frontier Brains and about 60 trainer classes - every one of the 19 has a candidate here.
+- Sheets are on imgur (one link per character); this machine cannot download them (no network for the shell).
+- Not yet compared with the 19: needs the images.
