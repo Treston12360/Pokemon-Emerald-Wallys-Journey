@@ -141,3 +141,12 @@ anything until we have a finished product"
 - Trainer pictures: the game's are already DS-style art at 64x64 (some a different design from B2W2/BW); the BW/B2W2
   originals have more pixels (Roxanne 40x74 vs 33x54 today). Showdown's are stills; B2W2's animated trainer pictures
   are not on GitHub either. Picture 23.
+- 17:16 Brennan attached the Black 2/White 2 **player** sheets, Nate and Rosa (kept on the work machine,
+  /home/claude/prism_src/b2w2/nate.png, rosa.png; rippers Dazz and redblueyellow, no credit required). The game has
+  Nate and Rosa outfits today (graphics/object_events/pics/people/wj_outfits/). Picture 34 / video 35 compare them.
+  The sheets have walk, run, bike, Poke Ball throw, fishing and an arms-out pose (maybe surfing - not confirmed).
+  They have NO acro bike, watering, decorating or underwater frames. Asked Brennan what to do with those and with the
+  other 18 outfits.
+- 17:17 Brennan OK'd searching DeviantArt (in his built-in browser) for the artists of the 19 PokeMMO Hoenn sheets;
+  stop and hand over at any sign-in or bot check.
+

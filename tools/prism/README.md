@@ -82,3 +82,13 @@ writes fanmade_N.png (game | DIEGO | COMMUNITY | TAIGA | ZAFFRE) and fanmade.md.
 The sheets are kept on the work machine in /home/claude/prism_src/pokemmo_hoenn/ (NN_<name>.png; Liza/Tate, Birch and
 Archie named by look). 4x4 frames, rows down/left/right/up, drawn at 2x (halved here); Sidney's and Archie's are resized
 copies (not a clean 2x). Walking only - no running, bike, surf or fishing frames.
+
+## mockup_player_outfit.py - Nate and Rosa outfits today vs Brennan's Black 2/White 2 player sheets (attached 17:16)
+    python3 -I mockup_player_outfit.py REPO B2W2_DIR OUTDIR
+B2W2_DIR holds nate.png and rosa.png (364x724, kept on the work machine in /home/claude/prism_src/b2w2/; ripped by
+Dazz and redblueyellow, "no credit required/needed"). 32x32 cells on magenta, 33-px grid; rows up, down, left, right.
+Walk cols 0-2, run cols 4-6, bike cols 8-10, row 11 Poke Ball throw, rows 12-15 an arms-out pose (not confirmed to be
+the surfing pose), fishing 64x64 cells from y=529 on a 65-px grid (row 1 faces down). Writes outfits_compare.png
+(every action, today | B2W2) and outfit_walk/ frames (walk, run, bike facing down then left) for the video.
+Today's frame order: normal 0 down, 1 up, 2 left, 3-4 down steps, 9+ running; surfing 0/1 down, 2/3 up, 4/5 left;
+fishing 0-3 left, 4-7 up, 8-11 down.
