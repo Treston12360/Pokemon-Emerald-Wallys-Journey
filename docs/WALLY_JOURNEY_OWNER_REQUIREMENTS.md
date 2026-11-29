@@ -2030,3 +2030,8 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   remove consideration for everything thats not already in the game sprite wise black/white style sprites and
   scarlet/violet sprites." So: a toggle with three sprite styles - **Now (the game's current sprites) / Black-White /
   Scarlet-Violet**; options B (Showdown 3D GIFs), C (smoothing), D (HOME renders) and A+C are dropped.
+- 2026-11-29 16:1x Brennan (Prism, answers on the toggle): "lets just stick to black/white and what it is now." and,
+  on shipping the Scarlet/Violet set, "we are not doing this anymore." So the toggle is **Now / Black-White** only;
+  Scarlet/Violet is dropped. On the 157 Black/White sprites that don't move he asked "how does pokemon showdown handle
+  this?" - answered from the Showdown client (battle-dex.ts getSpriteData): with Black/White sprites on, it uses the
+  animated gen5ani GIF when one exists, otherwise the still gen5 PNG - no added movement.
