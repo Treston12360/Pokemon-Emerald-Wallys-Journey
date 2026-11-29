@@ -2023,3 +2023,5 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   animated"** (Gen 5 Black/White-style 96x96 animated sprites, fronts/backs/shiny; told before choosing: not sharper
   than today, Gen 6+ community sprites can be less detailed, Gen 8-9 mostly not animated). The 18.5% sideways stretch
   of the battle picture (widescreen, lockAspect=0): **"Show me both"** - stretched vs true shape, pictures first.
+- 2026-11-29 16:0x Brennan (Prism P1, after 11/12/13 stretched vs true-shape pictures): new battle sprites keep their
+  **"True shape"** (not the battle picture's 18.5% sideways stretch; HP boxes and text unchanged).

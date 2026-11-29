@@ -95,5 +95,5 @@ anything until we have a finished product"
 ## Open questions for Brennan
 (asked with pictures as each phase starts)
 - 2026-11-29 15:4x (P1): which look for battle Pokémon? **Answered 15:5x: "A: Black/White animated".** Keep the
-  battle picture's 8 x 6.75 stretch or true shape? **Answered: "Show me both"** (side-by-side pictures next).
+  battle picture's 8 x 6.75 stretch or true shape? "Show me both" -> pictures 11/12/13 -> **"True shape"** (16:0x).
   (Cries, trainers/player/NPCs and followers come next, with their own pictures.)
