@@ -519,6 +519,8 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gTandemFriendOwPal[0],                 OBJ_EVENT_PAL_TAG_TANDEM_FRIEND + 0}, // Project Tandem: friends' outfits
     {gTandemFriendOwPal[1],                 OBJ_EVENT_PAL_TAG_TANDEM_FRIEND + 1},
     {gTandemFriendOwPal[2],                 OBJ_EVENT_PAL_TAG_TANDEM_FRIEND + 2},
+    {gTandemFriendOwPal[3],                 OBJ_EVENT_PAL_TAG_TANDEM_FRIEND + 3},
+    {gTandemFriendOwPal[4],                 OBJ_EVENT_PAL_TAG_TANDEM_FRIEND + 4},
     {gObjectEventPal_BrendanReflection,     OBJ_EVENT_PAL_TAG_BRENDAN_REFLECTION},
     {gObjectEventPal_BridgeReflection,      OBJ_EVENT_PAL_TAG_BRIDGE_REFLECTION},
     {gObjectEventPal_PlayerUnderwater,      OBJ_EVENT_PAL_TAG_PLAYER_UNDERWATER},

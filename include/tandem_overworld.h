@@ -3,15 +3,16 @@
 
 /* Project Tandem T2 (src/tandem_overworld.c): friends drawn as characters ("ghosts") on my map */
 
-/* local ids of the ghosts, one per player number (245-247: free - the link-cable rooms' players take 240-244
- * (OBJ_EVENT_ID_DYNAMIC_BASE + player), the overworld encounters start at 249) */
-#define TANDEM_GHOST_LOCALID(slot) (245 + (slot))
-/* local ids of their following Pokemon (232-234: free - map people use 1-64, the camera 127, the Berry Blender's
- * players start at 236) */
-#define TANDEM_FOLLOWER_LOCALID(slot) (232 + (slot))
+/* local ids of the ghosts, one per player number, and of their following Pokemon: 222-226 and 227-231 (free - map
+ * people use 1-64 (the most on a map: 47), the camera 127, the Berry Blender's players 236-240, the link-cable rooms'
+ * players 240-244 (OBJ_EVENT_ID_DYNAMIC_BASE + player), the overworld encounters 249-252). 5 players (2026-11-28
+ * 17:11) didn't fit the old 245-247 / 232-234. Nothing finds a ghost by local id through the map (Tandem's own
+ * FindLocalId; A on one goes by the object itself), so below 0xF0 is fine. */
+#define TANDEM_OW_PLAYERS 5   /* (= TANDEM_MAX_PLAYERS, platform/tandem_net.h; checked in tandem_overworld.c) */
+#define TANDEM_GHOST_LOCALID(slot) (222 + (slot))
+#define TANDEM_FOLLOWER_LOCALID(slot) (227 + (slot))
 /* a friend or their Pokemon */
-#define TANDEM_IS_GHOST_LOCALID(id) (((id) >= TANDEM_GHOST_LOCALID(0) && (id) <= TANDEM_GHOST_LOCALID(2)) \
-                                  || ((id) >= TANDEM_FOLLOWER_LOCALID(0) && (id) <= TANDEM_FOLLOWER_LOCALID(2)))
+#define TANDEM_IS_GHOST_LOCALID(id) ((id) >= TANDEM_GHOST_LOCALID(0) && (id) <= TANDEM_FOLLOWER_LOCALID(TANDEM_OW_PLAYERS - 1))
 
 /* once an overworld frame; does nothing unless connected */
 void TandemOverworld_Update(void);
@@ -24,7 +25,7 @@ const u8 *TandemOverworld_GhostScript(const struct ObjectEvent *objectEvent);
 bool8 TandemOverworld_FriendCardBadges(u8 *badgeCount);
 /* T4: friends in their own outfits - their sprites have their own graphics ids (never the Brendan / May ids my
  * outfit replaces) and palettes (OBJ_EVENT_PAL_TAG_TANDEM_FRIEND + slot) */
-extern u16 gTandemFriendOwPal[3][16];
+extern u16 gTandemFriendOwPal[TANDEM_OW_PLAYERS][16];
 bool8 TandemOverworld_IsGhostGfx(u16 graphicsId);
 /* a friend's sprite: their outfit's, or NULL with *graphicsId set to their plain sprite */
 const struct ObjectEventGraphicsInfo *TandemOverworld_GhostGfxInfo(u16 *graphicsId);

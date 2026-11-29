@@ -218,7 +218,7 @@ static bool8 InPeopleView(s16 x, s16 y)
 }
 
 /* the next step of a ghost (a friend or their Pokemon) toward x, y (a tile it is at or next to; else it jumps there) */
-static void StepGhost(struct ObjectEvent *ghost, s16 x, s16 y, u8 facing, u8 speed, u8 elevation)
+static void StepGhost(struct ObjectEvent *ghost, s16 x, s16 y, u8 facing, u8 speed, u8 elevation, bool8 isPet)
 {
     s16 dx = x - ghost->currentCoords.x, dy = y - ghost->currentCoords.y;
     u32 dir;
@@ -236,6 +236,11 @@ static void StepGhost(struct ObjectEvent *ghost, s16 x, s16 y, u8 facing, u8 spe
     dir = dx > 0 ? DIR_EAST : dx < 0 ? DIR_WEST : dy > 0 ? DIR_SOUTH : DIR_NORTH;
     if ((dx == 0 || dy == 0) && (dx * dx + dy * dy) == 1)
     {
+        /* (a Pokemon: walking, or walking fast - its picture has no running or faster steps: those animation numbers are
+         * its Poke Ball's ones, and the friend's Pokemon spun on my screen while they ran - Brennan 2026-11-28 17:11/18:53
+         * "the pokemon behind you spins in a circle": the friend's, on the other screen, in 3D) */
+        if (isPet)
+            speed = speed == 0 ? 0 : 3;
         switch (speed)
         {
         case 1:  action = GetPlayerRunMovementAction(dir); break;
@@ -299,7 +304,7 @@ static void UpdatePet(unsigned slot, const TandemState *to, bool8 snap)
         ObjectEventTurn(pet, facing);
         return;
     }
-    StepGhost(pet, to->followerX, to->followerY, facing, to->speed, to->elevation);
+    StepGhost(pet, to->followerX, to->followerY, facing, to->speed, to->elevation, TRUE);
 }
 
 /* ── T4: friends in their own outfits ────────────────────────────────── */
@@ -310,7 +315,8 @@ static void UpdatePet(unsigned slot, const TandemState *to, bool8 snap)
 #define GHOST_GFX_PER_FRIEND 16
 STATIC_ASSERT(GHOST_GFX_BASE > OBJ_EVENT_GFX_VAR_F && GHOST_GFX_BASE + TANDEM_MAX_PLAYERS * GHOST_GFX_PER_FRIEND <= OBJ_EVENT_MON_FEMALE,
               TandemGhostGfxFree);
-STATIC_ASSERT(TANDEM_MAX_PLAYERS == 3, TandemFriendPalettes);
+STATIC_ASSERT(TANDEM_MAX_PLAYERS == 5 && TANDEM_OW_PLAYERS == TANDEM_MAX_PLAYERS, TandemFriendPalettes);   /* (one palette each: event_object_movement.c sObjectEventSpritePalettes) */
+STATIC_ASSERT(TANDEM_GHOST_LOCALID(TANDEM_MAX_PLAYERS - 1) < TANDEM_FOLLOWER_LOCALID(0) && TANDEM_FOLLOWER_LOCALID(TANDEM_MAX_PLAYERS - 1) < 236, TandemLocalIds);
 static const u16 sPlayerGfx[GHOST_GFX_PER_FRIEND] =
 {
     /* (in the outfits' order: WJ_OUTFIT_GFX_NORMAL ... WJ_OUTFIT_GFX_DECORATING) */
@@ -489,7 +495,7 @@ static void UpdateFriend(unsigned slot)
         /* (placed now, from where my map is now: I may have crossed a border since it came) */
         if (!PlaceOnMyMap(&st, &here))
             return;
-        StepGhost(ghost, here.x, here.y, here.facing, here.speed, here.elevation);
+        StepGhost(ghost, here.x, here.y, here.facing, here.speed, here.elevation, FALSE);
         UpdatePet(slot, &here, FALSE);
     }
 }

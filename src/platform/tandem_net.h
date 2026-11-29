@@ -22,7 +22,9 @@
 #include <stdbool.h>
 #include <stdio.h>
 
-#define TANDEM_MAX_PLAYERS 3
+/* players online at once (on the server: everyone, in any game; Brennan 2026-11-28 17:11 "raise the amount to 5
+ * people" - was 3) */
+#define TANDEM_MAX_PLAYERS 5
 #define TANDEM_DEFAULT_PORT 27015
 /* the server every game connects to from the Online menu, so no player types it (tandemServer= in WallysJourney.cfg
  * or WJPC_TANDEM_SERVER for a test server). Brennan 2026-11-28 16:23: his Bluehost VPS (Standard VPS - NVMe 2,
