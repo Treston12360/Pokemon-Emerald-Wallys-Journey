@@ -2053,3 +2053,7 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
 - 2026-11-29 16:5x Brennan (Prism, after 25/26): overworld people - **"Yes, list matches first"**: check every one of
   the game's overworld people for a Black 2/White 2 match, list them, and Brennan decides the ones with no match.
   Followers stay as they are (already the same art as B2W2).
+- 2026-11-29 17:0x Brennan (Prism, overworld people, after pictures 27/28): people with no Black 2/White 2 match ->
+  **"Find fan-made DS sprites"** (community DS-style versions; he may download packs for Claude). B2W2 matches: **"Only
+  real matches"** - only the same named characters (Hoenn gym leaders, Steven, Wallace, Kanto leaders, Red, Blue,
+  Lance) take B2W2 sprites; the "look-alike" jobs (hiker, sailor, nurse, ...) do not, so they join the fan-made search.
