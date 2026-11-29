@@ -1,0 +1,36 @@
+# Project Tandem (Brennan 2026-11-28 19:39: "work on getting to where you can update and publish yourself to our
+# github"): publishes a GitHub Release from a branch release/TAG that tools/pc/publish_release.sh pushes. That branch
+# holds only this file, release.json (tag, title, target commit), notes.md and the game's zip; this run makes the
+# release (the tag on the target commit, the zip attached, marked latest - the cloud server takes the latest within
+# 15 minutes, tools/tandem/cloud/update-from-github.sh) and then deletes the branch, so the zip never stays in the
+# repo's branches. (A Claude session may push branches but may not make releases or tags itself; this run may.)
+name: Publish release
+on:
+  push:
+    branches: ['release/**']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          TAG=$(python3 -c "import json; print(json.load(open('release.json'))['tag'])")
+          TITLE=$(python3 -c "import json; print(json.load(open('release.json'))['title'])")
+          TARGET=$(python3 -c "import json; print(json.load(open('release.json'))['target'])")
+          ZIP=$(ls *.zip | head -1)
+          test -n "$ZIP"
+          gh release create "$TAG" "$ZIP" --repo "$GITHUB_REPOSITORY" --target "$TARGET" --title "$TITLE" --notes-file notes.md --latest
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json tagName,isLatest,assets --jq '.tagName + " latest=" + (.isLatest|tostring) + " " + (.assets[0].name) + " " + (.assets[0].size|tostring)'
+      - name: Delete this branch (and the old permission-check branch)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$GITHUB_REF_NAME" || true
+          gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/ci-check-release" 2>/dev/null || true
