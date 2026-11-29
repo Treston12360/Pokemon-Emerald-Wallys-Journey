@@ -1961,3 +1961,13 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   tandem battles with trainer whenever choosing moves to use and move between the pokemon to target" - the partner's
   game froze in the target cursor (it thought every Pokemon had fainted: only the host's game runs the battle). Fixed.
   (4) "any way to improve latency when doing team up battles" - open (see TANDEM_TASKS "Team-up latency").
+- 2026-11-28 22:11 Brennan: "the .exe works on my PC" (the v0.12.2 test build started; it then updated itself to the
+  server's v0.12.1 - his stall log says build 19:28 - as the server had only that). v0.12.2 published by Claude 22:13.
+  New: "can you add where more leaves appear and whenever sped up they dont disappear or look like teleporting across
+  the screen"; how many / how in 3D: "just make it look good, reference how the original mod used it, scale when
+  necessary" and "do it how ever the mod does it". Found: in 2D the leaves already keep their speed and count at 1x-5x
+  (leaflog, standing and walking); in 3D (his setting) each leaf is a card stood in the world (voxel_entities.c effect
+  cards), so it slides along the ground, jumps back ahead of the player and is dropped when the card slots run out.
+  Emerald 3DS draws falling weather (snow, rain, ash) over the 3D view at its screen place, under the text boxes,
+  repeated across the wide screen (3ds_video.c ComposeVoxelOverlay, sprite.c IsVoxelWeatherSprite) - the PC port has
+  no such over-the-view weather layer yet. Open: port it for the leaves; this build machine cannot draw the 3D view.
