@@ -512,7 +512,7 @@ Add under each item: what was found, what was changed, files, how to test, what 
 
 ## Brennan's new items, 2026-11-16 08:46 (his words; numbered here by session 014PwRDj)
 
-- [ ] **POL-37. Learn from Emerald 3DS.** "Emerald 3DS doesn't seem to have 3D issues, please research how they
+- [x] **POL-37. Learn from Emerald 3DS.** "Emerald 3DS doesn't seem to have 3D issues, please research how they
       were able to generate everything in 3D so cleanly and use what you learn to help polish our 3D world. please
       review their code to learn how they do it, no guessing or pretending, if you need anything to accomplish
       this please ask me"
@@ -807,7 +807,7 @@ POL-2/3 asked: "One each" (POL-2 out of bounds, POL-3 3D generation).
   code 0, not this change - WJPC_STAIRS_UPRIGHT=1 does the same). Picture: `POL-44_route112_stairs.png`.
   Brennan 2026-11-17 19:33: "i will find more stairs and let you know whenever i have a list." (Other flights wait
   for his list; add each as a row of sStairFlights.)
-- [ ] **POL-37** the Emerald 3DS study (done; its findings are these POLs) - close when Brennan says.
+- [x] **POL-37** the Emerald 3DS study (done; its findings are these POLs) - close when Brennan says.
 
 **B. Out of bounds terrain (the belt past the map's edge, seen when zoomed out)**
 - [x] **POL-2** background trees go up into the sky showing blue.
@@ -1270,3 +1270,4 @@ make it to where if you go all the way to the top and hit up one more time itll 
   A line finder (`polish_reports/2026-11-29_old4/seams.py`, finds his 16 Nov house lines in his picture) found none
   in 136 frames (only lines drawn in the art). Scripts in that folder. Asked Brennan to look in v0.12.4 and send a picture of any still there.
 - 2026-11-29 15:02 Brennan: "close all four" - POL-2, POL-8, POL-28, POL-41 closed (none reproduced on v0.12.4).
+- 2026-11-29 15:03 Brennan: "close it to" - POL-37 closed. The Polish list has no open items.

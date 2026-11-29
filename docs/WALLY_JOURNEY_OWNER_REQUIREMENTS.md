@@ -2011,3 +2011,4 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   4": POL-8 (indoor floor lines at 4K), POL-28 (Petalburg Woods tree-base lines), POL-2 (background trees into the
   sky), POL-41 (Route 119 belt trees, black box west of the Weather Institute).
 - 2026-11-29 15:02 Brennan: "close all four" - POL-2, POL-8, POL-28, POL-41 closed (none reproduced on v0.12.4).
+- 2026-11-29 15:03 Brennan: POL-37 (Emerald 3DS study) closed - "close it to". Polish list clear.
