@@ -1,0 +1,32 @@
+# tools/prism - Project Prism tools (see docs/PRISM_TASKS.md)
+
+All of these only make pictures for Brennan to choose from; nothing here changes the game's art.
+
+## mockup_options.py - side-by-side sheet + animated video of the sprite options
+    python3 -I mockup_options.py REPO POKEAPI_DIR SMOGON_DIR OUTDIR
+    ffmpeg -framerate 30 -i OUTDIR/frames/%04d.png -vf "pad=ceil(iw/2)*2:ceil(ih/2)*2:color=white" \
+           -c:v libx264 -pix_fmt yuv420p -crf 18 OUTDIR/prism_options_animated.mp4
+Columns: Now | A Black/White style (PokeAPI gen5, animated GIF if any) | B Showdown 3D-model GIF (smogon/sprites
+src/models) | C current art, Scale3x | D Pokemon HOME 512x512 render. Species list: MONS at the top.
+
+## mockup_battle.py - the options drawn into a real 3D battle screenshot
+    python3 -I mockup_battle.py NOW.png CLEAN.png REPO POKEAPI_DIR OUTDIR FRONT_FOLDER FRONT_DEX BACK_FOLDER BACK_DEX
+    ffmpeg -framerate 30 -i OUTDIR/anim_A/%04d.png -c:v libx264 -pix_fmt yuv420p -crf 16 OUTDIR/battle_A_animated.mp4
+NOW.png / CLEAN.png come from `prism_battle.txt` run in the Windows game (Wine): the same battle frame with and
+without the two Pokemon pictures (test script command `battlerhide B`, src/platform/sdl2.c - Prism test aid).
+Where the pictures are and how big comes from the pixels that differ between the two shots. The game draws its
+240x160 battle picture stretched to the window (1920x1080: 8 x 6.75 screen pixels a game pixel); replacements are
+drawn at the same height, stretch and place. Colours of the game's own sprites come from each species' normal.pal.
+
+## prism_battle.txt - test script (WJPC_SCRIPT) for the battle shots
+Starts from a save at the title screen, warps to Route 117's grass (warp 0 32 30 16), walks left/right until a wild
+battle starts, presses B through the intro text, waits for FIGHT/BAG/POKEMON/RUN, then `winshot f/battle_now.png`,
+`battlerhide 1`, `battlerhide 0`, `winshot f/battle_clean.png`. Run as Polish runs its Wine tests, with
+WJPC_TEST_WINDOW=1 WJPC_WINDOW=1920x1080 WJPC_3D=1 WJPC_NO_UPDATE=1 WJPC_RTC_EPOCH=1795957200 (midday)
+WJPC_TEST_WINDOW_NOBATTLE=1 (battle frames are only drawn for the winshots - drawing every battle frame under the
+test machine's software OpenGL takes seconds a frame). The settings file was Brennan's (zoom 7, widescreen, 3D
+battles, antialias 4) with the tandemKey line taken out. Which Pokemon you meet is random.
+
+## Downloads used (not in the repo)
+Sparse clones: `git clone --filter=blob:none --sparse https://github.com/PokeAPI/sprites` and
+`https://github.com/smogon/sprites`, then `git sparse-checkout add <files>`. Credits/terms: docs/PRISM_CREDITS.md.

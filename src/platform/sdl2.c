@@ -566,6 +566,17 @@ static bool TestStep(void)
             }
             continue;
         }
+        if (!strcmp(cmd, "battlerhide"))
+        {
+            // battlerhide B (test aid, Project Prism P0/P1): battler B's Pokemon picture hidden (1 = the wild or
+            // the trainer's Pokemon), so a "winshot" shows the battle scene without it - the picture a mock-up
+            // of other sprite art is drawn over. Changes nothing else.
+            extern u8 gBattlerSpriteIds[];
+            int b = atoi(arg1);
+            if (b >= 0 && b < 4 && gBattlerSpriteIds[b] < MAX_SPRITES)
+                gSprites[gBattlerSpriteIds[b]].invisible = TRUE;
+            continue;
+        }
         if (!strcmp(cmd, "ff"))
         {
             // ff N (test aid): fast forward N times, as the real loop does it: only every Nth

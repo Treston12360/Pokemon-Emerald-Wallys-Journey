@@ -55,9 +55,10 @@ anything until we have a finished product"
 | PMD SpriteCollab | Animated small sprites and portraits (Mystery Dungeon style) | Possible source for overworld/follower animation; credits list |
 
 ## Plan (phases; Brennan approves each direction with pictures before the next)
-- [ ] **P0 Audit:** how the PC game draws Pokémon, trainer and people sprites in 2D and in 3D (size on screen at 1080p/
-  1440p/4K, scaling, filtering, palette limits) - pictures + numbers of why they look blurry today.
-- [ ] **P1 Options with mock-ups:** battle sprites (A: Gen 5 BW-style 96x96 animated, every species; B: 3D-model
+- [x] **P0 Audit** (2026-11-29, battle part; trainers/people next): how the PC game draws Pokémon sprites today -
+  findings below ("P0 findings").
+- [ ] **P1 Options with mock-ups** (2026-11-29 15:4x: battle Pokémon options A/B/C/D/A+C sent to Brennan, waiting
+  for his choice): battle sprites (A: Gen 5 BW-style 96x96 animated, every species; B: 3D-model
   renders; C: sharper scaling/upscale of the current art), trainers, overworld people, followers, cries - before/after
   pictures/videos for Brennan to choose from.
 - [ ] **P2 Engine:** the PC build shows bigger, full-colour, many-frame animated sprites (NO LIMITS rule: no 64x64 /
@@ -70,5 +71,29 @@ anything until we have a finished product"
 - [ ] **P7 Full check** (every species in battle, menus, summary, Pokédex, followers; 1080p/1440p/4K), Brennan's OK,
   then merge into `polish` and publish.
 
+## P0 findings (2026-11-29, measured in the Windows game under Wine, 1920x1080, Brennan's settings)
+- **Battles (2D and 3D):** the Pokémon are the game's own 2D battle picture (GBA 240x160), drawn over the 3D scenery
+  (voxel_battle.h). At 1920x1080 that picture is stretched to the window: **8 screen pixels per game pixel across,
+  6.75 down** (Brennan's settings: widescreen=1, lockAspect=0). So a 64x64 sprite is ~512x432 on screen, nearest
+  pixel: the "blur" is big square pixels, plus rows alternating 6/7 pixels tall, plus everything 18.5% wider than
+  drawn. (Measured from battle_now/battle_clean: Spritzee's box 44x43 game pixels = 350x291 screen pixels.)
+- **Overworld 3D:** people and followers are cards with GL_NEAREST textures (voxel_gl.c); at zoom 7 one sprite
+  pixel is ~4 screen pixels, edges get one blended pixel from the 4x anti-aliasing.
+- **The current art is already the best pixel art there is for most species:** the expansion's 64x64 sprites are
+  the Gen 4/5-style art. Ralts is pixel-for-pixel the Black/White sprite (23x38 both). Big Pokémon were shrunk a
+  little to fit 64x64 (Gardevoir 62x64 vs BW 69x73; Corviknight 47x60 vs Smogon's 51x68). For Gen 6+ the community
+  BW-style 96x96 sprites can be *smaller* than ours (Spritzee 36x37 vs ours 44x43). No complete higher-resolution
+  pixel-art set for all species was found.
+- **What really changes sharpness at 1080p+:** higher-resolution art (Pokémon HOME 512x512 renders: every species,
+  shiny too, but front only and not animated), or smoothing filters on the current art (Scale3x/xBR-type, every
+  sprite, no new art), or real 3D models (animated, every angle - a much bigger job; sources are game rips).
+- **Animation:** Black/White sprites (PokeAPI gen5 animated GIFs) animate fully for #1-649 (official) and many
+  later ones (Smogon); Gen 8-9 are mostly still images (Sprigatito: still).
+- Pictures: battle_now / A / C / D / A+C, close-ups, option A animated in the battle, a 4-Pokémon options sheet +
+  video (sent 2026-11-29 15:4x; made with tools/prism/mockup_*.py).
+
 ## Open questions for Brennan
 (asked with pictures as each phase starts)
+- 2026-11-29 15:4x (P1): which look for battle Pokémon (A Black/White animated, C current art smoothed, D HOME
+  renders, A+C, or a mix)? Keep the battle picture's 8 x 6.75 stretch for new sprites, or draw them at their true
+  shape? (Cries, trainers/player/NPCs and followers come next, with their own pictures.)
