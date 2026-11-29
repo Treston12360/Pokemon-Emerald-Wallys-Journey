@@ -1938,3 +1938,9 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   (Claude 014PwRDj makes the GitHub Releases on Treston's repo, tools/pc/make_release.sh.) Merge - "treston said it is
   fine to add to the main game." Server - asked about "a paid server option that is cheap, like the 3$ one" instead of
   waiting for Oracle's free one (options researched and sent; his pick pending).
+- 2026-11-28 17:11 Brennan (Tandem, first real play on the Bluehost server with Treston): "within trainer battle in team
+  up, you cant see what move youre choosing and it is very laggy when moving to another move." "there should be after
+  your teammate picks a move and waiting for your teammate to make a move it should say waiting for player(insert
+  teammate name) to make a move so you know if it has frozen or just waiting on your teammate". "when walking around
+  the pokemon behind you spins in a circle". "after we both chose a move it crashed his game." "raise the amount to 5
+  people" (online at once on the server; was 3). With his stall log (Nov 28 16:25 build, RTX 3060, 2560x1440).
