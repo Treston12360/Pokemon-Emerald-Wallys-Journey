@@ -797,7 +797,8 @@ POL-2/3 asked: "One each" (POL-2 out of bounds, POL-3 3D generation).
   blue"). Crack fill in the final pass (16k-test) - outdoor result not reported yet.
 - [ ] **POL-8** black lines on indoor floors at 4K ("Both": some stay, more while walking). Not reproduced here.
 - [ ] **POL-28** black lines at the base of the trees in Petalburg Woods.
-- [ ] **POL-44** Lavaridge cable-car stairs go straight up instead of staggering.
+- [x] **POL-44** Lavaridge cable-car stairs go straight up instead of staggering. (2026-11-29: superseded by POL-67 -
+  Route 112's flight found and recessed like every other flight; v0.12.4.)
   2026-11-17: Brennan, asked where a sloped flight's room comes from: "Half and half". Done in `voxel_relief.c`
   StairFlights (Route 112 x 20-21 rows 41-43: 6 steps, 8 px tread + 8 px riser, top 24 px into the cliff top, foot
   24 px out onto the path; the 2 cliff-top cells north of it laid shorter). WJPC_STAIRS_UPRIGHT=1 = old. Other
