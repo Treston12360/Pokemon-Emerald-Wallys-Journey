@@ -2057,3 +2057,7 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   **"Find fan-made DS sprites"** (community DS-style versions; he may download packs for Claude). B2W2 matches: **"Only
   real matches"** - only the same named characters (Hoenn gym leaders, Steven, Wallace, Kanto leaders, Red, Blue,
   Lance) take B2W2 sprites; the "look-alike" jobs (hiker, sailor, nurse, ...) do not, so they join the fan-made search.
+- 2026-11-29 17:2x Brennan (Prism, overworld people, after pictures 30): when several fan-made versions exist,
+  **"DIEGO first (BW style)"** - then COMMUNITY, TAIGA, ZAFFRE. The 15 with none (Brendan, May, both rivals, Red/Green/
+  Leaf as players, Quinty Plump, 6 Mauville characters, the R/S little boy): **"Search more packs"** (he may download
+  for Claude).
