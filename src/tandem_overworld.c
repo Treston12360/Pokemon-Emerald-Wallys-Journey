@@ -35,7 +35,10 @@
 
 /* steps waiting to be walked, per friend; more than this behind and the ghost jumps to the latest */
 #define GHOST_QUEUE 16
-#define GHOST_CATCH_UP 6
+/* (Brennan 2026-11-28 20:07/20:08: a friend playing at a faster game speed, or fast-forwarding, jumped about on my screen -
+   "yes do it that way": the steps they are ahead are walked faster instead - 2+ behind: walk-fast pace, 4+ behind:
+   walk-faster pace - and only this far behind does the ghost jump to the latest place) */
+#define GHOST_CATCH_UP 14
 
 static TandemState sPending[TANDEM_MAX_PLAYERS][GHOST_QUEUE];
 static u8 sPendingLen[TANDEM_MAX_PLAYERS];
@@ -240,7 +243,7 @@ static void StepGhost(struct ObjectEvent *ghost, s16 x, s16 y, u8 facing, u8 spe
          * its Poke Ball's ones, and the friend's Pokemon spun on my screen while they ran - Brennan 2026-11-28 17:11/18:53
          * "the pokemon behind you spins in a circle": the friend's, on the other screen, in 3D) */
         if (isPet)
-            speed = speed == 0 ? 0 : 3;
+            speed = speed == 0 ? 0 : speed == 2 ? 2 : 3;   /* (2: catching up - its picture is fixed in PetFastPicture) */
         switch (speed)
         {
         case 1:  action = GetPlayerRunMovementAction(dir); break;
@@ -259,6 +262,20 @@ static void StepGhost(struct ObjectEvent *ghost, s16 x, s16 y, u8 facing, u8 spe
     }
     MoveObjectEventToMapCoords(ghost, x, y);
     ObjectEventTurn(ghost, facing >= DIR_SOUTH && facing <= DIR_EAST ? facing : DIR_SOUTH);
+}
+
+/* A Pokemon's walk-faster steps (a friend catching up, or on the Mach Bike) would show its Poke Ball pictures (its
+ * GO_FASTER/GO_FASTEST animation numbers are those, above): its walk-fast picture instead */
+static void PetFastPicture(unsigned slot)
+{
+    struct ObjectEvent *pet = FindPet(slot);
+    struct Sprite *sprite;
+
+    if (pet == NULL || pet->spriteId >= MAX_SPRITES)
+        return;
+    sprite = &gSprites[pet->spriteId];
+    if (sprite->animNum >= ANIM_STD_GO_FASTER_SOUTH && sprite->animNum <= ANIM_STD_GO_FASTEST_EAST)
+        StartSpriteAnim(sprite, GetMoveDirectionFastAnimNum(pet->movementDirection));
 }
 
 /* the friend's Pokemon: drawn while they have one showing, stepped with them (`to`: placed on my map) */
@@ -405,6 +422,7 @@ static void UpdateFriend(unsigned slot)
     TandemState st, here;
     struct ObjectEvent *ghost;
 
+    PetFastPicture(slot);
     /* everything that came in, in order: new tiles to walk; the latest place kept */
     while (TandemNet_PopState(slot, &st))
     {
@@ -495,6 +513,11 @@ static void UpdateFriend(unsigned slot)
         /* (placed now, from where my map is now: I may have crossed a border since it came) */
         if (!PlaceOnMyMap(&st, &here))
             return;
+        /* (behind them - they play faster than me, or my game was busy: catch up by walking faster, not by jumping) */
+        if (sPendingLen[slot] >= 4)
+            here.speed = 2;
+        else if (sPendingLen[slot] >= 2 && here.speed == 0)
+            here.speed = 3;
         StepGhost(ghost, here.x, here.y, here.facing, here.speed, here.elevation, FALSE);
         UpdatePet(slot, &here, FALSE);
     }
