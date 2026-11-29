@@ -117,4 +117,9 @@ anything until we have a finished product"
 - New sprites at their **true shape** (not the battle picture's 8 x 6.75 stretch); size on screen: the game's sprite
   of that Pokemon gives the height (mock-ups) - to confirm with pictures in P2.
 - Still open: alternate forms (megas, regional forms, ...) - map the game's forms to the BW set, list any missing for
-  Brennan; trainers/player/NPCs, followers and cries - whether they stay in Prism's scope.
+  Brennan.
+
+## Scope (Brennan 16:2x)
+- In: battle Pokémon (above), **trainer battle pictures** (Black/White style; pictures first), **cries** (samples
+  first).
+- To decide after examples: **player + NPC overworld sprites** and **follower Pokémon** in Black/White style.
