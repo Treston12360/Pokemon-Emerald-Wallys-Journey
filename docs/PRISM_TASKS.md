@@ -24,8 +24,12 @@ anything until we have a finished product"
 3. **Sources:** sprites, animations and cries come from existing published resources (official game sprites as served
    by community archives, and community sprite projects). Every source and its artists are credited in
    `docs/PRISM_CREDITS.md`, with each resource's terms (several say "free for non-profit use, credit required").
-   Claude does not draw new Pokémon, trainer or character art itself; where no resource has a sprite, the game keeps
-   its current one (or a technical upscale of it) and the gap is listed for Brennan.
+   Claude does not draw new Pokémon, trainer or character art itself.
+   **Brennan 2026-11-29 15:24: "if we come across not finding a sprite for a Pokemon or Character art, ask me what to
+   do before making a choice. i want to decide if we can try creating one or what other options."** So a missing
+   sprite is never filled in silently: it is listed and Brennan is asked, with the options at hand (another
+   resource or artist's sprite, a conversion of an existing image of it - e.g. a 3D-model render made into a
+   sprite by a script - a sharpened version of the current sprite, keeping the current one, or an artist he finds).
 4. Tools and scripts made for the conversion go in the repo (`tools/prism/`) with a README.
 5. Same repo rules as Polish/Tandem: claim shared files in `docs/WORK_CLAIMS.md`, fetch + rebase before every push,
    never force-push, never touch Project ARIA's work, no Kanto story anywhere.

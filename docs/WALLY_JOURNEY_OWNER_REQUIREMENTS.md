@@ -2017,3 +2017,5 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   trainer/player/NPC sprites; research online, any tools; before/after pictures or videos; ask questions. 15:20: "so
   that we dont update or publish anything until we have a finished product" - branch `prism`, nothing merged or
   published until finished and OK'd. Plan and rules: `docs/PRISM_TASKS.md`.
+- 2026-11-29 15:24 Brennan (Prism): "if we come across not finding a sprite for a Pokemon or Character art, ask me what
+  to do before making a choice. i want to decide if we can try creating one or what other options."
