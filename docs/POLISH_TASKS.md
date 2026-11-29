@@ -1262,3 +1262,10 @@ make it to where if you go all the way to the top and hit up one more time itll 
 - 2026-11-29 14:48 Brennan, on the open list: mountain edges/tree bases (POL-3), background mountains as blocks
   (POL-13/40/45), backgrounds between Route 112 and Lavaridge (POL-24/30/43), the Fortree ninjas (POL-4): "these are
   fixed and good. work on the next 4" - POL-8, POL-28, POL-2, POL-41 now.
+- 2026-11-29 (014PwRDj) POL-2/8/28/41 checked again on the v0.12.4 code (build 5ec88a15 + docs), his settings
+  (bren.cfg, Gamma on), midday clock (WJPC_RTC_EPOCH) and one night run: Route 119 west of the Weather Institute,
+  Petalburg Woods (3 spots, walking), Petalburg/Oldale house (HOUSE1, walking), Routes 104/117/120. At 1920x1080,
+  2560x1440 and 3840x2160, zoom 7 (his) and zoom 1. None of the four shows: no dark box or rock squares by the
+  Institute, no lines at the woods' tree bases (day or night), no floor seams in the house, no sky above the woods.
+  A line finder (`polish_reports/2026-11-29_old4/seams.py`, finds his 16 Nov house lines in his picture) found none
+  in 77 frames. Scripts in that folder. Asked Brennan to look in v0.12.4 and send a picture of any still there.

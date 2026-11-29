@@ -1,0 +1,107 @@
+wait 200
+press A 3
+wait 120
+press A 3
+wait 120
+press A 3
+wait 200
+press A 3
+wait 300
+press A 3
+wait 500
+wait 60
+ff 6
+warp 8 2 4 6
+waitfor free 20000
+wait 240
+winshot f/house_0.png
+wait 12
+press L 6
+winshot f/house_1.png
+wait 6
+press L 6
+winshot f/house_2.png
+wait 6
+press L 6
+winshot f/house_3.png
+wait 6
+press L 6
+winshot f/house_4.png
+wait 6
+press L 6
+winshot f/house_5.png
+wait 6
+press L 6
+winshot f/house_6.png
+wait 6
+warp 24 11 16 35
+waitfor free 20000
+wait 240
+winshot f/woods_0.png
+wait 12
+press U 6
+winshot f/woods_1.png
+wait 6
+press U 6
+winshot f/woods_2.png
+wait 6
+press U 6
+winshot f/woods_3.png
+wait 6
+press U 6
+winshot f/woods_4.png
+wait 6
+press U 6
+winshot f/woods_5.png
+wait 6
+press U 6
+winshot f/woods_6.png
+wait 6
+warp 24 11 20 20
+waitfor free 20000
+wait 240
+winshot f/woods2_0.png
+wait 12
+press L 6
+winshot f/woods2_1.png
+wait 6
+press L 6
+winshot f/woods2_2.png
+wait 6
+press L 6
+winshot f/woods2_3.png
+wait 6
+press L 6
+winshot f/woods2_4.png
+wait 6
+press L 6
+winshot f/woods2_5.png
+wait 6
+press L 6
+winshot f/woods2_6.png
+wait 6
+warp 0 34 5 34
+waitfor free 20000
+wait 240
+winshot f/r119_0.png
+wait 12
+press D 6
+winshot f/r119_1.png
+wait 6
+press D 6
+winshot f/r119_2.png
+wait 6
+press D 6
+winshot f/r119_3.png
+wait 6
+press D 6
+winshot f/r119_4.png
+wait 6
+press D 6
+winshot f/r119_5.png
+wait 6
+press D 6
+winshot f/r119_6.png
+wait 6
+wait 12
+quit

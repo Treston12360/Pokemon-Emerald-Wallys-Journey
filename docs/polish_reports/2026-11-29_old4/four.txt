@@ -1,0 +1,54 @@
+wait 200
+press A 3
+wait 120
+press A 3
+wait 120
+press A 3
+wait 200
+press A 3
+wait 300
+press A 3
+wait 500
+wait 60
+warp 0 34 5 34
+waitfor free 20000
+wait 120
+winshot f/r119_institute.png
+warp 0 34 4 36
+waitfor free 20000
+wait 120
+winshot f/r119_institute_b.png
+warp 24 11 16 35
+waitfor free 20000
+wait 120
+winshot f/woods_south.png
+warp 24 11 15 8
+waitfor free 20000
+wait 120
+winshot f/woods_north.png
+warp 24 11 20 20
+waitfor free 20000
+wait 120
+winshot f/woods_mid.png
+warp 2 0 4 6
+waitfor free 20000
+wait 120
+winshot f/house_oldale.png
+warp 8 2 4 6
+waitfor free 20000
+wait 120
+winshot f/house_petalburg.png
+warp 0 19 10 20
+waitfor free 20000
+wait 120
+winshot f/r104_north.png
+warp 0 32 30 8
+waitfor free 20000
+wait 120
+winshot f/r117.png
+warp 0 35 20 30
+waitfor free 20000
+wait 120
+winshot f/r120.png
+wait 30
+quit
