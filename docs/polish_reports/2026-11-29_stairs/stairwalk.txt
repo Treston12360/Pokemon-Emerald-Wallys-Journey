@@ -1,0 +1,260 @@
+wait 200
+press A 3
+wait 120
+press A 3
+wait 120
+press A 3
+wait 200
+press A 3
+wait 300
+press A 3
+wait 500
+wait 60
+warp 0 27 20 46
+waitfor free 20000
+wait 90
+winshot f/s000.png
+press UP 2
+winshot f/s001.png
+press UP 2
+winshot f/s002.png
+press UP 2
+winshot f/s003.png
+press UP 2
+winshot f/s004.png
+press UP 2
+winshot f/s005.png
+press UP 2
+winshot f/s006.png
+press UP 2
+winshot f/s007.png
+press UP 2
+winshot f/s008.png
+press UP 2
+winshot f/s009.png
+press UP 2
+winshot f/s010.png
+press UP 2
+winshot f/s011.png
+press UP 2
+winshot f/s012.png
+press UP 2
+winshot f/s013.png
+press UP 2
+winshot f/s014.png
+press UP 2
+winshot f/s015.png
+press UP 2
+winshot f/s016.png
+press UP 2
+winshot f/s017.png
+press UP 2
+winshot f/s018.png
+press UP 2
+winshot f/s019.png
+press UP 2
+winshot f/s020.png
+press UP 2
+winshot f/s021.png
+press UP 2
+winshot f/s022.png
+press UP 2
+winshot f/s023.png
+press UP 2
+winshot f/s024.png
+press UP 2
+winshot f/s025.png
+press UP 2
+winshot f/s026.png
+press UP 2
+winshot f/s027.png
+press UP 2
+winshot f/s028.png
+press UP 2
+winshot f/s029.png
+press UP 2
+winshot f/s030.png
+press UP 2
+winshot f/s031.png
+press UP 2
+winshot f/s032.png
+press UP 2
+winshot f/s033.png
+press UP 2
+winshot f/s034.png
+press UP 2
+winshot f/s035.png
+press UP 2
+winshot f/s036.png
+press UP 2
+winshot f/s037.png
+press UP 2
+winshot f/s038.png
+press UP 2
+winshot f/s039.png
+press UP 2
+winshot f/s040.png
+press UP 2
+winshot f/s041.png
+press UP 2
+winshot f/s042.png
+press UP 2
+winshot f/s043.png
+press UP 2
+winshot f/s044.png
+press UP 2
+winshot f/s045.png
+press UP 2
+winshot f/s046.png
+press UP 2
+winshot f/s047.png
+press UP 2
+winshot f/s048.png
+press UP 2
+winshot f/s049.png
+press UP 2
+winshot f/s050.png
+press UP 2
+winshot f/s051.png
+press UP 2
+winshot f/s052.png
+press UP 2
+winshot f/s053.png
+press UP 2
+winshot f/s054.png
+press UP 2
+winshot f/s055.png
+press UP 2
+winshot f/s056.png
+press UP 2
+winshot f/s057.png
+press UP 2
+winshot f/s058.png
+press UP 2
+winshot f/s059.png
+press UP 2
+winshot f/s060.png
+press UP 2
+winshot f/s061.png
+press UP 2
+winshot f/s062.png
+press UP 2
+winshot f/s063.png
+press UP 2
+winshot f/s064.png
+press UP 2
+winshot f/s065.png
+press UP 2
+winshot f/s066.png
+press UP 2
+winshot f/s067.png
+press UP 2
+winshot f/s068.png
+press UP 2
+winshot f/s069.png
+wait 30
+winshot f/s_top.png
+warp 0 26 22 127
+waitfor free 20000
+wait 90
+winshot f/m000.png
+press UP 2
+winshot f/m001.png
+press UP 2
+winshot f/m002.png
+press UP 2
+winshot f/m003.png
+press UP 2
+winshot f/m004.png
+press UP 2
+winshot f/m005.png
+press UP 2
+winshot f/m006.png
+press UP 2
+winshot f/m007.png
+press UP 2
+winshot f/m008.png
+press UP 2
+winshot f/m009.png
+press UP 2
+winshot f/m010.png
+press UP 2
+winshot f/m011.png
+press UP 2
+winshot f/m012.png
+press UP 2
+winshot f/m013.png
+press UP 2
+winshot f/m014.png
+press UP 2
+winshot f/m015.png
+press UP 2
+winshot f/m016.png
+press UP 2
+winshot f/m017.png
+press UP 2
+winshot f/m018.png
+press UP 2
+winshot f/m019.png
+press UP 2
+winshot f/m020.png
+press UP 2
+winshot f/m021.png
+press UP 2
+winshot f/m022.png
+press UP 2
+winshot f/m023.png
+press UP 2
+winshot f/m024.png
+press UP 2
+winshot f/m025.png
+press UP 2
+winshot f/m026.png
+press UP 2
+winshot f/m027.png
+press UP 2
+winshot f/m028.png
+press UP 2
+winshot f/m029.png
+press UP 2
+winshot f/m030.png
+press UP 2
+winshot f/m031.png
+press UP 2
+winshot f/m032.png
+press UP 2
+winshot f/m033.png
+press UP 2
+winshot f/m034.png
+press UP 2
+winshot f/m035.png
+press UP 2
+winshot f/m036.png
+press UP 2
+winshot f/m037.png
+press UP 2
+winshot f/m038.png
+press UP 2
+winshot f/m039.png
+press UP 2
+winshot f/m040.png
+press UP 2
+winshot f/m041.png
+press UP 2
+winshot f/m042.png
+press UP 2
+winshot f/m043.png
+press UP 2
+winshot f/m044.png
+press UP 2
+winshot f/m045.png
+press UP 2
+winshot f/m046.png
+press UP 2
+winshot f/m047.png
+press UP 2
+winshot f/m048.png
+press UP 2
+winshot f/m049.png
+wait 10
+quit

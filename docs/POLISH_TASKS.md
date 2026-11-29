@@ -1251,3 +1251,10 @@ make it to where if you go all the way to the top and hit up one more time itll 
   away (old belt up until ready). Report + test script: `polish_reports/2026-11-29_ff_maps/`. Test aids:
   WJPC_TEST_FF_DRAW (sdl2.c), WJPC_CAM_LOG, WJPC_TEST_BUILD_HOLD (voxel_gl.c). Not changed yet: "MAP LATE" (a map's
   own mesh up to ~0.1 s late at fast forward, his stall log). Affects: Hoenn and Kanto belts alike (same code).
+- [x] **POL-67 Stairs: Route 112's flight recessed; Route 111's flat top flight (and 8 more) recessed.** Brennan
+  2026-11-29 02:07: Route 112 "bottom looks raised or open ... not flush with the ground, when going up it you
+  flicker/jumping/sinking"; north of Mauville "its the top set of stairs that look flat". voxel_relief.c StairFlights:
+  the listed (half-out) Route 112 flight now found and recessed like all others (WJPC_STAIRS_R112_HALF=1: old);
+  RecordFlatAbove records the plain flat ground above a flight so it can be recessed (WJPC_STAIRS_NO_NEW_CELLS=1: old).
+  Walking up Route 112's: no backward jump (was 1.5 tiles). Report `polish_reports/2026-11-29_stairs/`. Affects: every
+  flight under unrecorded flat ground (list in the report); FlightFrontLift (POL-61) now unused for Route 112.

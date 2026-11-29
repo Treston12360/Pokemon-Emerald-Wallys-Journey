@@ -463,6 +463,106 @@ static bool LayRampFlight(ReliefLayout *l, int x0, int x1, int row, int rows)
     return true;
 }
 
+/*
+ * Brennan 2026-11-29 02:07 (north of Mauville, Route 111's south rows: "its the top set of stairs that look flat"): a
+ * flight is recessed into the flat cliff top above it (POL-51), but only cells the relief records can be laid shorter,
+ * and plain flat ground at the map's base is not recorded - so a flight under such ground had nothing to cut into and
+ * stood upright, its steps painted on the face. Such cells are recorded now (flat, at the base) before the flight is
+ * laid: the rows above a flight whose top is at the base, while they are flat ground (up to `rows`). A cell the
+ * relief does not record is flat at height 0 (Sample: no grid, 0). WJPC_STAIRS_NO_NEW_CELLS=1: as before.
+ */
+static void RecordFlatAbove(ReliefLayout *l, int x0, int x1, int row, int rows)
+{
+    int add[64][2];
+    unsigned n = 0;
+
+    if (getenv("WJPC_STAIRS_NO_NEW_CELLS") != NULL)
+        return;
+    for (int r = row - 1; r >= 0 && r >= row - rows; --r)
+    {
+        bool flat = true;
+        unsigned before = n;
+        for (int x = x0; x <= x1 && flat; ++x)
+        {
+            int k = FindIn(l, x, r);
+            if (k >= 0)
+            {
+                for (int g = 0; g < GRID && flat; ++g)
+                    flat = l->heights[k * GRID + g] == 0;
+            }
+            else if (n < 64)
+            {
+                add[n][0] = x;
+                add[n][1] = r;
+                n++;
+            }
+        }
+        if (!flat)
+        {
+            n = before;
+            break;
+        }
+    }
+    if (n == 0)
+        return;
+    {
+        unsigned count = l->count + n, a = 0, b = 0, o = 0;
+        uint8_t *cells = calloc(count, l->stride);
+        int16_t *heights = calloc((size_t)count * GRID, sizeof(int16_t));
+        int16_t *depths = l->depths != NULL ? calloc((size_t)count * GRID, sizeof(int16_t)) : NULL;
+        /* (new cells sorted in row order, x within y, as the search wants) */
+        for (unsigned i = 1; i < n; ++i)
+            for (unsigned j = i; j > 0 && (add[j - 1][1] > add[j][1] || (add[j - 1][1] == add[j][1] && add[j - 1][0] > add[j][0])); --j)
+            {
+                int tx = add[j][0], ty = add[j][1];
+                add[j][0] = add[j - 1][0];
+                add[j][1] = add[j - 1][1];
+                add[j - 1][0] = tx;
+                add[j - 1][1] = ty;
+            }
+        if (cells == NULL || heights == NULL || (l->depths != NULL && depths == NULL))
+        {
+            free(cells);
+            free(heights);
+            free(depths);
+            return;
+        }
+        while (a < l->count || b < n)
+        {
+            const uint8_t *c = a < l->count ? l->cells + a * l->stride : NULL;
+            unsigned keyA = c != NULL ? ((unsigned)c[1] << 8 | c[0]) : 0xFFFFFFFFu;
+            unsigned keyB = b < n ? ((unsigned)add[b][1] << 8 | (unsigned)add[b][0]) : 0xFFFFFFFFu;
+            if (keyA < keyB)
+            {
+                memcpy(cells + o * l->stride, c, l->stride);
+                memcpy(heights + o * GRID, l->heights + a * GRID, GRID * sizeof(int16_t));
+                if (depths != NULL)
+                    memcpy(depths + o * GRID, l->depths + a * GRID, GRID * sizeof(int16_t));
+                a++;
+            }
+            else
+            {
+                cells[o * l->stride] = (uint8_t)add[b][0];
+                cells[o * l->stride + 1] = (uint8_t)add[b][1];
+                b++; // (heights 0: flat at the base)
+            }
+            o++;
+        }
+        free(l->heights);
+        l->heights = heights;
+        if (depths != NULL)
+        {
+            free(l->depths);
+            l->depths = depths; // (new cells: depth 0, as a cell's own height there)
+        }
+        l->cells = cells; // (the old cells were the blob's: left there)
+        l->count = (uint16_t)count;
+        memset(sFindMemo, 0, sizeof(sFindMemo));
+        if (getenv("WJPC_STAIRS_DUMP") != NULL)
+            fprintf(stderr, "FLATCELLS layout %u x %d-%d above row %d: %u recorded\n", l->layoutId, x0, x1, row, n);
+    }
+}
+
 static bool StairFlights(ReliefLayout *l)
 {
     const char *env = getenv("WJPC_STAIRS_UPRIGHT");
@@ -472,7 +572,11 @@ static bool StairFlights(ReliefLayout *l)
 
     if (env != NULL && env[0] == '1')
         return true;
-    for (unsigned f = 0; f < sizeof(sStairFlights) / sizeof(sStairFlights[0]); ++f)
+    /* Brennan 2026-11-29 02:07 (Route 112's flight, laid half and half: "stairs bottom looks raised or open at the
+     * bottom not flush with the ground, when going up it you flicker/jumping/sinking"): it is laid as every other flight
+     * now (found, recessed into the cliff top - POL-51 "Recess every staircase back into the cliff footprint ... zero
+     * protrusion"). WJPC_STAIRS_R112_HALF=1: half and half, as before. */
+    for (unsigned f = 0; getenv("WJPC_STAIRS_R112_HALF") != NULL && f < sizeof(sStairFlights) / sizeof(sStairFlights[0]); ++f)
     {
         const StairFlight *s = &sStairFlights[f];
         if (l->layoutId != s->layout)
@@ -503,6 +607,8 @@ static bool StairFlights(ReliefLayout *l)
             /* (the ground cut back for it is only the flat ground above the flight at its top's height: five rows
              * back it took in Mt Pyre's rock mound - a hole. Fewer flat rows: recessed as far as they let it) */
             sRecess = run;
+            if (sFlightIn && found[f].bottom + found[f].rise == 0)
+                RecordFlatAbove(l, found[f].x0, found[f].x1, found[f].row, run / 16 + 2);
             if (sFlightIn)
             {
                 int flat = 0, topH = found[f].bottom + found[f].rise;

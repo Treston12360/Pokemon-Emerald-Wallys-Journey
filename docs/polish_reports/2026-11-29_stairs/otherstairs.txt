@@ -1,0 +1,49 @@
+wait 200
+press A 3
+wait 120
+press A 3
+wait 120
+press A 3
+wait 200
+press A 3
+wait 300
+press A 3
+wait 500
+wait 60
+warp 0 8 25 28
+waitfor free 20000
+wait 120
+winshot f/evergrande.png
+warp 0 19 16 56
+waitfor free 20000
+wait 120
+winshot f/r104a.png
+warp 0 19 28 72
+waitfor free 20000
+wait 120
+winshot f/r104b.png
+warp 0 30 10 72
+waitfor free 20000
+wait 120
+winshot f/r115a.png
+warp 0 30 11 35
+waitfor free 20000
+wait 120
+winshot f/r115b.png
+warp 0 30 16 48
+waitfor free 20000
+wait 120
+winshot f/r115c.png
+warp 26 4 31 30
+waitfor free 20000
+wait 120
+winshot f/bfwest.png
+warp 26 12 20 24
+waitfor free 20000
+wait 120
+winshot f/safari.png
+warp 24 13 14 39
+waitfor free 20000
+wait 120
+winshot f/jagged.png
+quit

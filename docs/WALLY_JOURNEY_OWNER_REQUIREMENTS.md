@@ -2000,3 +2000,5 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   no graphics card; a bigger one is not available to this session - told him plainly). 12:56: "continue on the map
   arrived late fix, then the stairs." Publishing: "yes wait unti map loading is fixed" - v0.12.4 (team-up latency),
   the leaves fix and the map-loading fix go out together, after he OKs the map-loading pictures/video.
+- 2026-11-29 14:06 Brennan on the POL-66 map-loading before/after video: "map loading looks good, good job" (approved for
+  the next release with the team-up speed-up and the leaves fix).
