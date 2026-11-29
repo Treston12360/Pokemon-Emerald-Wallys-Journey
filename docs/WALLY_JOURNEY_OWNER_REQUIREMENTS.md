@@ -2061,3 +2061,6 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   **"DIEGO first (BW style)"** - then COMMUNITY, TAIGA, ZAFFRE. The 15 with none (Brendan, May, both rivals, Red/Green/
   Leaf as players, Quinty Plump, 6 Mauville characters, the R/S little boy): **"Search more packs"** (he may download
   for Claude).
+- 2026-11-29 17:12 Brennan (Prism): the 19 DS-style Hoenn sheets came from the PokeMMO forum thread "Hoenn Overworld
+  Main Story NDS Style Characters MOD" (https://forums.pokemmo.com/index.php?/topic/157591-hoenn-overworld-main-story-nds-style-characters-mod/).
+  "for the remaining characters look in black 2/white 2, they may have sprites somewhere".
