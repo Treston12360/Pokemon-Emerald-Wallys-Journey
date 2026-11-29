@@ -1986,3 +1986,17 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   latency"): battle blocks go whole over the network instead of 14 bytes a frame - at 80 ms there and back FIGHT to
   move list 1.6 -> 0.6 s, battle start 18.8 -> 14.5 s, a whole turn 34.0 -> 23.3 s; and a hang it showed (the partner's
   game losing a command when the host's "done" came first) fixed. Pictures/chart before publishing.
+- 2026-11-29 01:29 Brennan (stall log with it): "when fast forward all the leaves from autumn bunch up on your screen
+  and then when you slow down they go back to normal" - fixed (23ee44af: the leaves' field wraps round on every side,
+  so leaves blown off one edge come back on the other; before/after video sent). "the route 112 stairs still are
+  glitchy and the front of them looks raised". "when fast forwarding the map ahead pauses for a second then loads not
+  quick enough, it throws you like it skips forward then back. this needs to be fixed where it flawlessly flows from
+  map to map with no pause or warping backwards because the map youre going to snaps into place and then brings you
+  back." 01:32: "also check the north stairs leading up wards from mauville as it looked like one was still 2D."
+- 2026-11-29 02:07 Brennan, on close-ups of both: Route 112 - "stairs bottom looks raised or open at the bottom not
+  flush with the ground, when going up it you flicker/jumping/sinking". North of Mauville - "its the top set of stairs
+  that look flat" (the upper of the two short flights on Route 111's south rows).
+- 2026-11-29 03:35-03:43 Brennan asked to "upgrade your system so that it runs like mine" (the test machine is 2 cores,
+  no graphics card; a bigger one is not available to this session - told him plainly). 12:56: "continue on the map
+  arrived late fix, then the stairs." Publishing: "yes wait unti map loading is fixed" - v0.12.4 (team-up latency),
+  the leaves fix and the map-loading fix go out together, after he OKs the map-loading pictures/video.

@@ -1,0 +1,610 @@
+wait 200
+press A 3
+wait 120
+press A 3
+wait 120
+press A 3
+wait 200
+press A 3
+wait 300
+press A 3
+wait 500
+wait 60
+warp 0 2 38 8
+waitfor free 20000
+wait 300
+ff 5
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0000.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0001.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0002.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0003.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0004.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0005.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0006.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0007.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0008.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0009.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0010.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0011.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0012.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0013.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0014.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0015.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0016.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0017.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0018.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0019.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0020.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0021.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0022.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0023.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0024.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0025.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0026.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0027.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0028.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0029.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0030.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0031.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0032.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0033.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0034.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0035.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0036.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0037.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0038.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0039.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0040.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0041.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0042.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0043.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0044.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0045.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0046.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0047.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0048.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0049.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0050.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0051.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0052.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0053.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0054.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0055.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0056.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0057.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0058.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0059.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0060.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0061.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0062.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0063.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0064.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0065.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0066.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0067.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0068.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0069.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0070.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0071.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0072.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0073.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0074.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0075.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0076.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0077.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0078.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0079.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0080.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0081.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0082.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0083.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0084.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0085.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0086.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0087.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0088.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0089.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0090.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0091.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0092.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0093.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0094.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0095.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0096.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0097.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0098.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0099.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0100.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0101.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0102.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0103.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0104.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0105.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0106.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0107.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0108.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0109.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0110.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0111.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0112.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0113.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0114.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0115.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0116.png
+press L 4
+press LB 4
+press L 4
+press LB 4
+winshot f/w0117.png
+ff 1
+wait 240
+winshot f/end.png
+quit

@@ -2068,11 +2068,20 @@ int main(int argc, char **argv)
             extern bool32 WJPC_TestInBattle(void);
             if (sNoBattleDraw < 0)
                 sNoBattleDraw = getenv("WJPC_TEST_WINDOW_NOBATTLE") != NULL;
-            if (sTestWinShot[0] != '\0' || (getenv("WJPC_TEST_WINDOW") && !(sNoBattleDraw && WJPC_TestInBattle())))
+            /* (test aid WJPC_TEST_FF_DRAW=1 with "ff N": the game drawn - the 3D world updated - only every Nth game frame,
+             * as the real loop does at fast forward (a winshot waits for the next one); Brennan 2026-11-29's fast-forward
+             * map loading measured on a test machine) */
+            static int sFfDraw = -1;
+            if (sFfDraw < 0)
+                sFfDraw = getenv("WJPC_TEST_FF_DRAW") != NULL;
+            bool ffSkip = sFfDraw && sTestFfSpeed > 1 && sTestFrame % sTestFfSpeed != 0;
+            if (!ffSkip && (sTestWinShot[0] != '\0' || (getenv("WJPC_TEST_WINDOW") && !(sNoBattleDraw && WJPC_TestInBattle()))))
             {
                 // Test aid: draw exactly like a normal frame (zoom, UI layer, screen options),
                 // and with "winshot FILE" save the whole window.
                 Uint64 vd0 = SDL_GetPerformanceCounter();
+                if (sFfDraw)
+                    Voxel3D_SetDrawSpan(sTestFfSpeed > 1 ? sTestFfSpeed : 1);
                 VDraw(sdlTexture);
                 if (getenv("WJPC_VDRAW_TIME") != NULL) // (test aid: the whole game frame's drawing, every 60)
                 {

@@ -1242,3 +1242,12 @@ make it to where if you go all the way to the top and hit up one more time itll 
   file is missing, to the GBA rain/downpour/thunderstorm/thunder songs (mp3_glue.c TrackGain). Picture
   `polish_reports/POL-65_weather_volume.png`.
 - Test aid: script command `set3d 0|1` (sdl2.c) - a fast 2D start, then the 3D world (under Wine a 3D frame is slow).
+- [x] **POL-66 Fast forward across maps: no sky, no camera jump.** Brennan 2026-11-29 01:29 (+ video 03:36): "when fast
+  forwarding the map ahead pauses for a second then loads not quick enough ... the map youre going to snaps into place
+  and then brings you back"; 12:56 "continue on the map arrived late fix, then the stairs". voxel_gl.c: the belt's
+  pieces kept across crossings (belt frame sBeltFrameX/Z, BeltFrame_Move, BeltCache_Age), rebuilt nearest first
+  (holes before old pieces), put together every few frames from new + old; a crossing into a map not drawn yet keeps
+  the camera and belt (place from last frame's maps + player continuity). Tile-sheet changes still throw the pieces
+  away (old belt up until ready). Report + test script: `polish_reports/2026-11-29_ff_maps/`. Test aids:
+  WJPC_TEST_FF_DRAW (sdl2.c), WJPC_CAM_LOG, WJPC_TEST_BUILD_HOLD (voxel_gl.c). Not changed yet: "MAP LATE" (a map's
+  own mesh up to ~0.1 s late at fast forward, his stall log). Affects: Hoenn and Kanto belts alike (same code).

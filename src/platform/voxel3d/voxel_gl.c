@@ -2177,6 +2177,24 @@ static double sBeltBudgetOverrideMs;
 // ready; sBeltRedo asks for that (all pieces again, a few a frame).
 static int sBeltShiftX, sBeltShiftZ;
 static bool sBeltRedo;
+/* Brennan 2026-11-29 01:29 + his video (fast forward from Mauville over Route 117 into Verdanturf: sky where the woods
+ * round the town go for about a second and a half, then they "snap into place"): every crossing threw away all the
+ * belt's pieces and showed the new belt only once all ~200 were built again, a millisecond's worth a frame - and while
+ * the player kept moving the wanted window kept moving with them, so at fast forward it was never whole until they
+ * stopped. The belt has looked the same across a crossing since DLX-25 (each cell with the nearest map's border,
+ * phased from that map's origin), so now its pieces are kept: they live in their own frame of cells (the belt
+ * frame), the current map's cells being the frame's plus (sBeltFrameX, sBeltFrameZ); a crossing moves that offset,
+ * not the pieces. A crossing, or the world changing, makes them old (sBeltGen): they are built again nearest the
+ * player first, a few a frame, and the belt is put together every few frames from what is there - new pieces where
+ * they are ready, old ones elsewhere - so nothing that was drawn goes missing meanwhile. Pieces never built (the edge
+ * the player walks towards) come first. Only a change of tile sheet (atlas, layers) still throws them all away; then
+ * the old belt stays up until all are ready, as before. WJPC_BELT_FLUSH_ON_CROSS=1: as before (all thrown away at a
+ * crossing, shown when all are ready). */
+static int sBeltFrameX, sBeltFrameZ;
+static unsigned sBeltGen = 1;
+static bool sBeltDirty, sBeltHoleDirty, sBeltFlushed;
+static unsigned sBeltSinceAssemble;
+static int sBeltFlushOnCross = -1;
 static Atlas *sBeltCacheAtlas;
 static uint32_t sBorderRemadeKey; // POL-30, see the belt in Voxel3D_Render
 static uint32_t sBeltCacheGen;
@@ -2200,9 +2218,9 @@ static int sBeltRadius = 56;
 // the atlas or the world (VoxelWorld_LiveDigest); those still build the whole belt at once, as before.
 typedef struct
 {
-    int x0, y0;
+    int x0, y0; // in the belt frame
     VoxelVertex *v;
-    unsigned terrainN, treeN, cap, lastUse;
+    unsigned terrainN, treeN, cap, lastUse, gen;
     bool valid;
 } BeltChunk;
 
@@ -2219,6 +2237,7 @@ static void BeltCache_Flush(void)
     for (int i = 0; i < BELT_CACHE; i++)
         sBeltCache[i].valid = false;
     sBeltWantX = 0x7FFFFFFF;
+    sBeltFlushed = true;
 }
 
 static BeltChunk *BeltCache_Find(int x0, int y0)
@@ -2227,6 +2246,55 @@ static BeltChunk *BeltCache_Find(int x0, int y0)
         if (sBeltCache[i].valid && sBeltCache[i].x0 == x0 && sBeltCache[i].y0 == y0)
             return &sBeltCache[i];
     return NULL;
+}
+
+// (Brennan 2026-11-29) every piece kept but made old: built again, nearest first, old ones drawn meanwhile
+static void BeltCache_Age(void)
+{
+    sBeltGen++;
+}
+
+// (Brennan 2026-11-29) the current map's cells moved by (dx, dz) (a crossing: minus the new map's origin in the old
+// map's cells). The pieces stay where they are in the belt frame; once the offset passes a whole piece, the frame is
+// moved by whole pieces (each piece's place and vertices), so its numbers stay small.
+static void BeltFrame_Move(int dx, int dz)
+{
+    int rx, rz;
+
+    sBeltFrameX += dx;
+    sBeltFrameZ += dz;
+    rx = (sBeltFrameX / CHUNK) * CHUNK;
+    rz = (sBeltFrameZ / CHUNK) * CHUNK;
+    if (rx == 0 && rz == 0)
+        return;
+    for (int i = 0; i < BELT_CACHE; i++)
+    {
+        BeltChunk *c = &sBeltCache[i];
+        if (!c->valid)
+            continue;
+        c->x0 += rx;
+        c->y0 += rz;
+        for (unsigned k = 0; k < c->terrainN + c->treeN; k++)
+        {
+            c->v[k].x += (float)rx;
+            c->v[k].z += (float)rz;
+        }
+    }
+    if (sBeltX != 0x7FFFFFFF)
+    {
+        sBeltX += rx;
+        sBeltY += rz;
+    }
+    if (sBeltWantX != 0x7FFFFFFF)
+    {
+        sBeltWantX += rx;
+        sBeltWantY += rz;
+    }
+    sBeltWarpX += rx;
+    sBeltWarpY += rz;
+    sBeltFrameX -= rx;
+    sBeltFrameZ -= rz;
+    // (the belt drawn now keeps its own offset, sBeltShiftX/Z: its vertices did not move)
 }
 
 static bool InBeltWindow(int x0, int y0, int cx, int cy)
@@ -2239,10 +2307,11 @@ static void BeltCache_Build(const VoxelMapInstance *inst0, Atlas *atlas, int x0,
 {
     static VoxelVertex *chunkVerts;
     VoxelBuilder b;
-    BeltChunk *slot = NULL;
+    BeltChunk *slot = BeltCache_Find(x0, y0); // an old piece here: built again in its place
+    const bool reuse = slot != NULL;
     unsigned terrainEnd;
 
-    for (int i = 0; i < BELT_CACHE; i++)
+    for (int i = 0; i < BELT_CACHE && !reuse; i++)
     {
         BeltChunk *c = &sBeltCache[i];
         if (!c->valid)
@@ -2259,10 +2328,13 @@ static void BeltCache_Build(const VoxelMapInstance *inst0, Atlas *atlas, int x0,
         chunkVerts = malloc(CHUNK_VERTS * sizeof(VoxelVertex));
     VoxelBuilder_Init(&b, chunkVerts, CHUNK_VERTS);
     VoxelBuilder_SetAtlas(&b, &atlas->map);
-    VoxelBuilder_SetOrigin(&b, 0, 0);
+    VoxelBuilder_SetOrigin(&b, sBeltFrameX, sBeltFrameZ); // (the piece's cells are the map's less the frame's offset)
     b.base = VoxelRelief_Base(inst0);
     b.lighting = !inst0->indoor;
     b.lightingRefine = false;
+    const int wx0 = x0, wy0 = y0; // (the piece's place in the belt frame)
+    x0 += sBeltFrameX;          // (its cells in the current map's)
+    y0 += sBeltFrameZ;
     VoxelMesh_BeginWindow(x0 - 1, y0 - VOXEL_CHUNK_MARGIN_NORTH, x0 + CHUNK + 1, y0 + CHUNK + 1);
     for (unsigned layer = 0; layer < sBeltLayers; layer++)
     {
@@ -2291,17 +2363,19 @@ static void BeltCache_Build(const VoxelMapInstance *inst0, Atlas *atlas, int x0,
     }
     if (b.count != 0)
         memcpy(slot->v, b.vertices, b.count * sizeof(VoxelVertex));
-    slot->x0 = x0;
-    slot->y0 = y0;
+    slot->x0 = wx0;
+    slot->y0 = wy0;
     slot->terrainN = terrainEnd;
     slot->treeN = b.count - terrainEnd;
     slot->lastUse = sBeltUse;
+    slot->gen = sBeltGen;
     slot->valid = true;
 }
 
 // Build up to `budget` missing pieces of the window round (cx, cy) (budget < 0: all of them).
 // TRUE when every piece is ready (with a budget: and none had to be built this time).
 static unsigned sBeltBuilt; // pieces built this frame (the log)
+static bool sBeltStepBuilt, sBeltStepHole; // (Brennan 2026-11-29) this call built a piece / built one where none was
 extern volatile int gVoxelProfileOn; // sdl2.c WJPC_PROFILE
 static bool BeltBuildStep(const VoxelMapInstance *inst0, Atlas *atlas, int cx, int cy, int budget)
 {
@@ -2309,12 +2383,14 @@ static bool BeltBuildStep(const VoxelMapInstance *inst0, Atlas *atlas, int cx, i
     static double sBudgetMs = -1.0;
     Uint64 deadline;
 
+    sBeltStepBuilt = sBeltStepHole = false;
     if (sBudgetMs < 0.0)
         sBudgetMs = getenv("WJPC_BELT_BUDGET_MS") ? atof(getenv("WJPC_BELT_BUDGET_MS")) : 1.0;
     deadline = SDL_GetPerformanceCounter()
              + (Uint64)((sBeltBudgetOverrideMs > 0.0 ? sBeltBudgetOverrideMs : sBudgetMs) * SDL_GetPerformanceFrequency() / 1000.0);
 
-    // (after a warp: nearest the player first, so the belt shown while it is built is the part in view)
+    // Nearest the player first, so the belt shown while it is built is the part in view (after a warp; since Brennan
+    // 2026-11-29 always: a crossing's old pieces too, and the new edge the player walks towards).
     static int order[4096][2];
     int n = 0;
     for (int y0 = cy - BELT_RADIUS; y0 < cy + BELT_RADIUS; y0 += CHUNK)
@@ -2324,7 +2400,7 @@ static bool BeltBuildStep(const VoxelMapInstance *inst0, Atlas *atlas, int cx, i
             order[n][1] = y0;
             n++;
         }
-    if (sBeltBudgetOverrideMs > 0.0)
+    if (sBeltBudgetOverrideMs > 0.0 || sBeltFlushOnCross == 0)
         for (int i = 1; i < n; i++)
         {
             int x = order[i][0], y = order[i][1], j = i;
@@ -2338,10 +2414,18 @@ static bool BeltBuildStep(const VoxelMapInstance *inst0, Atlas *atlas, int cx, i
             order[j][0] = x;
             order[j][1] = y;
         }
+    // pass 0: places with no piece at all; pass 1: old pieces (a crossing's, the world's change)
+    static BeltChunk *found[4096];
     for (int i = 0; i < n; i++)
+        found[i] = BeltCache_Find(order[i][0], order[i][1]);
+    for (int pass = 0; pass < 2; pass++)
+        for (int i = 0; i < n; i++)
         {
             int x0 = order[i][0], y0 = order[i][1];
-            if (BeltCache_Find(x0, y0) != NULL)
+            BeltChunk *have = found[i];
+            if (have != NULL && (have->gen == sBeltGen || pass == 0))
+                continue;
+            if (have == NULL && pass == 1)
                 continue;
             if (budget == 0)
             {
@@ -2351,7 +2435,10 @@ static bool BeltBuildStep(const VoxelMapInstance *inst0, Atlas *atlas, int cx, i
             gVoxelProfileOn = 1;
             BeltCache_Build(inst0, atlas, x0, y0, cx, cy);
             gVoxelProfileOn = 0;
+            found[i] = BeltCache_Find(x0, y0); // (new now: pass 1 leaves it)
             sBeltBuilt++;
+            sBeltStepBuilt = true;
+            sBeltStepHole |= have == NULL;
             if (budget > 0)
             {
                 budget--;
@@ -4598,6 +4685,7 @@ void Voxel3D_SetUpdateOnly(bool on)
 /* (Brennan 2026-11-23 21:46, 4x fast forward jitter: sdl2.c sDrawSpan) the camera and the people are eased over that
  * many game frames: what counts as a jump not eased (a warp, a crossing's shift) grows with it */
 static unsigned sDrawSpan = 1;
+static uint32_t sMapChangeFrame; /* (test aid WJPC_TEST_BUILD_HOLD) */
 
 void Voxel3D_SetDrawSpan(unsigned frames)
 {
@@ -4650,6 +4738,18 @@ bool Voxel3D_Render(unsigned colorTexture, int w, int h)
     VoxelWorld_GetLocation(&group, &num);
     digest = VoxelWorld_LiveDigest();
     sAtlasLiveDigest = digest; // POL-27: AtlasCovers checks the map underfoot again when its grid changes
+    /* Brennan 2026-11-29 (fast forward: "the map youre going to snaps into place and then brings you back"): a
+     * crossing kept the camera and the belt only if the new map had been drawn on the frame before; one not built yet
+     * (fast forward outruns the builds) started the camera and the belt again from nothing. Where the new map was is
+     * known all the same, from the frame before's maps; and the player standing next to where they stood says it was a
+     * step over the seam, not a warp. WJPC_CROSS_SHOWN_ONLY=1: as before. */
+    static struct { int g, n, x, y; } sPrevMaps[MAX_VOXEL_MAP_INSTANCES];
+    static unsigned sPrevMapCount;
+    static float sPrevPX, sPrevPZ;
+    float nowPX, nowPZ;
+    VoxelWorld_GetPlayerWorldCoords(&nowPX, &nowPZ);
+    if (sBeltFlushOnCross < 0)
+        sBeltFlushOnCross = getenv("WJPC_BELT_FLUSH_ON_CROSS") != NULL;
     if (group != sLastGroup || num != sLastNum)
     {
         // DLX-18: walked across a seam (the new map was on screen, its place known in last frame's
@@ -4658,15 +4758,37 @@ bool Voxel3D_Render(unsigned colorTexture, int w, int h)
         InstanceMesh *was = MeshOf(group, num);
         bool crossed = was != NULL && was->shown && !inst0->indoor && sCameraValid && !sBattleMode
                     && getenv("WJPC_3D_OLD_CROSSING") == NULL;
+        int ox = crossed ? was->originX : 0, oz = crossed ? was->originY : 0;
+
+        if (!crossed && !inst0->indoor && sCameraValid && !sBattleMode && getenv("WJPC_3D_OLD_CROSSING") == NULL
+         && getenv("WJPC_CROSS_SHOWN_ONLY") == NULL)
+            for (unsigned i = 1; i < sPrevMapCount; i++)
+                if (sPrevMaps[i].g == group && sPrevMaps[i].n == num)
+                {
+                    if (fabsf(nowPX + sPrevMaps[i].x - sPrevPX) <= 2.0f && fabsf(nowPZ + sPrevMaps[i].y - sPrevPZ) <= 2.0f)
+                    {
+                        crossed = true;
+                        ox = sPrevMaps[i].x;
+                        oz = sPrevMaps[i].y;
+                        Voxel3D_Log("[3D] crossed into %d:%d before it was drawn: camera and belt kept", group, num);
+                    }
+                    break;
+                }
 
         VoxelBuildings_MapChanged();
         VoxelLighting_Reset();
         if (crossed)
         {
-            VoxelCamera_Shift(&sCamera, (float)-was->originX, (float)-was->originY);
-            sBeltShiftX -= was->originX;
-            sBeltShiftZ -= was->originY;
-            BeltCache_Flush(); // its pieces were the old map's (border, base); built again a few a frame
+            VoxelCamera_Shift(&sCamera, (float)-ox, (float)-oz);
+            sBeltShiftX -= ox;
+            sBeltShiftZ -= oz;
+            if (sBeltFlushOnCross)
+                BeltCache_Flush(); // its pieces were the old map's (border, base); built again a few a frame
+            else
+            {
+                BeltFrame_Move(-ox, -oz); // (the pieces stay; they are made old and built again, old ones shown meanwhile)
+                BeltCache_Age();
+            }
             sBeltRedo = true;
         }
         else
@@ -4674,10 +4796,10 @@ bool Voxel3D_Render(unsigned colorTexture, int w, int h)
             sCameraValid = false;
             sBeltX = 0x7FFFFFFF;
             sBeltResetGen++;
-    sBeltResetGen++;
         }
         sLastGroup = group;
         sLastNum = num;
+        sMapChangeFrame = sFrame;
         VoxelEntities_Reset();
     }
     else if (digest != sLastDigest)
@@ -4692,7 +4814,10 @@ bool Voxel3D_Render(unsigned colorTexture, int w, int h)
          * frame, the old belt up meanwhile (as at a crossing). WJPC_BELT_FULL_ON_WORLD=1: as before. */
         if (sBeltX != 0x7FFFFFFF && getenv("WJPC_BELT_FULL_ON_WORLD") == NULL)
         {
-            BeltCache_Flush();
+            if (sBeltFlushOnCross)
+                BeltCache_Flush();
+            else
+                BeltCache_Age(); // (Brennan 2026-11-29: old pieces shown till their new ones are ready)
             sBeltRedo = true;
         }
         else
@@ -4701,6 +4826,18 @@ bool Voxel3D_Render(unsigned colorTexture, int w, int h)
     sBeltResetGen++;
     }
     sLastDigest = digest;
+    sPrevMapCount = 0;
+    for (unsigned i = 0; i < count && i < MAX_VOXEL_MAP_INSTANCES; i++)
+    {
+        const VoxelMapInstance *in = VoxelWorld_Instance(i);
+        sPrevMaps[sPrevMapCount].g = in->mapGroup;
+        sPrevMaps[sPrevMapCount].n = in->mapNum;
+        sPrevMaps[sPrevMapCount].x = in->originX;
+        sPrevMaps[sPrevMapCount].y = in->originY;
+        sPrevMapCount++;
+    }
+    sPrevPX = nowPX;
+    sPrevPZ = nowPZ;
 
     SaveGl(&saved);
     Uint64 workStart = SDL_GetPerformanceCounter();
@@ -4887,8 +5024,12 @@ bool Voxel3D_Render(unsigned colorTexture, int w, int h)
                 if (pb == &sBackBuild)
                     backInst = NULL;
             }
-            else if (stale && !sBackBuild.active && !asked && !workerBusy)
+            else if (stale && !sBackBuild.active && !asked && !workerBusy
+                     && !(getenv("WJPC_TEST_BUILD_HOLD") != NULL && i != 0
+                          && sFrame - sMapChangeFrame < (uint32_t)atoi(getenv("WJPC_TEST_BUILD_HOLD"))))
             {
+                /* (test aid WJPC_TEST_BUILD_HOLD=N: the maps next door not begun until N frames after the map underfoot
+                 * changed - a slow PC's late map, to see what crossing into one does) */
                 // The first one in need: its tile sheet (over frames), then its mesh.
                 asked = true;
                 atlas = PrepareAtlas(inst, deadline);
@@ -4995,6 +5136,61 @@ bool Voxel3D_Render(unsigned colorTexture, int w, int h)
         VoxelCamera_Update(&sCamera, smoothX, smoothZ);
     }
 
+    /* Test aid WJPC_CAM_LOG=file (Brennan 2026-11-29 01:29, fast forward across maps: "skips forward then back"):
+     * a line each drawn frame - the player, the eased player and the camera's target in one frame of reference
+     * kept across map crossings (the new map's place taken from last frame's maps), the map underfoot, whether
+     * the crossing kept the camera, and the maps in reach with nothing drawn. */
+    if (getenv("WJPC_CAM_LOG") != NULL && !sBattleMode)
+    {
+        static struct { int g, n, x, y; } sPrev[MAX_VOXEL_MAP_INSTANCES];
+        static unsigned sPrevCount;
+        static int sLogG = -1, sLogN = -1;
+        static float sAbsX, sAbsZ;
+        const char *ev = "";
+        FILE *cf;
+        if (group != sLogG || num != sLogN)
+        {
+            ev = sCameraValid && camStartValid ? " CROSS-KEPT" : " CROSS-RESET";
+            for (unsigned i = 0; i < sPrevCount; i++)
+                if (sPrev[i].g == group && sPrev[i].n == num)
+                {
+                    sAbsX += sPrev[i].x;
+                    sAbsZ += sPrev[i].y;
+                    break;
+                }
+            sLogG = group;
+            sLogN = num;
+        }
+        if ((cf = fopen(getenv("WJPC_CAM_LOG"), "a")) != NULL)
+        {
+            unsigned pieces = 0;
+            for (int i = 0; i < BELT_CACHE; i++)
+                pieces += sBeltCache[i].valid;
+            fprintf(cf, "%u %d:%d p %.3f %.3f s %.3f %.3f c %.3f %.3f%s belt %d,%d%s pieces %u missing", sFrame, group, num,
+                    playerX + sAbsX, playerZ + sAbsZ, smoothX + sAbsX, smoothZ + sAbsZ, sCamera.targetX + sAbsX,
+                    sCamera.targetZ + sAbsZ, ev, sBeltX == 0x7FFFFFFF ? -999 : sBeltX, sBeltY,
+                    sBeltWantX != 0x7FFFFFFF ? " wanted" : "", pieces);
+            for (unsigned i = 1; i < count; i++)
+            {
+                const VoxelMapInstance *in = VoxelWorld_Instance(i);
+                InstanceMesh *mm = MeshOf(in->mapGroup, in->mapNum);
+                if (!in->indoor && (mm == NULL || !mm->shown))
+                    fprintf(cf, " %d:%d", in->mapGroup, in->mapNum);
+            }
+            fprintf(cf, "\n");
+            fclose(cf);
+        }
+        sPrevCount = 0;
+        for (unsigned i = 0; i < count && i < MAX_VOXEL_MAP_INSTANCES; i++)
+        {
+            const VoxelMapInstance *in = VoxelWorld_Instance(i);
+            sPrev[sPrevCount].g = in->mapGroup;
+            sPrev[sPrevCount].n = in->mapNum;
+            sPrev[sPrevCount].x = in->originX;
+            sPrev[sPrevCount].y = in->originY;
+            sPrevCount++;
+        }
+    }
     Uint64 workCam = SDL_GetPerformanceCounter();
     // POL-30 test aid: WJPC_BELT_TABLE=file - the belt round the player as cells (map-relative x y, metatile,
     // height), appended once the player has stood a second on a new spot, to compare one map's view of the
@@ -5024,7 +5220,9 @@ bool Voxel3D_Render(unsigned colorTexture, int w, int h)
     }
     // The belt round the maps, rebuilt when the player has moved a chunk.
     {
-        int cx = ((int)floorf(playerX) / CHUNK) * CHUNK, cy = ((int)floorf(playerZ) / CHUNK) * CHUNK;
+        /* (the window's middle in the belt frame, whose pieces stay put across a crossing: Brennan 2026-11-29) */
+        int cx = (int)floorf(((int)floorf(playerX) - sBeltFrameX) / (float)CHUNK) * CHUNK,
+            cy = (int)floorf(((int)floorf(playerZ) - sBeltFrameZ) / (float)CHUNK) * CHUNK;
         Atlas *atlas0 = GetAtlas(inst0);
         // (not in a cave either: the belt was a plateau of the cave's border tiles round it, walls and all)
         if (atlas0 != NULL && !inst0->indoor && !inst0->underground)
@@ -5125,7 +5323,8 @@ bool Voxel3D_Render(unsigned colorTexture, int w, int h)
                 {
                     // every third frame, what is built so far is shown (nearest first): no sky round the map
                     BeltAssemble(atlas0, sBeltWarpX, sBeltWarpY);
-                    sBeltShiftX = sBeltShiftZ = 0;
+                    sBeltShiftX = sBeltFrameX;
+                    sBeltShiftZ = sBeltFrameZ;
                     sBeltWarpShown = true;
                 }
                 if (ready)
@@ -5133,10 +5332,12 @@ bool Voxel3D_Render(unsigned colorTexture, int w, int h)
                     BeltAssemble(atlas0, sBeltWarpX, sBeltWarpY);
                     sBeltX = sBeltWarpX;
                     sBeltY = sBeltWarpY;
-                    sBeltShiftX = sBeltShiftZ = 0;
+                    sBeltShiftX = sBeltFrameX;
+                    sBeltShiftZ = sBeltFrameZ;
                     sBeltRedo = false;
                     sBeltWantX = 0x7FFFFFFF;
                     sBeltWarpPending = false;
+                    sBeltFlushed = false;
                 }
             }
             else if (full)
@@ -5149,10 +5350,12 @@ bool Voxel3D_Render(unsigned colorTexture, int w, int h)
                 BeltAssemble(atlas0, cx, cy);
                 sBeltX = cx;
                 sBeltY = cy;
-                sBeltShiftX = sBeltShiftZ = 0;
+                sBeltShiftX = sBeltFrameX;
+                sBeltShiftZ = sBeltFrameZ;
                 sBeltRedo = false;
+                sBeltFlushed = false;
             }
-            else
+            else if (sBeltFlushOnCross)
             {
                 if (abs(cx - sBeltX) >= CHUNK * 2 || abs(cy - sBeltY) >= CHUNK * 2)
                 {
@@ -5165,7 +5368,51 @@ bool Voxel3D_Render(unsigned colorTexture, int w, int h)
                     sBeltX = sBeltWantX;
                     sBeltY = sBeltWantY;
                     sBeltWantX = 0x7FFFFFFF;
-                    sBeltShiftX = sBeltShiftZ = 0;
+                    sBeltShiftX = sBeltFrameX;
+                    sBeltShiftZ = sBeltFrameZ;
+                }
+            }
+            else
+            {
+                /* Brennan 2026-11-29: the window follows the player (a new middle every two pieces walked, as before);
+                 * the pieces it lacks are built nearest first, then its old ones, and what is there is put together
+                 * every few frames (sooner when a piece filled a place that had none) - never on a frame that built
+                 * one. After the tile sheet changed (all thrown away), only once all are ready: the old belt stays up
+                 * meanwhile, as before. */
+                bool step = false;
+
+                if (abs(cx - sBeltX) >= CHUNK * 2 || abs(cy - sBeltY) >= CHUNK * 2)
+                {
+                    sBeltWantX = cx;
+                    sBeltWantY = cy;
+                }
+                sBeltSinceAssemble++;
+                if (sBeltWantX != 0x7FFFFFFF)
+                {
+                    bool wait = sBeltDirty && !sBeltFlushed && sBeltSinceAssemble >= (sBeltHoleDirty ? 3u : 8u);
+                    bool ready = !wait && BeltBuildStep(inst0, atlas0, sBeltWantX, sBeltWantY, BELT_CHUNKS_PER_FRAME);
+
+                    step = !wait && sBeltStepBuilt;
+                    if (step)
+                    {
+                        sBeltDirty = true;
+                        sBeltHoleDirty |= sBeltStepHole;
+                    }
+                    if (wait || (ready && !step))
+                    {
+                        BeltAssemble(atlas0, sBeltWantX, sBeltWantY);
+                        sBeltX = sBeltWantX;
+                        sBeltY = sBeltWantY;
+                        sBeltShiftX = sBeltFrameX;
+                        sBeltShiftZ = sBeltFrameZ;
+                        sBeltDirty = sBeltHoleDirty = false;
+                        sBeltSinceAssemble = 0;
+                        if (ready)
+                        {
+                            sBeltWantX = 0x7FFFFFFF;
+                            sBeltFlushed = false;
+                        }
+                    }
                 }
             }
             double ms = (SDL_GetPerformanceCounter() - t0) * 1000.0 / SDL_GetPerformanceFrequency();
