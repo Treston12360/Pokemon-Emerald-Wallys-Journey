@@ -94,6 +94,6 @@ anything until we have a finished product"
 
 ## Open questions for Brennan
 (asked with pictures as each phase starts)
-- 2026-11-29 15:4x (P1): which look for battle Pokémon (A Black/White animated, C current art smoothed, D HOME
-  renders, A+C, or a mix)? Keep the battle picture's 8 x 6.75 stretch for new sprites, or draw them at their true
-  shape? (Cries, trainers/player/NPCs and followers come next, with their own pictures.)
+- 2026-11-29 15:4x (P1): which look for battle Pokémon? **Answered 15:5x: "A: Black/White animated".** Keep the
+  battle picture's 8 x 6.75 stretch or true shape? **Answered: "Show me both"** (side-by-side pictures next).
+  (Cries, trainers/player/NPCs and followers come next, with their own pictures.)

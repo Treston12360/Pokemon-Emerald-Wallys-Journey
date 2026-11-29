@@ -13,7 +13,8 @@ the game's own sprite: the game draws its 240x160 battle picture stretched to th
 screen pixels a game pixel). A replacement is drawn at the same height on screen, the same stretch, the same place
 (foe: same feet line; player's Pokemon: same top), under the battle's text box. Pixel art is scaled by nearest
 pixel (as the game does), renders smoothly (Lanczos).
-Outputs: battle_<option>.png (1920x1080), closeups.png (the foe and the player's Pokemon, 2x, all options side by
+Outputs: battle_<option>.png (1920x1080), battle_A_trueshape.png + closeups_A_stretch_vs_true.png (option A without the
+sideways stretch), closeups_foe/closeups_player.png (the foe and the player's Pokemon, 2x, all options side by
 side), anim_A/ frames for a short video of option A animating in the battle.
 """
 import sys, os
@@ -91,6 +92,8 @@ def scale3x(im):
                 o[x * 3 + k % 3, y * 3 + k // 3] = c
     return out
 
+STRETCH = [SX / SY]   # sideways stretch of replacement art: the game's own, or 1.0 for the true shape
+
 def place(base, art, box_screen, pixel, anchor, ref_box_art=None):
     """draw `art` (cropped to its own box, or to ref_box_art for every frame of an animation) so its box is
     box_screen's height (game stretch kept), centred on box_screen, feet (anchor 'bottom') or top ('top') aligned"""
@@ -99,7 +102,7 @@ def place(base, art, box_screen, pixel, anchor, ref_box_art=None):
     bw, bh = a.size
     th = box_screen[3] - box_screen[1]
     k = th / bh                     # screen pixels (vertical) per art pixel
-    tw = max(1, round(bw * k * SX / SY))
+    tw = max(1, round(bw * k * STRETCH[0]))
     a = a.resize((tw, th), Image.NEAREST if pixel else Image.LANCZOS)
     cx = (box_screen[0] + box_screen[2]) // 2
     x = cx - tw // 2
@@ -110,9 +113,10 @@ def place(base, art, box_screen, pixel, anchor, ref_box_art=None):
 # sprite's box width instead and let the rest run under the text box.
 def place_back_by_width(base, art, pixel, ref=None):
     bb = ref or art.getbbox(); a = art.crop(bb); bw, bh = a.size
-    tw = PLY[2] - PLY[0]; k = tw / bw / (SX / SY)   # vertical screen px per art px
-    th = max(1, round(bh * k)); a = a.resize((tw, th), Image.NEAREST if pixel else Image.LANCZOS)
-    base.alpha_composite(a, (PLY[0], PLY[1]))
+    k = (PLY[2] - PLY[0]) / bw / (SX / SY)   # vertical screen px per art px (the game's stretch sets the size)
+    th = max(1, round(bh * k)); tw = max(1, round(bw * k * STRETCH[0]))
+    a = a.resize((tw, th), Image.NEAREST if pixel else Image.LANCZOS)
+    base.alpha_composite(a, ((PLY[0] + PLY[2]) // 2 - tw // 2, PLY[1]))
 
 def compose2(front, back, fpix, bpix, fref=None, bref=None):
     img = clean.convert('RGBA')
@@ -146,6 +150,31 @@ labels = {'now': 'Now (the game today)', 'A_blackwhite': 'A: Black/White style',
           'AC_blackwhite_smoothed': 'A+C: Black/White, edges smoothed'}
 for k, im in shots.items():
     im.save(os.path.join(OUT, 'battle_%s.png' % k))
+
+# option A at its true shape (not stretched sideways like the game's battle picture), beside the stretched one
+STRETCH[0] = 1.0
+true_a = compose2(bw_front, bw_back, True, True)
+true_a.save(os.path.join(OUT, 'battle_A_trueshape.png'))
+STRETCH[0] = SX / SY
+try:
+    F2 = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 30)
+except Exception:
+    F2 = ImageFont.load_default()
+pairs = [('A: stretched like the battle today (8 x 6.75)', shots['A_blackwhite']), ('A: true shape (6.75 x 6.75)', true_a)]
+boxes = [(FOE[0] - 60, FOE[1] - 40, FOE[0] + 420, FOE[1] + 380), (PLY[0] - 40, PLY[1] - 30, PLY[0] + 440, PLY[1] + 330)]
+rows = []
+for lab, im in pairs:
+    parts = [im.crop(b).resize(((b[2] - b[0]) * 2, (b[3] - b[1]) * 2), Image.NEAREST) for b in boxes]
+    w = sum(p.width for p in parts) + 10; h = max(p.height for p in parts)
+    row = Image.new('RGB', (w, h + 60), (255, 255, 255))
+    ImageDraw.Draw(row).rectangle((0, 0, w, 60), fill=(40, 44, 52)); ImageDraw.Draw(row).text((14, 12), lab, fill=(255, 255, 255), font=F2)
+    x = 0
+    for p_ in parts:
+        row.paste(p_, (x, 60)); x += p_.width + 10
+    rows.append(row)
+cmp_ = Image.new('RGB', (rows[0].width, sum(r.height for r in rows) + 10), (255, 255, 255))
+cmp_.paste(rows[0], (0, 0)); cmp_.paste(rows[1], (0, rows[0].height + 10))
+cmp_.save(os.path.join(OUT, 'closeups_A_stretch_vs_true.png'))
 
 # close-ups: the foe and the player's Pokemon, 2x nearest (no smoothing added), one column per option
 try:

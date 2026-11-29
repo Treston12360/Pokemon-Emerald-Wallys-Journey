@@ -2019,3 +2019,7 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   published until finished and OK'd. Plan and rules: `docs/PRISM_TASKS.md`.
 - 2026-11-29 15:24 Brennan (Prism): "if we come across not finding a sprite for a Pokemon or Character art, ask me what
   to do before making a choice. i want to decide if we can try creating one or what other options."
+- 2026-11-29 15:5x Brennan (Prism P1, after the battle mock-ups A/C/D/A+C): battle Pokémon look = **"A: Black/White
+  animated"** (Gen 5 Black/White-style 96x96 animated sprites, fronts/backs/shiny; told before choosing: not sharper
+  than today, Gen 6+ community sprites can be less detailed, Gen 8-9 mostly not animated). The 18.5% sideways stretch
+  of the battle picture (widescreen, lockAspect=0): **"Show me both"** - stretched vs true shape, pictures first.
