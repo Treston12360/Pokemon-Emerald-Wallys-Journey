@@ -262,7 +262,20 @@ void BattleUI_DestroyCursorSprite(void)
 
 u32 BattleUI_GetCursorSpriteId(void)
 {
-    return sBWBattleUI_Resources.cursorSpriteId;
+    u32 spriteId = sBWBattleUI_Resources.cursorSpriteId;
+
+    // Project Tandem (Brennan 2026-11-28 17:11: in a team-up "you cant see what move youre choosing", then a game
+    // crashed): a link battle's start clears every sprite after the cursor was made, so the id kept here pointed at
+    // whatever sprite took its place - the cursor never showed, the move cursor's number was written into that
+    // sprite, and "destroy the cursor" destroyed it. The cursor is only ours while the sprite is ours: else none
+    // (made again at the next menu, BattleUI_CreateCursorSprite).
+    if (spriteId != SPRITE_NONE
+     && (spriteId >= MAX_SPRITES || !gSprites[spriteId].inUse || gSprites[spriteId].callback != SpriteCB_BattleUICursor))
+    {
+        sBWBattleUI_Resources.cursorSpriteId = SPRITE_NONE;
+        spriteId = SPRITE_NONE;
+    }
+    return spriteId;
 }
 
 void BattleUI_SetCursorSpriteId(u32 spriteId)
@@ -289,8 +302,12 @@ void BattleUI_SetCursorMode(enum BWBattleUICursorMode mode)
 
 enum BWBattleUICursorMode BattleUI_GetCursorMode(void)
 {
+    u32 spriteId = BattleUI_GetCursorSpriteId();
+
+    if (spriteId == SPRITE_NONE)   // (Project Tandem: gSprites[SPRITE_NONE] is past the end)
+        return BUI_CURSOR_MODE_HIDDEN;
     // filter out BUI_CURSOR_CONVERT_FLAG
-    return (gSprites[BattleUI_GetCursorSpriteId()].sCursorMode & 0xFF);
+    return (gSprites[spriteId].sCursorMode & 0xFF);
 }
 
 void BattleUI_DisplayMoveBox(enum BattlerId battler)
@@ -1040,12 +1057,15 @@ static inline u32 BattleUI_LoadBlankHealthbarGfx(enum BattlerPosition position)
 
 static void BattleUI_SetCursorBattler(enum BattlerId battler)
 {
-    gSprites[BattleUI_GetCursorSpriteId()].sBattler = battler;
+    u32 spriteId = BattleUI_GetCursorSpriteId();
+    if (spriteId != SPRITE_NONE)   // (Project Tandem: never into another sprite, see BattleUI_GetCursorSpriteId)
+        gSprites[spriteId].sBattler = battler;
 }
 
 static u32 BattleUI_GetCursorBattler(void)
 {
-    return gSprites[BattleUI_GetCursorSpriteId()].sBattler;
+    u32 spriteId = BattleUI_GetCursorSpriteId();
+    return spriteId != SPRITE_NONE ? gSprites[spriteId].sBattler : 0;
 }
 
 static void BattleUI_DisplayMoveBoxGraphics(enum BattlerId battler, u32 windowId)
