@@ -64,3 +64,9 @@ steps) or 4x2 (row 0: up, up-step, down, down-step; row 1: side frames).
     python3 -I mockup_people.py REPO ENTITIES.png POKEMON_OW.png OUTDIR
 mockup_people.py: 9 of the game's people (front frame, real palette from npc_*.pal) beside the closest-looking B2W2
 character - matched by eye, the sheet has no names - and Zangoose's follower sheet beside B2W2's (the same art).
+
+## people_catalog.py / people_matches.py - every overworld person vs Black 2/White 2 (Brennan 16:5x)
+    python3 -I people_catalog.py REPO OUTDIR            # people.json + contact sheets (real palettes)
+    python3 -I people_matches.py REPO ENTITIES.png OUTDIR/people.json OUTDIR2
+people_matches.py holds the matches (game name -> B2W2 front frame x,y, and how sure: match / probably / look-alike),
+made by eye; writes matches.png, nomatch.png, matches.md (docs/prism_reports/2026-11-29_people_matches.md).

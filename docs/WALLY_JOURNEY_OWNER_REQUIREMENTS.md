@@ -2050,3 +2050,6 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   2026-11-29, same pictures (Ralts/Gardevoir frames match within a fraction of a colour step) but Showdown's own
   frame timing differs (Ralts loop 1.6 s on Showdown, 8.6 s in PokeAPI's copy). Overworld people/followers come from
   elsewhere because Showdown has none (it is battles only).
+- 2026-11-29 16:5x Brennan (Prism, after 25/26): overworld people - **"Yes, list matches first"**: check every one of
+  the game's overworld people for a Black 2/White 2 match, list them, and Brennan decides the ones with no match.
+  Followers stay as they are (already the same art as B2W2).
