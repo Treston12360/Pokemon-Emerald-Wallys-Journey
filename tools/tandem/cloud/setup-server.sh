@@ -60,7 +60,7 @@ RestartSec=5
 [Install]
 WantedBy=multi-user.target
 EOF
-# S3 (Brennan 2026-11-28): every 15 minutes, the newest GitHub Release - the server and the game it gives out
+# S3 (Brennan 2026-11-28): every 5 minutes (Brennan 19:46: "from 15min to like 5min"), the newest GitHub Release - the server and the game it gives out
 if ! command -v unzip >/dev/null || ! command -v python3 >/dev/null || ! command -v gcc >/dev/null; then
     apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq unzip python3 gcc libc6-dev >/dev/null || true
 fi
@@ -77,11 +77,11 @@ ExecStart=/usr/local/bin/wallys-update-from-github
 EOF
 cat > /etc/systemd/system/wallys-update.timer <<EOF
 [Unit]
-Description=Wally's Journey: look for a new release every 15 minutes
+Description=Wally's Journey: look for a new release every 5 minutes
 
 [Timer]
 OnBootSec=2min
-OnUnitActiveSec=15min
+OnUnitActiveSec=5min
 
 [Install]
 WantedBy=timers.target
@@ -103,6 +103,6 @@ echo "  The Wally's Journey server is running."
 echo "  Its address:  ${IP:-THIS-COMPUTERS-PUBLIC-IP}:$PORT"
 echo "  (built into the game, so players just use Online in the pause menu - send the address to whoever builds"
 echo "   the game; the old way still works: tandemJoin=ADDRESS + tandemInvite=$INVITE in WallysJourney.cfg)"
-echo "  New versions: the newest GitHub Release is fetched every 15 minutes (wallys-update.timer)."
+echo "  New versions: the newest GitHub Release is fetched every 5 minutes (wallys-update.timer)."
 echo "  Who is playing:   sudo journalctl -u wallys-server -f   (Ctrl+C to stop watching)"
 echo "=============================================================="

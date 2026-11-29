@@ -2,7 +2,7 @@
 # github"): publishes a GitHub Release from a branch release/TAG that tools/pc/publish_release.sh pushes. That branch
 # holds only this file, release.json (tag, title, target commit), notes.md and the game's zip; this run makes the
 # release (the tag on the target commit, the zip attached, marked latest - the cloud server takes the latest within
-# 15 minutes, tools/tandem/cloud/update-from-github.sh) and then deletes the branch, so the zip never stays in the
+# 5 minutes, tools/tandem/cloud/update-from-github.sh) and then deletes the branch, so the zip never stays in the
 # repo's branches. (A Claude session may push branches but may not make releases or tags itself; this run may.)
 name: Publish release
 on:

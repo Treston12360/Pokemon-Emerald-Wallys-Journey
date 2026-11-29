@@ -102,7 +102,7 @@ shows it), keeps the old files in the folder **old-version**, and starts again. 
 Your settings, your save and Save backups are never touched. No server, or anything goes wrong: you play the version
 you have and it tries again next time.
 A new version reaches the server from **GitHub Releases** on Treston's repo: `tools/pc/make_release.sh TAG` builds the
-whole game and makes the release; the cloud server looks every 15 minutes, takes it, and updates its own server program
+whole game and makes the release; the cloud server looks every 5 minutes, takes it, and updates its own server program
 from the same release.
 
 ### Your save on the server (step S2)

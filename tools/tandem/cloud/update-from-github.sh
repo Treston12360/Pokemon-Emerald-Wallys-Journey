@@ -1,6 +1,6 @@
 #!/bin/bash
 # Project Tandem S3 (Brennan 2026-11-28: the game updates itself; new versions come from GitHub Releases through the
-# server). Run on the cloud computer by the wallys-update timer (setup-server.sh installs it; every 15 minutes):
+# server). Run on the cloud computer by the wallys-update timer (setup-server.sh installs it; every 5 minutes):
 # when the repo's latest Release is new, its game zip is fetched; the server is built from the zip's cloud-server
 # folder (the same build as the game) and the game the server gives out (WallysJourneyServer_game) is swapped in;
 # the server restarts. Games then update themselves from it when they start (src/platform/tandem_update.c).
@@ -29,6 +29,19 @@ CS="$G/cloud-server"
 [ -f "$CS/src/server/tandem_server.c" ] || { log "no cloud-server/src in the zip"; exit 1; }
 gcc -O2 -pthread -I"$CS/src/server/linux_sdl" -I"$CS/src" "$CS/src/server/tandem_server.c" "$CS/src/tandem_net.c" \
     -o "$W/WallysJourneyServer-linux" || { log "the server didn't build"; exit 1; }
+# this script and its timer as the release has them (so a change to them needs no one at the server): the script for
+# the next time, the timer's interval at once (Brennan 2026-11-28 19:46: 5 minutes, was 15)
+if [ -f "$CS/update-from-github.sh" ] && ! cmp -s "$CS/update-from-github.sh" /usr/local/bin/wallys-update-from-github; then
+    install -m 755 "$CS/update-from-github.sh" /usr/local/bin/wallys-update-from-github
+    log "this update script replaced by the release's"
+fi
+EVERY=$(sed -n 's/^OnUnitActiveSec=//p' "$CS/setup-server.sh" 2>/dev/null | head -1)
+if [ -n "$EVERY" ] && [ -f /etc/systemd/system/wallys-update.timer ] \
+   && ! grep -q "^OnUnitActiveSec=$EVERY\$" /etc/systemd/system/wallys-update.timer; then
+    sed -i "s/^OnUnitActiveSec=.*/OnUnitActiveSec=$EVERY/; s/every [0-9]* minutes/every ${EVERY%min} minutes/" /etc/systemd/system/wallys-update.timer
+    systemctl daemon-reload && systemctl restart wallys-update.timer
+    log "now looking for new releases every $EVERY"
+fi
 # (the game it gives out: without the server's own files)
 rm -rf "$CS" "$G/WallysJourneyServer.exe"
 systemctl stop wallys-server

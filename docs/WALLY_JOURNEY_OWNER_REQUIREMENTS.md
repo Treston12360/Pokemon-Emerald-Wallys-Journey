@@ -1947,3 +1947,7 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
 - 2026-11-28 19:39 Brennan: "work on getting to where you can update and publish yourself to our github. once thats
   accomplished publish the newest zip to it for the newest release." Done: tools/pc/publish_release.sh + the
   publish-release workflow (TANDEM_TASKS "Going live"); v0.12.1 published by Claude.
+- 2026-11-28 19:46 Brennan: "can you have it changed from 15min to like 5min" (how often the server looks for a new
+  release). Done: setup-server.sh's timer 5 min; update-from-github.sh now also installs the release's own copy of
+  itself and the timer's interval, so later changes reach the server with a release. The server running now has the
+  old script: one command over ssh sets 5 min (sent to Brennan), or it changes with the next setup run.
