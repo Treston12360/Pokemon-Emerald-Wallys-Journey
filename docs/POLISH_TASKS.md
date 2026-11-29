@@ -1268,4 +1268,4 @@ make it to where if you go all the way to the top and hit up one more time itll 
   2560x1440 and 3840x2160, zoom 7 (his) and zoom 1. None of the four shows: no dark box or rock squares by the
   Institute, no lines at the woods' tree bases (day or night), no floor seams in the house, no sky above the woods.
   A line finder (`polish_reports/2026-11-29_old4/seams.py`, finds his 16 Nov house lines in his picture) found none
-  in 77 frames. Scripts in that folder. Asked Brennan to look in v0.12.4 and send a picture of any still there.
+  in 136 frames (only lines drawn in the art). Scripts in that folder. Asked Brennan to look in v0.12.4 and send a picture of any still there.
