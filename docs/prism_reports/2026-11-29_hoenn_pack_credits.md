@@ -37,3 +37,14 @@ the full packs need a log-in to download, so nothing below is a pixel match.
   grunts), the Frontier Brains and about 60 trainer classes - every one of the 19 has a candidate here.
 - Sheets are on imgur (one link per character); this machine cannot download them (no network for the shell).
 - Not yet compared with the 19: needs the images.
+
+## Pixel match (17:4x, after Brennan attached izzyvicious' pack .rar and Kyle-Dove's 2009 sheet)
+Files kept on the work machine: /home/claude/prism_src/izzy_pack/ (159 sheets, 256x256 4x4, RPG Maker XP) and
+/home/claude/prism_src/kyledove/.
+- **Exact copy of an izzyvicious pack file:** Sidney (Leader_Sydney), Wally (Leader_Wally). Magma Grunt
+  (Leader_Magma): same drawing, a few pixels changed (93%).
+- **Front frame is exactly in Kyle-Dove's 2009 sheet:** Sidney, Brendan, Wally, Steven, Magma Grunt (100%), May
+  (99.4%), Birch (98.5%).
+- **Not in either (different drawings):** Roxanne, Brawly, Wattson, Flannery, Norman, Winona, Liza, Tate, Juan,
+  Wallace, Archie, Maxie. Best candidate: the PokeCommunity "Playable Character Community Project" (Kyle-Dove) above.
+- Side/back frames of May, Brendan, Birch, Steven: not from the izzyvicious pack - still unknown.
