@@ -1,0 +1,70 @@
+# Project Prism - sharper Pokémon, trainer and NPC sprites (Brennan, 2026-11-29)
+
+Owner: **Brennan** (with Claude session 014PwRDj). Branch: **`prism`** (made from `polish` at 6e21d183).
+Name: Brennan picked "Project Prism" on 2026-11-29 15:2x (offered: Prism, Vivid, Crisp, Spectrum).
+
+## Brennan's request (his words, 2026-11-29 15:18)
+"open up a new project ... our goal is for you to look through the internet for newer more clean and polished Sprites
+for all 9 Generations of pokemon in Wallys Journey, we want the sprites to look better, animations, sounds for all
+pokemon as well as the character models. currently the sprites are very blurry because its the base game of pokemon
+Emerald visuals. research online to get the best options/ideas to get our project to where we want it to be. use any
+new geometry or 3D or pixel programs, or any programs that will help you accomplish what we are looking for. if you
+have any questions ask me, as always provide before/after pngs or videos showing the changes/ideas you think we'd like.
+our main goal is to get all Pokemon/Character/NPC Sprites to be polished and less blurry. research into anything that
+will help you or new coding programs to help."
+
+15:20: "create the new project first and suggest new names for the project, so that we dont update or publish
+anything until we have a finished product"
+
+## Rules for this project
+1. **Nothing leaves `prism` until the whole project is finished and Brennan OKs it.** No merge into `polish`, no
+   release, no zip, no update to players before then. Work is pushed to `prism` only (small commits, as always).
+2. Every change or idea gets before/after PNGs or a video (full size + close-ups; 3D at the game's widest zoom) and a
+   question to Brennan. He picks the direction; nothing is guessed (RULE ZERO).
+3. **Sources:** sprites, animations and cries come from existing published resources (official game sprites as served
+   by community archives, and community sprite projects). Every source and its artists are credited in
+   `docs/PRISM_CREDITS.md`, with each resource's terms (several say "free for non-profit use, credit required").
+   Claude does not draw new Pokémon, trainer or character art itself; where no resource has a sprite, the game keeps
+   its current one (or a technical upscale of it) and the gap is listed for Brennan.
+4. Tools and scripts made for the conversion go in the repo (`tools/prism/`) with a README.
+5. Same repo rules as Polish/Tandem: claim shared files in `docs/WORK_CLAIMS.md`, fetch + rebase before every push,
+   never force-push, never touch Project ARIA's work, no Kanto story anywhere.
+6. Old GBA saves must still import (species numbers and save data are not changed by this project).
+
+## What the game has now (found 2026-11-29)
+- Pokémon battle sprites: the expansion's Gen 4/5-style art, 64x64, 16 colours, 2-frame front animation
+  (`graphics/pokemon/<species>/anim_front.png` 64x128, `back.png`), `P_GBA_STYLE_SPECIES_GFX FALSE`
+  (`include/config/pokemon.h`); the old GBA art is kept beside it (`*_gba.png`).
+- Icons: updated style (`P_GBA_STYLE_SPECIES_ICONS FALSE`), 32x32 x2 frames.
+- Follower / overworld Pokémon: `overworld.png` (e.g. Ralts 192x32), `OW_FOLLOWERS_ENABLED TRUE`.
+- Cries: the expansion's cries (GBA sound format). Trainer pictures and overworld people: GBA art.
+- In 3D (battle3d=1, world3d=1) these are drawn as cards scaled up many times - why they look blurry/blocky is part of
+  the first audit (P0).
+
+## Sources found so far (2026-11-29 research)
+| Source | What | Notes |
+| --- | --- | --- |
+| PokeAPI/sprites (GitHub) | Gen 5 Black/White sprites 96x96 for all species: official BW art for #1-649, Smogon community art for #650+ (Gen 9 fronts by KingOfThe-X-Roads, backs by kyledovey); fronts, backs, shiny, female, **animated** GIFs; also HOME 512x512 renders, Showdown GIFs | Reachable from this machine (git sparse checkout works). Sprites are Nintendo/Game Freak/TPC property; community sprites credited per artist |
+| smogon/sprites (GitHub, Pokémon Showdown) | The Showdown sprite repository: BW-style sprites for later generations, animated sets, PMD sprites from SpriteCollab | Code MIT; sprites property of Nintendo/GF/TPC; BW-style later-gen sprites made by community artists; Smogon sprite project: "free for non-profit use" |
+| Smogon Sprite Project threads (XY, Gen 7, Gen 8/9) | The BW-style 96x96 community sprites and their credit charts | Credits per sprite in their charts |
+| PokéCommunity: BW High Resolution Sprite Project; 80x80 pokeemerald branch (froggestspirit); Ultimate BW Pack; GBA-style 64x64 resource | Higher-resolution and BW-style art, an Emerald engine branch with 80x80 sprites | To check: completeness, terms |
+| PMD SpriteCollab | Animated small sprites and portraits (Mystery Dungeon style) | Possible source for overworld/follower animation; credits list |
+
+## Plan (phases; Brennan approves each direction with pictures before the next)
+- [ ] **P0 Audit:** how the PC game draws Pokémon, trainer and people sprites in 2D and in 3D (size on screen at 1080p/
+  1440p/4K, scaling, filtering, palette limits) - pictures + numbers of why they look blurry today.
+- [ ] **P1 Options with mock-ups:** battle sprites (A: Gen 5 BW-style 96x96 animated, every species; B: 3D-model
+  renders; C: sharper scaling/upscale of the current art), trainers, overworld people, followers, cries - before/after
+  pictures/videos for Brennan to choose from.
+- [ ] **P2 Engine:** the PC build shows bigger, full-colour, many-frame animated sprites (NO LIMITS rule: no 64x64 /
+  16-colour limit), in 2D and 3D battles.
+- [ ] **P3 Import pipeline** (`tools/prism/`): source -> game format for every species and form; a coverage report
+  (what has new art, what is missing).
+- [ ] **P4 Cries.**
+- [ ] **P5 Trainers, player, NPC overworld sprites.**
+- [ ] **P6 Follower / overworld Pokémon.**
+- [ ] **P7 Full check** (every species in battle, menus, summary, Pokédex, followers; 1080p/1440p/4K), Brennan's OK,
+  then merge into `polish` and publish.
+
+## Open questions for Brennan
+(asked with pictures as each phase starts)

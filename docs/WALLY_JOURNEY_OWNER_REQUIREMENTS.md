@@ -2012,3 +2012,8 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   sky), POL-41 (Route 119 belt trees, black box west of the Weather Institute).
 - 2026-11-29 15:02 Brennan: "close all four" - POL-2, POL-8, POL-28, POL-41 closed (none reproduced on v0.12.4).
 - 2026-11-29 15:03 Brennan: POL-37 (Emerald 3DS study) closed - "close it to". Polish list clear.
+- 2026-11-29 15:18-15:2x Brennan opened a new project, named **Project Prism** (his pick of Prism / Vivid / Crisp /
+  Spectrum): newer, cleaner, less blurry sprites for all 9 generations of Pokémon, animations, cries, and the
+  trainer/player/NPC sprites; research online, any tools; before/after pictures or videos; ask questions. 15:20: "so
+  that we dont update or publish anything until we have a finished product" - branch `prism`, nothing merged or
+  published until finished and OK'd. Plan and rules: `docs/PRISM_TASKS.md`.

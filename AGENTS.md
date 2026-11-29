@@ -30,6 +30,13 @@ overworld, player cards, battles and trades between players, cloud saves, an upd
 must work in Kanto maps too. It touches shared engine code (overworld, saves, battles, link code): claim files in
 `docs/WORK_CLAIMS.md` before editing, as for any shared file. Brennan works on it: no Kanto story in its docs.
 
+## Project Prism (sharper Pokémon, trainer and NPC sprites) — Brennan, 2026-11-29
+If you are asked to work on **Project Prism** (newer, cleaner, less blurry sprites for all 9 generations of Pokémon,
+their animations and cries, and the trainer/player/NPC sprites): read `docs/PRISM_TASKS.md` first - Brennan's
+request, rules, sources, plan. Branch `prism` (from `polish`). **Nothing from `prism` is merged into `polish`,
+released or sent to players until the whole project is finished and Brennan OKs it.** Credits for every imported
+resource go in `docs/PRISM_CREDITS.md`. No Kanto story in its docs.
+
 ## No story spoilers in chat (owner rule, 2026-11-13)
 One of the people working on this game does not want Project ARIA's story spoiled. In anything you write or
 show to the person you are working for — replies, summaries, pictures, file captions — say nothing of the
