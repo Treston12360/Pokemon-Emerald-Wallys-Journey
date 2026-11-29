@@ -547,6 +547,7 @@ void HandleInputChooseTarget(enum BattlerId battler)
         else
         {
             bool32 validTarget = FALSE;
+            u32 tries = 0;   // (Project Tandem: never round and round for ever when no battler can be targeted)
             do
             {
                 enum BattlerPosition currSelIdentity = GetBattlerPosition(gMultiUsePlayerCursor);
@@ -591,7 +592,7 @@ void HandleInputChooseTarget(enum BattlerId battler)
                 */
                 // end bwBattleUI
 
-            } while (!validTarget);
+            } while (!validTarget && ++tries < MAX_BATTLERS_COUNT * 2);
         }
         gSprites[gBattlerSpriteIds[gMultiUsePlayerCursor]].callback = SpriteCB_ShowAsMoveTarget;
         // start bwBattleUI
@@ -612,6 +613,7 @@ void HandleInputChooseTarget(enum BattlerId battler)
         }
         else
         {
+            u32 tries = 0;   // (Project Tandem: never round and round for ever when no battler can be targeted)
             do
             {
                 enum BattlerPosition currSelIdentity = GetBattlerPosition(gMultiUsePlayerCursor);
@@ -654,7 +656,7 @@ void HandleInputChooseTarget(enum BattlerId battler)
                 if (!CanTargetBattler(battler, gMultiUsePlayerCursor, move)
                  || (moveTarget == TARGET_OPPONENT && IsOnPlayerSide(gMultiUsePlayerCursor)))
                     i = 0;
-            } while (i == 0);
+            } while (i == 0 && ++tries < MAX_BATTLERS_COUNT * 2);
         }
 
         gSprites[gBattlerSpriteIds[gMultiUsePlayerCursor]].callback = SpriteCB_ShowAsMoveTarget;

@@ -1138,6 +1138,15 @@ static inline bool32 IsBattlerAlive(enum BattlerId battler)
 {
     if (battler >= gBattlersCount)
         return FALSE;
+#ifdef PORTABLE
+    // Project Tandem (Brennan 2026-11-28 20:07: "crashed during tandem battles with trainer whenever choosing moves to use
+    // and move between the pokemon to target"): in a link battle only the master game runs the battle, so the other
+    // game's gBattleMons is never filled (0 HP for everyone) - every Pokemon was "fainted" there, and the target
+    // cursor's loop (battle_controller_player.c HandleInputChooseTarget) never ended: the game froze. On that game
+    // the party's own HP (kept current on both games by the battle controllers) says who is still up.
+    else if ((gBattleTypeFlags & BATTLE_TYPE_LINK) && !(gBattleTypeFlags & BATTLE_TYPE_IS_MASTER))
+        return GetMonData(GetBattlerMon(battler), MON_DATA_HP) != 0 && !(gAbsentBattlerFlags & (1u << battler));
+#endif
     else if (gBattleMons[battler].hp == 0)
         return FALSE;
     else if (gAbsentBattlerFlags & (1u << battler))
