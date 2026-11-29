@@ -2043,3 +2043,10 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
 - 2026-11-29 16:2x Brennan (Prism scope, asked twice): "Trainer battle pictures, Cries" stay in Prism (Black/White
   style; pictures/sound samples first), and "show me examples of black/white player + NPC sprites and follower
   pokemon" before deciding those. Sprite styles: only "what it is now and black/white"; Scarlet/Violet dropped.
+- 2026-11-29 16:46 Brennan (Prism): "i thought we were using the pokemon sprites from Pokemon Showdown and how they use
+  them?" - yes: battle Pokémon = **Pokémon Showdown's Black/White sprites, used the way Showdown uses them** (its
+  gen5ani animated GIF where there is one, else its still gen5 PNG - plus the breathing Brennan chose for the still
+  ones). Import them from Showdown's own repository (smogon/sprites src/sprites/gen5), not PokeAPI's copy: checked
+  2026-11-29, same pictures (Ralts/Gardevoir frames match within a fraction of a colour step) but Showdown's own
+  frame timing differs (Ralts loop 1.6 s on Showdown, 8.6 s in PokeAPI's copy). Overworld people/followers come from
+  elsewhere because Showdown has none (it is battles only).

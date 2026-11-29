@@ -112,8 +112,10 @@ anything until we have a finished product"
 ## Decided so far (battle Pokémon)
 - Options toggle **Pokémon sprites: Now / Black-White** (next to the Text Box / Bag / Summary Classic toggles,
   `WJ_ClassicGfx`, src/option_menu.c).
-- Black-White = PokeAPI `versions/generation-v/black-white` (96x96): animated GIF front/back/shiny where one exists,
-  else the still PNG with **script-made breathing** (mockup_breathing.py).
+- Black-White = **Pokémon Showdown's** Black/White sprites, from its repository smogon/sprites `src/sprites/gen5`
+  (files `s<name>.gif` animated / `.png` still; `-b` back, `-s` shiny) - Brennan 16:46. Used as Showdown does: the
+  animated GIF where one exists, else the still PNG, which gets **script-made breathing** (mockup_breathing.py). (The
+  mock-ups used PokeAPI's copy of the same sprites: same pictures, different frame timing.)
 - New sprites at their **true shape** (not the battle picture's 8 x 6.75 stretch); size on screen: the game's sprite
   of that Pokemon gives the height (mock-ups) - to confirm with pictures in P2.
 - Still open: alternate forms (megas, regional forms, ...) - map the game's forms to the BW set, list any missing for
