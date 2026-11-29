@@ -70,3 +70,9 @@ character - matched by eye, the sheet has no names - and Zangoose's follower she
     python3 -I people_matches.py REPO ENTITIES.png OUTDIR/people.json OUTDIR2
 people_matches.py holds the matches (game name -> B2W2 front frame x,y, and how sure: match / probably / look-alike),
 made by eye; writes matches.png, nomatch.png, matches.md (docs/prism_reports/2026-11-29_people_matches.md).
+
+## people_fanmade.py - fan-made DS-style versions for the people without a real B2W2 match (Brennan 17:0x)
+    git clone --filter=blob:none --sparse https://github.com/ElvieBlooms/facets && git sparse-checkout set /assets/npcs/ /README.md
+    python3 -I people_fanmade.py REPO FACETS_DIR OUTDIR/people.json tools/prism OUTDIR2
+Looks each person up in Facets' four DS-style people sets by name (CamelCase -> UPPER_SNAKE; *Frlg -> frlg folder);
+writes fanmade_N.png (game | DIEGO | COMMUNITY | TAIGA | ZAFFRE) and fanmade.md.

@@ -1,0 +1,173 @@
+# Project Prism - fan-made DS-style overworld people (Facets sets), 2026-11-29
+
+For every overworld person without a real Black 2/White 2 match. Sets: DIEGO (BW style), COMMUNITY, TAIGA (ORAS style), ZAFFRE.
+Players and rivals: only their standing sprite is listed (their poses are not in these sets).
+
+## Has at least one fan-made version (157)
+- NinjaBoy: TAIGA
+- Twin: DIEGO
+- Boy1: DIEGO
+- Girl1: COMMUNITY
+- Boy2: DIEGO
+- Girl2: COMMUNITY
+- LittleBoy: COMMUNITY
+- LittleGirl: COMMUNITY
+- Boy3: DIEGO
+- Girl3: DIEGO, TAIGA
+- RichBoy: DIEGO, TAIGA
+- Woman1: COMMUNITY
+- FatMan: COMMUNITY
+- PokefanF: DIEGO, TAIGA
+- Man1: COMMUNITY
+- Woman2: DIEGO, COMMUNITY, TAIGA
+- ExpertM: COMMUNITY
+- ExpertF: COMMUNITY
+- Man2: COMMUNITY
+- Woman3: DIEGO, COMMUNITY
+- PokefanM: DIEGO, TAIGA
+- Woman4: COMMUNITY
+- Cook: DIEGO, TAIGA
+- OldMan: COMMUNITY
+- OldWoman: COMMUNITY
+- Camper: TAIGA
+- Picnicker: COMMUNITY
+- Man3: DIEGO, TAIGA
+- Woman5: DIEGO, TAIGA
+- Youngster: DIEGO, TAIGA
+- BugCatcher: TAIGA
+- PsychicM: DIEGO
+- SchoolKidM: DIEGO
+- Maniac: TAIGA
+- HexManiac: COMMUNITY
+- SwimmerM: DIEGO
+- SwimmerF: COMMUNITY
+- BlackBelt: DIEGO
+- Beauty: DIEGO
+- Scientist1: DIEGO
+- Lass: DIEGO
+- Gentleman: DIEGO, TAIGA
+- Sailor: TAIGA
+- Fisherman: DIEGO, TAIGA
+- RunningTriathleteM: COMMUNITY
+- RunningTriathleteF: COMMUNITY
+- TuberF: COMMUNITY, TAIGA
+- TuberM: COMMUNITY, TAIGA
+- Hiker: DIEGO
+- CyclingTriathleteM: DIEGO
+- CyclingTriathleteF: DIEGO
+- Nurse: DIEGO
+- ProfBirch: COMMUNITY
+- Man4: DIEGO, ZAFFRE
+- Man5: TAIGA, ZAFFRE
+- ReporterM: COMMUNITY
+- ReporterF: COMMUNITY
+- Bard: COMMUNITY
+- MartEmployee: DIEGO
+- RooftopSaleWoman: DIEGO
+- Teala: COMMUNITY
+- Artist: DIEGO
+- Cameraman: COMMUNITY
+- Scientist2: COMMUNITY
+- DevonEmployee: COMMUNITY
+- AquaMemberM: COMMUNITY
+- AquaMemberF: COMMUNITY
+- MagmaMemberM: COMMUNITY
+- MagmaMemberF: COMMUNITY
+- Sidney: COMMUNITY
+- Phoebe: COMMUNITY
+- Glacia: COMMUNITY
+- Drake: COMMUNITY
+- Wally: COMMUNITY
+- HotSpringsOldWoman: DIEGO
+- GameboyKid: COMMUNITY
+- ContestJudge: DIEGO
+- Archie: ZAFFRE
+- Maxie: ZAFFRE
+- TuberMSwimming: COMMUNITY
+- Mom: COMMUNITY
+- Scott: COMMUNITY
+- MysteryEventDeliveryman: TAIGA
+- UnionRoomAttendant: COMMUNITY
+- Anabel: COMMUNITY
+- Tucker: COMMUNITY
+- Greta: COMMUNITY
+- Spenser: COMMUNITY
+- Noland: COMMUNITY
+- Lucy: COMMUNITY
+- Brandon: COMMUNITY
+- Policeman: DIEGO
+- LittleBoyFrlg: COMMUNITY
+- LittleGirlFrlg: COMMUNITY
+- SittingBoy: COMMUNITY
+- LassFrlg: DIEGO
+- YoungsterFrlg: DIEGO, TAIGA
+- Woman1Frlg: COMMUNITY
+- Woman3Frlg: COMMUNITY
+- Boy: DIEGO
+- CrushGirl: DIEGO, TAIGA
+- BugCatcherFrlg: TAIGA
+- FatManFrlg: COMMUNITY
+- BaldingMan: COMMUNITY
+- Woman2Frlg: COMMUNITY
+- OldMan1: COMMUNITY
+- WorkerM: DIEGO
+- WorkerF: COMMUNITY
+- BeautyFrlg: DIEGO
+- Chef: DIEGO, TAIGA
+- OldMan2: DIEGO
+- OldWomanFrlg: COMMUNITY
+- CamperFrlg: TAIGA
+- PicnickerFrlg: COMMUNITY
+- CooltrainerM: DIEGO, TAIGA
+- CooltrainerF: DIEGO, TAIGA
+- PokeManiacFrlg: TAIGA
+- Channeler: COMMUNITY
+- RocketF: COMMUNITY
+- SwimmerMWater: DIEGO, COMMUNITY
+- SwimmerFWater: COMMUNITY
+- SwimmerMLand: COMMUNITY
+- SwimmerFLand: COMMUNITY
+- BlackBeltFrlg: DIEGO
+- Scientist: DIEGO
+- GentlemanFrlg: DIEGO, TAIGA
+- SailorFrlg: TAIGA
+- Captain: DIEGO
+- Fisher: DIEGO, TAIGA
+- TeachyTVHost: COMMUNITY
+- TuberFFrlg: COMMUNITY, TAIGA
+- TuberMWater: COMMUNITY
+- TuberMLand: COMMUNITY, TAIGA
+- HikerFrlg: DIEGO
+- Biker: DIEGO
+- GymGuy: COMMUNITY
+- NurseFrlg: DIEGO
+- ProfOak: COMMUNITY
+- Man: COMMUNITY
+- Rocker: DIEGO
+- MrFuji: ZAFFRE
+- Bruno: COMMUNITY
+- OldManLyingDown: COMMUNITY
+- Clerk: DIEGO
+- MGDeliveryman: TAIGA
+- TrainerTowerDude: COMMUNITY
+- CableClubReceptionist: COMMUNITY
+- UnionRoomReceptionist: COMMUNITY
+- RocketM: COMMUNITY
+- Celio: COMMUNITY
+- Agatha: ZAFFRE
+- Koga: COMMUNITY
+- Bill: COMMUNITY
+- Daisy: COMMUNITY
+- Lorelei: ZAFFRE
+- GBAKid: COMMUNITY
+- MomFrlg: COMMUNITY
+
+## No fan-made version in these sets (15)
+BrendanNormal, QuintyPlump, Hipster, Trader, Storyteller, Giddy, UnusedMauvilleOldMan1, UnusedMauvilleOldMan2, MayNormal, RivalBrendanNormal, RivalMayNormal, RubySapphireLittleBoy, Leaf, RedNormal, GreenNormal
+
+Source: github.com/ElvieBlooms/facets (MIT code) assets/npcs/{diego,community,taiga,zaffre}/gen3/{rse,frlg}/<NAME>.png -
+32x288, 9 frames of 32x32 in Emerald's order. Terms (Facets README "Credits"): DIEGO (DiegoWT, OW PACK v2), COMMUNITY
+(KyleDove, Jext, Hyo, some DiegoWT and Aqua) and TAIGA (Taiga Collection) "free to use with credit"; ZAFFRE (PurpleZaffre,
+Ultimate Gen 4 Overworlds Pack) "used with credit. Get the full pack from PurpleZaffre's own release, not from this repo"
+- check PurpleZaffre's own terms before importing ZAFFRE's. Credits go to docs/PRISM_CREDITS.md on import.
+Made with tools/prism/people_fanmade.py.
