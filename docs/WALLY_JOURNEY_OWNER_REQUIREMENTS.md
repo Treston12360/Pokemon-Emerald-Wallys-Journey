@@ -2006,3 +2006,7 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   POL-66 map loading at fast forward, POL-67 stairs. Its notes have one wrong line ("Fixed a hang when the host
   finished before the partner": that hang was only in an unreleased build); this session cannot edit releases - told
   Brennan.
+- 2026-11-29 14:48 Brennan confirmed fixed: POL-3 (mountain edges/tree bases blue or black), POL-13/40/45 (background
+  mountains as blocks), POL-24/30/43 (backgrounds Route 112 <-> Lavaridge), POL-4 (Fortree ninjas). "work on the next
+  4": POL-8 (indoor floor lines at 4K), POL-28 (Petalburg Woods tree-base lines), POL-2 (background trees into the
+  sky), POL-41 (Route 119 belt trees, black box west of the Weather Institute).

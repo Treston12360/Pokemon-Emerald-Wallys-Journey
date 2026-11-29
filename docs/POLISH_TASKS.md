@@ -81,8 +81,8 @@ Add under each item: what was found, what was changed, files, how to test, what 
         darker to the edges) and showed Brennan `docs/polish_reports/POL-1_flat_thick_round.png`; from the game's
         camera both change little. **Brennan: "Keep them flat"** - closed, no change.
 - [ ] **POL-2. Background trees end in blue.** "The background trees go up in the sky revealing a blue background."
-- [ ] **POL-3. Mountain edges show blue.** "The mountains edges reveal a blue background."
-- [ ] **POL-4. People vanish behind you.** "People disappear after walking away a few steps then come back when
+- [x] **POL-3. Mountain edges show blue.** "The mountains edges reveal a blue background."
+- [x] **POL-4. People vanish behind you.** "People disappear after walking away a few steps then come back when
       you turn around, they need to be there at all times."
       - Not reproduced yet (Claude 019khs4X, 2026-11-14), 3D and 2D (`world3d=1` / `0`, Windows exe, Wine):
         Slateport (warp `0 1 19 20`, 6 tiles down and back) and Oldale -> Route 101 -> Littleroot (warp `0 10 10 12`,
@@ -166,7 +166,7 @@ Add under each item: what was found, what was changed, files, how to test, what 
       - 2D checked 2026-11-14 (`world3d=0`, Windows exe, Wine): Route 103's water moves. Same pictures, pixel for pixel, as an exe
         built with this session's 3D files put back (only a randomly walking person differs): the fix changes
         nothing in 2D. Picture: `docs/polish_reports/2D_check_POL-12_16_23_27.png`.
-- [ ] **POL-13. Background mountains are blocks.** "Mountains in background are blocks and not like mountains."
+- [x] **POL-13. Background mountains are blocks.** "Mountains in background are blocks and not like mountains."
 - [x] **POL-15. Route 110 into Mauville.** "Walking into mauville city from route 110 everything below disappears
       and reappears."
       - **Brennan 2026-11-15 15:52, PRIORITY:** "going from route 110 to mauville city the whole bottom of the
@@ -240,7 +240,7 @@ Add under each item: what was found, what was changed, files, how to test, what 
       - 2D checked 2026-11-14 (`world3d=0`, Windows exe, Wine): rain, ash and Route 111's sandstorm show as before (2D rain looked sparse with the forced test weather after ~3 s - the same in the older exe, not looked into). Same pictures, pixel for pixel, as an exe
         built with this session's 3D files put back (only a randomly walking person differs): the fix changes
         nothing in 2D. Picture: `docs/polish_reports/2D_check_POL-12_16_23_27.png`.
-- [ ] **POL-24. Route 112 into Lavaridge.** "Route 112 into lavaridge town rocks in background appear and then level."
+- [x] **POL-24. Route 112 into Lavaridge.** "Route 112 into lavaridge town rocks in background appear and then level."
 - [x] **POL-26. Rustboro lights blink.** "Lights in rustboro city blink in and out while walking."
       - Fixed 2026-11-15 (Claude 019khs4X): `src/event_object_movement.c` UpdateLightSprite removed a lamp glow as
         soon as it was outside the GBA's 15x20-tile window, but TrySpawnLightSprites makes them in the padded PC
@@ -364,7 +364,7 @@ Add under each item: what was found, what was changed, files, how to test, what 
       - Not tested in the Windows exe yet (same code).
 
       - 2D/3D: the volume code has no 2D or 3D path (it mixes the sound itself), so it is the same in both.
-- [ ] **POL-30. Backdrop changes between routes, everywhere** (Brennan, 2026-11-14, later the same day): "Also fix
+- [x] **POL-30. Backdrop changes between routes, everywhere** (Brennan, 2026-11-14, later the same day): "Also fix
       the background in every route as it is changing from one background to the other when going to and from
       routes." The general case of POL-15, POL-21 and POL-24 (and DLX-25, which fixed Dewford's): check every
       Hoenn map link, not only the ones he named.
@@ -537,7 +537,7 @@ Add under each item: what was found, what was changed, files, how to test, what 
         the card's uv 1/32 texel inside (voxel_tree.c EmitGroundCard), as the tree crowns' top already was. Route 118
         at 1280x720: no ticks with the fix - but 16c shows none at that size either (the ticks need his
         resolution), so this waits for Brennan's check. "Rough textures" not changed yet - waiting for his look at the new build.
-- [ ] **POL-40. Route 118.** "look within the red boxes in the picture provided. There are black lines along the
+- [x] **POL-40. Route 118.** "look within the red boxes in the picture provided. There are black lines along the
       beaches and on the ground near the trees. Also the background mountains are blocks instead of like the
       mountain south of it that looks correct." (picture not received yet - asked 08:50)
       - 2026-11-16 (014PwRDj): the blocks are past Route 118's north edge: our belt (POL-30) stood every cell flat at
@@ -793,7 +793,7 @@ POL-2/3 asked: "One each" (POL-2 out of bounds, POL-3 3D generation).
   New Mauville at all: VOXEL_STATUS "Entrance/Inside" both not started). Done 2026-11-17 (Brennan 18:02: "things
   look to be fine, if there are anymore things to fix i will let you be aware"). All notes, fixes and how to rebuild:
   `docs/NEW_MAUVILLE_3D.md`. Entrance (layout 184) still flat.
-- [ ] **POL-3** mountain edges show blue (and "the bases around trees or some edge lines still show either black or
+- [x] **POL-3** mountain edges show blue (and "the bases around trees or some edge lines still show either black or
   blue"). Crack fill in the final pass (16k-test) - outdoor result not reported yet.
 - [ ] **POL-8** black lines on indoor floors at 4K ("Both": some stay, more while walking). Not reproduced here.
 - [ ] **POL-28** black lines at the base of the trees in Petalburg Woods.
@@ -811,13 +811,13 @@ POL-2/3 asked: "One each" (POL-2 out of bounds, POL-3 3D generation).
 
 **B. Out of bounds terrain (the belt past the map's edge, seen when zoomed out)**
 - [ ] **POL-2** background trees go up into the sky showing blue.
-- [ ] **POL-13 / POL-40 / POL-45** background mountains as blocks / pillars (Route 118 north) - rounded mountain
+- [x] **POL-13 / POL-40 / POL-45** background mountains as blocks / pillars (Route 118 north) - rounded mountain
   (BeltMountain / BeltRoundOff), not seen in a test build yet.
-- [ ] **POL-24 / POL-30 / POL-43** backgrounds change / disappear going Route 112 <-> Lavaridge - per-cell drawn belt,
+- [x] **POL-24 / POL-30 / POL-43** backgrounds change / disappear going Route 112 <-> Lavaridge - per-cell drawn belt,
   not seen in a test build yet.
 - [ ] **POL-41** Route 119 belt trees: rock blocks between tree cells, black box west of the Weather Institute.
 
-**Other:** - [ ] **POL-4** Fortree ninjas' disguise (16l-test, not checked yet).
+**Other:** - [x] **POL-4** Fortree ninjas' disguise (16l-test, not checked yet).
 - POL-31 progress (2026-11-17): glare done (Brennan: "Good as is"). Walls: tried scaling relief heights for New
   Mauville (VoxelRelief_Cell) - no effect: New Mauville has NO relief cells and NO building models (relief.bin and
   buildings.bin checked); its walls only look raised because the art draws them. Reverted. Now modelling it in
@@ -1259,3 +1259,6 @@ make it to where if you go all the way to the top and hit up one more time itll 
   RecordFlatAbove records the plain flat ground above a flight so it can be recessed (WJPC_STAIRS_NO_NEW_CELLS=1: old).
   Walking up Route 112's: no backward jump (was 1.5 tiles). Report `polish_reports/2026-11-29_stairs/`. Affects: every
   flight under unrecorded flat ground (list in the report); FlightFrontLift (POL-61) now unused for Route 112.
+- 2026-11-29 14:48 Brennan, on the open list: mountain edges/tree bases (POL-3), background mountains as blocks
+  (POL-13/40/45), backgrounds between Route 112 and Lavaridge (POL-24/30/43), the Fortree ninjas (POL-4): "these are
+  fixed and good. work on the next 4" - POL-8, POL-28, POL-2, POL-41 now.
