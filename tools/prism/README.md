@@ -76,3 +76,9 @@ made by eye; writes matches.png, nomatch.png, matches.md (docs/prism_reports/202
     python3 -I people_fanmade.py REPO FACETS_DIR OUTDIR/people.json tools/prism OUTDIR2
 Looks each person up in Facets' four DS-style people sets by name (CamelCase -> UPPER_SNAKE; *Frlg -> frlg folder);
 writes fanmade_N.png (game | DIEGO | COMMUNITY | TAIGA | ZAFFRE) and fanmade.md.
+
+## mockup_hoenn_pack.py - Brennan's 19 DS-style Hoenn sheets (attached 2026-11-29 17:06) vs now / B2W2 / Facets
+    python3 -I mockup_hoenn_pack.py REPO PACK_DIR ENTITIES.png FACETS_DIR OUTDIR/people.json OUTDIR2
+The sheets are kept on the work machine in /home/claude/prism_src/pokemmo_hoenn/ (NN_<name>.png; Liza/Tate, Birch and
+Archie named by look). 4x4 frames, rows down/left/right/up, drawn at 2x (halved here); Sidney's and Archie's are resized
+copies (not a clean 2x). Walking only - no running, bike, surf or fishing frames.
