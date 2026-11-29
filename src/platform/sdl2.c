@@ -1151,7 +1151,7 @@ static void ResTargetAverage(SDL_Texture *texture, int texW, int outW)
 /* POLISH (Brennan 2026-11-28 22:11 / 22:15, the falling leaves in 3D, "do it how ever the mod does it"): Emerald 3DS
  * draws the game's own drifting weather sprites over the 3D view at their screen place, under the text, carried
  * across the whole view (wally_journey.c WallyJourney_FallingLeavesForOverlay). Taken in VDraw (the game is still
- * then), drawn in DrawFieldScene over the 3D world, every 240x160 across the screen, slid with the camera between
+ * then), drawn in DrawFieldScene over the 3D world, repeated across the screen (their 256x176 field wraps round), slid with the camera between
  * game frames as the 2D map is. (No longer cards in the world: voxel3d_pc.c.) */
 #define LEAF_OVERLAY_MAX 32
 static s16 sLeafXY[2 * LEAF_OVERLAY_MAX];
@@ -1217,17 +1217,19 @@ static void DrawLeafOverlay(double t, int outW, int outH, float z, float baseX, 
         // the GBA screen's top-left on the output, and the screen's edges in GBA pixels
         float ox = baseX + (sLeafGbaX + shiftX) * z, oy = baseY + (sLeafGbaY + shiftY) * z;
         float left = -ox / z - 8, right = (outW - ox) / z, top = -oy / z - 8, bottom = (outH - oy) / z;
+        extern u32 WallyJourney_FallingLeafField(void);
+        u32 field = WallyJourney_FallingLeafField();   // (the leaves' field wraps round: 256x176)
+        int pw = field >> 16, ph = field & 0xFFFF;
         for (u32 i = 0; i < sLeafCount; i++)
         {
-            int x0 = ((sLeafXY[2 * i] % DISPLAY_WIDTH) + DISPLAY_WIDTH) % DISPLAY_WIDTH;
-            int y0 = ((sLeafXY[2 * i + 1] % DISPLAY_HEIGHT) + DISPLAY_HEIGHT) % DISPLAY_HEIGHT;
+            int x0 = sLeafXY[2 * i], y0 = sLeafXY[2 * i + 1];
             SDL_Rect src = {(sLeafLook[i] & 1) * 8, 0, 8, 8};
             SDL_RendererFlip flip = ((sLeafLook[i] & 2) ? SDL_FLIP_HORIZONTAL : 0) | ((sLeafLook[i] & 4) ? SDL_FLIP_VERTICAL : 0);
-            int kx0 = (int)floorf((left - x0) / DISPLAY_WIDTH), ky0 = (int)floorf((top - y0) / DISPLAY_HEIGHT);
-            for (int ky = ky0; y0 + ky * DISPLAY_HEIGHT < bottom; ky++)
-                for (int kx = kx0; x0 + kx * DISPLAY_WIDTH < right; kx++)
+            int kx0 = (int)floorf((left - x0) / pw), ky0 = (int)floorf((top - y0) / ph);
+            for (int ky = ky0; y0 + ky * ph < bottom; ky++)
+                for (int kx = kx0; x0 + kx * pw < right; kx++)
                 {
-                    SDL_FRect dst = {ox + (x0 + kx * DISPLAY_WIDTH) * z, oy + (y0 + ky * DISPLAY_HEIGHT) * z, 8 * z, 8 * z};
+                    SDL_FRect dst = {ox + (x0 + kx * pw) * z, oy + (y0 + ky * ph) * z, 8 * z, 8 * z};
                     SDL_RenderCopyExF(sdlRenderer, sLeafTexture, &src, &dst, 0.0, NULL, flip);
                 }
         }
@@ -2285,6 +2287,25 @@ int main(int argc, char **argv)
                 }
             }
             DrawScreen(t);
+            /* (test aid: "winshot FILE" in a WJPC_SCRIPT_REALTIME script - the real loop's picture, fast forward included) */
+            if (sScriptRealtime && sTestWinShot[0] != '\0')
+            {
+                int ww, wh;
+                SDL_GetRendererOutputSize(sdlRenderer, &ww, &wh);
+                uint8_t *px = malloc((size_t)ww * wh * 3);
+                if (px != NULL && SDL_RenderReadPixels(sdlRenderer, NULL, SDL_PIXELFORMAT_RGB24, px, ww * 3) == 0)
+                {
+                    FILE *f = fopen(sTestWinShot, "wb");
+                    if (f != NULL)
+                    {
+                        fprintf(f, "P6\n%d %d\n255\n", ww, wh);
+                        fwrite(px, 1, (size_t)ww * wh * 3, f);
+                        fclose(f);
+                    }
+                }
+                free(px);
+                sTestWinShot[0] = '\0';
+            }
         }
         Uint64 stallDrawn = SDL_GetPerformanceCounter();
         SDL_RenderPresent(sdlRenderer);

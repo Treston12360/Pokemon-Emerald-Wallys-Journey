@@ -629,6 +629,7 @@ static void SortKeys(u64 *keys, int n)
 // laid out in a repeating pattern, so the wide view repeats them into the margins. Clouds and
 // bubbles follow the map and are left alone.
 bool8 WallyJourney_IsFallingLeafSprite(const struct Sprite *sprite); // wally_journey.c
+u32 WallyJourney_FallingLeafField(void);
 static bool GetWeatherRepeat(const struct Sprite *sprite, s32 *periodX, s32 *periodY)
 {
     const struct SpriteTemplate *t = sprite->template;
@@ -636,8 +637,9 @@ static bool GetWeatherRepeat(const struct Sprite *sprite, s32 *periodX, s32 *per
     // over the GBA screen only, so a wide view had them in its middle alone.
     if (WallyJourney_IsFallingLeafSprite(sprite))
     {
-        *periodX = DISPLAY_WIDTH;
-        *periodY = DISPLAY_HEIGHT;
+        u32 field = WallyJourney_FallingLeafField();   // (their field wraps round: 256x176, wally_journey.c)
+        *periodX = field >> 16;
+        *periodY = field & 0xFFFF;
         return true;
     }
     if (t == NULL || sprite->coordOffsetEnabled)
@@ -944,7 +946,15 @@ static void BuildWideSprites(void)
             if (x >= 448)
                 x -= 512;
             y &= 0xFF;
-            if (y >= DISPLAY_HEIGHT)
+            if (WallyJourney_IsFallingLeafSprite(sprite))
+            {
+                // (a leaf: its field runs from -8 to 248 across and -8 to 168 down - 200..255 is above the top)
+                if (x >= 256)
+                    x -= 512;
+                if (y >= 200)
+                    y -= 256;
+            }
+            else if (y >= DISPLAY_HEIGHT)
                 y -= 256;
             AddSpriteOam(sprite, &oam, x, y, false);
             {

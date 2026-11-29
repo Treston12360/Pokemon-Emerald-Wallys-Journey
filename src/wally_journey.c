@@ -1948,11 +1948,21 @@ static const struct SpriteTemplate sFallingLeafTemplate =
 #define LEAF_SPEED_Q8() 256u
 #endif
 
+// (PC: the leaves' field - the GBA screen and a margin round it off-screen - wraps round, and the wide 2D view and the 3D
+// view repeat it: wide_view.c GetWeatherRepeat, sdl2.c DrawLeafOverlay)
+#define LEAF_FIELD_W 256
+#define LEAF_FIELD_H 176
+
 static void ResetFallingLeaf(struct Sprite *sprite, bool32 anywhere)
 {
     u32 r = Random();
+#ifdef PORTABLE
+    sprite->x = (r % LEAF_FIELD_W) - 8 - (gSpriteCoordOffsetX + sprite->centerToCornerVecX);
+    sprite->y = (anywhere ? (r >> 8) % LEAF_FIELD_H : 0) - 8 - (gSpriteCoordOffsetY + sprite->centerToCornerVecY);
+#else
     sprite->x = (r % 240) - (gSpriteCoordOffsetX + sprite->centerToCornerVecX);
     sprite->y = (anywhere ? (r >> 8) % 160 : 0) - 8 - (gSpriteCoordOffsetY + sprite->centerToCornerVecY);
+#endif
     sprite->tLeafPosY = sprite->y * 128;
     sprite->tLeafSpeedY = 40 + (r >> 16) % 40;
     sprite->tLeafWave = (r >> 20) & 0xFF;
@@ -1987,6 +1997,45 @@ static void UpdateFallingLeaf(struct Sprite *sprite)
     if (x & 0x100)
         x |= -0x100;
     y = (sprite->y + sprite->centerToCornerVecY + gSpriteCoordOffsetY) & 0xFF;
+#ifdef PORTABLE
+    /* POLISH (Brennan 2026-11-29 01:29: "when fast forward all the leaves from autumn bunch up on your screen and then
+     * when you slow down they go back to normal"): a leaf that left the screen was put back at one fixed place - the
+     * right edge (x 248) - and only the left and bottom edges were watched: walking west the leaves went off the right
+     * edge, the 9-bit screen x wrapped and each was snapped back to x 248 every frame, so they piled in a column
+     * there; walking south they piled above the top. Off the GBA screen that never showed; repeated across the wide
+     * 2D view and the 3D view (every 256x176, below) the piles did, the faster the more (fast forward). Now the leaves
+     * live on a 256x176 field that wraps round on every side - a leaf leaving one edge comes in at the other, by
+     * exactly the repeat, so the repeated field has no seam and nothing piles up (the wrap lands off the GBA screen,
+     * as before). WJPC_LEAVES_WRAP_OLD=1: as before. */
+    {
+        static int sOldWrap = -1;
+        if (sOldWrap < 0)
+            sOldWrap = getenv("WJPC_LEAVES_WRAP_OLD") != NULL;
+        if (!sOldWrap)
+        {
+            s16 sy = y >= 200 ? y - 256 : y;   // (the 8-bit screen y: above the top is 200..255)
+            if (x < -8)
+                sprite->x += LEAF_FIELD_W;
+            else if (x >= LEAF_FIELD_W - 8)
+                sprite->x -= LEAF_FIELD_W;
+            if (sy >= LEAF_FIELD_H - 8)
+            {
+                // (off the bottom: on again at the top, with a new pace and sway; where it is across stays)
+                u32 r = Random();
+                sprite->y -= LEAF_FIELD_H;
+                sprite->tLeafPosY -= LEAF_FIELD_H * 128;
+                sprite->tLeafSpeedY = 40 + (r >> 16) % 40;
+                sprite->tLeafDrift = 1 + ((r >> 28) & 1);
+            }
+            else if (sy < -8)
+            {
+                sprite->y += LEAF_FIELD_H;
+                sprite->tLeafPosY += LEAF_FIELD_H * 128;
+            }
+            return;
+        }
+    }
+#endif
     if (x < -12)
         sprite->x = 248 - (gSpriteCoordOffsetX + sprite->centerToCornerVecX);
     if (y > 168 && y < 240)
@@ -2078,7 +2127,7 @@ void WallyJourney_UpdateFallingLeaves(void)
  * 3D view at their screen place, under the text, carried across the whole wide view (sprite.c IsVoxelWeatherSprite,
  * 3ds_video.c ComposeVoxelOverlay; voxel_world.c: snow is VOXEL_WEATHER_PARTICLES, "the weather's own snow fills
  * the air instead"). The leaves do the same now: not cards (voxel3d_pc.c CtrSprite_IsVoxelWeather), drawn over the
- * 3D view by sdl2.c from this list, and repeated every 240x160 across the view (2D: wide_view.c, as rain and snow),
+ * 3D view by sdl2.c from this list, and repeated across the view (their field wraps round every 256x176, below) (2D: wide_view.c, as rain and snow),
  * so a wider view has more of them at the same thickness. */
 bool8 WallyJourney_IsFallingLeafSprite(const struct Sprite *sprite)
 {
@@ -2087,6 +2136,7 @@ bool8 WallyJourney_IsFallingLeafSprite(const struct Sprite *sprite)
 
 // The leaves for the 3D view's overlay: screen place (the GBA screen's, camera included), picture 0/1, flips; their
 // 4bpp pictures (2 of 8x8) and 16 colours as the screen shows them now (day/night and weather tints).
+u32 WallyJourney_FallingLeafField(void) { return (LEAF_FIELD_W << 16) | LEAF_FIELD_H; }
 u32 WallyJourney_FallingLeavesForOverlay(s16 *xy, u8 *look, u32 max, const u8 **gfx, u16 *colours)
 {
     u32 i, n = 0;
@@ -2102,8 +2152,13 @@ u32 WallyJourney_FallingLeavesForOverlay(s16 *xy, u8 *look, u32 max, const u8 **
         const union AnimCmd *cmd;
         if (!sprite->inUse || sprite->invisible || sprite->callback != UpdateFallingLeaf)
             continue;
-        xy[2 * n] = sprite->x + sprite->x2 + sprite->centerToCornerVecX + gSpriteCoordOffsetX;
-        xy[2 * n + 1] = sprite->y + sprite->y2 + sprite->centerToCornerVecY + gSpriteCoordOffsetY;
+        {
+            // (the screen place as the game wraps it: 9-bit x, 8-bit y with 200..255 above the top)
+            s32 sx = (sprite->x + sprite->x2 + sprite->centerToCornerVecX + gSpriteCoordOffsetX) & 0x1FF;
+            s32 sy = (sprite->y + sprite->y2 + sprite->centerToCornerVecY + gSpriteCoordOffsetY) & 0xFF;
+            xy[2 * n] = sx >= 0x100 ? sx - 0x200 : sx;
+            xy[2 * n + 1] = sy >= 200 ? sy - 256 : sy;
+        }
         cmd = &sprite->anims[sprite->animNum][sprite->animCmdIndex];
         look[n] = (cmd->frame.imageValue & 1) | ((sprite->oam.matrixNum & 8) ? 2 : 0) | ((sprite->oam.matrixNum & 16) ? 4 : 0);
         n++;
