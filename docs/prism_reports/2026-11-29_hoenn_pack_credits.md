@@ -48,3 +48,15 @@ Files kept on the work machine: /home/claude/prism_src/izzy_pack/ (159 sheets, 2
 - **Not in either (different drawings):** Roxanne, Brawly, Wattson, Flannery, Norman, Winona, Liza, Tate, Juan,
   Wallace, Archie, Maxie. Best candidate: the PokeCommunity "Playable Character Community Project" (Kyle-Dove) above.
 - Side/back frames of May, Brendan, Birch, Steven: not from the izzyvicious pack - still unknown.
+
+## Result (17:5x) - who drew each of the 19 (pixel matches)
+- **PurpleZaffre** (his NPC_Z sheets from the Ultimate Gen 4 Overworlds Pack, as shipped in Facets' ZAFFRE set):
+  Roxanne, Brawly, Wattson, Flannery, Norman, Winona, Liza, Tate, Juan, Wallace, Maxie - front, side and back 100%
+  (the right-facing frame is the side frame mirrored). Facets' README: "free to use with credit, though the pack itself
+  isn't to be redistributed" (PurpleZaffre's own page not seen yet).
+- **Kyle-Dove**: May, Brendan, Birch, Magma Grunt - front and back in the 2009 sheet, side frame in his Playable
+  Character Community Project sheets on imgur (98-99.6%, checked in the built-in browser). Steven - front and back in
+  the 2009 sheet; side frame not found anywhere checked.
+- **Kyle-Dove + izzyvicious**: Sidney, Wally - the izzyvicious pack files exactly (front and back are Kyle-Dove's 2009).
+- **Not found:** Archie (a resized copy; not PurpleZaffre's, izzyvicious', or Kyle-Dove's 2009/2019 Archie). Lead:
+  DiegoWT (logdog2325 README credits him for Archie).
