@@ -80,7 +80,7 @@ Add under each item: what was found, what was changed, files, how to test, what 
       - 2026-11-15 (014PwRDj): Emerald 3DS draws people flat too. Prototyped two looks (thick pixel slices; shading
         darker to the edges) and showed Brennan `docs/polish_reports/POL-1_flat_thick_round.png`; from the game's
         camera both change little. **Brennan: "Keep them flat"** - closed, no change.
-- [ ] **POL-2. Background trees end in blue.** "The background trees go up in the sky revealing a blue background."
+- [x] **POL-2. Background trees end in blue.** "The background trees go up in the sky revealing a blue background."
 - [x] **POL-3. Mountain edges show blue.** "The mountains edges reveal a blue background."
 - [x] **POL-4. People vanish behind you.** "People disappear after walking away a few steps then come back when
       you turn around, they need to be there at all times."
@@ -132,7 +132,7 @@ Add under each item: what was found, what was changed, files, how to test, what 
         Petalburg's garden, the Battle Frontier) stand as two cards a tile (trees texture 32,112). Mauville's map
         has only the 0x004 flower patches (done). Brennan 2026-11-16 07:41: "We can close POL-7 and move onto POL-8".
         Pictures: `POL-7_flowers_and_grass_prototype.png`, `POL-7_petalburg_planters.png`.
-- [ ] **POL-8. Black lines on indoor floors.** "There are black lines on the flooring inside of buildings."
+- [x] **POL-8. Black lines on indoor floors.** "There are black lines on the flooring inside of buildings."
       - 2026-11-16 (014PwRDj): not seen here (Petalburg Center, Oldale Mart, Brendan's house, Devon Corp, 1280x720;
         Brennan's 4K scene setting is too slow to run here). Brennan: "Try a fix anyway". Likely cause fixed:
         `voxel_atlas.c` VoxelAtlas_SlotUV insets a slot's west/east edges a 1/32 texel too (only north/south were),
@@ -348,7 +348,7 @@ Add under each item: what was found, what was changed, files, how to test, what 
       - 2D checked 2026-11-14 (`world3d=0`, Windows exe, Wine): walking through Route 113's ash leaves the plain grass, as the game always did. Same pictures, pixel for pixel, as an exe
         built with this session's 3D files put back (only a randomly walking person differs): the fix changes
         nothing in 2D. Picture: `docs/polish_reports/2D_check_POL-12_16_23_27.png`.
-- [ ] **POL-28. Petalburg Woods black lines.** "Bunch of black lines inside of petalburg woods."
+- [x] **POL-28. Petalburg Woods black lines.** "Bunch of black lines inside of petalburg woods."
 - [x] **POL-29. Separate music and gameplay volume.** "Add a feature in the volume setting to differentiate music
       volume and gameplay volume incase you want to turn off music but keep gameplay audio." Done 2026-11-14
       (Claude 019khs4X); picture for Brennan: `docs/polish_reports/POL-29_music_sound_volume.png`.
@@ -546,7 +546,7 @@ Add under each item: what was found, what was changed, files, how to test, what 
         towards water/trees, cut a tile a level (voxel_mesh_builder.c BeltCorner/BeltSlopeSteps; WJPC_BELT_BLOCKS=1
         the old way). Lavaridge and Fallarbor checked unchanged. Picture: docs/polish_reports/POL-40_route118_background_blocks.png.
         Black lines on the beaches: the 16c/16e fixes (atlas inset, safety floor, centroid) - waiting for Brennan.
-- [ ] **POL-41. Route 119 trees.** "look within the red boxes in the picture provided. The trees in the back ground
+- [x] **POL-41. Route 119 trees.** "look within the red boxes in the picture provided. The trees in the back ground
       look to be higher than the others showing a block look to them. All trees should align together to show a
       full forest." (picture not received yet - asked 08:50)
       - 2026-11-16 (014PwRDj): the walls are in the wood past Route 119's west edge (the belt, Route 119's border
@@ -795,8 +795,8 @@ POL-2/3 asked: "One each" (POL-2 out of bounds, POL-3 3D generation).
   `docs/NEW_MAUVILLE_3D.md`. Entrance (layout 184) still flat.
 - [x] **POL-3** mountain edges show blue (and "the bases around trees or some edge lines still show either black or
   blue"). Crack fill in the final pass (16k-test) - outdoor result not reported yet.
-- [ ] **POL-8** black lines on indoor floors at 4K ("Both": some stay, more while walking). Not reproduced here.
-- [ ] **POL-28** black lines at the base of the trees in Petalburg Woods.
+- [x] **POL-8** black lines on indoor floors at 4K ("Both": some stay, more while walking). Not reproduced here.
+- [x] **POL-28** black lines at the base of the trees in Petalburg Woods.
 - [x] **POL-44** Lavaridge cable-car stairs go straight up instead of staggering. (2026-11-29: superseded by POL-67 -
   Route 112's flight found and recessed like every other flight; v0.12.4.)
   2026-11-17: Brennan, asked where a sloped flight's room comes from: "Half and half". Done in `voxel_relief.c`
@@ -810,12 +810,12 @@ POL-2/3 asked: "One each" (POL-2 out of bounds, POL-3 3D generation).
 - [ ] **POL-37** the Emerald 3DS study (done; its findings are these POLs) - close when Brennan says.
 
 **B. Out of bounds terrain (the belt past the map's edge, seen when zoomed out)**
-- [ ] **POL-2** background trees go up into the sky showing blue.
+- [x] **POL-2** background trees go up into the sky showing blue.
 - [x] **POL-13 / POL-40 / POL-45** background mountains as blocks / pillars (Route 118 north) - rounded mountain
   (BeltMountain / BeltRoundOff), not seen in a test build yet.
 - [x] **POL-24 / POL-30 / POL-43** backgrounds change / disappear going Route 112 <-> Lavaridge - per-cell drawn belt,
   not seen in a test build yet.
-- [ ] **POL-41** Route 119 belt trees: rock blocks between tree cells, black box west of the Weather Institute.
+- [x] **POL-41** Route 119 belt trees: rock blocks between tree cells, black box west of the Weather Institute.
 
 **Other:** - [x] **POL-4** Fortree ninjas' disguise (16l-test, not checked yet).
 - POL-31 progress (2026-11-17): glare done (Brennan: "Good as is"). Walls: tried scaling relief heights for New
@@ -1269,3 +1269,4 @@ make it to where if you go all the way to the top and hit up one more time itll 
   Institute, no lines at the woods' tree bases (day or night), no floor seams in the house, no sky above the woods.
   A line finder (`polish_reports/2026-11-29_old4/seams.py`, finds his 16 Nov house lines in his picture) found none
   in 136 frames (only lines drawn in the art). Scripts in that folder. Asked Brennan to look in v0.12.4 and send a picture of any still there.
+- 2026-11-29 15:02 Brennan: "close all four" - POL-2, POL-8, POL-28, POL-41 closed (none reproduced on v0.12.4).
