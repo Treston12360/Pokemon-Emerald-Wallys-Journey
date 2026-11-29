@@ -92,3 +92,9 @@ the surfing pose), fishing 64x64 cells from y=529 on a 65-px grid (row 1 faces d
 (every action, today | B2W2) and outfit_walk/ frames (walk, run, bike facing down then left) for the video.
 Today's frame order: normal 0 down, 1 up, 2 left, 3-4 down steps, 9+ running; surfing 0/1 down, 2/3 up, 4/5 left;
 fishing 0-3 left, 4-7 up, 8-11 down.
+
+## mockup_izzy_compare.py - the 19 Hoenn sheets vs izzyvicious' Gen 4 pack preview (eye check)
+    python3 -I mockup_izzy_compare.py PACK_DIR CAPTURE_DIR OUT.png
+CAPTURE_DIR holds A.png..C.png: 4x views of the DeviantArt preview of deviation 643304837 taken in the built-in browser
+(kept on the work machine in /tmp/izzy/; the browser blurs them slightly, so this is not a pixel match). Boxes per
+character are listed in PAIRS. Findings: docs/prism_reports/2026-11-29_hoenn_pack_credits.md.

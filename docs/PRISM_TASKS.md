@@ -149,4 +149,8 @@ anything until we have a finished product"
   other 18 outfits.
 - 17:17 Brennan OK'd searching DeviantArt (in his built-in browser) for the artists of the 19 PokeMMO Hoenn sheets;
   stop and hand over at any sign-in or bot check.
+- 17:3x DeviantArt search (picture 36, docs/prism_reports/2026-11-29_hoenn_pack_credits.md): the 19 look built on
+  Kyle-Dove's 2009 "Hoenn People Overworlds" (with Kymotonian, KleinStudio; "free for use") and izzyvicious' 2016
+  Gen 4 pack (same 4x4 layout; credits Brawlzilla for Brawly and Flannery). Eye check only - the full pack needs a
+  DeviantArt log-in. May, Brendan, Winona, Archie are different art; Maxie not found. Credits not final.
 
