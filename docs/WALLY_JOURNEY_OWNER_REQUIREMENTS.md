@@ -2002,3 +2002,7 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   the leaves fix and the map-loading fix go out together, after he OKs the map-loading pictures/video.
 - 2026-11-29 14:06 Brennan on the POL-66 map-loading before/after video: "map loading looks good, good job" (approved for
   the next release with the team-up speed-up and the leaves fix).
+- 2026-11-29 14:36 Brennan: "publish" - v0.12.4 published (build 5ec88a15acf2): team-up latency, leaves at fast forward,
+  POL-66 map loading at fast forward, POL-67 stairs. Its notes have one wrong line ("Fixed a hang when the host
+  finished before the partner": that hang was only in an unreleased build); this session cannot edit releases - told
+  Brennan.
