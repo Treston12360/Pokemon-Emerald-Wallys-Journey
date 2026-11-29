@@ -92,8 +92,9 @@ enum
 #define GO_TIMEOUT  (15 * 60)   /* frames waiting for the asker to start */
 #define LINK_QUEUE  1200        /* commands or records waiting (20 s of them) */
 #define OPEN_TIMEOUT (20 * 60)  /* frames open without the friend's game opening its own: a communication error */
-#define CATCH_UP    4           /* records waiting before the other game skips an empty one a frame (after a delay on
-                                 * the way, to catch up again) */
+#define CATCH_UP    1           /* empty records the other game keeps waiting at most (more are dropped at once; each one
+                                 * waiting is a frame more before the master's next message - 4 made every battle message
+                                 * over the internet 4 frames slower: Brennan 2026-11-28 17:11 "very laggy") */
 
 /*
  * Each game opens and closes its link several times in one visit to the trade screen (it closes it after each trade
@@ -405,7 +406,21 @@ static void LinkFrame(void)
     }
     else if (sLink.theirsLen > 0)
     {
-        if (sLink.theirsLen > CATCH_UP && !RecordHasCommand(sLink.theirs[sLink.theirsHead]))
+        /* (behind: empty records - nothing said, only time passing - are dropped down to CATCH_UP waiting, all at
+         * once. One a frame was too slow: a game that fell behind - a slow frame, a slower PC - stayed behind, and
+         * every battle message waited behind the empty records: Brennan 2026-11-28 17:11 "very laggy") */
+        static int sOldCatchUp = -1;   /* (test aid: WJPC_TANDEM_OLD_CATCHUP=1, one a frame past 4, as before) */
+        if (sOldCatchUp < 0)
+            sOldCatchUp = getenv("WJPC_TANDEM_OLD_CATCHUP") != NULL;
+        if (sOldCatchUp)
+        {
+            if (sLink.theirsLen > 4 && !RecordHasCommand(sLink.theirs[sLink.theirsHead]))
+            {
+                sLink.theirsHead = (sLink.theirsHead + 1) % LINK_QUEUE;
+                sLink.theirsLen--;
+            }
+        }
+        else while (sLink.theirsLen > CATCH_UP && !RecordHasCommand(sLink.theirs[sLink.theirsHead]))
         {
             sLink.theirsHead = (sLink.theirsHead + 1) % LINK_QUEUE;
             sLink.theirsLen--;
@@ -472,6 +487,22 @@ bool8 HandleLinkConnection(void)
 bool8 TandemLink_InSession(void)
 {
     return sLink.active;
+}
+
+/* Brennan 2026-11-28 17:11: "after your teammate picks a move and waiting for your teammate to make a move it should say
+ * waiting for player(insert teammate name) to make a move so you know if it has frozen or just waiting on your
+ * teammate". A link battle with a friend says this in place of "Link standby..." (battle_controller_player.c
+ * PrintLinkStandbyMsg - shown while the other player chooses: a move, or a Pokemon to send out). FALSE: not one */
+static const u8 sText_WaitingForFriend[] = _("{PAUSE 16}Waiting for {STR_VAR_1}\nto choose…");
+bool8 TandemLink_StandbyText(u8 *dst)
+{
+    if (!sLink.active || sLink.peer >= TANDEM_MAX_PLAYERS)
+        return FALSE;
+    TandemOverworld_GetFriendName(sLink.peer, gStringVar1);
+    if (gStringVar1[0] == 0xFF)   /* (EOS: no name) */
+        return FALSE;
+    StringExpandPlaceholders(dst, sText_WaitingForFriend);
+    return TRUE;
 }
 
 /* ── when the connection breaks ───────────────────────────────────────── */

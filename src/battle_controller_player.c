@@ -6,6 +6,7 @@
 #include "battle_dome.h"
 #include "battle_interface.h"
 #include "battle_message.h"
+#include "tandem_link.h"
 #include "battle_setup.h"
 #include "battle_tv.h"
 #include "battle_z_move.h"
@@ -254,6 +255,17 @@ static enum Item GetNextBall(enum Item ballId)
 
 #ifdef PORTABLE
 static void HandleInputChooseAction(enum BattlerId battler);
+// (test aid, Project Tandem 2026-11-28: "waitfor moves" - the move list is up)
+bool32 WJPC_TestChoosingMove(void)
+{
+    u32 i;
+    if (!gMain.inBattle)
+        return FALSE;
+    for (i = 0; i < MAX_BATTLERS_COUNT; i++)
+        if (gBattlerControllerFuncs[i] == HandleInputChooseMove)
+            return TRUE;
+    return FALSE;
+}
 // (test aid, Project Tandem T6, sdl2.c "waitfor action": a battle waits for this player to choose FIGHT / BAG /
 // POKEMON / RUN)
 bool32 WJPC_TestChoosingAction(void)
@@ -2097,6 +2109,14 @@ static void PrintLinkStandbyMsg(void)
     {
         gBattle_BG0_X = 0;
         gBattle_BG0_Y = 0;
+#ifdef PORTABLE
+        // Project Tandem (Brennan 2026-11-28 17:11): with a friend, "Waiting for NAME to choose..." (tandem_link.c)
+        if (TandemLink_StandbyText(gDisplayedStringBattle))
+        {
+            BattlePutTextOnWindow(gDisplayedStringBattle, B_WIN_MSG);
+            return;
+        }
+#endif
         BattlePutTextOnWindow(gText_LinkStandby, B_WIN_MSG);
     }
 }

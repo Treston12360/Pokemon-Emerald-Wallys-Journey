@@ -421,8 +421,9 @@ static u16 sTestKeys;
 static int sTestHold;
 // "waitfor WHAT MAX" (test aid, Project Tandem T5 - two games linked keep in step): frames left, and what for
 static int sTestWaitFor, sTestWaitForMax;
-enum { WAITFOR_NONE, WAITFOR_LOCKED, WAITFOR_FREE, WAITFOR_LINK, WAITFOR_NOLINK, WAITFOR_ACTION };
+enum { WAITFOR_NONE, WAITFOR_LOCKED, WAITFOR_FREE, WAITFOR_LINK, WAITFOR_NOLINK, WAITFOR_ACTION, WAITFOR_MOVES };
 extern bool32 WJPC_TestChoosingAction(void);
+extern bool32 WJPC_TestChoosingMove(void);
 static u32 sTestFrame;
 static u16 *sTestLastGbaImage;
 static bool sTestLockRng;
@@ -493,6 +494,7 @@ static bool TestStep(void)
         case WAITFOR_LINK: met = gReceivedRemoteLinkPlayers != 0; break;
         case WAITFOR_NOLINK: met = gReceivedRemoteLinkPlayers == 0; break;
         case WAITFOR_ACTION: met = WJPC_TestChoosingAction(); break;
+        case WAITFOR_MOVES: met = WJPC_TestChoosingMove(); break;   /* (the move list is up: how long FIGHT took) */
         }
         if (!met && --sTestWaitForMax > 0)
         {
@@ -501,6 +503,7 @@ static bool TestStep(void)
         }
         printf("waitfor %s at frame %u\n", met ? "met" : "timed out", sTestFrame);
         fflush(stdout);
+        fprintf(stderr, "waitfor %s at frame %u\n", met ? "met" : "timed out", sTestFrame);   /* (stdout is lost under Wine) */
         sTestWaitFor = WAITFOR_NONE;
     }
     sTestKeys = 0;
@@ -522,7 +525,7 @@ static bool TestStep(void)
             // it hasn't / a battle waits for the player's FIGHT-BAG-POKEMON-RUN choice - at most MAX frames
             sTestWaitFor = !strcmp(arg1, "locked") ? WAITFOR_LOCKED : !strcmp(arg1, "free") ? WAITFOR_FREE
                          : !strcmp(arg1, "link") ? WAITFOR_LINK : !strcmp(arg1, "nolink") ? WAITFOR_NOLINK
-                         : !strcmp(arg1, "action") ? WAITFOR_ACTION : WAITFOR_NONE;
+                         : !strcmp(arg1, "action") ? WAITFOR_ACTION : !strcmp(arg1, "moves") ? WAITFOR_MOVES : WAITFOR_NONE;
             sTestWaitForMax = n > 0 ? n : 3600;
             return true;
         }

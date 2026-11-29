@@ -31,6 +31,7 @@ void TandemLink_SetTradeUnsaved(bool8 unsaved);
 bool8 TandemLink_FirstPlayers(void);
 /* link.c: the game has the link open */
 bool8 Link_PCIsOpen(void);
+bool8 TandemLink_StandbyText(u8 *dst);   /* "Waiting for NAME to choose..." in a battle with a friend */
 
 /* specials (data/specials.inc, data/scripts/tandem.inc) */
 void Tandem_Ask(void);
