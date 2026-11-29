@@ -2064,3 +2064,12 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
 - 2026-11-29 17:12 Brennan (Prism): the 19 DS-style Hoenn sheets came from the PokeMMO forum thread "Hoenn Overworld
   Main Story NDS Style Characters MOD" (https://forums.pokemmo.com/index.php?/topic/157591-hoenn-overworld-main-story-nds-style-characters-mod/).
   "for the remaining characters look in black 2/white 2, they may have sprites somewhere".
+- 2026-11-29 17:3x Brennan (Prism, player outfits, after pictures 34/35): **Nate and Rosa: "Yes, use B2W2 frames"** -
+  walking, running, biking, Poke Ball throw and fishing come from his Black 2/White 2 Nate/Rosa sheets in the
+  Black-White option. Actions B2W2 has no frames for (acro bike, watering, decorating, underwater; the arms-out pose is
+  not confirmed as surfing): **"Look for fan-made ones"**. The other 18 outfits: **"Yes, all of them"** - find DS-style
+  sheets for every outfit.
+- 2026-11-29 17:3x Brennan (Prism, credits for the 19 Hoenn sheets, after picture 36): **"I'll log in and download"** -
+  he signs in to DeviantArt himself in the built-in browser and downloads izzyvicious' "Pokemon Sprite Pack
+  Generation 4" (and Kyle-Dove's 2009 sheet), then attaches them so Claude can match pixel by pixel. Claude never
+  handles the sign-in.
