@@ -1982,3 +1982,7 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   too). Same thickness as before (10 per 240x160), so a wider view has more. Pictures/video sent; not published
   until he OKs it.
 - 2026-11-28 22:51 Brennan: "publish" - v0.12.3 (falling leaves over the 3D view, build 3e678c61bd08) published by Claude.
+- 2026-11-28 22:53 Brennan: "continue on that task" (team-up latency). Done 2026-11-29 (TANDEM_TASKS "Team-up
+  latency"): battle blocks go whole over the network instead of 14 bytes a frame - at 80 ms there and back FIGHT to
+  move list 1.6 -> 0.6 s, battle start 18.8 -> 14.5 s, a whole turn 34.0 -> 23.3 s; and a hang it showed (the partner's
+  game losing a command when the host's "done" came first) fixed. Pictures/chart before publishing.
