@@ -2045,6 +2045,20 @@ int main(int argc, char **argv)
                         SDL_Delay(1);
                     sPaceLast = SDL_GetPerformanceCounter();
                 }
+                /* (test aid WJPC_TEST_STALL=MS: now and then - about one frame in 40 - a slow frame of up to MS ms, as a
+                 * busy PC has; Project Tandem: linked games must ride them out) */
+                {
+                    static int sStallMs = -1;
+                    static Uint32 sStallRng = 12345;
+                    if (sStallMs < 0)
+                        sStallMs = getenv("WJPC_TEST_STALL") ? atoi(getenv("WJPC_TEST_STALL")) : 0;
+                    if (sStallMs > 0)
+                    {
+                        sStallRng = sStallRng * 1103515245u + 12345u + (Uint32)SDL_GetPerformanceCounter();
+                        if ((sStallRng >> 16) % 40 == 0)
+                            SDL_Delay(1 + (sStallRng >> 8) % (Uint32)sStallMs);
+                    }
+                }
             }
             /* (test aid WJPC_TEST_WINDOW_NOBATTLE=1 with WJPC_TEST_WINDOW: not every battle frame - drawing a
              * battle under the test machine's software OpenGL takes seconds a frame; "winshot" still draws one) */

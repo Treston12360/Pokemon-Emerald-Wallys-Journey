@@ -223,3 +223,21 @@ write('walk_A', ["wait 60", "warp 0 9 10 9", "waitfor free 20000", "wait 400"]
     + sum([["wait 4", "winshot f/w%03d.png" % k] for k in range(150)], []) + ["quit"])
 write('walk_B', ["wait 60", "warp 0 9 9 9", "waitfor free 20000", "wait 200"]
     + ["press LEFT 48", "press RIGHT 48"] * 200 + ["quit"])
+
+# Team-up latency (Brennan 2026-11-28 20:07/22:53): lat_A/B - as tg_A/B up to the battle, then each turn FIGHT,
+# "waitfor moves" (how long until the move list), a move (A: Swift and its shown targets; B: Tackle and a target);
+# the "waitfor ... met at frame" lines in out.log give FIGHT->moves and turn lengths. vid_B: B takes a picture every
+# 2 frames from pressing FIGHT. Run with run_t6_linux.sh LAG=40 (80 ms there and back), and EXTRA=WJPC_TANDEM_SLOW_BLOCKS=1
+# for the old 14-bytes-a-frame blocks.
+tga = open(out + '/tg_A.txt').read().strip().split('\n')
+tgb = open(out + '/tg_B.txt').read().strip().split('\n')
+la = tga[:tga.index('waitfor link 30000') + 1][len(fb):] + ["state setmove 0 129"]
+for t in range(3):
+    la += ["waitfor action 30000", "press A 3", "waitfor moves 600", "press A 3", "wait 20", "press A 3", "wait 30"]
+write('lat_A', la + ["wait 600", "quit"])
+lb = tgb[:tgb.index('waitfor link 30000') + 1][len(fb):]
+vb = lb + ["waitfor action 30000", "wait 30", "winshot f/v000.png", "press A 1"] + sum([["wait 2", "winshot f/v%03d.png" % k] for k in range(1, 60)], []) + ["wait 600", "quit"]
+for t in range(3):
+    lb += ["waitfor action 30000", "press A 3", "waitfor moves 600", "press A 3", "wait 20", "press A 3", "wait 30"]
+write('lat_B', lb + ["wait 600", "quit"])
+write('vid_B', vb)
