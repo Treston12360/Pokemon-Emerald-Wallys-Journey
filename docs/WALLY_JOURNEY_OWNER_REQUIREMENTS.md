@@ -1951,3 +1951,13 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   release). Done: setup-server.sh's timer 5 min; update-from-github.sh now also installs the release's own copy of
   itself and the timer's interval, so later changes reach the server with a release. The server running now has the
   old script: one command over ssh sets 5 min (sent to Brennan), or it changes with the next setup run.
+- 2026-11-28 20:07 Brennan (Project Tandem, after playing with Treston): (1) "friends sprite does not reflect what he has
+  chosen for his costume" - the team-up partner's battle picture showed MY outfit (the game gives a friend of my gender
+  my outfit picture). Now the friend's own outfit and colours (TRAINER_PIC_WJ_FRIEND, in battles with or against them).
+  (2) "whenever someone else is not at the same game speed it shows them teleporting ... is there any way to make it
+  look on my screen as it does for them" - answered first (their steps arrive faster than my game walks them; the
+  game jumped them to catch up); 20:08 "yes do it that way": a friend who is ahead walks faster (walk-fast pace 2+
+  steps behind, walk-faster pace 4+) instead of jumping; only 14+ steps behind does it still jump. (3) "crashed during
+  tandem battles with trainer whenever choosing moves to use and move between the pokemon to target" - the partner's
+  game froze in the target cursor (it thought every Pokemon had fainted: only the host's game runs the battle). Fixed.
+  (4) "any way to improve latency when doing team up battles" - open (see TANDEM_TASKS "Team-up latency").

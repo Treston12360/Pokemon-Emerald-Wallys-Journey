@@ -185,3 +185,41 @@ te_a = [x for x in te_a if not x.startswith("quit")] + sum([["press A 3", "wait 
     "state party 0", "state level 0", "wait 60", "quit"]
 write('teamevo_A', te_a)
 write('teamevo_B', open(out + '/teamup_B.txt').read().strip().split('\n')[len(fb):])
+
+# Brennan 2026-11-28 20:07 "crashed during tandem battles with trainer whenever choosing moves to use and move between
+# the pokemon to target": as teamup_A/B (Rick keeps his HP), but B's lead knows Tackle (one target) and B moves the
+# target cursor RIGHT/LEFT/UP/DOWN before choosing; B wears another outfit (Ethan) - A's picture of its partner must
+# show it (the friend's outfit in battles). Then a second turn the same way. Run with run_t6.sh / run_t6_linux.sh.
+tg_tgt = sum([["press %s 3" % k, "wait 40", "winshot f/{}%02d.png" % n] for n, k in
+              enumerate(["RIGHT", "RIGHT", "LEFT", "LEFT", "UP", "DOWN", "RIGHT", "LEFT"])], [])
+write('tg_A', ["wait 60", "warp 0 17 25 14", "waitfor free 20000", "state trainer 615 0", "state setmove 0 129",
+    "wait 900", "press LEFT 3", "wait 30", "press A 3", "wait 150",
+    "press DOWN 3", "wait 20", "press DOWN 3", "wait 20", "press DOWN 3", "wait 20",
+    "press A 3", "wait 1290", "press A 3", "wait 90", "press A 3", "wait 90", "waitfor free 3000", "wait 60",
+    "press DOWN 3", "wait 30", "press A 3", "wait 240", "press A 3", "wait 120", "press A 3", "wait 90",
+    "waitfor link 30000"] + sum([["wait 25", "winshot f/gi%02d.png" % k] for k in range(24)], []) + [
+    "waitfor action 30000", "wait 60", "winshot f/g00_battle.png",
+    "press A 3", "wait 120", "press A 3", "wait 120", "press A 3", "wait 60", "winshot f/g01_chosen.png"]
+    + sum([["wait 60", "winshot f/g1%02d.png" % k] for k in range(40)], [])
+    + ["press A 3", "wait 120", "press A 3", "wait 120", "press A 3"]
+    + sum([["wait 60", "winshot f/g2%02d.png" % k] for k in range(40)], []) + ["quit"])
+write('tg_B', ["wait 60", "warp 0 17 24 14", "waitfor free 20000", "state setmove 0 33", "state outfit 0 5",
+    "state trainer 615 0",
+    "waitfor locked 30000", "wait 150", "press A 3", "wait 90", "press A 3", "wait 90", "press A 3", "wait 240",
+    "press A 3", "wait 90", "press A 3", "wait 90", "waitfor free 3000",
+    "waitfor locked 30000", "wait 150", "press A 3", "wait 90", "press A 3",
+    "waitfor link 30000", "waitfor action 30000", "wait 30", "winshot f/h00_battle.png",
+    "press A 3", "wait 120", "winshot f/h01_moves.png", "press A 3", "wait 60", "winshot f/h02_targets.png"]
+    + [x.format("h1") for x in tg_tgt] + ["press A 3"]
+    + sum([["wait 60", "winshot f/h3%02d.png" % k] for k in range(40)], [])
+    + ["press A 3", "wait 120", "press A 3", "wait 60"] + [x.format("h4") for x in tg_tgt] + ["press A 3"]
+    + sum([["wait 60", "winshot f/h5%02d.png" % k] for k in range(40)], []) + ["wait 400000", "quit"])
+
+# Brennan 2026-11-28 20:07/20:08: a friend at a faster game speed jumped about on my screen - "yes do it that way" (they
+# walk faster to catch up). A stands in Littleroot (10,9) at the normal 60 frames a second and takes a picture every 4
+# frames; B (9,9, beside A) walks left and right 3 tiles at a time - run B with no WJPC_TEST_PACE (as fast as the PC goes, like
+# fast forward): run_t6_linux.sh with NOPACE_B=1.
+write('walk_A', ["wait 60", "warp 0 9 10 9", "waitfor free 20000", "wait 400"]
+    + sum([["wait 4", "winshot f/w%03d.png" % k] for k in range(150)], []) + ["quit"])
+write('walk_B', ["wait 60", "warp 0 9 9 9", "waitfor free 20000", "wait 200"]
+    + ["press LEFT 48", "press RIGHT 48"] * 200 + ["quit"])

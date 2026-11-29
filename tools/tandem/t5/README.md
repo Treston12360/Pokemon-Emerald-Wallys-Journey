@@ -13,6 +13,10 @@ the `voxel` 3D data, Wine in `/opt/wine-dl`) - change them to yours.
   Pictures in `/tmp/tt/A/f`, `/tmp/tt/B/f`; `WJPC_TANDEM_DEBUG=1` puts the link's log in `out.log`.
 - `run_t6.sh` - as run_t5.sh, but battles aren't drawn every frame (WJPC_TEST_WINDOW_NOBATTLE): for `battle_A/B`
   (T6a: a Single Battle, a hit, A gives up; `state.log` shows the HP put back as before).
+- `run_t6_linux.sh` - as run_t6.sh with two Linux builds (`make -f Makefile.pc MUSL=1`), no Wine or window (SDL dummy
+  video/sound): `SA= SB= SAV= CFG= [NOPACE_B=1] [KEEP_B=1] [LAG=ms] ./run_t6_linux.sh`; "winshot" becomes the game's own
+  frame. Scripts `tg_A/B` (team-up: B moves the target cursor, B in another outfit - test aid `state outfit 0 ID`) and
+  `walk_A/B` (B walks with NOPACE_B=1, A takes a picture every 4 frames).
 - `run_t5srv.sh` - the same through `WallysJourneyServer.exe` (both join it with an invite code).
 - `run_one.sh` - one game, no friend: `SAV=... SCRIPT=... W3D=... OUT=... ./run_one.sh` (e.g. a script with
   `state party 0`..`5` writes the party's species to `state.log` - to check a save after a trade).
