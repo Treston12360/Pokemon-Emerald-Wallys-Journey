@@ -26,7 +26,8 @@ jobs:
           ZIP=$(ls *.zip | head -1)
           test -n "$ZIP"
           gh release create "$TAG" "$ZIP" --repo "$GITHUB_REPOSITORY" --target "$TARGET" --title "$TITLE" --notes-file notes.md --latest
-          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json tagName,isLatest,assets --jq '.tagName + " latest=" + (.isLatest|tostring) + " " + (.assets[0].name) + " " + (.assets[0].size|tostring)'
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json tagName,assets --jq '.tagName + " " + (.assets[0].name) + " " + (.assets[0].size|tostring)'
+          gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq '"latest release: " + .tag_name'
       - name: Delete this branch (and the old permission-check branch)
         if: always()
         env:

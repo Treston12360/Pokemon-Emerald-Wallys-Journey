@@ -1944,3 +1944,6 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   teammate name) to make a move so you know if it has frozen or just waiting on your teammate". "when walking around
   the pokemon behind you spins in a circle". "after we both chose a move it crashed his game." "raise the amount to 5
   people" (online at once on the server; was 3). With his stall log (Nov 28 16:25 build, RTX 3060, 2560x1440).
+- 2026-11-28 19:39 Brennan: "work on getting to where you can update and publish yourself to our github. once thats
+  accomplished publish the newest zip to it for the newest release." Done: tools/pc/publish_release.sh + the
+  publish-release workflow (TANDEM_TASKS "Going live"); v0.12.1 published by Claude.
