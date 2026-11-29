@@ -40,3 +40,10 @@ Sheet: front and back of 5 Pokemon in each style. Battle: Gardevoir (foe) and Za
 battle_clean shot (Gardevoir where the game puts it: sprite centre 176,40 + frontPicYOffset; the foe's name box in the
 shot still says Spritzee, the Pokemon met when it was taken). Each style at the height of the game's sprite, new
 styles at their true shape. Scarlet/Violet WebP frame times are read from the file's ANMF chunks.
+
+## mockup_breathing.py - script-made "breathing" for Black/White sprites with no animation (an idea, not a decision)
+    python3 -I mockup_breathing.py POKEAPI_DIR OUTDIR
+    ffmpeg -framerate 30 -i OUTDIR/frames/%04d.png -vf "pad=ceil(iw/2)*2:ceil(ih/2)*2:color=white" \
+           -c:v libx264 -pix_fmt yuv420p -crf 16 OUTDIR/breathing_animated.mp4
+Rows of the body (35-75% of the sprite's height) are repeated 0-2 times on a 1.6 s loop, feet fixed: the still
+picture rises and settles; nothing is drawn or recoloured. Beside it a real hand-animated Black/White sprite.
