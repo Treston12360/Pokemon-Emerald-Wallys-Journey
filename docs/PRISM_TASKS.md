@@ -61,6 +61,12 @@ anything until we have a finished product"
   for his choice): battle sprites (A: Gen 5 BW-style 96x96 animated, every species; B: 3D-model
   renders; C: sharper scaling/upscale of the current art), trainers, overworld people, followers, cries - before/after
   pictures/videos for Brennan to choose from.
+- **Direction (Brennan 16:05): a toggle between three sprite styles - Now / Black-White / Scarlet-Violet.** Other
+  options dropped. Scarlet/Violet = PokeAPI `versions/generation-ix/scarlet-violet/` (512x512 animated WebP renders of
+  the game models, 30 fps, front/back/shiny/back-shiny; frame times in the WebP ANMF chunks). Coverage:
+  `docs/prism_reports/2026-11-29_coverage.md` (BW: every Pokemon still, 157 fronts not animated; SV: 733/1025, 843 with
+  Legends Z-A + Champions renders). Mock-ups: tools/prism/mockup_bw_sv.py. Size measured on 10 SV files: ~1.2 MB each
+  as they come, ~0.47 MB at 256x256.
 - [ ] **P2 Engine:** the PC build shows bigger, full-colour, many-frame animated sprites (NO LIMITS rule: no 64x64 /
   16-colour limit), in 2D and 3D battles.
 - [ ] **P3 Import pipeline** (`tools/prism/`): source -> game format for every species and form; a coverage report
@@ -97,3 +103,5 @@ anything until we have a finished product"
 - 2026-11-29 15:4x (P1): which look for battle Pokémon? **Answered 15:5x: "A: Black/White animated".** Keep the
   battle picture's 8 x 6.75 stretch or true shape? "Show me both" -> pictures 11/12/13 -> **"True shape"** (16:0x).
   (Cries, trainers/player/NPCs and followers come next, with their own pictures.)
+- 2026-11-29 16:1x (P1, toggle): for Pokemon with no Scarlet/Violet sprite, and Black/White sprites with no animation,
+  what to show; how to ship the Scarlet/Violet set (size).

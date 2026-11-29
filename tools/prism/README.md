@@ -30,3 +30,13 @@ battles, antialias 4) with the tandemKey line taken out. Which Pokemon you meet 
 ## Downloads used (not in the repo)
 Sparse clones: `git clone --filter=blob:none --sparse https://github.com/PokeAPI/sprites` and
 `https://github.com/smogon/sprites`, then `git sparse-checkout add <files>`. Credits/terms: docs/PRISM_CREDITS.md.
+
+## mockup_bw_sv.py - the three styles of the toggle (Now / Black-White / Scarlet-Violet), Brennan 16:05
+    python3 -I mockup_bw_sv.py REPO POKEAPI_DIR NOW.png CLEAN.png OUTDIR
+    ffmpeg -framerate 30 -i OUTDIR/sheet_frames/%04d.png -vf "pad=ceil(iw/2)*2:ceil(ih/2)*2:color=white" \
+           -c:v libx264 -pix_fmt yuv420p -crf 18 OUTDIR/bw_sv_sheet_animated.mp4
+    ffmpeg -framerate 30 -i OUTDIR/battle_frames/%04d.png -c:v libx264 -pix_fmt yuv420p -crf 16 OUTDIR/battle_now_bw_sv.mp4
+Sheet: front and back of 5 Pokemon in each style. Battle: Gardevoir (foe) and Zangoose (player's) drawn into the
+battle_clean shot (Gardevoir where the game puts it: sprite centre 176,40 + frontPicYOffset; the foe's name box in the
+shot still says Spritzee, the Pokemon met when it was taken). Each style at the height of the game's sprite, new
+styles at their true shape. Scarlet/Violet WebP frame times are read from the file's ANMF chunks.

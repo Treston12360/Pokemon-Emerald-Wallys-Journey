@@ -2025,3 +2025,8 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   of the battle picture (widescreen, lockAspect=0): **"Show me both"** - stretched vs true shape, pictures first.
 - 2026-11-29 16:0x Brennan (Prism P1, after 11/12/13 stretched vs true-shape pictures): new battle sprites keep their
   **"True shape"** (not the battle picture's 18.5% sideways stretch; HP boxes and text unchanged).
+- 2026-11-29 16:05 Brennan (Prism): "is it possible to have an option for scarlet/violet sprites and black/white and
+  what we have now sprites as a toggle. show me what scarlet/violet sprites look like front/back/animated, and you can
+  remove consideration for everything thats not already in the game sprite wise black/white style sprites and
+  scarlet/violet sprites." So: a toggle with three sprite styles - **Now (the game's current sprites) / Black-White /
+  Scarlet-Violet**; options B (Showdown 3D GIFs), C (smoothing), D (HOME renders) and A+C are dropped.
