@@ -53,3 +53,14 @@ picture rises and settles; nothing is drawn or recoloured. Beside it a real hand
 Trainer pictures: the game's front_pics (cropped to the person) beside smogon/sprites' Black/White and Black 2/White 2
 pictures (Hoenn leaders and Steven from B2W2's World Tournament; Wally is a fan-made BW-style picture). 4x, nearest.
 Followers: graphics/pokemon/<mon>/overworld.png with overworld_normal.pal, 4x.
+
+## split_ow_sheet.py / mockup_people.py - Black 2/White 2 overworld sheets (attached by Brennan 2026-11-29 16:40)
+The two Spriters Resource sheets ("Pokemon Black 2 / White 2 - Overworld - Overworld Entities", "... - Pokemon
+Overworld", 1024 px wide, 32x32 frames on coloured blocks) are kept outside the repo, on the work machine in
+/home/claude/prism_src/b2w2/ (Brennan has them too). split_ow_sheet.py numbers the blocks and makes a contact sheet
+(blocks.json gives each block's place). Block layouts differ: 3 columns x 4 rows (up, down, left, right; stand + 2
+steps) or 4x2 (row 0: up, up-step, down, down-step; row 1: side frames).
+    python3 -I split_ow_sheet.py SHEET.png OUTDIR
+    python3 -I mockup_people.py REPO ENTITIES.png POKEMON_OW.png OUTDIR
+mockup_people.py: 9 of the game's people (front frame, real palette from npc_*.pal) beside the closest-looking B2W2
+character - matched by eye, the sheet has no names - and Zangoose's follower sheet beside B2W2's (the same art).

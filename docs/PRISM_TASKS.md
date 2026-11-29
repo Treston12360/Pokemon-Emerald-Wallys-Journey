@@ -129,6 +129,13 @@ anything until we have a finished product"
   which this machine cannot download from - asked Brennan to attach the sheets. Not on GitHub: the Black/White
   decompilations carry no graphics (checked squiddonaut/pokeblack, nds197/pokeblack2); pret/pokeheartgold has no
   overworld PNGs.
+- 16:40 Brennan attached the Black 2/White 2 overworld sheets (people + Pokémon; kept on the work machine,
+  /home/claude/prism_src/b2w2/). Findings (pictures 25, 26): the game's followers are the SAME art as Black 2/White 2's
+  overworld Pokémon (Zangoose frame for frame), so followers are already Black/White style. People: B2W2's are 32x32
+  frames with more detail than the game's 16x32 GBA people; matched by eye for 9 (hiker, youngster, policeman, sailor,
+  scientist, nurse, Steven, old man, gentleman). Not checked yet: how many of the game's 175 people have a B2W2
+  look-alike (Wally, Brendan/May, Team Aqua/Magma, Hoenn leaders are not B2W2 characters) - missing ones go to
+  Brennan.
 - Trainer pictures: the game's are already DS-style art at 64x64 (some a different design from B2W2/BW); the BW/B2W2
   originals have more pixels (Roxanne 40x74 vs 33x54 today). Showdown's are stills; B2W2's animated trainer pictures
   are not on GitHub either. Picture 23.
