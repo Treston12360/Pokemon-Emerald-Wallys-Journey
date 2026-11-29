@@ -49,6 +49,9 @@ static void CreateTasksForSendRecvLinkBuffers(void);
 static void InitBtlControllersInternal(void);
 static void SetBattlePartyIds(void);
 static void Task_HandleSendLinkBuffersData(u8 taskId);
+#ifdef PORTABLE
+static u8 sTandemDoneOwed; // Project Tandem: masters' "done"s waiting for this game's controller (Task_HandleCopyReceivedLinkBuffersData)
+#endif
 static void Task_HandleCopyReceivedLinkBuffersData(u8 taskId);
 static void Task_StartSendOutAnim(u8 taskId);
 static void SpriteCB_FreePlayerSpriteLoadMonSprite(struct Sprite *sprite);
@@ -598,6 +601,9 @@ static void CreateTasksForSendRecvLinkBuffers(void)
     gTasks[sLinkSendTaskId].tCurrentBlock_End      = 0;
     gTasks[sLinkSendTaskId].tCurrentBlock_Start    = 0;
 
+#ifdef PORTABLE
+    sTandemDoneOwed = 0;
+#endif
     sLinkReceiveTaskId = CreateTask(Task_HandleCopyReceivedLinkBuffersData, 0);
     gTasks[sLinkReceiveTaskId].tCurrentBlock_WrapFrom = 0;
     gTasks[sLinkReceiveTaskId].tBlockSendDelayTimer   = 0; // not used by "receive" task
@@ -801,6 +807,18 @@ static void Task_HandleCopyReceivedLinkBuffersData(u8 taskId)
     enum BattlerId battler;
     u8 playerId;
 
+#ifdef PORTABLE
+    // (a master's "done" that came before this game's controller had run the command: applied now it has - below)
+    for (battler = 0; battler < MAX_BATTLERS_COUNT; battler++)
+    {
+        if ((sTandemDoneOwed & (1u << battler)) && gBattleResources->bufferA[battler][0] == CONTROLLER_TERMINATOR_NOP)
+        {
+            MarkBattleControllerIdleForPlayer(battler, 0);
+            sTandemDoneOwed &= ~(1u << battler);
+        }
+    }
+#endif
+
     #define BYTE_TO_RECEIVE(offset) \
         gLinkBattleRecvBuffer[gTasks[taskId].tCurrentBlock_Start + offset]
 
@@ -837,6 +855,22 @@ static void Task_HandleCopyReceivedLinkBuffersData(u8 taskId)
             break;
         case B_COMM_CONTROLLER_IS_DONE:
             playerId = BYTE_TO_RECEIVE(LINK_BUFF_DATA);
+#ifdef PORTABLE
+            // Project Tandem (team-up latency, 2026-11-29): on a game that isn't player 0, player 0's "done" bits are
+            // the same bits as this game's own "a command is waiting for my controller" (IsBattleControllerActiveOnLocal).
+            // When the master's "done" for a command came before this game's controller had run that command - the
+            // blocks now come whole, one after the other, and a slow frame let both in before it ran - it wiped the
+            // command unrun: this game never answered it and the battle hung (seen in a 3D team-up under Wine: both
+            // games waiting on the partner's battler 1, its faint never played). That "done" is kept and applied once
+            // the controller has run the command (it ends with CONTROLLER_TERMINATOR_NOP), as the cable's slower
+            // blocks always let it; the messages after it go on as before.
+            if (playerId == 0 && GetMultiplayerId() != 0 && IsBattleControllerActiveOnLocal(battler)
+             && gBattleResources->bufferA[battler][0] != CONTROLLER_TERMINATOR_NOP)
+            {
+                sTandemDoneOwed |= 1u << battler;   // (applied below once the controller has run it)
+                break;
+            }
+#endif
             MarkBattleControllerIdleForPlayer(battler, playerId);
             break;
         }
