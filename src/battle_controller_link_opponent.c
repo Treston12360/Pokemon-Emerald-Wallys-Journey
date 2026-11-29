@@ -1,4 +1,5 @@
 #include "global.h"
+#include "tandem_link.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_controllers.h"
@@ -319,7 +320,16 @@ static void LinkOpponentHandleDrawTrainerPic(enum BattlerId battler)
             }
             else
             {
+                {
+#ifdef PORTABLE
+                u16 friendPic;
+                // Project Tandem: my friend in the outfit they chose (not mine)
+                if (TandemLink_FriendTrainerPic(GetBattlerMultiplayerId(battler), &friendPic))
+                    trainerPicId = friendPic;
+                else
+#endif
                 trainerPicId = PlayerGenderToFrontTrainerPicId(gLinkPlayers[GetBattlerMultiplayerId(battler)].gender);
+            }
             }
         }
     }
@@ -348,7 +358,16 @@ static void LinkOpponentHandleDrawTrainerPic(enum BattlerId battler)
         }
         else
         {
-            trainerPicId = PlayerGenderToFrontTrainerPicId(gLinkPlayers[GetMultiplayerId() ^ BIT_SIDE].gender);
+            {
+#ifdef PORTABLE
+                u16 friendPic;
+                // Project Tandem: my friend in the outfit they chose (not mine)
+                if (TandemLink_FriendTrainerPic(GetMultiplayerId() ^ BIT_SIDE, &friendPic))
+                    trainerPicId = friendPic;
+                else
+#endif
+                trainerPicId = PlayerGenderToFrontTrainerPicId(gLinkPlayers[GetMultiplayerId() ^ BIT_SIDE].gender);
+            }
         }
     }
 

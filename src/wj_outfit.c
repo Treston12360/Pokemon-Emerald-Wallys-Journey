@@ -96,6 +96,11 @@ EWRAM_DATA u16 gWJPlayerFrontPal[16] = {0};
 EWRAM_DATA u16 gWJPlayerBackPal[16] = {0};
 EWRAM_DATA u32 gWJPlayerFrontPicBuf[(sizeof(struct TrainerFrontPicInfo) + 3) / 4] = {0};
 EWRAM_DATA u32 gWJPlayerBackPicBuf[(sizeof(struct TrainerBackPicInfo) + 3) / 4] = {0};
+// Project Tandem: a friend's outfit in a battle (TRAINER_PIC_WJ_FRIEND), so mine stays as it is
+static EWRAM_DATA u16 sWJFriendFrontPal[16] = {0};
+static EWRAM_DATA u16 sWJFriendBackPal[16] = {0};
+EWRAM_DATA u32 gWJFriendFrontPicBuf[(sizeof(struct TrainerFrontPicInfo) + 3) / 4] = {0};
+EWRAM_DATA u32 gWJFriendBackPicBuf[(sizeof(struct TrainerBackPicInfo) + 3) / 4] = {0};
 
 extern const struct TrainerFrontPicInfo gWJOutfitFrontPics[WJ_OUTFIT_COUNT];
 extern const struct TrainerBackPicInfo gWJOutfitBackPics[WJ_OUTFIT_COUNT];
@@ -227,6 +232,28 @@ void WJ_OutfitShowFriendFront(u32 outfit, u32 skin, u32 colour1, u32 colour2)
     LayerColoursFrom(skin, colour1, colour2, colours);
     ApplyLayers(sWJOutfits[outfit].frontPal, sWJOutfits[outfit].frontLayers, colours, gWJPlayerFrontPal);
     memcpy(gWJPlayerFrontPicBuf, &gWJOutfitFrontPics[outfit], sizeof(struct TrainerFrontPicInfo));
+}
+
+// Project Tandem: a friend's outfit for a battle with or against them (TRAINER_PIC_WJ_FRIEND) - its pictures with its
+// own colours, in buffers of its own so my outfit (TRAINER_PIC_WJ_PLAYER) is untouched. FALSE when the outfit has no
+// back picture (the game then uses the plain Brendan/May pictures).
+bool32 WJ_OutfitSetFriendPics(u32 outfit, u32 skin, u32 colour1, u32 colour2)
+{
+    u16 colours[4];
+    const u16 *pal;
+    if (outfit >= WJ_OUTFIT_COUNT || !sWJOutfits[outfit].hasBack)
+        return FALSE;
+    LayerColoursFrom(skin, colour1, colour2, colours);
+    ApplyLayers(sWJOutfits[outfit].frontPal, sWJOutfits[outfit].frontLayers, colours, sWJFriendFrontPal);
+    ApplyLayers(sWJOutfits[outfit].backPal, sWJOutfits[outfit].backLayers, colours, sWJFriendBackPal);
+    memcpy(gWJFriendFrontPicBuf, &gWJOutfitFrontPics[outfit], sizeof(struct TrainerFrontPicInfo));
+    memcpy(gWJFriendBackPicBuf, &gWJOutfitBackPics[outfit], sizeof(struct TrainerBackPicInfo));
+    // (the outfit tables point at my colours: point the copies at the friend's)
+    pal = sWJFriendFrontPal;
+    memcpy((u8 *)gWJFriendFrontPicBuf + __builtin_offsetof(struct TrainerFrontPicInfo, paletteData), &pal, sizeof(pal));
+    pal = sWJFriendBackPal;
+    memcpy((u8 *)gWJFriendBackPicBuf + __builtin_offsetof(struct TrainerBackPicInfo, paletteData), &pal, sizeof(pal));
+    return TRUE;
 }
 
 void WJ_OutfitOnNewGame(void)

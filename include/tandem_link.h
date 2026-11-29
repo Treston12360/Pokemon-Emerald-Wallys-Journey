@@ -69,5 +69,7 @@ void Tandem_TeamUpForgetMove(void);
 void Tandem_TeamUpForgotMove(void);
 void Tandem_TeamUpSkipMove(void);
 void Tandem_TeamUpEvolve(void);
+/* a battle with my friend: their trainer picture in their outfit (battle_controller_player.c / _link_opponent.c) */
+bool8 TandemLink_FriendTrainerPic(u32 multiplayerId, u16 *pic);
 
 #endif

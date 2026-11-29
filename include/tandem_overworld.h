@@ -32,6 +32,7 @@ const struct ObjectEventGraphicsInfo *TandemOverworld_GhostGfxInfo(u16 *graphics
 /* TRUE while a friend's card is shown; and whether it shows their outfit (TRAINER_PIC_WJ_PLAYER, theirs for now) */
 bool8 TandemOverworld_ViewingFriendCard(void);
 bool8 TandemOverworld_FriendCardOutfit(void);
+bool8 TandemOverworld_FriendOutfit(u8 slot, u8 *look);
 /* specials (data/specials.inc): gStringVar1 = the friend's name, VAR_0x8004 = whether their card has come; their card */
 void Tandem_BufferFriendName(void);
 /* the friend talked to (or who asked me to trade) */

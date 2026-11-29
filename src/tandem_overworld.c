@@ -605,6 +605,20 @@ void Tandem_ShowFriendCard(void)
     ShowTrainerCardInLink(sTalkSlot, CB2_ReturnToFieldContinueScriptPlayMapMusic);
 }
 
+/* a friend's outfit (outfit, skin, colour 1, colour 2) as they last sent it - for their picture in a battle with them
+   (Brennan 2026-11-28 20:07: "friends sprite does not reflect what he has chosen for his costume"). FALSE when we have
+   nothing from them or they wear no outfit. */
+bool8 TandemOverworld_FriendOutfit(u8 slot, u8 *look)
+{
+    if (slot >= TANDEM_MAX_PLAYERS || !sLatest[slot].valid || sLatest[slot].outfit >= WJ_OUTFIT_COUNT)
+        return FALSE;
+    look[0] = sLatest[slot].outfit;
+    look[1] = sLatest[slot].outfitSkin;
+    look[2] = sLatest[slot].outfitColour1;
+    look[3] = sLatest[slot].outfitColour2;
+    return TRUE;
+}
+
 bool8 TandemOverworld_ViewingFriendCard(void)
 {
     return sViewingCard;

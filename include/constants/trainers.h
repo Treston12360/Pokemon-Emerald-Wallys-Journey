@@ -182,6 +182,7 @@ enum __attribute__((packed)) TrainerPicID
     TRAINER_PIC_JANINE,
     TRAINER_PIC_VARNELL,
     TRAINER_PIC_COPYCAT,  // Project ARIA: owner's art (2026-11-15), new Saffron Gym leader
+    TRAINER_PIC_WJ_FRIEND, // Project Tandem: a friend's outfit in a battle with or against them (filled in at runtime)
     TRAINER_PIC_COUNT,
 };
 

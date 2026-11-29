@@ -2134,6 +2134,12 @@ enum TrainerPicID LinkPlayerGetTrainerPicId(u32 multiplayerId)
 {
     u8 gender = gLinkPlayers[multiplayerId].gender;
     enum GameVersion version = gLinkPlayers[multiplayerId].version & 0xFF;
+#ifdef PORTABLE
+    u16 friendPic;
+    // Project Tandem: my friend in the outfit they chose (not mine)
+    if (TandemLink_FriendTrainerPic(multiplayerId, &friendPic))
+        return friendPic;
+#endif
 
     return GetPlayerTrainerPic(gender, version);
 }

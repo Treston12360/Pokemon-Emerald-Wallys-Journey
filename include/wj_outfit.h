@@ -13,6 +13,8 @@ extern u16 gWJPlayerFrontPal[16];
 extern u16 gWJPlayerBackPal[16];
 extern u32 gWJPlayerFrontPicBuf[];
 extern u32 gWJPlayerBackPicBuf[];
+extern u32 gWJFriendFrontPicBuf[];
+extern u32 gWJFriendBackPicBuf[];
 
 bool32 WJ_OutfitActive(void);
 bool32 WJ_OutfitMapHead(const u8 **gfx, const u16 **pal);
@@ -27,5 +29,6 @@ void WJ_OutfitMenu(void);
 bool32 WJ_OutfitMine(u8 *outfit, u8 *skin, u8 *colour1, u8 *colour2);
 void WJ_OutfitOwPaletteFor(u32 outfit, u32 skin, u32 colour1, u32 colour2, u16 *out);
 void WJ_OutfitShowFriendFront(u32 outfit, u32 skin, u32 colour1, u32 colour2);
+bool32 WJ_OutfitSetFriendPics(u32 outfit, u32 skin, u32 colour1, u32 colour2);
 
 #endif // GUARD_WJ_OUTFIT_H

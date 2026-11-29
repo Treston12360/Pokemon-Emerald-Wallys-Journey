@@ -74,6 +74,8 @@ void BitUnPack(const void *src, void *dest, const void *paramsVoid)
 
 // Test aid (sdl2.c "enemymoves"): a battler's live moves, full PP.
 #include "battle.h"
+#include "wj_outfit.h"
+#include "constants/wj_outfits.h"
 #include "event_data.h"
 #include "battle_setup.h"
 #include "save.h"
@@ -215,6 +217,17 @@ int WJPC_TestState(const char *what, int id, int set, int value)
         if (id < 0 || id >= PARTY_SIZE)
             return -1;
         return GetMonData(&gParties[B_TRAINER_PLAYER][id], !strcmp(what, "level") ? MON_DATA_LEVEL : MON_DATA_EXP);
+    }
+    if (!strcmp(what, "outfit"))
+    {
+        // "state outfit 0 [ID]": the player's outfit (constants/wj_outfits.h), set first if ID is given - test aid,
+        // Project Tandem: two test games from one save in different outfits (a friend's picture in a battle)
+        if (set && value >= 0 && value < WJ_OUTFIT_COUNT)
+        {
+            gSaveBlock3Ptr->wjOutfit = value;
+            WJ_OutfitRefresh();
+        }
+        return gSaveBlock3Ptr->wjOutfit;
     }
     if (!strcmp(what, "setmove"))
     {

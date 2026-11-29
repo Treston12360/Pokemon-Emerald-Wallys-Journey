@@ -57,6 +57,7 @@
 #include "pokedex.h"
 #include "pokemon_summary_screen.h"
 #include "string_util.h"
+#include "wj_outfit.h"
 #include "strings.h"
 #include "trainer_hill.h"
 #include "ui_stat_editor.h"
@@ -502,6 +503,23 @@ bool8 TandemLink_StandbyText(u8 *dst)
     if (gStringVar1[0] == 0xFF)   /* (EOS: no name) */
         return FALSE;
     StringExpandPlaceholders(dst, sText_WaitingForFriend);
+    return TRUE;
+}
+
+/* a battle with my friend (team-up or against them): their trainer picture in the outfit they chose, in its own buffers
+   (TRAINER_PIC_WJ_FRIEND) - the game's own choice (GetPlayerTrainerPic / PlayerGenderToFrontTrainerPicId) gives MY
+   outfit to a friend of my gender (Brennan 2026-11-28 20:07: "friends sprite does not reflect what he has chosen for
+   his costume"). With no outfit from them: plain Brendan/May by their gender. FALSE when it isn't my friend's id. */
+bool8 TandemLink_FriendTrainerPic(u32 multiplayerId, u16 *pic)
+{
+    u8 look[4];
+    if (!sLink.active || sLink.peer >= TANDEM_MAX_PLAYERS || multiplayerId >= MAX_LINK_PLAYERS
+     || multiplayerId == GetMultiplayerId())
+        return FALSE;
+    if (TandemOverworld_FriendOutfit(sLink.peer, look) && WJ_OutfitSetFriendPics(look[0], look[1], look[2], look[3]))
+        *pic = TRAINER_PIC_WJ_FRIEND;
+    else
+        *pic = gLinkPlayers[multiplayerId].gender == MALE ? TRAINER_PIC_BRENDAN : TRAINER_PIC_MAY;
     return TRUE;
 }
 

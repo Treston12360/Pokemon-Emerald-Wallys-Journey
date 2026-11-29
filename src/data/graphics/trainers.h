@@ -601,6 +601,12 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
         .frontPic = (const struct TrainerFrontPicInfo *)gWJPlayerFrontPicBuf,
         .backPic = (const struct TrainerBackPicInfo *)gWJPlayerBackPicBuf,
     },
+    // Project Tandem: a friend's outfit (Brennan 2026-11-28 20:07: the team-up partner's picture showed my outfit)
+    [TRAINER_PIC_WJ_FRIEND] =
+    {
+        .frontPic = (const struct TrainerFrontPicInfo *)gWJFriendFrontPicBuf,
+        .backPic = (const struct TrainerBackPicInfo *)gWJFriendBackPicBuf,
+    },
     [TRAINER_PIC_NONE] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_None, gTrainerPalette_None),
