@@ -184,4 +184,11 @@ anything until we have a finished product"
   the same trainer class in BW/B2W2 (different drawings); 44 more exist only in Gen 4 DS games (Kanto leaders, Janine,
   Bruno, Lance, Bug Catcher, Camper, ...); 65 have nothing (Aqua/Magma, Archie, Maxie, Brendan/May, Phoebe, Glacia,
   Drake, Frontier Brains, triathletes, Expert, Kindler, Hex Maniac, ...). Asked Brennan which kinds to use.
+- 19:2x Trainer picture plan (Black-White option): named characters = official B2W2 (Hoenn leaders, Tate+Liza as two
+  pictures, Wallace, Steven, Kanto leaders, Janine, Blue, Lance, Red) + fan BW (Wally, Sidney, Shelly, Anabel);
+  Hoenn jobs = Kyledove's ORAS set (45 pictures); other jobs = official BW/B2W2; Koga, Bruno and the rest of the
+  older jobs = DPPt/HGSS. Still nothing: Magma grunts/admins, Archie, Maxie, Brendan/May (battle), Phoebe, Glacia,
+  Drake, most Frontier Brains, female triathletes, Hex Maniac, Lorelei, Agatha, Oak and a few Kanto-only classes.
+  Players overworld: see the outfit plan above, with Nate/Rosa/Hilbert/Hilda = DiegoWT sets and Brendan/May = DiegoWT
+  ORAS sets shrunk to 24 px.
 

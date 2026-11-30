@@ -2111,3 +2111,8 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   redrawn. Still open: Red, Leaf, Florian, Juliana (no DS sets) and Victor, Gloria, Calem, Serena (part DS).
 - 2026-11-29 19:1x Brennan (Prism, the other 8 outfits): **"Keep as decided"** - Red, Leaf, Florian, Juliana keep
   today's look (no DS sets); Victor, Gloria, Calem, Serena mix DS frames where they exist with today's for the rest.
+- 2026-11-29 19:2x Brennan (Prism P5, after pictures 53/54): Kyledove's "ORAS Trainer Class Sprites" - **"Yes, use all
+  11"** that had nothing (Aqua grunts F/M, Expert F/M, Kindler, Bug Maniac, Interviewers, Sr. and Jr., swimming /
+  running / cycling triathlete M), and **"Kyledove's Hoenn ones"** for the 34 jobs he also drew (replacing the official
+  Black/White and DS Gen 4 picks for those jobs). Credit Kyledove (Male Ace Trainer: Hyo); used as drawn (his terms:
+  no edits/recolours/splicing without asking).
