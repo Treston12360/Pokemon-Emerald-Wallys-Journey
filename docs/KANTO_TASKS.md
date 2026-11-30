@@ -245,6 +245,8 @@ Owner's handoff list for the Kanto expansion. To hand work to any AI, say:
   (S-ITEMS + Mega swap) and K7 Kanto in 3D without stopping** until the owner says the code phrase "I'm awake".
   When K7 feels done: one last **visual audit of every Kanto location** (every building inside, every route,
   every spot). Save all questions and updates for the code phrase.
+  Then (owner 01:39): **fix everything the audit finds, then go back to the story** (ch. 12-14). (owner 01:40):
+  **when everything is done, publish it all** (another release with the spoiler-free notes).
 - [ ] **S-SEVII-LEGENDS (owner 2026-11-29):** after the finale the four legendaries scatter over the Sevii Islands
       (catch or defeat), before Johto; the Hoenn title defenses move to after Johto.
 - [ ] **S-TALK. New dialogue for every Kanto NPC and trainer** (owner: each trainer unique and believable, Gym
