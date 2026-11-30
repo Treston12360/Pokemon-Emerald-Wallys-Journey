@@ -34,12 +34,15 @@ if todo:
             if not os.path.exists(mvp):
                 continue
             belt = os.path.join(B, 'shots', shot + '.belt')
+            pic = [os.path.join(B, 'shots', shot + e) for e in ('.png', '.jpg') if os.path.exists(os.path.join(B, 'shots', shot + e))]
+            from PIL import Image
+            sw, sh = Image.open(pic[0]).size if pic else (1920, 1080)
             res = []
             for h in v['holes'][:3]:
                 px, py = (h[1] + h[3]) / 2, (h[2] + h[4]) / 2
                 r = max(8, (h[3] - h[1]) / 2 + 6, (h[4] - h[2]) / 2 + 6)
                 cmd = ['python3', PICK, dump, mvp] + ([belt] if os.path.exists(belt) else []) + \
-                      ['%.1f' % px, '%.1f' % py, '%.1f' % r, '1920', '1080']
+                      ['%.1f' % px, '%.1f' % py, '%.1f' % r, str(sw), str(sh)]
                 txt = subprocess.run(cmd, capture_output=True, text=True, timeout=600).stdout
                 near, seen = [], set()
                 for line in txt.splitlines():

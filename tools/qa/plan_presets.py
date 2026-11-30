@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""usage: plan_presets.py OUT_DIR [--maps NAME,NAME] [--batch N]   (run from the repo root)
+"""usage: plan_presets.py OUT_DIR [--maps NAME,NAME] [--batch N] [--dx TILES --dz TILES]   (run from the repo root)
 
 Project QA: camera stops for every Hoenn map, worked out from the game's own map data (never invented).
 
@@ -59,6 +59,11 @@ def main():
     if '--maps' in sys.argv:
         only = set(sys.argv[sys.argv.index('--maps') + 1].split(','))
     per_batch = int(sys.argv[sys.argv.index('--batch') + 1]) if '--batch' in sys.argv else 40
+    global DX, DZ
+    if '--dx' in sys.argv:
+        DX = int(sys.argv[sys.argv.index('--dx') + 1])
+    if '--dz' in sys.argv:
+        DZ = int(sys.argv[sys.argv.index('--dz') + 1])
     groups = json.load(open('data/maps/map_groups.json'))
     lay = {l['id']: l for l in json.load(open('data/layouts/layouts.json'))['layouts'] if 'id' in l}
     maps, skipped = [], []
@@ -87,6 +92,8 @@ def main():
         count += len(m['stops'])
     if cur:
         batches.append(cur)
+    if '--one-batch-per-map' in sys.argv:
+        batches = [[m] for m in maps]
     for i, b in enumerate(batches):
         with open(os.path.join(out_dir, 'batch%02d.txt' % i), 'w') as f:
             for m in b:

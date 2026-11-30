@@ -666,14 +666,20 @@ def classify_edge_pairs(E, R, maps_list, F, seam_stats):
                     if w['4K'] >= 0.5 else 'thinner than a pixel at 4K: shows as sparkles that come and go'
                 txt = ('Gap of %.4f tiles%s, along %.2f tiles: the two surfaces meet but their edges are not joined, '
                        'so %s.' % (gap, where, L, look))
+                if abs(gap - 1.0 / 32) < 1e-4:
+                    txt += (' The gap is exactly 1/32 tile (half a texture pixel): the mesh builder makes offsets of '
+                            'this size on purpose in places (voxel_mesh_builder.c: EmitReliefSpan lays rock over flat '
+                            'ground "half a pixel over it"; EdgeOverBelt stands a north edge\'s wall 1/32 behind the '
+                            'edge against z-fighting). If this is one of those, it is intended; a screenshot shows '
+                            'whether a line is seen.')
                 F.append(finding(m, 'seam_crack' if cross_map else 'crack', 'CONFIRMED', t, mid, gap,
                                  '%.4f gap x %.2f long' % (gap, L), score, txt, gap=gap, length=L,
+                                 half_pixel_offset=bool(abs(gap - 1.0 / 32) < 1e-4),
                                  gap_px_4k=round(w['4K'], 2), gap_px_1080p=round(w['1080p'], 2), **partner))
             else:
                 score = 12 * min(1.0, 0.3 + L) * (0.5 + 0.5 * vf)
-                txt = ('T-junction%s along %.2f tiles: a corner of one surface sits in the middle of the other\'s edge '
-                       'instead of on a shared corner. No gap in the numbers, but GPUs round the two edges '
-                       'differently, so single pixels of background can flicker along it.' % (where, L))
+                txt = ('T-junction%s along %.2f tiles (a corner on the middle of another edge: pixels may blink '
+                       'through now and then).' % (where, L))
                 F.append(finding(m, 'seam_t_junction' if cross_map else 't_junction', 'CONFIRMED', t, mid, L,
                                  '%.2f long' % L, score, txt, length=L, **partner))
             if cross_map:
@@ -809,7 +815,43 @@ def check_coplanar(m_list, sel_list, F, cross_only=False, near_max=1.0 / 32, max
     same_tex_layer = lay[i] == lay[j]
     vf = view_factor(n[i].astype(np.float64))
     count = 0
-    order = np.argsort(-(pen * (exact * 10 + 1)))
+    fdv = np.sqrt(sep * NEAR_PLANE * (1 << DEPTH_BITS) / 4.0)
+    dup = same_tex_layer & (duv < 1e-4)
+    info = (exact & dup) | (~exact & ~dup & (fdv >= SEE_DIST))
+    skip = ~exact & dup                      # parallel copies with the same look: nothing to see
+    # harmless overlaps are only counted (one summary line per map and kind), not listed one by one
+    for kind, mask, txt in (
+            ('duplicate', info & exact,
+             '%d pairs of identical triangles drawn on top of each other (same plane, same picture, same shade): '
+             'nothing flickers, only wasted drawing.'),
+            ('separated', info & ~exact,
+             '%d pairs of parallel surfaces closer than 1/32 tile overlap (e.g. a decal or a ground fill laid a hair '
+             'above or below another surface). All are far enough apart for the 24-bit depth buffer up to at least '
+             '45 tiles from the camera, so no flicker is expected.')):
+        sel = np.flatnonzero(mask)
+        if not len(sel):
+            continue
+        by_map = {}
+        for q in sel:
+            by_map.setdefault(src[i[q]], []).append(q)
+        for sm, qs in by_map.items():
+            ma = m_list[sm]
+            q0 = qs[0]
+            chk = 'seam_coplanar' if src[i[q0]] != src[j[q0]] else 'coplanar'
+            ex = []
+            for q in qs[:20]:
+                mb = m_list[src[j[q]]]
+                ex.append(dict(layer=ma.lname(int(tri[i[q]])), tri=int(ma.tri_index[int(tri[i[q]])]),
+                               partner_map=mb.key, partner_layer=mb.lname(int(tri[j[q]])),
+                               partner_tri=int(mb.tri_index[int(tri[j[q]])]), separation=round(float(sep[q]), 5)))
+            ox, oz = ma.world_off
+            pos = P[i[q0]].mean(0) - np.array([ox, 0, oz])
+            F.append(finding(ma, chk, 'INFO', int(tri[i[q0]]), pos, len(qs), '%d pairs' % len(qs), 0,
+                             txt % len(qs), kind=kind, count=len(qs), examples=ex,
+                             min_separation=round(float(sep[qs].min()), 5)))
+        count += len(sel)
+    order = np.flatnonzero(~info & ~skip)
+    order = order[np.argsort(-(pen[order] * (exact[order] * 10 + 1)))]
     nclip = 0
     for q in order:
         a, bq = i[q], j[q]
@@ -839,11 +881,7 @@ def check_coplanar(m_list, sel_list, F, cross_only=False, near_max=1.0 / 32, max
         alpha = grp[a] == GROUP_TREES or grp[bq] == GROUP_TREES
         chk = 'seam_coplanar' if ma is not mb else 'coplanar'
         if exact[q]:
-            if same_tex_layer[q] and duv[q] < 1e-4:
-                label, score = 'INFO', 0
-                txt = ('Two identical triangles drawn on top of each other (%s, %.3f sq. tiles): same picture, '
-                       'same shade, so nothing flickers; only wasted drawing.' % (where, ar))
-            elif same_tex_layer[q] and duv_tex[q] < 1e-4:
+            if same_tex_layer[q] and duv_tex[q] < 1e-4:
                 label = 'SUSPECTED' if alpha else 'CONFIRMED'
                 score = (10 + 40 * min(1.0, math.sqrt(ar) / 0.5)) * (0.5 + 0.5 * vf[q])
                 txt = ('Two triangles in exactly the same plane (%s, overlap %.3f sq. tiles) with the same picture '
@@ -858,18 +896,11 @@ def check_coplanar(m_list, sel_list, F, cross_only=False, near_max=1.0 / 32, max
             F.append(finding(ma, chk, label, ta, pos, ar, '%.3f sq. tiles, same plane' % ar, score, txt,
                              separation=0.0, **partner))
         else:
-            fd = fight_distance(sep[q])
-            if same_tex_layer[q] and duv[q] < 1e-4:
-                continue
-            if fd < SEE_DIST:
-                label, score = 'SUSPECTED', (10 + 40 * min(1.0, math.sqrt(ar) / 0.5)) * (0.5 + 0.5 * vf[q])
-                txt = ('Two parallel surfaces only %.5f tiles apart overlap by %.3f sq. tiles (%s): a 24-bit depth '
-                       'buffer may not keep them apart beyond about %.0f tiles from the camera (normal view: ~17).'
-                       % (sep[q], ar, where, fd))
-            else:
-                label, score = 'INFO', 0
-                txt = ('Two parallel surfaces %.4f tiles apart overlap (%s, %.3f sq. tiles); far enough apart for '
-                       'the depth buffer up to about %.0f tiles away, so no flicker expected.' % (sep[q], where, ar, fd))
+            fd = float(fdv[q])
+            label, score = 'SUSPECTED', (10 + 40 * min(1.0, math.sqrt(ar) / 0.5)) * (0.5 + 0.5 * vf[q])
+            txt = ('Two parallel surfaces only %.5f tiles apart overlap by %.3f sq. tiles (%s): a 24-bit depth '
+                   'buffer may not keep them apart beyond about %.0f tiles from the camera (normal view: ~17).'
+                   % (sep[q], ar, where, fd))
             F.append(finding(ma, chk, label, ta, pos, sep[q], '%.5f apart, %.3f sq. tiles' % (sep[q], ar), score, txt,
                              separation=float(sep[q]), fight_distance=round(fd, 1), **partner))
         count += 1
@@ -965,58 +996,110 @@ class RayScene:
         order = np.argsort(key, kind='stable')
         self.ckey = key[order]
         self.ctri = it[order]
+        # per cell: the lowest and highest point of any triangle in it (rays above or below everything skip it)
+        self.ukey, ustart = np.unique(self.ckey, return_index=True)
+        Py = np.where(valid[:, None], self.P[:, :, 1], 0.0)
+        ty0, ty1 = Py.min(axis=1), Py.max(axis=1)
+        self.uymin = np.minimum.reduceat(ty0[self.ctri], ustart) if len(ustart) else np.zeros(0)
+        self.uymax = np.maximum.reduceat(ty1[self.ctri], ustart) if len(ustart) else np.zeros(0)
+        self.ustart = ustart
+        self.uend = np.append(ustart[1:], len(self.ckey))
 
     def gid(self, mi, t):
         return self.base[mi] + t
 
-    def cast(self, O, D, tmin, tmax, exclude, opaque_only=True, step=0.25, chunk=3_000_000):
+    def cast(self, O, D, tmin, tmax, exclude, opaque_only=True, step=0.25, chunk=4_000_000, skip=None):
         """First hit along each ray O + t D (t in tmin..tmax). exclude: (Q,k) triangle ids to ignore.
-        Returns (t, triangle id) with t = inf / id -1 for no hit."""
+        Cast in stages (near first); a ray that hits stops. Returns (t, triangle id): inf / -1 for no hit."""
         Qn = len(O)
         best_t = np.full(Qn, np.inf)
         best_id = np.full(Qn, -1, np.int64)
         if not Qn or not len(self.ckey):
             return best_t, best_id
-        nst = np.maximum(1, np.ceil((tmax - tmin) / step).astype(np.int64) + 1)
-        nst = np.minimum(nst, 400)
-        q = np.repeat(np.arange(Qn), nst)
+        tmin = np.asarray(tmin, np.float64)
+        tmax = np.asarray(tmax, np.float64)
+        edges = [0.0, 1.5, 6.0, 1e9]
+        active = np.arange(Qn)
+        for s0, s1 in zip(edges[:-1], edges[1:]):
+            a0 = np.maximum(tmin[active], s0)
+            a1 = np.minimum(tmax[active], s1)
+            run = a1 > a0
+            if not run.any():
+                break
+            q_ids = active[run]
+            lo_t = np.full(Qn, np.inf)
+            hi_t = np.full(Qn, -np.inf)
+            lo_t[q_ids] = tmin[q_ids]
+            hi_t[q_ids] = np.minimum(tmax[q_ids], a1[run] + step)
+            self._cast_range(O, D, a0[run], a1[run], q_ids, exclude, opaque_only, step, chunk, best_t, best_id,
+                             lo_t, hi_t, skip)
+            active = active[~np.isfinite(best_t[active])]
+            if not len(active):
+                break
+        return best_t, best_id
+
+    def _cast_range(self, O, D, t0, t1, q_ids, exclude, opaque_only, step, chunk, best_t, best_id, lo_t, hi_t,
+                    skip=None):
+        nst = np.minimum(np.ceil((t1 - t0) / step).astype(np.int64) + 1, 400)
+        qi = np.repeat(np.arange(len(q_ids)), nst)
         k = np.arange(nst.sum()) - np.repeat(np.cumsum(nst) - nst, nst)
-        tt = np.repeat(tmin, nst) + k * step
+        tt = np.minimum(np.repeat(t0, nst) + k * step, np.repeat(t1, nst))
+        q = q_ids[qi]
         pts = O[q] + D[q] * tt[:, None]
-        cx, cz = np.floor(pts[:, 0]).astype(np.int64), np.floor(pts[:, 2]).astype(np.int64)
-        key = hash_keys(cx, cz)
-        qk = np.unique(np.stack([q, key.view(np.int64)], 1), axis=0)
-        qq, kk = qk[:, 0], qk[:, 1].view(np.uint64)
-        a = np.searchsorted(self.ckey, kk, 'left')
-        b = np.searchsorted(self.ckey, kk, 'right')
-        cnt = b - a
-        for s in range(0, len(qq), max(1, chunk // max(1, int(cnt.mean()) + 1))):
-            sl = slice(s, s + max(1, chunk // max(1, int(cnt.mean()) + 1)))
-            c = cnt[sl]
-            Q2 = np.repeat(qq[sl], c)
-            pos = np.repeat(a[sl], c) + (np.arange(c.sum()) - np.repeat(np.cumsum(c) - c, c))
+        key = hash_keys(np.floor(pts[:, 0]).astype(np.int64), np.floor(pts[:, 2]).astype(np.int64))
+        u = np.searchsorted(self.ukey, key)
+        u = np.minimum(u, len(self.ukey) - 1)
+        has = self.ukey[u] == key
+        # the ray's height while in this cell is within a step of the sample: skip cells it passes above/below
+        dy = np.abs(D[q, 1]) * step + 1e-3
+        has &= (pts[:, 1] - dy <= self.uymax[u]) & (pts[:, 1] + dy >= self.uymin[u])
+        q, u = q[has], u[has]
+        if not len(q):
+            return
+        pair = np.unique(q.astype(np.int64) * len(self.ukey) + u)
+        q, u = pair // len(self.ukey), pair % len(self.ukey)
+        cnt = self.uend[u] - self.ustart[u]
+        csum = np.cumsum(cnt)
+        s = 0
+        while s < len(q):
+            base = csum[s - 1] if s else 0
+            e = max(s + 1, int(np.searchsorted(csum, base + chunk, side='right')))
+            c = cnt[s:e]
+            Q2 = np.repeat(q[s:e], c)
+            pos = np.repeat(self.ustart[u[s:e]], c) + (np.arange(c.sum()) - np.repeat(np.cumsum(c) - c, c))
+            s = e
             T = self.ctri[pos]
             keep = np.ones(len(T), bool)
             for col in range(exclude.shape[1]):
                 keep &= T != exclude[Q2, col]
             if opaque_only:
                 keep &= self.opaque[T]
+            if skip is not None:
+                keep &= ~skip[T]
             Q2, T = Q2[keep], T[keep]
             if not len(T):
                 continue
-            V0, V1, V2 = self.P[T, 0], self.P[T, 1], self.P[T, 2]
-            e1, e2 = V1 - V0, V2 - V0
+            P = self.P[T]
+            V0 = P[:, 0]
+            e1 = P[:, 1] - V0
+            e2 = P[:, 2] - V0
             d = D[Q2]
-            pv = np.cross(d, e2)
-            det = np.einsum('ij,ij->i', e1, pv)
+            pvx = d[:, 1] * e2[:, 2] - d[:, 2] * e2[:, 1]
+            pvy = d[:, 2] * e2[:, 0] - d[:, 0] * e2[:, 2]
+            pvz = d[:, 0] * e2[:, 1] - d[:, 1] * e2[:, 0]
+            det = e1[:, 0] * pvx + e1[:, 1] * pvy + e1[:, 2] * pvz
             ok = np.abs(det) > 1e-12
-            inv = np.where(ok, 1.0 / np.where(ok, det, 1), 0)
+            inv = 1.0 / np.where(ok, det, 1.0)
             tv = O[Q2] - V0
-            u = np.einsum('ij,ij->i', tv, pv) * inv
-            qv = np.cross(tv, e1)
-            v = np.einsum('ij,ij->i', d, qv) * inv
-            t = np.einsum('ij,ij->i', e2, qv) * inv
-            hit = ok & (u >= 0) & (v >= 0) & (u + v <= 1) & (t >= tmin[Q2]) & (t <= tmax[Q2])
+            uu = (tv[:, 0] * pvx + tv[:, 1] * pvy + tv[:, 2] * pvz) * inv
+            qx = tv[:, 1] * e1[:, 2] - tv[:, 2] * e1[:, 1]
+            qy = tv[:, 2] * e1[:, 0] - tv[:, 0] * e1[:, 2]
+            qz = tv[:, 0] * e1[:, 1] - tv[:, 1] * e1[:, 0]
+            vv = (d[:, 0] * qx + d[:, 1] * qy + d[:, 2] * qz) * inv
+            t = (e2[:, 0] * qx + e2[:, 1] * qy + e2[:, 2] * qz) * inv
+            # a hit counts within the ray's own range, and only up to this stage's end (a big triangle reached
+            # further on is found again, in order, by the later stage)
+            hit = ok & (uu >= 0) & (vv >= 0) & (uu + vv <= 1) & (t >= lo_t[Q2]) & (t <= hi_t[Q2]) & (t < best_t[Q2])
             if not hit.any():
                 continue
             Q3, t3, T3 = Q2[hit], t[hit], T[hit]
@@ -1027,7 +1110,6 @@ class RayScene:
             better = t3 < best_t[Q3]
             best_t[Q3[better]] = t3[better]
             best_id[Q3[better]] = T3[better]
-        return best_t, best_id
 
 
 def add_visibility(F, maps_list, idx, comps, scene_for):
@@ -1065,7 +1147,8 @@ def add_visibility(F, maps_list, idx, comps, scene_for):
         tree = np.zeros(len(sel))
         for d in dirs:
             D = np.repeat(d[None], len(sel), 0)
-            tmax = np.maximum((scene.maxy + 0.5 - O[:, 1]) / d[1], tmin + 0.1)
+            # up to where the ray is above everything, and no further than the camera (~17-30 tiles away)
+            tmax = np.clip((scene.maxy + 0.5 - O[:, 1]) / d[1], tmin + 0.1, 30.0)
             th, _ = scene.cast(O, D, tmin, tmax, ex, True)
             tt, _ = scene.cast(O, D, tmin, tmax, ex, False)
             free += ~np.isfinite(th)
@@ -1078,7 +1161,9 @@ def add_visibility(F, maps_list, idx, comps, scene_for):
         if gaps.any():
             g = np.flatnonzero(gaps)
             D = np.repeat(-dirs[0][None], len(g), 0)
-            bt[g], bid[g] = scene.cast(O[g], D, np.full(len(g), 0.005), np.full(len(g), 3.0), ex[g], True)
+            # nothing left out here: through a gap one may well see the partner surface itself
+            bt[g], bid[g] = scene.cast(O[g], D, np.full(len(g), 2e-3), np.full(len(g), 3.0),
+                                       np.full((len(g), 1), -2, np.int64), True)
         inv_base = sorted((b, mi) for mi, b in scene.base.items())
         for k, f in enumerate(sel):
             vis = free[k] / len(dirs)
@@ -1100,13 +1185,105 @@ def add_visibility(F, maps_list, idx, comps, scene_for):
                     t = bid[k] - scene.base[mi]
                     f['behind'] = dict(distance=round(float(bt[k]), 3), map=m.key, layer=m.lname(t),
                                        tri=int(m.tri_index[t]))
-                    note += (' Behind the gap, %.2f tiles further from the camera, is other %s geometry (%s), so the '
-                             'line shows that surface rather than the sky/void.' % (bt[k], m.lname(t), m.name))
-                    f['score'] = round(f['score'] * (0.6 if bt[k] < 0.5 else 0.8), 2)
+                    if bid[k] in (ex[k][0], ex[k][1]):
+                        f['behind']['is_partner'] = True
+                        note += (' Through the gap one sees the other surface itself (it goes on behind the edge, '
+                                 '%.3f tiles further), so it shows as a thin line of that surface\'s picture, not of '
+                                 'the sky/void.' % bt[k])
+                        f['score'] = round(f['score'] * 0.4, 2)
+                    else:
+                        note += (' Behind the gap, %.2f tiles further from the camera, is other %s geometry (%s), so '
+                                 'the line shows that surface rather than the sky/void.' % (bt[k], m.lname(t), m.name))
+                        f['score'] = round(f['score'] * (0.6 if bt[k] < 0.5 else 0.8), 2)
                 else:
                     f['behind'] = None
                     note += ' Nothing is behind it within 3 tiles: the sky/clear colour shows through.'
             f['text'] += note
+
+
+def fill_triangles(m):
+    """The ground the builder runs on under a terrace's cells (EmitRunOn, voxel_mesh_builder.c): a flat square of the
+    cell padded 2/16 tile on the sides where the neighbour stands higher, laid a little under the cell's foot. Only
+    padded ones can be told from ordinary ground by their size (1.125 or 1.25 across)."""
+    sel = np.flatnonzero((m.group == GROUP_TERRAIN) & m.finite & ~m.zero_area)
+    if not len(sel):
+        return sel
+    Q = m.Q[sel]
+    cr = m.cross[sel]
+    flat = (cr[:, 0] == 0) & (cr[:, 2] == 0)
+    ext = (Q.max(1) - Q.min(1)) / QS
+    padded = lambda e: (np.abs(e - 1.125) < 1e-3) | (np.abs(e - 1.25) < 1e-3)
+    ok1 = lambda e: (np.abs(e - 1.0) < 1e-3) | padded(e)
+    fill = flat & ok1(ext[:, 0]) & ok1(ext[:, 2]) & (padded(ext[:, 0]) | padded(ext[:, 2]))
+    return sel[fill]
+
+
+def check_fill_poke(maps_list, idx, comp, scene, F, want, N=16):
+    """A run-on ground fill is meant to lie under the ground around it. Where a part of one is seen from the
+    camera AND has other (non-fill) ground right under it, it sticks out above the ground: flat ground art over
+    a slope or a lower floor."""
+    fills = {}
+    is_fill = np.zeros(len(scene.P), bool)
+    for k in comp:
+        mi = idx[k]
+        f = fill_triangles(maps_list[mi])
+        fills[mi] = f
+        is_fill[scene.gid(mi, f)] = True
+    # samples over the whole triangle, out to within 1/(4N) of its edges (a pad is only 1/10 of a fill's width)
+    ii, jj = np.meshgrid(np.arange(N), np.arange(N), indexing='ij')
+    keep = ii + jj <= N - 1
+    bu = (ii[keep] + 0.25) / N
+    bv = (jj[keep] + 0.25) / N
+    for k in comp:
+        if k not in want:
+            continue
+        mi = idx[k]
+        m = maps_list[mi]
+        f = fills[mi]
+        if not len(f):
+            continue
+        g = scene.gid(mi, f)
+        P = scene.P[g]                                                    # (n,3,3) world
+        S = (P[:, None, 0] + bu[None, :, None] * (P[:, None, 1] - P[:, None, 0])
+             + bv[None, :, None] * (P[:, None, 2] - P[:, None, 0]))       # (n,s,3)
+        ns = S.shape[1]
+        O = S.reshape(-1, 3)
+        own = np.repeat(g, ns)[:, None]
+        # 1. other ground right under it (fills left out: they stack by parity)
+        D = np.repeat(np.array([[0.0, -1.0, 0.0]]), len(O), 0)
+        tb, _ = scene.cast(O, D, np.full(len(O), 2e-3), np.full(len(O), 1.0), own, True, skip=is_fill)
+        cand = np.flatnonzero(np.isfinite(tb))
+        if not len(cand):
+            continue
+        # 2. seen from the camera (centre, top, bottom of the picture)
+        free = np.zeros(len(cand))
+        for d in eye_dirs()[:3]:
+            Dd = np.repeat(d[None], len(cand), 0)
+            tmax = np.clip((scene.maxy + 0.5 - O[cand, 1]) / d[1], 0.1, 30.0)
+            th, _ = scene.cast(O[cand], Dd, np.full(len(cand), 1e-3), tmax, own[cand], True)
+            free += ~np.isfinite(th)
+        seen = cand[free > 0]
+        if not len(seen):
+            continue
+        tri_of = seen // ns
+        for t_local in np.unique(tri_of):
+            pts = seen[tri_of == t_local]
+            t = int(f[t_local])
+            area = m.area[t] * len(pts) / ns
+            if area < 0.002:
+                continue
+            ox, oz = m.world_off
+            pos = O[pts].mean(0) - np.array([ox, 0, oz])
+            hmax = float(tb[pts].max())
+            vis = float(free[np.isin(cand, pts)].mean() / 3)
+            F.append(finding(m, 'fill_poke', 'SUSPECTED', t, pos, area,
+                             '%.3f sq. tiles seen, up to %.3f above the ground under it' % (area, hmax),
+                             (30 + 70 * min(1.0, math.sqrt(area) / 0.3)) * (0.3 + 0.7 * vis),
+                             'A ground fill (the flat ground the builder runs on under a terrace\'s cells, '
+                             'EmitRunOn) sticks out: about %.3f sq. tiles of it is seen from the camera and has other '
+                             'ground up to %.3f tiles below it, so flat ground art shows over a slope or lower floor '
+                             '(typically a wedge of grass inside rock).' % (area, hmax),
+                             visible=round(vis, 2), samples=int(len(pts))))
 
 
 # ---------------------------------------------------------------------------------------------- seams
@@ -1346,6 +1523,9 @@ def run(dumpdir, keys=None, repo=None, shot_origins=None, do_coplanar=True, quie
                 seams.append(s)
     if do_visibility:
         tv = time.time()
+        for comp in comps:
+            if any(k in want for k in comp):
+                check_fill_poke(maps_list, idx, comp, scene_for(comp[0]), F, want)
         add_visibility(F, maps_list, idx, comps, scene_for)
         if not quiet:
             print('visibility rays (%.1fs)' % (time.time() - tv), file=sys.stderr)
@@ -1376,6 +1556,7 @@ CHECK_TEXT = {
     'seam_t_junction': 'T-junction across a map seam',
     'seam_coplanar': 'overlap across a map seam',
     'seam_step': 'height step at a map seam',
+    'fill_poke': 'hidden ground fill sticking out',
     'uv_range': 'texture coords off the page',
     'uv_slot': 'picture spans two atlas tiles',
     'uv_stretch': 'stretched texture',
@@ -1383,19 +1564,70 @@ CHECK_TEXT = {
 }
 
 
-def cluster_findings(F):
-    """Non-INFO findings, best first, one per (map, check, cell): returns [(finding, how many more there)]."""
-    seen = {}
+def cluster_findings(F, reach=1.6):
+    """Non-INFO findings, best first, grouped: findings of the same map and check within `reach` tiles of one
+    another (chained) form one group, shown once with its best member. Returns [(best, members)]."""
+    cand = [f for f in F if f['label'] != 'INFO']
+    parent = list(range(len(cand)))
+
+    def root(a):
+        while parent[a] != a:
+            parent[a] = parent[parent[a]]
+            a = parent[a]
+        return a
+    grid = {}
+    for k, f in enumerate(cand):
+        key = (f['map'], f['check'].replace('seam_', ''), round(f.get('size', 0), 3) if 'crack' in f['check'] else 0)
+        cx, cy, cz = (math.floor(f[c] / reach) for c in ('x', 'y', 'z'))
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                for dz in (-1, 0, 1):
+                    for o in grid.get(key + (cx + dx, cy + dy, cz + dz), ()):
+                        g = cand[o]
+                        if (g['x'] - f['x']) ** 2 + (g['y'] - f['y']) ** 2 + (g['z'] - f['z']) ** 2 <= reach * reach:
+                            parent[root(o)] = root(k)
+        grid.setdefault(key + (cx, cy, cz), []).append(k)
+    groups = {}
+    for k in range(len(cand)):
+        groups.setdefault(root(k), []).append(cand[k])
     out = []
+    for members in groups.values():
+        best = max(members, key=lambda f: f['score'])
+        out.append((best, members))
+    out.sort(key=lambda bm: -bm[0]['score'])
+    return out
+
+
+def surface_kind(layer):
+    return 'ground' if layer.startswith('page') else ('tree layer' if layer == 'trees' else
+                                                     'models' if layer == 'models' else layer)
+
+
+def patterns(F):
+    """Group non-INFO findings (not T-junctions) by check, the two surfaces' kinds and size, over all maps."""
+    pats = {}
     for f in F:
-        if f['label'] == 'INFO':
+        if f['label'] == 'INFO' or 't_junction' in f['check'] or f.get('tri', -1) < 0:
             continue
-        key = (f['map'], f['check'].replace('seam_', ''), math.floor(f['x']), math.floor(f['z']))
-        if key in seen:
-            out[seen[key]][1] += 1
-            continue
-        seen[key] = len(out)
-        out.append([f, 0])
+        pair = sorted([surface_kind(f['layer']), surface_kind(f.get('partner_layer', f['layer']))])
+        if 'crack' in f['check']:
+            size = 'under 1/256 tile' if f['size'] < 2.0 / QS else '%.4f' % (round(f['size'] * QS) / QS)
+        elif f['check'] == 'seam_step':
+            size = '%.3f' % f['size']
+        elif 'coplanar' in f['check']:
+            size = 'same plane' if f.get('separation', 0) == 0 else '%.4f apart' % f['separation']
+        else:
+            size = f['size_text'].split(' ')[0]
+        key = (f['check'], ' / '.join(pair), size)
+        p = pats.setdefault(key, dict(check=key[0], between=key[1], size=key[2], count=0, visible=0, maps=set(),
+                                      examples=[], score=0.0))
+        p['count'] += 1
+        p['visible'] += f.get('visible', 1) > 0
+        p['maps'].add(f['map_name'])
+        p['score'] = max(p['score'], f['score'])
+        if len(p['examples']) < 5:
+            p['examples'].append(f)
+    out = sorted(pats.values(), key=lambda p: -(p['score'] * (1 + math.log10(p['count']))))
     return out
 
 
@@ -1436,19 +1668,36 @@ def write_report(res, path, top=25):
         L.append('\n"Open edges left on the border": ground edges on the shared line that do not meet the other map '
                  'corner for corner. Most are explained by the other columns.')
         L.append('')
-    L.append('## Top findings (most visible first; INFO left out; one line per spot)\n')
+    pats = patterns(res['findings'])
+    if pats:
+        L.append('## Patterns (the same kind of finding repeated; INFO and T-junctions left out)\n')
+        L.append('| # | check | between | size | places | of those seen from some usual camera angle | maps | '
+                 'example (map: x, y, z) |')
+        L.append('|---|---|---|---|---|---|---|---|')
+        for n, p in enumerate(pats[:30], 1):
+            ex = p['examples'][0]
+            L.append('| %d | %s | %s | %s | %d | %d | %s | %s: %.2f, %.2f, %.2f |' % (
+                n, p['check'], p['between'], p['size'], p['count'], p['visible'], ', '.join(sorted(p['maps'])),
+                ex['map_name'], ex['x'], ex['y'], ex['z']))
+        L.append('')
+    L.append('## Top findings (most visible first; INFO and T-junctions left out; one line per group)\n')
     L.append('Findings of the same kind in the same map cell are listed once ("+N more here"). x/z are the map\'s own '
              'cells (x east, z south; on ground drawn with depth, z is pushed south by the height y), y is the '
              'height in tiles. "visible" is the share of 5 usual camera angles from which nothing solid hides the '
              'spot.\n')
     clusters = [c for c in cluster_findings(res['findings']) if 't_junction' not in c[0]['check']]
     k = 0
-    for f, more in clusters:
+    for f, members in clusters:
         k += 1
+        more = ''
+        if len(members) > 1:
+            xs = [g['x'] for g in members]
+            zs = [g['z'] for g in members]
+            more = ' (a group of %d like it from x %.1f to %.1f, z %.1f to %.1f)' % (len(members), min(xs), max(xs),
+                                                                                    min(zs), max(zs))
         L.append('%d. **%s** `%s` %s %s, triangle %d - at x %.2f, y %.2f, z %.2f - %s - visible %s - score %.0f%s  \n'
                  '   %s' % (k, f['label'], f['check'], f['map_name'], f['layer'], f['tri'], f['x'], f['y'], f['z'],
-                            f['size_text'], f.get('visible', '-'), f['score'],
-                            ' (+%d more here)' % more if more else '', f['text']))
+                            f['size_text'], f.get('visible', '-'), f['score'], more, f['text']))
         if k >= top:
             break
     if k == 0:
@@ -1515,7 +1764,7 @@ def main(argv=None):
     res = run(a.dumpdir, a.map, a.repo, so, not a.no_coplanar, a.quiet, not a.no_visibility)
     if a.json:
         with open(a.json, 'w') as fh:
-            json.dump(res, fh, indent=1, default=lambda o: o.item() if hasattr(o, 'item') else str(o))
+            json.dump(res, fh, separators=(',', ':'), default=lambda o: o.item() if hasattr(o, 'item') else str(o))
     if a.report:
         write_report(res, a.report, a.top)
     # short summary on screen

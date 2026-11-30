@@ -372,6 +372,22 @@ class T(unittest.TestCase):
         self.assertEqual(bad(res), [], bad(res))
         self.assertEqual(res['per_map']['0_0']['open_edges'], 16)    # only the outer border (4 x 4 unit edges)
 
+    def test_fill_poking_out_found(self):
+        # a terrace cell at height 1 with its run-on fill 1/8 under it, padded 2/16 south over a LOWER floor:
+        # the pad shows above that floor
+        t = top(0, 0, 3, 1, 1.0) + top(0, 1, 3, 3, 0.5)
+        t += quad((0, 0.5, 1), (3, 0.5, 1), (3, 1.0, 1), (0, 1.0, 1))        # the terrace's face
+        fill = top(0.875, -0.125, 2.125, 1.125, 0.875, uv=SLOT2_U)          # 1.25 x 1.25: padded all round
+        res = self.one_map(t + fill, W=3, H=3)
+        fp = bad(res, 'fill_poke')
+        self.assertTrue(fp, [f['check'] for f in bad(res)])
+        self.assertTrue(all(1.0 <= f['z'] <= 1.125 for f in fp), [(f['x'], f['z']) for f in fp])
+
+    def test_fill_under_higher_ground_is_quiet(self):
+        t = top(0, 0, 3, 3, 1.0) + top(0.875, 0.875, 2.125, 2.125, 0.875, uv=SLOT2_U)
+        res = self.one_map(t, W=3, H=3)
+        self.assertEqual(bad(res, 'fill_poke'), [])
+
     # ------------------------------------------------------------------ check 7
     def test_uv_out_of_range(self):
         t = grid(2, 2) + top(0, 0, 1, 1, 0.5, uv=(0.99, 1.2))
