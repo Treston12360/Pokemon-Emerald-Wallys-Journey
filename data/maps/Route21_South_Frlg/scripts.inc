@@ -1,4 +1,5 @@
 Route21_South_Frlg_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Aria_Block_EventScript_CinnabarOnTransition   @ ARIA S-BLOCK
 	.byte 0
 
 Route21_South_Text_JackIntro::

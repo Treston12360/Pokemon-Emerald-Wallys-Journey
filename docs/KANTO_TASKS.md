@@ -201,15 +201,58 @@ Owner's handoff list for the Kanto expansion. To hand work to any AI, say:
       `Aria_PewterFossilReady` in `PewterCity_OnTransition` (revive state 1 -> 2), so leaving the museum and
       coming back is enough. His text never names Cinnabar. Only Helix/Dome/Old Amber are handled (FireRed's list);
       Hoenn fossils are revived in Rustboro as before.
-- [ ] **S-BLOCK. Road blocks** from `docs/KANTO_PROJECT_ARIA.md` §4 (after the owner confirms the table).
+- [x] **S-BLOCK. Road blocks** from `docs/KANTO_PROJECT_ARIA.md` §4 (table confirmed by the owner 2026-11-29).
+      In game 2026-11-29. Scripts + text: `data/scripts/aria_blocks.inc` (Underground ranger lines approved; the
+      rest DRAFT in `docs/KANTO_SCRIPT.md`). What opens each one (later chapters must do this):
+      Saffron gates `VAR_MAP_SCENE_ROUTE5_ROUTE6_ROUTE7_ROUTE8_GATES` = 1 (ch. 6; FireRed's gate triggers restored,
+      tea removed) · Underground east–west `VAR_ARIA_STORY` ≥ 19 (ranger on the stairs, steps aside) · Cycling Road
+      `FLAG_ARIA_CYCLING_ROAD_OPEN` (ch. 7; Route 16 + Route 18 gates stop everyone until then) · sea
+      `FLAG_ARIA_SEA_ROUTES_OPEN` (ch. 8; Route 19 row 14, Route 21 North row 1 water) · Cinnabar
+      `FLAG_ARIA_CINNABAR_OPEN` (Route 20 column 2, Route 21 South row 44) · Viridian Gym `FLAG_ARIA_VIRIDIAN_GYM_OPEN`
+      (ch. 10; no longer badges 2–7). Victory Road gate (`route23.inc`) now checks Kanto badges, not Hoenn's.
+      Badge 6 shows as "Mirrorbadge" (`gText_Marshbadge`, Sabrina's FireRed lines too). Nugget Bridge: nothing
+      new — the ch. 3 officer at Cerulean's north exit holds it.
 - [ ] **S-TALK. New dialogue for every Kanto NPC and trainer** (owner: each trainer unique and believable, Gym
       Leaders with their own story, longer is fine). Drafts go in `docs/KANTO_SCRIPT.md` for approval first.
 - [x] Ch. 2, 3, 3b, 4 in game (2026-11-14). Script: `docs/KANTO_SCRIPT.md` (status per chapter).
+- [x] **Season colours on Kanto buildings** (owner 2026-11-21, option 1): buildings keep their colours, only
+      nature changes; roofs that share path colours get snow (owner OK). Option 2 (hand-made Kanto season
+      palettes) not started. Details in `docs/TASKS.md`.
+- [ ] **S-FUCHSIA-EARLY** (owner 2026-11-21): Fuchsia stays reachable early (Routes 12–15 once the Route 12
+      Snorlax is awake; Cycling Road stays closed until ch. 7 per the confirmed §4 table), but the Fuchsia Gym and every ch. 7 event stay
+      locked until ch. 6 is complete, and reaching Fuchsia early must not trigger later dialogue. Build with ch. 6
+      (needs its VAR_ARIA_STORY values) — the Gym's "not yet" wording goes to the owner with the ch. 6 draft.
 - [ ] Ch. 5 (Celadon office — new building, show owner a picture first), then ch. 6+.
+      **Progress 2026-11-21:** office building + layout approved (owner); map `CeladonCity_VarnellOffice`
+      (MAP 44.20, layout `LAYOUT_CELADON_CITY_VARNELL_OFFICE`, Condominiums tiles) built by
+      `tools/aria_celadon_office_map.py` (also writes Celadon's door + path + moved sign into
+      `data/layouts/CeladonCity_Frlg/map.bin`; idempotent). Scenes 5.1+5.2 play on entering at VAR_ARIA_STORY 19
+      -> 20; staff lines 5.3; drawing = bg events (8,1)/(9,1). Exit = the middle mat tile (6,9) (south arrow warp,
+      as in the FireRed Condominiums; the side mat tiles don't exit there either). Test: `state var 0x50FF 19`,
+      `warp 37 6 45 25`, hold UP into the door. Left: 5.4 Blue at the Snorlax (Route 16), Erika, drawing wording
+      approval.
+      **Tested 2026-11-21 (Windows build under Wine), 2D and 3D:** holding UP from the street at (45,25) walks
+      straight through the opened fence into the office; 5.1 + 5.2 play with the right name boxes, Blue walks out,
+      VAR -> 20; the drawing reads from (8,2)/(9,2) facing up; leaving by the middle mat works; the sign reads
+      "Varnell Research Office". No bad-memory-access lines in the logs. In 3D the office is flat like the rest of
+      Kanto (K7 paused). Note: the follower Pokémon can take the mat tile, so test inputs must step round it.
+      **5.4 IN GAME 2026-11-21:** Blue stands in front of the Route 16 Snorlax (32,13) at VAR 20; coord events at
+      (34,12..14) start his approved lines as you walk up from Celadon; he steps aside to (33,12); the flute and
+      battle are FireRed's script; after it he walks off east (no lines). VAR -> 21. If the player wakes the
+      Snorlax before the office scene (VAR 19), FireRed's script runs alone. Test: `state var 0x50FF 20`,
+      `state flag 0x1136 1` (Poké Flute), `state flag 0x1055 0` (Snorlax shown), `warp 37 34 38 13`, hold LEFT.
+      Tested 2D + 3D under Wine (scene, flute, battle).
+      **FIXED 2026-11-21 (see docs/TASKS.md, `sdl2.c` VDraw; was in every build since 2026-11-13, proven on the
+      Nov 15 build). Original note:** **BUG found while testing (NOT from this work — same with Blue absent and
+      with the season fix switched off):** in autumn (`WJPC_TEST_SEASON=2`), after the Route 16 Snorlax battle the field comes back washed out
+      in a flat brown haze and stays that way (seen 10+ s later). Kanto is not in the live-weather regions
+      (WREGION_NONE), so not that. Not yet checked: other seasons (the summer test was blocked by the season
+      notice), ordinary wild battles, Hoenn. Suspect the season/day tint being applied on top of a palette fade
+      after `dowildbattle`. Repro: the test above with var 21, KO the Snorlax.
 - [x] **S-ARIA-CANON-LOCK (DOCUMENTATION ONLY — owner 2026-11-15):** Three historical points locked
       in `docs/KANTO_PROJECT_ARIA.md` and `docs/KANTO_NARRATIVE_AUDIT.md`: (1) young Varnell was **forced
       outside Pokémon Tower** during Rocket's raid; (2) Clefairy remained **captive with a Rocket member
-      inside** while Aria searched for it; (3) Lavender residents **speculate the unrecognizable adult
+      inside** while Aria searched for it (until the **post-jump** collapse began; clarified 2026-11-16: Clefairy then escapes and runs back to Aria); (3) Lavender residents **speculate the unrecognizable adult
       man found in the rubble might have been a Rocket member**. This is **not** approval of exact NPC
       dialogue and **not** a claim the current game scripts implement these decisions.
 - [ ] **S-ARIA-LOOP-IMPLEMENTATION (STORY / SCRIPT — unimplemented; owner-approved facts only, wording DRAFT):**
@@ -221,11 +264,56 @@ Owner's handoff list for the Kanto expansion. To hand work to any AI, say:
       Rocket-member speculation**, without revealing any relationship; (c) later subtle clue placement;
       (d) Chapters 12–13 staged time-loop finale, where the **one-way retrieval portal stays stable
       until Varnell jumps**, and his reverse crossing FIRST triggers the old Tower collapse.
-      **Unresolved blocking:** decide who forced young Varnell outside, where the captive Clefairy,
-      Rocket member and Aria stood, and why the historical body is not identified through effects.
+      **Owner-clarified 2026-11-16 final sequence:** stable window and Aria's refusal while Clefairy
+      is captive → Varnell jumps backward → FIRST shaking / roof fall → Clefairy escapes
+      Rocket's custody and runs to Aria DURING the collapse → Aria, Clefairy and future
+      Varnell die together. **Owner-locked motivation 2026-11-16:** Varnell believes the historically recorded time of Aria's death is almost here; she will not leave without Clefairy, so he jumps because he thinks he must save her himself. He does not know his jump causes the death he fears. Never start shaking or release Clefairy before Varnell jumps. Exact countdown/portal-time behavior and spoken wording remain DRAFT.
+      **Progress 2026-11-21 (owner approved the exact wording 2026-11-20):** (a) Kiyoshi rescue 3.4–3.6 is IN GAME
+      (`aria_ch3.inc`; Varnell's lines after the first ring are normal name-boxed lines on the same call so the
+      PokéNav doesn't re-dial); Blue's Vermilion opener now "Bill told me what happened up at the cape."
+      (`aria_ch3b.inc`); (b) the Lavender resident draft is IN GAME (`Aria_Ch4_Text_OldMan`); Fuji after the
+      tower: "The crying stopped... ...... ...Thank you." then the flute (his "waiting for someone" line removed).
+      Tower 7F: ~~the echo runs round the LEFT STATUE~~ → **owner 2026-11-21: the echo stays in place, white flash,
+      gone (no run). Approved; clips `docs/kanto_mockups/tower_echo_ch4_2d.gif` / `_3d.gif`.** The callback to ch. 13
+      is the same cry (see KANTO_PROJECT_ARIA.md "Continuity, owner 2026-11-21").
+      Test scripts: route 25 with `state var 0x50FF 11` + `state flag 0x12F4 1` (Kiyoshi already battled) ->
+      warp 37 44 52 7, step right; Vermilion `state var 0x50FF 12`, warp 37 5 22 2, step down; tower
+      `state var 0x50FF 16`, warp 35 94 11 8, step up. Celadon on hold until this sequence is approved + tested.
+      **Tested 2026-11-21 (Windows build under Wine, 2D):** Route 25 rescue + Bill + Varnell's callback, Blue's new
+      opener, the Lavender resident, Fuji's new line + flute — every box shows, right speakers, no crash. Tower
+      echo run checked in 2D and 3D. Side finding, NOT from these changes: just warping into Vermilion (no ARIA
+      scene) logs one `WJPC: skipped a bad memory access ... address 00000000` from the frame callback — engine
+      issue to look at separately.
+      **Unresolved blocking:** decide who forced young Varnell outside, exact placement and
+      mechanism of Clefairy's escape from the Rocket member, and why the historical body
+      cannot be identified by surviving effects. These details are DRAFT, not in game.
       Keep all new dialogue labeled **DRAFT** until the owner approves exact text. Build/test
       WallysJourney.exe for branch-specific flags, old saves, optional interactions, skipped dialogue,
       revisits, and the exact cutscene timeline; **do not** mark this done before game verification.
+- [ ] **S-ARIA-CONTINUITY-REVIEW (DRAFT, 2026-11-16):** Review `docs/KANTO_CONTINUITY_SOLUTIONS_DRAFT.md`
+      sections P01–P09 with the owner. Proposed, **not canon**: who forced young Varnell outside;
+      how Clefairy escapes **after Varnell jumps and roof starts falling**; Lavender echo's hidden
+      targeting role; public vs hidden Blue research; Palkia/Dialga/Giratina causal tests;
+      credible League vault transfer and delayed audit; Orb-to-Giratina capture timing;
+      independently charged one-way receiver; final choreography with only approved assets.
+      Do not edit live script or mark approved without owner sign-off; do not expose to Polish.
+- [x] **S-ARIA-NARRATIVE-DRAFT-PASS (DOCUMENTATION ONLY — 2026-11-16):** Drafted revised
+      Chapter 3 Kiyoshi rescue (tether expires, not player-forced seal), understated
+      Lavender rumor, Chapter 5 later optional photo, and key Chapters 6–14 beats and
+      dialogue in `docs/KANTO_NARRATIVE_SCENES_DRAFT.md`. Added
+      `docs/KANTO_STORY_QA_MATRIX.md`: fixed history, character-knowledge by chapter,
+      first-playthrough vs hindsight clues, live-script conflicts and gameplay test plan.
+      `docs/KANTO_SCRIPT.md` now explicitly labels its prior Ch.3 / Ch.4 IN GAME text
+      as obsolete **without replacing it**. All newly drafted words and physical staging
+      remain **DRAFT**, not owner-approved; no playable game scripts/build changed.
+- [ ] **S-ARIA-OWNER-APPROVAL-AND-IMPLEMENTATION:** Owner review of drafted replacements
+      and Ch.6–14 scenes; resolve explicit `docs/KANTO_STORY_QUESTIONS.md` decisions
+      before choosing precise cutscene blocking or a League authorizing signatory. Only
+      after approval, integrate scene-by-scene into `docs/KANTO_SCRIPT.md`, write the
+      corresponding scripts/flags, and **test in the complete Windows game** with early
+      and late saves, 2D/3D, optional clue skips and final battle win/loss/retry.
+      **Open:** owner sign-off, implementation, tests and verified Windows package.
+
 
 
 ## Phase 3 — Levels and balance
@@ -240,6 +328,7 @@ Owner's handoff list for the Kanto expansion. To hand work to any AI, say:
       owner to say what the Champion's Room does on a repeat run before Kanto is beaten.
 - [ ] **L2. Re-run `tools/exp_curve_full.py`** with L1's rules; update the arrival level in the design doc.
 - [ ] **L3. Kanto trainer and wild levels** per the design doc; check with `tools/exp_curve_kanto.py`.
+      Include the two Snorlax (Routes 12 and 16, still FireRed's level 30) and the other one-off encounters.
 - [ ] **L4. Kanto Gym Leaders / Elite Four / important teams** (Kanto families only, no regional forms) —
       show the owner before adding.
 

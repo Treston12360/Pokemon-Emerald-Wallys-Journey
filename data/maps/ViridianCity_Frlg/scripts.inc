@@ -26,13 +26,10 @@ ViridianCity_EventScript_SetOldManBlockingRoad::
 	setobjectmovementtype LOCALID_TUTORIAL_MAN, MOVEMENT_TYPE_FACE_DOWN
 	return
 
+@ Project ARIA (S-BLOCK, owner-confirmed table 2026-11-29): the door opens when the story says so (ch. 10, Blue
+@ decides you've earned it), not when badges 2-7 are in the case.
 ViridianCity_EventScript_TryUnlockGym::
-	goto_if_unset FLAG_KANTO_BADGE02_GET, Common_EventScript_NopReturn
-	goto_if_unset FLAG_KANTO_BADGE03_GET, Common_EventScript_NopReturn
-	goto_if_unset FLAG_KANTO_BADGE04_GET, Common_EventScript_NopReturn
-	goto_if_unset FLAG_KANTO_BADGE05_GET, Common_EventScript_NopReturn
-	goto_if_unset FLAG_KANTO_BADGE06_GET, Common_EventScript_NopReturn
-	goto_if_unset FLAG_KANTO_BADGE07_GET, Common_EventScript_NopReturn
+	goto_if_unset FLAG_ARIA_VIRIDIAN_GYM_OPEN, Common_EventScript_NopReturn
 	setvar VAR_MAP_SCENE_VIRIDIAN_CITY_GYM_DOOR, 1
 	return
 

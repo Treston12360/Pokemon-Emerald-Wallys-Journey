@@ -8,6 +8,8 @@ Owner rule (2026-11-14): **American spelling** (color, honor, neighbor, traveler
 Owner rule (2026-11-13): longer dialogue is welcome when it makes a scene land; every NPC and trainer gets
 lines that fit who they are.
 
+**Continuity warning — November 16, 2026 (not a retroactive approval):** Ch.3 scenes 3.4–3.6 and the old Lavender resident line in Ch.4 scene 4.2 were **approved/implemented historically but are now SUPERSEDED BY NEW OWNER-LOCKED PLOT DECISIONS**. The old text is preserved below to show what is still **IN GAME**, not what should be written going forward. **Do not implement more scenes using the forced-Kiyoshi-seal or certain-Rocket-collapse explanations.** For revised **DRAFT dialogue** and complete Chapter 6–14 prose see `docs/KANTO_NARRATIVE_SCENES_DRAFT.md`; for who knows what and reveal order see `docs/KANTO_STORY_QA_MATRIX.md`. The new lines are **not owner-approved or in game** until reviewed and scripted.
+
 ---
 
 ## Chapter 0 — The call (Littleroot → Slateport)  · APPROVED
@@ -266,6 +268,10 @@ chapter. He's cold at first; respect builds over these meetings until you invest
 ---
 
 ## Chapter 3 — Cerulean / Bill's cottage: the man from the fire  · APPROVED (owner 2026-11-14) · IN GAME
+> **2026-11-20 (owner): the text below is the OLD version, still what's in the game.** The canon is now the newer
+> Kiyoshi draft: Varnell genuinely tries to save him, the player helps, and Kiyoshi's connection to his own time gives
+> out during the rescue (nobody seals it on him). Rewrite pending owner approval of the exact lines
+> (KANTO_NARRATIVE_SCENES_DRAFT.md; data/scripts/aria_ch3.inc).
 Owner direction 2026-11-14: a monk from the Brass Tower fire (Ecruteak, ~150 years ago), pulled through by
 accident; begs you not to close it; Varnell says you must; he fades screaming "It burns!"; Varnell is
 excited and hides it. Name below is a placeholder (owner to choose). His team: old Ecruteak Pokémon
@@ -351,7 +357,7 @@ and should be scary — the Clefairy's cry building up ("Ar...." → "Ari....").
 
 **3b.1 Blue — as you walk into Vermilion from Route 6 (owner 2026-11-14)**
 > BLUE: ......Oh. It's you.
-> You closed the one out by Bill's place. I heard. ...Bill told me what happened.
+> Bill told me what happened up at the cape.   *(owner 2026-11-20; was "You closed the one out by Bill's place. I heard. ...Bill told me what happened.")*
 > ......
 > Look. You're working with Varnell now, so you should probably know something.
 > He had a daughter. She was killed in the Rocket attacks. Years ago, before any of this.
@@ -414,9 +420,13 @@ home (the Volunteer House), not held in the tower.
 **4.2 Lavender locals (talk)**
 > WOMAN (Pokémon Center): Everyone in Lavender knows someone who's buried in that tower.
 > Some people say they can hear crying up there at night. ...It's been worse lately.
-> OLD MAN (by the tower): Years ago, when Team Rocket came through, they tore that tower apart.
-> A little girl died up there. Nobody here ever learned her name.
-> They never caught the ones who did it, either.
+> OLD MAN (by the tower) — **replaced 2026-11-20 by the approved resident draft (IN GAME):**
+> I remember when Team Rocket came through the tower. Terrible day.
+> There was a little girl looking for her Clefairy. Someone had taken it, so they said.
+> They say she stopped all of a sudden, like something caught her attention. Then part of the ceiling came down.
+> Nobody ever found out exactly what happened. Most figured Rocket must've been doing something up there.
+> They found a man in the rubble too. His body was so badly damaged nobody could recognize him. Some thought he was one of the Rockets.
+> Awful thing, what they did to this town.
 > LITTLE GIRL: Mommy says not to go in the tower. She says there's a girl in there who's still looking for
 > her friend.
 
@@ -443,12 +453,18 @@ home (the Volunteer House), not held in the tower.
 > ...Aria...
 > *sniffle*
 > (It looks up at you. For a moment it looks like it's waiting for someone else.)
-> (Then it fades, little by little, into the cold air.)
+> *(2026-11-21, owner: no run — "it can just stay in spot then the white flash then it's gone". The old last line
+> "Then it fades, little by little, into the cold air." is removed; a white flash ends the scene.)*
+> *(2026-11-21, owner continuity: the "waiting for someone else" line is the NARRATOR's observation. Clefairy's own
+> last audible words — its cry — are what ch. 13 echoes: after Varnell crosses and the first crack hits, the same cry,
+> and Aria answers it.)*
 > (The Rift Scanner reads... then goes quiet.)
 
 **4.5 Mr. Fuji, after — the Poké Flute**
 > MR. FUJI: The crying stopped. I heard it stop, all the way down here.
-> ......Thank you. I think it was waiting for someone who was never going to come.
+> ......
+> ...Thank you.   *(2026-11-20: "I think it was waiting for someone who was never going to come." removed — owner:
+> keep the meaning of the corner for the finale)*
 > Take this. An old flute. Its song wakes even the deepest sleeper.
 > I'm too old to go wandering the roads with it. You'll find a use for it, I think.
 > {PLAYER} received the POKé FLUTE!
@@ -473,6 +489,16 @@ the Rockets.
 ## Chapter 5 — Celadon: the office, the report, Erika, Snorlax  · APPROVED (owner 2026-11-14)
 Design doc: first visit to Varnell's public office in Celadon (only reachable through Lavender); the report-back
 with Blue ("Like the project"); Erika; both Snorlax woken with the Poké Flute; Varnell's staff start acting cagey.
+
+*(2026-11-21: 5.1–5.3 IN GAME — `data/scripts/aria_ch5.inc`, new map `CeladonCity_VarnellOffice`. Owner approved the
+building and 13x11 layout; sign on the fence beside the path reads "Varnell Research Office".)*
+
+**5.0 Extras (2026-11-21)**
+> SIGN (Celadon, beside the office path): Varnell Research Office   *(owner wording)*
+> THE DRAWING (office wall; optional, read from the tile under it): A child's drawing. A girl holding a Clefairy. /
+> In the corner, in crayon: "aria".   *(APPROVED 2026-11-21 — owner: "Keep the drawing in Varnell's office with the
+> proposed text.")*
+> VARNELL (talked to after the scene): Erika's Gym is just down the street.   *(reuses his approved 5.2 line)*
 
 **5.1 Varnell's office (Celadon) — first visit**
 > RECEPTIONIST: Welcome to the Varnell Research Office. ...Oh! You're the trainer from Hoenn. The Director's
@@ -510,7 +536,7 @@ with Blue ("Like the project"); Erika; both Snorlax woken with the Poké Flute; 
 > SCIENTIST: Shipments go out every week. Where to? ...You'd have to ask the Director.
 > SCIENTIST: Sorry, that door's staff only. — No, I don't have the key either.
 
-**5.4 Blue at the Snorlax (Route 16, west of Celadon), scripted as you walk up**
+**5.4 Blue at the Snorlax (Route 16, west of Celadon), scripted as you walk up**  · IN GAME 2026-11-21 (`aria_ch5.inc`, VAR_ARIA_STORY 20 -> 21)
 (Owner 2026-11-14: Blue meets you at the Snorlax.)
 > BLUE: Oh, great. Not again.
 > Yeah, this happens all the time in Kanto. Unfortunately the local Snorlax love these spots for a nap —
@@ -559,3 +585,38 @@ title defense. (Once Kanto is beaten, the normal title-defense ladder starts.)
 > Nobody's allowed to challenge for the title while you're away, so it's just me up here, keeping your seat
 > warm.
 > Go do what you have to do. When you get back, I'll be first in line.
+
+## Road blocks — Underground Path east–west (APPROVED 2026-11-29: owner "yes"; in game, S-BLOCK)
+*(Owner chose option 2: League rangers, readings tied to the Lavender ghost. A ranger at each entrance, Routes 7
+and 8. Closed until VAR_ARIA_STORY ≥ 19.)*
+
+> RANGER: Sorry, the Underground Path is closed.
+> RANGER: Our instruments have been going wild down there ever since the trouble at the Pokémon Tower started.
+> Until it settles, nobody goes through.
+
+*(In game: the ranger stands on the stairs at (7,4). From VAR 19 he stands aside at (8,6), at both entrances, and
+says the line below. Ranger sprite: FireRed's policeman, the only uniform there is.)*
+
+> RANGER: Readings dropped right off. Whatever was going on in that tower, it's quiet now. The path's open.
+
+## Road blocks — the others (DRAFT 2026-11-29, for owner approval; in game as written, easy to change)
+*(Text lives in `data/scripts/aria_blocks.inc`. FireRed people in gates have no name box.)*
+
+**Saffron gates** (Routes 5, 6, 7, 8 — the guard stops you, and says the same if you talk to him; until ch. 6):
+> GUARD: Sorry, Saffron's closed. The League put a cordon around the whole city.
+> GUARD: Strange readings in the middle of town. Nobody without clearance goes in until they know what it is.
+
+**Cycling Road** (Route 16 and Route 18 gates, bike or not; until ch. 7):
+> GUARD: Excuse me! Wait up, please! *(FireRed's own line, kept)*
+> GUARD: Sorry, Cycling Road's closed.
+> GUARD: Part of the road came down in the tremors. The repair crews are still out there.
+
+**Sea routes** (surfing south from Fuchsia on Route 19, or from Pallet on Route 21; until ch. 8):
+> A Coast Guard boat pulls up beside you.
+> COAST GUARD: Turn back, please! The sea routes are closed.
+> COAST GUARD: The currents out here have been running the wrong way. Nobody goes out until we know why.
+
+**Cinnabar** (the last stretch of Route 20 and Route 21 before the island; until after Seafoam):
+> A Coast Guard boat pulls up beside you.
+> COAST GUARD: …You can't go any closer! Cinnabar Island is under an eruption warning. Everyone's been evacuated.
+
