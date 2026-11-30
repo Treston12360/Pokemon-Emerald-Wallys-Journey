@@ -163,4 +163,8 @@ anything until we have a finished product"
   NO surf frames. The iametrine pictures are blank bodies (no character art). No pack has acro bike frames.
   Still nothing for Brendan/May/Red/Leaf beyond walking, and nothing for Calem, Serena, Elio, Selene, Victor, Gloria,
   Florian, Juliana. DiegoWT's pack page states no terms.
+- 18:10 Brennan attached Black/White's own "Hero (M/F) Overworld" sheet (Barubary: "No need for credit, but don't claim
+  as your own"; kept at /home/claude/prism_src/bw/) and "OW_PACK_Reorganized_v2.rar" (the same 226 DiegoWT pictures,
+  byte for byte, only renamed - still no terms inside). Pictures 39/40: Hilbert/Hilda BW have walk, run, bike, throw,
+  fishing and wobble, but no surfing (like B2W2), so surfing would come from DiegoWT as for Nate/Rosa (to confirm).
 

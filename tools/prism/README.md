@@ -107,3 +107,10 @@ PurpleZaffre's overworlds: walk, run, bike, bike hop/stop, fishing, surf, HM, wa
 Seeker), OW_PACK_v2/ (DiegoWT, Gen 5 characters in Gen 4 style; BW and B2W2 protagonists: walk, run, bike, bike stop,
 fish, surf, UseHM, heal, save, wobble). All RPG Maker XP 4x4 sheets drawn at 2x; halved here. Also iametrine_base/:
 the 12 blank base pictures from the PokeCommunity project (bald bodies, no character art).
+
+## mockup_bw_hero.py - Hilbert and Hilda today vs Black/White's own sheet (Brennan 18:10)
+    python3 -I mockup_bw_hero.py REPO BW_SHEET DIEGO_BW_DIR OUTDIR
+BW_SHEET: The Spriters Resource "Hero (M/F) Overworld" (Pokemon Black/White, ripped by Barubary: "No need for credit,
+but don't claim as your own"), kept on the work machine at /home/claude/prism_src/bw/hero_mf_overworld_bw.png. Panel
+positions are in the script. It has walk, run, bike, Poke Ball throw, fishing and the arms-out "wobble" - no surfing,
+so surfing is shown from DiegoWT's Gen 4-style sheet (DIEGO_BW_DIR = OW PACK/BW Protagonists), as chosen for Nate/Rosa.
