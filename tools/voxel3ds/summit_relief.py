@@ -11,7 +11,8 @@ whose Emerald 3DS height data zig-zags cell to cell (ramps one way beside drops 
 Inside each region (default: the 8 spots, a few cells round each) and only for ROCK cells (the summit's mountain
 metatiles; every walkable cell - sand, graves, path, stairs - keeps its heights exactly, so nothing about walking
 changes), with the rules that fixed Route 122 (route122_relief.py v7, Brennan 13:10 "Much better"):
-  - a rock cell stands one level (16 px) over the highest walkable ground nearest it (breadth first through rock);
+  - a rock cell joined (through rebuilt rock) to a kept ridge stands as high as that ridge's top (15:13: ends taller
+    than their ridge were nubs); any other stands one level (16 px) over the highest walkable ground nearest it (breadth first through rock);
     a ridge between two terraces stands a level over the upper one
   - its top is flat; where it meets a cell that is kept (walkable ground, or rock outside the region) its edge points
     ARE that cell's edge points, so no seam is left open
@@ -34,7 +35,9 @@ import voxel_relief_fixes as vrf  # noqa: E402
 
 LAYOUT = 303          # LAYOUT_MT_PYRE_SUMMIT
 W, H = 50, 37
-ROCK = set(range(0x068, 0x07E)) | {0x089, 0x091, 0x0A9, 0x0BE, 0x0BF}
+ROCK = set(range(0x068, 0x07E)) | {0x089, 0x091, 0x0A9, 0x0BE, 0x0BF, 0x0D3, 0x0D4, 0x002}
+# (0x0D3/0x0D4/0x002: the grass rims in the map's top corners, by the sea - a yellow block standing alone at 0 px
+#  over the -64 px sea once the rock round it was rebuilt; Brennan 15:13 marked it)
 # Brennan's 8 marks (14:04), as map cells, with a margin
 REGIONS = [(0, 6, 4, 17), (3, 22, 8, 29), (18, 13, 21, 16), (25, 13, 28, 16), (32, 4, 46, 27)]
 LEVEL = 16
@@ -81,6 +84,25 @@ def main():
                 near[d] = near[c]
                 dq.append(d)
     level = {c: near.get(c, cell(*c)[12]) + LEVEL for c in redo}
+    # (15:13: a rebuilt end standing a level over its floor was taller than the kept ridge it ends - a nub on it. A
+    # rebuilt cell joined to a kept ridge, through rebuilt rock, stands as high as that ridge's top instead.)
+    ridge = {}
+    dq = collections.deque()
+    for (x, y) in redo:
+        tops = [max(cell(x + dx, y + dy)) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))
+                if 0 <= x + dx < W and 0 <= y + dy < H and rock(x + dx, y + dy) and (x + dx, y + dy) not in redo
+                and (x + dx, y + dy) in cells]
+        if tops:
+            ridge[(x, y)] = max(tops)
+            dq.append((x, y))
+    while dq:
+        c = dq.popleft()
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            d = (c[0] + dx, c[1] + dy)
+            if d in redo and d not in ridge:
+                ridge[d] = ridge[c]
+                dq.append(d)
+    level.update(ridge)
 
     # one lattice for the map: point (X, Y) = cell (X//4, Y//4)'s point (X%4, Y%4), shared on edges
     fixed, free = {}, {}
@@ -99,6 +121,32 @@ def main():
     # rock rises from the ground round it at most STEP a lattice step, every way (a ridge's flanks are the drawn
     # slopes, one tile across, as the drawing shows them - not upright slabs with the tile's dark outline stretched
     # down them): a distance transform from the kept points, run to a fixed point
+    # (15:13, Brennan's marks on the ridge ends: the slopes all round made a ridge's end a pointed nub. A rock cell
+    # slopes only ACROSS its ridge - the axis its rock neighbours do not run along; along the ridge its end is cut
+    # square, as the kept ridges' ends are. A corner or junction cell, rock both ways, slopes both ways.)
+    def run(x, y, dx, dy):
+        n = 1
+        for sgn in (1, -1):
+            k = 1
+            while 0 <= x + sgn * k * dx < W and 0 <= y + sgn * k * dy < H and rock(x + sgn * k * dx, y + sgn * k * dy):
+                n += 1
+                k += 1
+        return n
+    def axes(c):
+        # a ridge runs the way its rock runs longest (a ridge is drawn 2-3 tiles thick: its end has rock on two sides
+        # but runs long only one way); 4 tiles or more both ways is a corner or a junction
+        ew, ns = run(*c, 1, 0) >= 4, run(*c, 0, 1) >= 4
+        if ew and not ns:
+            return {"ns"}
+        if ns and not ew:
+            return {"ew"}
+        return {"ns", "ew"}
+    pax = {}
+    for (x, y) in redo:
+        a = axes((x, y))
+        for j in range(5):
+            for i in range(5):
+                pax.setdefault((4 * x + i, 4 * y + j), set()).update(a)
     changed = True
     while changed:
         changed = False
@@ -106,7 +154,8 @@ def main():
             if not isfree(P):
                 continue
             X, Y = P
-            lim = min((pts[N] + STEP for N in ((X + 1, Y), (X - 1, Y), (X, Y + 1), (X, Y - 1)) if N in pts), default=pts[P])
+            nb = ([(X + 1, Y), (X - 1, Y)] if "ew" in pax[P] else []) + ([(X, Y + 1), (X, Y - 1)] if "ns" in pax[P] else [])
+            lim = min((pts[N] + STEP for N in nb if N in pts), default=pts[P])
             if pts[P] > lim:
                 pts[P] = lim
                 changed = True

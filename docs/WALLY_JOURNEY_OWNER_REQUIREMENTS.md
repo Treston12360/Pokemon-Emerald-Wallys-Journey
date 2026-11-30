@@ -2089,3 +2089,7 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   walkable ground, flanks sloping a tile across, nothing folding, edges shared with kept cells; walkable cells and
   everything outside untouched; their carved-tile cuts dropped). Also the summit's own in-map sea cells (124, map
   corners) 0x0A1 -> 0x170, as his 11:07 "same as the outside sea".
+- 2026-11-30 15:13 Brennan on the rebuilt summit (marked: a yellow block and a peak at the north-west corner by the sea, a
+  nub on the ridge end left of the stairs, a crease in the north-east L corner): "Fix those" -> summit_relief.py:
+  ridges slope only across their length (ends cut square), cells joined to a kept ridge take its top height, the
+  corner grass rims count as rock; the summit's remaining in-map cyan sea-edge tiles (0x341-0x343, 44 cells) -> 0x170.
