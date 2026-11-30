@@ -297,7 +297,7 @@ def main():
     assert entry["id"] == "LAYOUT_ROUTE122"
     t = relief["layouts"].setdefault(LAYOUT, {"w": entry["width"], "h": entry["height"], "flags": 0, "base": 0,
                                              "cells": {}})
-    t["flags"] |= vrf.DRAWN
+    t["flags"] = (t["flags"] | vrf.DRAWN) & ~0x4000   # pack() picks 1- or 2-px units itself; drop a stale 2-px bit
     t["belt"] = 0
     t["cells"] = build(entry)
     top = max(max(g) for g in t["cells"].values())
