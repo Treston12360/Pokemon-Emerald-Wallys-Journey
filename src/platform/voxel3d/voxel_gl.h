@@ -14,6 +14,10 @@ bool Voxel3D_Redraw(unsigned colorTexture, int w, int h, float t);
 unsigned Voxel3D_TextureId(void *sdlTexture);
 bool Voxel3D_ProjectPictureTile(float tileX, float tileY, float *outX, float *outY);
 void Voxel3D_SetSettings(bool on, int pitch, int zoom);
+/* Project QA test aids (test scripts only, off in play): a camera that turns round the point the game looks at, and
+ * the last drawn frame's camera written to a file (see voxel_gl.c). */
+void Voxel3D_TestCamera(bool on, float yaw, float pitch, float dist, float dx, float dy, float dz);
+bool Voxel3D_DumpCamera(const char *path);
 /* DLX-5: draw the world as a battle's scenery (low battle camera on the spot the battle started, no people). */
 void Voxel3D_SetBattle(bool on);
 /* Gamma Emerald's lighting on or off (lays every map again). */

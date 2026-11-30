@@ -3283,6 +3283,11 @@ static void Multiply(float *out, const float *a, const float *b)
  */
 static float sFieldMvp[16];
 static bool sHaveFieldMvp;
+/* Project QA test camera state (Voxel3D_TestCamera / Voxel3D_DumpCamera, below) */
+static struct { bool on; float yaw, pitch, dist, dx, dy, dz; } sTestCam;
+static float sTestCamEye[3];
+static int sLastMvpW, sLastMvpH;
+
 bool Voxel3D_ProjectPictureTile(float tileX, float tileY, float *outX, float *outY)
 {
     float px, pz, wx, wy, wz, cx, cy, cw;
@@ -4273,9 +4278,31 @@ static bool DrawWorld(unsigned colorTexture, int w, int h, SavedGl *savedP, Worl
     Perspective(proj, sCamera.fov, (float)w / (float)h, 0.5f, 400.0f);
     // SDL shows render targets as they are stored: draw upside down so it comes out right.
     proj[1] = -proj[1]; proj[5] = -proj[5]; proj[9] = -proj[9]; proj[13] = -proj[13];
-    LookAt(view, sCamera.x, sCamera.y, sCamera.z, sCamera.targetX, sCamera.targetY, sCamera.targetZ);
+    {
+        /* Project QA test aid A1 (Brennan 2026-11-30: "Yes, add all 5"): a test camera, only when a test script asks
+         * (Voxel3D_TestCamera; off in play). It turns round the point the game's camera looks at; the game's own
+         * camera (sCamera) is not changed. */
+        float ex = sCamera.x, ey = sCamera.y, ez = sCamera.z;
+        float tx = sCamera.targetX, ty = sCamera.targetY, tz = sCamera.targetZ;
+        if (sTestCam.on && !sBattle.on)
+        {
+            float len = sTestCam.dist > 0.0f ? sTestCam.dist
+                      : sqrtf((ex - tx) * (ex - tx) + (ey - ty) * (ey - ty) + (ez - tz) * (ez - tz));
+            float yaw = sTestCam.yaw * (3.14159265f / 180.0f), pitch = sTestCam.pitch * (3.14159265f / 180.0f);
+            tx += sTestCam.dx;
+            tz += sTestCam.dz;
+            ty += sTestCam.dy;
+            ex = tx + sinf(yaw) * cosf(pitch) * len;
+            ey = ty + sinf(pitch) * len;
+            ez = tz + cosf(yaw) * cosf(pitch) * len;
+        }
+        LookAt(view, ex, ey, ez, tx, ty, tz);
+        sTestCamEye[0] = ex; sTestCamEye[1] = ey; sTestCamEye[2] = ez;
+    }
     Multiply(mvp, proj, view);
     memcpy(sFieldMvp, mvp, sizeof(sFieldMvp));
+    sLastMvpW = w;
+    sLastMvpH = h;
     if (getenv("WJPC_DUMP_MVP"))
     {
         FILE *f = fopen(getenv("WJPC_DUMP_MVP"), "wb");
@@ -4304,7 +4331,7 @@ static bool DrawWorld(unsigned colorTexture, int w, int h, SavedGl *savedP, Worl
     }
     sHaveFieldMvp = !sBattleMode;
     wj_glUniformMatrix4fv(sUniMvp, 1, GL_FALSE, mvp);
-    wj_glUniform3f(sUniCam, sCamera.x, sCamera.y, sCamera.z);
+    wj_glUniform3f(sUniCam, sTestCamEye[0], sTestCamEye[1], sTestCamEye[2]);
     /*
      * POL-16 (Brennan: "When walking into doors all npcs turn black and disappear then reappear"): the screen
      * fades of the field (doors, warps) now fade the 3D world too, as Emerald 3DS does (VoxelWorld_ScreenFade,
@@ -4676,6 +4703,55 @@ static bool sLastDrawValid;
 static VoxelCamera sCamPrev, sCamCur;
 static bool sUpdateOnly;
 static VoxelVertex *sInterpVerts; // copies of the people's vertices, moved for a redraw
+
+/* Project QA test aids (Brennan 2026-11-30 "Yes, add all 5"; script commands in sdl2.c, off in play).
+ * A1: the test camera. yaw (degrees) 0 = from the south looking north as the game does, 90 = from the east, 180 =
+ * from the north, 270 = from the west; pitch (degrees) above the ground; dist in tiles from the point looked at
+ * (0 = the game camera's own distance); dx/dy/dz move the point looked at (tiles). The maps the game has loaded and
+ * the far ring are drawn as they are: what lies outside the game's own view may not be built yet. */
+void Voxel3D_TestCamera(bool on, float yaw, float pitch, float dist, float dx, float dy, float dz)
+{
+    sTestCam.on = on;
+    sTestCam.yaw = yaw;
+    sTestCam.pitch = pitch;
+    sTestCam.dist = dist;
+    sTestCam.dx = dx;
+    sTestCam.dy = dy;
+    sTestCam.dz = dz;
+}
+
+/* A2: the camera of the last drawn frame, written when the test script asks (exact for the picture taken on that
+ * frame): PATH (16 floats column-major matrix, then belt shift x, z, width, height - the WJPC_DUMP_MVP format) and
+ * PATH.origins (lines "group num x z": where each shown map is drawn). Also PATH.cam: eye x y z (tiles). */
+bool Voxel3D_DumpCamera(const char *path)
+{
+    char name[512];
+    FILE *f;
+    if (!sHaveFieldMvp || (f = fopen(path, "wb")) == NULL)
+        return false;
+    {
+        float extra[4] = {(float)sBeltShiftX, (float)sBeltShiftZ, (float)sLastMvpW, (float)sLastMvpH};
+        fwrite(sFieldMvp, sizeof(float), 16, f);
+        fwrite(extra, sizeof(float), 4, f);
+        fclose(f);
+    }
+    snprintf(name, sizeof(name), "%s.origins", path);
+    if ((f = fopen(name, "w")) != NULL)
+    {
+        for (int i = 0; i < MAX_INSTANCES; i++)
+            if (sInstanceMeshes[i].used && sInstanceMeshes[i].shown)
+                fprintf(f, "%d %d %d %d\n", sInstanceMeshes[i].mapGroup, sInstanceMeshes[i].mapNum,
+                        sInstanceMeshes[i].originX, sInstanceMeshes[i].originY);
+        fclose(f);
+    }
+    snprintf(name, sizeof(name), "%s.cam", path);
+    if ((f = fopen(name, "w")) != NULL)
+    {
+        fprintf(f, "%.4f %.4f %.4f\n", sTestCamEye[0], sTestCamEye[1], sTestCamEye[2]);
+        fclose(f);
+    }
+    return true;
+}
 
 void Voxel3D_SetUpdateOnly(bool on)
 {

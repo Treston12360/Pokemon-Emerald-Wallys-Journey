@@ -941,6 +941,26 @@ static bool TestStep(void)
                 ToggleFx(10);
             continue;
         }
+        if (!strcmp(cmd, "qacam"))
+        {
+            // Project QA test aid A1 (Brennan 2026-11-30): "qacam YAW PITCH DIST [DX DY DZ]" turns the 3D camera round
+            // the point the game looks at (yaw 0 = the game's view from the south, 90 from the east, 180 from the
+            // north, 270 from the west; pitch degrees; DIST tiles, 0 = the game's own); "qacam off" gives it back.
+            float v[6] = {0, 0, 0, 0, 0, 0};
+            if (!strcmp(arg1, "off"))
+                Voxel3D_TestCamera(false, 0, 0, 0, 0, 0, 0);
+            else if (sscanf(line, "%*s %f %f %f %f %f %f", &v[0], &v[1], &v[2], &v[3], &v[4], &v[5]) >= 3)
+                Voxel3D_TestCamera(true, v[0], v[1], v[2], v[3], v[4], v[5]);
+            continue;
+        }
+        if (!strcmp(cmd, "mvp"))
+        {
+            // Project QA test aid A2: "mvp FILE" writes the last drawn frame's 3D camera (exact for a winshot taken on
+            // that frame; voxel_gl.c Voxel3D_DumpCamera).
+            if (s3DReady)
+                Voxel3D_DumpCamera(arg1);
+            continue;
+        }
         if (!strcmp(cmd, "set3d"))
         {
             // "set3d 0|1": the 3D world off or on from the next frame (test aid: a fast 2D start, then 3D - under
