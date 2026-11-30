@@ -2097,3 +2097,7 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   (54 pictures); for the 44 not in Showdown's Black/White set (Kanto leaders, Janine, Bruno, Lance, ...): **"they have
   them in black 2/ white 2"** - check Black 2/White 2's own trainer pictures first (B2W2's Pokemon World Tournament
   has the other regions' leaders); Brennan downloads the B2W2 trainer sheet from The Spriters Resource.
+- 2026-11-29 18:5x Brennan (Prism P5, after picture 47): Black 2/White 2's own trainer sheet gives Brock, Misty,
+  Lt. Surge, Erika, Sabrina, Blaine, Giovanni, Janine, Blue, Lance and Red (official; they replace fan-made Red/Blue).
+  For trainers not in Black/White or B2W2 (Koga, Bruno, ~30 older jobs): **"Use the older DS ones"** - Diamond/Pearl or
+  HeartGold/SoulSilver pictures where they exist (picture 46).
