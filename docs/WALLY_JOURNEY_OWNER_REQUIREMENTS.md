@@ -2083,3 +2083,9 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   side (one level a ring, same peak ~108 px), south drops spread over a whole row so nothing folds (the dark boxes were
   folded-under ground). New test tools/qa/foldcheck.py. Sent for his OK, not pushed to relief.bin.
 - 2026-11-30 13:10 Brennan on v7 (even rings): "Much better" -> put in pc_data/voxel/relief.bin.
+- 2026-11-30 14:04 Brennan (summit, 8 spots marked: ridge corners/junctions, ridge ends by the stairs, the north-east
+  jumble): "Fix all these spots as there is blue sky and they look deformed by the shadows and just formation." ->
+  tools/voxel3ds/summit_relief.py: the rock cells of 5 regions round the marks rebuilt (a level over the nearest
+  walkable ground, flanks sloping a tile across, nothing folding, edges shared with kept cells; walkable cells and
+  everything outside untouched; their carved-tile cuts dropped). Also the summit's own in-map sea cells (124, map
+  corners) 0x0A1 -> 0x170, as his 11:07 "same as the outside sea".
