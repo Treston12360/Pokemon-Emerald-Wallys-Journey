@@ -72,3 +72,13 @@ EventScript_AriaKantoStart4::
 EventScript_AriaKantoStart5::
 	setflag FLAG_HIDE_TOWER_FUJI
 	end
+
+@ Step 6. Owner 2026-11-29 (voice): no old man in Viridian (the road north is open from the start; his catching
+@ tutorial means nothing to a Champion); no legendary birds for now (Zapdos in the Power Plant, Articuno in Seafoam,
+@ Moltres on Mt. Ember). Blue on Route 22 and Oak's Parcel were already gone (steps 1-2, S0).
+EventScript_AriaKantoStart6::
+	setflag FLAG_ARIA_HIDE_VIRIDIAN_OLD_MAN
+	setflag FLAG_HIDE_ZAPDOS
+	setflag FLAG_HIDE_ARTICUNO
+	setflag FLAG_HIDE_MOLTRES
+	end

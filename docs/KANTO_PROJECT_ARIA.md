@@ -254,6 +254,12 @@ Zapdos in the Power Plant, no Articuno in Seafoam).
 
 **Mega Stones (owner):** any Mega Stone you can only get with Battle Points at the Battle Frontier is removed from the
 Frontier and placed in Kanto's late chapters (before the post-game).
+  Checked 2026-11-29: none is Battle-Point-only (the Frontier's Gimmick Collector only trades stones that are also
+  hidden in Hoenn). But 11 stones could not be had anywhere - Mewtwonite X/Y, Diancite, Zygardite, Heatranite,
+  Darkranite, Magearnite, Zeraorite, Absolite Z, Garchompite Z, Lucarionite Z. **Owner 2026-11-29 ("yes that's
+  good"): put those 11 in late Kanto.** (Placement to show the owner.)
+**Silph trainers (owner 2026-11-29, "yes that's good"):** there is no guard trainer picture in FireRed/Emerald art,
+so Silph **scientists + engineers** (FireRed's Engineer) instead of guards.
 
 ### Owner direction, 2026-11-29 (voice) — each legendary needs a moment you can trace back
 - "There's supposed to be a moment where you can trace back: this is the part he needed Dialga, this is where he

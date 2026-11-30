@@ -217,8 +217,9 @@ Owner's handoff list for the Kanto expansion. To hand work to any AI, say:
       old man blocking the road north of Viridian (Route 2 / Viridian Forest open from the start). Kanto start step 6.
 - [ ] **S-NO-BIRDS (owner 2026-11-29):** no legendary birds for now - Zapdos (Power Plant), Articuno (Seafoam),
       Moltres (Mt. Ember) hidden.
-- [ ] **S-MEGA-FRONTIER (owner 2026-11-29):** Mega Stones only sold for Battle Points at the Battle Frontier ->
-      removed there, placed in Kanto's late chapters (before the post-game). Check WALLY_MEGA_STONE_AND_Z_CRYSTAL_LEDGER.md.
+- [ ] **S-MEGA-KANTO (owner 2026-11-29):** no Mega Stone is Battle-Point-only (checked). The 11 that nobody can get
+      (Mewtwonite X/Y, Diancite, Zygardite, Heatranite, Darkranite, Magearnite, Zeraorite, Absolite Z, Garchompite Z,
+      Lucarionite Z) go into late Kanto (owner OK); show the placement first.
 - [ ] **Ch. 6 build** (KANTO_CH6_DRAFT.md, all questions answered 2026-11-29) + S-FUCHSIA-EARLY.
 - [ ] **Ch. 7-11 scripts** from the owner's 2026-11-29 call (KANTO_PROJECT_ARIA.md "chapters 6 to 14"): Safari,
       Power Plant, Seafoam ranger + Blaine test, Cinnabar + Mansion, Rocket Hideout, Viridian, private request,

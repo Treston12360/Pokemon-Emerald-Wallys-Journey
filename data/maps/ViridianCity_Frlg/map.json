@@ -88,7 +88,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "ViridianCity_EventScript_TutorialOldMan",
-      "flag": "0"
+      "flag": "FLAG_ARIA_HIDE_VIRIDIAN_OLD_MAN"
     },
     {
       "local_id": "LOCALID_VIRIDIAN_WOMAN",
