@@ -50,3 +50,5 @@ Found and fixed:
 - Gideon (FireRed's scientist) reappeared in the warehouse during the story: hidden until the story ends.
 - 3D art tools looked up two FireRed tilesets by the wrong name (no change to the built 3D data; tools fixed).
 Still open (pictures in the audit sheets):
+- Cerulean bike shop / Lost Cave entrance (grey screen) and Cerulean House 1 (black floor, magenta rug): retested on
+  their own in 2D and 3D 2026-11-30 07:2x - all three draw correctly. The bad audit pictures were taken mid-load.
