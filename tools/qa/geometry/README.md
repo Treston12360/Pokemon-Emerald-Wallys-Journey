@@ -132,3 +132,13 @@ known matrix.
 
 `results/r113.md` (+ `r113.json`): Route 113 from the first QA run (`/home/claude/qa/run1`, 2026-11-29).
 `results/run1_all.md`: all 11 maps of that dump.
+
+## 9. Batch tools (Project QA overnight run, 2026-11-29/30)
+
+| file | what it is |
+|---|---|
+| `qabatch.py` | per-batch loop: `qabatch.py loop --order 00-33 [--holes-need-v3 14,15,16]` checks each finished batch of `/home/claude/qa/res1080` once (again when its `finished` file is newer than the result), writes `/home/claude/qa/geom/batchNN.json/.md` and `SUMMARY.md`. `qabatch.py summary` only rebuilds the summary (it reads `deep.md`, `patterns.md`, `hole_notes.json`, `info_maps.txt`, `problems.txt` from the same folder). Edge areas of 20,000 px or more are listed, not analysed (the space beyond a map or room). |
+| `holecheck.py` | explains one gap-test hole from the mesh (rasterises every drawn triangle with the picture's camera). |
+| `holedeep.py` | close look at the holes of one picture: `holedeep.py NN NAME [--box x0 y0 x1 y1] [--cells MAP x0 x1 z0 z1] [--line MAP x/z VALUE LO HI]` prints the hole's outline (open edges), the triangles in a tile range, and what stands in a wall line (0 triangles = nothing closes it). |
+| `holelist.py` | `holelist.py NN ...` prints the analysed holes of batch results, short form. |
+| `emptycells.py` | `emptycells.py NN ... --json OUT` lists map tiles with nothing drawn over them at all (missing ground). Tree cards are not counted (only the tree-cell ground). |

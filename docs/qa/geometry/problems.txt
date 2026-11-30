@@ -1,0 +1,2 @@
+batch 23: the mesh dump has none of the 24 Battle Frontier rooms 26_15-26_38 (only 26_14 BattleFrontier_OutsideEast and 26_4); each room has only one picture and out.log ends with "waitfor timed out at frame 60706". Those rooms were not geometry-checked and their pictures' holes could not be explained from the mesh.
+batch 16 and 19: one picture each with a camera file cut short (MagmaHideout_2F_2R_00.mvp; batch 00 LilycoveCity_04.mvp): skipped.

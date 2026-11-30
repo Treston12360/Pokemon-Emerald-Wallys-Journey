@@ -1,0 +1,16 @@
+# ContestHallCool (warp 25 37)
+- **CONFIRMED hole** at stop 0 (player at tile 7,5): 6 spot(s), 6 pixels where nothing was drawn (sky/void shows through). Largest: 1px at (1508,595), 1px at (1504,584), 1px at (1497,565)
+  (close-up on the test machine: `ContestHallCool_00.hole0.jpg`)
+  (close-up on the test machine: `ContestHallCool_00.hole1.jpg`)
+  (close-up on the test machine: `ContestHallCool_00.hole2.jpg`)
+- SUSPECTED flat area with no texture detail at stop 0: 51840 px, box (672,480)-(1248,696) in the picture
+- SUSPECTED flat area with no texture detail at stop 0: 12672 px, box (1008,480)-(1224,576) in the picture
+  (close-up on the test machine: `ContestHallCool_00.sus0_flat.jpg`)
+  (close-up on the test machine: `ContestHallCool_00.sus1_flat.jpg`)
+- CONFIRMED geometry (gap_hole, -): Gap test hole in ContestHallCool_00 (1 px at [1508, 595, 1509, 596]). Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 25_37.page0 (ground, cells 14,6, height 0). at tile 15.11, 6.11 (height 0.05)
+- CONFIRMED geometry (gap_hole, -): Gap test hole in ContestHallCool_00 (1 px at [1504, 584, 1505, 585]). Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 25_37.page0 (ground, cells 14,5 14,6, height 0). at tile 15.11, 5.88 (height 0.05)
+- CONFIRMED geometry (gap_hole, -): Gap test hole in ContestHallCool_00 (1 px at [1497, 565, 1498, 566]). Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 25_37.page0 (ground, cells 14,5, height 0). at tile 15.11, 5.48 (height 0.06)
+- CONFIRMED geometry (gap_hole, -): Gap test hole in ContestHallCool_00 (1 px at [1486, 535, 1487, 536]). Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 25_37.page0 (ground, cells 14,4 14,5, height 0). at tile 15.12, 4.83 (height 0.06)
+- CONFIRMED geometry (gap_hole, -): Gap test hole in ContestHallCool_00 (1 px at [1479, 516, 1480, 517]). Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 25_37.page0 (ground, cells 14,4, height 0). at tile 15.12, 4.40 (height 0.06)
+- CONFIRMED geometry (gap_hole, -): Gap test hole in ContestHallCool_00 (1 px at [1468, 486, 1469, 487]). Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 25_37.page0 (ground, cells 14,3, height 0). at tile 15.12, 3.70 (height 0.06)
+- CONFIRMED geometry (t_junction, models): Map tile about 10, 5 (x, row; drawn at x 10.00, z 5.44, height 0.25). T-junction between models and models along 0.56 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 0.39 tiles further from the camera, is other page0 geometry (ContestHallCool), so the line shows that surface rather than the sky/void. 116 findings of this kind in a group here (x 3.1-11.9, z 3.2-8.9); this is the most visible one. at tile 10.00, 5.44 (height 0.25)

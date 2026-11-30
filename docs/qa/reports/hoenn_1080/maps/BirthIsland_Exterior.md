@@ -1,0 +1,2 @@
+# BirthIsland_Exterior (warp 26 58)
+- CONFIRMED geometry (t_junction, page0): Map tile about 15, 20 (x, row; drawn at x 15.25, z 20.00, height 0.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Nothing is behind it within 3 tiles: the sky/clear colour shows through. 651 findings of this kind in a group here (x 2.0-29.0, z 2.9-21.0); this is the most visible one. at tile 15.25, 20.00 (height 0.00)

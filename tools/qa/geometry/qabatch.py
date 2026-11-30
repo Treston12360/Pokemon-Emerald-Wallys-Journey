@@ -604,7 +604,10 @@ def summary(out, extra_problems=()):
             except (IndexError, ValueError):
                 f['px'] = 0
     # edge areas in caves/rooms (map groups other than 0) are the space beyond the room: INFO, not in the top list
-    big = sorted([f for f in allf if f['check'] == 'gap_hole' and f.get('px', 0) >= 20
+    info_p = os.path.join(out, 'info_maps.txt')     # maps whose picture holes are design space (e.g. between cabins)
+    info_maps = set(l.split()[0] for l in open(info_p) if l.strip() and not l.startswith('#')) \
+        if os.path.exists(info_p) else set()
+    big = sorted([f for f in allf if f['check'] == 'gap_hole' and f.get('px', 0) >= 20 and f['map'] not in info_maps
                   and not ('Gap test edge area' in f['text'] and not f['map'].startswith('0_'))
                   and 'covers this spot' not in f['text']], key=lambda f: -f['px'])
     rest = sorted([f for f in allf if f['check'] != 'gap_hole'], key=lambda f: -eff(f))
@@ -637,14 +640,19 @@ def summary(out, extra_problems=()):
         L.append('')
         L.append(open(deep).read().strip())
     L.append('\n## Gap-test holes and what the mesh says (all, automatic)\n')
-    nskip = 0
+    nskip = nsmall = 0
     for js in batches:
         for h in js['holes']:
             if h.get('skipped') or (h['kind'] == 'edge_area' and h['gap_px'] >= BIG_EDGE):
                 nskip += 1
                 continue
+            if h['gap_px'] < 5:
+                nsmall += 1
+                continue
             L.append('- batch %02d **%s** %s %s (%d px): %s' % (js['batch'], h['shot'], h['kind'].replace('_', ' '),
                                                                h['box'], h['gap_px'], h['text']))
+    if nsmall:
+        L.append('- (%d holes of 1-4 px are not listed here; they are in each batchNN.json / batchNN.md.)' % nsmall)
     if nskip:
         L.append('- (%d large areas at picture edges, %d px or more, are the empty space beyond a map or room and '
                  'are not listed.)' % (nskip, BIG_EDGE))
@@ -663,6 +671,11 @@ def summary(out, extra_problems=()):
             L.append('%d. **%s %s** (batch %02d), %s %s (%s), at %s, size %s, visible %.2f. %s%s' % (
                 i + 1, f['map'], f['map_name'], f['batch'], f['check'], f['label'], f['layer'], f['pos'],
                 f['size_text'], f['visible'], f['text'], (' Crop: `%s`' % f['crop']) if f.get('crop') else ''))
+    L.append('\n## Top 15 checker findings (no picture needed; visible x score)\n')
+    for i, f in enumerate(rest[:15]):
+        L.append('%d. **%s %s** (batch %02d), %s %s (%s), at %s, size %s, visible %.2f. %s%s' % (
+            i + 1, f['map'], f['map_name'], f['batch'], f['check'], f['label'], f['layer'], f['pos'],
+            f['size_text'], f['visible'], f['text'], (' Crop: `%s`' % f['crop']) if f.get('crop') else ''))
     probs = list(extra_problems)
     for js in batches:
         probs += ['batch %02d: %s' % (js['batch'], n) for n in js['notes'] if 'not' in n or 'fail' in n][:5]

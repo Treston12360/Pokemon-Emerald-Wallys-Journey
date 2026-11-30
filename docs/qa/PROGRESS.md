@@ -64,3 +64,14 @@
   house, Scott's house...): exactly 9 one-pixel pinholes on the west wall model at rows 5-6 - the shared house
   room, so one fix covers them all. Petalburg Gym: the same small holes at x 9 in every room (rows 7, 20, 33 ...).
   Battle Tent battle rooms (Fallarbor, Slateport): one 35 px hole at the model x 10, row 8.
+- 01:57 **Full Hoenn pass at 1920x1080 finished**: 503 maps, 1,227 stops (plus the 24 Battle Frontier rooms one
+  per run). Report: `docs/qa/reports/hoenn_1080/README.md` (largest holes per map with close-ups, all maps table,
+  one page per map in `maps/`). Mesh explanations and patterns from the helper: `docs/qa/geometry/` (patterns.md:
+  A map edge over the far ring with no wall; B height step at a seam between maps with no face; C raised ground
+  with no back face; D gaps inside the far ring; E missing side faces at cliffs/steps; F ground tiles missing;
+  plus overlapping surfaces that flicker and repeated small model cracks). Design questions for Brennan: Mossdeep
+  Gym tile 25, row 24 has no floor tile (black square next to the player); the dark space between the S.S. Tidal
+  cabins (black on the original too).
+- 01:58 Overnight queue running: Route 111/119 row-127 stops, then the deep Route 113 inspection (stops every 10
+  tiles across / 5 down, at 1920x1080 and 2560x1440, all three camera angles), then the whole Hoenn gap test again
+  at 2560x1440. Helper checks each as it finishes.
