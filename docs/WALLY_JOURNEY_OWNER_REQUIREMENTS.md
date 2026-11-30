@@ -2014,5 +2014,6 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
 - 2026-11-29 15:03 Brennan: POL-37 (Emerald 3DS study) closed - "close it to". Polish list clear.
 - 2026-11-29 19:38 Brennan (Project Polish): "add this fix into project polish, when naming a pokemon the first letter
   always makes itself lowercase even when you try uppercase. prioritize this and publish once fixed." - POL-68: the
-  capital keyboard page types capitals again (ec06267d had lowered it); to be published as v0.12.5. 19:40: "after fixing and
+  capital keyboard page types capitals again (ec06267d had lowered it); v0.12.5 published 19:4x (build 19e9eb63fff0,
+  the .exe checked under Wine: "Brennan"). 19:40: "after fixing and
   publishing, continue on project prism from where you left off".
