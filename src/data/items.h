@@ -16363,6 +16363,22 @@ const struct ItemInfo gItemsInfo[] =
         .iconPic = gItemIcon_CardKey,
         .iconPalette = gItemIconPalette_CardKey,
     },
+
+    [ITEM_FERRY_TICKET] =
+    {
+        .name = ITEM_NAME("Ferry Ticket"),
+        .description = COMPOUND_STRING(
+            "A Seagallop ticket\n"
+            "to Five Island, from\n"
+            "Dr. Varnell."),
+        .price = 0,
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_SSTicket,
+        .iconPalette = gItemIconPalette_SSTicket,
+    },
 };
 
 #undef ITEM_NAME

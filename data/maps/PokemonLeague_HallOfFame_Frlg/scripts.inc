@@ -34,6 +34,7 @@ PokemonLeague_HallOfFame_EventScript_EnterRoom::
 	dofieldeffect FLDEFF_HALL_OF_FAME_RECORD_FRLG
 	waitfieldeffect FLDEFF_HALL_OF_FAME_RECORD_FRLG
 	delay 40
+	goto_if_eq VAR_ARIA_STORY, 44, Aria_Ch11_AfterRecord   @ ARIA ch. 11: Lance leaves, the vault
 	setvar VAR_TEMP_1, 1
 	call EventScript_SetDefeatedEliteFourFlagsVars
 	setrespawn HEAL_LOCATION_PALLET_TOWN

@@ -1057,6 +1057,7 @@ enum __attribute__((packed)) Item
     ITEM_CALIBRATION_LENS = 878, // Project ARIA ch. 4: does what FireRed's Silph Scope did (see GHOSTS_REVEALED)
     ITEM_ROCKET_INVENTORY = 879, // Project ARIA 8b: Rocket's inventory record (Rocket Hideout), for Varnell
     ITEM_TRANSFER_PASS = 880, // Project ARIA 10b: Varnell's (forged) League transfer pass for the vault
+    ITEM_FERRY_TICKET = 881, // Project ARIA ch. 11: Varnell's Seagallop ticket to Five Island
 
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,
