@@ -53,6 +53,7 @@ unsigned int GetDecompressedDataSize(const unsigned int *ptr);
 #endif
 
 extern const struct Tileset gTileset_General;
+extern const struct Tileset gTileset_General_Frlg; /* Project ARIA K7: Kanto's trees */
 extern const struct Tileset gTileset_Fortree;
 extern const struct Tileset gTileset_GenericBuilding;
 
@@ -1013,7 +1014,8 @@ bool VoxelWorld_UnderGroundMask(int worldX, int worldY, uint16_t rows[16])
 
 bool VoxelWorld_UsesTreeSprites(const VoxelMapInstance *inst)
 {
-    return inst != NULL && !inst->indoor && inst->primaryTileset == &gTileset_General;
+    return inst != NULL && !inst->indoor
+        && (inst->primaryTileset == &gTileset_General || inst->primaryTileset == &gTileset_General_Frlg);
 }
 
 /* ── Classification ─────────────────────────────────────────────────────── */

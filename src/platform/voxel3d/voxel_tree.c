@@ -148,8 +148,25 @@ bool VoxelTree_LaysGround(const void *secondaryTileset, int metatileId)
              && ground == OWN_SHALLOWS);
 }
 
+/* Project ARIA K7: FireRed's General tileset tree, 2x2 - its crown row 01C-01F (01E-01F at a wood's edge), its
+ * trunk row 014-017 / 024-027 (024-027 over open ground). Its crown's tip is drawn in the cell above (00E-00F
+ * over a lone tree; inside a wood, in the trunk row of the tree before it), so its card is 48 texels tall. */
+static int KantoTreePart(int metatileId)
+{
+    switch (metatileId)
+    {
+    case 0x01C: case 0x01E: return 0;
+    case 0x01D: case 0x01F: return 1;
+    case 0x014: case 0x016: case 0x024: case 0x026: return 2;
+    case 0x015: case 0x017: case 0x025: case 0x027: return 3;
+    default: return -1;
+    }
+}
+
 int VoxelTree_Part(const void *secondaryTileset, int metatileId)
 {
+    if (Voxel_IsFrlg(secondaryTileset))
+        return KantoTreePart(metatileId);
     if (metatileId >= SECONDARY_ID)
     {
         int part = OwnLargePart(secondaryTileset, metatileId, NULL);
@@ -204,6 +221,9 @@ int VoxelTree_Part(const void *secondaryTileset, int metatileId)
 
 int VoxelTree_GroundMetatile(const void *secondaryTileset, int metatileId)
 {
+    /* Kanto (K7): a tree's cells and the tip over a lone tree lie on the General's grass (001) */
+    if (Voxel_IsFrlg(secondaryTileset))
+        return (KantoTreePart(metatileId) >= 0 || metatileId == 0x00E || metatileId == 0x00F) ? 0x001 : metatileId;
     if (metatileId >= SECONDARY_ID)
     {
         int own = OwnLargeGround(secondaryTileset, metatileId);
@@ -371,6 +391,8 @@ typedef struct
 } LargeArt;
 
 static const LargeArt kLargeTree = { 0, 0, 18, 32, 0, 0.35f, false };
+/* Kanto (K7): FireRed's tree, its crown card 32x48 (two rows of 24) at 128,0, the grass under it at 160,0 */
+static const LargeArt kKantoTree = { 128, 0, 24, 160, 0, 0.35f, false };
 static const LargeArt kBaseTree = { 0, 64, 16, 96, 0, 0.66f, false };
 static const LargeArt kBaseTreeOpen = { 32, 64, 16, 96, 0, 0.66f, false };
 /* A secondary tileset's own 2x2 trees: a 32x32 crown, trunk included, and
@@ -388,6 +410,8 @@ static const LargeArt *LargeArtOf(const void *secondaryTileset, int metatileId)
 {
     int ground;
 
+    if (Voxel_IsFrlg(secondaryTileset))
+        return &kKantoTree;
     if (metatileId >= SECONDARY_ID && OwnLargePart(secondaryTileset, metatileId, &ground) >= 0)
         return &kOwnTrees[ground];
     switch (metatileId)

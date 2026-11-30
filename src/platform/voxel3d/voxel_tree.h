@@ -4,7 +4,9 @@
 
 #include "voxel_mesh_builder.h"
 
-#define VOXEL_TREE_TEXTURE_DIM 128u
+/* 256 since Project ARIA K7: Emerald's trees keep their 128x128 at 0,0; FireRed's tree is at 128,0
+ * (tools/voxel3ds/kanto_trees.py). */
+#define VOXEL_TREE_TEXTURE_DIM 256u
 #define VOXEL_TREE_TEXTURE_PATH "romfs:/voxel/trees.rgba5551"
 
 /* A small tree is one cell: its trunk, with the whole crown standing on it. */
