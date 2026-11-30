@@ -144,6 +144,14 @@ a reveal or a choice, not just a gym.
   VAR_ARIA_STORY ≥ 19 (Varnell's call to Celadon), so the office visit stays in order. Ranger wording: DRAFT in
   KANTO_SCRIPT.md (road blocks).
 
+### Owner decision, 2026-11-29 21:4x — Kanto work goes out in the auto-updated releases
+- Releases (and so Brennan's auto-updater, Project Tandem: the game updates itself from the server, which takes the
+  newest GitHub Release) are built from the `polish` branch. Treston: "publish [it] our selves, he's not working on
+  the game he went to bed so ignore the haze fix and just update the Kanto stuff into the game he won't see it anyways
+  until he plays to that point." So: merge `kanto-port` into `polish` and publish the release from here. Release notes
+  stay spoiler-free (Brennan reads them). In the `src/platform/sdl2.c` conflict, polish's version is kept (the haze
+  fix stays on kanto-port only).
+
 ### Owner decisions, 2026-11-21 (evening, forwarded) — Fuchsia, Chapter 6, the drawing, the haze
 - **Fuchsia early:** "keep Fuchsia accessible for exploration, but make sure Chapter 7's major events and Gym
   progression don't trigger before Chapter 6 is completed. Account for both the Route 12–15 entrance and Cycling
