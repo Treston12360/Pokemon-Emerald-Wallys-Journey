@@ -2700,8 +2700,18 @@ static void EdgeOverBelt(VoxelBuilder *b, const VoxelMapInstance *inst, int x, i
     static int sSkipWoods = -1;
     if (sSkipWoods < 0)
         sSkipWoods = getenv("WJPC_EDGE_SKIP_WOODS") != NULL;
-    if (sOpen || grid == NULL || (d == 1 && sSouthOld))
+    /* Project QA pattern A (Brennan 2026-11-30 "Yes, start with A and B"): an edge tile with no relief cell (plain
+     * ground, e.g. Route 115's east edge rows 51-79, the long sky stripe seen from Route 116) returned here with no
+     * wall at all, so where the belt beside it lies lower the drop stood open. Such a tile is flat ground at height 0
+     * (as the edge points are taken elsewhere, EdgePoints: no cell = 0), and gets its wall like any other edge; where
+     * the belt is as high or higher the checks below still leave it out. WJPC_EDGE_NOCELL_OLD=1: open as before. */
+    static int sNoCellOld = -1;
+    if (sNoCellOld < 0)
+        sNoCellOld = getenv("WJPC_EDGE_NOCELL_OLD") != NULL;
+    if (sOpen || (grid == NULL && sNoCellOld) || (d == 1 && sSouthOld))
         return;
+    if (grid == NULL && getenv("WJPC_EDGE_DUMP") != NULL)
+        fprintf(stderr, "EDGENOCELL %d %d d%d map %d:%d\n", x, y, d, inst->mapGroup, inst->mapNum);
     /* POL-58 (Brennan 2026-11-19 14:23, Route 121 east: "Blue Skybox Leak Around Sea Rocks"): Lilycove's west edge
      * stands over the belt's sea north of Route 121 - BeltTopWorld turns water down, so the edge was open down to
      * the sea, a slanted strip of sky. An edge over belt water is closed down to the water's level.
@@ -2722,15 +2732,16 @@ static void EdgeOverBelt(VoxelBuilder *b, const VoxelMapInstance *inst, int x, i
             return;
     }
     else if (getenv("WJPC_EDGE_DUMP") != NULL)
-        fprintf(stderr, "EDGELAND %d %d d%d over %d,%d beltTop %.2f drawn %u\n", x, y, d, nx, ny, beltTop, drawn);
+        fprintf(stderr, "EDGELAND %d %d d%d over %d,%d beltTop %.2f drawn %u map %d:%d\n", x, y, d, nx, ny, beltTop, drawn, inst->mapGroup, inst->mapNum);
     /* down to the belt's ground: the belt cell beside the wall's foot is drawn rows away (each stands as far south
      * as it is high), so the wall goes to the ground and the belt in front hides what is under its tops */
     beltTop = BeltBase(nx, ny) - base + (overWater ? wl - 1.0f : 0.0f);
     for (unsigned k = 0; k < VOXEL_RELIEF_SIDE; ++k)
     {
         unsigned i = d == 0 ? k : d == 1 ? last * VOXEL_RELIEF_SIDE + k : k * VOXEL_RELIEF_SIDE + (d == 2 ? 0 : last);
-        h[k] = grid[i] / 16.0f;
-        z[k] = (float)y + (d == 0 ? 0.0f : d == 1 ? 1.0f : k / (float)last) + (depth ? depth[i] : grid[i]) / 16.0f;
+        h[k] = grid != NULL ? grid[i] / 16.0f : 0.0f;
+        z[k] = (float)y + (d == 0 ? 0.0f : d == 1 ? 1.0f : k / (float)last)
+             + (depth != NULL ? depth[i] : grid != NULL ? grid[i] : 0) / 16.0f;
         if (h[k] > top)
             top = h[k];
     }
