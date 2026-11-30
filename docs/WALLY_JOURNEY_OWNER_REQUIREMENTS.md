@@ -2020,3 +2020,10 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
 - 2026-11-29 20:45 Brennan (Project Polish): "unlock those areas after you beat Winona, not after hall of fame. prioritize
   and publish" - the Safari Zone expansion (southeast + northeast) opens with Winona's badge (POL-69); v0.12.6
   published 20:5x (build a0c6fa979614; the .exe under Wine: path open with the badge).
+- 2026-11-29 21:2x Brennan proposed **Project QA** (automated 3D testing: map inspection with camera presets, geometry,
+  texture/lighting, visual regression with approved references, performance, QA report). "Start with an audit and
+  implementation plan. Do not begin modifying the existing game until the audit is complete and I have reviewed the
+  proposed changes." "when i tell you "I'm going to bed" work on this project non-stop ... until i tell you "i am
+  awake" ... when you run Project QA run 1 agent and yourself." 21:28 answers: "Prism should pause on all, while im
+  asleep." Maps: "hoenn for now" (Kanto left out). Branch: a new `qa` branch from `polish` - "thats fine to me". Final
+  goal: "Run a complete 3D inspection of Route 113."
