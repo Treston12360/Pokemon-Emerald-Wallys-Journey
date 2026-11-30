@@ -239,6 +239,10 @@ Pokémon Center**, not at home. PokéNav: Varnell, a little too eager, sends a t
 - **Lance's inventory:** he's **behind on the vault checks** — not years, just not as often as he should, because
   nothing has gone wrong there in a long time. He finally does one after you've delivered the Orb, finds it gone,
   checks the transfer, finds the signature fake → calls Blue. (Whose name is forged: Oak proposed; **still open**.)
+- **Secret door (owner 2026-11-30):** the vault door is a **hidden scanner in a plain wall panel** of the Hall of
+  Fame. In 10b Varnell tells you which panel (left wall, beside the middle pillar). You walk up, press A, the panel
+  scans your pass and the wall slides open (the wall tiles turn into a doorway). Varnell's directions line is DRAFT
+  and goes **before** his locked last line.
 
 **Ch. 12–13 on Five Island** (unchanged).
 
