@@ -26,3 +26,4 @@ Brennan's DeviantArt sign-in in the built-in browser was used only to read pages
   game's palette). So it is not a Black-White option. Kept on the work machine: /home/claude/prism_src/florian/.
 - Credit note for the main game (not Prism): docs/WALLY_OUTFITS.md credits Emerald Rogue (Pokabbie) "and the artists
   credited there" but does not name CyberStryke7 for Florian.
+- Brennan 18:19: do not add CyberStryke7 to the game credits ("no").

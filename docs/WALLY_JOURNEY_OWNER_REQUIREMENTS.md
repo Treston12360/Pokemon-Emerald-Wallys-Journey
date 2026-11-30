@@ -2081,3 +2081,6 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
 - 2026-11-29 18:13 Brennan (Prism, Hilbert/Hilda surfing, after pictures 39/40): "whatever you think is best we can
   choose." Claude's pick: **DiegoWT's surfing frames for Hilbert and Hilda**, the same as Nate and Rosa (Black/White's
   own sheet has no surfing frames), so all four Unova outfits surf the same way. Still open: DiegoWT's terms.
+- 2026-11-29 18:19 Brennan: CyberStryke7's "Florian (Scarlet)" sheet is the same art as today's Florian outfit (picture
+  41). Asked whether to name CyberStryke7 in the game's outfit credits for Florian: **"no"** - leave the credits as
+  they are.
