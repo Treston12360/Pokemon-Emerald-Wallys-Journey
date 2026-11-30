@@ -152,6 +152,32 @@ a reveal or a choice, not just a gym.
   stay spoiler-free (Brennan reads them). In the `src/platform/sdl2.c` conflict, polish's version is kept (the haze
   fix stays on kanto-port only).
 
+### Owner direction, 2026-11-29 (voice) — each legendary needs a moment you can trace back
+- "There's supposed to be a moment where you can trace back: this is the part he needed Dialga, this is where he
+  needed Palkia, this is where he needed Giratina." When the player sees Giratina, Palkia and Dialga in the holding
+  bay, it should all click: "oh, that's why he needed each piece."
+  - **Dialga (time):** ch. 3 Kiyoshi - a living person crossed from the past and couldn't be held. (In game.)
+  - **Palkia (space):** ch. 6 Silph - teleports land a little off; he can't control *where*. (Ch. 6 draft.)
+  - **Giratina (the world in between):** split over two places, owner idea "something happen in Seafoam and
+    something in the Mansion ... to give both the spotlight":
+    - **Seafoam (ch. 8):** what you see - Varnell's first full try with time and place both fixed; the cave flickers
+      (a current freezes, a corner is somewhere else for a few seconds), then snaps back. Varnell on the phone: just
+      interference. (DRAFT idea.)
+    - **Mansion (ch. 9):** what it means. Owner asked how the old Mansion scientists could have tested the same thing
+      (they had no Dialga or Palkia) - they couldn't: they did ordinary matter transfer (like Bill's / Silph's
+      teleporters); something they sent vanished and came back wrong (cold, bent), "somewhere that was neither here
+      nor there"; they dropped it as a failed test. Signs Varnell's people searched the Mansion recently. Varnell
+      reads it after Seafoam and puts it together: the world in between - Giratina. (DRAFT idea, owner agreed the
+      direction in the call.)
+  - **Payoff, ch. 12 holding bay:** each tank has a log pointing back: Dialga - holding a person in another time
+    (Kiyoshi); Palkia - fixing teleport drift (Silph); Giratina - crossing into the world in between (Seafoam +
+    Mansion). Nobody explains it out loud. (Owner: "yeah".)
+- Ch. 6 (voice): Mimi's sunrise clue **cut**; **no Lapras** - Porygon2 proposed; Silph trainers = scientists + guards
+  with evolved, level-fitting teams (details in KANTO_CH6_DRAFT.md questions).
+- Owner asked which chapters are thin; discussed: nothing happens between Lavender and Celadon, and Brock / Misty /
+  Surge / Erika have no story of their own yet; idea floated (not decided): Erika's Gym closed by a tear in her
+  greenhouse that you clear with her.
+
 ### Owner decision, 2026-11-29 22:3x — no Coast Guard sea closure
 - Treston asked why the sea is closed after Janine's badge; nothing in ch. 8 needs holding back. Surf in Kanto already
   needs Janine's (Fuchsia) badge (`src/field_move.c` sKantoFieldMoveBadge, FireRed's table), so the sea opens with

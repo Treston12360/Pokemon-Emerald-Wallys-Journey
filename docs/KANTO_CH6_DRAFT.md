@@ -308,9 +308,10 @@ it sets up Varnell's ch. 12 line "up a week straight trying to get to the bottom
 ## Questions for you
 
 1. **Ch. 6 complete:** is that the quarantine lifting (step 27), or Mimi's badge? It decides when Fuchsia's Gym
-   opens.
-2. **Mimi's sunrise clue (5):** keep or cut?
-3. **Lapras** from a grateful Silph scientist: keep or cut?
-4. **Silph trainers:** Silph staff "containment drill" battles plus displaced Pokémon from other regions, OK? Or
-   something else?
+   opens. (Recommended in the call: Mimi's badge, keeps her 5th and Janine 6th. Not answered yet.)
+2. ~~**Mimi's sunrise clue (5):** keep or cut?~~ **Cut (owner 2026-11-29, voice).**
+3. ~~**Lapras**~~ **No Lapras: "the Lapras can be something else" (owner 2026-11-29).** Proposed in the call: a **Porygon2** from a grateful Silph scientist ("Silph upgraded it"), at about the local wild level - owner: "that's a good gift", levels must fit. Confirm.
+4. **Silph trainers:** owner asked for a suggestion (2026-11-29): **Silph scientists + Silph security guards**, testing
+   anyone coming through ("containment drill"), **evolved, level-fitting teams** (owner: the basic forms are too weak at
+   mid-60s) - scientists Magnezone / Porygon2 / Electrode, guards Arcanine / Machamp. Confirm.
 5. ~~**Mimi's badge** keeps FireRed's name (Marsh Badge), or does it get a new one?~~ **New name: Mirror Badge (owner 2026-11-29).**
