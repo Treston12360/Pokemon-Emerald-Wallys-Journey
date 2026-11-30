@@ -2093,3 +2093,7 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   nub on the ridge end left of the stairs, a crease in the north-east L corner): "Fix those" -> summit_relief.py:
   ridges slope only across their length (ends cut square), cells joined to a kept ridge take its top height, the
   corner grass rims count as rock; the summit's remaining in-map cyan sea-edge tiles (0x341-0x343, 44 cells) -> 0x170.
+- 2026-11-30 17:25 Brennan (summit, 3 marks: south-west corner, east side, north-west corner): "There is over hang,
+  upright rock and a black line in the red boxes. These need fixed." -> south-west corner's lowest steps raised off the
+  water (no plates under a slab), east side's trench of rock below the sand raised to the sand, north-west corner's
+  upright slabs rebuilt. Gap test 0 holes, foldcheck 0 dark patches (top view).

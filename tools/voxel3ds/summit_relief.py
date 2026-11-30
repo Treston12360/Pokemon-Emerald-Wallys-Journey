@@ -39,7 +39,11 @@ ROCK = set(range(0x068, 0x07E)) | {0x089, 0x091, 0x0A9, 0x0BE, 0x0BF, 0x0D3, 0x0
 # (0x0D3/0x0D4/0x002: the grass rims in the map's top corners, by the sea - a yellow block standing alone at 0 px
 #  over the -64 px sea once the rock round it was rebuilt; Brennan 15:13 marked it)
 # Brennan's 8 marks (14:04), as map cells, with a margin
-REGIONS = [(0, 6, 4, 17), (3, 22, 8, 29), (18, 13, 21, 16), (25, 13, 28, 16), (32, 4, 46, 27)]
+REGIONS = [(0, 0, 6, 17), (3, 22, 8, 29), (18, 13, 21, 16), (25, 13, 28, 16), (32, 4, 46, 27)] + ([(0, 17, 5, 36)] if os.environ.get('SUMMIT_SW', 'raise') == 'flat' else [])
+# rock held at one level (Brennan 17:25: the south-west corner's plates at the water's level read as an overhang)
+FLATS = [((0, 17, 5, 36), -32)] if os.environ.get('SUMMIT_SW', 'raise') == 'flat' else []
+# SUMMIT_SW=raise: keep the corner's own steps, only none lower than RAISE_TO px (no plates at the water)
+RAISES = [((0, 17, 8, 36), -48)] if os.environ.get('SUMMIT_SW', 'raise') == 'raise' else []
 LEVEL = 16
 STEP = 4              # most px a lattice step may drop toward the camera
 
@@ -102,7 +106,17 @@ def main():
             if d in redo and d not in ridge:
                 ridge[d] = ridge[c]
                 dq.append(d)
-    level.update(ridge)
+    # (17:25, the black band on the east side: a rebuilt rock joined to the edge's low flank sat UNDER the sand beside
+    # it - a trench. Joined to a ridge or not, rock never stands lower than the walkable ground nearest it.)
+    for c, h in ridge.items():
+        level[c] = max(h, near[c]) if c in near else h
+    # (17:25, the south-west corner: rock stepping down to the sea in rows of plates at the water's level, which read
+    # as an overhang under the slab above. The corner is one rock shelf at the slab's level, its walls straight down
+    # to the sea at the map's edges.)
+    for (x0, y0, x1, y1), h in FLATS:
+        for c in redo:
+            if x0 <= c[0] <= x1 and y0 <= c[1] <= y1:
+                level[c] = h
 
     # one lattice for the map: point (X, Y) = cell (X//4, Y//4)'s point (X%4, Y%4), shared on edges
     fixed, free = {}, {}
@@ -174,6 +188,10 @@ def main():
     dropped = [k for k in relief["cuts"] if k[0] == LAYOUT and (k[1], k[2]) in redo]
     for k in dropped:
         del relief["cuts"][k]
+    for (x0, y0, x1, y1), lo in RAISES:
+        for (x, y), g in list(cells.items()):
+            if x0 <= x <= x1 and y0 <= y <= y1 and (x, y) not in redo and min(g) < lo:
+                cells[(x, y)] = [max(lo, v) for v in g]
     t["flags"] &= ~0x4000
     open(path, "wb").write(vrf.pack(relief))
     print("LAYOUT_MT_PYRE_SUMMIT: %d rock cells rebuilt in %d regions, %d cuts dropped" % (len(redo), len(regions), len(dropped)))
