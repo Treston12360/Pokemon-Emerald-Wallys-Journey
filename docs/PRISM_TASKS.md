@@ -191,4 +191,10 @@ anything until we have a finished product"
   Drake, most Frontier Brains, female triathletes, Hex Maniac, Lorelei, Agatha, Oak and a few Kanto-only classes.
   Players overworld: see the outfit plan above, with Nate/Rosa/Hilbert/Hilda = DiegoWT sets and Brendan/May = DiegoWT
   ORAS sets shrunk to 24 px.
-
+- 2026-11-29 evening, final search (Brennan: "try searching one more time, use all aspects/sites/code/etc you can"):
+  Showdown credited trainer sprites cover most leftovers (picture 55; terms: credit the artist, DO NOT EDIT without
+  permission). duncapham's DS-size RSE/FRLG redraws fill Drake, female triathletes (bike, running), old couple and the
+  Kanto jobs crush girl/kin, cue ball, engineer, gamer, painter, rocker, tamer (picture 57; "free to use, but remember
+  to credit me"). Red/Leaf: walking only (picture 56). Nothing for: swimming female triathlete, cool couple, copycat,
+  acro bike, most watering, Ethan/Lyra field move. Details: prism_reports/2026-11-29_trainer_matches.md "Final search".
+  Waiting on Brennan: which versions to use.

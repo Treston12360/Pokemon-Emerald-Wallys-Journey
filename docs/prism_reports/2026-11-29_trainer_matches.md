@@ -200,3 +200,42 @@ Lady, Bird Keeper, Collector, Dragon Tamer, Ninja Boy, Ruin Maniac, Sailor, Tube
   edit/recolour/splice my sprites - but if you ask me I may allow it on a case by case basis." Download via the page
   (Google Drive). Contents not listed on the page - Brennan to download.
 - Other finds are single fan sprites with no terms stated (Maxie by Krokotips, Lucy by vur3, Brendan by Flamejow).
+
+## Final search (Brennan 2026-11-29: "try searching one more time, use all aspects/sites/code/etc you can")
+Pictures: 55 (`trainer_showdown_avatars.py`), 56 (Red/Leaf walking sheets), 57 (`trainer_duncapham.py`).
+
+**Pokémon Showdown's trainer sprites** (largepnut/sprites mirror; artist per file from Showdown's index.php). Terms:
+"Credit must be given to the appropriate artist if used elsewhere. DO NOT EDIT without permission." Found for:
+Magma grunts m/f (kyledove *-rse; ZacWeavile other versions), Tabitha (kyledove), Courtney (ZacWeavile), Matt and the
+RSE Aqua grunts (kyledove), Archie (Brumirage gen6 / kyledove usum), Maxie (hyo-oppa gen6), Brendan/May (hyo-oppa;
+kyledove brendan-rs, may-e, may-rs), Wally (kyledove wally-rse; Beliot419), Phoebe (Brumirage), Glacia (Grapo), the
+seven Frontier Brains (kyledove), Hex Maniac (kyledove gen6), Lorelei/Agatha/Koga (Brumirage lgpe), Oak, Channeler,
+Leaf (kyledove), Bruno, Koga, Sis and Bro, Juggler (official, no artist listed), Shelly (Gnomowladny).
+
+**duncapham (DeviantArt), 2017-2020: DS-size (80x80) redraws of the RSE and FRLG trainer pictures, same poses.**
+Fills gaps nothing else did: Drake ("RSE - Drake", credits IceJkai's "Some old Pokemon Sprites..."), female
+triathletes on the bike and running ("RSE - Female Triathletes 2" 849970968, "RSE - Female Triathlete" 807544156),
+old couple, and the Kanto jobs crush girl, crush kin, cue ball, engineer, gamer, painter, rocker, tamer (+ young
+couple, which had a match). He also has: Archie (credits assassannerr), Maxie, Brendan, May, Wally, Sidney, Phoebe
+(credits IceJkai), Roxanne, Norman, Winona, Tate, Liza, Tate and Liza, Steven, Anabel, Brandon, Greta, Lucy, Noland,
+Spenser, Tucker, Courtney (wip), expert m/f, kindler, hiker, ninja boy, school kids, tubers, swimmer f, lass, rich
+boy, twins, youngster, dragon tamer; FRLG Brock, Misty-era leaders (Erika, Sabrina, Koga, Blaine, Giovanni), Lorelei,
+Agatha, Bruno, Blue, Red, Green, Bill, channeler and most FRLG jobs. Terms: none written on the pages. His own words,
+on his "FRLG - Prof. Oak" (2020-05-03): "It's free to use, but remember to credit me". IceJkai (the Drake/Phoebe
+base) answers on his page: "No problem to use as long you give me credits", and to duncapham "Oh, no problem if you
+credit me". Files: /home/claude/prism_src/duncapham/ (13, SHA-256 checked against the pages).
+
+**IceJkai** also has ORAS-look Magma/Aqua grunts, Courtney, Matt, Wally, Anabel (2015-2016, sizes 52x85-97x91).
+
+**Red/Leaf/Florian/Juliana:** still walking frames only. The izzyvicious pack's Leaf (Leader_Blue.png - not
+Leader_Green.png, that is Blue) credits N-Sora-96, OmeGaGa, The-Devils-Corpse and Rafael-Animal; its Red is ripped
+from HeartGold/SoulSilver. Wolfang62's "Leaf - Sprite Overworld" (887602743, 2021, "Feel free to use her as long you
+give credits to me") is the same drawing in other colours (outline 97% the same), walking only.
+
+**MGNStudioCo** "Hoenn ... Part 2" (909235836) is a team poster that reuses others' sprites (it credits duncapham
+for Drake and the Frontier Brains, hyo-oppa Steven, Brumirage Phoebe, Gnomowladny Sidney, MechanicalApe464 Glacia,
+redblueyellow Wallace) - not a source itself. MechanicalApe464's Glacia (857106730) is not downloadable.
+
+**Still nothing found:** the swimming female triathlete, cool couple, copycat; acro bike frames for any outfit;
+watering frames except Lucas/Dawn; Ethan/Lyra field move; full sets for Red, Leaf, Florian, Juliana. Credits still
+unknown: Archie's sheet and Steven's side frames (outfit/overworld search, picture 36).

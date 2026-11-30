@@ -165,3 +165,14 @@ nothing redrawn), next to the new people and today's Brendan. Reuses the helpers
 KYLEDOVE_DIR = /home/claude/prism_src/packs/kyledove_oras/ORAS Trainer Classes (51 pictures, 160x160). new.png: the
 11 trainers that had nothing; overlap.png: 34 jobs that already have an official pick (today | pick | Kyledove).
 Terms: credit Kyledove (Male Ace Trainer: Hyo); no edits/recolours/splicing without asking.
+
+## trainer_showdown_avatars.py - final search: the leftover trainers vs Pokémon Showdown's credited trainer sprites (picture 55)
+    python3 -I trainer_showdown_avatars.py REPO MIRROR_TRAINERS_DIR CREDITS_PHP OUT.png
+MIRROR_TRAINERS_DIR = a sparse checkout of github.com/largepnut/sprites (trainers/), CREDITS_PHP = Showdown's
+sprites/trainers/index.php (artist per file). Showdown's terms: "Credit must be given to the appropriate artist if used
+elsewhere. DO NOT EDIT without permission."
+
+## trainer_duncapham.py - final search: trainers that had nothing vs duncapham's DS-size (80x80) versions (picture 57)
+    python3 -I trainer_duncapham.py REPO DUNCAPHAM_DIR OUT.png
+DUNCAPHAM_DIR = /home/claude/prism_src/duncapham (13 files fetched from the deviation pages, each checked by SHA-256
+against the page's own file). Credits and terms: docs/prism_reports/2026-11-29_trainer_matches.md, "Final search".
