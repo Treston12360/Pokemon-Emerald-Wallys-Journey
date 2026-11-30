@@ -173,3 +173,9 @@ anything until we have a finished product"
   DiegoWT full sets; Victor/Gloria = DiegoWT classic walking + today's for the rest; Calem/Serena = tebited15 + today's
   for the rest; Brendan/May = today's Emerald look; Red/Leaf/Florian/Juliana = today's (no DS sheets). Gaps still
   searched: acro bike (none), watering (Lucas/Dawn only), Ethan/Lyra field move.
+- 18:3x P4 cries sample (video 43, tools/prism/mockup_cries.py): source = PokeAPI/cries "latest" (Pokemon Showdown's
+  cries; 1,351 files incl. forms). The game's cries today are exactly PokeAPI's "legacy" set (GBA quality, 8-bit,
+  10,512 Hz Gen 1-3 / 13,379 Hz later). Showdown's: 32,728 Hz (DS rate) for most; Pikachu and Sprigatito are 48,000 Hz
+  from newer games and Sprigatito's is a different, much shorter cry (0.39 s vs today's 1.40 s). Loudness similar
+  (mean -11 to -20 dB both). Waiting for Brennan to listen.
+

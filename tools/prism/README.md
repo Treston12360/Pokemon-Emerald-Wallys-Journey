@@ -121,3 +121,11 @@ DIEGO_DIR = /home/claude/prism_src/packs/diegowt/ (DiegoWT's Elio, Selene, ORAS 
 BikeIdle, Fish_offset, Surf, UseHM; Victor and Gloria: Walk only, classic + gym uniform). CALEM_PNG = tebited15's
 Black/White-style Calem (/home/claude/prism_src/calem/), SERENA_PNG = his Serena (/home/claude/prism_src/serena/); 1x,
 boxes listed in the script.
+
+## mockup_cries.py - P4 sample: today's cries vs Pokemon Showdown's
+    python3 -I mockup_cries.py REPO CRIES_REPO OUTDIR
+CRIES_REPO = a sparse clone of github.com/PokeAPI/cries (CC0 repo; "All audio files contents within are Copyright The
+Pokemon Company"; sounds from Showdown, Veekun and The Sounds Resource), work machine: /home/claude/sprites_dl/cries
+(fetch single files with git sparse-checkout - never list blob sizes). cries/pokemon/latest/<id>.ogg = Showdown's
+(32,728 Hz; some 48,000 Hz), legacy/<id>.ogg = the GBA-era cries, the same as the game's own today (10,512 / 13,379 Hz,
+8-bit). Writes cries_compare.mp4 (9 Pokemon, today then Showdown) and cries.txt.
