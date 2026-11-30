@@ -116,8 +116,8 @@ diff -ruN a/3ds_port/scripts/gen_voxel_relief.py b/3ds_port/scripts/gen_voxel_re
          cut = cut_cells(lid, roles_layout, h) if drawn else []
 diff -ruN a/3ds_port/scripts/kanto_specs.py b/3ds_port/scripts/kanto_specs.py
 --- a/3ds_port/scripts/kanto_specs.py	1969-12-31 18:00:00.000000000 -0600
-+++ b/3ds_port/scripts/kanto_specs.py	2026-11-30 03:32:03.835860364 -0600
-@@ -0,0 +1,248 @@
++++ b/3ds_port/scripts/kanto_specs.py	2026-11-30 03:59:45.357802362 -0600
+@@ -0,0 +1,299 @@
 +"""Project ARIA K7: Kanto (FireRed layouts) in 3D. Specs added to voxel_building_specs.SPECS.
 +
 +Interiors: every FireRed indoor layout gets its room's shell (back wall + side walls, voxel_building_specs.room_shell),
@@ -127,7 +127,8 @@ diff -ruN a/3ds_port/scripts/kanto_specs.py b/3ds_port/scripts/kanto_specs.py
 +import collections, glob, json, os, struct
 +
 +ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-+VOID = {0x000, 0x008}   # FireRed's black outside a room (General/Building primary)
++VOID = {0x000, 0x008}
++BLOCK_BUDGET = 150000   # texels of a big floor plan's blocks (its page: 512x512 at most)   # FireRed's black outside a room (General/Building primary)
 +
 +
 +def _layouts():
@@ -245,6 +246,9 @@ diff -ruN a/3ds_port/scripts/kanto_specs.py b/3ds_port/scripts/kanto_specs.py
 +    'LAYOUT_FUCHSIA_CITY': [(22, 0, 6, 6), (9, 12, 4, 4), (26, 12, 6, 5), (6, 28, 7, 5), (13, 28, 5, 4),
 +                            (18, 28, 5, 4), (23, 27, 5, 5), (32, 28, 5, 4), (37, 28, 5, 4)],
 +    'LAYOUT_CINNABAR_ISLAND': [(5, 0, 7, 4), (17, 0, 6, 5), (5, 6, 7, 5), (12, 7, 5, 5), (17, 8, 4, 4)],
++    'LAYOUT_VERMILION_CITY': [(8, 3, 5, 4), (13, 2, 5, 5), (18, 3, 4, 4), (25, 3, 5, 4), (11, 14, 5, 4), (18, 14, 4, 4),
++                              (27, 14, 4, 4), (11, 21, 7, 5), (27, 21, 4, 4)],
++    'LAYOUT_LAVENDER_TOWN': [(4, 1, 5, 5), (15, 0, 7, 7), (8, 8, 5, 4), (3, 13, 5, 4), (8, 13, 5, 4), (18, 12, 4, 4)],
 +    'LAYOUT_CERULEAN_CITY': [(8, 7, 7, 5), (15, 7, 6, 5), (28, 7, 7, 5), (38, 7, 6, 4), (13, 14, 7, 4),
 +                             (20, 15, 5, 5), (28, 17, 7, 5), (12, 23, 4, 6), (21, 25, 6, 4), (27, 25, 4, 4),
 +                             (31, 25, 5, 4)],
@@ -314,6 +318,34 @@ diff -ruN a/3ds_port/scripts/kanto_specs.py b/3ds_port/scripts/kanto_specs.py
 +    return out
 +
 +
++def blocks_of(l):
++    """A floor plan's blocked cells as rectangles: each row's runs, a run joined with the same run on the rows
++    under it. The black outside the rooms (VOID) is not a block."""
++    w, h = l['width'], l['height']
++    b = read_blocks(l)
++    solid = lambda x, y: (b[y * w + x] >> 10) & 3 and (b[y * w + x] & 0x3FF) not in VOID
++    open_runs, out = {}, []
++    for y in range(h + 1):
++        runs = set()
++        if y < h:
++            x = 0
++            while x < w:
++                if solid(x, y):
++                    x0 = x
++                    while x < w and solid(x, y):
++                        x += 1
++                    runs.add((x0, x))
++                else:
++                    x += 1
++        for r in list(open_runs):
++            if r not in runs:
++                out.append((r[0], open_runs.pop(r), r[1], y))
++        for r in runs:
++            open_runs.setdefault(r, y)
++    # a run on the last row of the layout is its edge: not stood up (nothing behind it to see)
++    return [r for r in out if r[3] < h and (r[2] - r[0]) * (r[3] - r[1]) >= 2]
++
++
 +def make(ns):
 +    out = []
 +    if os.environ.get('KANTO_EXTERIORS', '1') == '1':
@@ -345,8 +377,27 @@ diff -ruN a/3ds_port/scripts/kanto_specs.py b/3ds_port/scripts/kanto_specs.py
 +    for lid in sorted(types):
 +        if 'MAP_TYPE_INDOOR' not in types[lid]:
 +            continue
++        if L[lid]['width'] > 50 or L[lid]['height'] > 40:
++            continue          # a ship's deck seen from outside, the Underground Path's tunnels: left flat
 +        if L[lid]['width'] > 24 or L[lid]['height'] > 32:
-+            continue          # a ship's deck, a big floor plan: no single room shell (its page would not fit)
++            # a floor plan of many rooms (Silph Co., the Mansion, the Power Plant, a maze Gym): no one back wall;
++            # every blocked stretch - its walls and its furniture - stands one tile tall, as blocks
++            # the map's page holds at most 512x512 texels (the console's): smallest blocks first - the furniture,
++            # then the walls - while they fit (BLOCK_BUDGET leaves room for the packer's waste)
++            chosen, used = [], 0
++            for r in sorted(blocks_of(L[lid]), key=lambda r: (r[2] - r[0]) * (r[3] - r[1])):
++                area = (r[2] - r[0]) * 16 * ((r[3] - r[1]) * 16 + 16)
++                if used + area > BLOCK_BUDGET:
++                    break
++                chosen.append(r); used += area
++            pieces = [piece("block_%d_%d" % (bx0, by0), [(bx0 * 16, by0 * 16, bx1 * 16, by1 * 16)],
++                            min(16, (by1 - by0) * 16 - 4), foot=by1 * 16)
++                      for (bx0, by0, bx1, by1) in sorted(chosen, key=lambda r: -r[3])]
++            ground = room_facts(L[lid])
++            if pieces and ground:
++                out.append({"name": "kanto_" + lid[len('LAYOUT_'):].lower(),
++                            "interior": {"layout": lid, "ground": [ground['ground']], "pieces": own_shell(pieces)}})
++            continue
 +        f = room_facts(L[lid])
 +        if not f:
 +            continue

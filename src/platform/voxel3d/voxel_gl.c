@@ -1553,7 +1553,9 @@ static void BeltAssemble(Atlas *atlas, int cx, int cy)
 // ---------------------------------------------------------------------------
 // Sprites (people, Pokemon, field effects) as cards, rebuilt every frame.
 
-#define SPRITE_VERTS 8192u
+// 32768 since K7 (2026-11-30): Mt. Ember's Ruby Path B3F filled the people's builder (8190 of 8192 with six
+// people on screen) and dropped quads every frame ("builder full")
+#define SPRITE_VERTS 32768u
 static VoxelVertex *sSpriteVerts, *sShadowVerts, *sReflectVerts;
 static uint16_t *sSpriteAtlas;
 static GLuint sSpriteTex;
@@ -3487,6 +3489,10 @@ bool Voxel3D_Render(unsigned colorTexture, int w, int h)
         if (!sBattleMode) // in a battle the people are not there (the battle draws its own)
             changed = VoxelEntities_Emit(&sprites, sSpriteAtlas, &sCamera, &shadows, &reflections);
         VoxelEntities_SetLampBuilders(NULL, NULL, NULL);
+        if (getenv("WJPC_VOXEL_LOG") != NULL && (sprites.count >= SPRITE_VERTS - 6 || shadows.count >= SPRITE_VERTS - 6
+                                                 || reflections.count >= SPRITE_VERTS - 6))
+            Voxel3D_Log("[3D] sprite builders full: sprites %u shadows %u reflections %u", sprites.count,
+                        shadows.count, reflections.count);
         MeshSet(&sGlowMesh, sGlowVerts, lamps && !sBattleMode ? glows.count : 0, GL_STREAM_DRAW);
         MeshSet(&sPoolMesh, sPoolVerts, lamps && !sBattleMode ? pools.count : 0, GL_STREAM_DRAW);
         MeshSet(&sGlassMesh, sGlassVerts, lamps && !sBattleMode ? glass.count : 0, GL_STREAM_DRAW);
