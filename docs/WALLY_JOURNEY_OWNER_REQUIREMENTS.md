@@ -2055,3 +2055,15 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   [a beach]. So that it flows together nicely instead of it looking like the ground is way above the water." -
   confirmed: "Sandy beach slope" (a gentle slope of Route 115's own beach sand down into the sea instead of the
   upright wall).
+- 2026-11-30 09:39 Brennan on the beach: "It looks good. Continue".
+- 2026-11-30 09:52 Brennan: "Make sure you find these things that were wrong from what I've seen. Ensure your testing
+  finds these. If not update your tests so it finds stuff that is similar. Mt pyre looked to be still 2D not 3D. The
+  surrounding background looked way off like 2Dblinking trees south of MT pyre flickering through the ground. Some
+  stairs not 3D. Backgrounds not what the background reflects the same as the surrounding."
+- 2026-11-30 11:0x answers: the flickering trees are "Far right route 123, right after you get out of the water. The
+  ground has 2D trees [flickering] through the ground on the pathway" (not reproduced yet - asked for a screenshot and
+  his camera angle). Mt Pyre outside background: "Show me pictures so I can choose", then 11:07 with marked pictures:
+  Route 122's island "This is 2D needs to be 3D"; Mt Pyre outside's sea (circled in the 2D picture) "The cyan sea
+  doesn't look real. Have it the same as the outside sea." - done for Mt Pyre outside AND summit, 2D (border block
+  0x0A1 -> Route 122's 0x170) and 3D (relief.bin edge fills of layouts 302/303 -> 0x170, same heights). This replaces
+  the 2026-11-20 "its fine" on the lighter Mt Pyre sea.

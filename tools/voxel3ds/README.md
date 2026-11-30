@@ -142,3 +142,13 @@ tools here - **whoever regenerates relief.bin must make them again** (or keep la
   (one slope plane meeting 29,17's edge);
 - the bottom-right tear: `set_relief_cell.py ... 22,28` with `8,10,12,14,16` on each of its 5 rows (the rock rises from
   the ground at 8 px, as 22,29 does).
+
+## Route 122's Mt Pyre island (2026-11-30, session 014PwRDj, Project QA)
+Brennan 09:52/11:07: Mt Pyre seen from Route 122 was a flat drawing ("This is 2D needs to be 3D"). The generator
+excludes route122 on purpose; forced (VOXEL_DRAWN_OK, plus a guard in voxel_terraces.py _lay_rough for a field ringed
+only by sea) it gave a jagged massif with pits - not used. `route122_relief.py pc_data/voxel/relief.bin` writes layout
+38 from the drawing instead (see its header). NOTE for whoever runs the generator: it needs the tilesets' `tiles.4bpp`
+and `palettes/*.gbapal` (made by the build; `tools/gbagfx/gbagfx tiles.png tiles.4bpp`, `NN.pal NN.gbapal`) - without
+them it reads blank art and lays every drawn map flat, with no error.
+Same day, Mt Pyre outside/summit edge fills (layouts 302/303, all four edges) changed 0x0A1 -> 0x170, tops kept
+(-256 / -64): `add_relief_edge.py relief.bin 302 N 0x170 --top -256` etc. Regenerating relief.bin must redo both.
