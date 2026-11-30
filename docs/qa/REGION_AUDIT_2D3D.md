@@ -38,7 +38,19 @@ three Options camera angles); issues only seen from test angles are listed separ
 | A | Route 115 (seen from Route 116) | east edge x 39, rows 51-79 | 2 Missing 3D geometry | sky stripe: no wall between the map's edge and the far ground | edge tiles with no relief cell skipped the wall silently (`EdgeOverBelt`) | wall built for such tiles (commit c03417df) | yes - stop 0/3 before/after; whole-Hoenn pass running |
 | B | Route 127 / Route 128 | seam, tiles 55-61 | 2 Missing 3D geometry | sky line at the foot of the cliff | at a seam where the southern map is a level higher, nothing filled the row between the edges | our ground runs on to the foot of the step (commit 74231f9c) | yes - stop 17 before/after; whole-Hoenn pass running |
 
+| A2 | Route 115 (seen from Route 116) | east edge x 39, rows 51-79 | 2 Missing 3D geometry (follow-up) | fix A's upright wall made the ground look far above the water (Brennan 08:11) | a plain route edge over the sea needs a shore, not a cliff | sand beach slope (General 0x124) on route west/east edges over the sea (commit cc276067) | yes - Route 116 stops 0/3, no holes; Brennan "It looks good" |
+
 (more rows as they are confirmed)
+
+## Checked and not visible to players (INFO)
+- Tree cards buried in or floating over the ground (flatcheck.py): the largest cases (Rustboro, Mossdeep, Battle
+  Frontier east, Routes 118/119, Fallarbor) were found in the game-view pictures with each picture's camera: all
+  hidden inside forest canopy, under flat ground or over water where nothing is drawn.
+- "Tree art laid flat" (treeflat.py: a metatile that is a 3D tree in one cell and flat in another, 161 cases):
+  the 8 largest groups (Route 116 rows 19, Mauville row 19, Route 123, Safari Zone North, Route 119, Battle
+  Frontier east) show no flat painted tree in the game's view - the cells are under the canopy of the tree in
+  front (trees span two rows), plain grass, or sea. Matching by metatile number alone cannot tell these apart, so
+  the check is a pointer only; the Angled/Low picture review decides.
 
 ## Mesh checks, all maps (flatcheck.py, release build) - to be reviewed
 - Triangles drawn twice (exact): 47 maps; largest Mt Pyre outside 1,452, Petalburg Gym 1,140, Fortree City 1,000,
