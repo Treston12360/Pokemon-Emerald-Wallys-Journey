@@ -2012,3 +2012,7 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   sky), POL-41 (Route 119 belt trees, black box west of the Weather Institute).
 - 2026-11-29 15:02 Brennan: "close all four" - POL-2, POL-8, POL-28, POL-41 closed (none reproduced on v0.12.4).
 - 2026-11-29 15:03 Brennan: POL-37 (Emerald 3DS study) closed - "close it to". Polish list clear.
+- 2026-11-29 19:38 Brennan (Project Polish): "add this fix into project polish, when naming a pokemon the first letter
+  always makes itself lowercase even when you try uppercase. prioritize this and publish once fixed." - POL-68: the
+  capital keyboard page types capitals again (ec06267d had lowered it); to be published as v0.12.5. 19:40: "after fixing and
+  publishing, continue on project prism from where you left off".
