@@ -129,3 +129,11 @@ Pokemon Company"; sounds from Showdown, Veekun and The Sounds Resource), work ma
 (fetch single files with git sparse-checkout - never list blob sizes). cries/pokemon/latest/<id>.ogg = Showdown's
 (32,728 Hz; some 48,000 Hz), legacy/<id>.ogg = the GBA-era cries, the same as the game's own today (10,512 / 13,379 Hz,
 8-bit). Writes cries_compare.mp4 (9 Pokemon, today then Showdown) and cries.txt.
+
+## trainer_matches.py - P5: every trainer battle picture vs Black/White-style candidates
+    python3 -I trainer_matches.py REPO SMOGON_DIR OUTDIR
+SMOGON_DIR = sparse clone of smogon/sprites with src/_uncategorized/canonical/trainers/gen4, gen5 and
+noncanonical/trainers/gen5-7 checked out (all small). Kinds: OFFICIAL (same named character, B2W2), FAN (same named
+character, fan-made BW style - often a later outfit), CLASS (same trainer class in BW/B2W2, a different drawing), GEN4
+(not in BW: same character/class in DPPt/HGSS, DS style), NONE. Writes named.png, classes.png, gen4.png, matches.md
+(copied to docs/prism_reports/2026-11-29_trainer_matches.md). Varnell is left out (Treston's character).

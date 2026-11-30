@@ -178,4 +178,10 @@ anything until we have a finished product"
   10,512 Hz Gen 1-3 / 13,379 Hz later). Showdown's: 32,728 Hz (DS rate) for most; Pikachu and Sprigatito are 48,000 Hz
   from newer games and Sprigatito's is a different, much shorter cry (0.39 s vs today's 1.40 s). Loudness similar
   (mean -11 to -20 dB both). Waiting for Brennan to listen.
+- 18:4x P5 trainer pictures (pictures 44-46, docs/prism_reports/2026-11-29_trainer_matches.md): 181 pictures (Varnell
+  left out). 11 named characters have official B2W2 pictures (Hoenn leaders, Tate and Liza as two pictures, Wallace,
+  Steven); 7 have fan-made BW-style ones (Wally, Sidney, Shelly, Red, Blue x2, Anabel - mostly later outfits); 54 are
+  the same trainer class in BW/B2W2 (different drawings); 44 more exist only in Gen 4 DS games (Kanto leaders, Janine,
+  Bruno, Lance, Bug Catcher, Camper, ...); 65 have nothing (Aqua/Magma, Archie, Maxie, Brendan/May, Phoebe, Glacia,
+  Drake, Frontier Brains, triathletes, Expert, Kindler, Hex Maniac, ...). Asked Brennan which kinds to use.
 

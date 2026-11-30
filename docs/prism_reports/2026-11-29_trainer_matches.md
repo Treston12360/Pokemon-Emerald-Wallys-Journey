@@ -1,0 +1,187 @@
+# Trainer pictures vs Black/White style (181 pictures)
+
+CLASS 54 | FAN 7 | GEN4 44 | NONE 65 | OFFICIAL 11
+
+| picture | kind | candidate |
+|---|---|---|
+| aqua_admin_f | FAN | gen6/omegaruby-alphasapphire/Shelly.png |
+| aqua_admin_m | NONE |  |
+| aqua_grunt_f | NONE |  |
+| aqua_grunt_m | NONE |  |
+| aqua_leader_archie | NONE |  |
+| arena_tycoon_greta | NONE |  |
+| aroma_lady | GEN4 | gen4/diamond-pearl/Aroma_Lady.png |
+| aroma_lady_frlg | GEN4 | gen4/diamond-pearl/Aroma_Lady.png |
+| battle_girl | CLASS | gen5/black-white/Battle_Girl.png |
+| beauty | CLASS | gen5/black2-white2/Beauty.png |
+| beauty_frlg | CLASS | gen5/black2-white2/Beauty.png |
+| biker_frlg | CLASS | gen5/black-white/Biker.png |
+| bird_keeper | GEN4 | gen4/diamond-pearl/Bird_Keeper.png |
+| bird_keeper_frlg | GEN4 | gen4/diamond-pearl/Bird_Keeper.png |
+| black_belt | CLASS | gen5/black-white/Blackbelt.png |
+| black_belt_frlg | CLASS | gen5/black-white/Blackbelt.png |
+| brendan | NONE |  |
+| brendan_rs | NONE |  |
+| bug_catcher | GEN4 | gen4/diamond-pearl/Bug_Catcher.png |
+| bug_catcher_frlg | GEN4 | gen4/diamond-pearl/Bug_Catcher.png |
+| bug_maniac | NONE |  |
+| burglar_frlg | GEN4 | gen4/heartgold-soulsilver/Burglar.png |
+| camper | GEN4 | gen4/diamond-pearl/Camper.png |
+| camper_frlg | GEN4 | gen4/diamond-pearl/Camper.png |
+| champion_rival_frlg | FAN | gen7/sun-moon/Blue.png |
+| champion_steven_frlg | OFFICIAL | gen5/black2-white2/Steven.png |
+| champion_wallace | OFFICIAL | gen5/black2-white2/Wallace.png |
+| channeler_frlg | NONE |  |
+| collector | GEN4 | gen4/diamond-pearl/Collector.png |
+| collector_frlg | GEN4 | gen4/diamond-pearl/Collector.png |
+| cool_couple_frlg | NONE |  |
+| cool_trainer_f_frlg | CLASS | gen5/black-white/Ace_Trainer~F.png |
+| cool_trainer_m_frlg | CLASS | gen5/black-white/Ace_Trainer.png |
+| cooltrainer_f | CLASS | gen5/black-white/Ace_Trainer~F.png |
+| cooltrainer_m | CLASS | gen5/black-white/Ace_Trainer.png |
+| copycat | NONE |  |
+| crush_girl_frlg | NONE |  |
+| crush_kin_frlg | NONE |  |
+| cue_ball_frlg | NONE |  |
+| cycling_triathlete_f | NONE |  |
+| cycling_triathlete_f_frlg | NONE |  |
+| cycling_triathlete_m | NONE |  |
+| cycling_triathlete_m_frlg | NONE |  |
+| dome_ace_tucker | NONE |  |
+| dragon_tamer | GEN4 | gen4/diamond-pearl/Dragon_Tamer.png |
+| dragon_tamer_frlg | GEN4 | gen4/diamond-pearl/Dragon_Tamer.png |
+| elite_four_agatha_frlg | NONE |  |
+| elite_four_bruno_frlg | GEN4 | gen4/heartgold-soulsilver/Bruno.png |
+| elite_four_drake | NONE |  |
+| elite_four_glacia | NONE |  |
+| elite_four_lance_frlg | GEN4 | gen4/heartgold-soulsilver/Lance.png |
+| elite_four_lorelei_frlg | NONE |  |
+| elite_four_phoebe | NONE |  |
+| elite_four_sidney | FAN | gen6/omegaruby-alphasapphire/Sidney.png |
+| engineer_frlg | NONE |  |
+| expert_f | NONE |  |
+| expert_f_frlg | NONE |  |
+| expert_m | NONE |  |
+| expert_m_frlg | NONE |  |
+| factory_head_noland | NONE |  |
+| fisherman | CLASS | gen5/black-white/Fisherman.png |
+| fisherman_frlg | CLASS | gen5/black-white/Fisherman.png |
+| gamer_frlg | NONE |  |
+| gentleman | CLASS | gen5/black-white/Gentleman.png |
+| gentleman_frlg | CLASS | gen5/black-white/Gentleman.png |
+| guitarist | CLASS | gen5/black2-white2/Guitarist.png |
+| guitarist_frlg | CLASS | gen5/black2-white2/Guitarist.png |
+| hex_maniac | NONE |  |
+| hex_maniac_frlg | NONE |  |
+| hiker | CLASS | gen5/black-white/Hiker.png |
+| hiker_frlg | CLASS | gen5/black-white/Hiker.png |
+| interviewer | NONE |  |
+| interviewer_frlg | NONE |  |
+| janine | GEN4 | gen4/heartgold-soulsilver/Janine.png |
+| juggler_frlg | GEN4 | gen4/heartgold-soulsilver/Juggler.png |
+| kindler | NONE |  |
+| kindler_frlg | NONE |  |
+| lady | CLASS | gen5/black-white/Lady.png |
+| lady_frlg | CLASS | gen5/black-white/Lady.png |
+| lass | CLASS | gen5/black-white/Lass.png |
+| lass_frlg | CLASS | gen5/black-white/Lass.png |
+| leader_blaine_frlg | GEN4 | gen4/heartgold-soulsilver/Blaine.png |
+| leader_brawly | OFFICIAL | gen5/black2-white2/Brawly.png |
+| leader_brock_frlg | GEN4 | gen4/heartgold-soulsilver/Brock.png |
+| leader_erika_frlg | GEN4 | gen4/heartgold-soulsilver/Erika.png |
+| leader_flannery | OFFICIAL | gen5/black2-white2/Flannery.png |
+| leader_giovanni_frlg | GEN4 | gen4/heartgold-soulsilver/Giovanni.png |
+| leader_juan | OFFICIAL | gen5/black2-white2/Juan.png |
+| leader_koga_frlg | GEN4 | gen4/heartgold-soulsilver/Koga.png |
+| leader_lt_surge_frlg | GEN4 | gen4/heartgold-soulsilver/Lt._Surge.png |
+| leader_misty_frlg | GEN4 | gen4/heartgold-soulsilver/Misty.png |
+| leader_norman | OFFICIAL | gen5/black2-white2/Norman.png |
+| leader_roxanne | OFFICIAL | gen5/black2-white2/Roxanne.png |
+| leader_sabrina_frlg | GEN4 | gen4/heartgold-soulsilver/Sabrina.png |
+| leader_tate_and_liza | OFFICIAL | gen5/black2-white2/Tate.png, gen5/black2-white2/Liza.png |
+| leader_wattson | OFFICIAL | gen5/black2-white2/Wattson.png |
+| leader_winona | OFFICIAL | gen5/black2-white2/Winona.png |
+| leaf | NONE |  |
+| magma_admin | NONE |  |
+| magma_grunt_f | NONE |  |
+| magma_grunt_m | NONE |  |
+| magma_leader_maxie | NONE |  |
+| may | NONE |  |
+| may_rs | NONE |  |
+| ninja_boy | GEN4 | gen4/diamond-pearl/Ninja_Boy.png |
+| old_couple | NONE |  |
+| painter_frlg | NONE |  |
+| palace_maven_spenser | NONE |  |
+| parasol_lady | CLASS | gen5/black-white/Parasol_Lady.png |
+| parasol_lady_frlg | CLASS | gen5/black-white/Parasol_Lady.png |
+| picnicker | GEN4 | gen4/diamond-pearl/Picnicker.png |
+| picnicker_frlg | GEN4 | gen4/diamond-pearl/Picnicker.png |
+| pike_queen_lucy | NONE |  |
+| pokefan_f | CLASS | gen5/black-white/Poke__0301fan~F.png |
+| pokefan_f_frlg | CLASS | gen5/black-white/Poke__0301fan~F.png |
+| pokefan_m | CLASS | gen5/black-white/Poke__0301fan.png |
+| pokefan_m_frlg | CLASS | gen5/black-white/Poke__0301fan.png |
+| pokemaniac | GEN4 | gen4/heartgold-soulsilver/Poke__0301_Maniac.png |
+| pokemaniac_frlg | GEN4 | gen4/heartgold-soulsilver/Poke__0301_Maniac.png |
+| pokemon_breeder_f | CLASS | gen5/black-white/Poke__0301mon_Breeder~F.png |
+| pokemon_breeder_frlg | CLASS | gen5/black-white/Poke__0301mon_Breeder~F.png |
+| pokemon_breeder_m | CLASS | gen5/black-white/Poke__0301mon_Breeder.png |
+| pokemon_ranger_f | CLASS | gen5/black-white/Poke__0301mon_Ranger~F.png |
+| pokemon_ranger_f_frlg | CLASS | gen5/black-white/Poke__0301mon_Ranger~F.png |
+| pokemon_ranger_m | CLASS | gen5/black-white/Poke__0301mon_Ranger.png |
+| pokemon_ranger_m_frlg | CLASS | gen5/black-white/Poke__0301mon_Ranger.png |
+| professor_oak_frlg | NONE |  |
+| psychic_f | CLASS | gen5/black-white/Psychic~F.png |
+| psychic_f_frlg | CLASS | gen5/black-white/Psychic~F.png |
+| psychic_m | CLASS | gen5/black-white/Psychic.png |
+| psychic_m_frlg | CLASS | gen5/black-white/Psychic.png |
+| pyramid_king_brandon | NONE |  |
+| red | FAN | gen7/sun-moon/Red.png |
+| rich_boy | CLASS | gen5/black-white/Rich_Boy.png |
+| rich_boy_frlg | CLASS | gen5/black-white/Rich_Boy.png |
+| rival_early_frlg | GEN4 | gen4/heartgold-soulsilver/Blue.png |
+| rival_late_frlg | FAN | gen7/sun-moon/Blue.png |
+| rocker_frlg | NONE |  |
+| rocket_grunt_f_frlg | GEN4 | gen4/heartgold-soulsilver/Rocket_Grunt~F.png |
+| rocket_grunt_m_frlg | GEN4 | gen4/heartgold-soulsilver/Rocket_Grunt.png |
+| ruin_maniac | GEN4 | gen4/diamond-pearl/Ruin_Maniac.png |
+| ruin_maniac_frlg | GEN4 | gen4/diamond-pearl/Ruin_Maniac.png |
+| running_triathlete_f | NONE |  |
+| running_triathlete_f_frlg | NONE |  |
+| running_triathlete_m | NONE |  |
+| running_triathlete_m_frlg | NONE |  |
+| sailor | GEN4 | gen4/diamond-pearl/Sailor.png |
+| sailor_frlg | GEN4 | gen4/diamond-pearl/Sailor.png |
+| salon_maiden_anabel | FAN | gen7/sun-moon/Anabel.png |
+| school_kid_f | CLASS | gen5/black-white/School_Kid~F.png |
+| school_kid_f_frlg | CLASS | gen5/black-white/School_Kid~F.png |
+| school_kid_m | CLASS | gen5/black-white/School_Kid.png |
+| school_kid_m_frlg | CLASS | gen5/black-white/School_Kid.png |
+| scientist_frlg | CLASS | gen5/black-white/Scientist.png |
+| sis_and_bro | NONE |  |
+| sis_and_bro_frlg | NONE |  |
+| sr_and_jr | NONE |  |
+| sr_and_jr_frlg | NONE |  |
+| steven | OFFICIAL | gen5/black2-white2/Steven.png |
+| super_nerd_frlg | GEN4 | gen4/heartgold-soulsilver/Super_Nerd.png |
+| swimmer_f | CLASS | gen5/black-white/Swimmer~F.png |
+| swimmer_f_frlg | CLASS | gen5/black-white/Swimmer~F.png |
+| swimmer_m | CLASS | gen5/black-white/Swimmer.png |
+| swimmer_m_frlg | CLASS | gen5/black-white/Swimmer.png |
+| swimming_triathlete_f | NONE |  |
+| swimming_triathlete_f_frlg | NONE |  |
+| swimming_triathlete_m | NONE |  |
+| swimming_triathlete_m_frlg | NONE |  |
+| tamer_frlg | NONE |  |
+| tuber_f | GEN4 | gen4/diamond-pearl/Tuber~F.png |
+| tuber_f_frlg | GEN4 | gen4/diamond-pearl/Tuber~F.png |
+| tuber_m | GEN4 | gen4/diamond-pearl/tuber.png |
+| tuber_m_frlg | GEN4 | gen4/diamond-pearl/tuber.png |
+| twins | CLASS | gen5/black-white/Twins.png |
+| twins_frlg | CLASS | gen5/black-white/Twins.png |
+| wally | FAN | gen6/omegaruby-alphasapphire/Wally.png |
+| wally_frlg | NONE |  |
+| young_couple | GEN4 | gen4/diamond-pearl/Young_Couple.png |
+| young_couple_frlg | GEN4 | gen4/diamond-pearl/Young_Couple.png |
+| youngster | CLASS | gen5/black-white/Youngster.png |
+| youngster_frlg | CLASS | gen5/black-white/Youngster.png |
