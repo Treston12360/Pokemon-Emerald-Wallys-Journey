@@ -142,3 +142,23 @@ known matrix.
 | `holedeep.py` | close look at the holes of one picture: `holedeep.py NN NAME [--box x0 y0 x1 y1] [--cells MAP x0 x1 z0 z1] [--line MAP x/z VALUE LO HI]` prints the hole's outline (open edges), the triangles in a tile range, and what stands in a wall line (0 triangles = nothing closes it). |
 | `holelist.py` | `holelist.py NN ...` prints the analysed holes of batch results, short form. |
 | `emptycells.py` | `emptycells.py NN ... --json OUT` lists map tiles with nothing drawn over them at all (missing ground). Tree cards are not counted (only the tree-cell ground). |
+| `qamulti.py` | `qamulti.py RES PLAN WORKDIR OUTSTEM`: runs the per-batch check over a results folder of small re-run batches (e.g. the Battle Frontier rooms, one room per game run) and merges them into one flat result (`frontier.json`/`.md`); `qabatch.py summary` includes `frontier.json`, labelled "frontier". |
+| `beltkeep.py` | keeps hard links of every picture's belt mesh while a run goes (`run_all.sh` deletes the belts of pictures without holes), for the deep inspection. |
+| `deepcheck.py` | the deep inspection of one map (`tools/qa/deep_map.sh`: 3 camera angles x 2 sizes): `loop` checks each results folder once (holes from the mesh, every checker finding looked for in every picture), `report` writes `auto.md`, `poi` cuts close-ups of chosen spots from every folder. |
+| `fillshow.py` | which picture pixels show a run-on ground fill (fill_poke, the "green wedge") as the front surface: close-ups as drawn and with those pixels outlined. |
+| `cmp1440.py` | the 2560x1440 pass against the 1920x1080 pass, stop by stop: new / gone openings, new ones explained from the mesh and checked at the 1080 camera; writes `/home/claude/qa/geom/res1440.md`. |
+| `beltrecheck.py` | redoes the hole explanations that involve the belt with the belt rounded as the game draws it. |
+
+## 10. Facts found 2026-11-30 (so the numbers can be trusted)
+
+- **The belt dump is not rounded.** `voxel_gl.c` writes `WJPC_DUMP_BELT` before `MeshSetQuantised` rounds the belt
+  to 1/512 tile for drawing (the map dumps are written after rounding). `holecheck.py` now rounds the belt the same
+  way (`BELT_QUANTISE`); the 63 earlier belt holes were re-checked with it: no verdict changed.
+- **Pictures are drawn at 3840x2160 in both gap-test passes** (Brennan's settings) and saved at 1920x1080 or
+  2560x1440 (the `.mvp` render size). A 1080 picture's pixel is 2 x 2 drawn samples (`holecheck.Raster` uses
+  exactly those points); a 1440 pixel is 1.5 x 1.5.
+- A finer check that wants to include the game's own sample points must use an odd multiple of them (3x: the
+  points (k + 0.5) / 3s include (j + 0.5) / s); 8x does not contain them.
+- `WJPC_EDGE_DUMP` lines from `EdgeOverBelt` give **world** tiles; one log holds several map builds in a row (see
+  deep.md, Route 116 / Route 115 east edge, for how to tell them apart).
+

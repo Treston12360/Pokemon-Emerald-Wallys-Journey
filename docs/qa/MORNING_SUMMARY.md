@@ -23,6 +23,10 @@ game (the Windows .exe, 3D on) with its existing test switches, and from separat
    the sky at the top of the picture (the edge of the world) - SUSPECTED, for you to judge.
 6. **Whole Hoenn gap test again at 2560x1440**: running (results added when finished).
 
+## Regression testing is exact here
+The same run 5 hours apart gave byte-identical pictures (29 stops). Comparing a new build with approved reference
+pictures can be pixel-exact on this machine: any change is real. (References are only saved when you approve them.)
+
 ## The main findings (CONFIRMED: really there, from the pictures and the mesh numbers)
 The holes come from a few patterns - fixing one pattern in the 3D builder should fix all of its holes:
 - **A. Map edge over the far background ring with no wall** - sky shows through. Biggest: Route 115's east edge

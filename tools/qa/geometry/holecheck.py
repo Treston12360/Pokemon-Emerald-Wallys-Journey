@@ -76,6 +76,9 @@ def load_frame(shots, name):
                 belt=base + '.belt' if os.path.exists(base + '.belt') else None)
 
 
+BELT_QUANTISE = True     # draw the belt as the game does (rounded to 1/512); False = as dumped
+
+
 class Scene:
     """All triangles drawn on one frame, in world tiles."""
 
@@ -97,6 +100,13 @@ class Scene:
         if fr['belt']:
             raw = np.fromfile(fr['belt'], '<f4')
             raw = raw[:raw.size // 18 * 18].reshape(-1, 3, 6).astype(np.float64)
+            if BELT_QUANTISE:
+                # voxel_gl.c writes WJPC_DUMP_BELT from the belt's vertices *before* MeshSetQuantised rounds them to
+                # 1/512 tile for drawing (the map dumps are written after): round them the same way here
+                # (QuantisePos: floor(v * 512 + 0.5) / 512, in float32)
+                q = raw[:, :, 0:3].astype(np.float32)
+                raw[:, :, 0:3] = (np.floor(q * np.float32(512.0) + np.float32(0.5)) / np.float32(512.0)).astype(
+                    np.float64)
             self._add(raw, 'belt', 'belt', fr['bsx'], fr['bsz'], P, UV, src, tri, kind)
         self.P = np.concatenate(P)
         self.UV = np.concatenate(UV)

@@ -81,3 +81,8 @@
   ground visibly ends against the sky. 2560x1440 Hoenn gap pass started.
 - 02:4x Disk: deleted my own old scratch test folders in /tmp from the Polish and Prism work (results long
   delivered) - 14 GB free.
+- 03:50 **Phase 5 finding: the game renders exactly the same every run here.** Batch 2 (Pacifidlog, Routes
+  101-104, Verdanturf; 29 stops) was run again 5 hours later with the same build: every picture is byte-identical
+  (same fixed clock, same script timing, software drawing). So a visual regression test can be exact - any changed
+  pixel is a real change, nothing to mask (falling leaves, water and people repeat exactly). This holds on this
+  test machine; a graphics card can differ by a pixel here and there.

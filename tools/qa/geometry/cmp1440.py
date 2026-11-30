@@ -2,7 +2,7 @@
 """cmp1440.py - Project QA: compare the 2560x1440 gap-test pass with the 1920x1080 pass, stop by stop.
 
 usage: cmp1440.py batch NN [NN ...]   compare these finished 1440 batches
-       cmp1440.py loop [--order 00-33]  poll for finished 1440 batches (post.done) and do each once
+       cmp1440.py loop [--order 00-33]  poll for finished 1440 batches ('finished') and do each once
        cmp1440.py summary               rebuild OUT/../res1440.md only
 
 Both passes use the same plan (/home/claude/qa/plan: same stops, same picture names) and the same game build, so a
@@ -41,6 +41,7 @@ REPO = qabatch.REPO
 log = qabatch.log
 BIG = qabatch.BIG_EDGE
 TOL = 6          # px at 1440 a box is grown by before matching
+SCALE = 2560 / 1920.0   # picture size of the 1440 pass over the 1080 pass (--scale)
 
 
 def openings(v):
@@ -150,14 +151,9 @@ def do_batch(nn, r14, r10, plan, geom, out):
     both = [n for n in g14 if n in g10]
     res['only_1440'] = sorted(n for n in g14 if n not in g10)
     res['only_1080'] = sorted(n for n in g10 if n not in g14)
-    S = 2560 / 1920.0
-    for name in both:      # the scale between the passes, from the two cameras' render sizes
-        try:
-            S = holecheck.load_frame(os.path.join(B14, 'shots'), name)['RW'] / float(
-                holecheck.load_frame(os.path.join(B10, 'shots'), name)['RW'])
-            break
-        except Exception:      # noqa: BLE001
-            continue
+    # the scale between the passes' pictures (gap boxes are in saved-picture pixels). Not the cameras' render sizes:
+    # Brennan's settings draw both passes at 3840x2160 and save them at 1920x1080 / 2560x1440
+    S = SCALE
     res['scale'] = S
     new_by_pic = {}
     for name in both:
@@ -322,7 +318,10 @@ def main():
     ap.add_argument('--out', default='/home/claude/qa/geom/res1440')
     ap.add_argument('--order', default='00-33')
     ap.add_argument('--poll', type=int, default=120)
+    ap.add_argument('--scale', type=float, default=2560 / 1920.0)
     a = ap.parse_args()
+    global SCALE
+    SCALE = a.scale
     md = os.path.join(a.geom, 'res1440.md')
     os.makedirs(os.path.join(a.geom, 'tmp'), exist_ok=True)
     if a.cmd == 'batch':
@@ -338,13 +337,13 @@ def main():
             todo = []
             for nn in order:
                 j = os.path.join(a.out, 'batch%02d.json' % nn)
-                pd = os.path.join(a.r1440, 'batch%02d' % nn, 'post.done')
+                pd = os.path.join(a.r1440, 'batch%02d' % nn, 'finished')   # (post_all runs only after the pass)
                 if os.path.exists(j) and (not os.path.exists(pd) or os.path.getmtime(j) > os.path.getmtime(pd)):
                     continue
                 todo.append(nn)
             if not todo:
                 break
-            ready = [nn for nn in todo if os.path.exists(os.path.join(a.r1440, 'batch%02d' % nn, 'post.done'))]
+            ready = [nn for nn in todo if os.path.exists(os.path.join(a.r1440, 'batch%02d' % nn, 'finished'))]
             if not ready:
                 pl = os.path.join(a.r1440, 'progress.log')
                 if os.path.exists(pl) and 'all batches done' in open(pl).read():

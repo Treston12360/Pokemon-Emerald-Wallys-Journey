@@ -14,9 +14,8 @@ folder: for one results folder LABEL (e.g. 1920x1080_angle0), once its batches a
      camera, map origins and belt), close-ups into /home/claude/qa/geom/crops/<map name>/LABEL/;
   3. for every checker finding: on which pictures it is inside the picture and not covered by something nearer
      (drawn with the picture's own camera), with its pixel;
-  4. the belt (far ground ring) of each picture: corners off the game's 1/512 grid near the map (the cause of the
-     Route 113 hairline crack in the first pass). Needs the belts kept by beltkeep.py (post_all.sh deletes the
-     belts of pictures without holes).
+  4. the belt (far ground ring) of each picture is drawn too, also where the gap test found nothing: needs the belts
+     kept by beltkeep.py (run_all.sh deletes the belts of pictures without holes).
   -> OUT/LABEL.json
 report: merges OUT/*.json into OUT/auto.md (tables used to write the deep report by hand) and cuts close-ups of the
   main findings, one per folder where the spot is in view, with shotpos.py's projection, into the crops folder.
@@ -132,7 +131,25 @@ def do_folder(deep, label, key, out, belts):
                 log('%s geomcheck %d findings, %d kept' % (label, len(F), len(sel)))
                 del F
             G = json.load(open(gpath))['findings']
-            holes, hn = qabatch.analyse_holes(B, dump, [key], by_name, crops, nn, alpha)
+            # openings reaching the picture's top edge are the sky above the horizon at the lower camera angles:
+            # listed, not drawn from the mesh (slow and nothing to explain); the rest are analysed
+            g0 = json.load(open(os.path.join(B, 'gaps.json')))
+            top, sub = [], {}
+            for nm, v in g0.items():
+                v = dict(v)
+                for e in v.get('edge_areas', []):
+                    if e[2] == 0:
+                        top.append(dict(shot=nm, kind='edge_area', box=e[1:5], gap_px=e[0], home=key, skipped=True,
+                                        top_edge=True, samples=[dict(verdict='skipped')],
+                                        text='Reaches the top edge of the picture: the sky above the horizon.'))
+                v['edge_areas'] = [e for e in v.get('edge_areas', []) if e[2] != 0]
+                sub[nm] = v
+            fb = os.path.join(tmp, 'B')
+            os.makedirs(fb)
+            os.symlink(os.path.join(B, 'shots'), os.path.join(fb, 'shots'))
+            json.dump(sub, open(os.path.join(fb, 'gaps.json'), 'w'))
+            holes, hn = qabatch.analyse_holes(fb, dump, [key], by_name, crops, nn, alpha)
+            holes += top
             res['notes'] += hn
             for hh in holes:
                 hh['batch'] = nn
@@ -229,8 +246,14 @@ def report(deep, key, out, top):
     # holes, grouped by place
     L.append('\n## Gap-test holes by place (map cells x, height, z; row = z - height)\n')
     groups = []
+    sky = {}
     for lab in labs:
         for hh in R[lab]['holes']:
+            if hh.get('top_edge') or (hh['kind'] == 'edge_area' and hh['box'][1] == 0):
+                # an opening reaching the picture's top edge: at the lower camera angles the sky above the horizon
+                # (listed apart, checked by eye from the pictures)
+                sky.setdefault(lab, []).append(hh)
+                continue
             if hh.get('skipped'):
                 continue
             pt, g, best = hole_point(hh)
@@ -264,6 +287,15 @@ def report(deep, key, out, top):
         if it0['hh'].get('crop'):
             L.append('- crop: `%s`' % it0['hh']['crop'])
         L.append('')
+    L.append('\n## Openings at the top edge of the picture (sky above the horizon at low camera angles)\n')
+    for lab in labs:
+        v = sky.get(lab, [])
+        if v:
+            big = max(v, key=lambda hh: hh['gap_px'])
+            L.append('- %s: %d on %d pictures, biggest %d px (%s %s)' % (
+                lab, len(v), len(set(hh['shot'] for hh in v)), big['gap_px'], big['shot'], big['box']))
+        else:
+            L.append('- %s: none' % lab)
     # findings: where seen
     L.append('\n## Checker findings: in which pictures each is in view and not covered\n')
     order = sorted(F.values(), key=lambda f: -f['score'])
@@ -293,17 +325,11 @@ def report(deep, key, out, top):
                     line += '; crop `%s`' % cp
             L.append(line)
         L.append('')
-    # belt
-    L.append('\n## Belt corners off the 1/512 grid near the map (per picture)\n')
-    for lab in labs:
-        bs = R[lab]['belts']
-        if not bs:
-            L.append('- %s: no belts kept' % lab)
-            continue
-        offs = {k: v for k, v in bs.items() if v['offgrid_near']}
-        L.append('- %s: %d belts checked, %d with off-grid corners near the map%s' % (
-            lab, len(bs), len(offs), ('; e.g. ' + '; '.join('%s: %d, %s' % (k, v['offgrid_near'], v['sample'][:4])
-                                                          for k, v in list(offs.items())[:4])) if offs else ''))
+    # belt: the dump is written before the game rounds the belt to 1/512 (voxel_gl.c), so 'off-grid' corners in
+    # the dump say nothing; holecheck rounds the belt as the game does before drawing it
+    L.append('\n## Belt\n')
+    L.append('- belts kept (drawn in the hole and finding checks): ' + ', '.join(
+        '%s %d' % (lab, len(R[lab]['belts'])) for lab in labs))
     L.append('\n## Seams (checker)\n')
     for s in G['seams']:
         L.append('- %s' % json.dumps(s))
@@ -354,7 +380,9 @@ def poi(deep, key, out, pois, size_1080=(480, 360)):
                 cw = int(size_1080[0] * im.size[0] / 1920)
                 ch = int(size_1080[1] * im.size[0] / 1920)
                 cx, cy = px * sx, py * sy
-                box = (int(cx) - cw // 2, int(cy) - ch // 2, int(cx) - cw // 2 + cw, int(cy) - ch // 2 + ch)
+                bx0 = min(max(0, int(cx) - cw // 2), im.size[0] - cw)      # kept inside the picture
+                by0 = min(max(0, int(cy) - ch // 2), im.size[1] - ch)
+                box = (bx0, by0, bx0 + cw, by0 + ch)
                 c = im.crop(box)
                 dr = ImageDraw.Draw(c)
                 for n2, (x, y, z) in pois.items():

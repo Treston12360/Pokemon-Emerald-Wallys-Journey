@@ -13,7 +13,10 @@ compare: per camera stop, the picture is compared with the reference in 16x16 bl
 block). Blocks that also change between two runs of the same build (the noise file: falling ash, water, flowers,
 people walking, the follower) are ignored. A stop is CHANGED when changed blocks remain; every change is SUSPECTED
 until a person looks (it may be an intended improvement). Writes OUT_JSON and NAME.diff.jpg (reference | new |
-changed blocks in red) next to the run's picture."""
+changed blocks in red) next to the run's picture.
+
+Measured 2026-11-30: on the test machine (software drawing, fixed clock) the same build and script give byte-identical
+pictures (29 stops, two runs 5 hours apart), so the noise file is empty there and any changed block is a real change."""
 import glob
 import json
 import os
