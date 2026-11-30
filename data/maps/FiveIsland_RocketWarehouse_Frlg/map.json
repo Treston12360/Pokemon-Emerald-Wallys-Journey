@@ -198,9 +198,26 @@
       "elevation": 3,
       "dest_map": "MAP_FIVE_ISLAND_MEADOW",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 22,
+      "y": 4,
+      "elevation": 3,
+      "dest_map": "MAP_FIVE_ISLAND_ARIA_BAY",
+      "dest_warp_id": "0"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 22,
+      "y": 7,
+      "elevation": 3,
+      "var": "VAR_ARIA_STORY",
+      "var_value": "48",
+      "script": "Aria_Ch12b_Stairs"
+    }
+  ],
   "bg_events": [
     {
       "type": "sign",

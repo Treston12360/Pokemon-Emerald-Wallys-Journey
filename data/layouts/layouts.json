@@ -8168,6 +8168,19 @@
       "layout_version": "frlg"
     },
     {
+      "id": "LAYOUT_FIVE_ISLAND_ARIA_BAY",
+      "name": "FiveIsland_AriaBay_Layout",
+      "width": 50,
+      "height": 36,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_AriaBayGeneral",
+      "secondary_tileset": "gTileset_AriaBayFacility",
+      "border_filepath": "data/layouts/FiveIsland_AriaBay/border.bin",
+      "blockdata_filepath": "data/layouts/FiveIsland_AriaBay/map.bin",
+      "layout_version": "emerald"
+    },
+    {
       "id": "LAYOUT_FOUR_ISLAND_ICEFALL_CAVE_ENTRANCE",
       "name": "FourIsland_IcefallCave_Entrance_Layout",
       "width": 30,

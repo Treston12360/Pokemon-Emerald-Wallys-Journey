@@ -732,6 +732,7 @@ gStdScripts_End::
 	.include "data/maps/SixIsland_PatternBush_Frlg/scripts.inc"
 	.include "data/maps/SixIsland_AlteringCave_Frlg/scripts.inc"
 	.include "data/maps/PokemonLeague_Vault/scripts.inc"
+	.include "data/maps/FiveIsland_AriaBay/scripts.inc"
 	.include "data/maps/NavelRock_Exterior_Frlg/scripts.inc"
 	.include "data/maps/TrainerTower_1F_Frlg/scripts.inc"
 	.include "data/maps/TrainerTower_2F_Frlg/scripts.inc"
@@ -1070,6 +1071,7 @@ gStdScripts_End::
 	.include "data/scripts/aria_ch9.inc"
 	.include "data/scripts/aria_ch11.inc"
 	.include "data/scripts/aria_ch12.inc"
+	.include "data/scripts/aria_ch12b.inc"
 	.include "data/scripts/hall_of_fame.inc"
 	.include "data/scripts/hall_of_fame_frlg.inc"
 

@@ -1550,3 +1550,27 @@ const struct Tileset gTileset_HallOfFame =
     .callback = NULL,
 };
 
+
+// Project ARIA: the holding bay. Emerald's General + Facility tiles, metatiles and animation, with the
+// Void recolour (docs/kanto_mockups/bay_schemes.png). Only the bay uses these.
+const struct Tileset gTileset_AriaBayGeneral =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_General,
+    .palettes = gTilesetPalettes_AriaBayGeneral,
+    .metatiles = gMetatiles_General,
+    .metatileAttributes = gMetatileAttributes_General,
+    .callback = InitTilesetAnim_General,
+};
+
+const struct Tileset gTileset_AriaBayFacility =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Facility,
+    .palettes = gTilesetPalettes_AriaBayFacility,
+    .metatiles = gMetatiles_Facility,
+    .metatileAttributes = gMetatileAttributes_Facility,
+    .callback = NULL,
+};

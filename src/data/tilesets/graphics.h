@@ -3038,3 +3038,45 @@ const u16 ALIGNED(4) gTilesetPalettes_General_Frlg[][16] =
 
 const u32 gTilesetTiles_General_Frlg[] = INCGFX_U32("data/tilesets/primary/general_frlg/tiles.png", ".4bpp.smol");
 
+
+// Project ARIA: the holding bay (Void recolour; tiles shared with Emerald)
+const u16 ALIGNED(4) gTilesetPalettes_AriaBayGeneral[][16] =
+{
+    INCGFX_U16("data/tilesets/aria_bay/general_00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/aria_bay/general_01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/aria_bay/general_02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/aria_bay/general_03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/aria_bay/general_04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/aria_bay/general_05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/aria_bay/general_06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/aria_bay/general_07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/aria_bay/general_08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/aria_bay/general_09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/aria_bay/general_10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/aria_bay/general_11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/aria_bay/general_12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/aria_bay/general_13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/aria_bay/general_14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/aria_bay/general_15.pal", ".gbapal"),
+};
+
+// Project ARIA: the holding bay (Void recolour; tiles shared with Emerald)
+const u16 ALIGNED(4) gTilesetPalettes_AriaBayFacility[][16] =
+{
+    INCGFX_U16("data/tilesets/aria_bay/facility_00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/aria_bay/facility_01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/aria_bay/facility_02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/aria_bay/facility_03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/aria_bay/facility_04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/aria_bay/facility_05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/aria_bay/facility_06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/aria_bay/facility_07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/aria_bay/facility_08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/aria_bay/facility_09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/aria_bay/facility_10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/aria_bay/facility_11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/aria_bay/facility_12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/aria_bay/facility_13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/aria_bay/facility_14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/aria_bay/facility_15.pal", ".gbapal"),
+};

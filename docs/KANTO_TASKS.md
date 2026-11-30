@@ -259,6 +259,17 @@ Owner's handoff list for the Kanto expansion. To hand work to any AI, say:
       panel, vault (8 sealed DRAFT labels + Orb), Hall of Fame ending from the vault, Indigo wake-up call, Ferry
       Ticket, Seagallop to Five Island, Route 22 gate closed at story 43. Fixed on the way: Kanto Hall of Fame
       record hung forever (field_effect.c), Hall of Fame floor was ice, Lance respawned.
+      **Ch. 12 part 1 built + 2D-tested 2026-11-30** (`tools/aria_ch12_build.py`): Varnell in his office at the
+      Five Island warehouse, the handover (Orb removed, story 47), Blue's approved call as you walk out, Blue arrives
+      (48) and waits inside.
+      **Ch. 12 part 2 built 2026-11-30** (`tools/aria_ch12b_build.py`, overnight, DRAFT, picture for the owner at
+      the code phrase): FireRed's 3x3 Rocket Hideout stairs appear in Varnell's office from story 48; at the office
+      door Blue says there was never a lower floor (49); the stairs lead to the **holding bay** - the owner-seen
+      mockup `docs/kanto_mockups/bay2.py` grid, Void recolour as two new bay-only tilesets (Emerald tiles, new
+      palettes in `data/tilesets/aria_bay/`), a wall doorway left of the core as the way back up, the four
+      legendaries standing in their tanks, a log on each tank, the "Good night, Aria." terminal; the confrontation
+      with the owner's four lines kept exact and the reveal (50). NOT built: tank pulse, Red Alert, fluid tint on
+      the legendaries, ch. 13-14.
 - **Owner 2026-11-30 01:39 (standing, overnight):** publish v0.12.8 after the ch. 11 test, then work on **items
   (S-ITEMS + Mega swap) and K7 Kanto in 3D without stopping** until the owner says the code phrase "I'm awake".
   When K7 feels done: one last **visual audit of every Kanto location** (every building inside, every route,

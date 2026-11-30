@@ -8,8 +8,8 @@ Aria_Ch12_Return::
 Aria_Ch12_WarehouseOnTransition::
 	setflag FLAG_TEMP_11
 	setflag FLAG_TEMP_12
-	goto_if_ge VAR_ARIA_STORY, 49, Aria_Ch12_Return
 	setflag FLAG_TEMP_13          @ Gideon (FireRed's post-game scientist) is not there during the story
+	goto_if_ge VAR_ARIA_STORY, 49, Aria_Ch12_Return   @ TODO ch. 14: let Gideon back once the story is over
 	goto_if_eq VAR_ARIA_STORY, 48, Aria_Ch12_BlueIn
 	goto_if_lt VAR_ARIA_STORY, 46, Aria_Ch12_Return
 	clearflag FLAG_TEMP_11        @ Varnell in his office (46, 47)
