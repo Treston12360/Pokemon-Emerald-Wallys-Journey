@@ -244,6 +244,8 @@ Pokémon Center**, not at home. PokéNav: Varnell, a little too eager, sends a t
   scans your pass and the wall slides open (the wall tiles turn into a doorway). Varnell's directions line (owner OK 2026-11-30):
   "The vault door is hidden in the Hall of Fame. Left wall, beside the middle pillar. Hold the pass up to the panel
   there." It goes **right before** his locked last line.
+- **The ticket (owner 2026-11-30):** a **new key item from Varnell**; the Seagallop ferry from Vermilion only goes to
+  **Five Island** with it until the finale (no Tri-Pass / Rainbow Pass yet).
 - **Vault case labels (owner 2026-11-30): yes** — each sealed case has a short label of what the League seized
   from Rocket (DRAFT lines, owner approves).
 
