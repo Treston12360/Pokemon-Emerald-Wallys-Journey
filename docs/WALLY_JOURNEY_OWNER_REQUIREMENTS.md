@@ -2082,3 +2082,4 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   still wrong. Needs to be even around the whole mountain" -> v7: levels are rings counted in from the shore on every
   side (one level a ring, same peak ~108 px), south drops spread over a whole row so nothing folds (the dark boxes were
   folded-under ground). New test tools/qa/foldcheck.py. Sent for his OK, not pushed to relief.bin.
+- 2026-11-30 13:10 Brennan on v7 (even rings): "Much better" -> put in pc_data/voxel/relief.bin.
