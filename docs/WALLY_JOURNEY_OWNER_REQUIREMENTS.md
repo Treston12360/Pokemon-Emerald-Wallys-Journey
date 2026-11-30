@@ -2042,3 +2042,8 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   multiple camera angles and elevations; keep art style, terrain, layout, lighting, gameplay; crisp pixel art (no
   blur, bilinear smoothing, stretching); the 3D toggle must give a cohesive 3D world. End: a region audit report
   (every issue, location, class, cause, fix, verification; and what could not be fixed and why).
+- 2026-11-30 06:2x Brennan, after the overnight QA results: hole fixes - "Yes, start with A and B" (map edge over the
+  far ring with no wall; height step at a seam between maps with no face), full before/after pictures for every
+  affected map; test aids - "Yes, add all 5" (test camera that turns, exact camera dump, hold-still switch, frame
+  timing per map, texture/light lookup; off in normal play); order - "QA first for now until I say work on Project
+  Prism, only work on it yourself don't use the helper for now" (helper stopped; Prism stays paused).
