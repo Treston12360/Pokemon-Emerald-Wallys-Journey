@@ -1,6 +1,9 @@
 // Wally's Journey: persistent progression and observed-only rival memory.
 // Uses saved Emerald variable IDs; does not inspect the player's hidden party.
 #include "global.h"
+#ifdef PORTABLE
+extern char *getenv(const char *name);   // (file scope: a block-scope one breaks later implicit uses)
+#endif
 #include "pokedex.h"
 #include "main.h"
 #include "palette.h"
@@ -1235,7 +1238,6 @@ enum WallySeason WallyJourney_GetSeason(void)
 #ifdef PORTABLE
     {
         // Test harness only: WJPC_TEST_SEASON=0..3 (spring, summer, autumn, winter) fixes the season.
-        extern char *getenv(const char *name);
         static s32 sTestSeason = -2;
         if (sTestSeason == -2)
         {
