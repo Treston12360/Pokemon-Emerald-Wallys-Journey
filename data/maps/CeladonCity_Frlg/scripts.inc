@@ -1,9 +1,11 @@
 CeladonCity_Frlg_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, CeladonCity_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, Aria_Ch6_CeladonOnFrame
 	.byte 0
 
 CeladonCity_OnTransition::
 	setworldmapflag FLAG_WORLD_MAP_CELADON_CITY
+	call Aria_Ch6_CeladonOnTransition
 	end
 
 CeladonCity_EventScript_LittleGirl::

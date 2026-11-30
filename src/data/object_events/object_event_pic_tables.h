@@ -1638,6 +1638,10 @@ static const struct SpriteFrameImage sPicTable_Janine[] = {
     overworld_ascending_frames(gObjectEventPic_Janine, 2, 4),
 };
 
+static const struct SpriteFrameImage sPicTable_Mimi[] = {
+    overworld_ascending_frames(gObjectEventPic_Mimi, 2, 4),
+};
+
 static const struct SpriteFrameImage sPicTable_AriaTear[] = {
     obj_frame_tiles(gObjectEventPic_AriaTear),
 };

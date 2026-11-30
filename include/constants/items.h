@@ -1055,6 +1055,9 @@ enum __attribute__((packed)) Item
     ITEM_SS_ANNE_TICKET = 876, // Project ARIA ch. 0: Birch's ticket for the S.S. Anne (Norman's Briney ticket stays ITEM_SS_TICKET)
     ITEM_RIFT_SCANNER = 877, // Project ARIA ch. 1: Varnell's device (name owner-approved); use is added with ch. 2
     ITEM_CALIBRATION_LENS = 878, // Project ARIA ch. 4: does what FireRed's Silph Scope did (see GHOSTS_REVEALED)
+    ITEM_ROCKET_INVENTORY = 879, // Project ARIA 8b: Rocket's inventory record (Rocket Hideout), for Varnell
+    ITEM_TRANSFER_PASS = 880, // Project ARIA 10b: Varnell's (forged) League transfer pass for the vault
+    ITEM_FERRY_TICKET = 881, // Project ARIA ch. 11: Varnell's Seagallop ticket to Five Island
 
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,

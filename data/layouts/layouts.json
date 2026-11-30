@@ -7193,6 +7193,19 @@
       "layout_version": "frlg"
     },
     {
+      "id": "LAYOUT_POKEMON_LEAGUE_VAULT",
+      "name": "PokemonLeague_Vault_Layout",
+      "width": 11,
+      "height": 11,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_BuildingFrlg",
+      "secondary_tileset": "gTileset_HallOfFame",
+      "border_filepath": "data/layouts/PokemonLeague_Vault/border.bin",
+      "blockdata_filepath": "data/layouts/PokemonLeague_Vault/map.bin",
+      "layout_version": "frlg"
+    },
+    {
       "id": "LAYOUT_ROUTE21_SOUTH",
       "name": "Route21_South_Layout",
       "width": 24,

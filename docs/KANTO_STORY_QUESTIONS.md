@@ -22,6 +22,32 @@ No question blocks writing other chapters' drafts. See
 4. **2026-11-16 — S-ARIA-OWNER-APPROVAL-AND-IMPLEMENTATION / finale:** Approve/edit the precise dialogue for Kiyoshi's attempted rescue, the low-key Lavender resident, Blue's final warning and Varnell's decision to jump. The **locked** psychology is rescue urgency: he thinks Aria's recorded death is imminent, and his jump—not any earlier shaking—causes the collapse. Draft cutscene uses only existing assets; exact map floor/tiles, scene rendering and available effects must be verified.
 5. **2026-11-16 — S-ARIA-OWNER-APPROVAL-AND-IMPLEMENTATION / battle and aftermath:** Confirm Varnell's remaining final-team slots and how the captive legendary Pokémon are released/available for later encounters. These do not alter the locked tragedy.
 
+### Story gap list (full re-read 2026-11-29, for Treston)
+Re-read: KANTO_PROJECT_ARIA, KANTO_SCRIPT, KANTO_CH6_DRAFT, KANTO_NARRATIVE_AUDIT, KANTO_CONTINUITY_SOLUTIONS_DRAFT,
+KANTO_NARRATIVE_SCENES_DRAFT, KANTO_STORY_QA_MATRIX, KANTO_TASKS. In game: ch. 0-5 (Erika's battle uses FireRed's
+team until L4). Drafted, waiting for answers: ch. 6 (4 questions in KANTO_CH6_DRAFT.md).
+**Only one line of outline (no scenes yet):**
+- Ch. 7 Fuchsia: what Blue found; the Safari side quest; why Janine was away; **what reopens Cycling Road**.
+- Ch. 8 Seafoam / Power Plant: the puzzle; Blaine's temporary Gym; the "Seafoam station" restricted site; the Power
+  Plant errand (secretly powers Dialga's capture) - when and where.
+- Ch. 8b Rocket Hideout: when it happens (before Cinnabar? before Viridian?), what Varnell asks for.
+- Ch. 9 Cinnabar: the island is evacuated - what the player does there, what lifts the warning, what the Mansion
+  shows; the "space + time still fails" test that makes Varnell need Giratina (late 8 or 9?).
+- Ch. 10 Viridian: what makes Blue open his Gym (a scene?).
+- Ch. 10b-14: drafts exist (KANTO_NARRATIVE_SCENES_DRAFT.md), none approved except the lines listed in the bible.
+**Open decisions (older, still open):** questions 1-5 above (young Varnell forced out / how Clefairy is held and gets
+free; whose signature is forged + what audit finds it; the Giratina test; finale lines; Varnell's other team slots and
+how the freed legendaries are caught later).
+**Smaller things never placed:** Wally's PokéNav calls during Kanto (§8c); Varnell's "Blue is like a son to me" and
+the fetch missions between chapters; the holding-bay "Good night, Aria." terminal (ch. 12-13); where the player first
+hears that a receiving portal is one-way (Blue's ch. 13 warning needs it earlier - Silph ch. 6?); Gym Leaders' own
+stories (S-TALK) - Brock, Misty, Surge, Erika have none yet; ages/years (raid vs Blue losing to Red); is "ARIA"
+said as an acronym in public?
+**Contradiction found:** §6b "Route 22 rival spot - first meeting with Blue: he refuses to battle" - but Blue is
+first met in Oak's lab (ch. 1). Keep as a later Route 22 scene, or drop?
+**After the story:** Sevii Islands (only the facility decided); Cerulean Cave post-game; title-defense ladder after
+Kanto with the Kanto challengers; Blue's 6th slot (Rhyperior proposed); Red.
+
 ## Answered
 
 - **2026-11-20 (Treston), partial answers to 2 and 4, plus the bible review:** forged transfer order chosen; Blue's

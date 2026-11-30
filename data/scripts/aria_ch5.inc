@@ -165,6 +165,7 @@ Aria_Ch5_Movement_BlueWalksOff:
 Aria_Ch5_Varnell::
 	lock
 	faceplayer
+	call Aria_Ch9_Varnell   @ ARIA 8b / 10b
 	setspeaker SP_NAME_VARNELL
 	msgbox Aria_Ch5_Text_VarAfter, MSGBOX_DEFAULT
 	release

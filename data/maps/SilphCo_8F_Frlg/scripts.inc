@@ -55,15 +55,17 @@ SilphCo_8F_Text_Grunt1PostBattle::
 	.string "I'll call for backup!$"
 
 SilphCo_8F_Text_ParkerIntro::
-	.string "You're causing us problems!$"
+	.string "The president's orders: nobody\n"
+	.string "reaches the top floors without a\l"
+	.string "battle check. Ready?$"
 
 SilphCo_8F_Text_ParkerDefeat::
-	.string "Huh?\n"
-	.string "I lost?$"
+	.string "Check passed.$"
 
 SilphCo_8F_Text_ParkerPostBattle::
-	.string "So, what do you think of Silph\n"
-	.string "Building's maze?$"
+	.string "None of us have ever been allowed\n"
+	.string "near the new array on 11F. We just\l"
+	.string "keep the lights on.$"
 
 SilphCo_8F_Text_Grunt2Intro::
 	.string "I am one of the four Rocket\n"

@@ -646,8 +646,13 @@
 #define TRAINER_LEADER_BLUE                        KANTO_TRAINER(624) // S-LEAGUE: Viridian Gym
 #define TRAINER_ELITE_FOUR_KOGA                    KANTO_TRAINER(625) // S-LEAGUE: Elite Four 4th room
 #define TRAINER_SAGE_KIYOSHI                       KANTO_TRAINER(626) // ARIA ch. 3: the monk from the Brass Tower fire
+#define TRAINER_LEADER_MIMI                        KANTO_TRAINER(627) // ARIA ch. 6: Saffron Gym, the Copycat
+#define TRAINER_ENGINEER_HOLT                       KANTO_TRAINER(628) // ARIA ch. 6: Silph engineer
+#define TRAINER_ENGINEER_GREER                      KANTO_TRAINER(629) // ARIA ch. 6: Silph engineer
+#define TRAINER_ENGINEER_MASON                      KANTO_TRAINER(630) // ARIA ch. 6: Silph engineer
+#define TRAINER_LEADER_BLAINE_SEAFOAM              KANTO_TRAINER(631) // ARIA ch. 8: Blaine's test in Seafoam (lighter team)
 
-#define TRAINERS_COUNT_FRLG                      627
+#define TRAINERS_COUNT_FRLG                      632
 #define MAX_TRAINERS_COUNT_FRLG                  768
 
 #endif  // GUARD_CONSTANTS_OPPONENTS_FRLG_H

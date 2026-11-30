@@ -53,16 +53,17 @@ SilphCo_3F_Text_GruntPostBattle::
 	.string "a Card Key!$"
 
 SilphCo_3F_Text_JoseIntro::
-	.string "I support Team Rocket more than\n"
-	.string "I support Silph Co.!$"
+	.string "Wait! Are you real? The pads have\n"
+	.string "been spitting out the strangest\l"
+	.string "things all morning. ...Prove it.$"
 
 SilphCo_3F_Text_JoseDefeat::
-	.string "You really got me!$"
+	.string "Very real. Ow.$"
 
 SilphCo_3F_Text_JosePostBattle::
-	.string "Humph…\p"
-	.string "Team Rocket said that if I helped\n"
-	.string "them, they'd let me study Pokémon.$"
+	.string "If a pad sends you somewhere\n"
+	.string "strange, step off and wait. Don't\l"
+	.string "take it twice.$"
 
 SilphCo_3F_Text_FloorSign::
 	.string "Silph Co. Head Office\n"

@@ -206,12 +206,47 @@ Owner's handoff list for the Kanto expansion. To hand work to any AI, say:
       rest DRAFT in `docs/KANTO_SCRIPT.md`). What opens each one (later chapters must do this):
       Saffron gates `VAR_MAP_SCENE_ROUTE5_ROUTE6_ROUTE7_ROUTE8_GATES` = 1 (ch. 6; FireRed's gate triggers restored,
       tea removed) · Underground east–west `VAR_ARIA_STORY` ≥ 19 (ranger on the stairs, steps aside) · Cycling Road
-      `FLAG_ARIA_CYCLING_ROAD_OPEN` (ch. 7; Route 16 + Route 18 gates stop everyone until then) · sea
-      `FLAG_ARIA_SEA_ROUTES_OPEN` (ch. 8; Route 19 row 14, Route 21 North row 1 water) · Cinnabar
+      `FLAG_ARIA_CYCLING_ROAD_OPEN` (ch. 7; Route 16 + Route 18 gates stop everyone until then) · sea: no
+      closure (owner 2026-11-29; Surf needs Janine's badge; ch. 8 must keep Blaine's Seafoam Gym shut until ch. 7
+      ends) · Cinnabar
       `FLAG_ARIA_CINNABAR_OPEN` (Route 20 column 2, Route 21 South row 44) · Viridian Gym `FLAG_ARIA_VIRIDIAN_GYM_OPEN`
       (ch. 10; no longer badges 2–7). Victory Road gate (`route23.inc`) now checks Kanto badges, not Hoenn's.
       Badge 6 shows as "Mirrorbadge" (`gText_Marshbadge`, Sabrina's FireRed lines too). Nugget Bridge: nothing
       new — the ch. 3 officer at Cerulean's north exit holds it.
+- [x] **S-REMOVE-FRLG-START (owner 2026-11-29):** remove Blue on Route 22 (battle + scene), Oak's Parcel, and the
+      old man blocking the road north of Viridian (Route 2 / Viridian Forest open from the start). Kanto start step 6.
+- [x] **S-NO-BIRDS (owner 2026-11-29):** no legendary birds for now - Zapdos (Power Plant), Articuno (Seafoam),
+      Moltres (Mt. Ember) hidden.
+- [ ] **S-MEGA-KANTO (owner 2026-11-29):** no Mega Stone is Battle-Point-only (checked). The 11 that nobody can get
+      (Mewtwonite X/Y, Diancite, Zygardite, Heatranite, Darkranite, Magearnite, Zeraorite, Absolite Z, Garchompite Z,
+      Lucarionite Z) go into late Kanto (owner OK); show the placement first.
+      **Placement APPROVED (owner 2026-11-30)** - swapped into existing item balls (no new flags): Mewtwonite X
+      Mansion B1F (Full Restore), Mewtwonite Y Mansion 3F (Max Potion), Zeraorite Power Plant (Max Potion),
+      Heatranite Seafoam B4F (Ultra Ball), Absolite Z Seafoam 1F (Ice Heal), Zygardite Safari West (Max Potion),
+      Diancite Victory Road 2F (Guard Spec), Garchompite Z Victory Road 2F (Full Heal), Lucarionite Z Victory
+      Road 3F (Max Revive), Darkranite Rocket Hideout B3F (Black Glasses), Magearnite Rocket Hideout B4F (Max Ether).
+      **Order (owner 2026-11-30): items come after the story is done and before K7 (3D)** - the Mega swap goes in
+      with the ground-item pass (S-ITEMS: ~50 weak item balls, ~180 hidden items, Icefall Cave's leftover HM07).
+- [ ] **Ch. 6 build** (KANTO_CH6_DRAFT.md, all questions answered 2026-11-29) + S-FUCHSIA-EARLY.
+- [ ] **Ch. 7-11 scripts** from the owner's 2026-11-29 call (KANTO_PROJECT_ARIA.md "chapters 6 to 14"): Safari,
+      Power Plant, Seafoam ranger + Blaine test, Cinnabar + Mansion, Rocket Hideout, Viridian, private request,
+      Hall of Fame vault room. Lines not OK'd in the call go to the owner as DRAFT first.
+      **Progress 2026-11-30:** ch. 7, 8, 8b, 9, 10 and 10b built (`tools/aria_ch7_build.py`, `aria_ch8_build.py`,
+      `aria_ch9_build.py`) and pass the 2D test (Safari, Power Plant generators + self-closing tear, Seafoam ranger +
+      Blaine, Blaine home, Mansion key + tear + Blue, Game Corner seal, Rocket record, office delivery, Blue's call,
+      Viridian call, Varnell's request + Transfer Pass). Lines are DRAFT unless the call approved them.
+      Ch. 11 vault: mockup sent to the owner (scanner panel on the Hall of Fame's left wall, vault from Hall of Fame
+      tiles, the Orb case in the middle of the back row) - OK'd, plus secret panel + case labels (owner 2026-11-30).
+      **Ch. 11 built + 2D-tested 2026-11-30** (`tools/aria_ch11_build.py`): Lance's approved line + exit, secret
+      panel, vault (8 sealed DRAFT labels + Orb), Hall of Fame ending from the vault, Indigo wake-up call, Ferry
+      Ticket, Seagallop to Five Island, Route 22 gate closed at story 43. Fixed on the way: Kanto Hall of Fame
+      record hung forever (field_effect.c), Hall of Fame floor was ice, Lance respawned.
+- **Owner 2026-11-30 01:39 (standing, overnight):** publish v0.12.8 after the ch. 11 test, then work on **items
+  (S-ITEMS + Mega swap) and K7 Kanto in 3D without stopping** until the owner says the code phrase "I'm awake".
+  When K7 feels done: one last **visual audit of every Kanto location** (every building inside, every route,
+  every spot). Save all questions and updates for the code phrase.
+- [ ] **S-SEVII-LEGENDS (owner 2026-11-29):** after the finale the four legendaries scatter over the Sevii Islands
+      (catch or defeat), before Johto; the Hoenn title defenses move to after Johto.
 - [ ] **S-TALK. New dialogue for every Kanto NPC and trainer** (owner: each trainer unique and believable, Gym
       Leaders with their own story, longer is fine). Drafts go in `docs/KANTO_SCRIPT.md` for approval first.
 - [x] Ch. 2, 3, 3b, 4 in game (2026-11-14). Script: `docs/KANTO_SCRIPT.md` (status per chapter).

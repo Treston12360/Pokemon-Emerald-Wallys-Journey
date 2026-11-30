@@ -66,15 +66,16 @@ SilphCo_9F_Text_Grunt1PostBattle::
 	.string "your age…$"
 
 SilphCo_9F_Text_EdIntro::
-	.string "Your Pokémon have weak points!\n"
-	.string "I can nail them!$"
+	.string "My Pokémon haven't been out of their\n"
+	.string "Balls all day. They're as restless\l"
+	.string "as I am.$"
 
 SilphCo_9F_Text_EdDefeat::
-	.string "You hammered me!$"
+	.string "That helped, honestly.$"
 
 SilphCo_9F_Text_EdPostBattle::
-	.string "Exploiting weak spots does work.\n"
-	.string "Think about type advantages.$"
+	.string "Nine floors of pads, and every one\n"
+	.string "of them a coin toss.$"
 
 SilphCo_9F_Text_Grunt2Intro::
 	.string "I am one of the four Rocket\n"

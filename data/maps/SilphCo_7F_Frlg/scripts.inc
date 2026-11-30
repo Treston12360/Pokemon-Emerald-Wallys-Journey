@@ -117,8 +117,8 @@ SilphCo_7F_EventScript_LaprasGuy::
 	faceplayer
 	goto_if_set FLAG_GOT_LAPRAS_FROM_SILPH, SilphCo_7F_EventScript_AlreadyGotLapras
 	msgbox SilphCo_7F_Text_HaveMonForSavingUs
-	setvar VAR_TEMP_1, SPECIES_LAPRAS
-	givemon SPECIES_LAPRAS, 25
+	setvar VAR_TEMP_1, SPECIES_PORYGON2
+	givemon SPECIES_PORYGON2, 58
 	goto_if_eq VAR_RESULT, 0, SilphCo_7F_EventScript_ReceiveLaprasParty
 	goto_if_eq VAR_RESULT, 1, SilphCo_7F_EventScript_ReceiveLaprasPC
 	goto_if_eq VAR_RESULT, 2, Common_EventScript_NoMoreRoomForPokemon
@@ -131,7 +131,7 @@ SilphCo_7F_EventScript_ReceiveLaprasParty::
 	message SilphCo_7F_Text_ObtainedLaprasFromEmployee
 	waitmessage
 	waitfanfare
-	bufferspeciesname STR_VAR_1, SPECIES_LAPRAS
+	bufferspeciesname STR_VAR_1, SPECIES_PORYGON2
 	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, SilphCo_7F_EventScript_EndReceiveLapras
 	call Common_EventScript_GetGiftMonPartySlot
@@ -145,7 +145,7 @@ SilphCo_7F_EventScript_ReceiveLaprasPC::
 	message SilphCo_7F_Text_ObtainedLaprasFromEmployee
 	waitmessage
 	waitfanfare
-	bufferspeciesname STR_VAR_1, SPECIES_LAPRAS
+	bufferspeciesname STR_VAR_1, SPECIES_PORYGON2
 	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, SilphCo_7F_EventScript_LaprasTransferredToPC
 	call Common_EventScript_NameReceivedBoxMon
@@ -233,31 +233,24 @@ SilphCo_7F_EventScript_Grunt3::
 	end
 
 SilphCo_7F_Text_HaveMonForSavingUs::
-	.string "Oh! Hi! You're not a Rocket!\n"
-	.string "You came to save us?\l"
-	.string "Why, thank you!\p"
-	.string "I want you to have this Pokémon\n"
-	.string "for saving us.$"
+	.string "You came up through all those pads?\n"
+	.string "For us? Thank you.\p"
+	.string "Please, take this Pokémon. Silph\n"
+	.string "made the first ones, and we've\l"
+	.string "upgraded it since.$"
 
 SilphCo_7F_Text_ObtainedLaprasFromEmployee::
-	.string "{PLAYER} obtained a Lapras from\n"
+	.string "{PLAYER} obtained a Porygon2 from\n"
 	.string "the Silph employee!$"
 
 SilphCo_7F_Text_ExplainLapras::
-	.string "It's a Lapras.\n"
-	.string "It's a very intelligent Pokémon.\p"
-	.string "We kept it in our lab, but it will\n"
-	.string "be much better off with you.\p"
-	.string "I think you will be a good Trainer\n"
-	.string "for Lapras!\p"
-	.string "It's a good swimmer.\n"
-	.string "It'll give you a lift across water!$"
+	.string "It's a Porygon2. It learns from\n"
+	.string "everything it sees. Take good care\l"
+	.string "of it.$"
 
 SilphCo_7F_Text_RocketBossWentToBoardroom::
-	.string "Team Rocket's Boss went to the\n"
-	.string "boardroom!\p"
-	.string "Is our President okay?\n"
-	.string "I'm worried.$"
+	.string "Porygon2 was built right here. It's\n"
+	.string "nice to know it's in good hands.$"
 
 SilphCo_7F_Text_RocketsAfterMasterBall::
 	.string "Team Rocket was after the Master\n"
@@ -297,15 +290,17 @@ SilphCo_7F_Text_Grunt3PostBattle::
 	.string "scurrying around!$"
 
 SilphCo_7F_Text_JoshuaIntro::
-	.string "Heheh!\p"
-	.string "You mistook me for a Silph worker?$"
+	.string "Something with far too many eyes\n"
+	.string "came off a pad up here an hour ago.\l"
+	.string "I'd like to know you can handle\l"
+	.string "that.$"
 
 SilphCo_7F_Text_JoshuaDefeat::
-	.string "I'm done!$"
+	.string "You can. Good.$"
 
 SilphCo_7F_Text_JoshuaPostBattle::
-	.string "Despite your age, you are a\n"
-	.string "skilled Trainer!$"
+	.string "It went back the way it came. I\n"
+	.string "hope.$"
 
 SilphCo_7F_Text_Grunt1Intro::
 	.string "I am one of the four Rocket\n"

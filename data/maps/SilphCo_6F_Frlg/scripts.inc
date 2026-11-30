@@ -141,18 +141,16 @@ SilphCo_6F_Text_Grunt1PostBattle::
 	.string "My brothers will avenge me!$"
 
 SilphCo_6F_Text_TaylorIntro::
-	.string "That rotten President!\p"
-	.string "Serves him right for shipping me\n"
-	.string "off to the Tiksi Branch!\p"
-	.string "That's why Team Rocket came after\n"
-	.string "us, I'm sure of it!$"
+	.string "Everyone on this floor is hiding in\n"
+	.string "the break room. I'm the one who drew\l"
+	.string "the short straw.$"
 
 SilphCo_6F_Text_TaylorDefeat::
-	.string "Shoot!$"
+	.string "Short straw indeed.$"
 
 SilphCo_6F_Text_TaylorPostBattle::
-	.string "Tiksi Branch?\n"
-	.string "It's in Russian no-man's-land!$"
+	.string "Tell them downstairs we're fine.\n"
+	.string "Hungry, but fine.$"
 
 SilphCo_6F_Text_Grunt2Intro::
 	.string "You dare betray Team Rocket?$"

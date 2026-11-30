@@ -389,6 +389,7 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_DeoxysN;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SSAnne;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Varnell; // Project ARIA
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Janine; // Project ARIA
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Mimi; // Project ARIA
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AriaTear; // Project ARIA
 // Begin Pokémon event objects
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PokeBall;
@@ -795,6 +796,7 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_SS_ANNE]                  = &gObjectEventGraphicsInfo_SSAnne,
     [OBJ_EVENT_GFX_VARNELL]                  = &gObjectEventGraphicsInfo_Varnell,
     [OBJ_EVENT_GFX_JANINE]                  = &gObjectEventGraphicsInfo_Janine,
+    [OBJ_EVENT_GFX_MIMI]                    = &gObjectEventGraphicsInfo_Mimi,
     [OBJ_EVENT_GFX_ARIA_TEAR]                = &gObjectEventGraphicsInfo_AriaTear,
 #endif // IS_FRLG
 };
