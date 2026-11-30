@@ -27,3 +27,15 @@ These programs only read the game's own test output (test scripts, `winshot`, `W
 - `atlas DIR` - the shown maps' terrain texture pages (DIR/atlasA_pP.ppm, 512x256, see-through = magenta) and
   DIR/atlas_index.txt (which map uses which). A face in a mesh dump `<g>_<n>.<page>` with texture coordinates u, v
   shows texel (u*512, v*256) of atlasA_p<page>. Trees and models use their own textures (not written).
+
+## Checks added 2026-11-30 (Brennan's Mt Pyre report: "Ensure your testing finds these")
+- `drawn_flat.py [RELIEF.bin]` - outdoor maps whose drawn cliffs (General mountain faces) have no height in 3D (a
+  mountain left a flat 2D drawing). Found Route 122 (no height data at all) and Safari Zone Southeast (to look at).
+- `bgcheck.py [RELIEF.bin]` - water shown past a map's edges (3D edge fills, else the border block) that is not the
+  sea of the world round it (connected neighbours; door-reached islands followed through their warps). Found Mt Pyre
+  outside and summit (reflective 0x0A1 vs Route 122's 0x170).
+- `flicker.py SHOTS_DIR [--min 20] [--out DIR]` - z-fighting / surfaces swapping as the camera moves: groups of four
+  pictures NAME_f0..f3 taken with `qacam` at offsets A, A+e, A, A+e (qastill 1); reports areas that change and come
+  back with the camera (moving leaves and people do not come back, 1-px edge shimmer is opened away).
+- `stairs3d.py RUN_DIR...` - every flight the game laid (run with WJPC_STAIRS_DUMP=1 and the mesh dump) is real
+  steps: treads at 2+ heights and upright risers, not one flat slab or a ramp with steps painted on.
