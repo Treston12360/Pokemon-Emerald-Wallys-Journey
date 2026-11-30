@@ -44,6 +44,9 @@ three Options camera angles); issues only seen from test angles are listed separ
 | C3 | Route 123 east, where you land from the water | path | 5 Layering / clipping (reported) | "2D trees flickering through the ground on the pathway" (Brennan) | not reproduced: flicker test (4 camera angles x 4 heights, frozen frames) finds only 1-px grass/path edge shimmer and falling leaves | - | waiting for Brennan's screenshot / camera angle |
 | C4 | Mt Pyre outside | stairs | 2 Missing 3D geometry (reported "Some stairs not 3D") | checked every flight: all six are real steps (stairs3d.py STEPS); the one-row flight at x 14-15 row 38 is 2 steps of 8 px and reads as a slab from above | - | - | asked which stairs he meant if still seen |
 
+| C5 | Southern Island (outside) | flights x 15-16 row 18 and x 24-25 row 13 | 2 Missing 3D geometry | found by the new stairs3d.py over all 180 outdoor/cave maps (56 flights checked, 54 real steps): x 15-16 is a ramp with steps painted on, x 24-25 one flat slab | not yet traced | - | open - to show Brennan |
+| C6 | Safari Zone Southeast | 45 drawn cliff cells | 2 Missing 3D geometry | found by drawn_flat.py: no height data for this map at all | not yet traced (Safari SE may simply have no relief record, as Route 122 had) | - | open - pictures next |
+
 (more rows as they are confirmed)
 
 ## Checked and not visible to players (INFO)
