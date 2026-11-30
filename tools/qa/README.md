@@ -12,3 +12,18 @@ These programs only read the game's own test output (test scripts, `winshot`, `W
 - `run_all.sh EXE PLAN RESULTS [WxH]` - every batch in turn; restartable; `touch RESULTS/STOP` stops after a batch.
 - `gapcheck.py SHOTS OUT.json` - holes (magenta enclosed by the scene) in the F7 gap pictures, full size, close-ups.
 - `geometry/` - exact mesh checks (see its README).
+
+## Test-only script commands added to the game (Brennan OK 2026-11-30, off in normal play)
+- `qacam YAW PITCH DIST [DX DY DZ]` / `qacam off` - turn the 3D camera round the point the game looks at (yaw 0 =
+  the game's view from the south, 90 from the east, 180 from the north, 270 from the west; pitch in degrees;
+  DIST in tiles, 0 = the game's own). The game's camera itself is untouched. Parts of the world outside the
+  game's own view may not be built yet (only the loaded maps and the far ring are drawn).
+- `mvp FILE` - the last drawn frame's camera (FILE, FILE.origins, FILE.cam): exact for a `winshot` on that frame.
+- `qastill 1|0` - hold weather, animated tiles (water, flowers) and cloud shadows still. People and the falling
+  leaves still move (measured on Route 113: 3,272 pixels changed over 37 frames held still, 1,990,608 without).
+- `timing start` / `timing stop FILE LABEL` - frames made, time per frame (mean, middle, worst 1%, worst) and the
+  3D world's share, appended to FILE with the map. In a test run frames are made as fast as they can be; on this
+  machine (software drawing) the numbers only compare builds here.
+- `atlas DIR` - the shown maps' terrain texture pages (DIR/atlasA_pP.ppm, 512x256, see-through = magenta) and
+  DIR/atlas_index.txt (which map uses which). A face in a mesh dump `<g>_<n>.<page>` with texture coordinates u, v
+  shows texel (u*512, v*256) of atlasA_p<page>. Trees and models use their own textures (not written).
