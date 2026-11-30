@@ -152,16 +152,14 @@
       "dest_warp_id": "0"
     }
   ],
-  "coord_events": [
-
-  ],
+  "coord_events": [],
   "bg_events": [
     {
       "type": "hidden_item",
       "x": 10,
       "y": 7,
       "elevation": 3,
-      "item": "ITEM_NEST_BALL",
+      "item": "ITEM_BOLD_MINT",
       "flag": "FLAG_HIDDEN_ITEM_FIVE_ISLAND_RESORT_GORGEOUS_NEST_BALL",
       "quantity": 1,
       "underfoot": false
@@ -171,7 +169,7 @@
       "x": 27,
       "y": 11,
       "elevation": 3,
-      "item": "ITEM_STARDUST",
+      "item": "ITEM_STAR_PIECE",
       "flag": "FLAG_HIDDEN_ITEM_FIVE_ISLAND_RESORT_GORGEOUS_STARDUST",
       "quantity": 1,
       "underfoot": false
@@ -191,7 +189,7 @@
       "x": 27,
       "y": 5,
       "elevation": 3,
-      "item": "ITEM_STARDUST",
+      "item": "ITEM_STAR_PIECE",
       "flag": "FLAG_HIDDEN_ITEM_FIVE_ISLAND_RESORT_GORGEOUS_STARDUST_2",
       "quantity": 1,
       "underfoot": false

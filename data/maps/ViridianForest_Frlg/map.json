@@ -215,9 +215,7 @@
       "dest_warp_id": "1"
     }
   ],
-  "coord_events": [
-
-  ],
+  "coord_events": [],
   "bg_events": [
     {
       "type": "sign",
@@ -272,7 +270,7 @@
       "x": 3,
       "y": 22,
       "elevation": 3,
-      "item": "ITEM_POTION",
+      "item": "ITEM_MAX_POTION",
       "flag": "FLAG_HIDDEN_ITEM_VIRIDIAN_FOREST_POTION",
       "quantity": 1,
       "underfoot": false
@@ -282,7 +280,7 @@
       "x": 28,
       "y": 57,
       "elevation": 0,
-      "item": "ITEM_ANTIDOTE",
+      "item": "ITEM_FULL_HEAL",
       "flag": "FLAG_HIDDEN_ITEM_VIRIDIAN_FOREST_ANTIDOTE",
       "quantity": 1,
       "underfoot": false

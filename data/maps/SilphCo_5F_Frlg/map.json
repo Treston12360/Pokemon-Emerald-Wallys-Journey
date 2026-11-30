@@ -201,7 +201,7 @@
       "x": 13,
       "y": 16,
       "elevation": 0,
-      "item": "ITEM_ELIXIR",
+      "item": "ITEM_MAX_ELIXIR",
       "flag": "FLAG_HIDDEN_ITEM_SILPH_CO_5F_ELIXIR",
       "quantity": 1,
       "underfoot": false

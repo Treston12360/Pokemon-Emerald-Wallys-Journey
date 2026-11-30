@@ -348,7 +348,7 @@
       "x": 23,
       "y": 6,
       "elevation": 3,
-      "item": "ITEM_STARDUST",
+      "item": "ITEM_STAR_PIECE",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE20_STARDUST",
       "quantity": 1,
       "underfoot": false

@@ -245,9 +245,7 @@
       "dest_warp_id": "0"
     }
   ],
-  "coord_events": [
-
-  ],
+  "coord_events": [],
   "bg_events": [
     {
       "type": "sign",
@@ -262,7 +260,7 @@
       "x": 22,
       "y": 34,
       "elevation": 3,
-      "item": "ITEM_PEARL",
+      "item": "ITEM_BIG_PEARL",
       "flag": "FLAG_HIDDEN_ITEM_FOUR_ISLAND_PEARL",
       "quantity": 1,
       "underfoot": false
@@ -272,7 +270,7 @@
       "x": 6,
       "y": 21,
       "elevation": 3,
-      "item": "ITEM_ULTRA_BALL",
+      "item": "ITEM_IMPISH_MINT",
       "flag": "FLAG_HIDDEN_ITEM_FOUR_ISLAND_ULTRA_BALL",
       "quantity": 1,
       "underfoot": false

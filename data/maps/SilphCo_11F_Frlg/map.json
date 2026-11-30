@@ -241,7 +241,7 @@
       "x": 10,
       "y": 18,
       "elevation": 0,
-      "item": "ITEM_REVIVE",
+      "item": "ITEM_MAX_REVIVE",
       "flag": "FLAG_HIDDEN_ITEM_SILPH_CO_11F_REVIVE",
       "quantity": 1,
       "underfoot": false

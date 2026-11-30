@@ -191,7 +191,7 @@
       "x": 43,
       "y": 2,
       "elevation": 3,
-      "item": "ITEM_GREAT_BALL",
+      "item": "ITEM_JOLLY_MINT",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE4_GREAT_BALL",
       "quantity": 1,
       "underfoot": false

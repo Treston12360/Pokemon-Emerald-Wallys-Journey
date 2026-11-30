@@ -176,7 +176,7 @@
       "x": 22,
       "y": 6,
       "elevation": 3,
-      "item": "ITEM_NEST_BALL",
+      "item": "ITEM_ADAMANT_MINT",
       "flag": "FLAG_HIDDEN_ITEM_ROCKET_HIDEOUT_B4F_NEST_BALL",
       "quantity": 1,
       "underfoot": false
@@ -186,7 +186,7 @@
       "x": 16,
       "y": 6,
       "elevation": 3,
-      "item": "ITEM_NET_BALL",
+      "item": "ITEM_PP_MAX",
       "flag": "FLAG_HIDDEN_ITEM_ROCKET_HIDEOUT_B4F_NET_BALL",
       "quantity": 1,
       "underfoot": false
