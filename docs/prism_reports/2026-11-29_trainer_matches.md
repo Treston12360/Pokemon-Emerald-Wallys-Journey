@@ -219,8 +219,8 @@ old couple, and the Kanto jobs crush girl, crush kin, cue ball, engineer, gamer,
 couple, which had a match). He also has: Archie (credits assassannerr), Maxie, Brendan, May, Wally, Sidney, Phoebe
 (credits IceJkai), Roxanne, Norman, Winona, Tate, Liza, Tate and Liza, Steven, Anabel, Brandon, Greta, Lucy, Noland,
 Spenser, Tucker, Courtney (wip), expert m/f, kindler, hiker, ninja boy, school kids, tubers, swimmer f, lass, rich
-boy, twins, youngster, dragon tamer; FRLG Brock, Misty-era leaders (Erika, Sabrina, Koga, Blaine, Giovanni), Lorelei,
-Agatha, Bruno, Blue, Red, Green, Bill, channeler and most FRLG jobs. Terms: none written on the pages. His own words,
+boy, twins, youngster, dragon tamer; FRLG Brock, Erika, Sabrina, Koga, Blaine, Giovanni, Lorelei, Agatha, Bruno,
+Blue, Red, Green, Bill and about 40 FRLG jobs (list from DeviantArt search, 2026-11-29). Terms: none written on the pages. His own words,
 on his "FRLG - Prof. Oak" (2020-05-03): "It's free to use, but remember to credit me". IceJkai (the Drake/Phoebe
 base) answers on his page: "No problem to use as long you give me credits", and to duncapham "Oh, no problem if you
 credit me". Files: /home/claude/prism_src/duncapham/ (13, SHA-256 checked against the pages).
