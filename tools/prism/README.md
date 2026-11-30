@@ -98,3 +98,12 @@ fishing 0-3 left, 4-7 up, 8-11 down.
 CAPTURE_DIR holds A.png..C.png: 4x views of the DeviantArt preview of deviation 643304837 taken in the built-in browser
 (kept on the work machine in /tmp/izzy/; the browser blurs them slightly, so this is not a pixel match). Boxes per
 character are listed in PAIRS. Findings: docs/prism_reports/2026-11-29_hoenn_pack_credits.md.
+
+## mockup_outfit_sources.py - player outfits today vs the DS-style packs Brennan downloaded (18:00)
+    python3 -I mockup_outfit_sources.py REPO PACKS_DIR OUT.png
+PACKS_DIR (work machine: /home/claude/prism_src/packs/) holds the unpacked zips: Gen_4_OWs_v1.5_-_Vanilla_Sunshine/
+(HGSS Ethan/Lyra: trchar000/001 walk, boy_/girl_ run, bike, surf, fish_offset), Lucas_and_Dawn_Sprites/ (Zygoat;
+PurpleZaffre's overworlds: walk, run, bike, bike hop/stop, fishing, surf, HM, watering, heal, save, Poketch, VS
+Seeker), OW_PACK_v2/ (DiegoWT, Gen 5 characters in Gen 4 style; BW and B2W2 protagonists: walk, run, bike, bike stop,
+fish, surf, UseHM, heal, save, wobble). All RPG Maker XP 4x4 sheets drawn at 2x; halved here. Also iametrine_base/:
+the 12 blank base pictures from the PokeCommunity project (bald bodies, no character art).

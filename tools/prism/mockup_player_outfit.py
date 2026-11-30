@@ -7,7 +7,7 @@ usage: mockup_player_outfit.py REPO B2W2_DIR OUTDIR
 B2W2 sheets: 32x32 cells on magenta, a 33-px grid (x = 1 + 33*col, y = 1 + 33*row), green between; the fishing frames
 are 64x64 cells from y = 529 on a 65-px pitch. Blocks (rows: up, down, left, right unless said):
   walk cols 0-2 rows 0-3 | run cols 4-6 rows 0-3 | bike cols 8-10 rows 0-3 (stand, step, step)
-  rows 12-15 cols 0-3: arms-out pose (rows: up, down, left, right; maybe its surfing pose, NOT confirmed) | row 11 cols 0-3: throwing a Poke Ball (field move) | fishing 64x64 rows 16+
+  rows 12-15 cols 0-3: arms-out pose (DiegoWT calls it "Wobble"; his surf is a separate sitting pose) | row 11 cols 0-3: throwing a Poke Ball (field move) | fishing 64x64 rows 16+
 The game's outfit sheets: graphics/object_events/pics/people/wj_outfits/<who>/normal.png (18 frames of 16x32: 9 walking,
 9 running; frame 0 down, 1 up, 2 left, 3-4 down steps, 5-6 up steps, 7-8 left steps), mach_bike.png (9 of 32x32),
 surfing.png, field_move.png, fishing.png (32x32). Palettes: each PNG's own.

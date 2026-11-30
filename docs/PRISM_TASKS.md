@@ -153,4 +153,14 @@ anything until we have a finished product"
   Kyle-Dove's 2009 "Hoenn People Overworlds" (with Kymotonian, KleinStudio; "free for use") and izzyvicious' 2016
   Gen 4 pack (same 4x4 layout; credits Brawlzilla for Brawly and Flannery). Eye check only - the full pack needs a
   DeviantArt log-in. May, Brendan, Winona, Archie are different art; Maxie not found. Credits not final.
+- 17:5x Credits for the 19 Hoenn sheets (docs/prism_reports/2026-11-29_hoenn_pack_credits.md): PurpleZaffre 11 (gym
+  leaders, Wallace, Maxie), Kyle-Dove 4 (May, Brendan, Birch, Magma Grunt), Kyle-Dove + izzyvicious 2 (Sidney, Wally),
+  Steven (Kyle-Dove front/back, side unknown), Archie unknown.
+- 18:00 Brennan downloaded three packs + the 12 iametrine base pictures (picture 38; tools/prism/mockup_outfit_sources.py):
+  Lucas/Dawn (PurpleZaffre via Zygoat) is nearly complete incl. watering; Ethan/Lyra (HGSS) walk/run/bike/surf/fish;
+  Hilbert/Hilda (DiegoWT, Gen 4 style) walk/run/bike/fish/surf/HM; DiegoWT's Nate/Rosa add surf + HM. DiegoWT calls
+  the B2W2 arms-out pose "Wobble" and draws surf as a separate sitting pose, so Brennan's B2W2 Nate/Rosa sheets have
+  NO surf frames. The iametrine pictures are blank bodies (no character art). No pack has acro bike frames.
+  Still nothing for Brendan/May/Red/Leaf beyond walking, and nothing for Calem, Serena, Elio, Selene, Victor, Gloria,
+  Florian, Juliana. DiegoWT's pack page states no terms.
 
