@@ -2084,3 +2084,8 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
 - 2026-11-29 18:19 Brennan: CyberStryke7's "Florian (Scarlet)" sheet is the same art as today's Florian outfit (picture
   41). Asked whether to name CyberStryke7 in the game's outfit credits for Florian: **"no"** - leave the credits as
   they are.
+- 2026-11-29 18:2x Brennan (Prism, player outfits batch 2, after picture 42): **Brendan and May: "Keep today's
+  Emerald look"** (DiegoWT's DS-style sets are the ORAS clothes, so they are not used). **Partial sets: "Mix new +
+  today's"** - Victor and Gloria (walking only), Calem and Serena (walk, run, throw; no surf/fishing; Serena's bike
+  unfinished) use the new frames where they exist and today's frames for the rest. **Victor and Gloria: "Classic
+  clothes"** (not the gym uniform). Elio and Selene: DiegoWT's full sets.

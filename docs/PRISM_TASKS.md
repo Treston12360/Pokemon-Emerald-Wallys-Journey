@@ -168,3 +168,8 @@ anything until we have a finished product"
   byte for byte, only renamed - still no terms inside). Pictures 39/40: Hilbert/Hilda BW have walk, run, bike, throw,
   fishing and wobble, but no surfing (like B2W2), so surfing would come from DiegoWT as for Nate/Rosa (to confirm).
 
+- 18:2x Outfit plan so far (Black-White option): Nate/Rosa = B2W2 sheets + DiegoWT surf/HM; Hilbert/Hilda = BW sheet +
+  DiegoWT surf; Lucas/Dawn = Platinum look (PurpleZaffre); Ethan/Lyra = HGSS (Vanilla Sunshine pack); Elio/Selene =
+  DiegoWT full sets; Victor/Gloria = DiegoWT classic walking + today's for the rest; Calem/Serena = tebited15 + today's
+  for the rest; Brendan/May = today's Emerald look; Red/Leaf/Florian/Juliana = today's (no DS sheets). Gaps still
+  searched: acro bike (none), watering (Lucas/Dawn only), Ethan/Lyra field move.
