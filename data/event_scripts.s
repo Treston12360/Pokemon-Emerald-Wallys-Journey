@@ -1069,6 +1069,7 @@ gStdScripts_End::
 	.include "data/scripts/aria_ch8.inc"
 	.include "data/scripts/aria_ch9.inc"
 	.include "data/scripts/aria_ch11.inc"
+	.include "data/scripts/aria_ch12.inc"
 	.include "data/scripts/hall_of_fame.inc"
 	.include "data/scripts/hall_of_fame_frlg.inc"
 

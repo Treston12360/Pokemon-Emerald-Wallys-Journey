@@ -8,6 +8,7 @@ FiveIsland_RocketWarehouse_Frlg_MapScripts::
 
 FiveIsland_RocketWarehouse_OnTransition::
 	setworldmapflag FLAG_WORLD_MAP_FIVE_ISLAND_ROCKET_WAREHOUSE
+	call Aria_Ch12_WarehouseOnTransition   @ ARIA ch. 12
 	end
 
 FiveIsland_RocketWarehouse_OnLoad::

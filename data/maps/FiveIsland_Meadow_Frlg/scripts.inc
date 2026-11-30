@@ -1,12 +1,16 @@
 FiveIsland_Meadow_Frlg_MapScripts::
 	map_script MAP_SCRIPT_ON_LOAD, FiveIsland_Meadow_OnLoad
+	map_script MAP_SCRIPT_ON_TRANSITION, Aria_Ch12_MeadowOnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, Aria_Ch12_MeadowOnFrame
 	.byte 0
 
 FiveIsland_Meadow_OnLoad::
+	call Aria_Ch12_MeadowOnLoad   @ ARIA ch. 12: Varnell's facility is open
 	call_if_set FLAG_UNLOCKED_ROCKET_WAREHOUSE, FiveIsland_Meadow_EventScript_SetWarehouseDoorUnlocked
 	end
 
 FiveIsland_Meadow_EventScript_WarehouseDoor::
+	goto_if_ge VAR_ARIA_STORY, 46, Aria_Ch12_DoorOpen   @ ARIA ch. 12
 	lockall
 	goto_if_set FLAG_UNLOCKED_ROCKET_WAREHOUSE, FiveIsland_Meadow_EventScript_WarehouseDoorAlreadyOpen
 	goto_if_set FLAG_LEARNED_YES_NAH_CHANSEY, FiveIsland_Meadow_EventScript_OpenWarehouseDoor
