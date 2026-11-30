@@ -70,6 +70,19 @@ anything until we have a finished product"
   as they come, ~0.47 MB at 256x256.
 - [ ] **P2 Engine:** the PC build shows bigger, full-colour, many-frame animated sprites (NO LIMITS rule: no 64x64 /
   16-colour limit), in 2D and 3D battles.
+  **Design (2026-11-29 20:2x, Brennan 20:08 "continue"):** the game still loads and animates its own 64x64 battle
+  sprite (positions, slides, shakes, faint, affine grow/shrink, palette tints all stay the game's own). With
+  Options "Pokemon Sprites: Black-White" on, the renderer (gba_easy_draw.c) leaves that battler's OAM sprite out of
+  the GBA picture and keeps, per GBA pixel, a mask of where the sprite's box would be the front-most thing (same
+  priority/window/OAM-order rules as the GBA). sdl2.c then draws Showdown's Black/White sprite at window resolution
+  inside that mask (clip per mask span), at true shape: its height = the game's own sprite height on screen, feet
+  (content bottom-centre) where the game's sprite has its feet, transformed by the OAM's affine matrix. Colour
+  changes are read back from the battler's live palette against the palette it was loaded with (fades, transform
+  pink, dynamax/tera, move tints) and applied as a blend toward a colour; semi-transparent sprites get the alpha.
+  Files: Showdown's own GIF/PNG, read with SDL2_image (IMG_LoadAnimation_RW: GIF reader is in both builds), from a
+  `prism/gen5/` folder next to the game, filled from smogon/sprites at a pinned commit when packaging (not in git:
+  147 MB of GIFs + 13 MB of PNGs). Stills get the breathing (mockup_breathing.py: rows 35-75% repeated 0-2 times,
+  1.6 s). Substitute doll, Ditto's face, contests: the game's own sprite. Missing file: the game's own sprite.
 - [ ] **P3 Import pipeline** (`tools/prism/`): source -> game format for every species and form; a coverage report
   (what has new art, what is missing).
 - [ ] **P4 Cries.**
