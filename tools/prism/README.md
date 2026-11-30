@@ -143,3 +143,9 @@ character, fan-made BW style - often a later outfit), CLASS (same trainer class 
 SHEET = The Spriters Resource "Pokemon Black 2 / White 2 - Trainers - Trainers" (redblueyellow, "No credit needed."),
 kept at /home/claude/prism_src/b2w2/trainers_b2w2.png: 164 panels of animation parts, one assembled picture each.
 Writes contact.png (every panel numbered) and b2w2_found.png (today vs B2W2 for the panels in PICK).
+
+## mockup_mix_lineup.py - does mixing sources look mismatched? (Brennan 19:04)
+    python3 -I mockup_mix_lineup.py REPO SMOGON_DIR B2W2_FIGS_PKL KYLEDOVE_DIR FACETS_DIR PACKS_DIR B2W2_DIR OUTDIR
+Lines up one picture from each source family at the same scale, today vs the Black-White option: mix_trainers.png
+(BW, B2W2, B2W2 sheet, DP, HGSS, Kyledove ORAS, fan BW) and mix_overworld.png (Facets DIEGO/COMMUNITY/ZAFFRE, B2W2
+Nate, PurpleZaffre Lucas, HGSS Ethan, DiegoWT Elio, a kept GBA outfit). People use their npc_*.pal palettes.
