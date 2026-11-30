@@ -20,7 +20,17 @@ SafariZone_South_EventScript_EnterSafariZone::
 
 SafariZone_South_OnTransition:
 	call_if_eq VAR_SAFARI_ZONE_STATE, 2, SafariZone_South_EventScript_SetExitAttendantAside
+	call_if_set FLAG_BADGE06_GET, SafariZone_South_EventScript_OpenExpansion
 	end
+
+@ Wally's Journey (Brennan 2026-11-29 20:45, POL-69): "unlock those areas after you beat Winona, not after hall of fame".
+@ The expansion (southeast and northeast areas) opens with Winona's badge: the construction workers go and the
+@ expansion's people come, as Emerald does after the Hall of Fame (data/scripts/hall_of_fame.inc still does it too).
+@ Checked each time the Safari Zone is entered, so saves that already have the badge open it as well.
+SafariZone_South_EventScript_OpenExpansion::
+	setflag FLAG_HIDE_SAFARI_ZONE_SOUTH_CONSTRUCTION_WORKERS
+	clearflag FLAG_HIDE_SAFARI_ZONE_SOUTH_EAST_EXPANSION
+	return
 
 SafariZone_South_EventScript_SetExitAttendantAside::
 	setobjectxyperm LOCALID_SAFARI_EXIT_ATTENDANT, 31, 34

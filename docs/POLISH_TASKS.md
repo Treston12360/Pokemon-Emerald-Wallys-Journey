@@ -1268,6 +1268,11 @@ make it to where if you go all the way to the top and hit up one more time itll 
   Report, pictures and script: `polish_reports/2026-11-29_naming/`. Affects: every naming screen (player, rival,
   Pokémon nickname, box, online name/password/code); names already saved unchanged; kanto-port has the same old lines.
   Published as v0.12.5 (build 19e9eb63fff0; the .exe under Wine typed "Brennan" too).
+- [x] **POL-69 Safari Zone expansion opens after Winona.** Brennan 2026-11-29 20:45: "unlock those areas after you beat
+  Winona, not after hall of fame. prioritize and publish". SafariZone_South OnTransition: with FLAG_BADGE06_GET the
+  construction workers are hidden and the expansion's people shown (the two flags the Hall of Fame sets/clears).
+  Saves that already have the badge open it on their next visit. Report and pictures: `polish_reports/2026-11-29_safari/`.
+  Affects: the Safari Zone south/southeast/northeast maps only; the Hall of Fame still opens it for anyone without the badge.
 - 2026-11-29 14:48 Brennan, on the open list: mountain edges/tree bases (POL-3), background mountains as blocks
   (POL-13/40/45), backgrounds between Route 112 and Lavaridge (POL-24/30/43), the Fortree ninjas (POL-4): "these are
   fixed and good. work on the next 4" - POL-8, POL-28, POL-2, POL-41 now.

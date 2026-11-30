@@ -43,6 +43,7 @@ How to use:
 
 | Status | Task | Date / commit | Affects / don't revert |
 |---|---|---|---|
+| [x] | POL-69 Safari Zone expansion opens after Winona (Brennan 2026-11-29 20:45) | 2026-11-29 | `data/maps/SafariZone_South/scripts.inc` OnTransition: FLAG_BADGE06_GET -> workers hidden, expansion people shown (hall_of_fame.inc unchanged). Report: `docs/polish_reports/2026-11-29_safari/` |
 | [x] | POL-68 Naming keyboard capitals (Brennan 2026-11-29 19:38: first letter always small) | 2026-11-29 | `src/naming_screen.c` capital page + `sText_AlphabetUpperLower`, `src/text_input_strings.c` Union Room chat capitals, `src/string_util.c` hex digits, `src/dodrio_berry_picking.c` letters: put back as before ec06267d (that commit lowered keyboard tables, not only text). **For ARIA:** `kanto-port` has the same lowered lines (ec06267d) - the same 12-line fix applies there; please do not revert it in `polish`. Report: `docs/polish_reports/2026-11-29_naming/` |
 | [x] | POL-25 HM moves can be replaced/forgotten (summary screen ignored the setting) | 2026-11-14 | `src/bw_summary_screen.c` CanReplaceMove uses `CannotForgetMove()`; new test aids `state setmove` / `state learnscreen`, env `WJPC_TEST_NO_BATTLES` |
 | [ ] | **Brennan's 2026-11-14 fix list (POL-1..29)**: `docs/POLISH_TASKS.md` on branch `polish`. WIP (Claude 014PwRDj): POL-11 freezes in 3D, POL-14 crash after ~10 min in 3D, POL-25 unlearn HM moves first | 2026-11-14 | Will touch `src/platform/voxel3d/` (renderer), `src/platform/sdl2.c`, HM-forget checks — see WORK_CLAIMS |

@@ -2017,3 +2017,6 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   capital keyboard page types capitals again (ec06267d had lowered it); v0.12.5 published 19:4x (build 19e9eb63fff0,
   the .exe checked under Wine: "Brennan"). 19:40: "after fixing and
   publishing, continue on project prism from where you left off".
+- 2026-11-29 20:45 Brennan (Project Polish): "unlock those areas after you beat Winona, not after hall of fame. prioritize
+  and publish" - the Safari Zone expansion (southeast + northeast) opens with Winona's badge (POL-69), to be published
+  as v0.12.6.
