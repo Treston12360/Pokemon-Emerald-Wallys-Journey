@@ -2047,3 +2047,7 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   affected map; test aids - "Yes, add all 5" (test camera that turns, exact camera dump, hold-still switch, frame
   timing per map, texture/light lookup; off in normal play); order - "QA first for now until I say work on Project
   Prism, only work on it yourself don't use the helper for now" (helper stopped; Prism stays paused).
+- 2026-11-30 07:1x Brennan, 2D-to-3D audit: trees (tilted cards), people and signs (flat sprites), plain building
+  sides/backs - "Keep as the reference does, For now we will keep as reference does, we can add it as a task to give
+  examples of what a real 3D tree may look like at a later time". Fix scope: "Player-visible first" (what players
+  can see at the three Options camera angles; issues only seen from test angles listed separately for later).

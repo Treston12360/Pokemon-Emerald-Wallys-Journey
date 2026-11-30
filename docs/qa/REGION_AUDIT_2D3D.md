@@ -20,7 +20,10 @@ Status: **in progress** (started 2026-11-30 06:50). This file is updated as find
 4. Background or texture rendering problem
 5. Layering, clipping or ground-intersection problem
 
-## Design facts found so far (not defects by themselves - Brennan to decide)
+## Design facts (Brennan 2026-11-30: keep as the reference does for now)
+Later task (Brennan): show examples of what a real 3D tree could look like. Fix scope: player-visible first (the
+three Options camera angles); issues only seen from test angles are listed separately.
+
 - **Trees are tilted flat cards** (`voxel_tree.c`: flat trunks and tilted crowns, |normal.y| 0.5-0.7 in the mesh):
   that is how Emerald 3DS (the project's 3D reference) builds them, and from the game's camera (always facing
   north) they read as solid. From the east, west or north they are flat (pictures in the multi-angle pass). Real
