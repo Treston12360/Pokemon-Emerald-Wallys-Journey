@@ -2073,3 +2073,8 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   he signs in to DeviantArt himself in the built-in browser and downloads izzyvicious' "Pokemon Sprite Pack
   Generation 4" (and Kyle-Dove's 2009 sheet), then attaches them so Claude can match pixel by pixel. Claude never
   handles the sign-in.
+- 2026-11-29 18:0x Brennan (Prism, player outfits, after picture 38): **Lucas and Dawn: Platinum look** (from the
+  Zygoat "ALL Lucas and Dawn Sprites" pack; overworlds by PurpleZaffre). **Hilbert and Hilda: official Black/White
+  sheets** - Brennan downloads them from The Spriters Resource ("Hero (M/F) Overworld", Pokemon Black/White, asset
+  34024). **Nate and Rosa surfing: DiegoWT's surf frames** (his B2W2 sheet has none; the arms-out rows are DiegoWT's
+  "Wobble"). Acro bike / watering / field move gaps: **"Keep searching first"** before deciding.
