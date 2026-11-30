@@ -104,6 +104,21 @@ Owner's handoff list for the Kanto expansion. To hand work to any AI, say:
       `voxel_relief_fixes.py`) and their tree/cliff/rock tables are Emerald's metatiles; Kanto's buildings and rooms
       need modelling in `voxel_building_specs.py` the 3DS way (the 3DS port never did Kanto). Then regenerate
       relief/trees/buildings and check Pallet, Viridian etc. in 3D.
+      **Restarted 2026-11-30 (owner's overnight order).** Done so far:
+      - **Trees:** FireRed's 2x2 tree stands as a crown card (voxel_tree.c `KantoTreePart`/`kKantoTree`; tree texture
+        256x256 via `tools/voxel3ds/kanto_trees.py`). Checked: Pallet, Route 1; Route 101 unchanged.
+      - **Buildings + rooms:** `tools/voxel3ds/k7_kanto.patch` (on top of our_changes.patch) adds
+        `3ds_port/scripts/kanto_specs.py`: every FireRed indoor layout up to 24x32 gets its room's shell (back wall,
+        side walls dressed with its most common wall column) and its furniture blocks (blocked rectangles 2+ cells
+        wide, one row taller when drawn so); every town's buildings are boxes that are their drawing in the GBA
+        projection (auto-found blocked masses, by hand for Celadon/Saffron/Fuchsia/Cinnabar/Cerulean - `MANUAL`).
+        The generator also reads the built .4bpp/.gbapal under build/assets and FireRed's shared tile graphics
+        (`dump_region_art._load_graphics`; before this every Kanto texel came out empty).
+        Made with `KANTO_ONLY=1 python3 gen_voxel_buildings.py --output DONOR` and spliced into
+        pc_data/voxel/buildings.bin with `tools/voxel3ds/splice_kanto.py OURS DONOR OUT` (Hoenn byte for byte).
+      - **Not yet:** relief (Kanto's mountains, ledges and caves stay flat: voxel_cells reads FireRed's trees as
+        cliffs, so the relief generator would raise every wood), signposts, rooms wider than 24 cells (S.S. Anne
+        decks, big floors).
 
 ## Also open on the 3D side (branch `deluxe-3d`, see docs/DELUXE_WORK_QUEUE.md)
 - **DLX-28 furniture in every house 3D** — mostly done 2026-11-13 (session 019khs4X), checked in game: Dewford hall

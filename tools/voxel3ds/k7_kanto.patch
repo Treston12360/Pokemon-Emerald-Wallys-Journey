@@ -1,0 +1,357 @@
+diff -ruN a/3ds_port/scripts/dump_region_art.py b/3ds_port/scripts/dump_region_art.py
+--- a/3ds_port/scripts/dump_region_art.py	2026-11-30 02:51:17.231380024 -0600
++++ b/3ds_port/scripts/dump_region_art.py	2026-11-30 02:58:04.235151920 -0600
+@@ -75,7 +75,60 @@
+     return _GRAPHICS[name]
+ 
+ 
++_GFX_SRC = None
++
++
++def _gfx_sources():
++    """WJ (Project ARIA K7): tileset -> (tiles png, [palette .pal]) from headers.h + graphics.h - FireRed's
++    tilesets share graphics (Silph Co. draws with the Condominiums' tiles), and this tree keeps the built
++    .4bpp / .gbapal under build/assets, not next to the .png."""
++    global _GFX_SRC
++    if _GFX_SRC is None:
++        _GFX_SRC = {}
++        tdir = os.path.join(ROOT, "src", "data", "tilesets")
++        headers = open(os.path.join(tdir, "headers.h"), encoding="utf-8").read()
++        graphics = open(os.path.join(tdir, "graphics.h"), encoding="utf-8").read() + \
++            open(os.path.join(ROOT, "src", "graphics.c"), encoding="utf-8").read()
++        tiles = dict(re.findall(r"const u32 (?:ALIGNED\(4\) )?(gTilesetTiles_\w+)\[\] = INCGFX_U32\(\"([^\"]+)\"", graphics))
++        pals = {}
++        for sym, body in re.findall(r"const u16 (?:ALIGNED\(4\) )?(gTilesetPalettes_\w+)\[\]\[16\] =\s*\{(.*?)\};", graphics, re.S):
++            pals[sym] = re.findall(r"INCGFX_U16\(\"([^\"]+)\"", body)
++        for name, body in re.findall(r"const struct Tileset (gTileset_\w+)\s*=\s*\{(.*?)\};", headers, re.S):
++            t = re.search(r"\.tiles\s*=\s*(gTilesetTiles_\w+)", body)
++            pl = re.search(r"\.palettes\s*=\s*(gTilesetPalettes_\w+)", body)
++            if t and pl and t.group(1) in tiles and pl.group(1) in pals:
++                _GFX_SRC[name] = (tiles[t.group(1)], pals[pl.group(1)])
++    return _GFX_SRC
++
++
++def _built(rel, ext):
++    for path in (os.path.join(ROOT, rel + ext), os.path.join(ROOT, "build", "assets", rel + ext),
++                 os.path.join(ROOT, rel.replace(".png", ".4bpp")) if ext == ".4bpp" else None,
++                 os.path.join(ROOT, rel.replace(".pal", ".gbapal")) if ext == ".gbapal" else None):
++        if path and os.path.exists(path):
++            return path
++    return None
++
++
+ def _load_graphics(name):
++    src = _gfx_sources().get(name)
++    if src is not None:
++        tpath = _built(src[0], ".4bpp")
++        if tpath:
++            tiles = open(tpath, "rb").read()
++            palettes = []
++            for rel in src[1][:16]:
++                ppath = _built(rel, ".gbapal")
++                if not ppath:
++                    palettes.append([(255, 0, 255)] * 16)
++                    continue
++                raw = open(ppath, "rb").read()
++                entries = struct.unpack("<16H", raw[:32])
++                palettes.append([(((c) & 31) * 255 // 31, ((c >> 5) & 31) * 255 // 31,
++                                  ((c >> 10) & 31) * 255 // 31) for c in entries])
++            while len(palettes) < 16:
++                palettes.append([(255, 0, 255)] * 16)
++            return tiles, palettes
+     base = tileset_dir(name)
+     if base is None:
+         return b"", []
+diff -ruN a/3ds_port/scripts/gen_voxel_buildings.py b/3ds_port/scripts/gen_voxel_buildings.py
+--- a/3ds_port/scripts/gen_voxel_buildings.py	2026-11-30 02:51:17.242697264 -0600
++++ b/3ds_port/scripts/gen_voxel_buildings.py	2026-11-30 02:58:04.235609299 -0600
+@@ -3537,7 +3537,7 @@
+                     starts[first] = first == template[j0 * w + i0] or (
+                         "interior" not in model.spec and "owned" not in model.spec
+                         and entry.get("secondary_tileset") not in ("0", "NULL")
+-                        and same_building_pixels(model, entry["id"], first, i0, j0))
++                        and _safe_same_pixels(model, entry["id"], first, i0, j0))
+                 if not starts[first]:
+                     continue
+                 if first != template[j0 * w + i0] and (entry["id"], px, py) in _canonical_at(model):
+@@ -3684,6 +3684,14 @@
+     return _SIGN_METATILES[layout_id]
+ 
+ 
++def _safe_same_pixels(*a):
++    # WJ (K7): a layout whose art this reader can't compose (a metatile past its tileset) has no copy
++    try:
++        return same_building_pixels(*a)
++    except IndexError:
++        return False
++
++
+ def same_building_pixels(model, layout_id, metatile, i, j):
+     """Does `metatile` draw every pixel the model owns in its cell (i, j)?
+ 
+diff -ruN a/3ds_port/scripts/kanto_specs.py b/3ds_port/scripts/kanto_specs.py
+--- a/3ds_port/scripts/kanto_specs.py	1969-12-31 18:00:00.000000000 -0600
++++ b/3ds_port/scripts/kanto_specs.py	2026-11-30 02:58:04.236931627 -0600
+@@ -0,0 +1,248 @@
++"""Project ARIA K7: Kanto (FireRed layouts) in 3D. Specs added to voxel_building_specs.SPECS.
++
++Interiors: every FireRed indoor layout gets its room's shell (back wall + side walls, voxel_building_specs.room_shell),
++read off the layout: the floor is the most common walkable metatile, the back wall's foot the rows from the top that
++are (nearly) all blocked, the side walls at the floor's outermost columns.
++"""
++import collections, glob, json, os, struct
++
++ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
++VOID = {0x000, 0x008}   # FireRed's black outside a room (General/Building primary)
++
++
++def _layouts():
++    L = {l['id']: l for l in json.load(open(os.path.join(ROOT, 'data/layouts/layouts.json')))['layouts'] if l}
++    types = collections.defaultdict(set)
++    for p in glob.glob(os.path.join(ROOT, 'data/maps/*/map.json')):
++        m = json.load(open(p))
++        lid = m.get('layout')
++        if lid in L and L[lid].get('layout_version') == 'frlg':
++            types[lid].add(m['map_type'])
++    return L, types
++
++
++def read_blocks(l):
++    d = open(os.path.join(ROOT, l['blockdata_filepath']), 'rb').read()
++    return [struct.unpack_from('<H', d, i)[0] for i in range(0, len(d), 2)]
++
++
++def room_facts(l):
++    w, h = l['width'], l['height']
++    b = read_blocks(l)
++    cell = lambda x, y: b[y * w + x]
++    blocked = lambda v: (v >> 10) & 3 != 0
++    floors = collections.Counter(cell(x, y) & 0x3FF for y in range(h) for x in range(w)
++                                 if not blocked(cell(x, y)) and (cell(x, y) & 0x3FF) not in VOID)
++    if not floors:
++        return None
++    ground = floors.most_common(1)[0][0]
++    foot = 0
++    for y in range(h):
++        row = [cell(x, y) for x in range(w) if (cell(x, y) & 0x3FF) not in VOID]
++        if row and sum(blocked(v) for v in row) >= 0.9 * len(row):
++            foot = y + 1
++        else:
++            break
++    cols = [x for x in range(w) for y in range(foot, h) if cell(x, y) & 0x3FF == ground]
++    x0, x1 = (min(cols), max(cols) + 1) if cols else (0, w)
++    # the side walls are dressed with a column of plain wall: the column of the back wall drawn most often
++    fr = max(foot, 1)
++    colkey = collections.Counter(tuple(cell(x, y) & 0x3FF for y in range(fr)) for x in range(x0, x1))
++    best = colkey.most_common(1)[0][0] if colkey else None
++    sx = next((x for x in range(x0, x1) if tuple(cell(x, y) & 0x3FF for y in range(fr)) == best), x0)
++    # furniture: the blocked cells in front of the back wall, joined; drawn one row taller when the cell over
++    # them is drawn with something that is not the floor (a bookcase's top, a machine's head)
++    seen, furn = set(), []
++    for y in range(fr, h):
++        for x in range(x0, x1):
++            if (x, y) in seen or not blocked(cell(x, y)) or (cell(x, y) & 0x3FF) in VOID:
++                continue
++            st, cells = [(x, y)], []
++            seen.add((x, y))
++            while st:
++                cx, cy = st.pop(); cells.append((cx, cy))
++                for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
++                    nx, ny = cx + dx, cy + dy
++                    if x0 <= nx < x1 and fr <= ny < h and (nx, ny) not in seen and blocked(cell(nx, ny)) \
++                            and (cell(nx, ny) & 0x3FF) not in VOID:
++                        seen.add((nx, ny)); st.append((nx, ny))
++            xs = [c[0] for c in cells]; ys = [c[1] for c in cells]
++            fx0, fx1, fy0, fy1 = min(xs), max(xs) + 1, min(ys), max(ys) + 1
++            if len(cells) != (fx1 - fx0) * (fy1 - fy0) or fy1 >= h or fx1 - fx0 < 2:
++                continue          # not a plain block, on the room's bottom edge, or one cell wide (a plant,
++                                  # a stool: narrower than its cell, its foot is floor): left flat
++            top = fy0
++            if top - 1 >= fr and all(not blocked(cell(cx, top - 1)) and (cell(cx, top - 1) & 0x3FF) != ground
++                                     and (cell(cx, top - 1) & 0x3FF) not in VOID for cx in range(fx0, fx1)):
++                top -= 1
++            furn.append((fx0, top, fx1, fy1))
++    return {'ground': ground, 'foot': fr * 16, 'x0': x0 * 16, 'x1': x1 * 16, 'w': w * 16, 'h': h * 16,
++            'side_x': sx * 16, 'furniture': furn}
++
++
++def ring_ground(l, rect):
++    """The ground round a building: the most common walkable metatile in the ring of cells round its rectangle."""
++    w, h = l['width'], l['height']
++    b = read_blocks(l)
++    x0, y0, rw, rh = rect
++    c = collections.Counter()
++    for y in range(y0 - 1, y0 + rh + 1):
++        for x in range(x0 - 1, x0 + rw + 1):
++            if 0 <= x < w and 0 <= y < h and not (x0 <= x < x0 + rw and y0 <= y < y0 + rh):
++                v = b[y * w + x]
++                if not (v >> 10) & 3:
++                    c[v & 0x3FF] += 1
++    return [k for k, _ in c.most_common(3)]
++
++
++def box(ns, W, H, wall, side=None):
++    """A Kanto building as one box that is its drawing in the GBA's projection: the facade (the drawing's last
++    `wall` rows) its front, the roof (the rows above) its flat top, standing back to z = wall. Sides and back
++    are dressed with a strip of the facade (`side`: u0, v0, u1, v1; by default its first 8 columns)."""
++    Prism, Band, Tile = ns['Prism'], ns['Band'], ns['Tile']
++    side = Tile(*(side or (0, H - wall, 8, H)), top=wall)
++    return [Prism("body", 0, W, [(H, -1), (H, wall), (wall, wall), (wall, -1)],
++                  edges={2: side}, skip=(3,),
++                  caps=[Band(-1, wall + 1, side, H, z1=wall)])]
++
++
++NATURE = None
++# Towns whose buildings touch each other (one blocked mass): their rectangles by hand, read off the drawing
++# (cells: x, y, w, h; the roof row over the collision included). Owner order 2026-11-30 (K7 overnight).
++MANUAL = {
++    'LAYOUT_CELADON_CITY': [(4, 4, 5, 8), (9, 5, 9, 10), (18, 4, 7, 8), (27, 4, 7, 8), (34, 7, 4, 5), (38, 7, 4, 5),
++                            (42, 7, 4, 5), (46, 7, 5, 5), (24, 16, 6, 3), (31, 17, 7, 5), (38, 17, 3, 5),
++                            (44, 17, 4, 5), (48, 17, 4, 5), (4, 25, 4, 5), (8, 26, 8, 5), (16, 25, 4, 5),
++                            (20, 26, 4, 9), (32, 25, 4, 5), (36, 25, 4, 5), (40, 25, 4, 5), (44, 25, 4, 5),
++                            (48, 25, 4, 5)],
++    'LAYOUT_SAFFRON_CITY': [(32, 0, 6, 6), (37, 8, 6, 5), (43, 8, 7, 5), (50, 8, 4, 4), (17, 10, 4, 5),
++                            (21, 10, 4, 5), (25, 10, 4, 5), (18, 17, 4, 5), (22, 18, 4, 4), (26, 17, 3, 5),
++                            (29, 16, 9, 15), (38, 18, 4, 4), (42, 18, 4, 4), (46, 17, 4, 5), (19, 25, 5, 6),
++                            (24, 25, 5, 6), (38, 25, 5, 6), (43, 25, 5, 6), (18, 34, 4, 5), (22, 34, 5, 5),
++                            (27, 34, 4, 5), (31, 34, 4, 5), (35, 34, 4, 5), (41, 34, 5, 5), (46, 34, 4, 5),
++                            (19, 41, 4, 4), (23, 41, 4, 4), (27, 41, 4, 4), (39, 41, 4, 4), (43, 41, 4, 4),
++                            (47, 41, 4, 4), (32, 46, 6, 6), (2, 24, 6, 5), (59, 24, 6, 5)],
++    'LAYOUT_FUCHSIA_CITY': [(22, 0, 6, 6), (9, 12, 4, 4), (26, 12, 6, 5), (6, 28, 7, 5), (13, 28, 5, 4),
++                            (18, 28, 5, 4), (23, 27, 5, 5), (32, 28, 5, 4), (37, 28, 5, 4)],
++    'LAYOUT_CINNABAR_ISLAND': [(5, 0, 7, 4), (17, 0, 6, 5), (5, 6, 7, 5), (12, 7, 5, 5), (17, 8, 4, 4)],
++    'LAYOUT_CERULEAN_CITY': [(8, 7, 7, 5), (15, 7, 6, 5), (28, 7, 7, 5), (38, 7, 6, 4), (13, 14, 7, 4),
++                             (20, 15, 5, 5), (28, 17, 7, 5), (12, 23, 4, 6), (21, 25, 6, 4), (27, 25, 4, 4),
++                             (31, 25, 5, 4)],
++}
++# routes whose buildings are boxes (the rest of the routes' blocked art is trees, rocks and cliffs)
++ROUTE_BUILDINGS = {'LAYOUT_ROUTE4', 'LAYOUT_ROUTE10', 'LAYOUT_ROUTE22', 'LAYOUT_ROUTE25', 'LAYOUT_ROUTE5'}
++
++
++def nature():
++    """Blocked metatiles of FireRed's General tileset that Kanto's routes are full of - trees, rocks, ledges, fences,
++    signs: not buildings. (Route Pokemon Centers' tiles are among them only if 3+ routes have them; the generic
++    Center/Mart/Gym tiles are removed by `building_ids`.)"""
++    global NATURE
++    if NATURE is None:
++        L, types = _layouts()
++        c = collections.Counter()
++        for lid, t in types.items():
++            if 'MAP_TYPE_ROUTE' in t and L[lid]['primary_tileset'] == 'gTileset_General_Frlg':
++                for v in read_blocks(L[lid]):
++                    if (v >> 10) & 3 and (v & 0x3FF) < 640:
++                        c[v & 0x3FF] += 1
++        # the Center / Mart / Gym tiles, from Viridian's own (they stand on Routes 4 and 10 too)
++        vl = L['LAYOUT_VIRIDIAN_CITY']; vb_ = read_blocks(vl); vw = vl['width']
++        keep = {vb_[y * vw + x] & 0x3FF for (x0, y0, w, h) in [(24, 22, 5, 5), (34, 16, 4, 4), (33, 6, 6, 5)]
++                for y in range(y0, y0 + h) for x in range(x0, x0 + w)}
++        NATURE = {k for k, v in c.items() if v >= 3} - keep
++    return NATURE
++
++
++def buildings(l):
++    """Rectangles (cells) of a town's buildings: blocked cells that are not nature, joined; a column at either end
++    with only one or two of them (a mailbox, a bush) dropped; the drawing's roof row over the collision added."""
++    w, h = l['width'], l['height']
++    b = read_blocks(l)
++    nat = nature()
++    is_b = lambda x, y: (b[y * w + x] >> 10) & 3 and (b[y * w + x] & 0x3FF) not in nat
++    seen, out = set(), []
++    for y in range(h):
++        for x in range(w):
++            if (x, y) in seen or not is_b(x, y):
++                continue
++            st, cells = [(x, y)], []
++            seen.add((x, y))
++            while st:
++                cx, cy = st.pop()
++                cells.append((cx, cy))
++                for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
++                    nx, ny = cx + dx, cy + dy
++                    if 0 <= nx < w and 0 <= ny < h and (nx, ny) not in seen and is_b(nx, ny):
++                        seen.add((nx, ny)); st.append((nx, ny))
++            col = collections.Counter(c[0] for c in cells)
++            xs = sorted(col)
++            while xs and col[xs[0]] <= 2: xs.pop(0)
++            while xs and col[xs[-1]] <= 2: xs.pop()
++            if len(xs) < 3:
++                continue
++            ys = [c[1] for c in cells if xs[0] <= c[0] <= xs[-1]]
++            y0, y1 = min(ys), max(ys)
++            if y1 - y0 + 1 < 2:
++                continue
++            rw, rh = xs[-1] - xs[0] + 1, y1 - y0 + 1
++            fill = sum(1 for c in cells if xs[0] <= c[0] <= xs[-1]) / float(rw * rh)
++            if fill < 0.8 or rw > 20 or rh > 12:
++                continue          # a forest, a cliff, a block of several buildings: not one box
++            top = max(0, y0 - 1)
++            out.append((xs[0], top, rw, y1 - top + 1))
++    return out
++
++
++def make(ns):
++    out = []
++    if os.environ.get('KANTO_EXTERIORS', '1') == '1':
++        L, types = _layouts()
++        ext, seen_art = [], set()
++        for lid in sorted(types):
++            if 'MAP_TYPE_TOWN' not in types[lid] and lid not in ROUTE_BUILDINGS:
++                continue
++            l = L[lid]; b = read_blocks(l)
++            for rect in MANUAL.get(lid) or buildings(l):
++                x0, y0, rw, rh = rect
++                art = tuple(b[y * l['width'] + x] & 0x3FF for y in range(y0, y0 + rh) for x in range(x0, x0 + rw))
++                if (rw, rh, art) in seen_art:
++                    continue          # the same building drawn again: the generator finds it from the first
++                seen_art.add((rw, rh, art))
++                wall = min(32, rh * 16 - 16)
++                ext.append(("kanto_%s_%d_%d" % (lid[len('LAYOUT_'):].lower(), x0, y0), lid, rect, wall))
++        for name, lid, rect, wall in ext:
++            W, H = rect[2] * 16, rect[3] * 16
++            out.append({"name": name, "layout": lid, "rect": rect, "ground": ring_ground(L[lid], rect),
++                        "parts": (lambda W=W, H=H, wall=wall: box(ns, W, H, wall)),
++                        "exact": [(0, 0, W, H)]})
++    if os.environ.get('KANTO_INTERIORS', '1') != '1':
++        return out
++    piece = ns['piece']
++    own_shell = ns['own_shell']
++    L, types = _layouts()
++    out = []
++    for lid in sorted(types):
++        if 'MAP_TYPE_INDOOR' not in types[lid]:
++            continue
++        if L[lid]['width'] > 24 or L[lid]['height'] > 32:
++            continue          # a ship's deck, a big floor plan: no single room shell (its page would not fit)
++        f = room_facts(L[lid])
++        if not f:
++            continue
++        foot, x0, x1, H = f['foot'], f['x0'], f['x1'], f['h']
++        side = (f['side_x'], 0, f['side_x'] + 16, foot)
++        pieces = []
++        # front first: furniture nearest the camera (largest y) claims its pixels before what stands behind it
++        for k, (fx0, fy0, fx1, fy1) in enumerate(sorted(f['furniture'], key=lambda r: -r[3])):
++            rows = fy1 - fy0
++            pieces.append(piece("furn_%d_%d" % (fx0, fy0), [(fx0 * 16, fy0 * 16, fx1 * 16, fy1 * 16)],
++                                min(16, rows * 16 - 4), foot=fy1 * 16))
++        pieces += [
++            piece("wall", [(x0, 0, x1, foot)], foot, fill=16, foot=foot, side=side),
++            piece("side_w", [], foot, side=side, walls=[((x0, H), (x0, foot))]),
++            piece("side_e", [], foot, side=side, walls=[((x1, foot), (x1, H))]),
++        ]
++        out.append({"name": "kanto_" + lid[len('LAYOUT_'):].lower(),
++                    "interior": {"layout": lid, "ground": [f['ground']], "pieces": own_shell(pieces)}})
++    return out
+diff -ruN a/3ds_port/scripts/voxel_building_specs.py b/3ds_port/scripts/voxel_building_specs.py
+--- a/3ds_port/scripts/voxel_building_specs.py	2026-11-30 02:51:17.249071802 -0600
++++ b/3ds_port/scripts/voxel_building_specs.py	2026-11-30 02:58:04.236309598 -0600
+@@ -9257,3 +9257,10 @@
+                                          ht, leave=MAGMA_FLOOR)
+                                    for (k, x, y, w, h, ht) in machines]}}
+           for f, machines in MAGMA_MACHINES.items()]
++
++
++# Project ARIA K7: Kanto
++import kanto_specs  # noqa: E402
++SPECS += kanto_specs.make(globals())
++if os.environ.get('KANTO_ONLY'):
++    SPECS = [s_ for s_ in SPECS if s_.get('name', '').startswith('kanto_') or s_.get('name') in ('curb',)]
