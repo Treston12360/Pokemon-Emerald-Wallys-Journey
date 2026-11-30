@@ -18,3 +18,11 @@ Brennan's DeviantArt sign-in in the built-in browser was used only to read pages
 - DiegoWT's terms for the Gen 5 pack (DeviantArt 951055802): "Please, don't forget to give the proper credits, even if
   you are just using parts of my Overworlds to make yours."
 - No DS-style acro bike frames found for anyone. Watering only for Lucas/Dawn. Decorating is one standing frame.
+
+## Florian (18:17, Brennan attached CyberStryke7's "Florian (Scarlet)" sheet)
+- 256x384, drawn at 4x (64x96 at 1x, 4x4 RPG Maker layout), FireRed/LeafGreen (GBA) style - "Commissioned by Pokabbie
+  for Pokemon Emerald Rogue 2.0".
+- It is the **same art as today's Florian outfit**: every walking frame matches in shape 100%, colours 94-99% (the
+  game's palette). So it is not a Black-White option. Kept on the work machine: /home/claude/prism_src/florian/.
+- Credit note for the main game (not Prism): docs/WALLY_OUTFITS.md credits Emerald Rogue (Pokabbie) "and the artists
+  credited there" but does not name CyberStryke7 for Florian.
