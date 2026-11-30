@@ -154,3 +154,8 @@ Nate, PurpleZaffre Lucas, HGSS Ethan, DiegoWT Elio, a kept GBA outfit). People u
     python3 -I mockup_small_outfits.py REPO FACETS_DIR PACKS_DIR OUTDIR
 small_outfits.png: A) today's small Brendan among DS people, B) Brendan as DiegoWT's ORAS DS set, C) Victor part-DS
 (DS walking, today's bike/surf). small_outfits.mp4: Victor walking (DS) then biking (today's frames).
+
+## mockup_shrink.py - "can we shrink option B somehow?" (Brennan 19:1x)
+    python3 -I mockup_shrink.py REPO FACETS_DIR PACKS_DIR OUT.png
+DiegoWT's ORAS Brendan/May as-is, shrunk by script to 24 px and to 21 px tall (nearest pixel: rows/columns dropped,
+nothing redrawn), next to the new people and today's Brendan. Reuses the helpers of mockup_small_outfits.py.
