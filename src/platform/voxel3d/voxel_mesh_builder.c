@@ -3224,6 +3224,42 @@ static void EmitSeamSkirt(VoxelBuilder *b, const VoxelMapInstance *inst, int x, 
                 /* a step down is hung from where the ground now ends */
                 southGap = gap;
             }
+            else if (gap > 0.02f && !meets && !VoxelRelief_Stretch(inst, NULL, NULL, NULL))
+            {
+                /* Project QA pattern B (Brennan 2026-11-30 "Yes, start with A and B"): the map south of us stands a
+                 * whole level or more higher, so its edge is drawn that many rows further south (a point h up stands
+                 * h rows south), and nothing filled the rows between: our ground ended a row short of the foot of
+                 * their step, a slot open onto the clear colour along the seam (Route 127 / Route 128, tiles 55-61:
+                 * the long sky line at the cliff's foot; their wall is left out there too, its tiles' top pixels
+                 * being see-through). Inside one map the lower ground runs on to the step's foot; here our ground
+                 * runs on, flat at its own height, to where theirs is drawn - only at points where theirs is higher
+                 * (a lower neighbour is closed by our own wall below). WJPC_SEAM_STEP_OLD=1: open as before. */
+                static int sStepOld = -1;
+                if (sStepOld < 0)
+                    sStepOld = getenv("WJPC_SEAM_STEP_OLD") != NULL;
+                if (!sStepOld)
+                {
+                    if (!uv && !(uv = VoxelMesh_TileUV(b, x, y, &u0, &v0, &u1, &v1)))
+                        return;
+                    for (unsigned k = 0; k + 1 < VOXEL_RELIEF_SIDE; ++k)
+                    {
+                        float xa = wx + k / (float)(VOXEL_RELIEF_SIDE - 1);
+                        float xb = wx + (k + 1) / (float)(VOXEL_RELIEF_SIDE - 1);
+                        float ua = u0 + (u1 - u0) * k / (float)(VOXEL_RELIEF_SIDE - 1);
+                        float ub = u0 + (u1 - u0) * (k + 1) / (float)(VOXEL_RELIEF_SIDE - 1);
+                        float da = zB[k] - zA[k], db = zB[k + 1] - zA[k + 1];
+                        float va = v0 + (v1 - v0) * fminf(da, 1.0f), vb = v0 + (v1 - v0) * fminf(db, 1.0f);
+
+                        if (hB[k] <= hA[k] + 1.0f || hB[k + 1] <= hA[k + 1] + 1.0f || (da <= 0.02f && db <= 0.02f))
+                            continue;
+                        VoxelBuilder_Quad(b,
+                            &(VoxelVertex){xa, hA[k] / 16.0f,     zA[k],     ua, v0, SHADE_TOP},
+                            &(VoxelVertex){xb, hA[k + 1] / 16.0f, zA[k + 1], ub, v0, SHADE_TOP},
+                            &(VoxelVertex){xb, hA[k + 1] / 16.0f, zB[k + 1], ub, vb, SHADE_TOP},
+                            &(VoxelVertex){xa, hA[k] / 16.0f,     zB[k],     ua, va, SHADE_TOP});
+                    }
+                }
+            }
         }
         if (!any)
             continue;
