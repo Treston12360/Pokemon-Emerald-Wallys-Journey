@@ -55,3 +55,12 @@
 - `warp` takes x and y as s8 (`SetWarpDestination` in src/overworld.c), so rows past 127 (Route 111, Route 119:
   140 rows) cannot be warped to; those stops are now planned at row 127 (the picture still shows ~12 rows south)
   and run after the main pass.
+- 01:30 Batches 23-27 done. Battle Frontier rooms: warping into one of them without a challenge running hung the
+  game (black screen) and every later stop of batch 23 stayed outside, so the 24 Frontier rooms were re-run one per
+  game run: 22 reached (some rooms' own scripts walk the player a few tiles - still the right room), 2 hang with
+  no challenge and cannot be inspected by warp alone: Battle Tower multi-battle partner room (black screen),
+  Battle Pike normal room (game stops before the first picture). Players only reach these inside a challenge.
+- Pattern in small house interiors (Oldale, Fallarbor, Verdanturf, Mauville, Petalburg, Slateport houses, Wally's
+  house, Scott's house...): exactly 9 one-pixel pinholes on the west wall model at rows 5-6 - the shared house
+  room, so one fix covers them all. Petalburg Gym: the same small holes at x 9 in every room (rows 7, 20, 33 ...).
+  Battle Tent battle rooms (Fallarbor, Slateport): one 35 px hole at the model x 10, row 8.
