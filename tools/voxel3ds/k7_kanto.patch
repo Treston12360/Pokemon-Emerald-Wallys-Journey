@@ -1,6 +1,6 @@
 diff -ruN a/3ds_port/scripts/dump_region_art.py b/3ds_port/scripts/dump_region_art.py
 --- a/3ds_port/scripts/dump_region_art.py	2026-11-30 02:51:17.231380024 -0600
-+++ b/3ds_port/scripts/dump_region_art.py	2026-11-30 02:58:04.235151920 -0600
++++ b/3ds_port/scripts/dump_region_art.py	2026-11-30 03:32:03.833142609 -0600
 @@ -75,7 +75,60 @@
      return _GRAPHICS[name]
  
@@ -64,7 +64,7 @@ diff -ruN a/3ds_port/scripts/dump_region_art.py b/3ds_port/scripts/dump_region_a
          return b"", []
 diff -ruN a/3ds_port/scripts/gen_voxel_buildings.py b/3ds_port/scripts/gen_voxel_buildings.py
 --- a/3ds_port/scripts/gen_voxel_buildings.py	2026-11-30 02:51:17.242697264 -0600
-+++ b/3ds_port/scripts/gen_voxel_buildings.py	2026-11-30 02:58:04.235609299 -0600
++++ b/3ds_port/scripts/gen_voxel_buildings.py	2026-11-30 03:32:03.833518760 -0600
 @@ -3537,7 +3537,7 @@
                      starts[first] = first == template[j0 * w + i0] or (
                          "interior" not in model.spec and "owned" not in model.spec
@@ -89,9 +89,34 @@ diff -ruN a/3ds_port/scripts/gen_voxel_buildings.py b/3ds_port/scripts/gen_voxel
  def same_building_pixels(model, layout_id, metatile, i, j):
      """Does `metatile` draw every pixel the model owns in its cell (i, j)?
  
+diff -ruN a/3ds_port/scripts/gen_voxel_relief.py b/3ds_port/scripts/gen_voxel_relief.py
+--- a/3ds_port/scripts/gen_voxel_relief.py	2026-11-30 03:32:03.844648796 -0600
++++ b/3ds_port/scripts/gen_voxel_relief.py	2026-11-30 03:32:03.846698512 -0600
+@@ -175,7 +175,7 @@
+ 
+ # Maps the relief is solved for. Others keep the region extrusion until each
+ # has been looked at: a height model is a claim about a whole map.
+-ENABLED = ["LAYOUT_ROUTE104", "LAYOUT_RUSTBORO_CITY"]
++ENABLED = ["LAYOUT_ROUTE104", "LAYOUT_RUSTBORO_CITY"] + [l for l in os.environ.get("KANTO_SOLVE", "").split(",") if l]  # WJ K7: Kanto maps whose cliffs are solved
+ 
+ RELIEF_ROLES = {"cliff", "shelf", "stair"}
+ 
+@@ -4174,7 +4174,11 @@
+         l for l, b in world.items() if b and l not in layout_ids and drawn_group(l) is None)
+     variants, cuts = {}, []     # (pair, metatile, mask) -> index; (layout, x, y, index, foot)
+     for lid in layout_ids:
+-        roles_layout, h, ledges = layout_heights(lid)
++        try:
++            roles_layout, h, ledges = layout_heights(lid)
++        except IndexError:   # WJ test: a layout (FRLG tiles) their reader cannot compose
++            print("WJTEST skipped relief of %s" % lid)
++            continue
+         drawn = drawn_group(lid) is not None
+         # the cut tiles first: they level the lattice under their rock
+         cut = cut_cells(lid, roles_layout, h) if drawn else []
 diff -ruN a/3ds_port/scripts/kanto_specs.py b/3ds_port/scripts/kanto_specs.py
 --- a/3ds_port/scripts/kanto_specs.py	1969-12-31 18:00:00.000000000 -0600
-+++ b/3ds_port/scripts/kanto_specs.py	2026-11-30 02:58:04.236931627 -0600
++++ b/3ds_port/scripts/kanto_specs.py	2026-11-30 03:32:03.835860364 -0600
 @@ -0,0 +1,248 @@
 +"""Project ARIA K7: Kanto (FireRed layouts) in 3D. Specs added to voxel_building_specs.SPECS.
 +
@@ -341,9 +366,108 @@ diff -ruN a/3ds_port/scripts/kanto_specs.py b/3ds_port/scripts/kanto_specs.py
 +        out.append({"name": "kanto_" + lid[len('LAYOUT_'):].lower(),
 +                    "interior": {"layout": lid, "ground": [f['ground']], "pieces": own_shell(pieces)}})
 +    return out
+diff -ruN a/3ds_port/scripts/voxel_art.py b/3ds_port/scripts/voxel_art.py
+--- a/3ds_port/scripts/voxel_art.py	2026-11-30 03:32:03.839110860 -0600
++++ b/3ds_port/scripts/voxel_art.py	2026-11-30 03:32:03.840626230 -0600
+@@ -43,10 +43,37 @@
+     return None
+ 
+ 
++def _frlg_symbols():
++    # WJ (Project ARIA K7): the tilesets FireRed's layouts use (640-metatile primaries, 32-bit attributes)
++    import json
++    out = set()
++    with open(os.path.join(ROOT, "data", "layouts", "layouts.json"), encoding="utf-8") as f:
++        for e in json.load(f)["layouts"]:
++            if e and e.get("layout_version") == "frlg":
++                out.add(e.get("primary_tileset")); out.add(e.get("secondary_tileset"))
++    return out
++
++
++FRLG = _frlg_symbols()
++
++
+ class Graphics:
+     """One tileset's 4bpp tiles and sixteen palettes, as RGB888."""
+ 
+     def __init__(self, symbol):
++        # WJ (K7): the built .4bpp/.gbapal live under build/assets in this tree, and FireRed's tilesets share
++        # graphics; dump_region_art knows both (headers.h + graphics.h)
++        try:
++            import dump_region_art
++            tiles, pals = dump_region_art.load_graphics(symbol)
++        except Exception:
++            tiles, pals = b"", []
++        if tiles:
++            self.tiles = tiles
++            self.palettes = [None if p and p[0] == (255, 0, 255) and p[1] == (255, 0, 255) else p for p in pals]
++            while len(self.palettes) < 16:
++                self.palettes.append(None)
++            return
+         base = tileset_dir(symbol)
+         self.tiles = b""
+         self.palettes = []
+@@ -84,21 +111,34 @@
+         self.gfx = (graphics(primary), graphics(secondary))
+         self.meta = (read_u16(METATILES[primary]) if primary in METATILES else [],
+                      read_u16(METATILES[secondary]) if secondary in METATILES else [])
+-        self.attr = (read_u16(ATTRIBUTES[primary]) if primary in ATTRIBUTES else [],
+-                     read_u16(ATTRIBUTES[secondary]) if secondary in ATTRIBUTES else [])
++        # WJ (K7): FireRed splits metatiles and tiles at 640 and palettes at 7; its attributes are 32-bit
++        # (behaviour bits 0-8, layer type 29-30), handed on in Emerald's 16-bit form (behaviour, layer << 12)
++        self.frlg = primary in FRLG
++        self.split = 640 if self.frlg else TILES_PER_TILESET
++        self.pal_split = 7 if self.frlg else 6
++
++        def attrs(sym):
++            if sym not in ATTRIBUTES:
++                return []
++            if not self.frlg:
++                return read_u16(ATTRIBUTES[sym])
++            raw = open(ATTRIBUTES[sym], "rb").read()
++            vals = struct.unpack("<%dI" % (len(raw) // 4), raw[:len(raw) // 4 * 4])
++            return [(v & 0xFF) | (((v >> 29) & 3) << 12) for v in vals]
++        self.attr = (attrs(primary), attrs(secondary))
+         self._layers = {}     # (metatile, layer) -> layer_pixels, asked again and again
+ 
+     def entries(self, metatile):
+-        which = 0 if metatile < TILES_PER_TILESET else 1
+-        index = metatile - which * TILES_PER_TILESET
++        which = 0 if metatile < self.split else 1
++        index = metatile - which * self.split
+         table = self.meta[which]
+         if (index + 1) * 8 > len(table):
+             return None
+         return table[index * 8:index * 8 + 8]
+ 
+     def attribute(self, metatile):
+-        which = 0 if metatile < TILES_PER_TILESET else 1
+-        index = metatile - which * TILES_PER_TILESET
++        which = 0 if metatile < self.split else 1
++        index = metatile - which * self.split
+         table = self.attr[which]
+         return table[index] if index < len(table) else 0
+ 
+@@ -109,13 +149,13 @@
+         exactly as voxel_atlas.c LookupColor. A primary subtile can use a
+         secondary palette (and vice versa).
+         """
+-        which = 0 if tile_id < TILES_PER_TILESET else 1
+-        local = tile_id - which * TILES_PER_TILESET
++        which = 0 if tile_id < self.split else 1
++        local = tile_id - which * self.split
+         gfx = self.gfx[which]
+         base = local * 32
+         if base + 32 > len(gfx.tiles):
+             return None
+-        palettes = self.gfx[0 if palette_id < 6 else 1].palettes
++        palettes = self.gfx[0 if palette_id < self.pal_split else 1].palettes
+         pal = palettes[palette_id] if palette_id < len(palettes) else None
+         if pal is None:
+             return None
 diff -ruN a/3ds_port/scripts/voxel_building_specs.py b/3ds_port/scripts/voxel_building_specs.py
 --- a/3ds_port/scripts/voxel_building_specs.py	2026-11-30 02:51:17.249071802 -0600
-+++ b/3ds_port/scripts/voxel_building_specs.py	2026-11-30 02:58:04.236309598 -0600
++++ b/3ds_port/scripts/voxel_building_specs.py	2026-11-30 03:32:03.835171418 -0600
 @@ -9257,3 +9257,10 @@
                                           ht, leave=MAGMA_FLOOR)
                                     for (k, x, y, w, h, ht) in machines]}}

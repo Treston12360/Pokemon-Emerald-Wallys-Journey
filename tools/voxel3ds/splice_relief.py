@@ -57,6 +57,13 @@ def main():
             r, d = drows[lid]
             r = bytearray(r)
         rows.append((lid, r, d))
+    # (Project ARIA K7) a taken layout OURS has no row for yet: the donor's row, kept in layout order
+    have = {lid for lid, _, _ in rows}
+    for lid in sorted(take - have):
+        if lid in drows:
+            r, d = drows[lid]
+            rows.append((lid, bytearray(r), d))
+    rows.sort(key=lambda t: t[0])
     # cut variants: all of ours stay where they are (cells of other maps may use them), then the
     # donor's that the taken layouts' cut cells use, appended (indices remapped)
     variants = list(ours['variants'])
@@ -81,6 +88,7 @@ def main():
     edges = [e for e in ours['edges'] if lid_of(e) not in take] + [e for e in donor['edges'] if lid_of(e) in take]
     # write
     blob = bytearray(ours['head'])
+    struct.pack_into('<H', blob, 4, len(rows))
     data_at = 8 + ROW * len(rows)
     blob += b'\0' * (ROW * len(rows))
     for i, (lid, r, d) in enumerate(rows):
