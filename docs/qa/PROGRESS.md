@@ -75,3 +75,9 @@
 - 01:58 Overnight queue running: Route 111/119 row-127 stops, then the deep Route 113 inspection (stops every 10
   tiles across / 5 down, at 1920x1080 and 2560x1440, all three camera angles), then the whole Hoenn gap test again
   at 2560x1440. Helper checks each as it finishes.
+- 02:56 Deep Route 113 inspection done (6 runs: 2 sizes x 3 camera angles, 38 stops each). Enclosed holes are few
+  and small; biggest in the far ring south of the route near Route 112 (658 px at 1440, Top angle). At the Angled
+  and Low angles the sky shows above the horizon at the top of the picture (expected, not counted); at Low the far
+  ground visibly ends against the sky. 2560x1440 Hoenn gap pass started.
+- 02:4x Disk: deleted my own old scratch test folders in /tmp from the Polish and Prism work (results long
+  delivered) - 14 GB free.
