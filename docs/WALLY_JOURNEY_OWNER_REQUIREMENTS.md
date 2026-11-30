@@ -2089,3 +2089,6 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   today's"** - Victor and Gloria (walking only), Calem and Serena (walk, run, throw; no surf/fishing; Serena's bike
   unfinished) use the new frames where they exist and today's frames for the rest. **Victor and Gloria: "Classic
   clothes"** (not the gym uniform). Elio and Selene: DiegoWT's full sets.
+- 2026-11-29 18:3x Brennan (Prism P4, cries, after video 43): **"Showdown's for all"** - the Black-White option plays
+  Pokemon Showdown's cries (PokeAPI/cries "latest", DS quality) for every Pokemon, including the ones that are a
+  different recording (e.g. Pikachu from a newer game, Sprigatito's shorter cry). The Now option keeps today's cries.
