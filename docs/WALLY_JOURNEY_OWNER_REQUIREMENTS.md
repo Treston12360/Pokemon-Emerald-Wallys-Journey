@@ -2092,3 +2092,8 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
 - 2026-11-29 18:3x Brennan (Prism P4, cries, after video 43): **"Showdown's for all"** - the Black-White option plays
   Pokemon Showdown's cries (PokeAPI/cries "latest", DS quality) for every Pokemon, including the ones that are a
   different recording (e.g. Pikachu from a newer game, Sprigatito's shorter cry). The Now option keeps today's cries.
+- 2026-11-29 18:4x Brennan (Prism P5, trainer battle pictures, after pictures 44-46): named characters **"Official +
+  fan-made"** (11 official B2W2 + 7 fan-made BW-style, later outfits included); same trainer job **"Use BW drawings"**
+  (54 pictures); for the 44 not in Showdown's Black/White set (Kanto leaders, Janine, Bruno, Lance, ...): **"they have
+  them in black 2/ white 2"** - check Black 2/White 2's own trainer pictures first (B2W2's Pokemon World Tournament
+  has the other regions' leaders); Brennan downloads the B2W2 trainer sheet from The Spriters Resource.
