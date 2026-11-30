@@ -192,3 +192,11 @@ Sabrina 95, Blaine 96, Giovanni 97, Janine 106, Blue 126 (rival early/late and c
 Hoenn leaders 107-115, Steven 128, Wallace 129 (same as Showdown's). Official B2W2 Red and Blue replace the fan-made
 ones. Not in B2W2: Koga, Bruno, Lorelei, Agatha and the Gen 3/4-only classes (Bug Catcher, Camper, Picnicker, Aroma
 Lady, Bird Keeper, Collector, Dragon Tamer, Ninja Boy, Ruin Maniac, Sailor, Tubers, Pokemaniac, Young Couple, ...).
+
+## For the 65 with nothing (18:5x search)
+- Kyledove's "ORAS Trainer Class Sprites" (Eevee Expo resource 853, Jan 2022): "A large collection of Trainer Class
+  Battle Sprites from the Hoenn Region" in Gen 4/5 style. Credits: "Everything except Male Ace Trainer - Kyledove;
+  Male Ace Trainer - Hyo". Terms: "The usual applies - don't forget to give the proper credits." and "please do not
+  edit/recolour/splice my sprites - but if you ask me I may allow it on a case by case basis." Download via the page
+  (Google Drive). Contents not listed on the page - Brennan to download.
+- Other finds are single fan sprites with no terms stated (Maxie by Krokotips, Lucy by vur3, Brendan by Flamejow).
