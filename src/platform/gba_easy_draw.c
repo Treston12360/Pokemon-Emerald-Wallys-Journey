@@ -34,7 +34,8 @@ extern void (*const gIntrTable[])(void);
 struct scanlineData {
     uint16_t layers[4][DISPLAY_WIDTH];
     uint16_t spriteLayers[4][DISPLAY_WIDTH];
-    uint8_t prismLayers[4][DISPLAY_WIDTH]; // Project Prism: a battler's sprite box left out of the picture (battler + 1)
+    uint8_t prismLayers[4][DISPLAY_WIDTH]; // Project Prism: a battler's sprite box left out of the picture (owner)
+    uint8_t prismBg[4][DISPLAY_WIDTH];     // Project Prism: a battler's copy on this BG left out of the picture (owner)
     uint16_t bgcnts[4];
     uint16_t winMask[DISPLAY_WIDTH];
     //priority bookkeeping
@@ -56,8 +57,11 @@ static const uint16_t bgMapSizes[][2] =
     {64, 64},
 };
 
-static void RenderBGScanline(int bgNum, uint16_t control, uint16_t hoffs, uint16_t voffs, int lineNum, uint16_t *line)
+static void RenderBGScanline(int bgNum, uint16_t control, uint16_t hoffs, uint16_t voffs, int lineNum, uint16_t *line,
+                             uint8_t *prismLine)
 {
+    // Project Prism: a battler's 64x64 copy a move drew at this BG's map (0,0) is left out and marked instead
+    uint8_t prismOwner = bgNum < 4 ? gPrismBgOwner[bgNum] : 0, prismPal = bgNum < 4 ? gPrismBgPal[bgNum] : 0;
     unsigned int charBaseBlock = (control >> 2) & 3;
     unsigned int screenBaseBlock = (control >> 8) & 0x1F;
     unsigned int bitsPerPixel = ((control >> 7) & 1) ? 8 : 4;
@@ -86,6 +90,15 @@ static void RenderBGScanline(int bgNum, uint16_t control, uint16_t hoffs, uint16
             xx = (x + hoffs) & 0x1FF;
         
         unsigned int yy = (lineNum + voffs) & 0x1FF;
+        if (prismOwner != 0 && xx < 64 && yy < 64)
+        {
+            uint16_t *m0 = (uint16_t *)BG_SCREEN_ADDR(screenBaseBlock);
+            if (((m0[(yy / 8) * 32 + xx / 8] >> 12) & 0xF) == prismPal)
+            {
+                prismLine[x] = prismOwner;
+                continue;
+            }
+        }
         
         //if x or y go above 255 pixels it goes to the next screen base which are 0x400 WORDs long
         if (xx > 255 && mapWidthInPixels > 256) {
@@ -561,10 +574,12 @@ static void DrawSprites(struct scanlineData* scanline, uint16_t vcount, bool win
             matrix[1][1] = 0x100;
         }
 
-        if (prismB != 0 && !gPrismFrame.box[prismB - 1].seen)
+        if (prismB != 0 && !gPrismFrame.box[i].seen)
         {
-            struct PrismBox *pb = &gPrismFrame.box[prismB - 1];
+            struct PrismBox *pb = &gPrismFrame.box[i];
+            gPrismFrame.ownerBattler[i] = prismB - 1;
             pb->seen = TRUE;
+            pb->onBg = 0;
             pb->x = (s16)x, pb->y = (s16)y, pb->w = (u8)width, pb->h = (u8)height;
             pb->affine = isAffine, pb->dbl = isAffine && doubleSizeOrDisabled;
             pb->flipX = !isAffine && ((oam->matrixNum >> 3) & 1);
@@ -619,7 +634,7 @@ static void DrawSprites(struct scanlineData* scanline, uint16_t vcount, bool win
                 {
                     // Project Prism: not drawn; its box marks where the Black/White sprite may show
                     if (!isObjWin)
-                        scanline->prismLayers[oam->priority][global_x] = prismB;
+                        scanline->prismLayers[oam->priority][global_x] = (uint8_t)(i + 1);
                     continue;
                 }
 
@@ -728,6 +743,7 @@ static void DrawScanline(uint16_t *pixels, uint16_t vcount)
     memset(scanline.winMask, 0, sizeof(scanline.winMask));
     memset(scanline.spriteLayers, 0, sizeof(scanline.spriteLayers));
     memset(scanline.prismLayers, 0, sizeof(scanline.prismLayers));
+    memset(scanline.prismBg, 0, sizeof(scanline.prismBg));
     memset(scanline.prioritySortedBgsCount, 0, sizeof(scanline.prioritySortedBgsCount));
     uint8_t *prismRow = vcount < DISPLAY_HEIGHT ? gPrismFrame.mask[vcount] : NULL; // Project Prism
     if (prismRow != NULL)
@@ -756,7 +772,8 @@ static void DrawScanline(uint16_t *pixels, uint16_t vcount)
                 uint16_t bghoffs = *(uint16_t *)(REG_ADDR_BG0HOFS + bgnum * 4);
                 uint16_t bgvoffs = *(uint16_t *)(REG_ADDR_BG0VOFS + bgnum * 4);
                 
-                RenderBGScanline(bgnum, scanline.bgcnts[bgnum], bghoffs, bgvoffs, vcount, scanline.layers[bgnum]);
+                RenderBGScanline(bgnum, scanline.bgcnts[bgnum], bghoffs, bgvoffs, vcount, scanline.layers[bgnum],
+                                 scanline.prismBg[bgnum]);
             }
         }
         
@@ -776,7 +793,8 @@ static void DrawScanline(uint16_t *pixels, uint16_t vcount)
                 uint16_t bghoffs = *(uint16_t *)(REG_ADDR_BG0HOFS + bgnum * 4);
                 uint16_t bgvoffs = *(uint16_t *)(REG_ADDR_BG0VOFS + bgnum * 4);
                 
-                RenderBGScanline(bgnum, scanline.bgcnts[bgnum], bghoffs, bgvoffs, vcount, scanline.layers[bgnum]);
+                RenderBGScanline(bgnum, scanline.bgcnts[bgnum], bghoffs, bgvoffs, vcount, scanline.layers[bgnum],
+                                 scanline.prismBg[bgnum]);
             }
         }
         break;
@@ -865,12 +883,36 @@ static void DrawScanline(uint16_t *pixels, uint16_t vcount)
             if (isbgEnabled(bgnum))
             {
                 uint16_t *src = scanline.layers[bgnum];
+                const uint8_t *prismBgRow = scanline.prismBg[bgnum];
                 //copy all pixels to framebuffer 
                 for (xpos = 0; xpos < DISPLAY_WIDTH; xpos++)
                 {
                     uint16_t color = src[xpos];
                     bool winEffectEnable = true;
                     
+                    // Project Prism: a battler's copy on this BG: the front-most thing here so far, drawn by prism_bw.c
+                    if (prismBgRow[xpos] != 0 && prismRow != NULL && !(windowsEnabled && !(scanline.winMask[xpos] & (1 << bgnum))))
+                    {
+                        uint8_t o = prismBgRow[xpos];
+                        prismRow[xpos] = o;
+                        gPrismFrame.any = TRUE;
+                        if (!gPrismFrame.box[o - 1].seen)
+                        {
+                            struct PrismBox *pb = &gPrismFrame.box[o - 1];
+                            int hofs = *(uint16_t *)(REG_ADDR_BG0HOFS + bgnum * 4) & 0x1FF;
+                            int vofs = *(uint16_t *)(REG_ADDR_BG0VOFS + bgnum * 4) & 0x1FF;
+                            int tx = (-hofs) & 0x1FF, ty = (-vofs) & 0x1FF;
+                            pb->seen = TRUE;
+                            pb->onBg = bgnum;
+                            pb->x = (s16)(tx >= 256 ? tx - 512 : tx), pb->y = (s16)(ty >= 256 ? ty - 512 : ty);
+                            pb->w = pb->h = 64;
+                            pb->affine = pb->dbl = pb->flipX = pb->flipY = 0;
+                            pb->semi = (((REG_BLDCNT >> 6) & 3) == 1 && (REG_BLDCNT & (1 << bgnum))) ? 1 : 0;
+                            pb->prio = prnum, pb->pal = gPrismBgPal[bgnum];
+                            pb->m[0] = pb->m[3] = 0x100, pb->m[1] = pb->m[2] = 0;
+                        }
+                        continue;
+                    }
                     if (!getAlphaBit(color))
                         continue; //do nothing if alpha bit is not set
                     

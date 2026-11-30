@@ -9,25 +9,31 @@
 // Where a battler's OAM sprite is in the picture (as the renderer read it), per picture.
 struct PrismBox
 {
-    u8 seen, affine, dbl, flipX, flipY, semi, prio, pal;
+    u8 seen, affine, dbl, flipX, flipY, semi, prio, pal, onBg; // onBg: 1/2 = a copy on that background
     s16 x, y;      // the OAM's top-left (already wrapped: may be negative)
     u8 w, h;       // the sprite's size (not doubled)
     s16 m[4];      // affine parameters pa, pb, pc, pd (8.8), screen -> sprite
 };
 
-// What the renderer leaves for the overlay, per picture: where each battler's sprite is the front-most thing
-// (battler + 1, 0 = not), its box, and the colours/blend registers it was drawn with.
+// What the renderer leaves for the overlay, per picture. An "owner" is one picture of a battler: 1..128 = an OAM
+// slot + 1 (the battler's sprite, or a move's copy of it sharing its tiles), 129..132 = a battler's copy that a move
+// drew on BG1/BG2 (128 + battler + 1). mask: per GBA pixel, the owner whose box is the front-most thing there.
+#define PRISM_OWNERS (128 + PRISM_BATTLERS)
 struct PrismFrame
 {
     u8 any;
     u8 mask[DISPLAY_HEIGHT][DISPLAY_WIDTH];
-    struct PrismBox box[PRISM_BATTLERS];
+    struct PrismBox box[PRISM_OWNERS];   // by owner - 1
+    u8 ownerBattler[PRISM_OWNERS];       // by owner - 1
     u16 objPal[256];   // the sprite palettes as drawn
+    u16 bgPal[256];    // the background palettes as drawn (a battler's copy on BG1/BG2)
     u8 cut[PRISM_BATTLERS]; // rows of the game's 64x64 picture that still have pixels (a fainting Pokemon loses its bottom rows)
     u16 bldcnt, bldalpha, bldy;
 };
 
 extern u8 gPrismOamBattler[128];      // per OAM slot, this picture: battler + 1 (left out of the GBA picture), or 0
+extern u8 gPrismBgOwner[4];           // per BG, this picture: the owner whose copy is on it (129..132), or 0
+extern u8 gPrismBgPal[4];             //   and the palette its tiles use
 extern struct PrismFrame gPrismFrame; // the renderer's output for the picture it drew last
 
 // renderer (gba_easy_draw.c): before each picture
@@ -39,5 +45,8 @@ void Prism_BattlerLoaded(u32 battler, u32 species, bool32 shiny, bool32 female, 
                          const u8 *gfx);
 void Prism_BattlerNone(u32 battler); // the game's own picture (Substitute doll, Ditto's face, contests)
 void Prism_ResetAll(void);          // a battle starts or ends
+// battle_anim.c / battle_anim_mons.c: a move drew a battler's picture on BG1/BG2 (and hid its sprite), and took it off
+void Prism_BattlerOnBg(u32 battler, u32 bg, u32 palette);
+void Prism_BgCleared(u32 bg);
 
 #endif // GUARD_PRISM_BW_H

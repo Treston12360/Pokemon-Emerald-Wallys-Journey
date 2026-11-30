@@ -45,7 +45,10 @@
 extern bool8 PcBattle_OwnScreen(void);
 
 u8 gPrismOamBattler[128];
+u8 gPrismBgOwner[4], gPrismBgPal[4];
 struct PrismFrame gPrismFrame;
+static u8 sBgCopyBattler[4], sBgCopyPal[4]; // a move's copy of a battler on BG1/BG2: battler + 1, its palette
+static int sLog = -1; // WJPC_PRISM_LOG
 
 // What each battler shows (written by the game, read by the renderer).
 struct PrismRec
@@ -174,6 +177,24 @@ void Prism_ResetAll(void)
 {
     for (int b = 0; b < PRISM_BATTLERS; b++)
         Prism_BattlerNone(b);
+    memset(sBgCopyBattler, 0, sizeof(sBgCopyBattler));
+}
+
+// Moves like Struggle, Tackle's target shake, Double Team... draw the battler's picture on BG1 or BG2 (map (0,0),
+// palette `palette`) and hide its sprite while they move that background (battle_anim.c MoveBattlerSpriteToBG)
+void Prism_BattlerOnBg(u32 battler, u32 bg, u32 palette)
+{
+    if (bg < 4 && battler < PRISM_BATTLERS)
+    {
+        sBgCopyBattler[bg] = battler + 1;
+        sBgCopyPal[bg] = palette & 15;
+    }
+}
+
+void Prism_BgCleared(u32 bg)
+{
+    if (bg < 4)
+        sBgCopyBattler[bg] = 0;
 }
 
 void Prism_BattlerNone(u32 battler)
@@ -256,12 +277,28 @@ static u32 sFailedGen[PRISM_BATTLERS];
 void Prism_BeginPicture(void)
 {
     memset(gPrismOamBattler, 0, sizeof(gPrismOamBattler));
+    memset(gPrismBgOwner, 0, sizeof(gPrismBgOwner));
     gPrismFrame.any = FALSE;
-    for (int b = 0; b < PRISM_BATTLERS; b++)
-        gPrismFrame.box[b].seen = FALSE;
+    for (int o = 0; o < PRISM_OWNERS; o++)
+        gPrismFrame.box[o].seen = FALSE;
     if (!gMain.inBattle || !Prism_Active() || !PcBattle_OwnScreen())
         return;
     memcpy(gPrismFrame.objPal, (const u8 *)PLTT + 0x200, sizeof(gPrismFrame.objPal));
+    memcpy(gPrismFrame.bgPal, (const u8 *)PLTT, sizeof(gPrismFrame.bgPal));
+    if (sLog < 0)
+        sLog = getenv("WJPC_PRISM_LOG") != NULL;
+    if (sLog && sBgCopyBattler[2] && (REG_DISPCNT & 7) != 0)
+        fprintf(stderr, "[prism] LEAK b%d on an affine BG2 (mode %d) frame %u\n", sBgCopyBattler[2] - 1, REG_DISPCNT & 7,
+                gMain.vblankCounter1);
+    for (int bg = 1; bg <= 2; bg++)
+    {
+        int b = sBgCopyBattler[bg] - 1;
+        if (b < 0 || !sRec[b].valid || sFailedGen[b] == sRec[b].gen)
+            continue;
+        gPrismBgOwner[bg] = 128 + b + 1;
+        gPrismBgPal[bg] = sBgCopyPal[bg];
+        gPrismFrame.ownerBattler[128 + b] = b;
+    }
     gPrismFrame.bldcnt = REG_BLDCNT;
     gPrismFrame.bldalpha = REG_BLDALPHA;
     gPrismFrame.bldy = REG_BLDY;
@@ -273,11 +310,23 @@ void Prism_BeginPicture(void)
             continue;
         // its OAM entries in the OAM being drawn: same tiles and palette (the OAM in VRAM is the one copied at the last
         // VBlank, a frame older than the sprite table's slot list, so slots are matched by what they show)
+        // (by its tiles only: a move may draw it with another palette - a flash, a shadow - or make copies of it that
+        // share its tiles; each such OAM entry gets the Black/White sprite, coloured from the palette it is drawn with)
         u16 tn = gSprites[sid].oam.tileNum;
         const struct OamData *oam = (const struct OamData *)OAM;
         for (int slot = 0; slot < 128; slot++)
-            if (oam[slot].tileNum == tn && oam[slot].paletteNum == b && oam[slot].affineMode != ST_OAM_AFFINE_ERASE)
+            if (oam[slot].tileNum == tn && oam[slot].affineMode != ST_OAM_AFFINE_ERASE)
                 gPrismOamBattler[slot] = b + 1;
+        if (sLog)
+        {
+            // test aid: a sprite showing part of this battler's picture that is not replaced (the old sprite on screen)
+            for (int slot = 0; slot < 128; slot++)
+                if (gPrismOamBattler[slot] == 0 && oam[slot].affineMode != ST_OAM_AFFINE_ERASE && oam[slot].tileNum > tn
+                 && oam[slot].tileNum < tn + 64)
+                    fprintf(stderr, "[prism] LEAK b%d slot %d tile %d (+%d) pal %d at %d,%d frame %u\n", b, slot,
+                            oam[slot].tileNum, oam[slot].tileNum - tn, oam[slot].paletteNum, oam[slot].x, oam[slot].y,
+                            gMain.vblankCounter1);
+        }
         // the lowest row of the game's picture that still has pixels: when a Pokemon faints the game wipes its
         // picture's bottom rows as it sinks; the overlay is cut at the same line
         {
@@ -547,13 +596,16 @@ void Prism_DrawOverlay(SDL_Renderer *rd, const struct PrismFrame *f, SDL_Rect vp
     SDL_Rect oldClip;
     SDL_bool hadClip = SDL_RenderIsClipEnabled(rd);
     SDL_RenderGetClipRect(rd, &oldClip);
-    for (int b = 0; b < PRISM_BATTLERS; b++)
+    for (int o = 1; o <= PRISM_OWNERS; o++)
     {
-        const struct PrismBox *bx = &f->box[b];
-        struct PrismAnim *a = &sAnim[b];
-        struct PrismRec rec = sRec[b];
+        const struct PrismBox *bx = &f->box[o - 1];
         if (!bx->seen)
             continue;
+        int b = f->ownerBattler[o - 1];
+        if (b >= PRISM_BATTLERS)
+            continue;
+        struct PrismAnim *a = &sAnim[b];
+        struct PrismRec rec = sRec[b];
         if (a->gen != rec.gen && !LoadAnim(rd, b))
         {
             sFailedGen[b] = rec.gen; // next pictures draw the game's own sprite
@@ -599,12 +651,12 @@ void Prism_DrawOverlay(SDL_Renderer *rd, const struct PrismFrame *f, SDL_Rect vp
         }
         // the game's picture lost its bottom rows (fainting): cut the overlay at that line on screen
         float cutY = 1e9f;
-        if (f->cut[b] < rec.b + 1)
+        if (!bx->onBg && f->cut[b] < rec.b + 1)
             cutY = vp.y + (float)((cy + a11 * (f->cut[b] - bx->h / 2.0) - srcY) * dy);
         int fr = PickFrame(a, ms);
         if (getenv("WJPC_PRISM_LOG") != NULL) // test aid: what each battler's overlay is drawn from
-            fprintf(stderr, "[prism] b%d oam %d,%d %dx%d aff %d dbl %d m %d %d %d %d pal %d prio %d -> feet %.1f,%.1f k %.3f "
-                    "ax %.3f ay %.3f ang %.1f frame %d\n", b, bx->x, bx->y, bx->w, bx->h, bx->affine, bx->dbl, bx->m[0],
+            fprintf(stderr, "[prism] o%d b%d bg%d oam %d,%d %dx%d aff %d dbl %d m %d %d %d %d pal %d prio %d -> feet %.1f,%.1f k %.3f "
+                    "ax %.3f ay %.3f ang %.1f frame %d\n", o, b, bx->onBg, bx->x, bx->y, bx->w, bx->h, bx->affine, bx->dbl, bx->m[0],
                     bx->m[1], bx->m[2], bx->m[3], bx->pal, bx->prio, feetX, feetY, k, ax, ay, ang, fr);
         SDL_Texture *tex = FrameTexture(rd, a, fr, false), *wt = NULL;
         if (tex == NULL)
@@ -619,10 +671,11 @@ void Prism_DrawOverlay(SDL_Renderer *rd, const struct PrismFrame *f, SDL_Rect vp
         SDL_FPoint ctr = {px - dst.x, py - dst.y};
         // colours
         float mul[3], add[3];
-        FitTint(rec.pal, &f->objPal[bx->pal * 16], mul, add);
+        FitTint(rec.pal, bx->onBg ? &f->bgPal[bx->pal * 16] : &f->objPal[bx->pal * 16], mul, add);
         u8 alpha = 255;
         int mode = (f->bldcnt >> 6) & 3;
-        if ((f->bldcnt & BLDCNT_TGT1_OBJ) && (mode == 2 || mode == 3))
+        u16 tgt1 = bx->onBg ? (1 << bx->onBg) : BLDCNT_TGT1_OBJ;
+        if ((f->bldcnt & tgt1) && (mode == 2 || mode == 3))
         {
             float e = (f->bldy & 31) > 16 ? 1.0f : (f->bldy & 31) / 16.0f;
             for (int c = 0; c < 3; c++)
@@ -631,7 +684,7 @@ void Prism_DrawOverlay(SDL_Renderer *rd, const struct PrismFrame *f, SDL_Rect vp
                 add[c] = add[c] * (1.0f - e) + (mode == 2 ? 255.0f * e : 0.0f);
             }
         }
-        if (bx->semi || ((f->bldcnt & BLDCNT_TGT1_OBJ) && mode == 1))
+        if (bx->semi || ((f->bldcnt & tgt1) && mode == 1))
         {
             int eva = f->bldalpha & 31;
             alpha = (u8)(eva >= 16 ? 255 : eva * 255 / 16);
@@ -654,10 +707,10 @@ void Prism_DrawOverlay(SDL_Renderer *rd, const struct PrismFrame *f, SDL_Rect vp
             int runs[2 * DISPLAY_WIDTH], n = 0;
             if (y < srcY + srcH && y < DISPLAY_HEIGHT)
                 for (int x = srcX; x < srcX + srcW && x < DISPLAY_WIDTH; x++)
-                    if (f->mask[y][x] == b + 1)
+                    if (f->mask[y][x] == o)
                     {
                         int s = x;
-                        while (x + 1 < srcX + srcW && x + 1 < DISPLAY_WIDTH && f->mask[y][x + 1] == b + 1)
+                        while (x + 1 < srcX + srcW && x + 1 < DISPLAY_WIDTH && f->mask[y][x + 1] == o)
                             x++;
                         runs[n++] = s;
                         runs[n++] = x + 1;

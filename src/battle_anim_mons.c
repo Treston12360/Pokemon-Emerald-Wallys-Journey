@@ -1,4 +1,7 @@
 #include "global.h"
+#ifdef PORTABLE
+#include "platform/prism_bw.h" // Project Prism
+#endif
 #include "wally_journey.h"
 #include "battle.h"
 #include "battle_anim.h"
@@ -923,6 +926,9 @@ void ClearBattleAnimBg(u32 bgId)
     struct BattleAnimBgData bgAnimData;
 
     GetBattleAnimBgData(&bgAnimData, bgId);
+#ifdef PORTABLE
+    Prism_BgCleared(bgId); // Project Prism: no battler's copy on this BG any more
+#endif
     CpuFill32(0, bgAnimData.bgTiles, 0x2000);
     LoadBgTiles(bgAnimData.bgId, bgAnimData.bgTiles, 0x2000, bgAnimData.tilesOffset);
     FillBgTilemapBufferRect(bgAnimData.bgId, 0, 0, 0, 32, 64, 17);
