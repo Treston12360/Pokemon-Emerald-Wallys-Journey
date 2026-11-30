@@ -21,3 +21,11 @@
     the trees, where the map meets the sea north of it (stops 0 and 3). Very visible.
   - Route 118 (warp 0 33), tiles 33-34, 7: a thin sky-blue crack between a tree and a boulder (seen from 2 stops).
   - Route 117 (warp 0 32), tiles 33-35, 2-3: small holes (63 px).
+- 23:20 Batches 0-9 done (cities, towns, Routes 101-127 so far); every player position as planned, no timeouts.
+  Helper's mesh explanation of Route 116's stripe: it is **Route 115's east edge** (tiles x 39-40, rows 52-79) where
+  the map's ground (height 0) meets the far background sea (height -1) with **no wall between them for 28 rows** -
+  a slit about 1.4 tiles wide (further north the edge wall is there). Details: `/home/claude/qa/geom/deep.md`.
+  New visible holes: Route 114 east edge tiles 38-39, row 29 (771 px wedge); Ever Grande City cliff by the sea
+  tiles 27, rows 68-70; Route 124 north edge rows 1-3 (up to 635 px); Mossdeep City tiles 52, rows 5-6 (1,300 px,
+  sky under a building wall by the water, seen from Route 125); **Route 127 tiles 49-60, rows 2-5: a long
+  sky-coloured line where the sea meets a cliff top** (3,236 px).
