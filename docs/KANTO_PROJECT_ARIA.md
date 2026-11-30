@@ -243,6 +243,8 @@ Pokémon Center**, not at home. PokéNav: Varnell, a little too eager, sends a t
   Fame. In 10b Varnell tells you which panel (left wall, beside the middle pillar). You walk up, press A, the panel
   scans your pass and the wall slides open (the wall tiles turn into a doorway). Varnell's directions line is DRAFT
   and goes **before** his locked last line.
+- **Vault case labels (owner 2026-11-30): yes** — each sealed case has a short label of what the League seized
+  from Rocket (DRAFT lines, owner approves).
 
 **Ch. 12–13 on Five Island** (unchanged).
 
