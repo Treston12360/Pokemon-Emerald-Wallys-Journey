@@ -213,6 +213,18 @@ Owner's handoff list for the Kanto expansion. To hand work to any AI, say:
       (ch. 10; no longer badges 2–7). Victory Road gate (`route23.inc`) now checks Kanto badges, not Hoenn's.
       Badge 6 shows as "Mirrorbadge" (`gText_Marshbadge`, Sabrina's FireRed lines too). Nugget Bridge: nothing
       new — the ch. 3 officer at Cerulean's north exit holds it.
+- [ ] **S-REMOVE-FRLG-START (owner 2026-11-29):** remove Blue on Route 22 (battle + scene), Oak's Parcel, and the
+      old man blocking the road north of Viridian (Route 2 / Viridian Forest open from the start). Kanto start step 6.
+- [ ] **S-NO-BIRDS (owner 2026-11-29):** no legendary birds for now - Zapdos (Power Plant), Articuno (Seafoam),
+      Moltres (Mt. Ember) hidden.
+- [ ] **S-MEGA-FRONTIER (owner 2026-11-29):** Mega Stones only sold for Battle Points at the Battle Frontier ->
+      removed there, placed in Kanto's late chapters (before the post-game). Check WALLY_MEGA_STONE_AND_Z_CRYSTAL_LEDGER.md.
+- [ ] **Ch. 6 build** (KANTO_CH6_DRAFT.md, all questions answered 2026-11-29) + S-FUCHSIA-EARLY.
+- [ ] **Ch. 7-11 scripts** from the owner's 2026-11-29 call (KANTO_PROJECT_ARIA.md "chapters 6 to 14"): Safari,
+      Power Plant, Seafoam ranger + Blaine test, Cinnabar + Mansion, Rocket Hideout, Viridian, private request,
+      Hall of Fame vault room. Lines not OK'd in the call go to the owner as DRAFT first.
+- [ ] **S-SEVII-LEGENDS (owner 2026-11-29):** after the finale the four legendaries scatter over the Sevii Islands
+      (catch or defeat), before Johto; the Hoenn title defenses move to after Johto.
 - [ ] **S-TALK. New dialogue for every Kanto NPC and trainer** (owner: each trainer unique and believable, Gym
       Leaders with their own story, longer is fine). Drafts go in `docs/KANTO_SCRIPT.md` for approval first.
 - [x] Ch. 2, 3, 3b, 4 in game (2026-11-14). Script: `docs/KANTO_SCRIPT.md` (status per chapter).

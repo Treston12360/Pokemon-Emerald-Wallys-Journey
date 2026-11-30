@@ -308,7 +308,7 @@ it sets up Varnell's ch. 12 line "up a week straight trying to get to the bottom
 ## Questions for you
 
 1. **Ch. 6 complete:** is that the quarantine lifting (step 27), or Mimi's badge? It decides when Fuchsia's Gym
-   opens. (Recommended in the call: Mimi's badge, keeps her 5th and Janine 6th. Not answered yet.)
+   opens. **Mimi's badge (owner 2026-11-29, voice).**
 2. ~~**Mimi's sunrise clue (5):** keep or cut?~~ **Cut (owner 2026-11-29, voice).**
 3. ~~**Lapras**~~ **No Lapras: "the Lapras can be something else" (owner 2026-11-29).** Proposed in the call: a **Porygon2** from a grateful Silph scientist ("Silph upgraded it"), at about the local wild level - owner: "that's a good gift", levels must fit. Confirm.
 4. **Silph trainers:** owner asked for a suggestion (2026-11-29): **Silph scientists + Silph security guards**, testing

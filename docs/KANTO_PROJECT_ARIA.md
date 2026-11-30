@@ -152,6 +152,109 @@ a reveal or a choice, not just a gym.
   stay spoiler-free (Brennan reads them). In the `src/platform/sdl2.c` conflict, polish's version is kept (the haze
   fix stays on kanto-port only).
 
+### Owner decisions, 2026-11-29 night (voice call) — chapters 6 to 14, Sevii, the order after Kanto
+Approved in the call ("that feels good", "that's good", "mm-hmm") unless marked DRAFT. Lines below are the call's
+wording; anything not explicitly OK'd is DRAFT.
+
+**Ch. 6** ends at **Mimi's badge** (owner walked through it: "So you beat Mimi ... that's part of chapter six"). Then
+Blue: "I'm heading to Fuchsia. The Safari Zone's been giving off strange readings for a week." (ch. 6 draft line).
+Cycling Road reopens for ch. 7. Mimi's sunrise clue cut; gift Porygon2 instead of Lapras; Silph trainers = scientists
++ guards with evolved teams.
+
+**Why Dialga comes after Palkia (owner asked, accepted):** ch. 3 shows he needs time; he needs Palkia first to *aim*
+at something as slippery as Dialga; then huge power to hold it (the Power Plant).
+
+**Ch. 7 Fuchsia** — order: Safari Zone with Blue → Janine's Gym → Varnell's call → Power Plant (needs Surf = Janine's
+badge). **The Power Plant is ch. 7's last scene.**
+- Safari gate (approved, "that feels good"):
+  > SAFARI WARDEN: I've worked this park thirty years. I know every Pokémon in it. Yesterday a ranger got chased out of
+  > Area 3 by an Aerodactyl. / BLUE: Aerodactyl don't live anywhere anymore. They're fossils. / SAFARI WARDEN: Tell
+  > that to my ranger. / BLUE (to you): I checked your readings from Saffron. You were right. Two numbers that
+  > should've matched didn't. I missed it. / BLUE: ...There's something in there. I was going to go alone. Come on.
+- Inside: a tear in a far corner with Kabuto and Omanyte around it; BLUE: "It's not just *where* they came from. It's
+  *when*. This thing is reaching back." The fossil Pokémon that came through stay (catchable there later).
+- After sealing, Blue notices the pattern (owner's idea, approved):
+  > BLUE: Mt. Moon. Cerulean. Lavender. Saffron. Now this. / They used to be months apart. Now they're coming back to
+  > back. / Whatever's causing this, it's speeding up.
+- Varnell's call (DRAFT, owner: "does that fit" not answered explicitly): "A tear reaching back in time...
+  Remarkable. Blue's right to be careful. / These readings need a lot more power than my equipment has. The Power
+  Plant ... has been offline for years. If you could get it running again, we'd be able to track this properly. /
+  ...I'm sorry. I know I keep asking more of you."
+- **Power Plant:** **no Zapdos** (no legendary birds for now). No clocks / logs (owner: it's a FireRed game, nobody
+  reads logs). Three generators: walk up, press A, "The generator is off. Turn it on? YES / NO". **Blue comes with
+  you** and says the strange things out loud ("My scanner's been jumping since we walked in. Same readings as the
+  Safari Zone." / "Whatever's reaching back in time... it's close to here."). A **tear in the old Zapdos room**, too
+  strong for the scanner. The last generator → lights flash, scanner spikes → **the tear shrinks and disappears by
+  itself**: BLUE: "...We didn't seal that. It closed on its own." / "Something on the other end pulled it shut."
+  (Hindsight: Varnell used the power to pull Dialga through.)
+
+**Ch. 8 Seafoam** — **Blaine's Gym stays on Cinnabar** (owner). Seafoam is reached by surfing south from Fuchsia.
+- A **ranger blocks Seafoam's entrance until the Power Plant is back on**: "Sorry, the cave's closed. The ice has been
+  shifting and the currents are all wrong. Our warning lights inside run off the regional power grid, and it's been
+  down for weeks. Nobody goes in until we can see what's happening in there." (DRAFT wording.)
+- **Blaine blocks the way down inside Seafoam** and tests you with a **lighter team** than his Gym ("heard the rumors
+  you were strong, had to make sure before I let you down there"); then: you've proven yourself, the anomalies are
+  coming from deeper in the cave; he moves aside.
+- **The tear is where Articuno was** (no Articuno). Seal it → the heat dies down, the volcano calms. (Giratina flicker
+  while sealing: proposed in the call, not answered.)
+- Back up top (DRAFT): BLAINE: "Whatever you did down there... the mountain's the calmest it's been in years. I think
+  it's time I took my Gym home. Come find me on Cinnabar." → **the Cinnabar eruption warning lifts.**
+
+**Ch. 9 Cinnabar** — Blaine's real Gym, full challenge, badge. **Then Blaine gives you the Mansion key** (flip of
+FireRed): "Strange things have been going on in that old place since the volcano started up. You've earned a look."
+(DRAFT.) The Mansion has a tear. **Subtle signs Varnell's people were there** (Varnell doesn't know you're exploring
+it): a diary missing its last page, torn out recently; a supply crate labelled like the ones in his Celadon office
+("Research equipment. Handle with care."); one collapsed hallway with its rubble moved aside. **Blue arrives after you
+seal the Mansion tear** so nobody has to read diaries (owner):
+  > BLUE: You found it before I did. ...Good work. / Did you read any of those old journals? The scientists here were
+  > trying to send things from one room to another. / One time, what they sent didn't arrive. It came back hours
+  > later, cold and twisted, like it had been somewhere that wasn't here or there. / They wrote it off as a failed test
+  > and never tried again.
+  Blue then leaves. He does **not** open his Gym here.
+
+**Ch. 8b Rocket Hideout (now after Cinnabar)** — Varnell calls **you alone** (Blue must not know about the Orb):
+  > VARNELL: The Mansion readings you sent are fascinating. / Team Rocket was studying these anomalies long before we
+  > were. Their research is still sealed under the Game Corner in Celadon. / The League won't open it for my staff.
+  > But with your badges, {PLAYER}, they'll let you in. / Bring me whatever you find. Records, inventories, anything.
+  (DRAFT.) You find **Rocket's inventory record** (the Orb went into League storage) and **walk it to Varnell's Celadon
+  office**; he thanks you. **Then Blue calls** (approved, "that's good"):
+  > BLUE: Hey. Varnell just called me. / He kept going on about how much you've helped. ...I can't argue with him.
+  > You've been there for every tear, and you never backed down. / I'll be honest, I doubted you when Oak brought you
+  > in. / But Varnell convinced me you deserve a shot. / My Gym's been closed a long time. Come to Viridian. Let's see
+  > if you can earn that eighth badge.
+  (Hindsight: Varnell clearing your path to the League.)
+
+**Ch. 10 Viridian** — Blue's Gym, 8th badge. **10b, right after:** Varnell's private request. Secrecy sounds like
+safety: "The item's from the Rocket case. Dangerous in the wrong hands. That's why it's been sealed all these years. /
+Transfers like this are handled quietly. The fewer people who know something like that is being moved, the safer it
+is. / The paperwork's done. You just need to be the one to collect it." **Locked last line: "This is the last piece.
+Once I have it, everything can finally be made right."** (double meaning; owner "mm-hmm").
+
+**Ch. 11 League + vault:** Victory Road, E4, Lance. **Hall of Fame:** you register your team; LANCE: "Congratulations,
+Champion. Take a moment. You've earned it." — he walks out. **A door inside the Hall of Fame room** needs
+authorization: you scan the (forged) pass Varnell gave you; it opens a **vault room full of things the League seized
+from Rocket**; only the Griseous Orb's case opens for your pass (everything else: sealed). New room from existing
+FireRed tiles. Walking out: the normal Hall of Fame ending (save, credits), but you wake in the **Indigo Plateau
+Pokémon Center**, not at home. PokéNav: Varnell, a little too eager, sends a ticket to his facility on **Five Island**.
+- **Lance's inventory:** he's **behind on the vault checks** — not years, just not as often as he should, because
+  nothing has gone wrong there in a long time. He finally does one after you've delivered the Orb, finds it gone,
+  checks the transfer, finds the signature fake → calls Blue. (Whose name is forged: Oak proposed; **still open**.)
+
+**Ch. 12–13 on Five Island** (unchanged).
+
+**After the finale — the order changes (owner):** **Kanto story → the Sevii Islands legendary hunt → Johto → home
+to Hoenn for the title defenses.** After Varnell, the freed **Palkia, Dialga, Giratina and Hoopa scatter across the
+Sevii Islands**; each island is a short chapter ending with its legendary, to **catch or defeat** — "solving
+everything". Only Five Island is visited before the finale. **The Hoenn title defenses move to after Johto** (they sit
+at the top of the level curve, Red last).
+
+**Removed from Kanto (owner):** Blue on **Route 22** (battle and scene); **Oak's Parcel**; the **old man blocking the
+road north of Viridian** — the road to Viridian Forest is open from the start. **No legendary birds for now** (no
+Zapdos in the Power Plant, no Articuno in Seafoam).
+
+**Mega Stones (owner):** any Mega Stone you can only get with Battle Points at the Battle Frontier is removed from the
+Frontier and placed in Kanto's late chapters (before the post-game).
+
 ### Owner direction, 2026-11-29 (voice) — each legendary needs a moment you can trace back
 - "There's supposed to be a moment where you can trace back: this is the part he needed Dialga, this is where he
   needed Palkia, this is where he needed Giratina." When the player sees Giratina, Palkia and Dialga in the holding
@@ -182,8 +285,8 @@ a reveal or a choice, not just a gym.
 - Treston asked why the sea is closed after Janine's badge; nothing in ch. 8 needs holding back. Surf in Kanto already
   needs Janine's (Fuchsia) badge (`src/field_move.c` sKantoFieldMoveBadge, FireRed's table), so the sea opens with
   that badge, as in FireRed. Agreed ("sounds good"): Coast Guard triggers removed (Routes 19 and 21 North); the
-  Cinnabar eruption warning stays (until after Seafoam). **For ch. 8:** Blaine's temporary Gym in Seafoam stays closed
-  until ch. 7's last scene has played, so a player who surfs there straight after the badge can't skip ch. 7.
+  Cinnabar eruption warning stays (until after Seafoam). ~~For ch. 8: Blaine's temporary Gym in Seafoam stays closed until ch. 7's last scene~~ → superseded the same night:
+  a ranger closes Seafoam until the Power Plant is back on, and Blaine's Gym stays on Cinnabar.
 - Rangers at the Underground Path: stepping aside (not disappearing) is fine (owner 2026-11-29).
 - Badge order earned (chapter table): Brock, Misty, Surge, Erika, Mimi (5th), Janine (6th), Blaine, Blue. In the badge
   case Mimi uses FireRed's 6th slot (Marsh) and Janine the 5th (Soul).
@@ -316,10 +419,10 @@ Order is fixed by road blocks (§4). Each chapter = a place, a Varnell assignmen
 | 4 | **Lavender** | The ghost: an echo of a lost **Clefairy** searching the tower and crying out **"Aria"** (Aria's Pokémon; the player doesn't know who Aria is) — the echo repeats its last act: **the cry** — it waits by the left statue, a white flash, gone (owner 2026-11-21; no run). The same cry is the finale callback, answered from Aria's side. Not Marowak: Marowak's story is Lavender history, already laid to rest by Red; Lavender remembers both losses. Varnell's "calibration lens" assignment (= Silph Scope) reveals it. Mr. Fuji's clue about the grieving father. Poké Flute. | — |
 | 5 | **Celadon / Snorlax** | Snorlax ×2 woken with the flute. Varnell's staff start acting cagey. | Erika |
 | 6 | **Saffron quarantine** | An ARIA containment machine malfunctions inside Silph Co.; the building warps (Silph's teleport maze). City sealed by Jenny and Silph security until you're cleared. You clear it; Master Ball. (Blue does NOT suspect Varnell — owner 2026-11-14.) | **Mimi / Copycat (Normal)** — updated owner 2026-11-15; implementation pending S-LEAGUE2 |
-| 7 | **Fuchsia** | Blue shares what he's found, coldly. Safari side quest. | Janine |
-| 8 | **Seafoam** | Boulder/current puzzle. Blaine's temporary gym is here because Cinnabar's volcano is acting up (the tears). | Blaine (in Seafoam) |
-| 8b | **Rocket Hideout (late game)** | Sealed under the Game Corner by the League; opened with the player's badge clearance. Varnell sends you for Rocket's old research on the anomalies. **What Varnell really needs: Rocket's inventory list, showing the Griseous Orb (stolen by Rocket) went into League custody after Rocket fell.** Clues: Rocket's logs show **they stole his research** and were in Pokémon Tower that day because of his readings; a raid report mentions "a civilian child in the tower" (no name); a recent gap where tower-raid files were taken (players assume a thief — it was Varnell's people). Ties his grief to guilt without revealing the plan. | — |
-| 9 | **Cinnabar** | Eruption warnings; the island is closed. The Mansion's old diaries mention spatial experiments. | — |
+| 7 | **Fuchsia** | **(owner 2026-11-29)** Safari Zone with Blue (ancient Pokémon, a tear reaching back in time) → Janine → Varnell's call → **Power Plant** with Blue (three generators; the tear closes by itself = Dialga captured). See "chapters 6 to 14" decisions. | Janine |
+| 8 | **Seafoam** | **(owner 2026-11-29)** Ranger block until the Power Plant is on; Blaine tests you inside (lighter team) and lets you down; the tear where Articuno was; volcano calms, eruption warning lifts. **Blaine's Gym stays on Cinnabar.** | (Blaine test battle) |
+| 8b | **Rocket Hideout (after Cinnabar, owner 2026-11-29; Varnell calls you alone, record to his Celadon office, then Blue's call opens Viridian)** | Sealed under the Game Corner by the League; opened with the player's badge clearance. Varnell sends you for Rocket's old research on the anomalies. **What Varnell really needs: Rocket's inventory list, showing the Griseous Orb (stolen by Rocket) went into League custody after Rocket fell.** Clues: Rocket's logs show **they stole his research** and were in Pokémon Tower that day because of his readings; a raid report mentions "a civilian child in the tower" (no name); a recent gap where tower-raid files were taken (players assume a thief — it was Varnell's people). Ties his grief to guilt without revealing the plan. | — |
+| 9 | **Cinnabar** | **(owner 2026-11-29)** Blaine's Gym and badge, he gives the Mansion key; the Mansion tear, subtle signs of Varnell's people; Blue tells what the old journals say (the world in between). Then 8b. | **Blaine** |
 | 10 | **Viridian** | Blue's gym opens — 8th badge. | Blue |
 | 10b | **The private request** | Right after the 8th badge, Varnell calls the player in **alone**: there's something sealed in the **Hall of Fame vault** that he needs. The player doesn't question why he doesn't ask Blue or Lance (they would never allow it). Some players will find it odd — that's fine. | — |
 | 11 | **Victory Road / Elite Four** | Elite Four **Koga → Lorelei → Bruno → Sabrina** (owner 2026-11-15); Champion **Lance**. Hall of Fame. After Lance leaves, the player opens the vault with their clearance and takes the **Griseous Orb**. Exact access/authorization must be finalized in S-ARIA-LOOP-IMPLEMENTATION; the player must not knowingly steal it. | E4 + Lance |
@@ -350,8 +453,9 @@ Proposed blocks (owner to confirm or adjust):
 | Diglett's Cave | **Open** (owner 2026-11-14) | — |
 | Routes 12 and 16 | Snorlax | Poké Flute (ch. 4) |
 | Cycling Road | Closed for repairs (after Snorlax) | Ch. 7 |
-| Sea routes 19–21 | **No closure** (owner 2026-11-29): Surf in Kanto needs Janine's badge (as FireRed), that is the gate. Blaine's Seafoam Gym stays closed until ch. 7's last scene | Janine's badge (ch. 7) |
-| Cinnabar | Eruption warning, island evacuated | After Seafoam |
+| Sea routes 19–21 | **No closure** (owner 2026-11-29): Surf in Kanto needs Janine's badge (as FireRed), that is the gate | Janine's badge (ch. 7) |
+| Seafoam Islands | Ranger: warning lights run off the grid, which is down (owner 2026-11-29) | Power Plant back on (end of ch. 7) |
+| Cinnabar | Eruption warning, island evacuated | The Seafoam tear sealed (ch. 8) |
 | Underground Path **north–south (Routes 5–6)** | **Open** (the way to Vermilion in ch. 3b) | — |
 | Underground Path **east–west (Routes 7–8)** | League rangers: anomaly readings spike underground while the Lavender ghost is active (owner 2026-11-29, option 2). Stops a player walking Lavender → Celadon past the Tower | End of ch. 4 (`VAR_ARIA_STORY` ≥ 19, after Varnell's call sends you to Celadon) |
 | Viridian Gym door | Blue decides you've earned it | Ch. 10 |
