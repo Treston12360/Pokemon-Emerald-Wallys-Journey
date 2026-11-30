@@ -2067,3 +2067,10 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   doesn't look real. Have it the same as the outside sea." - done for Mt Pyre outside AND summit, 2D (border block
   0x0A1 -> Route 122's 0x170) and 3D (relief.bin edge fills of layouts 302/303 -> 0x170, same heights). This replaces
   the 2026-11-20 "its fine" on the lighter Mt Pyre sea.
+- 2026-11-30 11:33 Brennan on Route 122's 3D Mt Pyre (first version, pushed a381bead): "Research into how to better your
+  3D models. It's peaked too high and doesn't look right and it's slanted and smoothed out doesn't give it a natural
+  forming mountain ... Find a better way". Also on the summit (marked picture): "There is also lots of sky gaps showing"
+  (checked: the same gaps are in the release build - overnight patterns C/E, ridge ends and stair sides).
+  Shown tries B (upright, tall), C (rings), D (rings, low) and a recommended rebuild from rock pieces; answer: "None. I
+  like the very first one we had. It just needs to be fixed." -> v5: the first one's shape, heights x0.6, lone columns
+  evened out, flat shelves with steep edges (tools/voxel3ds/route122_relief.py, default). Sent for his OK, not pushed.
