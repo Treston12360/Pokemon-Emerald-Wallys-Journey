@@ -3,11 +3,6 @@
   (close-up on the test machine: `MossdeepCity_House4_00.hole0.jpg`)
   (close-up on the test machine: `MossdeepCity_House4_00.hole1.jpg`)
   (close-up on the test machine: `MossdeepCity_House4_00.hole2.jpg`)
-- SUSPECTED flat area with no texture detail at stop 0: 5760 px, box (864,360)-(984,408) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 2304 px, box (1080,360)-(1128,408) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 2304 px, box (720,360)-(768,408) in the picture
-  (close-up on the test machine: `MossdeepCity_House4_00.sus0_flat.jpg`)
-  (close-up on the test machine: `MossdeepCity_House4_00.sus1_flat.jpg`)
 - CONFIRMED geometry (gap_hole, -): Gap test hole in MossdeepCity_House4_00 (1 px at [470, 521, 471, 522]). Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 14_8.models (model, cells 0,5 0,6, height 0.67/1.33). at tile -0.08, 6.00 (height 2.04)
 - CONFIRMED geometry (gap_hole, -): Gap test hole in MossdeepCity_House4_00 (1 px at [469, 524, 470, 525]). Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 14_8.models (model, cells 0,5 0,6, height 0.67/1.33). at tile -0.08, 6.05 (height 2.04)
 - CONFIRMED geometry (gap_hole, -): Gap test hole in MossdeepCity_House4_00 (1 px at [468, 527, 469, 528]). Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 14_8.models (model, cells 0,5 0,6, height 0.67/1.33). at tile -0.08, 6.10 (height 2.04)

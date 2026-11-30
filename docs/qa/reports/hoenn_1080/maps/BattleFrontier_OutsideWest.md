@@ -3,18 +3,13 @@
 - SUSPECTED light blown out (texture lost) at stop 0: 1558 px, box (1086,600)-(1115,676) in the picture
 - SUSPECTED light blown out (texture lost) at stop 0: 1520 px, box (1154,588)-(1182,664) in the picture
 - SUSPECTED flat area with no texture detail at stop 0: 2304 px, box (696,984)-(768,1032) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 2304 px, box (624,1032)-(696,1080) in the picture
 - SUSPECTED flat area with no texture detail at stop 0: 1728 px, box (1752,984)-(1800,1032) in the picture
   (close-up on the test machine: `BattleFrontier_OutsideWest_00.sus0_blown.jpg`)
   (close-up on the test machine: `BattleFrontier_OutsideWest_00.sus1_blown.jpg`)
   (close-up on the test machine: `BattleFrontier_OutsideWest_00.sus2_flat.jpg`)
   (close-up on the test machine: `BattleFrontier_OutsideWest_00.sus3_flat.jpg`)
 - SUSPECTED light blown out (texture lost) at stop 2: 429 px, box (975,173)-(1000,203) in the picture
-- SUSPECTED flat area with no texture detail at stop 2: 25920 px, box (480,984)-(768,1080) in the picture
-- SUSPECTED flat area with no texture detail at stop 2: 15552 px, box (168,1008)-(432,1080) in the picture
   (close-up on the test machine: `BattleFrontier_OutsideWest_02.sus0_blown.jpg`)
-  (close-up on the test machine: `BattleFrontier_OutsideWest_02.sus1_flat.jpg`)
-  (close-up on the test machine: `BattleFrontier_OutsideWest_02.sus2_flat.jpg`)
 - **CONFIRMED hole** at stop 4 (player at tile 15,38): 1 spot(s), 38 pixels where nothing was drawn (sky/void shows through). Largest: 38px at (1367,685)
   ![BattleFrontier_OutsideWest_04 hole 0](../img/BattleFrontier_OutsideWest_04.hole0.jpg)
 - SUSPECTED flat area with no texture detail at stop 4: 8640 px, box (408,288)-(600,336) in the picture

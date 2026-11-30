@@ -1,6 +1,14 @@
 # MeteorFalls_StevensCave (warp 24 107)
-- SUSPECTED flat area with no texture detail at stop 1: 8640 px, box (600,936)-(960,960) in the picture
-  (close-up on the test machine: `MeteorFalls_StevensCave_01.sus0_flat.jpg`)
+- SUSPECTED pure black area inside the scene at stop 0: 736 px, box (520,235)-(816,246) in the picture
+- SUSPECTED pure black area inside the scene at stop 0: 264 px, box (816,237)-(920,245) in the picture
+- SUSPECTED pure black area inside the scene at stop 0: 240 px, box (1168,302)-(1240,307) in the picture
+  (close-up on the test machine: `MeteorFalls_StevensCave_00.sus0_black.jpg`)
+  (close-up on the test machine: `MeteorFalls_StevensCave_00.sus1_black.jpg`)
+- SUSPECTED pure black area inside the scene at stop 1: 696 px, box (568,990)-(784,1011) in the picture
+- SUSPECTED pure black area inside the scene at stop 1: 640 px, box (784,1000)-(1040,1013) in the picture
+- SUSPECTED pure black area inside the scene at stop 1: 445 px, box (1040,976)-(1128,1000) in the picture
+  (close-up on the test machine: `MeteorFalls_StevensCave_01.sus0_black.jpg`)
+  (close-up on the test machine: `MeteorFalls_StevensCave_01.sus1_black.jpg`)
 - CONFIRMED geometry (gap_hole, -): Gap test edge area in MeteorFalls_StevensCave_00 (4 px at [0, 801, 2, 803]). Nothing is drawn here in the mesh either: 23 of the 63 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 24_107.page0 (ground, cells 0,15, height 1.46/1.48). at tile 0.17, 15.18 (height 1.56)
 - CONFIRMED geometry (gap_hole, -): Gap test edge area in MeteorFalls_StevensCave_00 (1 px at [0, 804, 1, 805]). Nothing is drawn here in the mesh either: 19 of the 49 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 24_107.page0 (ground, cells 0,15, height 1.46/1.48). at tile 0.17, 15.20 (height 1.56)
 - CONFIRMED geometry (crack, page0): Map tile about 17, -1 (x, row; drawn at x 17.12, z 1.48, height 1.50). Gap of 0.0312 tiles between page0 and page0, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 6.3 px wide at 4K (3.1 at 1080p) at normal zoom. The gap is exactly 1/32 tile (half a texture pixel): the mesh builder makes offsets of this size on purpose in places (voxel_mesh_builder.c: EmitReliefSpan lays rock over flat ground "half a pixel over it"; EdgeOverBelt stands a north edge's wall 1/32 behind the edge against z-fighting). If this is one of those, it is intended; a screenshot shows whether a line is seen. Through the gap one sees the other surface itself (it goes on behind the edge, 0.020 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 39 findings of this kind in a group here (x 0.4-29.6, z 1.5-1.5); this is the most visible one. at tile 17.12, 1.48 (height 1.50)

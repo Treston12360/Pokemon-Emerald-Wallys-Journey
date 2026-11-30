@@ -3,20 +3,10 @@
   (close-up on the test machine: `Route110_TrickHousePuzzle3_00.hole0.jpg`)
   (close-up on the test machine: `Route110_TrickHousePuzzle3_00.hole1.jpg`)
   (close-up on the test machine: `Route110_TrickHousePuzzle3_00.hole2.jpg`)
-- SUSPECTED flat area with no texture detail at stop 0: 6912 px, box (1320,792)-(1416,1008) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 3456 px, box (1080,504)-(1104,648) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 3456 px, box (840,984)-(888,1080) in the picture
-  (close-up on the test machine: `Route110_TrickHousePuzzle3_00.sus0_flat.jpg`)
-  (close-up on the test machine: `Route110_TrickHousePuzzle3_00.sus1_flat.jpg`)
 - **CONFIRMED hole** at stop 1 (player at tile 7,14): 5 spot(s), 12 pixels where nothing was drawn (sky/void shows through). Largest: 4px at (1333,242), 3px at (1394,412), 2px at (1444,564)
   (close-up on the test machine: `Route110_TrickHousePuzzle3_01.hole0.jpg`)
   (close-up on the test machine: `Route110_TrickHousePuzzle3_01.hole1.jpg`)
   (close-up on the test machine: `Route110_TrickHousePuzzle3_01.hole2.jpg`)
-- SUSPECTED flat area with no texture detail at stop 1: 5760 px, box (864,600)-(912,744) in the picture
-- SUSPECTED flat area with no texture detail at stop 1: 2304 px, box (1272,480)-(1296,576) in the picture
-- SUSPECTED flat area with no texture detail at stop 1: 1728 px, box (1056,288)-(1080,360) in the picture
-  (close-up on the test machine: `Route110_TrickHousePuzzle3_01.sus0_flat.jpg`)
-  (close-up on the test machine: `Route110_TrickHousePuzzle3_01.sus1_flat.jpg`)
 - CONFIRMED geometry (gap_hole, 29_5.page0 / 29_5.models): Gap test hole in Route110_TrickHousePuzzle3_01 (4 px at [1333, 242, 1335, 245]). Nothing is drawn here in the mesh either: 10 of the 12 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 29_5.page0 (ground, cells 14,4 14,5, height 0); 29_5.models (model, cells 15,5, height 0.67). The gap is inside map 29_5, between its ground and its model: 29_5.page0 cell 14,4 (ground, triangle 394) and 29_5.models cell 15,5 (model, triangle 373). Their open edges touch at one corner ([15.0, 0.0, 5.0], home-map cells x, height, z) and open out from it: a wedge-shaped opening; across the line of sight through the hole the opening is 0.647 tiles (10.4 texture pixels). at tile 15.00, 5.00 (height 0.00)
 - CONFIRMED geometry (gap_hole, -): Gap test hole in Route110_TrickHousePuzzle3_00 (3 px at [1418, 388, 1419, 391]). Nothing is drawn here in the mesh either: 4 of the 8 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 29_5.models (model, cells 15,5, height 0.67/1.33). at tile 14.88, 4.96 (height 1.65)
 - CONFIRMED geometry (gap_hole, 29_5.page0 / 29_5.models): Gap test hole in Route110_TrickHousePuzzle3_00 (3 px at [1405, 450, 1406, 453]). Nothing is drawn here in the mesh either: 4 of the 8 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 29_5.models (model, cells 15,5, height 0.67); 29_5.page0 (ground, cells 14,4, height 0). The gap is inside map 29_5, between its ground and its model: 29_5.page0 cell 14,4 (ground, triangle 394) and 29_5.models cell 15,5 (model, triangle 373). Their open edges touch at one corner ([15.0, 0.0, 5.0], home-map cells x, height, z) and open out from it: a wedge-shaped opening; across the line of sight through the hole the opening is 0.657 tiles (10.5 texture pixels). at tile 15.00, 5.00 (height 0.00)

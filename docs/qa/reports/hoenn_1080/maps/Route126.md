@@ -1,6 +1,4 @@
 # Route126 (warp 0 41)
-- SUSPECTED flat area with no texture detail at stop 7: 20736 px, box (1008,984)-(1224,1080) in the picture
-  (close-up on the test machine: `Route126_07.sus0_flat.jpg`)
 - SUSPECTED flat area with no texture detail at stop 10: 32832 px, box (1104,648)-(1296,840) in the picture
   (close-up on the test machine: `Route126_10.sus0_flat.jpg`)
 - SUSPECTED flat area with no texture detail at stop 13: 4608 px, box (1032,96)-(1152,144) in the picture

@@ -1,27 +1,17 @@
 # AbandonedShip_HiddenFloorRooms (warp 24 66)
-- SUSPECTED light blown out (texture lost) at stop 0: 2088 px, box (1309,859)-(1399,886) in the picture
-- SUSPECTED light blown out (texture lost) at stop 0: 1146 px, box (410,864)-(483,882) in the picture
-- SUSPECTED pure black area inside the scene at stop 0: 1267 px, box (861,107)-(911,155) in the picture
-- SUSPECTED pure black area inside the scene at stop 0: 576 px, box (1023,113)-(1089,131) in the picture
-- SUSPECTED pure black area inside the scene at stop 0: 500 px, box (945,114)-(999,130) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 40320 px, box (240,264)-(1920,288) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 7488 px, box (960,192)-(1272,216) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 5184 px, box (1248,1008)-(1464,1032) in the picture
+- SUSPECTED light blown out (texture lost) at stop 0: 2072 px, box (1309,859)-(1398,886) in the picture
+- SUSPECTED light blown out (texture lost) at stop 0: 1135 px, box (409,864)-(484,882) in the picture
+- SUSPECTED pure black area inside the scene at stop 0: 1368 px, box (861,108)-(920,155) in the picture
+- SUSPECTED pure black area inside the scene at stop 0: 797 px, box (1021,112)-(1096,133) in the picture
+- SUSPECTED pure black area inside the scene at stop 0: 681 px, box (944,114)-(1003,131) in the picture
   (close-up on the test machine: `AbandonedShip_HiddenFloorRooms_00.sus0_blown.jpg`)
   (close-up on the test machine: `AbandonedShip_HiddenFloorRooms_00.sus1_blown.jpg`)
   (close-up on the test machine: `AbandonedShip_HiddenFloorRooms_00.sus2_black.jpg`)
   (close-up on the test machine: `AbandonedShip_HiddenFloorRooms_00.sus3_black.jpg`)
-  (close-up on the test machine: `AbandonedShip_HiddenFloorRooms_00.sus4_flat.jpg`)
-  (close-up on the test machine: `AbandonedShip_HiddenFloorRooms_00.sus5_flat.jpg`)
-- SUSPECTED light blown out (texture lost) at stop 1: 2392 px, box (580,858)-(673,887) in the picture
-- SUSPECTED light blown out (texture lost) at stop 1: 466 px, box (1504,867)-(1555,879) in the picture
-- SUSPECTED flat area with no texture detail at stop 1: 41472 px, box (0,264)-(1728,288) in the picture
-- SUSPECTED flat area with no texture detail at stop 1: 20160 px, box (0,960)-(480,1032) in the picture
-- SUSPECTED flat area with no texture detail at stop 1: 5184 px, box (1416,1008)-(1632,1032) in the picture
+- SUSPECTED light blown out (texture lost) at stop 1: 2382 px, box (580,858)-(672,887) in the picture
+- SUSPECTED light blown out (texture lost) at stop 1: 498 px, box (1504,866)-(1552,879) in the picture
   (close-up on the test machine: `AbandonedShip_HiddenFloorRooms_01.sus0_blown.jpg`)
   (close-up on the test machine: `AbandonedShip_HiddenFloorRooms_01.sus1_blown.jpg`)
-  (close-up on the test machine: `AbandonedShip_HiddenFloorRooms_01.sus2_flat.jpg`)
-  (close-up on the test machine: `AbandonedShip_HiddenFloorRooms_01.sus3_flat.jpg`)
 - CONFIRMED geometry (crack, models): Map tile about 1, 2 (x, row; drawn at x 1.50, z 2.02, height 0.02). Gap of 0.0221 tiles between models and models, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 4.5 px wide at 4K (2.2 at 1080p) at normal zoom. Covered from 3 of 5 usual camera angles. Through the gap one sees the other surface itself (it goes on behind the edge, 0.012 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. at tile 1.50, 2.02 (height 0.02)
 - CONFIRMED geometry (crack, models): Map tile about 1, 2 (x, row; drawn at x 1.25, z 3.02, height 0.02). Gap of 0.0379 tiles between models and models, along 0.50 tiles: the two surfaces meet but their edges are not joined, so a line of background 7.6 px wide at 4K (3.8 at 1080p) at normal zoom. Covered from 4 of 5 usual camera angles. Behind the gap, 0.02 tiles further from the camera, is other models geometry (AbandonedShip_HiddenFloorRooms), so the line shows that surface rather than the sky/void. at tile 1.25, 3.02 (height 0.02)
 - CONFIRMED geometry (crack, models): Map tile about 13, 8 (x, row; drawn at x 13.00, z 8.02, height 0.02). Gap of 0.0156 tiles between models and models, along 0.02 tiles: the two surfaces meet but their edges are not joined, so a line of background 3.1 px wide at 4K (1.6 at 1080p) at normal zoom. Covered from 3 of 5 usual camera angles. Behind the gap, 0.04 tiles further from the camera, is other page0 geometry (AbandonedShip_HiddenFloorRooms), so the line shows that surface rather than the sky/void. at tile 13.00, 8.02 (height 0.02)

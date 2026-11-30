@@ -1,14 +1,4 @@
 # AbandonedShip_Deck (warp 24 54)
-- SUSPECTED flat area with no texture detail at stop 0: 15552 px, box (288,792)-(936,816) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 10944 px, box (744,216)-(1176,264) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 8640 px, box (1272,792)-(1632,816) in the picture
-  (close-up on the test machine: `AbandonedShip_Deck_00.sus0_flat.jpg`)
-  (close-up on the test machine: `AbandonedShip_Deck_00.sus1_flat.jpg`)
-- SUSPECTED flat area with no texture detail at stop 1: 43200 px, box (384,984)-(1464,1080) in the picture
-- SUSPECTED flat area with no texture detail at stop 1: 13824 px, box (360,624)-(936,648) in the picture
-- SUSPECTED flat area with no texture detail at stop 1: 7488 px, box (1248,624)-(1560,648) in the picture
-  (close-up on the test machine: `AbandonedShip_Deck_01.sus0_flat.jpg`)
-  (close-up on the test machine: `AbandonedShip_Deck_01.sus1_flat.jpg`)
 - CONFIRMED geometry (t_junction, models): Map tile about 3, 3 (x, row; drawn at x 3.50, z 4.00, height 0.72). T-junction between models and models along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 1.07 tiles further from the camera, is other models geometry (AbandonedShip_Deck), so the line shows that surface rather than the sky/void. 11 findings of this kind in a group here (x 1.8-3.5, z 0.9-6.0); this is the most visible one. at tile 3.50, 4.00 (height 0.72)
 - CONFIRMED geometry (t_junction, models): Map tile about 7, 2 (x, row; drawn at x 7.00, z 5.00, height 2.25). T-junction between models and models along 4.56 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 0.65 tiles further from the camera, is other models geometry (AbandonedShip_Deck), so the line shows that surface rather than the sky/void. 12 findings of this kind in a group here (x 5.0-8.0, z 3.5-6.2); this is the most visible one. at tile 7.00, 5.00 (height 2.25)
 - CONFIRMED geometry (t_junction, models): Map tile about 14, 3 (x, row; drawn at x 14.50, z 4.00, height 0.72). T-junction between models and models along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 1.07 tiles further from the camera, is other models geometry (AbandonedShip_Deck), so the line shows that surface rather than the sky/void. 6 findings of this kind in a group here (x 14.0-14.5, z 0.9-4.0); this is the most visible one. at tile 14.50, 4.00 (height 0.72)

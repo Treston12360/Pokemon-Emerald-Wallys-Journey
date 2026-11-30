@@ -1,11 +1,4 @@
 # AbandonedShip_HiddenFloorCorridors (warp 24 65)
-- SUSPECTED light blown out (texture lost) at stop 0: 106755 px, box (635,553)-(1285,731) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 62784 px, box (504,960)-(1416,1080) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 46080 px, box (600,144)-(1320,216) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 24192 px, box (360,552)-(480,888) in the picture
-  (close-up on the test machine: `AbandonedShip_HiddenFloorCorridors_00.sus0_blown.jpg`)
-  (close-up on the test machine: `AbandonedShip_HiddenFloorCorridors_00.sus1_flat.jpg`)
-  (close-up on the test machine: `AbandonedShip_HiddenFloorCorridors_00.sus2_flat.jpg`)
 - CONFIRMED geometry (t_junction, models): Map tile about 11, 8 (x, row; drawn at x 11.00, z 8.94, height 0.84). T-junction between models and models along 1.69 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 1.31 tiles further from the camera, is other page0 geometry (AbandonedShip_HiddenFloorCorridors), so the line shows that surface rather than the sky/void. 6 findings of this kind in a group here (x 9.0-11.0, z 7.3-8.9); this is the most visible one. at tile 11.00, 8.94 (height 0.84)
 - CONFIRMED geometry (t_junction, models): Map tile about 2, 8 (x, row; drawn at x 2.00, z 8.94, height 0.84). T-junction between models and models along 1.69 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 1.31 tiles further from the camera, is other page0 geometry (AbandonedShip_HiddenFloorCorridors), so the line shows that surface rather than the sky/void. 5 findings of this kind in a group here (x 2.0-4.0, z 7.3-8.9); this is the most visible one. at tile 2.00, 8.94 (height 0.84)
 - CONFIRMED geometry (t_junction, models): Map tile about 5, 3 (x, row; drawn at x 5.50, z 5.19, height 1.62). T-junction between models and models along 2.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 2.53 tiles further from the camera, is other page0 geometry (AbandonedShip_HiddenFloorCorridors), so the line shows that surface rather than the sky/void. at tile 5.50, 5.19 (height 1.62)

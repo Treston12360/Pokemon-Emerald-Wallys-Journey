@@ -3,11 +3,6 @@
   (close-up on the test machine: `VerdanturfTown_FriendshipRatersHouse_00.hole0.jpg`)
   (close-up on the test machine: `VerdanturfTown_FriendshipRatersHouse_00.hole1.jpg`)
   (close-up on the test machine: `VerdanturfTown_FriendshipRatersHouse_00.hole2.jpg`)
-- SUSPECTED flat area with no texture detail at stop 0: 9792 px, box (1008,408)-(1296,456) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 5760 px, box (792,408)-(912,456) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 3456 px, box (960,600)-(1032,648) in the picture
-  (close-up on the test machine: `VerdanturfTown_FriendshipRatersHouse_00.sus0_flat.jpg`)
-  (close-up on the test machine: `VerdanturfTown_FriendshipRatersHouse_00.sus1_flat.jpg`)
 - CONFIRMED geometry (gap_hole, -): Gap test hole in VerdanturfTown_FriendshipRatersHouse_00 (1 px at [467, 563, 468, 564]). Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 6_7.models (model, cells 0,5, height 1.33). at tile -0.08, 5.73 (height 2.04)
 - CONFIRMED geometry (gap_hole, -): Gap test hole in VerdanturfTown_FriendshipRatersHouse_00 (1 px at [466, 566, 467, 567]). Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 6_7.models (model, cells 0,5, height 1.33). at tile -0.08, 5.78 (height 2.04)
 - CONFIRMED geometry (gap_hole, -): Gap test hole in VerdanturfTown_FriendshipRatersHouse_00 (1 px at [465, 569, 466, 570]). Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 6_7.models (model, cells 0,5 0,6, height 0.67/1.33). at tile -0.08, 5.83 (height 2.04)

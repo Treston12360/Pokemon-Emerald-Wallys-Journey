@@ -551,10 +551,21 @@ def write_batch_md(js, path):
         fh.write('\n'.join(L) + '\n')
 
 
+EXTRA_RESULTS = ('frontier.json',)     # merged results of small re-run batches (qamulti.py), summarised like a batch
+
+
+def blab(js):
+    """label of one result file in the summary: its batch number, or its own label (e.g. 'frontier')"""
+    if js.get('label'):
+        return js['label']
+    b = js['batch']
+    return '%02d' % b if isinstance(b, int) else 'x'
+
+
 def summary(out, extra_problems=()):
     batches = []
     for f in sorted(os.listdir(out)):
-        if f.startswith('batch') and f.endswith('.json'):
+        if (f.startswith('batch') and f.endswith('.json')) or f in EXTRA_RESULTS:
             try:
                 batches.append(json.load(open(os.path.join(out, f))))
             except ValueError:
@@ -567,11 +578,11 @@ def summary(out, extra_problems=()):
             if f['check'] == 'gap_hole':
                 hb = holes_by_map.setdefault(f['map'], [f['map_name'], 0, set()])
                 hb[1] += 1
-                hb[2].add('%02d' % js['batch'])
+                hb[2].add(blab(js))
     for js in batches:
         vc = js.get('vis_counts') or vis_counts(js)
         for k in js['home_maps']:
-            per[k] = dict(name=js['home_names'].get(k, '?'), batch='%02d' % js['batch'],
+            per[k] = dict(name=js['home_names'].get(k, '?'), batch=blab(js),
                           C=vc.get(k, {}).get('CONFIRMED', 0), S=vc.get(k, {}).get('SUSPECTED', 0),
                           T=vc.get(k, {}).get('T_JUNCTION', 0),
                           holes=holes_by_map.get(k, [0, 0])[1])
@@ -582,7 +593,7 @@ def summary(out, extra_problems=()):
         for f in js['findings']:
             if f['visible'] > 0 and f['label'] != 'INFO':
                 g = dict(f)
-                g['batch'] = js['batch']
+                g['batch'] = blab(js)
                 allf.append(g)
     def eff(f):
         # a crack with another surface right behind it (< 0.05 tile) shows that surface, not the sky: ranked low
@@ -614,7 +625,7 @@ def summary(out, extra_problems=()):
     allf = big + rest
     L = ['# Project QA - geometry summary\n']
     L.append('Updated %s. Batches checked: %s.\n' % (time.strftime('%Y-%m-%d %H:%M'),
-                                                    ', '.join('%02d' % js['batch'] for js in batches)))
+                                                    ', '.join(blab(js) for js in batches)))
     L.append('Counts are groups of findings visible from at least one usual camera angle (neighbouring findings of the '
              'same kind within 1.6 tiles form one group). CONFIRMED = proven by the numbers (cracks, overlaps, ...; '
              'T-junctions counted apart: they are a very small risk), SUSPECTED = rule of thumb. Gap-test holes are '
@@ -649,7 +660,7 @@ def summary(out, extra_problems=()):
             if h['gap_px'] < 5:
                 nsmall += 1
                 continue
-            L.append('- batch %02d **%s** %s %s (%d px): %s' % (js['batch'], h['shot'], h['kind'].replace('_', ' '),
+            L.append('- batch %s **%s** %s %s (%d px): %s' % (blab(js), h['shot'], h['kind'].replace('_', ' '),
                                                                h['box'], h['gap_px'], h['text']))
     if nsmall:
         L.append('- (%d holes of 1-4 px are not listed here; they are in each batchNN.json / batchNN.md.)' % nsmall)
@@ -664,21 +675,21 @@ def summary(out, extra_problems=()):
     for i, f in enumerate(allf[:30]):
         if f['check'] == 'gap_hole':
             txt = hnotes.get(f.get('note_key', ''), f['text'])
-            L.append('%d. **%s %s** (batch %02d), gap-test hole, %s: %d px in picture %s. %s%s' % (
+            L.append('%d. **%s %s** (batch %s), gap-test hole, %s: %d px in picture %s. %s%s' % (
                 i + 1, f['map'], f['map_name'], f['batch'], f['label'], f['px'], f.get('note_key', '?').split('|')[0],
                 txt, (' Crop: `%s`' % f['crop']) if f.get('crop') else ''))
         else:
-            L.append('%d. **%s %s** (batch %02d), %s %s (%s), at %s, size %s, visible %.2f. %s%s' % (
+            L.append('%d. **%s %s** (batch %s), %s %s (%s), at %s, size %s, visible %.2f. %s%s' % (
                 i + 1, f['map'], f['map_name'], f['batch'], f['check'], f['label'], f['layer'], f['pos'],
                 f['size_text'], f['visible'], f['text'], (' Crop: `%s`' % f['crop']) if f.get('crop') else ''))
     L.append('\n## Top 15 checker findings (no picture needed; visible x score)\n')
     for i, f in enumerate(rest[:15]):
-        L.append('%d. **%s %s** (batch %02d), %s %s (%s), at %s, size %s, visible %.2f. %s%s' % (
+        L.append('%d. **%s %s** (batch %s), %s %s (%s), at %s, size %s, visible %.2f. %s%s' % (
             i + 1, f['map'], f['map_name'], f['batch'], f['check'], f['label'], f['layer'], f['pos'],
             f['size_text'], f['visible'], f['text'], (' Crop: `%s`' % f['crop']) if f.get('crop') else ''))
     probs = list(extra_problems)
     for js in batches:
-        probs += ['batch %02d: %s' % (js['batch'], n) for n in js['notes'] if 'not' in n or 'fail' in n][:5]
+        probs += ['batch %s: %s' % (blab(js), n) for n in js['notes'] if 'not' in n or 'fail' in n][:5]
     pp = os.path.join(out, 'problems.txt')
     if os.path.exists(pp):
         probs += [l.strip() for l in open(pp) if l.strip()]

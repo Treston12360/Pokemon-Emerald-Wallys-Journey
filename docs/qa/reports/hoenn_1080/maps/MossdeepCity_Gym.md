@@ -3,10 +3,6 @@
   (close-up on the test machine: `MossdeepCity_Gym_00.hole0.jpg`)
 - **CONFIRMED hole** at stop 1 (player at tile 9,18): 1 spot(s), 37 pixels where nothing was drawn (sky/void shows through). Largest: 37px at (962,106)
   (close-up on the test machine: `MossdeepCity_Gym_01.hole0.jpg`)
-- SUSPECTED flat area with no texture detail at stop 1: 2880 px, box (552,936)-(600,1008) in the picture
-- SUSPECTED flat area with no texture detail at stop 1: 1728 px, box (1896,576)-(1920,648) in the picture
-  (close-up on the test machine: `MossdeepCity_Gym_01.sus0_flat.jpg`)
-  (close-up on the test machine: `MossdeepCity_Gym_01.sus1_flat.jpg`)
 - **CONFIRMED hole** at stop 2 (player at tile 13,32): 7 spot(s), 670 pixels where nothing was drawn (sky/void shows through). Largest: 643px at (1528,291), 21px at (571,369), 2px at (1340,522)
   ![MossdeepCity_Gym_02 hole 0](../img/MossdeepCity_Gym_02.hole0.jpg)
   (close-up on the test machine: `MossdeepCity_Gym_02.hole1.jpg`)

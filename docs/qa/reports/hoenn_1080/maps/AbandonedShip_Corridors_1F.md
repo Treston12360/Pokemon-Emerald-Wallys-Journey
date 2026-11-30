@@ -1,14 +1,8 @@
 # AbandonedShip_Corridors_1F (warp 24 55)
-- SUSPECTED light blown out (texture lost) at stop 0: 59586 px, box (995,443)-(1359,619) in the picture
-- SUSPECTED light blown out (texture lost) at stop 0: 28015 px, box (500,443)-(696,619) in the picture
-- SUSPECTED light blown out (texture lost) at stop 0: 3782 px, box (872,748)-(984,786) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 56448 px, box (360,816)-(1512,936) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 33984 px, box (432,168)-(1536,312) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 26496 px, box (1512,336)-(1608,768) in the picture
+- SUSPECTED light blown out (texture lost) at stop 0: 3669 px, box (872,748)-(985,786) in the picture
+- SUSPECTED light blown out (texture lost) at stop 0: 1574 px, box (376,755)-(461,778) in the picture
   (close-up on the test machine: `AbandonedShip_Corridors_1F_00.sus0_blown.jpg`)
   (close-up on the test machine: `AbandonedShip_Corridors_1F_00.sus1_blown.jpg`)
-  (close-up on the test machine: `AbandonedShip_Corridors_1F_00.sus2_flat.jpg`)
-  (close-up on the test machine: `AbandonedShip_Corridors_1F_00.sus3_flat.jpg`)
 - CONFIRMED geometry (crack, models): Map tile about 2, 3 (x, row; drawn at x 2.50, z 3.62, height 0.02). Gap of 0.0494 tiles between models and models, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 10.0 px wide at 4K (5.0 at 1080p) at normal zoom. Covered from 3 of 5 usual camera angles. Behind the gap, 0.04 tiles further from the camera, is other page0 geometry (AbandonedShip_Corridors_1F), so the line shows that surface rather than the sky/void. 3 findings of this kind in a group here (x 2.5-4.5, z 3.6-3.6); this is the most visible one. at tile 2.50, 3.62 (height 0.02)
 - CONFIRMED geometry (crack, models): Map tile about 10, 3 (x, row; drawn at x 10.50, z 3.62, height 0.02). Gap of 0.0494 tiles between models and models, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 10.0 px wide at 4K (5.0 at 1080p) at normal zoom. Covered from 3 of 5 usual camera angles. Behind the gap, 0.04 tiles further from the camera, is other page0 geometry (AbandonedShip_Corridors_1F), so the line shows that surface rather than the sky/void. 6 findings of this kind in a group here (x 10.5-15.5, z 3.6-3.6); this is the most visible one. at tile 10.50, 3.62 (height 0.02)
 - CONFIRMED geometry (coplanar, models): Map tile about 7, 2 (x, row; drawn at x 7.00, z 3.12, height 0.38). Two triangles in exactly the same plane overlap by 0.094 sq. tiles (models and models) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. Covered from 3 of 5 usual camera angles. 6 findings of this kind in a group here (x 7.0-7.0, z 3.1-3.3); this is the most visible one. at tile 7.00, 3.12 (height 0.38)

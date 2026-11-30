@@ -1,17 +1,18 @@
 # CaveOfOrigin_B1F (warp 24 42)
-- SUSPECTED light blown out (texture lost) at stop 0: 805 px, box (938,747)-(982,770) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 5184 px, box (1680,792)-(1728,936) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 1728 px, box (1752,1008)-(1776,1080) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 1728 px, box (1584,624)-(1632,672) in the picture
+- SUSPECTED light blown out (texture lost) at stop 0: 796 px, box (938,747)-(982,770) in the picture
+- SUSPECTED pure black area inside the scene at stop 0: 1641 px, box (1548,368)-(1668,576) in the picture
+- SUSPECTED pure black area inside the scene at stop 0: 480 px, box (1680,608)-(1718,688) in the picture
+- SUSPECTED pure black area inside the scene at stop 0: 328 px, box (656,242)-(736,255) in the picture
   (close-up on the test machine: `CaveOfOrigin_B1F_00.sus0_blown.jpg`)
-  (close-up on the test machine: `CaveOfOrigin_B1F_00.sus1_flat.jpg`)
-  (close-up on the test machine: `CaveOfOrigin_B1F_00.sus2_flat.jpg`)
-- SUSPECTED light blown out (texture lost) at stop 1: 686 px, box (941,571)-(979,593) in the picture
-- SUSPECTED flat area with no texture detail at stop 1: 36864 px, box (672,984)-(1416,1056) in the picture
-- SUSPECTED flat area with no texture detail at stop 1: 5184 px, box (816,936)-(1032,960) in the picture
+  (close-up on the test machine: `CaveOfOrigin_B1F_00.sus1_black.jpg`)
+  (close-up on the test machine: `CaveOfOrigin_B1F_00.sus2_black.jpg`)
+- SUSPECTED light blown out (texture lost) at stop 1: 676 px, box (941,571)-(979,593) in the picture
+- SUSPECTED pure black area inside the scene at stop 1: 712 px, box (1688,698)-(1716,818) in the picture
+- SUSPECTED pure black area inside the scene at stop 1: 539 px, box (1504,268)-(1556,348) in the picture
+- SUSPECTED pure black area inside the scene at stop 1: 513 px, box (1604,432)-(1630,508) in the picture
   (close-up on the test machine: `CaveOfOrigin_B1F_01.sus0_blown.jpg`)
-  (close-up on the test machine: `CaveOfOrigin_B1F_01.sus1_flat.jpg`)
-  (close-up on the test machine: `CaveOfOrigin_B1F_01.sus2_flat.jpg`)
+  (close-up on the test machine: `CaveOfOrigin_B1F_01.sus1_black.jpg`)
+  (close-up on the test machine: `CaveOfOrigin_B1F_01.sus2_black.jpg`)
 - CONFIRMED geometry (crack, page0): Map tile about 2, -1 (x, row; drawn at x 2.12, z 1.48, height 1.50). Gap of 0.0312 tiles between page0 and page0, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 6.3 px wide at 4K (3.1 at 1080p) at normal zoom. The gap is exactly 1/32 tile (half a texture pixel): the mesh builder makes offsets of this size on purpose in places (voxel_mesh_builder.c: EmitReliefSpan lays rock over flat ground "half a pixel over it"; EdgeOverBelt stands a north edge's wall 1/32 behind the edge against z-fighting). If this is one of those, it is intended; a screenshot shows whether a line is seen. Through the gap one sees the other surface itself (it goes on behind the edge, 0.020 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 14 findings of this kind in a group here (x 2.1-15.1, z 1.5-1.5); this is the most visible one. at tile 2.12, 1.48 (height 1.50)
 - CONFIRMED geometry (crack, page0): Map tile about 1, -1 (x, row; drawn at x 1.62, z 1.30, height 1.31). Gap of 0.0285 tiles between page0 and page0, along 0.60 tiles: the two surfaces meet but their edges are not joined, so a line of background 5.7 px wide at 4K (2.9 at 1080p) at normal zoom. Through the gap one sees the other surface itself (it goes on behind the edge, 0.020 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 3 findings of this kind in a group here (x 1.1-1.6, z 1.0-1.3); this is the most visible one. at tile 1.62, 1.30 (height 1.31)
 - CONFIRMED geometry (crack, page0): Map tile about 17, -1 (x, row; drawn at x 17.62, z 1.48, height 1.50). Gap of 0.0312 tiles between page0 and page0, along 0.50 tiles: the two surfaces meet but their edges are not joined, so a line of background 6.3 px wide at 4K (3.1 at 1080p) at normal zoom. The gap is exactly 1/32 tile (half a texture pixel): the mesh builder makes offsets of this size on purpose in places (voxel_mesh_builder.c: EmitReliefSpan lays rock over flat ground "half a pixel over it"; EdgeOverBelt stands a north edge's wall 1/32 behind the edge against z-fighting). If this is one of those, it is intended; a screenshot shows whether a line is seen. Through the gap one sees the other surface itself (it goes on behind the edge, 0.020 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 5 findings of this kind in a group here (x 17.4-18.6, z 1.5-1.5); this is the most visible one. at tile 17.62, 1.48 (height 1.50)

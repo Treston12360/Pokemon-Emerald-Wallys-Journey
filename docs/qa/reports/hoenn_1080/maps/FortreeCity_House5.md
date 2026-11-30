@@ -3,8 +3,6 @@
   (close-up on the test machine: `FortreeCity_House5_00.hole0.jpg`)
   (close-up on the test machine: `FortreeCity_House5_00.hole1.jpg`)
   (close-up on the test machine: `FortreeCity_House5_00.hole2.jpg`)
-- SUSPECTED flat area with no texture detail at stop 0: 1728 px, box (984,456)-(1056,480) in the picture
-  (close-up on the test machine: `FortreeCity_House5_00.sus0_flat.jpg`)
 - CONFIRMED geometry (gap_hole, -): Gap test hole in FortreeCity_House5_00 (1 px at [469, 458, 470, 459]). Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 12_8.models (model, cells 0,3 0,4, height 0.67/1.33). at tile -0.08, 3.90 (height 2.04)
 - CONFIRMED geometry (gap_hole, -): Gap test hole in FortreeCity_House5_00 (1 px at [465, 469, 466, 470]). Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 12_8.models (model, cells 0,3 0,4, height 0.67/1.33). at tile -0.08, 4.10 (height 2.04)
 - CONFIRMED geometry (gap_hole, -): Gap test hole in FortreeCity_House5_00 (1 px at [461, 480, 462, 481]). Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 12_8.models (model, cells 0,4, height 1.33). at tile -0.08, 4.30 (height 2.04)

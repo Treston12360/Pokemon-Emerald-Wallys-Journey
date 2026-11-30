@@ -1,12 +1,8 @@
 # MagmaHideout_2F_2R (warp 24 88)
-- SUSPECTED flat area with no texture detail at stop 0: 6336 px, box (600,240)-(864,264) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 4608 px, box (1080,480)-(1224,528) in the picture
-  (close-up on the test machine: `MagmaHideout_2F_2R_00.sus0_flat.jpg`)
-  (close-up on the test machine: `MagmaHideout_2F_2R_00.sus1_flat.jpg`)
-- SUSPECTED flat area with no texture detail at stop 1: 5760 px, box (0,576)-(168,648) in the picture
-- SUSPECTED flat area with no texture detail at stop 1: 2304 px, box (240,576)-(336,600) in the picture
-  (close-up on the test machine: `MagmaHideout_2F_2R_01.sus0_flat.jpg`)
-  (close-up on the test machine: `MagmaHideout_2F_2R_01.sus1_flat.jpg`)
+- SUSPECTED pure black area inside the scene at stop 0: 2208 px, box (638,168)-(880,200) in the picture
+  (close-up on the test machine: `MagmaHideout_2F_2R_00.sus0_black.jpg`)
+- SUSPECTED pure black area inside the scene at stop 1: 736 px, box (520,290)-(720,304) in the picture
+  (close-up on the test machine: `MagmaHideout_2F_2R_01.sus0_black.jpg`)
 - CONFIRMED geometry (crack, models): Map tile about 9, 4 (x, row; drawn at x 9.00, z 5.12, height 0.50). Gap of 0.0098 tiles between models and page0, along 0.50 tiles: the two surfaces meet but their edges are not joined, so a line of background 2.0 px wide at 4K (1.0 at 1080p) at normal zoom. Behind the gap, 0.01 tiles further from the camera, is other page0 geometry (MagmaHideout_2F_2R), so the line shows that surface rather than the sky/void. at tile 9.00, 5.12 (height 0.50)
 - CONFIRMED geometry (crack, page0): Map tile about 25, -1 (x, row; drawn at x 25.12, z 1.48, height 1.50). Gap of 0.0312 tiles between page0 and page0, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 6.3 px wide at 4K (3.1 at 1080p) at normal zoom. The gap is exactly 1/32 tile (half a texture pixel): the mesh builder makes offsets of this size on purpose in places (voxel_mesh_builder.c: EmitReliefSpan lays rock over flat ground "half a pixel over it"; EdgeOverBelt stands a north edge's wall 1/32 behind the edge against z-fighting). If this is one of those, it is intended; a screenshot shows whether a line is seen. Through the gap one sees the other surface itself (it goes on behind the edge, 0.020 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 36 findings of this kind in a group here (x 0.4-32.1, z 1.5-1.5); this is the most visible one. at tile 25.12, 1.48 (height 1.50)
 - CONFIRMED geometry (coplanar, page0): Map tile about 28, 4 (x, row; drawn at x 28.00, z 4.88, height 0.75). Two triangles in exactly the same plane overlap by 0.062 sq. tiles (page0 and page0) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. 29 findings of this kind in a group here (x 27.1-30.0, z 4.0-5.2); this is the most visible one. at tile 28.00, 4.88 (height 0.75)

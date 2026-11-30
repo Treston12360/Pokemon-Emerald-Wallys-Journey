@@ -1,4 +1,6 @@
 # VictoryRoad_1F (warp 24 43)
+- SUSPECTED pure black area inside the scene at stop 1: 223 px, box (392,321)-(512,324) in the picture
+  (close-up on the test machine: `VictoryRoad_1F_01.sus0_black.jpg`)
 - **CONFIRMED hole** at stop 4 (player at tile 15,37): 1 spot(s), 17 pixels where nothing was drawn (sky/void shows through). Largest: 17px at (873,46)
   (close-up on the test machine: `VictoryRoad_1F_04.hole0.jpg`)
 - **CONFIRMED hole** at stop 5 (player at tile 30,37): 1 spot(s), 41 pixels where nothing was drawn (sky/void shows through). Largest: 41px at (375,87)

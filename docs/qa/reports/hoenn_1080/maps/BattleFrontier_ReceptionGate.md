@@ -3,13 +3,6 @@
   (close-up on the test machine: `BattleFrontier_ReceptionGate_00.hole0.jpg`)
   (close-up on the test machine: `BattleFrontier_ReceptionGate_00.hole1.jpg`)
   (close-up on the test machine: `BattleFrontier_ReceptionGate_00.hole2.jpg`)
-- SUSPECTED light blown out (texture lost) at stop 0: 308092 px, box (226,794)-(1694,1054) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 10368 px, box (936,576)-(984,792) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 3456 px, box (1656,912)-(1728,1008) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 3456 px, box (192,840)-(264,936) in the picture
-  (close-up on the test machine: `BattleFrontier_ReceptionGate_00.sus0_blown.jpg`)
-  (close-up on the test machine: `BattleFrontier_ReceptionGate_00.sus1_flat.jpg`)
-  (close-up on the test machine: `BattleFrontier_ReceptionGate_00.sus2_flat.jpg`)
 - CONFIRMED geometry (gap_hole, -): Gap test hole in BattleFrontier_ReceptionGate_00 (1 px at [1250, 391, 1251, 392]). Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_50.page0 (ground, cells 8,3, height 0). at tile 9.14, 3.30 (height 0.04)
 - CONFIRMED geometry (gap_hole, -): Gap test hole in BattleFrontier_ReceptionGate_00 (1 px at [669, 391, 670, 392]). Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_50.page0 (ground, cells 0,3, height 0). at tile -0.13, 3.29 (height 0.04)
 - CONFIRMED geometry (gap_hole, -): Gap test hole in BattleFrontier_ReceptionGate_00 (1 px at [666, 388, 667, 389]). Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_50.page0 (ground, cells 0,3, height 0). at tile -0.18, 3.23 (height 0.06)

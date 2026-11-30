@@ -1,9 +1,4 @@
 # LilycoveCity_LilycoveMuseum_1F (warp 13 2)
-- SUSPECTED flat area with no texture detail at stop 0: 17280 px, box (240,672)-(696,864) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 6912 px, box (504,456)-(648,504) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 5760 px, box (1728,648)-(1824,816) in the picture
-  (close-up on the test machine: `LilycoveCity_LilycoveMuseum_1F_00.sus0_flat.jpg`)
-  (close-up on the test machine: `LilycoveCity_LilycoveMuseum_1F_00.sus1_flat.jpg`)
 - CONFIRMED geometry (coplanar, models): Map tile about 14, 1 (x, row; drawn at x 14.00, z 2.52, height 0.77). Two triangles in exactly the same plane overlap by 0.716 sq. tiles (models and models) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. Covered from 3 of 5 usual camera angles. 37 findings of this kind in a group here (x 13.0-14.0, z 2.0-4.8); this is the most visible one. at tile 14.00, 2.52 (height 0.77)
 - CONFIRMED geometry (coplanar, models): Map tile about 10, 6 (x, row; drawn at x 10.00, z 7.82, height 1.44). Two triangles in exactly the same plane overlap by 0.290 sq. tiles (models and models) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. Covered from 3 of 5 usual camera angles. 33 findings of this kind in a group here (x 9.0-10.0, z 6.5-8.8); this is the most visible one. at tile 10.00, 7.82 (height 1.44)
 - CONFIRMED geometry (coplanar, models): Map tile about 0, 5 (x, row; drawn at x 0.00, z 6.70, height 1.00). Two triangles in exactly the same plane overlap by 0.265 sq. tiles (models and models) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. Covered from 4 of 5 usual camera angles. 7 findings of this kind in a group here (x 0.0-0.0, z 6.5-6.8); this is the most visible one. at tile 0.00, 6.70 (height 1.00)

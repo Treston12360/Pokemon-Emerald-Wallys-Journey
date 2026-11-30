@@ -1,9 +1,4 @@
 # Route114_FossilManiacsHouse (warp 20 0)
-- SUSPECTED flat area with no texture detail at stop 0: 17280 px, box (1008,696)-(1248,768) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 17280 px, box (576,696)-(816,768) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 4608 px, box (1272,696)-(1344,768) in the picture
-  (close-up on the test machine: `Route114_FossilManiacsHouse_00.sus0_flat.jpg`)
-  (close-up on the test machine: `Route114_FossilManiacsHouse_00.sus1_flat.jpg`)
 - CONFIRMED geometry (coplanar, models): Map tile about 0, 2 (x, row; drawn at x 0.33, z 2.70, height 0.03). Two triangles in exactly the same plane overlap by 0.500 sq. tiles (models and models) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. Covered from 1 of 5 usual camera angles. 48 findings of this kind in a group here (x 0.1-1.5, z 2.0-2.7); this is the most visible one. at tile 0.33, 2.70 (height 0.03)
 - CONFIRMED geometry (coplanar, models): Map tile about 1, 5 (x, row; drawn at x 1.06, z 5.75, height 0.03). Two triangles in exactly the same plane overlap by 0.055 sq. tiles (models and models) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. Covered from 1 of 5 usual camera angles. 3 findings of this kind in a group here (x 1.1-1.2, z 5.6-5.8); this is the most visible one. at tile 1.06, 5.75 (height 0.03)
 - CONFIRMED geometry (coplanar, models): Map tile about 2, 5 (x, row; drawn at x 2.83, z 5.90, height 0.03). Two triangles in exactly the same plane overlap by 0.027 sq. tiles (models and models) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. 3 findings of this kind in a group here (x 2.8-2.9, z 5.5-5.9); this is the most visible one. at tile 2.83, 5.90 (height 0.03)

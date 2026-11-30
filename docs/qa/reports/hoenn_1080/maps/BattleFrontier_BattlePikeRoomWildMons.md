@@ -1,12 +1,6 @@
 # BattleFrontier_BattlePikeRoomWildMons (warp 26 39)
-- SUSPECTED flat area with no texture detail at stop 0: 5760 px, box (888,432)-(1032,480) in the picture
-  (close-up on the test machine: `BattleFrontier_BattlePikeRoomWildMons_00.sus0_flat.jpg`)
 - **CONFIRMED hole** at stop 1 (player at tile 4,11): 1 spot(s), 2 pixels where nothing was drawn (sky/void shows through). Largest: 2px at (1246,186)
   (close-up on the test machine: `BattleFrontier_BattlePikeRoomWildMons_01.hole0.jpg`)
-- SUSPECTED flat area with no texture detail at stop 1: 13824 px, box (864,936)-(1056,1008) in the picture
-- SUSPECTED flat area with no texture detail at stop 1: 2304 px, box (912,312)-(1008,336) in the picture
-  (close-up on the test machine: `BattleFrontier_BattlePikeRoomWildMons_01.sus0_flat.jpg`)
-  (close-up on the test machine: `BattleFrontier_BattlePikeRoomWildMons_01.sus1_flat.jpg`)
 - CONFIRMED geometry (gap_hole, -): Gap test hole in BattleFrontier_BattlePikeRoomWildMons_01 (2 px at [1246, 186, 1247, 188]). Nothing is drawn here in the mesh either: 6 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_39.models (model, cells 9,6 9,7, height 1.33/2.67). at tile 9.13, 7.00 (height 4.05)
 - CONFIRMED geometry (crack, page0): Map tile about 9, 4 (x, row; drawn at x 9.00, z 4.46, height -0.07). Gap of 0.0098 tiles between page0 and models, along 0.93 tiles: the two surfaces meet but their edges are not joined, so a line of background 2.0 px wide at 4K (1.0 at 1080p) at normal zoom. Covered from 4 of 5 usual camera angles. Through the gap one sees the other surface itself (it goes on behind the edge, 0.008 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 16 findings of this kind in a group here (x 9.0-9.0, z 4.5-19.0); this is the most visible one. at tile 9.00, 4.46 (height -0.07)
 - CONFIRMED geometry (crack, page0): Map tile about 0, 4 (x, row; drawn at x 0.00, z 4.46, height -0.07). Gap of 0.0098 tiles between page0 and models, along 0.93 tiles: the two surfaces meet but their edges are not joined, so a line of background 2.0 px wide at 4K (1.0 at 1080p) at normal zoom. Covered from 4 of 5 usual camera angles. Through the gap one sees the other surface itself (it goes on behind the edge, 0.008 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 16 findings of this kind in a group here (x 0.0-0.0, z 4.5-19.5); this is the most visible one. at tile 0.00, 4.46 (height -0.07)

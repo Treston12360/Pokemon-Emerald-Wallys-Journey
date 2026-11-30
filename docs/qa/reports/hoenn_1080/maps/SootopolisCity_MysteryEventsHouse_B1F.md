@@ -3,13 +3,6 @@
   (close-up on the test machine: `SootopolisCity_MysteryEventsHouse_B1F_00.hole0.jpg`)
   (close-up on the test machine: `SootopolisCity_MysteryEventsHouse_B1F_00.hole1.jpg`)
   (close-up on the test machine: `SootopolisCity_MysteryEventsHouse_B1F_00.hole2.jpg`)
-- SUSPECTED light blown out (texture lost) at stop 0: 338908 px, box (226,794)-(1694,1054) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 9216 px, box (744,264)-(1128,288) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 3456 px, box (1656,912)-(1728,1008) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 3456 px, box (192,840)-(264,936) in the picture
-  (close-up on the test machine: `SootopolisCity_MysteryEventsHouse_B1F_00.sus0_blown.jpg`)
-  (close-up on the test machine: `SootopolisCity_MysteryEventsHouse_B1F_00.sus1_flat.jpg`)
-  (close-up on the test machine: `SootopolisCity_MysteryEventsHouse_B1F_00.sus2_flat.jpg`)
 - CONFIRMED geometry (gap_hole, -): Gap test hole in SootopolisCity_MysteryEventsHouse_B1F_00 (1 px at [1199, 249, 1200, 250]). Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 15_14.models (model, cells 12,2, height 1.29). at tile 12.12, 2.58 (height 1.97)
 - CONFIRMED geometry (gap_hole, -): Gap test hole in SootopolisCity_MysteryEventsHouse_B1F_00 (1 px at [1198, 244, 1199, 245]). Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 15_14.models (model, cells 12,2 8,1, height 0.6/0.65/1.29). at tile 12.12, 2.43 (height 1.97)
 - CONFIRMED geometry (gap_hole, -): Gap test hole in SootopolisCity_MysteryEventsHouse_B1F_00 (1 px at [1194, 225, 1195, 226]). Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 15_14.models (model, cells 12,2 4,1 8,1, height 0.6/0.65/1.27/1.29). at tile 12.12, 1.92 (height 2.00)
@@ -19,4 +12,4 @@
 - CONFIRMED geometry (t_junction, models): Map tile about 0, 9 (x, row; drawn at x 0.00, z 9.00, height -0.03). T-junction between models and models along 2.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Nothing is behind it within 3 tiles: the sky/clear colour shows through. at tile 0.00, 9.00 (height -0.03)
 - CONFIRMED geometry (t_junction, models): Map tile about 12, 1 (x, row; drawn at x 12.00, z 1.94, height -0.03). T-junction between models and models along 2.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 4 of 5 usual camera angles. Behind the gap, 0.06 tiles further from the camera, is other page0 geometry (SootopolisCity_MysteryEventsHouse_B1F), so the line shows that surface rather than the sky/void. 2 findings of this kind in a group here (x 11.5-12.0, z 1.9-2.0); this is the most visible one. at tile 12.00, 1.94 (height -0.03)
 - CONFIRMED geometry (t_junction, models): Map tile about 0, 1 (x, row; drawn at x 0.00, z 1.94, height -0.03). T-junction between models and models along 2.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 4 of 5 usual camera angles. Behind the gap, 0.06 tiles further from the camera, is other page0 geometry (SootopolisCity_MysteryEventsHouse_B1F), so the line shows that surface rather than the sky/void. 2 findings of this kind in a group here (x 0.0-0.5, z 1.9-2.0); this is the most visible one. at tile 0.00, 1.94 (height -0.03)
-- note: SootopolisCity_MysteryEventsHouse_B1F_00: asked (6,4), player at map 15:14 (8,7) - a map script moved them
+- note: SootopolisCity_MysteryEventsHouse_B1F_00: asked (6,4), player at map 15:14 (8,7) - the player ended up elsewhere (a map script, a cracked floor, or the warp limit of row 127)

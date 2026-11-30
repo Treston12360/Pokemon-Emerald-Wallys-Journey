@@ -1,8 +1,4 @@
 # MagmaHideout_2F_1R (warp 24 87)
-- SUSPECTED flat area with no texture detail at stop 0: 2304 px, box (1032,1032)-(1128,1056) in the picture
-  (close-up on the test machine: `MagmaHideout_2F_1R_00.sus0_flat.jpg`)
-- SUSPECTED flat area with no texture detail at stop 1: 2304 px, box (864,1032)-(960,1056) in the picture
-  (close-up on the test machine: `MagmaHideout_2F_1R_01.sus0_flat.jpg`)
 - CONFIRMED geometry (gap_hole, -): Gap test edge area in MagmaHideout_2F_1R_03 (135 px at [1001, 0, 1052, 4]). Nothing is drawn here in the mesh either: 78 of the 78 pixels in the box are empty (sky/clear colour), as the gap test found. at tile 0.00, 0.00 (height 0.00)
 - CONFIRMED geometry (gap_hole, -): Gap test edge area in MagmaHideout_2F_1R_04 (72 px at [782, 1073, 799, 1080]). Nothing is drawn here in the mesh either: 91 of the 91 pixels in the box are empty (sky/clear colour), as the gap test found. at tile 0.00, 0.00 (height 0.00)
 - CONFIRMED geometry (gap_hole, -): Gap test edge area in MagmaHideout_2F_1R_04 (37 px at [1117, 1075, 1131, 1080]). Nothing is drawn here in the mesh either: 78 of the 78 pixels in the box are empty (sky/clear colour), as the gap test found. at tile 0.00, 0.00 (height 0.00)

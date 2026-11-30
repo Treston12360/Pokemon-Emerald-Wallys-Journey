@@ -1,9 +1,14 @@
 # MeteorFalls_1F_2R (warp 24 1)
-- SUSPECTED flat area with no texture detail at stop 0: 6912 px, box (936,288)-(1224,312) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 6336 px, box (552,288)-(816,312) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 4608 px, box (1416,984)-(1608,1008) in the picture
-  (close-up on the test machine: `MeteorFalls_1F_2R_00.sus0_flat.jpg`)
-  (close-up on the test machine: `MeteorFalls_1F_2R_00.sus1_flat.jpg`)
+- SUSPECTED pure black area inside the scene at stop 0: 688 px, box (312,248)-(520,269) in the picture
+- SUSPECTED pure black area inside the scene at stop 0: 376 px, box (1344,248)-(1496,259) in the picture
+- SUSPECTED pure black area inside the scene at stop 0: 200 px, box (528,248)-(616,251) in the picture
+  (close-up on the test machine: `MeteorFalls_1F_2R_00.sus0_black.jpg`)
+  (close-up on the test machine: `MeteorFalls_1F_2R_00.sus1_black.jpg`)
+- SUSPECTED pure black area inside the scene at stop 1: 1151 px, box (792,1005)-(910,1024) in the picture
+- SUSPECTED pure black area inside the scene at stop 1: 853 px, box (1088,1005)-(1256,1024) in the picture
+- SUSPECTED pure black area inside the scene at stop 1: 355 px, box (1344,986)-(1460,1000) in the picture
+  (close-up on the test machine: `MeteorFalls_1F_2R_01.sus0_black.jpg`)
+  (close-up on the test machine: `MeteorFalls_1F_2R_01.sus1_black.jpg`)
 - CONFIRMED geometry (crack, page0): Map tile about 1, -1 (x, row; drawn at x 1.12, z 4.48, height 4.50). Gap of 0.0312 tiles between page0 and page0, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 6.3 px wide at 4K (3.1 at 1080p) at normal zoom. The gap is exactly 1/32 tile (half a texture pixel): the mesh builder makes offsets of this size on purpose in places (voxel_mesh_builder.c: EmitReliefSpan lays rock over flat ground "half a pixel over it"; EdgeOverBelt stands a north edge's wall 1/32 behind the edge against z-fighting). If this is one of those, it is intended; a screenshot shows whether a line is seen. Through the gap one sees the other surface itself (it goes on behind the edge, 0.020 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 42 findings of this kind in a group here (x 0.4-29.6, z 4.5-4.5); this is the most visible one. at tile 1.12, 4.48 (height 4.50)
 - CONFIRMED geometry (coplanar, page0): Map tile about 9, 5 (x, row; drawn at x 9.00, z 9.06, height 3.50). Two triangles in exactly the same plane overlap by 0.125 sq. tiles (page0 and page0) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. Covered from 4 of 5 usual camera angles. 100 findings of this kind in a group here (x 9.0-10.0, z 9.0-12.9); this is the most visible one. at tile 9.00, 9.06 (height 3.50)
 - CONFIRMED geometry (t_junction, page0): Map tile about 6, 6 (x, row; drawn at x 6.50, z 9.69, height 3.56). T-junction between page0 and page0 along 0.71 tiles (a corner on the middle of another edge: pixels may blink through now and then). Nothing is behind it within 3 tiles: the sky/clear colour shows through. 688 findings of this kind in a group here (x 0.2-14.0, z 4.6-36.2); this is the most visible one. at tile 6.50, 9.69 (height 3.56)

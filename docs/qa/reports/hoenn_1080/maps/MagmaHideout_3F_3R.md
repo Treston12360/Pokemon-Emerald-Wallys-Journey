@@ -1,18 +1,8 @@
 # MagmaHideout_3F_3R (warp 24 92)
-- SUSPECTED flat area with no texture detail at stop 0: 4032 px, box (1416,984)-(1488,1080) in the picture
-  (close-up on the test machine: `MagmaHideout_3F_3R_00.sus0_flat.jpg`)
-- SUSPECTED flat area with no texture detail at stop 1: 4032 px, box (1272,984)-(1344,1080) in the picture
-  (close-up on the test machine: `MagmaHideout_3F_3R_01.sus0_flat.jpg`)
-- SUSPECTED flat area with no texture detail at stop 2: 6336 px, box (912,888)-(1176,912) in the picture
-- SUSPECTED flat area with no texture detail at stop 2: 5760 px, box (1296,600)-(1392,720) in the picture
-- SUSPECTED flat area with no texture detail at stop 2: 5760 px, box (744,624)-(864,672) in the picture
-  (close-up on the test machine: `MagmaHideout_3F_3R_02.sus0_flat.jpg`)
-  (close-up on the test machine: `MagmaHideout_3F_3R_02.sus1_flat.jpg`)
-- SUSPECTED flat area with no texture detail at stop 3: 6336 px, box (792,888)-(1056,912) in the picture
-- SUSPECTED flat area with no texture detail at stop 3: 5760 px, box (1176,624)-(1272,720) in the picture
-- SUSPECTED flat area with no texture detail at stop 3: 5184 px, box (624,624)-(744,672) in the picture
-  (close-up on the test machine: `MagmaHideout_3F_3R_03.sus0_flat.jpg`)
-  (close-up on the test machine: `MagmaHideout_3F_3R_03.sus1_flat.jpg`)
+- SUSPECTED pure black area inside the scene at stop 2: 176 px, box (264,925)-(312,936) in the picture
+  (close-up on the test machine: `MagmaHideout_3F_3R_02.sus0_black.jpg`)
+- SUSPECTED pure black area inside the scene at stop 3: 255 px, box (128,924)-(165,936) in the picture
+  (close-up on the test machine: `MagmaHideout_3F_3R_03.sus0_black.jpg`)
 - CONFIRMED geometry (crack, page0): Map tile about 14, -1 (x, row; drawn at x 14.12, z 1.48, height 1.50). Gap of 0.0312 tiles between page0 and page0, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 6.3 px wide at 4K (3.1 at 1080p) at normal zoom. The gap is exactly 1/32 tile (half a texture pixel): the mesh builder makes offsets of this size on purpose in places (voxel_mesh_builder.c: EmitReliefSpan lays rock over flat ground "half a pixel over it"; EdgeOverBelt stands a north edge's wall 1/32 behind the edge against z-fighting). If this is one of those, it is intended; a screenshot shows whether a line is seen. Through the gap one sees the other surface itself (it goes on behind the edge, 0.020 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 18 findings of this kind in a group here (x 0.4-14.1, z 1.5-1.5); this is the most visible one. at tile 14.12, 1.48 (height 1.50)
 - CONFIRMED geometry (crack, page0): Map tile about 18, -1 (x, row; drawn at x 18.12, z 1.48, height 1.50). Gap of 0.0312 tiles between page0 and page0, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 6.3 px wide at 4K (3.1 at 1080p) at normal zoom. The gap is exactly 1/32 tile (half a texture pixel): the mesh builder makes offsets of this size on purpose in places (voxel_mesh_builder.c: EmitReliefSpan lays rock over flat ground "half a pixel over it"; EdgeOverBelt stands a north edge's wall 1/32 behind the edge against z-fighting). If this is one of those, it is intended; a screenshot shows whether a line is seen. Through the gap one sees the other surface itself (it goes on behind the edge, 0.020 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 18 findings of this kind in a group here (x 18.1-32.6, z 1.5-1.5); this is the most visible one. at tile 18.12, 1.48 (height 1.50)
 - CONFIRMED geometry (coplanar, page0): Map tile about 18, 21 (x, row; drawn at x 18.92, z 21.75, height 0.75). Two triangles in exactly the same plane overlap by 0.070 sq. tiles (page0 and page0) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. Covered from 1 of 5 usual camera angles. 20 findings of this kind in a group here (x 18.1-19.0, z 21.3-23.1); this is the most visible one. at tile 18.92, 21.75 (height 0.75)

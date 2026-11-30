@@ -1,18 +1,13 @@
 # AbandonedShip_Rooms2_B1F (warp 24 59)
-- SUSPECTED light blown out (texture lost) at stop 0: 2704 px, box (639,660)-(737,692) in the picture
-- SUSPECTED light blown out (texture lost) at stop 0: 2671 px, box (1183,660)-(1281,692) in the picture
-- SUSPECTED pure black area inside the scene at stop 0: 2301 px, box (890,885)-(972,926) in the picture
-- SUSPECTED pure black area inside the scene at stop 0: 1001 px, box (724,194)-(804,214) in the picture
-- SUSPECTED pure black area inside the scene at stop 0: 909 px, box (1056,194)-(1134,213) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 10944 px, box (624,792)-(984,840) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 10368 px, box (1008,792)-(1272,840) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 2304 px, box (1032,744)-(1128,768) in the picture
+- SUSPECTED light blown out (texture lost) at stop 0: 2632 px, box (636,662)-(738,692) in the picture
+- SUSPECTED light blown out (texture lost) at stop 0: 2589 px, box (1182,662)-(1284,692) in the picture
+- SUSPECTED pure black area inside the scene at stop 0: 1265 px, box (890,193)-(966,214) in the picture
+- SUSPECTED pure black area inside the scene at stop 0: 286 px, box (304,497)-(332,528) in the picture
+- SUSPECTED pure black area inside the scene at stop 0: 160 px, box (340,420)-(352,456) in the picture
   (close-up on the test machine: `AbandonedShip_Rooms2_B1F_00.sus0_blown.jpg`)
   (close-up on the test machine: `AbandonedShip_Rooms2_B1F_00.sus1_blown.jpg`)
   (close-up on the test machine: `AbandonedShip_Rooms2_B1F_00.sus2_black.jpg`)
   (close-up on the test machine: `AbandonedShip_Rooms2_B1F_00.sus3_black.jpg`)
-  (close-up on the test machine: `AbandonedShip_Rooms2_B1F_00.sus4_flat.jpg`)
-  (close-up on the test machine: `AbandonedShip_Rooms2_B1F_00.sus5_flat.jpg`)
 - CONFIRMED geometry (coplanar, models): Map tile about 17, 2 (x, row; drawn at x 17.00, z 3.12, height 0.50). Two triangles in exactly the same plane overlap by 0.062 sq. tiles (models and models) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. Covered from 3 of 5 usual camera angles. 50 findings of this kind in a group here (x 17.0-17.0, z 2.8-4.0); this is the most visible one. at tile 17.00, 3.12 (height 0.50)
 - CONFIRMED geometry (coplanar, models): Map tile about 1, 3 (x, row; drawn at x 1.00, z 3.75, height 0.62). Two triangles in exactly the same plane overlap by 0.070 sq. tiles (models and models) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. Covered from 4 of 5 usual camera angles. 48 findings of this kind in a group here (x 1.0-1.8, z 2.8-4.0); this is the most visible one. at tile 1.00, 3.75 (height 0.62)
 - CONFIRMED geometry (coplanar, models): Map tile about 10, 3 (x, row; drawn at x 10.00, z 3.75, height 0.25). Two triangles in exactly the same plane overlap by 0.070 sq. tiles (models and models) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. Covered from 4 of 5 usual camera angles. 48 findings of this kind in a group here (x 10.0-10.8, z 2.8-4.0); this is the most visible one. at tile 10.00, 3.75 (height 0.25)

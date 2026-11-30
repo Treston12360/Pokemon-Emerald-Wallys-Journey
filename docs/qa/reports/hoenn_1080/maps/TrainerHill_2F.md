@@ -3,17 +3,13 @@
   (close-up on the test machine: `TrainerHill_2F_00.hole0.jpg`)
   (close-up on the test machine: `TrainerHill_2F_00.hole1.jpg`)
 - SUSPECTED pure black area inside the scene at stop 0: 2627 px, box (812,363)-(989,378) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 24768 px, box (720,288)-(1080,360) in the picture
   (close-up on the test machine: `TrainerHill_2F_00.sus0_black.jpg`)
-  (close-up on the test machine: `TrainerHill_2F_00.sus1_flat.jpg`)
 - **CONFIRMED hole** at stop 1 (player at tile 8,13): 4 spot(s), 5 pixels where nothing was drawn (sky/void shows through). Largest: 2px at (835,181), 1px at (1448,802), 1px at (1390,597)
   (close-up on the test machine: `TrainerHill_2F_01.hole0.jpg`)
   (close-up on the test machine: `TrainerHill_2F_01.hole1.jpg`)
   (close-up on the test machine: `TrainerHill_2F_01.hole2.jpg`)
 - SUSPECTED pure black area inside the scene at stop 1: 2914 px, box (833,181)-(984,201) in the picture
-- SUSPECTED flat area with no texture detail at stop 1: 13824 px, box (768,120)-(1056,168) in the picture
   (close-up on the test machine: `TrainerHill_2F_01.sus0_black.jpg`)
-  (close-up on the test machine: `TrainerHill_2F_01.sus1_flat.jpg`)
 - CONFIRMED geometry (gap_hole, 26_62.page0 / 26_62.page0): Gap test hole in TrainerHill_2F_01 (2 px at [835, 181, 837, 182]). Nothing is drawn here in the mesh either: 6 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_62.page0 (ground, cells 6,1 6,4, height 0.67/1.33/2). The gap is inside map 26_62, between its ground and its ground: 26_62.page0 cell 6,4 (ground, triangle 137) and 26_62.page0 cell 6,1 (ground, triangle 140). Their open edges touch at one corner ([6.0, 1.0, 2.0], home-map cells x, height, z) and open out from it: a wedge-shaped opening; across the line of sight through the hole the opening is 1.565 tiles (25.0 texture pixels). at tile 6.00, 2.00 (height 1.00)
 - CONFIRMED geometry (gap_hole, -): Gap test hole in TrainerHill_2F_00 (1 px at [1448, 802, 1449, 803]). Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_62.page0 (ground, cells 14,12, height 0/0.27). at tile 15.03, 12.63 (height 0.21)
 - CONFIRMED geometry (gap_hole, -): Gap test hole in TrainerHill_2F_00 (1 px at [1390, 597, 1391, 598]). Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_62.page0 (ground, cells 14,8, height 0/0.27/0.41). at tile 15.04, 8.63 (height 0.21)

@@ -3,11 +3,6 @@
   (close-up on the test machine: `RecordCorner_00.hole0.jpg`)
   (close-up on the test machine: `RecordCorner_00.hole1.jpg`)
   (close-up on the test machine: `RecordCorner_00.hole2.jpg`)
-- SUSPECTED flat area with no texture detail at stop 0: 9792 px, box (1272,552)-(1368,840) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 8640 px, box (480,552)-(576,816) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 2880 px, box (1416,816)-(1464,888) in the picture
-  (close-up on the test machine: `RecordCorner_00.sus0_flat.jpg`)
-  (close-up on the test machine: `RecordCorner_00.sus1_flat.jpg`)
 - CONFIRMED geometry (gap_hole, -): Gap test hole in RecordCorner_00 (3 px at [1370, 486, 1371, 489]). Nothing is drawn here in the mesh either: 8 of the 8 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 25_26.models (model, cells 12,2, height 0.62). at tile 17.14, 2.04 (height 0.12)
 - CONFIRMED geometry (gap_hole, -): Gap test hole in RecordCorner_00 (3 px at [1368, 496, 1369, 499]). Nothing is drawn here in the mesh either: 8 of the 8 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 25_26.models (model, cells 12,2 16,2, height 0.03/0.62). at tile 17.11, 2.04 (height 0.07)
 - CONFIRMED geometry (gap_hole, -): Gap test hole in RecordCorner_00 (2 px at [1369, 491, 1370, 493]). Nothing is drawn here in the mesh either: 6 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 25_26.models (model, cells 12,2 16,2, height 0.03/0.62). at tile 17.12, 2.05 (height 0.08)

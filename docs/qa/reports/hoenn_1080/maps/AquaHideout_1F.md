@@ -1,15 +1,6 @@
 # AquaHideout_1F (warp 24 23)
-- SUSPECTED flat area with no texture detail at stop 0: 10368 px, box (0,600)-(144,888) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 8640 px, box (1800,792)-(1920,1056) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 3456 px, box (264,384)-(408,408) in the picture
-  (close-up on the test machine: `AquaHideout_1F_00.sus0_flat.jpg`)
-  (close-up on the test machine: `AquaHideout_1F_00.sus1_flat.jpg`)
 - **CONFIRMED hole** at stop 1 (player at tile 14,22): 1 spot(s), 1 pixels where nothing was drawn (sky/void shows through). Largest: 1px at (1288,7)
   (close-up on the test machine: `AquaHideout_1F_01.hole0.jpg`)
-- SUSPECTED flat area with no texture detail at stop 1: 6336 px, box (24,648)-(144,816) in the picture
-- SUSPECTED flat area with no texture detail at stop 1: 2304 px, box (456,24)-(552,48) in the picture
-  (close-up on the test machine: `AquaHideout_1F_01.sus0_flat.jpg`)
-  (close-up on the test machine: `AquaHideout_1F_01.sus1_flat.jpg`)
 - CONFIRMED geometry (crack, models): Map tile about 1, 3 (x, row; drawn at x 1.00, z 3.68, height -0.07). Gap of 0.0098 tiles between models and page0, along 25.56 tiles: the two surfaces meet but their edges are not joined, so a line of background 2.0 px wide at 4K (1.0 at 1080p) at normal zoom. Covered from 4 of 5 usual camera angles. Through the gap one sees the other surface itself (it goes on behind the edge, 0.008 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. at tile 1.00, 3.68 (height -0.07)
 - CONFIRMED geometry (crack, models): Map tile about 27, 1 (x, row; drawn at x 27.00, z 1.68, height -0.07). Gap of 0.0098 tiles between models and page0, along 27.56 tiles: the two surfaces meet but their edges are not joined, so a line of background 2.0 px wide at 4K (1.0 at 1080p) at normal zoom. Covered from 4 of 5 usual camera angles. Through the gap one sees the other surface itself (it goes on behind the edge, 0.008 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. at tile 27.00, 1.68 (height -0.07)
 - CONFIRMED geometry (t_junction, models): Map tile about 8, 2 (x, row; drawn at x 8.00, z 3.50, height 0.75). T-junction between models and models along 1.56 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 1.17 tiles further from the camera, is other page0 geometry (AquaHideout_1F), so the line shows that surface rather than the sky/void. 3 findings of this kind in a group here (x 8.0-8.0, z 2.0-3.5); this is the most visible one. at tile 8.00, 3.50 (height 0.75)

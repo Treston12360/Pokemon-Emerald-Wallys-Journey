@@ -1,17 +1,17 @@
 # GraniteCave_B2F (warp 24 9)
-- SUSPECTED pure black area inside the scene at stop 0: 1050 px, box (1157,963)-(1237,1000) in the picture
-- SUSPECTED pure black area inside the scene at stop 0: 667 px, box (1278,915)-(1337,948) in the picture
-- SUSPECTED pure black area inside the scene at stop 0: 627 px, box (694,969)-(742,1001) in the picture
+- SUSPECTED pure black area inside the scene at stop 0: 999 px, box (1159,963)-(1237,1000) in the picture
+- SUSPECTED pure black area inside the scene at stop 0: 644 px, box (694,969)-(742,1001) in the picture
+- SUSPECTED pure black area inside the scene at stop 0: 578 px, box (1407,1008)-(1443,1051) in the picture
   (close-up on the test machine: `GraniteCave_B2F_00.sus0_black.jpg`)
   (close-up on the test machine: `GraniteCave_B2F_00.sus1_black.jpg`)
-- SUSPECTED pure black area inside the scene at stop 1: 1989 px, box (1428,689)-(1501,770) in the picture
-- SUSPECTED pure black area inside the scene at stop 1: 1218 px, box (334,658)-(382,701) in the picture
-- SUSPECTED pure black area inside the scene at stop 1: 1184 px, box (434,375)-(505,427) in the picture
+- SUSPECTED pure black area inside the scene at stop 1: 1890 px, box (1429,690)-(1501,770) in the picture
+- SUSPECTED pure black area inside the scene at stop 1: 1266 px, box (334,653)-(382,701) in the picture
+- SUSPECTED pure black area inside the scene at stop 1: 1192 px, box (433,375)-(503,427) in the picture
   (close-up on the test machine: `GraniteCave_B2F_01.sus0_black.jpg`)
   (close-up on the test machine: `GraniteCave_B2F_01.sus1_black.jpg`)
-- SUSPECTED pure black area inside the scene at stop 2: 1727 px, box (279,653)-(331,715) in the picture
-- SUSPECTED pure black area inside the scene at stop 2: 880 px, box (436,569)-(494,605) in the picture
-- SUSPECTED pure black area inside the scene at stop 2: 829 px, box (1285,91)-(1356,151) in the picture
+- SUSPECTED pure black area inside the scene at stop 2: 839 px, box (434,569)-(490,605) in the picture
+- SUSPECTED pure black area inside the scene at stop 2: 836 px, box (389,664)-(437,700) in the picture
+- SUSPECTED pure black area inside the scene at stop 2: 551 px, box (502,328)-(551,372) in the picture
   (close-up on the test machine: `GraniteCave_B2F_02.sus0_black.jpg`)
   (close-up on the test machine: `GraniteCave_B2F_02.sus1_black.jpg`)
 - CONFIRMED geometry (crack, models): Map tile about 23, 11 (x, row; drawn at x 23.00, z 12.88, height 1.00). Gap of 0.0098 tiles between models and page0, along 0.50 tiles: the two surfaces meet but their edges are not joined, so a line of background 2.0 px wide at 4K (1.0 at 1080p) at normal zoom. Behind the gap, 0.01 tiles further from the camera, is other page0 geometry (GraniteCave_B2F), so the line shows that surface rather than the sky/void. at tile 23.00, 12.88 (height 1.00)

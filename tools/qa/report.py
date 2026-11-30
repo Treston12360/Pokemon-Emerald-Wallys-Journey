@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""usage: report.py PLAN_DIR RESULTS_DIR OUT_DIR [--geometry GEOM_JSON ...] [--title TEXT]
+"""usage: report.py PLAN_DIR RESULTS_DIR[,RESULTS_DIR...] OUT_DIR [--geometry GEOM_JSON ...] [--title TEXT] [--note TEXT ...]
 
 Project QA report. Puts together, per map: the camera stops (where the player really stood, from objcount), the
 gap test (CONFIRMED: nothing drawn at those pixels), the geometry checker's findings (CONFIRMED / SUSPECTED as it
@@ -18,12 +18,14 @@ import sys
 from PIL import Image
 
 plan_dir, res_dir, out_dir = sys.argv[1:4]
-geo_files = []
+geo_files, extra_notes = [], []
 title = 'Project QA - Hoenn inspection'
 a = sys.argv[4:]
 while a:
     if a[0] == '--geometry':
         geo_files.append(a[1]); a = a[2:]
+    elif a[0] == '--note':
+        extra_notes.append(a[1]); a = a[2:]
     elif a[0] == '--title':
         title = a[1]; a = a[2:]
     else:
@@ -31,7 +33,8 @@ while a:
 
 plan = json.load(open(os.path.join(plan_dir, 'presets.json')))
 gaps, pics, where, shotdir = {}, {}, {}, {}
-for b in sorted(glob.glob(os.path.join(res_dir, 'batch*'))):
+batch_dirs = [b for r in res_dir.split(',') for b in sorted(glob.glob(os.path.join(r, 'batch*')))]
+for b in batch_dirs:   # later results folders (re-runs) replace earlier ones for the same stop
     if not os.path.isdir(b):
         continue
     for name, fn in (('gaps.json', gaps), ('pictures.json', pics)):
@@ -40,17 +43,18 @@ for b in sorted(glob.glob(os.path.join(res_dir, 'batch*'))):
             fn.update(json.load(open(p)))
     p = os.path.join(b, 'objcount.log')
     if os.path.exists(p):
-        cur = None
+        cur, local = None, {}
         for line in open(p):
             m = re.match(r'(\S+) frame', line)
             if m:
                 cur = m.group(1)
                 continue
             m = re.search(r'map (\d+):(\d+) local 255 gfx \d+ at (-?\d+),(-?\d+)', line)
-            if m and cur and cur not in where:
-                where[cur] = tuple(map(int, m.groups()))
+            if m and cur and cur not in local:
+                local[cur] = tuple(map(int, m.groups()))
+        where.update(local)
     for f in glob.glob(os.path.join(b, 'shots', '*')):
-        shotdir.setdefault(os.path.basename(f).split('.')[0], os.path.join(b, 'shots'))
+        shotdir[os.path.basename(f).split('.')[0]] = os.path.join(b, 'shots')
 
 geo = {}
 for gf in geo_files:
@@ -85,7 +89,7 @@ for m in plan['maps']:
         s = m['stops'][k]
         w = where.get(t)
         if w and w != (m['group'], m['num'], s['x'], s['y']):
-            moved.append('%s: asked (%d,%d), player at map %d:%d (%d,%d) - a map script moved them'
+            moved.append('%s: asked (%d,%d), player at map %d:%d (%d,%d) - the player ended up elsewhere (a map script, a cracked floor, or the warp limit of row 127)'
                          % (t, s['x'], s['y'], w[0], w[1], w[2], w[3]))
         g = gaps.get(t, {})
         indoor = m['type'] in ('MAP_TYPE_INDOOR', 'MAP_TYPE_UNDERGROUND', 'MAP_TYPE_SECRET_BASE')
@@ -125,12 +129,16 @@ for m in plan['maps']:
         p = pics.get(t, {})
         for kind, label in (('blown', 'light blown out (texture lost)'), ('black', 'pure black area inside the scene'),
                             ('flat_areas', 'flat area with no texture detail')):
+            if kind == 'flat_areas' and indoor:
+                continue          # plain indoor floors are flat on purpose
             for item in p.get(kind, [])[:3]:
                 sus_c += 1
                 lines.append('- SUSPECTED %s at stop %d: %d px, box (%d,%d)-(%d,%d) in the picture'
                              % (label, k, item[0], item[1], item[2], item[3], item[4]))
         for j in range(6):
             for src in glob.glob(os.path.join(shotdir.get(t, ''), '%s.sus%d_*.png' % (t, j))):
+                if indoor and src.endswith('_flat.png'):
+                    continue
                 lines.append('  ![%s](%s)' % (os.path.basename(src), closeup(src, os.path.basename(src)[:-4] + '.jpg')))
     gl = geo.get(key, []) + geo.get(m['name'], [])
     gl = [f for f in gl if str(f.get('label', '')).upper() != 'INFO']
@@ -178,6 +186,19 @@ with open(os.path.join(out_dir, 'README.md'), 'w') as f:
         f.write('| [%s](maps/%s.md) (warp %d %d) | %d | %d,%d | %d%s | %s |\n' % (
             name, name, g_, n_, k, x, y, px, ' (indoors)' if ind else '',
             '![](%s)' % img if os.path.exists(os.path.join(out_dir, img)) and len(seen) <= 40 else ''))
+    lights = sorted(((sum(x[0] for x in v.get('blown', [])), k) for k, v in pics.items() if v.get('blown')), reverse=True)
+    if lights:
+        f.write('\n## Light blown out (SUSPECTED, picture check)\n\nWhite areas where the texture is lost (message boxes and '
+                'the map-name sign are left out). Biggest per map:\n\n')
+        done_l = set()
+        for px, k in lights:
+            n_ = k.rsplit('_', 1)[0]
+            if n_ in done_l:
+                continue
+            done_l.add(n_)
+            f.write('- %s stop %s: %d px\n' % (n_, k.rsplit('_', 1)[1], px))
+    if extra_notes:
+        f.write('\n## Notes\n\n' + '\n'.join('- ' + x for x in extra_notes) + '\n')
     f.write('\n## All maps\n\n| Map | warp | size | stops done | holes (confirmed) | geometry confirmed | suspected | moved |\n'
             '|---|---|---|---|---|---|---|---|\n')
     f.write('\n'.join(rows) + '\n')

@@ -1,10 +1,4 @@
 # LavaridgeTown_Gym_B1F (warp 4 2)
-- SUSPECTED flat area with no texture detail at stop 0: 4032 px, box (1032,768)-(1056,936) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 4032 px, box (864,768)-(888,936) in the picture
-  (close-up on the test machine: `LavaridgeTown_Gym_B1F_00.sus0_flat.jpg`)
-  (close-up on the test machine: `LavaridgeTown_Gym_B1F_00.sus1_flat.jpg`)
-- SUSPECTED flat area with no texture detail at stop 1: 3456 px, box (1032,768)-(1056,912) in the picture
-  (close-up on the test machine: `LavaridgeTown_Gym_B1F_01.sus0_flat.jpg`)
 - CONFIRMED geometry (coplanar, models): Map tile about 0, 4 (x, row; drawn at x 0.00, z 5.12, height 0.38). Two triangles in exactly the same plane overlap by 0.250 sq. tiles (models and models) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. Covered from 4 of 5 usual camera angles. 8 findings of this kind in a group here (x 0.0-0.0, z 5.1-5.9); this is the most visible one. at tile 0.00, 5.12 (height 0.38)
 - CONFIRMED geometry (coplanar, models): Map tile about 17, 5 (x, row; drawn at x 17.00, z 5.62, height 0.12). Two triangles in exactly the same plane overlap by 0.250 sq. tiles (models and models) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. Covered from 4 of 5 usual camera angles. 8 findings of this kind in a group here (x 17.0-17.0, z 5.1-5.9); this is the most visible one. at tile 17.00, 5.62 (height 0.12)
 - CONFIRMED geometry (crack, page0): Map tile about 17, 3 (x, row; drawn at x 17.00, z 2.96, height -0.07). Gap of 0.0098 tiles between page0 and models, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 2.0 px wide at 4K (1.0 at 1080p) at normal zoom. Covered from 3 of 5 usual camera angles. Through the gap one sees the other surface itself (it goes on behind the edge, 0.008 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 18 findings of this kind in a group here (x 17.0-17.0, z 1.5-18.0); this is the most visible one. at tile 17.00, 2.96 (height -0.07)

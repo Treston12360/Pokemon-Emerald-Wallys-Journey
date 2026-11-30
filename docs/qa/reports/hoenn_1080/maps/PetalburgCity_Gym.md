@@ -27,10 +27,6 @@
   (close-up on the test machine: `PetalburgCity_Gym_06.hole0.jpg`)
   (close-up on the test machine: `PetalburgCity_Gym_06.hole1.jpg`)
   (close-up on the test machine: `PetalburgCity_Gym_06.hole2.jpg`)
-- SUSPECTED flat area with no texture detail at stop 6: 2304 px, box (1224,816)-(1272,864) in the picture
-- SUSPECTED flat area with no texture detail at stop 6: 2304 px, box (648,816)-(696,864) in the picture
-  (close-up on the test machine: `PetalburgCity_Gym_06.sus0_flat.jpg`)
-  (close-up on the test machine: `PetalburgCity_Gym_06.sus1_flat.jpg`)
 - **CONFIRMED hole** at stop 7 (player at tile 4,106): 15 spot(s), 21 pixels where nothing was drawn (sky/void shows through). Largest: 4px at (1193,240), 3px at (1186,311), 2px at (733,312)
   (close-up on the test machine: `PetalburgCity_Gym_07.hole0.jpg`)
   (close-up on the test machine: `PetalburgCity_Gym_07.hole1.jpg`)

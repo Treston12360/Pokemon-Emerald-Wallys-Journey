@@ -1,9 +1,4 @@
 # LilycoveCity_DepartmentStore_2F (warp 13 17)
-- SUSPECTED flat area with no texture detail at stop 0: 4608 px, box (600,408)-(792,432) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 4032 px, box (1080,576)-(1128,696) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 2304 px, box (1056,408)-(1152,432) in the picture
-  (close-up on the test machine: `LilycoveCity_DepartmentStore_2F_00.sus0_flat.jpg`)
-  (close-up on the test machine: `LilycoveCity_DepartmentStore_2F_00.sus1_flat.jpg`)
 - CONFIRMED geometry (coplanar, models): Map tile about 9, 6 (x, row; drawn at x 9.96, z 6.67, height 0.62). Two triangles in exactly the same plane overlap by 3.122 sq. tiles (models and models) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. at tile 9.96, 6.67 (height 0.62)
 - CONFIRMED geometry (coplanar, models): Map tile about 8, 5 (x, row; drawn at x 8.22, z 6.50, height 0.62). Two triangles in exactly the same plane overlap by 0.878 sq. tiles (models and models) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. 7 findings of this kind in a group here (x 7.0-8.2, z 6.5-7.7); this is the most visible one. at tile 8.22, 6.50 (height 0.62)
 - CONFIRMED geometry (crack, models): Map tile about 7, 5 (x, row; drawn at x 7.00, z 6.02, height 0.02). Gap of 0.0215 tiles between models and models, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 4.3 px wide at 4K (2.2 at 1080p) at normal zoom. Covered from 4 of 5 usual camera angles. Through the gap one sees the other surface itself (it goes on behind the edge, 0.017 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 2 findings of this kind in a group here (x 7.0-7.0, z 6.0-7.0); this is the most visible one. at tile 7.00, 6.02 (height 0.02)

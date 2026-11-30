@@ -1,15 +1,12 @@
 # AbandonedShip_Rooms2_1F (warp 24 62)
-- SUSPECTED light blown out (texture lost) at stop 0: 4839 px, box (935,971)-(1059,1015) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 2880 px, box (624,648)-(648,768) in the picture
+- SUSPECTED light blown out (texture lost) at stop 0: 4821 px, box (934,971)-(1060,1015) in the picture
+- SUSPECTED pure black area inside the scene at stop 0: 605 px, box (578,478)-(604,526) in the picture
+- SUSPECTED pure black area inside the scene at stop 0: 216 px, box (573,693)-(588,752) in the picture
   (close-up on the test machine: `AbandonedShip_Rooms2_1F_00.sus0_blown.jpg`)
-  (close-up on the test machine: `AbandonedShip_Rooms2_1F_00.sus1_flat.jpg`)
-- SUSPECTED light blown out (texture lost) at stop 1: 4439 px, box (935,854)-(1054,896) in the picture
-- SUSPECTED flat area with no texture detail at stop 1: 5760 px, box (864,1008)-(1104,1032) in the picture
-- SUSPECTED flat area with no texture detail at stop 1: 1728 px, box (768,960)-(840,984) in the picture
-- SUSPECTED flat area with no texture detail at stop 1: 1728 px, box (672,336)-(696,408) in the picture
+  (close-up on the test machine: `AbandonedShip_Rooms2_1F_00.sus1_black.jpg`)
+  (close-up on the test machine: `AbandonedShip_Rooms2_1F_00.sus2_black.jpg`)
+- SUSPECTED light blown out (texture lost) at stop 1: 4409 px, box (936,854)-(1053,897) in the picture
   (close-up on the test machine: `AbandonedShip_Rooms2_1F_01.sus0_blown.jpg`)
-  (close-up on the test machine: `AbandonedShip_Rooms2_1F_01.sus1_flat.jpg`)
-  (close-up on the test machine: `AbandonedShip_Rooms2_1F_01.sus2_flat.jpg`)
 - CONFIRMED geometry (coplanar, models): Map tile about 1, 3 (x, row; drawn at x 1.00, z 3.75, height 0.62). Two triangles in exactly the same plane overlap by 0.070 sq. tiles (models and models) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. Covered from 4 of 5 usual camera angles. 48 findings of this kind in a group here (x 1.0-1.8, z 2.8-4.0); this is the most visible one. at tile 1.00, 3.75 (height 0.62)
 - CONFIRMED geometry (t_junction, models): Map tile about 3, 3 (x, row; drawn at x 3.00, z 4.00, height 0.56). T-junction between models and models along 0.81 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 0.83 tiles further from the camera, is other models geometry (AbandonedShip_Rooms2_1F), so the line shows that surface rather than the sky/void. 5 findings of this kind in a group here (x 3.0-3.0, z 1.5-4.0); this is the most visible one. at tile 3.00, 4.00 (height 0.56)
 - CONFIRMED geometry (t_junction, models): Map tile about 4, 14 (x, row; drawn at x 4.00, z 15.00, height 0.38). T-junction between models and models along 0.81 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 0.58 tiles further from the camera, is other page0 geometry (AbandonedShip_Rooms2_1F), so the line shows that surface rather than the sky/void. 12 findings of this kind in a group here (x 3.8-4.0, z 13.8-15.0); this is the most visible one. at tile 4.00, 15.00 (height 0.38)

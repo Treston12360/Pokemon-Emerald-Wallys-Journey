@@ -3,8 +3,6 @@
   (close-up on the test machine: `RustboroCity_DevonCorp_1F_00.hole0.jpg`)
   (close-up on the test machine: `RustboroCity_DevonCorp_1F_00.hole1.jpg`)
   (close-up on the test machine: `RustboroCity_DevonCorp_1F_00.hole2.jpg`)
-- SUSPECTED flat area with no texture detail at stop 0: 2304 px, box (720,744)-(816,768) in the picture
-  (close-up on the test machine: `RustboroCity_DevonCorp_1F_00.sus0_flat.jpg`)
 - CONFIRMED geometry (gap_hole, -): Gap test hole in RustboroCity_DevonCorp_1F_00 (2 px at [1227, 388, 1229, 389]). Nothing is drawn here in the mesh either: 2 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 11_0.models (model, cells 12,0 12,2 13,0, height 0.02/1.15). at tile 12.95, -0.05 (height 0.11)
 - CONFIRMED geometry (gap_hole, -): Gap test hole in RustboroCity_DevonCorp_1F_00 (1 px at [565, 428, 566, 429]). Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 11_0.models (model, cells 2,0 2,1 2,3, height 0.03/1.75). at tile 1.88, 1.07 (height 0.08)
 - CONFIRMED geometry (gap_hole, -): Gap test hole in RustboroCity_DevonCorp_1F_00 (1 px at [554, 465, 555, 466]). Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 11_0.models (model, cells 2,1 2,2 2,3, height 0.03/1.75). at tile 1.88, 2.07 (height 0.08)

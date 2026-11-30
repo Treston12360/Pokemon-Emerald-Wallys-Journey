@@ -1,10 +1,9 @@
 # AbandonedShip_Rooms_B1F (warp 24 58)
-- SUSPECTED pure black area inside the scene at stop 0: 12016 px, box (817,691)-(1256,735) in the picture
-- SUSPECTED pure black area inside the scene at stop 0: 527 px, box (1111,265)-(1248,271) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 6336 px, box (288,720)-(552,744) in the picture
+- SUSPECTED pure black area inside the scene at stop 0: 7403 px, box (840,696)-(1207,728) in the picture
+- SUSPECTED pure black area inside the scene at stop 0: 257 px, box (1440,267)-(1521,277) in the picture
+- SUSPECTED pure black area inside the scene at stop 0: 152 px, box (688,202)-(776,207) in the picture
   (close-up on the test machine: `AbandonedShip_Rooms_B1F_00.sus0_black.jpg`)
   (close-up on the test machine: `AbandonedShip_Rooms_B1F_00.sus1_black.jpg`)
-  (close-up on the test machine: `AbandonedShip_Rooms_B1F_00.sus2_flat.jpg`)
 - CONFIRMED geometry (coplanar, models): Map tile about 26, 2 (x, row; drawn at x 26.00, z 3.12, height 0.50). Two triangles in exactly the same plane overlap by 0.062 sq. tiles (models and models) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. Covered from 3 of 5 usual camera angles. 50 findings of this kind in a group here (x 26.0-26.0, z 2.8-4.0); this is the most visible one. at tile 26.00, 3.12 (height 0.50)
 - CONFIRMED geometry (coplanar, models): Map tile about 8, 2 (x, row; drawn at x 8.00, z 3.12, height 0.50). Two triangles in exactly the same plane overlap by 0.062 sq. tiles (models and models) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. Covered from 3 of 5 usual camera angles. 50 findings of this kind in a group here (x 8.0-8.0, z 2.8-4.0); this is the most visible one. at tile 8.00, 3.12 (height 0.50)
 - CONFIRMED geometry (coplanar, models): Map tile about 1, 3 (x, row; drawn at x 1.00, z 3.75, height 0.62). Two triangles in exactly the same plane overlap by 0.070 sq. tiles (models and models) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. Covered from 4 of 5 usual camera angles. 48 findings of this kind in a group here (x 1.0-1.8, z 2.8-4.0); this is the most visible one. at tile 1.00, 3.75 (height 0.62)

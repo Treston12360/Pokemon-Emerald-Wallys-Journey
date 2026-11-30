@@ -1,23 +1,14 @@
 # DewfordTown_Gym (warp 3 3)
-- SUSPECTED pure black area inside the scene at stop 0: 1844 px, box (353,554)-(412,687) in the picture
-- SUSPECTED pure black area inside the scene at stop 0: 1602 px, box (388,691)-(430,820) in the picture
-- SUSPECTED pure black area inside the scene at stop 0: 1158 px, box (419,1020)-(557,1044) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 13824 px, box (1032,792)-(1200,1080) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 6912 px, box (936,576)-(984,768) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 6336 px, box (360,912)-(480,984) in the picture
+- SUSPECTED pure black area inside the scene at stop 0: 1655 px, box (354,560)-(411,688) in the picture
+- SUSPECTED pure black area inside the scene at stop 0: 1484 px, box (388,694)-(430,820) in the picture
+- SUSPECTED pure black area inside the scene at stop 0: 1415 px, box (255,754)-(348,811) in the picture
   (close-up on the test machine: `DewfordTown_Gym_00.sus0_black.jpg`)
   (close-up on the test machine: `DewfordTown_Gym_00.sus1_black.jpg`)
-  (close-up on the test machine: `DewfordTown_Gym_00.sus2_flat.jpg`)
-  (close-up on the test machine: `DewfordTown_Gym_00.sus3_flat.jpg`)
-- SUSPECTED pure black area inside the scene at stop 1: 3892 px, box (1358,155)-(1483,469) in the picture
-- SUSPECTED pure black area inside the scene at stop 1: 1800 px, box (1594,810)-(1679,840) in the picture
-- SUSPECTED pure black area inside the scene at stop 1: 1217 px, box (1583,782)-(1667,810) in the picture
-- SUSPECTED flat area with no texture detail at stop 1: 4608 px, box (936,576)-(1104,624) in the picture
-- SUSPECTED flat area with no texture detail at stop 1: 2304 px, box (744,816)-(816,864) in the picture
+- SUSPECTED pure black area inside the scene at stop 1: 3553 px, box (1544,781)-(1679,840) in the picture
+- SUSPECTED pure black area inside the scene at stop 1: 2733 px, box (1379,239)-(1483,469) in the picture
+- SUSPECTED pure black area inside the scene at stop 1: 953 px, box (1444,565)-(1478,638) in the picture
   (close-up on the test machine: `DewfordTown_Gym_01.sus0_black.jpg`)
   (close-up on the test machine: `DewfordTown_Gym_01.sus1_black.jpg`)
-  (close-up on the test machine: `DewfordTown_Gym_01.sus2_flat.jpg`)
-  (close-up on the test machine: `DewfordTown_Gym_01.sus3_flat.jpg`)
 - CONFIRMED geometry (crack, models): Map tile about 4, 24 (x, row; drawn at x 4.50, z 25.02, height 0.02). Gap of 0.0379 tiles between models and models, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 7.6 px wide at 4K (3.8 at 1080p) at normal zoom. Covered from 2 of 5 usual camera angles. Behind the gap, 0.02 tiles further from the camera, is other models geometry (DewfordTown_Gym), so the line shows that surface rather than the sky/void. at tile 4.50, 25.02 (height 0.02)
 - CONFIRMED geometry (crack, models): Map tile about 7, 24 (x, row; drawn at x 7.50, z 25.02, height 0.02). Gap of 0.0379 tiles between models and models, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 7.6 px wide at 4K (3.8 at 1080p) at normal zoom. Covered from 2 of 5 usual camera angles. Behind the gap, 0.02 tiles further from the camera, is other models geometry (DewfordTown_Gym), so the line shows that surface rather than the sky/void. at tile 7.50, 25.02 (height 0.02)
 - CONFIRMED geometry (crack, models): Map tile about 7, 8 (x, row; drawn at x 7.50, z 8.99, height 0.02). Gap of 0.0494 tiles between models and models, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 10.0 px wide at 4K (5.0 at 1080p) at normal zoom. Covered from 4 of 5 usual camera angles. Behind the gap, 0.04 tiles further from the camera, is other page0 geometry (DewfordTown_Gym), so the line shows that surface rather than the sky/void. 3 findings of this kind in a group here (x 6.8-8.5, z 9.0-9.0); this is the most visible one. at tile 7.50, 8.99 (height 0.02)

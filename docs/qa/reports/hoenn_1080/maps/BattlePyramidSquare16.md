@@ -3,11 +3,6 @@
   (close-up on the test machine: `BattlePyramidSquare16_00.hole0.jpg`)
   (close-up on the test machine: `BattlePyramidSquare16_00.hole1.jpg`)
   (close-up on the test machine: `BattlePyramidSquare16_00.hole2.jpg`)
-- SUSPECTED flat area with no texture detail at stop 0: 3456 px, box (1008,600)-(1080,648) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 3456 px, box (840,600)-(912,648) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 3456 px, box (744,720)-(816,768) in the picture
-  (close-up on the test machine: `BattlePyramidSquare16_00.sus0_flat.jpg`)
-  (close-up on the test machine: `BattlePyramidSquare16_00.sus1_flat.jpg`)
 - CONFIRMED geometry (gap_hole, -): Gap test hole in BattlePyramidSquare16_00 (3 px at [713, 306, 714, 309]). Nothing is drawn here in the mesh either: 8 of the 8 pixels in the box are empty (sky/clear colour), as the gap test found. at tile 0.00, 0.00 (height 0.00)
 - CONFIRMED geometry (gap_hole, -): Gap test hole in BattlePyramidSquare16_00 (3 px at [573, 594, 574, 597]). Nothing is drawn here in the mesh either: 8 of the 8 pixels in the box are empty (sky/clear colour), as the gap test found. at tile 0.00, 0.00 (height 0.00)
 - CONFIRMED geometry (gap_hole, -): Gap test hole in BattlePyramidSquare16_00 (3 px at [557, 622, 559, 624]). Nothing is drawn here in the mesh either: 9 of the 9 pixels in the box are empty (sky/clear colour), as the gap test found. at tile 0.00, 0.00 (height 0.00)

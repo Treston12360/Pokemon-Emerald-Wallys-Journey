@@ -43,7 +43,11 @@ for f in sorted(glob.glob(os.path.join(D, '*.jpg')) + glob.glob(os.path.join(D, 
         continue
     im = Image.open(f).convert('RGB')
     a = np.asarray(im).astype(np.int16)
-    blown = comps((a >= 250).all(axis=2), MIN_BLOWN, False)
+    # message boxes and menus are large near-rectangular white areas (a map script talking when the picture was
+    # taken): not light. Glow along walls is thin, so it fills little of its box.
+    blown = [b for b in comps((a >= 250).all(axis=2), MIN_BLOWN, False)
+             if not (b[0] > 20000 and b[0] > 0.5 * (b[3] - b[1]) * (b[4] - b[2]))
+             and not (b[4] <= a.shape[0] * 0.2 and b[3] <= a.shape[1] * 0.4)]   # the map-name sign's white letters (top left)
     black = comps((a <= 6).all(axis=2), MIN_BLACK, True)
     # flat blocks
     h, w = a.shape[0] // 24 * 24, a.shape[1] // 24 * 24
@@ -54,7 +58,7 @@ for f in sorted(glob.glob(os.path.join(D, '*.jpg')) + glob.glob(os.path.join(D, 
     water = (g_ > r_ + 35) & (b_ > r_ + 35)          # calm water (cyan/blue) is smooth on purpose
     flat = (sd < 1.2) & (mean.max(axis=2) > 12) & (mean.min(axis=2) < 243) & ~water
     flatlist = [[int(x * 24), int(y * 24)] for y, x in zip(*np.nonzero(flat))]
-    fl = [[c[0] * 576, c[1] * 24, c[2] * 24, c[3] * 24, c[4] * 24] for c in comps(flat, 3, False)]
+    fl = [[c[0] * 576, c[1] * 24, c[2] * 24, c[3] * 24, c[4] * 24] for c in comps(flat, 3, True)]   # (touching the edge: sky or void)
     res[name] = {'blown': blown[:20], 'blown_px': int(sum(b[0] for b in blown)), 'black': black[:20],
                  'black_px': int(sum(b[0] for b in black)), 'flat_blocks': len(flatlist), 'flat': flatlist[:40],
                  'flat_areas': fl[:20]}

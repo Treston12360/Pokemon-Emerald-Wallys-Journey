@@ -1,14 +1,4 @@
 # SootopolisCity_Gym_1F (warp 15 0)
-- SUSPECTED flat area with no texture detail at stop 0: 2304 px, box (1272,720)-(1296,816) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 2304 px, box (624,720)-(648,816) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 1728 px, box (1368,576)-(1392,648) in the picture
-  (close-up on the test machine: `SootopolisCity_Gym_1F_00.sus0_flat.jpg`)
-  (close-up on the test machine: `SootopolisCity_Gym_1F_00.sus1_flat.jpg`)
-- SUSPECTED flat area with no texture detail at stop 1: 2304 px, box (1272,816)-(1296,912) in the picture
-- SUSPECTED flat area with no texture detail at stop 1: 2304 px, box (624,816)-(648,912) in the picture
-- SUSPECTED flat area with no texture detail at stop 1: 1728 px, box (1248,696)-(1272,768) in the picture
-  (close-up on the test machine: `SootopolisCity_Gym_1F_01.sus0_flat.jpg`)
-  (close-up on the test machine: `SootopolisCity_Gym_1F_01.sus1_flat.jpg`)
 - CONFIRMED geometry (coplanar, page0): Map tile about 16, 4 (x, row; drawn at x 16.43, z 8.00, height 3.97). Two triangles in exactly the same plane overlap by 0.060 sq. tiles (page0 and models) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. 24 findings of this kind in a group here (x 14.0-16.4, z 7.1-8.9); this is the most visible one. at tile 16.43, 8.00 (height 3.97)
 - CONFIRMED geometry (crack, models): Map tile about 5, 19 (x, row; drawn at x 5.00, z 21.02, height 1.02). Gap of 0.0235 tiles between models and models, along 1.03 tiles: the two surfaces meet but their edges are not joined, so a line of background 4.7 px wide at 4K (2.4 at 1080p) at normal zoom. Behind the gap, 0.02 tiles further from the camera, is other models geometry (SootopolisCity_Gym_1F), so the line shows that surface rather than the sky/void. at tile 5.00, 21.02 (height 1.02)
 - CONFIRMED geometry (crack, models): Map tile about 7, 8 (x, row; drawn at x 7.99, z 12.00, height 3.32). Gap of 0.0078 tiles between models and models, along 0.69 tiles: the two surfaces meet but their edges are not joined, so a line of background 1.6 px wide at 4K (0.8 at 1080p) at normal zoom. Behind the gap, 0.49 tiles further from the camera, is other page0 geometry (SootopolisCity_Gym_1F), so the line shows that surface rather than the sky/void. 2 findings of this kind in a group here (x 8.0-8.0, z 11.9-12.0); this is the most visible one. at tile 7.99, 12.00 (height 3.32)

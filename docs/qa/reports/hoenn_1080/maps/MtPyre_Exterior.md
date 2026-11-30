@@ -1,12 +1,8 @@
 # MtPyre_Exterior (warp 24 21)
 - SUSPECTED gap running off the picture at stop 1: 12715 px with nothing drawn that run off the picture edge, largest 12715 px box (1769,0)-(1920,167)
   (close-up on the test machine: `MtPyre_Exterior_01.edge0.jpg`)
-- SUSPECTED flat area with no texture detail at stop 1: 8640 px, box (1800,0)-(1920,120) in the picture
-  (close-up on the test machine: `MtPyre_Exterior_01.sus0_flat.jpg`)
 - SUSPECTED gap running off the picture at stop 3: 2480 px with nothing drawn that run off the picture edge, largest 2480 px box (1851,0)-(1920,70)
   (close-up on the test machine: `MtPyre_Exterior_03.edge0.jpg`)
-- SUSPECTED flat area with no texture detail at stop 3: 1728 px, box (1872,0)-(1920,48) in the picture
-  (close-up on the test machine: `MtPyre_Exterior_03.sus0_flat.jpg`)
 - CONFIRMED geometry (gap_hole, -): Gap test edge area in MtPyre_Exterior_01 (12715 px at [1769, 0, 1920, 167]). Nothing is drawn here in the mesh either: 91 of the 91 pixels in the box are empty (sky/clear colour), as the gap test found. at tile 0.00, 0.00 (height 0.00)
 - CONFIRMED geometry (gap_hole, -): Gap test edge area in MtPyre_Exterior_03 (2480 px at [1851, 0, 1920, 70]). Nothing is drawn here in the mesh either: 91 of the 91 pixels in the box are empty (sky/clear colour), as the gap test found. at tile 0.00, 0.00 (height 0.00)
 - CONFIRMED geometry (coplanar, page0): Map tile about 7, 43 (x, row; drawn at x 7.33, z 31.67, height -12.00). Two triangles in exactly the same plane overlap by 0.031 sq. tiles (page0 and page0) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. 32 findings of this kind in a group here (x 7.1-7.9, z 31.1-31.9); this is the most visible one. at tile 7.33, 31.67 (height -12.00)

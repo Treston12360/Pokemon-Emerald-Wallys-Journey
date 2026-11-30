@@ -1,13 +1,8 @@
 # AbandonedShip_CaptainsOffice (warp 24 63)
-- SUSPECTED light blown out (texture lost) at stop 0: 3141 px, box (868,638)-(978,693) in the picture
-- SUSPECTED light blown out (texture lost) at stop 0: 1593 px, box (811,400)-(1095,409) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 17280 px, box (648,792)-(1248,840) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 14400 px, box (648,240)-(1248,264) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 9216 px, box (816,864)-(1056,912) in the picture
+- SUSPECTED light blown out (texture lost) at stop 0: 3020 px, box (868,637)-(979,692) in the picture
+- SUSPECTED light blown out (texture lost) at stop 0: 1536 px, box (840,402)-(1072,410) in the picture
   (close-up on the test machine: `AbandonedShip_CaptainsOffice_00.sus0_blown.jpg`)
   (close-up on the test machine: `AbandonedShip_CaptainsOffice_00.sus1_blown.jpg`)
-  (close-up on the test machine: `AbandonedShip_CaptainsOffice_00.sus2_flat.jpg`)
-  (close-up on the test machine: `AbandonedShip_CaptainsOffice_00.sus3_flat.jpg`)
 - CONFIRMED geometry (crack, models): Map tile about 3, 7 (x, row; drawn at x 3.53, z 6.93, height -0.07). Gap of 0.0138 tiles between models and page0, along 1.88 tiles: the two surfaces meet but their edges are not joined, so a line of background 2.8 px wide at 4K (1.4 at 1080p) at normal zoom. Covered from 1 of 5 usual camera angles. Through the gap one sees the other surface itself (it goes on behind the edge, 0.008 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 3 findings of this kind in a group here (x 3.0-5.0, z 6.9-6.9); this is the most visible one. at tile 3.53, 6.93 (height -0.07)
 - CONFIRMED geometry (crack, page0): Map tile about 9, 2 (x, row; drawn at x 9.00, z 2.46, height -0.07). Gap of 0.0098 tiles between page0 and models, along 0.93 tiles: the two surfaces meet but their edges are not joined, so a line of background 2.0 px wide at 4K (1.0 at 1080p) at normal zoom. Covered from 4 of 5 usual camera angles. Through the gap one sees the other surface itself (it goes on behind the edge, 0.008 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 2 findings of this kind in a group here (x 9.0-9.0, z 2.5-3.0); this is the most visible one. at tile 9.00, 2.46 (height -0.07)
 - CONFIRMED geometry (crack, page0): Map tile about 0, 4 (x, row; drawn at x 0.00, z 4.62, height -0.07). Gap of 0.0098 tiles between page0 and models, along 0.62 tiles: the two surfaces meet but their edges are not joined, so a line of background 2.0 px wide at 4K (1.0 at 1080p) at normal zoom. Covered from 4 of 5 usual camera angles. Through the gap one sees the other surface itself (it goes on behind the edge, 0.008 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 2 findings of this kind in a group here (x 0.0-0.0, z 4.6-5.0); this is the most visible one. at tile 0.00, 4.62 (height -0.07)

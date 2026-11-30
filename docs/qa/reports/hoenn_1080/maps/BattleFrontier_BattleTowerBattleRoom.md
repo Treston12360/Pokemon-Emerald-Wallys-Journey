@@ -1,14 +1,9 @@
 # BattleFrontier_BattleTowerBattleRoom (warp 26 8)
-- SUSPECTED light blown out (texture lost) at stop 0: 326064 px, box (226,794)-(1694,1054) in the picture
-- SUSPECTED light blown out (texture lost) at stop 0: 1020 px, box (551,859)-(589,898) in the picture
-- SUSPECTED light blown out (texture lost) at stop 0: 507 px, box (622,963)-(635,1002) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 16128 px, box (672,696)-(912,792) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 13248 px, box (1008,696)-(1152,792) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 5760 px, box (792,504)-(912,552) in the picture
+- SUSPECTED light blown out (texture lost) at stop 0: 1012 px, box (551,859)-(589,898) in the picture
+- SUSPECTED light blown out (texture lost) at stop 0: 506 px, box (427,963)-(440,1002) in the picture
+- SUSPECTED light blown out (texture lost) at stop 0: 505 px, box (622,963)-(635,1002) in the picture
   (close-up on the test machine: `BattleFrontier_BattleTowerBattleRoom_00.sus0_blown.jpg`)
   (close-up on the test machine: `BattleFrontier_BattleTowerBattleRoom_00.sus1_blown.jpg`)
-  (close-up on the test machine: `BattleFrontier_BattleTowerBattleRoom_00.sus2_flat.jpg`)
-  (close-up on the test machine: `BattleFrontier_BattleTowerBattleRoom_00.sus3_flat.jpg`)
 - CONFIRMED geometry (coplanar, models): Map tile about 0, 8 (x, row; drawn at x 0.00, z 8.83, height 0.67). Two triangles in exactly the same plane overlap by 0.250 sq. tiles (models and models) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. Covered from 4 of 5 usual camera angles. 6 findings of this kind in a group here (x 0.0-0.0, z 8.6-8.9); this is the most visible one. at tile 0.00, 8.83 (height 0.67)
 - CONFIRMED geometry (coplanar, models): Map tile about 0, 2 (x, row; drawn at x 0.00, z 2.83, height 0.67). Two triangles in exactly the same plane overlap by 0.250 sq. tiles (models and models) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. Covered from 4 of 5 usual camera angles. 6 findings of this kind in a group here (x 0.0-0.0, z 2.6-2.9); this is the most visible one. at tile 0.00, 2.83 (height 0.67)
 - CONFIRMED geometry (coplanar, models): Map tile about 10, 2 (x, row; drawn at x 10.00, z 2.83, height 0.83). Two triangles in exactly the same plane overlap by 0.125 sq. tiles (models and models) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. Covered from 4 of 5 usual camera angles. 9 findings of this kind in a group here (x 9.2-10.0, z 2.6-2.9); this is the most visible one. at tile 10.00, 2.83 (height 0.83)
@@ -18,4 +13,4 @@
 - CONFIRMED geometry (t_junction, models): Map tile about 0, 8 (x, row; drawn at x 0.00, z 9.00, height 0.50). T-junction between models and models along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 0.65 tiles further from the camera, is other models geometry (BattleFrontier_BattleTowerBattleRoom), so the line shows that surface rather than the sky/void. 16 findings of this kind in a group here (x 0.0-0.9, z 8.5-9.0); this is the most visible one. at tile 0.00, 9.00 (height 0.50)
 - CONFIRMED geometry (t_junction, models): Map tile about 9, 8 (x, row; drawn at x 9.88, z 9.00, height 0.50). T-junction between models and models along 1.62 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 0.41 tiles further from the camera, is other models geometry (BattleFrontier_BattleTowerBattleRoom), so the line shows that surface rather than the sky/void. 24 findings of this kind in a group here (x 9.1-9.9, z 8.5-9.0); this is the most visible one. at tile 9.88, 9.00 (height 0.50)
 - CONFIRMED geometry (t_junction, models): Map tile about 9, 2 (x, row; drawn at x 9.81, z 3.00, height 0.25). T-junction between models and models along 0.56 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 1 of 5 usual camera angles. Behind the gap, 0.39 tiles further from the camera, is other page0 geometry (BattleFrontier_BattleTowerBattleRoom), so the line shows that surface rather than the sky/void. 5 findings of this kind in a group here (x 9.1-10.0, z 2.0-3.0); this is the most visible one. at tile 9.81, 3.00 (height 0.25)
-- note: BattleFrontier_BattleTowerBattleRoom_00: asked (5,4), player at map 26:8 (5,1) - a map script moved them
+- note: BattleFrontier_BattleTowerBattleRoom_00: asked (5,4), player at map 26:8 (5,1) - the player ended up elsewhere (a map script, a cracked floor, or the warp limit of row 127)

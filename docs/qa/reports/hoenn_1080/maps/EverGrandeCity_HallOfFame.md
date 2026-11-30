@@ -1,22 +1,8 @@
 # EverGrandeCity_HallOfFame (warp 16 11)
-- SUSPECTED light blown out (texture lost) at stop 0: 351425 px, box (226,794)-(1694,1054) in the picture
-- SUSPECTED light blown out (texture lost) at stop 0: 618 px, box (382,723)-(407,768) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 95616 px, box (504,624)-(1440,792) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 13824 px, box (816,480)-(1104,528) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 5760 px, box (552,720)-(672,768) in the picture
+- SUSPECTED light blown out (texture lost) at stop 0: 577 px, box (382,723)-(407,768) in the picture
   (close-up on the test machine: `EverGrandeCity_HallOfFame_00.sus0_blown.jpg`)
-  (close-up on the test machine: `EverGrandeCity_HallOfFame_00.sus1_blown.jpg`)
-  (close-up on the test machine: `EverGrandeCity_HallOfFame_00.sus2_flat.jpg`)
-  (close-up on the test machine: `EverGrandeCity_HallOfFame_00.sus3_flat.jpg`)
-- SUSPECTED light blown out (texture lost) at stop 1: 351425 px, box (226,794)-(1694,1054) in the picture
-- SUSPECTED light blown out (texture lost) at stop 1: 618 px, box (382,723)-(407,768) in the picture
-- SUSPECTED flat area with no texture detail at stop 1: 179712 px, box (504,528)-(1440,792) in the picture
-- SUSPECTED flat area with no texture detail at stop 1: 13824 px, box (816,384)-(1104,432) in the picture
-- SUSPECTED flat area with no texture detail at stop 1: 5760 px, box (552,720)-(672,768) in the picture
+- SUSPECTED light blown out (texture lost) at stop 1: 577 px, box (382,723)-(407,768) in the picture
   (close-up on the test machine: `EverGrandeCity_HallOfFame_01.sus0_blown.jpg`)
-  (close-up on the test machine: `EverGrandeCity_HallOfFame_01.sus1_blown.jpg`)
-  (close-up on the test machine: `EverGrandeCity_HallOfFame_01.sus2_flat.jpg`)
-  (close-up on the test machine: `EverGrandeCity_HallOfFame_01.sus3_flat.jpg`)
 - CONFIRMED geometry (crack, page0): Map tile about 1, 16 (x, row; drawn at x 1.50, z 16.02, height 0.02). Gap of 0.0442 tiles between page0 and models, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 8.9 px wide at 4K (4.5 at 1080p) at normal zoom. Through the gap one sees the other surface itself (it goes on behind the edge, 0.024 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. at tile 1.50, 16.02 (height 0.02)
 - CONFIRMED geometry (crack, page0): Map tile about 13, 16 (x, row; drawn at x 13.50, z 16.02, height 0.02). Gap of 0.0442 tiles between page0 and models, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 8.9 px wide at 4K (4.5 at 1080p) at normal zoom. Through the gap one sees the other surface itself (it goes on behind the edge, 0.024 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. at tile 13.50, 16.02 (height 0.02)
 - CONFIRMED geometry (crack, models): Map tile about 5, 2 (x, row; drawn at x 5.22, z 2.02, height 0.02). Gap of 0.0221 tiles between models and models, along 0.44 tiles: the two surfaces meet but their edges are not joined, so a line of background 4.5 px wide at 4K (2.2 at 1080p) at normal zoom. Covered from 2 of 5 usual camera angles. Through the gap one sees the other surface itself (it goes on behind the edge, 0.012 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. at tile 5.22, 2.02 (height 0.02)
@@ -29,5 +15,5 @@
 - CONFIRMED geometry (t_junction, models): Map tile about 13, 15 (x, row; drawn at x 13.81, z 16.03, height 0.03). T-junction between models and models along 0.38 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 0.05 tiles further from the camera, is other page0 geometry (EverGrandeCity_HallOfFame), so the line shows that surface rather than the sky/void. 2 findings of this kind in a group here (x 13.8-13.9, z 15.0-16.0); this is the most visible one. at tile 13.81, 16.03 (height 0.03)
 - CONFIRMED geometry (t_junction, models): Map tile about 1, 1 (x, row; drawn at x 1.00, z 1.94, height 0.03). T-junction between models and models along 0.19 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 0.05 tiles further from the camera, is other page0 geometry (EverGrandeCity_HallOfFame), so the line shows that surface rather than the sky/void. 3 findings of this kind in a group here (x 1.0-1.1, z 1.8-3.0); this is the most visible one. at tile 1.00, 1.94 (height 0.03)
 - CONFIRMED geometry (t_junction, models): Map tile about 14, 1 (x, row; drawn at x 14.00, z 1.94, height 0.03). T-junction between models and models along 0.19 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 0.05 tiles further from the camera, is other page0 geometry (EverGrandeCity_HallOfFame), so the line shows that surface rather than the sky/void. 3 findings of this kind in a group here (x 13.9-14.0, z 1.8-3.0); this is the most visible one. at tile 14.00, 1.94 (height 0.03)
-- note: EverGrandeCity_HallOfFame_00: asked (7,7), player at map 16:11 (7,1) - a map script moved them
-- note: EverGrandeCity_HallOfFame_01: asked (7,9), player at map 16:11 (7,3) - a map script moved them
+- note: EverGrandeCity_HallOfFame_00: asked (7,7), player at map 16:11 (7,1) - the player ended up elsewhere (a map script, a cracked floor, or the warp limit of row 127)
+- note: EverGrandeCity_HallOfFame_01: asked (7,9), player at map 16:11 (7,3) - the player ended up elsewhere (a map script, a cracked floor, or the warp limit of row 127)

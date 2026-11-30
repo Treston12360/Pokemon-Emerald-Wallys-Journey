@@ -1,11 +1,4 @@
 # LavaridgeTown_Gym_1F (warp 4 1)
-- SUSPECTED flat area with no texture detail at stop 0: 4032 px, box (864,768)-(888,936) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 3456 px, box (1176,696)-(1248,744) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 2304 px, box (1416,696)-(1464,744) in the picture
-  (close-up on the test machine: `LavaridgeTown_Gym_1F_00.sus0_flat.jpg`)
-  (close-up on the test machine: `LavaridgeTown_Gym_1F_00.sus1_flat.jpg`)
-- SUSPECTED flat area with no texture detail at stop 1: 3456 px, box (864,768)-(888,912) in the picture
-  (close-up on the test machine: `LavaridgeTown_Gym_1F_01.sus0_flat.jpg`)
 - CONFIRMED geometry (crack, models): Map tile about 16, 15 (x, row; drawn at x 16.50, z 16.02, height 0.02). Gap of 0.0379 tiles between models and models, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 7.6 px wide at 4K (3.8 at 1080p) at normal zoom. Behind the gap, 0.02 tiles further from the camera, is other models geometry (LavaridgeTown_Gym_1F), so the line shows that surface rather than the sky/void. at tile 16.50, 16.02 (height 0.02)
 - CONFIRMED geometry (coplanar, models): Map tile about 0, 8 (x, row; drawn at x 0.00, z 8.38, height 0.12). Two triangles in exactly the same plane overlap by 0.250 sq. tiles (models and models) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. Covered from 4 of 5 usual camera angles. 8 findings of this kind in a group here (x 0.0-0.0, z 8.1-8.9); this is the most visible one. at tile 0.00, 8.38 (height 0.12)
 - CONFIRMED geometry (coplanar, models): Map tile about 17, 14 (x, row; drawn at x 17.00, z 15.38, height 0.88). Two triangles in exactly the same plane overlap by 0.250 sq. tiles (models and models) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. Covered from 4 of 5 usual camera angles. 8 findings of this kind in a group here (x 17.0-17.0, z 15.1-15.9); this is the most visible one. at tile 17.00, 15.38 (height 0.88)

@@ -3,20 +3,10 @@
   (close-up on the test machine: `EverGrandeCity_Hall4_00.hole0.jpg`)
   (close-up on the test machine: `EverGrandeCity_Hall4_00.hole1.jpg`)
   (close-up on the test machine: `EverGrandeCity_Hall4_00.hole2.jpg`)
-- SUSPECTED flat area with no texture detail at stop 0: 50688 px, box (1128,552)-(1320,1080) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 50688 px, box (600,552)-(792,1080) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 22464 px, box (1248,552)-(1392,1080) in the picture
-  (close-up on the test machine: `EverGrandeCity_Hall4_00.sus0_flat.jpg`)
-  (close-up on the test machine: `EverGrandeCity_Hall4_00.sus1_flat.jpg`)
 - **CONFIRMED hole** at stop 1 (player at tile 5,26): 4 spot(s), 7 pixels where nothing was drawn (sky/void shows through). Largest: 2px at (1309,385), 2px at (1306,374), 2px at (1303,363)
   (close-up on the test machine: `EverGrandeCity_Hall4_01.hole0.jpg`)
   (close-up on the test machine: `EverGrandeCity_Hall4_01.hole1.jpg`)
   (close-up on the test machine: `EverGrandeCity_Hall4_01.hole2.jpg`)
-- SUSPECTED flat area with no texture detail at stop 1: 66240 px, box (1080,72)-(1272,912) in the picture
-- SUSPECTED flat area with no texture detail at stop 1: 66240 px, box (648,72)-(840,912) in the picture
-- SUSPECTED flat area with no texture detail at stop 1: 19008 px, box (1224,384)-(1368,912) in the picture
-  (close-up on the test machine: `EverGrandeCity_Hall4_01.sus0_flat.jpg`)
-  (close-up on the test machine: `EverGrandeCity_Hall4_01.sus1_flat.jpg`)
 - CONFIRMED geometry (gap_hole, -): Gap test hole in EverGrandeCity_Hall4_00 (2 px at [1284, 293, 1285, 295]). Nothing is drawn here in the mesh either: 6 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 16_8.models (model, cells 11,3 11,4, height 1.67/2.33). at tile 11.14, 3.95 (height 3.05)
 - CONFIRMED geometry (gap_hole, -): Gap test hole in EverGrandeCity_Hall4_00 (2 px at [1281, 282, 1282, 284]). Nothing is drawn here in the mesh either: 6 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 16_8.models (model, cells 11,3, height 2.33). at tile 11.15, 3.59 (height 3.05)
 - CONFIRMED geometry (gap_hole, -): Gap test hole in EverGrandeCity_Hall4_00 (2 px at [1278, 271, 1279, 273]). Nothing is drawn here in the mesh either: 6 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 16_8.models (model, cells 11,3 7,3, height 0.96/2.33). at tile 11.15, 3.23 (height 3.05)

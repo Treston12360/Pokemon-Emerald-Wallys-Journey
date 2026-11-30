@@ -11,15 +11,12 @@
 - SUSPECTED flat area with no texture detail at stop 3: 1728 px, box (1272,912)-(1320,960) in the picture
   (close-up on the test machine: `BattleFrontier_OutsideEast_03.sus0_flat.jpg`)
   (close-up on the test machine: `BattleFrontier_OutsideEast_03.sus1_flat.jpg`)
-- SUSPECTED flat area with no texture detail at stop 5: 1728 px, box (1104,1032)-(1152,1080) in the picture
-  (close-up on the test machine: `BattleFrontier_OutsideEast_05.sus0_flat.jpg`)
 - **CONFIRMED hole** at stop 6 (player at tile 16,50): 2 spot(s), 10 pixels where nothing was drawn (sky/void shows through). Largest: 5px at (865,939), 5px at (864,949)
   (close-up on the test machine: `BattleFrontier_OutsideEast_06.hole0.jpg`)
   (close-up on the test machine: `BattleFrontier_OutsideEast_06.hole1.jpg`)
 - SUSPECTED flat area with no texture detail at stop 6: 5184 px, box (1248,480)-(1464,504) in the picture
   (close-up on the test machine: `BattleFrontier_OutsideEast_06.sus0_flat.jpg`)
 - SUSPECTED flat area with no texture detail at stop 9: 5760 px, box (576,720)-(816,744) in the picture
-- SUSPECTED flat area with no texture detail at stop 9: 2880 px, box (0,720)-(120,744) in the picture
 - SUSPECTED flat area with no texture detail at stop 9: 2304 px, box (288,720)-(384,744) in the picture
   (close-up on the test machine: `BattleFrontier_OutsideEast_09.sus0_flat.jpg`)
   (close-up on the test machine: `BattleFrontier_OutsideEast_09.sus1_flat.jpg`)

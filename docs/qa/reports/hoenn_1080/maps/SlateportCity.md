@@ -1,7 +1,7 @@
 # SlateportCity (warp 0 1)
 - SUSPECTED flat area with no texture detail at stop 4: 10368 px, box (120,816)-(336,888) in the picture
 - SUSPECTED flat area with no texture detail at stop 4: 9216 px, box (216,624)-(360,696) in the picture
-- SUSPECTED flat area with no texture detail at stop 4: 6912 px, box (624,1032)-(768,1080) in the picture
+- SUSPECTED flat area with no texture detail at stop 4: 6336 px, box (672,816)-(792,888) in the picture
   (close-up on the test machine: `SlateportCity_04.sus0_flat.jpg`)
   (close-up on the test machine: `SlateportCity_04.sus1_flat.jpg`)
 - SUSPECTED flat area with no texture detail at stop 5: 7488 px, box (120,816)-(264,888) in the picture

@@ -1,9 +1,4 @@
 # DewfordTown_Hall (warp 3 4)
-- SUSPECTED flat area with no texture detail at stop 0: 5760 px, box (528,552)-(672,600) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 5184 px, box (1392,384)-(1512,432) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 5184 px, box (600,384)-(720,432) in the picture
-  (close-up on the test machine: `DewfordTown_Hall_00.sus0_flat.jpg`)
-  (close-up on the test machine: `DewfordTown_Hall_00.sus1_flat.jpg`)
 - CONFIRMED geometry (coplanar, models): Map tile about 16, 7 (x, row; drawn at x 16.33, z 7.86, height 0.03). Two triangles in exactly the same plane overlap by 0.250 sq. tiles (models and models) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. 24 findings of this kind in a group here (x 16.3-17.0, z 6.2-7.9); this is the most visible one. at tile 16.33, 7.86 (height 0.03)
 - CONFIRMED geometry (coplanar, models): Map tile about 0, 2 (x, row; drawn at x 0.33, z 2.86, height 0.03). Two triangles in exactly the same plane overlap by 0.250 sq. tiles (models and models) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. Covered from 1 of 5 usual camera angles. 73 findings of this kind in a group here (x 0.0-3.0, z 2.0-2.9); this is the most visible one. at tile 0.33, 2.86 (height 0.03)
 - CONFIRMED geometry (crack, models): Map tile about 5, 4 (x, row; drawn at x 5.00, z 4.77, height 0.02). Gap of 0.0215 tiles between models and models, along 0.47 tiles: the two surfaces meet but their edges are not joined, so a line of background 4.3 px wide at 4K (2.2 at 1080p) at normal zoom. Covered from 1 of 5 usual camera angles. Through the gap one sees the other surface itself (it goes on behind the edge, 0.017 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. at tile 5.00, 4.77 (height 0.02)

@@ -1,12 +1,12 @@
 # GraniteCave_1F (warp 24 7)
-- SUSPECTED pure black area inside the scene at stop 0: 1467 px, box (1433,878)-(1521,914) in the picture
-- SUSPECTED pure black area inside the scene at stop 0: 1169 px, box (1426,829)-(1496,874) in the picture
-- SUSPECTED pure black area inside the scene at stop 0: 892 px, box (308,719)-(360,764) in the picture
+- SUSPECTED pure black area inside the scene at stop 0: 1475 px, box (1433,878)-(1526,913) in the picture
+- SUSPECTED pure black area inside the scene at stop 0: 1197 px, box (1427,828)-(1496,874) in the picture
+- SUSPECTED pure black area inside the scene at stop 0: 896 px, box (306,719)-(360,764) in the picture
   (close-up on the test machine: `GraniteCave_1F_00.sus0_black.jpg`)
   (close-up on the test machine: `GraniteCave_1F_00.sus1_black.jpg`)
-- SUSPECTED pure black area inside the scene at stop 1: 936 px, box (1406,692)-(1444,762) in the picture
-- SUSPECTED pure black area inside the scene at stop 1: 705 px, box (1415,392)-(1477,425) in the picture
-- SUSPECTED pure black area inside the scene at stop 1: 554 px, box (297,506)-(341,538) in the picture
+- SUSPECTED pure black area inside the scene at stop 1: 789 px, box (1406,697)-(1443,762) in the picture
+- SUSPECTED pure black area inside the scene at stop 1: 664 px, box (1418,391)-(1475,423) in the picture
+- SUSPECTED pure black area inside the scene at stop 1: 567 px, box (296,506)-(340,539) in the picture
   (close-up on the test machine: `GraniteCave_1F_01.sus0_black.jpg`)
   (close-up on the test machine: `GraniteCave_1F_01.sus1_black.jpg`)
 - CONFIRMED geometry (crack, page0): Map tile about 4, -1 (x, row; drawn at x 4.12, z 1.48, height 1.50). Gap of 0.0312 tiles between page0 and page0, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 6.3 px wide at 4K (3.1 at 1080p) at normal zoom. The gap is exactly 1/32 tile (half a texture pixel): the mesh builder makes offsets of this size on purpose in places (voxel_mesh_builder.c: EmitReliefSpan lays rock over flat ground "half a pixel over it"; EdgeOverBelt stands a north edge's wall 1/32 behind the edge against z-fighting). If this is one of those, it is intended; a screenshot shows whether a line is seen. Through the gap one sees the other surface itself (it goes on behind the edge, 0.020 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 10 findings of this kind in a group here (x 0.4-5.1, z 1.5-1.5); this is the most visible one. at tile 4.12, 1.48 (height 1.50)

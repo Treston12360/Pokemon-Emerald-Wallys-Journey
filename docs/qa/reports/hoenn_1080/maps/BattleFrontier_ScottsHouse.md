@@ -3,8 +3,6 @@
   (close-up on the test machine: `BattleFrontier_ScottsHouse_00.hole0.jpg`)
   (close-up on the test machine: `BattleFrontier_ScottsHouse_00.hole1.jpg`)
   (close-up on the test machine: `BattleFrontier_ScottsHouse_00.hole2.jpg`)
-- SUSPECTED flat area with no texture detail at stop 0: 2304 px, box (864,744)-(960,768) in the picture
-  (close-up on the test machine: `BattleFrontier_ScottsHouse_00.sus0_flat.jpg`)
 - CONFIRMED geometry (gap_hole, -): Gap test hole in BattleFrontier_ScottsHouse_00 (2 px at [644, 471, 645, 473]). Nothing is drawn here in the mesh either: 3 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_46.models (model, cells 0,4 0,5, height 0.67/1.33). at tile -0.09, 5.12 (height 2.03)
 - CONFIRMED geometry (gap_hole, -): Gap test hole in BattleFrontier_ScottsHouse_00 (2 px at [642, 480, 643, 482]). Nothing is drawn here in the mesh either: 3 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_46.models (model, cells 0,4 0,5, height 0.67/1.33). at tile -0.08, 5.28 (height 2.03)
 - CONFIRMED geometry (gap_hole, -): Gap test hole in BattleFrontier_ScottsHouse_00 (2 px at [641, 484, 642, 486]). Nothing is drawn here in the mesh either: 3 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_46.models (model, cells 0,5, height 1.33). at tile -0.08, 5.35 (height 2.03)

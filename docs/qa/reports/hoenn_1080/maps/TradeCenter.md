@@ -1,11 +1,6 @@
 # TradeCenter (warp 25 25)
 - **CONFIRMED hole** at stop 0 (player at tile 6,4): 1 spot(s), 31 pixels where nothing was drawn (sky/void shows through). Largest: 31px at (1316,761)
   ![TradeCenter_00 hole 0](../img/TradeCenter_00.hole0.jpg)
-- SUSPECTED flat area with no texture detail at stop 0: 25920 px, box (456,312)-(1368,432) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 4608 px, box (1368,720)-(1440,816) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 2880 px, box (480,768)-(552,816) in the picture
-  (close-up on the test machine: `TradeCenter_00.sus0_flat.jpg`)
-  (close-up on the test machine: `TradeCenter_00.sus1_flat.jpg`)
 - CONFIRMED geometry (gap_hole, -): Gap test hole in TradeCenter_00 (31 px at [1316, 761, 1345, 763]). Nothing is drawn here in the mesh either: 88 of the 90 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 25_25.page0 (ground, cells 10,7 11,7, height 0); 25_25.models (model, cells 11,7 11,8, height -0.04/0.03/1/2). at tile 10.58, 8.08 (height -0.07)
 - CONFIRMED geometry (crack, page0): Map tile about 1, 7 (x, row; drawn at x 1.50, z 8.02, height 0.02). Gap of 0.0442 tiles between page0 and models, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 8.9 px wide at 4K (4.5 at 1080p) at normal zoom. Through the gap one sees the other surface itself (it goes on behind the edge, 0.024 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. at tile 1.50, 8.02 (height 0.02)
 - CONFIRMED geometry (crack, models): Map tile about 5, 5 (x, row; drawn at x 5.12, z 5.52, height 0.02). Gap of 0.0156 tiles between models and models, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 3.1 px wide at 4K (1.6 at 1080p) at normal zoom. Covered from 4 of 5 usual camera angles. Through the gap one sees the other surface itself (it goes on behind the edge, 0.012 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. at tile 5.12, 5.52 (height 0.02)

@@ -3,10 +3,6 @@
   (close-up on the test machine: `ContestHallCute_00.hole0.jpg`)
   (close-up on the test machine: `ContestHallCute_00.hole1.jpg`)
   (close-up on the test machine: `ContestHallCute_00.hole2.jpg`)
-- SUSPECTED flat area with no texture detail at stop 0: 51840 px, box (672,480)-(1248,696) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 12672 px, box (1008,480)-(1224,576) in the picture
-  (close-up on the test machine: `ContestHallCute_00.sus0_flat.jpg`)
-  (close-up on the test machine: `ContestHallCute_00.sus1_flat.jpg`)
 - CONFIRMED geometry (gap_hole, -): Gap test hole in ContestHallCute_00 (1 px at [1508, 595, 1509, 596]). Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 25_39.page0 (ground, cells 14,6, height 0). at tile 15.11, 6.11 (height 0.05)
 - CONFIRMED geometry (gap_hole, -): Gap test hole in ContestHallCute_00 (1 px at [1504, 584, 1505, 585]). Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 25_39.page0 (ground, cells 14,5 14,6, height 0). at tile 15.11, 5.88 (height 0.05)
 - CONFIRMED geometry (gap_hole, -): Gap test hole in ContestHallCute_00 (1 px at [1497, 565, 1498, 566]). Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 25_39.page0 (ground, cells 14,5, height 0). at tile 15.11, 5.48 (height 0.06)

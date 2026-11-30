@@ -1,18 +1,8 @@
 # Route110_TrickHousePuzzle5 (warp 29 7)
-- SUSPECTED flat area with no texture detail at stop 0: 119232 px, box (696,600)-(1248,1080) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 19584 px, box (336,648)-(504,1080) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 15552 px, box (888,384)-(1104,480) in the picture
-  (close-up on the test machine: `Route110_TrickHousePuzzle5_00.sus0_flat.jpg`)
-  (close-up on the test machine: `Route110_TrickHousePuzzle5_00.sus1_flat.jpg`)
 - **CONFIRMED hole** at stop 1 (player at tile 9,13): 5 spot(s), 9 pixels where nothing was drawn (sky/void shows through). Largest: 2px at (1278,282), 2px at (1275,271), 2px at (1271,256)
   (close-up on the test machine: `Route110_TrickHousePuzzle5_01.hole0.jpg`)
   (close-up on the test machine: `Route110_TrickHousePuzzle5_01.hole1.jpg`)
   (close-up on the test machine: `Route110_TrickHousePuzzle5_01.hole2.jpg`)
-- SUSPECTED flat area with no texture detail at stop 1: 151488 px, box (360,384)-(1056,1008) in the picture
-- SUSPECTED flat area with no texture detail at stop 1: 11520 px, box (1248,480)-(1344,816) in the picture
-- SUSPECTED flat area with no texture detail at stop 1: 10368 px, box (1152,600)-(1272,768) in the picture
-  (close-up on the test machine: `Route110_TrickHousePuzzle5_01.sus0_flat.jpg`)
-  (close-up on the test machine: `Route110_TrickHousePuzzle5_01.sus1_flat.jpg`)
 - CONFIRMED geometry (gap_hole, -): Gap test hole in Route110_TrickHousePuzzle5_01 (2 px at [1278, 282, 1279, 284]). Nothing is drawn here in the mesh either: 6 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 29_7.models (model, cells 15,7 15,8, height 0.67/1.33). at tile 15.15, 8.33 (height 2.05)
 - CONFIRMED geometry (gap_hole, -): Gap test hole in Route110_TrickHousePuzzle5_01 (2 px at [1275, 271, 1276, 273]). Nothing is drawn here in the mesh either: 6 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 29_7.models (model, cells 15,7 15,8, height 0.67/1.33). at tile 15.15, 7.97 (height 2.05)
 - CONFIRMED geometry (gap_hole, -): Gap test hole in Route110_TrickHousePuzzle5_01 (2 px at [1271, 256, 1272, 258]). Nothing is drawn here in the mesh either: 6 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 29_7.models (model, cells 15,7, height 0.67/1.33). at tile 15.15, 7.46 (height 2.06)

@@ -1,14 +1,6 @@
 # AbandonedShip_Corridors_B1F (warp 24 57)
-- SUSPECTED light blown out (texture lost) at stop 0: 72741 px, box (787,646)-(1422,766) in the picture
-- SUSPECTED light blown out (texture lost) at stop 0: 38536 px, box (689,344)-(1046,457) in the picture
-- SUSPECTED light blown out (texture lost) at stop 0: 18914 px, box (1170,344)-(1359,457) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 102528 px, box (528,240)-(1680,960) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 59904 px, box (648,960)-(1512,1056) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 48960 px, box (576,72)-(1512,216) in the picture
+- SUSPECTED light blown out (texture lost) at stop 0: 18768 px, box (1171,344)-(1359,457) in the picture
   (close-up on the test machine: `AbandonedShip_Corridors_B1F_00.sus0_blown.jpg`)
-  (close-up on the test machine: `AbandonedShip_Corridors_B1F_00.sus1_blown.jpg`)
-  (close-up on the test machine: `AbandonedShip_Corridors_B1F_00.sus2_flat.jpg`)
-  (close-up on the test machine: `AbandonedShip_Corridors_B1F_00.sus3_flat.jpg`)
 - CONFIRMED geometry (crack, page0): Map tile about 13, 2 (x, row; drawn at x 13.00, z 2.43, height -0.07). Gap of 0.0098 tiles between page0 and models, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 2.0 px wide at 4K (1.0 at 1080p) at normal zoom. Covered from 4 of 5 usual camera angles. Through the gap one sees the other surface itself (it goes on behind the edge, 0.008 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 5 findings of this kind in a group here (x 13.0-13.0, z 1.8-4.9); this is the most visible one. at tile 13.00, 2.43 (height -0.07)
 - CONFIRMED geometry (crack, page0): Map tile about 13, 9 (x, row; drawn at x 13.00, z 9.62, height -0.07). Gap of 0.0098 tiles between page0 and models, along 0.62 tiles: the two surfaces meet but their edges are not joined, so a line of background 2.0 px wide at 4K (1.0 at 1080p) at normal zoom. Covered from 4 of 5 usual camera angles. Through the gap one sees the other surface itself (it goes on behind the edge, 0.008 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. at tile 13.00, 9.62 (height -0.07)
 - CONFIRMED geometry (t_junction, models): Map tile about 7, 0 (x, row; drawn at x 7.50, z 1.62, height 1.62). T-junction between models and models along 6.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Nothing is behind it within 3 tiles: the sky/clear colour shows through. at tile 7.50, 1.62 (height 1.62)

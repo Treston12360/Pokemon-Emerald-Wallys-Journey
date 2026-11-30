@@ -24,7 +24,7 @@ import sys
 
 
 def load_shot(shot):
-    base = shot[:-4] if shot.endswith('.png') else shot
+    base = shot[:-4] if shot.endswith(('.png', '.jpg')) else shot
     with open(base + '.mvp', 'rb') as fh:
         m = struct.unpack('<20f', fh.read(80))
     origins = {}
@@ -36,8 +36,10 @@ def load_shot(shot):
                     if len(p) >= 4:
                         origins['%s_%s' % (p[0], p[1])] = (int(p[2]), int(p[3]))
             break
-    png = base + '.png'
-    return base, m[:16], m[16:], origins, png if os.path.exists(png) else None
+    for ext in ('.png', '.jpg'):      # QA runs keep some pictures as .jpg
+        if os.path.exists(base + ext):
+            return base, m[:16], m[16:], origins, base + ext
+    return base, m[:16], m[16:], origins, None
 
 
 def project(M, W, H, x, y, z, flip=True):
@@ -86,7 +88,7 @@ def main(argv=None):
             sx, sy = im.size[0] / W, im.size[1] / H
     if a.crop:
         if png is None:
-            sys.exit('no picture %s.png to crop from' % base)
+            sys.exit('no picture %s.png/.jpg to crop from' % base)
         img = Image.open(png).convert('RGB')
         os.makedirs(a.crop, exist_ok=True)
     n = shown = 0

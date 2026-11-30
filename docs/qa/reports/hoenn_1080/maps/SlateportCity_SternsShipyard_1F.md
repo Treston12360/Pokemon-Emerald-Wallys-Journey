@@ -1,9 +1,4 @@
 # SlateportCity_SternsShipyard_1F (warp 9 0)
-- SUSPECTED flat area with no texture detail at stop 0: 8640 px, box (576,768)-(648,984) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 2304 px, box (1392,312)-(1488,336) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 2304 px, box (312,912)-(408,936) in the picture
-  (close-up on the test machine: `SlateportCity_SternsShipyard_1F_00.sus0_flat.jpg`)
-  (close-up on the test machine: `SlateportCity_SternsShipyard_1F_00.sus1_flat.jpg`)
 - CONFIRMED geometry (coplanar, models): Map tile about 21, 6 (x, row; drawn at x 21.00, z 6.61, height 0.28). Two triangles in exactly the same plane overlap by 0.556 sq. tiles (models and models) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. Covered from 2 of 5 usual camera angles. 16 findings of this kind in a group here (x 21.0-21.0, z 5.6-6.9); this is the most visible one. at tile 21.00, 6.61 (height 0.28)
 - CONFIRMED geometry (coplanar, models): Map tile about 21, 13 (x, row; drawn at x 21.00, z 13.38, height 0.25). Two triangles in exactly the same plane overlap by 0.500 sq. tiles (models and models) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. Covered from 3 of 5 usual camera angles. 8 findings of this kind in a group here (x 21.0-21.0, z 13.1-13.9); this is the most visible one. at tile 21.00, 13.38 (height 0.25)
 - CONFIRMED geometry (coplanar, models): Map tile about 6, 14 (x, row; drawn at x 6.00, z 15.17, height 0.49). Two triangles in exactly the same plane overlap by 0.338 sq. tiles (models and models) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. Covered from 4 of 5 usual camera angles. 78 findings of this kind in a group here (x 6.0-7.0, z 12.4-16.7); this is the most visible one. at tile 6.00, 15.17 (height 0.49)

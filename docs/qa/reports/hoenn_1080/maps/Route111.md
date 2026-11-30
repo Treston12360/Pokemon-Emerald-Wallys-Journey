@@ -6,8 +6,8 @@
 - **CONFIRMED hole** at stop 8 (player at tile 14,63): 1 spot(s), 1 pixels where nothing was drawn (sky/void shows through). Largest: 1px at (48,132)
   (close-up on the test machine: `Route111_08.hole0.jpg`)
 - SUSPECTED flat area with no texture detail at stop 8: 4608 px, box (816,528)-(912,600) in the picture
-- SUSPECTED flat area with no texture detail at stop 8: 3456 px, box (744,1008)-(816,1080) in the picture
 - SUSPECTED flat area with no texture detail at stop 8: 2304 px, box (1800,936)-(1872,984) in the picture
+- SUSPECTED flat area with no texture detail at stop 8: 2304 px, box (744,936)-(792,1008) in the picture
   (close-up on the test machine: `Route111_08.sus0_flat.jpg`)
   (close-up on the test machine: `Route111_08.sus1_flat.jpg`)
 - SUSPECTED flat area with no texture detail at stop 9: 2304 px, box (936,408)-(984,480) in the picture
@@ -37,5 +37,5 @@
 - SUSPECTED geometry (fill_poke, page0): Map tile about 24, 92 (x, row; drawn at x 24.09, z 95.87, height 2.94). A ground fill (the flat ground the builder runs on under a terrace's cells, EmitRunOn) sticks out: about 0.011 sq. tiles of it is seen from the camera and has other ground up to 0.023 tiles below it, so flat ground art shows over a slope or lower floor (typically a wedge of grass inside rock). at tile 24.09, 95.87 (height 2.94)
 - SUSPECTED geometry (fill_poke, page0): Map tile about 26, 94 (x, row; drawn at x 26.09, z 97.87, height 2.94). A ground fill (the flat ground the builder runs on under a terrace's cells, EmitRunOn) sticks out: about 0.011 sq. tiles of it is seen from the camera and has other ground up to 0.023 tiles below it, so flat ground art shows over a slope or lower floor (typically a wedge of grass inside rock). at tile 26.09, 97.87 (height 2.94)
 - SUSPECTED geometry (fill_poke, page0): Map tile about 31, 22 (x, row; drawn at x 31.89, z 25.89, height 2.94). A ground fill (the flat ground the builder runs on under a terrace's cells, EmitRunOn) sticks out: about 0.011 sq. tiles of it is seen from the camera and has other ground up to 0.105 tiles below it, so flat ground art shows over a slope or lower floor (typically a wedge of grass inside rock). 2 findings of this kind in a group here (x 31.9-31.9, z 25.8-25.9); this is the most visible one. at tile 31.89, 25.89 (height 2.94)
-- note: Route111_18: asked (15,132), player at map 0:26 (20,70) - a map script moved them
-- note: Route111_19: asked (24,132), player at map 0:26 (20,70) - a map script moved them
+- note: Route111_18: asked (15,132), player at map 0:26 (15,127) - the player ended up elsewhere (a map script, a cracked floor, or the warp limit of row 127)
+- note: Route111_19: asked (24,132), player at map 0:26 (24,127) - the player ended up elsewhere (a map script, a cracked floor, or the warp limit of row 127)

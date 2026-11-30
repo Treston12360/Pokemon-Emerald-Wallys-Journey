@@ -1,14 +1,4 @@
 # Route110_TrickHousePuzzle1 (warp 29 3)
-- SUSPECTED flat area with no texture detail at stop 0: 6336 px, box (792,672)-(840,888) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 6336 px, box (672,912)-(720,1080) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 4608 px, box (1008,744)-(1056,888) in the picture
-  (close-up on the test machine: `Route110_TrickHousePuzzle1_00.sus0_flat.jpg`)
-  (close-up on the test machine: `Route110_TrickHousePuzzle1_00.sus1_flat.jpg`)
-- SUSPECTED flat area with no texture detail at stop 1: 6912 px, box (720,600)-(768,840) in the picture
-- SUSPECTED flat area with no texture detail at stop 1: 2880 px, box (1008,456)-(1032,576) in the picture
-- SUSPECTED flat area with no texture detail at stop 1: 2880 px, box (816,456)-(840,576) in the picture
-  (close-up on the test machine: `Route110_TrickHousePuzzle1_01.sus0_flat.jpg`)
-  (close-up on the test machine: `Route110_TrickHousePuzzle1_01.sus1_flat.jpg`)
 - CONFIRMED geometry (coplanar, models): Map tile about 15, 18 (x, row; drawn at x 15.00, z 18.87, height 0.61). Two triangles in exactly the same plane overlap by 0.071 sq. tiles (models and models) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. Covered from 3 of 5 usual camera angles. 8 findings of this kind in a group here (x 15.0-15.0, z 18.8-19.0); this is the most visible one. at tile 15.00, 18.87 (height 0.61)
 - CONFIRMED geometry (coplanar, models): Map tile about 15, 10 (x, row; drawn at x 15.00, z 10.87, height 0.61). Two triangles in exactly the same plane overlap by 0.071 sq. tiles (models and models) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. Covered from 3 of 5 usual camera angles. 8 findings of this kind in a group here (x 15.0-15.0, z 10.8-11.0); this is the most visible one. at tile 15.00, 10.87 (height 0.61)
 - CONFIRMED geometry (crack, page0): Map tile about 15, 3 (x, row; drawn at x 15.00, z 2.96, height -0.07). Gap of 0.0098 tiles between page0 and models, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 2.0 px wide at 4K (1.0 at 1080p) at normal zoom. Covered from 3 of 5 usual camera angles. Through the gap one sees the other surface itself (it goes on behind the edge, 0.008 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 4 findings of this kind in a group here (x 15.0-15.0, z 2.5-5.0); this is the most visible one. at tile 15.00, 2.96 (height -0.07)

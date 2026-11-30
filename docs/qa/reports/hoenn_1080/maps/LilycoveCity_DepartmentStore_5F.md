@@ -1,9 +1,4 @@
 # LilycoveCity_DepartmentStore_5F (warp 13 20)
-- SUSPECTED flat area with no texture detail at stop 0: 2880 px, box (1320,600)-(1368,696) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 2880 px, box (600,408)-(720,432) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 1728 px, box (1272,408)-(1344,432) in the picture
-  (close-up on the test machine: `LilycoveCity_DepartmentStore_5F_00.sus0_flat.jpg`)
-  (close-up on the test machine: `LilycoveCity_DepartmentStore_5F_00.sus1_flat.jpg`)
 - CONFIRMED geometry (coplanar, models): Map tile about 5, 3 (x, row; drawn at x 5.33, z 4.01, height 0.03). Two triangles in exactly the same plane overlap by 0.031 sq. tiles (models and models) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. 2 findings of this kind in a group here (x 5.3-5.7, z 4.0-4.0); this is the most visible one. at tile 5.33, 4.01 (height 0.03)
 - CONFIRMED geometry (crack, models): Map tile about 6, 2 (x, row; drawn at x 6.00, z 2.44, height 0.02). Gap of 0.0215 tiles between models and models, along 0.81 tiles: the two surfaces meet but their edges are not joined, so a line of background 4.3 px wide at 4K (2.2 at 1080p) at normal zoom. Covered from 3 of 5 usual camera angles. Behind the gap, 0.01 tiles further from the camera, is other models geometry (LilycoveCity_DepartmentStore_5F), so the line shows that surface rather than the sky/void. at tile 6.00, 2.44 (height 0.02)
 - CONFIRMED geometry (coplanar, models): Map tile about 18, 5 (x, row; drawn at x 18.00, z 5.62, height 0.21). Two triangles in exactly the same plane overlap by 0.176 sq. tiles (models and models) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. Covered from 4 of 5 usual camera angles. 3 findings of this kind in a group here (x 18.0-18.0, z 5.6-5.9); this is the most visible one. at tile 18.00, 5.62 (height 0.21)

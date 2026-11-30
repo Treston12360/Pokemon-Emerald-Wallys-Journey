@@ -1,28 +1,8 @@
 # LilycoveCity_ContestHall (warp 13 5)
-- SUSPECTED flat area with no texture detail at stop 0: 78912 px, box (1368,648)-(1920,888) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 4032 px, box (168,336)-(264,384) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 2880 px, box (408,408)-(528,432) in the picture
-  (close-up on the test machine: `LilycoveCity_ContestHall_00.sus0_flat.jpg`)
-  (close-up on the test machine: `LilycoveCity_ContestHall_00.sus1_flat.jpg`)
 - **CONFIRMED hole** at stop 1 (player at tile 35,7): 4 spot(s), 4 pixels where nothing was drawn (sky/void shows through). Largest: 1px at (1304,306), 1px at (1302,299), 1px at (1300,292)
   (close-up on the test machine: `LilycoveCity_ContestHall_01.hole0.jpg`)
   (close-up on the test machine: `LilycoveCity_ContestHall_01.hole1.jpg`)
   (close-up on the test machine: `LilycoveCity_ContestHall_01.hole2.jpg`)
-- SUSPECTED flat area with no texture detail at stop 1: 78912 px, box (0,648)-(552,888) in the picture
-- SUSPECTED flat area with no texture detail at stop 1: 4032 px, box (1656,336)-(1752,384) in the picture
-- SUSPECTED flat area with no texture detail at stop 1: 2880 px, box (1728,480)-(1848,504) in the picture
-  (close-up on the test machine: `LilycoveCity_ContestHall_01.sus0_flat.jpg`)
-  (close-up on the test machine: `LilycoveCity_ContestHall_01.sus1_flat.jpg`)
-- SUSPECTED flat area with no texture detail at stop 2: 16704 px, box (624,432)-(912,576) in the picture
-- SUSPECTED flat area with no texture detail at stop 2: 6336 px, box (744,528)-(912,600) in the picture
-- SUSPECTED flat area with no texture detail at stop 2: 3456 px, box (1488,120)-(1536,216) in the picture
-  (close-up on the test machine: `LilycoveCity_ContestHall_02.sus0_flat.jpg`)
-  (close-up on the test machine: `LilycoveCity_ContestHall_02.sus1_flat.jpg`)
-- SUSPECTED flat area with no texture detail at stop 3: 12096 px, box (864,432)-(1152,480) in the picture
-- SUSPECTED flat area with no texture detail at stop 3: 6336 px, box (1008,528)-(1176,600) in the picture
-- SUSPECTED flat area with no texture detail at stop 3: 5184 px, box (384,120)-(456,216) in the picture
-  (close-up on the test machine: `LilycoveCity_ContestHall_03.sus0_flat.jpg`)
-  (close-up on the test machine: `LilycoveCity_ContestHall_03.sus1_flat.jpg`)
 - CONFIRMED geometry (crack, page0): Map tile about 51, 8 (x, row; drawn at x 51.00, z 8.46, height -0.07). Gap of 0.0098 tiles between page0 and models, along 0.93 tiles: the two surfaces meet but their edges are not joined, so a line of background 2.0 px wide at 4K (1.0 at 1080p) at normal zoom. Covered from 4 of 5 usual camera angles. Through the gap one sees the other surface itself (it goes on behind the edge, 0.008 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 25 findings of this kind in a group here (x 51.0-51.0, z 8.5-32.0); this is the most visible one. at tile 51.00, 8.46 (height -0.07)
 - CONFIRMED geometry (crack, page0): Map tile about 0, 8 (x, row; drawn at x 0.00, z 8.46, height -0.07). Gap of 0.0098 tiles between page0 and models, along 0.93 tiles: the two surfaces meet but their edges are not joined, so a line of background 2.0 px wide at 4K (1.0 at 1080p) at normal zoom. Covered from 4 of 5 usual camera angles. Through the gap one sees the other surface itself (it goes on behind the edge, 0.008 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 25 findings of this kind in a group here (x 0.0-0.0, z 8.5-32.5); this is the most visible one. at tile 0.00, 8.46 (height -0.07)
 - CONFIRMED geometry (crack, models): Map tile about 41, 2 (x, row; drawn at x 41.00, z 2.16, height 0.02). Gap of 0.0156 tiles between models and models, along 0.25 tiles: the two surfaces meet but their edges are not joined, so a line of background 3.1 px wide at 4K (1.6 at 1080p) at normal zoom. Covered from 4 of 5 usual camera angles. Through the gap one sees the other surface itself (it goes on behind the edge, 0.012 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. at tile 41.00, 2.16 (height 0.02)

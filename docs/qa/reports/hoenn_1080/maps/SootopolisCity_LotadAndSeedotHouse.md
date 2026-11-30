@@ -3,10 +3,6 @@
   (close-up on the test machine: `SootopolisCity_LotadAndSeedotHouse_00.hole0.jpg`)
   (close-up on the test machine: `SootopolisCity_LotadAndSeedotHouse_00.hole1.jpg`)
   (close-up on the test machine: `SootopolisCity_LotadAndSeedotHouse_00.hole2.jpg`)
-- SUSPECTED flat area with no texture detail at stop 0: 2304 px, box (864,624)-(960,648) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 1728 px, box (840,480)-(912,504) in the picture
-  (close-up on the test machine: `SootopolisCity_LotadAndSeedotHouse_00.sus0_flat.jpg`)
-  (close-up on the test machine: `SootopolisCity_LotadAndSeedotHouse_00.sus1_flat.jpg`)
 - CONFIRMED geometry (gap_hole, -): Gap test hole in SootopolisCity_LotadAndSeedotHouse_00 (1 px at [561, 448, 562, 449]). Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 15_12.models (model, cells 0,2, height 1.33). at tile -0.08, 2.70 (height 2.03)
 - CONFIRMED geometry (gap_hole, -): Gap test hole in SootopolisCity_LotadAndSeedotHouse_00 (1 px at [556, 465, 557, 466]). Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 15_12.models (model, cells 0,2 0,3, height 0.67/1.33). at tile -0.08, 3.02 (height 2.03)
 - CONFIRMED geometry (gap_hole, -): Gap test hole in SootopolisCity_LotadAndSeedotHouse_00 (1 px at [553, 475, 554, 476]). Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 15_12.models (model, cells 0,2 0,3, height 0.67/1.33). at tile -0.08, 3.20 (height 2.03)

@@ -1,32 +1,22 @@
 # GraniteCave_B1F (warp 24 8)
-- SUSPECTED pure black area inside the scene at stop 0: 3143 px, box (725,984)-(795,1073) in the picture
-- SUSPECTED pure black area inside the scene at stop 0: 1990 px, box (438,623)-(502,709) in the picture
-- SUSPECTED pure black area inside the scene at stop 0: 799 px, box (1438,610)-(1497,646) in the picture
+- SUSPECTED pure black area inside the scene at stop 0: 4091 px, box (1389,864)-(1456,1025) in the picture
+- SUSPECTED pure black area inside the scene at stop 0: 3137 px, box (725,984)-(796,1073) in the picture
+- SUSPECTED pure black area inside the scene at stop 0: 1788 px, box (439,625)-(502,708) in the picture
   (close-up on the test machine: `GraniteCave_B1F_00.sus0_black.jpg`)
   (close-up on the test machine: `GraniteCave_B1F_00.sus1_black.jpg`)
-- SUSPECTED light blown out (texture lost) at stop 1: 780 px, box (494,91)-(526,149) in the picture
-- SUSPECTED light blown out (texture lost) at stop 1: 774 px, box (319,91)-(351,149) in the picture
-- SUSPECTED light blown out (texture lost) at stop 1: 732 px, box (416,98)-(448,149) in the picture
-- SUSPECTED pure black area inside the scene at stop 1: 1050 px, box (1157,963)-(1237,1000) in the picture
-- SUSPECTED pure black area inside the scene at stop 1: 667 px, box (1278,915)-(1337,948) in the picture
-- SUSPECTED pure black area inside the scene at stop 1: 627 px, box (694,969)-(742,1001) in the picture
-- SUSPECTED flat area with no texture detail at stop 1: 19584 px, box (24,24)-(576,192) in the picture
-- SUSPECTED flat area with no texture detail at stop 1: 3456 px, box (408,168)-(552,192) in the picture
-- SUSPECTED flat area with no texture detail at stop 1: 1728 px, box (264,168)-(336,192) in the picture
-  (close-up on the test machine: `GraniteCave_B1F_01.sus0_blown.jpg`)
-  (close-up on the test machine: `GraniteCave_B1F_01.sus1_blown.jpg`)
-  (close-up on the test machine: `GraniteCave_B1F_01.sus2_black.jpg`)
-  (close-up on the test machine: `GraniteCave_B1F_01.sus3_black.jpg`)
-  (close-up on the test machine: `GraniteCave_B1F_01.sus4_flat.jpg`)
-  (close-up on the test machine: `GraniteCave_B1F_01.sus5_flat.jpg`)
-- SUSPECTED pure black area inside the scene at stop 2: 3149 px, box (1455,649)-(1538,766) in the picture
-- SUSPECTED pure black area inside the scene at stop 2: 1337 px, box (1491,614)-(1545,721) in the picture
-- SUSPECTED pure black area inside the scene at stop 2: 456 px, box (501,389)-(536,422) in the picture
+- SUSPECTED pure black area inside the scene at stop 1: 999 px, box (1159,963)-(1237,1000) in the picture
+- SUSPECTED pure black area inside the scene at stop 1: 644 px, box (694,969)-(742,1001) in the picture
+- SUSPECTED pure black area inside the scene at stop 1: 578 px, box (1407,1008)-(1443,1051) in the picture
+  (close-up on the test machine: `GraniteCave_B1F_01.sus0_black.jpg`)
+  (close-up on the test machine: `GraniteCave_B1F_01.sus1_black.jpg`)
+- SUSPECTED pure black area inside the scene at stop 2: 3299 px, box (1455,650)-(1538,766) in the picture
+- SUSPECTED pure black area inside the scene at stop 2: 1417 px, box (1492,614)-(1544,721) in the picture
+- SUSPECTED pure black area inside the scene at stop 2: 477 px, box (1432,317)-(1472,347) in the picture
   (close-up on the test machine: `GraniteCave_B1F_02.sus0_black.jpg`)
   (close-up on the test machine: `GraniteCave_B1F_02.sus1_black.jpg`)
-- SUSPECTED pure black area inside the scene at stop 3: 673 px, box (474,337)-(525,370) in the picture
-- SUSPECTED pure black area inside the scene at stop 3: 661 px, box (1431,558)-(1462,642) in the picture
-- SUSPECTED pure black area inside the scene at stop 3: 599 px, box (507,309)-(550,357) in the picture
+- SUSPECTED pure black area inside the scene at stop 3: 624 px, box (474,338)-(523,371) in the picture
+- SUSPECTED pure black area inside the scene at stop 3: 549 px, box (1454,396)-(1512,426) in the picture
+- SUSPECTED pure black area inside the scene at stop 3: 367 px, box (501,271)-(529,300) in the picture
   (close-up on the test machine: `GraniteCave_B1F_03.sus0_black.jpg`)
   (close-up on the test machine: `GraniteCave_B1F_03.sus1_black.jpg`)
 - CONFIRMED geometry (crack, page0): Map tile about 24, -1 (x, row; drawn at x 24.12, z 1.48, height 1.50). Gap of 0.0312 tiles between page0 and page0, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 6.3 px wide at 4K (3.1 at 1080p) at normal zoom. The gap is exactly 1/32 tile (half a texture pixel): the mesh builder makes offsets of this size on purpose in places (voxel_mesh_builder.c: EmitReliefSpan lays rock over flat ground "half a pixel over it"; EdgeOverBelt stands a north edge's wall 1/32 behind the edge against z-fighting). If this is one of those, it is intended; a screenshot shows whether a line is seen. Through the gap one sees the other surface itself (it goes on behind the edge, 0.020 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 4 findings of this kind in a group here (x 24.1-27.1, z 1.5-1.5); this is the most visible one. at tile 24.12, 1.48 (height 1.50)
@@ -41,4 +31,4 @@
 - CONFIRMED geometry (t_junction, page0): Map tile about 17, 7 (x, row; drawn at x 17.12, z 8.25, height 1.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 1.67 tiles further from the camera, is other page0 geometry (GraniteCave_B1F), so the line shows that surface rather than the sky/void. 7 findings of this kind in a group here (x 17.0-19.0, z 7.9-8.8); this is the most visible one. at tile 17.12, 8.25 (height 1.00)
 - CONFIRMED geometry (t_junction, page0): Map tile about 23, 10 (x, row; drawn at x 23.25, z 11.00, height 1.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 1.67 tiles further from the camera, is other page0 geometry (GraniteCave_B1F), so the line shows that surface rather than the sky/void. 65 findings of this kind in a group here (x 21.1-24.0, z 11.0-13.0); this is the most visible one. at tile 23.25, 11.00 (height 1.00)
 - CONFIRMED geometry (t_junction, page0): Map tile about 23, 14 (x, row; drawn at x 23.62, z 15.12, height 0.38). T-junction between page0 and page0 along 0.87 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 0.70 tiles further from the camera, is other page0 geometry (GraniteCave_B1F), so the line shows that surface rather than the sky/void. 4 findings of this kind in a group here (x 23.0-24.0, z 14.2-15.1); this is the most visible one. at tile 23.62, 15.12 (height 0.38)
-- note: GraniteCave_B1F_01: asked (18,6), player at map 24:9 (18,6) - a map script moved them
+- note: GraniteCave_B1F_01: asked (18,6), player at map 24:9 (18,6) - the player ended up elsewhere (a map script, a cracked floor, or the warp limit of row 127)

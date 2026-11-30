@@ -3,11 +3,6 @@
   (close-up on the test machine: `PetalburgCity_House1_00.hole0.jpg`)
   (close-up on the test machine: `PetalburgCity_House1_00.hole1.jpg`)
   (close-up on the test machine: `PetalburgCity_House1_00.hole2.jpg`)
-- SUSPECTED flat area with no texture detail at stop 0: 28224 px, box (696,528)-(1128,672) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 6912 px, box (1008,360)-(1152,408) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 4608 px, box (816,360)-(912,408) in the picture
-  (close-up on the test machine: `PetalburgCity_House1_00.sus0_flat.jpg`)
-  (close-up on the test machine: `PetalburgCity_House1_00.sus1_flat.jpg`)
 - CONFIRMED geometry (gap_hole, -): Gap test hole in PetalburgCity_House1_00 (1 px at [470, 521, 471, 522]). Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_2.models (model, cells 0,5 0,6, height 0.67/1.33). at tile -0.08, 6.00 (height 2.04)
 - CONFIRMED geometry (gap_hole, -): Gap test hole in PetalburgCity_House1_00 (1 px at [469, 524, 470, 525]). Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_2.models (model, cells 0,5 0,6, height 0.67/1.33). at tile -0.08, 6.05 (height 2.04)
 - CONFIRMED geometry (gap_hole, -): Gap test hole in PetalburgCity_House1_00 (1 px at [468, 527, 469, 528]). Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_2.models (model, cells 0,5 0,6, height 0.67/1.33). at tile -0.08, 6.10 (height 2.04)

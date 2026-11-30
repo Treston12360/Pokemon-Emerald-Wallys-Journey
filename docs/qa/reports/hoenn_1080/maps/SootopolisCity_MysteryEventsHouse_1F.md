@@ -3,11 +3,6 @@
   (close-up on the test machine: `SootopolisCity_MysteryEventsHouse_1F_00.hole0.jpg`)
   (close-up on the test machine: `SootopolisCity_MysteryEventsHouse_1F_00.hole1.jpg`)
   (close-up on the test machine: `SootopolisCity_MysteryEventsHouse_1F_00.hole2.jpg`)
-- SUSPECTED flat area with no texture detail at stop 0: 3456 px, box (1128,552)-(1200,600) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 2880 px, box (624,360)-(696,408) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 2304 px, box (936,360)-(984,408) in the picture
-  (close-up on the test machine: `SootopolisCity_MysteryEventsHouse_1F_00.sus0_flat.jpg`)
-  (close-up on the test machine: `SootopolisCity_MysteryEventsHouse_1F_00.sus1_flat.jpg`)
 - CONFIRMED geometry (gap_hole, -): Gap test hole in SootopolisCity_MysteryEventsHouse_1F_00 (1 px at [467, 563, 468, 564]). Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 15_13.models (model, cells 0,6, height 1.33). at tile -0.08, 6.73 (height 2.04)
 - CONFIRMED geometry (gap_hole, -): Gap test hole in SootopolisCity_MysteryEventsHouse_1F_00 (1 px at [466, 566, 467, 567]). Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 15_13.models (model, cells 0,6, height 1.33). at tile -0.08, 6.78 (height 2.04)
 - CONFIRMED geometry (gap_hole, -): Gap test hole in SootopolisCity_MysteryEventsHouse_1F_00 (1 px at [465, 569, 466, 570]). Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 15_13.models (model, cells 0,6 0,7, height 0.67/1.33). at tile -0.08, 6.83 (height 2.04)

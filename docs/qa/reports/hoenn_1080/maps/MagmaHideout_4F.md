@@ -1,15 +1,6 @@
 # MagmaHideout_4F (warp 24 91)
-- SUSPECTED flat area with no texture detail at stop 0: 105984 px, box (744,720)-(1392,1080) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 1728 px, box (648,288)-(720,312) in the picture
-  (close-up on the test machine: `MagmaHideout_4F_00.sus0_flat.jpg`)
-  (close-up on the test machine: `MagmaHideout_4F_00.sus1_flat.jpg`)
-- SUSPECTED flat area with no texture detail at stop 2: 29376 px, box (312,840)-(1368,888) in the picture
-- SUSPECTED flat area with no texture detail at stop 2: 8064 px, box (1008,360)-(1176,480) in the picture
-- SUSPECTED flat area with no texture detail at stop 2: 6336 px, box (936,264)-(1152,336) in the picture
-  (close-up on the test machine: `MagmaHideout_4F_02.sus0_flat.jpg`)
-  (close-up on the test machine: `MagmaHideout_4F_02.sus1_flat.jpg`)
-- SUSPECTED flat area with no texture detail at stop 3: 5184 px, box (504,888)-(720,912) in the picture
-  (close-up on the test machine: `MagmaHideout_4F_03.sus0_flat.jpg`)
+- SUSPECTED pure black area inside the scene at stop 0: 190 px, box (64,609)-(85,641) in the picture
+  (close-up on the test machine: `MagmaHideout_4F_00.sus0_black.jpg`)
 - CONFIRMED geometry (crack, models): Map tile about 6, 23 (x, row; drawn at x 6.25, z 25.38, height 1.38). Gap of 0.0098 tiles between models and page0, along 0.50 tiles: the two surfaces meet but their edges are not joined, so a line of background 2.0 px wide at 4K (1.0 at 1080p) at normal zoom. Behind the gap, 0.10 tiles further from the camera, is other page0 geometry (MagmaHideout_4F), so the line shows that surface rather than the sky/void. 4 findings of this kind in a group here (x 5.0-6.2, z 23.4-25.4); this is the most visible one. at tile 6.25, 25.38 (height 1.38)
 - CONFIRMED geometry (crack, models): Map tile about 7, 4 (x, row; drawn at x 7.00, z 5.12, height 0.50). Gap of 0.0098 tiles between models and page0, along 0.50 tiles: the two surfaces meet but their edges are not joined, so a line of background 2.0 px wide at 4K (1.0 at 1080p) at normal zoom. Behind the gap, 0.01 tiles further from the camera, is other page0 geometry (MagmaHideout_4F), so the line shows that surface rather than the sky/void. at tile 7.00, 5.12 (height 0.50)
 - CONFIRMED geometry (crack, models): Map tile about 41, 15 (x, row; drawn at x 41.00, z 16.12, height 0.50). Gap of 0.0098 tiles between models and page0, along 0.50 tiles: the two surfaces meet but their edges are not joined, so a line of background 2.0 px wide at 4K (1.0 at 1080p) at normal zoom. Behind the gap, 0.01 tiles further from the camera, is other page0 geometry (MagmaHideout_4F), so the line shows that surface rather than the sky/void. at tile 41.00, 16.12 (height 0.50)

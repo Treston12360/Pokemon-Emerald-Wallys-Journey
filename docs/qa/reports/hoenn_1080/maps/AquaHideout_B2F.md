@@ -1,26 +1,6 @@
 # AquaHideout_B2F (warp 24 25)
-- SUSPECTED flat area with no texture detail at stop 0: 7488 px, box (888,312)-(912,624) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 5760 px, box (0,480)-(96,648) in the picture
-- SUSPECTED flat area with no texture detail at stop 0: 4032 px, box (1752,936)-(1920,960) in the picture
-  (close-up on the test machine: `AquaHideout_B2F_00.sus0_flat.jpg`)
-  (close-up on the test machine: `AquaHideout_B2F_00.sus1_flat.jpg`)
-- SUSPECTED flat area with no texture detail at stop 1: 9216 px, box (1536,1008)-(1920,1032) in the picture
-- SUSPECTED flat area with no texture detail at stop 1: 5760 px, box (1824,480)-(1920,648) in the picture
-- SUSPECTED flat area with no texture detail at stop 1: 5760 px, box (360,768)-(600,792) in the picture
-  (close-up on the test machine: `AquaHideout_B2F_01.sus0_flat.jpg`)
-  (close-up on the test machine: `AquaHideout_B2F_01.sus1_flat.jpg`)
 - **CONFIRMED hole** at stop 2 (player at tile 15,15): 1 spot(s), 77 pixels where nothing was drawn (sky/void shows through). Largest: 77px at (1434,122)
   ![AquaHideout_B2F_02 hole 0](../img/AquaHideout_B2F_02.hole0.jpg)
-- SUSPECTED flat area with no texture detail at stop 2: 8064 px, box (1584,528)-(1920,552) in the picture
-- SUSPECTED flat area with no texture detail at stop 2: 5760 px, box (168,384)-(408,408) in the picture
-- SUSPECTED flat area with no texture detail at stop 2: 4608 px, box (672,384)-(864,408) in the picture
-  (close-up on the test machine: `AquaHideout_B2F_02.sus0_flat.jpg`)
-  (close-up on the test machine: `AquaHideout_B2F_02.sus1_flat.jpg`)
-- SUSPECTED flat area with no texture detail at stop 3: 10944 px, box (1392,528)-(1848,552) in the picture
-- SUSPECTED flat area with no texture detail at stop 3: 10368 px, box (1488,936)-(1920,960) in the picture
-- SUSPECTED flat area with no texture detail at stop 3: 5760 px, box (0,384)-(240,408) in the picture
-  (close-up on the test machine: `AquaHideout_B2F_03.sus0_flat.jpg`)
-  (close-up on the test machine: `AquaHideout_B2F_03.sus1_flat.jpg`)
 - CONFIRMED geometry (crack, models): Map tile about 15, 16 (x, row; drawn at x 15.00, z 16.28, height 0.02). Gap of 0.0215 tiles between models and models, along 0.50 tiles: the two surfaces meet but their edges are not joined, so a line of background 4.3 px wide at 4K (2.2 at 1080p) at normal zoom. Covered from 2 of 5 usual camera angles. Through the gap one sees the other surface itself (it goes on behind the edge, 0.017 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. at tile 15.00, 16.28 (height 0.02)
 - CONFIRMED geometry (crack, models): Map tile about 24, 16 (x, row; drawn at x 24.00, z 16.28, height 0.02). Gap of 0.0215 tiles between models and models, along 0.50 tiles: the two surfaces meet but their edges are not joined, so a line of background 4.3 px wide at 4K (2.2 at 1080p) at normal zoom. Covered from 2 of 5 usual camera angles. Through the gap one sees the other surface itself (it goes on behind the edge, 0.017 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. at tile 24.00, 16.28 (height 0.02)
 - CONFIRMED geometry (crack, models): Map tile about 23, 17 (x, row; drawn at x 23.50, z 17.27, height 0.02). Gap of 0.0156 tiles between models and models, along 0.48 tiles: the two surfaces meet but their edges are not joined, so a line of background 3.1 px wide at 4K (1.6 at 1080p) at normal zoom. Covered from 3 of 5 usual camera angles. Through the gap one sees the other surface itself (it goes on behind the edge, 0.012 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 2 findings of this kind in a group here (x 23.5-23.5, z 17.3-18.4); this is the most visible one. at tile 23.50, 17.27 (height 0.02)
