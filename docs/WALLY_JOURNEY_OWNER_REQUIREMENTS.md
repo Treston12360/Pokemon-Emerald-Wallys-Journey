@@ -2078,3 +2078,6 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   sheets** - Brennan downloads them from The Spriters Resource ("Hero (M/F) Overworld", Pokemon Black/White, asset
   34024). **Nate and Rosa surfing: DiegoWT's surf frames** (his B2W2 sheet has none; the arms-out rows are DiegoWT's
   "Wobble"). Acro bike / watering / field move gaps: **"Keep searching first"** before deciding.
+- 2026-11-29 18:13 Brennan (Prism, Hilbert/Hilda surfing, after pictures 39/40): "whatever you think is best we can
+  choose." Claude's pick: **DiegoWT's surfing frames for Hilbert and Hilda**, the same as Nate and Rosa (Black/White's
+  own sheet has no surfing frames), so all four Unova outfits surf the same way. Still open: DiegoWT's terms.
