@@ -2051,3 +2051,7 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   sides/backs - "Keep as the reference does, For now we will keep as reference does, we can add it as a task to give
   examples of what a real 3D tree may look like at a later time". Fix scope: "Player-visible first" (what players
   can see at the three Options camera angles; issues only seen from test angles listed separately for later).
+- 2026-11-30 08:11 Brennan on fix A's new wall (Route 115 east edge, seen from Route 116; marked picture): "Make this
+  [a beach]. So that it flows together nicely instead of it looking like the ground is way above the water." -
+  confirmed: "Sandy beach slope" (a gentle slope of Route 115's own beach sand down into the sea instead of the
+  upright wall).

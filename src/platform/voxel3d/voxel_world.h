@@ -62,6 +62,7 @@ typedef struct
     int width, height;
     bool indoor;
     bool underground; // a cave (MAP_TYPE_UNDERGROUND): drawn closed in like indoors, no sky or belt
+    bool route;       // MAP_TYPE_ROUTE or MAP_TYPE_OCEAN_ROUTE (Project QA: a plain edge over the sea is a beach)
     bool sky;         // under the sky (town, city, route, ocean route: the 2D game's seasons and day light)
     bool flatModels;  // its models lit as its floor, not by the sun's facing (caves; the Sootopolis Gym's ice walls)
     /* Pixels the map stands over its base here, the way it was reached: what

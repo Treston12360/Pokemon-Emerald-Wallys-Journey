@@ -2764,6 +2764,46 @@ static void EdgeOverBelt(VoxelBuilder *b, const VoxelMapInstance *inst, int x, i
                 x, y, d, nx, ny, (int)overWater, wl, beltTop, top, h[0], h[1], h[2], h[3], h[4]);
     if (top <= beltTop + 0.05f)
         return;
+    /* Brennan 2026-11-30 08:11 (fix A's new wall on Route 115's east edge over the sea: "Make this [a beach]. So that
+     * it flows together nicely instead of it looking like the ground is way above the water"; "Sandy beach slope"):
+     * on a route, a plain edge tile (no relief cell) over the sea on the west or east edge goes down to the water as a
+     * slope of the beach's own sand (General metatile 0x124, Route 115's beach), not an upright wall. It runs from the
+     * edge's height to a little under the water's surface, twice as far out as it drops; one tile of sand art per
+     * tile of slope (crisp, never stretched); each point drawn as far south as it is high, as everything is.
+     * WJPC_EDGE_BEACH_OLD=1: the wall, as before. */
+    {
+        static int sBeachOld = -1;
+        float su0, sv0, su1, sv1;
+        if (sBeachOld < 0)
+            sBeachOld = getenv("WJPC_EDGE_BEACH_OLD") != NULL;
+        if (!sBeachOld && grid == NULL && overWater && inst->route && (d == 2 || d == 3)
+         && MetatileUV(b, 0x124, &su0, &sv0, &su1, &sv1))
+        {
+            const float water = beltTop + 1.0f, foot = water - 0.3f, drop = top - foot, run = 2.0f * drop;
+            const float ex = d == 3 ? (float)x + 1.0f : (float)x, dir = d == 3 ? 1.0f : -1.0f;
+            const unsigned steps = (unsigned)ceilf(run - 1e-3f);
+            for (unsigned i = 0; i < steps; ++i)
+            {
+                float s0 = (float)i, s1 = fminf((float)(i + 1), run);
+                float h0 = top - drop * s0 / run, h1 = top - drop * s1 / run;
+                float ua = su0, ub = su0 + (su1 - su0) * (s1 - s0);
+                float x0 = ex + dir * s0, x1 = ex + dir * s1;
+                if (d == 3)
+                    VoxelBuilder_Quad(b,
+                        &(VoxelVertex){x0, h0, (float)y + h0,        ua, sv0, SHADE_TOP},
+                        &(VoxelVertex){x1, h1, (float)y + h1,        ub, sv0, SHADE_TOP},
+                        &(VoxelVertex){x1, h1, (float)y + 1.0f + h1, ub, sv1, SHADE_TOP},
+                        &(VoxelVertex){x0, h0, (float)y + 1.0f + h0, ua, sv1, SHADE_TOP});
+                else
+                    VoxelBuilder_Quad(b,
+                        &(VoxelVertex){x1, h1, (float)y + h1,        ub, sv0, SHADE_TOP},
+                        &(VoxelVertex){x0, h0, (float)y + h0,        ua, sv0, SHADE_TOP},
+                        &(VoxelVertex){x0, h0, (float)y + 1.0f + h0, ua, sv1, SHADE_TOP},
+                        &(VoxelVertex){x1, h1, (float)y + 1.0f + h1, ub, sv1, SHADE_TOP});
+            }
+            return;
+        }
+    }
     face = VoxelRelief_FaceTile(inst);
     /* beside the drawn belt's terraces, its rock (one mountain): the drawn map's cliff face - not for a coast over
      * the sea, which is this map's own cliff (Q10 below) */

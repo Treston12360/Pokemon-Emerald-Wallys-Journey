@@ -634,6 +634,7 @@ static void FillInstance(VoxelMapInstance *inst, const struct MapHeader *header,
     inst->indoor = header->mapType == MAP_TYPE_INDOOR
                 || header->mapType == MAP_TYPE_SECRET_BASE;
     inst->underground = header->mapType == MAP_TYPE_UNDERGROUND;
+    inst->route = header->mapType == MAP_TYPE_ROUTE || header->mapType == MAP_TYPE_OCEAN_ROUTE;
     inst->sky = header->mapType == MAP_TYPE_TOWN || header->mapType == MAP_TYPE_CITY
              || header->mapType == MAP_TYPE_ROUTE || header->mapType == MAP_TYPE_OCEAN_ROUTE;
     /* Brennan 2026-11-24 14:28 ("Fawaway island all looks 2D", "birth island still looks 2D", "Naval rock exterior
