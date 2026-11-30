@@ -201,7 +201,7 @@ static const u8 *const sTransferredToPCMessages[] =
 
 
 static const u8 sText_RivalsName[] = _("Rival's Name?");
-static const u8 sText_AlphabetUpperLower[] = _("AbcdefghijklmnopqrstuvwxyZabcdefghijklmnopqrstuvwxyz!");
+static const u8 sText_AlphabetUpperLower[] = _("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!");
 
 static const struct BgTemplate sBgTemplates[] =
 {
@@ -291,10 +291,10 @@ static const u8 sKeyboardChars[KBPAGE_COUNT][KBROW_COUNT][KBCOL_COUNT] = {
         __("tuvwxyz "),
     },
     [KEYBOARD_LETTERS_UPPER] = {
-        __("Abcdef ."),
-        __("Ghijkl ,"),
-        __("Mnopqrs "),
-        __("Tuvwxyz "),
+        __("ABCDEF ."),
+        __("GHIJKL ,"),
+        __("MNOPQRS "),
+        __("TUVWXYZ "),
     },
     [KEYBOARD_SYMBOLS] = {
         __("01234   "),

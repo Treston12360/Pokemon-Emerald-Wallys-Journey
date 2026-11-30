@@ -1,0 +1,239 @@
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+press A 2
+wait 38
+wait 20
+shot n0.ppm
+press R 2
+wait 8
+press A 2
+wait 14
+wait 40
+shot n1.ppm
+press D 2
+wait 8
+press D 2
+wait 8
+press R 2
+wait 8
+press R 2
+wait 8
+press R 2
+wait 8
+press R 2
+wait 8
+press A 2
+wait 14
+press U 2
+wait 8
+press U 2
+wait 8
+press L 2
+wait 8
+press A 2
+wait 14
+press D 2
+wait 8
+press D 2
+wait 8
+press L 2
+wait 8
+press L 2
+wait 8
+press L 2
+wait 8
+press A 2
+wait 14
+press A 2
+wait 14
+press U 2
+wait 8
+press U 2
+wait 8
+press L 2
+wait 8
+press A 2
+wait 14
+press D 2
+wait 8
+press D 2
+wait 8
+press R 2
+wait 8
+press A 2
+wait 14
+wait 30
+shot n2.ppm
+quit

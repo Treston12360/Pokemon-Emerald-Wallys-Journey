@@ -2128,4 +2128,8 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
 - 2026-11-29 20:05 Brennan (Project Prism): "thats fine, if anything we can reattack the missing ones after we get
   everything completed and ready for the main build" - the trainers/frames with no source found are revisited at the
   end, before the main build; until then they keep today's.
-
+- 2026-11-29 19:38 Brennan (Project Polish): "add this fix into project polish, when naming a pokemon the first letter
+  always makes itself lowercase even when you try uppercase. prioritize this and publish once fixed." - POL-68: the
+  capital keyboard page types capitals again (ec06267d had lowered it); v0.12.5 published 19:4x (build 19e9eb63fff0,
+  the .exe checked under Wine: "Brennan"). 19:40: "after fixing and
+  publishing, continue on project prism from where you left off".
