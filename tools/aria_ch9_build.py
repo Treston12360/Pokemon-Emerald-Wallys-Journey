@@ -148,8 +148,9 @@ T = {
              "Transfers like this are handled quietly. The fewer people who know something like that is being moved, the safer it is.",
              "The paperwork's done. You just need to be the one to collect it. Only a Champion can enter the vault."],
  'GotPass': ["{PLAYER} received the Transfer Pass from Dr. Varnell."],
- # LOCKED (owner 2026-11-29)
- 'Var10b2': ["This is the last piece. Once I have it, everything can finally be made right."],
+ # first page: the secret door directions (owner OK 2026-11-30); last page LOCKED (owner 2026-11-29)
+ 'Var10b2': ["The vault door is hidden in the Hall of Fame. Left wall, beside the middle pillar. Hold the pass up to the panel there.",
+             "This is the last piece. Once I have it, everything can finally be made right."],
  'Var10bAfter': ["The Indigo Plateau is past Victory Road. Good luck, {PLAYER}."],
 }
 CALL8B = ["The Mansion readings you sent are fascinating.",

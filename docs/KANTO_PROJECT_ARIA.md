@@ -241,8 +241,9 @@ Pokémon Center**, not at home. PokéNav: Varnell, a little too eager, sends a t
   checks the transfer, finds the signature fake → calls Blue. (Whose name is forged: Oak proposed; **still open**.)
 - **Secret door (owner 2026-11-30):** the vault door is a **hidden scanner in a plain wall panel** of the Hall of
   Fame. In 10b Varnell tells you which panel (left wall, beside the middle pillar). You walk up, press A, the panel
-  scans your pass and the wall slides open (the wall tiles turn into a doorway). Varnell's directions line is DRAFT
-  and goes **before** his locked last line.
+  scans your pass and the wall slides open (the wall tiles turn into a doorway). Varnell's directions line (owner OK 2026-11-30):
+  "The vault door is hidden in the Hall of Fame. Left wall, beside the middle pillar. Hold the pass up to the panel
+  there." It goes **right before** his locked last line.
 - **Vault case labels (owner 2026-11-30): yes** — each sealed case has a short label of what the League seized
   from Rocket (DRAFT lines, owner approves).
 

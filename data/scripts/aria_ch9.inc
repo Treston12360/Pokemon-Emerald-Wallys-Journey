@@ -329,6 +329,10 @@ Aria_Ch9_Text_GotPass::
 	.string "from Dr. Varnell.$"
 
 Aria_Ch9_Text_Var10b2::
+	.string "The vault door is hidden in the Hall\n"
+	.string "of Fame. Left wall, beside the\l"
+	.string "middle pillar. Hold the pass up to\l"
+	.string "the panel there.\p"
 	.string "This is the last piece. Once I have\n"
 	.string "it, everything can finally be made\l"
 	.string "right.$"
