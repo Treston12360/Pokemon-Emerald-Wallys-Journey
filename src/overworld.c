@@ -682,9 +682,43 @@ static void LoadCurrentMapData(void)
     gMapHeader.mapLayout = GetMapLayout(gMapHeader.mapLayoutId);
 }
 
+// WJ (save compatibility, 2026-11-30): the save keeps the layout NUMBER the player stood in. New layouts added
+// to the middle of layouts.json (ch. 11's vault in v0.12.8) shift every later number, so a save from an older
+// version could load a neighbour's layout. Only the layouts that scripts/code really swap in (setmaplayoutindex,
+// Trainer Tower floors) may differ from the map's own; anything else falls back to the map's own layout.
+static bool8 IsSwappedInLayout(u16 mapLayoutId)
+{
+    static const u16 sSwapped[] = {
+        LAYOUT_LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB_WITH_TABLE, LAYOUT_ROUTE111_NO_MIRAGE_TOWER, LAYOUT_ROUTE130,
+        LAYOUT_ROUTE130_MIRAGE_ISLAND, LAYOUT_ROUTE131_SKY_PILLAR, LAYOUT_SEAFOAM_ISLANDS_B3F_CURRENT_STOPPED,
+        LAYOUT_SEAFOAM_ISLANDS_B4F_CURRENT_STOPPED, LAYOUT_SEVEN_ISLAND_HOUSE_ROOM1_DOOR_OPEN,
+        LAYOUT_SHOAL_CAVE_HIGH_TIDE_ENTRANCE_ROOM, LAYOUT_SHOAL_CAVE_HIGH_TIDE_INNER_ROOM,
+        LAYOUT_SHOAL_CAVE_LOW_TIDE_ENTRANCE_ROOM, LAYOUT_SHOAL_CAVE_LOW_TIDE_INNER_ROOM, LAYOUT_SKY_PILLAR_1F_CLEAN,
+        LAYOUT_SKY_PILLAR_2F_CLEAN, LAYOUT_SKY_PILLAR_3F_CLEAN, LAYOUT_SKY_PILLAR_4F_CLEAN, LAYOUT_SKY_PILLAR_5F_CLEAN,
+        LAYOUT_SKY_PILLAR_TOP_CLEAN, LAYOUT_SOOTOPOLIS_CITY_LEGENDS_BATTLE,
+        LAYOUT_SOOTOPOLIS_CITY_MYSTERY_EVENTS_HOUSE_1F_STAIRS_UNBLOCKED, LAYOUT_THREE_ISLAND_DUNSPARCE_TUNNEL_DUG_OUT,
+        LAYOUT_TRAINER_TOWER_ROOF,
+        LAYOUT_TRAINER_TOWER_1F, LAYOUT_TRAINER_TOWER_1F_DOUBLES, LAYOUT_TRAINER_TOWER_1F_KNOCKOUT,
+        LAYOUT_TRAINER_TOWER_2F, LAYOUT_TRAINER_TOWER_2F_DOUBLES, LAYOUT_TRAINER_TOWER_2F_KNOCKOUT,
+        LAYOUT_TRAINER_TOWER_3F, LAYOUT_TRAINER_TOWER_3F_DOUBLES, LAYOUT_TRAINER_TOWER_3F_KNOCKOUT,
+        LAYOUT_TRAINER_TOWER_4F, LAYOUT_TRAINER_TOWER_4F_DOUBLES, LAYOUT_TRAINER_TOWER_4F_KNOCKOUT,
+        LAYOUT_TRAINER_TOWER_5F, LAYOUT_TRAINER_TOWER_5F_DOUBLES, LAYOUT_TRAINER_TOWER_5F_KNOCKOUT,
+        LAYOUT_TRAINER_TOWER_6F, LAYOUT_TRAINER_TOWER_6F_DOUBLES, LAYOUT_TRAINER_TOWER_6F_KNOCKOUT,
+        LAYOUT_TRAINER_TOWER_7F, LAYOUT_TRAINER_TOWER_7F_DOUBLES, LAYOUT_TRAINER_TOWER_7F_KNOCKOUT,
+        LAYOUT_TRAINER_TOWER_8F, LAYOUT_TRAINER_TOWER_8F_DOUBLES, LAYOUT_TRAINER_TOWER_8F_KNOCKOUT,
+    };
+    u32 i;
+    for (i = 0; i < ARRAY_COUNT(sSwapped); i++)
+        if (sSwapped[i] == mapLayoutId)
+            return TRUE;
+    return FALSE;
+}
+
 static void LoadSaveblockMapHeader(void)
 {
     gMapHeader = *Overworld_GetMapHeaderByGroupAndId(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum);
+    if (gSaveBlock1Ptr->mapLayoutId != gMapHeader.mapLayoutId && !IsSwappedInLayout(gSaveBlock1Ptr->mapLayoutId))
+        gSaveBlock1Ptr->mapLayoutId = gMapHeader.mapLayoutId;
     gMapHeader.mapLayout = GetMapLayout(gSaveBlock1Ptr->mapLayoutId);
 }
 

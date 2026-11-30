@@ -28,6 +28,11 @@ Owner's handoff list for the Kanto expansion. To hand work to any AI, say:
 7. Credit: the Kanto-in-Emerald port follows Pokémon Crossroads (github.com/eonlynx/pokecrossroads,
    Beta 1.4, permission from eonlynx). Read their code for each step; don't copy files wholesale — we are
    on pokeemerald-expansion 1.17.2, they are on a newer snapshot.
+8. **New maps/layouts are APPENDED, never inserted** (learned 2026-11-30): a save keeps the layout *number*
+   and the 3D data (`pc_data/voxel/buildings.bin`) is keyed by it, so inserting into `layouts.json` shifts every
+   later layout. Append to the end of `layouts.json` and to the end of the map group. (Ch. 11's vault was
+   inserted after the Hall of Fame in v0.12.8; `LoadSaveblockMapHeader` in `src/overworld.c` now falls back to
+   the map's own layout when a save's number isn't one scripts really swap in.)
 
 ## Phase 1 — Get Kanto into the Emerald build (port from Crossroads)
 

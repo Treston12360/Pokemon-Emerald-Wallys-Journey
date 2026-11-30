@@ -170,8 +170,8 @@ def bay_map():
     open(os.path.join(d, 'border.bin'), 'wb').write(struct.pack('<4H', *([0x20a] * 4)))
     lp = os.path.join(ROOT, 'data/layouts/layouts.json'); L = json.load(open(lp))
     if not any(l and l.get('id') == LAYOUT for l in L['layouts']):
-        i = [k for k, l in enumerate(L['layouts']) if l and l.get('id') == 'LAYOUT_FIVE_ISLAND_ROCKET_WAREHOUSE'][0]
-        L['layouts'].insert(i + 1, {
+        # APPENDED at the very end: inserting shifts every later layout id (saves store it; the 3D data is keyed by it)
+        L['layouts'].append({
             "id": LAYOUT, "name": MAP + "_Layout", "width": W, "height": H, "border_width": 2, "border_height": 2,
             "primary_tileset": "gTileset_AriaBayGeneral", "secondary_tileset": "gTileset_AriaBayFacility",
             "border_filepath": "data/layouts/%s/border.bin" % MAP,
