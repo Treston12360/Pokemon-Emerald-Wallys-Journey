@@ -45,6 +45,13 @@ def stops(L):
                 out.append({'x': x, 'y': y, 'grid': [gx, gy], 'passable': True})
             else:
                 out.append({'x': gx, 'y': gy, 'grid': [gx, gy], 'passable': False})
+    # `warp` (SetWarpDestination) takes x and y as s8 (-128..127): a stop past row/column 127 cannot be warped to.
+    # Such stops move to 127; the picture still shows about 12 rows south of the player (Route 111/119: rows to 139).
+    for s in out:
+        if s['x'] > 127 or s['y'] > 127:
+            s['x'], s['y'] = min(s['x'], 127), min(s['y'], 127)
+            s['clamped'] = True
+            s['passable'] = (G[s['y']][s['x']] >> 10) & 3 == 0
     uniq, seen = [], set()
     for s in out:
         if (s['x'], s['y']) not in seen:

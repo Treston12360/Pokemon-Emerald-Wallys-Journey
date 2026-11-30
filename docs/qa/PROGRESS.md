@@ -44,3 +44,14 @@
   sealed chamber, island caves) done with gap test v3: no false cave holes; Victory Road 1F two small holes.
   SUSPECTED lighting: in the Abandoned Ship cabins every wall top glows bright white (light blown out along the
   edges). Cave batches 14-16 re-running now.
+- 00:53 Batches 14-16 re-run cleanly, 20-22 done (Magma/Aqua hideouts, Mirage Tower, Artisan Cave, Safari Zone,
+  Southern Island, Battle Frontier west). New holes: Artisan Cave B1F tiles 16-17, row 28 (1,471 px); Mt Pyre
+  summit tiles 19, row 15 and the far ring south of it (up to 1,461 px); Mt Pyre 2F-6F small holes at the same
+  model column (x 12) on every floor; Petalburg Woods between trees tiles 13-14, row 1 (~700 px); Safari Zone
+  Northwest tiles 19-20, rows 4-5 (463 px) and South tiles 24-25, row 4 (190 px); Southern Island inside, tree
+  tiles at rows 1-2. Helper's mesh explanations group the holes into patterns (map edge with no wall down to the
+  far ring; height steps at seams between maps with no face; raised ground with no back face; steps inside the
+  far ring that do not meet; missing side faces at cliff corners; a missing ground tile) - see geom/patterns.md.
+- `warp` takes x and y as s8 (`SetWarpDestination` in src/overworld.c), so rows past 127 (Route 111, Route 119:
+  140 rows) cannot be warped to; those stops are now planned at row 127 (the picture still shows ~12 rows south)
+  and run after the main pass.

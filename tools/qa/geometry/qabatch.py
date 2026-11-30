@@ -603,7 +603,10 @@ def summary(out, extra_problems=()):
                 f['px'] = int(f['text'].split(' (', 1)[1].split(' px', 1)[0])
             except (IndexError, ValueError):
                 f['px'] = 0
-    big = sorted([f for f in allf if f['check'] == 'gap_hole' and f.get('px', 0) >= 20], key=lambda f: -f['px'])
+    # edge areas in caves/rooms (map groups other than 0) are the space beyond the room: INFO, not in the top list
+    big = sorted([f for f in allf if f['check'] == 'gap_hole' and f.get('px', 0) >= 20
+                  and not ('Gap test edge area' in f['text'] and not f['map'].startswith('0_'))
+                  and 'covers this spot' not in f['text']], key=lambda f: -f['px'])
     rest = sorted([f for f in allf if f['check'] != 'gap_hole'], key=lambda f: -eff(f))
     allf = big + rest
     L = ['# Project QA - geometry summary\n']
