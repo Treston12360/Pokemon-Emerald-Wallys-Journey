@@ -2101,3 +2101,7 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   Lt. Surge, Erika, Sabrina, Blaine, Giovanni, Janine, Blue, Lance and Red (official; they replace fan-made Red/Blue).
   For trainers not in Black/White or B2W2 (Koga, Bruno, ~30 older jobs): **"Use the older DS ones"** - Diamond/Pearl or
   HeartGold/SoulSilver pictures where they exist (picture 46).
+- 2026-11-29 19:0x Brennan (Prism, mismatch check after pictures 48/49): **Nate, Rosa, Hilbert, Hilda: "DiegoWT's
+  (match the rest)"** - his Gen 4-style sets for all actions (replaces the official BW/B2W2 sheets chosen earlier,
+  which are drawn bigger than every other new sprite). Outfits that would stay small (GBA) or be part GBA: **"show me
+  example of this then i can choose"**.
