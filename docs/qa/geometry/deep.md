@@ -32,6 +32,24 @@ further south on screen.
   So one game run with `WJPC_EDGE_DUMP=1` standing near the Route 115/116 corner tells which: no line at all for
   Route 115 x 39, rows 52-79 means these flat tree tiles have no relief cell and the wall is never tried.
   Crops: `crops/b06_Route116_00_edge_area_329_0.png`, `crops/b06_Route116_03_edge_area_376_0.png`.
+- **Now checked with a game run (2026-11-30, `/home/claude/qa/edgedump/out.log`, `WJPC_EDGE_DUMP=1`, standing on
+  Route 115): Route 115's east edge at x 39, rows 51-79, has no relief cell (`grid == NULL`), so `EdgeOverBelt`
+  returns before it tries any wall.** How the log lines were tied to Route 115 (from the code, no guessing about
+  which map a line is): the numbers in the EDGE lines are **world** tiles (`EmitSeamSkirt` compares them with
+  `inst->originX/originY`). The log holds several map builds one after another; each prints its edge tiles chunk
+  by chunk (8 x 8 tiles, every chunk of the map is built). Two builds sit at world origin (0, 0): the first (log
+  lines 20-737) runs down to row 139, so it is a 140-row map, Route 111 (its x 39 lines, e.g. `EDGELAND 39 52 d3
+  ... beltTop 4.00`, are Route 111's east edge, not Route 115's); the second (lines 1606-1955) is 40 wide with its
+  north row at y 0 and its west edge printed for rows 8-79, i.e. Route 115 (its dump `.origin` is 0 0; Rustboro's
+  west edge follows from row 80 on). In that second build the east edge x 39 prints lines only for rows 40-50.
+  Rows 0-39 print nothing because Route 114 (built at 40, -40) stands beside them (a seam, no edge wall wanted).
+  **Rows 51-79 print nothing although nothing stands east of them** (Route 116 starts at row 80) and the same
+  chunks print the west edge's rows: `EdgeOverBelt` was called there and returned silently. Its only silent
+  returns are `WJPC_EDGE_OPEN` (not set: the run built walls elsewhere), south side with `WJPC_EDGE_SOUTH_OLD` (this
+  is the east side) and **`grid == NULL`**: `VoxelRelief_Cell` found no relief cell for those tiles. So the wall is
+  never tried; it is not a wall that is built too low or in the wrong place. This matches the stripe (the
+  pictures show it for rows 52-79; the log says row 51 has no relief cell either; whether row 51 shows a gap in
+  a picture was not checked).
 - The **4 small dots** on each of the same pictures (along a diagonal, a few pixels each) are a different thing:
   small openings **inside the belt itself** north of Route 116 (belt tiles x 5-12, rows -4 to -11, where the belt's
   sea at height -1 steps up to land at height 0 along a diagonal coast). There the belt's sloped pieces and its
@@ -181,8 +199,9 @@ height-3 ground drawn at z 29-30 is map row 26, and the height-2 ground drawn at
 ### Smaller ones (batches 00, 05)
 - **Route 113 (0_28), Route113_04 (14 px line):** inside the belt east of the map (belt cells 58-59, z 22-23, height
   2). Two belt pieces meant to share a corner have it at **2.002 and 2.000** (corners (58, 2.002, 23.002) and
-  (58, 2, 23.002); also (59, 2.001, 23.001)): the belt's corners here are **off the game's 1/512 grid by 1/512**,
-  leaving a hairline crack 0.002 tiles wide along z 23. **CONFIRMED** (mesh empty on 14 of 30 box pixels).
+  (58, 2, 23.002); also (59, 2.001, 23.001)). The game rounds the belt to 1/512 tile when it draws it, and these
+  two still land **exactly 1/512 tile apart** after rounding (re-checked with the rounding, see the note on the
+  belt dump below), leaving a hairline crack along z 23. **CONFIRMED** (mesh empty on 14 of 30 box pixels).
 - **Mauville City (0_2), MauvilleCity_02 (3 px, top left):** inside the belt north-west of the map (belt cells -13..-12,
   z -11..-10, height 0.8-1.3): two belt slope pieces touch only at the corner (-12, 1.17, -10.1) and open into a
   thin wedge, 0.21 tiles across the line of sight. **CONFIRMED** empty.
@@ -425,3 +444,58 @@ the camera.)
   design question (not verified against the original game).
 - Trade Center (31 px at tiles 10-11 row 7), Battle Pyramid squares (up to 6 px), Trick House puzzles, Secret Bases
   and Contest Halls: small openings along models, **CONFIRMED** empty in the mesh, not traced.
+
+### Battle Frontier rooms re-run (26_15-26_38, one room per game run; results `frontier.json` / `frontier.md`)
+- **22 of the 24 rooms checked** (geometry and gap-test holes). Two could not be: **Battle Tower Multi Partner
+  Room** (26_15: the picture is black and the room is not in the mesh dump) and **Battle Pike Room Normal** (26_37:
+  no picture at all, not in the dump). Both hang without a challenge running; not verified.
+- **Holes in the pictures: only pixel-sized ones.** Battle Tower Multi Battle Room (26_17), 10 px at the room's
+  front right, beside the model on **tile 10, row 8 (height 1.33)**: the same opening as in the Battle Tent battle
+  rooms of Fallarbor and Slateport (35 px there, same tile and height), so **one shared model** leaves it open in
+  at least three rooms. **CONFIRMED** empty in the mesh. Crop: `frontier/crops/b02_BattleFrontier_BattleTowerMultiBattleRoom_00_hole_1393_787.png`.
+  Battle Dome Battle Room (26_21): 1 px, CONFIRMED empty, not traced.
+- **Battle Pyramid Floor (26_26), 6 holes of 1-15 px: not holes in the world.** They sit inside a person's sprite
+  (gaps in the sprite's own picture, black showing through between its pixels), not in the 3D ground; the mesh is
+  "empty" there only because people are not part of the mesh dump. INFO. Without a challenge the room builds only
+  one 8 x 8 square of floor and the rest is black (the floor squares are put together when a challenge starts);
+  that is how the room is meant to look outside a challenge as far as the mesh shows (not verified in a challenge).
+- **Large black areas round every room** (edge areas of 90,000 to 1,440,000 px): the space outside the room, as in
+  every other room (INFO). Battle Pyramid Top: the black above and at the corners is the space past the map; the
+  orange sky picture inside the map is drawn.
+- **Checker (no picture needed):** per room 2-7 visible CONFIRMED groups, all small: model-on-model overlaps of
+  0.1-0.4 square tiles (z-fighting) along walls and counters (Battle Arena Lobby tile 16 row 10, Battle Tower Multi
+  Battle Room tiles 0 and 10 rows 2 and 8, Pike Three Path Room, Pike Room Final, Pike Lobby, Factory Lobby) and
+  1/64-1/23 tile cracks between the floor and models at the floor's height (Battle Arena Corridor tiles 3, 13-15
+  rows 5-9, Pyramid Lobby tile 14 row 10). The two close-ups made (Arena Corridor, Pyramid Lobby) show nothing
+  open by eye: another surface lies right behind those cracks. Low priority. No SUSPECTED findings.
+
+### Extra stops at row 127 of Route 111 and Route 119 (res1080_extra, 4 pictures)
+- The plan's warp coordinates only reach row 127, so the far south of Route 111 (0_26) and Route 119 (0_34) got
+  4 extra stops at row 127 (tiles 15 and 24 of each). **No hole and no opening at the picture edges on any of the
+  4 pictures** (gap test version 3); the pictures show the normal ground, trees, water and buildings. The two maps'
+  geometry was already checked in full in batches 04 and 06 (the checker reads every tile, not just the stops).
+  Not verified by picture: the last rows of both maps (both are 140 rows long; standing at row 127 the camera shows
+  only about 4-5 rows further south, so roughly rows 132-139 are in no picture). The checker covers those rows.
+
+### Note on the belt dump (tool accuracy, checked 2026-11-30)
+- The game writes the belt (far ground ring) dump **before** it rounds the belt's corners to 1/512 tile for drawing
+  (`voxel_gl.c`: `WJPC_DUMP_BELT` writes the vertices, then `MeshSetQuantised` rounds the copy it uploads). The
+  maps' own dumps are written after rounding. The hole checker now rounds the belt the same way before drawing it
+  (`holecheck.py`, `BELT_QUANTISE`). All 63 earlier holes whose explanation involves the belt (77 checked spots,
+  batches 00-22) were redone with the rounding: **no verdict changed** and no measured gap moved by more than
+  0.003 tile (the Route 113 hairline reads 0.0020 instead of 0.0013 tile: exactly 1/512). Details:
+  `belt_recheck.md`.
+
+### Route 113 complete inspection (deep run: 228 pictures, 3 camera angles x 2 sizes) - full report `route113_deep.md`
+- **No hole in Route 113's own ground** from any picture. All openings are just south of it: **Route 112's west
+  edge** below Route 113's tile 60 (no wall where Route 112's ground and the belt beside it differ by up to 1 tile:
+  up to 827 px at 1440 / 464 px at 1080, Top angle only; pattern A), and **the belt south of tiles 51-60** (a
+  smooth belt slope meeting belt steps with a triangle open, up to 658 px; dotted hairlines 1/512 and 0.02 tile wide
+  along the rock steps, up to 155 px; pattern D). The earlier Route 113 hairline (belt corner 1/512 off) is one of
+  them and shows at Top and Angled, both sizes.
+- **Both green wedges (fill_poke, tiles ~39.6 and ~43.6, map row ~9) show from all three camera angles at both
+  sizes** (up to 2,441 px at 1440), confirmed pixel by pixel from the shapes with each picture's own camera.
+- Not seen in any picture: the Fallarbor seam step, the Route 112 seam slits (behind trees), the hairline model
+  cracks at tiles 32-35, the 1/32 cracks, T-junctions; z-fighting cannot be judged from stills. At the Low angle
+  the sky above the horizon and the far ring's end are visible (expected, INFO).
+

@@ -19,7 +19,9 @@ game (the Windows .exe, 3D on) with its existing test switches, and from separat
    of the route near Route 112 (player at tile 63, 15): 353 px at 1080, 658 px at 1440, Top angle; smaller ones
    (up to ~100-150 px) round the same place at the other angles, and small ones at the Route 112 seam (Route 112
    tile 0, rows 8-12). The two green wedges the geometry check found inside the rock (tiles ~39.6 and ~43.6, row
-   12) are explained by the helper in `docs/qa/geometry/`. At the Low angle the far ground visibly ends against
+   12) show from every angle at both sizes. **Route 113's own ground has no hole in any of the 228 pictures**; the
+   holes seen from it are just south of it - on Route 112's west edge (no wall over a stretch of rows, pattern A)
+   and in the far ring (steps and slopes that don't meet, pattern D). Full write-up: `docs/qa/geometry/route113_deep.md`. At the Low angle the far ground visibly ends against
    the sky at the top of the picture (the edge of the world) - SUSPECTED, for you to judge.
 6. **Whole Hoenn gap test again at 2560x1440**: running (results added when finished).
 

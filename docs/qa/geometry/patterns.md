@@ -12,7 +12,9 @@ listed spots are empty when every drawn triangle is filled in with the picture's
   wall pieces at z 15 and 18), Route 120 east edge (x 40, z 86-89) and west edge (x 0, z 40-55: no wall at all), Ever Grande west edge
   (wall missing for exactly 1 tile at z 28-29, 1620 px), Route 132 south edge (sea at -1, belt at 0, tiles 67-68),
   Mt Chimney east edge (x 40, z 45-46), Mt Pyre Summit south edge (map -5, belt -4; 1461 + 674 px), Safari Zone Northwest north
-  edge (a notch in the map's edge that the belt runs straight over, 463-471 px).
+  edge (a notch in the map's edge that the belt runs straight over, 463-471 px), Route 112's west edge next to Route
+  113 (walls at only 2 of about 17 rows; up to 827 px at 1440, deep Route 113 run). **Route 115's east edge cause
+  checked in the game's edge log: no relief cell there (`grid == NULL`), so no wall is ever tried** (deep.md).
 - **B. Seam between two maps with a height step and no face.** Neither map builds the face where its neighbour is
   higher or lower right at the seam. Seen at: Route 127 / Route 128 (a 7-tile run at tiles 55-62, 3236 px, and tiles 49-51),
   Route 124 / Route 126 (1-tile steps at tiles 48-50 and 76-78, 358-635 px each), Mossdeep / Route 127 (a diagonal ramp ending on a slant against a straight face, 36 px).
@@ -26,7 +28,11 @@ listed spots are empty when every drawn triangle is filled in with the picture's
   two climbs cut into different step widths (1/6 and 1/7 tile, Route 115 north: 0.024-tile cracks), a step face
   0.5 tiles too short (Route 114 west), corners off the 1/512 grid (Route 113 east: 0.002-tile crack), a
   corner-touching wedge (Mauville north-west), an off-grid slope row (Route 120 east). The same kind of corner wedge also
-  happens inside maps on sea routes: Route 133 coast corners (tiles 52-55, 94-237 px).
+  happens inside maps on sea routes: Route 133 coast corners (tiles 52-55, 94-237 px). Also the belt south of Route
+  113 (tiles 51-60): a smooth belt slope ending against belt steps (a triangle 1 tile high open, up to 658 px) and
+  corners 1/512 or 0.02 tile apart along the rock steps (dotted light lines, up to 42 dots in one 1440 picture).
+  (The belt dump is written before the game rounds it to 1/512; the hole checker now rounds it the same way and
+  every earlier belt hole was re-checked: no change.)
 - **E. Missing side faces at cliff corners and small steps inside a map.** Ever Grande's 8-high sea cliff (wedge in
   the line x 27, heights 4-7), Route 118's 0.375-high tree-tile step (tiles 33-34 row 6), Route 117's rock mound
   (slope ends 1 tile above the ground, tiles 33 and 36), Mt Pyre Summit's stepped rock (tile 19, diamond opening
