@@ -47,6 +47,9 @@ three Options camera angles); issues only seen from test angles are listed separ
 | C5 | Southern Island (outside) | flights x 15-16 row 18 and x 24-25 row 13 | 2 Missing 3D geometry | found by the new stairs3d.py over all 180 outdoor/cave maps (56 flights checked, 54 real steps): x 15-16 is a ramp with steps painted on, x 24-25 one flat slab | not yet traced | - | open - to show Brennan |
 | C6 | Safari Zone Southeast | 45 drawn cliff cells | 2 Missing 3D geometry | found by drawn_flat.py: no height data for this map at all | not yet traced (Safari SE may simply have no relief record, as Route 122 had) | - | open - pictures next |
 
+| C7 | Mt Pyre summit | south-west shore, x 0-4 row 36 (sea edge) | 5 Layering / clipping | a line of sky between the rock and the sea (Brennan 11:33 marked picture, bottom-left) - hidden before by the cyan sea | the sea past the edges stood at -64 px, the rock on the map's edge at -80 px: the rock sat under the water level with no wall up to it | summit edge fills (303, all 4 edges) at -80 px, level with the lowest edge rock | yes - gap test: 757-px edge line gone (12 holes/173 px -> 8/157 px) |
+| C8 | Mt Pyre summit | north-east corner x 40-44 rows 11-18; stair sides x 26-27 row 14 | 5 Layering / clipping + 3 defective mesh | 1 hole of ~150 px in a jumbled corner of crumpled rock faces, 6 slivers of 1-5 px by the stairs (Brennan 11:33 marks) | the corner's height data (Emerald 3DS generator) zig-zags cell to cell (ramps one way beside drops the other), the stair slivers are where a flight's side meets a sloped neighbour | - | open - asked Brennan whether to re-lay the corner as even steps (as Route 122) |
+
 (more rows as they are confirmed)
 
 ## Checked and not visible to players (INFO)

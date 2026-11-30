@@ -152,3 +152,5 @@ and `palettes/*.gbapal` (made by the build; `tools/gbagfx/gbagfx tiles.png tiles
 them it reads blank art and lays every drawn map flat, with no error.
 Same day, Mt Pyre outside/summit edge fills (layouts 302/303, all four edges) changed 0x0A1 -> 0x170, tops kept
 (-256 / -64): `add_relief_edge.py relief.bin 302 N 0x170 --top -256` etc. Regenerating relief.bin must redo both.
+Later the same day (Brennan's summit picture): summit (303) edge fills' top -64 -> -80 px, level with its lowest edge
+rock (`add_relief_edge.py relief.bin 303 S 0x170 --top -80`, all four edges).
