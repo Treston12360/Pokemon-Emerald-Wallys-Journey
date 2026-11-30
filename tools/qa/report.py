@@ -98,9 +98,10 @@ for m in plan['maps']:
                 src = os.path.join(shotdir.get(t, ''), '%s.hole%d.png' % (t, j))
                 if os.path.exists(src):
                     lines.append('  ![%s hole %d](%s)' % (t, j, closeup(src, '%s.hole%d.jpg' % (t, j))))
-        big_edge = [e for e in g.get('edge_areas', []) if e[0] >= 200]
+        indoor = m['type'] in ('MAP_TYPE_INDOOR', 'MAP_TYPE_UNDERGROUND', 'MAP_TYPE_SECRET_BASE')
+        # indoors and in caves the dark space round the rooms runs off the picture: expected, not listed
+        big_edge = [e for e in g.get('edge_areas', []) if e[0] >= 200] if not indoor else []
         if big_edge:
-            indoor = m['type'] in ('MAP_TYPE_INDOOR', 'MAP_TYPE_UNDERGROUND', 'MAP_TYPE_SECRET_BASE')
             sus_c += 1
             lines.append('- SUSPECTED %s at stop %d: %d px with nothing drawn that run off the picture edge, largest '
                          '%d px box (%d,%d)-(%d,%d)%s'

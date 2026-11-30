@@ -33,3 +33,10 @@
   looked enclosed and was counted as holes (false alarms in Granite Cave, Meteor Falls, Rusturf Tunnel). Gap test
   now follows magenta by hue and only counts regions holding a pixel that can only be the test's magenta. Batch 14
   (first caves) will be re-run at the end. Underwater maps (batches 12-13) draw in 3D with seaweed; no holes.
+- 00:1x **Gap test v3.** Caves showed many false holes: fog blends cave walls towards the clear colour, so with F7
+  the walls turn magenta-ish, and the empty space beyond walls got split into "holes". Now each pixel is judged by
+  comparing the normal and the F7 picture of the same frame (where nothing is drawn, only the clear colour
+  changes), and a hole must show clearly more of the clear colour than the scene round it. Tested on 8 known
+  cases: all 4 real outdoor holes kept (Route 114 east-edge wedge 700 px, Route 118 crack, Ever Grande cliff,
+  Petalburg Woods), all 4 cave false alarms gone. Batches 14-16 (caves; 16 was also cut short by a test run that
+  shared the Wine prefix - test runs now use their own prefix) will be re-run.

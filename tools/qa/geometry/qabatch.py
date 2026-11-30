@@ -243,14 +243,19 @@ def analyse_holes(B, dump, home, presets_by_name, out_crops, nn, alpha):
             px, x0, y0, x1, y1 = h[:5]
             subs = []
             if kind == 'edge_area' or (x1 - x0 + 1) * (y1 - y0 + 1) > 4000:
-                # big area: find its empty samples from the mesh at a coarse step, analyse 3 points along it
-                step = 4
-                rr = R.render(x0, y0, x1, y1)
-                e = ~np.isfinite(rr['depth'])
-                k = R.sub
-                pe = e.reshape(e.shape[0] // k, k, e.shape[1] // k, k).mean(axis=(1, 3)) >= 0.5
-                ys, xs = np.nonzero(pe)
-                info = dict(mesh_empty_pixels=int(pe.sum()))
+                # big area: test a sparse grid of single pixels against the mesh (rendering the whole area is far
+                # too slow for screen-sized areas), then analyse 3 empty points along it
+                area = (x1 - x0 + 1) * (y1 - y0 + 1)
+                step = max(4, int(math.sqrt(area / 400.0)))
+                ys_l, xs_l = [], []
+                for py in range(y0 + step // 2, y1 + 1, step):
+                    for px_ in range(x0 + step // 2, x1 + 1, step):
+                        rr = R.render(px_, py, px_, py)
+                        if (~np.isfinite(rr['depth'])).mean() >= 0.5:
+                            ys_l.append(py - y0)
+                            xs_l.append(px_ - x0)
+                ys, xs = np.array(ys_l, int), np.array(xs_l, int)
+                info = dict(mesh_empty_pixels=int(len(ys) * step * step), grid_step=step)
                 if len(ys):
                     order = np.argsort(ys)
                     for q in (0.15, 0.5, 0.85):
@@ -258,7 +263,8 @@ def analyse_holes(B, dump, home, presets_by_name, out_crops, nn, alpha):
                         cx, cy = x0 + xs[i], y0 + ys[i]
                         subs.append((max(0, cx - 6), max(0, cy - 3), min(R.SW - 1, cx + 6), min(R.SH - 1, cy + 3)))
                 else:
-                    subs.append((x0, y0, x1, y1))
+                    subs.append((max(0, (x0 + x1) // 2 - 6), max(0, (y0 + y1) // 2 - 3),
+                                 min(R.SW - 1, (x0 + x1) // 2 + 6), min(R.SH - 1, (y0 + y1) // 2 + 3)))
             else:
                 info = {}
                 subs.append((x0, y0, x1, y1))

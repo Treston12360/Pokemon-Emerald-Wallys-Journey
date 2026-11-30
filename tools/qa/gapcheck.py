@@ -21,6 +21,39 @@ import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage
 
+
+def void_mask(M, N):
+    """Pixels where nothing was drawn. M: the F7 picture (cleared to magenta), N: the normal picture of the same
+    frame (cleared to the map's own colour: sky outdoors, black in caves). The game's fog blends far things towards
+    the clear colour and caves are darkened towards the picture edges, so magenta alone is not enough (a fogged cave
+    wall turns purple in M). Where nothing is drawn, M - N is only the change of clear colour, scaled by the
+    darkening: N = k * Cn and M - N = k * (Cm - Cn). So k is read from M - N, and the pixel is empty when N has
+    nothing left after taking k * Cn away. A fogged wall keeps its own texture there."""
+    if N is None or N.shape != M.shape:
+        r_, g_, b_ = M[:, :, 0], M[:, :, 1], M[:, :, 2]
+        return (r_ > 170) & (b_ > 170) & (g_ * 2 < np.minimum(r_, b_) - 20)
+    Df = (M - N).astype(np.float32)
+    # the clear colours, from the plainest magenta pixels: red and blue equal (a fogged wall tinted magenta keeps its
+    # own colour, so red and blue differ), some green allowed (glow and haze add it: (255, 128, 255) in Fiery Path)
+    r_, g_, b_ = M[:, :, 0].astype(np.int32), M[:, :, 1].astype(np.int32), M[:, :, 2].astype(np.int32)
+    lo = np.minimum(r_, b_)
+    cand = (lo > 60) & (np.abs(r_ - b_) * 100 <= 12 * np.maximum(r_, b_)) & (g_ * 10 < lo * 6)
+    score = np.where(cand, lo - g_ // 2, -999)
+    ok = cand & (score >= np.percentile(score[cand], 70) if cand.sum() else cand)
+    if ok.sum() < 20:
+        return np.zeros(M.shape[:2], bool)
+    Cm = np.median(M[ok], axis=0).astype(np.float32)
+    Cn = np.median(N[ok], axis=0).astype(np.float32)
+    span = (Cm[0] - Cn[0]) + (Cm[2] - Cn[2])
+    if span < 60:
+        return np.zeros(M.shape[:2], bool)
+    k = (Df[:, :, 0] + Df[:, :, 2]) / span
+    R = N.astype(np.float32) - k[:, :, None] * Cn[None, None, :]
+    E = Df - k[:, :, None] * (Cm - Cn)[None, None, :]
+    dirok = np.abs(E).max(axis=2) <= 12 + 0.12 * k * np.abs(Cm - Cn).max()
+    return dirok & (k > 0.12) & (np.abs(R).max(axis=2) <= 8 + 0.06 * k * Cn.max())
+
+
 D, OUT = sys.argv[1], sys.argv[2]
 MIN = int(sys.argv[3]) if len(sys.argv) > 3 else 1
 CROPS = 3
@@ -34,27 +67,32 @@ for f in sorted(glob.glob(os.path.join(D, '*.gap.png'))):
         continue
     # F7's magenta comes out about (255, 35, 255) after the game's haze/grade (measured 2026-11-29, Route 114): strong
     # red and blue, little green. (A first version wanted green < 30 and missed almost all of it.)
-    r_, g_, b_ = a[:, :, 0], a[:, :, 1], a[:, :, 2]
-    # In caves and dark rooms the game darkens the picture towards its edges, and the magenta with it, down to about
-    # (44, 0, 45) (measured 2026-11-29, Granite Cave): so magenta is followed by its hue (red = blue, no green), not
-    # its brightness, or the void beyond a cave wall looks enclosed and is counted as a hole.
-    mx = np.maximum(r_, b_)
-    m = (r_ > 24) & (b_ > 24) & (g_ * 3 < np.minimum(r_, b_)) & (np.abs(r_ - b_) * 10 < mx * 3)
-    # a region counts only if it has a pixel that can only be the test's magenta: bright magenta, or dim magenta with
-    # no green at all (purple flowers or dusk light match the hue but never these)
-    seed = ((r_ > 170) & (b_ > 170) & (g_ * 2 < np.minimum(r_, b_) - 20)) | ((g_ <= 3) & (r_ >= 40) & (b_ >= 40) & (np.abs(r_ - b_) * 10 < mx * 3))
-    lab0, n0 = ndimage.label(m)
-    if n0:
-        keep = ndimage.maximum(seed, lab0, range(1, n0 + 1))
-        m = np.isin(lab0, np.nonzero(keep)[0] + 1)
+    normal = os.path.join(D, name + '.png')
+    N0 = np.asarray(Image.open(normal).convert('RGB')).astype(np.int16) if os.path.exists(normal) else None
+    m = void_mask(a, N0)
     lab, n = ndimage.label(m)
     edge = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))) - {0}
     holes = []
     if n:
         sizes = ndimage.sum(m, lab, range(1, n + 1))
+        # how much of the clear colour each pixel shows (0 = none, about 1 = only the clear colour)
+        Dk = (a[:, :, 0].astype(np.float32) - N0[:, :, 0] + a[:, :, 2] - N0[:, :, 2]) / 510.0 if N0 is not None else None
+        H, W = m.shape
         for i, sl in enumerate(ndimage.find_objects(lab), 1):
             if i in edge or sizes[i - 1] < MIN:
                 continue
+            # A hole shows much more of the clear colour than the drawn scene round it (measured: real holes 0.33-0.40
+            # against 0.08-0.19 round them). A fogged wall in a dark cave, or a piece of the empty space cut off by the
+            # thresholds, shows the same amount as its surroundings (0.07/0.06, 0.99/0.99): not a hole.
+            if Dk is not None:
+                y0, y1 = max(0, sl[0].start - 4), min(H, sl[0].stop + 4)
+                x0, x1 = max(0, sl[1].start - 4), min(W, sl[1].stop + 4)
+                comp = lab[y0:y1, x0:x1] == i
+                ring = ndimage.binary_dilation(comp, iterations=3) & ~comp
+                if ring.any():
+                    kc, kr = float(Dk[y0:y1, x0:x1][comp].mean()), float(np.median(Dk[y0:y1, x0:x1][ring]))
+                    if kc - kr < 0.12 or kc < 0.15:
+                        continue
             holes.append([int(sizes[i - 1]), sl[1].start, sl[0].start, sl[1].stop, sl[0].stop])
     holes.sort(reverse=True)
     edge_areas = []
@@ -66,8 +104,7 @@ for f in sorted(glob.glob(os.path.join(D, '*.gap.png'))):
         edge_areas.sort(reverse=True)
     res[name] = {'magenta': int(m.sum()), 'edge_magenta': int(sum(ndimage.sum(m, lab, list(edge)))) if edge else 0,
                  'holes': holes[:200], 'hole_count': len(holes), 'hole_px': int(sum(h[0] for h in holes)),
-                 'edge_areas': edge_areas[:20], 'version': 2}
-    normal = os.path.join(D, name + '.png')
+                 'edge_areas': edge_areas[:20], 'version': 3}
     shown = holes[:CROPS] + [e for e in edge_areas[:1] if e[0] >= 200]
     if shown and os.path.exists(normal):
         nim = Image.open(normal).convert('RGB')
@@ -90,7 +127,8 @@ for f in sorted(glob.glob(os.path.join(D, '*.gap.png'))):
             side.paste(c1, (c3.width + 8, 0))
             side.paste(c2, (c3.width + 8 + c1.width + 8, 0))
             side.save(os.path.join(D, '%s.%s%d.png' % (name, 'hole' if k < len(holes[:CROPS]) else 'edge', k)))
-    os.remove(f)
+    if not (holes or [e for e in edge_areas if e[0] >= 200]):
+        os.remove(f)   # (kept when something was found, to look at again)
 json.dump(res, open(OUT, 'w'), indent=0)
 bad = {k: v for k, v in res.items() if v.get('hole_count')}
 print('%d pictures, %d with holes' % (len(res), len(bad)))
