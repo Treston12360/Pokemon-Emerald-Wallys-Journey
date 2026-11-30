@@ -585,3 +585,16 @@ title defense. (Once Kanto is beaten, the normal title-defense ladder starts.)
 > Nobody's allowed to challenge for the title while you're away, so it's just me up here, keeping your seat
 > warm.
 > Go do what you have to do. When you get back, I'll be first in line.
+
+## Road blocks — Underground Path east–west (DRAFT, 2026-11-29, for owner approval)
+*(Owner chose option 2: League rangers, readings tied to the Lavender ghost. A ranger at each entrance, Routes 7
+and 8. Closed until VAR_ARIA_STORY ≥ 19.)*
+
+> RANGER: Sorry, the Underground Path is closed.
+> RANGER: Our instruments have been going wild down there ever since the trouble at the Pokémon Tower started.
+> Until it settles, nobody goes through.
+
+*(From VAR 19 the rangers are gone; a sign or one ranger at the Route 8 side:)*
+
+> RANGER: Readings dropped right off. Whatever was going on in that tower, it's quiet now. The path's open.
+

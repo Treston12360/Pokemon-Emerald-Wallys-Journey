@@ -139,6 +139,10 @@ a reveal or a choice, not just a gym.
   must stay open (it is the way to Vermilion in ch. 3b); the east–west path (Routes 7–8) is the only thing
   that lets a player walk from Lavender to Celadon and skip the Pokémon Tower (ch. 4), so that one would be
   closed until ch. 4 ends.
+- Owner 2026-11-29: "yea 2 is a good option" → the east–west path is closed by League rangers because the
+  anomaly readings spike underground while the Lavender ghost is active; it reopens once the Tower is quiet. Opens at
+  VAR_ARIA_STORY ≥ 19 (Varnell's call to Celadon), so the office visit stays in order. Ranger wording: DRAFT in
+  KANTO_SCRIPT.md (road blocks).
 
 ### Owner decisions, 2026-11-21 (evening, forwarded) — Fuchsia, Chapter 6, the drawing, the haze
 - **Fuchsia early:** "keep Fuchsia accessible for exploration, but make sure Chapter 7's major events and Gym
@@ -304,7 +308,8 @@ Proposed blocks (owner to confirm or adjust):
 | Cycling Road | Closed for repairs (after Snorlax) | Ch. 7 |
 | Sea routes 19–21 | Coast Guard closure (strange currents) | Ch. 8 |
 | Cinnabar | Eruption warning, island evacuated | After Seafoam |
-| Underground Path | Flooded / inspection | Mid-game |
+| Underground Path **north–south (Routes 5–6)** | **Open** (the way to Vermilion in ch. 3b) | — |
+| Underground Path **east–west (Routes 7–8)** | League rangers: anomaly readings spike underground while the Lavender ghost is active (owner 2026-11-29, option 2). Stops a player walking Lavender → Celadon past the Tower | End of ch. 4 (`VAR_ARIA_STORY` ≥ 19, after Varnell's call sends you to Celadon) |
 | Viridian Gym door | Blue decides you've earned it | Ch. 10 |
 | Fly | Only to Kanto towns already visited | Always |
 
