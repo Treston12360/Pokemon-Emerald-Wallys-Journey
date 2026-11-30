@@ -78,16 +78,17 @@ SilphCo_5F_Text_Grunt1PostBattle::
 	.string "Team Rocket!$"
 
 SilphCo_5F_Text_BeauIntro::
-	.string "We study Poké Ball technology on\n"
-	.string "this floor.$"
+	.string "This floor's labs are sealed. If\n"
+	.string "you're after the relay, you get past\l"
+	.string "me first. Drill rules.$"
 
 SilphCo_5F_Text_BeauDefeat::
-	.string "Dang!\n"
-	.string "Blast it!$"
+	.string "Fine, fine.$"
 
 SilphCo_5F_Text_BeauPostBattle::
-	.string "We worked on the ultimate Poké\n"
-	.string "Ball which would catch anything.$"
+	.string "The relay's in the sealed lab in the\n"
+	.string "middle of this floor. Your Card Key\l"
+	.string "will open it.$"
 
 SilphCo_5F_Text_DaltonIntro::
 	.string "Whaaat?\p"

@@ -245,13 +245,13 @@ SaffronCity_Gym_Text_GymGuyPostVictory::
 
 SaffronCity_Gym_Text_GymStatue::
 	.string "Saffron Pokémon Gym\n"
-	.string "Leader: Sabrina\p"
+	.string "Leader: Mimi\p"
 	.string "Winning Trainers:\n"
 	.string "{RIVAL}$"
 
 SaffronCity_Gym_Text_GymStatuePlayerWon::
 	.string "Saffron Pokémon Gym\n"
-	.string "Leader: Sabrina\p"
+	.string "Leader: Mimi\p"
 	.string "Winning Trainers:\n"
 	.string "{RIVAL}, {PLAYER}$"
 

@@ -560,6 +560,7 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
 #endif // IS_FRLG
     {gObjectEventPal_Varnell,               OBJ_EVENT_PAL_TAG_VARNELL}, // Project ARIA
     {gObjectEventPal_Janine,                OBJ_EVENT_PAL_TAG_JANINE}, // Project ARIA
+    {gObjectEventPal_Mimi,                  OBJ_EVENT_PAL_TAG_MIMI}, // Project ARIA
     {gObjectEventPal_AriaTear,              OBJ_EVENT_PAL_TAG_ARIA_TEAR}, // Project ARIA
 #if OW_FOLLOWERS_POKEBALLS
     {gObjectEventPal_MasterBall,            OBJ_EVENT_PAL_TAG_BALL_MASTER},

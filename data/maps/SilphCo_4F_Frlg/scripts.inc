@@ -59,17 +59,17 @@ SilphCo_4F_Text_Grunt1PostBattle::
 	.string "My Boss has been after this place!$"
 
 SilphCo_4F_Text_RodneyIntro::
-	.string "My Pokémon is my loyal servant.$"
+	.string "I measure teleport error for a\n"
+	.string "living. Usually it's a hair's width.\l"
+	.string "Today it's a whole floor. Let's see\l"
+	.string "if your Pokémon hold steady.$"
 
 SilphCo_4F_Text_RodneyDefeat::
-	.string "Darn!\n"
-	.string "You weak Pokémon!$"
+	.string "Steadier than my numbers.$"
 
 SilphCo_4F_Text_RodneyPostBattle::
-	.string "The doors are electronically\n"
-	.string "locked.\p"
-	.string "It takes a Card Key to open the\n"
-	.string "doors here.$"
+	.string "Whatever's pulling the pads off\n"
+	.string "target, it isn't anything we built.$"
 
 SilphCo_4F_Text_Grunt2Intro::
 	.string "Intruder spotted!$"

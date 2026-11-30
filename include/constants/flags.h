@@ -2465,6 +2465,9 @@
 #define FLAG_ARIA_HIDE_VIRIDIAN_OLD_MAN                             (KANTO_FLAGS_START + 0x2F8) // owner 2026-11-29: no old man (was the sea flag, never released)
 #define FLAG_ARIA_CINNABAR_OPEN                                     (KANTO_FLAGS_START + 0x2F9) // S-BLOCK: Cinnabar eruption warning lifted
 #define FLAG_ARIA_VIRIDIAN_GYM_OPEN                                 (KANTO_FLAGS_START + 0x2FA) // S-BLOCK: Viridian Gym unlocked by the story, not by badges
+#define FLAG_ARIA_CH6_RELAY_3F                                      (KANTO_FLAGS_START + 0x2FB) // ch. 6: Silph relays locked with the Rift Scanner
+#define FLAG_ARIA_CH6_RELAY_5F                                      (KANTO_FLAGS_START + 0x2FC)
+#define FLAG_ARIA_CH6_RELAY_9F                                      (KANTO_FLAGS_START + 0x2FD)
 
 #endif
 

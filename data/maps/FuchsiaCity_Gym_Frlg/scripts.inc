@@ -1,4 +1,5 @@
 FuchsiaCity_Gym_Frlg_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Aria_Ch6_FuchsiaGymOnTransition
 	.byte 0
 
 FuchsiaCity_Gym_EventScript_Koga::

@@ -1,7 +1,9 @@
 Route7_EastEntrance_Frlg_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Aria_Ch6_GateOnTransition
 	.byte 0
 
 Route7_EastEntrance_EventScript_Guard::
+	call Aria_Ch6_GateGuardTalk
 	goto_if_ne VAR_MAP_SCENE_ROUTE5_ROUTE6_ROUTE7_ROUTE8_GATES, 0, Route7_EastEntrance_EventScript_GuardOpen
 	msgbox Aria_Block_Text_SaffronCordon, MSGBOX_NPC   @ ARIA S-BLOCK: League cordon until ch. 6
 	end
@@ -29,6 +31,7 @@ Route7_EastEntrance_EventScript_GuardTriggerBottom::
 	end
 
 Route7_EastEntrance_EventScript_GuardTrigger::
+	call Aria_Ch6_GateTrigger   @ ARIA ch. 6: the checkpoint (VAR 22), then free passage until the quarantine lifts
 	textcolor NPC_TEXT_COLOR_MALE
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
 	waitmovement 0

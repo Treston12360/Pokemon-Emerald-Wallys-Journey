@@ -1,9 +1,11 @@
 SaffronCity_Frlg_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, SaffronCity_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, Aria_Ch6_SaffronOnFrame
 	.byte 0
 
 SaffronCity_OnTransition::
 	setworldmapflag FLAG_WORLD_MAP_SAFFRON_CITY
+	call Aria_Ch6_SaffronOnTransition
 	call_if_unset FLAG_RESCUED_MR_FUJI, SaffronCity_EventScript_MoveDoorGuardGrunt
 	end
 
