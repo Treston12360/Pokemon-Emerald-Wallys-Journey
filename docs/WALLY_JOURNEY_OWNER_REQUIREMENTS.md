@@ -2074,3 +2074,7 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   Shown tries B (upright, tall), C (rings), D (rings, low) and a recommended rebuild from rock pieces; answer: "None. I
   like the very first one we had. It just needs to be fixed." -> v5: the first one's shape, heights x0.6, lone columns
   evened out, flat shelves with steep edges (tools/voxel3ds/route122_relief.py, default). Sent for his OK, not pushed.
+- 2026-11-30 11:49 Brennan on the fixed Route 122 mountain (marked: the west and middle portions): "I like it a little
+  higher up but these portions don't look right. It should be stepped up to look like the other side" -> heights x0.75,
+  every row and column climbs from its shores to its peak in steps of at most one level (pits filled, spikes cut),
+  drawn cliff walls only from the shelf in front up (no box pits). Sent for his OK, not pushed.
