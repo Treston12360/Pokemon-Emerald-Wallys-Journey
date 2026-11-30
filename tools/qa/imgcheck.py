@@ -39,7 +39,7 @@ def comps(mask, minpx, drop_edge):
 
 for f in sorted(glob.glob(os.path.join(D, '*.jpg')) + glob.glob(os.path.join(D, '*[0-9].png'))):
     name = os.path.basename(f).rsplit('.', 1)[0]
-    if '.hole' in name or '.sus' in name or name in res:
+    if '.hole' in name or '.edge' in name or '.sus' in name or name in res:
         continue
     im = Image.open(f).convert('RGB')
     a = np.asarray(im).astype(np.int16)

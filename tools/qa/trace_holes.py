@@ -21,7 +21,7 @@ B = sys.argv[1]
 HERE = os.path.dirname(os.path.abspath(__file__))
 PICK = os.path.join(HERE, '..', 'pc', 'gapscan', 'pick.py')
 gaps = json.load(open(os.path.join(B, 'gaps.json')))
-todo = {k: v for k, v in gaps.items() if v.get('hole_count')}
+todo = {k: v for k, v in gaps.items() if v.get('hole_count') or any(e[0] >= 200 for e in v.get('edge_areas', []))}
 out = {}
 if todo:
     tmp = tempfile.mkdtemp(prefix='qatrace')
@@ -38,7 +38,7 @@ if todo:
             from PIL import Image
             sw, sh = Image.open(pic[0]).size if pic else (1920, 1080)
             res = []
-            for h in v['holes'][:3]:
+            for h in v['holes'][:3] + [e for e in v.get('edge_areas', [])[:1] if e[0] >= 200]:
                 px, py = (h[1] + h[3]) / 2, (h[2] + h[4]) / 2
                 r = max(8, (h[3] - h[1]) / 2 + 6, (h[4] - h[2]) / 2 + 6)
                 cmd = ['python3', PICK, dump, mvp] + ([belt] if os.path.exists(belt) else []) + \

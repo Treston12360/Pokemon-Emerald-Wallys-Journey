@@ -394,6 +394,30 @@ class T(unittest.TestCase):
         res = self.one_map(t)
         self.assertTrue(bad(res, 'uv_range'))
 
+    # ------------------------------------------------------------------ shotpos.py
+    def test_shotpos_projection(self):
+        import contextlib
+        import io
+        import struct
+        import shotpos
+        d = tempfile.mkdtemp(prefix='geomshot_')
+        try:
+            M = [0.0] * 16
+            M[0 * 4 + 0] = 0.1      # clip x = world x / 10 (column-major, as the game writes it)
+            M[2 * 4 + 1] = 0.1      # clip y = world z / 10
+            M[3 * 4 + 3] = 1.0
+            with open(os.path.join(d, 's.mvp'), 'wb') as fh:
+                fh.write(struct.pack('<20f', *(M + [0, 0, 200, 200])))
+            with open(os.path.join(d, 's.origins'), 'w') as fh:
+                fh.write('0 5 2 1\n')
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                shotpos.main(['--point', '0_5', '3', '0', '4', os.path.join(d, 's')])
+            # world (5, 0, 5) -> clip (0.5, 0.5) -> pixel x 150, y (1-0.5)/2*200 = 50, flipped as pick.py: 150
+            self.assertIn('pixel 150, 150', out.getvalue())
+        finally:
+            shutil.rmtree(d)
+
     # ------------------------------------------------------------------ plumbing
     def test_map_filter_and_report(self):
         res = self.two_maps(grid(4, 4), grid(4, 4, x0=0.01))

@@ -32,7 +32,10 @@ for f in sorted(glob.glob(os.path.join(D, '*.gap.png'))):
     except Exception as e:  # noqa: BLE001
         res[name] = {'error': str(e)}
         continue
-    m = (a[:, :, 0] > 230) & (a[:, :, 1] < 30) & (a[:, :, 2] > 230)
+    # F7's magenta comes out about (255, 35, 255) after the game's haze/grade (measured 2026-11-29, Route 114): strong
+    # red and blue, little green. (A first version wanted green < 30 and missed almost all of it.)
+    r_, g_, b_ = a[:, :, 0], a[:, :, 1], a[:, :, 2]
+    m = (r_ > 170) & (b_ > 170) & (np.abs(r_ - b_) < 60) & (g_ * 2 < np.minimum(r_, b_) - 20)
     lab, n = ndimage.label(m)
     edge = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))) - {0}
     holes = []
@@ -43,13 +46,22 @@ for f in sorted(glob.glob(os.path.join(D, '*.gap.png'))):
                 continue
             holes.append([int(sizes[i - 1]), sl[1].start, sl[0].start, sl[1].stop, sl[0].stop])
     holes.sort(reverse=True)
+    edge_areas = []
+    if n:
+        objs = ndimage.find_objects(lab)
+        for i in edge:
+            sl = objs[i - 1]
+            edge_areas.append([int(sizes[i - 1]), sl[1].start, sl[0].start, sl[1].stop, sl[0].stop])
+        edge_areas.sort(reverse=True)
     res[name] = {'magenta': int(m.sum()), 'edge_magenta': int(sum(ndimage.sum(m, lab, list(edge)))) if edge else 0,
-                 'holes': holes[:200], 'hole_count': len(holes), 'hole_px': int(sum(h[0] for h in holes))}
+                 'holes': holes[:200], 'hole_count': len(holes), 'hole_px': int(sum(h[0] for h in holes)),
+                 'edge_areas': edge_areas[:20], 'version': 2}
     normal = os.path.join(D, name + '.png')
-    if holes and os.path.exists(normal):
+    shown = holes[:CROPS] + [e for e in edge_areas[:1] if e[0] >= 200]
+    if shown and os.path.exists(normal):
         nim = Image.open(normal).convert('RGB')
         gim = Image.fromarray(a.astype(np.uint8))
-        for k, (px, x0, y0, x1, y1) in enumerate(holes[:CROPS]):
+        for k, (px, x0, y0, x1, y1) in enumerate(shown):
             cx, cy = (x0 + x1) // 2, (y0 + y1) // 2
             half = max(40, (x1 - x0), (y1 - y0))
             box = (max(0, cx - half), max(0, cy - half), min(nim.width, cx + half), min(nim.height, cy + half))
@@ -66,7 +78,7 @@ for f in sorted(glob.glob(os.path.join(D, '*.gap.png'))):
             side.paste(c3, (0, 0))
             side.paste(c1, (c3.width + 8, 0))
             side.paste(c2, (c3.width + 8 + c1.width + 8, 0))
-            side.save(os.path.join(D, '%s.hole%d.png' % (name, k)))
+            side.save(os.path.join(D, '%s.%s%d.png' % (name, 'hole' if k < len(holes[:CROPS]) else 'edge', k)))
     os.remove(f)
 json.dump(res, open(OUT, 'w'), indent=0)
 bad = {k: v for k, v in res.items() if v.get('hole_count')}

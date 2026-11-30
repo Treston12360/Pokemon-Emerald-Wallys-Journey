@@ -14,7 +14,8 @@ b = sys.argv[1]
 g = json.load(open(os.path.join(b, 'gaps.json'))) if os.path.exists(os.path.join(b, 'gaps.json')) else {}
 for f in glob.glob(os.path.join(b, 'shots', '*.belt')):
     name = os.path.basename(f)[:-5]
-    if name.endswith('.mvp') or not g.get(name, {}).get('hole_count'):
+    v = g.get(name, {})
+    if name.endswith('.mvp') or not (v.get('hole_count') or any(e[0] >= 200 for e in v.get('edge_areas', []))):
         os.remove(f)
 PY
   touch "$b/post.done"; echo "post $(basename $b) done"

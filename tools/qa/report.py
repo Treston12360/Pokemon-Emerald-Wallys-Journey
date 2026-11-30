@@ -98,6 +98,17 @@ for m in plan['maps']:
                 src = os.path.join(shotdir.get(t, ''), '%s.hole%d.png' % (t, j))
                 if os.path.exists(src):
                     lines.append('  ![%s hole %d](%s)' % (t, j, closeup(src, '%s.hole%d.jpg' % (t, j))))
+        big_edge = [e for e in g.get('edge_areas', []) if e[0] >= 200]
+        if big_edge:
+            indoor = m['type'] in ('MAP_TYPE_INDOOR', 'MAP_TYPE_UNDERGROUND', 'MAP_TYPE_SECRET_BASE')
+            sus_c += 1
+            lines.append('- SUSPECTED %s at stop %d: %d px with nothing drawn that run off the picture edge, largest '
+                         '%d px box (%d,%d)-(%d,%d)%s'
+                         % ('open void at the edge' if indoor else 'gap running off the picture', k,
+                            sum(e[0] for e in big_edge), big_edge[0][0], big_edge[0][1], big_edge[0][2], big_edge[0][3],
+                            big_edge[0][4], ' (indoors this is usually the dark space round a room)' if indoor else ''))
+            for src in glob.glob(os.path.join(shotdir.get(t, ''), '%s.edge*.png' % t)):
+                lines.append('  ![%s](%s)' % (os.path.basename(src), closeup(src, os.path.basename(src)[:-4] + '.jpg')))
         p = pics.get(t, {})
         for kind, label in (('blown', 'light blown out (texture lost)'), ('black', 'pure black area inside the scene'),
                             ('flat_areas', 'flat area with no texture detail')):

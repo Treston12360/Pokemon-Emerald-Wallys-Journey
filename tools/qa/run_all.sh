@@ -25,9 +25,9 @@ from PIL import Image
 g = json.load(open('gaps.json')) if os.path.exists('gaps.json') else {}
 for p in glob.glob('shots/*.png'):
     base = os.path.basename(p)[:-4]
-    if '.hole' in base:
+    if '.hole' in base or '.edge' in base:
         continue
-    if g.get(base, {}).get('hole_count'):
+    if g.get(base, {}).get('hole_count') or any(e[0] >= 200 for e in g.get(base, {}).get('edge_areas', [])):
         continue                      # keep the PNG of pictures with holes
     Image.open(p).convert('RGB').save(p[:-4] + '.jpg', quality=93, subsampling=0)
     os.remove(p)

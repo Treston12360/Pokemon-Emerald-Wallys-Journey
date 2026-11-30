@@ -57,6 +57,8 @@ def main(argv=None):
     ap.add_argument('--point', action='store_true', help='args are G_N X Y Z SHOT')
     ap.add_argument('--top', type=int, default=30)
     ap.add_argument('--all', action='store_true', help='include INFO findings')
+    ap.add_argument('--hidden', action='store_true',
+                    help='include findings geomcheck found hidden from every usual camera angle (visible 0)')
     ap.add_argument('--crop', help='write close-up crops of the findings inside the picture here')
     ap.add_argument('--size', type=int, default=160, help='crop size in pixels (default 160)')
     ap.add_argument('--mark', action='store_true', help='draw ticks round the centre of each crop')
@@ -71,6 +73,8 @@ def main(argv=None):
         shot = a.args[1]
         if not a.all:
             F = [f for f in F if f['label'] != 'INFO']
+        if not a.hidden:
+            F = [f for f in F if f.get('visible', 1) > 0]
     base, M, (bsx, bsz, W, H), origins, png = load_shot(shot)
     img = None
     sx = sy = 1.0

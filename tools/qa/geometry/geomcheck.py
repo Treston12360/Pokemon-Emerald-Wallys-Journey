@@ -1278,7 +1278,7 @@ def check_fill_poke(maps_list, idx, comp, scene, F, want, N=16):
             vis = float(free[np.isin(cand, pts)].mean() / 3)
             F.append(finding(m, 'fill_poke', 'SUSPECTED', t, pos, area,
                              '%.3f sq. tiles seen, up to %.3f above the ground under it' % (area, hmax),
-                             (30 + 70 * min(1.0, math.sqrt(area) / 0.3)) * (0.3 + 0.7 * vis),
+                             5 + 70 * min(1.0, math.sqrt(area) / 0.3) * (0.3 + 0.7 * vis),
                              'A ground fill (the flat ground the builder runs on under a terrace\'s cells, '
                              'EmitRunOn) sticks out: about %.3f sq. tiles of it is seen from the camera and has other '
                              'ground up to %.3f tiles below it, so flat ground art shows over a slope or lower floor '
@@ -1318,9 +1318,9 @@ def seam_summary(a, b, ia, ib, E, stats, F, scene):
                length=s1 - s0)
 
     def on_line(mi):
-        """Open, unjoined edges of map mi lying on the border line (x fixed for a west/east border; z = row on
-        flat ground, z - y = row on drawn ground for a north/south border), within the shared stretch."""
-        mask = (E.map == mi) & ~E.joined
+        """Open, unjoined edges of map mi lying on the border line (x fixed for a west/east border; z - y = row for
+        a north/south border), within the shared stretch."""
+        mask = (E.map == mi) & ~E.joined & (E.grp == GROUP_TERRAIN)     # ground only (not models)
         ids = np.flatnonzero(mask)
         A, B = E.A[ids], E.B[ids]
         M = (A + B) / 2
@@ -1330,9 +1330,9 @@ def seam_summary(a, b, ia, ib, E, stats, F, scene):
                 ((M[:, 2] - M[:, 1] >= s0 - 1e-6) & (M[:, 2] - M[:, 1] <= s1 + 1e-6))
             al0, al1 = np.minimum(A[:, 2], B[:, 2]), np.maximum(A[:, 2], B[:, 2])
         else:
-            okz = (np.abs(A[:, 2] - line) < 1e-6) & (np.abs(B[:, 2] - line) < 1e-6)
-            okd = (np.abs(A[:, 2] - A[:, 1] - line) < 1e-6) & (np.abs(B[:, 2] - B[:, 1] - line) < 1e-6)
-            ok = okz | okd
+            # every map seen so far draws its ground as far south as it is high (z = row + height, checked on
+            # the run1 dump: 82-100% of off-grid-height flat triangles per map), so a north/south border is z - y
+            ok = (np.abs(A[:, 2] - A[:, 1] - line) < 1e-6) & (np.abs(B[:, 2] - B[:, 1] - line) < 1e-6)
             inr = (M[:, 0] >= s0 - 1e-6) & (M[:, 0] <= s1 + 1e-6)
             al0, al1 = np.minimum(A[:, 0], B[:, 0]), np.maximum(A[:, 0], B[:, 0])
         k = ok & inr
@@ -1681,7 +1681,8 @@ def write_report(res, path, top=25):
                 ex['map_name'], ex['x'], ex['y'], ex['z']))
         L.append('')
     L.append('## Top findings (most visible first; INFO and T-junctions left out; one line per group)\n')
-    L.append('Findings of the same kind in the same map cell are listed once ("+N more here"). x/z are the map\'s own '
+    L.append('Findings of the same kind close together (within 1.6 tiles of each other, chained) are listed once, '
+             'with the size of the group. x/z are the map\'s own '
              'cells (x east, z south; on ground drawn with depth, z is pushed south by the height y), y is the '
              'height in tiles. "visible" is the share of 5 usual camera angles from which nothing solid hides the '
              'spot.\n')

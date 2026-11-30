@@ -13,3 +13,11 @@
   Mossdeep 6 (1 px / 11 px), Route 114 stops 2-3 (1-2 px pinholes **where the map's west and east edges meet the far
   background ring**, traced to tiles x=0 and x=40). Picture checks: Slateport market tent roofs flat/untextured
   (SUSPECTED), Mossdeep and Ever Grande a few flat areas (to look at).
+- 22:20 **Gap test fixed.** The magenta of the F7 test comes out about (255, 35, 255) after the game's haze; the
+  first check wanted green < 30 and missed most of it (it saw only the 2 px core of a large sky-coloured wedge on
+  Route 114). Fixed, and magenta that runs off the picture edge is now reported too (SUSPECTED outdoors). Batches
+  0-5 are being redone. First results with the fix (batch 6):
+  - Route 116 (warp 0 31), north edge: a long diagonal sky-coloured stripe from the top of the picture down into
+    the trees, where the map meets the sea north of it (stops 0 and 3). Very visible.
+  - Route 118 (warp 0 33), tiles 33-34, 7: a thin sky-blue crack between a tree and a boulder (seen from 2 stops).
+  - Route 117 (warp 0 32), tiles 33-35, 2-3: small holes (63 px).
