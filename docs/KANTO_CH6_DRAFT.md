@@ -313,4 +313,4 @@ it sets up Varnell's ch. 12 line "up a week straight trying to get to the bottom
 3. **Lapras** from a grateful Silph scientist: keep or cut?
 4. **Silph trainers:** Silph staff "containment drill" battles plus displaced Pokémon from other regions, OK? Or
    something else?
-5. **Mimi's badge** keeps FireRed's name (Marsh Badge), or does it get a new one?
+5. ~~**Mimi's badge** keeps FireRed's name (Marsh Badge), or does it get a new one?~~ **New name (owner 2026-11-29)** — name still to pick.

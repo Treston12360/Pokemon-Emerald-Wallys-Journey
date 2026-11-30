@@ -131,6 +131,10 @@ a reveal or a choice, not just a gym.
   hangs at the top wall (8..9, 0..1) with clear floor under it at (8,2)/(9,2); Varnell's desk moved right (10..12).
   Picture: `docs/kanto_mockups/ch5_celadon_office_v2.png`.
 
+### Owner decision, 2026-11-29 — Mimi's badge
+- "we can give mimis badge a new name" → Mimi's Saffron badge gets a **new name** (not FireRed's Marsh Badge).
+  Name not chosen yet; suggestions sent in chat (Mirror Badge recommended).
+
 ### Owner decisions, 2026-11-21 (evening, forwarded) — Fuchsia, Chapter 6, the drawing, the haze
 - **Fuchsia early:** "keep Fuchsia accessible for exploration, but make sure Chapter 7's major events and Gym
   progression don't trigger before Chapter 6 is completed. Account for both the Route 12–15 entrance and Cycling
