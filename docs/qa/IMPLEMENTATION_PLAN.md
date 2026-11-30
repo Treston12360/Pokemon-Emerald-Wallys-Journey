@@ -43,3 +43,22 @@ A1, `src/platform/voxel3d/voxel_camera.c` / `voxel_gl.c` (claimed in `docs/WORK_
    set in the repo (one or two per map, JPEG), the full set kept on this machine / as a release download. OK?
 3. Performance: should the timing tool (A4) be something you can double-click on your PC, so the numbers are
    real ones from your machine?
+
+## D. Fixes proposed from the overnight findings (need Brennan's OK - nothing changed)
+The holes fall into a few patterns (`docs/qa/geometry/patterns.md`). Each would be fixed once in the 3D builder
+(`src/platform/voxel3d/voxel_mesh_builder.c`, shared with Kanto - claimed in `docs/WORK_CLAIMS.md` first), then the
+whole Hoenn inspection re-run to show the before/after for every affected map (full-size pictures, as always).
+The exact cause of each is confirmed in the code before any change; where it is not yet known it says so.
+1. **A - map edge over the far ring with no wall** (Route 115 east, Route 114 east/west, Ever Grande west, Route 132
+   south, Mt Pyre summit south, Route 120, Mt Chimney east, Safari Zone NW north). The wall is made by
+   `EdgeOverBelt`, which skips silently in two cases (no relief cell for the edge tile; ring height unknown and not
+   water). Which case applies at each place: to be confirmed with the game's own `WJPC_EDGE_DUMP=1` log.
+2. **B - height step at a seam between two maps with no face** (Route 127/128, Route 124/126, Mossdeep/Route 127).
+3. **C - raised ground with no back (north) face** (Mossdeep tiles 48-51 rows 3-7, Safari Zone South).
+4. **D - gaps inside the far ring** (Petalburg south-west coast, Route 115 north, Route 113 south/east).
+5. **E - missing side faces at cliffs and steps** (Ever Grande, Artisan Cave B1F, Mt Pyre summit, Routes 117/118).
+6. **F - ground missing under the top row of trees** (Route 104, Petalburg Woods, Southern Island inside).
+7. **Small-house west wall pinholes** (one shared room model; 9 pinholes in most towns' houses).
+8. **Overlapping surfaces that flicker** (Verdanturf/Route 116 seam, Mossdeep near tile 64 row 14, Lilycove
+   Department Store 2F/4F).
+Suggested order: A and B first (largest and most visible: the long sky lines), then C, E, F, then D and the small ones.
