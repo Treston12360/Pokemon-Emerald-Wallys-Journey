@@ -198,3 +198,6 @@ anything until we have a finished product"
   to credit me"). Red/Leaf: walking only (picture 56). Nothing for: swimming female triathlete, cool couple, copycat,
   acro bike, most watering, Ethan/Lyra field move. Details: prism_reports/2026-11-29_trainer_matches.md "Final search".
   Waiting on Brennan: which versions to use.
+  Brennan's answers: duncapham's 12 gap fillers - use all; other leftover Hoenn trainers - Showdown's (Kyledove
+  RSE-look first, no edits; show Archie gen6/usum and Brendan/May hyo-oppa/kyledove side by side before import); no
+  source found - keep today's. Next: the import pipeline (P2) with these picks, credits into PRISM_CREDITS.md.

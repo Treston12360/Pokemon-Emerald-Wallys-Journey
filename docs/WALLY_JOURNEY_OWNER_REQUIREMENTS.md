@@ -2116,3 +2116,13 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   running / cycling triathlete M), and **"Kyledove's Hoenn ones"** for the 34 jobs he also drew (replacing the official
   Black/White and DS Gen 4 picks for those jobs). Credit Kyledove (Male Ace Trainer: Hyo); used as drawn (his terms:
   no edits/recolours/splicing without asking).
+- 2026-11-29 ~20:0x Brennan (Project Prism, after the final search, pictures 55-57):
+  (1) duncapham's DS-size pictures for the trainers that had nothing - "Use all of them": Drake, female triathletes
+  (bike, running), old couple, Kanto crush girl, crush kin, cue ball, engineer, gamer, painter, rocker, tamer (credit
+  duncapham; Drake and Phoebe bases: IceJkai). (2) Other leftover Hoenn trainers (grunts, admins, Archie, Maxie,
+  Brendan/May, Phoebe, Glacia, Frontier Brains, Hex Maniac): "Showdown's" - mostly Kyledove's RSE-look ones, each
+  artist credited, used without edits (Showdown: "DO NOT EDIT without permission"). Where Showdown has two versions
+  (Archie gen6/usum, Brendan/May hyo-oppa/kyledove) show both before import. (3) Nothing found (swimming female
+  triathlete, cool couple, copycat, acro bike, most watering, Ethan/Lyra field move, full Red/Leaf/Florian/Juliana
+  sets): "Keep today's".
+
