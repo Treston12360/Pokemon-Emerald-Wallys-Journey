@@ -120,6 +120,18 @@ def vault_map():
     rep('data/event_scripts.s', '\t.include "data/maps/SixIsland_AlteringCave_Frlg/scripts.inc"\n',
         '\t.include "data/maps/SixIsland_AlteringCave_Frlg/scripts.inc"\n\t.include "data/maps/%s/scripts.inc"\n' % VAULT)
 
+def hof_floor():
+    # The Hall of Fame tileset's floor/wall tiles carry behavior 0x20, which this engine reads as MB_ICE: once the player
+    # walks freely there (FireRed only ever moved them by script) they slid across the room and skipped coord events.
+    # Make them plain floor (behavior 0). Same tileset as the Champion's room, which gets normal floor too.
+    p = os.path.join(ROOT, 'data/tilesets/secondary/hall_of_fame_frlg/metatile_attributes.bin')
+    a = bytearray(open(p, 'rb').read())
+    for i in range(0, len(a), 4):
+        v = struct.unpack_from('<I', a, i)[0]
+        if v & 0x1FF == 0x20:
+            struct.pack_into('<I', a, i, v & ~0x1FF)
+    open(p, 'wb').write(bytes(a))
+
 # ---------------------------------------------------------------- the ticket
 def items():
     rep('include/constants/items.h',
@@ -157,6 +169,11 @@ def maps():
     rep(h, '\tdofieldeffect FLDEFF_HALL_OF_FAME_RECORD_FRLG\n\twaitfieldeffect FLDEFF_HALL_OF_FAME_RECORD_FRLG\n\tdelay 40\n',
         '\tdofieldeffect FLDEFF_HALL_OF_FAME_RECORD_FRLG\n\twaitfieldeffect FLDEFF_HALL_OF_FAME_RECORD_FRLG\n\tdelay 40\n'
         '\tgoto_if_eq VAR_ARIA_STORY, 44, Aria_Ch11_AfterRecord   @ ARIA ch. 11: Lance leaves, the vault\n')
+    p = os.path.join(ROOT, M, 'PokemonLeague_HallOfFame_Frlg/map.json'); d = json.load(open(p))
+    for o in d['object_events']:
+        if o.get('local_id') == 'LOCALID_HALL_OF_FAME_PROF_OAK':
+            o['flag'] = 'FLAG_TEMP_11'   # removeobject sets it, so Lance stays gone while you walk around
+    open(p, 'w').write(json.dumps(d, indent=2, ensure_ascii=False) + '\n')
     edit('PokemonLeague_HallOfFame_Frlg',
          bgs=[bg(0, 6, 'Aria_Ch11_Panel', 'BG_EVENT_PLAYER_FACING_WEST')],
          coords=[coord(5, 11, 'Aria_Ch11_HofExit', 'VAR_ARIA_STORY', '44')])
@@ -390,6 +407,6 @@ def write_inc():
     open(os.path.join(ROOT, 'data/scripts/aria_ch11.inc'), 'w').write('\n'.join(out))
 
 if __name__ == '__main__':
-    vault_map(); items(); maps(); write_inc()
+    vault_map(); hof_floor(); items(); maps(); write_inc()
     rep('data/event_scripts.s', '\t.include "data/scripts/aria_ch9.inc"\n', '\t.include "data/scripts/aria_ch9.inc"\n\t.include "data/scripts/aria_ch11.inc"\n')
     print('ok')
