@@ -62,3 +62,15 @@ The exact cause of each is confirmed in the code before any change; where it is 
 8. **Overlapping surfaces that flicker** (Verdanturf/Route 116 seam, Mossdeep near tile 64 row 14, Lilycove
    Department Store 2F/4F).
 Suggested order: A and B first (largest and most visible: the long sky lines), then C, E, F, then D and the small ones.
+
+## E. Phase 9 - 2D-to-3D consistency audit (Brennan 2026-11-30 06:16)
+Added to Project QA after the earlier steps (audit and plan first, game changes only after Brennan reviews them).
+1. Inspect every Hoenn map with 3D on from the three Options camera angles (and test-camera angles if A1 is OK'd):
+   flat 2D sprites/foliage in or under the 3D ground, billboards and flat objects mixed into 3D, unneeded,
+   duplicated, floating or intersecting meshes, stretched/blurred/badly tiled backgrounds, and inconsistent
+   transitions (ground, cliffs, trees, buildings, water, paths, scenery). Tools: the existing pictures plus the mesh
+   dumps (flat cards, buried/floating faces, texture scale per face), and new picture checks for blur/smoothing.
+2. Each issue: location (map, tile), screenshot, one of Brennan's five classes, cause in the code/data.
+3. Fixes at the source only (no camera tricks or overlays), crisp pixel art kept; each fix verified by re-running
+   the same stops (exact pixel comparison is possible: runs repeat byte for byte) with before/after pictures.
+4. Region audit report: every issue, location, class, cause, fix, verification; what could not be fixed and why.

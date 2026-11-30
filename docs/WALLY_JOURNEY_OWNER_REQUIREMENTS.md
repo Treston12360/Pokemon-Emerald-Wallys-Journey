@@ -2027,3 +2027,18 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   awake" ... when you run Project QA run 1 agent and yourself." 21:28 answers: "Prism should pause on all, while im
   asleep." Maps: "hoenn for now" (Kanto left out). Branch: a new `qa` branch from `polish` - "thats fine to me". Final
   goal: "Run a complete 3D inspection of Route 113."
+- 2026-11-29 21:31 Brennan: "im going to bed" (Project QA runs overnight, Prism paused). 21:33: "dont stop at route 113,
+  do as much as you can(the whole map) until i say i am awake." and "do every city, route, cave, diving, everything
+  across the whole map" - QA scope: every Hoenn map (towns, cities, routes, caves, underwater, indoors).
+- 2026-11-30 06:16 Brennan: "I am awake" (overnight QA mode ends). Added to Project QA ("Keep the before steps I have
+  told you but add this to the list of what steps you take to complete Project QA"): a **2D-to-3D consistency audit
+  of the entire region with 3D on** - flat 2D objects that should be 3D (2D trees/foliage buried in or intersecting
+  the ground), wrong 2D/3D objects (billboards, flat sprites, misplaced geometry), unnecessary/duplicated/floating/
+  intersecting meshes, backgrounds stretched/blurred/smoothed/tiled/badly pixelated or disconnected, and transitions
+  between ground, cliffs, trees, buildings, water, paths and scenery. For every issue: exact location, screenshot,
+  class (incorrectly used 2D asset / missing or incorrect 3D geometry / unnecessary, misplaced or defective 3D mesh /
+  background or texture rendering problem / layering, clipping or ground-intersection problem), cause, fix applied,
+  verification. Rules: no hiding with camera tricks, overlays or workarounds - fix at the source; inspect from
+  multiple camera angles and elevations; keep art style, terrain, layout, lighting, gameplay; crisp pixel art (no
+  blur, bilinear smoothing, stretching); the 3D toggle must give a cohesive 3D world. End: a region audit report
+  (every issue, location, class, cause, fix, verification; and what could not be fixed and why).
