@@ -1,0 +1,144 @@
+#!/usr/bin/env python3
+"""usage: report.py PLAN_DIR RESULTS_DIR OUT_DIR [--geometry GEOM_JSON ...] [--title TEXT]
+
+Project QA report. Puts together, per map: the camera stops (where the player really stood, from objcount), the
+gap test (CONFIRMED: nothing drawn at those pixels), the geometry checker's findings (CONFIRMED / SUSPECTED as it
+labels them) and the picture checks (SUSPECTED). Writes OUT_DIR/README.md (summary table for all maps, then a
+section per map with findings) and OUT_DIR/img/ (close-ups as JPEG, for findings only).
+
+CONFIRMED means the thing is really there (exact from the picture or the mesh numbers). It does not by itself mean a
+player will notice it: every item has its close-up so Brennan can judge."""
+import glob
+import json
+import os
+import re
+import shutil
+import sys
+
+from PIL import Image
+
+plan_dir, res_dir, out_dir = sys.argv[1:4]
+geo_files = []
+title = 'Project QA - Hoenn inspection'
+a = sys.argv[4:]
+while a:
+    if a[0] == '--geometry':
+        geo_files.append(a[1]); a = a[2:]
+    elif a[0] == '--title':
+        title = a[1]; a = a[2:]
+    else:
+        sys.exit('unknown ' + a[0])
+
+plan = json.load(open(os.path.join(plan_dir, 'presets.json')))
+gaps, pics, where, shotdir = {}, {}, {}, {}
+for b in sorted(glob.glob(os.path.join(res_dir, 'batch*'))):
+    if not os.path.isdir(b):
+        continue
+    for name, fn in (('gaps.json', gaps), ('pictures.json', pics)):
+        p = os.path.join(b, name)
+        if os.path.exists(p):
+            fn.update(json.load(open(p)))
+    p = os.path.join(b, 'objcount.log')
+    if os.path.exists(p):
+        cur = None
+        for line in open(p):
+            m = re.match(r'(\S+) frame', line)
+            if m:
+                cur = m.group(1)
+                continue
+            m = re.search(r'map (\d+):(\d+) local 255 gfx \d+ at (-?\d+),(-?\d+)', line)
+            if m and cur and cur not in where:
+                where[cur] = tuple(map(int, m.groups()))
+    for f in glob.glob(os.path.join(b, 'shots', '*')):
+        shotdir.setdefault(os.path.basename(f).split('.')[0], os.path.join(b, 'shots'))
+
+geo = {}
+for gf in geo_files:
+    d = json.load(open(gf))
+    for f in d.get('findings', d if isinstance(d, list) else []):
+        geo.setdefault(str(f.get('map')), []).append(f)
+
+os.makedirs(os.path.join(out_dir, 'img'), exist_ok=True)
+
+
+def closeup(src, dst_name):
+    dst = os.path.join(out_dir, 'img', dst_name)
+    if not os.path.exists(dst):
+        im = Image.open(src).convert('RGB')
+        im.save(dst, quality=90)
+    return 'img/' + dst_name
+
+
+rows, sections = [], []
+tot = {'maps': 0, 'stops': 0, 'done': 0, 'holes': 0, 'moved': 0, 'sus': 0, 'geo_c': 0, 'geo_s': 0}
+for m in plan['maps']:
+    key = '%d_%d' % (m['group'], m['num'])
+    tags = ['%s_%02d' % (m['name'], k) for k in range(len(m['stops']))]
+    done = [t for t in tags if t in gaps or t in pics]
+    tot['maps'] += 1
+    tot['stops'] += len(tags)
+    tot['done'] += len(done)
+    if not done:
+        continue
+    lines, holes_c, sus_c, moved = [], 0, 0, []
+    for k, t in enumerate(tags):
+        s = m['stops'][k]
+        w = where.get(t)
+        if w and w != (m['group'], m['num'], s['x'], s['y']):
+            moved.append('%s: asked (%d,%d), player at map %d:%d (%d,%d) - a map script moved them'
+                         % (t, s['x'], s['y'], w[0], w[1], w[2], w[3]))
+        g = gaps.get(t, {})
+        if g.get('hole_count'):
+            holes_c += g['hole_count']
+            lines.append('- **CONFIRMED hole** at stop %d (player at tile %d,%d): %d spot(s), %d pixels where nothing '
+                         'was drawn (sky/void shows through). Largest: %s'
+                         % (k, s['x'], s['y'], g['hole_count'], g['hole_px'],
+                            ', '.join('%dpx at (%d,%d)' % (h[0], h[1], h[2]) for h in g['holes'][:3])))
+            for j in range(3):
+                src = os.path.join(shotdir.get(t, ''), '%s.hole%d.png' % (t, j))
+                if os.path.exists(src):
+                    lines.append('  ![%s hole %d](%s)' % (t, j, closeup(src, '%s.hole%d.jpg' % (t, j))))
+        p = pics.get(t, {})
+        for kind, label in (('blown', 'light blown out (texture lost)'), ('black', 'pure black area inside the scene'),
+                            ('flat_areas', 'flat area with no texture detail')):
+            for item in p.get(kind, [])[:3]:
+                sus_c += 1
+                lines.append('- SUSPECTED %s at stop %d: %d px, box (%d,%d)-(%d,%d) in the picture'
+                             % (label, k, item[0], item[1], item[2], item[3], item[4]))
+        for j in range(6):
+            for src in glob.glob(os.path.join(shotdir.get(t, ''), '%s.sus%d_*.png' % (t, j))):
+                lines.append('  ![%s](%s)' % (os.path.basename(src), closeup(src, os.path.basename(src)[:-4] + '.jpg')))
+    gl = geo.get(key, []) + geo.get(m['name'], [])
+    gc = [f for f in gl if str(f.get('label', '')).upper() == 'CONFIRMED']
+    gs = [f for f in gl if str(f.get('label', '')).upper() != 'CONFIRMED']
+    for f in sorted(gc, key=lambda f: -float(f.get('size', 0) or 0))[:15] + gs[:10]:
+        pos = f.get('pos') or f.get('position') or ''
+        lines.append('- %s geometry (%s, %s): %s at tile %s' % (
+            'CONFIRMED' if f in gc else 'SUSPECTED', f.get('check', ''), f.get('layer', ''),
+            f.get('explain', f.get('text', '')), pos))
+    tot['holes'] += holes_c
+    tot['sus'] += sus_c
+    tot['moved'] += len(moved)
+    tot['geo_c'] += len(gc)
+    tot['geo_s'] += len(gs)
+    rows.append('| %s | %d:%d | %dx%d | %d/%d | %d | %d | %d | %d |' % (
+        m['name'], m['group'], m['num'], m['w'], m['h'], len(done), len(tags), holes_c, len(gc), sus_c + len(gs),
+        len(moved)))
+    if lines or moved:
+        sections.append('### %s (warp %d %d)\n' % (m['name'], m['group'], m['num']) +
+                        '\n'.join(lines + ['- note: ' + x for x in moved]) + '\n')
+
+with open(os.path.join(out_dir, 'README.md'), 'w') as f:
+    f.write('# %s\n\n' % title)
+    f.write('Generated by `tools/qa/report.py`. Pictures at 1920x1080, the game\'s widest zoom, default camera angle, '
+            'fixed clock. CONFIRMED = really there (exact from the gap picture or the mesh numbers); SUSPECTED = from '
+            'colours or a heuristic, needs a person to look. Tile positions are the numbers `warp` uses.\n\n')
+    f.write('**Done so far:** %d of %d camera stops (%d maps planned). Holes: %d. Geometry: %d confirmed, %d suspected. '
+            'Picture suspicions: %d. Stops where a map script moved the player: %d.\n\n'
+            % (tot['done'], tot['stops'], tot['maps'], tot['holes'], tot['geo_c'], tot['geo_s'], tot['sus'],
+               tot['moved']))
+    f.write('| Map | warp | size | stops done | holes (confirmed) | geometry confirmed | suspected | moved |\n'
+            '|---|---|---|---|---|---|---|---|\n')
+    f.write('\n'.join(rows) + '\n\n## Findings per map\n\n' + '\n'.join(sections))
+print('report: %d/%d stops, %d holes, %d suspected, %d moved' % (tot['done'], tot['stops'], tot['holes'], tot['sus'],
+                                                                 tot['moved']))

@@ -9,7 +9,8 @@ as a sky-coloured or black line, dot or hole).
 
 A hole is CONFIRMED as "nothing was drawn at these pixels" (exact, from the picture); whether it is a defect a
 player would notice is for a person to judge from the close-up. Writes OUT_JSON {shot: {magenta, holes: [[px,
-x0, y0, x1, y1], ...]}} and close-ups NAME.holeK.png (the normal picture and the gap picture side by side, 4x)
+x0, y0, x1, y1], ...]}} and close-ups NAME.holeK.png (a wider view with the hole in a red box, then the normal
+picture and the gap picture side by side, up to 4x)
 for the largest holes. Deletes the .gap.png after reading it (6 MB each)."""
 import glob
 import json
@@ -17,7 +18,7 @@ import os
 import sys
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 from scipy import ndimage
 
 D, OUT = sys.argv[1], sys.argv[2]
@@ -55,9 +56,16 @@ for f in sorted(glob.glob(os.path.join(D, '*.gap.png'))):
             scale = max(1, min(4, 480 // max(1, box[2] - box[0])))
             c1 = nim.crop(box).resize(((box[2] - box[0]) * scale, (box[3] - box[1]) * scale), Image.NEAREST)
             c2 = gim.crop(box).resize(c1.size, Image.NEAREST)
-            side = Image.new('RGB', (c1.width * 2 + 8, c1.height), (255, 255, 255))
-            side.paste(c1, (0, 0))
-            side.paste(c2, (c1.width + 8, 0))
+            # wider view (where it is): 320 px round it at 2x, the hole outlined in red
+            wb = (max(0, cx - 160), max(0, cy - 120), min(nim.width, cx + 160), min(nim.height, cy + 120))
+            c3 = nim.crop(wb).resize(((wb[2] - wb[0]) * 2, (wb[3] - wb[1]) * 2), Image.NEAREST)
+            d = ImageDraw.Draw(c3)
+            d.rectangle(((x0 - 4 - wb[0]) * 2, (y0 - 4 - wb[1]) * 2, (x1 + 4 - wb[0]) * 2, (y1 + 4 - wb[1]) * 2),
+                        outline=(255, 0, 0), width=3)
+            side = Image.new('RGB', (c1.width * 2 + 8 + 8 + c3.width, max(c1.height, c3.height)), (255, 255, 255))
+            side.paste(c3, (0, 0))
+            side.paste(c1, (c3.width + 8, 0))
+            side.paste(c2, (c3.width + 8 + c1.width + 8, 0))
             side.save(os.path.join(D, '%s.hole%d.png' % (name, k)))
     os.remove(f)
 json.dump(res, open(OUT, 'w'), indent=0)

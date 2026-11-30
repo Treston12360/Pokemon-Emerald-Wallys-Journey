@@ -3,6 +3,7 @@
 # and process each batch as soon as it ends (so the disk never fills):
 #   - gapcheck.py: holes in the gap-test pictures (then the 6 MB gap pictures are deleted)
 #   - the normal pictures are kept full size (1920x1080) as high-quality JPEG; PNG kept for pictures with holes
+#   - imgcheck.py: SUSPECTED picture problems (blown-out light, enclosed black, flat untextured areas)
 #   - the 3D mesh dumps are packed (xz) for the geometry checker
 # usage: run_all.sh EXE PLAN_DIR RESULTS_DIR [WxH] [FIRST_BATCH]
 # A batch already finished (RESULTS_DIR/batchNN/finished) is skipped, so the loop can be restarted.
@@ -34,6 +35,7 @@ for p in glob.glob('shots/*.png'):
         if os.path.exists(p[:-4] + extra):
             os.remove(p[:-4] + extra)
 EOF
+  python3 "$HERE/imgcheck.py" shots pictures.json >> "$RES/$b.run.txt" 2>&1
   [ -d dump ] && tar -cJf dump.tar.xz dump && rm -rf dump
   cd - >/dev/null
   touch "$RES/$b/finished"
