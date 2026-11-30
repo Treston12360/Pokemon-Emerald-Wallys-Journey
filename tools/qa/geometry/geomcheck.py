@@ -1614,6 +1614,9 @@ def patterns(F):
             size = 'under 1/256 tile' if f['size'] < 2.0 / QS else '%.4f' % (round(f['size'] * QS) / QS)
         elif f['check'] == 'seam_step':
             size = '%.3f' % f['size']
+        elif f['check'] == 'fill_poke':
+            size = 'under 0.01 sq. tiles' if f['size'] < 0.01 else ('0.01-0.1 sq. tiles' if f['size'] < 0.1 else
+                                                                   'over 0.1 sq. tiles')
         elif 'coplanar' in f['check']:
             size = 'same plane' if f.get('separation', 0) == 0 else '%.4f apart' % f['separation']
         else:

@@ -120,10 +120,11 @@ for m in plan['maps']:
             for src in glob.glob(os.path.join(shotdir.get(t, ''), '%s.sus%d_*.png' % (t, j))):
                 lines.append('  ![%s](%s)' % (os.path.basename(src), closeup(src, os.path.basename(src)[:-4] + '.jpg')))
     gl = geo.get(key, []) + geo.get(m['name'], [])
-    gc = [f for f in gl if str(f.get('label', '')).upper() == 'CONFIRMED']
-    gs = [f for f in gl if str(f.get('label', '')).upper() != 'CONFIRMED']
-    for f in sorted(gc, key=lambda f: -float(f.get('size', 0) or 0))[:15] + gs[:10]:
-        pos = f.get('pos') or f.get('position') or ''
+    gl = [f for f in gl if str(f.get('label', '')).upper() != 'INFO']
+    gc = sorted([f for f in gl if str(f.get('label', '')).upper() == 'CONFIRMED'], key=lambda f: -float(f.get('score', f.get('size', 0)) or 0))
+    gs = sorted([f for f in gl if str(f.get('label', '')).upper() == 'SUSPECTED'], key=lambda f: -float(f.get('score', f.get('size', 0)) or 0))
+    for f in gc[:12] + gs[:8]:
+        pos = f.get('pos') or f.get('position') or ('%.2f, %.2f (height %.2f)' % (f['x'], f['z'], f['y']) if 'x' in f else '')
         lines.append('- %s geometry (%s, %s): %s at tile %s' % (
             'CONFIRMED' if f in gc else 'SUSPECTED', f.get('check', ''), f.get('layer', ''),
             f.get('explain', f.get('text', '')), pos))
