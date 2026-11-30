@@ -650,8 +650,9 @@
 #define TRAINER_ENGINEER_HOLT                       KANTO_TRAINER(628) // ARIA ch. 6: Silph engineer
 #define TRAINER_ENGINEER_GREER                      KANTO_TRAINER(629) // ARIA ch. 6: Silph engineer
 #define TRAINER_ENGINEER_MASON                      KANTO_TRAINER(630) // ARIA ch. 6: Silph engineer
+#define TRAINER_LEADER_BLAINE_SEAFOAM              KANTO_TRAINER(631) // ARIA ch. 8: Blaine's test in Seafoam (lighter team)
 
-#define TRAINERS_COUNT_FRLG                      631
+#define TRAINERS_COUNT_FRLG                      632
 #define MAX_TRAINERS_COUNT_FRLG                  768
 
 #endif  // GUARD_CONSTANTS_OPPONENTS_FRLG_H

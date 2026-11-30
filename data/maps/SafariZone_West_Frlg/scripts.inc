@@ -1,4 +1,5 @@
 SafariZone_West_Frlg_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Aria_Ch7_SafariWestOnTransition
 	.byte 0
 
 SafariZone_West_EventScript_RestHouseSign::

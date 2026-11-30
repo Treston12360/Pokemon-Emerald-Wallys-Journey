@@ -16331,6 +16331,38 @@ const struct ItemInfo gItemsInfo[] =
         .iconPic = gItemIcon_SilphScope,
         .iconPalette = gItemIconPalette_SilphScope,
     },
+
+    [ITEM_ROCKET_INVENTORY] =
+    {
+        .name = ITEM_NAME("Rocket Record"),
+        .description = COMPOUND_STRING(
+            "Team Rocket's old\n"
+            "inventory, from the\n"
+            "sealed hideout."),
+        .price = 0,
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_Letter,
+        .iconPalette = gItemIconPalette_Letter,
+    },
+
+    [ITEM_TRANSFER_PASS] =
+    {
+        .name = ITEM_NAME("Transfer Pass"),
+        .description = COMPOUND_STRING(
+            "A League transfer\n"
+            "order from Dr.\n"
+            "Varnell."),
+        .price = 0,
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_CardKey,
+        .iconPalette = gItemIconPalette_CardKey,
+    },
 };
 
 #undef ITEM_NAME

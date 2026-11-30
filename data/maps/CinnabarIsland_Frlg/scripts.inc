@@ -38,7 +38,8 @@ CinnabarIsland_EventScript_ReadyObjectsReturnFromSeviiIslands::
 	return
 
 CinnabarIsland_EventScript_CheckUnlockGym::
-	goto_if_set FLAG_HIDE_POKEMON_MANSION_B1F_SECRET_KEY, CinnabarIsland_EventScript_UnlockGym
+	call Aria_Ch9_CinnabarOnTransition   @ ARIA: Gym open from the start, Mansion locked until Blaine's key
+	goto_if_set FLAG_ARIA_CINNABAR_OPEN, CinnabarIsland_EventScript_UnlockGym
 	return
 
 CinnabarIsland_EventScript_UnlockGym::

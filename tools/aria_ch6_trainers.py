@@ -165,8 +165,11 @@ def consts():
     add = '#define TRAINER_LEADER_MIMI                        KANTO_TRAINER(627) // ARIA ch. 6: Saffron Gym, the Copycat\n'
     for n, (num, *_x) in ENG.items():
         add += '#define TRAINER_ENGINEER_%-26s KANTO_TRAINER(%d) // ARIA ch. 6: Silph engineer\n' % (n, num)
-    s = s.replace('\n#define TRAINERS_COUNT_FRLG ', '\n' + add + '\n#define TRAINERS_COUNT_FRLG ', 1)
-    s = re.sub(r'#define TRAINERS_COUNT_FRLG\s+\d+', '#define TRAINERS_COUNT_FRLG                      631', s)
+    anchor = '\n#define TRAINER_LEADER_BLAINE_SEAFOAM' if 'TRAINER_LEADER_BLAINE_SEAFOAM' in s else '\n\n#define TRAINERS_COUNT_FRLG '
+    s = s.replace(anchor, '\n' + add.rstrip('\n') + anchor, 1)
+    cur = int(re.search(r'#define TRAINERS_COUNT_FRLG\s+(\d+)', s).group(1))
+    if cur < 631:  # (later chapters add more after 630)
+        s = re.sub(r'#define TRAINERS_COUNT_FRLG\s+\d+', '#define TRAINERS_COUNT_FRLG                      631', s)
     s = re.sub(r'\n\n+(#define TRAINER_LEADER_MIMI)', r'\n\1', s)
     open(p, 'w').write(s)
 

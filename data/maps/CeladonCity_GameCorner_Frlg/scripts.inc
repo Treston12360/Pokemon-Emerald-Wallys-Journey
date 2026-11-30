@@ -392,6 +392,7 @@ CeladonCity_GameCorner_EventScript_SlotMachineNoCoinCase::
 
 CeladonCity_GameCorner_EventScript_Poster::
 	lockall
+	call Aria_Ch9_Poster   @ ARIA: sealed by the League until 8b
 	msgbox CeladonCity_GameCorner_Text_SwitchBehindPosterPushIt
 	call_if_unset FLAG_OPENED_ROCKET_HIDEOUT, CeladonCity_GameCorner_EventScript_OpenRocketHideout
 	releaseall
