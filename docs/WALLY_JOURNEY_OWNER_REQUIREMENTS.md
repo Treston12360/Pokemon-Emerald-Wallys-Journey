@@ -2018,5 +2018,5 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   the .exe checked under Wine: "Brennan"). 19:40: "after fixing and
   publishing, continue on project prism from where you left off".
 - 2026-11-29 20:45 Brennan (Project Polish): "unlock those areas after you beat Winona, not after hall of fame. prioritize
-  and publish" - the Safari Zone expansion (southeast + northeast) opens with Winona's badge (POL-69), to be published
-  as v0.12.6.
+  and publish" - the Safari Zone expansion (southeast + northeast) opens with Winona's badge (POL-69); v0.12.6
+  published 20:5x (build a0c6fa979614; the .exe under Wine: path open with the badge).

@@ -1273,6 +1273,7 @@ make it to where if you go all the way to the top and hit up one more time itll 
   construction workers are hidden and the expansion's people shown (the two flags the Hall of Fame sets/clears).
   Saves that already have the badge open it on their next visit. Report and pictures: `polish_reports/2026-11-29_safari/`.
   Affects: the Safari Zone south/southeast/northeast maps only; the Hall of Fame still opens it for anyone without the badge.
+  Published as v0.12.6 (build a0c6fa979614; the .exe under Wine: path open with the badge).
 - 2026-11-29 14:48 Brennan, on the open list: mountain edges/tree bases (POL-3), background mountains as blocks
   (POL-13/40/45), backgrounds between Route 112 and Lavaridge (POL-24/30/43), the Fortree ninjas (POL-4): "these are
   fixed and good. work on the next 4" - POL-8, POL-28, POL-2, POL-41 now.
