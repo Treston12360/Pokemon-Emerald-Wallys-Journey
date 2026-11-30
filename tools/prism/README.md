@@ -159,3 +159,9 @@ small_outfits.png: A) today's small Brendan among DS people, B) Brendan as Diego
     python3 -I mockup_shrink.py REPO FACETS_DIR PACKS_DIR OUT.png
 DiegoWT's ORAS Brendan/May as-is, shrunk by script to 24 px and to 21 px tall (nearest pixel: rows/columns dropped,
 nothing redrawn), next to the new people and today's Brendan. Reuses the helpers of mockup_small_outfits.py.
+
+## trainer_kyledove.py - P5: Kyledove's ORAS Trainer Class Sprites vs the game (Brennan 19:03 download)
+    python3 -I trainer_kyledove.py REPO KYLEDOVE_DIR SMOGON_DIR OUTDIR
+KYLEDOVE_DIR = /home/claude/prism_src/packs/kyledove_oras/ORAS Trainer Classes (51 pictures, 160x160). new.png: the
+11 trainers that had nothing; overlap.png: 34 jobs that already have an official pick (today | pick | Kyledove).
+Terms: credit Kyledove (Male Ace Trainer: Hyo); no edits/recolours/splicing without asking.
