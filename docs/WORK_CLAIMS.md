@@ -5,7 +5,7 @@ done (in the same push as the work). Projects: **ARIA** (Treston, branch `kanto-
 
 | Lane | Who / session | File or area | Since | What for |
 |---|---|---|---|---|
-| QA | Claude 014PwRDj (Brennan) | branch `qa` only (from `polish`; not merged until Brennan reviews): new `tools/qa/`, new `docs/qa/`. Phase 1 is read-only (no game code changes until Brennan reviews the plan) | 2026-11-29 | Project QA: automated 3D map inspection, Hoenn maps |
+| QA | Claude 014PwRDj (Brennan) | branch `qa` only (from `polish`; not merged until Brennan reviews): new `tools/qa/`, new `docs/qa/`. Brennan OK'd 2026-11-30: hole fixes A+B in `src/platform/voxel3d/voxel_mesh_builder.c` (EdgeOverBelt, EmitSeamSkirt) and 5 test-only aids in `src/platform/sdl2.c` (script commands), `src/platform/voxel3d/voxel_camera.c` + `voxel_gl.c` (test camera, camera dump, hold-still, timing, texture lookup; off in normal play) | 2026-11-29 | Project QA: automated 3D map inspection, Hoenn maps |
 | ARIA | Claude 019khs4X (Treston) | `tools/voxel3ds/` (3DS generator patch) and `pc_data/voxel/` | 2026-11-13 | K7 Kanto in 3D, DLX-28 furniture (paused for story) |
 | ARIA | Claude 019khs4X (Treston) | L1 Hoenn post-game rules: `src/battle_script_commands.c` (EXP), `src/wally_journey.c` (Steven, E4 unlock), `data/scripts/wally_journey.inc` (rival final), Champion's Room defenses | 2026-11-14 | Owner's 2026-11-13 post-game rules before Kanto |
 | ARIA | Claude 019khs4X (Treston) | Hoenn maps: Littleroot (player's houses 1F/2F, town), Birch's lab, Slateport harbour; new `data/scripts/aria_*.inc` | 2026-11-14 | S1 Project ARIA ch. 0 (post-Champion call to Kanto). Only runs after the first Champion win — earlier saves unchanged |
