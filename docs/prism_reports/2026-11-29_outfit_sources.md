@@ -34,4 +34,5 @@ Brennan's DeviantArt sign-in in the built-in browser was used only to read pages
 - Victor, Gloria (DiegoWT): walking only, two outfits each (classic, gym uniform).
 - Calem (tebited15, BW style, 1x): walk, run, bike, Poke Ball throw, riding Gogoat, one unclear 4-frame set (maybe
   roller skates). No surf or fishing.
-- Serena (tebited15) was not attached.
+- Serena (tebited15, BW style, 1x, attached 18:24): walk, run, Poke Ball throw, riding Gogoat, one unclear 4-frame
+  set; bike only facing left/right (the artist: "Couldn't finish the bike sprites yet"). No surf or fishing.

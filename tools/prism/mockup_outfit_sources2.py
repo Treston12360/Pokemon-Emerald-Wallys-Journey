@@ -1,17 +1,17 @@
 """Second batch of player outfits: today vs the sheets Brennan downloaded at 18:22 (DiegoWT's Elio, Selene, ORAS
 Brendan, ORAS May, Victor, Gloria packs, and tebited15's Black/White-style Calem), with the actions each set has.
 
-    python3 -I mockup_outfit_sources2.py REPO DIEGO_DIR CALEM_PNG OUT.png
+    python3 -I mockup_outfit_sources2.py REPO DIEGO_DIR CALEM_PNG SERENA_PNG OUT.png
 
 DIEGO_DIR (work machine: /home/claude/prism_src/packs/diegowt/) holds the unzipped packs. Their sheets are RPG Maker XP
-4x4 sheets drawn at 2x (rows down, left, right, up), halved here. Calem's sheet is 1x; the boxes below were found from
-the sprite outlines (walk block, column 0: down, left, up).
+4x4 sheets drawn at 2x (rows down, left, right, up), halved here. Calem's and Serena's sheets (tebited15) are 1x; the
+boxes below were found from the sprite outlines (walk block, column 0: down, left, up).
 """
 import sys, os
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-REPO, DG, CALEM, OUT = sys.argv[1:5]
+REPO, DG, CALEM, SERENA, OUT = sys.argv[1:6]
 OUTF = os.path.join(REPO, 'graphics/object_events/pics/people/wj_outfits')
 FULL = 'walk, run, bike, bike stopped, fishing, surf, field move (HM)'
 FULL_MISS = 'watering, acro bike, decorating'
@@ -24,8 +24,11 @@ ROWS = [
     ('Victor (gym uniform)', 'victor', ('rmxp', 'pokemon_trainer_victor_by_diegowt_dmknht8/trPlayerVictor_Walk_1.png'), 'DiegoWT (credit Gavin Torem, commissioned)', 'walking only', 'run, bike, surf, fishing, field move, watering, acro bike'),
     ('Gloria (classic)', 'gloria', ('rmxp', 'pokemon_trainer_gloria_by_diegowt_dmyv7wy/trPlayerGloria_Walk.png'), 'DiegoWT (credit Gavin Torem, commissioned)', 'walking only', 'run, bike, surf, fishing, field move, watering, acro bike'),
     ('Gloria (gym uniform)', 'gloria', ('rmxp', 'pokemon_trainer_gloria_by_diegowt_dmyv7wy/trPlayerGloria_Walk_1.png'), 'DiegoWT (credit Gavin Torem, commissioned)', 'walking only', 'run, bike, surf, fishing, field move, watering, acro bike'),
-    ('Calem', 'calem', ('boxes', [(12, 56, 30, 83), (11, 91, 30, 118), (11, 162, 29, 190)]), 'tebited15, Black/White style (2013, "Credit please")',
+    ('Calem', 'calem', ('boxes', 'calem', [(12, 56, 30, 83), (11, 91, 30, 118), (11, 162, 29, 190)]), 'tebited15, Black/White style (2013, "Credit please")',
      'walk, run, bike, Poke Ball throw, riding Gogoat, one 4-frame set (unclear - maybe roller skates)', 'surf, fishing, watering, acro bike, decorating'),
+    ('Serena', 'serena', ('boxes', 'serena', [(14, 50, 34, 77), (14, 82, 34, 109), (13, 142, 35, 169)]), 'tebited15, Black/White style (2013, "Give credit if use")',
+     'walk, run, Poke Ball throw, riding Gogoat, one 4-frame set (unclear); bike only facing left/right (unfinished)',
+     'bike up/down, surf, fishing, watering, acro bike, decorating'),
 ]
 
 def halve(im):
@@ -41,16 +44,16 @@ def halve(im):
     return best[1]
 
 def new_frames(src):
-    kind, v = src
+    kind, v = src[0], src[1]
     if kind == 'rmxp':
         im = halve(Image.open(os.path.join(DG, v)))
         cw, ch = im.width // 4, im.height // 4
         return [im.crop((0, r * ch, cw, (r + 1) * ch)) for r in (0, 1, 3)]
-    im = Image.open(CALEM).convert('RGBA')
+    im = Image.open(CALEM if v == 'calem' else SERENA).convert('RGBA')
     a = np.array(im)
     a[(np.abs(a[..., :3].astype(int) - [205, 225, 142]).sum(-1) < 6) | (a[..., :3] == 255).all(-1)] = 0
     im = Image.fromarray(a)
-    return [im.crop(b) for b in v]
+    return [im.crop(b) for b in src[2]]
 
 def today_frames(folder):
     im = Image.open(os.path.join(OUTF, folder, 'normal.png')).convert('RGBA')
