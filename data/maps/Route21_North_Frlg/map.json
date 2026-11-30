@@ -107,44 +107,7 @@
     }
   ],
   "warp_events": [],
-  "coord_events": [
-    {
-      "type": "trigger",
-      "x": 7,
-      "y": 1,
-      "elevation": 0,
-      "var": "VAR_TEMP_1",
-      "var_value": "0",
-      "script": "Aria_Block_EventScript_SeaClosedGoBackUp"
-    },
-    {
-      "type": "trigger",
-      "x": 8,
-      "y": 1,
-      "elevation": 0,
-      "var": "VAR_TEMP_1",
-      "var_value": "0",
-      "script": "Aria_Block_EventScript_SeaClosedGoBackUp"
-    },
-    {
-      "type": "trigger",
-      "x": 9,
-      "y": 1,
-      "elevation": 0,
-      "var": "VAR_TEMP_1",
-      "var_value": "0",
-      "script": "Aria_Block_EventScript_SeaClosedGoBackUp"
-    },
-    {
-      "type": "trigger",
-      "x": 10,
-      "y": 1,
-      "elevation": 0,
-      "var": "VAR_TEMP_1",
-      "var_value": "0",
-      "script": "Aria_Block_EventScript_SeaClosedGoBackUp"
-    }
-  ],
+  "coord_events": [],
   "bg_events": [
     {
       "type": "hidden_item",

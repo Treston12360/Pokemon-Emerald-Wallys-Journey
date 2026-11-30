@@ -595,7 +595,7 @@ and 8. Closed until VAR_ARIA_STORY ≥ 19.)*
 > Until it settles, nobody goes through.
 
 *(In game: the ranger stands on the stairs at (7,4). From VAR 19 he stands aside at (8,6), at both entrances, and
-says the line below. Ranger sprite: FireRed's policeman, the only uniform there is.)*
+says the line below - owner OK 2026-11-29. Ranger sprite: FireRed's policeman, the only uniform there is.)*
 
 > RANGER: Readings dropped right off. Whatever was going on in that tower, it's quiet now. The path's open.
 
@@ -611,10 +611,7 @@ says the line below. Ranger sprite: FireRed's policeman, the only uniform there 
 > GUARD: Sorry, Cycling Road's closed.
 > GUARD: Part of the road came down in the tremors. The repair crews are still out there.
 
-**Sea routes** (surfing south from Fuchsia on Route 19, or from Pallet on Route 21; until ch. 8):
-> A Coast Guard boat pulls up beside you.
-> COAST GUARD: Turn back, please! The sea routes are closed.
-> COAST GUARD: The currents out here have been running the wrong way. Nobody goes out until we know why.
+*(Sea routes: Coast Guard closure dropped by the owner 2026-11-29 - Janine's badge (Surf) opens the sea.)*
 
 **Cinnabar** (the last stretch of Route 20 and Route 21 before the island; until after Seafoam):
 > A Coast Guard boat pulls up beside you.

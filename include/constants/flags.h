@@ -2462,7 +2462,7 @@
 #define FLAG_ARIA_ROCK_TUNNEL_CRY_1                                 (KANTO_FLAGS_START + 0x2F5)
 #define FLAG_ARIA_ROCK_TUNNEL_CRY_2                                 (KANTO_FLAGS_START + 0x2F6)
 #define FLAG_ARIA_CYCLING_ROAD_OPEN                                 (KANTO_FLAGS_START + 0x2F7) // S-BLOCK: Cycling Road repair crews done
-#define FLAG_ARIA_SEA_ROUTES_OPEN                                   (KANTO_FLAGS_START + 0x2F8) // S-BLOCK: Coast Guard lifts the sea closure (Routes 19/21)
+// (KANTO_FLAGS_START + 0x2F8: free - was FLAG_ARIA_SEA_ROUTES_OPEN, sea closure dropped by the owner 2026-11-29)
 #define FLAG_ARIA_CINNABAR_OPEN                                     (KANTO_FLAGS_START + 0x2F9) // S-BLOCK: Cinnabar eruption warning lifted
 #define FLAG_ARIA_VIRIDIAN_GYM_OPEN                                 (KANTO_FLAGS_START + 0x2FA) // S-BLOCK: Viridian Gym unlocked by the story, not by badges
 

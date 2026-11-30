@@ -3,11 +3,11 @@
 @   Saffron gates (Routes 5-8)   VAR_MAP_SCENE_ROUTE5_ROUTE6_ROUTE7_ROUTE8_GATES = 1   ch. 6 (quarantine lifted)
 @   Underground Path east-west   VAR_ARIA_STORY >= 19                                  end of ch. 4 (Varnell's call)
 @   Cycling Road (Routes 16/18)  FLAG_ARIA_CYCLING_ROAD_OPEN                           ch. 7
-@   Sea routes 19 / 21           FLAG_ARIA_SEA_ROUTES_OPEN                             ch. 8
+@   Sea routes: no closure (owner 2026-11-29): Surf in Kanto needs Janine's badge (field_move.c), that is the gate
 @   Cinnabar (Routes 20 / 21S)   FLAG_ARIA_CINNABAR_OPEN                               after Seafoam
 @   Viridian Gym door            FLAG_ARIA_VIRIDIAN_GYM_OPEN (ViridianCity_Frlg)       ch. 10
 @ Nugget Bridge needs nothing new: the ch. 3 officer at Cerulean's north exit already holds it.
-@ Sea and Cinnabar triggers use VAR_TEMP_1: 0 = closed (the map's OnTransition sets 1 when open).
+@ Cinnabar triggers use VAR_TEMP_1: 0 = closed (the map's OnTransition sets 1 when open).
 
 @ ---- Saffron gates: the gate maps' own guard scripts use Aria_Block_Text_SaffronCordon while the gate scene is 0
 
@@ -21,25 +21,13 @@ Aria_Block_EventScript_UndergroundRangerOpen::
 	msgbox Aria_Block_Text_UndergroundOpen, MSGBOX_NPC
 	end
 
-@ ---- Sea routes (Coast Guard) and Cinnabar (eruption warning)
-Aria_Block_EventScript_SeaOnTransition::
-	call_if_set FLAG_ARIA_SEA_ROUTES_OPEN, Aria_Block_EventScript_SetTemp1
-	end
+@ ---- Cinnabar (eruption warning, Coast Guard)
 Aria_Block_EventScript_CinnabarOnTransition::
 	call_if_set FLAG_ARIA_CINNABAR_OPEN, Aria_Block_EventScript_SetTemp1
 	end
 Aria_Block_EventScript_SetTemp1::
 	setvar VAR_TEMP_1, 1
 	return
-
-Aria_Block_EventScript_SeaClosedGoBackUp::
-	lockall
-	msgbox Aria_Block_Text_SeaClosed
-	closemessage
-	applymovement LOCALID_PLAYER, Aria_Block_Movement_Up
-	waitmovement 0
-	releaseall
-	end
 
 Aria_Block_EventScript_CinnabarClosedGoBackUp::
 	lockall
@@ -98,16 +86,6 @@ Aria_Block_Text_CyclingRoadClosed::
 	.string "Part of the road came down in the\n"
 	.string "tremors. The repair crews are still\l"
 	.string "out there.$"
-
-@ DRAFT (KANTO_SCRIPT.md) — not yet approved
-Aria_Block_Text_SeaClosed::
-	.string "A Coast Guard boat pulls up beside\n"
-	.string "you.\p"
-	.string "Turn back, please! The sea routes\n"
-	.string "are closed.\p"
-	.string "The currents out here have been\n"
-	.string "running the wrong way. Nobody goes\l"
-	.string "out until we know why.$"
 
 @ DRAFT (KANTO_SCRIPT.md) — not yet approved
 Aria_Block_Text_CinnabarClosed::

@@ -152,6 +152,16 @@ a reveal or a choice, not just a gym.
   stay spoiler-free (Brennan reads them). In the `src/platform/sdl2.c` conflict, polish's version is kept (the haze
   fix stays on kanto-port only).
 
+### Owner decision, 2026-11-29 22:3x — no Coast Guard sea closure
+- Treston asked why the sea is closed after Janine's badge; nothing in ch. 8 needs holding back. Surf in Kanto already
+  needs Janine's (Fuchsia) badge (`src/field_move.c` sKantoFieldMoveBadge, FireRed's table), so the sea opens with
+  that badge, as in FireRed. Agreed ("sounds good"): Coast Guard triggers removed (Routes 19 and 21 North); the
+  Cinnabar eruption warning stays (until after Seafoam). **For ch. 8:** Blaine's temporary Gym in Seafoam stays closed
+  until ch. 7's last scene has played, so a player who surfs there straight after the badge can't skip ch. 7.
+- Rangers at the Underground Path: stepping aside (not disappearing) is fine (owner 2026-11-29).
+- Badge order earned (chapter table): Brock, Misty, Surge, Erika, Mimi (5th), Janine (6th), Blaine, Blue. In the badge
+  case Mimi uses FireRed's 6th slot (Marsh) and Janine the 5th (Soul).
+
 ### Owner decisions, 2026-11-21 (evening, forwarded) — Fuchsia, Chapter 6, the drawing, the haze
 - **Fuchsia early:** "keep Fuchsia accessible for exploration, but make sure Chapter 7's major events and Gym
   progression don't trigger before Chapter 6 is completed. Account for both the Route 12–15 entrance and Cycling
@@ -314,7 +324,7 @@ Proposed blocks (owner to confirm or adjust):
 | Diglett's Cave | **Open** (owner 2026-11-14) | — |
 | Routes 12 and 16 | Snorlax | Poké Flute (ch. 4) |
 | Cycling Road | Closed for repairs (after Snorlax) | Ch. 7 |
-| Sea routes 19–21 | Coast Guard closure (strange currents) | Ch. 8 |
+| Sea routes 19–21 | **No closure** (owner 2026-11-29): Surf in Kanto needs Janine's badge (as FireRed), that is the gate. Blaine's Seafoam Gym stays closed until ch. 7's last scene | Janine's badge (ch. 7) |
 | Cinnabar | Eruption warning, island evacuated | After Seafoam |
 | Underground Path **north–south (Routes 5–6)** | **Open** (the way to Vermilion in ch. 3b) | — |
 | Underground Path **east–west (Routes 7–8)** | League rangers: anomaly readings spike underground while the Lavender ghost is active (owner 2026-11-29, option 2). Stops a player walking Lavender → Celadon past the Tower | End of ch. 4 (`VAR_ARIA_STORY` ≥ 19, after Varnell's call sends you to Celadon) |

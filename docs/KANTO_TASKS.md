@@ -206,8 +206,9 @@ Owner's handoff list for the Kanto expansion. To hand work to any AI, say:
       rest DRAFT in `docs/KANTO_SCRIPT.md`). What opens each one (later chapters must do this):
       Saffron gates `VAR_MAP_SCENE_ROUTE5_ROUTE6_ROUTE7_ROUTE8_GATES` = 1 (ch. 6; FireRed's gate triggers restored,
       tea removed) · Underground east–west `VAR_ARIA_STORY` ≥ 19 (ranger on the stairs, steps aside) · Cycling Road
-      `FLAG_ARIA_CYCLING_ROAD_OPEN` (ch. 7; Route 16 + Route 18 gates stop everyone until then) · sea
-      `FLAG_ARIA_SEA_ROUTES_OPEN` (ch. 8; Route 19 row 14, Route 21 North row 1 water) · Cinnabar
+      `FLAG_ARIA_CYCLING_ROAD_OPEN` (ch. 7; Route 16 + Route 18 gates stop everyone until then) · sea: no
+      closure (owner 2026-11-29; Surf needs Janine's badge; ch. 8 must keep Blaine's Seafoam Gym shut until ch. 7
+      ends) · Cinnabar
       `FLAG_ARIA_CINNABAR_OPEN` (Route 20 column 2, Route 21 South row 44) · Viridian Gym `FLAG_ARIA_VIRIDIAN_GYM_OPEN`
       (ch. 10; no longer badges 2–7). Victory Road gate (`route23.inc`) now checks Kanto badges, not Hoenn's.
       Badge 6 shows as "Mirrorbadge" (`gText_Marshbadge`, Sabrina's FireRed lines too). Nugget Bridge: nothing
