@@ -236,7 +236,15 @@ Owner's handoff list for the Kanto expansion. To hand work to any AI, say:
       Blaine, Blaine home, Mansion key + tear + Blue, Game Corner seal, Rocket record, office delivery, Blue's call,
       Viridian call, Varnell's request + Transfer Pass). Lines are DRAFT unless the call approved them.
       Ch. 11 vault: mockup sent to the owner (scanner panel on the Hall of Fame's left wall, vault from Hall of Fame
-      tiles, the Orb case in the middle of the back row) - waiting for OK.
+      tiles, the Orb case in the middle of the back row) - OK'd, plus secret panel + case labels (owner 2026-11-30).
+      **Ch. 11 built + 2D-tested 2026-11-30** (`tools/aria_ch11_build.py`): Lance's approved line + exit, secret
+      panel, vault (8 sealed DRAFT labels + Orb), Hall of Fame ending from the vault, Indigo wake-up call, Ferry
+      Ticket, Seagallop to Five Island, Route 22 gate closed at story 43. Fixed on the way: Kanto Hall of Fame
+      record hung forever (field_effect.c), Hall of Fame floor was ice, Lance respawned.
+- **Owner 2026-11-30 01:39 (standing, overnight):** publish v0.12.8 after the ch. 11 test, then work on **items
+  (S-ITEMS + Mega swap) and K7 Kanto in 3D without stopping** until the owner says the code phrase "I'm awake".
+  When K7 feels done: one last **visual audit of every Kanto location** (every building inside, every route,
+  every spot). Save all questions and updates for the code phrase.
 - [ ] **S-SEVII-LEGENDS (owner 2026-11-29):** after the finale the four legendaries scatter over the Sevii Islands
       (catch or defeat), before Johto; the Hoenn title defenses move to after Johto.
 - [ ] **S-TALK. New dialogue for every Kanto NPC and trainer** (owner: each trainer unique and believable, Gym
