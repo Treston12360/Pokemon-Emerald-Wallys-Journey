@@ -227,6 +227,9 @@ Owner's handoff list for the Kanto expansion. To hand work to any AI, say:
       Road 3F (Max Revive), Darkranite Rocket Hideout B3F (Black Glasses), Magearnite Rocket Hideout B4F (Max Ether).
       **Order (owner 2026-11-30): items come after the story is done and before K7 (3D)** - the Mega swap goes in
       with the ground-item pass (S-ITEMS: ~50 weak item balls, ~180 hidden items, Icefall Cave's leftover HM07).
+      **Done 2026-11-30 (overnight, owner's order):** `tools/aria_kanto_items.py`, 129 changes listed in
+      `docs/KANTO_ITEM_LIST.md` for the owner's review. Tested in game: Viridian Forest ball -> Life Orb, Power Plant
+      -> Zeraorite, Route 9 hidden -> Max Ether. Not touched: what Kanto marts sell (question for the owner).
 - [ ] **Ch. 6 build** (KANTO_CH6_DRAFT.md, all questions answered 2026-11-29) + S-FUCHSIA-EARLY.
 - [ ] **Ch. 7-11 scripts** from the owner's 2026-11-29 call (KANTO_PROJECT_ARIA.md "chapters 6 to 14"): Safari,
       Power Plant, Seafoam ranger + Blaine test, Cinnabar + Mansion, Rocket Hideout, Viridian, private request,
