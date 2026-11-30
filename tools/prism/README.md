@@ -137,3 +137,9 @@ noncanonical/trainers/gen5-7 checked out (all small). Kinds: OFFICIAL (same name
 character, fan-made BW style - often a later outfit), CLASS (same trainer class in BW/B2W2, a different drawing), GEN4
 (not in BW: same character/class in DPPt/HGSS, DS style), NONE. Writes named.png, classes.png, gen4.png, matches.md
 (copied to docs/prism_reports/2026-11-29_trainer_matches.md). Varnell is left out (Treston's character).
+
+## trainer_b2w2_sheet.py - P5: Black 2/White 2's own trainer sheet (Brennan 18:53)
+    python3 -I trainer_b2w2_sheet.py REPO SHEET OUTDIR
+SHEET = The Spriters Resource "Pokemon Black 2 / White 2 - Trainers - Trainers" (redblueyellow, "No credit needed."),
+kept at /home/claude/prism_src/b2w2/trainers_b2w2.png: 164 panels of animation parts, one assembled picture each.
+Writes contact.png (every panel numbered) and b2w2_found.png (today vs B2W2 for the panels in PICK).

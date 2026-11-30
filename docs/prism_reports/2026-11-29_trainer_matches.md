@@ -185,3 +185,10 @@ CLASS 54 | FAN 7 | GEN4 44 | NONE 65 | OFFICIAL 11
 | young_couple_frlg | GEN4 | gen4/diamond-pearl/Young_Couple.png |
 | youngster | CLASS | gen5/black-white/Youngster.png |
 | youngster_frlg | CLASS | gen5/black-white/Youngster.png |
+
+## Black 2/White 2's own trainer sheet (18:53, picture 47)
+164 panels (redblueyellow rip). Panels the game can use (identified by eye): Brock 91, Misty 92, Lt. Surge 93, Erika 94,
+Sabrina 95, Blaine 96, Giovanni 97, Janine 106, Blue 126 (rival early/late and champion), Lance 127, Red 162; also the
+Hoenn leaders 107-115, Steven 128, Wallace 129 (same as Showdown's). Official B2W2 Red and Blue replace the fan-made
+ones. Not in B2W2: Koga, Bruno, Lorelei, Agatha and the Gen 3/4-only classes (Bug Catcher, Camper, Picnicker, Aroma
+Lady, Bird Keeper, Collector, Dragon Tamer, Ninja Boy, Ruin Maniac, Sailor, Tubers, Pokemaniac, Young Couple, ...).
