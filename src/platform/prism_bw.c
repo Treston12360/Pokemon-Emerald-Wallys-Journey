@@ -1,0 +1,687 @@
+// Project Prism P2 (Brennan 2026-11-29): Options "Pokemon Sprites: Black-White".
+//
+// Pokemon Showdown's Black/White battle sprites (smogon/sprites src/sprites/gen5: s<name>[-b][-f|-g][-s].gif, or
+// the still .png when there is no .gif - the way Showdown itself uses them) are drawn over the battle in place of
+// the game's own 64x64 sprite, at window resolution.
+//
+// The game keeps running its own sprite exactly as before: it loads it, slides it in, shakes it, grows it from the
+// Poke Ball, tints it, faints it. So everything the battle does to a Pokemon's sprite comes for free:
+//  * gba_easy_draw.c leaves the battler's OAM sprite out of the GBA picture and, per GBA pixel, keeps a mask of
+//    where that sprite's box would be the front-most thing (same priority, window and OAM-order rules as the GBA).
+//    What is behind it stays in the picture.
+//  * Prism_DrawOverlay (called by sdl2.c right after the game picture is drawn) draws the Black/White sprite inside
+//    that mask: true shape (square pixels on screen, Brennan 2026-11-29 16:0x), as tall on screen as the game's own
+//    sprite, its feet (the bottom centre of its first frame) where the game's sprite has its feet, moved/scaled/
+//    turned by the OAM's affine matrix. Colours: the battler's palette as drawn is compared with the palette it was
+//    loaded with; the difference (fades, the send-out flash, Transform's pink, Dynamax/Tera tints, move effects) is
+//    applied as a blend toward a colour. Semi-transparent sprites and the brightness effect are applied too.
+//  * Still pictures (no Showdown animation) get the breathing Brennan chose (tools/prism/mockup_breathing.py): rows
+//    35-75% of the body repeated 0-2 times on a 1.6 s loop, the feet staying where they are.
+//  * No file for a species/form, the Substitute doll, Ditto's face, contests: the game's own sprite, as before.
+// Files: prism/gen5/ next to the game (WJPC_PRISM_DIR=... for tests), made by tools/prism/bw_pack.py: every Showdown
+// GIF as a PNG strip of its frames (SDL_image's GIF reader does not undo Showdown's "restore to previous" frames),
+// stills as they are, and index.txt (stem, frame size, frames, ms per frame). WJPC_PRISM=1/0 forces the option.
+#include <stdlib.h>
+#include <stdio.h>
+#include <string.h>
+#include <math.h>
+#include <stdbool.h>
+#ifdef __ANDROID__
+#include <SDL.h>
+#include <SDL_image.h>
+#else
+#include <SDL2/SDL.h>
+#include <SDL2/SDL_image.h>
+#endif
+#include "global.h"
+#include "main.h"
+#include "sprite.h"
+#include "battle.h"
+#include "wally_journey.h"
+#include "constants/species.h"
+#include "platform/prism_bw.h"
+#include "prism_bw_names.h"
+
+extern bool8 PcBattle_OwnScreen(void);
+
+u8 gPrismOamBattler[128];
+struct PrismFrame gPrismFrame;
+
+// What each battler shows (written by the game, read by the renderer).
+struct PrismRec
+{
+    u32 gen;          // changes with every load
+    u8 valid;         // a Black/White file was found
+    u16 species;
+    u16 pal[16];      // the palette it was loaded with (before tints)
+    u8 l, t, r, b;    // the game's own picture's opaque box in its 64x64 frame (r, b inclusive)
+    int entry;        // its picture in index.txt
+    u8 back;
+};
+static struct PrismRec sRec[PRISM_BATTLERS];
+static u32 sGenCounter;
+
+static int sForce = -2; // WJPC_PRISM: -1 not set, 0 off, 1 on
+
+static bool32 Prism_Active(void)
+{
+    if (sForce == -2)
+    {
+        const char *e = getenv("WJPC_PRISM");
+        sForce = e == NULL ? -1 : atoi(e) != 0;
+    }
+    if (sForce >= 0)
+        return sForce;
+    return WJ_ClassicGfx(WJGFX_POKEMON_SPRITES);
+}
+
+static const char *PrismDir(void)
+{
+    static char sDir[400];
+    if (sDir[0] == '\0')
+    {
+        const char *e = getenv("WJPC_PRISM_DIR");
+        if (e != NULL)
+            snprintf(sDir, sizeof(sDir), "%s/", e);
+        else
+        {
+            char *base = SDL_GetBasePath();
+            snprintf(sDir, sizeof(sDir), "%sprism/gen5/", base != NULL ? base : "");
+            if (base != NULL)
+                SDL_free(base);
+        }
+    }
+    return sDir;
+}
+
+// index.txt: <stem> <w> <h> <frames> <ms...>, sorted by stem
+struct PrismPic
+{
+    char stem[48];
+    u16 w, h, n;
+    int *delay;
+};
+static struct PrismPic *sPics;
+static int sPicCount = -1;
+
+static void LoadIndex(void)
+{
+    char path[512], line[8192];
+    FILE *f;
+    int cap = 0;
+    sPicCount = 0;
+    snprintf(path, sizeof(path), "%sindex.txt", PrismDir());
+    f = fopen(path, "r");
+    if (f == NULL)
+        return;
+    while (fgets(line, sizeof(line), f) != NULL)
+    {
+        struct PrismPic p;
+        int w, h, n, pos = 0;
+        char *q;
+        if (sscanf(line, "%47s %d %d %d%n", p.stem, &w, &h, &n, &pos) != 4 || n < 1)
+            continue;
+        p.w = w, p.h = h, p.n = n;
+        p.delay = malloc(sizeof(int) * n);
+        if (p.delay == NULL)
+            break;
+        q = line + pos;
+        for (int i = 0; i < n; i++)
+            p.delay[i] = (int)strtol(q, &q, 10);
+        if (sPicCount == cap)
+        {
+            cap = cap ? cap * 2 : 8192;
+            sPics = realloc(sPics, sizeof(*sPics) * cap);
+            if (sPics == NULL)
+            {
+                sPicCount = 0;
+                break;
+            }
+        }
+        sPics[sPicCount++] = p;
+    }
+    fclose(f);
+}
+
+static int FindPic(const char *stem)
+{
+    int lo = 0, hi;
+    if (sPicCount < 0)
+        LoadIndex();
+    hi = sPicCount - 1;
+    while (lo <= hi)
+    {
+        int mid = (lo + hi) / 2, c = strcmp(sPics[mid].stem, stem);
+        if (c == 0)
+            return mid;
+        if (c < 0)
+            lo = mid + 1;
+        else
+            hi = mid - 1;
+    }
+    return -1;
+}
+
+// s<name>[-b][-f|-g][-s]
+static int FindFile(const char *name, bool32 back, const char *fg, bool32 shiny)
+{
+    char stem[64];
+    snprintf(stem, sizeof(stem), "s%s%s%s%s", name, back ? "-b" : "", fg, shiny ? "-s" : "");
+    return FindPic(stem);
+}
+
+void Prism_ResetAll(void)
+{
+    for (int b = 0; b < PRISM_BATTLERS; b++)
+        Prism_BattlerNone(b);
+}
+
+void Prism_BattlerNone(u32 battler)
+{
+    if (battler >= PRISM_BATTLERS)
+        return;
+    sRec[battler].valid = FALSE;
+    sRec[battler].gen = ++sGenCounter;
+}
+
+void Prism_BattlerLoaded(u32 battler, u32 species, bool32 shiny, bool32 female, bool32 back, const u16 *palette,
+                         const u8 *gfx)
+{
+    struct PrismRec *r;
+    const char *name = NULL;
+    u8 flags = 0;
+    int l = 64, t = 64, rr = -1, bb = -1;
+
+    if (battler >= PRISM_BATTLERS)
+        return;
+    r = &sRec[battler];
+    r->valid = FALSE;
+    r->gen = ++sGenCounter;
+    for (unsigned i = 0; i < ARRAY_COUNT(sPrismBwNames); i++)
+        if (sPrismBwNames[i].species == species)
+        {
+            name = sPrismBwNames[i].name;
+            flags = sPrismBwNames[i].flags;
+            break;
+        }
+    if (name == NULL || gfx == NULL || palette == NULL)
+        return;
+    // the game's own picture: where its pixels are (64x64, 8x8 tiles of 4 bits per pixel, 8 tiles a row)
+    for (int y = 0; y < 64; y++)
+        for (int x = 0; x < 64; x++)
+        {
+            u8 v = gfx[((y / 8) * 8 + x / 8) * 32 + (y % 8) * 4 + (x % 8) / 2];
+            if (((x & 1) ? v >> 4 : v & 15) != 0)
+            {
+                if (x < l) l = x;
+                if (x > rr) rr = x;
+                if (y < t) t = y;
+                if (y > bb) bb = y;
+            }
+        }
+    if (rr < 0)
+        return;
+    r->entry = -1;
+    if (!(flags & 1) && female && (flags & 2))
+        r->entry = FindFile(name, back, "-f", shiny);
+    if (r->entry < 0)
+        r->entry = FindFile(name, back, (flags & 1) ? "-g" : "", shiny);
+    if (r->entry < 0)
+        return;
+    r->back = back != FALSE;
+    memcpy(r->pal, palette, sizeof(r->pal));
+    r->species = species;
+    r->l = l, r->t = t, r->r = rr, r->b = bb;
+    r->valid = TRUE;
+}
+
+// ---------------------------------------------------------------- renderer side (the drawing thread)
+
+struct PrismAnim
+{
+    u32 gen;
+    bool ok, still;
+    int n, total;
+    int cw, ch;          // canvas size (stills: 2 rows taller, for the breathing)
+    int fx, fy, hgt;     // feet (bottom centre of the first frame, canvas pixels) and its height: front sprites
+    int tx, ty, wid;     // top centre of the first frame and its width: back sprites
+    SDL_Texture **tex, **white;
+    int *delay;
+    SDL_Surface *sheet;  // the frames (animations: textures are made the first time a frame is shown)
+    int frameW;
+};
+static struct PrismAnim sAnim[PRISM_BATTLERS];
+static u32 sFailedGen[PRISM_BATTLERS];
+
+void Prism_BeginPicture(void)
+{
+    memset(gPrismOamBattler, 0, sizeof(gPrismOamBattler));
+    gPrismFrame.any = FALSE;
+    for (int b = 0; b < PRISM_BATTLERS; b++)
+        gPrismFrame.box[b].seen = FALSE;
+    if (!gMain.inBattle || !Prism_Active() || !PcBattle_OwnScreen())
+        return;
+    memcpy(gPrismFrame.objPal, (const u8 *)PLTT + 0x200, sizeof(gPrismFrame.objPal));
+    gPrismFrame.bldcnt = REG_BLDCNT;
+    gPrismFrame.bldalpha = REG_BLDALPHA;
+    gPrismFrame.bldy = REG_BLDY;
+    for (int b = 0; b < PRISM_BATTLERS; b++)
+    {
+        u8 sid = gBattlerSpriteIds[b];
+        if (!sRec[b].valid || sFailedGen[b] == sRec[b].gen || sid >= MAX_SPRITES || !gSprites[sid].inUse
+         || gSprites[sid].oam.paletteNum != b)
+            continue;
+        // its OAM entries in the OAM being drawn: same tiles and palette (the OAM in VRAM is the one copied at the last
+        // VBlank, a frame older than the sprite table's slot list, so slots are matched by what they show)
+        u16 tn = gSprites[sid].oam.tileNum;
+        const struct OamData *oam = (const struct OamData *)OAM;
+        for (int slot = 0; slot < 128; slot++)
+            if (oam[slot].tileNum == tn && oam[slot].paletteNum == b && oam[slot].affineMode != ST_OAM_AFFINE_ERASE)
+                gPrismOamBattler[slot] = b + 1;
+        // the lowest row of the game's picture that still has pixels: when a Pokemon faints the game wipes its
+        // picture's bottom rows as it sinks; the overlay is cut at the same line
+        {
+            const u8 *tiles = (const u8 *)OBJ_VRAM0 + tn * 32;
+            int last = -1;
+            for (int y = 63; y >= 0 && last < 0; y--)
+                for (int tx = 0; tx < 8 && last < 0; tx++)
+                {
+                    const u8 *row = tiles + ((y / 8) * 8 + tx) * 32 + (y % 8) * 4;
+                    if (row[0] | row[1] | row[2] | row[3])
+                        last = y;
+                }
+            gPrismFrame.cut[b] = (u8)(last + 1);
+        }
+    }
+}
+
+static void FreeAnim(struct PrismAnim *a)
+{
+    for (int i = 0; i < a->n; i++)
+    {
+        if (a->tex != NULL && a->tex[i] != NULL)
+            SDL_DestroyTexture(a->tex[i]);
+        if (a->white != NULL && a->white[i] != NULL)
+            SDL_DestroyTexture(a->white[i]);
+    }
+    free(a->tex);
+    free(a->white);
+    free(a->delay);
+    if (a->sheet != NULL)
+        SDL_FreeSurface(a->sheet);
+    a->sheet = NULL;
+    a->tex = a->white = NULL;
+    a->delay = NULL;
+    a->ok = false;
+    a->n = 0;
+}
+
+// the still picture with `lift` extra rows (rows between 35% and 75% of its height repeated evenly), feet in place;
+// canvas 2 rows taller than the picture
+static SDL_Surface *Breathe(SDL_Surface *src, int top, int bot, int lift)
+{
+    SDL_Surface *out = SDL_CreateRGBSurfaceWithFormat(0, src->w, src->h + 2, 32, SDL_PIXELFORMAT_ARGB8888);
+    int h = bot - top, lo = top + h * 35 / 100, hi = top + h * 75 / 100, yo = bot - 1 + 2;
+    int dup[2] = {-1, -1};
+    if (out == NULL)
+        return NULL;
+    SDL_FillRect(out, NULL, 0);
+    for (int k = 0; k < lift; k++)
+        dup[k] = lo + (hi - lo) * (k + 1) / (lift + 1);
+    for (int y = bot - 1; y >= 0 && yo >= 0; y--)
+    {
+        int times = 1 + (y == dup[0]) + (y == dup[1]);
+        while (times-- > 0 && yo >= 0)
+        {
+            memcpy((u8 *)out->pixels + yo * out->pitch, (u8 *)src->pixels + y * src->pitch, src->w * 4);
+            yo--;
+        }
+    }
+    return out;
+}
+
+static SDL_Texture *MakeTexture(SDL_Renderer *rd, SDL_Surface *s, bool white)
+{
+    SDL_Texture *t;
+    if (white)
+    {
+        SDL_Surface *w = SDL_ConvertSurfaceFormat(s, SDL_PIXELFORMAT_ARGB8888, 0);
+        if (w == NULL)
+            return NULL;
+        for (int y = 0; y < w->h; y++)
+        {
+            u32 *row = (u32 *)((u8 *)w->pixels + y * w->pitch);
+            for (int x = 0; x < w->w; x++)
+                row[x] = (row[x] & 0xFF000000u) | 0x00FFFFFFu;
+        }
+        t = SDL_CreateTextureFromSurface(rd, w);
+        SDL_FreeSurface(w);
+    }
+    else
+        t = SDL_CreateTextureFromSurface(rd, s);
+    if (t != NULL)
+    {
+        SDL_SetTextureBlendMode(t, white ? SDL_BLENDMODE_ADD : SDL_BLENDMODE_BLEND);
+        SDL_SetTextureScaleMode(t, SDL_ScaleModeNearest);
+    }
+    return t;
+}
+
+static bool LoadAnim(SDL_Renderer *rd, int b)
+{
+    struct PrismAnim *a = &sAnim[b];
+    struct PrismRec rec = sRec[b];
+    const struct PrismPic *pic;
+    char path[600];
+    SDL_Surface *loaded, *sheet, *first;
+    int n;
+    FreeAnim(a);
+    a->gen = rec.gen;
+    if (!rec.valid || rec.entry < 0 || rec.entry >= sPicCount)
+        return false;
+    pic = &sPics[rec.entry];
+    snprintf(path, sizeof(path), "%s%s.png", PrismDir(), pic->stem);
+    loaded = IMG_Load(path);
+    if (loaded == NULL)
+        return false;
+    sheet = SDL_ConvertSurfaceFormat(loaded, SDL_PIXELFORMAT_ARGB8888, 0);
+    SDL_FreeSurface(loaded);
+    if (sheet == NULL)
+        return false;
+    n = pic->n;
+    if (sheet->w < pic->w * n || sheet->h < pic->h)
+    {
+        SDL_FreeSurface(sheet);
+        return false;
+    }
+    SDL_SetSurfaceBlendMode(sheet, SDL_BLENDMODE_NONE);
+    first = SDL_CreateRGBSurfaceWithFormat(0, pic->w, pic->h, 32, SDL_PIXELFORMAT_ARGB8888);
+    if (first == NULL)
+    {
+        SDL_FreeSurface(sheet);
+        return false;
+    }
+    SDL_Rect r0 = {0, 0, pic->w, pic->h};
+    SDL_BlitSurface(sheet, &r0, first, NULL);
+    // the first frame's box
+    int l = first->w, t = first->h, r = -1, bt = -1;
+    for (int y = 0; y < first->h; y++)
+    {
+        const u32 *row = (const u32 *)((const u8 *)first->pixels + y * first->pitch);
+        for (int x = 0; x < first->w; x++)
+            if ((row[x] >> 24) >= 128)
+            {
+                if (x < l) l = x;
+                if (x > r) r = x;
+                if (y < t) t = y;
+                if (y > bt) bt = y;
+            }
+    }
+    if (r < 0)
+    {
+        SDL_FreeSurface(first);
+        SDL_FreeSurface(sheet);
+        return false;
+    }
+    a->still = n == 1;
+    a->n = a->still ? 3 : n;
+    a->tex = calloc(a->n, sizeof(*a->tex));
+    a->white = calloc(a->n, sizeof(*a->white));
+    a->delay = calloc(a->n, sizeof(*a->delay));
+    if (a->tex == NULL || a->white == NULL || a->delay == NULL)
+    {
+        SDL_FreeSurface(first);
+        SDL_FreeSurface(sheet);
+        FreeAnim(a);
+        return false;
+    }
+    int lift = a->still ? 2 : 0; // stills sit 2 rows lower in a canvas 2 rows taller
+    a->cw = pic->w;
+    a->ch = pic->h + lift;
+    a->fx = (l + r + 1) / 2, a->fy = bt + 1 + lift, a->hgt = bt + 1 - t;
+    a->tx = (l + r + 1) / 2, a->ty = t + lift, a->wid = r + 1 - l;
+    if (a->still)
+    {
+        for (int k = 0; k < 3; k++)
+        {
+            SDL_Surface *s = Breathe(first, t, bt + 1, k);
+            if (s == NULL)
+                continue;
+            a->tex[k] = MakeTexture(rd, s, false);
+            a->white[k] = MakeTexture(rd, s, true);
+            SDL_FreeSurface(s);
+        }
+    }
+    else
+    {
+        a->total = 0;
+        for (int i = 0; i < n; i++)
+        {
+            a->delay[i] = pic->delay[i] >= 20 ? pic->delay[i] : 100;
+            a->total += a->delay[i];
+        }
+        a->tex[0] = MakeTexture(rd, first, false);
+        a->sheet = sheet; // kept: the other frames are made when first shown
+        a->frameW = pic->w;
+        sheet = NULL;
+    }
+    SDL_FreeSurface(first);
+    if (sheet != NULL)
+        SDL_FreeSurface(sheet);
+    a->ok = a->tex[0] != NULL;
+    return a->ok;
+}
+
+// frame i's texture (white: its silhouette for adding a colour), made from the sheet the first time it is needed
+static SDL_Texture *FrameTexture(SDL_Renderer *rd, struct PrismAnim *a, int i, bool white)
+{
+    SDL_Texture **slot = white ? &a->white[i] : &a->tex[i];
+    if (*slot == NULL && a->sheet != NULL)
+    {
+        SDL_Surface *s = SDL_CreateRGBSurfaceWithFormat(0, a->frameW, a->sheet->h, 32, SDL_PIXELFORMAT_ARGB8888);
+        SDL_Rect ri = {i * a->frameW, 0, a->frameW, a->sheet->h};
+        if (s == NULL)
+            return NULL;
+        SDL_BlitSurface(a->sheet, &ri, s, NULL);
+        *slot = MakeTexture(rd, s, white);
+        SDL_FreeSurface(s);
+    }
+    return *slot;
+}
+
+static int PickFrame(const struct PrismAnim *a, Uint32 ms)
+{
+    if (a->still)
+    {
+        // 0..2..0 eased, 1.6 s (mockup_breathing.py lift_at)
+        double p = (ms % 1600) / 1600.0, v = (1.0 - cos(2.0 * M_PI * p)) / 2.0;
+        return (int)lround(v * 2.0);
+    }
+    if (a->total <= 0)
+        return 0;
+    int m = ms % a->total, k = 0;
+    while (k < a->n - 1 && m >= a->delay[k])
+        m -= a->delay[k++];
+    return k;
+}
+
+// a battler's palette as drawn against its palette as loaded: per channel, drawn = loaded * mul + add (0..1 / 0..255)
+static void FitTint(const u16 *base, const u16 *now, float mul[3], float add[3])
+{
+    for (int c = 0; c < 3; c++)
+    {
+        double sx = 0, sy = 0, sxx = 0, sxy = 0;
+        int n = 0;
+        for (int i = 1; i < 16; i++)
+        {
+            double x = (base[i] >> (c * 5)) & 31, y = (now[i] >> (c * 5)) & 31;
+            sx += x, sy += y, sxx += x * x, sxy += x * y, n++;
+        }
+        double var = sxx - sx * sx / n, slope = var > 0.5 ? (sxy - sx * sy / n) / var : 1.0;
+        if (slope < 0.0)
+            slope = 0.0;
+        if (slope > 1.0)
+            slope = 1.0;
+        double icpt = (sy - slope * sx) / n;
+        if (fabs(slope - 1.0) < 0.02 && fabs(icpt) < 0.3)
+            slope = 1.0, icpt = 0.0;
+        mul[c] = (float)slope;
+        add[c] = (float)(icpt * 255.0 / 31.0);
+        if (add[c] < 0.0f)
+            add[c] = 0.0f;
+    }
+}
+
+// Draw every battler's Black/White sprite over the game picture that was just drawn into `vp` (the game area in
+// the current render target; GBA pixel (x, y) of the picture's source rectangle is at vp.x + (x - srcX) * vp.w /
+// srcW). fx, fy: GBA pixel -> window pixels of the final picture (true shape is square in the window).
+void Prism_DrawOverlay(SDL_Renderer *rd, const struct PrismFrame *f, SDL_Rect vp, int srcX, int srcY, int srcW,
+                       int srcH, float fx, float fy)
+{
+    if (f == NULL || !f->any)
+        return;
+    float dx = (float)vp.w / srcW, dy = (float)vp.h / srcH;
+    // game time (60 frames a second, like the game's own sprites: paused with the game, faster at fast forward;
+    // test recordings show the animation as it plays)
+    Uint32 ms = (Uint32)((u64)gMain.vblankCounter1 * 1000u / 60u);
+    SDL_Rect oldClip;
+    SDL_bool hadClip = SDL_RenderIsClipEnabled(rd);
+    SDL_RenderGetClipRect(rd, &oldClip);
+    for (int b = 0; b < PRISM_BATTLERS; b++)
+    {
+        const struct PrismBox *bx = &f->box[b];
+        struct PrismAnim *a = &sAnim[b];
+        struct PrismRec rec = sRec[b];
+        if (!bx->seen)
+            continue;
+        if (a->gen != rec.gen && !LoadAnim(rd, b))
+        {
+            sFailedGen[b] = rec.gen; // next pictures draw the game's own sprite
+            continue;
+        }
+        if (!a->ok)
+            continue;
+        // the game's sprite: screen -> texture matrix M (8.8), its inverse A
+        double m00 = 1, m01 = 0, m10 = 0, m11 = 1;
+        if (bx->affine)
+            m00 = bx->m[0] / 256.0, m01 = bx->m[1] / 256.0, m10 = bx->m[2] / 256.0, m11 = bx->m[3] / 256.0;
+        else
+        {
+            if (bx->flipX) m00 = -1;
+            if (bx->flipY) m11 = -1;
+        }
+        double det = m00 * m11 - m01 * m10;
+        if (fabs(det) < 1e-6)
+            continue;
+        double a00 = m11 / det, a01 = -m01 / det, a10 = -m10 / det, a11 = m00 / det;
+        int rw = bx->w * (bx->dbl ? 2 : 1), rh = bx->h * (bx->dbl ? 2 : 1);
+        double cx = bx->x + rw / 2.0, cy = bx->y + rh / 2.0;
+        // The anchor (Brennan's mock-ups, 2026-11-29): the foe's sprite as tall as the game's, feet on its feet; the
+        // player's (back) sprite as wide as the game's, top on its top (its bottom runs under the text box, as the
+        // game's does). In the game's 64x64 picture, then on screen through the OAM's matrix.
+        double gx = (rec.l + rec.r + 1) / 2.0, gy = rec.back ? rec.t : rec.b + 1;
+        int ancX = rec.back ? a->tx : a->fx, ancY = rec.back ? a->ty : a->fy;
+        double k = rec.back ? (double)(rec.r + 1 - rec.l) / a->wid  // game pixels per Black/White pixel
+                            : (double)(rec.b + 1 - rec.t) / a->hgt;
+        double ftx = gx - bx->w / 2.0, fty = gy - bx->h / 2.0;
+        double feetX = cx + a00 * ftx + a01 * fty, feetY = cy + a10 * ftx + a11 * fty;
+        float px = vp.x + (float)((feetX - srcX) * dx), py = vp.y + (float)((feetY - srcY) * dy);
+        double sx = k * fy * dx / fx, sy = k * dy;             // drawing-target pixels per Black/White pixel
+        double ax = sqrt(a00 * a00 + a10 * a10), ay = sqrt(a01 * a01 + a11 * a11);
+        double ang = atan2(a10, a00) * 180.0 / M_PI;
+        SDL_RendererFlip flip = SDL_FLIP_NONE;
+        if (a00 * a11 - a01 * a10 < 0)
+        {
+            flip = SDL_FLIP_HORIZONTAL;
+            ax = -ax;
+            ang = atan2(-a10, -a00) * 180.0 / M_PI;
+            ax = -ax;
+        }
+        // the game's picture lost its bottom rows (fainting): cut the overlay at that line on screen
+        float cutY = 1e9f;
+        if (f->cut[b] < rec.b + 1)
+            cutY = vp.y + (float)((cy + a11 * (f->cut[b] - bx->h / 2.0) - srcY) * dy);
+        int fr = PickFrame(a, ms);
+        if (getenv("WJPC_PRISM_LOG") != NULL) // test aid: what each battler's overlay is drawn from
+            fprintf(stderr, "[prism] b%d oam %d,%d %dx%d aff %d dbl %d m %d %d %d %d pal %d prio %d -> feet %.1f,%.1f k %.3f "
+                    "ax %.3f ay %.3f ang %.1f frame %d\n", b, bx->x, bx->y, bx->w, bx->h, bx->affine, bx->dbl, bx->m[0],
+                    bx->m[1], bx->m[2], bx->m[3], bx->pal, bx->prio, feetX, feetY, k, ax, ay, ang, fr);
+        SDL_Texture *tex = FrameTexture(rd, a, fr, false), *wt = NULL;
+        if (tex == NULL)
+            continue;
+        SDL_FRect dst;
+        dst.w = (float)(a->cw * sx * ax);
+        dst.h = (float)(a->ch * sy * ay);
+        dst.x = px - (float)(ancX * sx * ax);
+        dst.y = py - (float)(ancY * sy * ay);
+        if (flip == SDL_FLIP_HORIZONTAL)
+            dst.x = px - (float)((a->cw - ancX) * sx * ax);
+        SDL_FPoint ctr = {px - dst.x, py - dst.y};
+        // colours
+        float mul[3], add[3];
+        FitTint(rec.pal, &f->objPal[bx->pal * 16], mul, add);
+        u8 alpha = 255;
+        int mode = (f->bldcnt >> 6) & 3;
+        if ((f->bldcnt & BLDCNT_TGT1_OBJ) && (mode == 2 || mode == 3))
+        {
+            float e = (f->bldy & 31) > 16 ? 1.0f : (f->bldy & 31) / 16.0f;
+            for (int c = 0; c < 3; c++)
+            {
+                mul[c] *= 1.0f - e;
+                add[c] = add[c] * (1.0f - e) + (mode == 2 ? 255.0f * e : 0.0f);
+            }
+        }
+        if (bx->semi || ((f->bldcnt & BLDCNT_TGT1_OBJ) && mode == 1))
+        {
+            int eva = f->bldalpha & 31;
+            alpha = (u8)(eva >= 16 ? 255 : eva * 255 / 16);
+        }
+        SDL_SetTextureColorMod(tex, (u8)(mul[0] * 255.0f + 0.5f), (u8)(mul[1] * 255.0f + 0.5f), (u8)(mul[2] * 255.0f + 0.5f));
+        SDL_SetTextureAlphaMod(tex, alpha);
+        bool addPass = add[0] > 0.5f || add[1] > 0.5f || add[2] > 0.5f;
+        if (addPass && (wt = FrameTexture(rd, a, fr, true)) == NULL)
+            addPass = false;
+        if (addPass)
+        {
+            SDL_SetTextureColorMod(wt, (u8)(add[0] > 255 ? 255 : add[0]), (u8)(add[1] > 255 ? 255 : add[1]),
+                                   (u8)(add[2] > 255 ? 255 : add[2]));
+            SDL_SetTextureAlphaMod(wt, alpha);
+        }
+        // inside the mask: runs of GBA pixels, rows with the same runs merged
+        int prevRuns[2 * DISPLAY_WIDTH], nPrev = 0, y0 = 0;
+        for (int y = srcY; y <= srcY + srcH; y++)
+        {
+            int runs[2 * DISPLAY_WIDTH], n = 0;
+            if (y < srcY + srcH && y < DISPLAY_HEIGHT)
+                for (int x = srcX; x < srcX + srcW && x < DISPLAY_WIDTH; x++)
+                    if (f->mask[y][x] == b + 1)
+                    {
+                        int s = x;
+                        while (x + 1 < srcX + srcW && x + 1 < DISPLAY_WIDTH && f->mask[y][x + 1] == b + 1)
+                            x++;
+                        runs[n++] = s;
+                        runs[n++] = x + 1;
+                    }
+            if (n == nPrev && memcmp(runs, prevRuns, n * sizeof(int)) == 0 && y < srcY + srcH)
+                continue;
+            for (int i = 0; i < nPrev; i += 2)
+            {
+                int X0 = vp.x + (int)floorf((prevRuns[i] - srcX) * dx), X1 = vp.x + (int)floorf((prevRuns[i + 1] - srcX) * dx);
+                int Y0 = vp.y + (int)floorf((y0 - srcY) * dy), Y1 = vp.y + (int)floorf((y - srcY) * dy);
+                if (Y1 > cutY)
+                    Y1 = (int)floorf(cutY);
+                SDL_Rect clip = {X0, Y0, X1 - X0, Y1 - Y0};
+                if (clip.w <= 0 || clip.h <= 0)
+                    continue;
+                SDL_RenderSetClipRect(rd, &clip);
+                SDL_RenderCopyExF(rd, tex, NULL, &dst, ang, &ctr, flip);
+                if (addPass)
+                    SDL_RenderCopyExF(rd, wt, NULL, &dst, ang, &ctr, flip);
+            }
+            memcpy(prevRuns, runs, n * sizeof(int));
+            nPrev = n;
+            y0 = y;
+        }
+    }
+    SDL_RenderSetClipRect(rd, hadClip ? &oldClip : NULL);
+}

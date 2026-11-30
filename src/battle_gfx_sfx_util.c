@@ -1,4 +1,7 @@
 #include "global.h"
+#ifdef PORTABLE
+#include "platform/prism_bw.h" // Project Prism: Black/White battle sprites
+#endif
 #include "wally_journey.h"
 #include "battle.h"
 #include "battle_controllers.h"
@@ -131,6 +134,9 @@ const struct SpriteTemplate gSpriteTemplate_EnemyShadow =
 // code
 void AllocateBattleSpritesData(void)
 {
+#ifdef PORTABLE
+    Prism_ResetAll(); // Project Prism: no battler shows anything yet
+#endif
     gBattleSpritesDataPtr = AllocZeroed(sizeof(struct BattleSpriteData));
     gBattleSpritesDataPtr->battlerData = AllocZeroed(sizeof(struct BattleSpriteInfo) * MAX_BATTLERS_COUNT);
     gBattleSpritesDataPtr->healthBoxesData = AllocZeroed(sizeof(struct BattleHealthboxInfo) * MAX_BATTLERS_COUNT);
@@ -140,6 +146,9 @@ void AllocateBattleSpritesData(void)
 
 void FreeBattleSpritesData(void)
 {
+#ifdef PORTABLE
+    Prism_ResetAll(); // Project Prism: no battler shows anything yet
+#endif
     if (gBattleSpritesDataPtr == NULL)
         return;
 
@@ -660,6 +669,9 @@ void BattleLoadMonSpriteGfx(struct Pokemon *mon, enum BattlerId battler)
     position = GetBattlerPosition(battler);
     gLoadDittoFacePic = (!WJ_ClassicGfx(WJGFX_DITTO) && gBattleSpritesDataPtr->battlerData[battler].transformSpecies != SPECIES_NONE
                       && GetMonData(mon, MON_DATA_SPECIES) == SPECIES_DITTO);
+#ifdef PORTABLE
+    bool32 prismDittoFace = gLoadDittoFacePic;
+#endif
     HandleLoadSpecialPokePic(!IsOnPlayerSide(battler),
                              gMonSpritesGfxPtr->spritesGfx[position],
                              species, personalityValue);
@@ -671,6 +683,14 @@ void BattleLoadMonSpriteGfx(struct Pokemon *mon, enum BattlerId battler)
         paletteData = GetMonFrontSpritePal(mon);
     else
         paletteData = GetMonSpritePalFromSpeciesAndPersonality(species, isShiny, personalityValue);
+#ifdef PORTABLE
+    // Project Prism: what this battler shows (the Black/White version is drawn over it when the option is on)
+    if (prismDittoFace)
+        Prism_BattlerNone(battler);
+    else
+        Prism_BattlerLoaded(battler, species, isShiny, GetGenderFromSpeciesAndPersonality(species, personalityValue) == MON_FEMALE,
+                            IsOnPlayerSide(battler), paletteData, gMonSpritesGfxPtr->spritesGfx[position]);
+#endif
 
     LoadPalette(paletteData, paletteOffset, PLTT_SIZE_4BPP);
     LoadPalette(paletteData, BG_PLTT_ID(8) + BG_PLTT_ID(battler), PLTT_SIZE_4BPP);
@@ -969,6 +989,17 @@ void HandleSpeciesGfxDataChange(enum BattlerId battlerAtk, enum BattlerId battle
     paletteOffset = OBJ_PLTT_ID(battlerAtk);
     paletteData = GetMonSpritePalFromSpeciesAndPersonality(targetSpecies, isShiny, personalityValue);
     LoadPalette(paletteData, paletteOffset, PLTT_SIZE_4BPP);
+#ifdef PORTABLE
+    // Project Prism: the battler now shows another species/form (Transform, Mega, form changes); Ditto's face and
+    // contests keep the game's own picture
+    if (IsContest() || (!WJ_ClassicGfx(WJGFX_DITTO) && changeType == SPECIES_GFX_CHANGE_TRANSFORM
+                        && GetMonData(GetBattlerMon(battlerAtk), MON_DATA_SPECIES) == SPECIES_DITTO))
+        Prism_BattlerNone(battlerAtk);
+    else
+        Prism_BattlerLoaded(battlerAtk, targetSpecies, isShiny,
+                            GetGenderFromSpeciesAndPersonality(targetSpecies, personalityValue) == MON_FEMALE,
+                            IsOnPlayerSide(battlerAtk), paletteData, gMonSpritesGfxPtr->spritesGfx[position]);
+#endif
 
     if (changeType == SPECIES_GFX_CHANGE_GHOST_UNVEIL)
     {
@@ -1030,6 +1061,9 @@ void BattleLoadSubstituteOrMonSpriteGfx(enum BattlerId battler, bool8 loadMonSpr
 
         palOffset = OBJ_PLTT_ID(battler);
         LoadPalette(gBattleAnimSpritePal_Substitute, palOffset, PLTT_SIZE_4BPP);
+#ifdef PORTABLE
+        Prism_BattlerNone(battler); // Project Prism: the Substitute doll is the game's own picture
+#endif
     }
     else
     {

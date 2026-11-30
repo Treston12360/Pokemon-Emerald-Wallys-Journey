@@ -1,0 +1,19 @@
+#!/bin/sh
+# Project Prism: get Pokemon Showdown's Black/White sprites (smogon/sprites, src/sprites/gen5, at a pinned commit)
+# and turn them into the files the game reads (build/prism/gen5: frame strips + index.txt, tools/prism/bw_pack.py).
+# tools/pc/make_package.sh copies build/prism/gen5 into the game folder as prism/gen5 when it is there.
+# Not in git: 147 MB of GIFs + 13 MB of PNGs as they come, 85 MB once packed.
+#   usage: tools/prism/bw_fetch.sh        (from the repo root; needs git and Python 3 with Pillow)
+set -e
+COMMIT=685f60c81d955d056fc018e51292fa069cddbb19   # smogon/sprites, 2026-11-25 (the one Prism was built and checked with)
+SRC=build/prism/smogon
+OUT=build/prism/gen5
+mkdir -p build/prism
+if [ ! -d "$SRC/.git" ]; then
+    git clone -q --filter=blob:none --no-checkout https://github.com/smogon/sprites.git "$SRC"
+    (cd "$SRC" && git sparse-checkout set --no-cone /src/sprites/gen5/)
+fi
+(cd "$SRC" && git fetch -q origin "$COMMIT" 2>/dev/null || true; git checkout -q "$COMMIT")
+rm -rf "$OUT"
+python3 -I tools/prism/bw_pack.py "$SRC/src/sprites/gen5" "$OUT"
+echo "$OUT ($(ls "$OUT" | wc -l) files)"

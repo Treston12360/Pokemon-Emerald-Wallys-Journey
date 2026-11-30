@@ -176,3 +176,19 @@ elsewhere. DO NOT EDIT without permission."
     python3 -I trainer_duncapham.py REPO DUNCAPHAM_DIR OUT.png
 DUNCAPHAM_DIR = /home/claude/prism_src/duncapham (13 files fetched from the deviation pages, each checked by SHA-256
 against the page's own file). Credits and terms: docs/prism_reports/2026-11-29_trainer_matches.md, "Final search".
+
+## bw_names.py - the game's species -> Showdown's Black/White file names (P2/P3)
+    python3 -I bw_names.py REPO GEN5_DIR src/platform/prism_bw_names.h docs/prism_reports/2026-11-29_bw_coverage.md
+Names come from the SPECIES_* constants (lower case = smogon's file names: nidoran_f, mr_mime, tapu_bulu); forms are
+<base>-o<form> (rattata-oalola, charizard-omega_x), Gigantamax -g; a national species whose game name carries its
+first form (arceus_normal, flabebe_red) uses Showdown's plain file. Writes the table the game uses and the coverage
+report (1371 of 1572 with a picture; the 201 without keep the game's own sprite).
+
+## bw_pack.py - Showdown's GIFs/PNGs -> what the game reads (prism/gen5/)
+    python3 -I bw_pack.py GEN5_DIR OUT_DIR
+Every GIF becomes a PNG strip of its frames (Pillow puts each frame together; SDL_image's GIF reader does not undo
+the "restore to previous" frames Showdown's GIFs use), stills are copied, index.txt lists stem / frame size /
+frames / ms per frame. 6415 pictures, 85 MB.
+
+## bw_fetch.sh - fetch smogon/sprites at the pinned commit and pack it into build/prism/gen5
+Run from the repo root before tools/pc/make_package.sh, which copies build/prism/gen5 into the game as prism/gen5.

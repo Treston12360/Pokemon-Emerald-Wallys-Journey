@@ -1,0 +1,43 @@
+#ifndef GUARD_PRISM_BW_H
+#define GUARD_PRISM_BW_H
+
+// Project Prism P2 (Brennan 2026-11-29): Options "Pokemon Sprites: Black-White" - Pokemon Showdown's Black/White
+// battle sprites drawn over the game's own (see prism_bw.c for how).
+
+#define PRISM_BATTLERS 4
+
+// Where a battler's OAM sprite is in the picture (as the renderer read it), per picture.
+struct PrismBox
+{
+    u8 seen, affine, dbl, flipX, flipY, semi, prio, pal;
+    s16 x, y;      // the OAM's top-left (already wrapped: may be negative)
+    u8 w, h;       // the sprite's size (not doubled)
+    s16 m[4];      // affine parameters pa, pb, pc, pd (8.8), screen -> sprite
+};
+
+// What the renderer leaves for the overlay, per picture: where each battler's sprite is the front-most thing
+// (battler + 1, 0 = not), its box, and the colours/blend registers it was drawn with.
+struct PrismFrame
+{
+    u8 any;
+    u8 mask[DISPLAY_HEIGHT][DISPLAY_WIDTH];
+    struct PrismBox box[PRISM_BATTLERS];
+    u16 objPal[256];   // the sprite palettes as drawn
+    u8 cut[PRISM_BATTLERS]; // rows of the game's 64x64 picture that still have pixels (a fainting Pokemon loses its bottom rows)
+    u16 bldcnt, bldalpha, bldy;
+};
+
+extern u8 gPrismOamBattler[128];      // per OAM slot, this picture: battler + 1 (left out of the GBA picture), or 0
+extern struct PrismFrame gPrismFrame; // the renderer's output for the picture it drew last
+
+// renderer (gba_easy_draw.c): before each picture
+void Prism_BeginPicture(void);
+
+// game (battle_gfx_sfx_util.c): which picture a battler shows. gfx = the game's 64x64 4bpp picture it loaded
+// (first frame), palette = its 16 colours before any tint.
+void Prism_BattlerLoaded(u32 battler, u32 species, bool32 shiny, bool32 female, bool32 back, const u16 *palette,
+                         const u8 *gfx);
+void Prism_BattlerNone(u32 battler); // the game's own picture (Substitute doll, Ditto's face, contests)
+void Prism_ResetAll(void);          // a battle starts or ends
+
+#endif // GUARD_PRISM_BW_H

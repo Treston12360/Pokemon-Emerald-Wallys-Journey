@@ -112,6 +112,7 @@ enum
     WJGFX_MAIN_MENU,
     WJGFX_POKEDEX,
     WJGFX_DITTO,
+    WJGFX_POKEMON_SPRITES, // Project Prism: set = Black-White (Pokemon Showdown's), clear = Now (the game's own)
     WJGFX_COUNT
 };
 bool32 WJ_ClassicGfx(u32 feature);

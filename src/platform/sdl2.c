@@ -41,6 +41,7 @@
 #include "platform/null_guard.h"
 #include "platform/wide_view.h"
 #include "platform/gamma2d.h"
+#include "platform/prism_bw.h" // Project Prism: Black/White battle sprites
 #include "platform.h"
 #include "random.h"
 #include "rtc.h"
@@ -110,6 +111,10 @@ static bool sHaveLastField;
 // DLX-3: in-between pictures of the GBA screen (battles, menus) and the frame they lead up to
 #define INTERP_MAX 3
 static uint32_t sInterpImage[INTERP_MAX][DISPLAY_WIDTH * DISPLAY_HEIGHT];
+// Project Prism: each picture's Black/White sprite mask (prism_bw.c), the frame's own and the in-between ones
+static struct PrismFrame sPrismCur, sPrismInterp[INTERP_MAX];
+extern void Prism_DrawOverlay(SDL_Renderer *rd, const struct PrismFrame *f, SDL_Rect vp, int srcX, int srcY, int srcW,
+                              int srcH, float fx, float fy);
 static uint32_t sInterpCurrent[DISPLAY_WIDTH * DISPLAY_HEIGHT], sLastUploaded[DISPLAY_WIDTH * DISPLAY_HEIGHT];
 static int sInterpCount, sInterpSteps, sInterpShown = -1;
 static bool sInterpBattle; // the in-between pictures are 3D-battle overlays (DLX-5), not the GBA screen
@@ -1566,6 +1571,14 @@ static void DrawScene(double t, int outputWidth, int outputHeight)
         {
         SDL_SetTextureScaleMode(sdlTexture, SDL_ScaleModeNearest);
         SDL_RenderCopy(sdlRenderer, sdlTexture, &gameSource, &gameViewport);
+        }
+        // Project Prism: the Black/White battle sprites over the picture shown (the frame's own or an in-between)
+        if (sFrameInfo.mode == WIDE_VIEW_GBA)
+        {
+            const struct PrismFrame *pf = (sInterpCount > 0 && sInterpShown >= 0 && sInterpShown < sInterpCount)
+                                        ? &sPrismInterp[sInterpShown] : &sPrismCur;
+            Prism_DrawOverlay(sdlRenderer, pf, gameViewport, srcX, srcY, srcW, srcH,
+                              (float)finalViewport.w / srcW, (float)finalViewport.h / srcH);
         }
     }
     if (useTarget)
@@ -3731,6 +3744,8 @@ void VDraw(SDL_Texture *texture)
     }
     vdMark = SDL_GetPerformanceCounter();
     sStall2D += vdMark - stall2D;
+    if (gPrismFrame.any || sPrismCur.any)
+        sPrismCur = gPrismFrame; // Project Prism: this picture's mask
     sStallFieldW = sFrameInfo.width;
     sStallFieldH = sFrameInfo.height;
     if (getenv("WJPC_VDRAW_TIME") != NULL) // test aid: the CPU picture's cost, every 60 frames
@@ -4336,6 +4351,8 @@ void VDraw(SDL_Texture *texture)
                     if (!moved && !changed)
                         break;
                 }
+                if (gPrismFrame.any || sPrismInterp[k - 1].any)
+                    sPrismInterp[k - 1] = gPrismFrame; // Project Prism: this in-between picture's mask
                 if (s3DBattleFrame)
                 {
                     BuildBattleOverlay(pic, sInterpImage[k - 1]);

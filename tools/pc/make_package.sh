@@ -29,6 +29,9 @@ if [ -f "$DEPS/SDL2.dll" ]; then cp "$DEPS/SDL2.dll" "$DEPS/SDL2_image.dll" "$D/
 cp -r pc_data/voxel "$D/voxel"        # the 3D data (regenerate with tools/voxel3ds/README.md, then copy here)
 cp -r pc_data/music "$D/music"        # ENG-MP3: MP3 songs (music/MUS_NAME.mp3) + how-to README
 cp -r pc_data/sounds "$D/sounds"      # POL-64: recorded rain and thunder (sounds/rain.mp3 ...) + README
+# Project Prism: Pokemon Showdown's Black/White battle sprites (Options > Pokemon Sprites: Black-White), made by
+# tools/prism/bw_fetch.sh; without them that option shows the game's own sprites
+if [ -f build/prism/gen5/index.txt ]; then mkdir -p "$D/prism" && cp -rL build/prism/gen5 "$D/prism/gen5"; fi
 printf '@echo off\r\ncd /d "%%~dp0"\r\nset WJPC_3D=1\r\nstart "" WallysJourney.exe\r\n' > "$D/Play in 3D.bat"
 cat > "$D/README.txt" <<'R'
 Pokemon Emerald: Wally's Journey (Windows)

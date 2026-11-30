@@ -83,6 +83,17 @@ anything until we have a finished product"
   `prism/gen5/` folder next to the game, filled from smogon/sprites at a pinned commit when packaging (not in git:
   147 MB of GIFs + 13 MB of PNGs). Stills get the breathing (mockup_breathing.py: rows 35-75% repeated 0-2 times,
   1.6 s). Substitute doll, Ditto's face, contests: the game's own sprite. Missing file: the game's own sprite.
+  **Built 2026-11-29 20:2x-20:5x (code in `src/platform/prism_bw.c`, `include/platform/prism_bw.h`):** working in
+  2D (Linux build) and 3D (Windows .exe under Wine) battles. Checked with test scripts (pictures 58/59, video 60):
+  wild slide-in, the send-out (pink flash and grow from the ball follow the game's palette and matrix), attack,
+  faint (the game wipes its sprite's bottom rows as it sinks; the overlay is cut at the same line), 3D scenery.
+  Found and fixed on the way: Showdown's GIFs need their frames put together by Pillow (bw_pack.py) - SDL_image left
+  Ledyba's antennae smeared; the OAM drawn is a frame older than the sprite table's slot list, so a battler's
+  OAM is matched by its tiles + palette; back sprites scale by width with the top on the game sprite's top (as in
+  the approved mock-ups); animations run on game time (60 a second). Coverage: docs/prism_reports/2026-11-29_bw_coverage.md
+  (1371 of 1572 species/forms; 201 keep the game's own sprite - mostly cosmetic forms and the new Megas).
+  Packaging: tools/prism/bw_fetch.sh -> build/prism/gen5 -> make_package.sh copies it as prism/gen5 (85 MB).
+  Left in P2: double battles, shiny/female checks, trainer battles, the Options row picture, sizes for Brennan.
 - [ ] **P3 Import pipeline** (`tools/prism/`): source -> game format for every species and form; a coverage report
   (what has new art, what is missing).
 - [ ] **P4 Cries.**
