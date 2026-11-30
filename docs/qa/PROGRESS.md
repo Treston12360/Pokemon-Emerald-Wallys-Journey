@@ -40,3 +40,7 @@
   cases: all 4 real outdoor holes kept (Route 114 east-edge wedge 700 px, Route 118 crack, Ever Grande cliff,
   Petalburg Woods), all 4 cave false alarms gone. Batches 14-16 (caves; 16 was also cut short by a test run that
   shared the Wine prefix - test runs now use their own prefix) will be re-run.
+- 00:18 Batches 17-19 (Cave of Origin, Seafloor Cavern, Shoal Cave, Victory Road, Abandoned Ship, New Mauville,
+  sealed chamber, island caves) done with gap test v3: no false cave holes; Victory Road 1F two small holes.
+  SUSPECTED lighting: in the Abandoned Ship cabins every wall top glows bright white (light blown out along the
+  edges). Cave batches 14-16 re-running now.

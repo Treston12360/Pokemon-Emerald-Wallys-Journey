@@ -127,7 +127,7 @@ for f in sorted(glob.glob(os.path.join(D, '*.gap.png'))):
             side.paste(c1, (c3.width + 8, 0))
             side.paste(c2, (c3.width + 8 + c1.width + 8, 0))
             side.save(os.path.join(D, '%s.%s%d.png' % (name, 'hole' if k < len(holes[:CROPS]) else 'edge', k)))
-    if not (holes or [e for e in edge_areas if e[0] >= 200]):
+    if not (holes or [e for e in edge_areas if 200 <= e[0] < 60000]):
         os.remove(f)   # (kept when something was found, to look at again)
 json.dump(res, open(OUT, 'w'), indent=0)
 bad = {k: v for k, v in res.items() if v.get('hole_count')}

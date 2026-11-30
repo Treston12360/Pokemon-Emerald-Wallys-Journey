@@ -214,11 +214,20 @@ def hole_text(h, fr):
     return ' '.join(parts)
 
 
+BIG_EDGE = 20000     # edge areas this big (px) are the space beyond the map/room: listed, not analysed
+HOLES_NEED_V3 = set()     # batches whose holes are only explained from gap test version 3 on (--holes-need-v3)
+
+
 def analyse_holes(B, dump, home, presets_by_name, out_crops, nn, alpha):
     gp = os.path.join(B, 'gaps.json')
     if not os.path.exists(gp):
         return [], ['no gaps.json']
     gaps = json.load(open(gp))
+    if nn in HOLES_NEED_V3:
+        vers = [v.get('version', 0) for v in gaps.values() if isinstance(v, dict)]
+        if not vers or min(vers) < 3:
+            return [], ['hole explanations skipped: gaps.json is from the old gap test (version %s), which had '
+                        'false alarms in caves; waiting for the re-run' % (min(vers) if vers else '?')]
     shots = os.path.join(B, 'shots')
     frames = Frames(dump, shots, alpha)
     res, notes = [], []
@@ -241,6 +250,13 @@ def analyse_holes(B, dump, home, presets_by_name, out_crops, nn, alpha):
         hk = shot_home(name, home, presets_by_name)
         for kind, h in boxes:
             px, x0, y0, x1, y1 = h[:5]
+            if kind == 'edge_area' and px >= BIG_EDGE:
+                res.append(dict(shot=name, kind=kind, box=[x0, y0, x1, y1], gap_px=px, home=hk, skipped=True,
+                                samples=[dict(verdict='skipped')],
+                                text='Large area reaching the picture\'s edge (%d px): the empty space beyond the '
+                                     'map or room, seen past its edge. Not analysed (far too big to be a gap; in '
+                                     'caves and rooms nothing is built outside the walls).' % px))
+                continue
             subs = []
             if kind == 'edge_area' or (x1 - x0 + 1) * (y1 - y0 + 1) > 4000:
                 # big area: test a sparse grid of single pixels against the mesh (rendering the whole area is far
@@ -443,6 +459,8 @@ def do_batch(nn, res_dir, plan, out):
             notes.append('finding crops failed: %r' % e)
         # holes as findings too (for the report tool)
         for h in holes:
+            if h.get('skipped'):
+                continue
             best = next((s for s in h['samples'] if s.get('verdict') == 'empty'), h['samples'][0])
             g = best.get('gap') or {}
             mp = h['home'] or (home[0] if home else '?')
@@ -616,10 +634,17 @@ def summary(out, extra_problems=()):
         L.append('')
         L.append(open(deep).read().strip())
     L.append('\n## Gap-test holes and what the mesh says (all, automatic)\n')
+    nskip = 0
     for js in batches:
         for h in js['holes']:
+            if h.get('skipped') or (h['kind'] == 'edge_area' and h['gap_px'] >= BIG_EDGE):
+                nskip += 1
+                continue
             L.append('- batch %02d **%s** %s %s (%d px): %s' % (js['batch'], h['shot'], h['kind'].replace('_', ' '),
                                                                h['box'], h['gap_px'], h['text']))
+    if nskip:
+        L.append('- (%d large areas at picture edges, %d px or more, are the empty space beyond a map or room and '
+                 'are not listed.)' % (nskip, BIG_EDGE))
     L.append('\n## Top 30 findings across Hoenn (most visible first)\n')
     L.append('Gap-test holes of 20 px or more first (seen in a real 1920x1080 picture, biggest first; explained in the '
              'sections above), then the checker\'s findings by visible x score (a crack with another surface less than '
@@ -657,7 +682,10 @@ def main():
     ap.add_argument('--out', default='/home/claude/qa/geom')
     ap.add_argument('--order', default='06,00,01,02,03,04,05,07-33')
     ap.add_argument('--poll', type=int, default=120)
+    ap.add_argument('--holes-need-v3', default='', help='batches (e.g. 14,15,16) whose holes are explained only '
+                    'when their gaps.json is version 3 or newer')
     a = ap.parse_args()
+    HOLES_NEED_V3.update(int(x) for x in a.holes_need_v3.split(',') if x.strip())
     os.makedirs(os.path.join(a.out, 'tmp'), exist_ok=True)
     if a.cmd == 'batch':
         for nn in a.nn:
