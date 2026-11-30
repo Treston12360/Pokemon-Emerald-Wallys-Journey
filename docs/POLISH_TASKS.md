@@ -1274,6 +1274,11 @@ make it to where if you go all the way to the top and hit up one more time itll 
   Saves that already have the badge open it on their next visit. Report and pictures: `polish_reports/2026-11-29_safari/`.
   Affects: the Safari Zone south/southeast/northeast maps only; the Hall of Fame still opens it for anyone without the badge.
   Published as v0.12.6 (build a0c6fa979614; the .exe under Wine: path open with the badge).
+- [x] **v0.12.8: kanto-port merged in again (Treston 2026-11-30 01:31 "Yes").** Kanto ch. 6-11 + the Kanto Hall of
+  Fame record hang fix (field_effect.c). Merge conflicts: `event_objects.h` (Mimi's palette tag moved to 0x11F9 on
+  kanto-port; Tandem keeps 0x11F4-0x11F8) and the test-only objcount log in `sdl2.c` (polish's kept). Built with gcc
+  (`-D_WIN32_WINNT=0x0601`), ROM link fails only in tandem_link.c as before (`make release -k`). Package checked in
+  2D (Hall of Fame, vault, ending). Published as v0.12.8 (build d98353eb7c00), spoiler-free notes.
 - [x] **v0.12.7: kanto-port merged in (Treston 2026-11-29 21:4x).** Treston: put the Kanto work into the game and
   publish it from here (Brennan offline). `origin/kanto-port` merged into polish (8c463cb7, 07fcf9cc); one conflict,
   `src/platform/sdl2.c` VDraw: **polish's version kept** (Treston: "ignore the haze fix"). Merge fix: `getenv` declared
