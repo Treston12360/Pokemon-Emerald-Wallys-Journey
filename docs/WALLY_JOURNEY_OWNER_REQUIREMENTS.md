@@ -2109,3 +2109,5 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   "shrunk to 24 px"** (by script, nearest pixel: Brendan 27 -> 24 px tall, May 24 -> 22 px, the middle row of picture
   52), replacing the earlier "keep today's Emerald look". DiegoWT's terms allow using parts with credit; nothing is
   redrawn. Still open: Red, Leaf, Florian, Juliana (no DS sets) and Victor, Gloria, Calem, Serena (part DS).
+- 2026-11-29 19:1x Brennan (Prism, the other 8 outfits): **"Keep as decided"** - Red, Leaf, Florian, Juliana keep
+  today's look (no DS sets); Victor, Gloria, Calem, Serena mix DS frames where they exist with today's for the rest.
