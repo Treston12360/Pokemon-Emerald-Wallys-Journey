@@ -76,6 +76,30 @@ def build(entry):
         # to look like the other side"): every row climbs from its shores to its highest cell in clean steps, as the
         # east side already did - from each end inward, a cell is never lower than the one before it (pits filled to a
         # shelf) and never more than one level (16 px) higher (spikes cut to a step).
+        # v7 (Brennan 12:59: "These are still sticking out like pillars still wrong. Needs to be even around the whole
+        # mountain"): the level is no longer read from the drawing's cliffs at all - it is the ring the cell sits in,
+        # counted in from the shore all round (8-way, so the rings run straight along the sides and square at the
+        # corners, as the east side was), one level a ring, up to the same peak. Every side climbs the same way.
+        if os.environ.get("R122_RINGS", "1") == "1":
+            import collections as _c
+            land = {c for c in n if n[c] > 0 or s[c] > 0 or mt(*c) in FACES | TOPS}
+            ring = {}
+            dq = _c.deque()
+            for c in land:
+                if any((c[0] + i, c[1] + j) not in land for i in (-1, 0, 1) for j in (-1, 0, 1)):
+                    ring[c] = 1
+                    dq.append(c)
+            while dq:
+                c = dq.popleft()
+                for i in (-1, 0, 1):
+                    for j in (-1, 0, 1):
+                        d = (c[0] + i, c[1] + j)
+                        if d in land and d not in ring:
+                            ring[d] = ring[c] + 1
+                            dq.append(d)
+            peak = max(lv.values())
+            cap = int(os.environ.get("R122_RINGCAP", "0")) or int(round(peak / 16))
+            lv = {c: (16 * min(ring[c], cap) if c in ring else 0) for c in lv}
         if os.environ.get("R122_ROWSTEP", "1") == "1":
             for y in range(H):
                 xs = [x for x in range(W) if (x, y) in n and n[(x, y)] > 0]
@@ -107,8 +131,33 @@ def build(entry):
         face = {c for c in n if mt(*c) in FACES}
         # (a drawn cliff cell is a wall from the ground in front of it, south, up to its own level - never deeper:
         # the first one's walls ran down past the shelf in front and left box-shaped pits)
-        nn = {c: SCALE * lv[c] for c in n}
-        ss = {c: SCALE * (min(lv[c], lv.get((c[0], c[1] + 1), 0)) if c in face else lv[c]) for c in n}
+        rings = os.environ.get("R122_RINGS", "1") == "1"
+        if rings:
+            # (v7: a drop toward the camera, south, has to take a whole row - the drawing lays a point h px up h/16
+            # rows south, so 16 px of drop over one row is an upright wall and anything steeper folds back over
+            # itself: the black boxes in the 12:59 picture were those folds' undersides. So each row edge is the
+            # higher of the two cells meeting there and a cell slopes from its north edge to its south edge; east
+            # and west, where nothing folds, a drop stays one lattice step wide)
+            # (ground that is not mountain - the door's ledge, the shore - stays at 0 and is never pulled up: next
+            # to it a mountain cell comes down to 0 itself, over its row on the north/south and in its last lattice
+            # step east/west)
+            landc = {c for c in n if lv[c] > 0}
+            def edge(c, d):
+                return SCALE * max(lv[c], lv[d]) if d in landc else 0.0
+            nn = {c: (edge(c, (c[0], c[1] - 1)) if c in landc else 0.0) for c in n}
+            ss = {c: (edge(c, (c[0], c[1] + 1)) if c in landc else 0.0) for c in n}
+            # never more than 16 px of drop over a row going south (steeper folds): from the south up each column,
+            # an edge is at most 16 px over the edge south of it
+            for x in range(W):
+                for y in range(H - 1, -1, -1):
+                    c = (x, y)
+                    if c in landc and nn[c] > ss[c] + 16:
+                        nn[c] = ss[c] + 16
+                        if (x, y - 1) in landc:
+                            ss[(x, y - 1)] = nn[c]
+        else:
+            nn = {c: SCALE * lv[c] for c in n}
+            ss = {c: SCALE * (min(lv[c], lv.get((c[0], c[1] + 1), 0)) if c in face else lv[c]) for c in n}
         def at(c, j):
             return nn[c] + (ss[c] - nn[c]) * j / 4.0 if c in nn else 0.0
         cells = {}
@@ -124,6 +173,13 @@ def build(entry):
                         if j == 4: hs.append(at((x, y + 1), 0))
                         if i in (0, 4) and j in (0, 4):
                             hs.append(at((x + (1 if i else -1), y + (1 if j else -1)), 0 if j else 4))
+                        if rings:
+                            h0 = at((x, y), j)
+                            for side, ii in (((x - 1, y), 0), ((x + 1, y), 4)):
+                                if i == ii:
+                                    h0 = max(h0, at(side, j)) if ((x, y) in landc and side in landc) else min(h0, at(side, j)) if (x, y) in landc else 0.0
+                            g.append(int(round(h0)))
+                            continue
                         g.append(int(round(min(hs))))
                 if any(g):
                     cells[(x, y)] = g

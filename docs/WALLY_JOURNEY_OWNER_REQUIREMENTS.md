@@ -2078,3 +2078,7 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   higher up but these portions don't look right. It should be stepped up to look like the other side" -> heights x0.75,
   every row and column climbs from its shores to its peak in steps of at most one level (pits filled, spikes cut),
   drawn cliff walls only from the shelf in front up (no box pits). Sent for his OK, not pushed.
+- 2026-11-30 12:59 Brennan (marked: west and middle of the 11:49 mountain): "These are still sticking out like pillars
+  still wrong. Needs to be even around the whole mountain" -> v7: levels are rings counted in from the shore on every
+  side (one level a ring, same peak ~108 px), south drops spread over a whole row so nothing folds (the dark boxes were
+  folded-under ground). New test tools/qa/foldcheck.py. Sent for his OK, not pushed to relief.bin.

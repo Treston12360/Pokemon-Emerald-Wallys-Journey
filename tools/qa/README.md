@@ -39,3 +39,6 @@ These programs only read the game's own test output (test scripts, `winshot`, `W
   back with the camera (moving leaves and people do not come back, 1-px edge shimmer is opened away).
 - `stairs3d.py RUN_DIR...` - every flight the game laid (run with WJPC_STAIRS_DUMP=1 and the mesh dump) is real
   steps: treads at 2+ heights and upright risers, not one flat slab or a ramp with steps painted on.
+- `foldcheck.py PICTURES... [--min 300]` - dark boxes from ground folded back over itself (a drop toward the camera
+  steeper than 16 px a row shows its unlit underside). Compare before/after on the same view (sea rocks and doorways
+  give a fixed baseline). Found the 11:49 Route 122 mountain's 6 "pillars" (Brennan 12:59).
