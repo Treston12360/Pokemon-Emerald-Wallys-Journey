@@ -40,4 +40,13 @@ below was saved for the code phrase instead of asking during the night.
 10. Kanto mountains and cave cliffs are flat in 3D (cliff shapes not solved yet for FireRed maps). Next 3D task?
 
 ## Audit
-(filled in below as the 3D audit finishes)
+3D audit: every Kanto map (419) warped to in 3D under Wine, one picture each, sheets reviewed by eye.
+Found and fixed:
+- **Saves could load the wrong map layout** after a version that added a map in the middle of the layout list
+  (ch. 11's vault in v0.12.8 shifted all later Kanto layouts by one). Fixed in the game: a save's layout number is
+  only kept when a script really swaps that layout in; otherwise the map's own layout loads. New maps are now added
+  at the end of the list (rule 8 in KANTO_TASKS.md).
+- The ch. 12 bay was first inserted the same way: moved to the end before release.
+- Gideon (FireRed's scientist) reappeared in the warehouse during the story: hidden until the story ends.
+- 3D art tools looked up two FireRed tilesets by the wrong name (no change to the built 3D data; tools fixed).
+Still open (pictures in the audit sheets):
