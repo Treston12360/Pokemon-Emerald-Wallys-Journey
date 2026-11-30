@@ -201,7 +201,17 @@ Owner's handoff list for the Kanto expansion. To hand work to any AI, say:
       `Aria_PewterFossilReady` in `PewterCity_OnTransition` (revive state 1 -> 2), so leaving the museum and
       coming back is enough. His text never names Cinnabar. Only Helix/Dome/Old Amber are handled (FireRed's list);
       Hoenn fossils are revived in Rustboro as before.
-- [ ] **S-BLOCK. Road blocks** from `docs/KANTO_PROJECT_ARIA.md` §4 (after the owner confirms the table).
+- [x] **S-BLOCK. Road blocks** from `docs/KANTO_PROJECT_ARIA.md` §4 (table confirmed by the owner 2026-11-29).
+      In game 2026-11-29. Scripts + text: `data/scripts/aria_blocks.inc` (Underground ranger lines approved; the
+      rest DRAFT in `docs/KANTO_SCRIPT.md`). What opens each one (later chapters must do this):
+      Saffron gates `VAR_MAP_SCENE_ROUTE5_ROUTE6_ROUTE7_ROUTE8_GATES` = 1 (ch. 6; FireRed's gate triggers restored,
+      tea removed) · Underground east–west `VAR_ARIA_STORY` ≥ 19 (ranger on the stairs, steps aside) · Cycling Road
+      `FLAG_ARIA_CYCLING_ROAD_OPEN` (ch. 7; Route 16 + Route 18 gates stop everyone until then) · sea
+      `FLAG_ARIA_SEA_ROUTES_OPEN` (ch. 8; Route 19 row 14, Route 21 North row 1 water) · Cinnabar
+      `FLAG_ARIA_CINNABAR_OPEN` (Route 20 column 2, Route 21 South row 44) · Viridian Gym `FLAG_ARIA_VIRIDIAN_GYM_OPEN`
+      (ch. 10; no longer badges 2–7). Victory Road gate (`route23.inc`) now checks Kanto badges, not Hoenn's.
+      Badge 6 shows as "Mirrorbadge" (`gText_Marshbadge`, Sabrina's FireRed lines too). Nugget Bridge: nothing
+      new — the ch. 3 officer at Cerulean's north exit holds it.
 - [ ] **S-TALK. New dialogue for every Kanto NPC and trainer** (owner: each trainer unique and believable, Gym
       Leaders with their own story, longer is fine). Drafts go in `docs/KANTO_SCRIPT.md` for approval first.
 - [x] Ch. 2, 3, 3b, 4 in game (2026-11-14). Script: `docs/KANTO_SCRIPT.md` (status per chapter).
@@ -209,7 +219,7 @@ Owner's handoff list for the Kanto expansion. To hand work to any AI, say:
       nature changes; roofs that share path colours get snow (owner OK). Option 2 (hand-made Kanto season
       palettes) not started. Details in `docs/TASKS.md`.
 - [ ] **S-FUCHSIA-EARLY** (owner 2026-11-21): Fuchsia stays reachable early (Routes 12–15 once the Route 12
-      Snorlax is awake, and Cycling Road through Routes 16–18), but the Fuchsia Gym and every ch. 7 event stay
+      Snorlax is awake; Cycling Road stays closed until ch. 7 per the confirmed §4 table), but the Fuchsia Gym and every ch. 7 event stay
       locked until ch. 6 is complete, and reaching Fuchsia early must not trigger later dialogue. Build with ch. 6
       (needs its VAR_ARIA_STORY values) — the Gym's "not yet" wording goes to the owner with the ch. 6 draft.
 - [ ] Ch. 5 (Celadon office — new building, show owner a picture first), then ch. 6+.

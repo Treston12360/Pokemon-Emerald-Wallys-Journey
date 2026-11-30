@@ -586,7 +586,7 @@ title defense. (Once Kanto is beaten, the normal title-defense ladder starts.)
 > warm.
 > Go do what you have to do. When you get back, I'll be first in line.
 
-## Road blocks — Underground Path east–west (DRAFT, 2026-11-29, for owner approval)
+## Road blocks — Underground Path east–west (APPROVED 2026-11-29: owner "yes"; in game, S-BLOCK)
 *(Owner chose option 2: League rangers, readings tied to the Lavender ghost. A ranger at each entrance, Routes 7
 and 8. Closed until VAR_ARIA_STORY ≥ 19.)*
 
@@ -594,7 +594,29 @@ and 8. Closed until VAR_ARIA_STORY ≥ 19.)*
 > RANGER: Our instruments have been going wild down there ever since the trouble at the Pokémon Tower started.
 > Until it settles, nobody goes through.
 
-*(From VAR 19 the rangers are gone; a sign or one ranger at the Route 8 side:)*
+*(In game: the ranger stands on the stairs at (7,4). From VAR 19 he stands aside at (8,6), at both entrances, and
+says the line below. Ranger sprite: FireRed's policeman, the only uniform there is.)*
 
 > RANGER: Readings dropped right off. Whatever was going on in that tower, it's quiet now. The path's open.
+
+## Road blocks — the others (DRAFT 2026-11-29, for owner approval; in game as written, easy to change)
+*(Text lives in `data/scripts/aria_blocks.inc`. FireRed people in gates have no name box.)*
+
+**Saffron gates** (Routes 5, 6, 7, 8 — the guard stops you, and says the same if you talk to him; until ch. 6):
+> GUARD: Sorry, Saffron's closed. The League put a cordon around the whole city.
+> GUARD: Strange readings in the middle of town. Nobody without clearance goes in until they know what it is.
+
+**Cycling Road** (Route 16 and Route 18 gates, bike or not; until ch. 7):
+> GUARD: Excuse me! Wait up, please! *(FireRed's own line, kept)*
+> GUARD: Sorry, Cycling Road's closed.
+> GUARD: Part of the road came down in the tremors. The repair crews are still out there.
+
+**Sea routes** (surfing south from Fuchsia on Route 19, or from Pallet on Route 21; until ch. 8):
+> A Coast Guard boat pulls up beside you.
+> COAST GUARD: Turn back, please! The sea routes are closed.
+> COAST GUARD: The currents out here have been running the wrong way. Nobody goes out until we know why.
+
+**Cinnabar** (the last stretch of Route 20 and Route 21 before the island; until after Seafoam):
+> A Coast Guard boat pulls up beside you.
+> COAST GUARD: …You can't go any closer! Cinnabar Island is under an eruption warning. Everyone's been evacuated.
 

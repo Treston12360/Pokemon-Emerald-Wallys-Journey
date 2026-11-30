@@ -99,6 +99,169 @@
     }
   ],
   "warp_events": [],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 0,
+      "y": 44,
+      "elevation": 0,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "Aria_Block_EventScript_CinnabarClosedGoBackUp"
+    },
+    {
+      "type": "trigger",
+      "x": 3,
+      "y": 44,
+      "elevation": 0,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "Aria_Block_EventScript_CinnabarClosedGoBackUp"
+    },
+    {
+      "type": "trigger",
+      "x": 4,
+      "y": 44,
+      "elevation": 0,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "Aria_Block_EventScript_CinnabarClosedGoBackUp"
+    },
+    {
+      "type": "trigger",
+      "x": 5,
+      "y": 44,
+      "elevation": 0,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "Aria_Block_EventScript_CinnabarClosedGoBackUp"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 44,
+      "elevation": 0,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "Aria_Block_EventScript_CinnabarClosedGoBackUp"
+    },
+    {
+      "type": "trigger",
+      "x": 9,
+      "y": 44,
+      "elevation": 0,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "Aria_Block_EventScript_CinnabarClosedGoBackUp"
+    },
+    {
+      "type": "trigger",
+      "x": 10,
+      "y": 44,
+      "elevation": 0,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "Aria_Block_EventScript_CinnabarClosedGoBackUp"
+    },
+    {
+      "type": "trigger",
+      "x": 11,
+      "y": 44,
+      "elevation": 0,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "Aria_Block_EventScript_CinnabarClosedGoBackUp"
+    },
+    {
+      "type": "trigger",
+      "x": 12,
+      "y": 44,
+      "elevation": 0,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "Aria_Block_EventScript_CinnabarClosedGoBackUp"
+    },
+    {
+      "type": "trigger",
+      "x": 13,
+      "y": 44,
+      "elevation": 0,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "Aria_Block_EventScript_CinnabarClosedGoBackUp"
+    },
+    {
+      "type": "trigger",
+      "x": 14,
+      "y": 44,
+      "elevation": 0,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "Aria_Block_EventScript_CinnabarClosedGoBackUp"
+    },
+    {
+      "type": "trigger",
+      "x": 15,
+      "y": 44,
+      "elevation": 0,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "Aria_Block_EventScript_CinnabarClosedGoBackUp"
+    },
+    {
+      "type": "trigger",
+      "x": 18,
+      "y": 44,
+      "elevation": 0,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "Aria_Block_EventScript_CinnabarClosedGoBackUp"
+    },
+    {
+      "type": "trigger",
+      "x": 19,
+      "y": 44,
+      "elevation": 0,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "Aria_Block_EventScript_CinnabarClosedGoBackUp"
+    },
+    {
+      "type": "trigger",
+      "x": 20,
+      "y": 44,
+      "elevation": 0,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "Aria_Block_EventScript_CinnabarClosedGoBackUp"
+    },
+    {
+      "type": "trigger",
+      "x": 21,
+      "y": 44,
+      "elevation": 0,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "Aria_Block_EventScript_CinnabarClosedGoBackUp"
+    },
+    {
+      "type": "trigger",
+      "x": 22,
+      "y": 44,
+      "elevation": 0,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "Aria_Block_EventScript_CinnabarClosedGoBackUp"
+    },
+    {
+      "type": "trigger",
+      "x": 23,
+      "y": 44,
+      "elevation": 0,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "Aria_Block_EventScript_CinnabarClosedGoBackUp"
+    }
+  ],
   "bg_events": []
 }

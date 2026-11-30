@@ -313,6 +313,9 @@ Proposed blocks (owner to confirm or adjust):
 | Viridian Gym door | Blue decides you've earned it | Ch. 10 |
 | Fly | Only to Kanto towns already visited | Always |
 
+All of these are in the game since 2026-11-29 (S-BLOCK; how each one opens: `docs/KANTO_TASKS.md` S-BLOCK and
+`data/scripts/aria_blocks.inc`). Routes 12/16 Snorlax and the Route 22 gate were already there.
+
 ## 5. Levels and EXP (simulated — see `tools/exp_curve_full.py`, `tools/exp_curve_kanto.py`)
 
 - **Normal EXP. No Kanto EXP cut.** Gen 7 scaled EXP already slows over-levelled teams.
