@@ -2105,3 +2105,7 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   (match the rest)"** - his Gen 4-style sets for all actions (replaces the official BW/B2W2 sheets chosen earlier,
   which are drawn bigger than every other new sprite). Outfits that would stay small (GBA) or be part GBA: **"show me
   example of this then i can choose"**.
+- 2026-11-29 19:1x Brennan (Prism, outfit sizes, after pictures 50-52): **Brendan and May: DiegoWT's ORAS DS sets
+  "shrunk to 24 px"** (by script, nearest pixel: Brendan 27 -> 24 px tall, May 24 -> 22 px, the middle row of picture
+  52), replacing the earlier "keep today's Emerald look". DiegoWT's terms allow using parts with credit; nothing is
+  redrawn. Still open: Red, Leaf, Florian, Juliana (no DS sets) and Victor, Gloria, Calem, Serena (part DS).
