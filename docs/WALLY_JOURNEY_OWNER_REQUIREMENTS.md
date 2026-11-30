@@ -2125,4 +2125,7 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   (Archie gen6/usum, Brendan/May hyo-oppa/kyledove) show both before import. (3) Nothing found (swimming female
   triathlete, cool couple, copycat, acro bike, most watering, Ethan/Lyra field move, full Red/Leaf/Florian/Juliana
   sets): "Keep today's".
+- 2026-11-29 20:05 Brennan (Project Prism): "thats fine, if anything we can reattack the missing ones after we get
+  everything completed and ready for the main build" - the trainers/frames with no source found are revisited at the
+  end, before the main build; until then they keep today's.
 

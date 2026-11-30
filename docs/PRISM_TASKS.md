@@ -75,6 +75,9 @@ anything until we have a finished product"
 - [ ] **P4 Cries.**
 - [ ] **P5 Trainers, player, NPC overworld sprites.**
 - [ ] **P6 Follower / overworld Pokémon.**
+- [ ] **P6b Missing ones again** (Brennan 20:05: "we can reattack the missing ones after we get everything completed and
+  ready for the main build"): swimming female triathlete, cool couple, copycat, acro bike, watering, Ethan/Lyra field
+  move, Red/Leaf/Florian/Juliana full sets, Archie/Steven side-frame credits.
 - [ ] **P7 Full check** (every species in battle, menus, summary, Pokédex, followers; 1080p/1440p/4K), Brennan's OK,
   then merge into `polish` and publish.
 
