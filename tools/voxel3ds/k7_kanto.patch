@@ -1,6 +1,6 @@
-diff -ruN a/3ds_port/scripts/dump_region_art.py b/3ds_port/scripts/dump_region_art.py
---- a/3ds_port/scripts/dump_region_art.py	2026-11-30 02:51:17.231380024 -0600
-+++ b/3ds_port/scripts/dump_region_art.py	2026-11-30 03:32:03.833142609 -0600
+diff -ruN -x __pycache__ -x '*.pyc' a/3ds_port/scripts/dump_region_art.py b/3ds_port/scripts/dump_region_art.py
+--- a/3ds_port/scripts/dump_region_art.py	2026-11-30 06:43:54.140348277 -0600
++++ b/3ds_port/scripts/dump_region_art.py	2026-11-30 06:43:54.916698273 -0600
 @@ -75,7 +75,60 @@
      return _GRAPHICS[name]
  
@@ -62,9 +62,9 @@ diff -ruN a/3ds_port/scripts/dump_region_art.py b/3ds_port/scripts/dump_region_a
      base = tileset_dir(name)
      if base is None:
          return b"", []
-diff -ruN a/3ds_port/scripts/gen_voxel_buildings.py b/3ds_port/scripts/gen_voxel_buildings.py
---- a/3ds_port/scripts/gen_voxel_buildings.py	2026-11-30 02:51:17.242697264 -0600
-+++ b/3ds_port/scripts/gen_voxel_buildings.py	2026-11-30 03:32:03.833518760 -0600
+diff -ruN -x __pycache__ -x '*.pyc' a/3ds_port/scripts/gen_voxel_buildings.py b/3ds_port/scripts/gen_voxel_buildings.py
+--- a/3ds_port/scripts/gen_voxel_buildings.py	2026-11-30 06:43:54.142428138 -0600
++++ b/3ds_port/scripts/gen_voxel_buildings.py	2026-11-30 06:43:54.914538834 -0600
 @@ -3537,7 +3537,7 @@
                      starts[first] = first == template[j0 * w + i0] or (
                          "interior" not in model.spec and "owned" not in model.spec
@@ -89,9 +89,9 @@ diff -ruN a/3ds_port/scripts/gen_voxel_buildings.py b/3ds_port/scripts/gen_voxel
  def same_building_pixels(model, layout_id, metatile, i, j):
      """Does `metatile` draw every pixel the model owns in its cell (i, j)?
  
-diff -ruN a/3ds_port/scripts/gen_voxel_relief.py b/3ds_port/scripts/gen_voxel_relief.py
---- a/3ds_port/scripts/gen_voxel_relief.py	2026-11-30 03:32:03.844648796 -0600
-+++ b/3ds_port/scripts/gen_voxel_relief.py	2026-11-30 03:32:03.846698512 -0600
+diff -ruN -x __pycache__ -x '*.pyc' a/3ds_port/scripts/gen_voxel_relief.py b/3ds_port/scripts/gen_voxel_relief.py
+--- a/3ds_port/scripts/gen_voxel_relief.py	2026-11-30 06:43:54.144123564 -0600
++++ b/3ds_port/scripts/gen_voxel_relief.py	2026-11-30 06:43:54.911680894 -0600
 @@ -175,7 +175,7 @@
  
  # Maps the relief is solved for. Others keep the region extrusion until each
@@ -101,22 +101,9 @@ diff -ruN a/3ds_port/scripts/gen_voxel_relief.py b/3ds_port/scripts/gen_voxel_re
  
  RELIEF_ROLES = {"cliff", "shelf", "stair"}
  
-@@ -4174,7 +4174,11 @@
-         l for l, b in world.items() if b and l not in layout_ids and drawn_group(l) is None)
-     variants, cuts = {}, []     # (pair, metatile, mask) -> index; (layout, x, y, index, foot)
-     for lid in layout_ids:
--        roles_layout, h, ledges = layout_heights(lid)
-+        try:
-+            roles_layout, h, ledges = layout_heights(lid)
-+        except IndexError:   # WJ test: a layout (FRLG tiles) their reader cannot compose
-+            print("WJTEST skipped relief of %s" % lid)
-+            continue
-         drawn = drawn_group(lid) is not None
-         # the cut tiles first: they level the lattice under their rock
-         cut = cut_cells(lid, roles_layout, h) if drawn else []
-diff -ruN a/3ds_port/scripts/kanto_specs.py b/3ds_port/scripts/kanto_specs.py
+diff -ruN -x __pycache__ -x '*.pyc' a/3ds_port/scripts/kanto_specs.py b/3ds_port/scripts/kanto_specs.py
 --- a/3ds_port/scripts/kanto_specs.py	1969-12-31 18:00:00.000000000 -0600
-+++ b/3ds_port/scripts/kanto_specs.py	2026-11-30 03:59:45.357802362 -0600
++++ b/3ds_port/scripts/kanto_specs.py	2026-11-30 06:43:54.916109681 -0600
 @@ -0,0 +1,299 @@
 +"""Project ARIA K7: Kanto (FireRed layouts) in 3D. Specs added to voxel_building_specs.SPECS.
 +
@@ -417,10 +404,37 @@ diff -ruN a/3ds_port/scripts/kanto_specs.py b/3ds_port/scripts/kanto_specs.py
 +        out.append({"name": "kanto_" + lid[len('LAYOUT_'):].lower(),
 +                    "interior": {"layout": lid, "ground": [f['ground']], "pieces": own_shell(pieces)}})
 +    return out
-diff -ruN a/3ds_port/scripts/voxel_art.py b/3ds_port/scripts/voxel_art.py
---- a/3ds_port/scripts/voxel_art.py	2026-11-30 03:32:03.839110860 -0600
-+++ b/3ds_port/scripts/voxel_art.py	2026-11-30 03:32:03.840626230 -0600
-@@ -43,10 +43,37 @@
+diff -ruN -x __pycache__ -x '*.pyc' a/3ds_port/scripts/voxel_art.py b/3ds_port/scripts/voxel_art.py
+--- a/3ds_port/scripts/voxel_art.py	2026-11-30 06:43:47.394723128 -0600
++++ b/3ds_port/scripts/voxel_art.py	2026-11-30 06:43:54.915953585 -0600
+@@ -29,6 +29,26 @@
+ ATTRIBUTES = _incbin(r"gMetatileAttributes_(\w+)\[\]\s*=\s*INCBIN_U16\(\"([^\"]+)\"\)")
+ 
+ 
++def _alias_tilesets():
++    # WJ (K7 audit fix 2026-11-30): a tileset's struct name is not always its metatile symbol's name
++    # (gTileset_BuildingFrlg -> gMetatiles_Building_Frlg, gTileset_PokemonCenterFrlg -> ..._PokemonCenter_Frlg).
++    # Without this every FireRed interior's PRIMARY metatiles (0-639) had no art: beds, shelves, TVs, floors.
++    import re as _re
++    path = os.path.join(ROOT, "src", "data", "tilesets", "headers.h")
++    if not os.path.exists(path):
++        return
++    text = open(path, encoding="utf-8").read()
++    for m in _re.finditer(r"const struct Tileset (gTileset_\w+)\s*=\s*\{(.*?)\};", text, _re.S):
++        name, body = m.group(1), m.group(2)
++        for table, field in ((METATILES, "metatiles"), (ATTRIBUTES, "metatileAttributes")):
++            f = _re.search(r"\." + field + r"\s*=\s*g(?:Metatiles|MetatileAttributes)_(\w+)", body)
++            if f and name not in table and ("gTileset_" + f.group(1)) in table:
++                table[name] = table["gTileset_" + f.group(1)]
++
++
++_alias_tilesets()
++
++
+ def read_u16(path):
+     raw = open(path, "rb").read()
+     return list(struct.unpack("<%dH" % (len(raw) // 2), raw[:len(raw) // 2 * 2]))
+@@ -43,10 +63,37 @@
      return None
  
  
@@ -458,7 +472,7 @@ diff -ruN a/3ds_port/scripts/voxel_art.py b/3ds_port/scripts/voxel_art.py
          base = tileset_dir(symbol)
          self.tiles = b""
          self.palettes = []
-@@ -84,21 +111,34 @@
+@@ -84,21 +131,34 @@
          self.gfx = (graphics(primary), graphics(secondary))
          self.meta = (read_u16(METATILES[primary]) if primary in METATILES else [],
                       read_u16(METATILES[secondary]) if secondary in METATILES else [])
@@ -499,7 +513,7 @@ diff -ruN a/3ds_port/scripts/voxel_art.py b/3ds_port/scripts/voxel_art.py
          table = self.attr[which]
          return table[index] if index < len(table) else 0
  
-@@ -109,13 +149,13 @@
+@@ -109,13 +169,13 @@
          exactly as voxel_atlas.c LookupColor. A primary subtile can use a
          secondary palette (and vice versa).
          """
@@ -516,9 +530,9 @@ diff -ruN a/3ds_port/scripts/voxel_art.py b/3ds_port/scripts/voxel_art.py
          pal = palettes[palette_id] if palette_id < len(palettes) else None
          if pal is None:
              return None
-diff -ruN a/3ds_port/scripts/voxel_building_specs.py b/3ds_port/scripts/voxel_building_specs.py
---- a/3ds_port/scripts/voxel_building_specs.py	2026-11-30 02:51:17.249071802 -0600
-+++ b/3ds_port/scripts/voxel_building_specs.py	2026-11-30 03:32:03.835171418 -0600
+diff -ruN -x __pycache__ -x '*.pyc' a/3ds_port/scripts/voxel_building_specs.py b/3ds_port/scripts/voxel_building_specs.py
+--- a/3ds_port/scripts/voxel_building_specs.py	2026-11-30 06:43:54.155498422 -0600
++++ b/3ds_port/scripts/voxel_building_specs.py	2026-11-30 06:43:54.916715932 -0600
 @@ -9257,3 +9257,10 @@
                                           ht, leave=MAGMA_FLOOR)
                                     for (k, x, y, w, h, ht) in machines]}}
@@ -530,3 +544,15 @@ diff -ruN a/3ds_port/scripts/voxel_building_specs.py b/3ds_port/scripts/voxel_bu
 +SPECS += kanto_specs.make(globals())
 +if os.environ.get('KANTO_ONLY'):
 +    SPECS = [s_ for s_ in SPECS if s_.get('name', '').startswith('kanto_') or s_.get('name') in ('curb',)]
+diff -ruN -x __pycache__ -x '*.pyc' a/3ds_port/scripts/voxel_cells.py b/3ds_port/scripts/voxel_cells.py
+--- a/3ds_port/scripts/voxel_cells.py	2026-11-30 06:43:54.156431867 -0600
++++ b/3ds_port/scripts/voxel_cells.py	2026-11-30 06:43:54.916128879 -0600
+@@ -112,6 +112,8 @@
+ 
+ 
+ ATTRIBUTES = _incbin(r"gMetatileAttributes_(\w+)\[\]\s*=\s*INCBIN_U16\(\"([^\"]+)\"\)")
++for _k, _v in voxel_art.ATTRIBUTES.items():   # WJ: struct-name aliases (gTileset_BuildingFrlg)
++    ATTRIBUTES.setdefault(_k, _v)
+ 
+ 
+ # WJ (Project ARIA K7): the tilesets FireRed's layouts use - 640-metatile primaries, 32-bit attributes
