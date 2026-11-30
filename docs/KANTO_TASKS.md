@@ -213,9 +213,9 @@ Owner's handoff list for the Kanto expansion. To hand work to any AI, say:
       (ch. 10; no longer badges 2–7). Victory Road gate (`route23.inc`) now checks Kanto badges, not Hoenn's.
       Badge 6 shows as "Mirrorbadge" (`gText_Marshbadge`, Sabrina's FireRed lines too). Nugget Bridge: nothing
       new — the ch. 3 officer at Cerulean's north exit holds it.
-- [ ] **S-REMOVE-FRLG-START (owner 2026-11-29):** remove Blue on Route 22 (battle + scene), Oak's Parcel, and the
+- [x] **S-REMOVE-FRLG-START (owner 2026-11-29):** remove Blue on Route 22 (battle + scene), Oak's Parcel, and the
       old man blocking the road north of Viridian (Route 2 / Viridian Forest open from the start). Kanto start step 6.
-- [ ] **S-NO-BIRDS (owner 2026-11-29):** no legendary birds for now - Zapdos (Power Plant), Articuno (Seafoam),
+- [x] **S-NO-BIRDS (owner 2026-11-29):** no legendary birds for now - Zapdos (Power Plant), Articuno (Seafoam),
       Moltres (Mt. Ember) hidden.
 - [ ] **S-MEGA-KANTO (owner 2026-11-29):** no Mega Stone is Battle-Point-only (checked). The 11 that nobody can get
       (Mewtwonite X/Y, Diancite, Zygardite, Heatranite, Darkranite, Magearnite, Zeraorite, Absolite Z, Garchompite Z,
@@ -224,6 +224,12 @@ Owner's handoff list for the Kanto expansion. To hand work to any AI, say:
 - [ ] **Ch. 7-11 scripts** from the owner's 2026-11-29 call (KANTO_PROJECT_ARIA.md "chapters 6 to 14"): Safari,
       Power Plant, Seafoam ranger + Blaine test, Cinnabar + Mansion, Rocket Hideout, Viridian, private request,
       Hall of Fame vault room. Lines not OK'd in the call go to the owner as DRAFT first.
+      **Progress 2026-11-30:** ch. 7, 8, 8b, 9, 10 and 10b built (`tools/aria_ch7_build.py`, `aria_ch8_build.py`,
+      `aria_ch9_build.py`) and pass the 2D test (Safari, Power Plant generators + self-closing tear, Seafoam ranger +
+      Blaine, Blaine home, Mansion key + tear + Blue, Game Corner seal, Rocket record, office delivery, Blue's call,
+      Viridian call, Varnell's request + Transfer Pass). Lines are DRAFT unless the call approved them.
+      Ch. 11 vault: mockup sent to the owner (scanner panel on the Hall of Fame's left wall, vault from Hall of Fame
+      tiles, the Orb case in the middle of the back row) - waiting for OK.
 - [ ] **S-SEVII-LEGENDS (owner 2026-11-29):** after the finale the four legendaries scatter over the Sevii Islands
       (catch or defeat), before Johto; the Hoenn title defenses move to after Johto.
 - [ ] **S-TALK. New dialogue for every Kanto NPC and trainer** (owner: each trainer unique and believable, Gym
