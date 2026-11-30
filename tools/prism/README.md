@@ -114,3 +114,9 @@ BW_SHEET: The Spriters Resource "Hero (M/F) Overworld" (Pokemon Black/White, rip
 but don't claim as your own"), kept on the work machine at /home/claude/prism_src/bw/hero_mf_overworld_bw.png. Panel
 positions are in the script. It has walk, run, bike, Poke Ball throw, fishing and the arms-out "wobble" - no surfing,
 so surfing is shown from DiegoWT's Gen 4-style sheet (DIEGO_BW_DIR = OW PACK/BW Protagonists), as chosen for Nate/Rosa.
+
+## mockup_outfit_sources2.py - player outfits batch 2 (Brennan 18:22)
+    python3 -I mockup_outfit_sources2.py REPO DIEGO_DIR CALEM_PNG OUT.png
+DIEGO_DIR = /home/claude/prism_src/packs/diegowt/ (DiegoWT's Elio, Selene, ORAS Brendan, ORAS May: Walk, Run, Bike,
+BikeIdle, Fish_offset, Surf, UseHM; Victor and Gloria: Walk only, classic + gym uniform). CALEM_PNG = tebited15's
+Black/White-style Calem (/home/claude/prism_src/calem/), 1x, boxes listed in the script.
