@@ -133,7 +133,12 @@ a reveal or a choice, not just a gym.
 
 ### Owner decision, 2026-11-29 — Mimi's badge
 - "we can give mimis badge a new name" → Mimi's Saffron badge gets a **new name** (not FireRed's Marsh Badge).
-  Name not chosen yet; suggestions sent in chat (Mirror Badge recommended).
+  **Named: "Mirror Badge"** (owner 2026-11-29).
+- §4 road-block table: owner 2026-11-29 "everything looks fine" — **confirmed**, except the "Underground Path"
+  row, which is being decided (which path, and why). Analysis sent in chat: the north–south path (Routes 5–6)
+  must stay open (it is the way to Vermilion in ch. 3b); the east–west path (Routes 7–8) is the only thing
+  that lets a player walk from Lavender to Celadon and skip the Pokémon Tower (ch. 4), so that one would be
+  closed until ch. 4 ends.
 
 ### Owner decisions, 2026-11-21 (evening, forwarded) — Fuchsia, Chapter 6, the drawing, the haze
 - **Fuchsia early:** "keep Fuchsia accessible for exploration, but make sure Chapter 7's major events and Gym
