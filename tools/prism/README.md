@@ -149,3 +149,8 @@ Writes contact.png (every panel numbered) and b2w2_found.png (today vs B2W2 for 
 Lines up one picture from each source family at the same scale, today vs the Black-White option: mix_trainers.png
 (BW, B2W2, B2W2 sheet, DP, HGSS, Kyledove ORAS, fan BW) and mix_overworld.png (Facets DIEGO/COMMUNITY/ZAFFRE, B2W2
 Nate, PurpleZaffre Lucas, HGSS Ethan, DiegoWT Elio, a kept GBA outfit). People use their npc_*.pal palettes.
+
+## mockup_small_outfits.py - outfits without full DS sets next to the new people (Brennan 19:0x)
+    python3 -I mockup_small_outfits.py REPO FACETS_DIR PACKS_DIR OUTDIR
+small_outfits.png: A) today's small Brendan among DS people, B) Brendan as DiegoWT's ORAS DS set, C) Victor part-DS
+(DS walking, today's bike/surf). small_outfits.mp4: Victor walking (DS) then biking (today's frames).
