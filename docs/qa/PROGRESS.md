@@ -29,3 +29,7 @@
   tiles 27, rows 68-70; Route 124 north edge rows 1-3 (up to 635 px); Mossdeep City tiles 52, rows 5-6 (1,300 px,
   sky under a building wall by the water, seen from Route 125); **Route 127 tiles 49-60, rows 2-5: a long
   sky-coloured line where the sea meets a cliff top** (3,236 px).
+- 23:50 Caves: the game darkens cave pictures towards the edges, magenta included, so the void beyond a cave wall
+  looked enclosed and was counted as holes (false alarms in Granite Cave, Meteor Falls, Rusturf Tunnel). Gap test
+  now follows magenta by hue and only counts regions holding a pixel that can only be the test's magenta. Batch 14
+  (first caves) will be re-run at the end. Underwater maps (batches 12-13) draw in 3D with seaweed; no holes.

@@ -35,7 +35,18 @@ for f in sorted(glob.glob(os.path.join(D, '*.gap.png'))):
     # F7's magenta comes out about (255, 35, 255) after the game's haze/grade (measured 2026-11-29, Route 114): strong
     # red and blue, little green. (A first version wanted green < 30 and missed almost all of it.)
     r_, g_, b_ = a[:, :, 0], a[:, :, 1], a[:, :, 2]
-    m = (r_ > 170) & (b_ > 170) & (np.abs(r_ - b_) < 60) & (g_ * 2 < np.minimum(r_, b_) - 20)
+    # In caves and dark rooms the game darkens the picture towards its edges, and the magenta with it, down to about
+    # (44, 0, 45) (measured 2026-11-29, Granite Cave): so magenta is followed by its hue (red = blue, no green), not
+    # its brightness, or the void beyond a cave wall looks enclosed and is counted as a hole.
+    mx = np.maximum(r_, b_)
+    m = (r_ > 24) & (b_ > 24) & (g_ * 3 < np.minimum(r_, b_)) & (np.abs(r_ - b_) * 10 < mx * 3)
+    # a region counts only if it has a pixel that can only be the test's magenta: bright magenta, or dim magenta with
+    # no green at all (purple flowers or dusk light match the hue but never these)
+    seed = ((r_ > 170) & (b_ > 170) & (g_ * 2 < np.minimum(r_, b_) - 20)) | ((g_ <= 3) & (r_ >= 40) & (b_ >= 40) & (np.abs(r_ - b_) * 10 < mx * 3))
+    lab0, n0 = ndimage.label(m)
+    if n0:
+        keep = ndimage.maximum(seed, lab0, range(1, n0 + 1))
+        m = np.isin(lab0, np.nonzero(keep)[0] + 1)
     lab, n = ndimage.label(m)
     edge = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))) - {0}
     holes = []
