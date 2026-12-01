@@ -975,6 +975,8 @@ static bool FlatRelief(const VoxelMapInstance *inst, int x, int y)
 void VoxelTree_EmitInstance(VoxelBuilder *builder, const VoxelMapInstance *inst,
                             int x0, int y0, int x1, int y1)
 {
+    if (getenv("WJPC_TREE_DUMP") != NULL) /* (Project QA beltline.py: which cells are a map's) */
+        fprintf(stderr, "MAPRECT %d %d %d %d\n", inst->originX, inst->originY, inst->width, inst->height);
     if (!VoxelWorld_UsesTreeSprites(inst))
         return;
     if (x0 < inst->originX) x0 = inst->originX;

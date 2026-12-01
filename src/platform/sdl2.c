@@ -676,6 +676,8 @@ static bool TestStep(void)
             {
                 SetWarpDestination(g, m, WARP_ID_NONE, x, y);
                 DoWarp();
+                if (getenv("WJPC_TREE_DUMP") != NULL) // (Project QA beltline.py: the tree log in one place's frame)
+                    fprintf(stderr, "WARP %d %d %d %d\n", g, m, x, y);
             }
             continue;
         }

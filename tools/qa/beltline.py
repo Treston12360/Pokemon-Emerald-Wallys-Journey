@@ -18,28 +18,48 @@ import re
 import sys
 
 LINE = re.compile(r"^(MAPTREE|BELTTREE|BELTLEVEL) (-?\d+) (-?\d+) (?:art \S+ mt (\w+) )?part (-?\d+)")
+RECT = re.compile(r"^MAPRECT (-?\d+) (-?\d+) (\d+) (\d+)")
+WARP = re.compile(r"^WARP (\d+) (\d+) (-?\d+) (-?\d+)")
 
 
 def read(path):
-    maps, belt, drawn = {}, {}, {}
+    """One place per test-script warp (cells are in the current map's frame): [(warp, maps, belt, drawn, rects)]."""
+    places = []
+    cur = None
+
+    def start(name):
+        places.append((name, {}, {}, {}, set()))
+        return places[-1]
+
+    cur = start("(start)")
     for line in open(path, errors="replace"):
+        w = WARP.match(line)
+        if w:
+            cur = start("warp %s %s %s %s" % w.groups())
+            continue
+        r = RECT.match(line)
+        if r:
+            cur[4].add(tuple(int(v) for v in r.groups()))
+            continue
         m = LINE.match(line)
         if not m:
             continue
         kind, x, y, part = m.group(1), int(m.group(2)), int(m.group(3)), int(m.group(5))
         if kind == "MAPTREE":
-            maps[(x, y)] = part
+            cur[1][(x, y)] = part
         elif kind == "BELTTREE" and 0 <= part <= 3:
-            belt[(x, y)] = part
+            cur[2][(x, y)] = part
         elif kind == "BELTLEVEL":
-            drawn[(x, y)] = part
-    return maps, belt, drawn
+            cur[3][(x, y)] = part
+    return [p for p in places if p[1] or p[2]]
 
 
-def check(maps, belt, drawn):
+def check(maps, belt, drawn, rects=()):
     found = []
-    # (the log covers the whole run: a cell a map drew is a map's, whatever the belt drew there before it loaded)
-    belt = {c: p for c, p in belt.items() if c not in maps}
+    def in_map(x, y):
+        return any(ox <= x < ox + w and oy <= y < oy + h for ox, oy, w, h in rects)
+    # (the log covers the whole stay: a cell a map drew is a map's, whatever the belt drew there before it loaded)
+    belt = {c: p for c, p in belt.items() if c not in maps and not in_map(*c)}
     for (x, y), bp in sorted(belt.items(), key=lambda c: (c[0][1], c[0][0])):
         for side, mx in (("east", x - 1), ("west", x + 1)):
             mp = maps.get((mx, y))
@@ -57,15 +77,33 @@ def check(maps, belt, drawn):
     return found
 
 
+def map_at(rects, x, y):
+    for ox, oy, w, h in sorted(rects):
+        if ox <= x < ox + w and oy <= y < oy + h:
+            return ox, oy
+    return None
+
+
 def main():
+    import os
+    show = int(os.environ.get("BELTLINE_SHOW", "40"))
     total = 0
     for path in sys.argv[1:]:
-        maps, belt, drawn = read(path)
-        found = check(maps, belt, drawn)
-        total += len(found)
-        print("%s: %d map tree cells, %d belt tree cells, %d out of line or cut" % (path, len(maps), len(belt), len(found)))
-        for f in found[:int(__import__("os").environ.get("BELTLINE_SHOW", "40"))]:
-            print("  %-11s %s edge, belt cell %d,%d: map part %d beside belt part %d" % f)
+        for name, maps, belt, drawn, rects in read(path):
+            found = check(maps, belt, drawn, rects)
+            total += len(found)
+            if not found:
+                continue
+            print("%s %s: %d cells out of line or cut" % (path, name, len(found)))
+            # grouped by the map whose edge it is and the edge: one line per run of rows
+            runs = {}
+            for kind, side, x, y, mp, bp in found:
+                at = map_at(rects, x - 1 if side == "east" else x + 1, y)
+                runs.setdefault((at, side, x), []).append(y)
+            for (at, side, x), ys in sorted(runs.items(), key=lambda r: str(r[0])):
+                print("  map at %s, %s edge, belt column %d: rows %d-%d (%d cells)" % (at, side, x, min(ys), max(ys), len(ys)))
+            for f in found[:show] if show > 40 else []:
+                print("  %-11s %s edge, belt cell %d,%d: map part %d beside belt part %d" % f)
     print("total: %d" % total)
 
 

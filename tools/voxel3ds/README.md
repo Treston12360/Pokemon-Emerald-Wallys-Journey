@@ -161,3 +161,16 @@ relief.bin had no record for layout 395 (cliffs, stairs, waterfall ledge flat in
 east edge fills: the woods past the edge in the map's own tree columns (one cell over where the map ends on
 half a tree) and, rows 16-39, level with the map's low south half (Brennan 2026-12-01 07:03, QA D5). GENERATED.bin: `cd 3ds_port && python3 scripts/gen_voxel_relief.py --layouts
 LAYOUT_SAFARI_ZONE_SOUTHEAST --output GENERATED.bin` (about 4 min). **Re-run it after regenerating relief.bin.**
+
+## Woods past a map out of line with its trees (QA D5, Brennan 2026-12-01 07:03 / 08:37 "Keep how you fixed that")
+The standing method (first used on Safari Zone Southeast's east edge):
+1. Find: a test run with `WJPC_TREE_DUMP=1` over the maps (tools/qa/run3d.sh), then `tools/qa/beltline.py out.log`.
+2. Line up: `tools/voxel3ds/belt_align.py pc_data/voxel/relief.bin LAYOUT_DIR EDGE --write` - edge fills that shift the
+   border block so the woods past the edge continue the map's tree columns/rows (it reproduces Safari SE's hand fills).
+3. Height: if the woods past the edge stand at the wrong level beside the map (a map with a low half, like Safari SE),
+   give the fills a flat top level with the map, as far south as its edge cell - a per-map script (safari_se_relief.py).
+4. Game side, already for every map: a tree the map's edge cuts is drawn whole (voxel_tree.c, WJPC_BELT_MAP_HALF_SMALL
+   =1 old) and the woods past the maps cast light and shade like the map's (voxel_lighting.c, WJPC_BELT_CAST_REACH=0 old).
+5. Check: beltline.py again (0 left on that edge), pictures before/after at the game's camera, the gap test.
+**Edge fills live in relief.bin: whoever regenerates it must re-run the belt_align.py lines listed here.**
+Run so far: (none besides Safari SE, which safari_se_relief.py makes).
