@@ -1910,6 +1910,44 @@ static void EmitMuseumProps(VoxelBuilder *b, const VoxelMapInstance *inst, int x
 
 static void EmitHillFloor(VoxelBuilder *b, const VoxelMapInstance *inst, int x, int y,
                           float u0, float v0, float u1, float v1);
+/* Project QA (Brennan 2026-11-30 21:53, Route 123's walkway to Mt Pyre: "make the barrier you see around the walkway
+ * 3D"): the walkways' rails (the General's 045 - its left half - and 047 - its right half: the grey post and white
+ * rail, Route 110, 122, 123, Slateport) lay as the drawing on the ground with a 3 px strip over them, read as flat.
+ * Each stands as a low wall: the rail's half of the cell raised RAIL_H (8 px), its top the drawing (each point the
+ * drawing's pixel at its screen key, as the museum's boxes), its sides and, at a run's south end, its front.
+ * WJPC_WALKWAY_RAIL_FLAT=1: as before; WJPC_WALKWAY_RAIL_H=px. */
+static void EmitWalkwayRail(VoxelBuilder *b, const VoxelMapInstance *inst, int x, int y)
+{
+    static int sFlat = -1;
+    static float sH = -1.0f;
+    extern const struct Tileset gTileset_General;
+    int m, south;
+    KeyedBox box;
+
+    if (sFlat < 0)
+    {
+        sFlat = getenv("WJPC_WALKWAY_RAIL_FLAT") != NULL;
+        sH = getenv("WJPC_WALKWAY_RAIL_H") ? (float)atof(getenv("WJPC_WALKWAY_RAIL_H")) : 8.0f;
+    }
+    if (sFlat || inst->indoor || inst->primaryTileset != (const void *)&gTileset_General)
+        return;
+    m = VoxelWorld_GetMetatileId(x, y);
+    if (m != 0x045 && m != 0x047)
+        return;
+    if (VoxelRelief_Cell(inst, x, y) != NULL)   /* (only on flat ground: every walkway's is) */
+        return;
+    south = y + 1 < inst->originY + inst->height ? VoxelWorld_GetMetatileId(x, y + 1) : -1;
+    box.x0 = (int16_t)((x - inst->originX) * 16 + (m == 0x045 ? 0 : 8));
+    box.x1 = (int16_t)(box.x0 + 8);
+    box.h0 = 0.0f;
+    box.h1 = sH / 16.0f;
+    box.za = (float)(y - inst->originY) + box.h1;
+    box.zb = box.za + 1.0f;
+    box.zKey = 0.0f;
+    box.faces = 2 | 4 | 8 | (south != m ? 1 : 0);
+    EmitKeyedBox(b, inst, &box);
+}
+
 
 static void EmitHillRails(VoxelBuilder *b, const VoxelMapInstance *inst, int x, int y,
                           float u0, float v0, float u1, float v1)
@@ -4849,6 +4887,8 @@ void VoxelMesh_EmitGroundRow(VoxelBuilder *builder, const VoxelMapInstance *inst
             EmitSeamSkirt(builder, inst, x, y);
     for (int x = x0; x < x1; ++x)
         EmitFlightSides(builder, inst, x, y);
+    for (int x = x0; x < x1; ++x)
+        EmitWalkwayRail(builder, inst, x, y);
     for (int x = x0; x < x1; ++x)
     {
         VoxelVisualShape shape = VoxelMesh_Classify(x, y);
