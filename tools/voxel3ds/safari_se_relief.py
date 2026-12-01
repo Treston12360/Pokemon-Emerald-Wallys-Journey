@@ -48,7 +48,7 @@ def main():
     relief, generated = sys.argv[1], sys.argv[2]
     subprocess.check_call([sys.executable, os.path.join(HERE, "splice_relief.py"), relief, generated, relief, str(LAYOUT)])
     r = vrf.parse(open(relief, "rb").read())
-    r["edges"] = [e for e in r["edges"] if e[0] != LAYOUT] + FILLS
+    r["edges"] = [e for e in r["edges"] if not (e[0] == LAYOUT and e[1] == EAST)] + FILLS   # (its other edges: belt_align.py)
     open(relief, "wb").write(vrf.pack(r))
     print("layout %d: %d cells, edge fills %s" % (LAYOUT, len(r["layouts"][LAYOUT]["cells"]), FILLS))
 

@@ -165,12 +165,16 @@ LAYOUT_SAFARI_ZONE_SOUTHEAST --output GENERATED.bin` (about 4 min). **Re-run it 
 ## Woods past a map out of line with its trees (QA D5, Brennan 2026-12-01 07:03 / 08:37 "Keep how you fixed that")
 The standing method (first used on Safari Zone Southeast's east edge):
 1. Find: a test run with `WJPC_TREE_DUMP=1` over the maps (tools/qa/run3d.sh), then `tools/qa/beltline.py out.log`.
-2. Line up: `tools/voxel3ds/belt_align.py pc_data/voxel/relief.bin LAYOUT_DIR EDGE --write` - edge fills that shift the
-   border block so the woods past the edge continue the map's tree columns/rows (it reproduces Safari SE's hand fills).
+2. Line up: `tools/voxel3ds/belt_align.py pc_data/voxel/relief.bin --fix-all` (or one edge: `... LAYOUT_DIR EDGE --write`)
+   - edge fills that shift the border block ACROSS the edge so the woods continue the map's tree rows/columns (it
+   reproduces Safari SE's hand fills). It never shifts the woods ALONG an edge: that always leaves a seam of half
+   trees running out through the woods (tried 2026-12-01 - Route 121, Petalburg, Rustboro each got a line of cut trees).
+   `--scan` lists what is left: trees cut by an edge whose woods are a row/column off along it (none can meet them).
 3. Height: if the woods past the edge stand at the wrong level beside the map (a map with a low half, like Safari SE),
    give the fills a flat top level with the map, as far south as its edge cell - a per-map script (safari_se_relief.py).
 4. Game side, already for every map: a tree the map's edge cuts is drawn whole (voxel_tree.c, WJPC_BELT_MAP_HALF_SMALL
    =1 old) and the woods past the maps cast light and shade like the map's (voxel_lighting.c, WJPC_BELT_CAST_REACH=0 old).
-5. Check: beltline.py again (0 left on that edge), pictures before/after at the game's camera, the gap test.
-**Edge fills live in relief.bin: whoever regenerates it must re-run the belt_align.py lines listed here.**
-Run so far: (none besides Safari SE, which safari_se_relief.py makes).
+5. Check: `--scan` again (0 fixable), pictures before/after at the game's camera of each map changed.
+**Edge fills live in relief.bin: whoever regenerates it must re-run safari_se_relief.py, then belt_align.py --fix-all.**
+Run 2026-12-01 (--fix-all): Petalburg Woods N, Safari Zone Northeast E, Southern Island (inside) E and N - pictures
+checked. Left by the rule (a row off along the edge): Southern Island W 21-23, E 0-2, S 0,3-4,21-22,25-26.
