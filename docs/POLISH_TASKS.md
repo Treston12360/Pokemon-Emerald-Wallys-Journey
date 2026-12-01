@@ -1274,6 +1274,20 @@ make it to where if you go all the way to the top and hit up one more time itll 
   Saves that already have the badge open it on their next visit. Report and pictures: `polish_reports/2026-11-29_safari/`.
   Affects: the Safari Zone south/southeast/northeast maps only; the Hall of Fame still opens it for anyone without the badge.
   Published as v0.12.6 (build a0c6fa979614; the .exe under Wine: path open with the badge).
+- [x] **v0.12.8: kanto-port merged in again (Treston 2026-11-30 01:31 "Yes").** Kanto ch. 6-11 + the Kanto Hall of
+  Fame record hang fix (field_effect.c). Merge conflicts: `event_objects.h` (Mimi's palette tag moved to 0x11F9 on
+  kanto-port; Tandem keeps 0x11F4-0x11F8) and the test-only objcount log in `sdl2.c` (polish's kept). Built with gcc
+  (`-D_WIN32_WINNT=0x0601`), ROM link fails only in tandem_link.c as before (`make release -k`). Package checked in
+  2D (Hall of Fame, vault, ending). Published as v0.12.8 (build d98353eb7c00), spoiler-free notes.
+- [x] **v0.12.7: kanto-port merged in (Treston 2026-11-29 21:4x).** Treston: put the Kanto work into the game and
+  publish it from here (Brennan offline). `origin/kanto-port` merged into polish (8c463cb7, 07fcf9cc); one conflict,
+  `src/platform/sdl2.c` VDraw: **polish's version kept** (Treston: "ignore the haze fix"). Merge fix: `getenv` declared
+  at file scope in wally_journey.c (a block-scope declaration broke the falling-leaves line). Built with the gcc
+  toolchain (`make -f Makefile.pc WIN=1`, so the folder has SDL2.dll + SDL2_image.dll, as the hand-made builds always
+  had; no llvm-mingw on this machine); `WallysJourneyServer.exe` linked with `-D_WIN32_WINNT=0x0601` (gcc mingw's
+  headers hide `inet_ntop` below Vista - LLVM's don't). `make release` stops at `tandem_link.c` (%u for u32, -Werror,
+  arm-none-eabi 13) - run with `-k`, it is only there for the data files. Checked under Wine from the zip: Hoenn save
+  loads, 2D and 3D. Published as v0.12.7 (build 07fcf9cc00b7) with tools/pc/publish_release.sh.
 - 2026-11-29 14:48 Brennan, on the open list: mountain edges/tree bases (POL-3), background mountains as blocks
   (POL-13/40/45), backgrounds between Route 112 and Lavaridge (POL-24/30/43), the Fortree ninjas (POL-4): "these are
   fixed and good. work on the next 4" - POL-8, POL-28, POL-2, POL-41 now.

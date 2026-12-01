@@ -5,6 +5,7 @@ Route20_Frlg_MapScripts::
 Route20_OnTransition::
 	call_if_unset FLAG_STOPPED_SEAFOAM_B3F_CURRENT, Route20_EventScript_ResetSeafoamBouldersForB3F
 	call_if_unset FLAG_STOPPED_SEAFOAM_B4F_CURRENT, Route20_EventScript_ResetSeafoamBouldersForB4F
+	call_if_set FLAG_ARIA_CINNABAR_OPEN, Aria_Block_EventScript_SetTemp1   @ ARIA S-BLOCK: Cinnabar eruption warning
 	end
 
 Route20_EventScript_ResetSeafoamBouldersForB3F::

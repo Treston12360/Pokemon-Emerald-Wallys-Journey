@@ -1,7 +1,9 @@
 SeafoamIslands_1F_Frlg_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, SeafoamIslands_1F_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, Aria_Ch8_1FOnFrame
 	.byte 0
 
 SeafoamIslands_1F_OnTransition::
+	call Aria_Ch8_1FOnTransition
 	setworldmapflag FLAG_WORLD_MAP_SEAFOAM_ISLANDS_1F
 	end

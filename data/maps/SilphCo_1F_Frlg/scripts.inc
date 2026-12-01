@@ -1,9 +1,11 @@
 SilphCo_1F_Frlg_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, SilphCo_1F_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, Aria_Ch6_Silph1FOnFrame
 	.byte 0
 
 SilphCo_1F_OnTransition::
 	setworldmapflag FLAG_WORLD_MAP_SILPH_CO_1F
+	call Aria_Ch6_Silph1FOnTransition
 	end
 
 SilphCo_1F_EventScript_Receptionist::

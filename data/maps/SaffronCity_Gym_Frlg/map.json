@@ -102,7 +102,7 @@
     },
     {
       "type": "object",
-      "graphics_id": "OBJ_EVENT_GFX_SABRINA",
+      "graphics_id": "OBJ_EVENT_GFX_MIMI",
       "x": 14,
       "y": 11,
       "elevation": 3,
@@ -111,7 +111,7 @@
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "SaffronCity_Gym_EventScript_Sabrina",
+      "script": "Aria_Ch6_Mimi",
       "flag": "0"
     },
     {
@@ -139,7 +139,7 @@
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "SaffronCity_Gym_EventScript_GymGuy",
+      "script": "Aria_Ch6_SaffronGymGuy",
       "flag": "0"
     }
   ],

@@ -1245,10 +1245,10 @@ static void HallOfFameRecordEffect_WaitForSoundAndEnd(struct Task *task)
     if (gSprites[task->tBallSpriteId].sState > 6)
     {
         DestroySprite(&gSprites[task->tBallSpriteId]);
-        if (IS_FRLG)
-            FieldEffectActiveListRemove(FLDEFF_HALL_OF_FAME_RECORD_FRLG);
-        else
-            FieldEffectActiveListRemove(FLDEFF_HALL_OF_FAME_RECORD);
+        // Project ARIA: Kanto's Hall of Fame (FireRed script, Emerald build) starts the _FRLG id while IS_FRLG is
+        // FALSE, so its waitfieldeffect never ended. Clear both; removing an id that isn't active does nothing.
+        FieldEffectActiveListRemove(FLDEFF_HALL_OF_FAME_RECORD_FRLG);
+        FieldEffectActiveListRemove(FLDEFF_HALL_OF_FAME_RECORD);
         DestroyTask(FindTaskIdByFunc(Task_HallOfFameRecord));
     }
 }

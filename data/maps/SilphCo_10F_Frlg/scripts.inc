@@ -45,14 +45,16 @@ SilphCo_10F_Text_GruntPostBattle::
 	.string "one more floor.$"
 
 SilphCo_10F_Text_TravisIntro::
-	.string "Enough of your silly games!$"
+	.string "Last floor before the top. If\n"
+	.string "anything's waiting up there, I'd\l"
+	.string "rather it met a strong team.$"
 
 SilphCo_10F_Text_TravisDefeat::
-	.string "No continues left!$"
+	.string "Strong enough.$"
 
 SilphCo_10F_Text_TravisPostBattle::
-	.string "Are you satisfied with beating me?\n"
-	.string "Then go on home!$"
+	.string "The president's on 11F. He won't\n"
+	.string "leave until everyone else is out.$"
 
 SilphCo_10F_Text_WaaaImScared::
 	.string "Waaaaa!\n"

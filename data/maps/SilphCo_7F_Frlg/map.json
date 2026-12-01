@@ -142,7 +142,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "1",
       "script": "SilphCo_7F_EventScript_Joshua",
-      "flag": "FLAG_HIDE_SILPH_ROCKETS"
+      "flag": "0"
     },
     {
       "type": "object",

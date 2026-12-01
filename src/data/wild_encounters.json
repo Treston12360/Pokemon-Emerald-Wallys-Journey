@@ -22528,9 +22528,9 @@
                 "species": "SPECIES_EXEGGCUTE"
               },
               {
-                "min_level": 23,
-                "max_level": 23,
-                "species": "SPECIES_VENONAT"
+                "min_level": 31,
+                "max_level": 31,
+                "species": "SPECIES_KABUTO"
               },
               {
                 "min_level": 30,
@@ -22548,9 +22548,9 @@
                 "species": "SPECIES_VENOMOTH"
               },
               {
-                "min_level": 23,
-                "max_level": 23,
-                "species": "SPECIES_VENONAT"
+                "min_level": 31,
+                "max_level": 31,
+                "species": "SPECIES_OMANYTE"
               },
               {
                 "min_level": 25,
@@ -22558,9 +22558,9 @@
                 "species": "SPECIES_TAUROS"
               },
               {
-                "min_level": 23,
-                "max_level": 23,
-                "species": "SPECIES_VENONAT"
+                "min_level": 33,
+                "max_level": 33,
+                "species": "SPECIES_AERODACTYL"
               },
               {
                 "min_level": 28,
@@ -22682,9 +22682,9 @@
                 "species": "SPECIES_EXEGGCUTE"
               },
               {
-                "min_level": 23,
-                "max_level": 23,
-                "species": "SPECIES_VENONAT"
+                "min_level": 31,
+                "max_level": 31,
+                "species": "SPECIES_KABUTO"
               },
               {
                 "min_level": 30,
@@ -22702,9 +22702,9 @@
                 "species": "SPECIES_VENOMOTH"
               },
               {
-                "min_level": 23,
-                "max_level": 23,
-                "species": "SPECIES_VENONAT"
+                "min_level": 31,
+                "max_level": 31,
+                "species": "SPECIES_OMANYTE"
               },
               {
                 "min_level": 25,
@@ -22712,9 +22712,9 @@
                 "species": "SPECIES_TAUROS"
               },
               {
-                "min_level": 23,
-                "max_level": 23,
-                "species": "SPECIES_VENONAT"
+                "min_level": 33,
+                "max_level": 33,
+                "species": "SPECIES_AERODACTYL"
               },
               {
                 "min_level": 28,
