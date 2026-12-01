@@ -42,3 +42,7 @@ These programs only read the game's own test output (test scripts, `winshot`, `W
 - `foldcheck.py PICTURES... [--min 300]` - dark boxes from ground folded back over itself (a drop toward the camera
   steeper than 16 px a row shows its unlit underside). Compare before/after on the same view (sea rocks and doorways
   give a fixed baseline). Found the 11:49 Route 122 mountain's 6 "pillars" (Brennan 12:59).
+- People popping in and out at map edges (Brennan 2026-11-30 videos): run with `WJPC_GHOST_LOG=1` while walking across a
+  connection (e.g. Mauville <-> Route 117, `warp 0 2 3 9` then `press LEFT 16` steps): stderr `GHOSTS n (was m) skipped
+  k map G:N` - how many neighbouring-map people are drawn. A crossing that drops the count to ~0, or any skipped, is a
+  pop. Mauville -> Route 117: before the fix 9 -> 0, after 40 -> 20 (the rest are Route 117's own, now real).
