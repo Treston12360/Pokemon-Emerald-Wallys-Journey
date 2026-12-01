@@ -2622,6 +2622,21 @@ static float BeltBase(int x, int y)
     return VoxelRelief_Base(VoxelWorld_BeltRing(x, y));
 }
 
+/* Project QA (2026-12-01, found by treefloor.py's region sweep; Brennan 2026-11-30 09:52 / 21:53 "2D trees flickering
+ * through the ground ... south of Mt Pyre", "going through all the south of route 123"): the wood's floor took its
+ * corners' heights over their map's base (BeltBase + level) but their way south without it - everything else (the
+ * map, the trees, the field) stands as far south as its whole height (VoxelBuilder_StretchZ adds the base). Where a
+ * wood's map has a base (Fortree's routes; Route 123 when reached from Route 121, six levels up - the lift Hoenn's
+ * loop asks, voxel_world.c), the floor stood that many rows north of its trees: over the map's last rows, a flat
+ * stretched picture of crowns, the trees sunk under it. Now with the base. WJPC_WOOD_FLOOR_SOUTH_OLD=1: as before. */
+static float WoodSouthBase(int x, int y)
+{
+    static int sOld = -1;
+    if (sOld < 0)
+        sOld = getenv("WJPC_WOOD_FLOOR_SOUTH_OLD") != NULL;
+    return sOld ? 0.0f : BeltBase(x, y);
+}
+
 /* A cell of the belt past the last map that is a tree's (VoxelTree_EmitBorder):
  * flat trunks and tilted crowns, nothing standing. */
 static bool TreeBeltAt(int x, int y)
@@ -8714,7 +8729,7 @@ static void EmitFieldCell(VoxelBuilder *b, int x, int y)
                     float e, es;
                     if (VoxelWorld_GetInstanceAt(cx, cy) == NULL && BorderAt(cx, cy) && BeltIsTree(cx, cy)
                      && VoxelMesh_BorderLevel(cx, cy, &e, &es))
-                        sh += BeltBase(cx, cy) + e, ss += es, ++n;
+                        sh += BeltBase(cx, cy) + e, ss += WoodSouthBase(cx, cy) + es, ++n;
                     else
                         open = true; /* the wood's edge: the field's own height there, which its neighbour meets */
                 }
@@ -9006,7 +9021,7 @@ bool VoxelMesh_WoodFloorMean(int x, int y, int span, float *height, float *south
                 float e, es;
                 if (VoxelWorld_GetInstanceAt(cx, cy) == NULL && BorderAt(cx, cy) && BeltIsTree(cx, cy)
                  && VoxelMesh_BorderLevel(cx, cy, &e, &es))
-                    sh += BeltBase(cx, cy) + e, s2 += es, ++n;
+                    sh += BeltBase(cx, cy) + e, s2 += WoodSouthBase(cx, cy) + es, ++n;
                 else
                     open = true;
             }

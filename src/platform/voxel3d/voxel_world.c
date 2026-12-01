@@ -937,6 +937,10 @@ void VoxelWorld_BuildInstances(void)
         AddConnections(&sPlaced[i], false, i < near);
     for (unsigned i = 0; i < sInstanceCount; ++i)
         RememberLift(&sInstances[i]);
+    if (getenv("WJPC_LIFT_LOG") != NULL) /* test aid (Project QA): each map placed and its lift */
+        for (unsigned i = 0; i < sInstanceCount; ++i)
+            fprintf(stderr, "LIFT %u map %d:%d origin %d,%d lift %d\n", i, sInstances[i].mapGroup, sInstances[i].mapNum,
+                    sInstances[i].originX, sInstances[i].originY, sInstances[i].lift);
     sCellGen++;
 }
 
