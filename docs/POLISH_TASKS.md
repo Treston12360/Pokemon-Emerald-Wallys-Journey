@@ -1324,3 +1324,10 @@ make it to where if you go all the way to the top and hit up one more time itll 
   Affects / don't revert: voxel_lighting.c (BeltTreeCaster - Kanto's woods past maps too), voxel_tree.c (a map's cut tree
   completed by the belt), voxel_relief.c (layout 290 stairs as VR's; flight steps capped by the lattice), relief.bin edge
   fills (re-run tools/voxel3ds/safari_se_relief.py then belt_align.py --fix-all after regenerating it).
+- [x] **v0.12.11** (Brennan 2026-12-01 16:45: "push whatever we had up to this point to the main build so its auto
+  updated") - qa fast-forwarded (ba385505): QA D7 the woods' floor as far south as its whole height (Route 123 from Route
+  121, Fortree's woods), D6 the woods north of Route 123 level. Verify pass: plan_angles 279 views, winter night, v0.12.10
+  vs this build: 0 sky holes either side; changed: Route 123 and Fortree (stretched crown strips gone). **Published
+  2026-12-01** as GitHub release v0.12.11 (build ba385505ffb9).
+  Affects / don't revert: voxel_mesh_builder.c WoodSouthBase (Kanto's woods past raised maps too); relief.bin edge fill
+  layout 39 north (re-run tools/voxel3ds/route123_north_relief.py after regenerating relief.bin).
