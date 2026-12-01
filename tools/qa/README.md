@@ -51,3 +51,4 @@ These programs only read the game's own test output (test scripts, `winshot`, `W
   (worst 1.1 tiles) before, 34 (worst 0.35) after.
 - `stretchcheck.py PICTURES` - experimental: stretched drawings by block anisotropy; did not separate the Route 123
   hillside (diagonal stretch) - use treefloor.py.
+- `beltline.py OUT.log...` - the woods past a map out of line with the map's own trees (Brennan 2026-12-01: "continue to the right ... all in a line"): from a run with `WJPC_TREE_DUMP=1` (the game logs MAPTREE / BELTTREE / BELTLEVEL cells), every belt tree cell beside a map's tree cell whose two halves do not make one tree (OUT-OF-LINE), or that the belt drew as a cut small tree (CUT). `BELTLINE_SHOW=n` lists n.

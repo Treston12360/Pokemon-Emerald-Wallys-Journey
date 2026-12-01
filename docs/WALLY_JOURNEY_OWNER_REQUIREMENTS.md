@@ -2107,3 +2107,4 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   with polish, re-test, merge and push to polish (no zip).
 - 2026-11-30 21:57 Brennan: after the fixes, "publish it to the build that auto updates since ZIPs are no longer needed
   since the server auto updates based off of our release in GITHUB" -> publish = merged to polish + a GitHub release.
+- 2026-12-01 07:03 Brennan (Safari Zone Southeast's east edge, the woods past the map marked): "Make the trees on the left of the seam continue to the right looking like they're all in a line naturally forming from left to right." -> the woods past a map continue the map's own tree columns and rows and are shaded as its woods are (QA audit D5).
