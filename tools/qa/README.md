@@ -46,3 +46,8 @@ These programs only read the game's own test output (test scripts, `winshot`, `W
   connection (e.g. Mauville <-> Route 117, `warp 0 2 3 9` then `press LEFT 16` steps): stderr `GHOSTS n (was m) skipped
   k map G:N` - how many neighbouring-map people are drawn. A crossing that drops the count to ~0, or any skipped, is a
   pop. Mauville -> Route 117: before the fix 9 -> 0, after 40 -> 20 (the rest are Route 117's own, now real).
+- `treefloor.py belt.bin trees.bin` - woods' trees buried under the woods' floor (the flat 2D tree hillsides, Brennan
+  2026-11-30 21:53). Run with `WJPC_DUMP_BELT_TREES=trees.bin` (run3d.sh already dumps belt.bin). Route 123: 166 buried
+  (worst 1.1 tiles) before, 34 (worst 0.35) after.
+- `stretchcheck.py PICTURES` - experimental: stretched drawings by block anisotropy; did not separate the Route 123
+  hillside (diagonal stretch) - use treefloor.py.

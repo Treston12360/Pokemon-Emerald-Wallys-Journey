@@ -8988,7 +8988,7 @@ bool VoxelMesh_PlateauTree(int x, int y)
  * edge), over everything's base. False where there is no field. */
 bool VoxelMesh_WoodFloorMean(int x, int y, int span, float *height, float *south)
 {
-    float hs = 0.0f, ss = 0.0f;
+    float hs = -1e9f, ss = 0.0f;
     int corners = 0;
 
     if (!FieldOn())
@@ -9013,12 +9013,14 @@ bool VoxelMesh_WoodFloorMean(int x, int y, int span, float *height, float *south
                 fh = sh / (float)n, fs = s2 / (float)n;
             else
                 BeltField(vx, vy, &fh, &fs);
-            hs += fh;
-            ss += fs;
+            /* (the highest corner: on a steep climb the mean still left a tree's uphill side under the floor -
+             * treefloor.py found 141 trees on Route 123's north hillside buried up to 0.8 tile) */
+            if (corners == 0 || fh > hs)
+                hs = fh, ss = fs;
             ++corners;
         }
-    *height = hs / (float)corners;
-    *south = ss / (float)corners;
+    *height = hs;
+    *south = ss;
     return true;
 }
 
