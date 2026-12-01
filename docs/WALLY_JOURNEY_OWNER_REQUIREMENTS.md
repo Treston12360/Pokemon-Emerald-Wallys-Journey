@@ -2097,3 +2097,11 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   upright rock and a black line in the red boxes. These need fixed." -> south-west corner's lowest steps raised off the
   water (no plates under a slab), east side's trench of rock below the sand raised to the sand, north-west corner's
   upright slabs rebuilt. Gap test 0 holes, foldcheck 0 dark patches (top view).
+- 2026-11-30 21:53 Brennan: "Treston said its okay and to check those things and fix if any before merging"; "fix only
+  the ones players can see". New, with pictures + 2 videos: (1) trees east of Mt Pyre / all the south of Route 123 look
+  like flat 2D trees - "a common problem around the region. look for these similarities and research a way to fix
+  them the correct way. make this a priority"; (3) also "make the barrier you see around the walkway 3D"; (5) "the
+  Pokemon Center, and mart seem to be miscolored this needs to be correct across the region in Winter Season"; videos:
+  "NPCs disappearing, reappearing". "all the fixes above need to be put into [Project QA's] overlook to look for and
+  to fix across the region". Answers: checks go in Project QA, keep going on QA after; publish = bring qa up to date
+  with polish, re-test, merge and push to polish (no zip).
