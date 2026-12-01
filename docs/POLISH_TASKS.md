@@ -1300,3 +1300,16 @@ make it to where if you go all the way to the top and hit up one more time itll 
   in 136 frames (only lines drawn in the art). Scripts in that folder. Asked Brennan to look in v0.12.4 and send a picture of any still there.
 - 2026-11-29 15:02 Brennan: "close all four" - POL-2, POL-8, POL-28, POL-41 closed (none reproduced on v0.12.4).
 - 2026-11-29 15:03 Brennan: "close it to" - POL-37 closed. The Polish list has no open items.
+
+- [x] **v0.12.9: Project QA merged into polish (Brennan 2026-11-30 21:53: "Treston said its okay ... fix if any before
+  merging"; 21:57: publish to the auto-updating GitHub release, no zip).** Branch `qa` (tools/qa/, docs/qa/, audit
+  docs/qa/REGION_AUDIT_2D3D.md). Player-visible fixes: map-edge holes A/B and the Route 115 beach slope; Route 122's
+  Mt Pyre in 3D (relief.bin layout 38, tools/voxel3ds/route122_relief.py); Mt Pyre outside/summit sea = Route 122's
+  (2D + 3D) and the summit's ridges rebuilt (tools/voxel3ds/summit_relief.py, layout 303); woods' trees no longer
+  buried under the flat painted floor (2D tree hillsides, region-wide); walkway rails 3D; winter Center/Mart sign
+  bands keep their colour; neighbouring maps' people drawn as far out as the map's own (no popping). New QA checks:
+  flicker, bgcheck, drawn_flat, stairs3d, foldcheck, treefloor, ghost log. Verified: 180 outdoor maps + caves, winter
+  night, before/after: 0 new holes (1 old, Southern Island interior). **Affects / don't revert:** pc_data/voxel/relief.bin
+  layouts 38, 302, 303 (regenerating relief.bin must re-run the two scripts above - tools/voxel3ds/README.md);
+  voxel_mesh_builder.c (EdgeOverBelt, EmitSeamSkirt, EmitWalkwayRail, VoxelMesh_WoodFloorMean), voxel_tree.c (belt
+  trees on the floor), voxel_gl.c (FaceKind bevels), wide_view.c (neighbour people box) - Kanto's 3D gets these too.
