@@ -4327,7 +4327,8 @@ static void EmitFlightSides(VoxelBuilder *b, const VoxelMapInstance *inst, int x
     }
     face = VoxelRelief_FaceTile(inst);
     const bool sideByZ = in && (inst->layoutId == 163 || inst->layoutId == 285 || inst->layoutId == 286 /* VR */
-                                || inst->layoutId == 292 /* Jagged Pass: laid as Victory Road 1F's */)
+                                || inst->layoutId == 292 /* Jagged Pass: laid as Victory Road 1F's */
+                                || (inst->layoutId == 290 && getenv("WJPC_SI_STAIRS_OLD") == NULL) /* Southern Island, QA C5 */)
                       && getenv("WJPC_VR_STAIRS_SIDES_OLD") == NULL;
     /* (there, each tread's side in 8 pieces, the ground beside read at each: where the rock beside it drops straight
      * down to the floor, one piece across the drop left a sliver open - the gap test, Victory Road 1F 22:31) */

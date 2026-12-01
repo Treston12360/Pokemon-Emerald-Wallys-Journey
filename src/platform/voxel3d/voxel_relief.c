@@ -651,7 +651,12 @@ static bool StairFlights(ReliefLayout *l)
                  * row above them, nothing to cut into, and the three that could were sunk in a dark slot beside flights
                  * standing out. All run out over the floor rows in front alike, those drawn shorter - the player in
                  * front stands past the foot. WJPC_JAGGED_STAIRS_RECESS=1: cut back as Victory Road's) */
-                if ((l->layoutId == 163 || l->layoutId == 285 || l->layoutId == 292) && getenv("WJPC_VR_STAIRS_DEEP") == NULL)
+                /* (Southern Island, 2026-12-01 Project QA C5 - Brennan 2026-11-30 "Some stairs not 3D": its upper flight
+                 * has one flat row above it, the landing never cut back, so it had no room at all - upright, steps
+                 * painted on a slab. As Victory Road's: cut at most two rows in, the rest out over the flat ground
+                 * in front, that drawn shorter. WJPC_SI_STAIRS_OLD=1: as before) */
+                bool southern = l->layoutId == 290 && getenv("WJPC_SI_STAIRS_OLD") == NULL;
+                if ((l->layoutId == 163 || l->layoutId == 285 || l->layoutId == 292 || southern) && getenv("WJPC_VR_STAIRS_DEEP") == NULL)
                 {
                     int bottomRow = found[f].row + found[f].rows, k = 0;
                     if (lip > 2)
@@ -787,16 +792,30 @@ static bool LayFlight(ReliefLayout *l, int x0, int x1, int row, int rows, int bo
                          * same z as the tread above it ends); 2k+2 the end of step k's tread. A lattice point takes
                          * the nearest (a short flight's few points no longer make its first riser a slope - the
                          * grey slab Brennan saw on the one-row flights) */
-                        int pp = n_all > 0 ? (nn * 2 * steps + n_all / 2) / n_all : 0, kk;
-                        if (pp > 2 * steps) pp = 2 * steps;
+                        /* (Project QA C5, 2026-12-01: a flight of more steps than its lattice has points for - two
+                         * a step, a cell's row 4 - took every other point, each a tread's end: no upright riser, the
+                         * steps a slope - Southern Island's 32 px climb in one row. It is laid in as many steps as the
+                         * lattice shows, each that much taller: real treads and risers. WJPC_STAIRS_LATTICE_OLD=1: as
+                         * before) */
+                        static int sLatticeOld = -1;
+                        int st = steps, sh = 8;
+                        if (sLatticeOld < 0)
+                            sLatticeOld = getenv("WJPC_STAIRS_LATTICE_OLD") != NULL;
+                        if (!sLatticeOld && n_all > 0 && 2 * st > n_all)
+                        {
+                            st = n_all / 2 > 0 ? n_all / 2 : 1;
+                            sh = rise / st;
+                        }
+                        int pp = n_all > 0 ? (nn * 2 * st + n_all / 2) / n_all : 0, kk;
+                        if (pp > 2 * st) pp = 2 * st;
                         if (pp == 0)
                             h = bottom + rise, z = z0;
                         /* (treads 8 px deep, or shallower where the flat ground above leaves less room: steeper, never
                          * out past the cliff's foot - Brennan 17:23 "zero protrusion") */
                         else if (pp & 1)
-                            kk = (pp - 1) / 2, h = bottom + rise - 8 * (kk + 1), z = z0 + span * kk / steps;
+                            kk = (pp - 1) / 2, h = bottom + rise - sh * (kk + 1), z = z0 + span * kk / st;
                         else
-                            kk = (pp - 2) / 2, h = bottom + rise - 8 * (kk + 1), z = z0 + span * (kk + 1) / steps;
+                            kk = (pp - 2) / 2, h = bottom + rise - sh * (kk + 1), z = z0 + span * (kk + 1) / st;
                         if (h < bottom) h = bottom;
                     }
                     if (h < bottom) h = bottom;
