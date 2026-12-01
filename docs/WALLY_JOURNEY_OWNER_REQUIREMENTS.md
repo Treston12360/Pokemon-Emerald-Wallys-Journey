@@ -2105,3 +2105,5 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   "NPCs disappearing, reappearing". "all the fixes above need to be put into [Project QA's] overlook to look for and
   to fix across the region". Answers: checks go in Project QA, keep going on QA after; publish = bring qa up to date
   with polish, re-test, merge and push to polish (no zip).
+- 2026-11-30 21:57 Brennan: after the fixes, "publish it to the build that auto updates since ZIPs are no longer needed
+  since the server auto updates based off of our release in GITHUB" -> publish = merged to polish + a GitHub release.
