@@ -1317,6 +1317,24 @@ void VoxelTree_EmitBorder(VoxelBuilder *builder, int x0, int y0, int x1, int y1)
                         }
                     }
                 }
+                /* Project QA (Brennan 2026-11-30 21:53: the woods' hillsides past the maps a flat "2D" tree picture,
+                 * the trees' tops poking through it): a tree never stands under the wood's floor - where the floor
+                 * climbs to a field or a map at the wood's edge (VoxelMesh_WoodFloorMean), the tree stands on it, so
+                 * the hillside is covered by real 3D trees. Never lower than its own level (the far woods' horizon).
+                 * WJPC_BELT_TREE_UNDER_FLOOR=1: as before. */
+                {
+                    static int sUnder = -1;
+                    float fh, fs;
+                    const int span = (part >= 0 && part <= 3) ? 2 : 1;
+                    if (sUnder < 0)
+                        sUnder = getenv("WJPC_BELT_TREE_UNDER_FLOOR") != NULL;
+                    if (!sUnder && !ledge && VoxelMesh_WoodFloorMean(ox, oy, span, &fh, &fs)
+                     && fh - builder->base > builder->lift + 1.0f / 32.0f)
+                    {
+                        builder->shift += fh - builder->base - builder->lift;
+                        builder->lift = fh - builder->base;
+                    }
+                }
                 {
                     static int sLevel = -1;
                     if (sLevel < 0)

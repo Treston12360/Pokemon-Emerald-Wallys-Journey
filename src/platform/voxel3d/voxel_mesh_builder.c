@@ -8939,6 +8939,49 @@ bool VoxelMesh_PlateauTree(int x, int y)
     return true;
 }
 
+/* Project QA (Brennan 2026-11-30 21:53, Route 123's woods and east of Mt Pyre: "2D trees" - a flat, stretched tree
+ * picture on the hillsides of the woods past the maps; his 09:52 "2D blinking trees ... flickering through the
+ * ground"): where a wood of the belt meets a field or a map, its floor (EmitFieldCell) climbs to the field's own height
+ * at its edge, while its trees stood at their own level - on a steep climb the floor rose behind and over them, a bare
+ * slope painted with the crowns' drawing, the trees' tops poking through it. The floor under a cell here, as
+ * EmitFieldCell lays it (the mean of its corners: the trees' levels round each inside the wood, the field's at its
+ * edge), over everything's base. False where there is no field. */
+bool VoxelMesh_WoodFloorMean(int x, int y, int span, float *height, float *south)
+{
+    float hs = 0.0f, ss = 0.0f;
+    int corners = 0;
+
+    if (!FieldOn())
+        return false;
+    for (int vy = y; vy <= y + span; ++vy)
+        for (int vx = x; vx <= x + span; ++vx)
+        {
+            float sh = 0.0f, s2 = 0.0f, fh, fs;
+            int n = 0;
+            bool open = false;
+            for (int q = 0; q < 4; ++q)
+            {
+                int cx = vx - 1 + (q & 1), cy = vy - 1 + (q >> 1);
+                float e, es;
+                if (VoxelWorld_GetInstanceAt(cx, cy) == NULL && BorderAt(cx, cy) && BeltIsTree(cx, cy)
+                 && VoxelMesh_BorderLevel(cx, cy, &e, &es))
+                    sh += BeltBase(cx, cy) + e, s2 += es, ++n;
+                else
+                    open = true;
+            }
+            if (n > 0 && !open)
+                fh = sh / (float)n, fs = s2 / (float)n;
+            else
+                BeltField(vx, vy, &fh, &fs);
+            hs += fh;
+            ss += fs;
+            ++corners;
+        }
+    *height = hs / (float)corners;
+    *south = ss / (float)corners;
+    return true;
+}
+
 bool VoxelMesh_LedgeTree(int x, int y, float *level, float *shift)
 {
     float lo = 1e9f, hi = -1e9f, sh = 0.0f, wl, ws;
