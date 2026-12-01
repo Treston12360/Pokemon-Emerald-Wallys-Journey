@@ -1183,8 +1183,10 @@ static int FaceKind(const VoxelVertex *t)
         float a = fabsf(ny) / len;
         if (sBevelSnow < 0)
             sBevelSnow = getenv("WJPC_WINTER_BEVEL_SNOW") != NULL;
+        /* (the season's colours without the snow - the seasoned page, as the ground pieces: a 45-degree face of
+         * Fortree's great trees took the walls' as-drawn page and stood summer green in winter - verify pass) */
         if (!sBevelSnow && a > 0.6f && a < 0.8f)
-            return FACE_WALL;
+            return FACE_GROUND;
     }
     if (t[0].y < 0.13f && t[1].y < 0.13f && t[2].y < 0.13f)
         return FACE_GROUND;
