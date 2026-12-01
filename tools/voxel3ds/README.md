@@ -158,5 +158,6 @@ rock (`add_relief_edge.py relief.bin 303 S 0x170 --top -80`, all four edges).
 ## Safari Zone Southeast relief (QA C6, 2026-12-01, session 014PwRDj)
 relief.bin had no record for layout 395 (cliffs, stairs, waterfall ledge flat in 3D; tools/qa/drawn_flat.py found it).
 `tools/voxel3ds/safari_se_relief.py pc_data/voxel/relief.bin GENERATED.bin` splices the generator's record in and adds
-an east edge fill (rows 17-39 at -64 px). GENERATED.bin: `cd 3ds_port && python3 scripts/gen_voxel_relief.py --layouts
+east edge fills: the woods past the edge in the map's own tree columns (one cell over where the map ends on
+half a tree) and, rows 16-39, level with the map's low south half (Brennan 2026-12-01 07:03, QA D5). GENERATED.bin: `cd 3ds_port && python3 scripts/gen_voxel_relief.py --layouts
 LAYOUT_SAFARI_ZONE_SOUTHEAST --output GENERATED.bin` (about 4 min). **Re-run it after regenerating relief.bin.**
