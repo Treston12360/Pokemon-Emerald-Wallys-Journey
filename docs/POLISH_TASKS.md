@@ -1315,3 +1315,12 @@ make it to where if you go all the way to the top and hit up one more time itll 
   trees on the floor), voxel_gl.c (FaceKind bevels), wide_view.c (neighbour people box) - Kanto's 3D gets these too.
   **Published 2026-12-01** as GitHub release v0.12.9 (build c0e9a7c5dd1f, tools/pc/publish_release.sh); the server
   auto-update picks it up.
+- [x] **v0.12.10** (Brennan 2026-12-01 11:51: "Run the pass and publish so it gets an update. Then continue on collecting
+  fixes on QA.") - qa merged into polish (fast-forward, efc26ff6): QA C5 Southern Island stairs, C6 Safari Zone Southeast
+  3D, D5/D5b the woods past the maps (lined up with the map's trees, cut trees whole, shaded - Safari SE, Petalburg Woods,
+  Safari NE, Southern Island). Verify pass: plan_angles 279 views, winter night, v0.12.9 release vs this build: 0 sky holes
+  either side; pictures that changed are the woods past the maps now shaded (intended). **Published 2026-12-01** as GitHub
+  release v0.12.10 (build efc26ff6ba2e).
+  Affects / don't revert: voxel_lighting.c (BeltTreeCaster - Kanto's woods past maps too), voxel_tree.c (a map's cut tree
+  completed by the belt), voxel_relief.c (layout 290 stairs as VR's; flight steps capped by the lattice), relief.bin edge
+  fills (re-run tools/voxel3ds/safari_se_relief.py then belt_align.py --fix-all after regenerating it).
