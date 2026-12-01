@@ -9,6 +9,8 @@
 #include "voxel_relief.h"
 #include "voxel_sign.h"
 #include "voxel_thread.h"
+#include "voxel_mesh_builder.h"
+#include "voxel_world.h"
 
 #if CTR_VOXEL_LIGHTING
 /*
@@ -350,6 +352,7 @@ void VoxelLighting_Reset(void)
  * maps its reach overlaps (it runs towards the sun, and a cell's
  * point may lie a little off the ray's own), never above the global bound.
  */
+static int BeltCastReach(void);
 static float RayCeiling(float x, float z)
 {
     float endX = x - VOXEL_SUN_DX * VOXEL_LIGHT_REACH;
@@ -370,8 +373,71 @@ static float RayCeiling(float x, float z)
          && (float)inst->originY < z1 && (float)(inst->originY + inst->height) > z0
          && sMapCeiling[i] > ceiling)
             ceiling = sMapCeiling[i];
+        /* (the woods round it cast too, BeltTreeCaster: the global bound there) */
+        else if (BeltCastReach() > 0 && !inst->indoor)
+        {
+            float r = (float)BeltCastReach();
+            if ((float)inst->originX - r < x1 && (float)(inst->originX + inst->width) + r > x0
+             && (float)inst->originY - r < z1 && (float)(inst->originY + inst->height) + r > z0)
+                ceiling = sCeiling;
+        }
     }
     return ceiling < sCeiling ? ceiling : sCeiling;
+}
+
+/* Brennan 2026-12-01 07:03 (Safari Zone Southeast's east edge, the woods past the map beside its own: "Make the trees
+ * on the left of the seam continue to the right looking like they're all in a line naturally"): the woods past the
+ * maps (VoxelTree_EmitBorder) cast nothing - only map cells did - so their crowns were all lit, a bright flat mat beside
+ * the map's own woods, whose crowns shade each other. Within BeltCastReach cells of a map a belt tree casts as a map's
+ * tree does (a rounded crown at its belt level, VoxelMesh_BorderLevel). WJPC_BELT_CAST_REACH=n cells (0: none, as
+ * before). */
+#define BELT_CAST_ROWS 4
+static int BeltCastReach(void)
+{
+    static int sReach = -1;
+    if (sReach < 0)
+        sReach = getenv("WJPC_BELT_CAST_REACH") ? atoi(getenv("WJPC_BELT_CAST_REACH")) : 24;
+    return sReach;
+}
+
+static bool NearMap(int x, int z, int reach)
+{
+    for (unsigned i = 0; i < VoxelWorld_InstanceCount(); ++i)
+    {
+        const VoxelMapInstance *inst = VoxelWorld_Instance(i);
+        if (inst != NULL && !inst->indoor
+         && x >= inst->originX - reach && x < inst->originX + inst->width + reach
+         && z >= inst->originY - reach && z < inst->originY + inst->height + reach)
+            return true;
+    }
+    return false;
+}
+
+static bool BeltTreeCaster(int x, int z, LightCell *cell)
+{
+    const VoxelMapInstance *art, *ring;
+    int part;
+    float level, shift;
+
+    if (BeltCastReach() <= 0 || !NearMap(x, z, BeltCastReach()))
+        return false;
+    art = VoxelWorld_BorderArtMap(x, z);
+    if (art == NULL || !VoxelWorld_UsesTreeSprites(art))
+        return false;
+    part = VoxelTree_Part(art->secondaryTileset, VoxelWorld_BorderMetatile(x, z));
+    if (part < 0 || part == VOXEL_TREE_GRASS)
+        return false;
+    ring = VoxelWorld_BeltRing(x, z);
+    if (ring == NULL || ring->indoor)
+        return false;
+    if (!VoxelMesh_BorderLevel(x, z, &level, &shift))
+        level = shift = 0.0f;
+    cell->base = VoxelRelief_Base(ring);
+    cell->lift = level;
+    cell->shift = shift + cell->base;
+    cell->crownPart = (int8_t)part;
+    cell->top = CROWN_TOP;
+    return true;
 }
 
 static const LightCell *Cell(int x, int z)
@@ -419,6 +485,7 @@ static const LightCell *Cell(int x, int z)
             }
             break;
         }
+        BeltTreeCaster(x, z, cell);
         return cell;
     }
     if (inst->indoor)
@@ -528,6 +595,19 @@ static float BlockCeiling(int bx, int bz)
                 margin = reach;
         }
     }
+    /* (the woods past the maps cast within BeltCastReach of one: BeltTreeCaster) */
+    if (!onMap && BeltCastReach() > 0)
+        for (unsigned i = 0; i < VoxelWorld_InstanceCount() && !onMap; ++i)
+        {
+            const VoxelMapInstance *inst = VoxelWorld_Instance(i);
+            int r = BeltCastReach();
+            onMap = inst != NULL && !inst->indoor
+                 && inst->originX - r < x1 && inst->originX + inst->width + r > x0
+                 && inst->originY - r < z1 + 2 && inst->originY + inst->height + r > z0 - 2;
+        }
+    /* (a belt tree stands as far south as its level: rows round the block, as a drawn map's) */
+    if (onMap && BeltCastReach() > 0 && margin < BELT_CAST_ROWS)
+        margin = BELT_CAST_ROWS;
     for (int z = z0 - margin; onMap && z < z1 + margin; ++z)
         for (int x = x0; x < x1; ++x)
         {
