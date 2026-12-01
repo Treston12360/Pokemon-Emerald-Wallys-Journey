@@ -1173,6 +1173,19 @@ static int FaceKind(const VoxelVertex *t)
         return FACE_TOP;
     if (fabsf(ny) / len < 0.35f)
         return FACE_WALL;
+    /* Project QA (Brennan 2026-11-30 21:53 / 12-01: the Pokemon Center and Mart "miscolored ... in Winter Season" -
+     * "The roofs aren't the problem. The front of the building of these two were white"): their bevelled sign band (the
+     * red / blue band with the Poke Ball, laid at 45 degrees round the building) counted as a roof and took the snow; in
+     * 2D it keeps its colour. A face at about 45 degrees (|normal.y| 0.6-0.8) is a bevel of the front, as drawn - house
+     * roofs (|normal.y| about 0.93) and their hip ends (about 0.56) keep their snow. WJPC_WINTER_BEVEL_SNOW=1: as before. */
+    {
+        static int sBevelSnow = -1;
+        float a = fabsf(ny) / len;
+        if (sBevelSnow < 0)
+            sBevelSnow = getenv("WJPC_WINTER_BEVEL_SNOW") != NULL;
+        if (!sBevelSnow && a > 0.6f && a < 0.8f)
+            return FACE_WALL;
+    }
     if (t[0].y < 0.13f && t[1].y < 0.13f && t[2].y < 0.13f)
         return FACE_GROUND;
     return FACE_TOP;
