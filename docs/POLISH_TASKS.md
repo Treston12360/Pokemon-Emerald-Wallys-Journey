@@ -1313,3 +1313,5 @@ make it to where if you go all the way to the top and hit up one more time itll 
   layouts 38, 302, 303 (regenerating relief.bin must re-run the two scripts above - tools/voxel3ds/README.md);
   voxel_mesh_builder.c (EdgeOverBelt, EmitSeamSkirt, EmitWalkwayRail, VoxelMesh_WoodFloorMean), voxel_tree.c (belt
   trees on the floor), voxel_gl.c (FaceKind bevels), wide_view.c (neighbour people box) - Kanto's 3D gets these too.
+  **Published 2026-12-01** as GitHub release v0.12.9 (build c0e9a7c5dd1f, tools/pc/publish_release.sh); the server
+  auto-update picks it up.
