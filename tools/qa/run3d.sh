@@ -28,7 +28,8 @@ wineserver -k 2>/dev/null
     for p in shots/*.png; do
       [ -e "$p" ] || continue; b=${p%.png}
       if [ ! -e "$b.mvp" ]; then cp mvp.bin "$b.mvp" 2>/dev/null; cp mvp.bin.origins "$b.mvp.origins" 2>/dev/null; cp mvp.bin.belt "$b.mvp.belt" 2>/dev/null
-        case $b in *.gap) ;; *) [ -e belt.bin ] && { cmp -s belt.bin last.belt || { rm -f last.belt; cp belt.bin last.belt; }; ln -f last.belt "$b.belt" 2>/dev/null || cp belt.bin "$b.belt"; } ;; esac; continue; fi
+        case $b in *.gap) ;; *) [ -e trees.bin ] && cp trees.bin "$b.trees"   # (WJPC_DUMP_BELT_TREES=trees.bin: treefloor.py --last)
+          [ -e belt.bin ] && { cmp -s belt.bin last.belt || { rm -f last.belt; cp belt.bin last.belt; }; ln -f last.belt "$b.belt" 2>/dev/null || cp belt.bin "$b.belt"; } ;; esac; continue; fi
       [ -e "$b.conv" ] && continue
       sz1=$(stat -c %s "$p"); sleep 0.5; [ "$sz1" = "$(stat -c %s "$p")" ] || continue
       if head -c2 "$p" | grep -q P6; then ffmpeg -loglevel error -y -f ppm_pipe -i "$p" "$b.tmp.png" && mv "$b.tmp.png" "$p"; fi

@@ -49,6 +49,8 @@ These programs only read the game's own test output (test scripts, `winshot`, `W
 - `treefloor.py belt.bin trees.bin` - woods' trees buried under the woods' floor (the flat 2D tree hillsides, Brennan
   2026-11-30 21:53). Run with `WJPC_DUMP_BELT_TREES=trees.bin` (run3d.sh already dumps belt.bin). Route 123: 166 buried
   (worst 1.1 tiles) before, 34 (worst 0.35) after.
+  Region sweep: add `WJPC_DUMP_BELT_TREES=trees.bin` to a run3d.sh run that takes a picture at each place (run3d.sh keeps
+  NAME.belt + NAME.trees at each picture), then `treefloor.py --shots OUT/shots` (each picture's last belt assembly).
 - `stretchcheck.py PICTURES` - experimental: stretched drawings by block anisotropy; did not separate the Route 123
   hillside (diagonal stretch) - use treefloor.py.
 - `beltline.py OUT.log...` - the woods past a map out of line with the map's own trees (Brennan 2026-12-01: "continue to the right ... all in a line"; 08:37: "Keep how you fixed that incase there are others like this"): from a run with `WJPC_TREE_DUMP=1` (the game logs WARP / MAPRECT / MAPTREE / BELTTREE / BELTLEVEL), per place warped to, every belt tree cell beside a map's tree cell whose two halves do not make one tree (OUT-OF-LINE) or that the belt drew as a cut small tree (CUT), grouped by map edge. `BELTLINE_SHOW=n` (>40) lists cells. Fix: `tools/voxel3ds/belt_align.py` (README there, "Woods past a map out of line").
