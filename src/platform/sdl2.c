@@ -914,6 +914,16 @@ static bool TestStep(void)
             WJPC_TestOpenFlyMap();
             continue;
         }
+        if (!strcmp(cmd, "cry"))
+        {
+            // cry SPECIES MODE (test aid, Project Prism P4): play that Pokemon's cry in that cry mode (CRY_MODE_*)
+            extern void PlayCry_ByMode(enum Species species, s8 pan, u8 mode);
+            int sp = 0, mode = 0;
+            sscanf(line, "%*s %d %d", &sp, &mode);
+            if (sp > 0)
+                PlayCry_ByMode(sp, 0, (u8)mode);
+            continue;
+        }
         if (!strcmp(cmd, "pcbox"))
         {
             // The PC's Pokemon storage menu, straight from the field, as the PC's script opens it (test aid, Project

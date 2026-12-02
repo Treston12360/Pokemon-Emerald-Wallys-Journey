@@ -127,7 +127,14 @@ anything until we have a finished product"
     speed). Test scripts in tools/prism/tests. Morning package (on the work machine): /home/claude/qa/prism/morning.
 - [ ] **P3 Import pipeline** (`tools/prism/`): source -> game format for every species and form; a coverage report
   (what has new art, what is missing).
-- [ ] **P4 Cries.**
+- [ ] **P4 Cries.** Brennan 2026-11-29 18:3x: "Showdown's for all" (Black-White option = Showdown's cries for every
+  Pokemon; Now = today's). **Built 2026-12-01 night** (commits 4dcb566d, f5b439bb): sound.c PlayCryInternal plays the
+  recording through a copy of the cry's own tone (the game's pitch/length/echo/reverse per cry mode and its wait stay);
+  src/platform/prism_cries.c decodes prism/cries/<PokeAPI id>.ogg (stb_vorbis; dr_mp3 for 63 MP3 files) to 16-bit;
+  sound_mixer.c plays 16-bit samples. All 1159 game cries have a Showdown cry (docs/prism_reports/2026-12-01_cries.md).
+  Checked (Wine, WJPC_AUDIO_DUMP): Prism off = the same sound bit for bit as before; on = the new recordings (wild
+  encounter cry, summary cry; the played cry matches its source, correlation 0.96). Before/after audio: morning
+  package A1-A3. Every cry mode plays (tests/t_crymodes.txt: Zangoose in all 14 modes, test aid `cry SPECIES MODE`; A4). Left: Brennan listens.
 - [ ] **P5 Trainers, player, NPC overworld sprites.**
 - [ ] **P6 Follower / overworld Pokémon.**
 - [ ] **P6b Missing ones again** (Brennan 20:05: "we can reattack the missing ones after we get everything completed and
