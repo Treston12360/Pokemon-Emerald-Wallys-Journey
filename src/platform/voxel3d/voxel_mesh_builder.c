@@ -8267,6 +8267,36 @@ static FieldPt FlatCellCorner(int cx, int cy, int vx, int vy, float top, bool *o
         *own = true;
         return p;
     }
+    /* Brennan 2026-11-30 18:11 (Sky Pillar's rock south of the island, "make this rock bigger towards the south so it
+     * looks natural"): a fill's side on the belt's sea (its four cells flat fills or the sea; no map)
+     * kept the field's point there, the sea's - the side cell a ramp, cut into a ledge at sea and a wall in the middle
+     * of the rock, a trench down it and a corner of sky at its end. It keeps its own top to its side, and the wall to
+     * the sea (its sides on what is not the field, below) closes it. WJPC_FLAT_SEA_SIDE_OLD=1: as before. */
+    {
+        static int sOld = -1;
+        bool sea = false, ok = true;
+        if (sOld < 0)
+            sOld = getenv("WJPC_FLAT_SEA_SIDE_OLD") != NULL;
+        for (int k = 0; !sOld && ok && k < 4; ++k)
+        {
+            int nx = vx - 1 + (k & 1), ny = vy - 1 + (k >> 1);
+            float t, wl, ws;
+            if (VoxelWorld_GetInstanceAt(nx, ny) != NULL)
+                ok = false;
+            else if (FlatFillCell(nx, ny, &t))
+                (void)t;   /* (a fill of another height beside: each keeps its own, the step's wall between) */
+            else if (BorderAt(nx, ny) && BorderWaterLevel(nx, ny, &wl, &ws))
+                sea = true;
+            else
+                ok = false;
+        }
+        if (!sOld && ok && sea)
+        {
+            p.h = p.s = top;
+            *own = true;
+            return p;
+        }
+    }
     /* (only a cell by a step of the fills: elsewhere the map's edge and the field's point agree, and a corner moved off
      * that point opened sky between them - Route 114's west cliff, 2026-11-23) */
     {
@@ -8577,7 +8607,20 @@ static void EmitFieldCell(VoxelBuilder *b, int x, int y)
      * edge to its level land, and those ledges were faced in the ring's cliff tile (Route 112's red stripes) over a
      * top of the border's rock. They are faced in their own top's drawing now: one rock. WJPC_FIELD_FRONT_FACE_OLD=1:
      * as before. */
-    if (wall && getenv("WJPC_FIELD_FRONT_FACE_OLD") == NULL && !BeltIsTree(x, y))
+    /* (not a flat fill's cell on the belt's sea - Sky Pillar's rock, Brennan 2026-11-30 18:11: its wall to the sea
+     * is the map's own cliff face all along, as the island's are; the top's drawing on its first rows stood a seam of
+     * two faces down its side. WJPC_FLAT_SEA_SIDE_OLD=1: as before.) */
+    bool seaRock = false;
+    if (getenv("WJPC_FLAT_SEA_SIDE_OLD") == NULL && !BeltIsTree(x, y))
+    {
+        float t, wl, ws;
+        static const int kSea[4][2] = { {0, -1}, {0, 1}, {-1, 0}, {1, 0} };
+        if (FlatFillCell(x, y, &t))
+            for (int d = 0; d < 4 && !seaRock; ++d)
+                seaRock = VoxelWorld_GetInstanceAt(x + kSea[d][0], y + kSea[d][1]) == NULL && BorderAt(x + kSea[d][0], y + kSea[d][1])
+                       && BorderWaterLevel(x + kSea[d][0], y + kSea[d][1], &wl, &ws);
+    }
+    if (wall && !seaRock && getenv("WJPC_FIELD_FRONT_FACE_OLD") == NULL && !BeltIsTree(x, y))
     {
         bool front = false;
         for (unsigned i = 0; i < VoxelWorld_InstanceCount() && !front; ++i)
