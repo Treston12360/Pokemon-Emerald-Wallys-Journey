@@ -266,7 +266,9 @@ anything until we have a finished product"
    their R/S outfits (kyledove) yes/no; the Kanto ones that have Showdown pictures (Lorelei, Agatha, Oak, Channeler,
    Leaf) - use them, or keep today's? (Your answer named Hoenn trainers only.)
 2. Trainer pictures stay still (Black/White's trainers are animated in the DS games, the files here are stills) - keep
-   them still, or give them the same script-made breathing as the still Pokemon?
+   them still, or give them the same script-made breathing as the still Pokemon? (Note: Kyledove and the Showdown
+   artists ask that their pictures are not edited; the breathing stretches the picture as it moves, which could count
+   as editing - for theirs it would need their OK. The official Nintendo pictures have no such terms.)
 3. Pokemon with no Black/White picture (202, docs/prism_reports/2026-11-29_bw_coverage.md) keep the game's own sprite.
    (a) Found under other names on a closer look (2026-12-01 night) - Showdown's picture of that very form, only named
    differently (picture Q3_found_under_other_names.png: the game's picture | the Black-White one): Minior's 7 cores
