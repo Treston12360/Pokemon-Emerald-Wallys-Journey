@@ -1736,6 +1736,92 @@ bool VoxelMesh_CaveLadderCell(const VoxelMapInstance *inst, int x, int y)
 /* (Victory Road B1F, 2026-11-24: between the 3D ladder's rungs the cells' own drawing showed - the flat ladder painted
  * on the face, a diagonal stroke behind the rungs. A ladder's cells are drawn as the cell beside them in their row
  * (the face's rock, the floor), the west one, else the east. WJPC_VR_LADDER_ART=1: as drawn) */
+/* Brennan 2026-12-01 18:11 (Safari Zone Northwest, the grey boxes marked: "these should be 3D"): the Safari Zone's
+ * Pokeblock feeders (Lilycove's 310 - blocked, MB_POKEBLOCK_FEEDER - its legs drawn on the cell south of it, 318/319)
+ * lay painted on the ground. Each stands as a box on two legs read off the drawing, every point the drawing's pixel at
+ * its screen key (as the museum's boxes, KeyedBox): its top rows 0-10, its front rows 11-17, its legs rows 18-22 at
+ * columns 1-4 and 11-14, standing on the 2D drawing's foot (row 23 of the pair). Both cells are laid with the ground
+ * round the feeder (the commonest of the foot cell's west, east and south neighbours). WJPC_FEEDER_FLAT=1: as before. */
+static bool FeederOff(void)
+{
+    static int sOff = -1;
+    if (sOff < 0)
+        sOff = getenv("WJPC_FEEDER_FLAT") != NULL;
+    return sOff != 0;
+}
+
+static bool FeederTop(const VoxelMapInstance *inst, int x, int y)
+{
+    extern const struct Tileset gTileset_Lilycove;
+    return !FeederOff() && inst != NULL && !inst->indoor && inst->secondaryTileset == (const void *)&gTileset_Lilycove
+        && VoxelWorld_GetInstanceAt(x, y) == inst && VoxelWorld_GetMetatileId(x, y) == 0x310;
+}
+
+static int FeederGround(const VoxelMapInstance *inst, int x, int y, int art)
+{
+    int fy, best = -1, bestN = 0, cand[3];
+
+    if (FeederTop(inst, x, y))
+        fy = y + 1;
+    else if (FeederTop(inst, x, y - 1))
+        fy = y;
+    else
+        return art;
+    if (fy >= inst->originY + inst->height)
+        return art;
+    cand[0] = VoxelWorld_GetInstanceAt(x - 1, fy) == inst ? VoxelWorld_GetMetatileId(x - 1, fy) : -1;
+    cand[1] = VoxelWorld_GetInstanceAt(x + 1, fy) == inst ? VoxelWorld_GetMetatileId(x + 1, fy) : -1;
+    cand[2] = VoxelWorld_GetInstanceAt(x, fy + 1) == inst ? VoxelWorld_GetMetatileId(x, fy + 1) : -1;
+    for (int i = 0; i < 3; ++i)
+    {
+        int n = 0;
+        if (cand[i] < 0 || cand[i] == 0x310 || cand[i] == 0x318 || cand[i] == 0x319)
+            continue;
+        for (int j = 0; j < 3; ++j)
+            n += cand[j] == cand[i];
+        if (n > bestN)
+            best = cand[i], bestN = n;
+    }
+    return best >= 0 ? best : art;
+}
+
+static void EmitFeeder(VoxelBuilder *b, const VoxelMapInstance *inst, int x, int y)
+{
+    float foot, lift, shift;
+    KeyedBox box;
+
+    if (!FeederTop(inst, x, y))
+        return;
+    foot = (float)(y - inst->originY) + 23.0f / 16.0f;
+    lift = b->lift, shift = b->shift;
+    b->lift = VoxelRelief_CellLift(inst, x, y);
+    b->shift = VoxelRelief_CellShift(inst, x, y);
+    /* the body: front rows 11-17 (h 5..12 px over the foot), top rows 0-10 */
+    box.x0 = (int16_t)((x - inst->originX) * 16);
+    box.x1 = (int16_t)(box.x0 + 16);
+    box.h0 = 5.0f / 16.0f;
+    box.h1 = 12.0f / 16.0f;
+    box.zb = foot;
+    box.za = (float)(y - inst->originY) + box.h1;
+    box.zKey = 0.0f;
+    box.faces = 1 | 2 | 4 | 8;
+    EmitKeyedBox(b, inst, &box);
+    /* the legs: columns 1-4 and 11-14, rows 18-22, 4 px deep */
+    for (int leg = 0; leg < 2; ++leg)
+    {
+        box.x0 = (int16_t)((x - inst->originX) * 16 + (leg == 0 ? 1 : 11));
+        box.x1 = (int16_t)(box.x0 + 4);
+        box.h0 = 0.0f;
+        box.h1 = 5.0f / 16.0f;
+        box.zb = foot;
+        box.za = foot - 4.0f / 16.0f;
+        box.zKey = 0.0f;
+        box.faces = 1 | 4 | 8;
+        EmitKeyedBox(b, inst, &box);
+    }
+    b->lift = lift, b->shift = shift;
+}
+
 static int LadderGround(const VoxelMapInstance *inst, int x, int y, int art)
 {
     static int sDrawn = -1;
@@ -4906,6 +4992,8 @@ void VoxelMesh_EmitGroundRow(VoxelBuilder *builder, const VoxelMapInstance *inst
     for (int x = x0; x < x1; ++x)
         EmitWalkwayRail(builder, inst, x, y);
     for (int x = x0; x < x1; ++x)
+        EmitFeeder(builder, inst, x, y);
+    for (int x = x0; x < x1; ++x)
     {
         VoxelVisualShape shape = VoxelMesh_Classify(x, y);
 
@@ -5266,6 +5354,7 @@ void VoxelMesh_EmitGroundRow(VoxelBuilder *builder, const VoxelMapInstance *inst
                 }
                 art = BirthTreeGround(inst, x, sign ? y + 1 : y, art);
                 art = LadderGround(inst, x, sign ? y + 1 : y, art);
+                art = FeederGround(inst, x, y, art);
                 const bool keepLit = builder->lighting, nook = EverGrandeNook(inst, x, y) || LavaridgeJoinLit(inst, x, y);
                 const unsigned nookFirst = builder->count;
                 if (nook)
@@ -5373,6 +5462,17 @@ void VoxelMesh_EmitGroundRow(VoxelBuilder *builder, const VoxelMapInstance *inst
                 if (MetatileUV(builder, ground, &u0, &v0, &u1, &v1))
                     VoxelMesh_Top(builder, (float)x, (float)y, 0.0f, 0.0f,
                                   u0, v0, u1, v1, SHADE_TOP);
+                continue;
+            }
+        }
+        {
+            /* (a Safari feeder's cells: the ground round it - EmitFeeder) */
+            int fg = FeederGround(inst, x, y, -1);
+            float u0, v0, u1, v1;
+
+            if (fg >= 0 && MetatileUV(builder, fg, &u0, &v0, &u1, &v1))
+            {
+                VoxelMesh_Top(builder, (float)x, (float)y, 0.0f, 0.0f, u0, v0, u1, v1, SHADE_TOP);
                 continue;
             }
         }
