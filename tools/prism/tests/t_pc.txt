@@ -1,0 +1,20 @@
+ff 6
+warp 0 32 30 16
+waitfor free 1500
+wait 30
+ff 0
+pcbox
+wait 80
+winshot shots/p1_menu.png
+press A 2
+wait 150
+winshot shots/p2_box.png
+wait 40
+winshot shots/p2b_box.png
+press RIGHT 2
+wait 40
+winshot shots/p3_box_right.png
+press DOWN 2
+wait 40
+winshot shots/p4_box_down.png
+wait 20

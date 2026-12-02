@@ -914,6 +914,29 @@ static bool TestStep(void)
             WJPC_TestOpenFlyMap();
             continue;
         }
+        if (!strcmp(cmd, "pcbox"))
+        {
+            // The PC's Pokemon storage menu, straight from the field, as the PC's script opens it (test aid, Project
+            // Prism P2b: the Black-White pictures on the PC screen)
+            extern void ShowPokemonStorageSystemPC(void);
+            ShowPokemonStorageSystemPC();
+            continue;
+        }
+        if (!strcmp(cmd, "evolve"))
+        {
+            // evolve SLOT SPECIES (test aid, Project Prism P2b): the evolution scene for that party Pokemon, back to the
+            // field after it
+            extern void BeginEvolutionScene(struct Pokemon *mon, enum Species postEvoSpecies, bool32 canStopEvo, u8 partyId);
+            extern void (*gCB2_AfterEvolution)(void);
+            int slot = 0, sp = 0;
+            sscanf(line, "%*s %d %d", &slot, &sp);
+            if (slot >= 0 && slot < PARTY_SIZE && sp > 0)
+            {
+                gCB2_AfterEvolution = CB2_ReturnToField;
+                BeginEvolutionScene(&gPlayerParty[slot], sp, TRUE, slot);
+            }
+            continue;
+        }
         if (!strcmp(cmd, "fieldmove"))
         {
             // The HM "Pokémon shows itself" animation for party slot 0 (test aid).
