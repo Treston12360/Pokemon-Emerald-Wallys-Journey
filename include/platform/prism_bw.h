@@ -34,6 +34,8 @@ struct PrismFrame
     u16 bgPal[256];    // the background palettes as drawn (a battler's copy on BG1/BG2)
     u8 cut[PRISM_SUBJECTS]; // rows of the game's 64x64 picture that still have pixels (a fainting Pokemon loses its bottom rows)
     u16 bldcnt, bldalpha, bldy;
+    u16 fxOn[PRISM_OWNERS], fxOff[PRISM_OWNERS]; // by owner - 1: its pixels where the windows let colour effects
+                                                 // (fades, blends) apply, and where they do not
 };
 
 extern u8 gPrismOamBattler[128];      // per OAM slot, this picture: subject + 1 (left out of the GBA picture), or 0

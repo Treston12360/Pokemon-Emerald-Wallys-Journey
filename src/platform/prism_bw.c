@@ -512,6 +512,8 @@ void Prism_BeginPicture(void)
     gPrismFrame.any = FALSE;
     for (int o = 0; o < PRISM_OWNERS; o++)
         gPrismFrame.box[o].seen = FALSE;
+    memset(gPrismFrame.fxOn, 0, sizeof(gPrismFrame.fxOn));
+    memset(gPrismFrame.fxOff, 0, sizeof(gPrismFrame.fxOff));
     if (!Prism_Active())
         return;
     memcpy(gPrismFrame.objPal, (const u8 *)PLTT + 0x200, sizeof(gPrismFrame.objPal));
@@ -971,6 +973,10 @@ void Prism_DrawOverlay(SDL_Renderer *rd, const struct PrismFrame *f, SDL_Rect vp
         u8 alpha = 255;
         int mode = (f->bldcnt >> 6) & 3;
         u16 tgt1 = bx->onBg ? (1 << bx->onBg) : BLDCNT_TGT1_OBJ;
+        // a window that switches colour effects off over most of the picture (the starter choice's white circle):
+        // no fade or blend for it, as the game's own sprite gets none there (2026-12-02: the starter was drawn dark)
+        if (f->fxOff[o - 1] > f->fxOn[o - 1])
+            tgt1 = 0;
         if ((f->bldcnt & tgt1) && (mode == 2 || mode == 3))
         {
             float e = (f->bldy & 31) > 16 ? 1.0f : (f->bldy & 31) / 16.0f;

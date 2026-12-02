@@ -1,0 +1,25 @@
+ff 6
+warp 0 32 30 16
+waitfor free 1500
+wait 30
+state outfit 0 10
+warp 0 32 30 16
+waitfor free 1500
+ff 0
+wait 60
+press BD 3
+shot shots/run1.bmp
+winshot shots/run1.png
+wait 2
+shot shots/run2.bmp
+winshot shots/run2.png
+wait 2
+shot shots/run3.bmp
+winshot shots/run3.png
+wait 40
+press BR 3
+shot shots/runr1.bmp
+winshot shots/runr1.png
+wait 3
+shot shots/runr2.bmp
+wait 120

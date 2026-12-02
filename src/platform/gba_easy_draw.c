@@ -896,6 +896,10 @@ static void DrawScanline(uint16_t *pixels, uint16_t vcount)
                         uint8_t o = prismBgRow[xpos];
                         prismRow[xpos] = o;
                         gPrismFrame.any = TRUE;
+                        if (windowsEnabled && !(scanline.winMask[xpos] & WINMASK_CLR))
+                            gPrismFrame.fxOff[o - 1]++;
+                        else
+                            gPrismFrame.fxOn[o - 1]++;
                         if (!gPrismFrame.box[o - 1].seen)
                         {
                             struct PrismBox *pb = &gPrismFrame.box[o - 1];
@@ -987,6 +991,10 @@ static void DrawScanline(uint16_t *pixels, uint16_t vcount)
             {
                 prismRow[xpos] = prismSrc[xpos];
                 gPrismFrame.any = TRUE;
+                if (windowsEnabled && !(scanline.winMask[xpos] & WINMASK_CLR))
+                    gPrismFrame.fxOff[prismSrc[xpos] - 1]++; // (a window keeps fades/blends off here: the starter's circle)
+                else
+                    gPrismFrame.fxOn[prismSrc[xpos] - 1]++;
             }
         }
     }
