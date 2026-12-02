@@ -1,0 +1,13 @@
+# Project Prism P5 (Brennan 2026-12-02 question 7: "Yes use the DiegoWT, start on those don't drop a color"):
+# DiegoWT's Black 2/White 2 Nate and Rosa overworld sprites, full colour -> 16-colour stand-ins with one palette per
+# outfit (tools/prism/ow_diegowt.py makes all three). Format as graphics/hicolor/list.txt. Run:
+#     python3 tools/pc/hicolor.py graphics/hicolor/list.txt graphics/prism/ow/hicolor_list.txt
+# (both lists: src/platform/hicolor_tiles.h holds the tiles of both).
+graphics/prism/ow/nate/normal.png      graphics/prism/ow/game/nate/normal.png      graphics/prism/ow/nate.pal
+graphics/prism/ow/nate/mach_bike.png   graphics/prism/ow/game/nate/mach_bike.png   graphics/prism/ow/nate.pal
+graphics/prism/ow/nate/surfing.png     graphics/prism/ow/game/nate/surfing.png     graphics/prism/ow/nate.pal
+graphics/prism/ow/nate/field_move.png  graphics/prism/ow/game/nate/field_move.png  graphics/prism/ow/nate.pal
+graphics/prism/ow/rosa/normal.png      graphics/prism/ow/game/rosa/normal.png      graphics/prism/ow/rosa.pal
+graphics/prism/ow/rosa/mach_bike.png   graphics/prism/ow/game/rosa/mach_bike.png   graphics/prism/ow/rosa.pal
+graphics/prism/ow/rosa/surfing.png     graphics/prism/ow/game/rosa/surfing.png     graphics/prism/ow/rosa.pal
+graphics/prism/ow/rosa/field_move.png  graphics/prism/ow/game/rosa/field_move.png  graphics/prism/ow/rosa.pal

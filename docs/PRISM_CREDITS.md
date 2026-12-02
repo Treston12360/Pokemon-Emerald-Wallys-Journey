@@ -45,3 +45,9 @@ Every picture, its file, artist and terms: docs/prism_reports/2026-12-01_trainer
   **hyo-oppa** (Maxie; Brendan and Brendan's R/S outfit (brendan-e)), **Brumirage** (Phoebe; Lorelei (lorelei-lgpe),
   Agatha (agatha-lgpe)), **Grapo** (Glacia); Sis and Bro (official).
   Brennan 2026-12-02: he has the OK from Kyledove and Showdown to animate their trainer pictures.
+
+## Player overworld sprites (the same option) - P5 (Brennan 2026-12-02: "Yes use the DiegoWT, start on those don't drop a color")
+- **DiegoWT** - "OW PACK v2" (DeviantArt 951055802), "B2W2 Protagonists": Nate and Rosa walking, running, bike,
+  surfing and field-move frames (graphics/prism/ow, made by tools/prism/ow_diegowt.py: shown at the DS's own size,
+  frames put in the game's order, colours unchanged). Terms: "Please, don't forget to give the proper credits, even if
+  you are just using parts of my Overworlds to make yours." Based on Pokémon Black 2/White 2 (Nintendo/Game Freak).

@@ -499,6 +499,9 @@ const u8 gInitialMovementTypeFacingDirections[NUM_MOVEMENT_TYPES] = {
 #include "data/object_events/object_event_graphics_info.h"
 #include "data/object_events/object_event_graphics_info_followers.h"
 #include "data/object_events/wj_outfit_gfx.h"
+#ifdef PORTABLE
+#include "data/object_events/prism_ow_gfx.h" // Project Prism P5: Black-White overworld outfits (Prism_OwGfxInfo)
+#endif
 
 const struct ObjectEventGraphicsInfo *WJ_GetOutfitGfxInfo(u32 outfit, u32 slot)
 {

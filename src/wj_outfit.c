@@ -184,6 +184,10 @@ static void ApplyLayers(const u16 *base, const u8 *layers, const u16 *colours, u
     }
 }
 
+#ifdef PORTABLE
+static bool8 sPrismOwPal; // Project Prism P5: gWJPlayerOwPal holds a Black-White palette (PrismPlayerGfx)
+#endif
+
 void WJ_OutfitRefresh(void)
 {
     u16 colours[4];
@@ -193,6 +197,9 @@ void WJ_OutfitRefresh(void)
     info = &sWJOutfits[gSaveBlock3Ptr->wjOutfit];
     GetLayerColours(colours);
     ApplyLayers(info->owPal, info->owLayers, colours, gWJPlayerOwPal);
+#ifdef PORTABLE
+    sPrismOwPal = FALSE; // (Project Prism P5: the outfit's own colours again; PrismPlayerGfx puts the Black-White ones back)
+#endif
     ApplyLayers(info->frontPal, info->frontLayers, colours, gWJPlayerFrontPal);
     if (info->hasBack)
         ApplyLayers(info->backPal, info->backLayers, colours, gWJPlayerBackPal);
@@ -291,6 +298,45 @@ void WJ_OutfitOnLoad(void)
     WJ_OutfitRefresh();
 }
 
+#ifdef PORTABLE
+// Project Prism P5 (Brennan 2026-12-02: "Yes use the DiegoWT, start on those don't drop a color"): with the
+// Black-White option, the outfits that have DiegoWT's DS sprites (Nate, Rosa: walking, running, bike, surfing, field
+// move - src/data/object_events/prism_ow_gfx.h) show those. They have their own palette (the outfit colours chosen in
+// the Outfit Case do not apply to them): it goes in the player's outfit palette while they are shown, and the outfit's
+// own colours come back for the actions without a Black-White sprite (acro bike, fishing, watering, decorating).
+static const struct ObjectEventGraphicsInfo *PrismPlayerGfx(u32 slot)
+{
+    extern const struct ObjectEventGraphicsInfo *Prism_OwGfxInfo(u32 outfit, u32 slot, const u16 **pal);
+    extern bool32 Prism_OwOn(void);
+    const u16 *pal = NULL;
+    const struct ObjectEventGraphicsInfo *bw = Prism_OwOn() ? Prism_OwGfxInfo(gSaveBlock3Ptr->wjOutfit, slot, &pal) : NULL;
+    bool8 want = bw != NULL;
+    if (want != sPrismOwPal || (want && memcmp(gWJPlayerOwPal, pal, sizeof(gWJPlayerOwPal)) != 0))
+    {
+        u8 index;
+        if (want)
+        {
+            memcpy(gWJPlayerOwPal, pal, sizeof(gWJPlayerOwPal));
+        }
+        else
+        {
+            u16 colours[4];
+            GetLayerColours(colours);
+            ApplyLayers(sWJOutfits[gSaveBlock3Ptr->wjOutfit].owPal, sWJOutfits[gSaveBlock3Ptr->wjOutfit].owLayers, colours,
+                        gWJPlayerOwPal);
+        }
+        sPrismOwPal = want;
+        index = IndexOfSpritePaletteTag(OBJ_EVENT_PAL_TAG_WJ_PLAYER);
+        if (index != 0xFF) // (already on screen: put the new colours in its palette now)
+        {
+            LoadPalette(gWJPlayerOwPal, OBJ_PLTT_ID(index), PLTT_SIZE_4BPP);
+            UpdateSpritePaletteWithWeather(index, FALSE);
+        }
+    }
+    return bw;
+}
+#endif
+
 // The player's own sprite ids (only for the player's gender, so the rival keeps their look).
 const struct ObjectEventGraphicsInfo *WJ_OutfitGraphicsInfo(u16 graphicsId)
 {
@@ -325,6 +371,13 @@ const struct ObjectEventGraphicsInfo *WJ_OutfitGraphicsInfo(u16 graphicsId)
         default: return NULL;
         }
     }
+#ifdef PORTABLE
+    {
+        const struct ObjectEventGraphicsInfo *bw = PrismPlayerGfx(slot);
+        if (bw != NULL)
+            return bw;
+    }
+#endif
     return WJ_GetOutfitGfxInfo(gSaveBlock3Ptr->wjOutfit, slot);
 }
 

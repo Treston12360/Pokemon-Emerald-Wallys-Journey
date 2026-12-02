@@ -87,6 +87,19 @@ static bool32 Prism_Active(void)
     return WJ_ClassicGfx(WJGFX_POKEMON_SPRITES);
 }
 
+// P5: the player's outfit in the field draws its Black-White sprite (src/wj_outfit.c) under the same option.
+// WJPC_PRISM_OW=0 (test aid) keeps today's overworld sprites with the option on.
+bool32 Prism_OwOn(void)
+{
+    static int ow = -2;
+    if (ow == -2)
+    {
+        const char *e = getenv("WJPC_PRISM_OW");
+        ow = e == NULL ? -1 : atoi(e) != 0;
+    }
+    return ow != 0 && Prism_Active();
+}
+
 static const char *PrismDir(void)
 {
     static char sDir[400];

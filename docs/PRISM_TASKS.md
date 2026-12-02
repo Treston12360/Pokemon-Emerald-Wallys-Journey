@@ -336,13 +336,21 @@ requirements - so P4 cries go ahead.)
    trims only as shrunk renders, Shadow Lugia on DeviantArt by JoeTEStrikesBack, Mega Zygarde nothing). Waiting for
    his pick.
 4. Try B (one scale). **Built 2026-12-02** (prism_bw.c; tools/prism/README "2026-12-02 round"); A/B pictures to him.
-5. Keep the other screens; Black-White on all of them.
+5. Keep the other screens; Black-White on all of them. Checked 2026-12-02 (test aid `scene`): egg hatching, starter
+   choice, Hall of Fame, in-game trade. Still to do: the field-view cases (field move "Pokemon shows itself", the
+   Elite Four VS mugshot) - the overlay is only drawn over the normal 240x160 picture today.
 6. Look for back pictures for the player outfits. **Searched 2026-12-02:** official DS back pictures (The Spriters
    Resource): Hilbert/Hilda (Black/White "Trainers (Back)", sheet 34020), Nate/Rosa (Black 2/White 2, sheet 48032),
    Ethan/Lyra and Lucas/Dawn (HeartGold/SoulSilver, asset 41995; Lucas/Dawn also Zygoat's Eevee Expo resource 531);
    Brendan: fan-made "Brendan Back Sprite BW Style" by Wolfang62 (DeviantArt). Nothing found for May, Red, Leaf, Calem,
    Serena, Elio, Selene, Victor, Gloria, Florian, Juliana. Links to Brennan.
 7. DiegoWT overworld sprites: yes, full colour (don't drop a colour), start with them and OK to do the rest.
+   **Nate and Rosa built 2026-12-02** (tools/prism/README "P5 overworld outfits"): walking, running, bike, surfing,
+   field move, 32x32 at the DS size; full colour in 2D and 3D (ENG-SPRITES; voxel_entities.c DecodeSlot now draws
+   full-colour tiles too - checked with WJPC_HICOLOR_DEBUG=1: Nate's 16th colour drawn in the 3D view). Not yet:
+   fishing (32x36 frames), acro bike/watering/decorating (no DS-style frames: the outfit's own sprite and colours).
+   Note: Nate and Rosa are hidden in the Outfit Case (owner decision 2026-11-02, no battle back picture) - B2W2's own
+   Nate/Rosa back pictures exist (question 6 links). Next: Hilbert/Hilda (DiegoWT "BW Protagonists"), then the rest.
 Also: kept trainers (no pick) - research, else carry on (2026-12-02: nothing that is the same trainer; nearest
 Showdown pictures: swimmer female "swimmerf-gen6" (kyledove) for the swimming female triathlete, Black/White's "Young
 Couple" for the cool couple; sis and bro FRLG and copycat: nothing - today's pictures stay unless he picks those); "All cries should only be showdowns cries for all pokemon"
