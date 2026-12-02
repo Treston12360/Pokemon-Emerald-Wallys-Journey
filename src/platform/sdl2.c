@@ -59,6 +59,7 @@
 #include "constants/event_objects.h"
 #include "script.h"
 #include "pokemon_storage_system.h"
+#include "event_data.h" // (Project Prism test aid "scene": gSpecialVar_0x8004)
 #include "tandem_link.h"   /* (Project Tandem T5: no fast forward while linked with a friend) */
 #include "link.h"
 
@@ -944,6 +945,47 @@ static bool TestStep(void)
             {
                 gCB2_AfterEvolution = CB2_ReturnToField;
                 BeginEvolutionScene(&gPlayerParty[slot], sp, TRUE, slot);
+            }
+            continue;
+        }
+        if (!strcmp(cmd, "scene"))
+        {
+            // scene hatch SLOT | trade SLOT | hof | starter (test aids, Project Prism P2b - Brennan 2026-12-02 "Should be
+            // a black/white option for all these places"): the egg hatching scene for that party Pokemon (made an egg
+            // first), the in-game trade scene (trade 0, giving that party Pokemon), the Hall of Fame (no save), the
+            // starter choice. Only for test pictures: what happens after a scene is not checked.
+            char what[16] = "";
+            int slot = 0;
+            sscanf(line, "%*s %15s %d", what, &slot);
+            if (slot < 0 || slot >= PARTY_SIZE)
+                slot = 0;
+            if (!strcmp(what, "hatch"))
+            {
+                extern void EggHatch(void);
+                bool8 egg = TRUE;
+                SetMonData(&gPlayerParty[slot], MON_DATA_IS_EGG, &egg);
+                gSpecialVar_0x8004 = slot;
+                EggHatch();
+            }
+            else if (!strcmp(what, "trade"))
+            {
+                extern void CreateInGameTradePokemon(void);
+                extern void DoInGameTradeScene(void);
+                gSpecialVar_0x8004 = 0;
+                gSpecialVar_0x8005 = slot;
+                CreateInGameTradePokemon();
+                DoInGameTradeScene();
+            }
+            else if (!strcmp(what, "hof"))
+            {
+                extern void CB2_DoHallOfFameScreenDontSaveData(void);
+                SetMainCallback2(CB2_DoHallOfFameScreenDontSaveData);
+            }
+            else if (!strcmp(what, "starter"))
+            {
+                extern void CB2_ChooseStarter(void);
+                SetMainCallback2(CB2_ChooseStarter); // (take pictures only: choosing one returns to whatever callback
+                                                     // was saved last)
             }
             continue;
         }

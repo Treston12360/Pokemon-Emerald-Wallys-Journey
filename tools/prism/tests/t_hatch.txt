@@ -1,0 +1,46 @@
+ff 6
+warp 0 32 30 16
+waitfor free 1500
+wait 30
+ff 0
+scene hatch 0
+wait 45
+winshot shots/h01.png
+wait 45
+winshot shots/h02.png
+wait 45
+winshot shots/h03.png
+wait 45
+winshot shots/h04.png
+wait 45
+winshot shots/h05.png
+wait 45
+winshot shots/h06.png
+wait 45
+winshot shots/h07.png
+wait 45
+winshot shots/h08.png
+wait 45
+winshot shots/h09.png
+wait 45
+winshot shots/h10.png
+wait 45
+winshot shots/h11.png
+wait 45
+winshot shots/h12.png
+wait 45
+winshot shots/h13.png
+wait 45
+winshot shots/h14.png
+wait 45
+winshot shots/h15.png
+wait 45
+winshot shots/h16.png
+wait 45
+winshot shots/h17.png
+wait 45
+winshot shots/h18.png
+wait 45
+winshot shots/h19.png
+wait 45
+winshot shots/h20.png

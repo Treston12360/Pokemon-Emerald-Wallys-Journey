@@ -190,6 +190,15 @@ Every GIF becomes a PNG strip of its frames (Pillow puts each frame together; SD
 the "restore to previous" frames Showdown's GIFs use), stills are copied, index.txt lists stem / frame size /
 frames / ms per frame. 6415 pictures, 85 MB.
 
+## pokeapi_missing.py - look for the Pokemon still without a Black-White picture in PokeAPI's sprites (P3)
+    python3 -I tools/prism/pokeapi_missing.py . POKEAPI_SPRITES_CLONE POKEMON_CSV OUTDIR
+POKEAPI_SPRITES_CLONE = a clone of github.com/PokeAPI/sprites (blob-less is fine; files are read with git show);
+POKEMON_CSV = PokeAPI's data/v2/csv/pokemon.csv (github.com/PokeAPI/pokeapi; for the Megas' ids). Reads the missing list
+from docs/prism_reports/2026-11-29_bw_coverage.md, copies what PokeAPI's generation-v/black-white folder has for each
+(front, shiny, back, back shiny) to OUTDIR/files, marks each "pixel art" or "not pixel art" (soft edges: a shrunk 3D
+picture), writes OUTDIR/found.md and found_N.png (game | PokeAPI). Puts nothing into the game. Report:
+docs/prism_reports/2026-12-02_missing_online.md.
+
 ## bw_fetch.sh - fetch smogon/sprites at the pinned commit and pack it into build/prism/gen5
 Run from the repo root before tools/pc/make_package.sh, which copies build/prism/gen5 into the game as prism/gen5.
 
@@ -235,6 +244,23 @@ by the sprite's palette as loaded (gPlttBufferUnfaded); a one-colour palette is 
 summary screen's shadow) and is drawn as the Black-White picture tinted that colour, behind the picture and inside
 both boxes. Covers every screen that shows a 64x64 Pokemon picture without screen-specific code (summary, Pokedex,
 PC, evolution, hatching, trade, Hall of Fame...); checked so far: Pokedex list and entry, summary (pages 1 and 2).
+Brennan 2026-12-02 (question 5): "Keep it. Should be a black/white option for all these places."
+
+## 2026-12-02 round (Brennan's answers on the review page)
+- `trainer_before_after.py OUTDIR "NAME|LABEL|BEFORE.png|LABEL|AFTER.png[|LABEL|AFTER2.png]" ...`: full-size labelled
+  before/after window shots of a trainer battle plus a close-up of the foe trainer's corner, side by side.
+- `breathe_video.py OUT.mp4 "TITLE|SHOTS_DIR" ...`: the breathing video (question 2) from runs of `tests/t_br_<name>.txt`
+  with `WJPC_PRISM_TRAINER_BREATHE=1` (test aid in prism_bw.c: trainer pictures get the still Pokemon's breathing; off
+  unless set).
+- `tests/go_b.sh LANE_PREFIX SUFFIX EXE TEST...`: one lane, Prism on, output `<test>_<SUFFIX>` (`EXTRA=` extra game
+  environment, `PDIR=` another Prism data folder - e.g. a link farm with an older picture swapped in).
+- `tests/t_<trainer>.txt`: trainer battles for the picks (Kanto trainers by their KANTO_TRAINER ids: crush girl Sharon
+  2448, cue ball Koji 2198, Lorelei 2358, Agatha 2360, channeler Patricia 2389).
+- Trainer size (question 4, "Let's try (B) one scale"): prism_bw.c LoadAnim/DrawOverlay - every trainer picture at one
+  scale: an 80x80 picture fills the game's 64x64 frame (Kyledove's 160x160 2x drawings: half that); a picture with its
+  canvas (80x80 or 160x160) stands canvas-bottom-centre on the frame's bottom centre, a cropped one with its feet there.
+- Test aid `scene hatch SLOT | trade SLOT | hof | starter` (sdl2.c): the egg hatching, in-game trade (trade 0), Hall of
+  Fame (no save) and starter choice screens, for the Black-White checks on those screens (`tests/t_hatch.txt` etc.).
 
 ## P4 cries (Brennan 2026-11-29 18:3x: "Showdown's for all")
 - `cry_names.py REPO POKEAPI_CSV_DIR CRIES_DIR OUT_HEADER OUT_REPORT.md`: each of the game's cries (include/constants/

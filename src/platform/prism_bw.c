@@ -483,6 +483,8 @@ struct PrismAnim
     int cw, ch;          // canvas size (stills: 2 rows taller, for the breathing)
     int fx, fy, hgt;     // feet (bottom centre of the first frame, canvas pixels) and its height: front sprites
     int tx, ty, wid;     // top centre of the first frame and its width: back sprites
+    int scale;           // trainer pictures (one scale, Brennan 2026-12-02 "Let's try (B) one scale"): the
+                         // picture's pixels that fill the game's 64-pixel frame (80; Kyledove's 2x drawings 160)
     SDL_Texture **tex, **white;
     int *delay;
     SDL_Surface *sheet;  // the frames (animations: textures are made the first time a frame is shown)
@@ -699,8 +701,13 @@ static bool LoadAnim(SDL_Renderer *rd, int b)
         SDL_FreeSurface(sheet);
         return false;
     }
+    // A trainer picture stays still. Brennan 2026-12-02 (question 2): animate Kyledove's and Showdown's trainer
+    // pictures, or else show him a video of them breathing for a yes/no. These pictures are single stills (no
+    // animation frames exist), so: test aid WJPC_PRISM_TRAINER_BREATHE=1 gives them the same script-made breathing
+    // as the still Pokemon, for that video only. Off in normal play until he says yes.
+    bool trainerStill = rec.trainer && getenv("WJPC_PRISM_TRAINER_BREATHE") == NULL;
     a->still = n == 1;
-    a->n = a->still ? (rec.trainer ? 1 : 3) : n;   // (a trainer picture stays still: no breathing - not asked for)
+    a->n = a->still ? (trainerStill ? 1 : 3) : n;
     a->tex = calloc(a->n, sizeof(*a->tex));
     a->white = calloc(a->n, sizeof(*a->white));
     a->delay = calloc(a->n, sizeof(*a->delay));
@@ -711,19 +718,32 @@ static bool LoadAnim(SDL_Renderer *rd, int b)
         FreeAnim(a);
         return false;
     }
-    int lift = a->still && !rec.trainer ? 2 : 0; // stills sit 2 rows lower in a canvas 2 rows taller
+    int lift = a->still && !trainerStill ? 2 : 0; // stills sit 2 rows lower in a canvas 2 rows taller
     a->cw = pic->w;
     a->ch = pic->h + lift;
     a->fx = (l + r + 1) / 2, a->fy = bt + 1 + lift, a->hgt = bt + 1 - t;
     a->tx = (l + r + 1) / 2, a->ty = t + lift, a->wid = r + 1 - l;
+    if (rec.trainer)
+    {
+        // One scale for every trainer picture (question 4, answer B; tools/prism/mockup_trainer_size.py): an 80x80
+        // picture (Showdown's / the DS's canvas) fills the game's 64x64 frame, Kyledove's 160x160 2x drawings count
+        // as half; a picture that came cropped (no canvas) gets the 80x80 one. A picture with its canvas stands on
+        // the frame as the DS draws it (canvas bottom centre on the frame's bottom centre); a cropped one stands
+        // with its feet there.
+        bool canvas = pic->w == pic->h && (pic->w == 80 || pic->w == 160);
+        int big = pic->w > pic->h ? pic->w : pic->h;
+        a->scale = pic->w >= 160 && pic->h >= 160 ? 160 : (big > 80 ? big : 80);
+        if (canvas)
+            a->fx = pic->w / 2, a->fy = pic->h + lift;
+    }
     if (a->still)
     {
-        if (rec.trainer)
+        if (trainerStill)
         {
             a->tex[0] = MakeTexture(rd, first, false);
             a->white[0] = MakeTexture(rd, first, true);
         }
-        for (int k = 0; k < a->n && !rec.trainer; k++)
+        for (int k = 0; k < a->n && !trainerStill; k++)
         {
             SDL_Surface *s = Breathe(first, t, bt + 1, k);
             if (s == NULL)
@@ -892,6 +912,12 @@ void Prism_DrawOverlay(SDL_Renderer *rd, const struct PrismFrame *f, SDL_Rect vp
         int ancX = rec.back ? a->tx : a->fx, ancY = rec.back ? a->ty : a->fy;
         double k = rec.back ? (double)(rec.r + 1 - rec.l) / a->wid  // game pixels per Black/White pixel
                             : (double)(rec.b + 1 - rec.t) / a->hgt;
+        if (rec.trainer && a->scale > 0)
+        {
+            // trainer pictures: one scale, standing on the bottom centre of the game's frame (LoadAnim)
+            gx = bx->w / 2.0, gy = bx->h;
+            k = (double)bx->h / a->scale;
+        }
         double ftx = gx - bx->w / 2.0, fty = gy - bx->h / 2.0;
         double feetX = cx + a00 * ftx + a01 * fty, feetY = cy + a10 * ftx + a11 * fty;
         float px = vp.x + (float)((feetX - srcX) * dx), py = vp.y + (float)((feetY - srcY) * dy);

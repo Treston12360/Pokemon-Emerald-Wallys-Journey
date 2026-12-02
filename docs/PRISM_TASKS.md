@@ -328,14 +328,24 @@ requirements - so P4 cries go ahead.)
    person. **Done 2026-12-02** (trainer_picks.py section 6 + no_background(): the plain background colour touching the
    edge and a 2-pixel stray mark beside the crush girl made see-through; the figures untouched).
 2. Animate the Kyledove/Showdown trainer pictures (he has their OK), or else a video of them breathing for his yes/no.
-   No animation frames exist for these stills and Claude draws no new art -> breathing video.
+   No animation frames exist for these stills and Claude draws no new art -> breathing video (test aid
+   WJPC_PRISM_TRAINER_BREATHE=1; tools/prism/breathe_video.py). Waiting for his yes/no.
 3. Use Showdown's pictures where they fit the right Pokemon (3a: yes); look online for the rest and send links (he
-   downloads them).
-4. Try B (one scale).
+   downloads them). **Done 2026-12-02:** bw_names.py --aliases (79 forms; 202 -> 123 without a picture); the 123 looked
+   for: docs/prism_reports/2026-12-02_missing_online.md (PokeAPI/sprites has 112 as DS-style pixel art, Furfrou's 9
+   trims only as shrunk renders, Shadow Lugia on DeviantArt by JoeTEStrikesBack, Mega Zygarde nothing). Waiting for
+   his pick.
+4. Try B (one scale). **Built 2026-12-02** (prism_bw.c; tools/prism/README "2026-12-02 round"); A/B pictures to him.
 5. Keep the other screens; Black-White on all of them.
-6. Look for back pictures for the player outfits.
+6. Look for back pictures for the player outfits. **Searched 2026-12-02:** official DS back pictures (The Spriters
+   Resource): Hilbert/Hilda (Black/White "Trainers (Back)", sheet 34020), Nate/Rosa (Black 2/White 2, sheet 48032),
+   Ethan/Lyra and Lucas/Dawn (HeartGold/SoulSilver, asset 41995; Lucas/Dawn also Zygoat's Eevee Expo resource 531);
+   Brendan: fan-made "Brendan Back Sprite BW Style" by Wolfang62 (DeviantArt). Nothing found for May, Red, Leaf, Calem,
+   Serena, Elio, Selene, Victor, Gloria, Florian, Juliana. Links to Brennan.
 7. DiegoWT overworld sprites: yes, full colour (don't drop a colour), start with them and OK to do the rest.
-Also: kept trainers (no pick) - research, else carry on; "All cries should only be showdowns cries for all pokemon"
+Also: kept trainers (no pick) - research, else carry on (2026-12-02: nothing that is the same trainer; nearest
+Showdown pictures: swimmer female "swimmerf-gen6" (kyledove) for the swimming female triathlete, Black/White's "Young
+Couple" for the cool couple; sis and bro FRLG and copycat: nothing - today's pictures stay unless he picks those); "All cries should only be showdowns cries for all pokemon"
 (asked: also with the option on Now?); "Check all sprites ... black/white" - checked, not swapped (Now = the game's
 own Gen 4/5-style art), asked whether the back pictures stay Showdown's (picture S1_not_swapped_which_file.png).
 

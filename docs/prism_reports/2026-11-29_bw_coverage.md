@@ -2,18 +2,21 @@
 
 Pokemon Showdown smogon/sprites src/sprites/gen5 against the game's 1572 species and forms.
 
-- With a front picture: **1370** (731 animated, 639 still -> breathing)
+- With a front picture: **1449** (733 animated, 716 still -> breathing; counted from the packed index's frame counts -
+  bw_names.py run on the packed folder counts 0 animated, it looks for GIFs)
 - Back picture missing for: 1; shiny front missing: 1; shiny back missing: 1
-- **No Black/White picture found: 202** (these keep the game's own sprite; list below)
+- **No Black/White picture found: 123** (these keep the game's own sprite; list below)
 - 2026-12-01: three matches corrected after a check by eye (bw_check_sheet.py): Galarian Darmanitan had Unova's
   picture (now darmanitan-ogalar), Minior's meteor form had the red core (now minior-ometeor), spiky-eared Pichu had
   the ordinary Pichu (Showdown has none: now missing - the game's own sprite, Brennan to decide)
+- 2026-12-02: Brennan "Use pokemon showdown pictures where they fit with the pokemon that they should be with" - the
+  79 forms found under other names (bw_names.py Q3A table, run with --aliases; picture Q3_found_under_other_names.png)
+  now use them: 202 -> 123 without a picture. The 123 left: Brennan "Try and find them online if able ... If
+  there's a link send it and I will download and provide you them."
 
 | Species constant | # | Looked for |
 |---|---|---|
 | SPECIES_PICHU_SPIKY_EARED | 1023 | - |
-| SPECIES_GRENINJA_BOND | 1112 | - |
-| SPECIES_VIVILLON_MEADOW | 1119 | - |
 | SPECIES_FURFROU_HEART | 1146 | - |
 | SPECIES_FURFROU_STAR | 1147 | - |
 | SPECIES_FURFROU_DIAMOND | 1148 | - |
@@ -23,32 +26,6 @@ Pokemon Showdown smogon/sprites src/sprites/gen5 against the game's 1572 species
 | SPECIES_FURFROU_LA_REINE | 1152 | - |
 | SPECIES_FURFROU_KABUKI | 1153 | - |
 | SPECIES_FURFROU_PHARAOH | 1154 | - |
-| SPECIES_XERNEAS_ACTIVE | 1163 | - |
-| SPECIES_ZYGARDE_10_AURA_BREAK | 1164 | - |
-| SPECIES_ZYGARDE_10_POWER_CONSTRUCT | 1165 | - |
-| SPECIES_ZYGARDE_50_POWER_CONSTRUCT | 1166 | - |
-| SPECIES_ROCKRUFF_OWN_TEMPO | 1172 | - |
-| SPECIES_MINIOR_METEOR_ORANGE | 1193 | - |
-| SPECIES_MINIOR_METEOR_YELLOW | 1194 | - |
-| SPECIES_MINIOR_METEOR_GREEN | 1195 | - |
-| SPECIES_MINIOR_METEOR_BLUE | 1196 | - |
-| SPECIES_MINIOR_METEOR_INDIGO | 1197 | - |
-| SPECIES_MINIOR_METEOR_VIOLET | 1198 | - |
-| SPECIES_MINIOR_CORE_RED | 1199 | - |
-| SPECIES_MINIOR_CORE_ORANGE | 1200 | - |
-| SPECIES_MINIOR_CORE_YELLOW | 1201 | - |
-| SPECIES_MINIOR_CORE_GREEN | 1202 | - |
-| SPECIES_MINIOR_CORE_BLUE | 1203 | - |
-| SPECIES_MINIOR_CORE_INDIGO | 1204 | - |
-| SPECIES_MINIOR_CORE_VIOLET | 1205 | - |
-| SPECIES_ALCREMIE_STRAWBERRY_RUBY_CREAM | 1216 | - |
-| SPECIES_ALCREMIE_STRAWBERRY_MATCHA_CREAM | 1217 | - |
-| SPECIES_ALCREMIE_STRAWBERRY_MINT_CREAM | 1218 | - |
-| SPECIES_ALCREMIE_STRAWBERRY_LEMON_CREAM | 1219 | - |
-| SPECIES_ALCREMIE_STRAWBERRY_SALTED_CREAM | 1220 | - |
-| SPECIES_ALCREMIE_STRAWBERRY_RUBY_SWIRL | 1221 | - |
-| SPECIES_ALCREMIE_STRAWBERRY_CARAMEL_SWIRL | 1222 | - |
-| SPECIES_ALCREMIE_STRAWBERRY_RAINBOW_SWIRL | 1223 | - |
 | SPECIES_ALCREMIE_BERRY_VANILLA_CREAM | 1235 | - |
 | SPECIES_ALCREMIE_BERRY_RUBY_CREAM | 1236 | - |
 | SPECIES_ALCREMIE_BERRY_MATCHA_CREAM | 1237 | - |
@@ -103,69 +80,18 @@ Pokemon Showdown smogon/sprites src/sprites/gen5 against the game's 1572 species
 | SPECIES_ALCREMIE_RIBBON_RUBY_SWIRL | 1286 | - |
 | SPECIES_ALCREMIE_RIBBON_CARAMEL_SWIRL | 1287 | - |
 | SPECIES_ALCREMIE_RIBBON_RAINBOW_SWIRL | 1288 | - |
-| SPECIES_OINKOLOGNE_M | 1299 | - |
 | SPECIES_OINKOLOGNE_F | 1300 | - |
 | SPECIES_PAWMO | 1306 | - |
-| SPECIES_MAUSHOLD_THREE | 1309 | - |
-| SPECIES_SQUAWKABILLY_GREEN | 1316 | - |
 | SPECIES_NACLSTACK | 1321 | - |
 | SPECIES_WATTREL | 1328 | - |
 | SPECIES_TOEDSCRUEL | 1337 | - |
 | SPECIES_RELLOR | 1341 | - |
 | SPECIES_RABSCA | 1342 | - |
-| SPECIES_PALAFIN_ZERO | 1352 | - |
-| SPECIES_TATSUGIRI_CURLY | 1367 | - |
 | SPECIES_FARIGIRAF | 1372 | - |
-| SPECIES_DUDUNSPARCE_TWO_SEGMENT | 1373 | - |
-| SPECIES_GIMMIGHOUL_CHEST | 1391 | - |
 | SPECIES_POLTCHAGEIST_COUNTERFEIT | 1409 | - |
 | SPECIES_POLTCHAGEIST_ARTISAN | 1410 | - |
-| SPECIES_SINISTCHA_UNREMARKABLE | 1411 | - |
-| SPECIES_OGERPON_TEAL | 1416 | - |
 | SPECIES_IRON_CROWN | 1430 | - |
-| SPECIES_TERAPAGOS_NORMAL | 1431 | - |
 | SPECIES_LUGIA_SHADOW | 1435 | - |
-| SPECIES_MOTHIM_SANDY | 1436 | - |
-| SPECIES_MOTHIM_TRASH | 1437 | - |
-| SPECIES_SCATTERBUG_POLAR | 1438 | - |
-| SPECIES_SCATTERBUG_TUNDRA | 1439 | - |
-| SPECIES_SCATTERBUG_CONTINENTAL | 1440 | - |
-| SPECIES_SCATTERBUG_GARDEN | 1441 | - |
-| SPECIES_SCATTERBUG_ELEGANT | 1442 | - |
-| SPECIES_SCATTERBUG_MEADOW | 1443 | - |
-| SPECIES_SCATTERBUG_MODERN | 1444 | - |
-| SPECIES_SCATTERBUG_MARINE | 1445 | - |
-| SPECIES_SCATTERBUG_ARCHIPELAGO | 1446 | - |
-| SPECIES_SCATTERBUG_HIGH_PLAINS | 1447 | - |
-| SPECIES_SCATTERBUG_SANDSTORM | 1448 | - |
-| SPECIES_SCATTERBUG_RIVER | 1449 | - |
-| SPECIES_SCATTERBUG_MONSOON | 1450 | - |
-| SPECIES_SCATTERBUG_SAVANNA | 1451 | - |
-| SPECIES_SCATTERBUG_SUN | 1452 | - |
-| SPECIES_SCATTERBUG_OCEAN | 1453 | - |
-| SPECIES_SCATTERBUG_JUNGLE | 1454 | - |
-| SPECIES_SCATTERBUG_FANCY | 1455 | - |
-| SPECIES_SCATTERBUG_POKEBALL | 1456 | - |
-| SPECIES_SPEWPA_POLAR | 1457 | - |
-| SPECIES_SPEWPA_TUNDRA | 1458 | - |
-| SPECIES_SPEWPA_CONTINENTAL | 1459 | - |
-| SPECIES_SPEWPA_GARDEN | 1460 | - |
-| SPECIES_SPEWPA_ELEGANT | 1461 | - |
-| SPECIES_SPEWPA_MEADOW | 1462 | - |
-| SPECIES_SPEWPA_MODERN | 1463 | - |
-| SPECIES_SPEWPA_MARINE | 1464 | - |
-| SPECIES_SPEWPA_ARCHIPELAGO | 1465 | - |
-| SPECIES_SPEWPA_HIGH_PLAINS | 1466 | - |
-| SPECIES_SPEWPA_SANDSTORM | 1467 | - |
-| SPECIES_SPEWPA_RIVER | 1468 | - |
-| SPECIES_SPEWPA_MONSOON | 1469 | - |
-| SPECIES_SPEWPA_SAVANNA | 1470 | - |
-| SPECIES_SPEWPA_SUN | 1471 | - |
-| SPECIES_SPEWPA_OCEAN | 1472 | - |
-| SPECIES_SPEWPA_JUNGLE | 1473 | - |
-| SPECIES_SPEWPA_FANCY | 1474 | - |
-| SPECIES_SPEWPA_POKEBALL | 1475 | - |
-| SPECIES_MIMIKYU_TOTEM_DISGUISED | 1481 | - |
 | SPECIES_CLEFABLE_MEGA | 1524 | - |
 | SPECIES_STARMIE_MEGA | 1526 | - |
 | SPECIES_MEGANIUM_MEGA | 1528 | - |
