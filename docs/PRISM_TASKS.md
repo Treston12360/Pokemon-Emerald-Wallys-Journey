@@ -260,13 +260,20 @@ anything until we have a finished product"
    Leaf) - use them, or keep today's? (Your answer named Hoenn trainers only.)
 2. Trainer pictures stay still (Black/White's trainers are animated in the DS games, the files here are stills) - keep
    them still, or give them the same script-made breathing as the still Pokemon?
-3. Pokemon with no Black/White picture (201, docs/prism_reports/2026-11-29_bw_coverage.md) keep the game's own sprite.
-   Many are forms that look the same as a form that has one: Greninja (Battle Bond), Zygarde (Power Construct),
-   Rockruff (Own Tempo), Vivillon Meadow (= Showdown's plain Vivillon), Minior's Meteor colours (one shell), all 19
-   Scatterbug and Spewpa patterns (they look the same), Mothim Sandy/Trash. Use the matching picture for those?
-   The rest (Furfrou trims, Alcremie flavours, Minior cores, Gen 9 Pawmo, Nacli line, Wattrel, Toedscruel, Rellor,
-   Rabsca, Farigiraf, Dudunsparce 2, Gimmighoul chest, Poltchageist/Sinistcha, Ogerpon Teal, Iron Crown, Terapagos,
-   shadow Lugia, totem Mimikyu, the new Megas): keep the game's own, or something else?
+3. Pokemon with no Black/White picture (202, docs/prism_reports/2026-11-29_bw_coverage.md) keep the game's own sprite.
+   (a) Found under other names on a closer look (2026-12-01 night) - Showdown's picture of that very form, only named
+   differently (picture Q3_found_under_other_names.png: the game's picture | the Black-White one): Minior's 7 cores
+   and its 6 other meteor colours (one shell picture, as the game uses), Xerneas' Active mode, Totem Mimikyu, Ogerpon
+   (Teal), Terapagos (Normal), Dudunsparce (two segments), Gimmighoul (chest), Sinistcha (Unremarkable), Palafin
+   (Zero), Tatsugiri (Curly), Squawkabilly (Green), Maushold (family of three), Oinkologne (male), Zygarde 10% and 50%
+   with Power Construct / Aura Break (same look), Rockruff (Own Tempo), Greninja (Battle Bond), Vivillon (Meadow),
+   Mothim (Sandy, Trash), all Scatterbug and Spewpa patterns (the game also uses one picture for each of these), and
+   Alcremie with the strawberry sweet in its 8 other creams. Use them?
+   (b) Really missing: Furfrou's trims, Alcremie's other sweets, female Oinkologne, Pawmo, Naclstack, Wattrel,
+   Toedscruel, Rellor, Rabsca, Farigiraf, Poltchageist (both forms), Iron Crown,
+   shadow Lugia, spiky-eared Pichu (it had the ordinary Pichu's picture by mistake - fixed, picture 18), the new Megas:
+   keep the game's own, or something else?
+   (Also fixed: Galarian Darmanitan and Minior's meteor form had the wrong Black-White picture - pictures 16-17.)
 4. Cries (from 2026-11-29 18:3x, video 43): Showdown's DS-quality cries vs today's GBA ones - which?
 5. Trainer picture size: each Black-White picture is drawn as tall as today's picture (the rule your mock-ups set for
    the Pokemon). A pose with a raised arm (Kyledove's youngster) then looks smaller than its neighbours. Keep that, or
