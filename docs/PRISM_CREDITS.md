@@ -37,7 +37,11 @@ Every picture, its file, artist and terms: docs/prism_reports/2026-12-01_trainer
   Terms: credit; "please do not edit/recolour/splice my sprites" - used as they are.
 - **duncapham** (DeviantArt; Drake's base by **IceJkai**): Drake, female triathletes (bike, running), old couple,
   crush girl, crush kin, cue ball, engineer, gamer, painter, rocker, tamer. "It's free to use, but remember to credit me".
+  Crush girl and cue ball: their plain background made see-through (Brennan 2026-12-02), the figures unchanged.
 - **Pokémon Showdown's trainer sprites** (artists from Showdown's sprites/trainers index; "Credit must be given to the
   appropriate artist if used elsewhere. DO NOT EDIT without permission." - used as they are): **kyledove** (Magma
-  grunts, Tabitha, Matt, Hex Maniac, the six Frontier Brains Brandon, Greta, Lucy, Noland, Spenser, Tucker),
-  **hyo-oppa** (Maxie), **Brumirage** (Phoebe), **Grapo** (Glacia); Sis and Bro (official).
+  grunts, Tabitha, Matt, Hex Maniac, the six Frontier Brains Brandon, Greta, Lucy, Noland, Spenser, Tucker; Archie
+  (archie-usum), May and May's R/S outfit (may-e), Prof. Oak (oak), Channeler (channeler-lgpe), Leaf (leaf-masters)),
+  **hyo-oppa** (Maxie; Brendan and Brendan's R/S outfit (brendan-e)), **Brumirage** (Phoebe; Lorelei (lorelei-lgpe),
+  Agatha (agatha-lgpe)), **Grapo** (Glacia); Sis and Bro (official).
+  Brennan 2026-12-02: he has the OK from Kyledove and Showdown to animate their trainer pictures.

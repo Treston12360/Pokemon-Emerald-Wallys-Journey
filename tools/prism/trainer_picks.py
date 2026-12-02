@@ -130,6 +130,16 @@ for n, f in [('magma_grunt_m', 'magmagrunt-rse'), ('magma_grunt_f', 'magmagruntf
     pick(n, 'sd', f, SD_CREDIT.get(f, 'Nintendo/Game Freak (official; no artist listed)'),
          'Pokemon Showdown trainer sprites: "Credit must be given to the appropriate artist ... DO NOT EDIT without permission."')
 
+# 6. Brennan 2026-12-02 (on the overnight review): "All picture options - B is fine" (Archie kyledove USUM, Brendan
+#    brendan-e, May may-e); "Ruby/Sapphire - use Emerald outfit for the Hoenn region" (the R/S-outfit pictures get the
+#    same Emerald ones); "Kanto - use the showdown ones".
+for n, f in [('aqua_leader_archie', 'archie-usum'), ('brendan', 'brendan-e'), ('may', 'may-e'),
+             ('brendan_rs', 'brendan-e'), ('may_rs', 'may-e'), ('elite_four_lorelei_frlg', 'lorelei-lgpe'),
+             ('elite_four_agatha_frlg', 'agatha-lgpe'), ('professor_oak_frlg', 'oak'), ('channeler_frlg', 'channeler-lgpe'),
+             ('leaf', 'leaf-masters')]:
+    pick(n, 'sd', f, SD_CREDIT.get(f, 'Nintendo/Game Freak (official; no artist listed)'),
+         'Pokemon Showdown trainer sprites: "Credit must be given to the appropriate artist ... DO NOT EDIT without permission."')
+
 HELD = {'aqua_leader_archie': 'Archie: Showdown archie-gen6 (Brumirage) or archie-usum (kyledove) - Brennan to see both',
         'brendan': 'Brendan: Showdown brendan (hyo-oppa) or brendan-e (kyledove) - Brennan to see both',
         'brendan_rs': 'Brendan (R/S outfit): Showdown brendan-rs (kyledove) - with the Brendan question',
@@ -139,6 +149,47 @@ HELD = {'aqua_leader_archie': 'Archie: Showdown archie-gen6 (Brumirage) or archi
         'elite_four_agatha_frlg': 'Agatha: Showdown agatha-lgpe (Brumirage) - Kanto',
         'professor_oak_frlg': 'Oak: Showdown oak - Kanto', 'channeler_frlg': 'Channeler: Showdown channeler-lgpe - Kanto',
         'leaf': 'Leaf: Showdown leaf-masters (kyledove) - Kanto'}
+
+# duncapham pictures drawn on a plain coloured square. Brennan 2026-12-02: "Make sure there is no background ... It
+# needs to be only her player sprite" (crush girl), "no background only player sprite" (cue ball).
+DUNC_BACKGROUND = ('crushgirl', 'cueball')
+
+def no_background(im):
+    """the plain background (the corner colour, everywhere it touches the edge) made see-through; the figure untouched"""
+    a = np.array(im)
+    h, w = a.shape[:2]
+    bg = a[0, 0].copy()
+    seen = np.zeros((h, w), bool)
+    todo = [(y, x) for y in range(h) for x in (0, w - 1)] + [(y, x) for x in range(w) for y in (0, h - 1)]
+    while todo:
+        y, x = todo.pop()
+        if 0 <= y < h and 0 <= x < w and not seen[y, x] and (a[y, x] == bg).all():
+            seen[y, x] = True
+            todo += [(y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)]
+    a[seen] = 0
+    # a tiny stray mark left floating in the old background (crush girl has a 2-pixel one
+    # beside her, almost the background colour) goes too: any piece of 4 pixels or fewer
+    # that touches nothing else
+    solid = a[:, :, 3] > 0
+    done = np.zeros((h, w), bool)
+    for y0 in range(h):
+        for x0 in range(w):
+            if solid[y0, x0] and not done[y0, x0]:
+                piece, todo = [], [(y0, x0)]
+                done[y0, x0] = True
+                while todo:
+                    y, x = todo.pop()
+                    piece.append((y, x))
+                    for dy in (-1, 0, 1):
+                        for dx in (-1, 0, 1):
+                            yy, xx = y + dy, x + dx
+                            if 0 <= yy < h and 0 <= xx < w and solid[yy, xx] and not done[yy, xx]:
+                                done[yy, xx] = True
+                                todo.append((yy, xx))
+                if len(piece) <= 4:
+                    for y, x in piece:
+                        a[y, x] = 0
+    return Image.fromarray(a)
 
 def game_pic(n):
     g = Image.open(os.path.join(REPO, 'graphics/trainers/front_pics', n + '.png')); g.info['transparency'] = 0
@@ -182,7 +233,10 @@ def load(kind, src):
         im = Image.open(os.path.join(KD, src + '.png')); im.info['transparency'] = 0
         return im.convert('RGBA'), 'copied (drawn 2x: shown at half size)'
     if kind == 'dunc':
-        return Image.open(os.path.join(DC, src + '.png')).convert('RGBA'), 'copied'
+        im = Image.open(os.path.join(DC, src + '.png')).convert('RGBA')
+        if src in DUNC_BACKGROUND:
+            return no_background(im), 'copied, its plain background made see-through (Brennan 2026-12-02)'
+        return im, 'copied'
     if kind == 'sd':
         return Image.open(os.path.join(SD, src + '.png')).convert('RGBA'), 'copied'
     raise ValueError(kind)

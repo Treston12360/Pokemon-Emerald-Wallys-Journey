@@ -1,15 +1,15 @@
 # Black-White trainer battle pictures - what each uses (157 pictures)
 
-HELD 10 | KEEP 4 | dunc 12 | kyle 45 | pair 1 | sd 15 | sheet 13 | smog 57
+KEEP 4 | dunc 12 | kyle 45 | pair 1 | sd 25 | sheet 13 | smog 57
 
 | picture | source | file | artist / credit | how | terms |
 |---|---|---|---|---|---|
-| brendan | HELD |  | Brendan: Showdown brendan (hyo-oppa) or brendan-e (kyledove) - Brennan to see both | today's picture stays |  |
-| may | HELD |  | May: Showdown may (hyo-oppa) or may-e (kyledove) - Brennan to see both | today's picture stays |  |
+| brendan | sd | brendan-e | hyo-oppa | copied | Pokemon Showdown trainer sprites: "Credit must be given to the appropriate artist ... DO NOT EDIT without permission." |
+| may | sd | may-e | kyledove | copied | Pokemon Showdown trainer sprites: "Credit must be given to the appropriate artist ... DO NOT EDIT without permission." |
 | red | sheet | 162 | Nintendo/Game Freak (official B2W2), rip redblueyellow | cut out of panel 162 | Pokemon Black 2/White 2 trainer sheet, ripped by redblueyellow (The Spriters Resource; "No credit needed.") |
-| leaf | HELD |  | Leaf: Showdown leaf-masters (kyledove) - Kanto | today's picture stays |  |
-| brendan_rs | HELD |  | Brendan (R/S outfit): Showdown brendan-rs (kyledove) - with the Brendan question | today's picture stays |  |
-| may_rs | HELD |  | May (R/S outfit): Showdown may-rs (kyledove) - with the May question | today's picture stays |  |
+| leaf | sd | leaf-masters | kyledove | copied | Pokemon Showdown trainer sprites: "Credit must be given to the appropriate artist ... DO NOT EDIT without permission." |
+| brendan_rs | sd | brendan-e | hyo-oppa | copied | Pokemon Showdown trainer sprites: "Credit must be given to the appropriate artist ... DO NOT EDIT without permission." |
+| may_rs | sd | may-e | kyledove | copied | Pokemon Showdown trainer sprites: "Credit must be given to the appropriate artist ... DO NOT EDIT without permission." |
 | wally | smog | noncanonical/trainers/gen6/omegaruby-alphasapphire/Wally.png | fan-made, smogon/sprites noncanonical | copied | Smogon sprite project: free for non-profit use, credit required |
 | steven | smog | canonical/trainers/gen5/black2-white2/Steven.png | Nintendo/Game Freak (official B2W2) | copied | Pokemon Black/White / Black 2/White 2 (Nintendo/Game Freak), via smogon/sprites |
 | hiker | smog | canonical/trainers/gen5/black-white/Hiker.png | Nintendo/Game Freak (official BW/B2W2, same class) | copied | Pokemon Black/White / Black 2/White 2 (Nintendo/Game Freak), via smogon/sprites |
@@ -25,7 +25,7 @@ HELD 10 | KEEP 4 | dunc 12 | kyle 45 | pair 1 | sd 15 | sheet 13 | smog 57
 | aqua_admin_m | sd | matt | kyledove | copied | Pokemon Showdown trainer sprites: "Credit must be given to the appropriate artist ... DO NOT EDIT without permission." |
 | black_belt | smog | canonical/trainers/gen5/black-white/Blackbelt.png | Nintendo/Game Freak (official BW/B2W2, same class) | copied | Pokemon Black/White / Black 2/White 2 (Nintendo/Game Freak), via smogon/sprites |
 | aqua_admin_f | smog | noncanonical/trainers/gen6/omegaruby-alphasapphire/Shelly.png | fan-made, smogon/sprites noncanonical | copied | Smogon sprite project: free for non-profit use, credit required |
-| aqua_leader_archie | HELD |  | Archie: Showdown archie-gen6 (Brumirage) or archie-usum (kyledove) - Brennan to see both | today's picture stays |  |
+| aqua_leader_archie | sd | archie-usum | kyledove | copied | Pokemon Showdown trainer sprites: "Credit must be given to the appropriate artist ... DO NOT EDIT without permission." |
 | hex_maniac | sd | hexmaniac-gen6 | kyledove | copied | Pokemon Showdown trainer sprites: "Credit must be given to the appropriate artist ... DO NOT EDIT without permission." |
 | aroma_lady | kyle | AROMALADY | Kyledove | copied (drawn 2x: shown at half size) | Kyledove "ORAS Trainer Class Sprites" (Eevee Expo 853): credit; "please do not edit/recolour/splice my sprites" |
 | ruin_maniac | kyle | RUINMANIAC | Kyledove | copied (drawn 2x: shown at half size) | Kyledove "ORAS Trainer Class Sprites" (Eevee Expo 853): credit; "please do not edit/recolour/splice my sprites" |
@@ -111,7 +111,7 @@ HELD 10 | KEEP 4 | dunc 12 | kyle 45 | pair 1 | sd 15 | sheet 13 | smog 57
 | engineer_frlg | dunc | engineer | duncapham | copied | duncapham (DeviantArt): "It's free to use, but remember to credit me" |
 | fisherman_frlg | smog | canonical/trainers/gen5/black-white/Fisherman.png | Nintendo/Game Freak (official BW/B2W2, same class) | copied | Pokemon Black/White / Black 2/White 2 (Nintendo/Game Freak), via smogon/sprites |
 | swimmer_m_frlg | smog | canonical/trainers/gen5/black-white/Swimmer.png | Nintendo/Game Freak (official BW/B2W2, same class) | copied | Pokemon Black/White / Black 2/White 2 (Nintendo/Game Freak), via smogon/sprites |
-| cue_ball_frlg | dunc | cueball | duncapham | copied | duncapham (DeviantArt): "It's free to use, but remember to credit me" |
+| cue_ball_frlg | dunc | cueball | duncapham | copied, its plain background made see-through (Brennan 2026-12-02) | duncapham (DeviantArt): "It's free to use, but remember to credit me" |
 | gamer_frlg | dunc | gamer | duncapham | copied | duncapham (DeviantArt): "It's free to use, but remember to credit me" |
 | beauty_frlg | smog | canonical/trainers/gen5/black2-white2/Beauty.png | Nintendo/Game Freak (official BW/B2W2, same class) | copied | Pokemon Black/White / Black 2/White 2 (Nintendo/Game Freak), via smogon/sprites |
 | swimmer_f_frlg | smog | canonical/trainers/gen5/black-white/Swimmer~F.png | Nintendo/Game Freak (official BW/B2W2, same class) | copied | Pokemon Black/White / Black 2/White 2 (Nintendo/Game Freak), via smogon/sprites |
@@ -127,9 +127,9 @@ HELD 10 | KEEP 4 | dunc 12 | kyle 45 | pair 1 | sd 15 | sheet 13 | smog 57
 | rocket_grunt_m_frlg | smog | canonical/trainers/gen4/heartgold-soulsilver/Rocket_Grunt.png | Nintendo/Game Freak (official DS Gen 4) | copied | Pokemon Diamond/Pearl / HeartGold/SoulSilver (Nintendo/Game Freak), via smogon/sprites |
 | cool_trainer_m_frlg | smog | canonical/trainers/gen5/black-white/Ace_Trainer.png | Nintendo/Game Freak (official BW/B2W2, same class) | copied | Pokemon Black/White / Black 2/White 2 (Nintendo/Game Freak), via smogon/sprites |
 | cool_trainer_f_frlg | smog | canonical/trainers/gen5/black-white/Ace_Trainer~F.png | Nintendo/Game Freak (official BW/B2W2, same class) | copied | Pokemon Black/White / Black 2/White 2 (Nintendo/Game Freak), via smogon/sprites |
-| elite_four_lorelei_frlg | HELD |  | Lorelei: Showdown lorelei-lgpe (Brumirage) - Kanto; his answer named Hoenn only | today's picture stays |  |
+| elite_four_lorelei_frlg | sd | lorelei-lgpe | Brumirage | copied | Pokemon Showdown trainer sprites: "Credit must be given to the appropriate artist ... DO NOT EDIT without permission." |
 | elite_four_bruno_frlg | smog | canonical/trainers/gen4/heartgold-soulsilver/Bruno.png | Nintendo/Game Freak (official DS Gen 4) | copied | Pokemon Diamond/Pearl / HeartGold/SoulSilver (Nintendo/Game Freak), via smogon/sprites |
-| elite_four_agatha_frlg | HELD |  | Agatha: Showdown agatha-lgpe (Brumirage) - Kanto | today's picture stays |  |
+| elite_four_agatha_frlg | sd | agatha-lgpe | Brumirage | copied | Pokemon Showdown trainer sprites: "Credit must be given to the appropriate artist ... DO NOT EDIT without permission." |
 | elite_four_lance_frlg | sheet | 127 | Nintendo/Game Freak (official B2W2), rip redblueyellow | cut out of panel 127 | Pokemon Black 2/White 2 trainer sheet, ripped by redblueyellow (The Spriters Resource; "No credit needed.") |
 | leader_brock_frlg | sheet | 91 | Nintendo/Game Freak (official B2W2), rip redblueyellow | cut out of panel 91 | Pokemon Black 2/White 2 trainer sheet, ripped by redblueyellow (The Spriters Resource; "No credit needed.") |
 | leader_misty_frlg | sheet | 92 | Nintendo/Game Freak (official B2W2), rip redblueyellow | cut out of panel 92 | Pokemon Black 2/White 2 trainer sheet, ripped by redblueyellow (The Spriters Resource; "No credit needed.") |
@@ -141,16 +141,16 @@ HELD 10 | KEEP 4 | dunc 12 | kyle 45 | pair 1 | sd 15 | sheet 13 | smog 57
 | gentleman_frlg | smog | canonical/trainers/gen5/black-white/Gentleman.png | Nintendo/Game Freak (official BW/B2W2, same class) | copied | Pokemon Black/White / Black 2/White 2 (Nintendo/Game Freak), via smogon/sprites |
 | rival_late_frlg | sheet | 126 | Nintendo/Game Freak (official B2W2), rip redblueyellow | cut out of panel 126 | Pokemon Black 2/White 2 trainer sheet, ripped by redblueyellow (The Spriters Resource; "No credit needed.") |
 | champion_rival_frlg | sheet | 126 | Nintendo/Game Freak (official B2W2), rip redblueyellow | cut out of panel 126 | Pokemon Black 2/White 2 trainer sheet, ripped by redblueyellow (The Spriters Resource; "No credit needed.") |
-| channeler_frlg | HELD |  | Channeler: Showdown channeler-lgpe - Kanto | today's picture stays |  |
+| channeler_frlg | sd | channeler-lgpe | kyledove | copied | Pokemon Showdown trainer sprites: "Credit must be given to the appropriate artist ... DO NOT EDIT without permission." |
 | twins_frlg | smog | canonical/trainers/gen5/black-white/Twins.png | Nintendo/Game Freak (official BW/B2W2, same class) | copied | Pokemon Black/White / Black 2/White 2 (Nintendo/Game Freak), via smogon/sprites |
 | cool_couple_frlg | KEEP |  |  | today's picture stays |  |
 | young_couple_frlg | smog | canonical/trainers/gen4/diamond-pearl/Young_Couple.png | Nintendo/Game Freak (official DS Gen 4) | copied | Pokemon Diamond/Pearl / HeartGold/SoulSilver (Nintendo/Game Freak), via smogon/sprites |
 | crush_kin_frlg | dunc | crushkin | duncapham | copied | duncapham (DeviantArt): "It's free to use, but remember to credit me" |
 | sis_and_bro_frlg | KEEP |  |  | today's picture stays |  |
-| professor_oak_frlg | HELD |  | Oak: Showdown oak - Kanto | today's picture stays |  |
+| professor_oak_frlg | sd | oak | kyledove | copied | Pokemon Showdown trainer sprites: "Credit must be given to the appropriate artist ... DO NOT EDIT without permission." |
 | rocket_grunt_f_frlg | smog | canonical/trainers/gen4/heartgold-soulsilver/Rocket_Grunt~F.png | Nintendo/Game Freak (official DS Gen 4) | copied | Pokemon Diamond/Pearl / HeartGold/SoulSilver (Nintendo/Game Freak), via smogon/sprites |
 | psychic_f_frlg | smog | canonical/trainers/gen5/black-white/Psychic~F.png | Nintendo/Game Freak (official BW/B2W2, same class) | copied | Pokemon Black/White / Black 2/White 2 (Nintendo/Game Freak), via smogon/sprites |
-| crush_girl_frlg | dunc | crushgirl | duncapham | copied | duncapham (DeviantArt): "It's free to use, but remember to credit me" |
+| crush_girl_frlg | dunc | crushgirl | duncapham | copied, its plain background made see-through (Brennan 2026-12-02) | duncapham (DeviantArt): "It's free to use, but remember to credit me" |
 | tuber_f_frlg | smog | canonical/trainers/gen4/diamond-pearl/Tuber~F.png | Nintendo/Game Freak (official DS Gen 4) | copied | Pokemon Diamond/Pearl / HeartGold/SoulSilver (Nintendo/Game Freak), via smogon/sprites |
 | pokemon_breeder_frlg | smog | canonical/trainers/gen5/black-white/Poke__0301mon_Breeder~F.png | Nintendo/Game Freak (official BW/B2W2, same class) | copied | Pokemon Black/White / Black 2/White 2 (Nintendo/Game Freak), via smogon/sprites |
 | pokemon_ranger_m_frlg | smog | canonical/trainers/gen5/black-white/Poke__0301mon_Ranger.png | Nintendo/Game Freak (official BW/B2W2, same class) | copied | Pokemon Black/White / Black 2/White 2 (Nintendo/Game Freak), via smogon/sprites |

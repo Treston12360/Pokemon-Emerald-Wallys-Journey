@@ -2,6 +2,7 @@ t~aqua_admin_f 56 76 1 0
 t~aqua_admin_m 80 80 1 0
 t~aqua_grunt_f 160 160 1 0
 t~aqua_grunt_m 160 160 1 0
+t~aqua_leader_archie 80 80 1 0
 t~arena_tycoon_greta 80 80 1 0
 t~aroma_lady 160 160 1 0
 t~aroma_lady_frlg 50 78 1 0
@@ -13,6 +14,8 @@ t~bird_keeper 160 160 1 0
 t~bird_keeper_frlg 42 78 1 0
 t~black_belt 52 78 1 0
 t~black_belt_frlg 52 78 1 0
+t~brendan 80 80 1 0
+t~brendan_rs 80 80 1 0
 t~bug_catcher 160 160 1 0
 t~bug_catcher_frlg 54 76 1 0
 t~bug_maniac 160 160 1 0
@@ -21,6 +24,7 @@ t~camper 160 160 1 0
 t~camper_frlg 50 78 1 0
 t~champion_rival_frlg 38 81 1 0
 t~champion_wallace 76 78 1 0
+t~channeler_frlg 80 80 1 0
 t~collector 160 160 1 0
 t~cool_trainer_f_frlg 50 80 1 0
 t~cool_trainer_m_frlg 30 80 1 0
@@ -33,10 +37,12 @@ t~cycling_triathlete_f 80 80 1 0
 t~cycling_triathlete_m 160 160 1 0
 t~dome_ace_tucker 80 80 1 0
 t~dragon_tamer 160 160 1 0
+t~elite_four_agatha_frlg 80 80 1 0
 t~elite_four_bruno_frlg 70 70 1 0
 t~elite_four_drake 80 80 1 0
 t~elite_four_glacia 80 80 1 0
 t~elite_four_lance_frlg 38 82 1 0
+t~elite_four_lorelei_frlg 80 80 1 0
 t~elite_four_phoebe 80 80 1 0
 t~elite_four_sidney 44 70 1 0
 t~engineer_frlg 80 80 1 0
@@ -76,10 +82,13 @@ t~leader_sabrina_frlg 56 80 1 0
 t~leader_tate_and_liza 77 66 1 0
 t~leader_wattson 44 74 1 0
 t~leader_winona 42 76 1 0
+t~leaf 80 80 1 0
 t~magma_admin 80 80 1 0
 t~magma_grunt_f 80 80 1 0
 t~magma_grunt_m 80 80 1 0
 t~magma_leader_maxie 80 80 1 0
+t~may 80 80 1 0
+t~may_rs 80 80 1 0
 t~ninja_boy 160 160 1 0
 t~old_couple 80 80 1 0
 t~painter_frlg 80 80 1 0
@@ -99,6 +108,7 @@ t~pokemon_ranger_f 160 160 1 0
 t~pokemon_ranger_f_frlg 46 78 1 0
 t~pokemon_ranger_m 160 160 1 0
 t~pokemon_ranger_m_frlg 56 78 1 0
+t~professor_oak_frlg 80 80 1 0
 t~psychic_f 48 78 1 0
 t~psychic_f_frlg 48 78 1 0
 t~psychic_m 42 78 1 0

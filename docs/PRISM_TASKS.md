@@ -321,3 +321,21 @@ requirements - so P4 cries go ahead.)
    full-colour sprite support) rather than drop a colour. With the same Black-White option (and then rename the
    row, e.g. "Sprites: Now / Black-White")? OK to start with Nate and Rosa (walk, run, bike, surf, fishing, HM)?
 
+## Brennan's answers, 2026-12-02 (comments on the review page; full words in WALLY_JOURNEY_OWNER_REQUIREMENTS.md)
+1. "All picture options - B is fine" (Archie archie-usum, Brendan brendan-e, May may-e); "Ruby/Sapphire - use Emerald
+   outfit for the Hoenn region" (brendan_rs/may_rs get brendan-e/may-e too); "Kanto - use the showdown ones"
+   (lorelei-lgpe, agatha-lgpe, oak, channeler-lgpe, leaf-masters). Crush girl and cue ball: no background, only the
+   person. **Done 2026-12-02** (trainer_picks.py section 6 + no_background(): the plain background colour touching the
+   edge and a 2-pixel stray mark beside the crush girl made see-through; the figures untouched).
+2. Animate the Kyledove/Showdown trainer pictures (he has their OK), or else a video of them breathing for his yes/no.
+   No animation frames exist for these stills and Claude draws no new art -> breathing video.
+3. Use Showdown's pictures where they fit the right Pokemon (3a: yes); look online for the rest and send links (he
+   downloads them).
+4. Try B (one scale).
+5. Keep the other screens; Black-White on all of them.
+6. Look for back pictures for the player outfits.
+7. DiegoWT overworld sprites: yes, full colour (don't drop a colour), start with them and OK to do the rest.
+Also: kept trainers (no pick) - research, else carry on; "All cries should only be showdowns cries for all pokemon"
+(asked: also with the option on Now?); "Check all sprites ... black/white" - checked, not swapped (Now = the game's
+own Gen 4/5-style art), asked whether the back pictures stay Showdown's (picture S1_not_swapped_which_file.png).
+
