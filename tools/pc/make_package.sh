@@ -32,6 +32,8 @@ cp -r pc_data/sounds "$D/sounds"      # POL-64: recorded rain and thunder (sound
 # Project Prism: Pokemon Showdown's Black/White battle sprites (Options > Pokemon Sprites: Black-White), made by
 # tools/prism/bw_fetch.sh; without them that option shows the game's own sprites
 if [ -f build/prism/gen5/index.txt ]; then mkdir -p "$D/prism" && cp -rL build/prism/gen5 "$D/prism/gen5"; fi
+# Project Prism P4: Pokemon Showdown's cries for the same option, made by tools/prism/cries_fetch.sh
+if [ -d build/prism/cries ]; then mkdir -p "$D/prism" && cp -rL build/prism/cries "$D/prism/cries"; fi
 printf '@echo off\r\ncd /d "%%~dp0"\r\nset WJPC_3D=1\r\nstart "" WallysJourney.exe\r\n' > "$D/Play in 3D.bat"
 cat > "$D/README.txt" <<'R'
 Pokemon Emerald: Wally's Journey (Windows)

@@ -348,8 +348,68 @@ struct WaveData
     s8 data[1]; // samples
 };
 
+#ifdef PORTABLE
+// Project Prism P4: a 16-bit sample - Pokemon Showdown's cry recordings (src/platform/prism_cries.c, WaveData.type
+// PRISM_WAVE_S16, one silent sample before and after the recording). Played like the 8-bit ones below (same rate,
+// envelope, reverse, blend between samples); 16-bit values / 256 = the 8-bit scale. Cries do not loop.
+#define PRISM_WAVE_S16 0x5316
+static void GeneratePrismS16Audio(struct MixerSource *chan, struct WaveData *wav, s8 *current, float *outBuffer,
+                                  u16 samplesPerFrame, float sampleRateReciprocal, s32 samplesLeftInWav, signed envR,
+                                  signed envL)
+{
+    s16 *base = (s16 *)wav->data + 1;
+    s16 *cur;
+    bool32 reverse = (chan->type & 0x10) != 0;
+    float finePos = chan->fw, step = chan->freq * sampleRateReciprocal, b, m;
+
+    if ((chan->status & 0x20) == 0)
+    {
+        // first time: `current` is wav->data + the start offset in samples (TickEnvelope)
+        s32 start = (s32)(current - wav->data);
+        chan->status |= 0x20;
+        cur = reverse ? base + ((s32)wav->size - start) : base + start;
+        if (reverse)
+            cur -= 1;
+    }
+    else
+        cur = (s16 *)current;
+    b = cur[0];
+    m = (reverse ? cur[-1] : cur[1]) - b;
+    for (u16 i = 0; i < samplesPerFrame; i++, outBuffer += 2)
+    {
+        float sample = (finePos * m + b) / 256.0f;
+        outBuffer[1] += (sample * envR) / 32768.0f;
+        outBuffer[0] += (sample * envL) / 32768.0f;
+        finePos += step;
+        s32 adv = (s32)finePos;
+        if (adv != 0)
+        {
+            finePos -= adv;
+            samplesLeftInWav -= adv;
+            if (samplesLeftInWav <= 0)
+            {
+                chan->status = 0;
+                return;
+            }
+            cur += reverse ? -adv : adv;
+            b = cur[0];
+            m = (reverse ? cur[-1] : cur[1]) - b;
+        }
+    }
+    chan->fw = finePos;
+    chan->ct = samplesLeftInWav;
+    chan->current = (s8 *)cur;
+}
+#endif
+
 void GeneratePokemonSampleAudio(struct SoundMixerState *mixer, struct MixerSource *chan, s8 *current, float *outBuffer, u16 samplesPerFrame, float sampleRateReciprocal, s32 samplesLeftInWav, signed envR, signed envL, s32 loopLen) {
     struct WaveData *wav = chan->wav; // r6
+#ifdef PORTABLE
+    if (wav->type == PRISM_WAVE_S16) {
+        GeneratePrismS16Audio(chan, wav, current, outBuffer, samplesPerFrame, sampleRateReciprocal, samplesLeftInWav, envR, envL);
+        return;
+    }
+#endif
     float finePos = chan->fw;
     if((chan->status & 0x20) == 0) {
         chan->status |= 0x20;

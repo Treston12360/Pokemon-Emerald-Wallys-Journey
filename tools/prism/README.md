@@ -235,3 +235,18 @@ by the sprite's palette as loaded (gPlttBufferUnfaded); a one-colour palette is 
 summary screen's shadow) and is drawn as the Black-White picture tinted that colour, behind the picture and inside
 both boxes. Covers every screen that shows a 64x64 Pokemon picture without screen-specific code (summary, Pokedex,
 PC, evolution, hatching, trade, Hall of Fame...); checked so far: Pokedex list and entry, summary (pages 1 and 2).
+
+## P4 cries (Brennan 2026-11-29 18:3x: "Showdown's for all")
+- `cry_names.py REPO POKEAPI_CSV_DIR CRIES_DIR OUT_HEADER OUT_REPORT.md`: each of the game's cries (include/constants/
+  cries.h - the game already decides which species share a cry) -> the PokeAPI Pokemon it is named after (its id =
+  the file name in PokeAPI/cries `cries/pokemon/latest`), else that species' default Pokemon; a small ALIAS table for
+  names that differ. Writes src/platform/prism_cry_names.h (with cries.h's own #if lines) and the report. PokeAPI's
+  pokemon.csv / pokemon_species.csv come from PokeAPI/pokeapi `data/v2/csv` (git sparse checkout).
+- `cries_fetch.sh`: PokeAPI/cries at the pinned commit -> build/prism/cries/<id>.ogg (only the 1159 the game uses);
+  make_package.sh ships them as prism/cries.
+- Engine: src/sound.c PlayCryInternal asks src/platform/prism_cries.c for the recording (option on and a file there)
+  and plays it through a copy of the cry's own tone, so pitch, length, echo, reverse and the wait are the game's own;
+  the file is decoded once (stb_vorbis, or dr_mp3 for the 63 files that are MP3s under an .ogg name) to 16-bit mono;
+  src/platform/sound_mixer.c plays 16-bit samples (WaveData.type 0x5316). Test aids: WJPC_PRISM_CRIES_DIR=folder,
+  WJPC_PRISM_LOG=1 (prism_cries.log in the game folder: each cry asked for), WJPC_AUDIO_DUMP=file (the mixer's output,
+  f32 stereo 42060 Hz) - tests/runc.sh.

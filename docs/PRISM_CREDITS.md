@@ -13,6 +13,16 @@ Nothing reaches players until the whole project is finished and Brennan OKs it (
   every other artist in the Smogon Sprite Project credit charts). Smogon: "free for non-profit use", credit required.
   Not in git (85 MB): fetched when the game is packaged.
 
+## Pokémon cries (the same option) - P4 (Brennan 2026-11-29: "Showdown's for all")
+- **PokéAPI cries, "latest" set** (github.com/PokeAPI/cries `cries/pokemon/latest`, pinned commit in
+  tools/prism/cries_fetch.sh): the cries as played by Pokémon Showdown (the repository also names Veekun and The
+  Sounds Resource as sources). Its terms: "All audio files contents within are Copyright The Pokémon Company";
+  the repository itself is CC0 1.0. Which cry each of the game's cries gets: tools/prism/cry_names.py, report
+  docs/prism_reports/2026-12-01_cries.md. Not in git (19 MB): fetched when the game is packaged.
+- **stb_vorbis** (Ogg Vorbis decoder, src/platform/stb_vorbis.h = nothings/stb `stb_vorbis.c` v1.25, commit 6b5799ba):
+  Sean Barrett and contributors; public domain / MIT (its own text at the end of the file). MP3 cries are decoded by
+  dr_mp3, already in the game for its MP3 music.
+
 ## Trainer battle pictures (the same option) - P5
 Every picture, its file, artist and terms: docs/prism_reports/2026-12-01_trainer_picks.md. By source:
 - **Pokémon Black/White and Black 2/White 2** (Nintendo/Game Freak) via smogon/sprites `canonical/trainers/gen5`:
