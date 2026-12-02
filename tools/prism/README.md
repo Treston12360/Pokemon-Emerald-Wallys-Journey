@@ -212,3 +212,26 @@ picture: source, artist, how, terms - copy in docs/prism_reports/2026-12-01_trai
 Run in the Windows game under Wine with tools/qa/run3d.sh, `WJPC_PRISM=0|1 WJPC_PRISM_DIR=Z:/path/to/gen5` and the
 test commands `trainerbattle ID` / `wildbattle SPECIES LEVEL` / `partyshiny SLOT 1`. 3D battles under software
 OpenGL run at well under a frame a second - battle3d=0 in the settings file for the quick checks.
+Scripts used on 2026-12-01 night: `tests/` (copies; paths inside are the work machine's):
+- `go.sh TEST...` - each test (`s_TEST.txt` or `t_TEST.txt`) with Prism off (`TEST_p0`, Wine prefix wpfx) and on
+  (`TEST_p1`, wpfx_test) in two lanes. Settings file: Brennan's WallysJourney.cfg with `battle3d=0` (CFG=... to use
+  another one; the 3D checks `wild3d`/`roxanne3d` use his own, TO=3600). Never run two scripts on the same Wine prefix
+  at once (run3d.sh starts with `wineserver -k`, which kills the other run's game).
+- `runm.sh TEST EXE P` - one run on the spare prefix (wpfx_adhoc), the 2D world (`world3d=0`), WJPC_PRISM_LOG=1.
+- Trainers: `t_roxanne/gabby/drake/calvin/tabitha/wally.txt` (one picture each); `t_roxvid2.txt`, `t_gabvid2.txt`
+  (a winshot every 3 game frames through the intro, then A and 100 more through the send-out) ->
+  `before_after_video.py OFF_SHOTS ON_SHOTS OUT.mp4 20 'v2?.png' 'w0[0-6]?.png'` (Now / Black-White, real and half
+  speed, labelled, full size).
+- Menus (P2b): `t_menus5.txt` (Pokedex list, a Pokedex entry, the Options row, the summary), `t_menus6.txt` (Options
+  row and summary only). Start menu: START opens it with the Pokedex's Pokedex/DexNav choice open (B closes the choice);
+  DOWN x6 = Settings; Settings > Speed (DOWN 1, A) row 16 = "Pokemon Sprites"; leaving the Pokedex with B goes back to
+  the field (START again).
+
+## P2b menus prototype (2026-12-01 night, for Brennan's before/after - not yet asked for)
+decompress.c LoadSpecialPokePicIsEgg calls `Prism_PicLoaded` with every Pokemon picture it unpacks (a hash of each
+frame's tiles, the species, personality, front/back). Each picture, outside the battle screen, every 64x64 sprite whose
+tiles in VRAM match one is drawn as its Black-White picture (prism_bw.c MenuSubjects, subjects 8..15): normal or shiny
+by the sprite's palette as loaded (gPlttBufferUnfaded); a one-colour palette is a silhouette of the picture (the
+summary screen's shadow) and is drawn as the Black-White picture tinted that colour, behind the picture and inside
+both boxes. Covers every screen that shows a 64x64 Pokemon picture without screen-specific code (summary, Pokedex,
+PC, evolution, hatching, trade, Hall of Fame...); checked so far: Pokedex list and entry, summary (pages 1 and 2).
