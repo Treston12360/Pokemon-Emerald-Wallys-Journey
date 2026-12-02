@@ -1,0 +1,25 @@
+wait 200
+press A 3
+wait 120
+press A 3
+wait 120
+press A 3
+wait 200
+press A 3
+wait 300
+press A 3
+wait 500
+wait 60
+warp 0 32 30 16
+waitfor free 20000
+wait 120
+state flag 0x86C 1
+state flag 0x2CD 0
+state flag 0x2EB 1
+wait 10
+warp 26 3 34 18
+waitfor free 3000
+wait 60
+winshot f/safari.png
+wait 5
+quit

@@ -4,7 +4,10 @@ Route18_EastEntrance_1F_Frlg_MapScripts::
 
 Route18_EastEntrance_1F_OnTransition::
 	clearflag FLAG_SYS_ON_CYCLING_ROAD
+	@ ARIA S-BLOCK: while Cycling Road is closed (until ch. 7) the guard stops everyone, bike or not
+	goto_if_unset FLAG_ARIA_CYCLING_ROAD_OPEN, Route18_EastEntrance_1F_EventScript_AriaRoadClosedNop
 	call_if_set FLAG_GOT_BICYCLE, Route18_EastEntrance_1F_EventScript_DisableNeedBikeTrigger
+Route18_EastEntrance_1F_EventScript_AriaRoadClosedNop::
 	end
 
 Route18_EastEntrance_1F_EventScript_DisableNeedBikeTrigger::
@@ -56,7 +59,17 @@ Route18_EastEntrance_1F_EventScript_NeedBikeTrigger::
 	call_if_eq VAR_0x8008, 2, Route18_EastEntrance_1F_EventScript_PlayerWalkToCounterMid
 	call_if_eq VAR_0x8008, 3, Route18_EastEntrance_1F_EventScript_PlayerWalkToCounterMidBottom
 	call_if_eq VAR_0x8008, 4, Route18_EastEntrance_1F_EventScript_PlayerWalkToCounterBottom
+	goto_if_unset FLAG_ARIA_CYCLING_ROAD_OPEN, Route18_EastEntrance_1F_EventScript_AriaRoadClosed
 	msgbox Route18_EastEntrance_1F_Text_NeedBicycleForCyclingRoad
+	closemessage
+	applymovement LOCALID_PLAYER, Route18_EastEntrance_1F_Movement_WalkRight
+	waitmovement 0
+	releaseall
+	end
+
+@ ARIA S-BLOCK
+Route18_EastEntrance_1F_EventScript_AriaRoadClosed::
+	msgbox Aria_Block_Text_CyclingRoadClosed
 	closemessage
 	applymovement LOCALID_PLAYER, Route18_EastEntrance_1F_Movement_WalkRight
 	waitmovement 0

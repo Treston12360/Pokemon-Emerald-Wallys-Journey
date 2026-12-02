@@ -2133,3 +2133,100 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   capital keyboard page types capitals again (ec06267d had lowered it); v0.12.5 published 19:4x (build 19e9eb63fff0,
   the .exe checked under Wine: "Brennan"). 19:40: "after fixing and
   publishing, continue on project prism from where you left off".
+- 2026-11-29 20:45 Brennan (Project Polish): "unlock those areas after you beat Winona, not after hall of fame. prioritize
+  and publish" - the Safari Zone expansion (southeast + northeast) opens with Winona's badge (POL-69); v0.12.6
+  published 20:5x (build a0c6fa979614; the .exe under Wine: path open with the badge).
+- 2026-11-29 21:2x Brennan proposed **Project QA** (automated 3D testing: map inspection with camera presets, geometry,
+  texture/lighting, visual regression with approved references, performance, QA report). "Start with an audit and
+  implementation plan. Do not begin modifying the existing game until the audit is complete and I have reviewed the
+  proposed changes." "when i tell you "I'm going to bed" work on this project non-stop ... until i tell you "i am
+  awake" ... when you run Project QA run 1 agent and yourself." 21:28 answers: "Prism should pause on all, while im
+  asleep." Maps: "hoenn for now" (Kanto left out). Branch: a new `qa` branch from `polish` - "thats fine to me". Final
+  goal: "Run a complete 3D inspection of Route 113."
+- 2026-11-29 21:31 Brennan: "im going to bed" (Project QA runs overnight, Prism paused). 21:33: "dont stop at route 113,
+  do as much as you can(the whole map) until i say i am awake." and "do every city, route, cave, diving, everything
+  across the whole map" - QA scope: every Hoenn map (towns, cities, routes, caves, underwater, indoors).
+- 2026-11-30 06:16 Brennan: "I am awake" (overnight QA mode ends). Added to Project QA ("Keep the before steps I have
+  told you but add this to the list of what steps you take to complete Project QA"): a **2D-to-3D consistency audit
+  of the entire region with 3D on** - flat 2D objects that should be 3D (2D trees/foliage buried in or intersecting
+  the ground), wrong 2D/3D objects (billboards, flat sprites, misplaced geometry), unnecessary/duplicated/floating/
+  intersecting meshes, backgrounds stretched/blurred/smoothed/tiled/badly pixelated or disconnected, and transitions
+  between ground, cliffs, trees, buildings, water, paths and scenery. For every issue: exact location, screenshot,
+  class (incorrectly used 2D asset / missing or incorrect 3D geometry / unnecessary, misplaced or defective 3D mesh /
+  background or texture rendering problem / layering, clipping or ground-intersection problem), cause, fix applied,
+  verification. Rules: no hiding with camera tricks, overlays or workarounds - fix at the source; inspect from
+  multiple camera angles and elevations; keep art style, terrain, layout, lighting, gameplay; crisp pixel art (no
+  blur, bilinear smoothing, stretching); the 3D toggle must give a cohesive 3D world. End: a region audit report
+  (every issue, location, class, cause, fix, verification; and what could not be fixed and why).
+- 2026-11-30 06:2x Brennan, after the overnight QA results: hole fixes - "Yes, start with A and B" (map edge over the
+  far ring with no wall; height step at a seam between maps with no face), full before/after pictures for every
+  affected map; test aids - "Yes, add all 5" (test camera that turns, exact camera dump, hold-still switch, frame
+  timing per map, texture/light lookup; off in normal play); order - "QA first for now until I say work on Project
+  Prism, only work on it yourself don't use the helper for now" (helper stopped; Prism stays paused).
+- 2026-11-30 07:1x Brennan, 2D-to-3D audit: trees (tilted cards), people and signs (flat sprites), plain building
+  sides/backs - "Keep as the reference does, For now we will keep as reference does, we can add it as a task to give
+  examples of what a real 3D tree may look like at a later time". Fix scope: "Player-visible first" (what players
+  can see at the three Options camera angles; issues only seen from test angles listed separately for later).
+- 2026-11-30 08:11 Brennan on fix A's new wall (Route 115 east edge, seen from Route 116; marked picture): "Make this
+  [a beach]. So that it flows together nicely instead of it looking like the ground is way above the water." -
+  confirmed: "Sandy beach slope" (a gentle slope of Route 115's own beach sand down into the sea instead of the
+  upright wall).
+- 2026-11-30 09:39 Brennan on the beach: "It looks good. Continue".
+- 2026-11-30 09:52 Brennan: "Make sure you find these things that were wrong from what I've seen. Ensure your testing
+  finds these. If not update your tests so it finds stuff that is similar. Mt pyre looked to be still 2D not 3D. The
+  surrounding background looked way off like 2Dblinking trees south of MT pyre flickering through the ground. Some
+  stairs not 3D. Backgrounds not what the background reflects the same as the surrounding."
+- 2026-11-30 11:0x answers: the flickering trees are "Far right route 123, right after you get out of the water. The
+  ground has 2D trees [flickering] through the ground on the pathway" (not reproduced yet - asked for a screenshot and
+  his camera angle). Mt Pyre outside background: "Show me pictures so I can choose", then 11:07 with marked pictures:
+  Route 122's island "This is 2D needs to be 3D"; Mt Pyre outside's sea (circled in the 2D picture) "The cyan sea
+  doesn't look real. Have it the same as the outside sea." - done for Mt Pyre outside AND summit, 2D (border block
+  0x0A1 -> Route 122's 0x170) and 3D (relief.bin edge fills of layouts 302/303 -> 0x170, same heights). This replaces
+  the 2026-11-20 "its fine" on the lighter Mt Pyre sea.
+- 2026-11-30 11:33 Brennan on Route 122's 3D Mt Pyre (first version, pushed a381bead): "Research into how to better your
+  3D models. It's peaked too high and doesn't look right and it's slanted and smoothed out doesn't give it a natural
+  forming mountain ... Find a better way". Also on the summit (marked picture): "There is also lots of sky gaps showing"
+  (checked: the same gaps are in the release build - overnight patterns C/E, ridge ends and stair sides).
+  Shown tries B (upright, tall), C (rings), D (rings, low) and a recommended rebuild from rock pieces; answer: "None. I
+  like the very first one we had. It just needs to be fixed." -> v5: the first one's shape, heights x0.6, lone columns
+  evened out, flat shelves with steep edges (tools/voxel3ds/route122_relief.py, default). Sent for his OK, not pushed.
+- 2026-11-30 11:49 Brennan on the fixed Route 122 mountain (marked: the west and middle portions): "I like it a little
+  higher up but these portions don't look right. It should be stepped up to look like the other side" -> heights x0.75,
+  every row and column climbs from its shores to its peak in steps of at most one level (pits filled, spikes cut),
+  drawn cliff walls only from the shelf in front up (no box pits). Sent for his OK, not pushed.
+- 2026-11-30 12:59 Brennan (marked: west and middle of the 11:49 mountain): "These are still sticking out like pillars
+  still wrong. Needs to be even around the whole mountain" -> v7: levels are rings counted in from the shore on every
+  side (one level a ring, same peak ~108 px), south drops spread over a whole row so nothing folds (the dark boxes were
+  folded-under ground). New test tools/qa/foldcheck.py. Sent for his OK, not pushed to relief.bin.
+- 2026-11-30 13:10 Brennan on v7 (even rings): "Much better" -> put in pc_data/voxel/relief.bin.
+- 2026-11-30 14:04 Brennan (summit, 8 spots marked: ridge corners/junctions, ridge ends by the stairs, the north-east
+  jumble): "Fix all these spots as there is blue sky and they look deformed by the shadows and just formation." ->
+  tools/voxel3ds/summit_relief.py: the rock cells of 5 regions round the marks rebuilt (a level over the nearest
+  walkable ground, flanks sloping a tile across, nothing folding, edges shared with kept cells; walkable cells and
+  everything outside untouched; their carved-tile cuts dropped). Also the summit's own in-map sea cells (124, map
+  corners) 0x0A1 -> 0x170, as his 11:07 "same as the outside sea".
+- 2026-11-30 15:13 Brennan on the rebuilt summit (marked: a yellow block and a peak at the north-west corner by the sea, a
+  nub on the ridge end left of the stairs, a crease in the north-east L corner): "Fix those" -> summit_relief.py:
+  ridges slope only across their length (ends cut square), cells joined to a kept ridge take its top height, the
+  corner grass rims count as rock; the summit's remaining in-map cyan sea-edge tiles (0x341-0x343, 44 cells) -> 0x170.
+- 2026-11-30 17:25 Brennan (summit, 3 marks: south-west corner, east side, north-west corner): "There is over hang,
+  upright rock and a black line in the red boxes. These need fixed." -> south-west corner's lowest steps raised off the
+  water (no plates under a slab), east side's trench of rock below the sand raised to the sand, north-west corner's
+  upright slabs rebuilt. Gap test 0 holes, foldcheck 0 dark patches (top view).
+- 2026-11-30 21:53 Brennan: "Treston said its okay and to check those things and fix if any before merging"; "fix only
+  the ones players can see". New, with pictures + 2 videos: (1) trees east of Mt Pyre / all the south of Route 123 look
+  like flat 2D trees - "a common problem around the region. look for these similarities and research a way to fix
+  them the correct way. make this a priority"; (3) also "make the barrier you see around the walkway 3D"; (5) "the
+  Pokemon Center, and mart seem to be miscolored this needs to be correct across the region in Winter Season"; videos:
+  "NPCs disappearing, reappearing". "all the fixes above need to be put into [Project QA's] overlook to look for and
+  to fix across the region". Answers: checks go in Project QA, keep going on QA after; publish = bring qa up to date
+  with polish, re-test, merge and push to polish (no zip).
+- 2026-11-30 21:57 Brennan: after the fixes, "publish it to the build that auto updates since ZIPs are no longer needed
+  since the server auto updates based off of our release in GITHUB" -> publish = merged to polish + a GitHub release.
+- 2026-12-01 07:03 Brennan (Safari Zone Southeast's east edge, the woods past the map marked): "Make the trees on the left of the seam continue to the right looking like they're all in a line naturally forming from left to right." -> the woods past a map continue the map's own tree columns and rows and are shaded as its woods are (QA audit D5).
+- 2026-12-01 08:37 Brennan (the Safari Zone Southeast fix, D5): "That looks much much better. Keep how you fixed that incase there are others like this." -> standing method for woods past a map that don't line up with its trees: the edge fills in the map's tree columns and level with the map, the belt completing a map's cut tree, belt trees casting light and shade; found by tools/qa/beltline.py, fixed with tools/voxel3ds/belt_align.py (QA audit D5).
+- 2026-12-01 14:52 Brennan (Route 123 from Route 121, after the woods' floor fix): "That looks good, much better. On the buried tree. One fix to the north the trees are raised higher than the rest. This needs to be horizontal and level like the others." -> the woods north of Route 123's east half level with the map (QA audit D6).
+- 2026-12-01 16:45 Brennan: "continue, that was the right fix. finish the rest of the QA list so QA can be completed, push whatever we had up to this point to the main build so its auto updated and playable with the newest fixes" -> v0.12.11 published (D6, D7), the rest of the list finished (buried-tree sweep, Options camera angles, seacheck, final report), Sky Pillar (E1) published as v0.12.12.
+- 2026-12-01 18:11 Brennan (marked pictures): Safari NW grey boxes "these should be 3D"; Sky Pillar: "west side Rocks scatter more of those rocks around the island to make it look more natural", "continue the pathway off the screen so it looks more natural occurring", "make this rock bigger towards the south so it looks natural"; Route 114 east edge (flat trees, cut-off cliff and water): "was this fixed?"; asks that the imperfections in every picture Claude looked at be fixed. 18:13: "where is the final report ... i believe there is alot of fixes out there that was missed."
+- 2026-12-01 18:50 Brennan (Sky Pillar, marked picture with arrows from the island's west rocks out to its north-west, north, north-east, east and east-south-east): "spread out more of the rocks where the arrows point, the bottom right Rock needs to keep its curved on the edges and straighten out to look like one big rock naturally forming" (research how such rocks form if needed); close-up of a pinhole in the north-west rim. Asked about the path's two marked sides: "continue the dirt edged as it is above it, continue it down to the end of the walkway". Done: sea rocks as 3D placements (map.bin unchanged, so surfing is unchanged), out past the map's east edge too; the rock keeps its curved north corners and runs south one level with straight sides and a rounded end (a wave-cut platform: flat top, cliffs, worn corners); the path's dirt edges run on; the rim's seams evened. Note: the 18:11 "Route 114" picture was Route 115 (warp 0 30) - its east edge, south of Route 114.
+- 2026-12-01 19:35-19:57 Brennan: Sky Pillar rock "needs to be curved around the whole sides like it is in the front"; Route 115 east (flat steps) "all wrong, the trees are cut off, the mountain is over the trees below and it is blocky" - research how others solve it. 19:51: fix Route 115 and Sky Pillar as best known, research better methods. 19:54: report research before changing anything; before/after pictures; give him the whole-region QA picture batch to mark; log every finding and fix so it can be reused (Kanto too) -> docs/qa/FIX_PATTERNS.md. 19:57: "before changing anything give me before and after of your idea so i can see if we should continue on that path or scratch". Answers: Route 115 forest-continuation idea - "Scratch it" (the rejected steps were taken out too); Sky Pillar rounding - "show me first, only do sky pillar on the one rock for reference since this may not be the right way to do further things".

@@ -975,6 +975,8 @@ static bool FlatRelief(const VoxelMapInstance *inst, int x, int y)
 void VoxelTree_EmitInstance(VoxelBuilder *builder, const VoxelMapInstance *inst,
                             int x0, int y0, int x1, int y1)
 {
+    if (getenv("WJPC_TREE_DUMP") != NULL) /* (Project QA beltline.py: which cells are a map's) */
+        fprintf(stderr, "MAPRECT %d %d %d %d\n", inst->originX, inst->originY, inst->width, inst->height);
     if (!VoxelWorld_UsesTreeSprites(inst))
         return;
     if (x0 < inst->originX) x0 = inst->originX;
@@ -1040,6 +1042,9 @@ void VoxelTree_EmitInstance(VoxelBuilder *builder, const VoxelMapInstance *inst,
                 }
                 builder->lift = lift;
                 builder->shift = VoxelRelief_CellShift(inst, x, y);
+                if (getenv("WJPC_TREE_DUMP") != NULL)
+                    fprintf(stderr, "MAPTREE %d %d part %d lift %.3f shift %.3f base %.3f\n", x, y, part,
+                            builder->lift, builder->shift, builder->base);
                 EmitCell(builder, inst, inst->secondaryTileset, x, y, part, metatileId, rock);
                 sCrownAtSet = false;
                 sCrownCliff = false;
@@ -1222,6 +1227,16 @@ void VoxelTree_EmitBorder(VoxelBuilder *builder, int x0, int y0, int x1, int y1)
             /* (a thinned wood: this tree left out - its left cell's, VoxelMesh_WoodGap) */
             if (ownWood && !plateauOwn && VoxelMesh_WoodGap(x - (part & 1), y))
                 continue;
+            /* Brennan 2026-12-01 07:03 (Safari Zone Southeast's east edge: "Make the trees on the left of the seam
+             * continue to the right looking like they're all in a line"): a tree the map's edge cuts in half - its
+             * other half the map's own cells, the same tree's parts - is whole: the belt draws its half at its own
+             * cell's level, completing the map's (a fill puts the belt's half there, tools/voxel3ds/safari_se_relief.py).
+             * It was a small tree. WJPC_BELT_MAP_HALF_SMALL=1: as before. */
+            static int sMapHalfSmall = -1;
+            bool mapHalf = false;
+            int mapCells = 0;
+            if (sMapHalfSmall < 0)
+                sMapHalfSmall = getenv("WJPC_BELT_MAP_HALF_SMALL") != NULL;
             if (!ledge && !sCellwise && !ownWood && part >= 0 && part <= 3)
             {
                 bool whole = true;
@@ -1231,10 +1246,26 @@ void VoxelTree_EmitBorder(VoxelBuilder *builder, int x0, int y0, int x1, int y1)
                 for (int k = 0; k < 4 && whole; ++k)
                 {
                     int cx = ox + (k & 1), cy = oy + (k >> 1);
-                    const VoxelMapInstance *ca = VoxelWorld_GetInstanceAt(cx, cy) == NULL ? VoxelWorld_BorderArtMap(cx, cy) : NULL;
+                    const VoxelMapInstance *in = VoxelWorld_GetInstanceAt(cx, cy);
+                    const VoxelMapInstance *ca = in == NULL ? VoxelWorld_BorderArtMap(cx, cy) : NULL;
 
+                    if (in != NULL && !sMapHalfSmall && VoxelWorld_UsesTreeSprites(in)
+                     && in->secondaryTileset == art->secondaryTileset)
+                    {
+                        /* (the map's cell: this part, or no tree part at all - a trunk over the next ground, which
+                         * the map draws the rest of the tree over, EmitMissingRow; never another tree's part) */
+                        int mp = VoxelTree_Part(in->secondaryTileset, VoxelWorld_GetMetatileId(cx, cy));
+                        mapCells++;
+                        mapHalf = mapHalf || mp == k;
+                        whole = mp == k || mp < 0;
+                        continue;
+                    }
                     whole = ca != NULL && VoxelTree_Part(ca->secondaryTileset, VoxelWorld_BorderMetatile(cx, cy)) == k;
                 }
+                if (mapCells > 0 && !mapHalf)
+                    whole = false;
+                if (!whole)
+                    mapHalf = false;
                 if (!whole)
                 {
                     /* Brennan 2026-11-22 13:37 (B2, Verdanturf's west woods): where two borders' woods meet on a
@@ -1259,7 +1290,7 @@ void VoxelTree_EmitBorder(VoxelBuilder *builder, int x0, int y0, int x1, int y1)
 
                 /* at its map edge's level (VoxelMesh_BorderLevel) */
                 if (!ledge)
-                    VoxelMesh_BorderLevel(ox, oy, &level, &shift);
+                    VoxelMesh_BorderLevel(mapHalf ? x : ox, oy, &level, &shift);   /* (a map's half: its own cell's) */
                 builder->lift = level;
                 builder->shift = shift;
                 /* POL-30: over the base of the map the cell stands with (VoxelMesh_EmitBorder) */
@@ -1315,6 +1346,24 @@ void VoxelTree_EmitBorder(VoxelBuilder *builder, int x0, int y0, int x1, int y1)
                             builder->lift = sum / (float)n;
                             (void)ssum;
                         }
+                    }
+                }
+                /* Project QA (Brennan 2026-11-30 21:53: the woods' hillsides past the maps a flat "2D" tree picture,
+                 * the trees' tops poking through it): a tree never stands under the wood's floor - where the floor
+                 * climbs to a field or a map at the wood's edge (VoxelMesh_WoodFloorMean), the tree stands on it, so
+                 * the hillside is covered by real 3D trees. Never lower than its own level (the far woods' horizon).
+                 * WJPC_BELT_TREE_UNDER_FLOOR=1: as before. */
+                {
+                    static int sUnder = -1;
+                    float fh, fs;
+                    const int span = (part >= 0 && part <= 3) ? 2 : 1;
+                    if (sUnder < 0)
+                        sUnder = getenv("WJPC_BELT_TREE_UNDER_FLOOR") != NULL;
+                    if (!sUnder && !ledge && VoxelMesh_WoodFloorMean(mapHalf ? x : ox, oy, mapHalf ? 1 : span, &fh, &fs)
+                     && fh - builder->base > builder->lift + 1.0f / 32.0f)
+                    {
+                        builder->shift += fh - builder->base - builder->lift;
+                        builder->lift = fh - builder->base;
                     }
                 }
                 {
@@ -1402,6 +1451,9 @@ void VoxelTree_EmitBorder(VoxelBuilder *builder, int x0, int y0, int x1, int y1)
                 }
                 if (plateauOwn)
                     sBeltNoGround = true;
+                if (getenv("WJPC_TREE_DUMP") != NULL)
+                    fprintf(stderr, "BELTLEVEL %d %d part %d lift %.3f shift %.3f base %.3f%s\n", x, y, part,
+                            builder->lift, builder->shift, builder->base, mapHalf ? " maphalf" : "");
                 EmitCell(builder, NULL, art->secondaryTileset, x, y, part, metatileId, false);
                 EmitMissingRow(builder, NULL, art->secondaryTileset, x, y, part, metatileId, false);
                 if (plateauOwn)

@@ -1268,6 +1268,26 @@ make it to where if you go all the way to the top and hit up one more time itll 
   Report, pictures and script: `polish_reports/2026-11-29_naming/`. Affects: every naming screen (player, rival,
   Pokémon nickname, box, online name/password/code); names already saved unchanged; kanto-port has the same old lines.
   Published as v0.12.5 (build 19e9eb63fff0; the .exe under Wine typed "Brennan" too).
+- [x] **POL-69 Safari Zone expansion opens after Winona.** Brennan 2026-11-29 20:45: "unlock those areas after you beat
+  Winona, not after hall of fame. prioritize and publish". SafariZone_South OnTransition: with FLAG_BADGE06_GET the
+  construction workers are hidden and the expansion's people shown (the two flags the Hall of Fame sets/clears).
+  Saves that already have the badge open it on their next visit. Report and pictures: `polish_reports/2026-11-29_safari/`.
+  Affects: the Safari Zone south/southeast/northeast maps only; the Hall of Fame still opens it for anyone without the badge.
+  Published as v0.12.6 (build a0c6fa979614; the .exe under Wine: path open with the badge).
+- [x] **v0.12.8: kanto-port merged in again (Treston 2026-11-30 01:31 "Yes").** Kanto ch. 6-11 + the Kanto Hall of
+  Fame record hang fix (field_effect.c). Merge conflicts: `event_objects.h` (Mimi's palette tag moved to 0x11F9 on
+  kanto-port; Tandem keeps 0x11F4-0x11F8) and the test-only objcount log in `sdl2.c` (polish's kept). Built with gcc
+  (`-D_WIN32_WINNT=0x0601`), ROM link fails only in tandem_link.c as before (`make release -k`). Package checked in
+  2D (Hall of Fame, vault, ending). Published as v0.12.8 (build d98353eb7c00), spoiler-free notes.
+- [x] **v0.12.7: kanto-port merged in (Treston 2026-11-29 21:4x).** Treston: put the Kanto work into the game and
+  publish it from here (Brennan offline). `origin/kanto-port` merged into polish (8c463cb7, 07fcf9cc); one conflict,
+  `src/platform/sdl2.c` VDraw: **polish's version kept** (Treston: "ignore the haze fix"). Merge fix: `getenv` declared
+  at file scope in wally_journey.c (a block-scope declaration broke the falling-leaves line). Built with the gcc
+  toolchain (`make -f Makefile.pc WIN=1`, so the folder has SDL2.dll + SDL2_image.dll, as the hand-made builds always
+  had; no llvm-mingw on this machine); `WallysJourneyServer.exe` linked with `-D_WIN32_WINNT=0x0601` (gcc mingw's
+  headers hide `inet_ntop` below Vista - LLVM's don't). `make release` stops at `tandem_link.c` (%u for u32, -Werror,
+  arm-none-eabi 13) - run with `-k`, it is only there for the data files. Checked under Wine from the zip: Hoenn save
+  loads, 2D and 3D. Published as v0.12.7 (build 07fcf9cc00b7) with tools/pc/publish_release.sh.
 - 2026-11-29 14:48 Brennan, on the open list: mountain edges/tree bases (POL-3), background mountains as blocks
   (POL-13/40/45), backgrounds between Route 112 and Lavaridge (POL-24/30/43), the Fortree ninjas (POL-4): "these are
   fixed and good. work on the next 4" - POL-8, POL-28, POL-2, POL-41 now.
@@ -1280,3 +1300,38 @@ make it to where if you go all the way to the top and hit up one more time itll 
   in 136 frames (only lines drawn in the art). Scripts in that folder. Asked Brennan to look in v0.12.4 and send a picture of any still there.
 - 2026-11-29 15:02 Brennan: "close all four" - POL-2, POL-8, POL-28, POL-41 closed (none reproduced on v0.12.4).
 - 2026-11-29 15:03 Brennan: "close it to" - POL-37 closed. The Polish list has no open items.
+
+- [x] **v0.12.9: Project QA merged into polish (Brennan 2026-11-30 21:53: "Treston said its okay ... fix if any before
+  merging"; 21:57: publish to the auto-updating GitHub release, no zip).** Branch `qa` (tools/qa/, docs/qa/, audit
+  docs/qa/REGION_AUDIT_2D3D.md). Player-visible fixes: map-edge holes A/B and the Route 115 beach slope; Route 122's
+  Mt Pyre in 3D (relief.bin layout 38, tools/voxel3ds/route122_relief.py); Mt Pyre outside/summit sea = Route 122's
+  (2D + 3D) and the summit's ridges rebuilt (tools/voxel3ds/summit_relief.py, layout 303); woods' trees no longer
+  buried under the flat painted floor (2D tree hillsides, region-wide); walkway rails 3D; winter Center/Mart sign
+  bands keep their colour; neighbouring maps' people drawn as far out as the map's own (no popping). New QA checks:
+  flicker, bgcheck, drawn_flat, stairs3d, foldcheck, treefloor, ghost log. Verified: 180 outdoor maps + caves, winter
+  night, before/after: 0 new holes (1 old, Southern Island interior). **Affects / don't revert:** pc_data/voxel/relief.bin
+  layouts 38, 302, 303 (regenerating relief.bin must re-run the two scripts above - tools/voxel3ds/README.md);
+  voxel_mesh_builder.c (EdgeOverBelt, EmitSeamSkirt, EmitWalkwayRail, VoxelMesh_WoodFloorMean), voxel_tree.c (belt
+  trees on the floor), voxel_gl.c (FaceKind bevels), wide_view.c (neighbour people box) - Kanto's 3D gets these too.
+  **Published 2026-12-01** as GitHub release v0.12.9 (build c0e9a7c5dd1f, tools/pc/publish_release.sh); the server
+  auto-update picks it up.
+- [x] **v0.12.10** (Brennan 2026-12-01 11:51: "Run the pass and publish so it gets an update. Then continue on collecting
+  fixes on QA.") - qa merged into polish (fast-forward, efc26ff6): QA C5 Southern Island stairs, C6 Safari Zone Southeast
+  3D, D5/D5b the woods past the maps (lined up with the map's trees, cut trees whole, shaded - Safari SE, Petalburg Woods,
+  Safari NE, Southern Island). Verify pass: plan_angles 279 views, winter night, v0.12.9 release vs this build: 0 sky holes
+  either side; pictures that changed are the woods past the maps now shaded (intended). **Published 2026-12-01** as GitHub
+  release v0.12.10 (build efc26ff6ba2e).
+  Affects / don't revert: voxel_lighting.c (BeltTreeCaster - Kanto's woods past maps too), voxel_tree.c (a map's cut tree
+  completed by the belt), voxel_relief.c (layout 290 stairs as VR's; flight steps capped by the lattice), relief.bin edge
+  fills (re-run tools/voxel3ds/safari_se_relief.py then belt_align.py --fix-all after regenerating it).
+- [x] **v0.12.11** (Brennan 2026-12-01 16:45: "push whatever we had up to this point to the main build so its auto
+  updated") - qa fast-forwarded (ba385505): QA D7 the woods' floor as far south as its whole height (Route 123 from Route
+  121, Fortree's woods), D6 the woods north of Route 123 level. Verify pass: plan_angles 279 views, winter night, v0.12.10
+  vs this build: 0 sky holes either side; changed: Route 123 and Fortree (stretched crown strips gone). **Published
+  2026-12-01** as GitHub release v0.12.11 (build ba385505ffb9).
+  Affects / don't revert: voxel_mesh_builder.c WoodSouthBase (Kanto's woods past raised maps too); relief.bin edge fill
+  layout 39 north (re-run tools/voxel3ds/route123_north_relief.py after regenerating relief.bin).
+- [x] **v0.12.12** - qa fast-forwarded (2d40d15a): QA E1 Sky Pillar outside, one sea level all round (relief.bin layout
+  321 only; code as v0.12.11). Checked with the release build: Sky Pillar gap test 0 holes, pictures. Project QA complete
+  (docs/qa/REGION_AUDIT_2D3D.md "Final report"). **Published 2026-12-01** as GitHub release v0.12.12 (build 2d40d15a9fb2).
+  Affects / don't revert: relief.bin layout 321 (re-run tools/voxel3ds/skypillar_sea_relief.py after regenerating it).

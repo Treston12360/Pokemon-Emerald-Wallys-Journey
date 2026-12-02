@@ -1,5 +1,6 @@
 PokemonMansion_B1F_Frlg_MapScripts::
 	map_script MAP_SCRIPT_ON_LOAD, PokemonMansion_B1F_OnLoad
+	map_script MAP_SCRIPT_ON_TRANSITION, Aria_Ch9_MansionOnTransition
 	.byte 0
 
 PokemonMansion_B1F_OnLoad::
@@ -18,6 +19,7 @@ PokemonMansion_B1F_EventScript_Statue::
 
 PokemonMansion_B1F_EventScript_DiarySep1st::
 	msgbox PokemonMansion_B1F_Text_MewtwoIsFarTooPowerful, MSGBOX_SIGN
+	msgbox Aria_Ch9_Text_TornPage, MSGBOX_SIGN   @ ARIA: a hindsight clue
 	end
 
 PokemonMansion_B1F_EventScript_Lewis::

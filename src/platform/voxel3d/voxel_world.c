@@ -634,6 +634,7 @@ static void FillInstance(VoxelMapInstance *inst, const struct MapHeader *header,
     inst->indoor = header->mapType == MAP_TYPE_INDOOR
                 || header->mapType == MAP_TYPE_SECRET_BASE;
     inst->underground = header->mapType == MAP_TYPE_UNDERGROUND;
+    inst->route = header->mapType == MAP_TYPE_ROUTE || header->mapType == MAP_TYPE_OCEAN_ROUTE;
     inst->sky = header->mapType == MAP_TYPE_TOWN || header->mapType == MAP_TYPE_CITY
              || header->mapType == MAP_TYPE_ROUTE || header->mapType == MAP_TYPE_OCEAN_ROUTE;
     /* Brennan 2026-11-24 14:28 ("Fawaway island all looks 2D", "birth island still looks 2D", "Naval rock exterior
@@ -936,6 +937,10 @@ void VoxelWorld_BuildInstances(void)
         AddConnections(&sPlaced[i], false, i < near);
     for (unsigned i = 0; i < sInstanceCount; ++i)
         RememberLift(&sInstances[i]);
+    if (getenv("WJPC_LIFT_LOG") != NULL) /* test aid (Project QA): each map placed and its lift */
+        for (unsigned i = 0; i < sInstanceCount; ++i)
+            fprintf(stderr, "LIFT %u map %d:%d origin %d,%d lift %d\n", i, sInstances[i].mapGroup, sInstances[i].mapNum,
+                    sInstances[i].originX, sInstances[i].originY, sInstances[i].lift);
     sCellGen++;
 }
 

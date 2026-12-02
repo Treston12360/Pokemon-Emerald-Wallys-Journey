@@ -71,6 +71,21 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "SeafoamIslands_B4F_EventScript_ItemUltraBall",
       "flag": "FLAG_HIDE_SEAFOAM_ISLANDS_B4F_ULTRA_BALL"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_ARIA_TEAR",
+      "x": 10,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Aria_Ch8_Tear",
+      "flag": "FLAG_TEMP_11",
+      "local_id": "LOCALID_SEAFOAM_B4F_ARIA8_TEAR"
     }
   ],
   "warp_events": [
@@ -130,6 +145,24 @@
       "var": "VAR_MAP_SCENE_SEAFOAM_ISLANDS_B4F",
       "var_value": "0",
       "script": "SeafoamIslands_B4F_EventScript_UpwardCurrent"
+    },
+    {
+      "type": "trigger",
+      "x": 10,
+      "y": 4,
+      "elevation": 3,
+      "var": "VAR_TEMP_9",
+      "var_value": "1",
+      "script": "Aria_Ch8_Tear"
+    },
+    {
+      "type": "trigger",
+      "x": 11,
+      "y": 4,
+      "elevation": 3,
+      "var": "VAR_TEMP_9",
+      "var_value": "1",
+      "script": "Aria_Ch8_Tear"
     }
   ],
   "bg_events": [

@@ -1,5 +1,6 @@
 SilphCo_11F_Frlg_MapScripts::
 	map_script MAP_SCRIPT_ON_LOAD, SilphCo_11F_OnLoad
+	map_script MAP_SCRIPT_ON_TRANSITION, Aria_Ch6_Silph11FOnTransition
 	.byte 0
 
 SilphCo_11F_OnLoad::
@@ -7,6 +8,7 @@ SilphCo_11F_OnLoad::
 	end
 
 SilphCo_11F_EventScript_President::
+	goto Aria_Ch6_President   @ ARIA ch. 6 (FireRed's lines below are no longer used)
 	lock
 	faceplayer
 	goto_if_set FLAG_GOT_MASTER_BALL_FROM_SILPH, SilphCo_11F_EventScript_AlreadyGotMasterBall

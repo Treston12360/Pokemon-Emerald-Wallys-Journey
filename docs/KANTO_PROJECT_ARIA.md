@@ -30,7 +30,7 @@ a reveal or a choice, not just a gym.
 
 ## 2. Aria and Varnell (the emotional core)
 
-- Aria died years ago **during Team Rocket's raid on Pokémon Tower**, when Rocket stole her Clefairy and she went looking for it. **Owner-locked 2026-11-15:** her Clefairy was **still captive with a Rocket member somewhere inside the tower**; young Varnell had been **forced outside** the tower and could not reach his daughter. A portion of the ceiling fell, killing Aria and Clefairy. Young Varnell genuinely blamed Rocket for the death and never knew the immediate cause: his older future self's reverse crossing through ARIA's time gateway. The raid put Aria in danger; **future Varnell's jump caused the collapse**. Mr. Fuji was present during the historical raid. This echoes the original Marowak tragedy without replacing it. Exact positioning and blocking of the Rocket member and Clefairy remain to be drafted, not invented.
+- Aria died years ago **during Team Rocket's raid on Pokémon Tower**, when Rocket stole her Clefairy and she went looking for it. **Owner-locked 2026-11-15:** her Clefairy was **still captive with a Rocket member somewhere inside the tower**; young Varnell had been **forced outside** the tower and could not reach his daughter. Only after future Varnell jumped backward through the one-way portal did the ceiling begin to collapse; Clefairy broke free of the Rocket member as the rubble started falling and ran toward Aria. The same collapse killed Aria, Clefairy and future Varnell. Young Varnell genuinely blamed Rocket for the death and never knew the immediate cause: his older future self's reverse crossing through ARIA's time gateway. The raid put Aria in danger; **future Varnell's jump caused the collapse**. Mr. Fuji was present during the historical raid. This echoes the original Marowak tragedy without replacing it (Marowak's spirit already found peace through Red, before this story — owner 2026-11-20). Exact positioning and blocking of the Rocket member and Clefairy remain to be drafted, not invented.
 - **Rule for every clue: it only makes sense looking back.** Nothing may give the twist away early.
 - At Lavender (ch. 4) Varnell won't enter Pokémon Tower and sends the player alone ("the readings need a
   trainer's Pokémon"). In the moment it's an odd excuse; after the reveal it's a father who can't walk
@@ -66,11 +66,275 @@ a reveal or a choice, not just a gym.
 **Locked underlying events, not approved dialogue or an implemented cutscene:**
 - **The same timeline has only one version of Aria's death.** Team Rocket stole and kept Clefairy captive in Pokémon Tower; young Varnell was forced outside and survived. Aria was searching for Clefairy when future Varnell opened a retrieval window to the raid. She heard his voice, paused, and refused to abandon her captive Pokémon.
 - The gateway was made to **pull someone from the past into the present**, not send someone into the past. Blue warns Varnell that crossing backward is unsafe. Despite defeating his legendary Pokémon, the already-charged retrieval cycle proceeds. **It is stable until the exact moment Varnell jumps.** His crossing causes the *first* instability and brings down the historical ceiling. He never realizes he caused the very catastrophe he blamed on Rocket.
+- **Owner clarification, 2026-11-16 — LOCKED CAUSAL ORDER:** Aria is still searching for her captive Clefairy and will not leave when Varnell calls through the **stable** window. **Varnell jumps first. Only then** does the destination begin shaking and the roof begin falling. **As the collapse starts, Clefairy gets free of the Rocket member and runs back toward Aria**, reaching her during the falling rubble. Future Varnell is caught there too; **Aria, Clefairy, and future Varnell die in that same collapse.** Never stage the Clefairy running back, falling stones, or any roof failure *before* Varnell's jump. The precise action by which Clefairy escapes the Rocket's grip (startled grunt, dropped Poké Ball, broken restraint, etc.) and exact positions remain **DRAFT blocking**, not owner-approved specifics.
+- **Owner clarification, 2026-11-16 — LOCKED MOTIVATION / URGENCY:** Varnell **believes Aria's historically recorded death is imminent** in the moment he is watching through the retrieval window. She will not come through while Clefairy is captive. He feels he is running out of time; staying on the receiving side would mean watching her die again. **He jumps because he thinks entering the past himself is his only remaining chance to save her**, despite Blue's warning that the apparatus was designed to pull someone OUT, not send someone IN. He **does not know** that his own jump creates the very collapse he expects Team Rocket to cause. Without the jump there is **no roof collapse in this fixed-loop sequence**. His urgency is genuine but based on an incorrect theory of causation. Do not portray the jump as revenge, an attempt to reach Giratina, giving up, a suicide decision, or a deliberate attempt to break time. **Still DRAFT:** exact historical timing of the portal window and the dialogue/acting that communicates his urgency; the portal view must plausibly advance toward the recorded incident, not freeze time indefinitely.
 - A second adult body was found in the rubble, so extensively damaged it was **unrecognizable**. It was future Varnell, not a man recognized at the time. **Owner-locked misdirection:** ordinary Lavender residents may speculate that the man was **one of the Rockets**. They may also reasonably blame Rocket's raid for the collapse; that is their *belief*, not the physical cause.
 - The dead man is not described as reaching for Aria or being related to her. Do not spotlight him with a special cutscene, extra camera movement, or ominous music. His identification is an optional hindsight payoff. The final revelation of Aria as Varnell's daughter and ARIA's purpose belongs to Chapter 12; realization of the fatal time loop follows the Chapter 13 jump.
 - **Visual constraint:** stage these scenes using the game's Emerald, FireRed and LeafGreen assets and effects; no invented environment art is required. The Windows executable can avoid old hardware limits but should retain the established pixel-art presentation.
 
-**Dialogue remains DRAFT:** any newly suggested Lavender resident text, Kiyoshi rescue rewrite, Blue's final warning, and Aria/Varnell finale lines are proposals requiring separate owner approval. The existing executable scripts are not updated by these decisions. See `docs/KANTO_NARRATIVE_AUDIT.md` for the causal timeline and verification checklist.
+- **Owner-approved opening line, 2026-11-17:** As soon as the stable retrieval portal opens and Varnell sees Aria alive, he yells, “ARIA! My sweet daughter! It’s so good to see you. Please, come here!” Aria has yet to answer, and Clefairy is still captive.
+- **Owner clarification, 2026-11-17 — LOCKED TIMING:** Varnell knows the exact recorded time of Aria's death and recognizes that the moment is approaching as he watches through the portal. After Aria refuses to leave without Clefairy, he says aloud how little time is left. Blue's warning comes before Varnell voices his belief that Aria will die again if he stays where he is. That belief drives his jump. The exact dialogue remains a draft.
+
+### Owner decisions, 2026-11-20 (Treston, answering the story-bible review)
+
+1. **Chapter 3 — the newer Kiyoshi draft is CANON.** Varnell genuinely tries to save him; the player helps; Kiyoshi's
+   connection to his own time gives out *during the rescue* (nobody seals it on him). The older version (Varnell
+   orders the tear closed, "It burns!") stays labelled **as what is currently in the game** until the scene is
+   rewritten. Why (owner): "This matters for Varnell's arc. When he asks the player to trust him later, they've
+   already seen him do everything he could for a stranger."
+2. **Clefairy's echo — no separation lore.** Keep the moment Clefairy reaches Aria. The echo repeats the last thing
+   it did in the Tower: calling for her and running to her — shown as **one repeated action**. ~~Ch. 4: the player
+   hears the cry and sees the ghost run around a corner. Finale: Clefairy rounds that same corner.~~ **Superseded
+   2026-11-21 (see below): the callback is the same CRY, not a run.** "We finally see who was waiting for it."
+   No extra explanation.
+3. **The Orb — forged transfer order** (owner's preference). The player has a credible reason to believe they're
+   collecting the Orb legitimately. Blue's call opens with a line he can stand behind whatever the player knew:
+   > Blue: "I just spoke to the League. Nobody authorized that transfer. Who gave you the order?"
+   It gives the player a beat to realize what Varnell did **at the same time Blue does**. (Replaces the old
+   "You stole from the League!" draft. Whose authorization was forged and how the audit finds it: still open.)
+4. **Marowak stays in Lavender's history.** The original Marowak incident happened; **Red already helped her spirit
+   find peace before this story.** The apparition in ch. 4 is the Clefairy. **Lavender remembers both losses.**
+5. **Chapter 13 — keep the approved order:** Aria refuses to leave Clefairy → Blue warns Varnell → Varnell's last line,
+   **owner's draft:** "I know what time she died, Blue. If I wait any longer, I'll lose her again." → he jumps.
+   **The room on Aria's side stays intact and quiet right up to that instant. The first crack after he crosses is
+   what lets the player understand the loop.**
+
+### Owner decisions, 2026-11-21 — the Tower corner (forwarded wording)
+- **The corner = the LEFT statue on Pokémon Tower 7F; Aria waits in the nook to its left (7..8, 3).**
+- **Ch. 4:** hear the cry and see where Clefairy goes — it runs along the floor beside the pedestal, turns behind its
+  edge and disappears — but **its destination stays hidden** (it must not look like it jumps onto the statue).
+- **Ch. 13:** hold on Aria facing that same empty gap. Varnell crosses first. The first crack hits. Then the familiar
+  cry, and this time **Clefairy comes out from behind the statue and reaches her. Both sprites stay visible together
+  for a beat before the collapse takes them.**
+- Show a short clip of the revised ch. 4 movement in 2D and 3D before Celadon.
+- **Superseded the same day (owner):** "the clefairy doesn't need to run before the white flash it can just stay in
+  spot then the white flash then it's gone." → In ch. 4 the echo stays where it is, a white flash, gone. The ch. 13
+  staging above (Clefairy comes out from behind the left statue to Aria) is unchanged.
+- **Continuity, owner 2026-11-21 (forwarded) — the callback is the same CRY:**
+  - **Ch. 4 (in game):** the player hears Clefairy's cry and sees it **waiting** in place (beside the left statue);
+    a white flash and it is gone. **No run anywhere in ch. 4.** "...looks like it's waiting for someone else." is the
+    **narrator's** observation, not Clefairy's words — **Clefairy's own last audible words (its cry) are what the
+    finale echoes.**
+  - **Ch. 13:** after Varnell crosses and the first crack hits, the player hears **that same cry** and finally sees
+    Aria answer it. Clefairy breaks free and runs to Aria **only after Varnell jumps and the collapse starts**
+    (matches the LOCKED CAUSAL ORDER of 2026-11-16). It comes out from behind the left statue to her; both visible
+    a beat before the collapse.
+  - No doc should promise a repeated run around the statue; the run happens once, in ch. 13 only.
+
+### Owner decisions, 2026-11-21 — Celadon office (forwarded wording)
+- "Yes to the building and layout. Use 'Varnell Research Office' on the fence sign. Put it beside the entrance path,
+  check that I can walk straight in from the street, and make sure I can reach the drawing and inspect it myself.
+  Keep it optional during the report-back with Blue." Keep the 13x11 interior; reception desk by the entrance,
+  Blue by the meeting table. Finding the lowercase "aria" signature should feel like something the player chose
+  to investigate.
+- Built: door at Celadon (45,21); the old sign tile at (45,23) is now path, the sign moved to (46,23); the drawing
+  hangs at the top wall (8..9, 0..1) with clear floor under it at (8,2)/(9,2); Varnell's desk moved right (10..12).
+  Picture: `docs/kanto_mockups/ch5_celadon_office_v2.png`.
+
+### Owner decision, 2026-11-29 — Mimi's badge
+- "we can give mimis badge a new name" → Mimi's Saffron badge gets a **new name** (not FireRed's Marsh Badge).
+  **Named: "Mirror Badge"** (owner 2026-11-29).
+- §4 road-block table: owner 2026-11-29 "everything looks fine" — **confirmed**, except the "Underground Path"
+  row, which is being decided (which path, and why). Analysis sent in chat: the north–south path (Routes 5–6)
+  must stay open (it is the way to Vermilion in ch. 3b); the east–west path (Routes 7–8) is the only thing
+  that lets a player walk from Lavender to Celadon and skip the Pokémon Tower (ch. 4), so that one would be
+  closed until ch. 4 ends.
+- Owner 2026-11-29: "yea 2 is a good option" → the east–west path is closed by League rangers because the
+  anomaly readings spike underground while the Lavender ghost is active; it reopens once the Tower is quiet. Opens at
+  VAR_ARIA_STORY ≥ 19 (Varnell's call to Celadon), so the office visit stays in order. Ranger wording: DRAFT in
+  KANTO_SCRIPT.md (road blocks).
+
+### Owner decision, 2026-11-29 21:4x — Kanto work goes out in the auto-updated releases
+- Releases (and so Brennan's auto-updater, Project Tandem: the game updates itself from the server, which takes the
+  newest GitHub Release) are built from the `polish` branch. Treston: "publish [it] our selves, he's not working on
+  the game he went to bed so ignore the haze fix and just update the Kanto stuff into the game he won't see it anyways
+  until he plays to that point." So: merge `kanto-port` into `polish` and publish the release from here. Release notes
+  stay spoiler-free (Brennan reads them). In the `src/platform/sdl2.c` conflict, polish's version is kept (the haze
+  fix stays on kanto-port only).
+
+### Owner decisions, 2026-11-29 night (voice call) — chapters 6 to 14, Sevii, the order after Kanto
+Approved in the call ("that feels good", "that's good", "mm-hmm") unless marked DRAFT. Lines below are the call's
+wording; anything not explicitly OK'd is DRAFT.
+
+**Ch. 6** ends at **Mimi's badge** (owner walked through it: "So you beat Mimi ... that's part of chapter six"). Then
+Blue: "I'm heading to Fuchsia. The Safari Zone's been giving off strange readings for a week." (ch. 6 draft line).
+Cycling Road reopens for ch. 7. Mimi's sunrise clue cut; gift Porygon2 instead of Lapras; Silph trainers = scientists
++ guards with evolved teams.
+
+**Why Dialga comes after Palkia (owner asked, accepted):** ch. 3 shows he needs time; he needs Palkia first to *aim*
+at something as slippery as Dialga; then huge power to hold it (the Power Plant).
+
+**Ch. 7 Fuchsia** — order: Safari Zone with Blue → Janine's Gym → Varnell's call → Power Plant (needs Surf = Janine's
+badge). **The Power Plant is ch. 7's last scene.**
+- Safari gate (approved, "that feels good"):
+  > SAFARI WARDEN: I've worked this park thirty years. I know every Pokémon in it. Yesterday a ranger got chased out of
+  > Area 3 by an Aerodactyl. / BLUE: Aerodactyl don't live anywhere anymore. They're fossils. / SAFARI WARDEN: Tell
+  > that to my ranger. / BLUE (to you): I checked your readings from Saffron. You were right. Two numbers that
+  > should've matched didn't. I missed it. / BLUE: ...There's something in there. I was going to go alone. Come on.
+- Inside: a tear in a far corner with Kabuto and Omanyte around it; BLUE: "It's not just *where* they came from. It's
+  *when*. This thing is reaching back." The fossil Pokémon that came through stay (catchable there later).
+- After sealing, Blue notices the pattern (owner's idea, approved):
+  > BLUE: Mt. Moon. Cerulean. Lavender. Saffron. Now this. / They used to be months apart. Now they're coming back to
+  > back. / Whatever's causing this, it's speeding up.
+- Varnell's call (DRAFT, owner: "does that fit" not answered explicitly): "A tear reaching back in time...
+  Remarkable. Blue's right to be careful. / These readings need a lot more power than my equipment has. The Power
+  Plant ... has been offline for years. If you could get it running again, we'd be able to track this properly. /
+  ...I'm sorry. I know I keep asking more of you."
+- **Power Plant:** **no Zapdos** (no legendary birds for now). No clocks / logs (owner: it's a FireRed game, nobody
+  reads logs). Three generators: walk up, press A, "The generator is off. Turn it on? YES / NO". **Blue comes with
+  you** and says the strange things out loud ("My scanner's been jumping since we walked in. Same readings as the
+  Safari Zone." / "Whatever's reaching back in time... it's close to here."). A **tear in the old Zapdos room**, too
+  strong for the scanner. The last generator → lights flash, scanner spikes → **the tear shrinks and disappears by
+  itself**: BLUE: "...We didn't seal that. It closed on its own." / "Something on the other end pulled it shut."
+  (Hindsight: Varnell used the power to pull Dialga through.)
+
+**Ch. 8 Seafoam** — **Blaine's Gym stays on Cinnabar** (owner). Seafoam is reached by surfing south from Fuchsia.
+- A **ranger blocks Seafoam's entrance until the Power Plant is back on**: "Sorry, the cave's closed. The ice has been
+  shifting and the currents are all wrong. Our warning lights inside run off the regional power grid, and it's been
+  down for weeks. Nobody goes in until we can see what's happening in there." (DRAFT wording.)
+- **Blaine blocks the way down inside Seafoam** and tests you with a **lighter team** than his Gym ("heard the rumors
+  you were strong, had to make sure before I let you down there"); then: you've proven yourself, the anomalies are
+  coming from deeper in the cave; he moves aside.
+- **The tear is where Articuno was** (no Articuno). Seal it → the heat dies down, the volcano calms. (Giratina flicker
+  while sealing: proposed in the call, not answered.)
+- Back up top (DRAFT): BLAINE: "Whatever you did down there... the mountain's the calmest it's been in years. I think
+  it's time I took my Gym home. Come find me on Cinnabar." → **the Cinnabar eruption warning lifts.**
+
+**Ch. 9 Cinnabar** — Blaine's real Gym, full challenge, badge. **Then Blaine gives you the Mansion key** (flip of
+FireRed): "Strange things have been going on in that old place since the volcano started up. You've earned a look."
+(DRAFT.) The Mansion has a tear. **Subtle signs Varnell's people were there** (Varnell doesn't know you're exploring
+it): a diary missing its last page, torn out recently; a supply crate labelled like the ones in his Celadon office
+("Research equipment. Handle with care."); one collapsed hallway with its rubble moved aside. **Blue arrives after you
+seal the Mansion tear** so nobody has to read diaries (owner):
+  > BLUE: You found it before I did. ...Good work. / Did you read any of those old journals? The scientists here were
+  > trying to send things from one room to another. / One time, what they sent didn't arrive. It came back hours
+  > later, cold and twisted, like it had been somewhere that wasn't here or there. / They wrote it off as a failed test
+  > and never tried again.
+  Blue then leaves. He does **not** open his Gym here.
+
+**Ch. 8b Rocket Hideout (now after Cinnabar)** — Varnell calls **you alone** (Blue must not know about the Orb):
+  > VARNELL: The Mansion readings you sent are fascinating. / Team Rocket was studying these anomalies long before we
+  > were. Their research is still sealed under the Game Corner in Celadon. / The League won't open it for my staff.
+  > But with your badges, {PLAYER}, they'll let you in. / Bring me whatever you find. Records, inventories, anything.
+  (DRAFT.) You find **Rocket's inventory record** (the Orb went into League storage) and **walk it to Varnell's Celadon
+  office**; he thanks you. **Then Blue calls** (approved, "that's good"):
+  > BLUE: Hey. Varnell just called me. / He kept going on about how much you've helped. ...I can't argue with him.
+  > You've been there for every tear, and you never backed down. / I'll be honest, I doubted you when Oak brought you
+  > in. / But Varnell convinced me you deserve a shot. / My Gym's been closed a long time. Come to Viridian. Let's see
+  > if you can earn that eighth badge.
+  (Hindsight: Varnell clearing your path to the League.)
+
+**Ch. 10 Viridian** — Blue's Gym, 8th badge. **10b, right after:** Varnell's private request. Secrecy sounds like
+safety: "The item's from the Rocket case. Dangerous in the wrong hands. That's why it's been sealed all these years. /
+Transfers like this are handled quietly. The fewer people who know something like that is being moved, the safer it
+is. / The paperwork's done. You just need to be the one to collect it." **Locked last line: "This is the last piece.
+Once I have it, everything can finally be made right."** (double meaning; owner "mm-hmm").
+
+**Ch. 11 League + vault:** Victory Road, E4, Lance. **Hall of Fame:** you register your team; LANCE: "Congratulations,
+Champion. Take a moment. You've earned it." — he walks out. **A door inside the Hall of Fame room** needs
+authorization: you scan the (forged) pass Varnell gave you; it opens a **vault room full of things the League seized
+from Rocket**; only the Griseous Orb's case opens for your pass (everything else: sealed). New room from existing
+FireRed tiles. Walking out: the normal Hall of Fame ending (save, credits), but you wake in the **Indigo Plateau
+Pokémon Center**, not at home. PokéNav: Varnell, a little too eager, sends a ticket to his facility on **Five Island**.
+- **Lance's inventory:** he's **behind on the vault checks** — not years, just not as often as he should, because
+  nothing has gone wrong there in a long time. He finally does one after you've delivered the Orb, finds it gone,
+  checks the transfer, finds the signature fake → calls Blue. (Whose name is forged: Oak proposed; **still open**.)
+- **Secret door (owner 2026-11-30):** the vault door is a **hidden scanner in a plain wall panel** of the Hall of
+  Fame. In 10b Varnell tells you which panel (left wall, beside the middle pillar). You walk up, press A, the panel
+  scans your pass and the wall slides open (the wall tiles turn into a doorway). Varnell's directions line (owner OK 2026-11-30):
+  "The vault door is hidden in the Hall of Fame. Left wall, beside the middle pillar. Hold the pass up to the panel
+  there." It goes **right before** his locked last line.
+- **The ticket (owner 2026-11-30):** a **new key item from Varnell**; the Seagallop ferry from Vermilion only goes to
+  **Five Island** with it until the finale (no Tri-Pass / Rainbow Pass yet).
+- **Vault case labels (owner 2026-11-30): yes** — each sealed case has a short label of what the League seized
+  from Rocket (DRAFT lines, owner approves).
+
+**Ch. 12–13 on Five Island** (unchanged).
+
+**After the finale — the order changes (owner):** **Kanto story → the Sevii Islands legendary hunt → Johto → home
+to Hoenn for the title defenses.** After Varnell, the freed **Palkia, Dialga, Giratina and Hoopa scatter across the
+Sevii Islands**; each island is a short chapter ending with its legendary, to **catch or defeat** — "solving
+everything". Only Five Island is visited before the finale. **The Hoenn title defenses move to after Johto** (they sit
+at the top of the level curve, Red last).
+
+**Removed from Kanto (owner):** Blue on **Route 22** (battle and scene); **Oak's Parcel**; the **old man blocking the
+road north of Viridian** — the road to Viridian Forest is open from the start. **No legendary birds for now** (no
+Zapdos in the Power Plant, no Articuno in Seafoam).
+
+**Mega Stones (owner):** any Mega Stone you can only get with Battle Points at the Battle Frontier is removed from the
+Frontier and placed in Kanto's late chapters (before the post-game).
+  Checked 2026-11-29: none is Battle-Point-only (the Frontier's Gimmick Collector only trades stones that are also
+  hidden in Hoenn). But 11 stones could not be had anywhere - Mewtwonite X/Y, Diancite, Zygardite, Heatranite,
+  Darkranite, Magearnite, Zeraorite, Absolite Z, Garchompite Z, Lucarionite Z. **Owner 2026-11-29 ("yes that's
+  good"): put those 11 in late Kanto.** (Placement to show the owner.)
+**Silph trainers (owner 2026-11-29, "yes that's good"):** there is no guard trainer picture in FireRed/Emerald art,
+so Silph **scientists + engineers** (FireRed's Engineer) instead of guards.
+
+### Owner direction, 2026-11-29 (voice) — each legendary needs a moment you can trace back
+- "There's supposed to be a moment where you can trace back: this is the part he needed Dialga, this is where he
+  needed Palkia, this is where he needed Giratina." When the player sees Giratina, Palkia and Dialga in the holding
+  bay, it should all click: "oh, that's why he needed each piece."
+  - **Dialga (time):** ch. 3 Kiyoshi - a living person crossed from the past and couldn't be held. (In game.)
+  - **Palkia (space):** ch. 6 Silph - teleports land a little off; he can't control *where*. (Ch. 6 draft.)
+  - **Giratina (the world in between):** split over two places, owner idea "something happen in Seafoam and
+    something in the Mansion ... to give both the spotlight":
+    - **Seafoam (ch. 8):** what you see - Varnell's first full try with time and place both fixed; the cave flickers
+      (a current freezes, a corner is somewhere else for a few seconds), then snaps back. Varnell on the phone: just
+      interference. (DRAFT idea.)
+    - **Mansion (ch. 9):** what it means. Owner asked how the old Mansion scientists could have tested the same thing
+      (they had no Dialga or Palkia) - they couldn't: they did ordinary matter transfer (like Bill's / Silph's
+      teleporters); something they sent vanished and came back wrong (cold, bent), "somewhere that was neither here
+      nor there"; they dropped it as a failed test. Signs Varnell's people searched the Mansion recently. Varnell
+      reads it after Seafoam and puts it together: the world in between - Giratina. (DRAFT idea, owner agreed the
+      direction in the call.)
+  - **Payoff, ch. 12 holding bay:** each tank has a log pointing back: Dialga - holding a person in another time
+    (Kiyoshi); Palkia - fixing teleport drift (Silph); Giratina - crossing into the world in between (Seafoam +
+    Mansion). Nobody explains it out loud. (Owner: "yeah".)
+- Ch. 6 (voice): Mimi's sunrise clue **cut**; **no Lapras** - Porygon2 proposed; Silph trainers = scientists + guards
+  with evolved, level-fitting teams (details in KANTO_CH6_DRAFT.md questions).
+- Owner asked which chapters are thin; discussed: nothing happens between Lavender and Celadon, and Brock / Misty /
+  Surge / Erika have no story of their own yet; idea floated (not decided): Erika's Gym closed by a tear in her
+  greenhouse that you clear with her.
+
+### Owner decision, 2026-11-29 22:3x — no Coast Guard sea closure
+- Treston asked why the sea is closed after Janine's badge; nothing in ch. 8 needs holding back. Surf in Kanto already
+  needs Janine's (Fuchsia) badge (`src/field_move.c` sKantoFieldMoveBadge, FireRed's table), so the sea opens with
+  that badge, as in FireRed. Agreed ("sounds good"): Coast Guard triggers removed (Routes 19 and 21 North); the
+  Cinnabar eruption warning stays (until after Seafoam). ~~For ch. 8: Blaine's temporary Gym in Seafoam stays closed until ch. 7's last scene~~ → superseded the same night:
+  a ranger closes Seafoam until the Power Plant is back on, and Blaine's Gym stays on Cinnabar.
+- Rangers at the Underground Path: stepping aside (not disappearing) is fine (owner 2026-11-29).
+- Badge order earned (chapter table): Brock, Misty, Surge, Erika, Mimi (5th), Janine (6th), Blaine, Blue. In the badge
+  case Mimi uses FireRed's 6th slot (Marsh) and Janine the 5th (Soul).
+
+### Owner decisions, 2026-11-21 (evening, forwarded) — Fuchsia, Chapter 6, the drawing, the haze
+- **Fuchsia early:** "keep Fuchsia accessible for exploration, but make sure Chapter 7's major events and Gym
+  progression don't trigger before Chapter 6 is completed. Account for both the Route 12–15 entrance and Cycling
+  Road." Reaching Fuchsia early must not trigger later dialogue.
+- **Chapter 6:** "draft the full Saffron storyline and dialogue for approval before implementing it." No Varnell
+  phone call sending us to Saffron: "After Erika, something should naturally draw our attention to Saffron,
+  potentially public news of the Silph Co. incident and the city's quarantine." We hear of it independently of
+  Varnell; he can get involved naturally but must not be the source of every objective. The quarantine needs a
+  believable reason why the player can go in when ordinary people can't. "Make the machine malfunction,
+  quarantine, and Master Ball feel like parts of a coherent mystery. Keep Varnell's characterization subtle,
+  preserve Blue's gradual development, and don't prematurely reveal the truth behind ARIA. Remember that Team
+  Rocket is already disbanded." Chapter 6 should make the player increasingly suspicious that something isn't
+  right with Varnell — "not by having him act blatantly evil, but through small inconsistencies that only make
+  sense in hindsight." Review pacing, motivations and continuity before implementing.
+- **The drawing:** keep it in Varnell's office with the proposed text ("A child's drawing. A girl holding a
+  Clefairy." / "In the corner, in crayon: 'aria'."). **Drop the Chapter 7 photograph** for now.
+- **Haze / levels:** fix the brown haze before moving on, compare against a known earlier build, verify across
+  seasons and both renderers. Snorlax goes in the Kanto level-balancing task (done: L3), balanced with
+  automated progression simulations rather than guessing levels.
+
+### Owner decisions, 2026-11-21 — order of work, Johto
+- "Yes fix the house color thing for now 1, then we can continue on with the story of kanto finish it then work on
+  johto after." → Kanto story first; **Johto only after Kanto is finished.**
+- Johto ideas discussed (NOT decided): port from the fan game Pokémon Heart & Soul (open source GBA, Modern
+  Emerald base; ask its team first, credit its asset makers); a new Johto League / Elite Four (Will, Karen free;
+  Silver as an Elite Four member was the owner's idea); bring Wally back (race through Johto and/or a Champions'
+  match); level plan must finish at 100 (Kanto ends ~78-80). Snow on roofs is fine (owner).
+
+**Remaining dialogue is DRAFT:** newly suggested Lavender resident text, the Kiyoshi rescue rewrite, Blue's warning, and the rest of the finale dialogue still require separate owner approval. The existing executable scripts are not updated by these decisions. See `docs/KANTO_NARRATIVE_AUDIT.md` for the causal timeline and verification checklist.
 
 ### How the name hides in plain sight
 "Project ARIA" is said all game and sounds like any acronym. Clues the player can miss:
@@ -83,6 +347,8 @@ a reveal or a choice, not just a gym.
 **Mid-game photo + the Clefairy (owner, 2026-11-13):** the player finds an unlabelled photo of a little
 girl holding a Clefairy. In Lavender Tower the Clefairy echo calls out "Aria". Only players who put the
 photo and the Clefairy together realise Aria is his daughter — most won't.
+*(2026-11-21: this clue is now the child's drawing signed "aria" in Varnell's Celadon office (ch. 5, optional);
+the separate ch. 7 photograph is dropped for now — owner.)*
 **Built-in misdirection:** even players who do will assume he simply named the project after her out of
 love, to honour her while fixing the anomalies. Nothing tells them he's trying to *bring her back*. Their
 "solved it" guess hides the real twist.
@@ -163,21 +429,21 @@ Order is fixed by road blocks (§4). Each chapter = a place, a Varnell assignmen
 | 0b | **Arrival** | The S.S. Anne docks at Vermilion; Oak is waiting. Fade to black → Oak's lab in **Pallet Town**, where the Kanto story starts. | — |
 | 1 | **The investigation team** | In the lab: Oak, **Varnell** and **Blue**. Oak introduces Varnell — Kanto's leading, highly revered researcher — who is putting together an investigation team. Oak wants the player on it: a Champion, with first-hand experience of Hoenn's legendary crisis and how to handle it. Varnell seems impressed and warmly interested; **secretly he just wants to use the player.** Blue, already on the case, is openly irritated that they brought in an outsider. First assignment: survey Mt. Moon. | — |
 | 2 | **Mt. Moon** | The "meteorite anomaly" is the first tear. Closing it with Varnell's device feels heroic. (It's really feeding ARIA.) Fossils kept. | Brock (Pewter) |
-| 3 | **Cerulean** | A displaced person, pulled from another time, lashes out. First sign the tears hurt people. | Misty |
+| 3 | **Cerulean** | **Canon 2026-11-20:** Sage Kiyoshi is pulled by accident out of the Brass Tower fire; Varnell genuinely tries to save him, the player helps, and his connection to his own time gives out during the rescue. First sign the tears hurt people — and the player sees Varnell do everything he could for a stranger. (The version in the game now is the older one — Varnell orders the tear closed — until the scene is rewritten.) | Misty |
 | 3b | **Vermilion (on foot, as in FireRed)** | First real visit to Vermilion (the arrival was only the dock). | Lt. Surge (3rd Gym) |
-| 4 | **Lavender** | The ghost: an echo of a lost **Clefairy** searching the tower and crying out **"Aria"** (Aria's Pokémon; the player doesn't know who Aria is). Not Marowak. Varnell's "calibration lens" assignment (= Silph Scope) reveals it. Mr. Fuji's clue about the grieving father. Poké Flute. | — |
+| 4 | **Lavender** | The ghost: an echo of a lost **Clefairy** searching the tower and crying out **"Aria"** (Aria's Pokémon; the player doesn't know who Aria is) — the echo repeats its last act: **the cry** — it waits by the left statue, a white flash, gone (owner 2026-11-21; no run). The same cry is the finale callback, answered from Aria's side. Not Marowak: Marowak's story is Lavender history, already laid to rest by Red; Lavender remembers both losses. Varnell's "calibration lens" assignment (= Silph Scope) reveals it. Mr. Fuji's clue about the grieving father. Poké Flute. | — |
 | 5 | **Celadon / Snorlax** | Snorlax ×2 woken with the flute. Varnell's staff start acting cagey. | Erika |
 | 6 | **Saffron quarantine** | An ARIA containment machine malfunctions inside Silph Co.; the building warps (Silph's teleport maze). City sealed by Jenny and Silph security until you're cleared. You clear it; Master Ball. (Blue does NOT suspect Varnell — owner 2026-11-14.) | **Mimi / Copycat (Normal)** — updated owner 2026-11-15; implementation pending S-LEAGUE2 |
-| 7 | **Fuchsia** | Blue shares what he's found, coldly. Safari side quest. | Janine |
-| 8 | **Seafoam** | Boulder/current puzzle. Blaine's temporary gym is here because Cinnabar's volcano is acting up (the tears). | Blaine (in Seafoam) |
-| 8b | **Rocket Hideout (late game)** | Sealed under the Game Corner by the League; opened with the player's badge clearance. Varnell sends you for Rocket's old research on the anomalies. **What Varnell really needs: Rocket's inventory list, showing the Griseous Orb (stolen by Rocket) went into League custody after Rocket fell.** Clues: Rocket's logs show **they stole his research** and were in Pokémon Tower that day because of his readings; a raid report mentions "a civilian child in the tower" (no name); a recent gap where tower-raid files were taken (players assume a thief — it was Varnell's people). Ties his grief to guilt without revealing the plan. | — |
-| 9 | **Cinnabar** | Eruption warnings; the island is closed. The Mansion's old diaries mention spatial experiments. | — |
+| 7 | **Fuchsia** | **(owner 2026-11-29)** Safari Zone with Blue (ancient Pokémon, a tear reaching back in time) → Janine → Varnell's call → **Power Plant** with Blue (three generators; the tear closes by itself = Dialga captured). See "chapters 6 to 14" decisions. | Janine |
+| 8 | **Seafoam** | **(owner 2026-11-29)** Ranger block until the Power Plant is on; Blaine tests you inside (lighter team) and lets you down; the tear where Articuno was; volcano calms, eruption warning lifts. **Blaine's Gym stays on Cinnabar.** | (Blaine test battle) |
+| 8b | **Rocket Hideout (after Cinnabar, owner 2026-11-29; Varnell calls you alone, record to his Celadon office, then Blue's call opens Viridian)** | Sealed under the Game Corner by the League; opened with the player's badge clearance. Varnell sends you for Rocket's old research on the anomalies. **What Varnell really needs: Rocket's inventory list, showing the Griseous Orb (stolen by Rocket) went into League custody after Rocket fell.** Clues: Rocket's logs show **they stole his research** and were in Pokémon Tower that day because of his readings; a raid report mentions "a civilian child in the tower" (no name); a recent gap where tower-raid files were taken (players assume a thief — it was Varnell's people). Ties his grief to guilt without revealing the plan. | — |
+| 9 | **Cinnabar** | **(owner 2026-11-29)** Blaine's Gym and badge, he gives the Mansion key; the Mansion tear, subtle signs of Varnell's people; Blue tells what the old journals say (the world in between). Then 8b. | **Blaine** |
 | 10 | **Viridian** | Blue's gym opens — 8th badge. | Blue |
 | 10b | **The private request** | Right after the 8th badge, Varnell calls the player in **alone**: there's something sealed in the **Hall of Fame vault** that he needs. The player doesn't question why he doesn't ask Blue or Lance (they would never allow it). Some players will find it odd — that's fine. | — |
 | 11 | **Victory Road / Elite Four** | Elite Four **Koga → Lorelei → Bruno → Sabrina** (owner 2026-11-15); Champion **Lance**. Hall of Fame. After Lance leaves, the player opens the vault with their clearance and takes the **Griseous Orb**. Exact access/authorization must be finalized in S-ARIA-LOOP-IMPLEMENTATION; the player must not knowingly steal it. | E4 + Lance |
 | 11b | **The call** | Varnell calls on the PokéNav — panicked, a little out of character. The player doesn't think much of it. | — |
-| 12 | **The handover → the reveal** | At his facility on the Sevii Islands (old Rocket Warehouse; owner 2026-11-14) the player hands over the Orb; he thanks them ("up a week straight trying to get to the bottom of this"). As the player walks out, **Blue calls, furious** (draft): "What the hell are you doing?! Why would you do this? You stole from the League! Those things were in the vault for a reason — they're what Team Rocket stole, they can never be released! Under no circumstances should that ever be handed over — even Varnell knows that!" → "......" (the silent player explaining) → "...Varnell asked you for it?" → "Don't move. I'll be right there." Blue arrives; together they go back in and find **a secret door that was never open before**, leading down to the holding chamber. Varnell, alone, talking to himself: "Finally... Giratina. I have every piece." Confrontation. Blue to Varnell: "That's why you brought them in. You knew not to ask me, because I'd start questioning your motives." Later, breaking: "After everything you did for me... I can't believe you'd betray me." **This must be a gut-wrenching moment for Blue.** Varnell (owner-approved): "I'm sorry, Blue. But she matters more." Then **the reveal** (Aria, the project, "a world without her isn't worth having"). | — |
-| 13 | **The ARIA chamber — Varnell** | Holding bay, Red Alert. A **Volo-style** final battle with the legendary Pokémon he captured. The prepared **one-way retrieval gateway** opens to Aria, alive in the historic Tower raid; Clefairy remains captive inside, so she refuses to leave it. Blue warns against reverse travel. **Only after Varnell jumps does the rift overload and the historic ceiling collapse.** His identity as the old unidentified victim is left for players to infer. Final dialogue and event blocking remain **DRAFT / not implemented**. | Varnell |
+| 12 | **The handover → the reveal** | At his facility on the Sevii Islands (old Rocket Warehouse; owner 2026-11-14) the player hands over the Orb; he thanks them ("up a week straight trying to get to the bottom of this"). As the player walks out, **Blue calls** — owner line 2026-11-20 (forged transfer order): "I just spoke to the League. Nobody authorized that transfer. Who gave you the order?" → "......" (the silent player explaining) → "...Varnell asked you for it?" (the player realizes what Varnell did at the same moment Blue does; the older "You stole from the League!" draft is replaced) → "Don't move. I'll be right there." Blue arrives; together they go back in and find **a secret door that was never open before**, leading down to the holding chamber. Varnell, alone, talking to himself: "Finally... Giratina. I have every piece." Confrontation. Blue to Varnell: "That's why you brought them in. You knew not to ask me, because I'd start questioning your motives." Later, breaking: "After everything you did for me... I can't believe you'd betray me." **This must be a gut-wrenching moment for Blue.** Varnell (owner-approved): "I'm sorry, Blue. But she matters more." Then **the reveal** (Aria, the project, "a world without her isn't worth having"). | — |
+| 13 | **The ARIA chamber — Varnell** | Holding bay, Red Alert. A **Volo-style** final battle with the legendary Pokémon he captured. The prepared **one-way retrieval gateway** opens to Aria, alive in the historic Tower raid; Clefairy remains captive inside, so she refuses to leave it. Blue warns against reverse travel. Varnell (owner draft 2026-11-20): "I know what time she died, Blue. If I wait any longer, I'll lose her again." The room on Aria's side stays intact and quiet until that instant. **Only after Varnell jumps does the rift overload and the historic ceiling collapse** — the first crack after he crosses is how the player understands the loop. The player hears the **same cry** as the ch. 4 echo; Clefairy breaks free and runs to Aria (out from behind the left statue) only after the jump, as the collapse starts — Aria answers it (owner 2026-11-21). His identity as the old unidentified victim is left for players to infer. Final dialogue and event blocking remain **DRAFT / not implemented**. | Varnell |
 | 14 | **Aftermath** | Oak's grief. Blue's thanks. A last echo of a little girl's voice in the empty chamber. The freed legendaries can be found and **captured by the player** later. Ship home to Hoenn → title defenses unlock. | — |
 
 Open: which chapter Hoopa is first taken in (suggest before ch. 1, shown in a cold open).
@@ -202,11 +468,16 @@ Proposed blocks (owner to confirm or adjust):
 | Diglett's Cave | **Open** (owner 2026-11-14) | — |
 | Routes 12 and 16 | Snorlax | Poké Flute (ch. 4) |
 | Cycling Road | Closed for repairs (after Snorlax) | Ch. 7 |
-| Sea routes 19–21 | Coast Guard closure (strange currents) | Ch. 8 |
-| Cinnabar | Eruption warning, island evacuated | After Seafoam |
-| Underground Path | Flooded / inspection | Mid-game |
+| Sea routes 19–21 | **No closure** (owner 2026-11-29): Surf in Kanto needs Janine's badge (as FireRed), that is the gate | Janine's badge (ch. 7) |
+| Seafoam Islands | Ranger: warning lights run off the grid, which is down (owner 2026-11-29) | Power Plant back on (end of ch. 7) |
+| Cinnabar | Eruption warning, island evacuated | The Seafoam tear sealed (ch. 8) |
+| Underground Path **north–south (Routes 5–6)** | **Open** (the way to Vermilion in ch. 3b) | — |
+| Underground Path **east–west (Routes 7–8)** | League rangers: anomaly readings spike underground while the Lavender ghost is active (owner 2026-11-29, option 2). Stops a player walking Lavender → Celadon past the Tower | End of ch. 4 (`VAR_ARIA_STORY` ≥ 19, after Varnell's call sends you to Celadon) |
 | Viridian Gym door | Blue decides you've earned it | Ch. 10 |
 | Fly | Only to Kanto towns already visited | Always |
+
+All of these are in the game since 2026-11-29 (S-BLOCK; how each one opens: `docs/KANTO_TASKS.md` S-BLOCK and
+`data/scripts/aria_blocks.inc`). Routes 12/16 Snorlax and the Route 22 gate were already there.
 
 ## 5. Levels and EXP (simulated — see `tools/exp_curve_full.py`, `tools/exp_curve_kanto.py`)
 
@@ -410,7 +681,7 @@ Varnell learns this from Rocket's inventory, which the player retrieves for him 
   **sent back — and screams, like it hurts.** First sign the tears hurt people. Varnell is privately thrilled
   (proof the dead can come back → why he later goes after Dialga). Near Bill's house (Bill explains it).
   Who exactly: owner choosing from pitches.
-- 2026-11-14 (owner): **Ch. 3 person = a monk from the Brass Tower fire** (Ecruteak, ~150 years ago). He was
+- **[Superseded 2026-11-20 by the Kiyoshi rescue canon — this is what is IN GAME now]** 2026-11-14 (owner): **Ch. 3 person = a monk from the Brass Tower fire** (Ecruteak, ~150 years ago). He was
   burning when he was pulled through. He begs you not to close the tear (he'd go back into the fire). Varnell
   calls: you must — altering time could be catastrophic. As he fades he screams "It burns!" Afterwards Varnell
   is strangely excited but hides it (a person moved across time is possible) — this is what leads him to Dialga.

@@ -1,0 +1,8 @@
+# SecretBase_Shrub1 (warp 25 5)
+- **CONFIRMED hole** at stop 0 (player at tile 5,4): 3 spot(s), 3 pixels where nothing was drawn (sky/void shows through). Largest: 1px at (1412,659), 1px at (1401,621), 1px at (1396,604)
+  (close-up on the test machine: `SecretBase_Shrub1_00.hole0.jpg`)
+  (close-up on the test machine: `SecretBase_Shrub1_00.hole1.jpg`)
+  (close-up on the test machine: `SecretBase_Shrub1_00.hole2.jpg`)
+- CONFIRMED geometry (gap_hole, -): Gap test hole in SecretBase_Shrub1_00 (1 px at [1412, 659, 1413, 660]). Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 25_5.page0 (ground, cells 10,6, height 0). at tile 11.10, 6.19 (height 0.04)
+- CONFIRMED geometry (gap_hole, -): Gap test hole in SecretBase_Shrub1_00 (1 px at [1401, 621, 1402, 622]). Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 25_5.page0 (ground, cells 10,5, height 0). at tile 11.10, 5.51 (height 0.04)
+- CONFIRMED geometry (gap_hole, -): Gap test hole in SecretBase_Shrub1_00 (1 px at [1396, 604, 1397, 605]). Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 25_5.page0 (ground, cells 10,5, height 0). at tile 11.10, 5.19 (height 0.04)

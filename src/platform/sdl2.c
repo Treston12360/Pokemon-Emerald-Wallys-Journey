@@ -483,6 +483,69 @@ static void TestWriteShot(const char *path)
     fflush(stdout);
 }
 
+/* Project QA test aid A4 (Brennan 2026-11-30 "Yes, add all 5"): frame timing per map. "timing start" begins, "timing
+ * stop FILE LABEL" appends one line to FILE: the label, the map (group:num), frames, time between shown frames (mean,
+ * middle, worst 1%, worst; milliseconds) and the time the 3D world took to draw (mean, worst 1%). In a test run
+ * frames are made as fast as they can be (no frame-rate cap), so frame_ms is the time to make one. Off in play. On
+ * the test machine (software drawing) only good for comparing two builds there; run on a real PC for real numbers. */
+static bool sQaTiming;
+static Uint64 sQaTime3D, sQaLastPresent;
+static float *sQaFrameMs, *sQa3DMs;
+static int sQaFrames, sQaCap;
+static void QaTimingFrame(void)
+{
+    Uint64 now = SDL_GetPerformanceCounter();
+    double f = (double)SDL_GetPerformanceFrequency() / 1000.0;
+    if (sQaTiming && sQaLastPresent != 0)
+    {
+        if (sQaFrames == sQaCap)
+        {
+            int cap = sQaCap ? sQaCap * 2 : 4096;
+            float *a = realloc(sQaFrameMs, (size_t)cap * sizeof(float)), *b = realloc(sQa3DMs, (size_t)cap * sizeof(float));
+            if (a != NULL) sQaFrameMs = a;
+            if (b != NULL) sQa3DMs = b;
+            if (a != NULL && b != NULL) sQaCap = cap;
+        }
+        if (sQaFrames < sQaCap)
+        {
+            sQaFrameMs[sQaFrames] = (float)((now - sQaLastPresent) / f);
+            sQa3DMs[sQaFrames] = (float)(sQaTime3D / f);
+            sQaFrames++;
+        }
+    }
+    sQaLastPresent = now;
+    sQaTime3D = 0;
+}
+static int QaCmpFloat(const void *a, const void *b)
+{
+    float x = *(const float *)a, y = *(const float *)b;
+    return x < y ? -1 : x > y;
+}
+static void QaTimingStop(const char *file, const char *label)
+{
+    FILE *out;
+    sQaTiming = false;
+    fprintf(stderr, "timing stop %s %s: %d frames\n", file, label, sQaFrames);
+    if (sQaFrames == 0 || (out = fopen(file, "a")) == NULL)
+        return;
+    {
+        double sumF = 0, sum3 = 0;
+        int n = sQaFrames;
+        for (int i = 0; i < n; i++)
+        {
+            sumF += sQaFrameMs[i];
+            sum3 += sQa3DMs[i];
+        }
+        qsort(sQaFrameMs, (size_t)n, sizeof(float), QaCmpFloat);
+        qsort(sQa3DMs, (size_t)n, sizeof(float), QaCmpFloat);
+        fprintf(out, "%s map %d:%d frames %d frame_ms mean %.2f mid %.2f p99 %.2f max %.2f draw3d_ms mean %.2f p99 %.2f\n",
+                label, gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum, n, sumF / n,
+                sQaFrameMs[n / 2], sQaFrameMs[n * 99 / 100], sQaFrameMs[n - 1], sum3 / n, sQa3DMs[n * 99 / 100]);
+        fclose(out);
+    }
+    sQaFrames = 0;
+}
+
 // Returns FALSE when the script is finished.
 static bool TestStep(void)
 {
@@ -629,6 +692,8 @@ static bool TestStep(void)
             {
                 SetWarpDestination(g, m, WARP_ID_NONE, x, y);
                 DoWarp();
+                if (getenv("WJPC_TREE_DUMP") != NULL) // (Project QA beltline.py: the tree log in one place's frame)
+                    fprintf(stderr, "WARP %d %d %d %d\n", g, m, x, y);
             }
             continue;
         }
@@ -955,6 +1020,55 @@ static bool TestStep(void)
                 ToggleFx((unsigned)atoi(arg1) - 1);
             else if (atoi(arg1) == 12)
                 ToggleFx(10);
+            continue;
+        }
+        if (!strcmp(cmd, "qacam"))
+        {
+            // Project QA test aid A1 (Brennan 2026-11-30): "qacam YAW PITCH DIST [DX DY DZ]" turns the 3D camera round
+            // the point the game looks at (yaw 0 = the game's view from the south, 90 from the east, 180 from the
+            // north, 270 from the west; pitch degrees; DIST tiles, 0 = the game's own); "qacam off" gives it back.
+            float v[6] = {0, 0, 0, 0, 0, 0};
+            if (!strcmp(arg1, "off"))
+                Voxel3D_TestCamera(false, 0, 0, 0, 0, 0, 0);
+            else if (sscanf(line, "%*s %f %f %f %f %f %f", &v[0], &v[1], &v[2], &v[3], &v[4], &v[5]) >= 3)
+                Voxel3D_TestCamera(true, v[0], v[1], v[2], v[3], v[4], v[5]);
+            continue;
+        }
+        if (!strcmp(cmd, "timing"))
+        {
+            // Project QA test aid A4: "timing start" / "timing stop FILE LABEL" (QaTimingStop above)
+            char label[64] = "";
+            if (!strcmp(arg1, "start"))
+            {
+                sQaFrames = 0;
+                sQaTiming = true;
+                sQaLastPresent = 0;
+            }
+            else if (!strcmp(arg1, "stop") && sscanf(line, "%*s %*s %255s %63s", arg1, label) >= 1)
+                QaTimingStop(arg1, label[0] ? label : "-");
+            continue;
+        }
+        if (!strcmp(cmd, "atlas"))
+        {
+            // Project QA test aid A5: "atlas DIR" writes the shown maps' terrain texture pages and which map uses which
+            // (voxel_gl.c Voxel3D_DumpAtlases): with a mesh dump, which art tile is drawn at a spot.
+            if (s3DReady)
+                Voxel3D_DumpAtlases(arg1);
+            continue;
+        }
+        if (!strcmp(cmd, "qastill"))
+        {
+            // Project QA test aid A3: "qastill 1|0" holds the 3D world's own motion still (weather, animated tiles such
+            // as water and flowers, cloud shadows) for before/after pictures; people still move as the game moves them.
+            gVoxelQaStill = atoi(arg1) != 0;
+            continue;
+        }
+        if (!strcmp(cmd, "mvp"))
+        {
+            // Project QA test aid A2: "mvp FILE" writes the last drawn frame's 3D camera (exact for a winshot taken on
+            // that frame; voxel_gl.c Voxel3D_DumpCamera).
+            if (s3DReady)
+                Voxel3D_DumpCamera(arg1);
             continue;
         }
         if (!strcmp(cmd, "set3d"))
@@ -2107,6 +2221,7 @@ int main(int argc, char **argv)
                 if (sFfDraw)
                     Voxel3D_SetDrawSpan(sTestFfSpeed > 1 ? sTestFfSpeed : 1);
                 VDraw(sdlTexture);
+                QaTimingFrame();   // (QA test aid A4: in a test run, frames are made as fast as they can be)
                 if (getenv("WJPC_VDRAW_TIME") != NULL) // (test aid: the whole game frame's drawing, every 60)
                 {
                     static double vacc, v3d;
@@ -2342,6 +2457,7 @@ int main(int argc, char **argv)
         }
         Uint64 stallDrawn = SDL_GetPerformanceCounter();
         SDL_RenderPresent(sdlRenderer);
+        QaTimingFrame();
         StallLog(stallLoopStart, stallBatchEnd, stallDrawn, SDL_GetPerformanceCounter());
         // Frame rate 60/120/180/240: don't draw faster than chosen (with vsync the monitor may cap it lower).
         {
@@ -4033,6 +4149,7 @@ void VDraw(SDL_Texture *texture)
                 Uint64 r0 = SDL_GetPerformanceCounter();
                 s3DFrame = Voxel3D_Render(id, w, h);
                 sStall3D += SDL_GetPerformanceCounter() - r0;
+                sQaTime3D += SDL_GetPerformanceCounter() - r0;   /* (QA test aid A4) */
                 if (!s3DFrame)
                     s3DEveryRefresh = false;
                 // SDL caches its GL state: switching targets makes it send viewport and target again.

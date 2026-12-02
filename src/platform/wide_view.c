@@ -809,9 +809,11 @@ static bool32 NeighbourPersonLoaded(u8 localId, u8 mapNum, u8 mapGroup)
     return FALSE;
 }
 
+static u32 sGhostLastN, sGhostLastSum;
 static void AddNeighbourPeople(void)
 {
     u32 tileNext = TOTAL_OBJ_TILE_COUNT - WJPC_GHOST_TILES;
+    u32 ghostN = 0, ghostSum = 0, ghostSkipped = 0;
 
     static int sOff = -1;
     if (sOff < 0)
@@ -853,14 +855,36 @@ static void AddNeighbourPeople(void)
                 continue;
             x = sx + 8 - info->width / 2 + gSpriteCoordOffsetX;
             y = sy + 16 - info->height + gSpriteCoordOffsetY;
-            if (x < -sOX - 64 || x > sW - sOX + 64 || y < -sOY - 64 || y > sH - sOY + 64)
+            /* Project QA (Brennan 2026-11-30 21:53, videos at Route 117 / Mauville and Route 123 / 118: "NPCs
+             * disappearing, reappearing"): in the 3D view the map's own people load 42-44 tiles out (DLX-18,
+             * UpdatePads), but a neighbouring map's were drawn only inside the 2D canvas - so the 3D view showed the
+             * next map's people only near the player, the rest popping in on crossing and out on crossing back. In
+             * 3D, a neighbour's person is drawn over the same box the map's own people load in (as
+             * TrySpawnObjectEvents: the camera's spot, padded). WJPC_GHOSTS_2D_BOX=1: as before. */
+            static int sBox2D = -1;
+            if (sBox2D < 0)
+                sBox2D = getenv("WJPC_GHOSTS_2D_BOX") != NULL;
+            if (gWjPc3DField && !sBox2D)
+            {
+                s32 gx = nm->x + t->x + MAP_OFFSET, gy = nm->y + t->y + MAP_OFFSET;
+                if (gx < gSaveBlock1Ptr->pos.x - 2 - gWjPcSpawnPadX || gx > gSaveBlock1Ptr->pos.x + MAP_OFFSET_W + 2 + gWjPcSpawnPadX
+                 || gy < gSaveBlock1Ptr->pos.y - gWjPcSpawnPadY || gy > gSaveBlock1Ptr->pos.y + MAP_OFFSET_H + 2 + gWjPcSpawnPadY)
+                    continue;
+            }
+            else if (x < -sOX - 64 || x > sW - sOX + 64 || y < -sOY - 64 || y > sH - sOY + 64)
                 continue; // off the view
             tiles = info->size / TILE_SIZE_4BPP;
             if (tiles == 0 || tileNext + tiles > TOTAL_OBJ_TILE_COUNT)
+            {
+                ghostSkipped++;
                 continue;
+            }
             pal = GhostPaletteSlot(info->paletteTag);
             if (pal < 0)
+            {
+                ghostSkipped++;
                 continue;
+            }
             // Standing frame for the way it first faces: south 0, north 1, west 2, east 2 flipped.
             dir = t->movementType < NUM_MOVEMENT_TYPES ? gInitialMovementTypeFacingDirections[t->movementType] : DIR_SOUTH;
             frame = info->inanimate ? 0 : dir == DIR_NORTH ? 1 : (dir == DIR_WEST || dir == DIR_EAST) ? 2 : 0;
@@ -873,7 +897,16 @@ static void AddNeighbourPeople(void)
             oam.affineMode = ST_OAM_AFFINE_OFF;
             tileNext += tiles;
             AddWideSprite(&oam, x, y, false);
+            if (getenv("WJPC_GHOST_LOG") != NULL) /* test aid: each neighbour person drawn, once per change */
+                ghostSum += (u32)(nm->group * 977 + nm->num * 131 + t->localId), ghostN++;
         }
+    }
+    if (getenv("WJPC_GHOST_LOG") != NULL && (ghostN != sGhostLastN || ghostSum != sGhostLastSum))
+    {
+        fprintf(stderr, "GHOSTS %u (was %u) skipped %u map %d:%d pos %d,%d\n", ghostN, sGhostLastN, ghostSkipped, gSaveBlock1Ptr->location.mapGroup,
+                gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->pos.x, gSaveBlock1Ptr->pos.y);
+        sGhostLastN = ghostN;
+        sGhostLastSum = ghostSum;
     }
 }
 

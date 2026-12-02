@@ -1610,8 +1610,13 @@ bool VoxelBuildings_EmitSome(VoxelBuilder *builder, const VoxelMapInstance *inst
         const uint32_t total[2] = { m->vertexCount, p[i].extraCount };
         const float ox[2] = { (float)pm->ox, 0.0f }, oy[2] = { (float)pm->oy, 0.0f };
 
-        if (inst->originX + p[i].x < x0 || inst->originX + p[i].x >= x1
-         || inst->originY + p[i].y < y0 || inst->originY + p[i].y >= y1
+        /* (one past the map's east or south edge - Sky Pillar's sea rocks out in the belt's sea, Brennan
+         * 2026-12-01 18:50 - goes with the map's edge chunk there: x1 / y1 the map's own edge) */
+        bool pastX = x1 == inst->originX + inst->width && inst->originX + p[i].x >= x1;
+        bool pastY = y1 == inst->originY + inst->height && inst->originY + p[i].y >= y1;
+        if (inst->originX + p[i].x < x0 || (inst->originX + p[i].x >= x1 && !pastX)
+         || inst->originY + p[i].y < y0 || (inst->originY + p[i].y >= y1 && !pastY)
+         || ((pastX || pastY) && getenv("WJPC_BELT_PLACEMENTS_OFF") != NULL)
          || !PlacementLive(inst, &p[i]))
             continue;
         /* On a lifted plateau the building stands on it: the lift of the
@@ -1620,6 +1625,29 @@ bool VoxelBuildings_EmitSome(VoxelBuilder *builder, const VoxelMapInstance *inst
                                              inst->originY + p[i].y + m->h - 1);
         builder->shift = VoxelRelief_CellShift(inst, inst->originX + p[i].x,
                                              inst->originY + p[i].y + m->h - 1);
+        /* (past the map: at the map's own sea - its nearest water cell along that edge) */
+        if (pastX || pastY)
+        {
+            int ex = pastX ? inst->originX + inst->width - 1 : inst->originX + p[i].x;
+            int ey = pastY ? inst->originY + inst->height - 1 : inst->originY + p[i].y + m->h - 1;
+            bool found = false;
+            for (int k = 0; k < 2 * 24 && !found; ++k)
+            {
+                int along = (k & 1) ? -(k + 1) / 2 : k / 2;
+                int cx = pastX ? ex : ex + along, cy = pastX ? ey + along : ey;
+                if (cx < inst->originX || cx >= inst->originX + inst->width
+                 || cy < inst->originY || cy >= inst->originY + inst->height)
+                    continue;
+                if (VoxelMesh_Classify(cx, cy) == VOXEL_SHAPE_WATER)
+                {
+                    builder->lift = VoxelRelief_CellLift(inst, cx, cy);
+                    builder->shift = VoxelRelief_CellShift(inst, cx, cy);
+                    found = true;
+                }
+            }
+            if (!found)
+                continue;
+        }
         if (cursor->part == 0 && SkipModel(inst, &p[i], m))
         {
             cursor->part = 1;

@@ -142,3 +142,40 @@ tools here - **whoever regenerates relief.bin must make them again** (or keep la
   (one slope plane meeting 29,17's edge);
 - the bottom-right tear: `set_relief_cell.py ... 22,28` with `8,10,12,14,16` on each of its 5 rows (the rock rises from
   the ground at 8 px, as 22,29 does).
+
+## Route 122's Mt Pyre island (2026-11-30, session 014PwRDj, Project QA)
+Brennan 09:52/11:07: Mt Pyre seen from Route 122 was a flat drawing ("This is 2D needs to be 3D"). The generator
+excludes route122 on purpose; forced (VOXEL_DRAWN_OK, plus a guard in voxel_terraces.py _lay_rough for a field ringed
+only by sea) it gave a jagged massif with pits - not used. `route122_relief.py pc_data/voxel/relief.bin` writes layout
+38 from the drawing instead (see its header). NOTE for whoever runs the generator: it needs the tilesets' `tiles.4bpp`
+and `palettes/*.gbapal` (made by the build; `tools/gbagfx/gbagfx tiles.png tiles.4bpp`, `NN.pal NN.gbapal`) - without
+them it reads blank art and lays every drawn map flat, with no error.
+Same day, Mt Pyre outside/summit edge fills (layouts 302/303, all four edges) changed 0x0A1 -> 0x170, tops kept
+(-256 / -64): `add_relief_edge.py relief.bin 302 N 0x170 --top -256` etc. Regenerating relief.bin must redo both.
+Later the same day (Brennan's summit picture): summit (303) edge fills' top -64 -> -80 px, level with its lowest edge
+rock (`add_relief_edge.py relief.bin 303 S 0x170 --top -80`, all four edges).
+
+## Safari Zone Southeast relief (QA C6, 2026-12-01, session 014PwRDj)
+relief.bin had no record for layout 395 (cliffs, stairs, waterfall ledge flat in 3D; tools/qa/drawn_flat.py found it).
+`tools/voxel3ds/safari_se_relief.py pc_data/voxel/relief.bin GENERATED.bin` splices the generator's record in and adds
+east edge fills: the woods past the edge in the map's own tree columns (one cell over where the map ends on
+half a tree) and, rows 16-39, level with the map's low south half (Brennan 2026-12-01 07:03, QA D5). GENERATED.bin: `cd 3ds_port && python3 scripts/gen_voxel_relief.py --layouts
+LAYOUT_SAFARI_ZONE_SOUTHEAST --output GENERATED.bin` (about 4 min). **Re-run it after regenerating relief.bin.**
+
+## Woods past a map out of line with its trees (QA D5, Brennan 2026-12-01 07:03 / 08:37 "Keep how you fixed that")
+The standing method (first used on Safari Zone Southeast's east edge):
+1. Find: a test run with `WJPC_TREE_DUMP=1` over the maps (tools/qa/run3d.sh), then `tools/qa/beltline.py out.log`.
+2. Line up: `tools/voxel3ds/belt_align.py pc_data/voxel/relief.bin --fix-all` (or one edge: `... LAYOUT_DIR EDGE --write`)
+   - edge fills that shift the border block ACROSS the edge so the woods continue the map's tree rows/columns (it
+   reproduces Safari SE's hand fills). It never shifts the woods ALONG an edge: that always leaves a seam of half
+   trees running out through the woods (tried 2026-12-01 - Route 121, Petalburg, Rustboro each got a line of cut trees).
+   `--scan` lists what is left: trees cut by an edge whose woods are a row/column off along it (none can meet them).
+3. Height: if the woods past the edge stand at the wrong level beside the map (a map with a low half, like Safari SE),
+   give the fills a flat top level with the map, as far south as its edge cell - a per-map script (safari_se_relief.py).
+4. Game side, already for every map: a tree the map's edge cuts is drawn whole (voxel_tree.c, WJPC_BELT_MAP_HALF_SMALL
+   =1 old) and the woods past the maps cast light and shade like the map's (voxel_lighting.c, WJPC_BELT_CAST_REACH=0 old).
+5. Check: `--scan` again (0 fixable), pictures before/after at the game's camera of each map changed.
+**Edge fills live in relief.bin: whoever regenerates it must re-run safari_se_relief.py and route123_north_relief.py
+(QA D6: the woods north of Route 123 level with it), skypillar_sea_relief.py (QA E1: one sea level round Sky Pillar), then belt_align.py --fix-all.**
+Run 2026-12-01 (--fix-all): Petalburg Woods N, Safari Zone Northeast E, Southern Island (inside) E and N - pictures
+checked. Left by the rule (a row off along the edge): Southern Island W 21-23, E 0-2, S 0,3-4,21-22,25-26.

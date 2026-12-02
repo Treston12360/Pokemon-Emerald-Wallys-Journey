@@ -57,6 +57,36 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "SeafoamIslands_1F_EventScript_ItemIceHeal",
       "flag": "FLAG_HIDE_SEAFOAM_ISLANDS_1F_ICE_HEAL"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_POLICEMAN",
+      "x": 34,
+      "y": 19,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Aria_Ch8_Ranger",
+      "flag": "FLAG_TEMP_11",
+      "local_id": "LOCALID_SEAFOAM_ARIA8_RANGER"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BLAINE",
+      "x": 28,
+      "y": 19,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Aria_Ch8_Blaine",
+      "flag": "FLAG_TEMP_12",
+      "local_id": "LOCALID_SEAFOAM_ARIA8_BLAINE"
     }
   ],
   "warp_events": [
@@ -111,9 +141,33 @@
     }
   ],
   "coord_events": [
-
+    {
+      "type": "trigger",
+      "x": 31,
+      "y": 20,
+      "elevation": 3,
+      "var": "VAR_TEMP_9",
+      "var_value": "1",
+      "script": "Aria_Ch8_RangerStop"
+    },
+    {
+      "type": "trigger",
+      "x": 32,
+      "y": 20,
+      "elevation": 3,
+      "var": "VAR_TEMP_9",
+      "var_value": "1",
+      "script": "Aria_Ch8_RangerStop"
+    },
+    {
+      "type": "trigger",
+      "x": 33,
+      "y": 20,
+      "elevation": 3,
+      "var": "VAR_TEMP_9",
+      "var_value": "1",
+      "script": "Aria_Ch8_RangerStop"
+    }
   ],
-  "bg_events": [
-
-  ]
+  "bg_events": []
 }

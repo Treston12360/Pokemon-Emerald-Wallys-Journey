@@ -1,4 +1,5 @@
 FuchsiaCity_Gym_Frlg_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Aria_Ch6_FuchsiaGymOnTransition
 	.byte 0
 
 FuchsiaCity_Gym_EventScript_Koga::
@@ -25,6 +26,7 @@ FuchsiaCity_Gym_EventScript_GiveTM06::
 	giveitem_msg FuchsiaCity_Gym_Text_ReceivedTM06FromKoga, ITEM_TM55
 	setflag FLAG_GOT_TM06_FROM_KOGA
 	msgbox FuchsiaCity_Gym_Text_KogaExplainTM06
+	call Aria_Ch7_TryCall
 	release
 	end
 
@@ -90,47 +92,39 @@ FuchsiaCity_Gym_EventScript_GymStatuePostVictory::
 	end
 
 FuchsiaCity_Gym_Text_KogaIntro::
-	.string "Koga: Fwahahaha!\p"
-	.string "A mere child like you dares to\n"
-	.string "challenge me?\p"
-	.string "The very idea makes me shiver\n"
-	.string "with mirth!\p"
-	.string "Very well, I shall show you true\n"
-	.string "terror as a ninja master.\p"
-	.string "Poison brings steady doom.\n"
-	.string "Sleep renders foes helpless.\p"
-	.string "Despair to the creeping horror of\n"
-	.string "Poison-type Pokémon!{PLAY_BGM}{MUS_RG_ENCOUNTER_GYM_LEADER}$"
+	.string "So you're the trainer everyone in\n"
+	.string "Saffron keeps talking about.\p"
+	.string "I just got back from League\n"
+	.string "business, and the first thing\l"
+	.string "waiting for me is a challenger.\l"
+	.string "Fine.\p"
+	.string "My father taught me to strike from\n"
+	.string "the shadows. My Ghost Pokémon don't\l"
+	.string "need shadows. They are the shadows!$"
 
 FuchsiaCity_Gym_Text_KogaDefeat::
-	.string "Humph!\n"
-	.string "You have proven your worth!\p"
-	.string "Here!\n"
-	.string "Take the Soulbadge!$"
+	.string "...You saw through every one of\n"
+	.string "them.\p"
+	.string "Here. The Soul Badge is yours.$"
 
 FuchsiaCity_Gym_Text_KogaPostBattle::
-	.string "Venoshock strikes twice as hard\n"
-	.string "when the foe is already poisoned.\p"
-	.string "Poison first, then strike!\p"
-	.string "It will surely terrorize foes!$"
+	.string "Venoshock hits twice as hard when\n"
+	.string "the foe is already poisoned. My\l"
+	.string "father swore by it.\p"
+	.string "...I still use it. Don't tell him.$"
 
 FuchsiaCity_Gym_Text_KogaExplainSoulBadge::
-	.string "Now that you have the Soulbadge,\n"
-	.string "the Defense of your Pokémon rises.\p"
-	.string "It also lets you Surf outside of\n"
-	.string "battle.\p"
-	.string "Ah!\n"
-	.string "Take this, too!$"
+	.string "With the Soul Badge, the League lets\n"
+	.string "you use Surf here in Kanto.\p"
+	.string "Take this, too.$"
 
 FuchsiaCity_Gym_Text_ReceivedTM06FromKoga::
-	.string "{PLAYER} received TM55\n"
-	.string "from Koga.$"
+	.string "{PLAYER} received TM55 from Janine.$"
 
 FuchsiaCity_Gym_Text_KogaExplainTM06::
-	.string "Sealed within that TM55 lies\n"
-	.string "Venoshock!\p"
-	.string "It is a secret technique dating\n"
-	.string "back some four hundred years.$"
+	.string "TM55 is Venoshock. My family's\n"
+	.string "technique, handed down for\l"
+	.string "generations.$"
 
 FuchsiaCity_Gym_Text_MakeSpaceForThis::
 	.string "Make space for this, child!$"

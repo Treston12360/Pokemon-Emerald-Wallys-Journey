@@ -995,7 +995,7 @@ static void AnimateAtlasTiles(const VoxelMapInstance *inst)
     const uint8_t *vram = VRAM_; // BG char block 0: the overworld's two tile sets (3DS: CtrVideo_GetBgVram)
     bool wrote = false;
 
-    if (vram == NULL || inst == NULL || getenv("WJPC_3D_NO_TILE_ANIM") != NULL)
+    if (vram == NULL || inst == NULL || getenv("WJPC_3D_NO_TILE_ANIM") != NULL || gVoxelQaStill)
         return;
     if (!sAnimHaveVram || inst->primaryTileset != sAnimPrimary || inst->secondaryTileset != sAnimSecondary)
     {
@@ -1173,6 +1173,21 @@ static int FaceKind(const VoxelVertex *t)
         return FACE_TOP;
     if (fabsf(ny) / len < 0.35f)
         return FACE_WALL;
+    /* Project QA (Brennan 2026-11-30 21:53 / 12-01: the Pokemon Center and Mart "miscolored ... in Winter Season" -
+     * "The roofs aren't the problem. The front of the building of these two were white"): their bevelled sign band (the
+     * red / blue band with the Poke Ball, laid at 45 degrees round the building) counted as a roof and took the snow; in
+     * 2D it keeps its colour. A face at about 45 degrees (|normal.y| 0.6-0.8) is a bevel of the front, as drawn - house
+     * roofs (|normal.y| about 0.93) and their hip ends (about 0.56) keep their snow. WJPC_WINTER_BEVEL_SNOW=1: as before. */
+    {
+        static int sBevelSnow = -1;
+        float a = fabsf(ny) / len;
+        if (sBevelSnow < 0)
+            sBevelSnow = getenv("WJPC_WINTER_BEVEL_SNOW") != NULL;
+        /* (the season's colours without the snow - the seasoned page, as the ground pieces: a 45-degree face of
+         * Fortree's great trees took the walls' as-drawn page and stood summer green in winter - verify pass) */
+        if (!sBevelSnow && a > 0.6f && a < 0.8f)
+            return FACE_GROUND;
+    }
     if (t[0].y < 0.13f && t[1].y < 0.13f && t[2].y < 0.13f)
         return FACE_GROUND;
     return FACE_TOP;
@@ -3283,6 +3298,13 @@ static void Multiply(float *out, const float *a, const float *b)
  */
 static float sFieldMvp[16];
 static bool sHaveFieldMvp;
+/* Project QA test aid A3: hold the 3D world's own motion still (weather, animated tiles, cloud shadows) - qastill */
+bool gVoxelQaStill;
+/* Project QA test camera state (Voxel3D_TestCamera / Voxel3D_DumpCamera, below) */
+static struct { bool on; float yaw, pitch, dist, dx, dy, dz; } sTestCam;
+static float sTestCamEye[3];
+static int sLastMvpW, sLastMvpH;
+
 bool Voxel3D_ProjectPictureTile(float tileX, float tileY, float *outX, float *outY)
 {
     float px, pz, wx, wy, wz, cx, cy, cw;
@@ -3779,7 +3801,7 @@ static void DrawWeather(const float *proj, const float *view, const float fade[4
 
     if (weather != VOXEL_WEATHER_RAIN && weather != VOXEL_WEATHER_SAND && weather != VOXEL_WEATHER_ASH)
         return;
-    if (amount <= 0.0f || getenv("WJPC_3D_NO_WEATHER") != NULL)
+    if (amount <= 0.0f || getenv("WJPC_3D_NO_WEATHER") != NULL || gVoxelQaStill)
         return;
     if (!sWeatherTried)
         MakeWeather();
@@ -4078,7 +4100,7 @@ static void DrawSandBanks(const float *proj, const float *view, const float fade
     const uint32_t colour = 0xFF88BEE0u; /* 0xAABBGGRR */
     double seconds;
 
-    if (VoxelWorld_Weather() != VOXEL_WEATHER_SAND || amount <= 0.0f || getenv("WJPC_3D_NO_WEATHER") != NULL
+    if (VoxelWorld_Weather() != VOXEL_WEATHER_SAND || amount <= 0.0f || getenv("WJPC_3D_NO_WEATHER") != NULL || gVoxelQaStill
      || getenv("WJPC_NO_SAND_DUST") != NULL)
         return;
     if (!sBankTried)
@@ -4273,9 +4295,31 @@ static bool DrawWorld(unsigned colorTexture, int w, int h, SavedGl *savedP, Worl
     Perspective(proj, sCamera.fov, (float)w / (float)h, 0.5f, 400.0f);
     // SDL shows render targets as they are stored: draw upside down so it comes out right.
     proj[1] = -proj[1]; proj[5] = -proj[5]; proj[9] = -proj[9]; proj[13] = -proj[13];
-    LookAt(view, sCamera.x, sCamera.y, sCamera.z, sCamera.targetX, sCamera.targetY, sCamera.targetZ);
+    {
+        /* Project QA test aid A1 (Brennan 2026-11-30: "Yes, add all 5"): a test camera, only when a test script asks
+         * (Voxel3D_TestCamera; off in play). It turns round the point the game's camera looks at; the game's own
+         * camera (sCamera) is not changed. */
+        float ex = sCamera.x, ey = sCamera.y, ez = sCamera.z;
+        float tx = sCamera.targetX, ty = sCamera.targetY, tz = sCamera.targetZ;
+        if (sTestCam.on && !sBattle.on)
+        {
+            float len = sTestCam.dist > 0.0f ? sTestCam.dist
+                      : sqrtf((ex - tx) * (ex - tx) + (ey - ty) * (ey - ty) + (ez - tz) * (ez - tz));
+            float yaw = sTestCam.yaw * (3.14159265f / 180.0f), pitch = sTestCam.pitch * (3.14159265f / 180.0f);
+            tx += sTestCam.dx;
+            tz += sTestCam.dz;
+            ty += sTestCam.dy;
+            ex = tx + sinf(yaw) * cosf(pitch) * len;
+            ey = ty + sinf(pitch) * len;
+            ez = tz + cosf(yaw) * cosf(pitch) * len;
+        }
+        LookAt(view, ex, ey, ez, tx, ty, tz);
+        sTestCamEye[0] = ex; sTestCamEye[1] = ey; sTestCamEye[2] = ez;
+    }
     Multiply(mvp, proj, view);
     memcpy(sFieldMvp, mvp, sizeof(sFieldMvp));
+    sLastMvpW = w;
+    sLastMvpH = h;
     if (getenv("WJPC_DUMP_MVP"))
     {
         FILE *f = fopen(getenv("WJPC_DUMP_MVP"), "wb");
@@ -4304,7 +4348,7 @@ static bool DrawWorld(unsigned colorTexture, int w, int h, SavedGl *savedP, Worl
     }
     sHaveFieldMvp = !sBattleMode;
     wj_glUniformMatrix4fv(sUniMvp, 1, GL_FALSE, mvp);
-    wj_glUniform3f(sUniCam, sCamera.x, sCamera.y, sCamera.z);
+    wj_glUniform3f(sUniCam, sTestCamEye[0], sTestCamEye[1], sTestCamEye[2]);
     /*
      * POL-16 (Brennan: "When walking into doors all npcs turn black and disappear then reappear"): the screen
      * fades of the field (doors, warps) now fade the 3D world too, as Emerald 3DS does (VoxelWorld_ScreenFade,
@@ -4374,7 +4418,7 @@ static bool DrawWorld(unsigned colorTexture, int w, int h, SavedGl *savedP, Worl
                    0.95f * sTintMul[2] + sTintAdd[2]); // POL-26b: the sky's colour at this time of day
     GammaLightUniforms();
     // Gamma's cloud shadows are its sun's light function: none where the sun does not reach (indoors, caves)
-    wj_glUniform1f(wj_glGetUniformLocation(sProgram, "cloudsOn"), inst0->indoor || inst0->underground || getenv("WJPC_3D_NOCLOUDS") != NULL || (gVoxelFxOff & VOXEL_FX_CLOUDS) ? 0.0f : 1.0f);   /* WJPC_3D_NOCLOUDS: test aid */
+    wj_glUniform1f(wj_glGetUniformLocation(sProgram, "cloudsOn"), inst0->indoor || inst0->underground || getenv("WJPC_3D_NOCLOUDS") != NULL || gVoxelQaStill || (gVoxelFxOff & VOXEL_FX_CLOUDS) ? 0.0f : 1.0f);   /* WJPC_3D_NOCLOUDS: test aid */
     {
         int sx, sy;
         VoxelWorld_SteadyOrigin(&sx, &sy);
@@ -4676,6 +4720,111 @@ static bool sLastDrawValid;
 static VoxelCamera sCamPrev, sCamCur;
 static bool sUpdateOnly;
 static VoxelVertex *sInterpVerts; // copies of the people's vertices, moved for a redraw
+
+/* Project QA test aids (Brennan 2026-11-30 "Yes, add all 5"; script commands in sdl2.c, off in play).
+ * A1: the test camera. yaw (degrees) 0 = from the south looking north as the game does, 90 = from the east, 180 =
+ * from the north, 270 = from the west; pitch (degrees) above the ground; dist in tiles from the point looked at
+ * (0 = the game camera's own distance); dx/dy/dz move the point looked at (tiles). The maps the game has loaded and
+ * the far ring are drawn as they are: what lies outside the game's own view may not be built yet. */
+void Voxel3D_TestCamera(bool on, float yaw, float pitch, float dist, float dx, float dy, float dz)
+{
+    sTestCam.on = on;
+    sTestCam.yaw = yaw;
+    sTestCam.pitch = pitch;
+    sTestCam.dist = dist;
+    sTestCam.dx = dx;
+    sTestCam.dy = dy;
+    sTestCam.dz = dz;
+}
+
+/* A2: the camera of the last drawn frame, written when the test script asks (exact for the picture taken on that
+ * frame): PATH (16 floats column-major matrix, then belt shift x, z, width, height - the WJPC_DUMP_MVP format) and
+ * PATH.origins (lines "group num x z": where each shown map is drawn). Also PATH.cam: eye x y z (tiles). */
+/* A5: the texture lookup. Writes, for every map shown, the terrain texture pages it is drawn with, as composed from
+ * the tileset art (before the colour grade): DIR/atlas<A>_p<P>.ppm (512x256; see-through texels magenta) and
+ * DIR/atlas_index.txt, lines "group num atlas A pages N". A face in a mesh dump (WJPC_DUMP_TERRAIN_ALL, files
+ * <group>_<num>.<page>) with texture coordinates u, v uses texel (u * 512, v * 256) of atlas<A>_p<page>: which art
+ * tile is drawn at a spot. Trees and models are drawn from their own textures (not written here). */
+bool Voxel3D_DumpAtlases(const char *dir)
+{
+    char name[600];
+    FILE *f, *idx;
+    snprintf(name, sizeof(name), "%s/atlas_index.txt", dir);
+    if ((idx = fopen(name, "w")) == NULL)
+        return false;
+    for (int i = 0; i < MAX_INSTANCES; i++)
+    {
+        const VoxelMapInstance *inst;
+        if (!sInstanceMeshes[i].used || !sInstanceMeshes[i].shown)
+            continue;
+        for (unsigned k = 0; k < VoxelWorld_InstanceCount(); k++)
+            if ((inst = VoxelWorld_Instance(k)) != NULL && inst->mapGroup == sInstanceMeshes[i].mapGroup
+             && inst->mapNum == sInstanceMeshes[i].mapNum)
+            {
+                Atlas *a = FindAtlas(inst);
+                if (a != NULL)
+                    fprintf(idx, "%d %d atlas %d pages %u\n", inst->mapGroup, inst->mapNum, (int)(a - sAtlases), a->pages);
+                break;
+            }
+    }
+    fclose(idx);
+    for (int i = 0; i < MAX_ATLASES; i++)
+        for (unsigned p = 0; sAtlases[i].valid && p < sAtlases[i].pages && p < VOXEL_ATLAS_PAGES; p++)
+        {
+            const uint16_t *raw = sAtlases[i].raw[p];
+            if (raw == NULL)
+                continue;
+            snprintf(name, sizeof(name), "%s/atlas%d_p%u.ppm", dir, i, p);
+            if ((f = fopen(name, "wb")) == NULL)
+                continue;
+            fprintf(f, "P6 %u %u 255\n", VOXEL_ATLAS_W, VOXEL_ATLAS_H);
+            for (unsigned y = 0; y < VOXEL_ATLAS_H; y++)
+                for (unsigned x = 0; x < VOXEL_ATLAS_W; x++)
+                {
+                    uint16_t t = raw[CtrVideo_Texel(x, y, VOXEL_ATLAS_W)];
+                    unsigned char rgb[3] = {255, 0, 255};
+                    if (t & 1)
+                    {
+                        rgb[0] = (unsigned char)(((t >> 11) & 31) << 3);
+                        rgb[1] = (unsigned char)(((t >> 6) & 31) << 3);
+                        rgb[2] = (unsigned char)(((t >> 1) & 31) << 3);
+                    }
+                    fwrite(rgb, 1, 3, f);
+                }
+            fclose(f);
+        }
+    return true;
+}
+
+bool Voxel3D_DumpCamera(const char *path)
+{
+    char name[512];
+    FILE *f;
+    if (!sHaveFieldMvp || (f = fopen(path, "wb")) == NULL)
+        return false;
+    {
+        float extra[4] = {(float)sBeltShiftX, (float)sBeltShiftZ, (float)sLastMvpW, (float)sLastMvpH};
+        fwrite(sFieldMvp, sizeof(float), 16, f);
+        fwrite(extra, sizeof(float), 4, f);
+        fclose(f);
+    }
+    snprintf(name, sizeof(name), "%s.origins", path);
+    if ((f = fopen(name, "w")) != NULL)
+    {
+        for (int i = 0; i < MAX_INSTANCES; i++)
+            if (sInstanceMeshes[i].used && sInstanceMeshes[i].shown)
+                fprintf(f, "%d %d %d %d\n", sInstanceMeshes[i].mapGroup, sInstanceMeshes[i].mapNum,
+                        sInstanceMeshes[i].originX, sInstanceMeshes[i].originY);
+        fclose(f);
+    }
+    snprintf(name, sizeof(name), "%s.cam", path);
+    if ((f = fopen(name, "w")) != NULL)
+    {
+        fprintf(f, "%.4f %.4f %.4f\n", sTestCamEye[0], sTestCamEye[1], sTestCamEye[2]);
+        fclose(f);
+    }
+    return true;
+}
 
 void Voxel3D_SetUpdateOnly(bool on)
 {

@@ -36,27 +36,32 @@ SilphCo_2F_EventScript_Grunt2::
 	end
 
 SilphCo_2F_Text_ConnorIntro::
-	.string "Help!\n"
-	.string "I'm a Silph employee.$"
+	.string "Nobody goes up until I see your\n"
+	.string "team. Something came through a pad\l"
+	.string "on 4F this morning and bit a hole in\l"
+	.string "a wall.$"
 
 SilphCo_2F_Text_ConnorDefeat::
-	.string "How did you know\n"
-	.string "I was a Rocket?$"
+	.string "All right, all right!$"
 
 SilphCo_2F_Text_ConnorPostBattle::
-	.string "I work for both Silph and Team\n"
-	.string "Rocket.$"
+	.string "Silph runs containment drills twice\n"
+	.string "a year. This is the first time it\l"
+	.string "wasn't a drill.$"
 
 SilphCo_2F_Text_JerryIntro::
-	.string "It's off-limits here!\n"
-	.string "Go home!$"
+	.string "Card Key or not, you battle me\n"
+	.string "first. Drill rules: anyone going up\l"
+	.string "proves they can handle what's loose\l"
+	.string "up there.$"
 
 SilphCo_2F_Text_JerryDefeat::
-	.string "You're good.$"
+	.string "That'll do.$"
 
 SilphCo_2F_Text_JerryPostBattle::
-	.string "Can you solve the maze in here?\n"
-	.string "It's not easy, I tell you!$"
+	.string "We keep the old drill manual by the\n"
+	.string "stairs. Page one: stay calm. Page\l"
+	.string "two... we never wrote page two.$"
 
 SilphCo_2F_Text_Grunt1Intro::
 	.string "No kids are allowed in here!$"

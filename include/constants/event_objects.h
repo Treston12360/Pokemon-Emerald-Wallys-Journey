@@ -416,6 +416,7 @@ enum
     OBJ_EVENT_GFX_VARNELL, // Project ARIA: FireRed scientist recoloured for Varnell (owner-approved 2026-11-14)
     OBJ_EVENT_GFX_ARIA_TEAR, // Project ARIA: a tear (Emerald cracked floor + hole tiles, recoloured; owner-chosen 2026-11-14)
     OBJ_EVENT_GFX_JANINE, // Project ARIA: FRLG Cooltrainer F recoloured for Janine (owner-approved v2, 2026-11-15)
+    OBJ_EVENT_GFX_MIMI, // Project ARIA: FRLG Lass recoloured for Mimi, the Copycat (owner-approved draft, 2026-11-15)
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -618,6 +619,7 @@ enum
 #define OBJ_EVENT_PAL_TAG_VARNELL                 0x11F1 // Project ARIA: Varnell's own palette
 #define OBJ_EVENT_PAL_TAG_JANINE                  0x11F3 // Project ARIA: Janine's own palette
 #define OBJ_EVENT_PAL_TAG_TANDEM_FRIEND           0x11F4 // Project Tandem: friends' outfits (RAM palettes), 0x11F4-0x11F8 (5 players)
+#define OBJ_EVENT_PAL_TAG_MIMI                    0x11F9 // Project ARIA: Mimi's own palette (0x11F4-0x11F8 are Project Tandem's)
 #define OBJ_EVENT_PAL_TAG_ARIA_TEAR               0x11F2 // Project ARIA: tears
 #define OBJ_EVENT_PAL_TAG_WHITE                   (OBJ_EVENT_PAL_TAG_NONE - 1)
 #define OBJ_EVENT_PAL_TAG_NONE                    0x11FF

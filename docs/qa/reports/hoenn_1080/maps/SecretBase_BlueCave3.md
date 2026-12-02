@@ -1,0 +1,6 @@
+# SecretBase_BlueCave3 (warp 25 14)
+- **CONFIRMED hole** at stop 0 (player at tile 5,7): 2 spot(s), 2 pixels where nothing was drawn (sky/void shows through). Largest: 1px at (1301,707), 1px at (1297,688)
+  (close-up on the test machine: `SecretBase_BlueCave3_00.hole0.jpg`)
+  (close-up on the test machine: `SecretBase_BlueCave3_00.hole1.jpg`)
+- CONFIRMED geometry (gap_hole, -): Gap test hole in SecretBase_BlueCave3_00 (1 px at [1301, 707, 1302, 708]). Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 25_14.page0 (ground, cells 9,10, height 0). at tile 10.11, 10.35 (height 0.03)
+- CONFIRMED geometry (gap_hole, -): Gap test hole in SecretBase_BlueCave3_00 (1 px at [1297, 688, 1298, 689]). Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 25_14.page0 (ground, cells 9,10 9,9, height 0). at tile 10.11, 10.00 (height 0.03)
