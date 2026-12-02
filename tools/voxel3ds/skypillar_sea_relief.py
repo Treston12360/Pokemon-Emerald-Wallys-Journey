@@ -23,30 +23,52 @@ import voxel_relief_fixes as vrf  # noqa: E402
 
 LAYOUT = 321                 # LAYOUT_SKY_PILLAR_OUTSIDE
 SEA = -16                    # px: the map's own sea on its west
-SHELF = [(x, 22) for x in range(22, 27)]
-# The rock shelf (Brennan 18:11 "make this rock bigger towards the south"): its drawing was the tip of a rock (17b) in
-# the sea, the rock cut off by the map's edge. Its cells are the rock's top now (map.bin: 071), and the rock runs on
-# south past the map (FILLS: the same rock top), a level out of the sea from its second row on.
-SHELF_ROWS = [SEA] * 5   # (its cells drawn as the rock's top, 071, in the map since 2026-12-01; at the sea, as the
-# map's edge row past it - a cell of the map raised over its neighbours stood open at its side, sky in the corner)
+# The rock on the bottom row (x 22-26: 175/17b/174, the north edge of a rock the 2D map cuts off - its corners curved
+# by the generator's cuts): Brennan 2026-11-30 18:11 "make this rock bigger towards the south so it looks natural", and
+# 2026-12-01 18:50 "the bottom right Rock needs to keep its curved on the edges and straighten out to look like one big
+# rock naturally forming". It keeps its own drawing, height (0 px, a level over the sea) and curved corners, and runs on
+# south past the map at that one level (FILLS) - a flat-topped rock, as the sea leaves one (a wave-cut platform: a
+# flat top, cliffs round it, its corners worn round), its far end rounded (the middle columns reach furthest).
 # Brennan 18:11 (the island's north-west rim, marked): two pits in the rock down to the sea - (5,5) and (6,9) fell to
 # -16 px inside it, dark wedges - laid level with the rock round them.
 PITS = {(5, 5): [0, 0, 0, -2, -2], (6, 9): [0, 0, 0, 0, 0]}
-# (and two corners of the rock's foot, (7,8) and (9,12), whose middle sank 8 px under the sand beside them - a dark
-# wedge in the corner: a ramp now from the rock's height on their west, as the cell there, down to the sand on their
-# east; 2026-12-01)
-def _ramp(west):
-    return [2 * round(west[i // 5] * (1 - (i % 5) / 4) / 2) for i in range(25)]
-CORNERS = {(7, 8): _ramp([16, 12, 8, 4, 0]), (9, 12): _ramp([12, 10, 8, 2, 0])}
+# (and two corners of the rock's foot, (7,8) and (9,12), whose middle sank 8 px under the ground beside them - a dark
+# wedge in the corner, and then a pinhole of sky at a seam (Brennan 2026-12-01 18:50, close-up): each is laid as a
+# smooth surface spanning the edges of the cells round it (north, south, west, east), so its seams meet theirs
+def _coons(top, bottom, west, east):
+    out = []
+    for j in range(5):
+        for i in range(5):
+            u, v = i / 4, j / 4
+            h = ((1 - v) * top[i] + v * bottom[i] + (1 - u) * west[j] + u * east[j]
+                 - ((1 - u) * (1 - v) * top[0] + u * (1 - v) * top[4] + (1 - u) * v * bottom[0] + u * v * bottom[4]))
+            out.append(2 * round(h / 2))
+    return out
+CORNERS = {(7, 8): _coons([16, 16, 16, 16, 0], [0, 4, 8, 4, 0], [16, 12, 8, 4, 0], [0, 0, 0, 0, 0]),
+           (9, 12): _coons([12, 6, 0, 0, 0], [0, 0, 0, 0, 0], [12, 10, 8, 2, 0], [0, 0, 0, 0, 0]),
+           # (the cell south of (7,8): its west side 2 px under the level cell (6,9) beside it - the pinhole's seam)
+           (7, 9): [0, 4, 8, 4, 0] * 5,
+           # (the bottom row's rock: its two end cells level with it - their curves are the generator's cuts; sloped
+           # to the sea as well, a corner of sky opened between them and the rock running on south of them)
+           (22, 22): [0] * 25, (26, 22): [0] * 25}
 # Past the south edge (edge fills): the island's path (sand 124, columns 13-17) runs on at sea level - Brennan 18:11
-# "continue the pathway off the screen so it looks more natural occurring" - and the shelf (columns 22-26) runs on as
-# rock a level up (the General's plain rock top, 071).
+# "continue the pathway off the screen so it looks more natural occurring" - with its dirt edges as the map draws them
+# on its last rows (192 on its west, column 12; 190 on its east, column 18) - Brennan 2026-12-01 18:5x "continue the
+# dirt edged as it is above it, continue it down to the end of the walkway".
 SOUTH, HAS_TOP, FLAT = 8, 2, 8
-FILLS = [(LAYOUT, SOUTH, HAS_TOP | FLAT, 13, 17, 16, 0x124, 0x124, 0x124, 0x124),
-         # (the rock: its first row past the map at the sea, as the map's row; then a level up, a wall round it)
-         (LAYOUT, SOUTH, HAS_TOP | FLAT, 22, 26, 16 | 1 << 10, 0x071, 0x071, 0x071, 0x071),
-         (LAYOUT, SOUTH, HAS_TOP | FLAT, 22, 26, 32, 0x071, 0x071, 0x071, 0x071)]
-
+FILLS = [(LAYOUT, SOUTH, HAS_TOP | FLAT, 12, 12, 16) + (0x192,) * 4,
+         (LAYOUT, SOUTH, HAS_TOP | FLAT, 13, 17, 16) + (0x124,) * 4,
+         (LAYOUT, SOUTH, HAS_TOP | FLAT, 18, 18, 16) + (0x190,) * 4]
+# its two curved corners (the generator's cut variants of 175 / 174, bit set = cut away, bit 0 the west pixel, row 0 the
+# top - shared with other maps, so Sky Pillar takes copies): their curves ended 3-4 px short of the cell's side, and
+# sky showed through that notch where the rock runs on south past the map; the copies' curves close to the side by the
+# last row
+CURVES = {(22, 22): [65535, 32767, 8191, 4095, 2047, 2047, 1023, 511, 255, 127, 63, 15, 7, 3, 1, 0],
+          (26, 22): [65535, 65534, 65532, 65528, 65520, 65504, 65408, 65280, 65024, 64512, 64512, 61440, 57344,
+                     49152, 32768, 0]}
+# the rock: level 0 (top 32), columns 22-26, rows out by column - its south end rounded
+ROCK_REACH = {22: 7, 23: 9, 24: 10, 25: 9, 26: 7}
+FILLS += [(LAYOUT, SOUTH, HAS_TOP | FLAT, x, x, 32 | n << 10) + (0x071,) * 4 for x, n in sorted(ROCK_REACH.items())]
 
 def main():
     path = sys.argv[1]
@@ -54,7 +76,7 @@ def main():
     cells = r["layouts"][LAYOUT]["cells"]
     raised = 0
     for k, pts in cells.items():
-        new = [SHELF_ROWS[i // 5] if k in SHELF else SEA if v < SEA else v for i, v in enumerate(pts)]
+        new = [SEA if v < SEA else v for v in pts]
         if k in PITS:
             new = [PITS[k][i % 5] for i in range(25)]
         if k in CORNERS:
@@ -62,9 +84,16 @@ def main():
         if new != pts:
             cells[k] = new
             raised += 1
-    # (the shelf's cells were cut as the rock's tip - a ridge, its ends a wedge: plain rock top now, uncut)
-    for x, y in SHELF:
-        r["cuts"].pop((LAYOUT, x, y), None)
+    for (x, y), rows in CURVES.items():
+        lay, mt, _ = r["variants"][r["cuts"][(LAYOUT, x, y)][0]]
+        mine = [i for i, v in enumerate(r["variants"]) if v[0] == LAYOUT and v[1] == mt]
+        if mine:
+            r["variants"][mine[0]] = (LAYOUT, mt, rows)
+            k = mine[0]
+        else:
+            r["variants"].append((LAYOUT, mt, rows))
+            k = len(r["variants"]) - 1
+        r["cuts"][(LAYOUT, x, y)][0] = k
     r["edges"] = [e for e in r["edges"] if not (e[0] == LAYOUT and e[1] == SOUTH)] + FILLS
     open(path, "wb").write(vrf.pack(r))
     print("layout %d: %d cells changed, south fills %d" % (LAYOUT, raised, len(FILLS)))

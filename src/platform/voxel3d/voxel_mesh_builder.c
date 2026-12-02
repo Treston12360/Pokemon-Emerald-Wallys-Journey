@@ -8268,7 +8268,7 @@ static FieldPt FlatCellCorner(int cx, int cy, int vx, int vy, float top, bool *o
         return p;
     }
     /* Brennan 2026-11-30 18:11 (Sky Pillar's rock south of the island, "make this rock bigger towards the south so it
-     * looks natural"): a fill's side on the belt's sea (its four cells flat fills or the sea; no map)
+     * looks natural"): a fill's side on the belt's sea (its four cells flat fills, the belt's sea, or a map's sea or ground at its top)
      * kept the field's point there, the sea's - the side cell a ramp, cut into a ledge at sea and a wall in the middle
      * of the rock, a trench down it and a corner of sky at its end. It keeps its own top to its side, and the wall to
      * the sea (its sides on what is not the field, below) closes it. WJPC_FLAT_SEA_SIDE_OLD=1: as before. */
@@ -8282,7 +8282,13 @@ static FieldPt FlatCellCorner(int cx, int cy, int vx, int vy, float top, bool *o
             int nx = vx - 1 + (k & 1), ny = vy - 1 + (k >> 1);
             float t, wl, ws;
             if (VoxelWorld_GetInstanceAt(nx, ny) != NULL)
-                ok = false;
+            {
+                /* (a map's cell at the corner: its sea or a cell a level or more under this top - a rock in the sea by it -
+                 * or its ground at this top: Sky Pillar's rock running on from the map's bottom row; anything else keeps
+                 * the map's edge as before) */
+                float l = VoxelRelief_LiftAt((float)vx + (nx < vx ? -0.01f : 0.01f), (float)vy + (ny < vy ? -0.01f : 0.01f));
+                ok = VoxelMesh_Classify(nx, ny) == VOXEL_SHAPE_WATER || fabsf(l - top) < 0.01f || l <= top - 0.99f;
+            }
             else if (FlatFillCell(nx, ny, &t))
                 (void)t;   /* (a fill of another height beside: each keeps its own, the step's wall between) */
             else if (BorderAt(nx, ny) && BorderWaterLevel(nx, ny, &wl, &ws))
@@ -9026,6 +9032,44 @@ static void EmitFieldCell(VoxelBuilder *b, int x, int y)
                     VoxelVertex q3 = { p.x, hi, p.y + p.s, wu0, vt, shade };
                     VoxelBuilder_Quad(b, &q0, &q1, &q2, &q3);
                 }
+            }
+        }
+    }
+    /* Sky Pillar's rock (Brennan 2026-12-01 18:50): a flat fill running on south from a map's bottom row at that
+     * row's height, by the sea - the map's last cell above it stands over a lower cell of the map beside it (the sea)
+     * with no wall where its rock meets the fill's side, a corner of sky between the fill's wall to the sea and the
+     * map's rock. The fill's side wall closes that wedge (below). WJPC_FLAT_SEA_SIDE_OLD=1:
+     * as before. */
+    if (flatCell && wall && getenv("WJPC_FLAT_SEA_SIDE_OLD") == NULL && VoxelWorld_GetInstanceAt(x, y - 1) != NULL)
+    {
+        for (int d = 2; d < 4; ++d)
+        {
+            int sx = d == 2 ? x : x + 1, ox = d == 2 ? x - 1 : x + 1;
+            FieldPt a = c[d == 2 ? 0 : 1];
+            float wl, ws, l, ln;
+            if (!flatOwn[d == 2 ? 0 : 1] || VoxelWorld_GetInstanceAt(ox, y) != NULL || !BorderAt(ox, y)
+             || !BorderWaterLevel(ox, y, &wl, &ws) || VoxelWorld_GetInstanceAt(ox, y - 1) == NULL)
+                continue;
+            l = VoxelRelief_LiftAt((float)sx + (d == 2 ? 0.01f : -0.01f), (float)y - 0.01f);
+            ln = VoxelRelief_LiftAt((float)sx + (d == 2 ? -0.01f : 0.01f), (float)y - 0.01f);
+            if (fabsf(l - ownTop) > 0.01f || ln > ownTop - 0.99f)
+                continue;
+            {
+                float shade = d == 2 ? SHADE_WEST : SHADE_EAST, floorH = BeltBase(ox, y) - 1.0f;
+                /* (the map's rock side stands as far south as it is high: from the fill's top at its own row it slants
+                 * back a row for each level down - the corner left open is the wedge under that slant) */
+                float vb = wv1, vt = wv1 + (wv0 - wv1) * (ownTop - floorH);
+                VoxelVertex q0 = { (float)sx, floorH, a.y - 1.0f + a.s, wu0, vb, shade };
+                VoxelVertex q1 = { (float)sx, floorH, a.y + a.s, wu1, vb, shade };
+                VoxelVertex q2 = { (float)sx, ownTop, a.y + a.s, wu1, vt, shade };
+                VoxelVertex q3 = { (float)sx, ownTop - 1.0f, a.y - 1.0f + a.s, wu0, wv1 + (wv0 - wv1) * (ownTop - 1.0f - floorH), shade };
+                VoxelBuilder_Quad(b, &q0, &q1, &q2, &q3);
+                VoxelBuilder_Quad(b, &q3, &q2, &q1, &q0);
+                /* (and its last quarter row whole, sea to top: the curve's foot there) */
+                q0.z = a.y - 0.25f + a.s;
+                q3.z = q0.z, q3.y = ownTop, q3.v = vt;
+                VoxelBuilder_Quad(b, &q0, &q1, &q2, &q3);
+                VoxelBuilder_Quad(b, &q3, &q2, &q1, &q0);
             }
         }
     }
