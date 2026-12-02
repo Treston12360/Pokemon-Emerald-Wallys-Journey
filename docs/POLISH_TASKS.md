@@ -1331,3 +1331,7 @@ make it to where if you go all the way to the top and hit up one more time itll 
   2026-12-01** as GitHub release v0.12.11 (build ba385505ffb9).
   Affects / don't revert: voxel_mesh_builder.c WoodSouthBase (Kanto's woods past raised maps too); relief.bin edge fill
   layout 39 north (re-run tools/voxel3ds/route123_north_relief.py after regenerating relief.bin).
+- [x] **v0.12.12** - qa fast-forwarded (2d40d15a): QA E1 Sky Pillar outside, one sea level all round (relief.bin layout
+  321 only; code as v0.12.11). Checked with the release build: Sky Pillar gap test 0 holes, pictures. Project QA complete
+  (docs/qa/REGION_AUDIT_2D3D.md "Final report"). **Published 2026-12-01** as GitHub release v0.12.12 (build 2d40d15a9fb2).
+  Affects / don't revert: relief.bin layout 321 (re-run tools/voxel3ds/skypillar_sea_relief.py after regenerating it).
