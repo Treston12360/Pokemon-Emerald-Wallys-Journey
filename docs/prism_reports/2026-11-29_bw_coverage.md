@@ -2,12 +2,16 @@
 
 Pokemon Showdown smogon/sprites src/sprites/gen5 against the game's 1572 species and forms.
 
-- With a front picture: **1371** (733 animated, 638 still -> breathing)
+- With a front picture: **1370** (731 animated, 639 still -> breathing)
 - Back picture missing for: 1; shiny front missing: 1; shiny back missing: 1
-- **No Black/White picture found: 201** (these keep the game's own sprite; list below)
+- **No Black/White picture found: 202** (these keep the game's own sprite; list below)
+- 2026-12-01: three matches corrected after a check by eye (bw_check_sheet.py): Galarian Darmanitan had Unova's
+  picture (now darmanitan-ogalar), Minior's meteor form had the red core (now minior-ometeor), spiky-eared Pichu had
+  the ordinary Pichu (Showdown has none: now missing - the game's own sprite, Brennan to decide)
 
 | Species constant | # | Looked for |
 |---|---|---|
+| SPECIES_PICHU_SPIKY_EARED | 1023 | - |
 | SPECIES_GRENINJA_BOND | 1112 | - |
 | SPECIES_VIVILLON_MEADOW | 1119 | - |
 | SPECIES_FURFROU_HEART | 1146 | - |

@@ -52,8 +52,17 @@ def main(repo, gen5, out_h, out_md):
             return 'png'
         return None
 
+    # Checked by eye (tools/prism/bw_check_sheet.py, 2026-12-01): the name rule below gave these the wrong picture.
+    #  DARMANITAN_GALAR_STANDARD: the plain file is Unova's Darmanitan; Galar's is darmanitan-ogalar.
+    #  MINIOR_METEOR_RED: the plain file is Minior's red core; the meteor shell is minior-ometeor.
+    #  PICHU_SPIKY_EARED: Showdown has no spiky-eared Pichu (the plain file is the ordinary one) -> missing (ask).
+    FIXED = {'SPECIES_DARMANITAN_GALAR_STANDARD': 'darmanitan-ogalar', 'SPECIES_MINIOR_METEOR_RED': 'minior-ometeor',
+             'SPECIES_PICHU_SPIKY_EARED': None}
+
     def resolve(c, v):
         """the file stem and Gigantamax flag for SPECIES_<c>, or None (tries the longest names first)"""
+        if c in FIXED:
+            return (FIXED[c], False) if FIXED[c] is not None and has(FIXED[c]) else None
         parts = c[len('SPECIES_'):].lower().split('_')
         if parts[-1] == 'gmax':
             for k in range(len(parts) - 1, 0, -1):
