@@ -26,7 +26,7 @@ def show_id(name):
     return re.sub(r'[^a-z0-9]', '', name.lower())
 
 
-def main(repo, gen5, out_h, out_md):
+def main(repo, gen5, out_h, out_md, aliases=False):
     text = open(os.path.join(repo, 'include/constants/species.h'), encoding='utf-8').read()
     consts = []   # (name, value) in order
     for m in re.finditer(r'^\s+(SPECIES_[A-Z0-9_]+)\s*=\s*(\d+),', text, re.M):
@@ -58,6 +58,29 @@ def main(repo, gen5, out_h, out_md):
     #  PICHU_SPIKY_EARED: Showdown has no spiky-eared Pichu (the plain file is the ordinary one) -> missing (ask).
     FIXED = {'SPECIES_DARMANITAN_GALAR_STANDARD': 'darmanitan-ogalar', 'SPECIES_MINIOR_METEOR_RED': 'minior-ometeor',
              'SPECIES_PICHU_SPIKY_EARED': None}
+    # Question 3(a) to Brennan (2026-12-01 night, docs/PRISM_TASKS.md): forms whose own picture IS in Showdown under
+    # another name (checked by eye: Q3_found_under_other_names.png). NOT used until he says yes - then run with
+    # --aliases (5th argument) and commit the header. The game also uses one picture for the pattern/cloak forms.
+    Q3A = {'MINIOR_CORE_RED': 'minior', 'XERNEAS_ACTIVE': 'xerneas', 'MIMIKYU_TOTEM_DISGUISED': 'mimikyu-ototem',
+           'OGERPON_TEAL': 'ogerpon', 'TERAPAGOS_NORMAL': 'terapagos', 'DUDUNSPARCE_TWO_SEGMENT': 'dudunsparce',
+           'GIMMIGHOUL_CHEST': 'gimmighoul', 'SINISTCHA_UNREMARKABLE': 'sinistcha', 'PALAFIN_ZERO': 'palafin',
+           'TATSUGIRI_CURLY': 'tatsugiri', 'SQUAWKABILLY_GREEN': 'squawkabilly', 'MAUSHOLD_THREE': 'maushold',
+           'OINKOLOGNE_M': 'oinkologne', 'ZYGARDE_10_AURA_BREAK': 'zygarde-o10',
+           'ZYGARDE_10_POWER_CONSTRUCT': 'zygarde-o10', 'ZYGARDE_50_POWER_CONSTRUCT': 'zygarde',
+           'ROCKRUFF_OWN_TEMPO': 'rockruff-odusk', 'GRENINJA_BOND': 'greninja', 'VIVILLON_MEADOW': 'vivillon',
+           'MOTHIM_SANDY': 'mothim', 'MOTHIM_TRASH': 'mothim'}
+    for col in ('ORANGE', 'YELLOW', 'GREEN', 'BLUE', 'INDIGO', 'VIOLET'):
+        Q3A['MINIOR_CORE_' + col] = 'minior-o' + col.lower()
+        Q3A['MINIOR_METEOR_' + col] = 'minior-ometeor'
+    for cream in ('RUBY_CREAM', 'MATCHA_CREAM', 'MINT_CREAM', 'LEMON_CREAM', 'SALTED_CREAM', 'RUBY_SWIRL',
+                  'CARAMEL_SWIRL', 'RAINBOW_SWIRL'):
+        Q3A['ALCREMIE_STRAWBERRY_' + cream] = 'alcremie-o' + cream.lower()
+    for c, _v in consts:
+        for base in ('SCATTERBUG', 'SPEWPA'):
+            if c.startswith('SPECIES_' + base + '_'):
+                Q3A[c[len('SPECIES_'):]] = base.lower()
+    if aliases:
+        FIXED.update({'SPECIES_' + k: v for k, v in Q3A.items()})
 
     def resolve(c, v):
         """the file stem and Gigantamax flag for SPECIES_<c>, or None (tries the longest names first)"""
@@ -126,4 +149,4 @@ def main(repo, gen5, out_h, out_md):
 
 
 if __name__ == '__main__':
-    main(*sys.argv[1:5])
+    main(*sys.argv[1:5], aliases=len(sys.argv) > 5 and sys.argv[5] == '--aliases')
