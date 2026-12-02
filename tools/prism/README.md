@@ -192,3 +192,23 @@ frames / ms per frame. 6415 pictures, 85 MB.
 
 ## bw_fetch.sh - fetch smogon/sprites at the pinned commit and pack it into build/prism/gen5
 Run from the repo root before tools/pc/make_package.sh, which copies build/prism/gen5 into the game as prism/gen5.
+
+## trainer_names.py - TRAINER_PIC_ -> file name (P5)
+    python3 -I tools/prism/trainer_names.py . src/platform/prism_trainer_names.h
+Reads src/data/graphics/trainers.h; the game finds a trainer's Black-White picture by its file name
+(prism/gen5/t~<name>.png). Run again when trainer pictures are added.
+
+## trainer_picks.py - Brennan's trainer picture picks -> pc_data/prism/trainers (P5)
+    python3 -I tools/prism/trainer_picks.py . SPRITES_DL PRISM_SRC pc_data/prism/trainers REPORT_DIR
+SPRITES_DL = smogon/sprites (src/_uncategorized) + Showdown's trainer sprites (largepnut/sprites/trainers; artists
+from the Showdown client's sprites/trainers/index.php); PRISM_SRC = the files Brennan attached or downloaded (B2W2's
+trainer sheet, Kyledove's ORAS Trainer Classes, duncapham's 13 pictures) - on the work machine at
+/home/claude/prism_src (Brennan has them too). The pictures it writes are in git (pc_data/prism/trainers, 0.6 MB) so a
+build never needs those sources; bw_fetch.sh copies them into build/prism/gen5. Writes REPORT_DIR/picks.md (each
+picture: source, artist, how, terms - copy in docs/prism_reports/2026-12-01_trainer_picks.md) and contact sheets
+(today vs pick). The picks themselves are written at the top of the script, with Brennan's words.
+
+## Test scripts (P5)
+Run in the Windows game under Wine with tools/qa/run3d.sh, `WJPC_PRISM=0|1 WJPC_PRISM_DIR=Z:/path/to/gen5` and the
+test commands `trainerbattle ID` / `wildbattle SPECIES LEVEL` / `partyshiny SLOT 1`. 3D battles under software
+OpenGL run at well under a frame a second - battle3d=0 in the settings file for the quick checks.

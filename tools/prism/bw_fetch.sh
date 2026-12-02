@@ -16,4 +16,8 @@ fi
 (cd "$SRC" && git fetch -q origin "$COMMIT" 2>/dev/null || true; git checkout -q "$COMMIT")
 rm -rf "$OUT"
 python3 -I tools/prism/bw_pack.py "$SRC/src/sprites/gen5" "$OUT"
+# P5: the Black-White trainer battle pictures (in git: pc_data/prism/trainers, made by tools/prism/trainer_picks.py from
+# sources that are not all on the internet) go in the same folder; their index lines are merged in, kept sorted
+cp pc_data/prism/trainers/t~*.png "$OUT"/
+cat "$OUT/index.txt" pc_data/prism/trainers/index.txt | LC_ALL=C sort -u > "$OUT/index.new" && mv "$OUT/index.new" "$OUT/index.txt"
 echo "$OUT ($(ls "$OUT" | wc -l) files)"
