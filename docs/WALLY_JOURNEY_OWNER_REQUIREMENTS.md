@@ -2231,3 +2231,28 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
 - 2026-12-01 18:50 Brennan (Sky Pillar, marked picture with arrows from the island's west rocks out to its north-west, north, north-east, east and east-south-east): "spread out more of the rocks where the arrows point, the bottom right Rock needs to keep its curved on the edges and straighten out to look like one big rock naturally forming" (research how such rocks form if needed); close-up of a pinhole in the north-west rim. Asked about the path's two marked sides: "continue the dirt edged as it is above it, continue it down to the end of the walkway". Done: sea rocks as 3D placements (map.bin unchanged, so surfing is unchanged), out past the map's east edge too; the rock keeps its curved north corners and runs south one level with straight sides and a rounded end (a wave-cut platform: flat top, cliffs, worn corners); the path's dirt edges run on; the rim's seams evened. Note: the 18:11 "Route 114" picture was Route 115 (warp 0 30) - its east edge, south of Route 114.
 - 2026-12-01 19:35-19:57 Brennan: Sky Pillar rock "needs to be curved around the whole sides like it is in the front"; Route 115 east (flat steps) "all wrong, the trees are cut off, the mountain is over the trees below and it is blocky" - research how others solve it. 19:51: fix Route 115 and Sky Pillar as best known, research better methods. 19:54: report research before changing anything; before/after pictures; give him the whole-region QA picture batch to mark; log every finding and fix so it can be reused (Kanto too) -> docs/qa/FIX_PATTERNS.md. 19:57: "before changing anything give me before and after of your idea so i can see if we should continue on that path or scratch". Answers: Route 115 forest-continuation idea - "Scratch it" (the rejected steps were taken out too); Sky Pillar rounding - "show me first, only do sky pillar on the one rock for reference since this may not be the right way to do further things".
 - 2026-12-01 20:25 Brennan: "while i review the Hoeen 3D Review, continue onto Project Prism putting a pause to project QA. any fixes that are pending push to the main build before starting Project Prism again." - v0.12.13 published (build c0a5a7cfb745), Project QA paused, Prism resumed (polish merged into prism). 21:04: "im going to bed, continue working on Project Prism until i say "i am awake", try leaving all questions until i respond with that saying." - overnight Prism work; questions held in a numbered list (docs/PRISM_TASKS.md "Questions held for the morning") until "i am awake".
+- 2026-12-02 (comments on the Prism overnight review page, 08:18-13:07) Brennan, Project Prism:
+  - Q1 trainer pictures: "All picture options - B is fine" (Archie = kyledove USUM, Brendan = brendan-e (hyo-oppa),
+    May = may-e (kyledove)); "Ruby/Sapphire - use Emerald outfit for the Hoenn region" (the R/S-outfit Brendan and
+    May pictures get the same Emerald-outfit pictures); "Kanto - use the showdown ones" (Lorelei, Agatha, Oak,
+    Channeler, Leaf).
+  - Q2: "Can you animate the trainer pictures from Kyledove and Showdown, I got the okay from them to have them
+    animated. If not show me a video of the trainer pictures breathing and I will give the yes/no".
+  - Q3: "Use pokemon showdown pictures where they fit with the pokemon that they should be with. Try using something
+    else on the rest of the ones you don't have. Try and find them online if able. Let me know what you find. If
+    there's a link send it and I will download and provide you them."
+  - Q4 trainer size: "Let's try (B) one scale and see how that looks."
+  - Q5 other screens: "Keep it. Should be a black/white option for all these places."
+  - Q6: "Let's try and find back pictures for the player outfits."
+  - Q7 overworld: "Yes use the DiegoWT, start on those don't drop a color, and okay to start the rest."
+  - Trainer picks: crush girl (FRLG) "Make sure there is no background for whenever you run into her. It needs to be
+    only her player sprite."; cue ball (FRLG) "Make sure there is no background only player sprite."; the trainers
+    still without a picture: "Try and research to find these sprites that are left without one. If you cannot find
+    one. Continue with what is there and move on."
+  - Cries: "Make sure that all pokemon cries are the showdowns cries." / "All cries should only be showdowns cries for
+    all pokemon." (asked: also with the option on Now?)
+  - "In this video it looks like zangooses sprites are swapped. Black/white had the gba, GBA has the black/white.
+    Verify this." (also pictures 01, 19, 20, 21) and "Check all sprites for pokemon to ensure the black/white sprites
+    reflect they are actually black/white." -> checked: not swapped - "Now" is the game's own Gen 4/5-style picture
+    (the engine's default, P_GBA_STYLE_SPECIES_GFX FALSE), not the GBA original (back_gba.png, unused); shown to him
+    with the files (S1_not_swapped_which_file.png), asked what he wants for the back pictures.
