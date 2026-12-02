@@ -72,10 +72,51 @@ three Options camera angles); issues only seen from test angles are listed separ
   front (trees span two rows), plain grass, or sea. Matching by metatile number alone cannot tell these apart, so
   the check is a pointer only; the Angled/Low picture review decides.
 
-## Mesh checks, all maps (flatcheck.py, release build) - to be reviewed
+## Mesh checks, all maps (flatcheck.py, release build) - reviewed 2026-12-01 (see the final report)
 - Triangles drawn twice (exact): 47 maps; largest Mt Pyre outside 1,452, Petalburg Gym 1,140, Fortree City 1,000,
   Route 112 520, Mauville Gym 292, Ever Grande City 161.
 - Tree cards whose base is far under the ground: Route 112 (tile 2, row 37, 14 tiles), Meteor Falls 1F (tile 29,
   rows 18-32) - to be looked at.
 - "Floating" model pieces: ~2,000, mostly parts of one building that do not share corners (a limit of the check) and
   Fortree's houses in the trees (on purpose); only the ones that look wrong in pictures will be listed.
+
+## Final report - Project QA complete (2026-12-01, Brennan 16:45 "finish the rest of the QA list so QA can be completed")
+
+**What was checked, region-wide (all 180 outdoor maps and caves of Hoenn):**
+- Sky holes (gap test, fxkey 7): the game's own camera at 1920x1080 and 2560x1440, plus test-camera side views
+  (plan_angles, 279 views, winter night): 0 holes in v0.12.9, v0.12.10 and v0.12.11.
+- The two other Options camera angles (cameraAngle 1 and 2), every outdoor map and cave, 1920x1080: Sky Pillar
+  outside (E1, fixed - seen at the game's angle too) and the small slivers listed below.
+- 2D left in 3D: drawn_flat.py (cliffs with no height: Safari Zone Southeast, fixed C6 - 0 left), stairs3d.py
+  (stairs that are slabs or slopes: Southern Island, fixed C5 - every flight in the region STEPS), treeflat.py.
+- Woods past the maps: treefloor.py region sweep (buried trees: only ones hidden in rock or past the screen left -
+  none in the game camera's view), beltline.py / belt_align.py (woods out of line with a map's trees: D5/D5b),
+  the woods' floor and lift (D7), flicker.py, bgcheck.py (backgrounds that don't match the sea), seacheck.py (a sea
+  map's edge sea at two levels: E1), foldcheck.py.
+- Winter colours (D3), walkway rails (D2), people popping in and out (D4).
+
+**Fixed in this project** (rows above): A2, C1-C8, D1-D7, D5b, E1 - published in v0.12.9, v0.12.10, v0.12.11; E1
+(Sky Pillar) in v0.12.12.
+
+**Reviewed, not visible to players - left as they are:**
+- Triangles drawn twice (47 maps): identical copies, nothing flickers - only wasted drawing.
+- Tree cards deep under the ground (Route 112 west, Meteor Falls 1F): inside the woods / past the cave's edge in
+  the game camera's view (pictures 2026-12-01); the black past a cave's edge is the cave's void, as designed.
+- treefloor.py's remaining finds: trees inside a mountain's rock past a map's edge, or 15+ rows past the screen.
+- "Floating" pieces: parts of one building that do not share corners, and Fortree's tree houses (on purpose).
+
+**Left - small, only at the two other Options camera angles (not at the default angle), for Brennan to decide:**
+| Map | Angle | Size | What |
+|---|---|---|---|
+| Safari Zone Northwest (from 23,19) | 1 and 2 | 160-278 px | a notch of sky at the north cliff's top edge, top of the screen |
+| Route 113 (from the 2nd stop) | 2 | 264 px | a 1-2 px line of sky under a ledge's edge, top-left of the screen |
+| Meteor Falls 1F (from 1st stop) | 2 | 236 px | a sliver of the cave's void between slope pieces |
+| Victory Road 1F (from 30,22) | 1 and 2 | 78-133 px | two black slits along ledge tops, far left of the screen |
+| Route 118, Verdanturf, Route 101, Ever Grande, Safari (2), a cave | 1 or 2 | 1-77 px | slivers of a few pixels |
+Each is under 0.02 % of the screen. Route 112 / Lavaridge: a faint flat strip at the north end of the woods by the
+seam, no sky through it (game camera, 2026-12-01).
+
+**Tests kept for the future** (tools/qa/README.md): run3d.sh + gapcheck.py, plan_angles, drawn_flat.py,
+stairs3d.py, treefloor.py (--shots for sweeps), beltline.py, seacheck.py, flicker.py, bgcheck.py, foldcheck.py; fixes
+kept as scripts (tools/voxel3ds/README.md - re-run after regenerating relief.bin).
+

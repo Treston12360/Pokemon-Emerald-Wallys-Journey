@@ -74,6 +74,7 @@ Added to Project QA after the earlier steps (audit and plan first, game changes 
 3. Fixes at the source only (no camera tricks or overlays), crisp pixel art kept; each fix verified by re-running
    the same stops (exact pixel comparison is possible: runs repeat byte for byte) with before/after pictures.
 4. Region audit report: every issue, location, class, cause, fix, verification; what could not be fixed and why.
+**Done 2026-12-01: final report in docs/qa/REGION_AUDIT_2D3D.md ("Final report"). Project QA complete.**
 
 ## F. Later tasks (Brennan 2026-11-30)
 - Show examples of what a real 3D tree could look like (trees stay tilted cards as in Emerald 3DS for now).
