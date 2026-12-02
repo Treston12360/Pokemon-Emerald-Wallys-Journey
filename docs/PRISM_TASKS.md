@@ -139,7 +139,13 @@ anything until we have a finished product"
   Checked (Wine, WJPC_AUDIO_DUMP): Prism off = the same sound bit for bit as before; on = the new recordings (wild
   encounter cry, summary cry; the played cry matches its source, correlation 0.96). Before/after audio: morning
   package A1-A3. Every cry mode plays (tests/t_crymodes.txt: Zangoose in all 14 modes, test aid `cry SPECIES MODE`; A4). Left: Brennan listens.
-- [ ] **P5 Trainers, player, NPC overworld sprites.**
+- [ ] **P5 Trainers, player, NPC overworld sprites.** Battle pictures built (above). Overworld (2026-12-01 night audit,
+  no code yet - question 7): the 3D overworld draws people from the sprite tiles in VRAM (voxel_entities.c
+  GatherSource), as the 2D one does, so a person's graphics swapped at load time (event_object_movement.c
+  GetObjectEventGraphicsInfo with the option on) reach both. DiegoWT's sheets (OW_PACK_v2 "B2W2 Protagonists":
+  4x4 cells of 64x64 = 2x-drawn 32x32 frames; rows down/left/right/up; 4 steps) need: halving, the game's frame order
+  (face S/N/W, walk S/N/W x2, run ...), and 16+1 colours for some (Walk: 16 opaque) -> full-colour sprites
+  (hicolor.c, Project ARIA's ENG-SPRITES) or 8bpp.
 - [ ] **P6 Follower / overworld Pokémon.**
 - [ ] **P6b Missing ones again** (Brennan 20:05: "we can reattack the missing ones after we get everything completed and
   ready for the main build"): swimming female triathlete, cool couple, copycat, acro bike, watering, Ethan/Lyra field
@@ -305,4 +311,10 @@ requirements - so P4 cries go ahead.)
    battles only? (The PC boxes show only the small icons: nothing changes there.)
 6. The player's own back picture in battle stays today's (no Black-White pick was made for it). Look for Black-White
    back pictures for the player's outfits, or keep today's?
+7. Overworld people and outfits (P5) - your sheet picks are made (Nov 29), so this is about putting them in the game
+   (picture Q7_overworld_nate.png). DiegoWT's sheets are drawn at 2x: show them at the real DS size (every other
+   pixel; 99.6% of their 2x2 blocks are one colour, the rest are a few edge pixels), 32x32 frames in place of today's
+   16x32. Some sheets have 16 colours, one more than a GBA sprite holds: draw those in full colour (the game's
+   full-colour sprite support) rather than drop a colour. With the same Black-White option (and then rename the
+   row, e.g. "Sprites: Now / Black-White")? OK to start with Nate and Rosa (walk, run, bike, surf, fishing, HM)?
 
