@@ -5,8 +5,11 @@
 // battle sprites drawn over the game's own (see prism_bw.c for how).
 
 #define PRISM_BATTLERS 4
-// What the overlay draws: 0..3 a battler's Pokemon, 4..7 the trainer picture standing in that battler's place (P5)
-#define PRISM_SUBJECTS (2 * PRISM_BATTLERS)
+// What the overlay draws: 0..3 a battler's Pokemon, 4..7 the trainer picture standing in that battler's place (P5),
+// 8..15 a Pokemon picture on any other screen (P2b: summary, Pokedex, PC, evolution...; found by the picture's tiles)
+#define PRISM_BATTLE_SUBJECTS (2 * PRISM_BATTLERS)
+#define PRISM_MENU_SUBJECTS 8
+#define PRISM_SUBJECTS (PRISM_BATTLE_SUBJECTS + PRISM_MENU_SUBJECTS)
 
 // Where a battler's OAM sprite is in the picture (as the renderer read it), per picture.
 struct PrismBox
@@ -50,6 +53,9 @@ void Prism_BattlerNone(u32 battler); // the game's own picture (Substitute doll,
 // gfx = the 64x64 4bpp picture it loaded, palette = its 16 colours
 void Prism_TrainerLoaded(u32 battler, u32 trainerPic, const u16 *palette, const u8 *gfx);
 void Prism_ResetAll(void);          // a battle starts or ends
+// decompress.c LoadSpecialPokePicIsEgg (P2b): a Pokemon picture was just unpacked into gfx (size bytes: 1 or 2 frames
+// of 64x64 4bpp). Any 64x64 sprite showing those tiles, outside the battle screen, gets the Black-White picture.
+void Prism_PicLoaded(const void *gfx, u32 size, u32 species, u32 personality, bool32 front);
 // battle_anim.c / battle_anim_mons.c: a move drew a battler's picture on BG1/BG2 (and hid its sprite), and took it off
 void Prism_BattlerOnBg(u32 battler, u32 bg, u32 palette);
 void Prism_BgCleared(u32 bg);

@@ -18,6 +18,10 @@
 //  * Still pictures (no Showdown animation) get the breathing Brennan chose (tools/prism/mockup_breathing.py): rows
 //    35-75% of the body repeated 0-2 times on a 1.6 s loop, the feet staying where they are.
 //  * No file for a species/form, the Substitute doll, Ditto's face, contests: the game's own sprite, as before.
+//  * P2b (prototype for Brennan, 2026-12-01 night): any other screen (summary, Pokedex, PC, evolution, hatching...)
+//    too. decompress.c tells Prism each Pokemon picture it unpacks (Prism_PicLoaded: a hash of each frame's tiles);
+//    each picture, a 64x64 sprite whose tiles in VRAM match one of those is drawn as its Black-White picture, the
+//    same way as in battles (normal or shiny: the sprite's palette as loaded, gPlttBufferUnfaded, is matched).
 // Files: prism/gen5/ next to the game (WJPC_PRISM_DIR=... for tests), made by tools/prism/bw_pack.py: every Showdown
 // GIF as a PNG strip of its frames (SDL_image's GIF reader does not undo Showdown's "restore to previous" frames),
 // stills as they are, and index.txt (stem, frame size, frames, ms per frame). WJPC_PRISM=1/0 forces the option.
@@ -42,7 +46,8 @@
 #include "platform/prism_bw.h"
 #include "prism_bw_names.h"
 #include "prism_trainer_names.h"
-#include "battle.h"
+#include "pokemon.h"
+#include "palette.h"
 
 extern bool8 PcBattle_OwnScreen(void);
 
@@ -65,6 +70,7 @@ struct PrismRec
     u8 trainer;       // a trainer picture (P5): drawn still, no breathing; `species` = its TRAINER_PIC_
 };
 static struct PrismRec sRec[PRISM_SUBJECTS];
+static u32 sFailedGen[PRISM_SUBJECTS]; // a subject whose file failed to load: the game's own sprite until it changes
 static u32 sGenCounter;
 
 static int sForce = -2; // WJPC_PRISM: -1 not set, 0 off, 1 on
@@ -178,7 +184,7 @@ static int FindFile(const char *name, bool32 back, const char *fg, bool32 shiny)
 
 void Prism_ResetAll(void)
 {
-    for (int b = 0; b < PRISM_SUBJECTS; b++)
+    for (int b = 0; b < PRISM_BATTLE_SUBJECTS; b++)
     {
         sRec[b].valid = FALSE;
         sRec[b].gen = ++sGenCounter;
@@ -231,17 +237,13 @@ static bool32 OpaqueBox(const u8 *gfx, int *pl, int *pt, int *pr, int *pb)
     return rr >= 0;
 }
 
-void Prism_BattlerLoaded(u32 battler, u32 species, bool32 shiny, bool32 female, bool32 back, const u16 *palette,
-                         const u8 *gfx)
+// a Pokemon's Black/White picture for subject record r; l, t, rr, bb: the game's own picture's opaque box
+static void FillMonRec(struct PrismRec *r, u32 species, bool32 shiny, bool32 female, bool32 back, const u16 *palette,
+                       int l, int t, int rr, int bb)
 {
-    struct PrismRec *r;
     const char *name = NULL;
     u8 flags = 0;
-    int l = 64, t = 64, rr = -1, bb = -1;
 
-    if (battler >= PRISM_BATTLERS)
-        return;
-    r = &sRec[battler];
     r->valid = FALSE;
     r->gen = ++sGenCounter;
     for (unsigned i = 0; i < ARRAY_COUNT(sPrismBwNames); i++)
@@ -251,9 +253,7 @@ void Prism_BattlerLoaded(u32 battler, u32 species, bool32 shiny, bool32 female, 
             flags = sPrismBwNames[i].flags;
             break;
         }
-    if (name == NULL || gfx == NULL || palette == NULL)
-        return;
-    if (!OpaqueBox(gfx, &l, &t, &rr, &bb))
+    if (name == NULL || palette == NULL || rr < 0)
         return;
     r->entry = -1;
     if (!(flags & 1) && female && (flags & 2))
@@ -268,6 +268,176 @@ void Prism_BattlerLoaded(u32 battler, u32 species, bool32 shiny, bool32 female, 
     r->species = species;
     r->l = l, r->t = t, r->r = rr, r->b = bb;
     r->valid = TRUE;
+}
+
+void Prism_BattlerLoaded(u32 battler, u32 species, bool32 shiny, bool32 female, bool32 back, const u16 *palette,
+                         const u8 *gfx)
+{
+    int l = 64, t = 64, rr = -1, bb = -1;
+
+    if (battler >= PRISM_BATTLERS)
+        return;
+    if (gfx != NULL)
+        OpaqueBox(gfx, &l, &t, &rr, &bb);
+    FillMonRec(&sRec[battler], species, shiny, female, back, palette, l, t, rr, bb);
+}
+
+// ---------------------------------------------------------------- P2b: Pokemon pictures on other screens
+
+// the Pokemon pictures unpacked lately (decompress.c), by a hash of each frame's tiles
+struct PrismPicReg
+{
+    u64 hash[2];      // frame 1, frame 2 (0: none)
+    u32 id;           // changes with every new picture (0: empty)
+    u32 personality;
+    u16 species;
+    u8 front;
+    u8 l, t, r, b;    // frame 1's opaque box (r < l: none)
+};
+#define PRISM_REG 48
+static struct PrismPicReg sReg[PRISM_REG];
+static u32 sRegNext, sRegId;
+
+// 64-bit FNV-1a
+#define FNV_START 0xcbf29ce484222325ull
+static u64 Fnv(u64 h, const u8 *p, int n)
+{
+    for (int i = 0; i < n; i++)
+        h = (h ^ p[i]) * 0x100000001b3ull;
+    return h;
+}
+
+void Prism_PicLoaded(const void *gfx, u32 size, u32 species, u32 personality, bool32 front)
+{
+    struct PrismPicReg *e;
+    u64 h0, h1;
+    int l, t, rr, bb;
+
+    if (gfx == NULL || size < MON_PIC_SIZE)
+        return;
+    h0 = Fnv(FNV_START, gfx, MON_PIC_SIZE);
+    h1 = size >= 2 * MON_PIC_SIZE ? Fnv(FNV_START, (const u8 *)gfx + MON_PIC_SIZE, MON_PIC_SIZE) : 0;
+    for (int i = 0; i < PRISM_REG; i++)
+        if (sReg[i].id != 0 && sReg[i].hash[0] == h0 && sReg[i].hash[1] == h1 && sReg[i].species == species
+         && sReg[i].front == (front != FALSE))
+        {
+            sReg[i].personality = personality; // the same picture again (the shiny palette is found when it is drawn)
+            return;
+        }
+    e = &sReg[sRegNext++ % PRISM_REG];
+    e->hash[0] = h0, e->hash[1] = h1;
+    e->id = ++sRegId;
+    e->personality = personality;
+    e->species = species;
+    e->front = front != FALSE;
+    if (!OpaqueBox(gfx, &l, &t, &rr, &bb))
+        l = 1, rr = 0, t = bb = 0;
+    e->l = l, e->t = t, e->r = rr, e->b = bb;
+}
+
+// which registered picture a 64x64 sprite shows (its tiles as the renderer will read them), or NULL
+static const struct PrismPicReg *MatchSprite(const struct OamData *o, bool32 oneD)
+{
+    u64 h = FNV_START;
+    for (int ty = 0; ty < 8; ty++)
+        for (int tx = 0; tx < 8; tx++)
+        {
+            u32 tile = (oneD ? o->tileNum + ty * 8 + tx : o->tileNum + ty * 32 + tx) & 1023;
+            h = Fnv(h, (const u8 *)OBJ_VRAM0 + tile * 32, 32);
+        }
+    for (int i = 0; i < PRISM_REG; i++)
+        if (sReg[i].id != 0 && (sReg[i].hash[0] == h || (sReg[i].hash[1] != 0 && sReg[i].hash[1] == h)))
+            return &sReg[i];
+    return NULL;
+}
+
+// subjects PRISM_BATTLE_SUBJECTS.. : which picture each shows now
+static struct
+{
+    u32 regId;
+    s8 shiny;
+    u32 lastSeen;
+} sMenuSub[PRISM_MENU_SUBJECTS];
+static u32 sPictureNo;
+
+static void MenuSubjects(void)
+{
+    const struct OamData *oam = (const struct OamData *)OAM;
+    bool32 oneD = (REG_DISPCNT & DISPCNT_OBJ_1D_MAP) != 0;
+
+    if (sRegId == 0)
+        return;
+    sPictureNo++;
+    for (int slot = 0; slot < 128; slot++)
+    {
+        const struct OamData *o = &oam[slot];
+        const struct PrismPicReg *e;
+        const u16 *live, *pn, *ps;
+        int shiny, s, oldest = -1;
+
+        if (o->affineMode == ST_OAM_AFFINE_ERASE || o->shape != ST_OAM_SQUARE || o->size != ST_OAM_SIZE_3)
+            continue;
+        e = MatchSprite(o, oneD);
+        if (e == NULL)
+            continue;
+        // normal or shiny: the sprite's palette as loaded (before any fade)
+        live = &gPlttBufferUnfaded[OBJ_PLTT_ID(o->paletteNum)];
+        pn = GetMonSpritePalFromSpeciesAndPersonality(e->species, FALSE, e->personality);
+        ps = GetMonSpritePalFromSpeciesAndPersonality(e->species, TRUE, e->personality);
+        bool32 flat = TRUE; // one colour: a silhouette of the picture (the summary's shadow): the same subject, tinted
+        for (int i = 2; i < 16 && flat; i++)
+            flat = live[i] == live[1];
+        if (ps != NULL && memcmp(live + 1, ps + 1, 15 * sizeof(u16)) == 0)
+            shiny = 1;
+        else if (pn != NULL && memcmp(live + 1, pn + 1, 15 * sizeof(u16)) == 0)
+            shiny = 0;
+        else if (flat)
+        {
+            shiny = 0;
+            for (s = 0; s < PRISM_MENU_SUBJECTS; s++)
+                if (sMenuSub[s].regId == e->id)
+                {
+                    shiny = sMenuSub[s].shiny;
+                    break;
+                }
+        }
+        else
+        {
+            if (sLog > 0)
+                fprintf(stderr, "[prism] menu slot %d species %d: palette %d is neither its normal nor its shiny one"
+                        " (live %04x %04x %04x %04x, normal %04x %04x %04x %04x, shiny %04x %04x %04x %04x)\n",
+                        slot, e->species, o->paletteNum, live[1], live[2], live[3], live[4], pn ? pn[1] : 0,
+                        pn ? pn[2] : 0, pn ? pn[3] : 0, pn ? pn[4] : 0, ps ? ps[1] : 0, ps ? ps[2] : 0, ps ? ps[3] : 0,
+                        ps ? ps[4] : 0);
+            continue;
+        }
+        for (s = 0; s < PRISM_MENU_SUBJECTS; s++)
+            if (sMenuSub[s].regId == e->id && sMenuSub[s].shiny == shiny)
+                break;
+        if (s == PRISM_MENU_SUBJECTS)
+        {
+            // a new picture: the subject not seen for longest (never one already used in this picture)
+            for (int k = 0; k < PRISM_MENU_SUBJECTS; k++)
+                if (sMenuSub[k].lastSeen != sPictureNo && (oldest < 0 || sMenuSub[k].lastSeen < sMenuSub[oldest].lastSeen))
+                    oldest = k;
+            if (oldest < 0)
+                continue;
+            s = oldest;
+            sMenuSub[s].regId = e->id;
+            sMenuSub[s].shiny = shiny;
+            FillMonRec(&sRec[PRISM_BATTLE_SUBJECTS + s], e->species, shiny,
+                       GetGenderFromSpeciesAndPersonality(e->species, e->personality) == MON_FEMALE, !e->front,
+                       shiny ? ps : pn, e->l, e->t, e->r, e->b);
+        }
+        sMenuSub[s].lastSeen = sPictureNo;
+        {
+            int b = PRISM_BATTLE_SUBJECTS + s;
+            if (!sRec[b].valid || sFailedGen[b] == sRec[b].gen)
+                continue;
+            gPrismOamBattler[slot] = b + 1;
+            gPrismFrame.cut[b] = 64; // the tiles are one of the picture's own frames: nothing wiped
+        }
+    }
 }
 
 // P5: the trainer picture a foe's battler slides in with (Black-White trainer pictures, prism/gen5/t~<name>.png)
@@ -319,7 +489,6 @@ struct PrismAnim
     int frameW;
 };
 static struct PrismAnim sAnim[PRISM_SUBJECTS];
-static u32 sFailedGen[PRISM_SUBJECTS];
 
 void Prism_BeginPicture(void)
 {
@@ -328,12 +497,21 @@ void Prism_BeginPicture(void)
     gPrismFrame.any = FALSE;
     for (int o = 0; o < PRISM_OWNERS; o++)
         gPrismFrame.box[o].seen = FALSE;
-    if (!gMain.inBattle || !Prism_Active() || !PcBattle_OwnScreen())
+    if (!Prism_Active())
         return;
     memcpy(gPrismFrame.objPal, (const u8 *)PLTT + 0x200, sizeof(gPrismFrame.objPal));
     memcpy(gPrismFrame.bgPal, (const u8 *)PLTT, sizeof(gPrismFrame.bgPal));
+    gPrismFrame.bldcnt = REG_BLDCNT;
+    gPrismFrame.bldalpha = REG_BLDALPHA;
+    gPrismFrame.bldy = REG_BLDY;
     if (sLog < 0)
         sLog = getenv("WJPC_PRISM_LOG") != NULL;
+    // P2b: any screen but the battle itself (the summary or the bag opened from a battle too)
+    if (!gMain.inBattle || !PcBattle_OwnScreen())
+    {
+        MenuSubjects();
+        return;
+    }
     if (sLog && sBgCopyBattler[2] && (REG_DISPCNT & 7) != 0)
         fprintf(stderr, "[prism] LEAK b%d on an affine BG2 (mode %d) frame %u\n", sBgCopyBattler[2] - 1, REG_DISPCNT & 7,
                 gMain.vblankCounter1);
@@ -346,10 +524,7 @@ void Prism_BeginPicture(void)
         gPrismBgPal[bg] = sBgCopyPal[bg];
         gPrismFrame.ownerBattler[128 + b] = b;
     }
-    gPrismFrame.bldcnt = REG_BLDCNT;
-    gPrismFrame.bldalpha = REG_BLDALPHA;
-    gPrismFrame.bldy = REG_BLDY;
-    for (int b = 0; b < PRISM_SUBJECTS; b++)
+    for (int b = 0; b < PRISM_BATTLE_SUBJECTS; b++)
     {
         // a battler's Pokemon: its sprite (palette = the battler); a trainer picture (P5): the foe's slide-in sprite,
         // which carries its TRAINER_PIC_ in affineParam (battle_controllers.c BtlController_HandleDrawTrainerPic)
@@ -655,14 +830,38 @@ void Prism_DrawOverlay(SDL_Renderer *rd, const struct PrismFrame *f, SDL_Rect vp
     SDL_Rect oldClip;
     SDL_bool hadClip = SDL_RenderIsClipEnabled(rd);
     SDL_RenderGetClipRect(rd, &oldClip);
+    // P2b: owners drawn back to front (a picture's shadow before the picture itself: the summary screen), and a
+    // picture on another screen may show inside any box of its own subject (its shadow shows inside the picture's box
+    // where the picture is see-through). In battles each box is still drawn only inside itself.
+    u8 subjOf[PRISM_OWNERS + 1];
+    int order[PRISM_OWNERS], nOrder = 0;
+    subjOf[0] = 255;
     for (int o = 1; o <= PRISM_OWNERS; o++)
     {
+        subjOf[o] = f->box[o - 1].seen ? f->ownerBattler[o - 1] : 255;
+        if (f->box[o - 1].seen)
+            order[nOrder++] = o;
+    }
+    for (int i = 1; i < nOrder; i++) // OAM boxes: higher priority value, then higher slot, are further back
+        for (int j = i; j > 0; j--)
+        {
+            const struct PrismBox *p0 = &f->box[order[j - 1] - 1], *p1 = &f->box[order[j] - 1];
+            bool32 swap = order[j] <= 128 && order[j - 1] <= 128
+                       && (p1->prio > p0->prio || (p1->prio == p0->prio && order[j] > order[j - 1]));
+            if (!swap)
+                break;
+            int t = order[j]; order[j] = order[j - 1]; order[j - 1] = t;
+        }
+    for (int oi = 0; oi < nOrder; oi++)
+    {
+        int o = order[oi];
         const struct PrismBox *bx = &f->box[o - 1];
         if (!bx->seen)
             continue;
         int b = f->ownerBattler[o - 1];
         if (b >= PRISM_SUBJECTS)
             continue;
+        bool menu = b >= PRISM_BATTLE_SUBJECTS;
         struct PrismAnim *a = &sAnim[b];
         struct PrismRec rec = sRec[b];
         if (a->gen != rec.gen && !LoadAnim(rd, b))
@@ -766,10 +965,11 @@ void Prism_DrawOverlay(SDL_Renderer *rd, const struct PrismFrame *f, SDL_Rect vp
             int runs[2 * DISPLAY_WIDTH], n = 0;
             if (y < srcY + srcH && y < DISPLAY_HEIGHT)
                 for (int x = srcX; x < srcX + srcW && x < DISPLAY_WIDTH; x++)
-                    if (f->mask[y][x] == o)
+                    if (f->mask[y][x] == o || (menu && subjOf[f->mask[y][x]] == b))
                     {
                         int s = x;
-                        while (x + 1 < srcX + srcW && x + 1 < DISPLAY_WIDTH && f->mask[y][x + 1] == o)
+                        while (x + 1 < srcX + srcW && x + 1 < DISPLAY_WIDTH
+                            && (f->mask[y][x + 1] == o || (menu && subjOf[f->mask[y][x + 1]] == b)))
                             x++;
                         runs[n++] = s;
                         runs[n++] = x + 1;
