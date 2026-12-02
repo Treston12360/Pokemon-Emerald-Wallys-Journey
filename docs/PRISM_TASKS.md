@@ -106,6 +106,18 @@ anything until we have a finished product"
     Gabby & Ty (Kyledove), Drake (duncapham), Calvin (Kyledove youngster), Tabitha (Showdown/kyledove), Wally (fan BW).
     Not drawn as Black-White (the game's own): the gym leader's VS mugshot before the battle (not the battle screen),
     the player's own back picture (no pick).
+  - Found and fixed: the Options row read "Pokemon Sprites: Now / Black-Whi" (option_menu.c DrawOptionMenuChoice cut
+    every choice at 15 bytes; now 32) - commit f2dce6a4. In a double battle a foe behind another was cut along the
+    front one's box edge (Exploud's spikes behind Magnezone ended in a straight line): boxes are now drawn back to
+    front and a picture may show inside the boxes of replaced sprites in front of it - commit 817dfc6e (wild battle
+    unchanged pixel for pixel).
+  - **P2b menus prototype** (commit 65270979, shown to Brennan before it is kept - question 6): with the option on,
+    every other screen that shows a 64x64 Pokemon picture gets the Black-White one too (decompress.c tells Prism each
+    picture it unpacks; a sprite with those tiles is replaced; the summary's shadow follows the new picture).
+    Checked: Pokedex list and entry, summary pages 1-2. Not checked yet: PC boxes, evolution, hatching, trade, Hall
+    of Fame, starter choice.
+  - Videos: tools/prism/before_after_video.py (Roxanne's and Gabby & Ty's send-out, Now / Black-White, real and half
+    speed). Test scripts in tools/prism/tests. Morning package (on the work machine): /home/claude/qa/prism/morning.
 - [ ] **P3 Import pipeline** (`tools/prism/`): source -> game format for every species and form; a coverage report
   (what has new art, what is missing).
 - [ ] **P4 Cries.**
@@ -259,4 +271,10 @@ anything until we have a finished product"
 5. Trainer picture size: each Black-White picture is drawn as tall as today's picture (the rule your mock-ups set for
    the Pokemon). A pose with a raised arm (Kyledove's youngster) then looks smaller than its neighbours. Keep that, or
    draw every trainer at one scale as the DS draws them (so they keep their sizes relative to each other)?
+   (picture Q5_trainer_size.png: today / A as now / B one scale)
+6. Black-White pictures on the other screens too (prototype, pictures 09-13: Pokedex list, Pokedex entry, summary
+   with its shadow)? Keep it (then the PC boxes, evolution, hatching, trade and Hall of Fame get checked), or battles
+   only?
+7. The player's own back picture in battle stays today's (no Black-White pick was made for it). Look for Black-White
+   back pictures for the player's outfits, or keep today's?
 
