@@ -830,28 +830,28 @@ void Prism_DrawOverlay(SDL_Renderer *rd, const struct PrismFrame *f, SDL_Rect vp
     SDL_Rect oldClip;
     SDL_bool hadClip = SDL_RenderIsClipEnabled(rd);
     SDL_RenderGetClipRect(rd, &oldClip);
-    // P2b: owners drawn back to front (a picture's shadow before the picture itself: the summary screen), and a
-    // picture on another screen may show inside any box of its own subject (its shadow shows inside the picture's box
-    // where the picture is see-through). In battles each box is still drawn only inside itself.
-    u8 subjOf[PRISM_OWNERS + 1];
-    int order[PRISM_OWNERS], nOrder = 0;
-    subjOf[0] = 255;
-    for (int o = 1; o <= PRISM_OWNERS; o++)
-    {
-        subjOf[o] = f->box[o - 1].seen ? f->ownerBattler[o - 1] : 255;
+    // Owners drawn back to front: a move's copy of a battler on BG1/BG2 first, then the sprites' boxes (a higher
+    // priority value, then a higher OAM slot, is further back). A sprite's Black/White picture may also show inside
+    // the boxes of replaced sprites in front of it (they are drawn after it, over it where they are not see-through):
+    // two Pokemon whose boxes overlap in a double battle (before, the one behind was cut along the front one's box
+    // edge), a picture and its shadow on the summary screen.
+    int order[PRISM_OWNERS], rank[PRISM_OWNERS + 1], nOrder = 0, firstOam;
+    for (int o = 129; o <= PRISM_OWNERS; o++)
         if (f->box[o - 1].seen)
             order[nOrder++] = o;
-    }
-    for (int i = 1; i < nOrder; i++) // OAM boxes: higher priority value, then higher slot, are further back
-        for (int j = i; j > 0; j--)
+    firstOam = nOrder;
+    for (int o = 128; o >= 1; o--)
+        if (f->box[o - 1].seen)
+            order[nOrder++] = o;
+    for (int i = firstOam + 1; i < nOrder; i++)
+        for (int j = i; j > firstOam && f->box[order[j - 1] - 1].prio < f->box[order[j] - 1].prio; j--)
         {
-            const struct PrismBox *p0 = &f->box[order[j - 1] - 1], *p1 = &f->box[order[j] - 1];
-            bool32 swap = order[j] <= 128 && order[j - 1] <= 128
-                       && (p1->prio > p0->prio || (p1->prio == p0->prio && order[j] > order[j - 1]));
-            if (!swap)
-                break;
             int t = order[j]; order[j] = order[j - 1]; order[j - 1] = t;
         }
+    for (int o = 0; o <= PRISM_OWNERS; o++)
+        rank[o] = -1;
+    for (int i = 0; i < nOrder; i++)
+        rank[order[i]] = i;
     for (int oi = 0; oi < nOrder; oi++)
     {
         int o = order[oi];
@@ -861,7 +861,6 @@ void Prism_DrawOverlay(SDL_Renderer *rd, const struct PrismFrame *f, SDL_Rect vp
         int b = f->ownerBattler[o - 1];
         if (b >= PRISM_SUBJECTS)
             continue;
-        bool menu = b >= PRISM_BATTLE_SUBJECTS;
         struct PrismAnim *a = &sAnim[b];
         struct PrismRec rec = sRec[b];
         if (a->gen != rec.gen && !LoadAnim(rd, b))
@@ -965,11 +964,11 @@ void Prism_DrawOverlay(SDL_Renderer *rd, const struct PrismFrame *f, SDL_Rect vp
             int runs[2 * DISPLAY_WIDTH], n = 0;
             if (y < srcY + srcH && y < DISPLAY_HEIGHT)
                 for (int x = srcX; x < srcX + srcW && x < DISPLAY_WIDTH; x++)
-                    if (f->mask[y][x] == o || (menu && subjOf[f->mask[y][x]] == b))
+                    if (f->mask[y][x] == o || (o <= 128 && f->mask[y][x] <= 128 && rank[f->mask[y][x]] > oi))
                     {
                         int s = x;
                         while (x + 1 < srcX + srcW && x + 1 < DISPLAY_WIDTH
-                            && (f->mask[y][x + 1] == o || (menu && subjOf[f->mask[y][x + 1]] == b)))
+                            && (f->mask[y][x + 1] == o || (o <= 128 && f->mask[y][x + 1] <= 128 && rank[f->mask[y][x + 1]] > oi)))
                             x++;
                         runs[n++] = s;
                         runs[n++] = x + 1;
