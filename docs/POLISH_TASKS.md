@@ -1335,3 +1335,16 @@ make it to where if you go all the way to the top and hit up one more time itll 
   321 only; code as v0.12.11). Checked with the release build: Sky Pillar gap test 0 holes, pictures. Project QA complete
   (docs/qa/REGION_AUDIT_2D3D.md "Final report"). **Published 2026-12-01** as GitHub release v0.12.12 (build 2d40d15a9fb2).
   Affects / don't revert: relief.bin layout 321 (re-run tools/voxel3ds/skypillar_sea_relief.py after regenerating it).
+- [x] **v0.12.13** (Brennan 2026-12-01 20:25: "any fixes that are pending push to the main build before starting Project
+  Prism again") - qa fast-forwarded (c0a5a7cf): QA E2 Safari Zone Pokeblock feeders in 3D (EmitFeeder), E3 Sky Pillar
+  outside (7 more sea rocks as placements past/in the map - voxel_building.c draws a placement past a map's east/south
+  edge; the path runs on with its dirt edges; the bottom-right rock runs on south past the map; rim pits levelled).
+  Not in it: the Sky Pillar rock's rounded sides (prototype waiting for Brennan, patch kept at /home/claude/qa/
+  spr_proto.patch) and Route 115 east (E4 open, both tries rejected and taken out). Verify pass: plan_angles 180
+  views, winter night, v0.12.11's pictures (v0.12.12 changed only Sky Pillar) vs this build: 0 sky holes either side;
+  the only picture changed over 2% is Sky Pillar outside (intended). **Published 2026-12-01** as GitHub release
+  v0.12.13 (build c0a5a7cfb745).
+  Affects / don't revert: voxel_building.c (placements past a map's east/south edge - Kanto maps too,
+  WJPC_BELT_PLACEMENTS_OFF), voxel_mesh_builder.c FlatCellCorner / flat fills by the belt's sea (WJPC_FLAT_SEA_SIDE_OLD),
+  EmitFeeder (WJPC_FEEDER_FLAT); re-run tools/voxel3ds/skypillar_sea_relief.py and skypillar_rocks.py after
+  regenerating relief.bin / buildings.bin.
