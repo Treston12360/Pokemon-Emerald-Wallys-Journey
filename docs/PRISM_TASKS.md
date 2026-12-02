@@ -123,6 +123,10 @@ anything until we have a finished product"
     wild and double battles fine (tests/runm_sz.sh).
   - Test aids added to sdl2.c's test scripts: `pcbox` (the PC's storage menu from the field), `evolve SLOT SPECIES`
     (the evolution scene).
+  - Package check (tools/pc/make_package.sh with build/prism/gen5 + build/prism/cries): the folder is 195 MB (102 MB
+    zipped); its WallysJourney.exe, run from the folder with no test paths (tests/run3d_pkg.sh links the package's
+    prism/ in), draws the Black-White sprite and plays the Showdown cry from prism/gen5 and prism/cries. (Package not
+    sent - nothing leaves prism.)
   - Videos: tools/prism/before_after_video.py (Roxanne's and Gabby & Ty's send-out, Now / Black-White, real and half
     speed). Test scripts in tools/prism/tests. Morning package (on the work machine): /home/claude/qa/prism/morning.
 - [ ] **P3 Import pipeline** (`tools/prism/`): source -> game format for every species and form; a coverage report
