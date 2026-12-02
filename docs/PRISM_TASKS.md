@@ -111,7 +111,7 @@ anything until we have a finished product"
     front one's box edge (Exploud's spikes behind Magnezone ended in a straight line): boxes are now drawn back to
     front and a picture may show inside the boxes of replaced sprites in front of it - commit 817dfc6e (wild battle
     unchanged pixel for pixel).
-  - **P2b menus prototype** (commit 65270979, shown to Brennan before it is kept - question 6): with the option on,
+  - **P2b menus prototype** (commit 65270979, shown to Brennan before it is kept - question 5): with the option on,
     every other screen that shows a 64x64 Pokemon picture gets the Black-White one too (decompress.c tells Prism each
     picture it unpacks; a sprite with those tiles is replaced; the summary's shadow follows the new picture).
     Checked: Pokedex list and entry, summary pages 1-2 (also with Brennan's 3D-world settings), the evolution scene
@@ -261,6 +261,8 @@ anything until we have a finished product"
   source found - keep today's. Next: the import pipeline (P2) with these picks, credits into PRISM_CREDITS.md.
 
 ## Questions held for the morning (Brennan 2026-12-01 21:04: "try leaving all questions until i respond with that saying")
+(The cries question was dropped: Brennan answered it on 2026-11-29 18:3x - "Showdown's for all", see the owner
+requirements - so P4 cries go ahead.)
 1. Trainer pictures waiting for a pick (picture Q1_trainer_picks_held.png): Archie A (Brumirage gen6) / B (kyledove
    USUM); Brendan A (hyo-oppa) / B (brendan-e, hyo-oppa); May A (hyo-oppa) / B (may-e, kyledove); Brendan and May in
    their R/S outfits (kyledove) yes/no; the Kanto ones that have Showdown pictures (Lorelei, Agatha, Oak, Channeler,
@@ -283,14 +285,13 @@ anything until we have a finished product"
    shadow Lugia, spiky-eared Pichu (it had the ordinary Pichu's picture by mistake - fixed, picture 18), the new Megas:
    keep the game's own, or something else?
    (Also fixed: Galarian Darmanitan and Minior's meteor form had the wrong Black-White picture - pictures 16-17.)
-4. Cries (from 2026-11-29 18:3x, video 43): Showdown's DS-quality cries vs today's GBA ones - which?
-5. Trainer picture size: each Black-White picture is drawn as tall as today's picture (the rule your mock-ups set for
+4. Trainer picture size: each Black-White picture is drawn as tall as today's picture (the rule your mock-ups set for
    the Pokemon). A pose with a raised arm (Kyledove's youngster) then looks smaller than its neighbours. Keep that, or
    draw every trainer at one scale as the DS draws them (so they keep their sizes relative to each other)?
-   (picture Q5_trainer_size.png: today / A as now / B one scale)
-6. Black-White pictures on the other screens too (prototype, pictures 09-13 and 23-25: Pokedex list and entry,
+   (picture Q4_trainer_size.png: today / A as now / B one scale)
+5. Black-White pictures on the other screens too (prototype, pictures 09-13 and 23-25: Pokedex list and entry,
    summary with its shadow, the evolution scene)? Keep it (then hatching, trade and Hall of Fame get checked), or
    battles only? (The PC boxes show only the small icons: nothing changes there.)
-7. The player's own back picture in battle stays today's (no Black-White pick was made for it). Look for Black-White
+6. The player's own back picture in battle stays today's (no Black-White pick was made for it). Look for Black-White
    back pictures for the player's outfits, or keep today's?
 

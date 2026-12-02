@@ -49,7 +49,7 @@ def bw(n):
 W = len(NAMES) * 230 + 40
 img = Image.new('RGB', (W, 3 * 300 + 90), (248, 248, 244))
 d = ImageDraw.Draw(img)
-d.text((16, 12), 'Trainer picture size (question 5):  today  |  A: as tall as today (what the game does now)  |  '
+d.text((16, 12), 'Trainer picture size (question 4):  today  |  A: as tall as today (what the game does now)  |  '
        'B: one scale for all', font=F, fill=(20, 20, 20))
 d.text((16, 40), "Each row: the pictures standing on one line, at 3x. B: an 80x80 picture (Showdown's canvas) fills the "
        "game's 64x64 frame; Kyledove's 160x160 drawings count as half.", font=S, fill=(70, 70, 70))
