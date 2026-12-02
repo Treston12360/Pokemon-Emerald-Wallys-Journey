@@ -94,6 +94,18 @@ anything until we have a finished product"
   (1371 of 1572 species/forms; 201 keep the game's own sprite - mostly cosmetic forms and the new Megas).
   Packaging: tools/prism/bw_fetch.sh -> build/prism/gen5 -> make_package.sh copies it as prism/gen5 (85 MB).
   Left in P2: double battles, shiny/female checks, trainer battles, the Options row picture, sizes for Brennan.
+- **2026-12-01 night (Brennan 21:04: work on Prism until "i am awake", questions held):**
+  - P2 checks in the Windows game (Wine; battle3d=0 for speed - 3D battles run well under a frame a second on the test
+    machine, one 3D check queued): female Pokemon (wild Pikachu: Black/White's female picture), shiny (the player's
+    shiny Zangoose's back picture), a double battle (Gabby & Ty: all four Pokemon), trainer battles - all draw the
+    Black/White sprites. Pictures: /home/claude/qa/prism/<test>_p0 (option off) / _p1 (on).
+  - **P5 trainer battle pictures built** (commits a01537d1, f93bca05): the foe trainer's slide-in picture is drawn as
+    its Black-White pick when the option is on (prism_bw.c subjects 4..7; battle_gfx_sfx_util.c DecompressTrainerFrontPic).
+    Picks per Brennan's answers: tools/prism/trainer_picks.py -> pc_data/prism/trainers (143 pictures, in git),
+    report docs/prism_reports/2026-12-01_trainer_picks.md, credits docs/PRISM_CREDITS.md. Checked: Roxanne (B2W2),
+    Gabby & Ty (Kyledove), Drake (duncapham), Calvin (Kyledove youngster), Tabitha (Showdown/kyledove), Wally (fan BW).
+    Not drawn as Black-White (the game's own): the gym leader's VS mugshot before the battle (not the battle screen),
+    the player's own back picture (no pick).
 - [ ] **P3 Import pipeline** (`tools/prism/`): source -> game format for every species and form; a coverage report
   (what has new art, what is missing).
 - [ ] **P4 Cries.**
@@ -228,3 +240,23 @@ anything until we have a finished product"
   Brennan's answers: duncapham's 12 gap fillers - use all; other leftover Hoenn trainers - Showdown's (Kyledove
   RSE-look first, no edits; show Archie gen6/usum and Brendan/May hyo-oppa/kyledove side by side before import); no
   source found - keep today's. Next: the import pipeline (P2) with these picks, credits into PRISM_CREDITS.md.
+
+## Questions held for the morning (Brennan 2026-12-01 21:04: "try leaving all questions until i respond with that saying")
+1. Trainer pictures waiting for a pick (picture Q1_trainer_picks_held.png): Archie A (Brumirage gen6) / B (kyledove
+   USUM); Brendan A (hyo-oppa) / B (brendan-e, hyo-oppa); May A (hyo-oppa) / B (may-e, kyledove); Brendan and May in
+   their R/S outfits (kyledove) yes/no; the Kanto ones that have Showdown pictures (Lorelei, Agatha, Oak, Channeler,
+   Leaf) - use them, or keep today's? (Your answer named Hoenn trainers only.)
+2. Trainer pictures stay still (Black/White's trainers are animated in the DS games, the files here are stills) - keep
+   them still, or give them the same script-made breathing as the still Pokemon?
+3. Pokemon with no Black/White picture (201, docs/prism_reports/2026-11-29_bw_coverage.md) keep the game's own sprite.
+   Many are forms that look the same as a form that has one: Greninja (Battle Bond), Zygarde (Power Construct),
+   Rockruff (Own Tempo), Vivillon Meadow (= Showdown's plain Vivillon), Minior's Meteor colours (one shell), all 19
+   Scatterbug and Spewpa patterns (they look the same), Mothim Sandy/Trash. Use the matching picture for those?
+   The rest (Furfrou trims, Alcremie flavours, Minior cores, Gen 9 Pawmo, Nacli line, Wattrel, Toedscruel, Rellor,
+   Rabsca, Farigiraf, Dudunsparce 2, Gimmighoul chest, Poltchageist/Sinistcha, Ogerpon Teal, Iron Crown, Terapagos,
+   shadow Lugia, totem Mimikyu, the new Megas): keep the game's own, or something else?
+4. Cries (from 2026-11-29 18:3x, video 43): Showdown's DS-quality cries vs today's GBA ones - which?
+5. Trainer picture size: each Black-White picture is drawn as tall as today's picture (the rule your mock-ups set for
+   the Pokemon). A pose with a raised arm (Kyledove's youngster) then looks smaller than its neighbours. Keep that, or
+   draw every trainer at one scale as the DS draws them (so they keep their sizes relative to each other)?
+
