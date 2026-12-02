@@ -117,7 +117,10 @@ anything until we have a finished product"
     Checked: Pokedex list and entry, summary pages 1-2 (also with Brennan's 3D-world settings), the evolution scene
     (start, the flashing silhouettes, the end). The PC boxes (the new Sword/Shield-style PC) show only the small icons:
     nothing changes there. Not checked yet: hatching, trade, Hall of Fame, starter choice. The VS mugshot before an
-    Elite Four battle is drawn over the field picture, where the overlay is not drawn: it keeps today's picture.
+    Elite Four battle and the field move "Pokemon shows itself" are drawn over the field picture, where the overlay is
+    not drawn: they keep today's picture (checked: nothing goes missing - tests/t_fieldmove.txt).
+  - Longer battle with everything on (tests/t_longbattle.txt, Roxanne, 60 turns of A): moves, the foe's attack, a
+    faint and the party screen, Black-White pictures and Showdown cries throughout, no crash.
   - 3D battles with Brennan's own settings (battle3d=1; test aid WJPC_TEST_WINDOW_NOBATTLE=1 so only the winshots are
     drawn - tests/go_nb.sh): wild battle and Roxanne draw the Black-White pictures over the 3D scenery. 2560x1440:
     wild and double battles fine (tests/runm_sz.sh).

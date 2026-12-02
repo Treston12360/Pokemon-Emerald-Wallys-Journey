@@ -1,0 +1,137 @@
+ff 6
+warp 0 32 30 16
+waitfor free 1500
+wait 30
+ff 3
+trainerbattle 265
+press A 2
+wait 40
+press A 2
+wait 40
+press A 2
+wait 40
+press A 2
+wait 40
+press A 2
+wait 40
+press A 2
+wait 40
+winshot shots/b01.png
+press A 2
+wait 40
+press A 2
+wait 40
+press A 2
+wait 40
+press A 2
+wait 40
+press A 2
+wait 40
+press A 2
+wait 40
+winshot shots/b02.png
+press A 2
+wait 40
+press A 2
+wait 40
+press A 2
+wait 40
+press A 2
+wait 40
+press A 2
+wait 40
+press A 2
+wait 40
+winshot shots/b03.png
+press A 2
+wait 40
+press A 2
+wait 40
+press A 2
+wait 40
+press A 2
+wait 40
+press A 2
+wait 40
+press A 2
+wait 40
+winshot shots/b04.png
+press A 2
+wait 40
+press A 2
+wait 40
+press A 2
+wait 40
+press A 2
+wait 40
+press A 2
+wait 40
+press A 2
+wait 40
+winshot shots/b05.png
+press A 2
+wait 40
+press A 2
+wait 40
+press A 2
+wait 40
+press A 2
+wait 40
+press A 2
+wait 40
+press A 2
+wait 40
+winshot shots/b06.png
+press A 2
+wait 40
+press A 2
+wait 40
+press A 2
+wait 40
+press A 2
+wait 40
+press A 2
+wait 40
+press A 2
+wait 40
+winshot shots/b07.png
+press A 2
+wait 40
+press A 2
+wait 40
+press A 2
+wait 40
+press A 2
+wait 40
+press A 2
+wait 40
+press A 2
+wait 40
+winshot shots/b08.png
+press A 2
+wait 40
+press A 2
+wait 40
+press A 2
+wait 40
+press A 2
+wait 40
+press A 2
+wait 40
+press A 2
+wait 40
+winshot shots/b09.png
+press A 2
+wait 40
+press A 2
+wait 40
+press A 2
+wait 40
+press A 2
+wait 40
+press A 2
+wait 40
+press A 2
+wait 40
+winshot shots/b10.png
+wait 60
