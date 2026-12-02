@@ -730,6 +730,12 @@ void DecompressTrainerFrontPic(enum TrainerPicID trainerPicId, enum BattlerId ba
     enum BattlerPosition position = GetBattlerPosition(battler);
     DecompressDataWithHeaderWram(GetTrainerFrontPicData(trainerPicId), gMonSpritesGfxPtr->spritesGfx[position]);
     LoadSpritePaletteWithTag(GetTrainerFrontPicPalette(trainerPicId), GetTrainerPicTag(trainerPicId, TRUE));
+#ifdef PORTABLE
+    // Project Prism P5: a foe's trainer picture can be drawn as its Black-White picture
+    if (!IsOnPlayerSide(battler))
+        Prism_TrainerLoaded(battler, trainerPicId, GetTrainerFrontPicPalette(trainerPicId),
+                            gMonSpritesGfxPtr->spritesGfx[position]);
+#endif
 }
 
 void FreeTrainerFrontPicPalette(enum TrainerPicID trainerPicId)

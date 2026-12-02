@@ -5,6 +5,8 @@
 // battle sprites drawn over the game's own (see prism_bw.c for how).
 
 #define PRISM_BATTLERS 4
+// What the overlay draws: 0..3 a battler's Pokemon, 4..7 the trainer picture standing in that battler's place (P5)
+#define PRISM_SUBJECTS (2 * PRISM_BATTLERS)
 
 // Where a battler's OAM sprite is in the picture (as the renderer read it), per picture.
 struct PrismBox
@@ -24,14 +26,14 @@ struct PrismFrame
     u8 any;
     u8 mask[DISPLAY_HEIGHT][DISPLAY_WIDTH];
     struct PrismBox box[PRISM_OWNERS];   // by owner - 1
-    u8 ownerBattler[PRISM_OWNERS];       // by owner - 1
+    u8 ownerBattler[PRISM_OWNERS];       // by owner - 1: the subject (0..7)
     u16 objPal[256];   // the sprite palettes as drawn
     u16 bgPal[256];    // the background palettes as drawn (a battler's copy on BG1/BG2)
-    u8 cut[PRISM_BATTLERS]; // rows of the game's 64x64 picture that still have pixels (a fainting Pokemon loses its bottom rows)
+    u8 cut[PRISM_SUBJECTS]; // rows of the game's 64x64 picture that still have pixels (a fainting Pokemon loses its bottom rows)
     u16 bldcnt, bldalpha, bldy;
 };
 
-extern u8 gPrismOamBattler[128];      // per OAM slot, this picture: battler + 1 (left out of the GBA picture), or 0
+extern u8 gPrismOamBattler[128];      // per OAM slot, this picture: subject + 1 (left out of the GBA picture), or 0
 extern u8 gPrismBgOwner[4];           // per BG, this picture: the owner whose copy is on it (129..132), or 0
 extern u8 gPrismBgPal[4];             //   and the palette its tiles use
 extern struct PrismFrame gPrismFrame; // the renderer's output for the picture it drew last
@@ -44,6 +46,9 @@ void Prism_BeginPicture(void);
 void Prism_BattlerLoaded(u32 battler, u32 species, bool32 shiny, bool32 female, bool32 back, const u16 *palette,
                          const u8 *gfx);
 void Prism_BattlerNone(u32 battler); // the game's own picture (Substitute doll, Ditto's face, contests)
+// game (battle_gfx_sfx_util.c): the trainer picture a foe's battler slides in with (P5, Black-White trainer pictures);
+// gfx = the 64x64 4bpp picture it loaded, palette = its 16 colours
+void Prism_TrainerLoaded(u32 battler, u32 trainerPic, const u16 *palette, const u8 *gfx);
 void Prism_ResetAll(void);          // a battle starts or ends
 // battle_anim.c / battle_anim_mons.c: a move drew a battler's picture on BG1/BG2 (and hid its sprite), and took it off
 void Prism_BattlerOnBg(u32 battler, u32 bg, u32 palette);

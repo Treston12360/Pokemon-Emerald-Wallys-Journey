@@ -41,6 +41,8 @@
 #include "constants/species.h"
 #include "platform/prism_bw.h"
 #include "prism_bw_names.h"
+#include "prism_trainer_names.h"
+#include "battle.h"
 
 extern bool8 PcBattle_OwnScreen(void);
 
@@ -60,8 +62,9 @@ struct PrismRec
     u8 l, t, r, b;    // the game's own picture's opaque box in its 64x64 frame (r, b inclusive)
     int entry;        // its picture in index.txt
     u8 back;
+    u8 trainer;       // a trainer picture (P5): drawn still, no breathing; `species` = its TRAINER_PIC_
 };
-static struct PrismRec sRec[PRISM_BATTLERS];
+static struct PrismRec sRec[PRISM_SUBJECTS];
 static u32 sGenCounter;
 
 static int sForce = -2; // WJPC_PRISM: -1 not set, 0 off, 1 on
@@ -175,8 +178,11 @@ static int FindFile(const char *name, bool32 back, const char *fg, bool32 shiny)
 
 void Prism_ResetAll(void)
 {
-    for (int b = 0; b < PRISM_BATTLERS; b++)
-        Prism_BattlerNone(b);
+    for (int b = 0; b < PRISM_SUBJECTS; b++)
+    {
+        sRec[b].valid = FALSE;
+        sRec[b].gen = ++sGenCounter;
+    }
     memset(sBgCopyBattler, 0, sizeof(sBgCopyBattler));
 }
 
@@ -205,6 +211,26 @@ void Prism_BattlerNone(u32 battler)
     sRec[battler].gen = ++sGenCounter;
 }
 
+// the game's own picture: where its pixels are (64x64, 8x8 tiles of 4 bits per pixel, 8 tiles a row)
+static bool32 OpaqueBox(const u8 *gfx, int *pl, int *pt, int *pr, int *pb)
+{
+    int l = 64, t = 64, rr = -1, bb = -1;
+    for (int y = 0; y < 64; y++)
+        for (int x = 0; x < 64; x++)
+        {
+            u8 v = gfx[((y / 8) * 8 + x / 8) * 32 + (y % 8) * 4 + (x % 8) / 2];
+            if (((x & 1) ? v >> 4 : v & 15) != 0)
+            {
+                if (x < l) l = x;
+                if (x > rr) rr = x;
+                if (y < t) t = y;
+                if (y > bb) bb = y;
+            }
+        }
+    *pl = l, *pt = t, *pr = rr, *pb = bb;
+    return rr >= 0;
+}
+
 void Prism_BattlerLoaded(u32 battler, u32 species, bool32 shiny, bool32 female, bool32 back, const u16 *palette,
                          const u8 *gfx)
 {
@@ -227,20 +253,7 @@ void Prism_BattlerLoaded(u32 battler, u32 species, bool32 shiny, bool32 female, 
         }
     if (name == NULL || gfx == NULL || palette == NULL)
         return;
-    // the game's own picture: where its pixels are (64x64, 8x8 tiles of 4 bits per pixel, 8 tiles a row)
-    for (int y = 0; y < 64; y++)
-        for (int x = 0; x < 64; x++)
-        {
-            u8 v = gfx[((y / 8) * 8 + x / 8) * 32 + (y % 8) * 4 + (x % 8) / 2];
-            if (((x & 1) ? v >> 4 : v & 15) != 0)
-            {
-                if (x < l) l = x;
-                if (x > rr) rr = x;
-                if (y < t) t = y;
-                if (y > bb) bb = y;
-            }
-        }
-    if (rr < 0)
+    if (!OpaqueBox(gfx, &l, &t, &rr, &bb))
         return;
     r->entry = -1;
     if (!(flags & 1) && female && (flags & 2))
@@ -250,8 +263,42 @@ void Prism_BattlerLoaded(u32 battler, u32 species, bool32 shiny, bool32 female, 
     if (r->entry < 0)
         return;
     r->back = back != FALSE;
+    r->trainer = FALSE;
     memcpy(r->pal, palette, sizeof(r->pal));
     r->species = species;
+    r->l = l, r->t = t, r->r = rr, r->b = bb;
+    r->valid = TRUE;
+}
+
+// P5: the trainer picture a foe's battler slides in with (Black-White trainer pictures, prism/gen5/t~<name>.png)
+void Prism_TrainerLoaded(u32 battler, u32 trainerPic, const u16 *palette, const u8 *gfx)
+{
+    struct PrismRec *r;
+    const char *name = NULL;
+    int l, t, rr, bb;
+    char stem[64];
+
+    if (battler >= PRISM_BATTLERS)
+        return;
+    r = &sRec[PRISM_BATTLERS + battler];
+    r->valid = FALSE;
+    r->gen = ++sGenCounter;
+    for (unsigned i = 0; i < ARRAY_COUNT(sPrismTrainerNames); i++)
+        if (sPrismTrainerNames[i].pic == trainerPic)
+        {
+            name = sPrismTrainerNames[i].name;
+            break;
+        }
+    if (name == NULL || gfx == NULL || palette == NULL || !OpaqueBox(gfx, &l, &t, &rr, &bb))
+        return;
+    snprintf(stem, sizeof(stem), "t~%s", name);
+    r->entry = FindPic(stem);
+    if (r->entry < 0)
+        return;
+    r->back = FALSE;
+    r->trainer = TRUE;
+    memcpy(r->pal, palette, sizeof(r->pal));
+    r->species = trainerPic;
     r->l = l, r->t = t, r->r = rr, r->b = bb;
     r->valid = TRUE;
 }
@@ -271,8 +318,8 @@ struct PrismAnim
     SDL_Surface *sheet;  // the frames (animations: textures are made the first time a frame is shown)
     int frameW;
 };
-static struct PrismAnim sAnim[PRISM_BATTLERS];
-static u32 sFailedGen[PRISM_BATTLERS];
+static struct PrismAnim sAnim[PRISM_SUBJECTS];
+static u32 sFailedGen[PRISM_SUBJECTS];
 
 void Prism_BeginPicture(void)
 {
@@ -302,11 +349,16 @@ void Prism_BeginPicture(void)
     gPrismFrame.bldcnt = REG_BLDCNT;
     gPrismFrame.bldalpha = REG_BLDALPHA;
     gPrismFrame.bldy = REG_BLDY;
-    for (int b = 0; b < PRISM_BATTLERS; b++)
+    for (int b = 0; b < PRISM_SUBJECTS; b++)
     {
-        u8 sid = gBattlerSpriteIds[b];
-        if (!sRec[b].valid || sFailedGen[b] == sRec[b].gen || sid >= MAX_SPRITES || !gSprites[sid].inUse
-         || gSprites[sid].oam.paletteNum != b)
+        // a battler's Pokemon: its sprite (palette = the battler); a trainer picture (P5): the foe's slide-in sprite,
+        // which carries its TRAINER_PIC_ in affineParam (battle_controllers.c BtlController_HandleDrawTrainerPic)
+        bool32 tr = b >= PRISM_BATTLERS;
+        u8 sid = tr ? (gBattleStruct != NULL ? gBattleStruct->trainerSlideSpriteIds[b - PRISM_BATTLERS] : MAX_SPRITES)
+                    : gBattlerSpriteIds[b];
+        if (!sRec[b].valid || sFailedGen[b] == sRec[b].gen || sid >= MAX_SPRITES || !gSprites[sid].inUse)
+            continue;
+        if (tr ? gSprites[sid].oam.affineParam != sRec[b].species : gSprites[sid].oam.paletteNum != b)
             continue;
         // its OAM entries in the OAM being drawn: same tiles and palette (the OAM in VRAM is the one copied at the last
         // VBlank, a frame older than the sprite table's slot list, so slots are matched by what they show)
@@ -473,7 +525,7 @@ static bool LoadAnim(SDL_Renderer *rd, int b)
         return false;
     }
     a->still = n == 1;
-    a->n = a->still ? 3 : n;
+    a->n = a->still ? (rec.trainer ? 1 : 3) : n;   // (a trainer picture stays still: no breathing - not asked for)
     a->tex = calloc(a->n, sizeof(*a->tex));
     a->white = calloc(a->n, sizeof(*a->white));
     a->delay = calloc(a->n, sizeof(*a->delay));
@@ -484,14 +536,19 @@ static bool LoadAnim(SDL_Renderer *rd, int b)
         FreeAnim(a);
         return false;
     }
-    int lift = a->still ? 2 : 0; // stills sit 2 rows lower in a canvas 2 rows taller
+    int lift = a->still && !rec.trainer ? 2 : 0; // stills sit 2 rows lower in a canvas 2 rows taller
     a->cw = pic->w;
     a->ch = pic->h + lift;
     a->fx = (l + r + 1) / 2, a->fy = bt + 1 + lift, a->hgt = bt + 1 - t;
     a->tx = (l + r + 1) / 2, a->ty = t + lift, a->wid = r + 1 - l;
     if (a->still)
     {
-        for (int k = 0; k < 3; k++)
+        if (rec.trainer)
+        {
+            a->tex[0] = MakeTexture(rd, first, false);
+            a->white[0] = MakeTexture(rd, first, true);
+        }
+        for (int k = 0; k < a->n && !rec.trainer; k++)
         {
             SDL_Surface *s = Breathe(first, t, bt + 1, k);
             if (s == NULL)
@@ -540,6 +597,8 @@ static SDL_Texture *FrameTexture(SDL_Renderer *rd, struct PrismAnim *a, int i, b
 
 static int PickFrame(const struct PrismAnim *a, Uint32 ms)
 {
+    if (a->still && a->n == 1)
+        return 0;
     if (a->still)
     {
         // 0..2..0 eased, 1.6 s (mockup_breathing.py lift_at)
@@ -602,7 +661,7 @@ void Prism_DrawOverlay(SDL_Renderer *rd, const struct PrismFrame *f, SDL_Rect vp
         if (!bx->seen)
             continue;
         int b = f->ownerBattler[o - 1];
-        if (b >= PRISM_BATTLERS)
+        if (b >= PRISM_SUBJECTS)
             continue;
         struct PrismAnim *a = &sAnim[b];
         struct PrismRec rec = sRec[b];
