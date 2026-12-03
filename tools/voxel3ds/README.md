@@ -190,3 +190,8 @@ Whoever regenerates relief.bin must make these again (set_relief_cell.py, or kee
   (39,50)-(39,55) - every point clamped to -176.
 - Artisan Cave B1F (400), "black box middle right": the plateau's south edge (27..30,19) at 48 met the next row's
   north edge (27..30,20) at 42-46 - a slit of the cave's black; row 0 of (27..30,20) set to 48.
+
+- 2026-12-03 (Brennan's fixes-page comments, Magma Hideout "Buildings need fixed" / "falling apart"): the ground under
+  every machine laid flat at the floor in front of it, 1F's two at the lower floor -
+  `python3 tools/voxel3ds/flatten_model_floors.py pc_data/voxel/relief.bin pc_data/voxel/buildings.bin 336 337 338 339
+  340 341 379 380 --at=336:31,26:0 --at=336:28,30:0` (re-run after cave_relief.py remakes these rooms).

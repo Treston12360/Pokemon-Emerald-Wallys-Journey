@@ -204,6 +204,8 @@ bool VoxelMesh_BorderLevel(int x, int y, float *level, float *shift);
 bool VoxelMesh_LedgeTree(int x, int y, float *level, float *shift); /* POL-46: a tree on a ledge near a wood */
 bool VoxelMesh_WoodFloorMean(int x, int y, int span, float *height, float *south); /* QA: the wood floor under a tree */
 float VoxelMesh_WoodFloorShade(void); /* QA: the shade the wood's floor is drawn in (WJPC_WOOD_FLOOR_SHADE, 0.35) */
+bool VoxelMesh_WoodFloorGroundAt(int x, int y); /* QA: is the wood's floor at (x, y) the ground (not its crowns)? */
+bool VoxelMesh_WoodEdgeAt(int x, int y); /* QA: a wood's cell at its edge (a cell round it not a tree's) */
 bool VoxelMesh_PlateauTree(int x, int y); /* the left cell of a tree scattered on a flat fill (Route 114's west plateau) */
 bool VoxelMesh_BeltWater(int x, int y); /* a belt cell of water (BorderWaterLevel) */
 bool VoxelMesh_WoodGap(int tx, int ty); /* a thinned wood's tree left out (Fallarbor's north woods) */

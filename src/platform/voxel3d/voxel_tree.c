@@ -648,6 +648,18 @@ static bool BeltTrunksOff(void)
     return sOff != 0;
 }
 
+/* Project QA (Brennan 2026-12-03, the pine trees and Mossdeep's trees: "Option A , yes show me one first."): the
+ * secret base tree (the "pine" of Routes 118, 119, 121) stood as a solid, round tree made from its own drawing
+ * (EmitSolidTree) instead of its two leaning cards. A test for his OK: WJPC_SOLID_BASE_TREE=1. */
+static bool SolidBaseTree(void)
+{
+    static int sOn = -1;
+    if (sOn < 0)
+        sOn = getenv("WJPC_SOLID_BASE_TREE") != NULL;
+    return sOn != 0;
+}
+static void EmitSolidTree(VoxelBuilder *builder, const LargeArt *art, int x, int y);
+
 static void EmitCell(VoxelBuilder *builder, const VoxelMapInstance *inst, const void *secondaryTileset,
                      int x, int y, int part, int metatileId, bool rock)
 {
@@ -661,6 +673,14 @@ static void EmitCell(VoxelBuilder *builder, const VoxelMapInstance *inst, const 
     if (part == VOXEL_TREE_SMALL || part == VOXEL_TREE_GRASS)
     {
         EmitSmallCell(builder, inst, x, y, secondaryTileset, metatileId, part, rock);
+        return;
+    }
+    if (inst != NULL && SolidBaseTree() && (art == &kBaseTree || art == &kBaseTreeOpen))
+    {
+        /* (its cells' ground as drawn - the trunk's shadow - and the solid tree once, from its trunk row's west cell) */
+        EmitGround(builder, inst, x, y, u0, v0, u1, v1);
+        if (part == 2)
+            EmitSolidTree(builder, art, x, y);
         return;
     }
     /* over the water: its roots and shadow just off the surface, where the
@@ -679,13 +699,27 @@ static void EmitCell(VoxelBuilder *builder, const VoxelMapInstance *inst, const 
     {
         /* (the trunk row's half only: the upper row's half of the shadow lies under the crown, and where the wood
          * climbs it showed through the crowns of the row in front as thin lines) */
-        if (row == 0)
+        /* (Brennan 2026-12-03, the fixes page: "Trees have weird shadows on them" - inside a wood the decals showed
+         * only as dark wedges between the crowns, the trunks behind the row in front: along the wood's edge only,
+         * where its trunks are seen. WJPC_WOOD_DECALS_ALL=1: under every belt tree, as 12-03 morning) */
+        static int sAllDecals = -1;
+        if (sAllDecals < 0)
+            sAllDecals = getenv("WJPC_WOOD_DECALS_ALL") != NULL;
+        if (row == 0 || !VoxelMesh_WoodFloorGroundAt(x, y) || (!sAllDecals && !VoxelMesh_WoodEdgeAt(x, y)))
             goto crown;
         float du0 = (224.0f + col * 16.0f) / VOXEL_TREE_TEXTURE_DIM, du1 = du0 + 16.0f / VOXEL_TREE_TEXTURE_DIM;
         float dv0 = 1.0f - (row * 16.0f) / VOXEL_TREE_TEXTURE_DIM, dv1 = dv0 - 16.0f / VOXEL_TREE_TEXTURE_DIM;
         InsetGroundUV(&du0, &dv0, &du1, &dv1);
         /* (in the floor's own shade: at full light the ring stood out round every tree, Route 103's north) */
-        VoxelMesh_Top(builder, (float)x, (float)y, sGroundRaise, 0.0f, du0, dv0, du1, dv1, VoxelMesh_WoodFloorShade());
+        {
+            /* (WJPC_WOOD_EDGE_DECAL_SHADE=x: a test - the decal along a wood's edge (WJPC_WOOD_FLOOR_EDGE) in that
+             * shade, as the ground round it) */
+            static float sEdgeShade = -2.0f;
+            if (sEdgeShade < -1.0f)
+                sEdgeShade = getenv("WJPC_WOOD_EDGE_DECAL_SHADE") ? (float)atof(getenv("WJPC_WOOD_EDGE_DECAL_SHADE")) : -1.0f;
+            VoxelMesh_Top(builder, (float)x, (float)y, sGroundRaise, 0.0f, du0, dv0, du1, dv1,
+                          sEdgeShade >= 0.0f ? sEdgeShade : VoxelMesh_WoodFloorShade());
+        }
     }
     else if (!LavaridgeCliffCrown(secondaryTileset, metatileId))
         EmitGround(builder, inst, x, y, u0, v0, u1, v1);
@@ -775,6 +809,9 @@ static void EmitMissingRow(VoxelBuilder *builder, const VoxelMapInstance *inst, 
     bool own = metatileId >= SECONDARY_ID && OwnLargePart(secondaryTileset, metatileId, NULL) >= 0;
 
     if (part == VOXEL_TREE_SMALL || part == VOXEL_TREE_GRASS)
+        return;
+    if (SolidBaseTree() && (LargeArtOf(secondaryTileset, metatileId) == &kBaseTree
+                            || LargeArtOf(secondaryTileset, metatileId) == &kBaseTreeOpen))
         return;
     if (own)
     {
@@ -993,6 +1030,86 @@ static void EmitRockMound(VoxelBuilder *builder, int x, int y, unsigned tx, unsi
                 &(VoxelVertex){x1, h[r + 1][c + 1], z1 + sSouth * h[r + 1][c + 1], u1, v1, s},
                 &(VoxelVertex){x0, h[r + 1][c], z1 + sSouth * h[r + 1][c], u0, v1, s});
         }
+}
+
+/* The secret base tree as a solid (SolidBaseTree): turned round an upright axis through the middle of its two
+ * columns, a ring for every other row of its 32x32 drawing as wide as the drawing's leaves (and trunk) are on that
+ * row, the row's height from the drawing's foot. The drawing is laid on it from the front, as the GBA shows it; the
+ * sides take the same columns. WJPC_SOLID_TREE_H (tiles tall, 1.75), WJPC_SOLID_TREE_DEPTH (its depth for its
+ * width, 0.8), WJPC_SOLID_TREE_Z (the axis, cells into its trunk row, 0.5). */
+static void EmitSolidTree(VoxelBuilder *builder, const LargeArt *art, int x, int y)
+{
+    enum { SEG = 16, MAXR = 40 };
+    const unsigned tx = art->crownX, ty = art->crownY;
+    const int rows = art->rowPx * 2;
+    static float sH = -1.0f, sDepth, sZ, sLean;
+    float left[MAXR], right[MAXR];
+    int vrow[MAXR], n = 0;
+
+    if (sH < 0.0f)
+    {
+        sH = getenv("WJPC_SOLID_TREE_H") ? (float)atof(getenv("WJPC_SOLID_TREE_H")) : 1.6f;
+        sDepth = getenv("WJPC_SOLID_TREE_DEPTH") ? (float)atof(getenv("WJPC_SOLID_TREE_DEPTH")) : 0.8f;
+        sZ = getenv("WJPC_SOLID_TREE_Z") ? (float)atof(getenv("WJPC_SOLID_TREE_Z")) : 0.6f;
+        /* (leant back as the cards are - the camera looks down steeply, an upright tree came out squat) */
+        sLean = getenv("WJPC_SOLID_TREE_LEAN") ? (float)atof(getenv("WJPC_SOLID_TREE_LEAN")) : 0.84f;
+    }
+    for (int v = 0; v <= rows && n < MAXR; v += 2)
+    {
+        int row = v < rows ? v : rows - 1, l = -1, r = -1;
+        for (int c = 0; c < 32; c++)
+            if (CardPixel(tx + (unsigned)c, ty + (unsigned)row))
+            {
+                if (l < 0)
+                    l = c;
+                r = c;
+            }
+        if (l < 0)
+            continue;
+        left[n] = (float)l;
+        right[n] = (float)r + 1.0f;
+        vrow[n] = row;
+        n++;
+    }
+    const float cx = (float)x + 1.0f, cz = (float)y + sZ;
+    for (int k = 0; k + 1 < n; k++)
+    {
+        VoxelVertex ring[2][SEG + 1];
+        for (int e = 0; e < 2; e++)
+        {
+            const int kk = k + e;
+            const float mid = (left[kk] + right[kk]) * 0.5f, rad = (right[kk] - left[kk]) * 0.5f;
+            const float py = (float)(rows - vrow[kk] - (kk == n - 1 ? 1 : 0)) / (float)rows * sH - 0.05f;
+            for (int i = 0; i <= SEG; i++)
+            {
+                const float t = (float)i / SEG * 6.2831853f;
+                const float sx = sinf(t), cz2 = cosf(t);
+                float pu = mid + rad * sx;
+                pu = pu < left[kk] + 0.05f ? left[kk] + 0.05f : pu > right[kk] - 0.05f ? right[kk] - 0.05f : pu;
+                ring[e][i] = (VoxelVertex){ cx + (mid - 16.0f + rad * sx) / 16.0f, py,
+                                            cz + rad * cz2 * sDepth / 16.0f - py * sLean,
+                                            TEX_U(tx + pu), TEX_V(ty + vrow[kk] + 0.5f), 1.0f };
+            }
+        }
+        for (int i = 0; i < SEG; i++)
+            VoxelBuilder_Quad(builder, &ring[0][i], &ring[0][i + 1], &ring[1][i + 1], &ring[1][i]);
+    }
+    if (n > 0)
+    {
+        /* its top: a fan to the middle of the top ring */
+        const float mid = (left[0] + right[0]) * 0.5f, rad = (right[0] - left[0]) * 0.5f;
+        const float py = (float)(rows - vrow[0]) / (float)rows * sH - 0.05f;
+        VoxelVertex c = { cx + (mid - 16.0f) / 16.0f, py + 0.02f, cz - py * sLean, TEX_U(tx + mid), TEX_V(ty + vrow[0] + 0.5f), 1.0f };
+        for (int i = 0; i < SEG; i++)
+        {
+            const float t0 = (float)i / SEG * 6.2831853f, t1 = (float)(i + 1) / SEG * 6.2831853f;
+            VoxelVertex a = { cx + (mid - 16.0f + rad * sinf(t0)) / 16.0f, py, cz + rad * cosf(t0) * sDepth / 16.0f - py * sLean,
+                              TEX_U(tx + mid + rad * 0.9f * sinf(t0)), TEX_V(ty + vrow[0] + 0.5f), 1.0f };
+            VoxelVertex b = { cx + (mid - 16.0f + rad * sinf(t1)) / 16.0f, py, cz + rad * cosf(t1) * sDepth / 16.0f - py * sLean,
+                              TEX_U(tx + mid + rad * 0.9f * sinf(t1)), TEX_V(ty + vrow[0] + 0.5f), 1.0f };
+            VoxelBuilder_Tri(builder, &c, &a, &b);
+        }
+    }
 }
 
 static bool FlatRelief(const VoxelMapInstance *inst, int x, int y)

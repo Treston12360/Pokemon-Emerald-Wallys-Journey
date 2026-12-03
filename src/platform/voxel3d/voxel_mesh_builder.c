@@ -8476,12 +8476,41 @@ bool VoxelMesh_BeltWater(int x, int y)
  * snowed ground underneath it (regular ground when not in season)"): the floor under a wood is the ground under its
  * trees again (BeltTreeGround - snowy in winter), not the wood's own drawing (the 11-22 crowns).
  * WJPC_WOOD_FLOOR_CROWNS=1: the crowns' drawing, as 11-22 to 12-03. */
+/* Project QA (Brennan 2026-12-03, the fixes page: "Looks like there is doubles ground midway up them north and
+ * south", "Ground doubled", "Trees have weird shadows on them, they also need trunks"): seen between the rows of a
+ * wood, its floor was lanes of ground half way up the trees - as the 11-26 "thin lanes of snow" (#26) - and the
+ * trunk decals inside the wood dark wedges between the crowns. The ground only along the wood's edge now, where it
+ * is seen in front of the trees (a cell with a cell round it that is not a tree's), the trunks with it; inside the
+ * wood the crowns' drawing, as 11-26. A test for his pick (WJPC_WOOD_FLOOR_EDGE=1): where the wood's trees stand
+ * apart (Route 103's north) its floor shows wide, and the crowns' drawing there is the green floor he didn't want. */
+static bool WoodFloorEdgeOn(void)
+{
+    static int sOn = -1;
+    if (sOn < 0)
+        sOn = getenv("WJPC_WOOD_FLOOR_EDGE") != NULL;
+    return sOn != 0;
+}
+
+/* a wood's cell with a cell round it that is not a tree's: its edge, where the ground is seen in front of the trees */
+bool VoxelMesh_WoodEdgeAt(int x, int y)
+{
+    for (int dy = -1; dy <= 1; dy++)
+        for (int dx = -1; dx <= 1; dx++)
+            if ((dx || dy) && VoxelTree_PartAt(x + dx, y + dy) < 0)
+                return true;
+    return false;
+}
+
+bool VoxelMesh_WoodFloorGroundAt(int x, int y)
+{
+    if (getenv("WJPC_WOOD_FLOOR_CROWNS") != NULL)
+        return false;
+    return !WoodFloorEdgeOn() || VoxelMesh_WoodEdgeAt(x, y);
+}
+
 static int WoodFloorTile(int x, int y)
 {
-    static int sGrass = -1;
-    if (sGrass < 0)
-        sGrass = getenv("WJPC_WOOD_FLOOR_CROWNS") == NULL;
-    return sGrass ? BeltTreeGround(x, y) : VoxelWorld_BorderMetatile(x, y);
+    return VoxelMesh_WoodFloorGroundAt(x, y) ? BeltTreeGround(x, y) : VoxelWorld_BorderMetatile(x, y);
 }
 
 /* Brennan 2026-11-26 19:29 (#26 of the 11-23 audit, "work on this": thin lanes of snow between the tree rows of the

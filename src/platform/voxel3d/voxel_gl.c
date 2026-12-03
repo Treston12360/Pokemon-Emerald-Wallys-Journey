@@ -32,6 +32,7 @@
 #include "voxel_sprite_slots.h"
 #include "voxel_gl.h"
 #include "constants/map_types.h" // QA 2026-12-03: MAP_TYPE_UNDERWATER (the caves' and underwater glow)
+#include "constants/map_groups.h" // QA 2026-12-03: the caves he marked for the glow
 #include "voxel_env.h" // cached test switches (after the includes)
 
 void Voxel3D_Log(const char *fmt, ...);
@@ -4426,11 +4427,38 @@ static bool DrawWorld(unsigned colorTexture, int w, int h, SavedGl *savedP, Worl
                 sCaveExposure = getenv("WJPC_CAVE_EXPOSURE") ? (float)atof(getenv("WJPC_CAVE_EXPOSURE")) : 0.8f;
                 sCaveBloom = getenv("WJPC_CAVE_BLOOM") ? (float)atof(getenv("WJPC_CAVE_BLOOM")) : 0.0f;
             }
-            if (inst0->underground || (hdr != NULL && hdr->mapType == MAP_TYPE_UNDERWATER))
+            /* Brennan 2026-12-03 (the fixes page, glow on every cave or only the marked ones): "Only ones I marked." -
+             * the caves he marked "too much glow" / "dim the glow" in his review (and Shoal Cave's low-tide entrance
+             * room, noted though not ticked); every underwater map was marked. WJPC_CAVE_GLOW_ALL=1: every cave. */
+            static const u16 sMarked[] = {
+                MAP_ABANDONED_SHIP_CAPTAINS_OFFICE, MAP_ABANDONED_SHIP_CORRIDORS_1F, MAP_ABANDONED_SHIP_CORRIDORS_B1F,
+                MAP_ABANDONED_SHIP_HIDDEN_FLOOR_CORRIDORS, MAP_ABANDONED_SHIP_HIDDEN_FLOOR_ROOMS, MAP_ABANDONED_SHIP_ROOM_B1F,
+                MAP_ABANDONED_SHIP_ROOMS2_1F, MAP_ABANDONED_SHIP_ROOMS2_B1F, MAP_ABANDONED_SHIP_ROOMS_1F,
+                MAP_ABANDONED_SHIP_ROOMS_B1F, MAP_ABANDONED_SHIP_UNDERWATER1, MAP_ABANDONED_SHIP_UNDERWATER2,
+                MAP_ISLAND_CAVE, MAP_MAGMA_HIDEOUT_1F, MAP_MAGMA_HIDEOUT_2F_1R, MAP_MAGMA_HIDEOUT_2F_2R,
+                MAP_MAGMA_HIDEOUT_2F_3R, MAP_MAGMA_HIDEOUT_3F_1R, MAP_MAGMA_HIDEOUT_3F_2R, MAP_MAGMA_HIDEOUT_3F_3R,
+                MAP_MAGMA_HIDEOUT_4F, MAP_MARINE_CAVE_ENTRANCE, MAP_METEOR_FALLS_1F_1R, MAP_METEOR_FALLS_1F_2R,
+                MAP_METEOR_FALLS_B1F_1R, MAP_METEOR_FALLS_STEVENS_CAVE, MAP_MIRAGE_TOWER_1F, MAP_MIRAGE_TOWER_2F,
+                MAP_MIRAGE_TOWER_3F, MAP_MIRAGE_TOWER_4F, MAP_SEAFLOOR_CAVERN_ENTRANCE,
+                MAP_SHOAL_CAVE_HIGH_TIDE_ENTRANCE_ROOM, MAP_SHOAL_CAVE_HIGH_TIDE_INNER_ROOM,
+                MAP_SHOAL_CAVE_LOW_TIDE_ENTRANCE_ROOM, MAP_SHOAL_CAVE_LOW_TIDE_ICE_ROOM,
+            };
+            bool marked = getenv("WJPC_CAVE_GLOW_ALL") != NULL;
+            for (unsigned k = 0; !marked && k < sizeof(sMarked) / sizeof(sMarked[0]); k++)
+                marked = sMarked[k] == (u16)(inst0->mapNum | (inst0->mapGroup << 8));
+            if ((inst0->underground && marked) || (hdr != NULL && hdr->mapType == MAP_TYPE_UNDERWATER))
             {
                 sMapExposure = sCaveExposure;
                 sMapBloom = sCaveBloom;
             }
+        }
+        /* (his review's Navel Rock entrance: "too much glow, dim it" - its own dim, no bloom and 0.8 of it, as his
+         * pick C for the caves. WJPC_NAVEL_ENTRANCE_OLD=1: as the other Navel Rock maps) */
+        else if ((u16)(inst0->mapNum | (inst0->mapGroup << 8)) == MAP_NAVEL_ROCK_ENTRANCE
+                 && getenv("WJPC_NAVEL_ENTRANCE_OLD") == NULL)
+        {
+            sMapExposure = sNavelDim * 0.8f;
+            sMapBloom = 0.0f;
         }
     }
     // Haze, outdoors only: starts well past the player, the sky's colour.
