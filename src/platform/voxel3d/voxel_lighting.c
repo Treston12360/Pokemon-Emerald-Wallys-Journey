@@ -1572,14 +1572,33 @@ float VoxelLighting_ModelShade(const VoxelVertex *a, const VoxelVertex *b,
     float vx = c->x - a->x, vy = c->y - a->y, vz = c->z - a->z;
     float nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
     bool flip;
+    /*
+     * Project QA (Brennan's Hoenn 3D review 2026-12-03, Mt Pyre's new 3D gravestones: their tops came out black):
+     * the side a face's shade names is read off the shade the model was made with (0.80 west, 0.72 east, 0.66 back,
+     * 0.90 wound, anything else drawn), which buildings.bin keeps whatever the lighting. Under Gamma's lighting
+     * VOXEL_FACE_SHADE turns every one of those numbers into 1, so a drawn face (1) was read as wound (its winding
+     * decides) and the sides as drawn: a drawn top wound downwards took no sun and stood black. The raw numbers now.
+     * WJPC_MODEL_SIDES_OLD=1: as before.
+     */
+    static int sSidesOld = -1;
+    float west = 0.80f, east = 0.72f, back = 0.66f, wound = 0.90f;
 
-    if (fabsf(drawnShade - MODEL_SHADE_WOUND) < 0.02f)
+    if (sSidesOld < 0)
+        sSidesOld = getenv("WJPC_MODEL_SIDES_OLD") != NULL;
+    if (sSidesOld)
+    {
+        west = MODEL_SHADE_WEST;
+        east = MODEL_SHADE_EAST;
+        back = MODEL_SHADE_BACK;
+        wound = MODEL_SHADE_WOUND;
+    }
+    if (fabsf(drawnShade - wound) < 0.02f)
         flip = false;
-    else if (fabsf(drawnShade - MODEL_SHADE_WEST) < 0.02f)
+    else if (fabsf(drawnShade - west) < 0.02f)
         flip = nx > 0.0f;
-    else if (fabsf(drawnShade - MODEL_SHADE_EAST) < 0.02f)
+    else if (fabsf(drawnShade - east) < 0.02f)
         flip = nx < 0.0f;
-    else if (fabsf(drawnShade - MODEL_SHADE_BACK) < 0.02f)
+    else if (fabsf(drawnShade - back) < 0.02f)
         flip = ny + nz > 0.0f;
     else
         flip = ny + nz < 0.0f; /* drawn: it faces the GBA's view */

@@ -112,3 +112,43 @@
 #
 #    Made: gen_voxel_buildings.py --only mt_pyre --output DONOR (5 min: graves and rooms), splice --layout 137-142
 #    into the buildings.bin from before the graves (so each floor is the donor's whole).
+
+# 5) Project QA 2026-12-03 (Brennan's Hoenn 3D review: Mt Pyre outside "gravestones are still 2D, need to be 3D";
+#    the summit "the middle behind the old couple the podium is 2D laying on the ground, needs to be 3D"): the
+#    gravestones outside (Mt Pyre exterior and summit, 0x324 orange / 0x325 grey, drawn whole on the upper layer
+#    over the grass 0x001) and the summit's podium - its three pointed stones (0x32A), the orbs' stand (0x32C-0x32E)
+#    and the two round posts at the top of the steps (0x32B). In SPECS, before "crate":
+#     {
+#         "name": "mt_pyre_grave_outside",
+#         "components": {"secondary": "gTileset_Facility", "tiles": {0x324, 0x325},
+#                        "height": 9, "block": 1, "upper": True},
+#         "ground": [0x001],
+#     },
+#     {
+#         "name": "mt_pyre_summit_stone",
+#         "components": {"secondary": "gTileset_Facility", "tiles": {0x32A},
+#                        "height": 7, "block": 1, "upper": True},
+#         "ground": [0x001],
+#     },
+#     {
+#         "name": "mt_pyre_summit_post",
+#         "components": {"secondary": "gTileset_Facility", "tiles": {0x32B},
+#                        "height": 6, "block": 1, "upper": True},
+#         "ground": [0x001],
+#     },
+#     {
+#         "name": "mt_pyre_summit_stand",
+#         "components": {"secondary": "gTileset_Facility", "tiles": {0x32C, 0x32D, 0x32E},
+#                        "height": 5, "upper": True},
+#         "ground": [0x001],
+#     },
+#    gen_voxel_buildings.py needed two small changes:
+#     - build_models(): `--only` takes several prefixes, comma-separated:
+#           if only and not spec["name"].startswith(tuple(only.split(","))):
+#     - cell_keys(): a metatile id past its tileset (IndexError in layout.cell_image) keys the cell by its id
+#           try: _CELL_KEYS[key] = layout.cell_image(key[2]).tobytes()
+#           except IndexError: _CELL_KEYS[key] = repr(key).encode()
+#    Made: gen_voxel_buildings.py --only mt_pyre_,sea_stack --output DONOR (sea_stack: the 5 rocks Mt Pyre exterior
+#    already had, so its one page holds both), then splice_buildings.py --layout for 302 (exterior: 5 rocks + 23
+#    gravestones) and 303 (summit: 32 gravestones, 3 stones, 2 posts, the stand). Their tops were black under Gamma's
+#    lighting until voxel_lighting.c VoxelLighting_ModelShade read the face sides off the raw shade numbers.

@@ -2141,3 +2141,27 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   is used), Route 113's ash boulder 0x219 and rock pile 0x21A (voxel_tree.c, cards from add_rock_cards.py). Pine trees
   (the Secret Base tree, Routes 118/119/121) and Mossdeep's trees: asked on the fixes page (A solid shapes / B the big
   tree's look / C leave) - standing their cutouts up straighter tried, no visible change from the game's camera.
+- 2026-12-03 10:43 (Project QA) Brennan: "Put any of your questions in the Hoenn 3D review I will answer them there.
+  Provide all details and before/after". So the questions (with their details and pictures, an answer box each, saved
+  in the page's `answers` collection), every fix's before/after with his note, and what is left now live on the
+  "Hoenn 3D review" page itself (artifact 422c532e-d6c6-4baa-96ec-fb8f1485c36f); the separate fixes page is no longer
+  updated.
+- 2026-12-03 (Project QA, his comments on the fixes page "QA - Hoenn 3D review fixes", read 11:07): glow question
+  "Only ones I marked."; Mt Chimney/Sootopolis stairs "Yes go ahead."; pine and Mossdeep trees "Option A , yes show me
+  one first."; Magma Hideout "Look at comments and fix what is needed fixed." - Magma Hideout 1F "Buildings need fixed" /
+  "Buildings are still messed up", 2F room 1 "Fix door it's scrunched down", 2F room 3 "Fix the right side." and
+  "Entrance is scrunched down.", 3F room 3 "Entrance is scrunched down needs fixed."; the woods: Littleroot "Trees have
+  weird shadows on them, they also need trunks.", Rustboro "Trees need trunks, weird shadows on them.", Route 116 "Looks
+  like there is doubles ground midway up them north and south." and "Stairs here need fixed.", Route 121 "Weird doubled
+  ground again midway up the trees north side.", Route 103 "Try adding a ridge dirt like it is on the left side for
+  example." and "Ground looks doubled north side top right", Safari Zone North "Ground is doubled midway up the trees
+  north side.", Northeast "Ground doubled", Northwest "Ground doubled.", Southeast "Weird water texture under box.",
+  Southern Island inside "All trees need trunks"; glow: captain's office "Glow is much better", Shoal Cave ice room
+  "Rocks need to be 3D".
+- 2026-12-03 (Project QA, Mt Pyre's new 3D gravestones came out with black tops): VoxelLighting_ModelShade read which
+  side of a model's face is its outside off VOXEL_FACE_SHADE(...) numbers, all 1 under Gamma's lighting, so a drawn face
+  went by its winding and the sides by the drawn rule - roofs and tops wound downwards took no sun (the Marts' and
+  Pokemon Centers' roofs, Route 110's cycling road, Rustboro's fountain, hedge tops, Ever Grande's mountain). Read off
+  the raw numbers now (WJPC_MODEL_SIDES_OLD=1: as before); in winter those tops now show their snow (his 11-22 rule).
+  Asked on the review page whether to keep it everywhere.
+
