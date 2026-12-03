@@ -13,6 +13,26 @@ Nothing reaches players until the whole project is finished and Brennan OKs it (
   every other artist in the Smogon Sprite Project credit charts). Smogon: "free for non-profit use", credit required.
   Not in git (85 MB): fetched when the game is packaged.
 
+- **The 123 species and forms Showdown has no picture for** (Brennan 2026-12-02, day-2 review; in git:
+  pc_data/prism/pokemon, made by tools/prism/missing_fill.py; list: docs/prism_reports/2026-12-02_missing_online.md):
+  - 112 from **PokeAPI/sprites** (github.com/PokeAPI/sprites, sprites/pokemon/versions/generation-v/black-white):
+    spiky-eared Pichu, 54 Alcremie sweets/creams, female Oinkologne (front only), Pawmo, Naclstack, Wattrel,
+    Toedscruel, Rellor, Rabsca, Farigiraf, Poltchageist (one picture for both forms), Iron Crown and 46 Megas.
+    PokeAPI's README: above #650 these are "custom sprites designed by the Smogon community" (Smogon Sprite Project:
+    https://www.smogon.com/forums/threads/sword-shield-sprite-project.3647722/; artist per sprite in the sheet
+    https://docs.google.com/spreadsheets/d/1acgzAjh0dnFRQnjZu8kSjS177rKCzpFfEHRLtwuuXRU). Same terms as Smogon's:
+    non-profit use, credit the artists.
+  - Furfrou's 9 trims and Mega Zygarde from **Generation 9 Pack v3.3.8** for Pokémon Essentials (compiled by
+    Caruban; Eevee Expo resource 1101 / PokéCommunity thread 527398; Brennan downloaded it and sent it 2026-12-02).
+    Its Credits.txt: Gen 6 Pokémon sprites (Furfrou) - "All Contributors To Smogon X/Y Sprite Project"; PLZA sprites
+    (Mega Zygarde) - "Caruban, ace_stryfe, KingOfThe-X-Roads, camiloveso, Mak"; Gen 8/9 resized sprites -
+    http404error; full list https://docs.google.com/spreadsheets/d/1T-KC-4XDOeFKq0Z6tfN6Sz4JIlpaK7B8A0lbmBg9fNY.
+    Terms on its page: "please give the properly credit". The pack's 2x/3x pictures are shrunk back to 1x (exact).
+  - Shadow Lugia (front and back; no shiny exists in the sheet) by **JoeTEStrikesBack**, "B/W Shadow Lugia & Primal
+    Dialga Sprites (Updated)" (DeviantArt, 2012). Terms: "Feel free to use these for whatever you'd like, just make
+    sure to mention that I made them." The copy Brennan sent had been saved as a JPEG on the way, so it was cleaned
+    (background removed, colours snapped back to 20); nothing redrawn.
+
 ## Pokémon cries (the same option) - P4 (Brennan 2026-11-29: "Showdown's for all")
 - **PokéAPI cries, "latest" set** (github.com/PokeAPI/cries `cries/pokemon/latest`, pinned commit in
   tools/prism/cries_fetch.sh): the cries as played by Pokémon Showdown (the repository also names Veekun and The

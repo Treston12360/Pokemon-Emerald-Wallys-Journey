@@ -199,6 +199,18 @@ from docs/prism_reports/2026-11-29_bw_coverage.md, copies what PokeAPI's generat
 picture), writes OUTDIR/found.md and found_N.png (game | PokeAPI). Puts nothing into the game. Report:
 docs/prism_reports/2026-12-02_missing_online.md.
 
+## missing_fill.py - pictures for the 123 species Showdown has none for (2026-12-02, day-2 review)
+    python3 -I tools/prism/missing_fill.py . POKEAPI_FILES GEN9_PACK SHADOW_SHEET pc_data/prism/pokemon
+POKEAPI_FILES = pokeapi_missing.py's OUTDIR/files; GEN9_PACK = Brennan's Generation_9_Pack_v3_3_8.rar unpacked (no
+unrar on the work machine: libarchive through Python ctypes, into an empty folder); SHADOW_SHEET = the JoeTEStrikesBack
+sheet he attached (on the work machine /mnt/user-data/uploads/d08d5dfb-image.png). Writes s x~<species>[-b][-s].png
++ index.txt (in git, 2 MB); bw_names.py maps a species to x~<species> when that file is there; bw_fetch.sh copies them
+into build/prism/gen5. Run bw_names.py on a folder holding Showdown's gen5 files AND these (a folder of links), or the
+coverage report's animated count reads 0. Report: docs/prism_reports/2026-12-02_bw_coverage.md (0 missing).
+## missing_sheet.py - contact sheets of those pictures
+    python3 -I tools/prism/missing_sheet.py . POKEAPI_FILES OUTDIR
+new_N.png (the game's own front | new front | new back) and furfrou_choice.png (game | PokeAPI 3D | Gen 9 Pack).
+
 ## bw_fetch.sh - fetch smogon/sprites at the pinned commit and pack it into build/prism/gen5
 Run from the repo root before tools/pc/make_package.sh, which copies build/prism/gen5 into the game as prism/gen5.
 

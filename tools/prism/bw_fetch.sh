@@ -19,5 +19,8 @@ python3 -I tools/prism/bw_pack.py "$SRC/src/sprites/gen5" "$OUT"
 # P5: the Black-White trainer battle pictures (in git: pc_data/prism/trainers, made by tools/prism/trainer_picks.py from
 # sources that are not all on the internet) go in the same folder; their index lines are merged in, kept sorted
 cp pc_data/prism/trainers/t~*.png "$OUT"/
-cat "$OUT/index.txt" pc_data/prism/trainers/index.txt | LC_ALL=C sort -u > "$OUT/index.new" && mv "$OUT/index.new" "$OUT/index.txt"
+# and the Pokemon pictures Showdown has none for (in git: pc_data/prism/pokemon, made by tools/prism/missing_fill.py
+# from PokeAPI's files, Brennan's Gen 9 Pack and his Shadow Lugia sheet)
+cp pc_data/prism/pokemon/sx~*.png "$OUT"/
+cat "$OUT/index.txt" pc_data/prism/trainers/index.txt pc_data/prism/pokemon/index.txt | LC_ALL=C sort -u > "$OUT/index.new" && mv "$OUT/index.new" "$OUT/index.txt"
 echo "$OUT ($(ls "$OUT" | wc -l) files)"

@@ -84,6 +84,10 @@ def main(repo, gen5, out_h, out_md, aliases=False):
 
     def resolve(c, v):
         """the file stem and Gigantamax flag for SPECIES_<c>, or None (tries the longest names first)"""
+        # the pictures Showdown has none for (tools/prism/missing_fill.py -> pc_data/prism/pokemon, copied into the
+        # same folder by bw_fetch.sh): s x~<constant in lower case>
+        if has('x~' + c[len('SPECIES_'):].lower()):
+            return 'x~' + c[len('SPECIES_'):].lower(), False
         if c in FIXED:
             return (FIXED[c], False) if FIXED[c] is not None and has(FIXED[c]) else None
         parts = c[len('SPECIES_'):].lower().split('_')
