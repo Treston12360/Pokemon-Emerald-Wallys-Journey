@@ -179,3 +179,14 @@ The standing method (first used on Safari Zone Southeast's east edge):
 (QA D6: the woods north of Route 123 level with it), skypillar_sea_relief.py (QA E1: one sea level round Sky Pillar), then belt_align.py --fix-all.**
 Run 2026-12-01 (--fix-all): Petalburg Woods N, Safari Zone Northeast E, Southern Island (inside) E and N - pictures
 checked. Left by the rule (a row off along the edge): Southern Island W 21-23, E 0-2, S 0,3-4,21-22,25-26.
+
+## Project QA relief hand edits (2026-12-03, Brennan's Hoenn 3D review "black boxes")
+Whoever regenerates relief.bin must make these again (set_relief_cell.py, or keep the layouts from git):
+- Route 133 (49), "bottom right has a black block": the two small rocks in the shallows east of the bottom rock -
+  (52,29) (53,27) (53,28) (53,29) (54,28) (54,29) (54,30) (55,30) were dipped to -16 between their halves (a V
+  under each rock; its side faces drew the sea's see-through texels: the night sky through them) - all 25 at 0.
+- Ever Grande City (9), "bottom left ... a black smudge of rock, on right side of lower mountain a black face of
+  rock": the cliff feet that went 16 px under the sea (-192 against the sea's -176) - (1,56) (2,56) (2,57) (2,58)
+  (39,50)-(39,55) - every point clamped to -176.
+- Artisan Cave B1F (400), "black box middle right": the plateau's south edge (27..30,19) at 48 met the next row's
+  north edge (27..30,20) at 42-46 - a slit of the cave's black; row 0 of (27..30,20) set to 48.
