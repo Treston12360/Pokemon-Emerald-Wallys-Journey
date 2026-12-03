@@ -1,6 +1,6 @@
 # Black-White trainer battle pictures - what each uses (157 pictures)
 
-KEEP 4 | dunc 12 | kyle 45 | pair 1 | sd 25 | sheet 13 | smog 57
+KEEP 2 | dunc 12 | kris 1 | kyle 45 | pair 1 | sd 26 | sheet 13 | smog 57
 
 | picture | source | file | artist / credit | how | terms |
 |---|---|---|---|---|---|
@@ -143,7 +143,7 @@ KEEP 4 | dunc 12 | kyle 45 | pair 1 | sd 25 | sheet 13 | smog 57
 | champion_rival_frlg | sheet | 126 | Nintendo/Game Freak (official B2W2), rip redblueyellow | cut out of panel 126 | Pokemon Black 2/White 2 trainer sheet, ripped by redblueyellow (The Spriters Resource; "No credit needed.") |
 | channeler_frlg | sd | channeler-lgpe | kyledove | copied | Pokemon Showdown trainer sprites: "Credit must be given to the appropriate artist ... DO NOT EDIT without permission." |
 | twins_frlg | smog | canonical/trainers/gen5/black-white/Twins.png | Nintendo/Game Freak (official BW/B2W2, same class) | copied | Pokemon Black/White / Black 2/White 2 (Nintendo/Game Freak), via smogon/sprites |
-| cool_couple_frlg | KEEP |  |  | today's picture stays |  |
+| cool_couple_frlg | sd | youngcouple | Nintendo/Game Freak (official; no artist listed) | copied | Pokemon Showdown trainer sprites: "Credit must be given to the appropriate artist ... DO NOT EDIT without permission." |
 | young_couple_frlg | smog | canonical/trainers/gen4/diamond-pearl/Young_Couple.png | Nintendo/Game Freak (official DS Gen 4) | copied | Pokemon Diamond/Pearl / HeartGold/SoulSilver (Nintendo/Game Freak), via smogon/sprites |
 | crush_kin_frlg | dunc | crushkin | duncapham | copied | duncapham (DeviantArt): "It's free to use, but remember to credit me" |
 | sis_and_bro_frlg | KEEP |  |  | today's picture stays |  |
@@ -160,4 +160,4 @@ KEEP 4 | dunc 12 | kyle 45 | pair 1 | sd 25 | sheet 13 | smog 57
 | lady_frlg | smog | canonical/trainers/gen5/black-white/Lady.png | Nintendo/Game Freak (official BW/B2W2, same class) | copied | Pokemon Black/White / Black 2/White 2 (Nintendo/Game Freak), via smogon/sprites |
 | painter_frlg | dunc | painter | duncapham | copied | duncapham (DeviantArt): "It's free to use, but remember to credit me" |
 | janine | sheet | 106 | Nintendo/Game Freak (official B2W2), rip redblueyellow | cut out of panel 106 | Pokemon Black 2/White 2 trainer sheet, ripped by redblueyellow (The Spriters Resource; "No credit needed.") |
-| copycat | KEEP |  |  | today's picture stays |  |
+| copycat | kris | kris_sheet.png box (161, 211, 204, 285) | artist not named on the sheet (Brennan sent it 2026-12-02) | cut out of the Kris sheet and cleaned (it was JPEG-damaged); nothing redrawn | ask Brennan where it is from |

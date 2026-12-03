@@ -26,10 +26,12 @@ t~champion_rival_frlg 38 81 1 0
 t~champion_wallace 76 78 1 0
 t~channeler_frlg 80 80 1 0
 t~collector 160 160 1 0
+t~cool_couple_frlg 80 80 1 0
 t~cool_trainer_f_frlg 50 80 1 0
 t~cool_trainer_m_frlg 30 80 1 0
 t~cooltrainer_f 160 160 1 0
 t~cooltrainer_m 160 160 1 0
+t~copycat 33 64 1 0
 t~crush_girl_frlg 80 80 1 0
 t~crush_kin_frlg 80 80 1 0
 t~cue_ball_frlg 80 80 1 0

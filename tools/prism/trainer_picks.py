@@ -140,6 +140,21 @@ for n, f in [('aqua_leader_archie', 'archie-usum'), ('brendan', 'brendan-e'), ('
     pick(n, 'sd', f, SD_CREDIT.get(f, 'Nintendo/Game Freak (official; no artist listed)'),
          'Pokemon Showdown trainer sprites: "Credit must be given to the appropriate artist ... DO NOT EDIT without permission."')
 
+# 7. Brennan 2026-12-02 (day-2 review, trainers still without a picture): "sure thats fine" - Black/White's own Young
+#    Couple for the Kanto cool couple (and Showdown's swimmerf-gen6 by kyledove for the swimming female triathlete: not
+#    on the work machine yet - picked up from SD when it is there); "i attached a photo of the trainer Kris, use the
+#    battle scene picture for copycat" (PRISM_SRC/kris/kris_sheet.png, his attachment; artist not named on the sheet).
+pick('cool_couple_frlg', 'sd', 'youngcouple', SD_CREDIT.get('youngcouple', 'Nintendo/Game Freak (official; no artist listed)'),
+     'Pokemon Showdown trainer sprites: "Credit must be given to the appropriate artist ... DO NOT EDIT without permission."')
+if os.path.exists(os.path.join(SD, 'swimmerf-gen6.png')):
+    pick('swimming_triathlete_f', 'sd', 'swimmerf-gen6', SD_CREDIT.get('swimmerf-gen6', 'kyledove'),
+         'Pokemon Showdown trainer sprites: "Credit must be given to the appropriate artist ... DO NOT EDIT without permission."')
+# the Kris sheet as he sent it had been saved as a JPEG somewhere (about 1,300 blurred colours in the small picture), so
+# the picture is cleaned like Shadow Lugia (tools/prism/missing_fill.py clean_jpeg: background off, 16 colours as the
+# DS's own trainer pictures have); nothing redrawn. KRIS_BOX = the small full-body picture next to the palette dots.
+KRIS_BOX = (161, 211, 204, 285)
+pick('copycat', 'kris', KRIS_BOX, 'artist not named on the sheet (Brennan sent it 2026-12-02)', 'ask Brennan where it is from')
+
 HELD = {'aqua_leader_archie': 'Archie: Showdown archie-gen6 (Brumirage) or archie-usum (kyledove) - Brennan to see both',
         'brendan': 'Brendan: Showdown brendan (hyo-oppa) or brendan-e (kyledove) - Brennan to see both',
         'brendan_rs': 'Brendan (R/S outfit): Showdown brendan-rs (kyledove) - with the Brendan question',
@@ -239,6 +254,13 @@ def load(kind, src):
         return im, 'copied'
     if kind == 'sd':
         return Image.open(os.path.join(SD, src + '.png')).convert('RGBA'), 'copied'
+    if kind == 'kris':
+        import importlib.util
+        spec = importlib.util.spec_from_file_location('missing_fill', os.path.join(REPO, 'tools/prism/missing_fill.py'))
+        mf = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mf)
+        im = mf.clean_jpeg(os.path.join(PSRC, 'kris/kris_sheet.png'), src, 16)
+        return im.crop(im.getbbox()), 'cut out of the Kris sheet and cleaned (it was JPEG-damaged); nothing redrawn'
     raise ValueError(kind)
 
 names = re.findall(r'\{TRAINER_PIC_\w+, "(\w+)"\}', open(os.path.join(REPO, 'src/platform/prism_trainer_names.h')).read())
@@ -313,6 +335,6 @@ with open(os.path.join(REP, 'picks.md'), 'w') as o:
     o.write(' | '.join('%s %d' % kv for kv in sorted(c.items())) + '\n\n')
     o.write('| picture | source | file | artist / credit | how | terms |\n|---|---|---|---|---|---|\n')
     for n, kind, src, credit, terms, how, sz, sc in rows:
-        s = ' + '.join(src) if isinstance(src, tuple) else str(src)
+        s = (' + '.join(src) if all(isinstance(v, str) for v in src) else 'kris_sheet.png box %s' % (src,)) if isinstance(src, tuple) else str(src)
         o.write('| %s | %s | %s | %s | %s | %s |\n' % (n, kind, s, credit, how, terms))
 print(Counter(r[1] for r in rows))
