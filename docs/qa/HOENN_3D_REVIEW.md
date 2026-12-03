@@ -12,10 +12,13 @@ What this means for every Project QA session:
      (https://claude.ai/artifact/9AwPsfwvsiakDJLqWPV9qG). Local copy: `/home/claude/qa/review/index.html`.
    - The page has one picture per outdoor map and cave (180 maps, v0.12.11 build, 1920x1080). He marks a map as a
      problem and writes a note on it.
-   - **His marks and notes are saved in his own browser** (the page's local storage, key `hoenn-review`), not on
-     the page, so Claude cannot read them directly. The page's "Copy my notes" button copies them as text
-     ("#N Map name [problem]: note"). Ask him to press it and paste the text in chat, then save that text in
-     `docs/qa/reports/` before starting. Also read the page's comments (read_comments), in case he used those.
+   - **Where his marks and notes are:** since 2026-12-03 the page saves them with the page itself (artifact
+     database, collection `notes`, one document per map file name: `{flag, note}`) as well as in his browser. Read
+     them with the artifact tools: `db_list(slug, "notes")`. The first time he opens the new version, notes that
+     were only in his browser (local storage `hoenn-review`, from before 2026-12-03) are uploaded by the page
+     itself; until then `notes` is empty and the page's "Copy my notes" button (text "#N Map name [problem]: note"
+     for the chat) is the other way. Save what you read in `docs/qa/reports/` before starting. Also read the
+     page's comments (read_comments), in case he used those.
 2. Every change gets full-size before/after pictures plus close-ups, in a review page he can comment on
    (questions at the top, before/after sliders), the same way as the Prism reviews. 3D pictures at the game's own
    widest zoom; gap tests at 1920x1080 and 2560x1440.

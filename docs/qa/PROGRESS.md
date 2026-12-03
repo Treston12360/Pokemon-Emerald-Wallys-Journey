@@ -88,3 +88,7 @@
   test machine; a graphics card can differ by a pixel here and there.
 - 2026-12-02 22:49 Brennan: whenever he says to work on Project QA, first go over the Hoenn 3D review and make the
   changes he marked, with before/after pictures in a review page. Written down in `HOENN_3D_REVIEW.md`.
+- 2026-12-03 05:3x The Hoenn 3D review's notes were only in Brennan's browser (local storage), so they could not be
+  read overnight. The page now saves marks and notes with the page (artifact database `notes`) and uploads the
+  browser's notes the next time he opens it. No fixes made from it yet. Still open from the audit: E4 (Route 115
+  east edge, two tries rejected) and the small slivers at the two other camera angles (REGION_AUDIT_2D3D.md).
