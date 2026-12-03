@@ -300,8 +300,11 @@ Brennan 2026-12-02 (question 5): "Keep it. Should be a black/white option for al
 ## P5 overworld outfits - ow_diegowt.py (Brennan 2026-12-02: "Yes use the DiegoWT, start on those don't drop a color")
     python3 -I tools/prism/ow_diegowt.py "PACK_DIR/OW PACK" graphics/prism/ow
     python3 tools/pc/hicolor.py graphics/hicolor/list.txt graphics/prism/ow/hicolor_list.txt
-DiegoWT's B2W2 Nate/Rosa and BW Hilbert/Hilda sheets (2x-drawn 4x4 cells) -> graphics/prism/ow/<outfit>/*.png (full colour, the game's frame
-order, 32x32), graphics/prism/ow/<outfit>.pal (one palette per outfit: its 15 most used colours) and
+    python3 -I tools/prism/ow_diegowt.py "PACK_DIR/OW PACK" graphics/prism/ow SM_DIR BW_SHEET   (all six outfits)
+DiegoWT's B2W2 Nate/Rosa sheets, Black/White's own hero sheet for Hilbert/Hilda (walk, run, bike; DiegoWT's surf and
+field move), DiegoWT's Sun/Moon Elio/Selene packs (2x-drawn 4x4 cells; the official sheet is 1x) ->
+graphics/prism/ow/<outfit>/*.png (full colour, the game's frame order, 32x32), graphics/prism/ow/<outfit>/<strip>.pal
+(one palette per strip: 15 colours standing in for all of the strip's, the strip's palette is loaded when it shows) and
 graphics/prism/ow/game/<outfit>/*.png (16-colour stand-ins, written by hicolor.py; ENG-SPRITES draws the full-colour
 pixels in 2D and - since this change - in 3D too: voxel_entities.c DecodeSlot). Game side:
 src/data/object_events/prism_ow_gfx.h (Prism_OwGfxInfo), src/wj_outfit.c PrismPlayerGfx (the player only; the outfit
@@ -310,10 +313,10 @@ test aid WJPC_PRISM_OW=0 keeps today's overworld sprites). Done: walking, runnin
 fishing (DiegoWT's frames are 32x36), acro bike / watering / decorating (no DS-style frames) - those keep the outfit's
 own sprite and colours. East = west mirrored, as the game does.
 **New graphics need their build assets** (the PC build reads build/assets, made by the ROM Makefile): e.g.
-`PATH=/opt/armshim:$PATH make build/assets/graphics/prism/ow/nate.pal.gbapal build/assets/graphics/prism/ow/game/nate/normal.png_mwidth_4__mheight_4.4bpp`.
+`PATH=/opt/armshim:$PATH make build/assets/graphics/prism/ow/nate/normal.pal.gbapal build/assets/graphics/prism/ow/game/nate/normal.png_mwidth_4__mheight_4.4bpp`.
 Without /opt/armshim on PATH that make run fails half way and deletes src/data/trainers_frlg.h (generated, not in
 git): run it again with the shim to get it back.
-Test: tests/t_ow_nate.txt / t_ow_rosa.txt / t_ow_hilbert.txt / t_ow_hilda.txt (`state outfit 0 10` / `11` / `4` / `9`,
+Test: tests/t_ow_nate.txt / rosa / hilbert / hilda / elio / selene (`state outfit 0 10` / `11` / `4` / `9` / `14` / `15`,
 then a warp; standing, walking, running, facing each way) - b2d.cfg for 3D, m2d.cfg for 2D.
 Colours: `python3 -I tools/prism/ow_layers.py . [SHEET.png]` (after ow_diegowt.py) writes
 src/data/object_events/prism_ow_layers.h - each Black-White palette slot's Outfit Case layer (the nearest colour of the

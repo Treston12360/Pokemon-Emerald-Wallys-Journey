@@ -1,20 +1,42 @@
 // Project Prism P5 (Brennan 2026-12-02, question 7: "Yes use the DiegoWT, start on those don't drop a color"):
-// the Black-White overworld sprites of the Nate and Rosa outfits - DiegoWT's Black 2/White 2 protagonist sheets - and
-// of Hilbert and Hilda (his Black/White protagonist sheets, 2026-12-02 night)
-// (OW_PACK_v2, DeviantArt 951055802; credit DiegoWT, docs/PRISM_CREDITS.md), shown at the DS's own size (32x32 frames,
+// the Black-White overworld sprites of the outfits - Nate and Rosa: DiegoWT's Black 2/White 2 protagonist sheets
+// (OW_PACK_v2, DeviantArt 951055802); Hilbert and Hilda: Black/White's own sheet (Barubary), with DiegoWT's surfing and
+// field move (Brennan 2026-11-29: "official Black/White sheets"); Elio and Selene: DiegoWT's Sun/Moon packs (credits:
+// docs/PRISM_CREDITS.md). Shown at the DS's own size (32x32 frames,
 // today's outfit sprites are 16x32). Made by tools/prism/ow_diegowt.py; the 16-colour pictures here are stand-ins:
 // ENG-SPRITES (src/platform/hicolor.c, tools/pc/hicolor.py with graphics/prism/ow/hicolor_list.txt) draws their
-// full-colour pixels, so Nate's 16th and 17th colours are not lost. One palette per outfit (graphics/prism/ow/*.pal),
-// put in the player's outfit palette by src/wj_outfit.c when these pictures are used.
+// full-colour pixels, so Nate's 16th and 17th colours are not lost. One palette per strip
+// (graphics/prism/ow/<outfit>/<strip>.pal), put in the player's outfit palette by src/wj_outfit.c when it shows.
 // Used only for the player, only with the Black-White option (WJ_ClassicGfx(WJGFX_POKEMON_SPRITES) or WJPC_PRISM=1).
 // Included by src/event_object_movement.c (for the animation tables); PC build only.
 
-#include "prism_ow_layers.h" // each palette slot's Outfit Case layer (tools/prism/ow_layers.py)
+#include "prism_ow_layers.h" // each strip palette slot's Outfit Case layer (tools/prism/ow_layers.py)
 
-const u16 gPrismOwPal_Nate[] = INCGFX_U16("graphics/prism/ow/nate.pal", ".gbapal");
-const u16 gPrismOwPal_Rosa[] = INCGFX_U16("graphics/prism/ow/rosa.pal", ".gbapal");
-const u16 gPrismOwPal_Hilbert[] = INCGFX_U16("graphics/prism/ow/hilbert.pal", ".gbapal");
-const u16 gPrismOwPal_Hilda[] = INCGFX_U16("graphics/prism/ow/hilda.pal", ".gbapal");
+// one palette per strip (walking, bike, surfing and field move can come from different sheets)
+static const u16 sPrismOwPal_NateNormal[] = INCGFX_U16("graphics/prism/ow/nate/normal.pal", ".gbapal");
+static const u16 sPrismOwPal_NateMachBike[] = INCGFX_U16("graphics/prism/ow/nate/mach_bike.pal", ".gbapal");
+static const u16 sPrismOwPal_NateSurfing[] = INCGFX_U16("graphics/prism/ow/nate/surfing.pal", ".gbapal");
+static const u16 sPrismOwPal_NateFieldMove[] = INCGFX_U16("graphics/prism/ow/nate/field_move.pal", ".gbapal");
+static const u16 sPrismOwPal_RosaNormal[] = INCGFX_U16("graphics/prism/ow/rosa/normal.pal", ".gbapal");
+static const u16 sPrismOwPal_RosaMachBike[] = INCGFX_U16("graphics/prism/ow/rosa/mach_bike.pal", ".gbapal");
+static const u16 sPrismOwPal_RosaSurfing[] = INCGFX_U16("graphics/prism/ow/rosa/surfing.pal", ".gbapal");
+static const u16 sPrismOwPal_RosaFieldMove[] = INCGFX_U16("graphics/prism/ow/rosa/field_move.pal", ".gbapal");
+static const u16 sPrismOwPal_HilbertNormal[] = INCGFX_U16("graphics/prism/ow/hilbert/normal.pal", ".gbapal");
+static const u16 sPrismOwPal_HilbertMachBike[] = INCGFX_U16("graphics/prism/ow/hilbert/mach_bike.pal", ".gbapal");
+static const u16 sPrismOwPal_HilbertSurfing[] = INCGFX_U16("graphics/prism/ow/hilbert/surfing.pal", ".gbapal");
+static const u16 sPrismOwPal_HilbertFieldMove[] = INCGFX_U16("graphics/prism/ow/hilbert/field_move.pal", ".gbapal");
+static const u16 sPrismOwPal_HildaNormal[] = INCGFX_U16("graphics/prism/ow/hilda/normal.pal", ".gbapal");
+static const u16 sPrismOwPal_HildaMachBike[] = INCGFX_U16("graphics/prism/ow/hilda/mach_bike.pal", ".gbapal");
+static const u16 sPrismOwPal_HildaSurfing[] = INCGFX_U16("graphics/prism/ow/hilda/surfing.pal", ".gbapal");
+static const u16 sPrismOwPal_HildaFieldMove[] = INCGFX_U16("graphics/prism/ow/hilda/field_move.pal", ".gbapal");
+static const u16 sPrismOwPal_ElioNormal[] = INCGFX_U16("graphics/prism/ow/elio/normal.pal", ".gbapal");
+static const u16 sPrismOwPal_ElioMachBike[] = INCGFX_U16("graphics/prism/ow/elio/mach_bike.pal", ".gbapal");
+static const u16 sPrismOwPal_ElioSurfing[] = INCGFX_U16("graphics/prism/ow/elio/surfing.pal", ".gbapal");
+static const u16 sPrismOwPal_ElioFieldMove[] = INCGFX_U16("graphics/prism/ow/elio/field_move.pal", ".gbapal");
+static const u16 sPrismOwPal_SeleneNormal[] = INCGFX_U16("graphics/prism/ow/selene/normal.pal", ".gbapal");
+static const u16 sPrismOwPal_SeleneMachBike[] = INCGFX_U16("graphics/prism/ow/selene/mach_bike.pal", ".gbapal");
+static const u16 sPrismOwPal_SeleneSurfing[] = INCGFX_U16("graphics/prism/ow/selene/surfing.pal", ".gbapal");
+static const u16 sPrismOwPal_SeleneFieldMove[] = INCGFX_U16("graphics/prism/ow/selene/field_move.pal", ".gbapal");
 
 static const u32 sPrismPic_NateNormal[] = INCGFX_U32("graphics/prism/ow/game/nate/normal.png", ".4bpp", "-mwidth 4 -mheight 4");
 static const u32 sPrismPic_NateMachBike[] = INCGFX_U32("graphics/prism/ow/game/nate/mach_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
@@ -32,6 +54,14 @@ static const u32 sPrismPic_HildaNormal[] = INCGFX_U32("graphics/prism/ow/game/hi
 static const u32 sPrismPic_HildaMachBike[] = INCGFX_U32("graphics/prism/ow/game/hilda/mach_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
 static const u32 sPrismPic_HildaSurfing[] = INCGFX_U32("graphics/prism/ow/game/hilda/surfing.png", ".4bpp", "-mwidth 4 -mheight 4");
 static const u32 sPrismPic_HildaFieldMove[] = INCGFX_U32("graphics/prism/ow/game/hilda/field_move.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u32 sPrismPic_ElioNormal[] = INCGFX_U32("graphics/prism/ow/game/elio/normal.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u32 sPrismPic_ElioMachBike[] = INCGFX_U32("graphics/prism/ow/game/elio/mach_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u32 sPrismPic_ElioSurfing[] = INCGFX_U32("graphics/prism/ow/game/elio/surfing.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u32 sPrismPic_ElioFieldMove[] = INCGFX_U32("graphics/prism/ow/game/elio/field_move.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u32 sPrismPic_SeleneNormal[] = INCGFX_U32("graphics/prism/ow/game/selene/normal.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u32 sPrismPic_SeleneMachBike[] = INCGFX_U32("graphics/prism/ow/game/selene/mach_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u32 sPrismPic_SeleneSurfing[] = INCGFX_U32("graphics/prism/ow/game/selene/surfing.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u32 sPrismPic_SeleneFieldMove[] = INCGFX_U32("graphics/prism/ow/game/selene/field_move.png", ".4bpp", "-mwidth 4 -mheight 4");
 
 // frame tables: the same frames as the outfits' own (src/data/object_events/wj_outfit_gfx.h), 32x32 each
 #define PRISM_OW_TABLES(Name)                                                                                            \
@@ -63,6 +93,8 @@ PRISM_OW_TABLES(Nate)
 PRISM_OW_TABLES(Rosa)
 PRISM_OW_TABLES(Hilbert)
 PRISM_OW_TABLES(Hilda)
+PRISM_OW_TABLES(Elio)
+PRISM_OW_TABLES(Selene)
 #undef PRISM_OW_TABLES
 
 #define PRISM_OW_INFO(Name, Pics, Anims, Tracks)                                                                         \
@@ -100,62 +132,59 @@ PRISM_OW_INFO(HildaNormal, sPrismPicTable_HildaNormal, sAnimTable_BrendanMayNorm
 PRISM_OW_INFO(HildaMachBike, sPrismPicTable_HildaMachBike, sAnimTable_Standard, TRACKS_BIKE_TIRE)
 PRISM_OW_INFO(HildaSurfing, sPrismPicTable_HildaSurfing, sAnimTable_Surfing, TRACKS_FOOT)
 PRISM_OW_INFO(HildaFieldMove, sPrismPicTable_HildaFieldMove, sAnimTable_FieldMove, TRACKS_FOOT)
+PRISM_OW_INFO(ElioNormal, sPrismPicTable_ElioNormal, sAnimTable_BrendanMayNormal, TRACKS_FOOT)
+PRISM_OW_INFO(ElioMachBike, sPrismPicTable_ElioMachBike, sAnimTable_Standard, TRACKS_BIKE_TIRE)
+PRISM_OW_INFO(ElioSurfing, sPrismPicTable_ElioSurfing, sAnimTable_Surfing, TRACKS_FOOT)
+PRISM_OW_INFO(ElioFieldMove, sPrismPicTable_ElioFieldMove, sAnimTable_FieldMove, TRACKS_FOOT)
+PRISM_OW_INFO(SeleneNormal, sPrismPicTable_SeleneNormal, sAnimTable_BrendanMayNormal, TRACKS_FOOT)
+PRISM_OW_INFO(SeleneMachBike, sPrismPicTable_SeleneMachBike, sAnimTable_Standard, TRACKS_BIKE_TIRE)
+PRISM_OW_INFO(SeleneSurfing, sPrismPicTable_SeleneSurfing, sAnimTable_Surfing, TRACKS_FOOT)
+PRISM_OW_INFO(SeleneFieldMove, sPrismPicTable_SeleneFieldMove, sAnimTable_FieldMove, TRACKS_FOOT)
 #undef PRISM_OW_INFO
 
 // The Black-White picture for this outfit and action, its palette and each palette slot's Outfit Case layer (so
 // src/wj_outfit.c recolours it with the colours picked, like the outfit's own); NULL = none (the outfit's own is used:
 // acro bike, fishing, watering, decorating, and every other outfit for now).
+struct PrismOwSet
+{
+    u8 outfit;
+    const struct ObjectEventGraphicsInfo *info[4];
+    const u16 *pal[4];
+    const u8 *layers[4];
+};
+
+#define PRISM_OW_SET(OUTFIT, Name) {OUTFIT,                                                                              \
+    {&sPrismGfxInfo_##Name##Normal, &sPrismGfxInfo_##Name##MachBike, &sPrismGfxInfo_##Name##Surfing, &sPrismGfxInfo_##Name##FieldMove}, \
+    {sPrismOwPal_##Name##Normal, sPrismOwPal_##Name##MachBike, sPrismOwPal_##Name##Surfing, sPrismOwPal_##Name##FieldMove},           \
+    {sPrismOwLayers_##Name##Normal, sPrismOwLayers_##Name##MachBike, sPrismOwLayers_##Name##Surfing, sPrismOwLayers_##Name##FieldMove}}
+
+static const struct PrismOwSet sPrismOwSets[] = {
+    PRISM_OW_SET(WJ_OUTFIT_NATE, Nate),
+    PRISM_OW_SET(WJ_OUTFIT_ROSA, Rosa),
+    PRISM_OW_SET(WJ_OUTFIT_HILBERT, Hilbert),
+    PRISM_OW_SET(WJ_OUTFIT_HILDA, Hilda),
+    PRISM_OW_SET(WJ_OUTFIT_ELIO, Elio),
+    PRISM_OW_SET(WJ_OUTFIT_SELENE, Selene),
+};
+#undef PRISM_OW_SET
+
 const struct ObjectEventGraphicsInfo *Prism_OwGfxInfo(u32 outfit, u32 slot, const u16 **pal, const u8 **layers)
 {
-    static const struct ObjectEventGraphicsInfo *const sNate[WJ_OUTFIT_GFX_COUNT] = {
-        [WJ_OUTFIT_GFX_NORMAL] = &sPrismGfxInfo_NateNormal,
-        [WJ_OUTFIT_GFX_MACH_BIKE] = &sPrismGfxInfo_NateMachBike,
-        [WJ_OUTFIT_GFX_SURFING] = &sPrismGfxInfo_NateSurfing,
-        [WJ_OUTFIT_GFX_FIELD_MOVE] = &sPrismGfxInfo_NateFieldMove,
-    };
-    static const struct ObjectEventGraphicsInfo *const sRosa[WJ_OUTFIT_GFX_COUNT] = {
-        [WJ_OUTFIT_GFX_NORMAL] = &sPrismGfxInfo_RosaNormal,
-        [WJ_OUTFIT_GFX_MACH_BIKE] = &sPrismGfxInfo_RosaMachBike,
-        [WJ_OUTFIT_GFX_SURFING] = &sPrismGfxInfo_RosaSurfing,
-        [WJ_OUTFIT_GFX_FIELD_MOVE] = &sPrismGfxInfo_RosaFieldMove,
-    };
-    static const struct ObjectEventGraphicsInfo *const sHilbert[WJ_OUTFIT_GFX_COUNT] = {
-        [WJ_OUTFIT_GFX_NORMAL] = &sPrismGfxInfo_HilbertNormal,
-        [WJ_OUTFIT_GFX_MACH_BIKE] = &sPrismGfxInfo_HilbertMachBike,
-        [WJ_OUTFIT_GFX_SURFING] = &sPrismGfxInfo_HilbertSurfing,
-        [WJ_OUTFIT_GFX_FIELD_MOVE] = &sPrismGfxInfo_HilbertFieldMove,
-    };
-    static const struct ObjectEventGraphicsInfo *const sHilda[WJ_OUTFIT_GFX_COUNT] = {
-        [WJ_OUTFIT_GFX_NORMAL] = &sPrismGfxInfo_HildaNormal,
-        [WJ_OUTFIT_GFX_MACH_BIKE] = &sPrismGfxInfo_HildaMachBike,
-        [WJ_OUTFIT_GFX_SURFING] = &sPrismGfxInfo_HildaSurfing,
-        [WJ_OUTFIT_GFX_FIELD_MOVE] = &sPrismGfxInfo_HildaFieldMove,
-    };
-    if (slot >= WJ_OUTFIT_GFX_COUNT)
-        return NULL;
-    if (outfit == WJ_OUTFIT_HILBERT && sHilbert[slot] != NULL)
+    int strip;
+    switch (slot)
     {
-        *pal = gPrismOwPal_Hilbert;
-        *layers = sPrismOwLayers_Hilbert;
-        return sHilbert[slot];
+    case WJ_OUTFIT_GFX_NORMAL: strip = 0; break;
+    case WJ_OUTFIT_GFX_MACH_BIKE: strip = 1; break;
+    case WJ_OUTFIT_GFX_SURFING: strip = 2; break;
+    case WJ_OUTFIT_GFX_FIELD_MOVE: strip = 3; break;
+    default: return NULL;
     }
-    if (outfit == WJ_OUTFIT_HILDA && sHilda[slot] != NULL)
-    {
-        *pal = gPrismOwPal_Hilda;
-        *layers = sPrismOwLayers_Hilda;
-        return sHilda[slot];
-    }
-    if (outfit == WJ_OUTFIT_NATE && sNate[slot] != NULL)
-    {
-        *pal = gPrismOwPal_Nate;
-        *layers = sPrismOwLayers_Nate;
-        return sNate[slot];
-    }
-    if (outfit == WJ_OUTFIT_ROSA && sRosa[slot] != NULL)
-    {
-        *pal = gPrismOwPal_Rosa;
-        *layers = sPrismOwLayers_Rosa;
-        return sRosa[slot];
-    }
+    for (u32 i = 0; i < ARRAY_COUNT(sPrismOwSets); i++)
+        if (sPrismOwSets[i].outfit == outfit)
+        {
+            *pal = sPrismOwSets[i].pal[strip];
+            *layers = sPrismOwSets[i].layers[strip];
+            return sPrismOwSets[i].info[strip];
+        }
     return NULL;
 }

@@ -2,7 +2,7 @@
 """Project Prism P5: the Black-White overworld sprites in the Outfit Case's colours, like the back pictures.
 
 usage: python3 -I tools/prism/ow_layers.py REPO [SHEET.png]
-  Reads graphics/prism/ow/<outfit>.pal (tools/prism/ow_diegowt.py) and the outfits' own overworld palettes and layers
+  Reads graphics/prism/ow/<outfit>/<strip>.pal (tools/prism/ow_diegowt.py: one palette per strip) and the outfits' own overworld palettes and layers
   (src/data/wj_outfits.h owPal / owLayers). Writes src/data/object_events/prism_ow_layers.h: for each palette slot of
   the Black-White sprite, its layer (0 none, 1 skin, 2 first colour, 3 second colour). src/wj_outfit.c PrismPlayerGfx
   recolours the Black-White palette with the colours picked in the Outfit Case (ApplyLayers, as for the outfit's own
@@ -25,11 +25,12 @@ from PIL import Image, ImageDraw
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 REPO = sys.argv[1]
 SHEET = sys.argv[2] if len(sys.argv) > 2 else None
-OUTFITS = {'nate': 'NATE', 'rosa': 'ROSA', 'hilbert': 'HILBERT', 'hilda': 'HILDA'}
+OUTFITS = {'nate': 'NATE', 'rosa': 'ROSA', 'hilbert': 'HILBERT', 'hilda': 'HILDA', 'elio': 'ELIO', 'selene': 'SELENE'}
 SKIN, PRIMARY, SECONDARY = 1, 2, 3
-# outfit -> {slot: layer}, by hand: Hilbert's light cyan (the jacket's shine) and Hilda's light blue (the shorts' shine)
-# came out as no layer while the rest of the jacket / shorts is the second colour
-OVERRIDES = {'hilbert': {15: SECONDARY}, 'hilda': {15: SECONDARY}}
+STRIPS = [('normal', 'Normal'), ('mach_bike', 'MachBike'), ('surfing', 'Surfing'), ('field_move', 'FieldMove')]
+# outfit -> {(strip, slot): layer}, by hand (checked on the sheet): the dark red of Hilbert's cap (Black/White's own
+# sheet) is the cap's colour, not skin
+OVERRIDES = {'hilbert': {('normal', 6): PRIMARY, ('mach_bike', 5): PRIMARY}}
 TEST = {SKIN: (17, 11, 7), PRIMARY: (18, 31, 6), SECONDARY: (18, 8, 28)}
 
 
@@ -75,6 +76,36 @@ def apply_layers(pal555, layers, colours):
     return out
 
 
+def own_sheet(name, opal):
+    """the outfit's own walking frames as a P-mode picture"""
+    own = Image.open(os.path.join(REPO, 'graphics/object_events/pics/people/wj_outfits/%s/normal.png' % name))
+    return own.crop((0, 0, 16 * 3, own.height))
+
+
+def as_p(path, pal_rgb, w, n):
+    im = Image.open(path).convert('RGBA').crop((0, 0, w * n, 32))
+    q = Image.new('P', im.size, 0)
+    px = im.load()
+    for y in range(im.height):
+        for x in range(im.width):
+            p = px[x, y]
+            if p[3]:
+                q.putpixel((x, y), min(range(1, 16), key=lambda k: sum((a - b) ** 2 for a, b in zip(pal_rgb[k], p[:3]))))
+    return q
+
+
+def coloured(im, pal555):
+    flat = []
+    for c in pal555:
+        flat += list(rgb555(c))
+    k = im.copy()
+    k.putpalette(flat + [0] * (768 - len(flat)))
+    k = k.convert('RGB')
+    bg = Image.new('RGB', k.size, (120, 200, 160))
+    bg.paste(k, (0, 0), Image.fromarray((np.array(im) != 0).astype(np.uint8) * 255))
+    return bg.resize((bg.width * 4, bg.height * 4), Image.NEAREST)
+
+
 def main():
     s = open(os.path.join(REPO, 'src/data/wj_outfits.h')).read()
     blocks = dict(re.findall(r'\[WJ_OUTFIT_(\w+)\] = \{(.*?)\n    \},', s, re.S))
@@ -84,60 +115,37 @@ def main():
         body = blocks[key]
         opal = [int(x, 16) for x in re.search(r'\.owPal = \{([^}]*)\}', body).group(1).replace('0x', '').split(',')]
         olay = [int(x) for x in re.search(r'\.owLayers = \{([^}]*)\}', body).group(1).split(',')]
-        bw = jasc(os.path.join(REPO, 'graphics/prism/ow/%s.pal' % name))
         slots = [i for i in range(1, 16) if opal[i] != opal[0]]
         plab = lab(np.array([rgb555(opal[i]) for i in slots], float))
-        layers = [0]
-        for i in range(1, 16):
-            d = ((lab(np.array(bw[i], float))[None, :] - plab) ** 2).sum(-1)
-            layers.append(olay[slots[int(np.argmin(d))]])
-        for i, L in OVERRIDES.get(name, {}).items():
-            layers[i] = L
-        rows.append('static const u8 sPrismOwLayers_%s[16] = {%s};' % (name.capitalize(), ', '.join(map(str, layers))))
-        print(name, layers)
+        out = [coloured(own_sheet(name, opal), opal), coloured(own_sheet(name, opal), apply_layers(opal, olay, TEST))]
+        for strip, cname in STRIPS:
+            bw = jasc(os.path.join(REPO, 'graphics/prism/ow/%s/%s.pal' % (name, strip)))
+            layers = [0]
+            for i in range(1, 16):
+                d = ((lab(np.array(bw[i], float))[None, :] - plab) ** 2).sum(-1)
+                layers.append(olay[slots[int(np.argmin(d))]])
+            for (st, i), L in OVERRIDES.get(name, {}).items():
+                if st == strip:
+                    layers[i] = L
+            rows.append('static const u8 sPrismOwLayers_%s%s[16] = {%s};' % (name.capitalize(), cname,
+                                                                            ', '.join(map(str, layers))))
+            print(name, strip, layers)
+            if SHEET and strip in ('normal', 'surfing'):
+                im = as_p(os.path.join(REPO, 'graphics/prism/ow/%s/%s.png' % (name, strip)), bw, 32, 3)
+                bw555 = [to555(c) for c in bw]
+                out += [coloured(im, bw555), coloured(im, apply_layers(bw555, layers, TEST))]
         if SHEET:
-            def draw(img_path, pal_rgb, w, n):
-                im = Image.open(img_path)
-                if im.mode != 'P':
-                    im = im.convert('RGBA')
-                    q = Image.new('P', im.size, 0)
-                    lut = {c: k for k, c in enumerate(pal_rgb)}
-                    px = im.load()
-                    for y in range(im.height):
-                        for x in range(im.width):
-                            p = px[x, y]
-                            q.putpixel((x, y), 0 if p[3] == 0 else lut.get(p[:3], min(
-                                range(1, 16), key=lambda k: sum((a - b) ** 2 for a, b in zip(pal_rgb[k], p[:3])))))
-                    im = q
-                return im.crop((0, 0, w * n, im.height))
-            own = Image.open(os.path.join(REPO, 'graphics/object_events/pics/people/wj_outfits/%s/normal.png' % name))
-            new = draw(os.path.join(REPO, 'graphics/prism/ow/%s/normal.png' % name), bw, 32, 3)
-            own = own.crop((0, 0, 16 * 3, own.height))
-            bw555 = [to555(c) for c in bw]
-            out = []
-            for im, pal, lay in ((own, opal, olay), (new, bw555, layers)):
-                for p in (pal, apply_layers(pal, lay, TEST)):
-                    k = im.copy()
-                    flat = []
-                    for c in p:
-                        flat += list(rgb555(c))
-                    k.putpalette(flat + [0] * (768 - len(flat)))
-                    k = k.convert('RGB')
-                    bg = Image.new('RGB', k.size, (120, 200, 160))
-                    mask = Image.fromarray((np.array(im) != 0).astype(np.uint8) * 255)
-                    bg.paste(k, (0, 0), mask)
-                    out.append(bg.resize((bg.width * 4, bg.height * 4), Image.NEAREST))
-            t = Image.new('RGB', (sum(o.width for o in out) + 30, max(o.height for o in out) + 16), (255, 255, 255))
+            t = Image.new('RGB', (sum(o.width for o in out) + 10 * len(out), max(o.height for o in out) + 16), (255, 255, 255))
             x = 0
             for o in out:
                 t.paste(o, (x, 16))
                 x += o.width + 10
-            ImageDraw.Draw(t).text((2, 2), '%s: own (as drawn, recoloured), Black-White (as drawn, recoloured)' % name,
-                                   fill=(0, 0, 0))
+            ImageDraw.Draw(t).text((2, 2), '%s: own (as drawn, recoloured); Black-White walking, then surfing (as drawn, '
+                                   'recoloured each)' % name, fill=(0, 0, 0))
             tiles.append(t)
-    hdr = ['// Project Prism P5 - made by tools/prism/ow_layers.py (do not edit): each Black-White overworld palette slot\'s',
-           '// Outfit Case layer (0 none, 1 skin, 2 first colour, 3 second colour). Brennan 2026-12-02: "keep todays color,',
-           '// the grey." - the Black-White sprites take the colours picked in the Outfit Case, like the outfit\'s own.'] + rows
+    hdr = ['// Project Prism P5 - made by tools/prism/ow_layers.py (do not edit): each Black-White overworld strip palette',
+           '// slot\'s Outfit Case layer (0 none, 1 skin, 2 first colour, 3 second colour). Brennan 2026-12-02: "keep todays',
+           '// color, the grey." - the Black-White sprites take the colours picked in the Outfit Case, like the outfit\'s own.'] + rows
     open(os.path.join(REPO, 'src/data/object_events/prism_ow_layers.h'), 'w').write('\n'.join(hdr) + '\n')
     if SHEET and tiles:
         W = max(t.width for t in tiles)
@@ -147,6 +155,5 @@ def main():
             c.paste(t, (0, y))
             y += t.height
         c.save(SHEET)
-
 
 main()

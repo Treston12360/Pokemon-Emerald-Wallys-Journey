@@ -104,8 +104,15 @@ pixels untouched except where a sheet came saved as JPEG (cleaned: background of
   by kyledove (asked to confirm).
 
 ## Player overworld sprites (the same option) - P5 (Brennan 2026-12-02: "Yes use the DiegoWT, start on those don't drop a color")
-- **DiegoWT** - "OW PACK v2" (DeviantArt 951055802), "B2W2 Protagonists": Nate and Rosa, and "BW Protagonists":
-  Hilbert and Hilda - walking, running, bike, surfing and field-move frames (graphics/prism/ow, made by
-  tools/prism/ow_diegowt.py: shown at the DS's own size, frames put in the game's order, colours unchanged). Terms:
-  "Please, don't forget to give the proper credits, even if you are just using parts of my Overworlds to make yours."
-  Based on Pokémon Black/White and Black 2/White 2 (Nintendo/Game Freak).
+- **DiegoWT** - "OW PACK v2" (DeviantArt 951055802): "B2W2 Protagonists" - Nate and Rosa walking, running, bike,
+  surfing and field-move frames; "BW Protagonists" - Hilbert's and Hilda's surfing and field-move frames
+  (graphics/prism/ow, made by tools/prism/ow_diegowt.py: shown at the DS's own size, frames put in the game's order,
+  colours unchanged). Terms: "Please, don't forget to give the proper credits, even if you are just using parts of my
+  Overworlds to make yours." Based on Pokémon Black/White and Black 2/White 2 (Nintendo/Game Freak).
+- **Hilbert and Hilda walking, running and bike**: Pokémon Black/White's own "Hero (M/F) Overworld" sheet, ripped by
+  **Barubary** (The Spriters Resource): "No need for credit, but don't claim as your own." (Brennan 2026-11-29:
+  "official Black/White sheets".)
+- **Elio and Selene**: DiegoWT's "Sprite Pack - Elio" and "Sprite Pack - Selene" (DeviantArt; commissioned by
+  roguewind22) - walking, running, bike, surfing and field move.
+- All of these take the colours picked in the Outfit Case (tools/prism/ow_layers.py); with "Default" they keep the
+  artists' colours.
