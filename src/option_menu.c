@@ -255,7 +255,7 @@ static const u8 *const sOptionMenuItemsNames[MENUITEM_COUNT] =
     [MENUITEM_GFX_FIRST + WJGFX_MAIN_MENU]      = COMPOUND_STRING("Main Menu"),
     [MENUITEM_GFX_FIRST + WJGFX_POKEDEX]        = COMPOUND_STRING("Pokédex"),
     [MENUITEM_GFX_FIRST + WJGFX_DITTO]          = COMPOUND_STRING("Ditto Faces"),
-    [MENUITEM_GFX_FIRST + WJGFX_POKEMON_SPRITES] = COMPOUND_STRING("Pokémon Sprites"), // Project Prism
+    [MENUITEM_GFX_FIRST + WJGFX_POKEMON_SPRITES] = COMPOUND_STRING("Sprites"), // Project Prism (Brennan 2026-12-02: "rename to Sprites")
 #ifdef PORTABLE
     [MENUITEM_PC_WINDOWSIZE] = COMPOUND_STRING("Window size"),
     [MENUITEM_PC_FULLSCREEN] = COMPOUND_STRING("Fullscreen"),
