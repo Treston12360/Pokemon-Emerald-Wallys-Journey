@@ -29,7 +29,8 @@ cells meet at the same heights along their shared edge (else the renderer stood 
 And the renderer: a cave's ground is lit as its floor whatever way it faces, and casts no sun shadow (voxel_gl.c
 BuildFinish, voxel_lighting.c VoxelLighting_Sample) - so its walls carry the drawing's own colours.
 usage: cave_relief.py RELIEF.bin LAYOUT_ID [LAYOUT_ID ...] [--face 16] [--belt 24] [--edge-floor]
-(2026-12-03, Project QA: Magma Hideout 336-341 379 380 made with --edge-floor, its stairs in STAIRS_BY_SET.)
+(2026-12-03, Project QA: Magma Hideout 336-341 379 380 made with --edge-floor, its stairs in STAIRS_BY_SET, its
+doorways part of the face (DOORS_BY_SET); then tools/voxel3ds/flatten_model_floors.py for its machines.)
 Needs 3ds_port/scripts (voxel_relief_fixes).
 """
 import argparse, json, os, struct, sys
@@ -52,6 +53,13 @@ STAIRS_BY_SET = {"gTileset_Cave": {0x204, 0x363}, "gTileset_MeteorFalls": {0x202
                  # 1F's grey General one - rerun for 336-341 379 380)
                  "gTileset_Lavaridge": {0x2AF, 0x0AF, 0x0CF}}
 STAIRS = STAIRS_BY_SET["gTileset_Cave"]
+
+# Project QA 2026-12-03 (Brennan, the fixes page, Magma Hideout: "Fix door it's scrunched down", "Entrance is scrunched
+# down"): a doorway drawn in the rock's face, its arch (top) and its opening (bottom, the warp) - both passable, so
+# they were floor: the door lay flat in a notch at the floor's height. They are the rock's face now: the opening the
+# face standing over the floor in front of it, the arch the rock over it. (--doors-flat: as before)
+DOORS_BY_SET = {"gTileset_Lavaridge": {0x256, 0x25E}}
+EDGE_DROP = False   # (--edge-drop, main)
 
 
 def cave_levels(W, H, mt, elev, kind, face_px, stairs_set=None):
@@ -173,7 +181,7 @@ def cave_levels(W, H, mt, elev, kind, face_px, stairs_set=None):
     return base, stair_south
 
 
-def build(entry, face_px, belt_px, edge_floor=False):
+def build(entry, face_px, belt_px, edge_floor=False, doors_flat=False):
     W, H = entry["width"], entry["height"]
     raw = open(os.path.join(ROOT, entry["blockdata_filepath"]), "rb").read()
     v = struct.unpack("<%dH" % (len(raw) // 2), raw)
@@ -196,6 +204,8 @@ def build(entry, face_px, belt_px, edge_floor=False):
         for x in range(W):
             i = y * W + x
             kind[(x, y)] = "F" if (not blocked[i] or (mt[i] in DETAILS and cave_set)) else "T"
+            if not doors_flat and mt[i] in DOORS_BY_SET.get(entry["secondary_tileset"], ()):
+                kind[(x, y)] = "T"
             if kind[(x, y)] == "F":
                 base[(x, y)] = None if (elev[i] == 0 and not blocked[i]) else level(elev[i])
     if entry["secondary_tileset"] in STAIRS_BY_SET:
@@ -212,6 +222,13 @@ def build(entry, face_px, belt_px, edge_floor=False):
         return [(x, y) for x in (i - 1, i) for y in (j - 1, j) if (x, y) in kind]
 
     top, floor_c, fh = {}, set(), {}
+    face_top, side_edge = set(), []
+    # (Project QA 2026-12-03, Brennan on the fixes page, Magma Hideout 2F room 3: "Fix the right side." - with
+    # --edge-floor the west and east edges stood a rock over the floor nearest them, and where that floor was a low
+    # one the rock tops fell into a pit along the edge, the terraces round the room's upper floors cut off. Those
+    # edges now go on at the height of the nearest rock face along their row (the terrace they meet); --edge-drop:
+    # as before)
+    edge_drop = EDGE_DROP
 
     def near_floor(i, j):
         """the height of the floor nearest lattice point (i, j) (its known floor cells), 0 if none"""
@@ -235,14 +252,23 @@ def build(entry, face_px, belt_px, edge_floor=False):
             if faces:
                 # a face rises a rock's height over the floor at its foot
                 top[(i, j)] = face_px + max((base.get((c[0], c[1] + 1)) or 0) for c in faces)
+                face_top.add((i, j))
             elif j == 0 or (not edge_floor and (i in (0, W) or j == H)):
                 top[(i, j)] = belt_px
+            elif i in (0, W) and not edge_drop:
+                side_edge.append((i, j))
             elif i in (0, W) or j == H:
                 # (--edge-floor: the west, east and south edges a rock's height over the floor nearest them, not at
                 # the belt's height - the belt is the highest floor's plus 8, and in a tall cave (Magma Hideout's
                 # floors climb up to 9 rocks by their stairs) every rock toward those edges rose with it: towering
                 # rocks in front of the floors, spikes at the corners, a stretched skirt along the south edge)
                 top[(i, j)] = face_px + near_floor(i, j)
+    for (i, j) in side_edge:
+        step = 1 if i == 0 else -1
+        k = i + step
+        while 0 <= k <= W and (k, j) not in face_top:
+            k += step
+        top[(i, j)] = top[(k, j)] if 0 <= k <= W else face_px + near_floor(i, j)
     free = [(i, j) for i in range(W + 1) for j in range(H + 1) if (i, j) not in top]
     val = dict(top)
     for c in free:
@@ -360,12 +386,17 @@ def main():
     ap.add_argument("--belt", type=int, default=24)
     ap.add_argument("--edge-floor", action="store_true",
                     help="west/east/south edges at the floor nearest them, not the belt / 0 (tall caves: Magma Hideout)")
+    ap.add_argument("--doors-flat", action="store_true", help="doorways in the rock's face as floor (before 12-03)")
+    ap.add_argument("--edge-drop", action="store_true",
+                    help="with --edge-floor, west/east edges a rock over the nearest floor (before 12-03)")
     a = ap.parse_args()
+    global EDGE_DROP
+    EDGE_DROP = a.edge_drop
     LL = json.load(open(os.path.join(ROOT, "data/layouts/layouts.json")))["layouts"]
     relief = vrf.parse(open(a.relief, "rb").read())
     for lid in a.layouts:
         entry = LL[lid - 1]
-        cells = build(entry, a.face, a.belt, a.edge_floor)
+        cells = build(entry, a.face, a.belt, a.edge_floor, a.doors_flat)
         index = vrf.layout_index(entry["id"])
         assert index == lid, (index, lid)
         t = relief["layouts"].setdefault(index, {"w": entry["width"], "h": entry["height"], "flags": 0, "base": 0,

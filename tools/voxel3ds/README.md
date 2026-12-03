@@ -195,3 +195,7 @@ Whoever regenerates relief.bin must make these again (set_relief_cell.py, or kee
   every machine laid flat at the floor in front of it, 1F's two at the lower floor -
   `python3 tools/voxel3ds/flatten_model_floors.py pc_data/voxel/relief.bin pc_data/voxel/buildings.bin 336 337 338 339
   340 341 379 380 --at=336:31,26:0 --at=336:28,30:0` (re-run after cave_relief.py remakes these rooms).
+- 2026-12-03 (his comments: Magma Hideout "Fix door it's scrunched down", "Entrance is scrunched down", 2F room 3 "Fix
+  the right side."): `python3 tools/voxel3ds/cave_relief.py pc_data/voxel/relief.bin 336 337 338 339 340 341 379 380
+  --edge-floor` (doorways now part of the rock face, the side edges at the terraces' height), then the
+  flatten_model_floors.py line above.

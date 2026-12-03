@@ -111,7 +111,13 @@ bool Port_LayoutJaggedStairs(int id)
     if (sOld < 0)
         sOld = getenv("WJPC_CHIMNEY_STAIRS_UPRIGHT") != NULL;
     /* (Sootopolis 8: recessed as the outdoor flights its stairs were dark slots in the white rock - laid as these) */
-    return id == 292 || ((id == 136 || id == 8) && !sOld);
+    /* (Route 116, 32: Brennan 2026-12-03 on the fixes page, "Stairs here need fixed." - its two flights up the
+     * mountain, one a dark slot; laid as the Jagged Pass stairs he OK'd for Chimney and Sootopolis ("Yes go ahead.").
+     * WJPC_ROUTE116_STAIRS_OLD=1: as before) */
+    static int sR116Old = -1;
+    if (sR116Old < 0)
+        sR116Old = getenv("WJPC_ROUTE116_STAIRS_OLD") != NULL;
+    return id == 292 || ((id == 136 || id == 8) && !sOld) || (id == 32 && !sR116Old);
 }
 
 bool Port_LayoutSecondaryStair(int id, int metatile)

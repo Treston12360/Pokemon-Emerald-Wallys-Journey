@@ -1777,6 +1777,20 @@ static int FeederGround(const VoxelMapInstance *inst, int x, int y, int art)
     cand[0] = VoxelWorld_GetInstanceAt(x - 1, fy) == inst ? VoxelWorld_GetMetatileId(x - 1, fy) : -1;
     cand[1] = VoxelWorld_GetInstanceAt(x + 1, fy) == inst ? VoxelWorld_GetMetatileId(x + 1, fy) : -1;
     cand[2] = VoxelWorld_GetInstanceAt(x, fy + 1) == inst ? VoxelWorld_GetMetatileId(x, fy + 1) : -1;
+    /* (Brennan 2026-12-03, Safari Zone Southeast: "Weird water texture under box." - a feeder by the water, its foot
+     * cell's west and south neighbours the shore, east the grass, one each: the first, the shore's water, was laid
+     * under it. A neighbour that is water is no candidate while one that isn't is there. WJPC_FEEDER_WATER_GROUND=1:
+     * as before) */
+    if (getenv("WJPC_FEEDER_WATER_GROUND") == NULL)
+    {
+        const int cx[3] = { x - 1, x + 1, x }, cy[3] = { fy, fy, fy + 1 };
+        bool dry = false;
+        for (int i = 0; i < 3; ++i)
+            dry = dry || (cand[i] >= 0 && VoxelMesh_Classify(cx[i], cy[i]) != VOXEL_SHAPE_WATER);
+        for (int i = 0; dry && i < 3; ++i)
+            if (cand[i] >= 0 && VoxelMesh_Classify(cx[i], cy[i]) == VOXEL_SHAPE_WATER)
+                cand[i] = -1;
+    }
     for (int i = 0; i < 3; ++i)
     {
         int n = 0;

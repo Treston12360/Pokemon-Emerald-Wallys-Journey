@@ -15,6 +15,7 @@ extern const struct Tileset gTileset_Fortree;
 extern const struct Tileset gTileset_Mauville;
 extern const struct Tileset gTileset_Lavaridge;
 extern const struct Tileset gTileset_Rustboro;
+extern const struct Tileset gTileset_Cave;
 extern const struct Tileset gTileset_Lilycove;
 extern const struct Tileset gTileset_EverGrande;
 extern const struct Tileset gTileset_BattleFrontierOutsideWest;
@@ -333,6 +334,11 @@ int VoxelTree_GroundMetatile(const void *secondaryTileset, int metatileId)
         if (secondaryTileset == &gTileset_RusturfTunnel && metatileId >= 0x203 && metatileId <= 0x206
          && getenv("WJPC_FLAT_FLOOR_ROCKS") == NULL)
             return metatileId <= 0x204 ? 0x202 : 0x211;
+        /* Project QA (Brennan 2026-12-03, Shoal Cave's ice room: "Rocks need to be 3D"): under its ice rocks (0x37D,
+         * 0x37E - rock mounds now, VoxelTree_EmitInstance) the striped ice (0x38D) */
+        if (secondaryTileset == &gTileset_Cave && (metatileId == 0x37D || metatileId == 0x37E)
+         && getenv("WJPC_FLAT_FLOOR_ROCKS") == NULL)
+            return 0x38D;
         /* C9: under Meteor Falls' floor rocks, the floor (0x21F: the darker floor) */
         if (secondaryTileset == &gTileset_MeteorFalls && (metatileId == 0x20E || metatileId == 0x20F || metatileId == 0x21F)
          && getenv("WJPC_FLAT_FLOOR_ROCKS") == NULL)
@@ -953,6 +959,10 @@ static bool CardPixel(unsigned x, unsigned y)
     return (sCardAlpha[i / 8] >> (i % 8)) & 1;
 }
 
+/* (a mound lit as the cave floor round it, not by its facing - the shader's flat light, shade + 4: Shoal Cave's ice
+ * rocks came out a dark blue against the white ice, a cave having no sun. Set by the caller for the one mound.) */
+static VOXEL_TLS bool sMoundFloorLit;
+
 static void EmitRockMound(VoxelBuilder *builder, int x, int y, unsigned tx, unsigned ty)
 {
     /* a height field over the drawn pixels, the outline on the ground and neighbouring columns sharing their corners
@@ -1020,6 +1030,8 @@ static void EmitRockMound(VoxelBuilder *builder, int x, int y, unsigned tx, unsi
             float nx = ((h[r][c] + h[r + 1][c]) - (h[r][c + 1] + h[r + 1][c + 1])) * 0.5f / p;
             float s = 0.96f - 0.22f * nz + 0.06f * nx;
             s = s < 0.6f ? 0.6f : s > 1.0f ? 1.0f : s;
+            if (sMoundFloorLit)
+                s += 4.0f;
 
             static float sSouth = -1.0f;
             if (sSouth < 0.0f)
@@ -1256,6 +1268,18 @@ void VoxelTree_EmitInstance(VoxelBuilder *builder, const VoxelMapInstance *inst,
                 builder->lift = VoxelRelief_CellLift(inst, x, y);
                 builder->shift = VoxelRelief_CellShift(inst, x, y);
                 EmitRockMound(builder, x, y, metatileId == 0x20E ? 64u : 0u, 48u);
+                builder->lift = 0.0f;
+                builder->shift = 0.0f;
+            }
+            /* (Shoal Cave's ice rocks: cards (160,48) 0x37D and (176,48) 0x37E, add_rock_cards.py) */
+            else if (inst->secondaryTileset == &gTileset_Cave && (metatileId == 0x37D || metatileId == 0x37E)
+                  && getenv("WJPC_FLAT_FLOOR_ROCKS") == NULL)
+            {
+                builder->lift = VoxelRelief_CellLift(inst, x, y);
+                builder->shift = VoxelRelief_CellShift(inst, x, y);
+                sMoundFloorLit = getenv("WJPC_ICE_ROCKS_FACING_LIT") == NULL;
+                EmitRockMound(builder, x, y, metatileId == 0x37D ? 160u : 176u, 48u);
+                sMoundFloorLit = false;
                 builder->lift = 0.0f;
                 builder->shift = 0.0f;
             }
