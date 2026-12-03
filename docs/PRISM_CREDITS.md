@@ -28,10 +28,9 @@ Nothing reaches players until the whole project is finished and Brennan OKs it (
     (Mega Zygarde) - "Caruban, ace_stryfe, KingOfThe-X-Roads, camiloveso, Mak"; Gen 8/9 resized sprites -
     http404error; full list https://docs.google.com/spreadsheets/d/1T-KC-4XDOeFKq0Z6tfN6Sz4JIlpaK7B8A0lbmBg9fNY.
     Terms on its page: "please give the properly credit". The pack's 2x/3x pictures are shrunk back to 1x (exact).
-  - Shadow Lugia (front and back; no shiny exists in the sheet) by **JoeTEStrikesBack**, "B/W Shadow Lugia & Primal
-    Dialga Sprites (Updated)" (DeviantArt, 2012). Terms: "Feel free to use these for whatever you'd like, just make
-    sure to mention that I made them." The copy Brennan sent had been saved as a JPEG on the way, so it was cleaned
-    (background removed, colours snapped back to 20); nothing redrawn.
+  - (Shadow Lugia: taken out again 2026-12-02 22:38 - "remove shadow lugia as he is not available." - not in the game.)
+  - Female Oinkologne's back and shiny back: "Oinkologne Female gen 4 styled back" by **FishyTheMedic** (DeviantArt):
+    "Free to use, credit appreciated." (drawn at 2x, halved). PokeAPI had only her front.
 
 ## Pokémon cries (the same option) - P4 (Brennan 2026-11-29: "Showdown's for all")
 - **PokéAPI cries, "latest" set** (github.com/PokeAPI/cries `cries/pokemon/latest`, pinned commit in
@@ -77,23 +76,28 @@ pixels untouched except where a sheet came saved as JPEG (cleaned: background of
 - **Ethan, Lyra, Lucas, Dawn**: Pokémon HeartGold/SoulSilver "Trainers (Back)", ripped by **MufasaKong** (The Spriters
   Resource): "No credits needed." (Lucas and Dawn: their Diamond/Pearl backs, on the same sheet.)
 - **Brendan**: "Brendan Back Sprite BW Style" by **Wolfang62** (DeviantArt); drawn at 2x, halved.
-- **Calem**: Calem sprite sheet by **Tebited15** (uploaded to DeviantArt by mohammadataya, "Pokemon Trainer Calem By
-  Tedbited15 Updated").
+- **Calem**: "Pokemon Trainer Calem By Tedbited15 Updated" (DeviantArt): overworld and trainer sprites by **tedbited15**,
+  the battle (back) and VS sprites added by **MohammadAtaya**; "Give credit to tedbited15 if used."
 - **Elio**: "Pokémon Ultra Moon" Elio sheet by **JrFort** (signed on the sheet); the copy sent was JPEG - cleaned.
 - **Selene**: "Pokémon Sun/Moon Trainer Moon Sprite" by **Mid117** (DeviantArt): "Made by Mid117. Give credit if used."
   (row with dark hair and light skin, as the game's Selene front).
 - **Victor**: "Victor Sprite Pokemon GBA" by **Zatozhi** (DeviantArt): "trainer victor sprite by mid117 backsprites and
   ow sprites by me" - the back pictures are Zatozhi's; JPEG copy - cleaned.
+- **Gloria**: "Female trainer backsprite" by **paradigmi** (DeviantArt): "Feel free to use and edit." (an edit of
+  Black 2/White 2's female back; 4 frames drawn at 2x, halved). Brennan 2026-12-02: "for gloria, use one that hasnt
+  been used."
 - **May**: "Pokemon BW- May Trainer Back" by **luckygirl88** (DeviantArt): "I used the female hero and did all the
   editing my own." One pose. JPEG copy - cleaned.
 - Waiting for Brennan's pick (not in the game): Red - EBDX's Red back (EBDX credits: Luka S.J. et al.; Tebited15 made
   the B/W-style Red) or "RED pkmn black and white style" by **Tebited15** ("the complete sprite sheet of red in B W
   style edited from the original sheet"); Serena - "Serena sprite GBA" by **DestvoL** ("back sprite from Ayrafeneres").
 
-- **Copycat** (trainer picture, P5): kimba616, "HGSS Kris Sprites" (DeviantArt) - the small full-body picture,
-  cleaned (the copy sent was JPEG). Brennan 2026-12-02: "use the far left trainer sprite for the Foe for Copycat".
-- **Sis and Bro (Kanto)** and **swimming triathlete (female)**: pictures Brennan sent 2026-12-02 21:01 (Sis and Bro:
-  artist not named yet; the swimmer: taken as Showdown's swimmerf-gen6 by kyledove - asked to confirm).
+- **Copycat** (trainer picture, P5): **Kimba616**, "HGSS Kris Sprites" (DeviantArt): "Anyone can use these however
+  they'd like, but please please please! Give me credit!" - the small full-body picture, cleaned (the copy sent was JPEG). Brennan 2026-12-02: "use the far left trainer sprite for the Foe for Copycat".
+- **Sis and Bro (Kanto)**: the Ruby/Sapphire/Emerald Sis and Bro sprite (Nintendo/Game Freak; Brennan's credit link:
+  Bulbapedia's "Sis & Bro (Trainer class)" page) - pixel for pixel the game's own Hoenn Sis and Bro picture.
+- **Swimming triathlete (female)**: the 80x80 swimmer Brennan sent 2026-12-02 21:01, taken as Showdown's swimmerf-gen6
+  by kyledove (asked to confirm).
 
 ## Player overworld sprites (the same option) - P5 (Brennan 2026-12-02: "Yes use the DiegoWT, start on those don't drop a color")
 - **DiegoWT** - "OW PACK v2" (DeviantArt 951055802), "B2W2 Protagonists": Nate and Rosa walking, running, bike,

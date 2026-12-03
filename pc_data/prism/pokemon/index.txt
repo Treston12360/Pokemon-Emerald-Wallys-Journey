@@ -366,8 +366,6 @@ sx~lucario_mega_z 96 96 1 0
 sx~lucario_mega_z-b 96 96 1 0
 sx~lucario_mega_z-b-s 96 96 1 0
 sx~lucario_mega_z-s 96 96 1 0
-sx~lugia_shadow 96 128 1 0
-sx~lugia_shadow-b 96 128 1 0
 sx~magearna_mega 96 96 1 0
 sx~magearna_mega-b 96 96 1 0
 sx~magearna_mega-b-s 96 96 1 0
@@ -397,6 +395,8 @@ sx~naclstack-b 96 96 1 0
 sx~naclstack-b-s 96 96 1 0
 sx~naclstack-s 96 96 1 0
 sx~oinkologne_f 96 96 1 0
+sx~oinkologne_f-b 96 96 1 0
+sx~oinkologne_f-b-s 96 96 1 0
 sx~pawmo 96 96 1 0
 sx~pawmo-b 96 96 1 0
 sx~pawmo-b-s 96 96 1 0

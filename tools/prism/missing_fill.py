@@ -3,7 +3,7 @@
 day-2 review: the 112 PokeAPI pictures "Use them."; Furfrou "use the 3D ones if you cant find any pixel art" - his
 Gen 9 Pack has pixel art; Shadow Lugia and Mega Zygarde from the files he sent).
 
-usage: python3 -I tools/prism/missing_fill.py REPO POKEAPI_FILES GEN9_PACK SHADOW_SHEET OUT_DIR
+usage: python3 -I tools/prism/missing_fill.py REPO POKEAPI_FILES GEN9_PACK SHADOW_SHEET OUT_DIR [OINKOLOGNE_F_BACK]
 
   POKEAPI_FILES  tools/prism/pokeapi_missing.py's OUTDIR/files (<species>_front|shiny|back|back_shiny.png, copied
                  from github.com/PokeAPI/sprites sprites/pokemon/versions/generation-v/black-white)
@@ -16,6 +16,8 @@ usage: python3 -I tools/prism/missing_fill.py REPO POKEAPI_FILES GEN9_PACK SHADO
                  away by colour from the cell edges, the faint background-tinted rim dropped, and the rest snapped to
                  20 colours (k-means started from the most different colours so the red eyes keep their own colour).
                  Nothing is drawn.
+  OINKOLOGNE_F_BACK  FishyTheMedic's female Oinkologne back (normal | shiny, 2x) - PokeAPI has only her front.
+  Shadow Lugia is left out (Brennan 2026-12-02 22:38: "remove shadow lugia as he is not available.").
   OUT_DIR        pc_data/prism/pokemon: s x~<species>[-b][-s].png (stem x~<species constant in lower case>, the game
                  looks the stem up in src/platform/prism_bw_names.h written by bw_names.py) + index.txt lines like
                  bw_pack.py's (stem, width, height, frames = 1, 0 ms). tools/prism/bw_fetch.sh copies them into
@@ -100,7 +102,7 @@ def clean_jpeg(sheet, box, n=20):
     return Image.fromarray(o)
 
 
-def main(repo, pokeapi, pack, shadow, out):
+def main(repo, pokeapi, pack, shadow, out, oink=None):
     os.makedirs(out, exist_ok=True)
     index, notes = [], []
     for c in missing_list(repo):
@@ -113,15 +115,23 @@ def main(repo, pokeapi, pack, shadow, out):
                     pics[suf] = shrink(f, k)
             src = 'Gen 9 Pack ' + PACK[c]
         elif c == 'SPECIES_LUGIA_SHADOW':
-            pics[''] = clean_jpeg(shadow, (624, 4, 720, 132))
-            pics['-b'] = clean_jpeg(shadow, (624, 136, 720, 264))
-            src = 'JoeTEStrikesBack (cleaned)'
+            # Brennan 2026-12-02 22:38: "remove shadow lugia as he is not available." (not in the game)
+            notes.append('%s: left out (not in the game)' % c)
+            continue
         else:
             for kind, folder, suf, k in KINDS:
                 f = os.path.join(pokeapi, '%s_%s.png' % (c[len('SPECIES_'):].lower(), kind))
                 if os.path.exists(f):
                     pics[suf] = Image.open(f).convert('RGBA')
             src = 'PokeAPI'
+            if c == 'SPECIES_OINKOLOGNE_F' and oink and os.path.exists(oink):
+                # PokeAPI has only her front: her back and shiny back from FishyTheMedic's "Oinkologne Female gen 4
+                # styled back" (DeviantArt, "Free to use, credit appreciated."; Brennan sent it 2026-12-02): normal and
+                # shiny side by side, each 96x96 drawn at 2x (halved)
+                b = shrink(oink, 2)
+                pics['-b'] = b.crop((0, 0, 96, 96))
+                pics['-b-s'] = b.crop((96, 0, 192, 96))
+                src = 'PokeAPI + FishyTheMedic'
         if '' not in pics:
             notes.append('%s: nothing found' % c)
             continue
@@ -138,4 +148,4 @@ def main(repo, pokeapi, pack, shadow, out):
 
 
 if __name__ == '__main__':
-    main(*sys.argv[1:6])
+    main(*sys.argv[1:7])

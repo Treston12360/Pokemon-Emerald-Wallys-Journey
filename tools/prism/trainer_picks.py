@@ -160,7 +160,7 @@ pick('copycat', 'kris', KRIS_BOX, 'kimba616 (DeviantArt, "HGSS Kris Sprites"; Br
 #    taken for the swimming female triathlete (the swimmerf-gen6 he was asked to download - asked to confirm).
 #    Copycat: "use the far left trainer sprite for the Foe for Copycat, dont use the others." (= the one already used;
 #    the sheet is kimba616's "HGSS Kris Sprites" on DeviantArt).
-pick('sis_and_bro_frlg', 'file', 'sisbro/sis_and_bro.png', 'artist not named (Brennan sent it 2026-12-02)', 'ask Brennan')
+pick('sis_and_bro_frlg', 'file', 'sisbro/sis_and_bro.png', 'Nintendo/Game Freak (the Ruby/Sapphire/Emerald Sis and Bro sprite; Brennan: Bulbapedia)', 'official sprite')
 pick('swimming_triathlete_f', 'file', 'swimmer/swimmer_f.png', 'kyledove (Showdown swimmerf-gen6, as Brennan sent it)',
      'Pokemon Showdown trainer sprites: "Credit must be given to the appropriate artist ... DO NOT EDIT without permission."')
 

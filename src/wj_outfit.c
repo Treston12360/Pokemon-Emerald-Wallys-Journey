@@ -110,13 +110,13 @@ extern const struct TrainerBackPicInfo gWJOutfitBackPics[WJ_OUTFIT_COUNT];
 // Project Prism (Brennan 2026-12-02, day-3 review): Nate, Rosa and Elio come back - their back pictures
 // from the sheets he sent are drawn by prism_bw.c with both Sprites settings ("thats fine"); Selene and
 // Victor too, from the back pictures he sent the same evening. "get rid of Leaf, Juliana, Florian": out of
-// the Outfit Case. Gloria: still no back picture.
+// the Outfit Case. Gloria (22:38): "for gloria, use one that hasnt been used." - paradigmi's female
+// trainer back, drawn by prism_bw.c with both settings - so she is shown again too.
 static bool32 WJ_OutfitHidden(u32 outfit)
 {
     switch (outfit)
     {
     case WJ_OUTFIT_LEAF:
-    case WJ_OUTFIT_GLORIA:
     case WJ_OUTFIT_FLORIAN:
     case WJ_OUTFIT_JULIANA:
         return TRUE;

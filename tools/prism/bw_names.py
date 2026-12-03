@@ -115,8 +115,10 @@ def main(repo, gen5, out_h, out_md, aliases=False):
         return None
 
     rows, missing = [], []
+    # not in the game: no picture wanted (Brennan 2026-12-02 22:38: "remove shadow lugia as he is not available.")
+    LEFT_OUT = {'SPECIES_LUGIA_SHADOW'}
     for c, v in consts:
-        if v == 0 or c in ('SPECIES_EGG', 'SPECIES_NONE') or c.endswith('_START') or c.endswith('_END'):
+        if v == 0 or c in ('SPECIES_EGG', 'SPECIES_NONE') or c.endswith('_START') or c.endswith('_END') or c in LEFT_OUT:
             continue
         r = resolve(c, v)
         if r is None:

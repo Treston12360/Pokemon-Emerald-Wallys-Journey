@@ -2302,3 +2302,30 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   EBDX's Red and Leaf back pictures - "whatever you think is best" (Red: EBDX's; Leaf is out of the Outfit Case); VS
   screens - "nah dont do them". 21:33: "let me know what else is left after it all, put it in a review of whats left and
   ill review that." (Day-4 review page has a "What is left" table.)
+- 2026-12-02 22:38 Brennan, Project Prism: "for gloria, use one that hasnt been used." (paradigmi's female trainer back,
+  sent with the message - Gloria shown in the Outfit Case again); "remove shadow lugia as he is not available."; links
+  for the pictures he sent: female Oinkologne back (FishyTheMedic), female trainer back (paradigmi), BackSprites
+  (seiyouh); and the Kris (Kimba616) and Calem (MohammadAtaya / tedbited15) pages.
+- 2026-12-02 22:42 Brennan: "for sis and bro credit https://bulbapedia.bulbagarden.net/wiki/Sis_%26_Bro_(Trainer_class)"
+  (his picture is pixel for pixel the game's own Ruby/Sapphire/Emerald Sis and Bro sprite - credited to Nintendo/Game
+  Freak).
+- 2026-12-02 22:3x-22:47 (comments on the Prism day-4 review page) Brennan, Project Prism:
+  - Serena (DestvoL's GBA back): "use it only for Black/White".
+  - May (luckygirl88, one pose): "keep the games May back".
+  - Elio (Ultra Moon outfit on the back): "fine". Selene and Victor in the Outfit Case: "okay thats fine". Leaf out
+    (a save wearing Leaf loads as May): "thats fine."
+  - Female swimmer = Showdown's swimmerf-gen6 (kyledove): "yes, and will send in a message." Originals: "sent in
+    messages."
+  - Lucas (Black/White back): "lucas sprite is way too forward."
+  - Ethan: "prefer the today ethan back sprite." Brendan: "keep today sprite not now sprite."
+  - Calem: "keep todays color, the grey." (the Outfit Case colours on the new back)
+  - The sheet of all back pictures: "dont use this she has no arms." (May, sheet 2) and four notes on sheet 1 "has no
+    arms starting out" / "has no arms" (the only four there with no arms in the first pose: Nate, Rosa, Hilbert,
+    Hilda - asked to confirm and what to do instead).
+- 2026-12-02 22:49 Brennan: "i have also updated the Hoenn 3D review, annotate this within Project QA, then whenever i
+  tell you to work on Project QA you will overlook the Hoenn 3D Review and make those changes, with before/after just
+  like you provided in the reviews." (Written in docs/qa/HOENN_3D_REVIEW.md on the qa branch.)
+- 2026-12-02 22:54 Brennan: "i am going to bed, continue on what you are working on rest of Project Prism, providing me
+  a review of whatever else is needed. if you finish to the point of needing questions answered with Project Prism,
+  move over to Project QA and overlook the Hoenn 3D review i put comments and answers into and fix them providing me a
+  new review with the fixes and whats left."

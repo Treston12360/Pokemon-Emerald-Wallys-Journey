@@ -18,6 +18,7 @@ usage: python3 -I tools/prism/outfit_backs.py REPO BACKS_DIR OUT_DIR [CANDIDATES
     red_back_ebdx.png                     Red's Black/White-style back from Elite Battle: DX (Luka S.J.; the B/W-style Red
                                           by Tebited15), from Brennan's EBDX.zip: 5 frames drawn at 2x (halved). Brennan
                                           2026-12-02 on the Red/Leaf backs: "whatever you think is best"
+    gloria_female_trainer_paradigmi.png   "Female trainer backsprite" by paradigmi (DeviantArt): 4 frames at 2x (halved)
     victor_gba_zatozhi.png                Victor, back sprites by Zatozhi (front by Mid117): 2 back poses, GBA size;
                                           saved as JPEG on the way
     hilda_may_luckygirl88.png             May back, Black/White style, luckygirl88: one pose ("I only did one frame
@@ -224,7 +225,14 @@ def red():
     return cells([a[:, k * 80:(k + 1) * 80] for k in range(5)])
 
 
-OUTFITS = {'red': red, 'nate': lambda: b2w2(0, 0), 'rosa': lambda: b2w2(0, 1), 'hilbert': lambda: bw(0, 0),
+def gloria():
+    # Brennan 2026-12-02 22:38: "for gloria, use one that hasnt been used." - paradigmi's "Female trainer backsprite"
+    # ("Feel free to use and edit."; an edit of Black 2/White 2's female back), 4 frames drawn at 2x (halved)
+    a = halve(rgba('gloria_female_trainer_paradigmi.png'))
+    return cells([a[:, k * 80:(k + 1) * 80] for k in range(4)])
+
+
+OUTFITS = {'red': red, 'gloria': gloria, 'nate': lambda: b2w2(0, 0), 'rosa': lambda: b2w2(0, 1), 'hilbert': lambda: bw(0, 0),
            'hilda': lambda: bw(0, 1), 'ethan': lambda: hgss(0, 0), 'lyra': lambda: hgss(0, 1),
            'lucas': lambda: hgss(4, 1), 'dawn': lambda: hgss(5, 0), 'brendan': brendan, 'calem': calem,
            'elio': elio, 'selene': selene, 'victor': victor, 'may': may}

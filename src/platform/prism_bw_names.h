@@ -1436,7 +1436,6 @@ static const struct { u16 species; u8 flags; const char *name; } sPrismBwNames[]
     {SPECIES_TERAPAGOS_TERASTAL, 0, "terapagos-oterastal"},
     {SPECIES_TERAPAGOS_STELLAR, 0, "terapagos-ostellar"},
     {SPECIES_PECHARUNT, 0, "pecharunt"},
-    {SPECIES_LUGIA_SHADOW, 0, "x~lugia_shadow"},
     {SPECIES_MOTHIM_SANDY, 0, "mothim"},
     {SPECIES_MOTHIM_TRASH, 0, "mothim"},
     {SPECIES_SCATTERBUG_POLAR, 0, "scatterbug"},

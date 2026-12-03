@@ -146,7 +146,7 @@ dunc 12 | file 2 | kris 1 | kyle 45 | pair 1 | sd 26 | sheet 13 | smog 57
 | cool_couple_frlg | sd | youngcouple | Nintendo/Game Freak (official; no artist listed) | copied | Pokemon Showdown trainer sprites: "Credit must be given to the appropriate artist ... DO NOT EDIT without permission." |
 | young_couple_frlg | smog | canonical/trainers/gen4/diamond-pearl/Young_Couple.png | Nintendo/Game Freak (official DS Gen 4) | copied | Pokemon Diamond/Pearl / HeartGold/SoulSilver (Nintendo/Game Freak), via smogon/sprites |
 | crush_kin_frlg | dunc | crushkin | duncapham | copied | duncapham (DeviantArt): "It's free to use, but remember to credit me" |
-| sis_and_bro_frlg | file | sisbro/sis_and_bro.png | artist not named (Brennan sent it 2026-12-02) | copied | ask Brennan |
+| sis_and_bro_frlg | file | sisbro/sis_and_bro.png | Nintendo/Game Freak (the Ruby/Sapphire/Emerald Sis and Bro sprite; Brennan: Bulbapedia) | copied | official sprite |
 | professor_oak_frlg | sd | oak | kyledove | copied | Pokemon Showdown trainer sprites: "Credit must be given to the appropriate artist ... DO NOT EDIT without permission." |
 | rocket_grunt_f_frlg | smog | canonical/trainers/gen4/heartgold-soulsilver/Rocket_Grunt~F.png | Nintendo/Game Freak (official DS Gen 4) | copied | Pokemon Diamond/Pearl / HeartGold/SoulSilver (Nintendo/Game Freak), via smogon/sprites |
 | psychic_f_frlg | smog | canonical/trainers/gen5/black-white/Psychic~F.png | Nintendo/Game Freak (official BW/B2W2, same class) | copied | Pokemon Black/White / Black 2/White 2 (Nintendo/Game Freak), via smogon/sprites |
