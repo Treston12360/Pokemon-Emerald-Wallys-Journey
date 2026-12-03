@@ -68,10 +68,32 @@ Every picture, its file, artist and terms: docs/prism_reports/2026-12-01_trainer
 
 ## Player battle back pictures (the same option) - P5 (Brennan 2026-12-02: question 6 "Let's try and find back
 ## pictures for the player outfits"; "show them again" for Nate and Rosa)
-- **Nate and Rosa**: Pokémon Black 2/White 2 "Trainers (Back)" sheet, ripped by **redblueyellow** (The Spriters
-  Resource): "Ripped by redblueyellow. No credit needed." (credited anyway). Brennan sent it 2026-12-02. The three
-  assembled poses of each panel cut out as they are (tools/prism/outfit_backs.py -> pc_data/prism/backs/p~nate.png,
-  p~rosa.png).
+All made by tools/prism/outfit_backs.py -> pc_data/prism/backs/p~<outfit>.png from sheets Brennan sent 2026-12-02;
+pixels untouched except where a sheet came saved as JPEG (cleaned: background off, colours snapped back; nothing drawn).
+- **Nate, Rosa**: Pokémon Black 2/White 2 "Trainers (Back)", ripped by **redblueyellow** (The Spriters Resource):
+  "Ripped by redblueyellow. No credit needed." (credited anyway).
+- **Hilbert, Hilda**: Pokémon Black/White "Trainers (Back)", ripped by **Barubary** (The Spriters Resource): "No need
+  for credit, but don't claim as your own."
+- **Ethan, Lyra, Lucas, Dawn**: Pokémon HeartGold/SoulSilver "Trainers (Back)", ripped by **MufasaKong** (The Spriters
+  Resource): "No credits needed." (Lucas and Dawn: their Diamond/Pearl backs, on the same sheet.)
+- **Brendan**: "Brendan Back Sprite BW Style" by **Wolfang62** (DeviantArt); drawn at 2x, halved.
+- **Calem**: Calem sprite sheet by **Tebited15** (uploaded to DeviantArt by mohammadataya, "Pokemon Trainer Calem By
+  Tedbited15 Updated").
+- **Elio**: "Pokémon Ultra Moon" Elio sheet by **JrFort** (signed on the sheet); the copy sent was JPEG - cleaned.
+- **Selene**: "Pokémon Sun/Moon Trainer Moon Sprite" by **Mid117** (DeviantArt): "Made by Mid117. Give credit if used."
+  (row with dark hair and light skin, as the game's Selene front).
+- **Victor**: "Victor Sprite Pokemon GBA" by **Zatozhi** (DeviantArt): "trainer victor sprite by mid117 backsprites and
+  ow sprites by me" - the back pictures are Zatozhi's; JPEG copy - cleaned.
+- **May**: "Pokemon BW- May Trainer Back" by **luckygirl88** (DeviantArt): "I used the female hero and did all the
+  editing my own." One pose. JPEG copy - cleaned.
+- Waiting for Brennan's pick (not in the game): Red - EBDX's Red back (EBDX credits: Luka S.J. et al.; Tebited15 made
+  the B/W-style Red) or "RED pkmn black and white style" by **Tebited15** ("the complete sprite sheet of red in B W
+  style edited from the original sheet"); Serena - "Serena sprite GBA" by **DestvoL** ("back sprite from Ayrafeneres").
+
+- **Copycat** (trainer picture, P5): kimba616, "HGSS Kris Sprites" (DeviantArt) - the small full-body picture,
+  cleaned (the copy sent was JPEG). Brennan 2026-12-02: "use the far left trainer sprite for the Foe for Copycat".
+- **Sis and Bro (Kanto)** and **swimming triathlete (female)**: pictures Brennan sent 2026-12-02 21:01 (Sis and Bro:
+  artist not named yet; the swimmer: taken as Showdown's swimmerf-gen6 by kyledove - asked to confirm).
 
 ## Player overworld sprites (the same option) - P5 (Brennan 2026-12-02: "Yes use the DiegoWT, start on those don't drop a color")
 - **DiegoWT** - "OW PACK v2" (DeviantArt 951055802), "B2W2 Protagonists": Nate and Rosa walking, running, bike,

@@ -374,3 +374,18 @@ own Gen 4/5-style art), asked whether the back pictures stay Showdown's (picture
   choice (A port EBDX's 54 / B only ball bursts + status effects / C leave), Red/Leaf backs yes/no, VS screens.
 - Team Aqua's Asset Repo feature branches: the BW items (BW Battle UI, BW Summary Screen, Gen 5ish Party Menu) are
   already in the game; nothing for move animations.
+
+## 2026-12-02 night: day-3 comments and the pictures Brennan sent at 21:01 (day-4 review page)
+- Done: back pictures for 15 outfits (pc_data/prism/backs via tools/prism/outfit_backs.py; prism_bw.c PlayerBack():
+  the frame follows the game's throw step; 64x64 frames 1:1; others at the one trainer scale); Nate, Rosa, Elio, Selene,
+  Victor back in the Outfit Case, their back pictures shown with Sprites on Now too (OwnBackMissing); Leaf, Juliana,
+  Florian hidden (wj_outfit.c WJ_OutfitHidden); Sis and Bro (Kanto) = his 64x64 picture (drawn 1:1: trainer pictures of
+  64x64 count as GBA size); swimming female triathlete = the 80x80 swimmer he sent; Red's back = EBDX's ("whatever you
+  think is best"); move animations left as they are; no VS screens. Test command `outfitcase` (sdl2.c).
+- Waiting for him (day-4 page): Serena (DestvoL's GBA back or today's), May's one pose, Elio's Ultra Moon outfit vs
+  his Sun/Moon front, Selene/Victor in the Outfit Case, Leaf removal, credits (Sis and Bro artist; swimmer =
+  swimmerf-gen6?), originals of the JPEG-damaged pictures.
+- What is left (also on the day-4 page): Gloria back; overworld sprites for the other outfits (Hilbert/Hilda next) and
+  for NPCs; Nate/Rosa fishing; the field move pop-up and Elite Four VS picture; shiny Shadow Lugia and female
+  Oinkologne's back; the full check (P7) and his OK. Note: Black-White back pictures and overworld sprites use the
+  artists' colours, not the Outfit Case colour choices.

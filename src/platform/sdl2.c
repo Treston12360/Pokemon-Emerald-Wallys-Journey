@@ -948,6 +948,14 @@ static bool TestStep(void)
             }
             continue;
         }
+        if (!strcmp(cmd, "outfitcase"))
+        {
+            // outfitcase (test aid, Project Prism - Brennan 2026-12-02 day-3 review: which outfits the Outfit Case
+            // offers): opens the outfit menu as using the Outfit Case does (WallyJourney_EventScript_OutfitCase)
+            extern const u8 WallyJourney_EventScript_OutfitCase[];
+            ScriptContext_SetupScript(WallyJourney_EventScript_OutfitCase);
+            continue;
+        }
         if (!strcmp(cmd, "scene"))
         {
             // scene hatch SLOT | trade SLOT | hof | starter (test aids, Project Prism P2b - Brennan 2026-12-02 "Should be

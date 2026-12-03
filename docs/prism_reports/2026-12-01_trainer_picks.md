@@ -1,6 +1,6 @@
 # Black-White trainer battle pictures - what each uses (157 pictures)
 
-KEEP 2 | dunc 12 | kris 1 | kyle 45 | pair 1 | sd 26 | sheet 13 | smog 57
+dunc 12 | file 2 | kris 1 | kyle 45 | pair 1 | sd 26 | sheet 13 | smog 57
 
 | picture | source | file | artist / credit | how | terms |
 |---|---|---|---|---|---|
@@ -73,7 +73,7 @@ KEEP 2 | dunc 12 | kris 1 | kyle 45 | pair 1 | sd 26 | sheet 13 | smog 57
 | running_triathlete_m | kyle | TRIATHLETE2 | Kyledove | copied (drawn 2x: shown at half size) | Kyledove "ORAS Trainer Class Sprites" (Eevee Expo 853): credit; "please do not edit/recolour/splice my sprites" |
 | running_triathlete_f | dunc | tri1 | duncapham | copied | duncapham (DeviantArt): "It's free to use, but remember to credit me" |
 | swimming_triathlete_m | kyle | TRIATHLETE | Kyledove | copied (drawn 2x: shown at half size) | Kyledove "ORAS Trainer Class Sprites" (Eevee Expo 853): credit; "please do not edit/recolour/splice my sprites" |
-| swimming_triathlete_f | KEEP |  |  | today's picture stays |  |
+| swimming_triathlete_f | file | swimmer/swimmer_f.png | kyledove (Showdown swimmerf-gen6, as Brennan sent it) | copied | Pokemon Showdown trainer sprites: "Credit must be given to the appropriate artist ... DO NOT EDIT without permission." |
 | dragon_tamer | kyle | DRAGONTAMER | Kyledove | copied (drawn 2x: shown at half size) | Kyledove "ORAS Trainer Class Sprites" (Eevee Expo 853): credit; "please do not edit/recolour/splice my sprites" |
 | ninja_boy | kyle | NINJABOY | Kyledove | copied (drawn 2x: shown at half size) | Kyledove "ORAS Trainer Class Sprites" (Eevee Expo 853): credit; "please do not edit/recolour/splice my sprites" |
 | battle_girl | kyle | BATTLEGIRL | Kyledove | copied (drawn 2x: shown at half size) | Kyledove "ORAS Trainer Class Sprites" (Eevee Expo 853): credit; "please do not edit/recolour/splice my sprites" |
@@ -146,7 +146,7 @@ KEEP 2 | dunc 12 | kris 1 | kyle 45 | pair 1 | sd 26 | sheet 13 | smog 57
 | cool_couple_frlg | sd | youngcouple | Nintendo/Game Freak (official; no artist listed) | copied | Pokemon Showdown trainer sprites: "Credit must be given to the appropriate artist ... DO NOT EDIT without permission." |
 | young_couple_frlg | smog | canonical/trainers/gen4/diamond-pearl/Young_Couple.png | Nintendo/Game Freak (official DS Gen 4) | copied | Pokemon Diamond/Pearl / HeartGold/SoulSilver (Nintendo/Game Freak), via smogon/sprites |
 | crush_kin_frlg | dunc | crushkin | duncapham | copied | duncapham (DeviantArt): "It's free to use, but remember to credit me" |
-| sis_and_bro_frlg | KEEP |  |  | today's picture stays |  |
+| sis_and_bro_frlg | file | sisbro/sis_and_bro.png | artist not named (Brennan sent it 2026-12-02) | copied | ask Brennan |
 | professor_oak_frlg | sd | oak | kyledove | copied | Pokemon Showdown trainer sprites: "Credit must be given to the appropriate artist ... DO NOT EDIT without permission." |
 | rocket_grunt_f_frlg | smog | canonical/trainers/gen4/heartgold-soulsilver/Rocket_Grunt~F.png | Nintendo/Game Freak (official DS Gen 4) | copied | Pokemon Diamond/Pearl / HeartGold/SoulSilver (Nintendo/Game Freak), via smogon/sprites |
 | psychic_f_frlg | smog | canonical/trainers/gen5/black-white/Psychic~F.png | Nintendo/Game Freak (official BW/B2W2, same class) | copied | Pokemon Black/White / Black 2/White 2 (Nintendo/Game Freak), via smogon/sprites |
@@ -160,4 +160,4 @@ KEEP 2 | dunc 12 | kris 1 | kyle 45 | pair 1 | sd 26 | sheet 13 | smog 57
 | lady_frlg | smog | canonical/trainers/gen5/black-white/Lady.png | Nintendo/Game Freak (official BW/B2W2, same class) | copied | Pokemon Black/White / Black 2/White 2 (Nintendo/Game Freak), via smogon/sprites |
 | painter_frlg | dunc | painter | duncapham | copied | duncapham (DeviantArt): "It's free to use, but remember to credit me" |
 | janine | sheet | 106 | Nintendo/Game Freak (official B2W2), rip redblueyellow | cut out of panel 106 | Pokemon Black 2/White 2 trainer sheet, ripped by redblueyellow (The Spriters Resource; "No credit needed.") |
-| copycat | kris | kris_sheet.png box (161, 211, 204, 285) | artist not named on the sheet (Brennan sent it 2026-12-02) | cut out of the Kris sheet and cleaned (it was JPEG-damaged); nothing redrawn | ask Brennan where it is from |
+| copycat | kris | kris_sheet.png box (161, 211, 204, 285) | kimba616 (DeviantArt, "HGSS Kris Sprites"; Brennan 2026-12-02) | cut out of the Kris sheet and cleaned (it was JPEG-damaged); nothing redrawn | no terms read yet (the page is not reachable from the work machine) |

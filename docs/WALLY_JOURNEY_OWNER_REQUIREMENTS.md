@@ -2287,3 +2287,14 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   what i provided you." Done: day-3 review page and a move-animation pack review page (questions there: EBDX's ~54
   move animations A / only ball bursts and status effects B / leave as is C; EBDX's Red and Leaf back pictures; VS
   screens).
+- 2026-12-02 (comments on the Prism day-3 review page, and his message at 21:01) Brennan, Project Prism:
+  - Copycat: "use the far left trainer sprite for the Foe for Copycat, dont use the others." (The small full-body Kris -
+    already the one used.)
+  - Credits: Kris sheet = kimba616 "HGSS Kris Sprites"; Calem sheet = "Pokemon Trainer Calem By Tedbited15 Updated"
+    (mohammadataya). Originals: Kris (kimba616), Shadow Lugia (shadowgate31 "Shadow Lugia sprites for fangames").
+  - Nate and Rosa (and Elio) with their Black/White back picture also when Sprites is on Now: "thats fine".
+  - Back pictures still missing: "get rid of Leaf, Juliana, Florian" (out of the Outfit Case).
+  - 21:01: "use this for Sis and Bro in prism review - day 3" (a 64x64 Sis and Bro picture) and links for the pictures he
+    sent: Red (Tebited15), May back (luckygirl88), Serena (DestvoL), Moon/Selene (Mid117), Victor (Zatozhi); "i
+    commented on the Prism review day 3, overlook it and ask any questions you have by putting it into a review for me
+    to look at as we have been this is much easier to get fixes done."

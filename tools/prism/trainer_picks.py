@@ -153,7 +153,16 @@ if os.path.exists(os.path.join(SD, 'swimmerf-gen6.png')):
 # the picture is cleaned like Shadow Lugia (tools/prism/missing_fill.py clean_jpeg: background off, 16 colours as the
 # DS's own trainer pictures have); nothing redrawn. KRIS_BOX = the small full-body picture next to the palette dots.
 KRIS_BOX = (161, 211, 204, 285)
-pick('copycat', 'kris', KRIS_BOX, 'artist not named on the sheet (Brennan sent it 2026-12-02)', 'ask Brennan where it is from')
+pick('copycat', 'kris', KRIS_BOX, 'kimba616 (DeviantArt, "HGSS Kris Sprites"; Brennan 2026-12-02)', 'no terms read yet (the page is not reachable from the work machine)')
+
+# 8. Brennan 2026-12-02 21:01 (after the day-3 review): "use this for Sis and Bro in prism review - day 3" - a GBA-size
+#    (64x64) Sis and Bro picture he attached (artist not named: asked); the 80x80 female swimmer he attached with it is
+#    taken for the swimming female triathlete (the swimmerf-gen6 he was asked to download - asked to confirm).
+#    Copycat: "use the far left trainer sprite for the Foe for Copycat, dont use the others." (= the one already used;
+#    the sheet is kimba616's "HGSS Kris Sprites" on DeviantArt).
+pick('sis_and_bro_frlg', 'file', 'sisbro/sis_and_bro.png', 'artist not named (Brennan sent it 2026-12-02)', 'ask Brennan')
+pick('swimming_triathlete_f', 'file', 'swimmer/swimmer_f.png', 'kyledove (Showdown swimmerf-gen6, as Brennan sent it)',
+     'Pokemon Showdown trainer sprites: "Credit must be given to the appropriate artist ... DO NOT EDIT without permission."')
 
 HELD = {'aqua_leader_archie': 'Archie: Showdown archie-gen6 (Brumirage) or archie-usum (kyledove) - Brennan to see both',
         'brendan': 'Brendan: Showdown brendan (hyo-oppa) or brendan-e (kyledove) - Brennan to see both',
@@ -254,6 +263,8 @@ def load(kind, src):
         return im, 'copied'
     if kind == 'sd':
         return Image.open(os.path.join(SD, src + '.png')).convert('RGBA'), 'copied'
+    if kind == 'file':
+        return Image.open(os.path.join(PSRC, src)).convert('RGBA'), 'copied'
     if kind == 'kris':
         import importlib.util
         spec = importlib.util.spec_from_file_location('missing_fill', os.path.join(REPO, 'tools/prism/missing_fill.py'))
@@ -286,7 +297,8 @@ for n in names:
         out = os.path.join(OUT, 't~' + n + '.png')
         if how == 'copied' or how.startswith('copied'):
             path = {'smog': lambda s: os.path.join(U, s), 'kyle': lambda s: os.path.join(KD, s + '.png'),
-                    'dunc': lambda s: os.path.join(DC, s + '.png'), 'sd': lambda s: os.path.join(SD, s + '.png')}[kind](src)
+                    'dunc': lambda s: os.path.join(DC, s + '.png'), 'sd': lambda s: os.path.join(SD, s + '.png'),
+                    'file': lambda s: os.path.join(PSRC, s)}[kind](src)
             im.save(out)   # (as RGBA PNG: palette PNGs with a transparent index read the same everywhere)
         else:
             im.save(out)

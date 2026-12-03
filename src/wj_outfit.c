@@ -105,18 +105,17 @@ EWRAM_DATA u32 gWJFriendBackPicBuf[(sizeof(struct TrainerBackPicInfo) + 3) / 4] 
 extern const struct TrainerFrontPicInfo gWJOutfitFrontPics[WJ_OUTFIT_COUNT];
 extern const struct TrainerBackPicInfo gWJOutfitBackPics[WJ_OUTFIT_COUNT];
 
-// Owner decision 2026-11-02: these eight have no battle back sprite of their own yet, so they
-// stay out of the Outfit Case until real backs exist. A save wearing one goes back to
-// Brendan/May on load.
+// Owner decision 2026-11-02: outfits with no battle back sprite stay out of the Outfit Case until real
+// backs exist. A save wearing a hidden one goes back to Brendan/May on load.
+// Project Prism (Brennan 2026-12-02, day-3 review): Nate, Rosa and Elio come back - their back pictures
+// from the sheets he sent are drawn by prism_bw.c with both Sprites settings ("thats fine"); Selene and
+// Victor too, from the back pictures he sent the same evening. "get rid of Leaf, Juliana, Florian": out of
+// the Outfit Case. Gloria: still no back picture.
 static bool32 WJ_OutfitHidden(u32 outfit)
 {
     switch (outfit)
     {
-    case WJ_OUTFIT_NATE:
-    case WJ_OUTFIT_ROSA:
-    case WJ_OUTFIT_ELIO:
-    case WJ_OUTFIT_SELENE:
-    case WJ_OUTFIT_VICTOR:
+    case WJ_OUTFIT_LEAF:
     case WJ_OUTFIT_GLORIA:
     case WJ_OUTFIT_FLORIAN:
     case WJ_OUTFIT_JULIANA:

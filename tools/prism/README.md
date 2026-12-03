@@ -212,12 +212,16 @@ coverage report's animated count reads 0. Report: docs/prism_reports/2026-12-02_
 new_N.png (the game's own front | new front | new back) and furfrou_choice.png (game | PokeAPI 3D | Gen 9 Pack).
 
 ## outfit_backs.py - the player outfits' Black-White battle back pictures (P5, 2026-12-02)
-    python3 -I tools/prism/outfit_backs.py BACKS_DIR pc_data/prism/backs
-BACKS_DIR = the back sheets Brennan sent (work machine: /home/claude/prism_src/backs). Writes p~<outfit>.png (three
-poses side by side: standing, ball raised, throw) + index.txt. prism_bw.c PlayerBack() shows them over the player's own
-back sprite, the pose following the game's frame (Hoenn-style frames 0..3 -> poses 1 1 2 0, Kanto-style 0..4 ->
-0 1 1 2 2), at the one trainer scale (80 -> 64), top on the game's top. So far: Nate, Rosa (B2W2 sheet). Test:
-tests/t_back_nate.txt / t_back_rosa.txt (state outfit 0 10|11, a trainer battle, a shot every 3 frames).
+    python3 -I tools/prism/outfit_backs.py . BACKS_DIR pc_data/prism/backs [CANDIDATES_DIR]
+BACKS_DIR = the back sheets Brennan sent (work machine: /home/claude/prism_src/backs; the list and how each is cut is
+at the top of the script). Writes p~<outfit>.png (the throw frames side by side) + index.txt; CANDIDATES_DIR gets the
+pictures still waiting for his pick (Red, Serena). prism_bw.c PlayerBack() shows them over the player's own back
+sprite, the frame following the game's throw step (5 frames: the GBA/HGSS throw; 4; 3: Black/White standing / ball
+raised / throw; 2; 1), 64x64 frames 1:1 like the game's own, others at the one trainer scale (80 -> 64), top on the
+game's top. Outfits with no back sprite of their own (Nate, Rosa, Elio, Selene, Victor, Gloria) show it with Sprites
+on Now too. 14 outfits so far. Tests: tests/t_back_<outfit>.txt (state outfit 0 ID, a trainer battle, a shot every 3
+frames); EXTRA=WJPC_PRISM=0 for the Now setting. tests/t_outfitcase.txt (test command `outfitcase`: the outfit menu,
+RIGHT through every outfit offered).
 
 ## bw_fetch.sh - fetch smogon/sprites at the pinned commit and pack it into build/prism/gen5
 Run from the repo root before tools/pc/make_package.sh, which copies build/prism/gen5 into the game as prism/gen5.
