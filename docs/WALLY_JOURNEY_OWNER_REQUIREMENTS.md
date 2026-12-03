@@ -2180,3 +2180,16 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   "Building still needs fixed on left side."; Victor/Gloria running "C" - "This needs to be in project Prism review not
   project QA review."
 
+- 2026-12-03 17:19 (Project QA) Brennan: "in the newest review after you overlook my comments, add a feature to where i
+  can put a red box on any photo within the review so i can point out what needs fixing." and "all trees trunks needs
+  to revert back to the original, the second ground layer in the forest is the main fix here." 17:20: "also add in a
+  check in Project QA, the shadows for all the signs around the region look way to dark like overly shadowed."
+  His Hoenn 3D review part 2 answers: woods crowns "C" - "all the trunks need to revert back to the original thats not
+  what i had asked. the trees that did not have trunks need the games original trunks with them."; on the pictures:
+  "all that is needed for change is to remove the second ground layer. revert all trees back to original trunks. this
+  applies to all the ones you changed.", Route 116 "second ground layer needs removed, keep old tree trunks"; Magma
+  Hideout 3F room 2 "O" - "the building on the right, left side of that building needs fixed."; Sky Pillar's top "A"
+  (back floor a level up, real wall and steps - show first); Granite Cave "A" (the sandy slope 3D, ladders left);
+  fountain "good, fountain looks much better"; Secret Base tree "looks good other than the trunk of the secret base
+  tree doesnt look like its there at all, use the original secret base tree for reference."; stairs "abandoned ship
+  deck is still 2D needs to be 3D."

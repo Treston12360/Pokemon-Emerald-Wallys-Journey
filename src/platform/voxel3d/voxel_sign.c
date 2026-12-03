@@ -615,9 +615,17 @@ void VoxelSign_Emit(VoxelBuilder *b, float wx, float wz, float baseY,
     /* (where it stands in the world: on its cell's relief and its map's
      * base, as the builder places it - at the bare height a sign on a
      * raised map was sampled inside the rock and drawn in shadow) */
+    /* Project QA (Brennan 2026-12-03 17:20: "the shadows for all the signs around the region look way to dark like
+     * overly shadowed"): its light was sampled half a tile up in the middle of its cell - inside its own board, which
+     * casts the sun's shadow (VoxelSign_Occludes): every sign was lit as in shade. Sampled over it now, 2.05 tiles up
+     * (a lamp with its head is 2 tall): lit as the ground round it, in a building's or a tree's shadow still dark.
+     * WJPC_SIGN_LIGHT_Y=0.5: as before. */
+    static float sLightY = -1.0f;
+    if (sLightY < 0.0f)
+        sLightY = getenv("WJPC_SIGN_LIGHT_Y") ? (float)atof(getenv("WJPC_SIGN_LIGHT_Y")) : 2.05f;
     if (b->lighting && constant < 0.0f)
         b->lightingConstant = VoxelLighting_Sample(
-            wx + 0.5f, baseY + 0.5f + b->lift + b->base,
+            wx + 0.5f, baseY + sLightY + b->lift + b->base,
             VoxelBuilder_StretchZ(b, wz + 0.5f + b->shift));
     EmitSign(b, wx, wz, baseY, m, depthPixels, shade);
     b->lightingConstant = constant;
