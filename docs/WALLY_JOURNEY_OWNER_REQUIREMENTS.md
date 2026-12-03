@@ -2298,3 +2298,7 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
     sent: Red (Tebited15), May back (luckygirl88), Serena (DestvoL), Moon/Selene (Mid117), Victor (Zatozhi); "i
     commented on the Prism review day 3, overlook it and ask any questions you have by putting it into a review for me
     to look at as we have been this is much easier to get fixes done."
+- 2026-12-02 (comments on the Prism move-animation pack review) Brennan: move animations - "leave them how they are.";
+  EBDX's Red and Leaf back pictures - "whatever you think is best" (Red: EBDX's; Leaf is out of the Outfit Case); VS
+  screens - "nah dont do them". 21:33: "let me know what else is left after it all, put it in a review of whats left and
+  ill review that." (Day-4 review page has a "What is left" table.)
