@@ -2164,4 +2164,19 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   Pokemon Centers' roofs, Route 110's cycling road, Rustboro's fountain, hedge tops, Ever Grande's mountain). Read off
   the raw numbers now (WJPC_MODEL_SIDES_OLD=1: as before); in winter those tops now show their snow (his 11-22 rule).
   Asked on the review page whether to keep it everywhere.
+- 2026-12-03 13:36 (Project QA) Brennan: "Overlook the Hoenn 3D review, read my comments and make a new Hoenn 3D Review
+  with the new fixes and any questions you have so I can answer them. Things to make sure to fix: Doubles ground in woods
+  and trees need trunks. Stairs that aren't 3D Magma cave building needs fixed. Fountain rustboro fix. Each question
+  should have their own before/after so I can differentiate them to get a proper fix."
+  His answers and comments on the review page (19:15-19:27 UTC): Route 103 ridge "B" - "Along the north water side." /
+  "Add ridge on this north water line"; the woods' floor "C" (keep the ground everywhere) - "This is wrong. It needs to be
+  ground underneath with the trees having trunks removing the weird shadows.", "Keep the before ground remove the weird
+  shadow and add trunks to the trees.", "There is double ground this needs to be removed and only be the ground and the
+  trees having trunks.", "Remove second ground layer. Should only be the ground then trees with trunks.", Route 116 "The
+  ground is doubled half way up the trees. This needs to be removed and the trees should have trunks." and "One stair is
+  still not 3D"; the solid Secret Base tree "A" (every Secret Base tree like it, Mossdeep's next); the lighting fix "A"
+  (keep it everywhere) - Route 110 "This is good lighting", Petalburg and Ever Grande "Good fix"; Rustboro's fountain
+  "A" (taller: a higher rim and a raised middle with the spout); Magma Hideout 2F room 1's door "Good now", 3F room 2
+  "Building still needs fixed on left side."; Victor/Gloria running "C" - "This needs to be in project Prism review not
+  project QA review."
 
