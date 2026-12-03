@@ -74,6 +74,7 @@ struct PrismRec
     u8 sprite;        // P5 back pictures: the game's sprite showing it (gBattleStruct->trainerSlideSpriteIds)
     u8 hoenn;         // P5 back pictures: the game's frames run Hoenn-style (4: frame 3 standing) or Kanto-style (5)
     u8 poses;         // P5 back pictures: how many frames its picture holds (5, 4, 3, 2 or 1)
+    u16 lay[4];       // P5 back pictures: the Outfit Case's colours per layer (WJ_OutfitLayerColours; 0xFFFF Default)
 };
 static struct PrismRec sRec[PRISM_SUBJECTS];
 static u32 sFailedGen[PRISM_SUBJECTS]; // a subject whose file failed to load: the game's own sprite until it changes
@@ -508,6 +509,8 @@ static const char *const sOutfitBackNames[WJ_OUTFIT_COUNT] = {
     [WJ_OUTFIT_JULIANA] = "juliana",
 };
 
+void WJ_OutfitLayerColours(u16 *out); // src/wj_outfit.c
+
 static bool32 OwnBackMissing(u32 outfit)
 {
     switch (outfit)
@@ -529,13 +532,16 @@ static void PlayerBack(u32 battler)
     u8 sid = gBattleStruct != NULL ? gBattleStruct->trainerSlideSpriteIds[battler] : MAX_SPRITES;
     const struct SpriteFrameImage *img = GetTrainerBackPicImage(TRAINER_PIC_WJ_PLAYER);
     u32 outfit = gSaveBlock3Ptr->wjOutfit;
+    u16 lay[4];
     if (sid >= MAX_SPRITES || !gSprites[sid].inUse || gSprites[sid].images != img || outfit >= WJ_OUTFIT_COUNT)
     {
         if (r->valid && r->back && r->trainer)
             r->valid = FALSE, r->gen = ++sGenCounter;
         return;
     }
-    if (!(r->valid && r->back && r->trainer && r->sprite == sid && r->species == 0x8000 + outfit))
+    WJ_OutfitLayerColours(lay);
+    if (!(r->valid && r->back && r->trainer && r->sprite == sid && r->species == 0x8000 + outfit
+          && memcmp(r->lay, lay, sizeof(lay)) == 0))
     {
         const union AnimCmd *const *anims = gSprites[sid].anims;
         int l, t, rr, bb;
@@ -558,6 +564,7 @@ static void PlayerBack(u32 battler)
         r->sprite = sid;
         memcpy(r->pal, GetTrainerBackPicPalette(TRAINER_PIC_WJ_PLAYER), sizeof(r->pal));
         r->species = 0x8000 + outfit;
+        memcpy(r->lay, lay, sizeof(lay));
         r->l = l, r->t = t, r->r = rr, r->b = bb;
         r->valid = TRUE;
     }
@@ -764,6 +771,65 @@ static SDL_Texture *MakeTexture(SDL_Renderer *rd, SDL_Surface *s, bool white)
     return t;
 }
 
+// P5 back pictures in the Outfit Case's colours (Brennan 2026-12-02, day-4 review, Calem: "keep todays color, the
+// grey."): prism/gen5/p~<outfit>-l.png says each pixel's layer (tools/prism/back_layers.py: grey 80 skin, 160 first
+// colour, 240 second colour, 0 none), and a layer whose colour is picked is recoloured as src/wj_outfit.c ApplyLayers
+// recolours the game's own back sprite: the pixel's shade (its grey next to the brightest of its layer) times the
+// colour. A layer left on Default, or a picture with no layer file, keeps the artist's colours.
+static void RecolourBack(SDL_Surface *sheet, const char *stem, const u16 *lay)
+{
+    char path[600];
+    SDL_Surface *loaded, *mask;
+    u32 white[4] = {1, 1, 1, 1};
+    bool any = false;
+    for (int i = 1; i < 4; i++)
+        any |= lay[i] != 0xFFFF;
+    if (!any)
+        return;
+    snprintf(path, sizeof(path), "%s%s-l.png", PrismDir(), stem);
+    loaded = IMG_Load(path);
+    if (loaded == NULL)
+        return;
+    mask = SDL_ConvertSurfaceFormat(loaded, SDL_PIXELFORMAT_ARGB8888, 0);
+    SDL_FreeSurface(loaded);
+    if (mask == NULL)
+        return;
+    if (mask->w != sheet->w || mask->h != sheet->h || SDL_MUSTLOCK(sheet) || SDL_MUSTLOCK(mask))
+    {
+        SDL_FreeSurface(mask);
+        return;
+    }
+    for (int pass = 0; pass < 2; pass++)
+        for (int y = 0; y < sheet->h; y++)
+        {
+            u32 *row = (u32 *)((u8 *)sheet->pixels + y * sheet->pitch);
+            const u32 *mrow = (const u32 *)((const u8 *)mask->pixels + y * mask->pitch);
+            for (int x = 0; x < sheet->w; x++)
+            {
+                u32 L = (((mrow[x] >> 16) & 255) + 40) / 80, px = row[x];
+                if (L == 0 || L > 3 || (px >> 24) < 128)
+                    continue;
+                u32 r = (px >> 16) & 255, g = (px >> 8) & 255, bl = px & 255;
+                u32 grey = (r * 77 + g * 151 + bl * 28) >> 8;
+                if (pass == 0)
+                {
+                    if (grey > white[L])
+                        white[L] = grey;
+                    continue;
+                }
+                u16 c = lay[L];
+                if (c == 0xFFFF)
+                    continue;
+                u32 cr = (c & 31) * 255 / 31, cg = ((c >> 5) & 31) * 255 / 31, cb = ((c >> 10) & 31) * 255 / 31;
+                r = cr * grey / white[L], g = cg * grey / white[L], bl = cb * grey / white[L];
+                row[x] = (px & 0xFF000000u) | (min(r, 255u) << 16) | (min(g, 255u) << 8) | min(bl, 255u);
+            }
+        }
+    if (getenv("WJPC_PRISM_LOG") != NULL)
+        fprintf(stderr, "[prism] %s recoloured: skin %04X first %04X second %04X\n", stem, lay[1], lay[2], lay[3]);
+    SDL_FreeSurface(mask);
+}
+
 static bool LoadAnim(SDL_Renderer *rd, int b)
 {
     struct PrismAnim *a = &sAnim[b];
@@ -792,6 +858,8 @@ static bool LoadAnim(SDL_Renderer *rd, int b)
         return false;
     }
     SDL_SetSurfaceBlendMode(sheet, SDL_BLENDMODE_NONE);
+    if (rec.trainer && rec.back)
+        RecolourBack(sheet, pic->stem, rec.lay);
     first = SDL_CreateRGBSurfaceWithFormat(0, pic->w, pic->h, 32, SDL_PIXELFORMAT_ARGB8888);
     if (first == NULL)
     {
@@ -1037,6 +1105,11 @@ void Prism_DrawOverlay(SDL_Renderer *rd, const struct PrismFrame *f, SDL_Rect vp
         if (rec.trainer && rec.back)
         {
             k = 64.0 / 80.0; // the one trainer scale (Brennan's "B": the DS's 80 pixels fill the game's 64), top on top
+            // ... unless that leaves its bottom above the game's (Brennan 2026-12-02, day-4 review: "lucas sprite is
+            // way too forward." - the game's Lucas has a tall beret, so top on top lifted the smaller HeartGold/
+            // SoulSilver-style figure off the bottom): then it stands on the game's bottom instead
+            if (rec.t + (a->fy - a->ty) * k < rec.b + 1)
+                gy = rec.b + 1, ancY = a->fy;
             if (a->cw == 64 && a->ch == 64)
             {
                 // a GBA-style back of 64x64 frames: drawn as the game draws its own, frame on frame

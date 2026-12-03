@@ -149,6 +149,14 @@ static void GetLayerColours(u16 *out)
     LayerColoursFrom(gSaveBlock3Ptr->wjOutfitSkin, gSaveBlock3Ptr->wjOutfitColour[0], gSaveBlock3Ptr->wjOutfitColour[1], out);
 }
 
+// Project Prism P5 (src/platform/prism_bw.c): the colours picked in the Outfit Case for each layer (0xFFFF: Default),
+// so the Black-White back pictures are recoloured like the game's own (Brennan 2026-12-02, Calem: "keep todays
+// color, the grey.")
+void WJ_OutfitLayerColours(u16 *out)
+{
+    GetLayerColours(out);
+}
+
 static u32 Grey(u16 c)
 {
     u32 r = c & 31, g = (c >> 5) & 31, b = (c >> 10) & 31;

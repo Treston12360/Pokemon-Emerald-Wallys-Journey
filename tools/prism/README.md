@@ -215,13 +215,24 @@ new_N.png (the game's own front | new front | new back) and furfrou_choice.png (
     python3 -I tools/prism/outfit_backs.py . BACKS_DIR pc_data/prism/backs [CANDIDATES_DIR]
 BACKS_DIR = the back sheets Brennan sent (work machine: /home/claude/prism_src/backs; the list and how each is cut is
 at the top of the script). Writes p~<outfit>.png (the throw frames side by side) + index.txt; CANDIDATES_DIR gets the
-pictures still waiting for his pick (Red, Serena). prism_bw.c PlayerBack() shows them over the player's own back
-sprite, the frame following the game's throw step (5 frames: the GBA/HGSS throw; 4; 3: Black/White standing / ball
-raised / throw; 2; 1), 64x64 frames 1:1 like the game's own, others at the one trainer scale (80 -> 64), top on the
-game's top. Outfits with no back sprite of their own (Nate, Rosa, Elio, Selene, Victor, Gloria) show it with Sprites
-on Now too. 14 outfits so far. Tests: tests/t_back_<outfit>.txt (state outfit 0 ID, a trainer battle, a shot every 3
-frames); EXTRA=WJPC_PRISM=0 for the Now setting. tests/t_outfitcase.txt (test command `outfitcase`: the outfit menu,
-RIGHT through every outfit offered).
+pictures shown for the Red pick. prism_bw.c PlayerBack() shows them over the player's own back sprite, the frame
+following the game's throw step (5 frames: the GBA/HGSS throw; 4; 3: Black/White standing / ball raised / throw; 2;
+1), 64x64 frames 1:1 like the game's own, others at the one trainer scale (80 -> 64), top on the game's top - or on
+the game's bottom when top on top would leave the figure's bottom above the game's (Lucas). Outfits with no back
+sprite of their own (Nate, Rosa, Elio, Selene, Victor, Gloria) show it with Sprites on Now too. 14 outfits (Brendan,
+May and Ethan keep the game's own; Serena's is for Black-White only - she has her own). Tests:
+tests/t_back_<outfit>.txt (state outfit 0 ID, a trainer battle, a shot every 3 frames); EXTRA=WJPC_PRISM=0 for the
+Now setting. tests/t_outfitcase.txt (test command `outfitcase`: the outfit menu, RIGHT through every outfit offered).
+
+## back_layers.py - the back pictures in the Outfit Case's colours (P5, 2026-12-02)
+    python3 -I tools/prism/back_layers.py . pc_data/prism/backs [SHEET.png]
+Run after outfit_backs.py. Writes p~<outfit>-l.png next to each back picture: which pixels take the skin colour, the
+first colour or the second colour picked in the Outfit Case (grey 80 / 160 / 240; 0 keeps the artist's colour). Each
+colour of the new back takes the layer of the nearest colour in the outfit's own picture in the game (its back sprite,
+or its front picture when it has none), with hand-picked fixes at the top of the script (Calem's hair, Gloria's hat
+and sleeves, ...). prism_bw.c RecolourBack() recolours the picture when it loads, as src/wj_outfit.c ApplyLayers
+recolours the game's own sprite (shade times the colour picked). SHEET.png: the game's picture and the new back, as
+drawn and recoloured with test colours (Lime, Purple, skin tone 5), to check the same parts change colour.
 
 ## bw_fetch.sh - fetch smogon/sprites at the pinned commit and pack it into build/prism/gen5
 Run from the repo root before tools/pc/make_package.sh, which copies build/prism/gen5 into the game as prism/gen5.

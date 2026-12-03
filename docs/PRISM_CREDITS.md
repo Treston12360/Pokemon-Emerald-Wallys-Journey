@@ -73,9 +73,13 @@ pixels untouched except where a sheet came saved as JPEG (cleaned: background of
   "Ripped by redblueyellow. No credit needed." (credited anyway).
 - **Hilbert, Hilda**: Pokémon Black/White "Trainers (Back)", ripped by **Barubary** (The Spriters Resource): "No need
   for credit, but don't claim as your own."
-- **Ethan, Lyra, Lucas, Dawn**: Pokémon HeartGold/SoulSilver "Trainers (Back)", ripped by **MufasaKong** (The Spriters
+- **Lyra, Lucas, Dawn**: Pokémon HeartGold/SoulSilver "Trainers (Back)", ripped by **MufasaKong** (The Spriters
   Resource): "No credits needed." (Lucas and Dawn: their Diamond/Pearl backs, on the same sheet.)
-- **Brendan**: "Brendan Back Sprite BW Style" by **Wolfang62** (DeviantArt); drawn at 2x, halved.
+- **Serena** (Sprites on Black-White only - Brennan 2026-12-02: "use it only for Black/White"): "Serena sprite GBA" by
+  **DestvoL** (DeviantArt; "back sprite from Ayrafeneres"); JPEG copy - cleaned.
+- Not used any more (Brennan 2026-12-02, day-4 review, kept the game's own back sprites): Ethan (MufasaKong's
+  HeartGold/SoulSilver sheet), Brendan ("Brendan Back Sprite BW Style" by Wolfang62), May ("Pokemon BW- May Trainer
+  Back" by luckygirl88).
 - **Calem**: "Pokemon Trainer Calem By Tedbited15 Updated" (DeviantArt): overworld and trainer sprites by **tedbited15**,
   the battle (back) and VS sprites added by **MohammadAtaya**; "Give credit to tedbited15 if used."
 - **Elio**: "Pokémon Ultra Moon" Elio sheet by **JrFort** (signed on the sheet); the copy sent was JPEG - cleaned.
@@ -86,11 +90,11 @@ pixels untouched except where a sheet came saved as JPEG (cleaned: background of
 - **Gloria**: "Female trainer backsprite" by **paradigmi** (DeviantArt): "Feel free to use and edit." (an edit of
   Black 2/White 2's female back; 4 frames drawn at 2x, halved). Brennan 2026-12-02: "for gloria, use one that hasnt
   been used."
-- **May**: "Pokemon BW- May Trainer Back" by **luckygirl88** (DeviantArt): "I used the female hero and did all the
-  editing my own." One pose. JPEG copy - cleaned.
-- Waiting for Brennan's pick (not in the game): Red - EBDX's Red back (EBDX credits: Luka S.J. et al.; Tebited15 made
-  the B/W-style Red) or "RED pkmn black and white style" by **Tebited15** ("the complete sprite sheet of red in B W
-  style edited from the original sheet"); Serena - "Serena sprite GBA" by **DestvoL** ("back sprite from Ayrafeneres").
+- **Red**: EBDX's Red back (Elite Battle: DX, Luka S.J. et al.; the Black/White-style Red by **Tebited15**, "RED pkmn
+  black and white style": "the complete sprite sheet of red in B W style edited from the original sheet"); 5 frames
+  drawn at 2x, halved. Brennan 2026-12-02 on the Red/Leaf backs: "whatever you think is best".
+- All of them are recoloured with the colours picked in the Outfit Case (tools/prism/back_layers.py, the same way the
+  game recolours its own back sprites); with "Default" they keep the artists' colours.
 
 - **Copycat** (trainer picture, P5): **Kimba616**, "HGSS Kris Sprites" (DeviantArt): "Anyone can use these however
   they'd like, but please please please! Give me credit!" - the small full-body picture, cleaned (the copy sent was JPEG). Brennan 2026-12-02: "use the far left trainer sprite for the Foe for Copycat".
@@ -100,7 +104,8 @@ pixels untouched except where a sheet came saved as JPEG (cleaned: background of
   by kyledove (asked to confirm).
 
 ## Player overworld sprites (the same option) - P5 (Brennan 2026-12-02: "Yes use the DiegoWT, start on those don't drop a color")
-- **DiegoWT** - "OW PACK v2" (DeviantArt 951055802), "B2W2 Protagonists": Nate and Rosa walking, running, bike,
-  surfing and field-move frames (graphics/prism/ow, made by tools/prism/ow_diegowt.py: shown at the DS's own size,
-  frames put in the game's order, colours unchanged). Terms: "Please, don't forget to give the proper credits, even if
-  you are just using parts of my Overworlds to make yours." Based on Pokémon Black 2/White 2 (Nintendo/Game Freak).
+- **DiegoWT** - "OW PACK v2" (DeviantArt 951055802), "B2W2 Protagonists": Nate and Rosa, and "BW Protagonists":
+  Hilbert and Hilda - walking, running, bike, surfing and field-move frames (graphics/prism/ow, made by
+  tools/prism/ow_diegowt.py: shown at the DS's own size, frames put in the game's order, colours unchanged). Terms:
+  "Please, don't forget to give the proper credits, even if you are just using parts of my Overworlds to make yours."
+  Based on Pokémon Black/White and Black 2/White 2 (Nintendo/Game Freak).

@@ -389,3 +389,16 @@ own Gen 4/5-style art), asked whether the back pictures stay Showdown's (picture
   for NPCs; Nate/Rosa fishing; the field move pop-up and Elite Four VS picture; shiny Shadow Lugia and female
   Oinkologne's back; the full check (P7) and his OK. Note: Black-White back pictures and overworld sprites use the
   artists' colours, not the Outfit Case colour choices.
+
+## 2026-12-02 late night: 22:38 round and the day-4 comments (day-5 review page)
+- 22:38 done (5505eb4d): Gloria = paradigmi's back, back in the Outfit Case; female Oinkologne back (FishyTheMedic);
+  Shadow Lugia left out ("not available"); Kanto Sis and Bro credited to Nintendo/Game Freak (his Bulbapedia link).
+- Day-4 comments done: Serena = DestvoL's back with Sprites on Black-White only; Ethan, Brendan and May keep the
+  game's own back sprites (their Black-White pictures removed); Lucas stands on the game's bottom (prism_bw.c: a back
+  figure that ends above the game's bottom when lined up on its top is lined up on its bottom); **every Black-White
+  back picture now takes the Outfit Case's colours** (Calem: "keep todays color, the grey."; tools/prism/back_layers.py
+  + prism_bw.c RecolourBack, src/wj_outfit.c WJ_OutfitLayerColours). Elio, Selene/Victor, Leaf: his OK.
+- Asked on the day-5 page: the four "has no arms starting out" notes on the back pictures sheet (Nate, Rosa, Hilbert,
+  Hilda - the official Black/White backs; Gloria's new one too): what to do instead.
+- Still waiting: his message with the swimmer credit and the originals ("will send in a message", "sent in messages" -
+  not received in this session yet).

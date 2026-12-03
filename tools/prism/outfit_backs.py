@@ -10,7 +10,7 @@ usage: python3 -I tools/prism/outfit_backs.py REPO BACKS_DIR OUT_DIR [CANDIDATES
                                           as your own."): 256x128 panels, no grid, same layout
     hgss_trainers_back_mufasakong.png     HeartGold/SoulSilver "Trainers (Back)", MufasaKong ("No credits needed."):
                                           80x80 cells, 5 throw frames per trainer, two trainers per 98-pixel band
-    brendan_back_bw_wolfang62.png         Brendan back, Black/White style, Wolfang62: 4 frames drawn at 2x (halved)
+    brendan_back_bw_wolfang62.png         Brendan back, Black/White style, Wolfang62 (not used: Brennan kept the game's)
     calem_sheet.png                       Calem by Tebited15 (uploaded by mohammadataya): 3 back poses at the bottom
     elio_um_jrfort.png                    Ultra Moon Elio by JrFort: 5 throw frames (row 1); saved as JPEG on the way
     moon_selene_mid117.png                Sun/Moon trainer Moon by Mid117 ("Give credit if used."): 80x80 cells, 4
@@ -21,14 +21,15 @@ usage: python3 -I tools/prism/outfit_backs.py REPO BACKS_DIR OUT_DIR [CANDIDATES
     gloria_female_trainer_paradigmi.png   "Female trainer backsprite" by paradigmi (DeviantArt): 4 frames at 2x (halved)
     victor_gba_zatozhi.png                Victor, back sprites by Zatozhi (front by Mid117): 2 back poses, GBA size;
                                           saved as JPEG on the way
-    hilda_may_luckygirl88.png             May back, Black/White style, luckygirl88: one pose ("I only did one frame
-                                          pose"); saved as JPEG on the way
+    hilda_may_luckygirl88.png             May back, luckygirl88 (not used: Brennan kept the game's May back)
+    serena_gba_destvol.png                Serena, GBA style, DestvoL (back by Ayrafeneres): 4 frames, 64x64; saved as
+                                          JPEG on the way. Only with Sprites on Black-White (Brennan 2026-12-02)
   OUT_DIR    p~<outfit>.png: the frames side by side on one canvas each + index.txt (stem, frame w, h, frames, 0 ms).
              prism_bw.c PlayerBack() shows the frame for the game's own throw step (5 frames: GBA/HGSS throw; 4: no
              "after"; 3: Black/White standing / ball raised / throw; 2; 1). 64x64 frames are drawn 1:1 like the game's
              own back sprite; anything else at the one trainer scale (80 -> 64), top on the game's top.
-  CANDIDATES_DIR  (optional) pictures still waiting for Brennan's pick (Red: Tebited15's Black/White look, his classic
-             look, EBDX's; Serena: DestvoL's GBA back) - written there, not into the game.
+  CANDIDATES_DIR  (optional) the other pictures that were shown for a pick (Red: Tebited15's Black/White look, his
+             classic look, EBDX's) - written there, not into the game.
 
 Pixels are never redrawn. Panels and cells: the plain background made see-through, a loose part beside a pose left
 out. The JPEG-damaged sheets are cleaned like Shadow Lugia (missing_fill.clean_jpeg: background off, colours snapped
@@ -187,11 +188,6 @@ def hgss(band, half):
     return cells([off_background(a[y0:y0 + 80, 1 + half * 405 + k * 81:1 + half * 405 + k * 81 + 80]) for k in range(5)])
 
 
-def brendan():
-    a = halve(rgba('brendan_back_bw_wolfang62.png'))      # 4 frames of 80x117
-    return cells([a[:, k * 80:(k + 1) * 80] for k in range(4)])
-
-
 def calem():
     a = off_background(rgba('calem_sheet.png'), keep=False)
     return aligned(boxes_poses(a, [(116, 200, 177), (180, 200, 250), (254, 200, 330)], 328))
@@ -215,9 +211,10 @@ def victor():
     return aligned(boxes_poses(a, [(55, 0, 87), (4, 0, 52)], a.shape[0]), native=True)   # standing, ball raised
 
 
-def may():
-    a = jpeg_clean('hilda_may_luckygirl88.png', (10, 130, 90, 245), 20)
-    return aligned([a])
+def serena():
+    # Brennan 2026-12-02 (day-4 review): DestvoL's GBA-style back (credited to Ayrafeneres there) - "use it only for
+    # Black/White" (Serena has a back sprite of her own, so with Sprites on Now the game's stays). 4 frames, 64x64.
+    return cells([jpeg_clean('serena_gba_destvol.png', (0, 64 * k, 64, 64 * k + 64), 16) for k in range(4)])
 
 
 def red():
@@ -232,10 +229,11 @@ def gloria():
     return cells([a[:, k * 80:(k + 1) * 80] for k in range(4)])
 
 
+# Brennan 2026-12-02 (day-4 review): Ethan "prefer the today ethan back sprite.", Brendan "keep today sprite not now
+# sprite.", May "keep the games May back" - those three keep the game's own back sprite (no picture here).
 OUTFITS = {'red': red, 'gloria': gloria, 'nate': lambda: b2w2(0, 0), 'rosa': lambda: b2w2(0, 1), 'hilbert': lambda: bw(0, 0),
-           'hilda': lambda: bw(0, 1), 'ethan': lambda: hgss(0, 0), 'lyra': lambda: hgss(0, 1),
-           'lucas': lambda: hgss(4, 1), 'dawn': lambda: hgss(5, 0), 'brendan': brendan, 'calem': calem,
-           'elio': elio, 'selene': selene, 'victor': victor, 'may': may}
+           'hilda': lambda: bw(0, 1), 'lyra': lambda: hgss(0, 1), 'lucas': lambda: hgss(4, 1), 'dawn': lambda: hgss(5, 0),
+           'calem': calem, 'elio': elio, 'selene': selene, 'victor': victor, 'serena': serena}
 
 CANDIDATE_SOURCES = {'red_ebdx': '/home/claude/dl/ebdx/Graphics/Trainers/POKEMONTRAINER_Red_back.png'}
 
@@ -252,9 +250,6 @@ def candidates(out):
     e = np.array(Image.open(CANDIDATE_SOURCES['red_ebdx']).convert('RGBA'))[::2, ::2]
     im, w, h = cells([e[:, k * 80:(k + 1) * 80] for k in range(5)])
     im.save(os.path.join(out, 'p~red_ebdx.png'))
-    frames = [jpeg_clean('serena_gba_destvol.png', (0, 64 * k, 64, 64 * k + 64), 16) for k in range(4)]
-    im, w, h = cells(frames)
-    im.save(os.path.join(out, 'p~serena_destvol.png'))
 
 
 def main():
