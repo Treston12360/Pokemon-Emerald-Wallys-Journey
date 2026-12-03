@@ -32,6 +32,13 @@ CARDS += [('LAYOUT_FALLARBOR_TOWN', 0x223, 16, False)]
 # 0x20F's card)
 CARDS_ROW.update({('LAYOUT_METEOR_FALLS_1F_1R', 0x20E): 48, ('LAYOUT_METEOR_FALLS_1F_1R', 0x20F): 48})
 CARDS += [('LAYOUT_METEOR_FALLS_1F_1R', 0x20E, 64, False), ('LAYOUT_METEOR_FALLS_1F_1R', 0x20F, 0, False)]
+# Project QA 2026-12-03 (Brennan's Hoenn 3D review: Safari Zone North "pebble ricks are 2D, needs to be 3D"; Route 113
+# "the small rocks/boulders are 2D, needs to be 3D"): the General's small rock on the sand 0x0E2 (every map that has it)
+# at (192, 48); Route 113's (the Fallarbor tileset's) ash-covered boulder 0x219 at (208, 48) and rock pile 0x21A at
+# (224, 48). (Not 128-191 x 0-47: kanto-port's Kanto tree card is there.) Written with --only-new.
+CARDS_ROW.update({('LAYOUT_SAFARI_ZONE_NORTH', 0x0E2): 48, ('LAYOUT_ROUTE113', 0x219): 48, ('LAYOUT_ROUTE113', 0x21A): 48})
+CARDS += [('LAYOUT_SAFARI_ZONE_NORTH', 0x0E2, 192, False), ('LAYOUT_ROUTE113', 0x219, 208, False),
+          ('LAYOUT_ROUTE113', 0x21A, 224, False)]
 
 
 def slot_free(d, x0, y0):

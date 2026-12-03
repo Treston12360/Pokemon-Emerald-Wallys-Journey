@@ -2136,3 +2136,8 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   "only on jagged pass for now" note is how they're made); Magma Hideout's as the caves' real steps (CaveStairCell),
   its floors now at the heights its stairs climb (cave_relief.py, Lavaridge flights, --edge-floor); Rusturf Tunnel's
   one-wide rock stairs out in front of their face as Meteor Falls'. Shown on the fixes review page for his OK.
+- 2026-12-03 (Project QA, his review's "pebble ricks are 2D" Safari Zone North, "the small rocks/boulders are 2D"
+  Route 113): rock mounds as his 11-22 pick D for Rusturf - the General's small rock on the sand 0x0E2 (everywhere it
+  is used), Route 113's ash boulder 0x219 and rock pile 0x21A (voxel_tree.c, cards from add_rock_cards.py). Pine trees
+  (the Secret Base tree, Routes 118/119/121) and Mossdeep's trees: asked on the fixes page (A solid shapes / B the big
+  tree's look / C leave) - standing their cutouts up straighter tried, no visible change from the game's camera.

@@ -340,6 +340,11 @@ int VoxelTree_GroundMetatile(const void *secondaryTileset, int metatileId)
         /* Brennan 2026-11-22 (C7): under the rocks by Fallarbor's Contest Hall (0x223), the soil. */
         if (secondaryTileset == &gTileset_Fallarbor && metatileId == 0x223 && getenv("WJPC_FLAT_FLOOR_ROCKS") == NULL)
             return 0x279;
+        /* Project QA (Brennan's Hoenn 3D review, Route 113: "the small rocks/boulders are 2D"): under its ash-covered
+         * boulder (0x219) and rock pile (0x21A), the plain ash (0x218) */
+        if (secondaryTileset == &gTileset_Fallarbor && (metatileId == 0x219 || metatileId == 0x21A)
+         && getenv("WJPC_FLAT_FLOOR_ROCKS") == NULL)
+            return 0x218;
         /* Dewford's crown top over the sand. */
         if (secondaryTileset == &gTileset_Dewford && metatileId == 0x239)
             return 0x124;
@@ -382,6 +387,10 @@ int VoxelTree_GroundMetatile(const void *secondaryTileset, int metatileId)
             return 0x271;
         return metatileId;
     }
+    /* Project QA (Brennan's Hoenn 3D review, Safari Zone North: "pebble ricks are 2D"): under the General's small rock
+     * on the sand (0x0E2, a rock mound now: VoxelTree_EmitInstance), the plain sand (0x124) */
+    if (metatileId == 0x0E2 && getenv("WJPC_FLAT_FLOOR_ROCKS") == NULL)
+        return 0x124;
     switch (metatileId)
     {
     case 0x1C6: case 0x1C7: return 0x00D; /* tall grass without canopy */
@@ -1139,6 +1148,20 @@ void VoxelTree_EmitInstance(VoxelBuilder *builder, const VoxelMapInstance *inst,
                 builder->lift = VoxelRelief_CellLift(inst, x, y);
                 builder->shift = VoxelRelief_CellShift(inst, x, y);
                 EmitRockMound(builder, x, y, 16u, 48u);
+                builder->lift = 0.0f;
+                builder->shift = 0.0f;
+            }
+            /* Project QA (Brennan's Hoenn 3D review 2026-12-02: Route 113 "the small rocks/boulders are 2D, needs to be
+             * 3D"; Safari Zone North "pebble ricks are 2D, needs to be 3D"): rock mounds as Rusturf's (his pick D) -
+             * Route 113's ash-covered boulder 0x219 (card 208,48) and rock pile 0x21A (224,48), the General's small rock
+             * on the sand 0x0E2 (192,48), tools/voxel3ds/add_rock_cards.py. WJPC_FLAT_FLOOR_ROCKS=1: flat. */
+            else if (((inst->secondaryTileset == &gTileset_Fallarbor && (metatileId == 0x219 || metatileId == 0x21A))
+                      || metatileId == 0x0E2)
+                  && getenv("WJPC_FLAT_FLOOR_ROCKS") == NULL)
+            {
+                builder->lift = VoxelRelief_CellLift(inst, x, y);
+                builder->shift = VoxelRelief_CellShift(inst, x, y);
+                EmitRockMound(builder, x, y, metatileId == 0x0E2 ? 192u : metatileId == 0x219 ? 208u : 224u, 48u);
                 builder->lift = 0.0f;
                 builder->shift = 0.0f;
             }
