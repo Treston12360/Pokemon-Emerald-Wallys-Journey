@@ -5,7 +5,8 @@ Usage: ow_diegowt.py PACK_DIR OUT_DIR
 
 PACK_DIR = DiegoWT's "OW PACK" folder (OW_PACK_v2, DeviantArt 951055802; "Please, don't forget to give the proper
 credits, even if you are just using parts of my Overworlds to make yours."), with "B2W2 Protagonists/trProtag_Boy*.png"
-(Nate) and "trProtag_Girl*.png" (Rosa).
+(Nate) and "trProtag_Girl*.png" (Rosa), and "BW Protagonists/trProtag_Boy*.png" (Hilbert) and "trProtag_Girl*.png"
+(Hilda) - the same sheet layout (Hilbert and Hilda added 2026-12-02 night, the plan's next outfits).
 
 Each sheet is 4 x 4 cells of 64x64: one 32x32 DS frame drawn at 2x (99.6% of 2x2 blocks are one colour; the rest are a
 few edge pixels), rows facing down / left / right / up, columns stand / step / stand / step. Each cell is shown at the
@@ -51,14 +52,15 @@ def strip(frames):
     return im
 
 
-def load(who, what):
-    return Image.open(os.path.join(pack, 'B2W2 Protagonists', 'trProtag_%s%s.png' % (who, what))).convert('RGBA')
+def load(folder, who, what):
+    return Image.open(os.path.join(pack, folder, 'trProtag_%s%s.png' % (who, what))).convert('RGBA')
 
 
-for who, name in (('Boy', 'nate'), ('Girl', 'rosa')):
+for folder, who, name in (('B2W2 Protagonists', 'Boy', 'nate'), ('B2W2 Protagonists', 'Girl', 'rosa'),
+                          ('BW Protagonists', 'Boy', 'hilbert'), ('BW Protagonists', 'Girl', 'hilda')):
     d = os.path.join(out, name)
     os.makedirs(d, exist_ok=True)
-    walk, run, bike, surf, hm = (load(who, w) for w in ('Walk', 'Run', 'Bike', 'Surf', 'UseHM'))
+    walk, run, bike, surf, hm = (load(folder, who, w) for w in ('Walk', 'Run', 'Bike', 'Surf', 'UseHM'))
     strip([cell(walk, r, c) for r, c in WALK] + [cell(run, r, c) for r, c in WALK]).save(os.path.join(d, 'normal.png'))
     strip([cell(bike, r, c) for r, c in WALK]).save(os.path.join(d, 'mach_bike.png'))
     strip([cell(surf, r, c) for r in (S, N, W) for c in (0, 1)]).save(os.path.join(d, 'surfing.png'))

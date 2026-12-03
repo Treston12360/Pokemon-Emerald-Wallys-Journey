@@ -398,6 +398,10 @@ own Gen 4/5-style art), asked whether the back pictures stay Showdown's (picture
   figure that ends above the game's bottom when lined up on its top is lined up on its bottom); **every Black-White
   back picture now takes the Outfit Case's colours** (Calem: "keep todays color, the grey."; tools/prism/back_layers.py
   + prism_bw.c RecolourBack, src/wj_outfit.c WJ_OutfitLayerColours). Elio, Selene/Victor, Leaf: his OK.
+- Overworld: Hilbert and Hilda now walk/run/bike/surf/use field moves with DiegoWT's "BW Protagonists" sprites (as
+  Nate and Rosa), and all four Black-White overworld outfits take the Outfit Case's colours too
+  (tools/prism/ow_layers.py -> src/data/object_events/prism_ow_layers.h; wj_outfit.c PrismPlayerGfx). Next in the
+  outfit plan: Lucas/Dawn (PurpleZaffre via Zygoat), Ethan/Lyra (Vanilla Sunshine pack), Elio/Selene (DiegoWT sets).
 - Asked on the day-5 page: the four "has no arms starting out" notes on the back pictures sheet (Nate, Rosa, Hilbert,
   Hilda - the official Black/White backs; Gloria's new one too): what to do instead.
 - Still waiting: his message with the swimmer credit and the originals ("will send in a message", "sent in messages" -

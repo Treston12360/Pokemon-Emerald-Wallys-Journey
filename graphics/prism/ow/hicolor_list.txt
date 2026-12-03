@@ -1,5 +1,5 @@
 # Project Prism P5 (Brennan 2026-12-02 question 7: "Yes use the DiegoWT, start on those don't drop a color"):
-# DiegoWT's Black 2/White 2 Nate and Rosa overworld sprites, full colour -> 16-colour stand-ins with one palette per
+# DiegoWT's Black 2/White 2 Nate and Rosa and Black/White Hilbert and Hilda overworld sprites, full colour -> 16-colour stand-ins with one palette per
 # outfit (tools/prism/ow_diegowt.py makes all three). Format as graphics/hicolor/list.txt. Run:
 #     python3 tools/pc/hicolor.py graphics/hicolor/list.txt graphics/prism/ow/hicolor_list.txt
 # (both lists: src/platform/hicolor_tiles.h holds the tiles of both).
@@ -11,3 +11,11 @@ graphics/prism/ow/rosa/normal.png      graphics/prism/ow/game/rosa/normal.png   
 graphics/prism/ow/rosa/mach_bike.png   graphics/prism/ow/game/rosa/mach_bike.png   graphics/prism/ow/rosa.pal
 graphics/prism/ow/rosa/surfing.png     graphics/prism/ow/game/rosa/surfing.png     graphics/prism/ow/rosa.pal
 graphics/prism/ow/rosa/field_move.png  graphics/prism/ow/game/rosa/field_move.png  graphics/prism/ow/rosa.pal
+graphics/prism/ow/hilbert/normal.png   graphics/prism/ow/game/hilbert/normal.png   graphics/prism/ow/hilbert.pal
+graphics/prism/ow/hilbert/mach_bike.png graphics/prism/ow/game/hilbert/mach_bike.png graphics/prism/ow/hilbert.pal
+graphics/prism/ow/hilbert/surfing.png  graphics/prism/ow/game/hilbert/surfing.png  graphics/prism/ow/hilbert.pal
+graphics/prism/ow/hilbert/field_move.png graphics/prism/ow/game/hilbert/field_move.png graphics/prism/ow/hilbert.pal
+graphics/prism/ow/hilda/normal.png     graphics/prism/ow/game/hilda/normal.png     graphics/prism/ow/hilda.pal
+graphics/prism/ow/hilda/mach_bike.png  graphics/prism/ow/game/hilda/mach_bike.png  graphics/prism/ow/hilda.pal
+graphics/prism/ow/hilda/surfing.png    graphics/prism/ow/game/hilda/surfing.png    graphics/prism/ow/hilda.pal
+graphics/prism/ow/hilda/field_move.png graphics/prism/ow/game/hilda/field_move.png graphics/prism/ow/hilda.pal

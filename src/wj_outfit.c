@@ -307,23 +307,33 @@ void WJ_OutfitOnLoad(void)
 
 #ifdef PORTABLE
 // Project Prism P5 (Brennan 2026-12-02: "Yes use the DiegoWT, start on those don't drop a color"): with the
-// Black-White option, the outfits that have DiegoWT's DS sprites (Nate, Rosa: walking, running, bike, surfing, field
-// move - src/data/object_events/prism_ow_gfx.h) show those. They have their own palette (the outfit colours chosen in
-// the Outfit Case do not apply to them): it goes in the player's outfit palette while they are shown, and the outfit's
-// own colours come back for the actions without a Black-White sprite (acro bike, fishing, watering, decorating).
+// Black-White option, the outfits that have DiegoWT's DS sprites (Nate, Rosa, Hilbert, Hilda: walking, running, bike,
+// surfing, field move - src/data/object_events/prism_ow_gfx.h) show those. They have their own palette, recoloured with
+// the colours picked in the Outfit Case like the outfit's own (Brennan 2026-12-02, day-4 review: "keep todays color,
+// the grey."; each slot's layer from tools/prism/ow_layers.py); it goes in the player's outfit palette while they are
+// shown, and the outfit's own colours come back for the actions without a Black-White sprite (acro bike, fishing,
+// watering, decorating).
 static const struct ObjectEventGraphicsInfo *PrismPlayerGfx(u32 slot)
 {
-    extern const struct ObjectEventGraphicsInfo *Prism_OwGfxInfo(u32 outfit, u32 slot, const u16 **pal);
+    extern const struct ObjectEventGraphicsInfo *Prism_OwGfxInfo(u32 outfit, u32 slot, const u16 **pal, const u8 **layers);
     extern bool32 Prism_OwOn(void);
     const u16 *pal = NULL;
-    const struct ObjectEventGraphicsInfo *bw = Prism_OwOn() ? Prism_OwGfxInfo(gSaveBlock3Ptr->wjOutfit, slot, &pal) : NULL;
+    const u8 *layers = NULL;
+    u16 recoloured[16];
+    const struct ObjectEventGraphicsInfo *bw = Prism_OwOn() ? Prism_OwGfxInfo(gSaveBlock3Ptr->wjOutfit, slot, &pal, &layers) : NULL;
     bool8 want = bw != NULL;
-    if (want != sPrismOwPal || (want && memcmp(gWJPlayerOwPal, pal, sizeof(gWJPlayerOwPal)) != 0))
+    if (want)
+    {
+        u16 colours[4];
+        GetLayerColours(colours);
+        ApplyLayers(pal, layers, colours, recoloured);
+    }
+    if (want != sPrismOwPal || (want && memcmp(gWJPlayerOwPal, recoloured, sizeof(gWJPlayerOwPal)) != 0))
     {
         u8 index;
         if (want)
         {
-            memcpy(gWJPlayerOwPal, pal, sizeof(gWJPlayerOwPal));
+            memcpy(gWJPlayerOwPal, recoloured, sizeof(gWJPlayerOwPal));
         }
         else
         {
