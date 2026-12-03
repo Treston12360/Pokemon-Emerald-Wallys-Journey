@@ -329,7 +329,8 @@ requirements - so P4 cries go ahead.)
    edge and a 2-pixel stray mark beside the crush girl made see-through; the figures untouched).
 2. Animate the Kyledove/Showdown trainer pictures (he has their OK), or else a video of them breathing for his yes/no.
    No animation frames exist for these stills and Claude draws no new art -> breathing video (test aid
-   WJPC_PRISM_TRAINER_BREATHE=1; tools/prism/breathe_video.py). Waiting for his yes/no.
+   WJPC_PRISM_TRAINER_BREATHE=1; tools/prism/breathe_video.py). **Answer (day-2 review): "no breathing animations for
+   trainers, they dont look good."** Trainer pictures stay still; the test aid is removed.
 3. Use Showdown's pictures where they fit the right Pokemon (3a: yes); look online for the rest and send links (he
    downloads them). **Done 2026-12-02:** bw_names.py --aliases (79 forms; 202 -> 123 without a picture); the 123 looked
    for: docs/prism_reports/2026-12-02_missing_online.md (PokeAPI/sprites has 112 as DS-style pixel art, Furfrou's 9

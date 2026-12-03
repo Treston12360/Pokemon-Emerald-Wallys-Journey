@@ -2256,3 +2256,24 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
     reflect they are actually black/white." -> checked: not swapped - "Now" is the game's own Gen 4/5-style picture
     (the engine's default, P_GBA_STYLE_SPECIES_GFX FALSE), not the GBA original (back_gba.png, unused); shown to him
     with the files (S1_not_swapped_which_file.png), asked what he wants for the back pictures.
+- 2026-12-02 (comments on the Prism day-2 review page, and his message at 19:31 with the files he downloaded) Brennan,
+  Project Prism:
+  - Trainer breathing: "no breathing animations for trainers, they dont look good." (Trainer pictures stay still;
+    still Pokemon pictures keep their breathing.)
+  - Trainer size: "Keep B, one scale."
+  - The 112 PokeAPI pictures: "Use them."
+  - Furfrou: "it shows the game doesnt have any pixel art of these, if thats the case use the 3D ones if you cant find
+    any pixel art." (His Gen 9 Pack v3.3.8 has pixel art for all 9 trims -> those are used.)
+  - Shadow Lugia: "i will provide this in a message after the review." (JoeTEStrikesBack's sheet, attached 19:31.)
+  - Mega Zygarde: "it will be in a message from me after the review." (Gen 9 Pack v3.3.8, ZYGARDE_4.)
+  - Back pictures: "i attached a bunch of things, check and see which ones i provided and what else is left let me
+    know" / "i will respond with all the attachments."
+  - Nate and Rosa (hidden in the Outfit Case since 2026-11-02): "show them again."
+  - Trainers kept as they are: "thats fine." / "sure thats fine." - use Young Couple for the cool couple and
+    swimmerf-gen6 for the swimming female triathlete; "i attached a photo of the trainer Kris, use the battle scene
+    picture for copycat."
+  - Cries: "showdowns cries only with Black/White toggle."
+  - Pokemon back pictures: "keep showdowns black/white ones"
+  - The option's name: "rename to Sprites"
+  - Asked (19:31/19:39): are the move animations (Quick Attack etc.) Black/White? Answered: no - the ~940 move
+    animations are still the game's own; Prism only swaps the pictures.

@@ -716,11 +716,9 @@ static bool LoadAnim(SDL_Renderer *rd, int b)
         SDL_FreeSurface(sheet);
         return false;
     }
-    // A trainer picture stays still. Brennan 2026-12-02 (question 2): animate Kyledove's and Showdown's trainer
-    // pictures, or else show him a video of them breathing for a yes/no. These pictures are single stills (no
-    // animation frames exist), so: test aid WJPC_PRISM_TRAINER_BREATHE=1 gives them the same script-made breathing
-    // as the still Pokemon, for that video only. Off in normal play until he says yes.
-    bool trainerStill = rec.trainer && getenv("WJPC_PRISM_TRAINER_BREATHE") == NULL;
+    // A trainer picture stays still: Brennan 2026-12-02 (day-2 review, after the breathing video): "no breathing
+    // animations for trainers, they dont look good." (The test aid that made that video is gone.)
+    bool trainerStill = rec.trainer;
     a->still = n == 1;
     a->n = a->still ? (trainerStill ? 1 : 3) : n;
     a->tex = calloc(a->n, sizeof(*a->tex));

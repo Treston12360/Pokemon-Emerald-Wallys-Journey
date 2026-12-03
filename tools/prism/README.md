@@ -250,8 +250,8 @@ Brennan 2026-12-02 (question 5): "Keep it. Should be a black/white option for al
 - `trainer_before_after.py OUTDIR "NAME|LABEL|BEFORE.png|LABEL|AFTER.png[|LABEL|AFTER2.png]" ...`: full-size labelled
   before/after window shots of a trainer battle plus a close-up of the foe trainer's corner, side by side.
 - `breathe_video.py OUT.mp4 "TITLE|SHOTS_DIR" ...`: the breathing video (question 2) from runs of `tests/t_br_<name>.txt`
-  with `WJPC_PRISM_TRAINER_BREATHE=1` (test aid in prism_bw.c: trainer pictures get the still Pokemon's breathing; off
-  unless set).
+  with `WJPC_PRISM_TRAINER_BREATHE=1` (a test aid in prism_bw.c at the time; removed after Brennan's "no breathing
+  animations for trainers" on the day-2 review, so the video can no longer be remade from the current code).
 - `tests/go_b.sh LANE_PREFIX SUFFIX EXE TEST...`: one lane, Prism on, output `<test>_<SUFFIX>` (`EXTRA=` extra game
   environment, `PDIR=` another Prism data folder - e.g. a link farm with an older picture swapped in).
 - `tests/t_<trainer>.txt`: trainer battles for the picks (Kanto trainers by their KANTO_TRAINER ids: crush girl Sharon
