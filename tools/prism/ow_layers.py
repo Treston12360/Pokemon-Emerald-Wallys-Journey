@@ -27,7 +27,9 @@ REPO = sys.argv[1]
 SHEET = sys.argv[2] if len(sys.argv) > 2 else None
 OUTFITS = {'nate': 'NATE', 'rosa': 'ROSA', 'hilbert': 'HILBERT', 'hilda': 'HILDA'}
 SKIN, PRIMARY, SECONDARY = 1, 2, 3
-OVERRIDES = {}   # outfit -> {slot: layer}
+# outfit -> {slot: layer}, by hand: Hilbert's light cyan (the jacket's shine) and Hilda's light blue (the shorts' shine)
+# came out as no layer while the rest of the jacket / shorts is the second colour
+OVERRIDES = {'hilbert': {15: SECONDARY}, 'hilda': {15: SECONDARY}}
 TEST = {SKIN: (17, 11, 7), PRIMARY: (18, 31, 6), SECONDARY: (18, 8, 28)}
 
 
