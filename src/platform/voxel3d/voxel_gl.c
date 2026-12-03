@@ -31,6 +31,7 @@
 #include "voxel_lighting.h"
 #include "voxel_sprite_slots.h"
 #include "voxel_gl.h"
+#include "constants/map_types.h" // QA 2026-12-03: MAP_TYPE_UNDERWATER (the caves' and underwater glow)
 #include "voxel_env.h" // cached test switches (after the includes)
 
 void Voxel3D_Log(const char *fmt, ...);
@@ -4408,6 +4409,27 @@ static bool DrawWorld(unsigned colorTexture, int w, int h, SavedGl *savedP, Worl
         sMapExposure = navel ? sNavelDim : 1.0f;
         sMapBloom = navel && sNavelDim < 1.0f ? (getenv("WJPC_NAVEL_BLOOM") ? (float)atof(getenv("WJPC_NAVEL_BLOOM")) : 0.1f)
                   : 1.0f;
+        /* QA, Brennan's Hoenn 3D review (2026-12-03): "dim the glow, too bright" / "too much glow, dim it" in the
+         * caves, the Abandoned Ship, Magma Hideout, Mirage Tower, Shoal Cave and every map under water - lit as
+         * the outdoors (the floor at full light, outdoor bloom). The other caves and the underwater maps use
+         * sCaveExposure / sCaveBloom (WJPC_CAVE_EXPOSURE=x / WJPC_CAVE_BLOOM=x try others; 1 / 1 = as before). */
+        if (!navel)
+        {
+            extern struct MapHeader const *const Overworld_GetMapHeaderByGroupAndId(u16 mapGroup, u16 mapNum);
+            static float sCaveExposure = -1.0f, sCaveBloom = -1.0f;
+            const struct MapHeader *hdr = Overworld_GetMapHeaderByGroupAndId(inst0->mapGroup, inst0->mapNum);
+
+            if (sCaveExposure < 0.0f)
+            {
+                sCaveExposure = getenv("WJPC_CAVE_EXPOSURE") ? (float)atof(getenv("WJPC_CAVE_EXPOSURE")) : 1.0f;
+                sCaveBloom = getenv("WJPC_CAVE_BLOOM") ? (float)atof(getenv("WJPC_CAVE_BLOOM")) : 1.0f;
+            }
+            if (inst0->underground || (hdr != NULL && hdr->mapType == MAP_TYPE_UNDERWATER))
+            {
+                sMapExposure = sCaveExposure;
+                sMapBloom = sCaveBloom;
+            }
+        }
     }
     // Haze, outdoors only: starts well past the player, the sky's colour.
     if (inst0->indoor || inst0->underground)
