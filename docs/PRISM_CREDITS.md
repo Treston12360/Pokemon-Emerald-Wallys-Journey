@@ -114,5 +114,8 @@ pixels untouched except where a sheet came saved as JPEG (cleaned: background of
   "official Black/White sheets".)
 - **Elio and Selene**: DiegoWT's "Sprite Pack - Elio" and "Sprite Pack - Selene" (DeviantArt; commissioned by
   roguewind22) - walking, running, bike, surfing and field move.
+- **Lucas and Dawn** (Platinum look - Brennan 2026-11-29 "Platinum look"): Zygoat's "ALL Lucas and Dawn Sprites" pack
+  (Eevee Expo), overworlds ripped and formatted by **PurpleZaffre** (pack credits: PurpleZaffre, Mr. Gela, Zygoat) -
+  NPC_199_Lucas / NPC_202_Dawn: walking, running, bike, surfing, field move.
 - All of these take the colours picked in the Outfit Case (tools/prism/ow_layers.py); with "Default" they keep the
   artists' colours.

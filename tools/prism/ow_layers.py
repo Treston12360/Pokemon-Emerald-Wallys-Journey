@@ -25,12 +25,14 @@ from PIL import Image, ImageDraw
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 REPO = sys.argv[1]
 SHEET = sys.argv[2] if len(sys.argv) > 2 else None
-OUTFITS = {'nate': 'NATE', 'rosa': 'ROSA', 'hilbert': 'HILBERT', 'hilda': 'HILDA', 'elio': 'ELIO', 'selene': 'SELENE'}
+OUTFITS = {'nate': 'NATE', 'rosa': 'ROSA', 'hilbert': 'HILBERT', 'hilda': 'HILDA', 'elio': 'ELIO', 'selene': 'SELENE',
+           'lucas': 'LUCAS', 'dawn': 'DAWN'}
 SKIN, PRIMARY, SECONDARY = 1, 2, 3
 STRIPS = [('normal', 'Normal'), ('mach_bike', 'MachBike'), ('surfing', 'Surfing'), ('field_move', 'FieldMove')]
-# outfit -> {(strip, slot): layer}, by hand (checked on the sheet): the dark red of Hilbert's cap (Black/White's own
-# sheet) is the cap's colour, not skin
-OVERRIDES = {'hilbert': {('normal', 6): PRIMARY, ('mach_bike', 5): PRIMARY}}
+# outfit -> {'rrggbb': layer} in any of its strips, by hand (checked on the sheet): the dark reds of Hilbert's cap
+# (Black/White's own sheet) are the cap's colour, not skin; Dawn's mid-blue hair stays (the game's Dawn's dark hair is
+# on no layer)
+OVERRIDES = {'hilbert': {'985868': PRIMARY, 'a05068': PRIMARY}, 'dawn': {'386088': 0}}
 TEST = {SKIN: (17, 11, 7), PRIMARY: (18, 31, 6), SECONDARY: (18, 8, 28)}
 
 
@@ -124,9 +126,11 @@ def main():
             for i in range(1, 16):
                 d = ((lab(np.array(bw[i], float))[None, :] - plab) ** 2).sum(-1)
                 layers.append(olay[slots[int(np.argmin(d))]])
-            for (st, i), L in OVERRIDES.get(name, {}).items():
-                if st == strip:
-                    layers[i] = L
+            for hexc, L in OVERRIDES.get(name, {}).items():
+                c = tuple(int(hexc[k:k + 2], 16) for k in (0, 2, 4))
+                for i in range(1, 16):
+                    if tuple(bw[i]) == c:
+                        layers[i] = L
             rows.append('static const u8 sPrismOwLayers_%s%s[16] = {%s};' % (name.capitalize(), cname,
                                                                             ', '.join(map(str, layers))))
             print(name, strip, layers)

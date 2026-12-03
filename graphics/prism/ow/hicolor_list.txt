@@ -1,7 +1,8 @@
 # Project Prism P5 (Brennan 2026-12-02 question 7: "Yes use the DiegoWT, start on those don't drop a color"):
 # the Black-White overworld outfits, full colour -> 16-colour stand-ins with one palette per strip
 # (tools/prism/ow_diegowt.py makes all three): DiegoWT's Black 2/White 2 Nate and Rosa; Hilbert and Hilda (Black/White's
-# own sheet, DiegoWT's surfing and field move); DiegoWT's Sun/Moon Elio and Selene. Format as graphics/hicolor/list.txt.
+# own sheet, DiegoWT's surfing and field move); DiegoWT's Sun/Moon Elio and Selene;
+# Platinum Lucas and Dawn (PurpleZaffre, Zygoat's pack). Format as graphics/hicolor/list.txt.
 # Run:
 #     python3 tools/pc/hicolor.py graphics/hicolor/list.txt graphics/prism/ow/hicolor_list.txt
 # (both lists: src/platform/hicolor_tiles.h holds the tiles of both).
@@ -29,3 +30,11 @@ graphics/prism/ow/selene/normal.png      graphics/prism/ow/game/selene/normal.pn
 graphics/prism/ow/selene/mach_bike.png   graphics/prism/ow/game/selene/mach_bike.png   graphics/prism/ow/selene/mach_bike.pal
 graphics/prism/ow/selene/surfing.png     graphics/prism/ow/game/selene/surfing.png     graphics/prism/ow/selene/surfing.pal
 graphics/prism/ow/selene/field_move.png  graphics/prism/ow/game/selene/field_move.png  graphics/prism/ow/selene/field_move.pal
+graphics/prism/ow/lucas/normal.png       graphics/prism/ow/game/lucas/normal.png       graphics/prism/ow/lucas/normal.pal
+graphics/prism/ow/lucas/mach_bike.png    graphics/prism/ow/game/lucas/mach_bike.png    graphics/prism/ow/lucas/mach_bike.pal
+graphics/prism/ow/lucas/surfing.png      graphics/prism/ow/game/lucas/surfing.png      graphics/prism/ow/lucas/surfing.pal
+graphics/prism/ow/lucas/field_move.png   graphics/prism/ow/game/lucas/field_move.png   graphics/prism/ow/lucas/field_move.pal
+graphics/prism/ow/dawn/normal.png        graphics/prism/ow/game/dawn/normal.png        graphics/prism/ow/dawn/normal.pal
+graphics/prism/ow/dawn/mach_bike.png     graphics/prism/ow/game/dawn/mach_bike.png     graphics/prism/ow/dawn/mach_bike.pal
+graphics/prism/ow/dawn/surfing.png       graphics/prism/ow/game/dawn/surfing.png       graphics/prism/ow/dawn/surfing.pal
+graphics/prism/ow/dawn/field_move.png    graphics/prism/ow/game/dawn/field_move.png    graphics/prism/ow/dawn/field_move.pal

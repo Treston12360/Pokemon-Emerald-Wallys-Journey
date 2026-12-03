@@ -2,7 +2,8 @@
 // the Black-White overworld sprites of the outfits - Nate and Rosa: DiegoWT's Black 2/White 2 protagonist sheets
 // (OW_PACK_v2, DeviantArt 951055802); Hilbert and Hilda: Black/White's own sheet (Barubary), with DiegoWT's surfing and
 // field move (Brennan 2026-11-29: "official Black/White sheets"); Elio and Selene: DiegoWT's Sun/Moon packs (credits:
-// docs/PRISM_CREDITS.md). Shown at the DS's own size (32x32 frames,
+// docs/PRISM_CREDITS.md); Lucas and Dawn: the Platinum look from Zygoat's pack (overworlds by PurpleZaffre; Brennan
+// 2026-11-29 "Platinum look"). Shown at the DS's own size (32x32 frames,
 // today's outfit sprites are 16x32). Made by tools/prism/ow_diegowt.py; the 16-colour pictures here are stand-ins:
 // ENG-SPRITES (src/platform/hicolor.c, tools/pc/hicolor.py with graphics/prism/ow/hicolor_list.txt) draws their
 // full-colour pixels, so Nate's 16th and 17th colours are not lost. One palette per strip
@@ -37,6 +38,14 @@ static const u16 sPrismOwPal_SeleneNormal[] = INCGFX_U16("graphics/prism/ow/sele
 static const u16 sPrismOwPal_SeleneMachBike[] = INCGFX_U16("graphics/prism/ow/selene/mach_bike.pal", ".gbapal");
 static const u16 sPrismOwPal_SeleneSurfing[] = INCGFX_U16("graphics/prism/ow/selene/surfing.pal", ".gbapal");
 static const u16 sPrismOwPal_SeleneFieldMove[] = INCGFX_U16("graphics/prism/ow/selene/field_move.pal", ".gbapal");
+static const u16 sPrismOwPal_LucasNormal[] = INCGFX_U16("graphics/prism/ow/lucas/normal.pal", ".gbapal");
+static const u16 sPrismOwPal_LucasMachBike[] = INCGFX_U16("graphics/prism/ow/lucas/mach_bike.pal", ".gbapal");
+static const u16 sPrismOwPal_LucasSurfing[] = INCGFX_U16("graphics/prism/ow/lucas/surfing.pal", ".gbapal");
+static const u16 sPrismOwPal_LucasFieldMove[] = INCGFX_U16("graphics/prism/ow/lucas/field_move.pal", ".gbapal");
+static const u16 sPrismOwPal_DawnNormal[] = INCGFX_U16("graphics/prism/ow/dawn/normal.pal", ".gbapal");
+static const u16 sPrismOwPal_DawnMachBike[] = INCGFX_U16("graphics/prism/ow/dawn/mach_bike.pal", ".gbapal");
+static const u16 sPrismOwPal_DawnSurfing[] = INCGFX_U16("graphics/prism/ow/dawn/surfing.pal", ".gbapal");
+static const u16 sPrismOwPal_DawnFieldMove[] = INCGFX_U16("graphics/prism/ow/dawn/field_move.pal", ".gbapal");
 
 static const u32 sPrismPic_NateNormal[] = INCGFX_U32("graphics/prism/ow/game/nate/normal.png", ".4bpp", "-mwidth 4 -mheight 4");
 static const u32 sPrismPic_NateMachBike[] = INCGFX_U32("graphics/prism/ow/game/nate/mach_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
@@ -62,6 +71,14 @@ static const u32 sPrismPic_SeleneNormal[] = INCGFX_U32("graphics/prism/ow/game/s
 static const u32 sPrismPic_SeleneMachBike[] = INCGFX_U32("graphics/prism/ow/game/selene/mach_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
 static const u32 sPrismPic_SeleneSurfing[] = INCGFX_U32("graphics/prism/ow/game/selene/surfing.png", ".4bpp", "-mwidth 4 -mheight 4");
 static const u32 sPrismPic_SeleneFieldMove[] = INCGFX_U32("graphics/prism/ow/game/selene/field_move.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u32 sPrismPic_LucasNormal[] = INCGFX_U32("graphics/prism/ow/game/lucas/normal.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u32 sPrismPic_LucasMachBike[] = INCGFX_U32("graphics/prism/ow/game/lucas/mach_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u32 sPrismPic_LucasSurfing[] = INCGFX_U32("graphics/prism/ow/game/lucas/surfing.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u32 sPrismPic_LucasFieldMove[] = INCGFX_U32("graphics/prism/ow/game/lucas/field_move.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u32 sPrismPic_DawnNormal[] = INCGFX_U32("graphics/prism/ow/game/dawn/normal.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u32 sPrismPic_DawnMachBike[] = INCGFX_U32("graphics/prism/ow/game/dawn/mach_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u32 sPrismPic_DawnSurfing[] = INCGFX_U32("graphics/prism/ow/game/dawn/surfing.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u32 sPrismPic_DawnFieldMove[] = INCGFX_U32("graphics/prism/ow/game/dawn/field_move.png", ".4bpp", "-mwidth 4 -mheight 4");
 
 // frame tables: the same frames as the outfits' own (src/data/object_events/wj_outfit_gfx.h), 32x32 each
 #define PRISM_OW_TABLES(Name)                                                                                            \
@@ -95,6 +112,8 @@ PRISM_OW_TABLES(Hilbert)
 PRISM_OW_TABLES(Hilda)
 PRISM_OW_TABLES(Elio)
 PRISM_OW_TABLES(Selene)
+PRISM_OW_TABLES(Lucas)
+PRISM_OW_TABLES(Dawn)
 #undef PRISM_OW_TABLES
 
 #define PRISM_OW_INFO(Name, Pics, Anims, Tracks)                                                                         \
@@ -140,6 +159,14 @@ PRISM_OW_INFO(SeleneNormal, sPrismPicTable_SeleneNormal, sAnimTable_BrendanMayNo
 PRISM_OW_INFO(SeleneMachBike, sPrismPicTable_SeleneMachBike, sAnimTable_Standard, TRACKS_BIKE_TIRE)
 PRISM_OW_INFO(SeleneSurfing, sPrismPicTable_SeleneSurfing, sAnimTable_Surfing, TRACKS_FOOT)
 PRISM_OW_INFO(SeleneFieldMove, sPrismPicTable_SeleneFieldMove, sAnimTable_FieldMove, TRACKS_FOOT)
+PRISM_OW_INFO(LucasNormal, sPrismPicTable_LucasNormal, sAnimTable_BrendanMayNormal, TRACKS_FOOT)
+PRISM_OW_INFO(LucasMachBike, sPrismPicTable_LucasMachBike, sAnimTable_Standard, TRACKS_BIKE_TIRE)
+PRISM_OW_INFO(LucasSurfing, sPrismPicTable_LucasSurfing, sAnimTable_Surfing, TRACKS_FOOT)
+PRISM_OW_INFO(LucasFieldMove, sPrismPicTable_LucasFieldMove, sAnimTable_FieldMove, TRACKS_FOOT)
+PRISM_OW_INFO(DawnNormal, sPrismPicTable_DawnNormal, sAnimTable_BrendanMayNormal, TRACKS_FOOT)
+PRISM_OW_INFO(DawnMachBike, sPrismPicTable_DawnMachBike, sAnimTable_Standard, TRACKS_BIKE_TIRE)
+PRISM_OW_INFO(DawnSurfing, sPrismPicTable_DawnSurfing, sAnimTable_Surfing, TRACKS_FOOT)
+PRISM_OW_INFO(DawnFieldMove, sPrismPicTable_DawnFieldMove, sAnimTable_FieldMove, TRACKS_FOOT)
 #undef PRISM_OW_INFO
 
 // The Black-White picture for this outfit and action, its palette and each palette slot's Outfit Case layer (so
@@ -165,6 +192,8 @@ static const struct PrismOwSet sPrismOwSets[] = {
     PRISM_OW_SET(WJ_OUTFIT_HILDA, Hilda),
     PRISM_OW_SET(WJ_OUTFIT_ELIO, Elio),
     PRISM_OW_SET(WJ_OUTFIT_SELENE, Selene),
+    PRISM_OW_SET(WJ_OUTFIT_LUCAS, Lucas),
+    PRISM_OW_SET(WJ_OUTFIT_DAWN, Dawn),
 };
 #undef PRISM_OW_SET
 

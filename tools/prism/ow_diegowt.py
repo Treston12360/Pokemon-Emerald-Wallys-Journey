@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Project Prism P5: DiegoWT's Black 2/White 2 protagonist overworld sheets -> the game's frame layout, full colour.
 
-Usage: ow_diegowt.py PACK_DIR OUT_DIR [SM_DIR [BW_SHEET]]
+Usage: ow_diegowt.py PACK_DIR OUT_DIR [SM_DIR [BW_SHEET [LD_DIR]]]
 
 PACK_DIR = DiegoWT's "OW PACK" folder (OW_PACK_v2, DeviantArt 951055802; "Please, don't forget to give the proper
 credits, even if you are just using parts of my Overworlds to make yours."), with "B2W2 Protagonists/trProtag_Boy*.png"
@@ -17,6 +17,10 @@ sheet has none; Brennan 18:13 "whatever you think is best"). So with BW_SHEET, H
 and bike frames come from it (1x, 32x32 cells, rows facing up / down / left / right, columns stand / step / step, each
 panel's plain background made see-through) and only surfing and the field move from DiegoWT's "BW Protagonists"
 (the official sheet has no field-move pose either).
+LD_DIR (optional) = Zygoat's "ALL Lucas and Dawn Sprites/Overworlds" folder (overworlds by PurpleZaffre; Brennan
+downloaded it 2026-11-29; work machine: /home/claude/prism_src/packs/Lucas_and_Dawn_Sprites). Brennan 2026-11-29 18:0x:
+"Lucas and Dawn: Platinum look" - the Platinum sets are NPC_199_Lucas* and NPC_202_Dawn* (NPC_198/NPC_201 are the
+Diamond/Pearl clothes, with the yellow bag); the same RPG Maker layout as DiegoWT's (2x, 4 x 4 cells of 64).
 
 Each sheet is 4 x 4 cells of 64x64: one 32x32 DS frame drawn at 2x (99.6% of 2x2 blocks are one colour; the rest are a
 few edge pixels), rows facing down / left / right / up, columns stand / step / stand / step. Each cell is shown at the
@@ -40,6 +44,8 @@ from PIL import Image
 pack, out = sys.argv[1], sys.argv[2]
 sm = sys.argv[3] if len(sys.argv) > 3 else None
 bwsheet = Image.open(sys.argv[4]).convert('RGBA') if len(sys.argv) > 4 else None
+ld = sys.argv[5] if len(sys.argv) > 5 else None
+LD_FILES = {'Walk': '', 'Run': '_run', 'Bike': '_bike', 'Surf': '_surf', 'UseHM': '_HM'}
 
 S, W, E, N = 0, 1, 2, 3
 WALK = [(S, 0), (N, 0), (W, 0), (S, 1), (S, 3), (N, 1), (N, 3), (W, 1), (W, 3)]
@@ -100,6 +106,8 @@ def pick_palette(count):
 
 
 def load(folder, who, what):
+    if who.startswith('NPC_'):                               # Zygoat's Lucas and Dawn files: NPC_199_Lucas_run.png
+        return Image.open(os.path.join(folder, '%s%s.png' % (who, LD_FILES[what]))).convert('RGBA')
     return Image.open(os.path.join(pack, folder, 'trProtag_%s%s.png' % (who, what))).convert('RGBA')
 
 
@@ -108,6 +116,8 @@ SETS = [('B2W2 Protagonists', 'Boy', 'nate'), ('B2W2 Protagonists', 'Girl', 'ros
 if sm:
     SETS += [(os.path.join(sm, 'sprite_pack_elio_by_diegowt_dmkfhah'), 'Boy', 'elio'),
              (os.path.join(sm, 'sprite_pack_selene_by_diegowt_dmkfig1'), 'Girl', 'selene')]
+if ld:
+    SETS += [(ld, 'NPC_199_Lucas', 'lucas'), (ld, 'NPC_202_Dawn', 'dawn')]
 for folder, who, name in SETS:
     d = os.path.join(out, name)
     os.makedirs(d, exist_ok=True)
