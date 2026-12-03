@@ -2277,3 +2277,13 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   - The option's name: "rename to Sprites"
   - Asked (19:31/19:39): are the move animations (Quick Attack etc.) Black/White? Answered: no - the ~940 move
     animations are still the game's own; Prism only swaps the pictures.
+- 2026-12-02 19:43-20:26 Brennan, Project Prism (move animations): "yes search online for a Black/White move animation
+  pack for all moves of all pokemon. so then i can download and provide them to you." Then he sent EBDX.zip, EBS4.zip,
+  PE19.zip: "from the attachments, look through them for better battle animations for the moves, if you create a
+  review over the attachments to show me your idea from them that's okay too"; "for PE19 attachment, overlook the info
+  and see if there's maybe things that could help or good ideas to use"; and the Team Aqua's Asset Repo feature-branch
+  page ("give me a small review over what you find"). "i need the above of what you provided me from Day 2 review, i
+  need this in a review like you have before." / "make a review like you did before for your findings and ideas for
+  what i provided you." Done: day-3 review page and a move-animation pack review page (questions there: EBDX's ~54
+  move animations A / only ball bursts and status effects B / leave as is C; EBDX's Red and Leaf back pictures; VS
+  screens).

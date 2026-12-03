@@ -358,3 +358,19 @@ Couple" for the cool couple; sis and bro FRLG and copycat: nothing - today's pic
 (asked: also with the option on Now?); "Check all sprites ... black/white" - checked, not swapped (Now = the game's
 own Gen 4/5-style art), asked whether the back pictures stay Showdown's (picture S1_not_swapped_which_file.png).
 
+
+## 2026-12-02 evening: move animations and Brennan's packs
+- Asked: are the move animations Black/White? No: the ~940 move animations are the game's own (Prism swaps pictures).
+  Searched online: no Black/White move animation pack exists that I could find (Gen 9 Move Animation Project = Reborn
+  style, Essentials format; Elite Battle System Gen 5 overhaul = custom, abandoned 2017; BW's own are DS particle data).
+- His packs (unpacked on the work machine in /home/claude/dl/ebdx, ebs4, pe19): EBDX v1.2.6 (Luka S.J.) - 54 custom
+  move animations (Ruby scripts, 141 effect pictures), 17 common animations, per-ball bursts (72 pictures), VS/transition
+  pictures (143), Black/White-style Red and Leaf back pictures (5 frames each); EBS4 v4.4.10 - older version, same effect
+  pictures, Sun/Moon VS intros, a Red back (4 frames); PE19 = Pokemon Essentials v19.1 - 212 move + 24 common
+  animations in Essentials' own cel style (not BW). Terms (Luka's pages): "Make sure to give full credits whenever using
+  this resource" + the credit lists.
+- Mock-up of EBDX's Flamethrower over a WJ battle: /home/claude/qa/prism/scripts/ebdx_flame_mock.py (same steps and
+  numbers as FLAMETHROWER.rb). Review page published (slug cb0b45ef-d4a6-4587-b1ec-499612c9d344). Waiting for his
+  choice (A port EBDX's 54 / B only ball bursts + status effects / C leave), Red/Leaf backs yes/no, VS screens.
+- Team Aqua's Asset Repo feature branches: the BW items (BW Battle UI, BW Summary Screen, Gen 5ish Party Menu) are
+  already in the game; nothing for move animations.
