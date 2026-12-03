@@ -48,6 +48,9 @@
 #include "prism_trainer_names.h"
 #include "pokemon.h"
 #include "palette.h"
+#include "data.h"
+#include "trainer.h"
+#include "constants/wj_outfits.h"
 
 extern bool8 PcBattle_OwnScreen(void);
 
@@ -68,6 +71,8 @@ struct PrismRec
     int entry;        // its picture in index.txt
     u8 back;
     u8 trainer;       // a trainer picture (P5): drawn still, no breathing; `species` = its TRAINER_PIC_
+    u8 sprite;        // P5 back pictures: the game's sprite showing it (gBattleStruct->trainerSlideSpriteIds)
+    u8 hoenn;         // P5 back pictures: the game's frames run Hoenn-style (4: frame 3 standing) or Kanto-style (5)
 };
 static struct PrismRec sRec[PRISM_SUBJECTS];
 static u32 sFailedGen[PRISM_SUBJECTS]; // a subject whose file failed to load: the game's own sprite until it changes
@@ -486,6 +491,75 @@ void Prism_TrainerLoaded(u32 battler, u32 trainerPic, const u16 *palette, const 
     r->valid = TRUE;
 }
 
+// P5 back pictures (Brennan 2026-12-02: question 6 "Let's try and find back pictures for the player outfits", then
+// "show them again" for Nate and Rosa): the player's own back picture - the outfit - while it slides in and throws.
+// prism/gen5/p~<outfit>.png holds three poses side by side (standing, ball raised, throw; Black 2/White 2's own
+// back pictures and the others he sent), shown in step with the game's own frame: Hoenn-style frames (Brendan/May:
+// 3 standing, 0 ball in hand, 1 arm back, 2 thrown) -> poses 1 1 2 0 for frames 0..3; Kanto-style (0 standing,
+// 1 ball in hand, 2 arm back, 3 thrown, 4 after) -> 0 1 1 2 2.
+static const char *const sOutfitBackNames[WJ_OUTFIT_COUNT] = {
+    [WJ_OUTFIT_BRENDAN] = "brendan", [WJ_OUTFIT_MAY] = "may", [WJ_OUTFIT_RED] = "red", [WJ_OUTFIT_LEAF] = "leaf",
+    [WJ_OUTFIT_HILBERT] = "hilbert", [WJ_OUTFIT_ETHAN] = "ethan", [WJ_OUTFIT_LYRA] = "lyra", [WJ_OUTFIT_LUCAS] = "lucas",
+    [WJ_OUTFIT_DAWN] = "dawn", [WJ_OUTFIT_HILDA] = "hilda", [WJ_OUTFIT_NATE] = "nate", [WJ_OUTFIT_ROSA] = "rosa",
+    [WJ_OUTFIT_CALEM] = "calem", [WJ_OUTFIT_SERENA] = "serena", [WJ_OUTFIT_ELIO] = "elio", [WJ_OUTFIT_SELENE] = "selene",
+    [WJ_OUTFIT_VICTOR] = "victor", [WJ_OUTFIT_GLORIA] = "gloria", [WJ_OUTFIT_FLORIAN] = "florian",
+    [WJ_OUTFIT_JULIANA] = "juliana",
+};
+
+// called each picture (game thread) for a player-side battler: is its slide-in sprite the player's outfit back
+// picture? Then its record (made again when the sprite or the outfit changes) and the pose for the frame it shows.
+static void PlayerBack(u32 battler)
+{
+    int b = PRISM_BATTLERS + battler;
+    struct PrismRec *r = &sRec[b];
+    u8 sid = gBattleStruct != NULL ? gBattleStruct->trainerSlideSpriteIds[battler] : MAX_SPRITES;
+    const struct SpriteFrameImage *img = GetTrainerBackPicImage(TRAINER_PIC_WJ_PLAYER);
+    u32 outfit = gSaveBlock3Ptr->wjOutfit;
+    if (sid >= MAX_SPRITES || !gSprites[sid].inUse || gSprites[sid].images != img || outfit >= WJ_OUTFIT_COUNT)
+    {
+        if (r->valid && r->back && r->trainer)
+            r->valid = FALSE, r->gen = ++sGenCounter;
+        return;
+    }
+    if (!(r->valid && r->back && r->trainer && r->sprite == sid && r->species == 0x8000 + outfit))
+    {
+        const union AnimCmd *const *anims = gSprites[sid].anims;
+        int l, t, rr, bb;
+        char stem[64];
+        r->valid = FALSE;
+        r->gen = ++sGenCounter;
+        if (img->data == NULL || anims == NULL)
+            return;
+        r->hoenn = anims[0][0].frame.imageValue == 3;
+        // its box: the game's standing frame (Hoenn-style 3, Kanto-style 0), lined up with the standing pose
+        if (!OpaqueBox((const u8 *)img->data + (r->hoenn ? 3 : 0) * img->size, &l, &t, &rr, &bb))
+            return;
+        snprintf(stem, sizeof(stem), "p~%s", sOutfitBackNames[outfit]);
+        r->entry = FindPic(stem);
+        if (r->entry < 0)
+            return;
+        r->back = TRUE;
+        r->trainer = TRUE;
+        r->sprite = sid;
+        memcpy(r->pal, GetTrainerBackPicPalette(TRAINER_PIC_WJ_PLAYER), sizeof(r->pal));
+        r->species = 0x8000 + outfit;
+        r->l = l, r->t = t, r->r = rr, r->b = bb;
+        r->valid = TRUE;
+    }
+    // the frame it shows: the frame whose tiles are in VRAM now (the game copies a frame there when it changes)
+    {
+        static const u8 sHoenn[4] = {1, 1, 2, 0}, sKanto[5] = {0, 1, 1, 2, 2};
+        const u8 *vram = (const u8 *)OBJ_VRAM0 + gSprites[sid].oam.tileNum * 32;
+        int nFrames = r->hoenn ? 4 : 5;
+        for (int fr = 0; fr < nFrames; fr++)
+            if (memcmp(vram, (const u8 *)img->data + fr * img->size, img->size) == 0)
+            {
+                gPrismFrame.pose[b] = r->hoenn ? sHoenn[fr] : sKanto[fr];
+                break;
+            }
+    }
+}
+
 // ---------------------------------------------------------------- renderer side (the drawing thread)
 
 struct PrismAnim
@@ -541,6 +615,9 @@ void Prism_BeginPicture(void)
         gPrismBgPal[bg] = sBgCopyPal[bg];
         gPrismFrame.ownerBattler[128 + b] = b;
     }
+    for (u32 battler = 0; battler < PRISM_BATTLERS && battler < gBattlersCount; battler++)
+        if (IsOnPlayerSide(battler))
+            PlayerBack(battler);
     for (int b = 0; b < PRISM_BATTLE_SUBJECTS; b++)
     {
         // a battler's Pokemon: its sprite (palette = the battler); a trainer picture (P5): the foe's slide-in sprite,
@@ -550,7 +627,8 @@ void Prism_BeginPicture(void)
                     : gBattlerSpriteIds[b];
         if (!sRec[b].valid || sFailedGen[b] == sRec[b].gen || sid >= MAX_SPRITES || !gSprites[sid].inUse)
             continue;
-        if (tr ? gSprites[sid].oam.affineParam != sRec[b].species : gSprites[sid].oam.paletteNum != b)
+        if (tr && sRec[b].back ? sid != sRec[b].sprite
+            : tr ? gSprites[sid].oam.affineParam != sRec[b].species : gSprites[sid].oam.paletteNum != b)
             continue;
         // its OAM entries in the OAM being drawn: same tiles and palette (the OAM in VRAM is the one copied at the last
         // VBlank, a frame older than the sprite table's slot list, so slots are matched by what they show)
@@ -719,6 +797,8 @@ static bool LoadAnim(SDL_Renderer *rd, int b)
     // A trainer picture stays still: Brennan 2026-12-02 (day-2 review, after the breathing video): "no breathing
     // animations for trainers, they dont look good." (The test aid that made that video is gone.)
     bool trainerStill = rec.trainer;
+    if (rec.trainer && rec.back)
+        n = pic->n; // P5 back pictures: its poses, picked by the game's own frame (PickFrame is not used)
     a->still = n == 1;
     a->n = a->still ? (trainerStill ? 1 : 3) : n;
     a->tex = calloc(a->n, sizeof(*a->tex));
@@ -736,7 +816,8 @@ static bool LoadAnim(SDL_Renderer *rd, int b)
     a->ch = pic->h + lift;
     a->fx = (l + r + 1) / 2, a->fy = bt + 1 + lift, a->hgt = bt + 1 - t;
     a->tx = (l + r + 1) / 2, a->ty = t + lift, a->wid = r + 1 - l;
-    if (rec.trainer)
+    a->scale = 0;
+    if (rec.trainer && !rec.back) // (a back picture: as wide as the game's own, like a Pokemon's back - DrawOverlay)
     {
         // One scale for every trainer picture (question 4, answer B; tools/prism/mockup_trainer_size.py): an 80x80
         // picture (Showdown's / the DS's canvas) fills the game's 64x64 frame, Kyledove's 160x160 2x drawings count
@@ -925,6 +1006,8 @@ void Prism_DrawOverlay(SDL_Renderer *rd, const struct PrismFrame *f, SDL_Rect vp
         int ancX = rec.back ? a->tx : a->fx, ancY = rec.back ? a->ty : a->fy;
         double k = rec.back ? (double)(rec.r + 1 - rec.l) / a->wid  // game pixels per Black/White pixel
                             : (double)(rec.b + 1 - rec.t) / a->hgt;
+        if (rec.trainer && rec.back)
+            k = 64.0 / 80.0; // the one trainer scale (Brennan's "B": the DS's 80 pixels fill the game's 64), top on top
         if (rec.trainer && a->scale > 0)
         {
             // trainer pictures: one scale, standing on the bottom centre of the game's frame (LoadAnim)
@@ -949,7 +1032,7 @@ void Prism_DrawOverlay(SDL_Renderer *rd, const struct PrismFrame *f, SDL_Rect vp
         float cutY = 1e9f;
         if (!bx->onBg && f->cut[b] < rec.b + 1)
             cutY = vp.y + (float)((cy + a11 * (f->cut[b] - bx->h / 2.0) - srcY) * dy);
-        int fr = PickFrame(a, ms);
+        int fr = rec.trainer && rec.back ? (f->pose[b] < a->n ? f->pose[b] : a->n - 1) : PickFrame(a, ms);
         if (getenv("WJPC_PRISM_LOG") != NULL) // test aid: what each battler's overlay is drawn from
             fprintf(stderr, "[prism] o%d b%d bg%d oam %d,%d %dx%d aff %d dbl %d m %d %d %d %d pal %d prio %d -> feet %.1f,%.1f k %.3f "
                     "ax %.3f ay %.3f ang %.1f frame %d\n", o, b, bx->onBg, bx->x, bx->y, bx->w, bx->h, bx->affine, bx->dbl, bx->m[0],

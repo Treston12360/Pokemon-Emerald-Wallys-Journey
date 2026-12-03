@@ -33,6 +33,7 @@ struct PrismFrame
     u16 objPal[256];   // the sprite palettes as drawn
     u16 bgPal[256];    // the background palettes as drawn (a battler's copy on BG1/BG2)
     u8 cut[PRISM_SUBJECTS]; // rows of the game's 64x64 picture that still have pixels (a fainting Pokemon loses its bottom rows)
+    u8 pose[PRISM_SUBJECTS]; // P5 back pictures: which of the picture's poses goes with the game's own frame now
     u16 bldcnt, bldalpha, bldy;
     u16 fxOn[PRISM_OWNERS], fxOff[PRISM_OWNERS]; // by owner - 1: its pixels where the windows let colour effects
                                                  // (fades, blends) apply, and where they do not

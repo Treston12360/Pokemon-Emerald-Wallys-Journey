@@ -66,6 +66,13 @@ Every picture, its file, artist and terms: docs/prism_reports/2026-12-01_trainer
   Agatha (agatha-lgpe)), **Grapo** (Glacia); Sis and Bro (official).
   Brennan 2026-12-02: he has the OK from Kyledove and Showdown to animate their trainer pictures.
 
+## Player battle back pictures (the same option) - P5 (Brennan 2026-12-02: question 6 "Let's try and find back
+## pictures for the player outfits"; "show them again" for Nate and Rosa)
+- **Nate and Rosa**: Pokémon Black 2/White 2 "Trainers (Back)" sheet, ripped by **redblueyellow** (The Spriters
+  Resource): "Ripped by redblueyellow. No credit needed." (credited anyway). Brennan sent it 2026-12-02. The three
+  assembled poses of each panel cut out as they are (tools/prism/outfit_backs.py -> pc_data/prism/backs/p~nate.png,
+  p~rosa.png).
+
 ## Player overworld sprites (the same option) - P5 (Brennan 2026-12-02: "Yes use the DiegoWT, start on those don't drop a color")
 - **DiegoWT** - "OW PACK v2" (DeviantArt 951055802), "B2W2 Protagonists": Nate and Rosa walking, running, bike,
   surfing and field-move frames (graphics/prism/ow, made by tools/prism/ow_diegowt.py: shown at the DS's own size,

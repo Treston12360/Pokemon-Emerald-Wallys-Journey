@@ -22,5 +22,8 @@ cp pc_data/prism/trainers/t~*.png "$OUT"/
 # and the Pokemon pictures Showdown has none for (in git: pc_data/prism/pokemon, made by tools/prism/missing_fill.py
 # from PokeAPI's files, Brennan's Gen 9 Pack and his Shadow Lugia sheet)
 cp pc_data/prism/pokemon/sx~*.png "$OUT"/
-cat "$OUT/index.txt" pc_data/prism/trainers/index.txt pc_data/prism/pokemon/index.txt | LC_ALL=C sort -u > "$OUT/index.new" && mv "$OUT/index.new" "$OUT/index.txt"
+# and the player outfits' battle back pictures (in git: pc_data/prism/backs, made by tools/prism/outfit_backs.py)
+cp pc_data/prism/backs/p~*.png "$OUT"/
+cat "$OUT/index.txt" pc_data/prism/trainers/index.txt pc_data/prism/pokemon/index.txt pc_data/prism/backs/index.txt \
+    | LC_ALL=C sort -u > "$OUT/index.new" && mv "$OUT/index.new" "$OUT/index.txt"
 echo "$OUT ($(ls "$OUT" | wc -l) files)"

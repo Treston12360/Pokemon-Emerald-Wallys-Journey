@@ -211,6 +211,14 @@ coverage report's animated count reads 0. Report: docs/prism_reports/2026-12-02_
     python3 -I tools/prism/missing_sheet.py . POKEAPI_FILES OUTDIR
 new_N.png (the game's own front | new front | new back) and furfrou_choice.png (game | PokeAPI 3D | Gen 9 Pack).
 
+## outfit_backs.py - the player outfits' Black-White battle back pictures (P5, 2026-12-02)
+    python3 -I tools/prism/outfit_backs.py BACKS_DIR pc_data/prism/backs
+BACKS_DIR = the back sheets Brennan sent (work machine: /home/claude/prism_src/backs). Writes p~<outfit>.png (three
+poses side by side: standing, ball raised, throw) + index.txt. prism_bw.c PlayerBack() shows them over the player's own
+back sprite, the pose following the game's frame (Hoenn-style frames 0..3 -> poses 1 1 2 0, Kanto-style 0..4 ->
+0 1 1 2 2), at the one trainer scale (80 -> 64), top on the game's top. So far: Nate, Rosa (B2W2 sheet). Test:
+tests/t_back_nate.txt / t_back_rosa.txt (state outfit 0 10|11, a trainer battle, a shot every 3 frames).
+
 ## bw_fetch.sh - fetch smogon/sprites at the pinned commit and pack it into build/prism/gen5
 Run from the repo root before tools/pc/make_package.sh, which copies build/prism/gen5 into the game as prism/gen5.
 
