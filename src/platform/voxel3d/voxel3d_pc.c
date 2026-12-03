@@ -117,7 +117,12 @@ bool Port_LayoutJaggedStairs(int id)
     static int sR116Old = -1;
     if (sR116Old < 0)
         sR116Old = getenv("WJPC_ROUTE116_STAIRS_OLD") != NULL;
-    return id == 292 || ((id == 136 || id == 8) && !sOld) || (id == 32 && !sR116Old);
+    /* (Safari Zone Southwest, 240: its flight up to the pond sank its whole climb into the rise, a dark slot -
+     * Brennan's "Stairs that aren't 3D", 2026-12-03 13:36. WJPC_SAFARI_SW_STAIRS_OLD=1: as before) */
+    static int sSwOld = -1;
+    if (sSwOld < 0)
+        sSwOld = getenv("WJPC_SAFARI_SW_STAIRS_OLD") != NULL;
+    return id == 292 || ((id == 136 || id == 8) && !sOld) || (id == 32 && !sR116Old) || (id == 240 && !sSwOld);
 }
 
 bool Port_LayoutSecondaryStair(int id, int metatile)
