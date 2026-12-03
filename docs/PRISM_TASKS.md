@@ -404,8 +404,9 @@ own Gen 4/5-style art), asked whether the back pictures stay Showdown's (picture
   from different sheets). All six Black-White overworld outfits take the Outfit Case's colours
   (tools/prism/ow_layers.py -> src/data/object_events/prism_ow_layers.h; wj_outfit.c PrismPlayerGfx).
   Lucas/Dawn: the Platinum look (Zygoat's pack, NPC_199/NPC_202 - the sets without the Diamond/Pearl yellow bag).
-  Ethan/Lyra: the Vanilla Sunshine pack says "do not redistribute" - asked first. Still to do: Victor/Gloria/Calem/
-  Serena partial sets ("Mix new + today's"), fishing.
+  Partial sets ("Mix new + today's"): Victor/Gloria walking (DiegoWT classic clothes; running = today's frames, so
+  they shrink when they run - asked), Calem/Serena walking + running (+ Calem's bike) from tebited15's sheets.
+  Ethan/Lyra: the Vanilla Sunshine pack says "do not redistribute" - asked first. Still to do: fishing (all).
 - Asked on the day-5 page: the four "has no arms starting out" notes on the back pictures sheet (Nate, Rosa, Hilbert,
   Hilda - the official Black/White backs; Gloria's new one too): what to do instead.
 - Still waiting: his message with the swimmer credit and the originals ("will send in a message", "sent in messages" -

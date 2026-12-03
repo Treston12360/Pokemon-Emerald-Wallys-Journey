@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Project Prism P5: DiegoWT's Black 2/White 2 protagonist overworld sheets -> the game's frame layout, full colour.
 
-Usage: ow_diegowt.py PACK_DIR OUT_DIR [SM_DIR [BW_SHEET [LD_DIR]]]
+Usage: ow_diegowt.py PACK_DIR OUT_DIR [SM_DIR [BW_SHEET [LD_DIR [TEB_DIR]]]]
 
 PACK_DIR = DiegoWT's "OW PACK" folder (OW_PACK_v2, DeviantArt 951055802; "Please, don't forget to give the proper
 credits, even if you are just using parts of my Overworlds to make yours."), with "B2W2 Protagonists/trProtag_Boy*.png"
@@ -21,6 +21,17 @@ LD_DIR (optional) = Zygoat's "ALL Lucas and Dawn Sprites/Overworlds" folder (ove
 downloaded it 2026-11-29; work machine: /home/claude/prism_src/packs/Lucas_and_Dawn_Sprites). Brennan 2026-11-29 18:0x:
 "Lucas and Dawn: Platinum look" - the Platinum sets are NPC_199_Lucas* and NPC_202_Dawn* (NPC_198/NPC_201 are the
 Diamond/Pearl clothes, with the yellow bag); the same RPG Maker layout as DiegoWT's (2x, 4 x 4 cells of 64).
+Victor and Gloria (from SM_DIR: DiegoWT's "Pokemon Trainer Victor / Gloria", pokemon_trainer_victor_by_diegowt_dmknht8,
+pokemon_trainer_gloria_by_diegowt_dmyv7wy): walking frames only. Brennan 2026-11-29 18:2x: "Classic clothes" (the
+trPlayer*_Walk.png sheets; *_Walk_1 is the gym uniform) and "Mix new + today's" - so their normal.png has DiegoWT's
+walking frames and today's running frames (the outfit's own 16x32 frames, put in the middle of a 32x32 frame); bike,
+surfing and field move stay today's (no Black-White picture for those).
+TEB_DIR (optional) = the folder holding calem/calem_by_tebited15.png and serena/serena_by_tebited15.png (tebited15's
+"Pokemon Trainer Calem / Serena Overworld", DeviantArt; "Credit please" / "Give credit if use"; work machine:
+/home/claude/prism_src). Brennan 2026-11-29: "Mix new + today's" - their walking and running come from these 1x sheets
+(cells boxed by hand below: rows facing down / left / right / up, columns step / stand / step; the plain background
+made see-through; each frame stands on the bottom middle of a 32x32 frame), Calem's bike too; Serena's bike is
+unfinished on the sheet, so her bike, and both their surfing and field move, stay today's.
 
 Each sheet is 4 x 4 cells of 64x64: one 32x32 DS frame drawn at 2x (99.6% of 2x2 blocks are one colour; the rest are a
 few edge pixels), rows facing down / left / right / up, columns stand / step / stand / step. Each cell is shown at the
@@ -45,6 +56,7 @@ pack, out = sys.argv[1], sys.argv[2]
 sm = sys.argv[3] if len(sys.argv) > 3 else None
 bwsheet = Image.open(sys.argv[4]).convert('RGBA') if len(sys.argv) > 4 else None
 ld = sys.argv[5] if len(sys.argv) > 5 else None
+teb = sys.argv[6] if len(sys.argv) > 6 else None
 LD_FILES = {'Walk': '', 'Run': '_run', 'Bike': '_bike', 'Surf': '_surf', 'UseHM': '_HM'}
 
 S, W, E, N = 0, 1, 2, 3
@@ -54,6 +66,13 @@ BW_PANELS = {'hilbert': {'walk': (4, 4), 'run': (112, 4), 'bike': (344, 4)},
              'hilda': {'walk': (4, 144), 'run': (112, 144), 'bike': (344, 144)}}
 BW_ROW = {S: 1, N: 0, W: 2}                                  # its rows: up, down, left, right
 BW_WALK = [(S, 0), (N, 0), (W, 0), (S, 1), (S, 2), (N, 1), (N, 2), (W, 1), (W, 2)]
+# tebited15's sheets: each block's column x-bounds and row y-bounds (1x pixels)
+TEB = {'calem': {'walk': ([8, 32, 54, 78], [50, 87, 122, 157, 197]), 'run': ([84, 111, 137, 164], [50, 87, 122, 157, 197]),
+                 'bike': ([388, 420, 452, 486], [47, 85, 122, 158, 197])},
+       'serena': {'walk': ([9, 36, 61, 87], [44, 79, 109, 140, 176]), 'run': ([90, 120, 145, 176], [44, 79, 109, 140, 176])}}
+TEB_ROW = {S: 0, W: 1, N: 3}
+TEB_ROW_SWAPPED = {S: 0, W: 2, N: 3}                         # Calem's running block has right and left the other way
+TEB_WALK = [(S, 1), (N, 1), (W, 1), (S, 0), (S, 2), (N, 0), (N, 2), (W, 0), (W, 2)]
 
 
 def cell(sheet, row, col):
@@ -118,9 +137,73 @@ if sm:
              (os.path.join(sm, 'sprite_pack_selene_by_diegowt_dmkfig1'), 'Girl', 'selene')]
 if ld:
     SETS += [(ld, 'NPC_199_Lucas', 'lucas'), (ld, 'NPC_202_Dawn', 'dawn')]
-for folder, who, name in SETS:
-    d = os.path.join(out, name)
-    os.makedirs(d, exist_ok=True)
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(out))))   # out = REPO/graphics/prism/ow
+
+
+def todays(name, frame):
+    """the outfit's own overworld frame (16x32), in the middle of a 32x32 frame"""
+    own = Image.open(os.path.join(REPO, 'graphics/object_events/pics/people/wj_outfits', name, 'normal.png'))
+    src = own.crop((frame * 16, 0, frame * 16 + 16, 32))
+    idx = list(src.getdata())                                # palette indices; colour 0 is the see-through one
+    rgb = src.convert('RGB')
+    f = Image.new('RGBA', (32, 32), (0, 0, 0, 0))
+    for y in range(32):
+        for x in range(16):
+            if idx[y * 16 + x]:
+                f.putpixel((8 + x, y), rgb.getpixel((x, y)) + (255,))
+    return f
+
+
+def teb_cell(sheet, name, what, d, col):
+    xs, ys = TEB[name][what]
+    rows = TEB_ROW_SWAPPED if (name, what) == ('calem', 'run') else TEB_ROW
+    c = sheet.crop((xs[col], ys[rows[d]], xs[col + 1], ys[rows[d] + 1]))
+    px = c.load()
+    for y in range(c.height):
+        for x in range(c.width):
+            p = px[x, y]
+            if abs(p[0] - 205) + abs(p[1] - 225) + abs(p[2] - 142) < 12 or p[:3] == (255, 255, 255):
+                px[x, y] = (0, 0, 0, 0)                      # the sheet's plain background (and Calem's white edge)
+    # keep the figure: the biggest piece and what touches it or lies 1 pixel away (a neighbour's edge can reach into a
+    # cell: Serena's running frame facing left)
+    import numpy as np
+    from scipy import ndimage
+    a = np.array(c)
+    m = a[..., 3] > 0
+    g, n = ndimage.label(ndimage.binary_dilation(m, iterations=1), structure=np.ones((3, 3)))
+    if n > 1:
+        big = 1 + int(np.argmax(ndimage.sum(m, g, range(1, n + 1))))
+        a[(g != big) & m] = 0
+        c = Image.fromarray(a)
+    box = c.getbbox()
+    c = c.crop(box)
+    f = Image.new('RGBA', (32, 32), (0, 0, 0, 0))
+    f.paste(c, ((32 - c.width) // 2, 32 - c.height), c)   # on the bottom middle
+    return f
+
+
+if teb:
+    for name in ('calem', 'serena'):
+        sheet = Image.open(os.path.join(teb, name, '%s_by_tebited15.png' % name)).convert('RGBA')
+        d = os.path.join(out, name)
+        os.makedirs(d, exist_ok=True)
+        strip([teb_cell(sheet, name, 'walk', r, c) for r, c in TEB_WALK] +
+              [teb_cell(sheet, name, 'run', r, c) for r, c in TEB_WALK]).save(os.path.join(d, 'normal.png'))
+        if 'bike' in TEB[name]:
+            strip([teb_cell(sheet, name, 'bike', r, c) for r, c in TEB_WALK]).save(os.path.join(d, 'mach_bike.png'))
+        SETS.append((None, name, name))
+
+if sm:
+    for folder, who, name in ((os.path.join(sm, 'pokemon_trainer_victor_by_diegowt_dmknht8'), 'Victor', 'victor'),
+                              (os.path.join(sm, 'pokemon_trainer_gloria_by_diegowt_dmyv7wy'), 'Gloria', 'gloria')):
+        d = os.path.join(out, name)
+        os.makedirs(d, exist_ok=True)
+        walk = Image.open(os.path.join(folder, 'trPlayer%s_Walk.png' % who)).convert('RGBA')
+        strip([cell(walk, r, c) for r, c in WALK] + [todays(name, 9 + k) for k in range(9)]).save(os.path.join(d, 'normal.png'))
+        SETS.append((None, who, name))
+
+
+def make_strips(folder, who, name, d):
     walk, run, bike, surf, hm = (load(folder, who, w) for w in ('Walk', 'Run', 'Bike', 'Surf', 'UseHM'))
     if bwsheet is not None and name in BW_PANELS:
         strip([official(name, 'walk', r, c) for r, c in BW_WALK] + [official(name, 'run', r, c) for r, c in BW_WALK]
@@ -131,6 +214,9 @@ for folder, who, name in SETS:
         strip([cell(bike, r, c) for r, c in WALK]).save(os.path.join(d, 'mach_bike.png'))
     strip([cell(surf, r, c) for r in (S, N, W) for c in (0, 1)]).save(os.path.join(d, 'surfing.png'))
     strip([cell(hm, S, c) for c in (0, 1, 1, 2, 3)]).save(os.path.join(d, 'field_move.png'))
+
+
+def palettes(name, d):
     # One palette per strip (src/wj_outfit.c PrismPlayerGfx puts the strip's palette in the player's outfit palette when
     # that strip shows - walking, bike, surfing and field move can come from different sheets, e.g. Hilbert's official
     # Black/White walking frames and DiegoWT's surfing frames). 15 colours chosen to stand in for all of the strip's
@@ -160,3 +246,11 @@ for folder, who, name in SETS:
         g.save(os.path.join(out, 'game', name, f))   # (its pixels are written by tools/pc/hicolor.py)
         cols = set(count)
         print(name, f, im.size, len(cols), 'colours', '(%d not in the palette)' % len(cols - set(pal[1:])))
+
+
+for folder, who, name in SETS:
+    d = os.path.join(out, name)
+    os.makedirs(d, exist_ok=True)
+    if folder is not None:                                   # (Victor, Gloria, Calem, Serena: made above)
+        make_strips(folder, who, name, d)
+    palettes(name, d)

@@ -2,7 +2,9 @@
 # the Black-White overworld outfits, full colour -> 16-colour stand-ins with one palette per strip
 # (tools/prism/ow_diegowt.py makes all three): DiegoWT's Black 2/White 2 Nate and Rosa; Hilbert and Hilda (Black/White's
 # own sheet, DiegoWT's surfing and field move); DiegoWT's Sun/Moon Elio and Selene;
-# Platinum Lucas and Dawn (PurpleZaffre, Zygoat's pack). Format as graphics/hicolor/list.txt.
+# Platinum Lucas and Dawn (PurpleZaffre, Zygoat's pack); Victor and Gloria walking (DiegoWT) with today's running frames;
+# Calem and Serena walking and running, Calem's bike (tebited15).
+# Format as graphics/hicolor/list.txt.
 # Run:
 #     python3 tools/pc/hicolor.py graphics/hicolor/list.txt graphics/prism/ow/hicolor_list.txt
 # (both lists: src/platform/hicolor_tiles.h holds the tiles of both).
@@ -38,3 +40,8 @@ graphics/prism/ow/dawn/normal.png        graphics/prism/ow/game/dawn/normal.png 
 graphics/prism/ow/dawn/mach_bike.png     graphics/prism/ow/game/dawn/mach_bike.png     graphics/prism/ow/dawn/mach_bike.pal
 graphics/prism/ow/dawn/surfing.png       graphics/prism/ow/game/dawn/surfing.png       graphics/prism/ow/dawn/surfing.pal
 graphics/prism/ow/dawn/field_move.png    graphics/prism/ow/game/dawn/field_move.png    graphics/prism/ow/dawn/field_move.pal
+graphics/prism/ow/victor/normal.png      graphics/prism/ow/game/victor/normal.png      graphics/prism/ow/victor/normal.pal
+graphics/prism/ow/gloria/normal.png      graphics/prism/ow/game/gloria/normal.png      graphics/prism/ow/gloria/normal.pal
+graphics/prism/ow/calem/normal.png       graphics/prism/ow/game/calem/normal.png       graphics/prism/ow/calem/normal.pal
+graphics/prism/ow/calem/mach_bike.png    graphics/prism/ow/game/calem/mach_bike.png    graphics/prism/ow/calem/mach_bike.pal
+graphics/prism/ow/serena/normal.png      graphics/prism/ow/game/serena/normal.png      graphics/prism/ow/serena/normal.pal

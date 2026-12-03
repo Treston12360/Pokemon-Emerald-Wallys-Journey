@@ -3,7 +3,8 @@
 // (OW_PACK_v2, DeviantArt 951055802); Hilbert and Hilda: Black/White's own sheet (Barubary), with DiegoWT's surfing and
 // field move (Brennan 2026-11-29: "official Black/White sheets"); Elio and Selene: DiegoWT's Sun/Moon packs (credits:
 // docs/PRISM_CREDITS.md); Lucas and Dawn: the Platinum look from Zygoat's pack (overworlds by PurpleZaffre; Brennan
-// 2026-11-29 "Platinum look"). Shown at the DS's own size (32x32 frames,
+// 2026-11-29 "Platinum look"); Victor and Gloria (DiegoWT walking) and Calem and Serena (tebited15): partial sets,
+// "Mix new + today's". Shown at the DS's own size (32x32 frames,
 // today's outfit sprites are 16x32). Made by tools/prism/ow_diegowt.py; the 16-colour pictures here are stand-ins:
 // ENG-SPRITES (src/platform/hicolor.c, tools/pc/hicolor.py with graphics/prism/ow/hicolor_list.txt) draws their
 // full-colour pixels, so Nate's 16th and 17th colours are not lost. One palette per strip
@@ -46,6 +47,11 @@ static const u16 sPrismOwPal_DawnNormal[] = INCGFX_U16("graphics/prism/ow/dawn/n
 static const u16 sPrismOwPal_DawnMachBike[] = INCGFX_U16("graphics/prism/ow/dawn/mach_bike.pal", ".gbapal");
 static const u16 sPrismOwPal_DawnSurfing[] = INCGFX_U16("graphics/prism/ow/dawn/surfing.pal", ".gbapal");
 static const u16 sPrismOwPal_DawnFieldMove[] = INCGFX_U16("graphics/prism/ow/dawn/field_move.pal", ".gbapal");
+static const u16 sPrismOwPal_VictorNormal[] = INCGFX_U16("graphics/prism/ow/victor/normal.pal", ".gbapal");
+static const u16 sPrismOwPal_GloriaNormal[] = INCGFX_U16("graphics/prism/ow/gloria/normal.pal", ".gbapal");
+static const u16 sPrismOwPal_CalemNormal[] = INCGFX_U16("graphics/prism/ow/calem/normal.pal", ".gbapal");
+static const u16 sPrismOwPal_CalemMachBike[] = INCGFX_U16("graphics/prism/ow/calem/mach_bike.pal", ".gbapal");
+static const u16 sPrismOwPal_SerenaNormal[] = INCGFX_U16("graphics/prism/ow/serena/normal.pal", ".gbapal");
 
 static const u32 sPrismPic_NateNormal[] = INCGFX_U32("graphics/prism/ow/game/nate/normal.png", ".4bpp", "-mwidth 4 -mheight 4");
 static const u32 sPrismPic_NateMachBike[] = INCGFX_U32("graphics/prism/ow/game/nate/mach_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
@@ -79,6 +85,11 @@ static const u32 sPrismPic_DawnNormal[] = INCGFX_U32("graphics/prism/ow/game/daw
 static const u32 sPrismPic_DawnMachBike[] = INCGFX_U32("graphics/prism/ow/game/dawn/mach_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
 static const u32 sPrismPic_DawnSurfing[] = INCGFX_U32("graphics/prism/ow/game/dawn/surfing.png", ".4bpp", "-mwidth 4 -mheight 4");
 static const u32 sPrismPic_DawnFieldMove[] = INCGFX_U32("graphics/prism/ow/game/dawn/field_move.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u32 sPrismPic_VictorNormal[] = INCGFX_U32("graphics/prism/ow/game/victor/normal.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u32 sPrismPic_GloriaNormal[] = INCGFX_U32("graphics/prism/ow/game/gloria/normal.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u32 sPrismPic_CalemNormal[] = INCGFX_U32("graphics/prism/ow/game/calem/normal.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u32 sPrismPic_CalemMachBike[] = INCGFX_U32("graphics/prism/ow/game/calem/mach_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u32 sPrismPic_SerenaNormal[] = INCGFX_U32("graphics/prism/ow/game/serena/normal.png", ".4bpp", "-mwidth 4 -mheight 4");
 
 // frame tables: the same frames as the outfits' own (src/data/object_events/wj_outfit_gfx.h), 32x32 each
 #define PRISM_OW_TABLES(Name)                                                                                            \
@@ -115,6 +126,23 @@ PRISM_OW_TABLES(Selene)
 PRISM_OW_TABLES(Lucas)
 PRISM_OW_TABLES(Dawn)
 #undef PRISM_OW_TABLES
+// Victor and Gloria: walking only (DiegoWT) with today's running frames - "Mix new + today's" (Brennan 2026-11-29)
+static const struct SpriteFrameImage sPrismPicTable_VictorNormal[] = {
+    overworld_ascending_frames(sPrismPic_VictorNormal, 4, 4),
+};
+static const struct SpriteFrameImage sPrismPicTable_GloriaNormal[] = {
+    overworld_ascending_frames(sPrismPic_GloriaNormal, 4, 4),
+};
+// Calem and Serena: tebited15's walking and running, Calem's bike - "Mix new + today's" (the rest stays today's)
+static const struct SpriteFrameImage sPrismPicTable_CalemNormal[] = {
+    overworld_ascending_frames(sPrismPic_CalemNormal, 4, 4),
+};
+static const struct SpriteFrameImage sPrismPicTable_CalemMachBike[] = {
+    overworld_ascending_frames(sPrismPic_CalemMachBike, 4, 4),
+};
+static const struct SpriteFrameImage sPrismPicTable_SerenaNormal[] = {
+    overworld_ascending_frames(sPrismPic_SerenaNormal, 4, 4),
+};
 
 #define PRISM_OW_INFO(Name, Pics, Anims, Tracks)                                                                         \
 static const struct ObjectEventGraphicsInfo sPrismGfxInfo_##Name = {                                                    \
@@ -167,6 +195,11 @@ PRISM_OW_INFO(DawnNormal, sPrismPicTable_DawnNormal, sAnimTable_BrendanMayNormal
 PRISM_OW_INFO(DawnMachBike, sPrismPicTable_DawnMachBike, sAnimTable_Standard, TRACKS_BIKE_TIRE)
 PRISM_OW_INFO(DawnSurfing, sPrismPicTable_DawnSurfing, sAnimTable_Surfing, TRACKS_FOOT)
 PRISM_OW_INFO(DawnFieldMove, sPrismPicTable_DawnFieldMove, sAnimTable_FieldMove, TRACKS_FOOT)
+PRISM_OW_INFO(VictorNormal, sPrismPicTable_VictorNormal, sAnimTable_BrendanMayNormal, TRACKS_FOOT)
+PRISM_OW_INFO(GloriaNormal, sPrismPicTable_GloriaNormal, sAnimTable_BrendanMayNormal, TRACKS_FOOT)
+PRISM_OW_INFO(CalemNormal, sPrismPicTable_CalemNormal, sAnimTable_BrendanMayNormal, TRACKS_FOOT)
+PRISM_OW_INFO(CalemMachBike, sPrismPicTable_CalemMachBike, sAnimTable_Standard, TRACKS_BIKE_TIRE)
+PRISM_OW_INFO(SerenaNormal, sPrismPicTable_SerenaNormal, sAnimTable_BrendanMayNormal, TRACKS_FOOT)
 #undef PRISM_OW_INFO
 
 // The Black-White picture for this outfit and action, its palette and each palette slot's Outfit Case layer (so
@@ -194,6 +227,12 @@ static const struct PrismOwSet sPrismOwSets[] = {
     PRISM_OW_SET(WJ_OUTFIT_SELENE, Selene),
     PRISM_OW_SET(WJ_OUTFIT_LUCAS, Lucas),
     PRISM_OW_SET(WJ_OUTFIT_DAWN, Dawn),
+    // walking (and today's running) only: bike, surfing and field move stay the outfit's own sprites
+    {WJ_OUTFIT_VICTOR, {&sPrismGfxInfo_VictorNormal}, {sPrismOwPal_VictorNormal}, {sPrismOwLayers_VictorNormal}},
+    {WJ_OUTFIT_GLORIA, {&sPrismGfxInfo_GloriaNormal}, {sPrismOwPal_GloriaNormal}, {sPrismOwLayers_GloriaNormal}},
+    {WJ_OUTFIT_CALEM, {&sPrismGfxInfo_CalemNormal, &sPrismGfxInfo_CalemMachBike}, {sPrismOwPal_CalemNormal, sPrismOwPal_CalemMachBike},
+     {sPrismOwLayers_CalemNormal, sPrismOwLayers_CalemMachBike}},
+    {WJ_OUTFIT_SERENA, {&sPrismGfxInfo_SerenaNormal}, {sPrismOwPal_SerenaNormal}, {sPrismOwLayers_SerenaNormal}},
 };
 #undef PRISM_OW_SET
 
@@ -211,6 +250,8 @@ const struct ObjectEventGraphicsInfo *Prism_OwGfxInfo(u32 outfit, u32 slot, cons
     for (u32 i = 0; i < ARRAY_COUNT(sPrismOwSets); i++)
         if (sPrismOwSets[i].outfit == outfit)
         {
+            if (sPrismOwSets[i].info[strip] == NULL)
+                return NULL;
             *pal = sPrismOwSets[i].pal[strip];
             *layers = sPrismOwSets[i].layers[strip];
             return sPrismOwSets[i].info[strip];

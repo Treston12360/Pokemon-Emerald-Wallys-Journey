@@ -26,13 +26,15 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 REPO = sys.argv[1]
 SHEET = sys.argv[2] if len(sys.argv) > 2 else None
 OUTFITS = {'nate': 'NATE', 'rosa': 'ROSA', 'hilbert': 'HILBERT', 'hilda': 'HILDA', 'elio': 'ELIO', 'selene': 'SELENE',
-           'lucas': 'LUCAS', 'dawn': 'DAWN'}
+           'lucas': 'LUCAS', 'dawn': 'DAWN', 'victor': 'VICTOR', 'gloria': 'GLORIA', 'calem': 'CALEM', 'serena': 'SERENA'}
 SKIN, PRIMARY, SECONDARY = 1, 2, 3
 STRIPS = [('normal', 'Normal'), ('mach_bike', 'MachBike'), ('surfing', 'Surfing'), ('field_move', 'FieldMove')]
 # outfit -> {'rrggbb': layer} in any of its strips, by hand (checked on the sheet): the dark reds of Hilbert's cap
 # (Black/White's own sheet) are the cap's colour, not skin; Dawn's mid-blue hair stays (the game's Dawn's dark hair is
 # on no layer)
-OVERRIDES = {'hilbert': {'985868': PRIMARY, 'a05068': PRIMARY}, 'dawn': {'386088': 0}}
+# ... Calem's (tebited15) darkest cap red is the cap's colour, his light jacket blue the jacket's
+OVERRIDES = {'hilbert': {'985868': PRIMARY, 'a05068': PRIMARY}, 'dawn': {'386088': 0},
+             'calem': {'701028': PRIMARY, '406888': SECONDARY}}
 TEST = {SKIN: (17, 11, 7), PRIMARY: (18, 31, 6), SECONDARY: (18, 8, 28)}
 
 
@@ -121,6 +123,8 @@ def main():
         plab = lab(np.array([rgb555(opal[i]) for i in slots], float))
         out = [coloured(own_sheet(name, opal), opal), coloured(own_sheet(name, opal), apply_layers(opal, olay, TEST))]
         for strip, cname in STRIPS:
+            if not os.path.exists(os.path.join(REPO, 'graphics/prism/ow/%s/%s.pal' % (name, strip))):
+                continue                                     # (Victor, Gloria: walking only)
             bw = jasc(os.path.join(REPO, 'graphics/prism/ow/%s/%s.pal' % (name, strip)))
             layers = [0]
             for i in range(1, 16):

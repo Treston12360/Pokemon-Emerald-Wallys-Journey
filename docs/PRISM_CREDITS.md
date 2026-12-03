@@ -117,5 +117,10 @@ pixels untouched except where a sheet came saved as JPEG (cleaned: background of
 - **Lucas and Dawn** (Platinum look - Brennan 2026-11-29 "Platinum look"): Zygoat's "ALL Lucas and Dawn Sprites" pack
   (Eevee Expo), overworlds ripped and formatted by **PurpleZaffre** (pack credits: PurpleZaffre, Mr. Gela, Zygoat) -
   NPC_199_Lucas / NPC_202_Dawn: walking, running, bike, surfing, field move.
+- **Victor and Gloria** walking (classic clothes): DiegoWT's "Pokemon Trainer Victor" / "Pokemon Trainer Gloria"
+  (DeviantArt; commissioned by Gavin Torem). Running, bike, surfing and field move stay the outfits' own sprites
+  (Brennan 2026-11-29: "Mix new + today's").
+- **Calem and Serena** walking and running (and Calem's bike): **tebited15**, "Pokemon Trainer Calem Overworld" ("Credit
+  please") and "Pokemon Trainer Serena Overworld" ("Give credit if use"), DeviantArt; the rest stays the outfits' own.
 - All of these take the colours picked in the Outfit Case (tools/prism/ow_layers.py); with "Default" they keep the
   artists' colours.
