@@ -86,3 +86,5 @@
   (same fixed clock, same script timing, software drawing). So a visual regression test can be exact - any changed
   pixel is a real change, nothing to mask (falling leaves, water and people repeat exactly). This holds on this
   test machine; a graphics card can differ by a pixel here and there.
+- 2026-12-02 22:49 Brennan: whenever he says to work on Project QA, first go over the Hoenn 3D review and make the
+  changes he marked, with before/after pictures in a review page. Written down in `HOENN_3D_REVIEW.md`.
