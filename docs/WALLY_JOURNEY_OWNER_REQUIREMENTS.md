@@ -2131,3 +2131,8 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   darker". Done on every underground map (but Navel Rock, which has its own) and every underwater map: no bloom, 0.8
   exposure (voxel_gl.c sCaveExposure / sCaveBloom; WJPC_CAVE_EXPOSURE=1 WJPC_CAVE_BLOOM=1 for as before). He didn't
   say whether every cave or only the ones he marked - all of them for now, asked on the fixes review page.
+- 2026-12-03 (Project QA, his Hoenn 3D review's "stairs not 3D"): Mt Chimney's and Sootopolis's flights laid as the
+  Jagged Pass stairs he OK'd on 11-27 (voxel3d_pc.c Port_LayoutJaggedStairs - his review asks for these maps; the 11-27
+  "only on jagged pass for now" note is how they're made); Magma Hideout's as the caves' real steps (CaveStairCell),
+  its floors now at the heights its stairs climb (cave_relief.py, Lavaridge flights, --edge-floor); Rusturf Tunnel's
+  one-wide rock stairs out in front of their face as Meteor Falls'. Shown on the fixes review page for his OK.

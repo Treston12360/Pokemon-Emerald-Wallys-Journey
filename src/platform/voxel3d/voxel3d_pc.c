@@ -98,6 +98,22 @@ int Port_LayoutMetatile(int id, int x, int y)
 extern const struct Tileset gTileset_Facility;
 extern const struct Tileset gTileset_MeteorFalls;
 extern const struct Tileset gTileset_Lavaridge;
+extern const struct Tileset gTileset_RusturfTunnel;
+extern const struct Tileset gTileset_Sootopolis;
+/* Project QA (Brennan's Hoenn 3D review, 2026-12-02/03: Mt Chimney "stairs not 3D"): the layouts whose stairs are laid
+ * as Jagged Pass's (Brennan 2026-11-27 02:19 "yes i like them and only on jagged pass for now" - the review is his
+ * asking for this one): Jagged Pass 292 and Mt Chimney 136 - the same Lavaridge flights (0x2AF). (Magma Hideout's, a
+ * cave, are laid as the caves' stairs: voxel_mesh_builder.c CaveStairCell.) WJPC_CHIMNEY_STAIRS_UPRIGHT=1: only
+ * Jagged Pass, as before. */
+bool Port_LayoutJaggedStairs(int id)
+{
+    static int sOld = -1;
+    if (sOld < 0)
+        sOld = getenv("WJPC_CHIMNEY_STAIRS_UPRIGHT") != NULL;
+    /* (Sootopolis 8: recessed as the outdoor flights its stairs were dark slots in the white rock - laid as these) */
+    return id == 292 || ((id == 136 || id == 8) && !sOld);
+}
+
 bool Port_LayoutSecondaryStair(int id, int metatile)
 {
     const struct MapLayout *l = id <= 0 ? NULL : gMapLayouts[id - 1];
@@ -107,6 +123,17 @@ bool Port_LayoutSecondaryStair(int id, int metatile)
     /* (Brennan 2026-11-23 06:28, Meteor Falls: "the stairs are shooting upright. These need to be fixed to be
      * actual stairs": its one-wide rock stairs 0x202) */
     if (l->secondaryTileset == &gTileset_MeteorFalls && metatile == 0x202)
+        return true;
+    /* (Project QA, Brennan's Hoenn 3D review 2026-12-02: Rusturf Tunnel "stairs not 3D" - its one-wide rock stairs
+     * 0x21F in the cliff bands, laid as Meteor Falls' (out in front of their face, Port_LayoutStairsOut).
+     * WJPC_RUSTURF_STAIRS_UPRIGHT=1: as before) */
+    if (l->secondaryTileset == &gTileset_RusturfTunnel && metatile == 0x21F && getenv("WJPC_RUSTURF_STAIRS_UPRIGHT") == NULL)
+        return true;
+    /* (Project QA, the same review: Sootopolis "all the stairs here look straight upright" - its white two-wide
+     * flights 0x244 / 0x245 up the crater's terraces, laid as every outdoor flight (recessed, POL-51).
+     * WJPC_SOOTOPOLIS_STAIRS_UPRIGHT=1: as before) */
+    if (l->secondaryTileset == &gTileset_Sootopolis && (metatile == 0x244 || metatile == 0x245)
+     && getenv("WJPC_SOOTOPOLIS_STAIRS_UPRIGHT") == NULL)
         return true;
     /* (Brennan 2026-11-24 21:12, Victory Road B2F: "stairs in victory road are way to steep and not natural" - asked,
      * "Run back into ledge": its cave stairs 0x204 laid as a flight recessed into the ledge above, as Mt Pyre's.
@@ -118,7 +145,7 @@ bool Port_LayoutSecondaryStair(int id, int metatile)
     /* (Brennan 2026-11-26 22:59, Jagged Pass: "the stairs ... should be angled 3D stepped meshes with treads and
      * risers": its yellow-edged flights 0x217 and 0x2AF, a level up a row each - the first ones shown for his OK.
      * WJPC_JAGGED_STAIRS_UPRIGHT=1: as before) */
-    if (id == 292 /* LAYOUT_JAGGED_PASS */ && l->secondaryTileset == &gTileset_Lavaridge
+    if (Port_LayoutJaggedStairs(id) && l->secondaryTileset == &gTileset_Lavaridge
      && (metatile == 0x217 || metatile == 0x2AF) && getenv("WJPC_JAGGED_STAIRS_UPRIGHT") == NULL)
         return true;
     return l->secondaryTileset == &gTileset_Facility && (metatile == 0x330 || metatile == 0x331);
@@ -129,7 +156,7 @@ bool Port_LayoutStairsOut(int id)
 {
     const struct MapLayout *l = id <= 0 ? NULL : gMapLayouts[id - 1];
 
-    return l != NULL && l->secondaryTileset == &gTileset_MeteorFalls;
+    return l != NULL && (l->secondaryTileset == &gTileset_MeteorFalls || l->secondaryTileset == &gTileset_RusturfTunnel);
 }
 
 // POL-47 (voxel_relief.c DetectFlights): a layout cell's collision (0 walkable), -1 outside it / no layout

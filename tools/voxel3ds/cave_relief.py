@@ -28,7 +28,8 @@ height over the floor at its foot); a rock top dropping to the floor beside it d
 cells meet at the same heights along their shared edge (else the renderer stood a stretched dark wall in the step).
 And the renderer: a cave's ground is lit as its floor whatever way it faces, and casts no sun shadow (voxel_gl.c
 BuildFinish, voxel_lighting.c VoxelLighting_Sample) - so its walls carry the drawing's own colours.
-usage: cave_relief.py RELIEF.bin LAYOUT_ID [LAYOUT_ID ...] [--face 16] [--belt 24]
+usage: cave_relief.py RELIEF.bin LAYOUT_ID [LAYOUT_ID ...] [--face 16] [--belt 24] [--edge-floor]
+(2026-12-03, Project QA: Magma Hideout 336-341 379 380 made with --edge-floor, its stairs in STAIRS_BY_SET.)
 Needs 3ds_port/scripts (voxel_relief_fixes).
 """
 import argparse, json, os, struct, sys
@@ -46,7 +47,10 @@ DETAILS = {0x202, 0x203, 0x250, 0x262, 0x266, 0x330, 0x2D5, 0x35A, 0x21F, 0x227,
 # the flights of stairs, by secondary tile set (the Cave tileset's rock and Shoal Cave's ice; Meteor Falls'; Navel
 # Rock's, and its sideways flight 0x37B)
 STAIRS_BY_SET = {"gTileset_Cave": {0x204, 0x363}, "gTileset_MeteorFalls": {0x202},
-                 "gTileset_NavelRock": {0x204, 0x37B}}
+                 "gTileset_NavelRock": {0x204, 0x37B},
+                 # (Project QA 2026-12-03, Brennan's review "stairs not 3D": Magma Hideout's yellow-edged flights and
+                 # 1F's grey General one - rerun for 336-341 379 380)
+                 "gTileset_Lavaridge": {0x2AF, 0x0AF, 0x0CF}}
 STAIRS = STAIRS_BY_SET["gTileset_Cave"]
 
 
@@ -169,7 +173,7 @@ def cave_levels(W, H, mt, elev, kind, face_px, stairs_set=None):
     return base, stair_south
 
 
-def build(entry, face_px, belt_px):
+def build(entry, face_px, belt_px, edge_floor=False):
     W, H = entry["width"], entry["height"]
     raw = open(os.path.join(ROOT, entry["blockdata_filepath"]), "rb").read()
     v = struct.unpack("<%dH" % (len(raw) // 2), raw)
@@ -208,6 +212,17 @@ def build(entry, face_px, belt_px):
         return [(x, y) for x in (i - 1, i) for y in (j - 1, j) if (x, y) in kind]
 
     top, floor_c, fh = {}, set(), {}
+
+    def near_floor(i, j):
+        """the height of the floor nearest lattice point (i, j) (its known floor cells), 0 if none"""
+        best, bd = 0, None
+        for (x, y), b in base.items():
+            if b is None:
+                continue
+            d = (x + 0.5 - i) ** 2 + (y + 0.5 - j) ** 2
+            if bd is None or d < bd:
+                best, bd = b, d
+        return best
     for i in range(W + 1):
         for j in range(H + 1):
             t = touching(i, j)
@@ -220,8 +235,14 @@ def build(entry, face_px, belt_px):
             if faces:
                 # a face rises a rock's height over the floor at its foot
                 top[(i, j)] = face_px + max((base.get((c[0], c[1] + 1)) or 0) for c in faces)
-            elif i in (0, W) or j in (0, H):
+            elif j == 0 or (not edge_floor and (i in (0, W) or j == H)):
                 top[(i, j)] = belt_px
+            elif i in (0, W) or j == H:
+                # (--edge-floor: the west, east and south edges a rock's height over the floor nearest them, not at
+                # the belt's height - the belt is the highest floor's plus 8, and in a tall cave (Magma Hideout's
+                # floors climb up to 9 rocks by their stairs) every rock toward those edges rose with it: towering
+                # rocks in front of the floors, spikes at the corners, a stretched skirt along the south edge)
+                top[(i, j)] = face_px + near_floor(i, j)
     free = [(i, j) for i in range(W + 1) for j in range(H + 1) if (i, j) not in top]
     val = dict(top)
     for c in free:
@@ -304,7 +325,7 @@ def build(entry, face_px, belt_px):
             for r in range(5):
                 for s in range(5):
                     if (x == 0 and s == 0) or (x == W - 1 and s == 4) or (y == H - 1 and r == 4):
-                        g[r * 5 + s] = 0
+                        g[r * 5 + s] = near_floor(x + s / 4.0, y + r / 4.0) if edge_floor else 0
         cells[(x, y)] = [int(round(h)) for h in g]
     # two rock cells side by side meet at the same heights along their shared edge (the lower of the two): where
     # they did not (a top sloping down to the floor beside it, next to a face or a top that did not) the renderer
@@ -337,12 +358,14 @@ def main():
     ap.add_argument("layouts", type=int, nargs="+")
     ap.add_argument("--face", type=int, default=16)
     ap.add_argument("--belt", type=int, default=24)
+    ap.add_argument("--edge-floor", action="store_true",
+                    help="west/east/south edges at the floor nearest them, not the belt / 0 (tall caves: Magma Hideout)")
     a = ap.parse_args()
     LL = json.load(open(os.path.join(ROOT, "data/layouts/layouts.json")))["layouts"]
     relief = vrf.parse(open(a.relief, "rb").read())
     for lid in a.layouts:
         entry = LL[lid - 1]
-        cells = build(entry, a.face, a.belt)
+        cells = build(entry, a.face, a.belt, a.edge_floor)
         index = vrf.layout_index(entry["id"])
         assert index == lid, (index, lid)
         t = relief["layouts"].setdefault(index, {"w": entry["width"], "h": entry["height"], "flags": 0, "base": 0,

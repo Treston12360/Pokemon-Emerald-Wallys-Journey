@@ -193,6 +193,7 @@ extern int Port_LayoutMetatile(int id, int x, int y);
  * (Found by their walkable steep relief alone, ledges and slopes came too.) */
 extern bool Port_LayoutSecondaryStair(int id, int metatile);
 extern bool Port_LayoutStairsOut(int id);
+extern bool Port_LayoutJaggedStairs(int id);   /* (Jagged Pass and the layouts laid as it: voxel3d_pc.c) */
 static bool StairMetatileOf(int layoutId, int mt)
 {
     return mt == 0x0AF || mt == 0x0CF || Port_LayoutSecondaryStair(layoutId, mt);
@@ -656,12 +657,12 @@ static bool StairFlights(ReliefLayout *l)
                  * painted on a slab. As Victory Road's: cut at most two rows in, the rest out over the flat ground
                  * in front, that drawn shorter. WJPC_SI_STAIRS_OLD=1: as before) */
                 bool southern = l->layoutId == 290 && getenv("WJPC_SI_STAIRS_OLD") == NULL;
-                if ((l->layoutId == 163 || l->layoutId == 285 || l->layoutId == 292 || southern) && getenv("WJPC_VR_STAIRS_DEEP") == NULL)
+                if ((l->layoutId == 163 || l->layoutId == 285 || Port_LayoutJaggedStairs((int)l->layoutId) || southern) && getenv("WJPC_VR_STAIRS_DEEP") == NULL)
                 {
                     int bottomRow = found[f].row + found[f].rows, k = 0;
                     if (lip > 2)
                         lip = 2;
-                    if (l->layoutId == 292 && getenv("WJPC_JAGGED_STAIRS_RECESS") == NULL)
+                    if (Port_LayoutJaggedStairs((int)l->layoutId) && getenv("WJPC_JAGGED_STAIRS_RECESS") == NULL)
                         lip = 0;
                     sRecess = 16 * lip - 4 > 0 ? (16 * lip - 4 < run ? 16 * lip - 4 : run) : 0;
                     for (; k < 2 && bottomRow + k < l->height; ++k)

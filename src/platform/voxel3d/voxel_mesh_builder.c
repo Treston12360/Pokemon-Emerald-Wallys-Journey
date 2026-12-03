@@ -838,6 +838,7 @@ static void EmitReliefUV(VoxelBuilder *b, int x, int y, const int16_t *g, const 
  * is laid on it by the 45-degree screen key (z - y): its drawn steps where the real ones are. Treads lit full, risers
  * a little darker, the flight's sides darker still. WJPC_CAVE_STAIRS_FLAT=1: the relief's wall, as before.
  */
+extern bool Port_LayoutJaggedStairs(int id);   /* (voxel3d_pc.c: Jagged Pass and the layouts whose stairs are laid as its) */
 extern const struct Tileset gTileset_Cave;
 extern const struct Tileset gTileset_Lavaridge;
 extern const struct Tileset gTileset_MeteorFalls;
@@ -870,6 +871,10 @@ static bool CaveStairCell(int x, int y, const VoxelMapInstance **out)
         return m == 0x202;
     if (inst->secondaryTileset == (const void *)&gTileset_NavelRock)
         return m == 0x204 || m == 0x37B;
+    /* (Project QA, Brennan's Hoenn 3D review 2026-12-02: Magma Hideout "stairs not 3D" on 1F-4F - its yellow-edged
+     * flights 0x2AF and the General's grey one 0x0AF/0x0CF (1F), on the floors cave_relief.py now lifts by them) */
+    if (inst->secondaryTileset == (const void *)&gTileset_Lavaridge && getenv("WJPC_MAGMA_STAIRS_FLAT") == NULL)
+        return m == 0x2AF || m == 0x0AF || m == 0x0CF;
     return false;
 }
 
@@ -4428,7 +4433,7 @@ static void EmitFlightSides(VoxelBuilder *b, const VoxelMapInstance *inst, int x
     }
     face = VoxelRelief_FaceTile(inst);
     const bool sideByZ = in && (inst->layoutId == 163 || inst->layoutId == 285 || inst->layoutId == 286 /* VR */
-                                || inst->layoutId == 292 /* Jagged Pass: laid as Victory Road 1F's */
+                                || Port_LayoutJaggedStairs((int)inst->layoutId) /* Jagged Pass and the maps laid as it: as Victory Road 1F's */
                                 || (inst->layoutId == 290 && getenv("WJPC_SI_STAIRS_OLD") == NULL) /* Southern Island, QA C5 */)
                       && getenv("WJPC_VR_STAIRS_SIDES_OLD") == NULL;
     /* (there, each tread's side in 8 pieces, the ground beside read at each: where the rock beside it drops straight
