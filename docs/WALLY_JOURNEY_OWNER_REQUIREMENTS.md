@@ -2120,3 +2120,14 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
 - "i have also updated the Hoenn 3D review, annotate this within Project QA, then whenever i tell you to work on
   Project QA you will overlook the Hoenn 3D Review and make those changes, with before/after just like you provided
   in the reviews." Details and where his notes are: `docs/qa/HOENN_3D_REVIEW.md`.
+- 2026-12-03 09:05-09:07 (the QA "two picks" page, the floor under the woods, on Littleroot, Rustboro, Routes 116 and
+  121) Brennan: "Ground is good. But all trees need trunks." So: the floor under every wood past the maps is the ground
+  under its trees (snowy in winter; voxel_mesh_builder.c WoodFloorTile, WJPC_WOOD_FLOOR_CROWNS=1 for the 11-22 crowns),
+  and every belt tree lays its trunk and roots on it (voxel_tree.c EmitCell, the card at 224,0 from
+  tools/voxel3ds/add_trunk_decal_card.py; WJPC_BELT_TRUNKS_OFF=1 for none).
+- 2026-12-03 09:08 Brennan: "I have commented on project QA hoenn review. What about all the other fixes that was in the
+  review. I need a review showing the before and after of them."
+- 2026-12-03 09:24 (the picks page, the glow in caves and under water, options A-D) Brennan: "C, no glow and a bit
+  darker". Done on every underground map (but Navel Rock, which has its own) and every underwater map: no bloom, 0.8
+  exposure (voxel_gl.c sCaveExposure / sCaveBloom; WJPC_CAVE_EXPOSURE=1 WJPC_CAVE_BLOOM=1 for as before). He didn't
+  say whether every cave or only the ones he marked - all of them for now, asked on the fixes review page.

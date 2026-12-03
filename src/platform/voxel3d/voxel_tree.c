@@ -631,6 +631,14 @@ static void EmitCrownCard(VoxelBuilder *builder, const LargeArt *art, int x, int
 static VOXEL_TLS bool sCrownAtSet;
 static VOXEL_TLS float sCrownLift, sCrownShift;
 
+static bool BeltTrunksOff(void)
+{
+    static int sOff = -1;
+    if (sOff < 0)
+        sOff = getenv("WJPC_BELT_TRUNKS_OFF") != NULL;
+    return sOff != 0;
+}
+
 static void EmitCell(VoxelBuilder *builder, const VoxelMapInstance *inst, const void *secondaryTileset,
                      int x, int y, int part, int metatileId, bool rock)
 {
@@ -653,8 +661,26 @@ static void EmitCell(VoxelBuilder *builder, const VoxelMapInstance *inst, const 
         InsetGroundUV(&u0, &v0, &u1, &v1);
         VoxelMesh_Top(builder, (float)x, (float)y, 0.02f, 0.0f, u0, v0, u1, v1, 1.0f);
     }
+    /* Project QA (Brennan 2026-12-03 09:05, the woods' floor: "Ground is good. But all trees need trunks."): a belt
+     * tree that lays no square of its own (sBeltNoGround - the wood's floor is the ground) lays its square's trunk,
+     * roots and shadow ring without the square's ground: the card at 224,0 (tools/voxel3ds/add_trunk_decal_card.py,
+     * the General large tree's ground card less its plain ground), just over the floor as its square would be.
+     * WJPC_BELT_TRUNKS_OFF=1: none, as before. */
+    else if (inst == NULL && sBeltNoGround && art == &kLargeTree && !BeltTrunksOff())
+    {
+        /* (the trunk row's half only: the upper row's half of the shadow lies under the crown, and where the wood
+         * climbs it showed through the crowns of the row in front as thin lines) */
+        if (row == 0)
+            goto crown;
+        float du0 = (224.0f + col * 16.0f) / VOXEL_TREE_TEXTURE_DIM, du1 = du0 + 16.0f / VOXEL_TREE_TEXTURE_DIM;
+        float dv0 = 1.0f - (row * 16.0f) / VOXEL_TREE_TEXTURE_DIM, dv1 = dv0 - 16.0f / VOXEL_TREE_TEXTURE_DIM;
+        InsetGroundUV(&du0, &dv0, &du1, &dv1);
+        /* (in the floor's own shade: at full light the ring stood out round every tree, Route 103's north) */
+        VoxelMesh_Top(builder, (float)x, (float)y, sGroundRaise, 0.0f, du0, dv0, du1, dv1, VoxelMesh_WoodFloorShade());
+    }
     else if (!LavaridgeCliffCrown(secondaryTileset, metatileId))
         EmitGround(builder, inst, x, y, u0, v0, u1, v1);
+crown:
     {
         /* (a Lavaridge tree's upper row at its trunk row's level: sCrownAt, VoxelTree_EmitInstance) */
         float lift = builder->lift, shift = builder->shift;

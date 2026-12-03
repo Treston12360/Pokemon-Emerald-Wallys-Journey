@@ -8436,12 +8436,22 @@ static void FieldTriangle(VoxelBuilder *b, int cellX, int cellY, FieldPt p0, Fie
 /* Brennan 2026-11-22 17:01/17:14 (Verdanturf's west woods: "There shouldn't be open grass/snow blocks sitting in the
  * middle of that forest corner ... Fill that entire red-box area with full-height 3D trees"): where the wood climbs, its
  * floor shows between the rows of crowns. The floor under a wood is the wood's own drawing (its crowns, the cell's
- * border metatile), so what shows between the trees is forest. WJPC_WOOD_FLOOR_GRASS=1: the grass, as before. */
+ * border metatile), so what shows between the trees is forest. (Since 2026-12-03 the ground again: WoodFloorTile.) */
 /* Brennan 2026-11-22 13:39 (D2, Route 119 south of Fortree: "that row of 3D trees is flickering/strobing when
  * moving"; B4 the same on Route 119's middle-west terrace): the belt trees' ground squares (1/64 tile over their level)
  * and the wood's floor under them at that level fought in the depth buffer far from the camera - speckled dark feet
  * that change as the camera moves. Fixed by raising the squares (voxel_tree.c, 1/16); lowering the floor instead
  * opened sky at the horizon. WJPC_WOOD_FLOOR_DROP=x tiles: lower it anyway (test). */
+/* the shade the floor under a wood is drawn in (the crowns' shade); the belt trees' trunk decals take it too
+ * (voxel_tree.c EmitCell), so their roots and shadow ring don't stand out bright on the shaded floor */
+float VoxelMesh_WoodFloorShade(void)
+{
+    static float sShade = -1.0f;
+    if (sShade < 0.0f)
+        sShade = getenv("WJPC_WOOD_FLOOR_SHADE") ? (float)atof(getenv("WJPC_WOOD_FLOOR_SHADE")) : 0.35f;
+    return sShade;
+}
+
 static float WoodFloorDrop(void)
 {
     static float sDrop = -1.0f;
@@ -8456,11 +8466,16 @@ bool VoxelMesh_BeltWater(int x, int y)
     return VoxelWorld_GetInstanceAt(x, y) == NULL && BorderAt(x, y) && BorderWaterLevel(x, y, &l, &sh);
 }
 
+/* Project QA (Brennan 2026-12-03 09:05, the picks page's B - the ground under the trees - for Littleroot, Rustboro,
+ * Routes 116 and 121: "Ground is good."; his review 12-02: "the forest floor is all green this needs to be like the
+ * snowed ground underneath it (regular ground when not in season)"): the floor under a wood is the ground under its
+ * trees again (BeltTreeGround - snowy in winter), not the wood's own drawing (the 11-22 crowns).
+ * WJPC_WOOD_FLOOR_CROWNS=1: the crowns' drawing, as 11-22 to 12-03. */
 static int WoodFloorTile(int x, int y)
 {
     static int sGrass = -1;
     if (sGrass < 0)
-        sGrass = getenv("WJPC_WOOD_FLOOR_GRASS") != NULL;
+        sGrass = getenv("WJPC_WOOD_FLOOR_CROWNS") == NULL;
     return sGrass ? BeltTreeGround(x, y) : VoxelWorld_BorderMetatile(x, y);
 }
 

@@ -4412,7 +4412,9 @@ static bool DrawWorld(unsigned colorTexture, int w, int h, SavedGl *savedP, Worl
         /* QA, Brennan's Hoenn 3D review (2026-12-03): "dim the glow, too bright" / "too much glow, dim it" in the
          * caves, the Abandoned Ship, Magma Hideout, Mirage Tower, Shoal Cave and every map under water - lit as
          * the outdoors (the floor at full light, outdoor bloom). The other caves and the underwater maps use
-         * sCaveExposure / sCaveBloom (WJPC_CAVE_EXPOSURE=x / WJPC_CAVE_BLOOM=x try others; 1 / 1 = as before). */
+         * sCaveExposure / sCaveBloom (WJPC_CAVE_EXPOSURE=x / WJPC_CAVE_BLOOM=x try others; 1 / 1 = as before).
+         * Brennan 2026-12-03 09:24 (the picks page, options A-D): "C, no glow and a bit darker" - no bloom, 0.8
+         * exposure, on every underground map but Navel Rock and every underwater map. */
         if (!navel)
         {
             extern struct MapHeader const *const Overworld_GetMapHeaderByGroupAndId(u16 mapGroup, u16 mapNum);
@@ -4421,8 +4423,8 @@ static bool DrawWorld(unsigned colorTexture, int w, int h, SavedGl *savedP, Worl
 
             if (sCaveExposure < 0.0f)
             {
-                sCaveExposure = getenv("WJPC_CAVE_EXPOSURE") ? (float)atof(getenv("WJPC_CAVE_EXPOSURE")) : 1.0f;
-                sCaveBloom = getenv("WJPC_CAVE_BLOOM") ? (float)atof(getenv("WJPC_CAVE_BLOOM")) : 1.0f;
+                sCaveExposure = getenv("WJPC_CAVE_EXPOSURE") ? (float)atof(getenv("WJPC_CAVE_EXPOSURE")) : 0.8f;
+                sCaveBloom = getenv("WJPC_CAVE_BLOOM") ? (float)atof(getenv("WJPC_CAVE_BLOOM")) : 0.0f;
             }
             if (inst0->underground || (hdr != NULL && hdr->mapType == MAP_TYPE_UNDERWATER))
             {
