@@ -29,6 +29,10 @@ OUTFITS = {'nate': 'NATE', 'rosa': 'ROSA', 'hilbert': 'HILBERT', 'hilda': 'HILDA
            'lucas': 'LUCAS', 'dawn': 'DAWN', 'victor': 'VICTOR', 'gloria': 'GLORIA', 'calem': 'CALEM', 'serena': 'SERENA'}
 SKIN, PRIMARY, SECONDARY = 1, 2, 3
 STRIPS = [('normal', 'Normal'), ('mach_bike', 'MachBike'), ('surfing', 'Surfing'), ('field_move', 'FieldMove')]
+# Brennan 2026-12-03 (day-5 review): "The only one that needed to be changed was Calems to the grey. Everyone else's
+# stays whatever color they were before." - only these take the Outfit Case's colours; the others' tables are all 0
+# (no layer: the artist's palette, and the full colours drawn); the check sheet still shows every outfit
+RECOLOUR = {'calem'}
 # outfit -> {'rrggbb': layer} in any of its strips, by hand (checked on the sheet): the dark reds of Hilbert's cap
 # (Black/White's own sheet) are the cap's colour, not skin; Dawn's mid-blue hair stays (the game's Dawn's dark hair is
 # on no layer)
@@ -136,7 +140,7 @@ def main():
                     if tuple(bw[i]) == c:
                         layers[i] = L
             rows.append('static const u8 sPrismOwLayers_%s%s[16] = {%s};' % (name.capitalize(), cname,
-                                                                            ', '.join(map(str, layers))))
+                                                                            ', '.join(map(str, layers if name in RECOLOUR else [0] * 16))))
             print(name, strip, layers)
             if SHEET and strip in ('normal', 'surfing'):
                 im = as_p(os.path.join(REPO, 'graphics/prism/ow/%s/%s.png' % (name, strip)), bw, 32, 3)

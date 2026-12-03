@@ -93,8 +93,11 @@ pixels untouched except where a sheet came saved as JPEG (cleaned: background of
 - **Red**: EBDX's Red back (Elite Battle: DX, Luka S.J. et al.; the Black/White-style Red by **Tebited15**, "RED pkmn
   black and white style": "the complete sprite sheet of red in B W style edited from the original sheet"); 5 frames
   drawn at 2x, halved. Brennan 2026-12-02 on the Red/Leaf backs: "whatever you think is best".
-- All of them are recoloured with the colours picked in the Outfit Case (tools/prism/back_layers.py, the same way the
-  game recolours its own back sprites); with "Default" they keep the artists' colours.
+- Colours: Brennan 2026-12-03 09:03: "The only one that needed to be changed was Calems to the grey. Everyone else's
+  stays whatever color they were before." So only Calem's back takes the Outfit Case colours (tools/prism/back_layers.py,
+  RECOLOUR = {'calem'}, the same way the game recolours its own back sprites); every other back keeps its artist's
+  colours. Nate, Rosa, Hilbert and Hilda stand at their second pose (ball raised) - Brennan 12-03: "Start them at the
+  second pose".
 
 - **Copycat** (trainer picture, P5): **Kimba616**, "HGSS Kris Sprites" (DeviantArt): "Anyone can use these however
   they'd like, but please please please! Give me credit!" - the small full-body picture, cleaned (the copy sent was JPEG). Brennan 2026-12-02: "use the far left trainer sprite for the Foe for Copycat".
@@ -122,5 +125,5 @@ pixels untouched except where a sheet came saved as JPEG (cleaned: background of
   (Brennan 2026-11-29: "Mix new + today's").
 - **Calem and Serena** walking and running (and Calem's bike): **tebited15**, "Pokemon Trainer Calem Overworld" ("Credit
   please") and "Pokemon Trainer Serena Overworld" ("Give credit if use"), DeviantArt; the rest stays the outfits' own.
-- All of these take the colours picked in the Outfit Case (tools/prism/ow_layers.py); with "Default" they keep the
-  artists' colours.
+- Colours: only Calem's overworld takes the Outfit Case colours (tools/prism/ow_layers.py, RECOLOUR = {'calem'});
+  every other set keeps its artist's colours (Brennan 2026-12-03 09:03, as for the backs above).

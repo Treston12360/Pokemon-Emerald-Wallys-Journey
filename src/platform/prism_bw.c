@@ -583,6 +583,12 @@ static void PlayerBack(u32 battler)
             if (memcmp(vram, (const u8 *)img->data + fr * img->size, img->size) == 0)
             {
                 gPrismFrame.pose[b] = sPose[n][r->hoenn ? sHoennStep[fr] : fr];
+                // Brennan 2026-12-03 (day-5 review, the official Black/White backs that show no arms standing):
+                // "Start them at the second pose" - Nate, Rosa, Hilbert and Hilda stand with the ball raised
+                if (gPrismFrame.pose[b] == 0 && n > 1
+                    && (outfit == WJ_OUTFIT_NATE || outfit == WJ_OUTFIT_ROSA || outfit == WJ_OUTFIT_HILBERT
+                        || outfit == WJ_OUTFIT_HILDA))
+                    gPrismFrame.pose[b] = 1;
                 break;
             }
     }
@@ -772,7 +778,8 @@ static SDL_Texture *MakeTexture(SDL_Renderer *rd, SDL_Surface *s, bool white)
 }
 
 // P5 back pictures in the Outfit Case's colours (Brennan 2026-12-02, day-4 review, Calem: "keep todays color, the
-// grey."): prism/gen5/p~<outfit>-l.png says each pixel's layer (tools/prism/back_layers.py: grey 80 skin, 160 first
+// grey."; 2026-12-03: "The only one that needed to be changed was Calems to the grey. Everyone else's stays whatever
+// color they were before." - so only Calem's picture has a layer file): prism/gen5/p~<outfit>-l.png says each pixel's layer (tools/prism/back_layers.py: grey 80 skin, 160 first
 // colour, 240 second colour, 0 none), and a layer whose colour is picked is recoloured as src/wj_outfit.c ApplyLayers
 // recolours the game's own back sprite: the pixel's shade (its grey next to the brightest of its layer) times the
 // colour. A layer left on Default, or a picture with no layer file, keeps the artist's colours.

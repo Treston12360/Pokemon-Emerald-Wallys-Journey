@@ -2329,3 +2329,16 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   a review of whatever else is needed. if you finish to the point of needing questions answered with Project Prism,
   move over to Project QA and overlook the Hoenn 3D review i put comments and answers into and fix them providing me a
   new review with the fixes and whats left."
+- 2026-12-03 09:03 (comments on the Prism day-5 review page) Brennan, Project Prism:
+  - The four back pictures with no arms in the first pose (Nate, Rosa, Hilbert, Hilda): "Start them at the second pose".
+  - Colours on the new backs and overworld sets: "The only one that needed to be changed was Calems to the grey.
+    Everyone else's stays whatever color they were before." (Only Calem takes the Outfit Case colours.)
+  - Lucas's back (moved down): "He's good now".
+  - Female swimmer's credit / originals: "I provided this already".
+  - Victor and Gloria running (overworld): "Try searching for running sprites."
+  - Ethan and Lyra overworld: "Just leave it on today's".
+- 2026-12-03 09:05-09:07 (comments on the Project QA "two picks" page, the floor under the woods) Brennan: "Ground is
+  good. But all trees need trunks." (Littleroot, Rustboro, Route 116, Route 121 - pick B, the ground under the trees.)
+  No pick yet on the cave/underwater glow (A-D).
+- 2026-12-03 09:08 Brennan: "I have commented on project QA hoenn review. What about all the other fixes that was in the
+  review. I need a review showing the before and after of them."

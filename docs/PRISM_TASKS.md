@@ -411,3 +411,16 @@ own Gen 4/5-style art), asked whether the back pictures stay Showdown's (picture
   Hilda - the official Black/White backs; Gloria's new one too): what to do instead.
 - Still waiting: his message with the swimmer credit and the originals ("will send in a message", "sent in messages" -
   not received in this session yet).
+
+## 2026-12-03 morning: day-5 comments (day-6 review page)
+- "Start them at the second pose": Nate, Rosa, Hilbert and Hilda's backs stand with the ball raised (prism_bw.c: a
+  back whose pose would be the first, armless one shows the second instead; they still throw from there).
+- "The only one that needed to be changed was Calems to the grey. Everyone else's stays whatever color they were
+  before.": back_layers.py and ow_layers.py keep RECOLOUR = {'calem'}; every other back and overworld set has its
+  artist's colours again (the other p~*-l.png masks deleted; prism_ow_layers.h zero tables for the others).
+- Lucas: "He's good now". Swimmer credit/originals: "I provided this already" (what we have stays as it is). Ethan and
+  Lyra's overworld: "Just leave it on today's" (closed; the Vanilla Sunshine pack is not used).
+- Victor/Gloria running: "Try searching for running sprites." Searched DeviantArt, Eevee Expo and PokeCommunity on
+  12-03: no running frames for DiegoWT's Victor/Gloria found. Candidates listed on the day-6 page for Brennan to
+  check (he can download them; Claude can't open DeviantArt pages from here).
+- Still to do: fishing (all outfits); Victor/Gloria running (his pick on the day-6 page).

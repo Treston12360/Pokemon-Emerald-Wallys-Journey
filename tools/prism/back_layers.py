@@ -30,6 +30,10 @@ SHEET = sys.argv[3] if len(sys.argv) > 3 else None
 NAMES = {'red': 'RED', 'nate': 'NATE', 'rosa': 'ROSA', 'hilbert': 'HILBERT', 'hilda': 'HILDA', 'lyra': 'LYRA',
          'lucas': 'LUCAS', 'dawn': 'DAWN', 'calem': 'CALEM', 'elio': 'ELIO', 'selene': 'SELENE', 'victor': 'VICTOR',
          'gloria': 'GLORIA', 'serena': 'SERENA'}
+# Brennan 2026-12-03 (day-5 review): "The only one that needed to be changed was Calems to the grey. Everyone else's
+# stays whatever color they were before." - only these get a layer file (the others keep the artist's colours); the
+# check sheet still shows every outfit
+RECOLOUR = {'calem'}
 SKIN, PRIMARY, SECONDARY = 1, 2, 3
 # outfit -> [(colour in the new back, 'rrggbb'), layer] chosen by hand (0 keeps the artist's colour), each checked on
 # the check sheet against the game's own picture:
@@ -152,7 +156,11 @@ def main():
             layer[opaque & np.all(a[..., :3] == np.array(c, np.uint8), -1)] = L
         if stem in RULES:
             RULES[stem](a, opaque, layer)
-        Image.fromarray(layer * 80).save(os.path.join(BACKS, 'p~%s-l.png' % stem))
+        out_mask = os.path.join(BACKS, 'p~%s-l.png' % stem)
+        if stem in RECOLOUR:
+            Image.fromarray(layer * 80).save(out_mask)
+        elif os.path.exists(out_mask):
+            os.remove(out_mask)
         print('p~%s-l' % stem, {k: int((layer[opaque] == k).sum()) for k in range(4)})
         if SHEET:
             idx, grgb, glay = game_picture(name, kind, pal, lay)
