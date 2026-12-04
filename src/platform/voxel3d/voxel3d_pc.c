@@ -100,6 +100,8 @@ extern const struct Tileset gTileset_MeteorFalls;
 extern const struct Tileset gTileset_Lavaridge;
 extern const struct Tileset gTileset_RusturfTunnel;
 extern const struct Tileset gTileset_Sootopolis;
+extern const struct Tileset gTileset_Pacifidlog;
+extern const struct Tileset gTileset_Cave;
 /* Project QA (Brennan's Hoenn 3D review, 2026-12-02/03: Mt Chimney "stairs not 3D"): the layouts whose stairs are laid
  * as Jagged Pass's (Brennan 2026-11-27 02:19 "yes i like them and only on jagged pass for now" - the review is his
  * asking for this one): Jagged Pass 292 and Mt Chimney 136 - the same Lavaridge flights (0x2AF). (Magma Hideout's, a
@@ -122,7 +124,19 @@ bool Port_LayoutJaggedStairs(int id)
     static int sSwOld = -1;
     if (sSwOld < 0)
         sSwOld = getenv("WJPC_SAFARI_SW_STAIRS_OLD") != NULL;
-    return id == 292 || ((id == 136 || id == 8) && !sOld) || (id == 32 && !sR116Old) || (id == 240 && !sSwOld);
+    if (id == 292 || ((id == 136 || id == 8) && !sOld) || (id == 32 && !sR116Old) || (id == 240 && !sSwOld))
+        return true;
+    /* Project QA (Brennan 2026-12-03, review part 3, red boxes on Route 121's and Safari Zone's stairs: "fix shadow on
+     * all stairs in the area"): a flight cut back into its ledge (POL-51) shows its lowest riser as a tall dark face -
+     * the steps' drawing stretched down the cut - a dark band at its foot on every outdoor map. Every flight outside
+     * the caves is laid as the Jagged Pass flights he OK'd ("Yes go ahead."; Route 116 and Safari Zone southwest
+     * since): standing out over the floor in front. Caves (the Cave and Meteor Falls tilesets: Victory Road's flights
+     * as he asked for them) as before. WJPC_OUTDOOR_STAIRS_RECESS=1: as before. */
+    static int sRecess = -1;
+    if (sRecess < 0)
+        sRecess = getenv("WJPC_OUTDOOR_STAIRS_RECESS") != NULL;
+    const struct MapLayout *l = id <= 0 ? NULL : gMapLayouts[id - 1];
+    return !sRecess && l != NULL && l->secondaryTileset != &gTileset_Cave && l->secondaryTileset != &gTileset_MeteorFalls;
 }
 
 bool Port_LayoutSecondaryStair(int id, int metatile)
@@ -143,6 +157,11 @@ bool Port_LayoutSecondaryStair(int id, int metatile)
     /* (Project QA, the same review: Sootopolis "all the stairs here look straight upright" - its white two-wide
      * flights 0x244 / 0x245 up the crater's terraces, laid as every outdoor flight (recessed, POL-51).
      * WJPC_SOOTOPOLIS_STAIRS_UPRIGHT=1: as before) */
+    /* (Project QA, Brennan 2026-12-03, review part 2: Sky Pillar's top, "A" - its back floor a level up, a real wall
+     * and steps: the flight 0x29D / 0x29E in the wall, laid as every flight. WJPC_SKY_PILLAR_STAIRS_OFF=1: none) */
+    if (l->secondaryTileset == &gTileset_Pacifidlog && (metatile == 0x29D || metatile == 0x29E)
+     && getenv("WJPC_SKY_PILLAR_STAIRS_OFF") == NULL)
+        return true;
     if (l->secondaryTileset == &gTileset_Sootopolis && (metatile == 0x244 || metatile == 0x245)
      && getenv("WJPC_SOOTOPOLIS_STAIRS_UPRIGHT") == NULL)
         return true;

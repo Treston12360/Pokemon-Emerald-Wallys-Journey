@@ -996,6 +996,29 @@ bool VoxelLighting_Warm(int x0, int z0, int x1, int z1, unsigned *cursor, unsign
     return true;
 }
 
+/* Project QA (Brennan 2026-12-03, review part 3, red boxes on Route 121's, Safari Zone's stairs: "fix shadow on all
+ * stairs in the area"): a flight cut back into its ledge (POL-51) lies in a slot, its sides the ledge's rock - at most
+ * hours the slot's walls cast the sun's shadow down it and, its risers turned from the sun, the steps came out a dark
+ * pit. A point on the steps or the ground cut back for them (VoxelRelief_InNotch) is lit as the open ground round
+ * them: in the sun, no contact shade, its upright faces as bright as its treads. WJPC_STAIRS_SHADOWED=1: as before. */
+static bool NotchAt(float x, float z)
+{
+    static int sOff = -1;
+    if (sOff < 0)
+        sOff = getenv("WJPC_STAIRS_SHADOWED") != NULL;
+    if (sOff)
+        return false;
+    const int tx = Tile(x);
+    const float zs = Standing(x, z);
+    for (int k = 0; k < 3; ++k)
+    {
+        const VoxelMapInstance *inst = VoxelWorld_GetInstanceAt(tx, Tile(zs) - k);
+        if (inst != NULL && VoxelRelief_InNotch(inst, tx, Tile(zs) - k))
+            return true;
+    }
+    return false;
+}
+
 /* Small contact AO at the bases of solid neighbours; leave roof/crown art
  * alone. Ambient light keeps the original pixel art legible in shadow. */
 static float Contact(float x, float y, float z)
@@ -1050,6 +1073,12 @@ static LightSample *FindSample(float x, float y, float z)
     }
     sample->contact = Contact(x, y, z);
     sample->rayCast = false;
+    if (NotchAt(x, z))
+    {
+        sample->contact = 1.0f;
+        sample->lit = true;
+        sample->rayCast = true;
+    }
     sample->x = x;
     sample->y = y;
     sample->z = z;
@@ -1406,7 +1435,9 @@ void VoxelLighting_LatticeShades(VoxelBuilder *builder, const VoxelVertex *latti
         float face = lattice[k].shade, px, py, pz;
 
         WorldPoint(builder, &lattice[k], &px, &py, &pz);
-        if (face <= sAmbient + 0.001f)
+        if (NotchAt(px, pz))
+            shade[k] = 1.0f;
+        else if (face <= sAmbient + 0.001f)
             shade[k] = sAmbient * CachedContact(px, py, pz);
         else
         {
