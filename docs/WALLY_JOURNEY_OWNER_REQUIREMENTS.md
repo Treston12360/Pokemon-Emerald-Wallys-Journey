@@ -2346,3 +2346,9 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   gloria since we cant find certain frames for them." - out of the Outfit Case (src/wj_outfit.c WJ_OutfitHidden); a
   save wearing one goes back to Brendan/May on load. (The sheets he sent 19:23 - Zender1752's Victor, a Gloria sheet -
   were walk cycles only, no running frames.)
+- 2026-12-03 19:4x (Project Prism) Brennan, day-7 review: fishing "B" (do the engine work so the new outfits fish with
+  their DS frames); other people "B" (Black 2/White 2 look-alikes where one exists, the rest stay); field move pop-up and
+  Elite Four VS picture "B" (do them); missing pictures "B" - sources: play.pokemonshowdown.com/sprites,
+  github.com/PokeAPI/sprites, github.com/smogon/sprites, the Smogon Sprite Project thread, and Bulbagarden's "Black and
+  White Shiny sprites" category; "tell me which links to get for you if you cant access yourself". He also sent
+  Generation_9_Pack_v3_3_8_1.rar (no tool here opens .rar).
