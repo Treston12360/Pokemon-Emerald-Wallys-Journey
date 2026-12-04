@@ -297,6 +297,13 @@ bool VoxelMesh_TileUV(VoxelBuilder *builder, int x, int y,
             { 19, 26, 0, 0x188 }, { 19, 27, 0, 0x189 }, { 19, 28, 0, 0x189 }, { 19, 29, 0, 0x189 }, { 19, 30, 0, 0x189 },
             { 19, 31, 0, 0x189 }, { 19, 32, 0, 0x189 }, { 19, 33, 0, 0x189 }, { 19, 34, 0, 0x189 }, { 19, 35, 0, 0x189 },
             { 19, 36, 0, 0x189 }, { 19, 37, 0, 0x18A },
+            /* Magma Hideout 3F room 2 (Project QA, Brennan 2026-12-03, review part 3, the piece left of the right-hand
+             * machine: "needs fixed"): the drills' box beside it shows its east side over the floor cell 0x30E, whose
+             * light edge stretched down it in stripes - drawn as the plain floor 0x308 */
+            { 340, 19, 3, 0x308 },
+            /* (and the floor under the machine itself: its 2D drawing showed in stripes beside the model) */
+            { 340, 20, 3, 0x308 }, { 340, 21, 3, 0x308 }, { 340, 20, 4, 0x308 }, { 340, 21, 4, 0x308 },
+            { 340, 20, 5, 0x308 }, { 340, 21, 5, 0x308 },
         };
         static int sNoSwap = -1;
         if (sNoSwap < 0)

@@ -2193,3 +2193,16 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   fountain "good, fountain looks much better"; Secret Base tree "looks good other than the trunk of the secret base
   tree doesnt look like its there at all, use the original secret base tree for reference."; stairs "abandoned ship
   deck is still 2D needs to be 3D."
+- 2026-12-03 18:18 (Project QA) Brennan: "overlook the review with my comments and things ive pointed out, before giving
+  me another review finish all things that needs fixed so you can give me a final product review without anything
+  lingering that hasnt been addressed so we dont keep duplicating wrong things and so they are fixed the first time.
+  the not done yet category needs to be finished before the next review you provide me."
+  His review part 3: woods "lots of fixes, all trees need to be same size, check for bad shadows, doubled ground (could
+  be the behind tree having a ground layer that makes it look like its raised ground)"; "i do prefer the bigger set of
+  trees in the after"; signs "all good here."; Secret Base tree "looks fine here, unless you have another tree trunk idea
+  for it that has a wider lower base to look more natural"; q15 B, q16 A; red boxes (marks collection) on the woods,
+  stairs ("fix shadow on all stairs in the area"), Magma ("looks like everything is leaning towards the middle this
+  needs fixed, check the heights in here"), the ship deck ("everything is angled, its not 3D."), Route 103 ("needs
+  ridgeline, see box 3 for example"), Southern Island ("wrong trees", "half done tree").
+  Asked 18:2x: tree size - "All original size"; Petalburg Woods' gap - "Ground, not leaves"; the ship deck - "Straight
+  upright walls".
