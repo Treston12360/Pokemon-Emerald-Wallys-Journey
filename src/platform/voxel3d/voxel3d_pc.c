@@ -134,7 +134,7 @@ bool Port_LayoutJaggedStairs(int id)
      * as he asked for them) as before. WJPC_OUTDOOR_STAIRS_RECESS=1: as before. */
     static int sRecess = -1;
     if (sRecess < 0)
-        sRecess = getenv("WJPC_OUTDOOR_STAIRS_RECESS") != NULL;
+        sRecess = getenv("WJPC_OUTDOOR_STAIRS_OUT") == NULL;   /* (review part 4: "stairs need to be like before not the after", "stairs dont need to change they need to revert back to what they were before." - off by default; WJPC_OUTDOOR_STAIRS_OUT=1: out, as part 4) */
     const struct MapLayout *l = id <= 0 ? NULL : gMapLayouts[id - 1];
     return !sRecess && l != NULL && l->secondaryTileset != &gTileset_Cave && l->secondaryTileset != &gTileset_MeteorFalls;
 }

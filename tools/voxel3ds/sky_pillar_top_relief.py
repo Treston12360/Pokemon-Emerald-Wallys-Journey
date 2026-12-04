@@ -24,13 +24,21 @@ def main():
     entry = json.load(open(os.path.join(ROOT, "data/layouts/layouts.json")))["layouts"][LID - 1]
     assert entry["id"] == "LAYOUT_SKY_PILLAR_TOP" and (entry["width"], entry["height"]) == (W, H)
     relief = vrf.parse(open(path, "rb").read())
+    # (Brennan 2026-12-03, review part 4: "this is still not 3D, the whole sky pillar area needs to be 3D" - the tower
+    # itself: its south wall (rows 18-23, 0x25B / 0x2A2) was flat ground at the floor's level. The floors stand TOWER px
+    # up now and the wall drops from the front floor's edge to 0, 16 px a row - upright)
+    TOWER = 96
     cells = {}
-    for y in range(15):
+    for y in range(H):
         for x in range(W):
             if y <= 12:
-                n = s = UP
+                n = s = UP + TOWER
+            elif y <= 14:
+                n, s = UP + TOWER - 16 * (y - 13), UP + TOWER - 16 * (y - 12)
+            elif y <= 17:
+                n = s = TOWER
             else:
-                n, s = UP - 16 * (y - 13), UP - 16 * (y - 12)
+                n, s = TOWER - 16 * (y - 18), TOWER - 16 * (y - 17)
             cells[(x, y)] = [int(round(n + (s - n) * r / 4.0)) for r in range(5) for _ in range(5)]
     t = relief["layouts"].setdefault(LID, {"w": W, "h": H, "flags": 0, "base": 0, "cells": {}})
     t["flags"] |= vrf.DRAWN

@@ -697,9 +697,14 @@ static void EmitCrownCard(VoxelBuilder *builder, const LargeArt *art, int x, int
     {
         static float sWood = -1.0f;
         if (sWood < 0.0f)
-            sWood = getenv("WJPC_WOOD_CROWN_SCALE") ? (float)atof(getenv("WJPC_WOOD_CROWN_SCALE")) : 1.0f;
+            sWood = getenv("WJPC_WOOD_CROWN_SCALE") ? (float)atof(getenv("WJPC_WOOD_CROWN_SCALE")) : 1.15f;
         const int xl = x - col, yt = y - row + 1;
-        if (sWood != 1.0f && (VoxelTree_PartAt(xl, yt - 2) >= 0 || VoxelTree_PartAt(xl + 1, yt - 2) >= 0))
+        /* (Brennan 2026-12-03 19:1x, review part 4: "i think you were right, the bigger trees made the forests look much
+         * better change these trees to the bigger ones you showed earlier" - and one size for all ("all trees need to be
+         * same size"): every General large tree 1.15, not only those with a tree behind (part 3). WJPC_WOOD_CROWN_BEHIND=1:
+         * only those, as part 3) */
+        if (sWood != 1.0f && (getenv("WJPC_WOOD_CROWN_BEHIND") == NULL
+                              || VoxelTree_PartAt(xl, yt - 2) >= 0 || VoxelTree_PartAt(xl + 1, yt - 2) >= 0))
             k = sWood;
     }
     const float length = art->rowPx / 8.0f * k;
@@ -778,7 +783,7 @@ static void EmitCell(VoxelBuilder *builder, const VoxelMapInstance *inst, const 
      * answer A for the Secret Base tree, Mossdeep's next. WJPC_SOLID_MOSSDEEP_OFF=1: the cards, as before) */
     static int sSolidMossdeep = -1;
     if (sSolidMossdeep < 0)
-        sSolidMossdeep = getenv("WJPC_SOLID_MOSSDEEP_OFF") == NULL;
+        sSolidMossdeep = getenv("WJPC_SOLID_MOSSDEEP_ON") != NULL;   /* (review part 4: "they need to go back to what they were before.") */
     if (inst != NULL && SolidBaseTree() && (art == &kBaseTree || art == &kBaseTreeOpen
                                            || (sSolidMossdeep && (art == &kOwnTrees[OWN_GRASS] || art == &kOwnTrees[OWN_SHALLOWS]))))
     {

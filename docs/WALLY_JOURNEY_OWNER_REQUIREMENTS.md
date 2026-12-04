@@ -2206,3 +2206,14 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   ridgeline, see box 3 for example"), Southern Island ("wrong trees", "half done tree").
   Asked 18:2x: tree size - "All original size"; Petalburg Woods' gap - "Ground, not leaves"; the ship deck - "Straight
   upright walls".
+- 2026-12-03 19:17 (Project QA) Brennan: "overlook the QA - Hoenn 3D review". His part 4 answers: trees "make the trees
+  bigger like you had before, i think those made the forest look more full", "i think you were right, the bigger trees
+  made the forests look much better change these trees to the bigger ones you showed earlier.", "the doubled ground is
+  good now", "the ridge on route 103 looks good"; stairs "stairs need to be like before not the after" / "stairs dont
+  need to change they need to revert back to what they were before."; Mossdeep (q17) "they need to go back to what they
+  were before." and red boxes on flat round trees "this needs to be 3D."; Secret Base tree "looks alot better, make
+  this change to the secret tree bases"; deck "stairs are too far out you cant walk past them and would fall
+  everytime", "make these same height" (the east stacks); Magma "these are cut off or doubled" (top row), "these lean in
+  into the middle" (right drills); Sky Pillar "this is still not 3D, the whole sky pillar area needs to be 3D. and the
+  background needs to be black background with stars if you can"; Granite "looks fine"; Route 121 pier "the corners need
+  to be 3D"; Safari Zone north slab "the black line needs fixed", "this needs fixed".
