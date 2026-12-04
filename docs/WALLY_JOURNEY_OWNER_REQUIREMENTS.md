@@ -2217,3 +2217,6 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   into the middle" (right drills); Sky Pillar "this is still not 3D, the whole sky pillar area needs to be 3D. and the
   background needs to be black background with stars if you can"; Granite "looks fine"; Route 121 pier "the corners need
   to be 3D"; Safari Zone north slab "the black line needs fixed", "this needs fixed".
+- 2026-12-03 19:25 (Project QA) Brennan, picture of the Abandoned Ship deck with the middle stairs and the corner
+  pillars (7,4 and 14,6) boxed: "suggestion maybe slide the top part back a few tiles to maybe try and make the second
+  set of stairs fit in 3D. the pillars look messed up" - "add to QA Hoenn 3D Review". (To do before the next review.)
