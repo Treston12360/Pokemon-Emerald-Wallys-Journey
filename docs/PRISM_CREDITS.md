@@ -181,3 +181,7 @@ pixels untouched except where a sheet came saved as JPEG (cleaned: background of
   by **Dragoon**, "credit wanted but not needed") - the Teachy TV host (replaces ecto's, kept in the sources).
   **luckygirl88** - rival May ("Pokemon BW May Sprite Sheet", DeviantArt). **aveontrainer** - the Team Aqua grunt woman
   ("Aqua Grunt F", DeviantArt). The Trainer Tower man: The Spriters Resource B2W2 "Overworld Entities" (credited above).
+- **2026-12-04 15:04:** Mom, the rival's mom, Sidney, Phoebe: Brennan's sheets (artists not named). The Game Boy kid,
+  tubers, contest judge and Scott: Brennan's recipes on **DiegoWT**'s OW PACK v2 sets (credited above). Saved, not
+  used: "YBW Pack Bases 1.8" (credit: Game Freak, **Yamirian**, **Horo**; modifications allowed with that credit) and
+  "All Gen 5 Overworld Sprites" (ripped by **phyromatical**; all Pokemon).

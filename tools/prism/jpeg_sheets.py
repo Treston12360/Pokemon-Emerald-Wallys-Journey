@@ -130,7 +130,24 @@ def may():
     OUT = out
 
 
+def phoebe():
+    """Brennan 2026-12-04 15:04, "phoebe - 4th picture": a JPEG-compressed PNG (thousands of colours on purple
+    #58447F). It holds the set twice: 1x on the left, 2x on the right (x 96-287: 3 columns stand/step/step of 64x64,
+    rows north, south, west, east). The 2x copy is cleaned (one sample per 2x2 block - more to go on than the 1x one)."""
+    d17 = os.path.join(REPO, 'graphics/prism/sources/sheets/13_From_Brennan_day17')
+    at = {'S0': (0, 1), 'N0': (0, 0), 'W0': (0, 2), 'S1': (1, 1), 'S2': (2, 1), 'N1': (1, 0), 'N2': (2, 0),
+          'W1': (1, 2), 'W2': (2, 2)}
+    boxes = [(96 + at[k][0] * 64, at[k][1] * 64, 160 + at[k][0] * 64, 64 + at[k][1] * 64) for k in ORDER]
+    fr = clean(os.path.join(d17, 'phoebe_sheet.png'), boxes, 2, (88, 68, 129), 14, bg_dist=40, halo=0)
+    fr = [f.crop(f.getbbox()) for f in fr]
+    global OUT
+    out, OUT = OUT, os.path.join(d17, 'clean')
+    strip(fr, 'Phoebe')
+    OUT = out
+
+
 if __name__ == '__main__':
+    phoebe()
     may()
     brock()
     rocket()

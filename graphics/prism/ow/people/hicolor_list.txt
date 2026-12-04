@@ -150,3 +150,17 @@ graphics/prism/ow/people/CableClubReceptionist.png graphics/prism/ow/game/people
 graphics/prism/ow/people/UnionRoomReceptionist.png graphics/prism/ow/game/people/UnionRoomReceptionist.png graphics/object_events/palettes/npc_white.pal
 graphics/prism/ow/people/RivalMayNormal.png graphics/prism/ow/game/people/RivalMayNormal.png graphics/object_events/palettes/may.pal
 graphics/prism/ow/people/AquaMemberF.png graphics/prism/ow/game/people/AquaMemberF.png graphics/object_events/palettes/npc_4.pal
+graphics/prism/ow/people/Mom.png graphics/prism/ow/game/people/Mom.png graphics/object_events/palettes/npc_4.pal
+graphics/prism/ow/people/RivalMom.png graphics/prism/ow/game/people/RivalMom.png graphics/object_events/palettes/npc_1.pal
+graphics/prism/ow/people/Sidney.png graphics/prism/ow/game/people/Sidney.png graphics/object_events/palettes/npc_2.pal
+graphics/prism/ow/people/Phoebe.png graphics/prism/ow/game/people/Phoebe.png graphics/object_events/palettes/npc_1.pal
+graphics/prism/ow/people/GameboyKid.png graphics/prism/ow/game/people/GameboyKid.png graphics/object_events/palettes/npc_3.pal
+graphics/prism/ow/people/TuberM.png graphics/prism/ow/game/people/TuberM.png graphics/object_events/palettes/npc_2.pal
+graphics/prism/ow/people/TuberF.png graphics/prism/ow/game/people/TuberF.png graphics/object_events/palettes/npc_1.pal
+graphics/prism/ow/people/ContestJudge.png graphics/prism/ow/game/people/ContestJudge.png graphics/object_events/palettes/npc_3.pal
+graphics/prism/ow/people/Scott.png graphics/prism/ow/game/people/Scott.png graphics/object_events/palettes/npc_1.pal
+graphics/prism/ow/people/LinkReceptionist.png graphics/prism/ow/game/people/LinkReceptionist.png graphics/object_events/palettes/npc_3.pal
+graphics/prism/ow/people/TuberFFrlg.png graphics/prism/ow/game/people/TuberFFrlg.png graphics/object_events/palettes/npc_white.pal
+graphics/prism/ow/people/TuberMLand.png graphics/prism/ow/game/people/TuberMLand.png graphics/object_events/palettes/npc_blue.pal
+graphics/prism/ow/people/TuberMWater.png graphics/prism/ow/game/people/TuberMWater.png graphics/object_events/palettes/npc_blue.pal
+graphics/prism/ow/people/TuberMSwimming.png graphics/prism/ow/game/people/TuberMSwimming.png graphics/object_events/palettes/npc_2.pal

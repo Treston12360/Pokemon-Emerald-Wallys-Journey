@@ -529,3 +529,17 @@ own Gen 4/5-style art), asked whether the back pictures stay Showdown's (picture
   lying man -> whole front frame turned 90 degrees clockwise; sitting boy -> the youngster's standing frames. Checked in
   game: Weather Institute (Aqua woman), May's room, Oldale PC 2F. Asked: Scott / Link receptionist (his Link receptionist
   recipe describes Scott; no Male Sightseer found). 148 people.
+- 2026-12-04 15:04 round (day-17 answer 1 A + notes; Brennan's pictures and recipes): Mom, rival's mom, Sidney (2x RMXP,
+  his shadow colour taken off), Phoebe (2x copy of a JPEG-compressed sheet, jpeg_sheets.py phoebe()). The rival's mom is
+  OBJ_EVENT_GFX_WOMAN_4 (shared with 20 other women): the people table gains map0/map1 - her row only applies in
+  MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_1F / MAYS_HOUSE_1F and comes first. tools/prism/recipes.py (new): Game Boy kid
+  (DiegoWT trSchoolKid_M, eyes 1 px down on the front frame, 4x3 console + hands at chest height - y 18-22 is his face on
+  this base), tubers (trPreschooler_M/F, boy's shirt -> skin, 3-row rounded tube yellow/pink at the waist; also used for
+  TuberFFrlg, TuberMLand, TuberMWater, TuberMSwimming), contest judge (trGentleman, suit below the head -> navy, long tie
+  -> crimson bow tie), Scott (NPC10, Brennan's recipe: hair #282830, sunglasses, light-blue floral shirt, khaki
+  trousers). Link receptionist -> counter lady. May: 6 rows out (ROWCUT 3+3, 21 px) - now level with the wall top in
+  her room. Aqua woman: whole rows/columns out (9/6) instead of nearest-pixel. people_ow.py ends with a __main__ guard
+  (recipes.py imports its readers). YBW Pack Bases 1.8 saved, not used (DiegoWT's clothed sets fit the recipes); the
+  phyromatical Gen 5 sheet is all Pokemon (no people). Checked in game: Brendan's house 1F (both moms), Sidney's and
+  Phoebe's rooms, Route 109 (tubers), Lilycove Contest Hall (judge), Fortree (Game Boy kid), Battle Pike lobby (Link
+  receptionist), Scott's house, May's room, Weather Institute. 162 people.

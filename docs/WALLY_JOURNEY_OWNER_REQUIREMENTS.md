@@ -2417,3 +2417,13 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   receptionist - Take the heavy-set Hiker, Collector, or Fisherman ..." (curly black hair, sunglasses, light blue/teal
   floral shirt, khaki shorts), "Trainer tower man - PWT / Black Tower Receptionist (Male) from the B2W2 Overworld
   Entities sheet". Links: aveontrainer Aqua Grunt F, luckygirl88 BW May, TSR HGSS Trainers Overworld (asset 26955).
+- 2026-12-04 15:04 (Project Prism) Brennan, day-17 review: 1 A (Scott from the recipe; the Link receptionist gets the
+  counter lady); marks: Aqua woman "bad sprite." / "this looks bad try making this better"; May "find a way to make this
+  look better so shes not coming through the top of the screen". Then YBW_Pack_Bases_1.8.rar and recipes: Game Boy Kid
+  ("use a School Kid or Youngster base sprite and edit a small handheld console onto the frame" - eyes 1 px down on the
+  facing-down idle frame; 4x3 console y=18..22, #303038 border, #7858C8 or #C8D0D8 shell, 1-2 #98E078 screen pixels;
+  2 #F0B888 hand pixels); Tubers ("Preschooler (Male) and Preschooler (Female) then recolor their outfits to swimwear and
+  wrap a 3-pixel-tall rounded inner tube (#F8D030 yellow or #F878A8 pink) around their waist"); contest judge
+  ("Gentleman / Businessman sprite (recolor the suit to deep navy #283868 with a crimson bow tie #D83030"); "Mom - use 1st
+  picture / rival mom - 2nd picture / sidney - 3rd picture / phoebe - 4th picture"; "overlook the 5th picture see if
+  theres anything in there that is usable. and overlook the day 17 review."

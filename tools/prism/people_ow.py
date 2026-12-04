@@ -335,15 +335,12 @@ def hgss_frames(bx, by):
 
 def aqua_f_frames():
     sh = Image.open(P(AQUA_F)).convert('RGBA')
-    k = AQUA_F_H / 38
-    cw, ch = round(32 * k), round(48 * k)
 
     def cell(row, col):
-        c = sh.crop((col * 32, row * 48, col * 32 + 32, row * 48 + 48)).resize((cw, ch), Image.NEAREST)
+        c = sh.crop((col * 32, row * 48, col * 32 + 32, row * 48 + 48))
+        c = seamcut(c.crop(c.getbbox()), *AQUA_F_CUT)
         f = Image.new('RGBA', (32, 32), (0, 0, 0, 0))
-        bb = c.getbbox()
-        c = c.crop((0, bb[1], cw, bb[3]))
-        f.paste(c, ((32 - cw) // 2, 32 - c.height), c)
+        f.paste(c, ((32 - c.width) // 2, 32 - c.height), c)
         return f
     S, W, N = 0, 1, 3
     return [cell(S, 0), cell(N, 0), cell(W, 0), cell(S, 1), cell(S, 3), cell(N, 1), cell(N, 3), cell(W, 1), cell(W, 3)]
@@ -351,6 +348,73 @@ def aqua_f_frames():
 
 PEOPLE += ['TrainerTowerDude', 'MGDeliveryman', 'Teala', 'CableClubReceptionist', 'UnionRoomReceptionist',
            'RivalMayNormal', 'AquaMemberF']
+
+# Brennan 2026-12-04 15:04 (day-17 answer 1 "A"; notes on the Aqua woman and May; "Mom - use 1st picture / rival mom -
+# 2nd picture / sidney - 3rd picture / phoebe - 4th picture"; recipes for the Game Boy kid, tubers, contest judge).
+LD17 = 'graphics/prism/sources/sheets/13_From_Brennan_day17/'
+# 2x RPG Maker sheets (4x4 cells of 64x64, rows S, W, E, N; columns stand/step/stand/step), artists not named
+RMXP['Mom'] = LD17 + 'mom_sheet.png'
+RMXP['RivalMom'] = LD17 + 'rival_mom_sheet.png'
+RMXP['Sidney'] = LD17 + 'sidney_sheet.png'
+SHADOW = {'Sidney': (28, 36, 38)}   # his sheet draws a shadow under him in its own colour (only there): taken off
+# The rival's mom has no sprite of her own: in both Littleroot houses she is OBJ_EVENT_GFX_WOMAN_4, the same sprite as
+# 20 other women around Hoenn. So her sheet swaps Woman 4 only in those two houses (the rows with a map come first).
+OWNER = {'RivalMom': 'Woman4'}
+ONLY_IN = {'RivalMom': ('MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_1F', 'MAP_LITTLEROOT_TOWN_MAYS_HOUSE_1F')}
+# Phoebe: jpeg_sheets.py phoebe(); the recipes: tools/prism/recipes.py
+STRIP9.update({n: LD17 + 'clean/%s.png' % n for n in ('Phoebe', 'GameboyKid', 'TuberM', 'TuberF', 'ContestJudge', 'Scott')})
+TUBER_ALSO = {'TuberFFrlg': 'TuberF', 'TuberMLand': 'TuberM', 'TuberMWater': 'TuberM', 'TuberMSwimming': 'TuberM'}
+# day-17 answer 1 "A": the Link receptionist gets the counter lady like the other receptionists
+BWF2['LinkReceptionist'] = (288, 544)
+# day-17 note on May (box on her room): "find a way to make this look better so shes not coming through the top of the
+# screen" - the game's own May is 20 px tall, this one 27; standing against the back wall of her room she reached above
+# it into the black. 6 whole rows out (3 in the bandana/hair, 3 in the lower body - the rows most like the row above,
+# as for Tate and Liza): 21 px standing (5 rows still reached 2 px above the wall).
+MAY_CUT = (3, 3)
+# day-17 notes on the Aqua woman: "bad sprite." / "this looks bad try making this better" - the nearest-pixel shrink
+# broke her outlines. Now whole rows and columns come out instead (9 rows, 6 columns, each time the one most like its
+# neighbour), so every line stays 1 pixel and unbroken: 29 px tall.
+AQUA_F_CUT = (9, 6)
+
+
+def rowcut_n(f, n_top, n_bottom):
+    """take n_top rows out of the top 40% of the person and n_bottom out of 55-90%, each the row most like the row
+    above it; rows move down so the feet stay on the bottom"""
+    for band, n in ((0, n_top), (1, n_bottom)):
+        for _ in range(n):
+            px = f.load()
+            bb = f.getbbox()
+            top, h = bb[1], bb[3] - bb[1]
+            a, b = (top + 1, top + h * 40 // 100) if band == 0 else (top + h * 55 // 100, top + h * 90 // 100)
+            y0 = min(range(a, b), key=lambda y: (sum(1 for x in range(32) if px[x, y] != px[x, y - 1]), y))
+            g = Image.new('RGBA', (32, 32), (0, 0, 0, 0))
+            gp = g.load()
+            for i, y in enumerate(y for y in range(32) if y != y0):
+                for x in range(32):
+                    gp[x, i + 1] = px[x, y]
+            f = g
+    return f
+
+
+def seamcut(img, nrows, ncols):
+    """take whole rows, then whole columns, out of a picture: each time the one with the fewest pixels different from
+    its neighbour (inside the person)"""
+    import numpy as np
+    a = np.array(img)
+    for axis, n in ((0, nrows), (1, ncols)):
+        for _ in range(n):
+            nz = np.where((a[..., 3] > 0).any(axis=1 if axis == 0 else 0))[0]
+            best = None
+            for i in range(nz[0] + 1, nz[-1] + 1):
+                d = ((a[i] != a[i - 1]) if axis == 0 else (a[:, i] != a[:, i - 1])).any(-1).sum()
+                if best is None or d < best[0]:
+                    best = (d, i)
+            a = np.delete(a, best[1], axis=axis)
+    return Image.fromarray(a, 'RGBA')
+
+
+PEOPLE += ['Mom', 'RivalMom', 'Sidney', 'Phoebe', 'GameboyKid', 'TuberM', 'TuberF', 'ContestJudge', 'Scott',
+           'LinkReceptionist'] + list(TUBER_ALSO)
 # the cycling triathletes ride with sAnimTable_AcroBike in the game; as people they only ride about, so their new frames
 # (a walk cycle on the bike, no wheelies) take the standard table, which plays the same frames for riding about
 ANIMS_STANDARD = {'CyclingTriathleteM': 'sAnimTable_AcroBike', 'CyclingTriathleteF': 'sAnimTable_AcroBike',
@@ -482,12 +546,27 @@ def cell(fx, fy, dx, dy, mirror=False):
 def frames(name):
     if name in HGSS_AT:
         return hgss_frames(*HGSS_AT[name])
+    if name in TUBER_ALSO:
+        return frames(TUBER_ALSO[name])
     if name == 'RivalMayNormal':
         sh = Image.open(P(MAY_STRIP)).convert('RGBA')
-        walk = [sh.crop((32 * i, 0, 32 * i + 32, 32)) for i in range(9)]
+        walk = [rowcut_n(sh.crop((32 * i, 0, 32 * i + 32, 32)), *MAY_CUT) for i in range(9)]
         return walk + walk
     if name == 'AquaMemberF':
         return aqua_f_frames()
+    if name in SHADOW:
+        out = []
+        for f in rmxp_frames(RMXP[name]):
+            px = f.load()
+            for y in range(32):
+                for x in range(32):
+                    if px[x, y][3] and px[x, y][:3] == SHADOW[name]:
+                        px[x, y] = (0, 0, 0, 0)
+            g = Image.new('RGBA', (32, 32), (0, 0, 0, 0))
+            bb = f.getbbox()
+            g.paste(f.crop(bb), (bb[0], 32 - (bb[3] - bb[1])))   # feet back on the bottom row
+            out.append(g)
+        return out
     if name == 'OldManLyingDown':
         return lying_old_man()
     if name == 'SittingBoy':
@@ -564,7 +643,7 @@ def main():
            '// Included by src/event_object_movement.c after prism_ow_gfx.h.', '']
     rows = []
     for name in PEOPLE:
-        pal_path, anims = cat.get(name, ('', ''))
+        pal_path, anims = cat.get(OWNER.get(name, name), ('', ''))
         want = 'sAnimTable_Nurse' if name.startswith('Nurse') else ANIMS_STANDARD[name] if name in ANIMS_STANDARD else \
             'sAnimTable_BrendanMayNormal' if name in WALK_RUN or name == 'RivalMayNormal' else 'sAnimTable_Standard'
         if anims != want or not pal_path.endswith('.pal'):
@@ -590,16 +669,22 @@ def main():
         print(name, len(f), 'frames,', len(set(p[:3] for p in strip.getdata() if p[3])), 'colours, palette', pal_path)
     hdr += ['', 'struct PrismPeopleSet', '{', '    const struct ObjectEventGraphicsInfo *own;',
             '    const struct SpriteFrameImage *images;', '    const union AnimCmd *const *anims; // NULL: the person\'s own',
-            '    bool8 big; // 64x64 frames (taller sheets drawn at their own size)', '};', '', 'static const struct PrismPeopleSet sPrismPeople[] = {']
-    hdr += ['    {&gObjectEventGraphicsInfo_%s, sPrismPeopleTable_%s, %s, %s},' % (n, n, 'sAnimTable_Standard' if n in ANIMS_STANDARD else 'NULL',
-                                                                        'TRUE' if n in BIG else 'FALSE') for n in rows]
+            '    bool8 big; // 64x64 frames (taller sheets drawn at their own size)',
+            '    u16 map0, map1; // only on these maps (0xFFFF: everywhere)', '};', '', 'static const struct PrismPeopleSet sPrismPeople[] = {']
+    rows.sort(key=lambda n: n not in ONLY_IN)   # map-only rows first: they win over the same sprite's everywhere row
+    hdr += ['    {&gObjectEventGraphicsInfo_%s, sPrismPeopleTable_%s, %s, %s, %s, %s},' % (
+        OWNER.get(n, n), n, 'sAnimTable_Standard' if n in ANIMS_STANDARD else 'NULL', 'TRUE' if n in BIG else 'FALSE',
+        ONLY_IN[n][0] if n in ONLY_IN else '0xFFFF', ONLY_IN[n][1] if n in ONLY_IN else '0xFFFF') for n in rows]
     hdr += ['};', '', '// the person\'s own graphics info with the Black 2/White 2 frames (32x32), made once',
             'static struct ObjectEventGraphicsInfo sPrismPeopleInfo[ARRAY_COUNT(sPrismPeople)];',
             'static bool8 sPrismPeopleReady[ARRAY_COUNT(sPrismPeople)];', '',
             'static const struct ObjectEventGraphicsInfo *Prism_PeopleGfxInfo(const struct ObjectEventGraphicsInfo *own)',
             '{', '    extern bool32 Prism_OwOn(void);', '    if (own == NULL || !Prism_OwOn())', '        return NULL;',
             '    for (u32 i = 0; i < ARRAY_COUNT(sPrismPeople); i++)', '    {', '        if (sPrismPeople[i].own != own)',
-            '            continue;', '        if (!sPrismPeopleReady[i])', '        {',
+            '            continue;',
+            '        if (sPrismPeople[i].map0 != 0xFFFF)', '        {',
+            '            u16 here = (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;',
+            '            if (here != sPrismPeople[i].map0 && here != sPrismPeople[i].map1)', '                continue;', '        }', '        if (!sPrismPeopleReady[i])', '        {',
             '            sPrismPeopleInfo[i] = *own;', '            if (sPrismPeople[i].big)', '            {',
             '                sPrismPeopleInfo[i].size = 2048;', '                sPrismPeopleInfo[i].width = 64;',
             '                sPrismPeopleInfo[i].height = 64;', '                sPrismPeopleInfo[i].oam = &gObjectEventBaseOam_64x64;',
@@ -616,4 +701,5 @@ def main():
     print(len(rows), 'people')
 
 
-main()
+if __name__ == '__main__':
+    main()
