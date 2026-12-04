@@ -289,6 +289,14 @@ bool VoxelMesh_TileUV(VoxelBuilder *builder, int x, int y,
             { 49, 15, 8, 0x0DF }, { 49, 16, 8, 0x0DF }, { 49, 17, 8, 0x0DF }, { 49, 18, 8, 0x0DF }, { 49, 19, 8, 0x0DF },
             { 49, 20, 8, 0x0DF },
             { 49, 19, 7, 0x15E }, { 49, 20, 7, 0x157 },   /* (the rock's north-east corner one cell west: relief.bin) */
+            /* Route 103 (Project QA, Brennan 2026-12-03, review parts 1-3: the ridge "Along the north water side", "Add
+             * ridge on this north water line", "needs ridgeline, see box 3 for example" - box 3 the lake's own bank):
+             * its lake runs off the map's top edge into the wood past it, plain water against the snow. Its top row
+             * drawn with the lake's own north bank - 0x188 / 0x189 / 0x18A, the north-west corner, the bank, the
+             * north-east corner, as on its other shores. */
+            { 19, 26, 0, 0x188 }, { 19, 27, 0, 0x189 }, { 19, 28, 0, 0x189 }, { 19, 29, 0, 0x189 }, { 19, 30, 0, 0x189 },
+            { 19, 31, 0, 0x189 }, { 19, 32, 0, 0x189 }, { 19, 33, 0, 0x189 }, { 19, 34, 0, 0x189 }, { 19, 35, 0, 0x189 },
+            { 19, 36, 0, 0x189 }, { 19, 37, 0, 0x18A },
         };
         static int sNoSwap = -1;
         if (sNoSwap < 0)
