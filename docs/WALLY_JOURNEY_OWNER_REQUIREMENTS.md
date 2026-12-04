@@ -2342,3 +2342,7 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   No pick yet on the cave/underwater glow (A-D).
 - 2026-12-03 09:08 Brennan: "I have commented on project QA hoenn review. What about all the other fixes that was in the
   review. I need a review showing the before and after of them."
+- 2026-12-03 19:28 (Project Prism) Brennan, day-6 review, on Victor and Gloria running: "just get rid of victor and
+  gloria since we cant find certain frames for them." - out of the Outfit Case (src/wj_outfit.c WJ_OutfitHidden); a
+  save wearing one goes back to Brendan/May on load. (The sheets he sent 19:23 - Zender1752's Victor, a Gloria sheet -
+  were walk cycles only, no running frames.)

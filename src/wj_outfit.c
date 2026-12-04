@@ -119,6 +119,11 @@ static bool32 WJ_OutfitHidden(u32 outfit)
     case WJ_OUTFIT_LEAF:
     case WJ_OUTFIT_FLORIAN:
     case WJ_OUTFIT_JULIANA:
+    // (Brennan 2026-12-03 19:28, Prism day-6 review: "just get rid of victor and gloria since we cant find certain
+    // frames for them." - no running frames to be found for them; out of the Outfit Case, a save wearing one goes
+    // back to Brendan/May on load)
+    case WJ_OUTFIT_VICTOR:
+    case WJ_OUTFIT_GLORIA:
         return TRUE;
     default:
         return FALSE;
