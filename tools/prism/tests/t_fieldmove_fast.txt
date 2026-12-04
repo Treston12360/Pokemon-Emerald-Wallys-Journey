@@ -1,0 +1,21 @@
+ff 6
+warp 0 32 30 16
+waitfor free 1500
+ff 0
+wait 30
+winshot shots/f00.png
+wait 20
+fieldmove
+wait 10
+winshot shots/f01.png
+wait 10
+winshot shots/f02.png
+wait 10
+winshot shots/f03.png
+wait 10
+winshot shots/f04.png
+wait 10
+winshot shots/f05.png
+wait 10
+winshot shots/f06.png
+wait 60

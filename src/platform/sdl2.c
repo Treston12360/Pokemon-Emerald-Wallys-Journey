@@ -1570,6 +1570,11 @@ static void DrawFieldScene(double t, int outW, int outH)
             SDL_Rect cd = {ux, 0, (int)(DISPLAY_WIDTH * s), uy};
             SDL_RenderCopy(sdlRenderer, sdlUiTexture, &cs, &cd);
         }
+        // Project Prism: Black-White pictures over the field's UI (the field move pop-up's Pokemon)
+        {
+            SDL_Rect gbaRect = {ux, uy, (int)(DISPLAY_WIDTH * s), (int)(DISPLAY_HEIGHT * s)};
+            Prism_DrawOverlay(sdlRenderer, &sPrismCur, gbaRect, 0, 0, DISPLAY_WIDTH, DISPLAY_HEIGHT, s, s);
+        }
         sUiPlaceX = ux;
         sUiPlaceY = uy;
         sUiPlaceS = s3DFrame ? s : 0;
@@ -1648,6 +1653,9 @@ static void DrawScene(double t, int outputWidth, int outputHeight)
             SDL_SetTextureScaleMode(sdl3DTransTexture, SDL_ScaleModeNearest);
             SDL_RenderCopy(sdlRenderer, sdl3DTransTexture, NULL, &cover);
         }
+        // Project Prism: the VS screen's foe pictures (Elite Four) over the transition picture
+        Prism_DrawOverlay(sdlRenderer, &sPrismCur, cover, 0, 0, DISPLAY_WIDTH, DISPLAY_HEIGHT,
+                          (float)cover.w / DISPLAY_WIDTH, (float)cover.h / DISPLAY_HEIGHT);
         return;
     }
     if (s2DTransition)
@@ -1670,6 +1678,9 @@ static void DrawScene(double t, int outputWidth, int outputHeight)
             SDL_SetTextureScaleMode(sdl3DTransTexture, SDL_ScaleModeNearest);
             SDL_RenderCopy(sdlRenderer, sdl3DTransTexture, NULL, &cover);
         }
+        // Project Prism: the VS screen's foe pictures (Elite Four) over the transition picture
+        Prism_DrawOverlay(sdlRenderer, &sPrismCur, cover, 0, 0, DISPLAY_WIDTH, DISPLAY_HEIGHT,
+                          (float)cover.w / DISPLAY_WIDTH, (float)cover.h / DISPLAY_HEIGHT);
         return;
     }
     if (sFrameInfo.mode == WIDE_VIEW_FIELD)
@@ -1769,7 +1780,8 @@ static void DrawScene(double t, int outputWidth, int outputHeight)
         SDL_SetTextureScaleMode(sdlTexture, SDL_ScaleModeNearest);
         SDL_RenderCopy(sdlRenderer, sdlTexture, &gameSource, &gameViewport);
         }
-        // Project Prism: the Black/White battle sprites over the picture shown (the frame's own or an in-between)
+        // Project Prism: the Black/White battle sprites over the picture shown (the frame's own or an in-between);
+        // a transition's GBA picture in the middle of the canvas (the VS screen) too, in GBA coordinates
         if (sFrameInfo.mode == WIDE_VIEW_GBA)
         {
             const struct PrismFrame *pf = (sInterpCount > 0 && sInterpShown >= 0 && sInterpShown < sInterpCount)
@@ -1777,6 +1789,9 @@ static void DrawScene(double t, int outputWidth, int outputHeight)
             Prism_DrawOverlay(sdlRenderer, pf, gameViewport, srcX, srcY, srcW, srcH,
                               (float)finalViewport.w / srcW, (float)finalViewport.h / srcH);
         }
+        else if (sFrameInfo.mode == WIDE_VIEW_CENTER)
+            Prism_DrawOverlay(sdlRenderer, &sPrismCur, gameViewport, 0, 0, DISPLAY_WIDTH, DISPLAY_HEIGHT,
+                              (float)finalViewport.w / srcW, (float)finalViewport.h / srcH);
     }
     if (useTarget)
     {

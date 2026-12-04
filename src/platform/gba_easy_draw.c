@@ -737,6 +737,13 @@ static void DrawScanline(uint16_t *pixels, uint16_t vcount)
     unsigned int blendMode = (REG_BLDCNT >> 6) & 3;
     unsigned int xpos;
 
+    if (vcount < DISPLAY_HEIGHT)
+    {
+        // Project Prism: this line's colour effect, for the Black-White pictures (a transition fades line by line)
+        gPrismFrame.lineBldcnt[vcount] = REG_BLDCNT;
+        gPrismFrame.lineBldy[vcount] = REG_BLDY;
+        gPrismFrame.lineSet = TRUE;
+    }
 
     //initialize all priority bookkeeping data
     memset(scanline.layers, 0, sizeof(scanline.layers));

@@ -75,6 +75,7 @@ struct PrismRec
     u8 hoenn;         // P5 back pictures: the game's frames run Hoenn-style (4: frame 3 standing) or Kanto-style (5)
     u8 poses;         // P5 back pictures: how many frames its picture holds (5, 4, 3, 2 or 1)
     u16 lay[4];       // P5 back pictures: the Outfit Case's colours per layer (WJ_OutfitLayerColours; 0xFFFF Default)
+    u8 frame64;       // the VS screen: the game's sprite box shows the top of a 64x64 trainer frame (from its top-left)
 };
 static struct PrismRec sRec[PRISM_SUBJECTS];
 static u32 sFailedGen[PRISM_SUBJECTS]; // a subject whose file failed to load: the game's own sprite until it changes
@@ -613,6 +614,107 @@ struct PrismAnim
 };
 static struct PrismAnim sAnim[PRISM_SUBJECTS];
 
+// The VS screen before an Elite Four battle (Brennan 2026-12-03: day-7 "B" - do it; day-8 "C" - vur3's Black/White-style
+// Phoebe, Sidney, Glacia, Drake, now in pc_data/prism/trainers as t~elite_four_*.png). battle_transition.c makes the
+// foe's 64x64 trainer picture into a 64x32 double-size affine sprite (its top half, grown by the rotation/scale the
+// trainer's mugshot data gives); the Black-White picture takes its place the same way as in battle (one trainer scale,
+// on the bottom centre of the 64x64 frame), shown through that sprite's box, so the same top part shows.
+static u8 sMugSprite[PRISM_MUGSHOT_SUBJECTS] = {MAX_SPRITES, MAX_SPRITES};
+static u16 sMugTiles[PRISM_MUGSHOT_SUBJECTS];
+
+void Prism_MugshotLoaded(u32 which, u32 spriteId, u32 trainerPic)
+{
+    struct PrismRec *r;
+    const char *name = NULL;
+    char stem[64];
+
+    if (which >= PRISM_MUGSHOT_SUBJECTS || spriteId >= MAX_SPRITES)
+        return;
+    r = &sRec[PRISM_MUGSHOT_FIRST + which];
+    r->valid = FALSE;
+    r->gen = ++sGenCounter;
+    sMugSprite[which] = MAX_SPRITES;
+    for (unsigned i = 0; i < ARRAY_COUNT(sPrismTrainerNames); i++)
+        if (sPrismTrainerNames[i].pic == trainerPic)
+        {
+            name = sPrismTrainerNames[i].name;
+            break;
+        }
+    if (name == NULL)
+        return;
+    snprintf(stem, sizeof(stem), "t~%s", name);
+    r->entry = FindPic(stem);
+    if (r->entry < 0)
+        return;
+    r->back = FALSE;
+    r->trainer = TRUE;
+    r->frame64 = TRUE;
+    memcpy(r->pal, GetTrainerFrontPicPalette(trainerPic), sizeof(r->pal));
+    r->species = trainerPic;
+    r->l = 0, r->t = 0, r->r = 63, r->b = 63; // (only the cut line reads these; nothing is cut on this screen)
+    r->valid = TRUE;
+    sMugSprite[which] = spriteId;
+    sMugTiles[which] = gSprites[spriteId].oam.tileNum;
+    if (sLog > 0)
+        fprintf(stderr, "[prism] mugshot %u: sprite %u pic %u -> %s\n", which, spriteId, trainerPic, stem);
+}
+
+void Prism_MugshotEnd(void)
+{
+    for (int i = 0; i < PRISM_MUGSHOT_SUBJECTS; i++)
+    {
+        sMugSprite[i] = MAX_SPRITES;
+        sRec[PRISM_MUGSHOT_FIRST + i].valid = FALSE;
+    }
+}
+
+static void MugshotSubjects(void)
+{
+    const struct OamData *oam = (const struct OamData *)OAM;
+    for (int i = 0; i < PRISM_MUGSHOT_SUBJECTS; i++)
+    {
+        int b = PRISM_MUGSHOT_FIRST + i;
+        u8 sid = sMugSprite[i];
+        if (sid >= MAX_SPRITES || !sRec[b].valid || sFailedGen[b] == sRec[b].gen || !gSprites[sid].inUse
+         || gSprites[sid].oam.tileNum != sMugTiles[i])
+            continue;
+        for (int slot = 0; slot < 128; slot++)
+            if (oam[slot].tileNum == sMugTiles[i] && oam[slot].affineMode != ST_OAM_AFFINE_ERASE)
+                gPrismOamBattler[slot] = b + 1;
+        gPrismFrame.cut[b] = 64;
+    }
+}
+
+// wide_view.c: the field's own sprite drawing. A sprite showing tiles that an OAM entry Prism replaces this picture
+// shows is left out there too; its box is recorded here (GBA screen coordinates) and the mask made by wide_view.c.
+u8 Prism_WideOwner(u16 tileNum, u8 paletteNum)
+{
+    const struct OamData *oam = (const struct OamData *)OAM;
+    (void)paletteNum;
+    for (int slot = 0; slot < 128; slot++)
+        if (gPrismOamBattler[slot] != 0 && oam[slot].tileNum == tileNum && oam[slot].affineMode != ST_OAM_AFFINE_ERASE)
+            return (u8)(slot + 1);
+    return 0;
+}
+
+void Prism_WideBox(u8 owner, s16 x, s16 y, u8 w, u8 h, u8 affine, u8 dbl, u8 flipX, u8 flipY, u8 semi, u8 prio, u8 pal,
+                   const s16 *m)
+{
+    struct PrismBox *pb;
+    if (owner == 0 || owner > 128)
+        return;
+    pb = &gPrismFrame.box[owner - 1];
+    if (pb->seen)
+        return;
+    gPrismFrame.ownerBattler[owner - 1] = gPrismOamBattler[owner - 1] - 1;
+    pb->seen = TRUE;
+    pb->onBg = 0;
+    pb->x = x, pb->y = y, pb->w = w, pb->h = h;
+    pb->affine = affine, pb->dbl = affine && dbl, pb->flipX = flipX, pb->flipY = flipY;
+    pb->semi = semi, pb->prio = prio, pb->pal = pal;
+    pb->m[0] = m[0], pb->m[1] = m[1], pb->m[2] = m[2], pb->m[3] = m[3];
+}
+
 void Prism_BeginPicture(void)
 {
     memset(gPrismOamBattler, 0, sizeof(gPrismOamBattler));
@@ -632,12 +734,14 @@ void Prism_BeginPicture(void)
     gPrismFrame.bldcnt = REG_BLDCNT;
     gPrismFrame.bldalpha = REG_BLDALPHA;
     gPrismFrame.bldy = REG_BLDY;
+    gPrismFrame.lineSet = FALSE;
     if (sLog < 0)
         sLog = getenv("WJPC_PRISM_LOG") != NULL;
     // P2b: any screen but the battle itself (the summary or the bag opened from a battle too)
     if (!gMain.inBattle || !PcBattle_OwnScreen())
     {
         MenuSubjects();
+        MugshotSubjects();
         return;
     }
     if (sLog && sBgCopyBattler[2] && (REG_DISPCNT & 7) != 0)
@@ -1128,6 +1232,12 @@ void Prism_DrawOverlay(SDL_Renderer *rd, const struct PrismFrame *f, SDL_Rect vp
             // trainer pictures: one scale, standing on the bottom centre of the game's frame (LoadAnim)
             gx = bx->w / 2.0, gy = bx->h;
             k = (double)bx->h / a->scale;
+            if (rec.frame64)
+            {
+                // the VS screen: the box shows the top of the 64x64 frame, so the frame (not the box) gives the place
+                gx = 32.0, gy = 64.0;
+                k = 64.0 / a->scale;
+            }
         }
         double ftx = gx - bx->w / 2.0, fty = gy - bx->h / 2.0;
         double feetX = cx + a00 * ftx + a01 * fty, feetY = cy + a10 * ftx + a11 * fty;
@@ -1150,8 +1260,9 @@ void Prism_DrawOverlay(SDL_Renderer *rd, const struct PrismFrame *f, SDL_Rect vp
         int fr = rec.trainer && rec.back ? (f->pose[b] < a->n ? f->pose[b] : a->n - 1) : PickFrame(a, ms);
         if (getenv("WJPC_PRISM_LOG") != NULL) // test aid: what each battler's overlay is drawn from
             fprintf(stderr, "[prism] o%d b%d bg%d oam %d,%d %dx%d aff %d dbl %d m %d %d %d %d pal %d prio %d -> feet %.1f,%.1f k %.3f "
-                    "ax %.3f ay %.3f ang %.1f frame %d\n", o, b, bx->onBg, bx->x, bx->y, bx->w, bx->h, bx->affine, bx->dbl, bx->m[0],
-                    bx->m[1], bx->m[2], bx->m[3], bx->pal, bx->prio, feetX, feetY, k, ax, ay, ang, fr);
+                    "ax %.3f ay %.3f ang %.1f frame %d semi %d bld %04x %04x %04x fx %u/%u\n", o, b, bx->onBg, bx->x, bx->y, bx->w, bx->h, bx->affine, bx->dbl, bx->m[0],
+                    bx->m[1], bx->m[2], bx->m[3], bx->pal, bx->prio, feetX, feetY, k, ax, ay, ang, fr, bx->semi, f->bldcnt, f->bldalpha,
+                    f->bldy, f->fxOn[o - 1], f->fxOff[o - 1]);
         SDL_Texture *tex = FrameTexture(rd, a, fr, false), *wt = NULL;
         if (tex == NULL)
             continue;
@@ -1173,6 +1284,7 @@ void Prism_DrawOverlay(SDL_Renderer *rd, const struct PrismFrame *f, SDL_Rect vp
         // no fade or blend for it, as the game's own sprite gets none there (2026-12-02: the starter was drawn dark)
         if (f->fxOff[o - 1] > f->fxOn[o - 1])
             tgt1 = 0;
+        float mul0[3] = {mul[0], mul[1], mul[2]}, add0[3] = {add[0], add[1], add[2]}; // before brightness
         if ((f->bldcnt & tgt1) && (mode == 2 || mode == 3))
         {
             float e = (f->bldy & 31) > 16 ? 1.0f : (f->bldy & 31) / 16.0f;
@@ -1190,6 +1302,13 @@ void Prism_DrawOverlay(SDL_Renderer *rd, const struct PrismFrame *f, SDL_Rect vp
         SDL_SetTextureColorMod(tex, (u8)(mul[0] * 255.0f + 0.5f), (u8)(mul[1] * 255.0f + 0.5f), (u8)(mul[2] * 255.0f + 0.5f));
         SDL_SetTextureAlphaMod(tex, alpha);
         bool addPass = add[0] > 0.5f || add[1] > 0.5f || add[2] > 0.5f;
+        // per-line brightness (the VS screen's white fade runs down the screen line by line): the white pass may be needed
+        bool perLine = false;
+        if (f->lineSet && !bx->onBg)
+            for (int y = 1; y < DISPLAY_HEIGHT && !perLine; y++)
+                perLine = f->lineBldcnt[y] != f->lineBldcnt[0] || f->lineBldy[y] != f->lineBldy[0];
+        if (perLine)
+            addPass = true;
         if (addPass && (wt = FrameTexture(rd, a, fr, true)) == NULL)
             addPass = false;
         if (addPass)
@@ -1214,8 +1333,32 @@ void Prism_DrawOverlay(SDL_Renderer *rd, const struct PrismFrame *f, SDL_Rect vp
                         runs[n++] = s;
                         runs[n++] = x + 1;
                     }
-            if (n == nPrev && memcmp(runs, prevRuns, n * sizeof(int)) == 0 && y < srcY + srcH)
+            if (n == nPrev && memcmp(runs, prevRuns, n * sizeof(int)) == 0 && y < srcY + srcH
+             && !(perLine && y < DISPLAY_HEIGHT && y0 < DISPLAY_HEIGHT
+                  && (f->lineBldcnt[y] != f->lineBldcnt[y0] || f->lineBldy[y] != f->lineBldy[y0])))
                 continue;
+            if (perLine && y0 < DISPLAY_HEIGHT && nPrev > 0)
+            {
+                // the colour these rows get: the palette fit, then this line's brighten/darken
+                u16 lc = f->lineBldcnt[y0], ly = f->lineBldy[y0];
+                int lm = (lc >> 6) & 3;
+                float m2[3], a2[3];
+                for (int c = 0; c < 3; c++)
+                    m2[c] = mul0[c], a2[c] = add0[c];
+                if ((lc & tgt1) && (lm == 2 || lm == 3))
+                {
+                    float e = (ly & 31) > 16 ? 1.0f : (ly & 31) / 16.0f;
+                    for (int c = 0; c < 3; c++)
+                    {
+                        m2[c] *= 1.0f - e;
+                        a2[c] = a2[c] * (1.0f - e) + (lm == 2 ? 255.0f * e : 0.0f);
+                    }
+                }
+                SDL_SetTextureColorMod(tex, (u8)(m2[0] * 255.0f + 0.5f), (u8)(m2[1] * 255.0f + 0.5f), (u8)(m2[2] * 255.0f + 0.5f));
+                if (wt != NULL)
+                    SDL_SetTextureColorMod(wt, (u8)(a2[0] > 255 ? 255 : a2[0]), (u8)(a2[1] > 255 ? 255 : a2[1]),
+                                           (u8)(a2[2] > 255 ? 255 : a2[2]));
+            }
             for (int i = 0; i < nPrev; i += 2)
             {
                 int X0 = vp.x + (int)floorf((prevRuns[i] - srcX) * dx), X1 = vp.x + (int)floorf((prevRuns[i + 1] - srcX) * dx);

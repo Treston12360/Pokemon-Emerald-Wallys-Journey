@@ -424,3 +424,20 @@ own Gen 4/5-style art), asked whether the back pictures stay Showdown's (picture
   12-03: no running frames for DiegoWT's Victor/Gloria found. Candidates listed on the day-6 page for Brennan to
   check (he can download them; Claude can't open DeviantArt pages from here).
 - Still to do: fishing (all outfits); Victor/Gloria running (his pick on the day-6 page).
+
+## 2026-12-03 night (session 014PwRDkMZ): day-7/day-8 answers
+- Build machine rebuilt from scratch (the last one was lost): musl + compiler-rt + SDL2/SDL2_image static (Linux), mingw-w64
+  v12 CRT + compiler-rt + SDL2 static (Windows), Kron4ek Wine 10 - all as docs/PROJECT_PC_PORT.md "Build environment".
+- Brennan's source sheets are now in git (graphics/prism/sources/sheets; re-sent as a zip 20:46). ow_diegowt.py rebuilds
+  graphics/prism/ow from them pixel for pixel.
+- **Field move pop-up (day-7 Q3 "B"): done.** The field drawn wider than the GBA screen (wide_view.c, with or without the
+  3D world) now leaves out the pop-up's Pokemon sprite and makes the Black-White mask; sdl2.c draws the Black-White picture
+  over the field's UI layer. Checked: Zangoose (Brennan's save) behind the pop-up's streaks, Now vs Black-White.
+- **Elite Four VS screen (day-7 Q3 "B", day-8 "C" vur3): done.** battle_transition.c tells Prism the foe sprites
+  (Prism_MugshotLoaded: subjects 16-17, the box shows the top 64x32 of the 64x64 frame - rec.frame64); drawn over the 3D
+  and 2D transition pictures and WIDE_VIEW_CENTER. The white fade runs line by line (per-line BLDCNT/BLDY kept by
+  gba_easy_draw.c; the overlay follows it). Checked: Sidney, Phoebe, Glacia, Drake.
+- Fast test runs: tools/prism/tests/run_fast.sh with run3d_fast.sh and QA_TESTWIN=WJPC_X=1 - only the winshots are drawn
+  (software OpenGL takes seconds a frame at 1080p with 4x anti-aliasing): a whole test in ~35 s. Brennan's own save and
+  settings (from his game folder, not in git) are the test save.
+- Next: fishing with the DS frames (day-7 Q1 "B"), Black 2/White 2 look-alikes for other people (Q2 "B"), the full check.

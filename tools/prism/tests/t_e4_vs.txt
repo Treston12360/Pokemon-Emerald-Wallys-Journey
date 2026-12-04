@@ -1,0 +1,35 @@
+ff 6
+warp 0 32 30 16
+waitfor free 1500
+ff 0
+wait 30
+trainerbattle TID
+wait 8
+winshot shots/v01.png
+wait 8
+winshot shots/v02.png
+wait 8
+winshot shots/v03.png
+wait 8
+winshot shots/v04.png
+wait 8
+winshot shots/v05.png
+wait 8
+winshot shots/v06.png
+wait 8
+winshot shots/v07.png
+wait 8
+winshot shots/v08.png
+wait 8
+winshot shots/v09.png
+wait 8
+winshot shots/v10.png
+wait 8
+winshot shots/v11.png
+wait 8
+winshot shots/v12.png
+wait 8
+winshot shots/v13.png
+wait 8
+winshot shots/v14.png
+wait 30
