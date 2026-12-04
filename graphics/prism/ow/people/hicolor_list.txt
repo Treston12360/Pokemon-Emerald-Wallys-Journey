@@ -143,3 +143,10 @@ graphics/prism/ow/people/UnionRoomAttendant.png graphics/prism/ow/game/people/Un
 graphics/prism/ow/people/MysteryEventDeliveryman.png graphics/prism/ow/game/people/MysteryEventDeliveryman.png graphics/object_events/palettes/npc_1.pal
 graphics/prism/ow/people/Leaf.png graphics/prism/ow/game/people/Leaf.png graphics/object_events/palettes/red_leaf.pal
 graphics/prism/ow/people/TeachyTVHost.png graphics/prism/ow/game/people/TeachyTVHost.png graphics/object_events/palettes/npc_white.pal
+graphics/prism/ow/people/TrainerTowerDude.png graphics/prism/ow/game/people/TrainerTowerDude.png graphics/object_events/palettes/npc_white.pal
+graphics/prism/ow/people/MGDeliveryman.png graphics/prism/ow/game/people/MGDeliveryman.png graphics/object_events/palettes/npc_green.pal
+graphics/prism/ow/people/Teala.png graphics/prism/ow/game/people/Teala.png graphics/object_events/palettes/npc_1.pal
+graphics/prism/ow/people/CableClubReceptionist.png graphics/prism/ow/game/people/CableClubReceptionist.png graphics/object_events/palettes/npc_white.pal
+graphics/prism/ow/people/UnionRoomReceptionist.png graphics/prism/ow/game/people/UnionRoomReceptionist.png graphics/object_events/palettes/npc_white.pal
+graphics/prism/ow/people/RivalMayNormal.png graphics/prism/ow/game/people/RivalMayNormal.png graphics/object_events/palettes/may.pal
+graphics/prism/ow/people/AquaMemberF.png graphics/prism/ow/game/people/AquaMemberF.png graphics/object_events/palettes/npc_4.pal

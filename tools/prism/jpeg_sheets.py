@@ -110,7 +110,28 @@ def teams():
         strip(fr, name)
 
 
+def may():
+    """Brennan 2026-12-04 14:34, "third photo is Rival May": luckygirl88's "Pokemon BW May Sprite Sheet" (DeviantArt) - a
+    JPEG-compressed PNG (thousands of colours on white). Its small 1x walking frames (top middle): row 1 south stand,
+    north stand, north step; row 2 south step, west stand, west step; row 3 west step 2 (the other south/north step:
+    mirrored). Boxes found by the pixels that differ from white, 1 px of margin."""
+    d16 = os.path.join(REPO, 'graphics/prism/sources/sheets/12_From_Brennan_day16')
+    box = {'S0': (61, 8, 85, 35), 'N0': (89, 9, 113, 35), 'N1': (119, 8, 143, 36), 'S1': (61, 39, 85, 68),
+           'W0': (92, 39, 110, 66), 'W1': (123, 38, 141, 66), 'W2': (64, 71, 82, 99)}
+    keys = ['S0', 'N0', 'W0', 'S1', 'N1', 'W1', 'W2']
+    fr = dict(zip(keys, clean(os.path.join(d16, 'may_bw_luckygirl88.png'),
+                              [(x0 - 1, y0 - 1, x1 + 1, y1 + 1) for x0, y0, x1, y1 in (box[k] for k in keys)],
+                              1, (255, 255, 255), 10, bg_dist=60, halo=1, halo_lum=200)))   # 10: fewest stray dots
+    fr['S2'] = fr['S1'].transpose(Image.FLIP_LEFT_RIGHT)
+    fr['N2'] = fr['N1'].transpose(Image.FLIP_LEFT_RIGHT)
+    global OUT
+    out, OUT = OUT, os.path.join(d16, 'clean')
+    strip([fr[k] for k in ORDER], 'RivalMayNormal')
+    OUT = out
+
+
 if __name__ == '__main__':
+    may()
     brock()
     rocket()
     rough()

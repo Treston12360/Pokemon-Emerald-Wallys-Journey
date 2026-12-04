@@ -521,3 +521,11 @@ own Gen 4/5-style art), asked whether the back pictures stay Showdown's (picture
 - 2026-12-04 14:02: Teachy TV host from Brennan's sheet (ecto): the 2x set halved, checkerboard and shadow off by a fill
   from the cell edges; no side frames on the sheet, so west shows her front. 141 people. Brennan: "overlook the review" -
   questions 2 (FRLG deliveryman) and 3 (counter lady for Teala / receptionists) still open.
+- 2026-12-04 14:34 round (day-16 answers 1 C, 2 A + notes; Brennan's pictures): Teachy TV host -> HGSS block (287,256)
+  (his picture is that block; HGSS frame order worked out: S (2,1)/(2,2)/(2,3), N (0,0)/(2,0)/(1,3), W (0,2)/(0,1)/(0,3));
+  rival May -> luckygirl88 (JPEG-cleaned, 10 colours, jpeg_sheets.py may(); runs with her walking frames); Aqua grunt
+  woman -> aveontrainer, shrunk 38 -> 28 px nearest-pixel; Trainer Tower man -> B2W2 blue peaked-cap block (front frame
+  672,864); MGDeliveryman -> the Clerk's B2W2 block; Teala / Cable Club / Union Room receptionists -> BW counter lady;
+  lying man -> whole front frame turned 90 degrees clockwise; sitting boy -> the youngster's standing frames. Checked in
+  game: Weather Institute (Aqua woman), May's room, Oldale PC 2F. Asked: Scott / Link receptionist (his Link receptionist
+  recipe describes Scott; no Male Sightseer found). 148 people.

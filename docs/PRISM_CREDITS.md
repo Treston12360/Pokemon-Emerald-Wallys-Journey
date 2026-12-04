@@ -177,3 +177,7 @@ pixels untouched except where a sheet came saved as JPEG (cleaned: background of
   men and Quinty Plump, tinted; the old man lying down), the deliveryman, the Pokemon Center counter lady. Leaf: Brennan's
   sheet (artist not named). Sitting boy: Brennan's make_bw_sitting_boy.py on the Black 2/White 2 youngster.
 - **2026-12-04 14:02:** **ecto** - the Teachy TV host (Brennan's sheet, signed "ecto").
+- **2026-12-04 14:34:** The Spriters Resource - Pokemon HeartGold/SoulSilver "Trainers Overworld" (asset 26955, ripped
+  by **Dragoon**, "credit wanted but not needed") - the Teachy TV host (replaces ecto's, kept in the sources).
+  **luckygirl88** - rival May ("Pokemon BW May Sprite Sheet", DeviantArt). **aveontrainer** - the Team Aqua grunt woman
+  ("Aqua Grunt F", DeviantArt). The Trainer Tower man: The Spriters Resource B2W2 "Overworld Entities" (credited above).

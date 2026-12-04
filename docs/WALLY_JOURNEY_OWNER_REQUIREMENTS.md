@@ -2408,3 +2408,12 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   Wi-Fi Club Receptionist". "Leaf - 3rd picture." 13:32: "give me a review after those things i had with my last message."
 - 2026-12-04 14:02 (Project Prism) Brennan: a sheet signed "ecto" - "Teachy TV Host"; "overlook the review, let me know
   what else is left".
+- 2026-12-04 14:34 (Project Prism) Brennan, day-16 review: 1 C (Kanto deliveryman = the Clerk's look), 2 A (counter lady
+  for the Union Room attendant, Teala, Cable Club and Union Room receptionists); notes: lying man "head is not turned and
+  body is facing wrong way just take his whole sprite and turn it 90 degrees to the right"; sitting boy "use your before
+  sprite for this." / "sprite looks bad use your sprite you had." (box on the youngster: "use this one"); deliveryman,
+  attendant, Leaf "all good". Then: "Teachy tv Host" (picture), "third photo is Rival May" (luckygirl88), "Scott - Male
+  Sightseer (darken/curl hair #202028, widen torso 1-2 px)", "4th picture - team aqua female" (aveontrainer), "link
+  receptionist - Take the heavy-set Hiker, Collector, or Fisherman ..." (curly black hair, sunglasses, light blue/teal
+  floral shirt, khaki shorts), "Trainer tower man - PWT / Black Tower Receptionist (Male) from the B2W2 Overworld
+  Entities sheet". Links: aveontrainer Aqua Grunt F, luckygirl88 BW May, TSR HGSS Trainers Overworld (asset 26955).

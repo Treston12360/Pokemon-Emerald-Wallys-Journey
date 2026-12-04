@@ -238,43 +238,22 @@ def tint_old_man(frames, a, b):
 
 
 def lying_old_man():
-    """"The Old Man Lying Down - Old Man (Bald rotate his body 90 horizontally (keeping his head upright on the pillow
-    tile)": the front frame's head stays upright on the right (where the game's own sprite has his head); his body
-    below the beard turns 90 degrees so it lies to the left, shoulders against his head"""
-    f = bwf2_frames(*BW_OLD_MAN)[0]
-    cut = 20   # the front frame's beard ends on row 20; his collar (row 21) and everything below is the body
-    bb = f.getbbox()
-    head = f.crop((bb[0], bb[1], bb[2], cut + 2))
-    hp = head.load()
-    for x in range(head.width):     # close the beard's bottom with the outline (its own collar row went to the body)
-        hp[x, head.height - 1] = (0, 0, 0, 255) if hp[x, head.height - 2][3] and hp[x, head.height - 2][:3] != (0, 0, 0) else (0, 0, 0, 0)
-    body = f.crop((bb[0], cut + 1, bb[2], bb[3]))
-    body = body.crop(body.getbbox()).rotate(-90, expand=True)     # clockwise: shoulders (top) -> right
-    hb, bb2 = head.getbbox(), body.getbbox()
-    head, body = head.crop(hb), body.crop(bb2)
-    w = body.width + head.width - 2
+    """Day-16 note: "head is not turned and body is facing wrong way just take his whole sprite and turn it 90 degrees to
+    the right": the front frame turned 90 degrees clockwise (head to the right, where the game's own sprite has it),
+    centred and on the frame's bottom row like the game's own"""
+    f = bwf2_frames(*BW_OLD_MAN)[0].rotate(-90)
+    f = f.crop(f.getbbox())
     out = Image.new('RGBA', (32, 32), (0, 0, 0, 0))
-    x0 = (32 - w) // 2
-    base = 31                                                       # his own sprite lies on the frame's bottom rows
-    out.paste(body, (x0, base - (head.height + body.height) // 2), body)
-    out.paste(head, (x0 + body.width - 2, base - head.height + 1), head)
+    out.paste(f, ((32 - f.width) // 2, 32 - f.height), f)
     return [out] * 9
 
 
 def sitting_boy():
-    """"The Sitting Boy - use the youngster sprite and then i will provide code to create him after": the youngster's
-    standing frames (south, north, west) through Brennan's tools/prism/make_bw_sitting_boy.py as he wrote it"""
-    import subprocess, tempfile
+    """Day-16 notes on the sitting boy: "use your before sprite for this." / "sprite looks bad use your sprite you had." and
+    a red box on the Black-White youngster's standing frames: "use this one" - his standing frames, as they are
+    (Brennan's make_bw_sitting_boy.py is kept in tools/prism, not used)"""
     yf = frames('Youngster')
-    out = []
-    with tempfile.TemporaryDirectory() as td:
-        for i in (0, 1, 2):
-            src, dst = os.path.join(td, 'in%d.png' % i), os.path.join(td, 'out%d.png' % i)
-            yf[i].save(src)
-            subprocess.run([sys.executable, P('tools/prism/make_bw_sitting_boy.py'), '--src', src, '--out', dst],
-                           check=True, stdout=subprocess.DEVNULL)
-            out.append(Image.open(dst).convert('RGBA'))
-    s, n, w = out
+    s, n, w = yf[0], yf[1], yf[2]
     return [s, n, w, s, s, n, n, w, w]
 
 
@@ -312,6 +291,66 @@ def tvhost_frames():
 
 
 PEOPLE += ['TeachyTVHost']
+
+# Brennan 2026-12-04 14:34 (with the day-16 answers: question 1 "C", question 2 "A"; notes on the lying man, the sitting
+# boy). LD16 = his pictures that afternoon.
+LD16 = 'graphics/prism/sources/sheets/12_From_Brennan_day16/'
+HGSS = Image.open(P(LD16 + 'hgss_trainers_overworld_dragoon.png')).convert('RGBA')   # TSR, ripped by Dragoon
+# "Teachy tv Host" (his first picture = this HGSS block, same colours): in place of ecto's (which had no side view)
+HGSS_AT = {'TeachyTVHost': (287, 256)}
+# Trainer Tower man: "PWT / Black Tower Receptionist (Male) from the B2W2 Overworld Entities sheet (blue/black peaked
+# cap and uniform, complete with all 4 directions)" - the blue peaked-cap uniform block (layout A, front frame here)
+M['TrainerTowerDude'] = (672, 864)
+# day-16 question 1 "C": the Kanto (FRLG) deliveryman takes the Clerk's look (the Black 2/White 2 clerk)
+M['MGDeliveryman'] = M['Clerk']
+# day-16 question 2 "A": the counter lady for Teala, the Cable Club receptionist and the Union Room receptionist too
+BWF2.update({'Teala': (288, 544), 'CableClubReceptionist': (288, 544), 'UnionRoomReceptionist': (288, 544)})
+# "third photo is Rival May": luckygirl88's sheet, cleaned by tools/prism/jpeg_sheets.py may(); her graphics also have
+# running frames (9-17) - the sheet has none, so she runs with her walking frames
+MAY_STRIP = LD16 + 'clean/RivalMayNormal.png'
+# "4th picture - team aqua female": aveontrainer's "Aqua Grunt F" - a 1x RPG Maker sheet (4x4 cells of 32x48, rows S,
+# W, E, N; columns stand/step/stand/step) whose person is 38 px tall, half again as tall as the Aqua man (24 px).
+# Brennan found aveontrainer's Winona/Tate (40-42 px) "way too big", so each cell is shrunk to 28 px tall with
+# nearest-pixel sampling (no blending - the eyes stay sharp; the day-12 blend blurred Tate and Liza's eyes)
+AQUA_F = LD16 + 'aqua_grunt_f_aveontrainer.png'
+AQUA_F_H = 28
+
+
+def hgss_frames(bx, by):
+    """HGSS overworld blocks (Dragoon's rip): 3x4 cells of 32x32 in the DS's own order - (col, row): south stand (2,1),
+    steps (2,2) (2,3); north stand (0,0), steps (2,0) (1,3); west stand (0,2), steps (0,1) (0,3); east (col 1) unused.
+    Stand frames: the narrowest legs of each direction's three (worked out on the Teachy TV host's block)."""
+    key = HGSS.getpixel((bx, by))[:3]
+
+    def g(c, r):
+        f = HGSS.crop((bx + c * 32, by + r * 32, bx + c * 32 + 32, by + r * 32 + 32))
+        px = f.load()
+        for j in range(32):
+            for i in range(32):
+                if px[i, j][:3] == key or (bx + c * 32 + i) >= bx + 96:
+                    px[i, j] = (0, 0, 0, 0)
+        return f
+    return [g(2, 1), g(0, 0), g(0, 2), g(2, 2), g(2, 3), g(2, 0), g(1, 3), g(0, 1), g(0, 3)]
+
+
+def aqua_f_frames():
+    sh = Image.open(P(AQUA_F)).convert('RGBA')
+    k = AQUA_F_H / 38
+    cw, ch = round(32 * k), round(48 * k)
+
+    def cell(row, col):
+        c = sh.crop((col * 32, row * 48, col * 32 + 32, row * 48 + 48)).resize((cw, ch), Image.NEAREST)
+        f = Image.new('RGBA', (32, 32), (0, 0, 0, 0))
+        bb = c.getbbox()
+        c = c.crop((0, bb[1], cw, bb[3]))
+        f.paste(c, ((32 - cw) // 2, 32 - c.height), c)
+        return f
+    S, W, N = 0, 1, 3
+    return [cell(S, 0), cell(N, 0), cell(W, 0), cell(S, 1), cell(S, 3), cell(N, 1), cell(N, 3), cell(W, 1), cell(W, 3)]
+
+
+PEOPLE += ['TrainerTowerDude', 'MGDeliveryman', 'Teala', 'CableClubReceptionist', 'UnionRoomReceptionist',
+           'RivalMayNormal', 'AquaMemberF']
 # the cycling triathletes ride with sAnimTable_AcroBike in the game; as people they only ride about, so their new frames
 # (a walk cycle on the bike, no wheelies) take the standard table, which plays the same frames for riding about
 ANIMS_STANDARD = {'CyclingTriathleteM': 'sAnimTable_AcroBike', 'CyclingTriathleteF': 'sAnimTable_AcroBike',
@@ -441,8 +480,14 @@ def cell(fx, fy, dx, dy, mirror=False):
 
 
 def frames(name):
-    if name == 'TeachyTVHost':
-        return tvhost_frames()
+    if name in HGSS_AT:
+        return hgss_frames(*HGSS_AT[name])
+    if name == 'RivalMayNormal':
+        sh = Image.open(P(MAY_STRIP)).convert('RGBA')
+        walk = [sh.crop((32 * i, 0, 32 * i + 32, 32)) for i in range(9)]
+        return walk + walk
+    if name == 'AquaMemberF':
+        return aqua_f_frames()
     if name == 'OldManLyingDown':
         return lying_old_man()
     if name == 'SittingBoy':
@@ -521,7 +566,7 @@ def main():
     for name in PEOPLE:
         pal_path, anims = cat.get(name, ('', ''))
         want = 'sAnimTable_Nurse' if name.startswith('Nurse') else ANIMS_STANDARD[name] if name in ANIMS_STANDARD else \
-            'sAnimTable_BrendanMayNormal' if name in WALK_RUN else 'sAnimTable_Standard'
+            'sAnimTable_BrendanMayNormal' if name in WALK_RUN or name == 'RivalMayNormal' else 'sAnimTable_Standard'
         if anims != want or not pal_path.endswith('.pal'):
             print('SKIP', name, anims, pal_path)
             continue

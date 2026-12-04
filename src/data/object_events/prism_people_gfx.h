@@ -286,6 +286,20 @@ static const u32 sPrismPeoplePic_Leaf[] = INCGFX_U32("graphics/prism/ow/game/peo
 static const struct SpriteFrameImage sPrismPeopleTable_Leaf[] = {overworld_ascending_frames(sPrismPeoplePic_Leaf, 4, 4)};
 static const u32 sPrismPeoplePic_TeachyTVHost[] = INCGFX_U32("graphics/prism/ow/game/people/TeachyTVHost.png", ".4bpp", "-mwidth 4 -mheight 4");
 static const struct SpriteFrameImage sPrismPeopleTable_TeachyTVHost[] = {overworld_ascending_frames(sPrismPeoplePic_TeachyTVHost, 4, 4)};
+static const u32 sPrismPeoplePic_TrainerTowerDude[] = INCGFX_U32("graphics/prism/ow/game/people/TrainerTowerDude.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_TrainerTowerDude[] = {overworld_ascending_frames(sPrismPeoplePic_TrainerTowerDude, 4, 4)};
+static const u32 sPrismPeoplePic_MGDeliveryman[] = INCGFX_U32("graphics/prism/ow/game/people/MGDeliveryman.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_MGDeliveryman[] = {overworld_ascending_frames(sPrismPeoplePic_MGDeliveryman, 4, 4)};
+static const u32 sPrismPeoplePic_Teala[] = INCGFX_U32("graphics/prism/ow/game/people/Teala.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_Teala[] = {overworld_ascending_frames(sPrismPeoplePic_Teala, 4, 4)};
+static const u32 sPrismPeoplePic_CableClubReceptionist[] = INCGFX_U32("graphics/prism/ow/game/people/CableClubReceptionist.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_CableClubReceptionist[] = {overworld_ascending_frames(sPrismPeoplePic_CableClubReceptionist, 4, 4)};
+static const u32 sPrismPeoplePic_UnionRoomReceptionist[] = INCGFX_U32("graphics/prism/ow/game/people/UnionRoomReceptionist.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_UnionRoomReceptionist[] = {overworld_ascending_frames(sPrismPeoplePic_UnionRoomReceptionist, 4, 4)};
+static const u32 sPrismPeoplePic_RivalMayNormal[] = INCGFX_U32("graphics/prism/ow/game/people/RivalMayNormal.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_RivalMayNormal[] = {overworld_ascending_frames(sPrismPeoplePic_RivalMayNormal, 4, 4)};
+static const u32 sPrismPeoplePic_AquaMemberF[] = INCGFX_U32("graphics/prism/ow/game/people/AquaMemberF.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_AquaMemberF[] = {overworld_ascending_frames(sPrismPeoplePic_AquaMemberF, 4, 4)};
 
 struct PrismPeopleSet
 {
@@ -437,6 +451,13 @@ static const struct PrismPeopleSet sPrismPeople[] = {
     {&gObjectEventGraphicsInfo_MysteryEventDeliveryman, sPrismPeopleTable_MysteryEventDeliveryman, NULL, FALSE},
     {&gObjectEventGraphicsInfo_Leaf, sPrismPeopleTable_Leaf, NULL, FALSE},
     {&gObjectEventGraphicsInfo_TeachyTVHost, sPrismPeopleTable_TeachyTVHost, NULL, FALSE},
+    {&gObjectEventGraphicsInfo_TrainerTowerDude, sPrismPeopleTable_TrainerTowerDude, NULL, FALSE},
+    {&gObjectEventGraphicsInfo_MGDeliveryman, sPrismPeopleTable_MGDeliveryman, NULL, FALSE},
+    {&gObjectEventGraphicsInfo_Teala, sPrismPeopleTable_Teala, NULL, FALSE},
+    {&gObjectEventGraphicsInfo_CableClubReceptionist, sPrismPeopleTable_CableClubReceptionist, NULL, FALSE},
+    {&gObjectEventGraphicsInfo_UnionRoomReceptionist, sPrismPeopleTable_UnionRoomReceptionist, NULL, FALSE},
+    {&gObjectEventGraphicsInfo_RivalMayNormal, sPrismPeopleTable_RivalMayNormal, NULL, FALSE},
+    {&gObjectEventGraphicsInfo_AquaMemberF, sPrismPeopleTable_AquaMemberF, NULL, FALSE},
 };
 
 // the person's own graphics info with the Black 2/White 2 frames (32x32), made once
