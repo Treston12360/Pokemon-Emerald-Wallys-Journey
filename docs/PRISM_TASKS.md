@@ -477,3 +477,12 @@ own Gen 4/5-style art), asked whether the back pictures stay Showdown's (picture
   software GL and a run looks hung.
 - Day-10 review page: questions on Winona/Tate size (PurpleZaffre's normal-size sets), the links, Calem's cap, Serena's
   fishing, Brock's size, Blue/Daisy previews, the two big sheets. Next: his answers, then the full check (P7).
+- 2026-12-04 round (day-10 answers): PurpleZaffre's Norman, Wattson, Archie, Maxie, Lorelei, Brawly, Winona and a Birch
+  sheet in (116 people; aveontrainer's Winona/Tate out - "way too big"; Tate today's until Brennan says which of
+  IMG_6241/IMG_6240 is Tate). Calem's fishing cap: make_calem_fishing.py finds the cap per frame (top connected patch)
+  instead of the top 34% - checked in game. Serena fishing: new make_serena_fishing.py (Leaf's frames). Tate/Liza on the
+  podium: a 3D deck fix in pc_data/voxel (ARIA's claim) - written up in WORK_CLAIMS for Treston, not applied.
+  Not usable: JPEGs IMG_6262 (Rocket), 6261 (Magma table), 6260 (Aqua table), 6250 (Brock), 6248 (segesi E4); IMG_6253
+  bug catcher (38 px tall, like aveontrainer's); IMG_6255 (a swimmer in water, last column cut off). Asked Brennan who
+  IMG_6259/6258/6257/6254/6252/6249/6256 are. Answer 7 (look-alikes from the two big sheets) waits for those answers,
+  so no one gets a look-alike that he is sending a real sheet for.

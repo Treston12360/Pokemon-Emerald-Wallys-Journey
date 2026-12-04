@@ -43,6 +43,7 @@ LAYOUT_B = {(256, 384), (256, 192), (672, 512)}   # youngster, lass, black belt
 # sent by Brennan); swimmers in the water, cycling triathletes, biker, twin: DiegoWT's OW PACK v2.
 DW = 'graphics/prism/sources/sheets/1_DiegoWT_OW_PACK_v2/OW PACK/'
 LD7 = 'graphics/prism/sources/sheets/7_Leaders_from_Brennan/'
+LD10 = 'graphics/prism/sources/sheets/10_From_Brennan_day10/'
 RMXP = {'Steven': 'graphics/prism/sources/sheets/6_kleinstudio_Steven/kymotonian_steven_complete.png',
         'SwimmerMWater': DW + 'trSwimmer_M.png', 'SwimmerFWater': DW + 'trSwimmer_F.png',
         'SwimmerM': DW + 'trSwimmer_M.png', 'SwimmerF': DW + 'trSwimmer_F.png',   # (Hoenn's swimmers; the two above: Kanto's)
@@ -56,15 +57,23 @@ RMXP = {'Steven': 'graphics/prism/sources/sheets/6_kleinstudio_Steven/kymotonian
         # Giovanni (pizzasun, "Redesigned Giovanni Gen IV Sprite Sheet")
         'Roxanne': LD7 + 'roxanne_purplezaffre.png', 'Giovanni': LD7 + 'giovanni_gen4_pizzasun.png',
         # Brennan 2026-12-03 23:21: Flannery and Juan (PurpleZaffre, "Hoenn Gym Leader Flannery" / "... Juan")
-        'Flannery': LD7 + 'flannery_purplezaffre.png', 'Juan': LD7 + 'juan_purplezaffre.png'}
+        'Flannery': LD7 + 'flannery_purplezaffre.png', 'Juan': LD7 + 'juan_purplezaffre.png',
+        # Brennan 2026-12-04 09:31 (day-10 answers 1 "A", 2 "A": PurpleZaffre's sets, sent as images): Norman, Wattson,
+        # Archie, Maxie, Lorelei, Brawly (in place of brawlzilla's), Winona (in place of aveontrainer's); Prof. Birch
+        'Norman': LD10 + 'norman_purplezaffre.png', 'Wattson': LD10 + 'wattson_purplezaffre.png',
+        'Archie': LD10 + 'archie_purplezaffre.png', 'Maxie': LD10 + 'maxie_purplezaffre.png',
+        'Lorelei': LD10 + 'lorelei_purplezaffre.png', 'Brawly': LD10 + 'brawly_purplezaffre.png',
+        'Winona': LD10 + 'winona_purplezaffre.png', 'ProfBirch': LD10 + 'birch.png'}
 # Brennan 2026-12-03 23:21: 1x RPG Maker sheets (4 columns stand/step/stand/step of 32x48, rows S, W, E, N) whose people
 # are taller than 32 (40-42 px): Winona and Tate (aveontrainer, "Winona" / "Tate") - drawn in 64x64 frames at their own
 # size, not shrunk (BIG); Liza: no sheet, keeps today's
-RMXP1X = {'Winona': LD7 + 'winona_aveontrainer.png', 'Tate': LD7 + 'tate_aveontrainer.png'}
+RMXP1X = {}   # 2026-12-04: Brennan - aveontrainer's Winona and Tate "way too big"; Winona: PurpleZaffre's; Tate: today's
+# until Brennan says which of his two PurpleZaffre sheets (IMG_6241 / IMG_6240) is Tate and which Liza
 # Brennan 2026-12-03 23:21: Brawly (brawlzilla, "Brawly Gen IV Overworld Sprites"): 3x4 cells of 32x32, frames in its own
 # order - (row, col) of each frame the game needs, read by eye: S, N, W, S steps, N steps, W steps
-CELLS1X = {'Brawly': (LD7 + 'brawly_gen4_brawlzilla.png',
+CELLS1X_UNUSED = {'Brawly': (LD7 + 'brawly_gen4_brawlzilla.png',
                       [(1, 2), (0, 0), (1, 0), (2, 2), (3, 2), (0, 2), (3, 1), (2, 0), (3, 0)])}
+CELLS1X = {}   # brawlzilla's Brawly replaced by PurpleZaffre's (2026-12-04)
 BIG = set(RMXP1X)
 # 1x sheets of 32x32 cells, 3 columns (stand, step, step), rows by direction: Lance (x-5-4-5-2, "Lance Overworld Sprite
 # Sheet") - rows north, south, west, east
@@ -99,7 +108,7 @@ BEST = {
 for _n, _f in BEST.items():
     RMXP.setdefault(_n, DW + _f + '.png')
 PEOPLE += [n for n in BEST if n not in PEOPLE]
-PEOPLE += ['Brawly', 'Flannery', 'Juan', 'Winona', 'Tate']
+PEOPLE += ['Brawly', 'Flannery', 'Juan', 'Winona', 'Norman', 'Wattson', 'Archie', 'Maxie', 'Lorelei', 'ProfBirch']
 # the cycling triathletes ride with sAnimTable_AcroBike in the game; as people they only ride about, so their new frames
 # (a walk cycle on the bike, no wheelies) take the standard table, which plays the same frames for riding about
 ANIMS_STANDARD = {'CyclingTriathleteM', 'CyclingTriathleteF'}

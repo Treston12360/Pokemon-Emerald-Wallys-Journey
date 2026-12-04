@@ -63,6 +63,8 @@ static const u16 sPrismOwPal_LucasFishing[] = INCGFX_U16("graphics/prism/ow/luca
 static const u16 sPrismOwPal_DawnFishing[] = INCGFX_U16("graphics/prism/ow/dawn/fishing.pal", ".gbapal");
 // Calem: Brennan's make_calem_fishing.py on the game's Red fishing sprite (2026-12-03 23:12)
 static const u16 sPrismOwPal_CalemFishing[] = INCGFX_U16("graphics/prism/ow/calem/fishing.pal", ".gbapal");
+// Serena: tools/prism/make_serena_fishing.py on the game's Leaf fishing sprite (Brennan 2026-12-04, day-10 answer 4 "B")
+static const u16 sPrismOwPal_SerenaFishing[] = INCGFX_U16("graphics/prism/ow/serena/fishing.pal", ".gbapal");
 
 static const u32 sPrismPic_NateNormal[] = INCGFX_U32("graphics/prism/ow/game/nate/normal.png", ".4bpp", "-mwidth 4 -mheight 4");
 static const u32 sPrismPic_NateMachBike[] = INCGFX_U32("graphics/prism/ow/game/nate/mach_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
@@ -110,6 +112,7 @@ static const u32 sPrismPic_SeleneFishing[] = INCGFX_U32("graphics/prism/ow/game/
 static const u32 sPrismPic_LucasFishing[] = INCGFX_U32("graphics/prism/ow/game/lucas/fishing.png", ".4bpp", "-mwidth 8 -mheight 8");
 static const u32 sPrismPic_DawnFishing[] = INCGFX_U32("graphics/prism/ow/game/dawn/fishing.png", ".4bpp", "-mwidth 8 -mheight 8");
 static const u32 sPrismPic_CalemFishing[] = INCGFX_U32("graphics/prism/ow/game/calem/fishing.png", ".4bpp", "-mwidth 8 -mheight 8");
+static const u32 sPrismPic_SerenaFishing[] = INCGFX_U32("graphics/prism/ow/game/serena/fishing.png", ".4bpp", "-mwidth 8 -mheight 8");
 
 // frame tables: the same frames as the outfits' own (src/data/object_events/wj_outfit_gfx.h), 32x32 each
 #define PRISM_OW_TABLES(Name)                                                                                            \
@@ -165,6 +168,9 @@ static const struct SpriteFrameImage sPrismPicTable_CalemMachBike[] = {
 };
 static const struct SpriteFrameImage sPrismPicTable_CalemFishing[] = {
     overworld_ascending_frames(sPrismPic_CalemFishing, 8, 8),
+};
+static const struct SpriteFrameImage sPrismPicTable_SerenaFishing[] = {
+    overworld_ascending_frames(sPrismPic_SerenaFishing, 8, 8),
 };
 static const struct SpriteFrameImage sPrismPicTable_SerenaNormal[] = {
     overworld_ascending_frames(sPrismPic_SerenaNormal, 4, 4),
@@ -258,11 +264,12 @@ PRISM_OW_FISH_INFO(Selene)
 PRISM_OW_FISH_INFO(Lucas)
 PRISM_OW_FISH_INFO(Dawn)
 PRISM_OW_FISH_INFO(Calem)
+PRISM_OW_FISH_INFO(Serena)
 #undef PRISM_OW_FISH_INFO
 
 // The Black-White picture for this outfit and action, its palette and each palette slot's Outfit Case layer (so
 // src/wj_outfit.c recolours it with the colours picked, like the outfit's own); NULL = none (the outfit's own is used:
-// acro bike, watering, decorating, Calem's and Serena's fishing, and every other outfit for now).
+// acro bike, watering, decorating, and every other outfit for now).
 struct PrismOwSet
 {
     u8 outfit;
@@ -294,7 +301,9 @@ static const struct PrismOwSet sPrismOwSets[] = {
     {WJ_OUTFIT_CALEM, {&sPrismGfxInfo_CalemNormal, &sPrismGfxInfo_CalemMachBike, NULL, NULL, &sPrismGfxInfo_CalemFishing},
      {sPrismOwPal_CalemNormal, sPrismOwPal_CalemMachBike, NULL, NULL, sPrismOwPal_CalemFishing},
      {sPrismOwLayers_CalemNormal, sPrismOwLayers_CalemMachBike, NULL, NULL, sPrismOwLayers_CalemFishing}},
-    {WJ_OUTFIT_SERENA, {&sPrismGfxInfo_SerenaNormal}, {sPrismOwPal_SerenaNormal}, {sPrismOwLayers_SerenaNormal}},
+    {WJ_OUTFIT_SERENA, {&sPrismGfxInfo_SerenaNormal, NULL, NULL, NULL, &sPrismGfxInfo_SerenaFishing},
+     {sPrismOwPal_SerenaNormal, NULL, NULL, NULL, sPrismOwPal_SerenaFishing},
+     {sPrismOwLayers_SerenaNormal, NULL, NULL, NULL, sPrismOwLayers_SerenaFishing}},
 };
 #undef PRISM_OW_SET
 
@@ -307,7 +316,7 @@ const struct ObjectEventGraphicsInfo *Prism_OwGfxInfo(u32 outfit, u32 slot, cons
     case WJ_OUTFIT_GFX_MACH_BIKE: strip = 1; break;
     case WJ_OUTFIT_GFX_SURFING: strip = 2; break;
     case WJ_OUTFIT_GFX_FIELD_MOVE: strip = 3; break;
-    case WJ_OUTFIT_GFX_FISHING: strip = 4; break; // (Calem and Serena: none - today's fishing sprite)
+    case WJ_OUTFIT_GFX_FISHING: strip = 4; break; // (Calem: Brennan's script on Red's; Serena: make_serena_fishing.py on Leaf's)
     default: return NULL;
     }
     for (u32 i = 0; i < ARRAY_COUNT(sPrismOwSets); i++)

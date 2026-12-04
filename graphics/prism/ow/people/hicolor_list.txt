@@ -112,4 +112,9 @@ graphics/prism/ow/people/Brawly.png graphics/prism/ow/game/people/Brawly.png gra
 graphics/prism/ow/people/Flannery.png graphics/prism/ow/game/people/Flannery.png graphics/object_events/palettes/npc_1.pal
 graphics/prism/ow/people/Juan.png graphics/prism/ow/game/people/Juan.png graphics/object_events/palettes/npc_4.pal
 graphics/prism/ow/people/Winona.png graphics/prism/ow/game/people/Winona.png graphics/object_events/palettes/npc_4.pal
-graphics/prism/ow/people/Tate.png graphics/prism/ow/game/people/Tate.png graphics/object_events/palettes/npc_1.pal
+graphics/prism/ow/people/Norman.png graphics/prism/ow/game/people/Norman.png graphics/object_events/palettes/npc_4.pal
+graphics/prism/ow/people/Wattson.png graphics/prism/ow/game/people/Wattson.png graphics/object_events/palettes/npc_2.pal
+graphics/prism/ow/people/Archie.png graphics/prism/ow/game/people/Archie.png graphics/object_events/palettes/npc_1.pal
+graphics/prism/ow/people/Maxie.png graphics/prism/ow/game/people/Maxie.png graphics/object_events/palettes/npc_2.pal
+graphics/prism/ow/people/Lorelei.png graphics/prism/ow/game/people/Lorelei.png graphics/object_events/palettes/npc_white.pal
+graphics/prism/ow/people/ProfBirch.png graphics/prism/ow/game/people/ProfBirch.png graphics/object_events/palettes/npc_3.pal

@@ -2373,3 +2373,10 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
 - 2026-12-03 23:21 (Project Prism) Brennan: sent Brawly (brawlzilla), Segesi "Hoenn Overworlds v3" (preview), Flannery
   and Juan (PurpleZaffre), bws2cool "Pokemon Overworld Sprites", Winona and Tate (aveontrainer) and The Spriters
   Resource's Black/White Friendly Characters sheet - links and images, no text.
+- 2026-12-04 09:31 (Project Prism) Brennan, day-10 review answers: 1 A (PurpleZaffre's Winona/Tate/Liza), 2 A (sends the
+  links' sheets), 3 A (fix Calem's fishing cap), 4 B (Serena's fishing from Leaf's frames with her colours), 5 C (he looks
+  for another Brock), 6 A (he sends Blue/Daisy originals), 7 A (use the two big sheets for best look-alikes). Red boxes
+  on Tate and Liza: "Way too big" / "They are way too big, also they look like they're behind the podium. They need to be
+  on top of it in the pink area." Then 24 images (PurpleZaffre's Norman, Wattson, Archie, Maxie, Lorelei, Brawly,
+  Winona, two Tate/Liza sheets; Birch; others). 09:32: "Overlook the review. These should be the missing sprites
+  needed" and "You said He , is me Brennan." - talk to him directly, never about him in the third person.

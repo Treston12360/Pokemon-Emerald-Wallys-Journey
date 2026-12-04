@@ -154,3 +154,9 @@ pixels untouched except where a sheet came saved as JPEG (cleaned: background of
 - Received, not used yet (Brennan 2026-12-03 23:21; graphics/prism/sources/sheets/9_More_from_Brennan): The Spriters
   Resource "Black/White - Friendly Characters - Overworld Entities" (ripped by Barubary), bws2cool "Pokemon Overworld
   Sprites" (Blake's), Segesi "Hoenn Overworlds v3" (a compressed preview). Credit them if any is used.
+- **2026-12-04 (Brennan's day-10 images, graphics/prism/sources/sheets/10_From_Brennan_day10):** PurpleZaffre - Norman
+  ("Hoenn Gym Leader Norman"), Wattson ("Commission - Gym Leader Wattson"), Archie ("Team Aqua Boss Archie"), Maxie
+  ("Team Magma Boss Maxie"), Lorelei ("Kanto Elite Four Lorelei"), Brawly ("Hoenn Gym Leader Brawly" - in place of
+  brawlzilla's), Winona ("Commission - Gym Leader Winona" - in place of aveontrainer's). Prof. Birch: sheet sent by
+  Brennan (artist not named yet - ask). Serena's fishing: tools/prism/make_serena_fishing.py on the game's Leaf
+  fishing sprite, colours from tebited15's Serena.

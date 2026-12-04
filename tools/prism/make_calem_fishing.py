@@ -63,20 +63,38 @@ def add_calem_cap_and_glasses(rgba: Image.Image, fw: int, fh: int):
     for row in range(rows):
         for col in range(cols):
             ox, oy = col * fw, row * fh
-            # Top 32% of each 32x32 frame corresponds to the cap crown
-            cap_limit_y = oy + int(fh * 0.34)
-            for y in range(oy, cap_limit_y):
+            # Brennan 2026-12-04 (Prism day-10 answer 3 "A"): the cap is found per frame instead of the top 34%
+            # (in most fishing frames the head sits lower and the cap stayed blue): it is the patch of converted
+            # jacket-blue pixels (4-connected) that reaches highest in the frame, of at least 8 pixels (the rod's
+            # tip is smaller); the face or hair under the cap keeps it apart from the jacket.
+            def blue(p):
+                r, g, b, a = p
+                return a and b > r * 1.3 and b > 90
+            seen = set()
+            cap = None
+            for y in range(oy, oy + fh):
                 for x in range(ox, ox + fw):
-                    r, g, b, a = px[x, y]
-                    if a == 0:
+                    if (x, y) in seen or not blue(px[x, y]):
                         continue
-                    # Re-tint converted navy cap pixels back to Calem's crimson cap
-                    if b > r * 1.3 and b > 90:
-                        lum = (b - 90) / 110.0
-                        cr = int(max(135, min(232, 150 + lum * 78)))
-                        cg = int(max(24, min(58, 28 + lum * 26)))
-                        cb = int(max(32, min(68, 36 + lum * 28)))
-                        px[x, y] = (cr, cg, cb, a)
+                    comp, todo = [], [(x, y)]
+                    seen.add((x, y))
+                    while todo:
+                        cx, cy = todo.pop()
+                        comp.append((cx, cy))
+                        for nx, ny in ((cx + 1, cy), (cx - 1, cy), (cx, cy + 1), (cx, cy - 1)):
+                            if ox <= nx < ox + fw and oy <= ny < oy + fh and (nx, ny) not in seen and blue(px[nx, ny]):
+                                seen.add((nx, ny))
+                                todo.append((nx, ny))
+                    if len(comp) >= 8 and cap is None:
+                        cap = comp
+            for x, y in cap or []:
+                r, g, b, a = px[x, y]
+                # Re-tint converted navy cap pixels back to Calem's crimson cap
+                lum = (b - 90) / 110.0
+                cr = int(max(135, min(232, 150 + lum * 78)))
+                cg = int(max(24, min(58, 28 + lum * 26)))
+                cb = int(max(32, min(68, 36 + lum * 28)))
+                px[x, y] = (cr, cg, cb, a)
 
 
 def convert_to_calem_fishing(src_path: Path, out_path: Path, fw: int, fh: int, max_colors: int):

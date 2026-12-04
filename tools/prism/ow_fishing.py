@@ -83,7 +83,11 @@ BWS = P(SHEETS, '3_BW_Hero_and_B2W2_Nate_Rosa', 'hero_mf_overworld_bw.png')
 # calem_fishing_from_red.png - 12 frames of 32x32 in the game's own order, put bottom-centre in the 64x64 frames as they are
 #   python3 -I tools/prism/make_calem_fishing.py --src graphics/object_events/pics/people/red/red_fish.png \
 #       --out graphics/prism/sources/sheets/8_Calem_fishing_script/calem_fishing_from_red.png --frame-w 32 --frame-h 32
-AS_IS = {'calem': P(SHEETS, '8_Calem_fishing_script', 'calem_fishing_from_red.png')}
+# Serena (Brennan 2026-12-04, day-10 answer 4 "B"): tools/prism/make_serena_fishing.py on the game's Leaf fishing sprite
+#   python3 -I tools/prism/make_serena_fishing.py --src graphics/object_events/pics/people/leaf/green_fish.png \
+#       --out graphics/prism/sources/sheets/8_Calem_fishing_script/serena_fishing_from_leaf.png
+AS_IS = {'calem': P(SHEETS, '8_Calem_fishing_script', 'calem_fishing_from_red.png'),
+         'serena': P(SHEETS, '8_Calem_fishing_script', 'serena_fishing_from_leaf.png')}
 SOURCES = {
     'nate': lambda: rmxp(P(B2, 'trProtag_BoyFish.png')),
     'rosa': lambda: rmxp(P(B2, 'trProtag_GirlFish.png')),
