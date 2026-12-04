@@ -54,7 +54,18 @@ RMXP = {'Steven': 'graphics/prism/sources/sheets/6_kleinstudio_Steven/kymotonian
         'Red': LD7 + 'red_classic_bw_jikaroriginal.png',
         # Brennan 2026-12-03 23:12 ("this is the best i can provide"): Roxanne (PurpleZaffre, "Hoenn Gym Leader Roxanne"),
         # Giovanni (pizzasun, "Redesigned Giovanni Gen IV Sprite Sheet")
-        'Roxanne': LD7 + 'roxanne_purplezaffre.png', 'Giovanni': LD7 + 'giovanni_gen4_pizzasun.png'}
+        'Roxanne': LD7 + 'roxanne_purplezaffre.png', 'Giovanni': LD7 + 'giovanni_gen4_pizzasun.png',
+        # Brennan 2026-12-03 23:21: Flannery and Juan (PurpleZaffre, "Hoenn Gym Leader Flannery" / "... Juan")
+        'Flannery': LD7 + 'flannery_purplezaffre.png', 'Juan': LD7 + 'juan_purplezaffre.png'}
+# Brennan 2026-12-03 23:21: 1x RPG Maker sheets (4 columns stand/step/stand/step of 32x48, rows S, W, E, N) whose people
+# are taller than 32 (40-42 px): Winona and Tate (aveontrainer, "Winona" / "Tate") - drawn in 64x64 frames at their own
+# size, not shrunk (BIG); Liza: no sheet, keeps today's
+RMXP1X = {'Winona': LD7 + 'winona_aveontrainer.png', 'Tate': LD7 + 'tate_aveontrainer.png'}
+# Brennan 2026-12-03 23:21: Brawly (brawlzilla, "Brawly Gen IV Overworld Sprites"): 3x4 cells of 32x32, frames in its own
+# order - (row, col) of each frame the game needs, read by eye: S, N, W, S steps, N steps, W steps
+CELLS1X = {'Brawly': (LD7 + 'brawly_gen4_brawlzilla.png',
+                      [(1, 2), (0, 0), (1, 0), (2, 2), (3, 2), (0, 2), (3, 1), (2, 0), (3, 0)])}
+BIG = set(RMXP1X)
 # 1x sheets of 32x32 cells, 3 columns (stand, step, step), rows by direction: Lance (x-5-4-5-2, "Lance Overworld Sprite
 # Sheet") - rows north, south, west, east
 GRID1X = {'Lance': (LD7 + 'lance_x-5-4-5-2.png', {'N': 0, 'S': 1, 'W': 2})}
@@ -72,23 +83,43 @@ def grid1x_frames(path, rows):
 BEST = {
     'Boy1': 'NPC05', 'Boy': 'NPC07', 'Boy2': 'NPC21', 'Boy3': 'NPC23', 'Girl1': 'NPC45', 'Girl2': 'NPC13', 'Girl3': 'NPC46',
     'RichBoy': 'trRichBoy', 'Woman1': 'NPC24', 'Woman1Frlg': 'NPC24', 'Woman2': 'trLady', 'Woman2Frlg': 'trLady',
-    'Woman3': 'trClerk_F', 'Woman3Frlg': 'trClerk_F', 'Woman4': 'NPC20', 'Woman5': 'NPC46_2', 'FatMan': 'NPC10',
+    'Woman3': 'trClerk_F', 'Woman3Frlg': 'trClerk_F', 'Woman4': 'NPC20', 'Woman5': 'NPC19', 'FatMan': 'NPC10',
     'FatManFrlg': 'NPC10', 'BaldingMan': 'NPC30', 'PokefanF': 'trPokeFan_F', 'PokefanM': 'trPokeFan_M', 'Man1': 'NPC04',
     'Man2': 'NPC25', 'Man3': 'NPC40', 'Man4': 'trClerk_M0', 'Man5': 'NPC44', 'Man': 'NPC01', 'ExpertM': 'NPC02',
     'ExpertF': 'NPC03', 'HotSpringsOldWoman': 'NPC03', 'Camper': 'NPC17', 'CamperFrlg': 'NPC17', 'Picnicker': 'NPC16',
     'PicnickerFrlg': 'NPC16', 'PsychicM': 'trPsychic_M', 'HexManiac': 'trPsychic_F', 'SchoolKidM': 'trSchoolKid_M',
     'Maniac': 'NPC41', 'PokeManiacFrlg': 'NPC41', 'Fisherman': 'trFisher', 'Fisher': 'trFisher',
     'RunningTriathleteM': 'trStriker', 'RunningTriathleteF': 'trBattleGirl', 'CrushGirl': 'trBattleGirl',
-    'ReporterM': 'NPC37', 'ReporterF': 'NPC20', 'Cameraman': 'NPC37', 'RooftopSaleWoman': 'trClerk_F', 'Artist': 'trArtist',
+    'ReporterM': 'NPC12', 'ReporterF': 'NPC20', 'Cameraman': 'NPC06', 'RooftopSaleWoman': 'trClerk_F', 'Artist': 'trArtist',
     'DevonEmployee': 'trClerk_M1', 'RubySapphireLittleBoy': 'NPC09', 'WorkerF': 'trWorker_2', 'CooltrainerM': 'trAceTrainer_M',
-    'CooltrainerF': 'trAceTrainer_F', 'Captain': 'NPC38', 'Rocker': 'NPC35', 'GymGuy': 'NPC22',
+    'CooltrainerF': 'trAceTrainer_F', 'Captain': 'NPC38', 'Rocker': 'trGuitarist', 'GymGuy': 'NPC22',
 }
+# day-10 sheets check: NPC46_2 has frames missing, NPC37 faces the camera in every frame, NPC35 is one guitar pose -
+# Woman5 -> NPC19, ReporterM -> NPC12, Cameraman -> NPC06, Rocker -> trGuitarist (complete four-direction sets)
 for _n, _f in BEST.items():
     RMXP.setdefault(_n, DW + _f + '.png')
 PEOPLE += [n for n in BEST if n not in PEOPLE]
+PEOPLE += ['Brawly', 'Flannery', 'Juan', 'Winona', 'Tate']
 # the cycling triathletes ride with sAnimTable_AcroBike in the game; as people they only ride about, so their new frames
 # (a walk cycle on the bike, no wheelies) take the standard table, which plays the same frames for riding about
 ANIMS_STANDARD = {'CyclingTriathleteM', 'CyclingTriathleteF'}
+
+
+def cells1x_frames(path, cells):
+    sh = Image.open(P(path)).convert('RGBA')
+    return [sh.crop((c * 32, r * 32, c * 32 + 32, r * 32 + 32)) for r, c in cells]
+
+
+def rmxp1x_frames(path):
+    sh = Image.open(P(path)).convert('RGBA')
+    cw, ch = sh.width // 4, sh.height // 4
+    def cell(row, col):
+        c = sh.crop((col * cw, row * ch, col * cw + cw, row * ch + ch))
+        f = Image.new('RGBA', (64, 64), (0, 0, 0, 0))
+        f.paste(c, ((64 - cw) // 2, 64 - ch), c)       # bottom-centre, like the fishing frames
+        return f
+    S, W, N = 0, 1, 3
+    return [cell(r, c) for r, c in [(S, 0), (N, 0), (W, 0), (S, 1), (S, 3), (N, 1), (N, 3), (W, 1), (W, 3)]]
 
 
 def rmxp_frames(path):
@@ -137,6 +168,10 @@ def cell(fx, fy, dx, dy, mirror=False):
 
 
 def frames(name):
+    if name in RMXP1X:
+        return rmxp1x_frames(RMXP1X[name])
+    if name in CELLS1X:
+        return cells1x_frames(*CELLS1X[name])
     if name in GRID1X:
         return grid1x_frames(*GRID1X[name])
     if name in RMXP:
@@ -196,9 +231,10 @@ def main():
             print('SKIP', name, anims, pal_path)
             continue
         f = frames(name)
-        strip = Image.new('RGBA', (32 * len(f), 32), (0, 0, 0, 0))
+        fs = 64 if name in BIG else 32
+        strip = Image.new('RGBA', (fs * len(f), fs), (0, 0, 0, 0))
         for i, fr in enumerate(f):
-            strip.paste(fr, (32 * i, 0))
+            strip.paste(fr, (fs * i, 0))
         strip.save(P('graphics/prism/ow/people', name + '.png'))
         pal = read_pal(pal_path)
         flat = [v for c in pal for v in c]
@@ -207,15 +243,16 @@ def main():
         g.save(P('graphics/prism/ow/game/people', name + '.png'))
         lst.append('graphics/prism/ow/people/%s.png graphics/prism/ow/game/people/%s.png %s' % (name, name, pal_path))
         hdr.append('static const u32 sPrismPeoplePic_%s[] = INCGFX_U32("graphics/prism/ow/game/people/%s.png", ".4bpp", '
-                   '"-mwidth 4 -mheight 4");' % (name, name))
-        hdr.append('static const struct SpriteFrameImage sPrismPeopleTable_%s[] = {overworld_ascending_frames(sPrismPeoplePic_%s, 4, 4)};'
-                   % (name, name))
+                   '"-mwidth %d -mheight %d");' % (name, name, fs // 8, fs // 8))
+        hdr.append('static const struct SpriteFrameImage sPrismPeopleTable_%s[] = {overworld_ascending_frames(sPrismPeoplePic_%s, %d, %d)};'
+                   % (name, name, fs // 8, fs // 8))
         rows.append(name)
         print(name, len(f), 'frames,', len(set(p[:3] for p in strip.getdata() if p[3])), 'colours, palette', pal_path)
     hdr += ['', 'struct PrismPeopleSet', '{', '    const struct ObjectEventGraphicsInfo *own;',
-            '    const struct SpriteFrameImage *images;', '    const union AnimCmd *const *anims; // NULL: the person\'s own', '};', '', 'static const struct PrismPeopleSet sPrismPeople[] = {']
-    hdr += ['    {&gObjectEventGraphicsInfo_%s, sPrismPeopleTable_%s, %s},' % (n, n, 'sAnimTable_Standard' if n in ANIMS_STANDARD else 'NULL')
-            for n in rows]
+            '    const struct SpriteFrameImage *images;', '    const union AnimCmd *const *anims; // NULL: the person\'s own',
+            '    bool8 big; // 64x64 frames (taller sheets drawn at their own size)', '};', '', 'static const struct PrismPeopleSet sPrismPeople[] = {']
+    hdr += ['    {&gObjectEventGraphicsInfo_%s, sPrismPeopleTable_%s, %s, %s},' % (n, n, 'sAnimTable_Standard' if n in ANIMS_STANDARD else 'NULL',
+                                                                        'TRUE' if n in BIG else 'FALSE') for n in rows]
     hdr += ['};', '', '// the person\'s own graphics info with the Black 2/White 2 frames (32x32), made once',
             'static struct ObjectEventGraphicsInfo sPrismPeopleInfo[ARRAY_COUNT(sPrismPeople)];',
             'static bool8 sPrismPeopleReady[ARRAY_COUNT(sPrismPeople)];', '',
@@ -223,10 +260,13 @@ def main():
             '{', '    extern bool32 Prism_OwOn(void);', '    if (own == NULL || !Prism_OwOn())', '        return NULL;',
             '    for (u32 i = 0; i < ARRAY_COUNT(sPrismPeople); i++)', '    {', '        if (sPrismPeople[i].own != own)',
             '            continue;', '        if (!sPrismPeopleReady[i])', '        {',
-            '            sPrismPeopleInfo[i] = *own;', '            sPrismPeopleInfo[i].size = 512;',
-            '            sPrismPeopleInfo[i].width = 32;', '            sPrismPeopleInfo[i].height = 32;',
-            '            sPrismPeopleInfo[i].oam = &gObjectEventBaseOam_32x32;',
-            '            sPrismPeopleInfo[i].subspriteTables = sOamTables_32x32;',
+            '            sPrismPeopleInfo[i] = *own;', '            if (sPrismPeople[i].big)', '            {',
+            '                sPrismPeopleInfo[i].size = 2048;', '                sPrismPeopleInfo[i].width = 64;',
+            '                sPrismPeopleInfo[i].height = 64;', '                sPrismPeopleInfo[i].oam = &gObjectEventBaseOam_64x64;',
+            '                sPrismPeopleInfo[i].subspriteTables = sOamTables_64x64;', '            }', '            else', '            {',
+            '                sPrismPeopleInfo[i].size = 512;', '                sPrismPeopleInfo[i].width = 32;',
+            '                sPrismPeopleInfo[i].height = 32;', '                sPrismPeopleInfo[i].oam = &gObjectEventBaseOam_32x32;',
+            '                sPrismPeopleInfo[i].subspriteTables = sOamTables_32x32;', '            }',
             '            sPrismPeopleInfo[i].images = sPrismPeople[i].images;',
             '            sPrismPeopleInfo[i].compressed = FALSE;',
             '            if (sPrismPeople[i].anims != NULL)', '                sPrismPeopleInfo[i].anims = sPrismPeople[i].anims;', '            sPrismPeopleReady[i] = TRUE;', '        }',

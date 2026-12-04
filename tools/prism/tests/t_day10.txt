@@ -1,0 +1,81 @@
+ff 6
+warp 0 32 30 16
+waitfor free 1500
+warp 3 3 4 6
+waitfor free 1500
+ff 0
+wait 60
+winshot shots/brawly.png
+wait 30
+ff 6
+warp 0 32 30 16
+waitfor free 1500
+warp 4 1 13 12
+waitfor free 1500
+ff 0
+wait 60
+winshot shots/flannery.png
+wait 30
+ff 6
+warp 0 32 30 16
+waitfor free 1500
+warp 12 1 15 5
+waitfor free 1500
+ff 0
+wait 60
+winshot shots/winona.png
+wait 30
+ff 6
+warp 0 32 30 16
+waitfor free 1500
+warp 14 0 23 10
+waitfor free 1500
+ff 0
+wait 60
+winshot shots/tate_liza.png
+wait 30
+ff 6
+warp 0 32 30 16
+waitfor free 1500
+warp 15 0 8 5
+waitfor free 1500
+ff 0
+wait 60
+winshot shots/juan.png
+wait 30
+ff 6
+warp 0 32 30 16
+waitfor free 1500
+warp 0 1 28 17
+waitfor free 1500
+ff 0
+wait 60
+winshot shots/slateport_tv.png
+wait 30
+ff 6
+warp 0 32 30 16
+waitfor free 1500
+warp 0 3 18 36
+waitfor free 1500
+ff 0
+wait 60
+winshot shots/rustboro.png
+wait 30
+ff 6
+warp 0 32 30 16
+waitfor free 1500
+warp 0 2 17 10
+waitfor free 1500
+ff 0
+wait 60
+winshot shots/mauville.png
+wait 30
+ff 6
+warp 0 32 30 16
+waitfor free 1500
+warp 0 5 34 33
+waitfor free 1500
+ff 0
+wait 60
+winshot shots/lilycove.png
+wait 30

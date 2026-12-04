@@ -467,4 +467,13 @@ own Gen 4/5-style art), asked whether the back pictures stay Showdown's (picture
   make_calem_fishing.py on the game's Red fishing (his usage line); on Hilbert's DS fishing it keeps Hilbert's white cap.
   Known flaw to show him: the script leaves the cap blue in most frames (it fixes only the top 34% of a frame) and with
   the Outfit Case colours that cap turns the jacket's dark grey. Serena: the script has no Serena colours - asked.
-- Next: day-10 review page (questions: Serena fishing, Calem cap, Brock's small FRLG size, Blue); the full check (P7).
+- 23:21 round: Brawly (brawlzilla; its own frame order, mapped by hand: CELLS1X), Flannery, Juan (PurpleZaffre), Winona,
+  Tate (aveontrainer: 40-42 px tall 1x sheets, drawn at their own size in 64x64 frames - new `big` flag in the people
+  table, 64x64 OAM as the fishing frames). 111 people. Sheet check for the day-10 page caught 4 bad DiegoWT picks:
+  NPC46_2 (frames missing) -> Woman5 NPC19; NPC37 (always faces the camera) -> ReporterM NPC12, Cameraman NPC06; NPC35
+  (one guitar pose) -> Rocker trGuitarist. Found PurpleZaffre full sets (Norman, Wattson, Winona, Tate, Liza, Brawly,
+  Archie, Maxie, Lorelei) - links on the day-10 page for Brennan to download.
+- Test note: fast runs need QA_TESTWIN=WJPC_X=1 (run_fast.sh does not set it) - without it every frame is drawn in
+  software GL and a run looks hung.
+- Day-10 review page: questions on Winona/Tate size (PurpleZaffre's normal-size sets), the links, Calem's cap, Serena's
+  fishing, Brock's size, Blue/Daisy previews, the two big sheets. Next: his answers, then the full check (P7).

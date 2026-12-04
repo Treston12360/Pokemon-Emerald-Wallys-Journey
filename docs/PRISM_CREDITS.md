@@ -140,3 +140,17 @@ pixels untouched except where a sheet came saved as JPEG (cleaned: background of
 - **Steven**: kleinstudio, "Kymotonian Steven complete" (DeviantArt; sent by Brennan 2026-12-03, day-9 answer 2).
 - **Swimmers in the water, cycling triathletes, biker (motorcyclist), twin**: DiegoWT's OW PACK v2 (trSwimmer_M/F,
   trCyclist_M/F, trMotorcyclist, trTwins) - Brennan 2026-12-03, day-9 answer 3 ("look for other sheets").
+- **Gym leaders and stars** (Brennan 2026-12-03, day-9 question 1 "Both"; sheets he sent, in
+  graphics/prism/sources/sheets/7_Leaders_from_Brennan): **PurpleZaffre** - Roxanne ("Hoenn Gym Leader Roxanne"),
+  Wallace ("Commission - Champion Wallace"), Flannery ("Hoenn Gym Leader Flannery"), Juan ("Hoenn Gym Leader Juan")
+  (free resources, credit PurpleZaffre); **brawlzilla** - Brawly ("Brawly Gen IV Overworld Sprites"); **aveontrainer** -
+  Winona ("Winona"), Tate ("Tate"); **zeekeer** - Brock (FRLG anime-style overworld); **jikaroriginal** - Red ("Red
+  Classic Version Overworld BW"); **pizzasun** - Giovanni ("Redesigned Giovanni Gen IV Sprite Sheet"); **x-5-4-5-2** -
+  Lance ("Lance Overworld Sprite Sheet"). All DeviantArt.
+- **57 more people** (Brennan 2026-12-03, day-9: "Build my best matches"): DiegoWT's OW PACK v2 - Claude's picks by
+  look, listed in tools/prism/people_ow.py (BEST).
+- **Calem fishing**: tools/prism/make_calem_fishing.py, Brennan's script (2026-12-03 23:12), run on the game's own Red
+  fishing sprite (graphics/object_events/pics/people/red/red_fish.png).
+- Received, not used yet (Brennan 2026-12-03 23:21; graphics/prism/sources/sheets/9_More_from_Brennan): The Spriters
+  Resource "Black/White - Friendly Characters - Overworld Entities" (ripped by Barubary), bws2cool "Pokemon Overworld
+  Sprites" (Blake's), Segesi "Hoenn Overworlds v3" (a compressed preview). Credit them if any is used.

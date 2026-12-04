@@ -2370,3 +2370,6 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   let me download anything else this week on devianart, this is the best i can provide"; "use the pasted script for calem
   and serena's fishing" (make_calem_fishing.py, now tools/prism/make_calem_fishing.py). 22:47: Wallace (PurpleZaffre),
   Brock (zeekeer), Giovanni (joojishibuki), Red (jikaroriginal), Gary (oceanslugiaspirit) - "gary used for Blue", Lance.
+- 2026-12-03 23:21 (Project Prism) Brennan: sent Brawly (brawlzilla), Segesi "Hoenn Overworlds v3" (preview), Flannery
+  and Juan (PurpleZaffre), bws2cool "Pokemon Overworld Sprites", Winona and Tate (aveontrainer) and The Spriters
+  Resource's Black/White Friendly Characters sheet - links and images, no text.
