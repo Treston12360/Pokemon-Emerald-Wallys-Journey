@@ -65,7 +65,10 @@ RMXP = {'Steven': 'graphics/prism/sources/sheets/6_kleinstudio_Steven/kymotonian
         'Lorelei': LD10 + 'lorelei_purplezaffre.png', 'Brawly': LD10 + 'brawly_purplezaffre.png',
         'Winona': LD10 + 'winona_purplezaffre.png', 'ProfBirch': LD10 + 'birch_wolfang62.png',
         # day-11 answer 1 "B": IMG_6240 is Tate, IMG_6241 is Liza (PurpleZaffre); Birch: wolfang62 ("Birch - Sprite Overworld")
-        'Tate': LD10 + 'tate_purplezaffre.png', 'Liza': LD10 + 'liza_purplezaffre.png'}
+        'Tate': LD10 + 'tate_purplezaffre.png', 'Liza': LD10 + 'liza_purplezaffre.png',
+        # Brennan 2026-12-04 12:44, "for brendan and wally" (in place of the big sheet, day-12 answer 1 C): kleinstudio's
+        # "Kymotonian Wally Complete" -> the Wally NPC; "Brendan Running" -> the rival Brendan NPC (running poses - asked)
+        'Wally': LD10 + 'wally_kymotonian_kleinstudio.png', 'RivalBrendanNormal': LD10 + 'brendan_running_kleinstudio.png'}
 # Brennan 2026-12-03 23:21: 1x RPG Maker sheets (4 columns stand/step/stand/step of 32x48, rows S, W, E, N) whose people
 # are taller than 32 (40-42 px): Winona and Tate (aveontrainer, "Winona" / "Tate") - drawn in 64x64 frames at their own
 # size, not shrunk (BIG); Liza: no sheet, keeps today's
@@ -81,7 +84,12 @@ CELLS1X_UNUSED = {'Brawly': (LD7 + 'brawly_gen4_brawlzilla.png',
 GRID35 = {'NinjaBoy': (LD10 + 'ninja_trainers_akizakura16.png', 0), 'Channeler': (LD10 + 'ninja_trainers_akizakura16.png', 141)}
 # Brennan 2026-12-04 (day-11 answers 4 and 5): JPEG sheets made into clean PNG strips by tools/prism/jpeg_sheets.py
 # (9 frames of 32x32 in the game's order): Brock (his IMG_6250, in place of zeekeer's), Team Rocket grunts (IMG_6262)
-STRIP9 = {n: LD10 + 'clean/%s.png' % n for n in ('Brock', 'RocketM', 'RocketF')}
+STRIP9 = {n: LD10 + 'clean/%s.png' % n for n in ('Brock', 'RocketM', 'RocketF', 'MagmaMemberF', 'MagmaMemberM', 'AquaMemberM')}
+# (Magma and Aqua grunts: Brennan 2026-12-04 12:44, "team magma, team aqua" - see jpeg_sheets.py teams())
+# Brennan 2026-12-04 (day-12 note on Tate and Liza: "try making them just a bit smaller"): drawn from the 2x sheet at a
+# smaller height (pixels) - each 2x cell scaled down with an area filter, every pixel snapped back to the sheet's own
+# colours (no new colours), placed bottom-centred so the feet stay put. 23 = Roxanne's and Norman's height (they were 26).
+SHRINK = {'Tate': 25, 'Liza': 25}   # 25 at 2x-cell measure gives 23 px drawn
 CELLS1X = {}   # brawlzilla's Brawly replaced by PurpleZaffre's (2026-12-04)
 BIG = set(RMXP1X)
 # 1x sheets of 32x32 cells, 3 columns (stand, step, step), rows by direction: Lance (x-5-4-5-2, "Lance Overworld Sprite
@@ -117,7 +125,9 @@ BEST = {
 for _n, _f in BEST.items():
     RMXP.setdefault(_n, DW + _f + '.png')
 PEOPLE += [n for n in BEST if n not in PEOPLE]
-PEOPLE += ['Brawly', 'Flannery', 'Juan', 'Winona', 'Norman', 'Wattson', 'Archie', 'Maxie', 'Lorelei', 'ProfBirch', 'Tate', 'Liza', 'NinjaBoy', 'Channeler', 'RocketM', 'RocketF']
+PEOPLE += ['Brawly', 'Flannery', 'Juan', 'Winona', 'Norman', 'Wattson', 'Archie', 'Maxie', 'Lorelei', 'ProfBirch', 'Tate', 'Liza', 'NinjaBoy', 'Channeler', 'RocketM', 'RocketF', 'MagmaMemberF', 'MagmaMemberM', 'AquaMemberM', 'Wally']
+# RivalBrendanNormal: not yet - his graphics have 18 frames (walking + running, sAnimTable_BrendanMayNormal) and the sheet
+# Brennan sent is running poses only; asked on the day-13 review whether it fills both or a walking sheet comes
 # the cycling triathletes ride with sAnimTable_AcroBike in the game; as people they only ride about, so their new frames
 # (a walk cycle on the bike, no wheelies) take the standard table, which plays the same frames for riding about
 ANIMS_STANDARD = {'CyclingTriathleteM', 'CyclingTriathleteF'}
@@ -151,6 +161,34 @@ def rmxp1x_frames(path):
     return [cell(r, c) for r, c in [(S, 0), (N, 0), (W, 0), (S, 1), (S, 3), (N, 1), (N, 3), (W, 1), (W, 3)]]
 
 
+def shrink_frames(path, target):
+    sh = Image.open(P(path)).convert('RGBA')
+    cw, ch = sh.width // 4, sh.height // 4
+    pal = sorted({p[:3] for p in sh.getdata() if p[3]})
+    tall = max(sh.crop((c * cw, 0, c * cw + cw, ch)).getbbox()[3] - sh.crop((c * cw, 0, c * cw + cw, ch)).getbbox()[1]
+               for c in range(4))
+    k = target / tall
+    def cell(row, col):
+        c = sh.crop((col * cw, row * ch, col * cw + cw, row * ch + ch))
+        w, h = max(1, round(cw * k)), max(1, round(ch * k))
+        prem = Image.new('RGBA', c.size, (0, 0, 0, 0))
+        prem.paste(c, (0, 0), c)
+        small = prem.resize((w, h), Image.BOX)
+        out = Image.new('RGBA', (32, 32), (0, 0, 0, 0))
+        sp, op = small.load(), out.load()
+        ox, oy = (32 - w) // 2, 32 - h
+        for y in range(h):
+            for x in range(w):
+                r, g, b, a = sp[x, y]
+                if a < 128 or not (0 <= ox + x < 32 and 0 <= oy + y < 32):
+                    continue
+                r, g, b = (r * 255 // a, g * 255 // a, b * 255 // a)
+                op[ox + x, oy + y] = min(pal, key=lambda q: (q[0] - r) ** 2 + (q[1] - g) ** 2 + (q[2] - b) ** 2) + (255,)
+        return out
+    S, W, N = 0, 1, 3
+    return [cell(r, c) for r, c in [(S, 0), (N, 0), (W, 0), (S, 1), (S, 3), (N, 1), (N, 3), (W, 1), (W, 3)]]
+
+
 def rmxp_frames(path):
     sh = Image.open(P(path)).convert('RGBA')
     cw, ch = sh.width // 4, sh.height // 4
@@ -172,7 +210,7 @@ def rmxp_frames(path):
         for y in range(out.height):
             for x in range(out.width):
                 q = pc[dx + x * 2, dy + y * 2]
-                po[x, y] = q if q[3] >= 128 else (0, 0, 0, 0)
+                po[x, y] = q if q[3] > 128 else (0, 0, 0, 0)   # > : kleinstudio's half-transparent shadows (alpha 128) out
         bb = out.getbbox()
         if bb and (out.width > 32 or out.height > 32):
             out = out.crop((max(0, (bb[0] + bb[2]) // 2 - 16), 0, max(0, (bb[0] + bb[2]) // 2 - 16) + 32, bb[3]))
@@ -197,6 +235,8 @@ def cell(fx, fy, dx, dy, mirror=False):
 
 
 def frames(name):
+    if name in SHRINK:
+        return shrink_frames(RMXP[name], SHRINK[name])
     if name in RMXP1X:
         return rmxp1x_frames(RMXP1X[name])
     if name in CELLS1X:

@@ -165,3 +165,6 @@ pixels untouched except where a sheet came saved as JPEG (cleaned: background of
   JPEG images (IMG_6250, IMG_6262; artists not named), cleaned into PNGs by tools/prism/jpeg_sheets.py. Calem's and
   Serena's fishing: the official Black/White Hilbert and Hilda fishing frames (The Spriters Resource sheet already
   credited above), repainted in tebited15's Calem/Serena colours.
+- **2026-12-04 (day-12):** **kleinstudio** - Wally ("Kymotonian Wally Complete"); Brendan ("Brendan Running", saved,
+  not used yet - asked). Team Magma grunts (man, woman) and the Team Aqua grunt (man): Brennan's sheets (artists not
+  named), cleaned from JPEG compression by tools/prism/jpeg_sheets.py. tools/prism/deblur_sprites.py: Brennan's script.

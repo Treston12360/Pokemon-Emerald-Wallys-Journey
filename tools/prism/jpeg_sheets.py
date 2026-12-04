@@ -93,7 +93,25 @@ def rough():
         print(name, 'rough preview (7 frames: S, N, W, S step, N step, W step, W step)')
 
 
+def teams():
+    """Brennan 2026-12-04 12:44, "team magma, team aqua": PNGs that went through JPEG compression (thousands of colours
+    on white). All drawn at 2x (rebuild error best at 1.95-2.0). Magma: 4x4 cells of 32x48 (rows S, W, E, N; columns
+    stand/step/stand/step) - the woman (purple hair under the hood) and the man. Aqua: 4x4 cells of 64x64, same order -
+    the man (Team Aqua grunt)."""
+    pick = {'S0': ('S', 0), 'N0': ('N', 0), 'W0': ('W', 0), 'S1': ('S', 1), 'S2': ('S', 3), 'N1': ('N', 1),
+            'N2': ('N', 3), 'W1': ('W', 1), 'W2': ('W', 3)}
+    rows = {'S': 0, 'W': 1, 'E': 2, 'N': 3}
+    # colours: 12 for Magma; 16 for Aqua (with 12 his skin merged into his grey clothes)
+    for name, png, cw, ch, k in (('MagmaMemberF', 'magma_grunt_woman.png', 32, 48, 12),
+                                 ('MagmaMemberM', 'magma_grunt_man.png', 32, 48, 12),
+                                 ('AquaMemberM', 'aqua_grunt_man.png', 64, 64, 16)):
+        boxes = [(pick[k_][1] * cw, rows[pick[k_][0]] * ch, pick[k_][1] * cw + cw, rows[pick[k_][0]] * ch + ch) for k_ in ORDER]
+        fr = clean(os.path.join(D, png), boxes, 2, (255, 255, 255), k, bg_dist=60, halo=1, halo_lum=200)
+        strip(fr, name)
+
+
 if __name__ == '__main__':
     brock()
     rocket()
     rough()
+    teams()

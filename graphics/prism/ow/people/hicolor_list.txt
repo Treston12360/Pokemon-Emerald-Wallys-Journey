@@ -124,3 +124,7 @@ graphics/prism/ow/people/NinjaBoy.png graphics/prism/ow/game/people/NinjaBoy.png
 graphics/prism/ow/people/Channeler.png graphics/prism/ow/game/people/Channeler.png graphics/object_events/palettes/npc_white.pal
 graphics/prism/ow/people/RocketM.png graphics/prism/ow/game/people/RocketM.png graphics/object_events/palettes/npc_white.pal
 graphics/prism/ow/people/RocketF.png graphics/prism/ow/game/people/RocketF.png graphics/object_events/palettes/npc_white.pal
+graphics/prism/ow/people/MagmaMemberF.png graphics/prism/ow/game/people/MagmaMemberF.png graphics/object_events/palettes/npc_2.pal
+graphics/prism/ow/people/MagmaMemberM.png graphics/prism/ow/game/people/MagmaMemberM.png graphics/object_events/palettes/npc_2.pal
+graphics/prism/ow/people/AquaMemberM.png graphics/prism/ow/game/people/AquaMemberM.png graphics/object_events/palettes/npc_4.pal
+graphics/prism/ow/people/Wally.png graphics/prism/ow/game/people/Wally.png graphics/object_events/palettes/npc_1.pal

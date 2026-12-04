@@ -248,6 +248,14 @@ static const u32 sPrismPeoplePic_RocketM[] = INCGFX_U32("graphics/prism/ow/game/
 static const struct SpriteFrameImage sPrismPeopleTable_RocketM[] = {overworld_ascending_frames(sPrismPeoplePic_RocketM, 4, 4)};
 static const u32 sPrismPeoplePic_RocketF[] = INCGFX_U32("graphics/prism/ow/game/people/RocketF.png", ".4bpp", "-mwidth 4 -mheight 4");
 static const struct SpriteFrameImage sPrismPeopleTable_RocketF[] = {overworld_ascending_frames(sPrismPeoplePic_RocketF, 4, 4)};
+static const u32 sPrismPeoplePic_MagmaMemberF[] = INCGFX_U32("graphics/prism/ow/game/people/MagmaMemberF.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_MagmaMemberF[] = {overworld_ascending_frames(sPrismPeoplePic_MagmaMemberF, 4, 4)};
+static const u32 sPrismPeoplePic_MagmaMemberM[] = INCGFX_U32("graphics/prism/ow/game/people/MagmaMemberM.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_MagmaMemberM[] = {overworld_ascending_frames(sPrismPeoplePic_MagmaMemberM, 4, 4)};
+static const u32 sPrismPeoplePic_AquaMemberM[] = INCGFX_U32("graphics/prism/ow/game/people/AquaMemberM.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_AquaMemberM[] = {overworld_ascending_frames(sPrismPeoplePic_AquaMemberM, 4, 4)};
+static const u32 sPrismPeoplePic_Wally[] = INCGFX_U32("graphics/prism/ow/game/people/Wally.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_Wally[] = {overworld_ascending_frames(sPrismPeoplePic_Wally, 4, 4)};
 
 struct PrismPeopleSet
 {
@@ -380,6 +388,10 @@ static const struct PrismPeopleSet sPrismPeople[] = {
     {&gObjectEventGraphicsInfo_Channeler, sPrismPeopleTable_Channeler, NULL, FALSE},
     {&gObjectEventGraphicsInfo_RocketM, sPrismPeopleTable_RocketM, NULL, FALSE},
     {&gObjectEventGraphicsInfo_RocketF, sPrismPeopleTable_RocketF, NULL, FALSE},
+    {&gObjectEventGraphicsInfo_MagmaMemberF, sPrismPeopleTable_MagmaMemberF, NULL, FALSE},
+    {&gObjectEventGraphicsInfo_MagmaMemberM, sPrismPeopleTable_MagmaMemberM, NULL, FALSE},
+    {&gObjectEventGraphicsInfo_AquaMemberM, sPrismPeopleTable_AquaMemberM, NULL, FALSE},
+    {&gObjectEventGraphicsInfo_Wally, sPrismPeopleTable_Wally, NULL, FALSE},
 };
 
 // the person's own graphics info with the Black 2/White 2 frames (32x32), made once

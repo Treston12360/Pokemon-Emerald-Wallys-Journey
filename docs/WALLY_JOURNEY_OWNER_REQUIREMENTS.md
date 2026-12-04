@@ -2386,3 +2386,8 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   who they are."; 3 B (Treston OK'd the podium decks - add them on prism); 4: "you convert them into PNGs so they can be
   useable." Red boxes on both fishing close-ups: "sprite is too big compared to the fishing, fix this or make the
   fishing sprite bigger to the same size."; on the day-10 Tate: "way to big".
+- 2026-12-04 12:44 (Project Prism) Brennan, day-12 review: 1 C (not the big sheet) - then "for brendan and wally":
+  kleinstudio "Kymotonian Wally Complete" and "Brendan Running"; 2 C (he finds PNGs) - then two Team Magma sheets and a
+  Team Aqua one ("team magma, team aqua") and his deblur_sprites.py ("try using the below code if it helps with the
+  jpeg/pngs for the problem ones"); 3: "6259, 6258, 6257, 6252, 6249 disregard them."; 4 B, "give me a list of what else
+  is left in order for these."; notes: fishing "good now"; Tate/Liza "try making them just a bit smaller."; "gotcha".

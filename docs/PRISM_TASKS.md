@@ -494,3 +494,9 @@ own Gen 4/5-style art), asked whether the back pictures stay Showdown's (picture
   Fishing size: Calem and Serena now fish with Hilbert's/Hilda's DS frames repainted (ow_fishing.py RECOLOUR_FROM) -
   the same size as their walking sprites; the GBA-size Red/Leaf scripts stay in the repo, unused. 122 people.
   IMG_6256 (13 people, 7 frames each, no south steps, no back view for Brendan/Wally): asked before using.
+- 2026-12-04 day-12 round: Tate/Liza drawn smaller from the 2x sheets (SHRINK, 24 px, was 26; colours snapped to the
+  sheet's own). Wally (kleinstudio). Magma grunts (man, woman), Aqua grunt (man) cleaned (2x). Shadows: rmxp_frames
+  drops alpha-128 pixels (kleinstudio's shadows; no sheet in use had any). RivalBrendanNormal not swapped: 18 frames
+  (walking + running) and the sheet is running only - asked. Brennan's deblur_sprites.py compared with jpeg_clean.py
+  (his leaves a white JPEG fringe; same idea otherwise). IMG_6259/6258/6257/6252/6249 removed ("disregard them").
+  126 people. Ordered list of the rest on the day-13 review.
