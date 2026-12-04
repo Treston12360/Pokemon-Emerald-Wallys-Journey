@@ -691,12 +691,13 @@ static void EmitCrownCard(VoxelBuilder *builder, const LargeArt *art, int x, int
      * over the real one. A General large tree with another tree behind it (inside a wood) is drawn bigger,
      * WJPC_WOOD_CROWN_SCALE (1.15), its foot where it was: its crown reaches the row behind and the trees beside it, so
      * inside a wood no ground shows between the trees, as in 2D; along the wood's front edge the trunks still show.
-     * WJPC_WOOD_CROWN_SCALE=1: as before. */
+     * WJPC_WOOD_CROWN_SCALE=1: as before. (Brennan 2026-12-03 18:18, review part 3: "all trees need to be same size",
+     * asked which: "All original size" - 1 by default now; WJPC_WOOD_CROWN_SCALE=1.15 for the part 3 look) */
     if (!trunked && art == &kLargeTree)
     {
         static float sWood = -1.0f;
         if (sWood < 0.0f)
-            sWood = getenv("WJPC_WOOD_CROWN_SCALE") ? (float)atof(getenv("WJPC_WOOD_CROWN_SCALE")) : 1.15f;
+            sWood = getenv("WJPC_WOOD_CROWN_SCALE") ? (float)atof(getenv("WJPC_WOOD_CROWN_SCALE")) : 1.0f;
         const int xl = x - col, yt = y - row + 1;
         if (sWood != 1.0f && (VoxelTree_PartAt(xl, yt - 2) >= 0 || VoxelTree_PartAt(xl + 1, yt - 2) >= 0))
             k = sWood;
@@ -773,10 +774,23 @@ static void EmitCell(VoxelBuilder *builder, const VoxelMapInstance *inst, const 
         EmitSmallCell(builder, inst, x, y, secondaryTileset, metatileId, part, rock);
         return;
     }
-    if (inst != NULL && SolidBaseTree() && (art == &kBaseTree || art == &kBaseTreeOpen))
+    /* (Mossdeep's own trees the same - Brennan 2026-12-03, the pine trees and Mossdeep's trees: "Option A"; on his
+     * answer A for the Secret Base tree, Mossdeep's next. WJPC_SOLID_MOSSDEEP_OFF=1: the cards, as before) */
+    static int sSolidMossdeep = -1;
+    if (sSolidMossdeep < 0)
+        sSolidMossdeep = getenv("WJPC_SOLID_MOSSDEEP_OFF") == NULL;
+    if (inst != NULL && SolidBaseTree() && (art == &kBaseTree || art == &kBaseTreeOpen
+                                           || (sSolidMossdeep && (art == &kOwnTrees[OWN_GRASS] || art == &kOwnTrees[OWN_SHALLOWS]))))
     {
-        /* (its cells' ground as drawn - the trunk's shadow - and the solid tree once, from its trunk row's west cell) */
-        EmitGround(builder, inst, x, y, u0, v0, u1, v1);
+        /* (its cells' ground as drawn - the trunk's shadow - and the solid tree once, from its trunk row's west cell;
+         * a tree in the shallows its roots and shadow just off the water, as its cards' - the water shows through) */
+        if (art->decal)
+        {
+            InsetGroundUV(&u0, &v0, &u1, &v1);
+            VoxelMesh_Top(builder, (float)x, (float)y, 0.02f, 0.0f, u0, v0, u1, v1, 1.0f);
+        }
+        else
+            EmitGround(builder, inst, x, y, u0, v0, u1, v1);
         if (part == 2)
             EmitSolidTree(builder, art, x, y);
         return;
@@ -812,11 +826,28 @@ static void EmitCell(VoxelBuilder *builder, const VoxelMapInstance *inst, const 
          * only as dark wedges between the crowns, the trunks behind the row in front: along the wood's edge only,
          * where its trunks are seen. WJPC_WOOD_DECALS_ALL=1: under every belt tree, as 12-03 morning) */
         /* (Brennan 2026-12-03 17:19, review part 2: "the trees that did not have trunks need the games original trunks
-         * with them" - under every belt tree again. WJPC_WOOD_DECALS_EDGE=1: the edge only, as the part 2 review) */
+         * with them" - under every belt tree, part 3; then on part 3's pictures, red boxes on the specks between the
+         * crowns inside the woods: "need these shadows gone, look weird", "shadows are still there", "check for bad
+         * shadows" - inside a wood a trunk shows only as a dark speck where two crowns part. Along the wood's edge
+         * again, where the trunks are seen (the front row with its whole trunk and shadow, below).
+         * WJPC_WOOD_DECALS_ALL=1: under every belt tree, as part 3) */
         static int sAllDecals = -1;
         if (sAllDecals < 0)
-            sAllDecals = getenv("WJPC_WOOD_DECALS_EDGE") == NULL;
-        if (row == 0 || !VoxelMesh_WoodFloorGroundAt(x, y) || (!sAllDecals && !VoxelMesh_WoodEdgeAt(x, y)))
+            sAllDecals = getenv("WJPC_WOOD_DECALS_ALL") != NULL;
+        /* Project QA (Brennan 2026-12-03, review part 3, red boxes along the woods' front rows: "ground floor is
+         * doubled still. or its the ground underneath the tree behind the other tree?", "the white line in the middle
+         * of the tree line"): only the trunk row's half of the decal was laid - the lower half of the shadow ring, a
+         * half circle lying out in front, and between it and the crown the floor: a white band like a second, raised
+         * ground. A tree of the wood's front row (no tree south of its trunk row) lays the upper half too - its whole
+         * trunk and shadow under the crown, as a tree inside a map does. Inside the wood the upper half stays off (it
+         * showed through the crowns as thin lines where the wood climbs). WJPC_BELT_DECAL_UPPER_OFF=1: as before. */
+        bool upper = false;
+        if (row == 0 && getenv("WJPC_BELT_DECAL_UPPER_OFF") == NULL)
+        {
+            const int xl = x - col, yt = y + 1;
+            upper = VoxelTree_PartAt(xl, yt + 1) < 0 || VoxelTree_PartAt(xl + 1, yt + 1) < 0;
+        }
+        if ((row == 0 && !upper) || !VoxelMesh_WoodFloorGroundAt(x, y) || (!sAllDecals && !VoxelMesh_WoodEdgeAt(x, y + (row == 0))))
             goto crown;
         float du0 = (224.0f + col * 16.0f) / VOXEL_TREE_TEXTURE_DIM, du1 = du0 + 16.0f / VOXEL_TREE_TEXTURE_DIM;
         float dv0 = 1.0f - (row * 16.0f) / VOXEL_TREE_TEXTURE_DIM, dv1 = dv0 - 16.0f / VOXEL_TREE_TEXTURE_DIM;
@@ -833,7 +864,25 @@ static void EmitCell(VoxelBuilder *builder, const VoxelMapInstance *inst, const 
         }
     }
     else if (!LavaridgeCliffCrown(secondaryTileset, metatileId))
-        EmitGround(builder, inst, x, y, u0, v0, u1, v1);
+    {
+        /* Project QA (Brennan 2026-12-03, review part 3, red boxes between the crowns inside Littleroot's and
+         * Southern Island's woods: "need these shadows gone, look weird", "fix shadow"): a tree inside a wood (another
+         * tree south of its trunk row) lays the plain ground (the card at 0,128) - its square's drawn trunk and shadow
+         * ring showed only as dark specks where two crowns part. A tree of a wood's front row keeps its drawn trunk
+         * and shadow. WJPC_WOOD_INNER_SHADOWS=1: as before. */
+        static int sInner = -1;
+        if (sInner < 0)
+            sInner = getenv("WJPC_WOOD_INNER_SHADOWS") != NULL;
+        const int yt = y - row + 1, xl = x - col;
+        if (!sInner && inst != NULL && art == &kLargeTree
+         && VoxelTree_PartAt(xl, yt + 1) >= 0 && VoxelTree_PartAt(xl + 1, yt + 1) >= 0)
+            EmitGround(builder, inst, x, y, (0.0f + col * 16.0f) / VOXEL_TREE_TEXTURE_DIM,
+                       1.0f - (128.0f + row * 16.0f) / VOXEL_TREE_TEXTURE_DIM,
+                       (16.0f + col * 16.0f) / VOXEL_TREE_TEXTURE_DIM,
+                       1.0f - (144.0f + row * 16.0f) / VOXEL_TREE_TEXTURE_DIM);
+        else
+            EmitGround(builder, inst, x, y, u0, v0, u1, v1);
+    }
 crown:
     {
         /* (a Lavaridge tree's upper row at its trunk row's level: sCrownAt, VoxelTree_EmitInstance) */
@@ -1216,13 +1265,18 @@ static void EmitSolidTree(VoxelBuilder *builder, const LargeArt *art, int x, int
                 wk = k;
         if (wk >= 0)
         {
-            const float m = (left[wk] + right[wk]) * 0.5f, hw = (right[wk] - left[wk]) * 0.5f > 4.0f ? 4.0f : (right[wk] - left[wk]) * 0.5f;
+            /* (Brennan 2026-12-03, review part 3: "unless you have another tree trunk idea for it that has a wider lower
+             * base to look more natural", "pine tree needs to look more natural like box 2 tree trunk" - the big tree's
+             * trunk, its roots spreading at the foot: 6 px wide, its foot ring the widest trunk row's whole width (10)) */
+            const float full = (right[wk] - left[wk]) * 0.5f;
+            const float m = (left[wk] + right[wk]) * 0.5f, hw = full > 3.0f ? 3.0f : full, root = full > 5.0f ? 5.0f : full;
             const int wr = vrow[wk];
             for (int k = 0; k < n; k++)
                 if (vrow[k] > leafBottom)
                 {
-                    left[k] = m - hw;
-                    right[k] = m + hw;
+                    const float w = k == n - 1 ? root : hw;
+                    left[k] = m - w;
+                    right[k] = m + w;
                     trow[k] = wr;
                 }
         }
@@ -1570,7 +1624,7 @@ void VoxelTree_EmitBorder(VoxelBuilder *builder, int x0, int y0, int x1, int y1)
              * cell's level, completing the map's (a fill puts the belt's half there, tools/voxel3ds/safari_se_relief.py).
              * It was a small tree. WJPC_BELT_MAP_HALF_SMALL=1: as before. */
             static int sMapHalfSmall = -1;
-            bool mapHalf = false;
+            bool mapHalf = false, cutWhole = false;
             int mapCells = 0;
             if (sMapHalfSmall < 0)
                 sMapHalfSmall = getenv("WJPC_BELT_MAP_HALF_SMALL") != NULL;
@@ -1615,10 +1669,28 @@ void VoxelTree_EmitBorder(VoxelBuilder *builder, int x0, int y0, int x1, int y1)
                         sBare = getenv("WJPC_CUT_TREES_BARE") != NULL;
                     if (sBare)
                         continue;
+                    /* Project QA (Brennan 2026-12-03, review part 3, Southern Island: red boxes "wrong trees", "half done
+                     * tree", "tree is not like the others"; "all trees need to be same size"): in a wood of the General's
+                     * large trees the small trees stood out - narrow, darker - along every seam. A cut large tree stands
+                     * whole instead, from its trunk row's west cell, over the map's cells too (the map's own trees round
+                     * it, overlapping as a wood's do); its other cut cells add nothing. Other trees, and with
+                     * WJPC_CUT_TREES_SMALL=1, small trees as before. */
+                    static int sCutSmall = -1;
+                    if (sCutSmall < 0)
+                        sCutSmall = getenv("WJPC_CUT_TREES_SMALL") != NULL;
+                    if (!sCutSmall && art == &kLargeTree && metatileId < SECONDARY_ID)
+                    {
+                        if (part != 2)
+                            continue;
+                        cutWhole = true;
+                    }
+                    else
+                    {
                     part = VOXEL_TREE_SMALL;
                     metatileId = 0x0C7;
                     ox = x;
                     oy = y;
+                    }
                 }
             }
             if (part >= 0)
@@ -1793,6 +1865,19 @@ void VoxelTree_EmitBorder(VoxelBuilder *builder, int x0, int y0, int x1, int y1)
                             builder->lift, builder->shift, builder->base, mapHalf ? " maphalf" : "");
                 EmitCell(builder, NULL, art->secondaryTileset, x, y, part, metatileId, false);
                 EmitMissingRow(builder, NULL, art->secondaryTileset, x, y, part, metatileId, false);
+                if (cutWhole)
+                {
+                    /* (its other three quarters: over a map's cell no square of the belt's ground) */
+                    static const int kq[3][3] = {{0, 0, 0x1D4}, {1, 0, 0x1D5}, {1, 1, 0x1DD}};
+                    const bool noGround = sBeltNoGround;
+                    for (int q = 0; q < 3; q++)
+                    {
+                        const int cx = x + kq[q][0], cy = y - 1 + kq[q][1];
+                        sBeltNoGround = noGround || VoxelWorld_GetInstanceAt(cx, cy) != NULL;
+                        EmitCell(builder, NULL, art->secondaryTileset, cx, cy, q == 0 ? 0 : q == 1 ? 1 : 3, kq[q][2], false);
+                    }
+                    sBeltNoGround = noGround;
+                }
                 if (plateauOwn)
                 {
                     /* (its right half, on the next cell) */
