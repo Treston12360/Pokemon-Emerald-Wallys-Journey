@@ -2352,3 +2352,7 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   github.com/PokeAPI/sprites, github.com/smogon/sprites, the Smogon Sprite Project thread, and Bulbagarden's "Black and
   White Shiny sprites" category; "tell me which links to get for you if you cant access yourself". He also sent
   Generation_9_Pack_v3_3_8_1.rar (no tool here opens .rar).
+- 2026-12-03 20:01-20:13 (Project Prism) Brennan, day-8 review: Elite Four VS screen "C" - he found and sent vur3's
+  Black/White-style Phoebe, Sidney, Glacia and Drake ("is this the answer to question one?"); use them, credit vur3.
+  The four missing pictures he sent at 19:51 (female Oinkologne shiny front, Unown F back / back shiny / front
+  shiny): "A" - from Pokemon Showdown.
