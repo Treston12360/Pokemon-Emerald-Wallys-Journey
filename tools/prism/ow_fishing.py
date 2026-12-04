@@ -78,6 +78,12 @@ B2 = P(SHEETS, '1_DiegoWT_OW_PACK_v2', 'OW PACK', 'B2W2 Protagonists')
 SM = P(SHEETS, '1_DiegoWT_Elio_Selene')
 LD = P(SHEETS, '2_Zygoat_Lucas_and_Dawn', 'ALL Lucas and Dawn Sprites', 'Overworlds')
 BWS = P(SHEETS, '3_BW_Hero_and_B2W2_Nate_Rosa', 'hero_mf_overworld_bw.png')
+# Calem (Brennan 2026-12-03 23:12: "use the pasted script for calem and serena's fishing"): tools/prism/make_calem_fishing.py
+# (his script) run on the game's Red fishing sprite gives graphics/prism/sources/sheets/8_Calem_fishing_script/
+# calem_fishing_from_red.png - 12 frames of 32x32 in the game's own order, put bottom-centre in the 64x64 frames as they are
+#   python3 -I tools/prism/make_calem_fishing.py --src graphics/object_events/pics/people/red/red_fish.png \
+#       --out graphics/prism/sources/sheets/8_Calem_fishing_script/calem_fishing_from_red.png --frame-w 32 --frame-h 32
+AS_IS = {'calem': P(SHEETS, '8_Calem_fishing_script', 'calem_fishing_from_red.png')}
 SOURCES = {
     'nate': lambda: rmxp(P(B2, 'trProtag_BoyFish.png')),
     'rosa': lambda: rmxp(P(B2, 'trProtag_GirlFish.png')),
@@ -156,6 +162,14 @@ def palette(outfit, im):
 
 
 def main():
+    for outfit, path in AS_IS.items():
+        im = Image.open(path).convert('RGBA')
+        out = Image.new('RGBA', (FW * 12, FH), (0, 0, 0, 0))
+        for k in range(12):
+            f = im.crop((k * 32, 0, k * 32 + 32, 32))
+            out.paste(f, (k * FW + (FW - 32) // 2, FEET - 32), f)
+        out.save(P(OW, outfit, 'fishing.png'))
+        print('%s: fishing.png from %s, %d colours' % (outfit, os.path.basename(path), palette(outfit, out)))
     for outfit, src in SOURCES.items():
         cells = src()
         st = standing(outfit)

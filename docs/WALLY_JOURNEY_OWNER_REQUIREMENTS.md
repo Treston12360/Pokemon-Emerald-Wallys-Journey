@@ -2365,3 +2365,8 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   same file already used) and https://www.spriters-resource.com/ds_dsi/pokemonblackwhite/asset/34024/. People: "the ones
   who do not change with the black/white toggle need a sprite so that all npcs show as black/white." (red boxes on the
   people left as today's in the Pokemon Center, Contest Hall, Route 116 and Slateport pictures).
+- 2026-12-03 23:12 (Project Prism) Brennan: sent Roxanne (PurpleZaffre "Hoenn Gym Leader Roxanne"), Giovanni (pizzasun
+  "Redesigned Giovanni Gen IV Sprite Sheet"), Gary for Blue (zender1752), Lance (x-5-4-5-2) and two more previews; "it wont
+  let me download anything else this week on devianart, this is the best i can provide"; "use the pasted script for calem
+  and serena's fishing" (make_calem_fishing.py, now tools/prism/make_calem_fishing.py). 22:47: Wallace (PurpleZaffre),
+  Brock (zeekeer), Giovanni (joojishibuki), Red (jikaroriginal), Gary (oceanslugiaspirit) - "gary used for Blue", Lance.

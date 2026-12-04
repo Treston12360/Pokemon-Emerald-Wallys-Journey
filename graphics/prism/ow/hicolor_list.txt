@@ -53,3 +53,4 @@ graphics/prism/ow/elio/fishing.png        graphics/prism/ow/game/elio/fishing.pn
 graphics/prism/ow/selene/fishing.png      graphics/prism/ow/game/selene/fishing.png      graphics/prism/ow/selene/fishing.pal
 graphics/prism/ow/lucas/fishing.png       graphics/prism/ow/game/lucas/fishing.png       graphics/prism/ow/lucas/fishing.pal
 graphics/prism/ow/dawn/fishing.png        graphics/prism/ow/game/dawn/fishing.png        graphics/prism/ow/dawn/fishing.pal
+graphics/prism/ow/calem/fishing.png       graphics/prism/ow/game/calem/fishing.png       graphics/prism/ow/calem/fishing.pal

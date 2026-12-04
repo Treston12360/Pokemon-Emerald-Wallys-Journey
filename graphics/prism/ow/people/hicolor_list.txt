@@ -39,6 +39,9 @@ graphics/prism/ow/people/NurseFrlg.png graphics/prism/ow/game/people/NurseFrlg.p
 graphics/prism/ow/people/Wallace.png graphics/prism/ow/game/people/Wallace.png graphics/object_events/palettes/npc_4.pal
 graphics/prism/ow/people/Brock.png graphics/prism/ow/game/people/Brock.png graphics/object_events/palettes/npc_green.pal
 graphics/prism/ow/people/Red.png graphics/prism/ow/game/people/Red.png graphics/object_events/palettes/red_leaf.pal
+graphics/prism/ow/people/Roxanne.png graphics/prism/ow/game/people/Roxanne.png graphics/object_events/palettes/npc_1.pal
+graphics/prism/ow/people/Giovanni.png graphics/prism/ow/game/people/Giovanni.png graphics/object_events/palettes/npc_white.pal
+graphics/prism/ow/people/Lance.png graphics/prism/ow/game/people/Lance.png graphics/object_events/palettes/npc_white.pal
 graphics/prism/ow/people/Steven.png graphics/prism/ow/game/people/Steven.png graphics/object_events/palettes/npc_4.pal
 graphics/prism/ow/people/SwimmerM.png graphics/prism/ow/game/people/SwimmerM.png graphics/object_events/palettes/npc_1.pal
 graphics/prism/ow/people/SwimmerF.png graphics/prism/ow/game/people/SwimmerF.png graphics/object_events/palettes/npc_2.pal

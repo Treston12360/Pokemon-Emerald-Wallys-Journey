@@ -36,7 +36,7 @@ PEOPLE = ['Hiker', 'HikerFrlg', 'Sailor', 'SailorFrlg', 'Scientist1', 'Scientist
           'Policeman', 'BlackBelt', 'BlackBeltFrlg', 'Cook', 'Chef', 'WorkerM', 'Clerk', 'MartEmployee', 'OldMan', 'OldMan1',
           'OldMan2', 'OldWoman', 'OldWomanFrlg', 'Youngster', 'YoungsterFrlg', 'Lass', 'LassFrlg', 'Beauty', 'BeautyFrlg',
           'LittleBoy', 'LittleBoyFrlg', 'LittleGirl', 'LittleGirlFrlg', 'Nurse', 'NurseFrlg',
-          'Wallace', 'Brock', 'Red', 'Steven', 'SwimmerM', 'SwimmerF', 'SwimmerMWater', 'SwimmerFWater', 'CyclingTriathleteM', 'CyclingTriathleteF', 'Biker', 'Twin']
+          'Wallace', 'Brock', 'Red', 'Roxanne', 'Giovanni', 'Lance', 'Steven', 'SwimmerM', 'SwimmerF', 'SwimmerMWater', 'SwimmerFWater', 'CyclingTriathleteM', 'CyclingTriathleteF', 'Biker', 'Twin']
 LAYOUT_B = {(256, 384), (256, 192), (672, 512)}   # youngster, lass, black belt
 # Brennan 2026-12-03 day-9 answers 2 and 3 ("B"): sprites from RPG Maker 4x4 sheets drawn at 2x (rows face down / left /
 # right / up, columns stand / step / stand / step) - Steven: kleinstudio's "Kymotonian Steven complete" (DeviantArt,
@@ -51,7 +51,19 @@ RMXP = {'Steven': 'graphics/prism/sources/sheets/6_kleinstudio_Steven/kymotonian
         # Brennan 2026-12-03 22:47 (day-9 question 1, "you look up links ... i will provide them"): leaders' full sheets
         'Wallace': LD7 + 'wallace_champion_purplezaffre.png',      # PurpleZaffre, "Commission - Champion Wallace"
         'Brock': LD7 + 'brock_frlg_anime_zeekeer.png',             # zeekeer, Brock FRLG (anime) style overworld walking
-        'Red': LD7 + 'red_classic_bw_jikaroriginal.png'}           # jikaroriginal, "Red Classic Version Overworld BW"
+        'Red': LD7 + 'red_classic_bw_jikaroriginal.png',
+        # Brennan 2026-12-03 23:12 ("this is the best i can provide"): Roxanne (PurpleZaffre, "Hoenn Gym Leader Roxanne"),
+        # Giovanni (pizzasun, "Redesigned Giovanni Gen IV Sprite Sheet")
+        'Roxanne': LD7 + 'roxanne_purplezaffre.png', 'Giovanni': LD7 + 'giovanni_gen4_pizzasun.png'}
+# 1x sheets of 32x32 cells, 3 columns (stand, step, step), rows by direction: Lance (x-5-4-5-2, "Lance Overworld Sprite
+# Sheet") - rows north, south, west, east
+GRID1X = {'Lance': (LD7 + 'lance_x-5-4-5-2.png', {'N': 0, 'S': 1, 'W': 2})}
+
+
+def grid1x_frames(path, rows):
+    sh = Image.open(P(path)).convert('RGBA')
+    g = lambda d, c: sh.crop((c * 32, rows[d] * 32, c * 32 + 32, rows[d] * 32 + 32))
+    return [g('S', 0), g('N', 0), g('W', 0), g('S', 1), g('S', 2), g('N', 1), g('N', 2), g('W', 1), g('W', 2)]           # jikaroriginal, "Red Classic Version Overworld BW"
 # Brennan 2026-12-03 day-9 note on the people: "the ones who do not change with the black/white toggle need a sprite so
 # that all npcs show as black/white", and 22:3x "Build my best matches": Claude's picks from DiegoWT's OW PACK v2 (complete
 # RPG Maker sets), by look (job, age, clothes, hair); the same sheet may stand for several of the game's people. Shown to
@@ -125,6 +137,8 @@ def cell(fx, fy, dx, dy, mirror=False):
 
 
 def frames(name):
+    if name in GRID1X:
+        return grid1x_frames(*GRID1X[name])
     if name in RMXP:
         return rmxp_frames(RMXP[name])
     fx, fy = M[name][:2]

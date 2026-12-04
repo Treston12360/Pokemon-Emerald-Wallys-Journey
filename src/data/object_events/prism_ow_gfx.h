@@ -61,6 +61,8 @@ static const u16 sPrismOwPal_ElioFishing[] = INCGFX_U16("graphics/prism/ow/elio/
 static const u16 sPrismOwPal_SeleneFishing[] = INCGFX_U16("graphics/prism/ow/selene/fishing.pal", ".gbapal");
 static const u16 sPrismOwPal_LucasFishing[] = INCGFX_U16("graphics/prism/ow/lucas/fishing.pal", ".gbapal");
 static const u16 sPrismOwPal_DawnFishing[] = INCGFX_U16("graphics/prism/ow/dawn/fishing.pal", ".gbapal");
+// Calem: Brennan's make_calem_fishing.py on the game's Red fishing sprite (2026-12-03 23:12)
+static const u16 sPrismOwPal_CalemFishing[] = INCGFX_U16("graphics/prism/ow/calem/fishing.pal", ".gbapal");
 
 static const u32 sPrismPic_NateNormal[] = INCGFX_U32("graphics/prism/ow/game/nate/normal.png", ".4bpp", "-mwidth 4 -mheight 4");
 static const u32 sPrismPic_NateMachBike[] = INCGFX_U32("graphics/prism/ow/game/nate/mach_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
@@ -107,6 +109,7 @@ static const u32 sPrismPic_ElioFishing[] = INCGFX_U32("graphics/prism/ow/game/el
 static const u32 sPrismPic_SeleneFishing[] = INCGFX_U32("graphics/prism/ow/game/selene/fishing.png", ".4bpp", "-mwidth 8 -mheight 8");
 static const u32 sPrismPic_LucasFishing[] = INCGFX_U32("graphics/prism/ow/game/lucas/fishing.png", ".4bpp", "-mwidth 8 -mheight 8");
 static const u32 sPrismPic_DawnFishing[] = INCGFX_U32("graphics/prism/ow/game/dawn/fishing.png", ".4bpp", "-mwidth 8 -mheight 8");
+static const u32 sPrismPic_CalemFishing[] = INCGFX_U32("graphics/prism/ow/game/calem/fishing.png", ".4bpp", "-mwidth 8 -mheight 8");
 
 // frame tables: the same frames as the outfits' own (src/data/object_events/wj_outfit_gfx.h), 32x32 each
 #define PRISM_OW_TABLES(Name)                                                                                            \
@@ -159,6 +162,9 @@ static const struct SpriteFrameImage sPrismPicTable_CalemNormal[] = {
 };
 static const struct SpriteFrameImage sPrismPicTable_CalemMachBike[] = {
     overworld_ascending_frames(sPrismPic_CalemMachBike, 4, 4),
+};
+static const struct SpriteFrameImage sPrismPicTable_CalemFishing[] = {
+    overworld_ascending_frames(sPrismPic_CalemFishing, 8, 8),
 };
 static const struct SpriteFrameImage sPrismPicTable_SerenaNormal[] = {
     overworld_ascending_frames(sPrismPic_SerenaNormal, 4, 4),
@@ -251,6 +257,7 @@ PRISM_OW_FISH_INFO(Elio)
 PRISM_OW_FISH_INFO(Selene)
 PRISM_OW_FISH_INFO(Lucas)
 PRISM_OW_FISH_INFO(Dawn)
+PRISM_OW_FISH_INFO(Calem)
 #undef PRISM_OW_FISH_INFO
 
 // The Black-White picture for this outfit and action, its palette and each palette slot's Outfit Case layer (so
@@ -284,8 +291,9 @@ static const struct PrismOwSet sPrismOwSets[] = {
     // walking (and today's running) only: bike, surfing and field move stay the outfit's own sprites
     {WJ_OUTFIT_VICTOR, {&sPrismGfxInfo_VictorNormal}, {sPrismOwPal_VictorNormal}, {sPrismOwLayers_VictorNormal}},
     {WJ_OUTFIT_GLORIA, {&sPrismGfxInfo_GloriaNormal}, {sPrismOwPal_GloriaNormal}, {sPrismOwLayers_GloriaNormal}},
-    {WJ_OUTFIT_CALEM, {&sPrismGfxInfo_CalemNormal, &sPrismGfxInfo_CalemMachBike}, {sPrismOwPal_CalemNormal, sPrismOwPal_CalemMachBike},
-     {sPrismOwLayers_CalemNormal, sPrismOwLayers_CalemMachBike}},
+    {WJ_OUTFIT_CALEM, {&sPrismGfxInfo_CalemNormal, &sPrismGfxInfo_CalemMachBike, NULL, NULL, &sPrismGfxInfo_CalemFishing},
+     {sPrismOwPal_CalemNormal, sPrismOwPal_CalemMachBike, NULL, NULL, sPrismOwPal_CalemFishing},
+     {sPrismOwLayers_CalemNormal, sPrismOwLayers_CalemMachBike, NULL, NULL, sPrismOwLayers_CalemFishing}},
     {WJ_OUTFIT_SERENA, {&sPrismGfxInfo_SerenaNormal}, {sPrismOwPal_SerenaNormal}, {sPrismOwLayers_SerenaNormal}},
 };
 #undef PRISM_OW_SET

@@ -45,4 +45,5 @@ static const u8 sPrismOwLayers_VictorNormal[16] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 static const u8 sPrismOwLayers_GloriaNormal[16] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 static const u8 sPrismOwLayers_CalemNormal[16] = {0, 0, 2, 2, 1, 0, 2, 0, 0, 3, 1, 0, 3, 1, 3, 0};
 static const u8 sPrismOwLayers_CalemMachBike[16] = {0, 0, 2, 2, 3, 1, 2, 0, 0, 0, 1, 0, 3, 1, 0, 0};
+static const u8 sPrismOwLayers_CalemFishing[16] = {0, 0, 3, 0, 3, 0, 3, 3, 1, 2, 0, 1, 1, 2, 0, 1};
 static const u8 sPrismOwLayers_SerenaNormal[16] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};

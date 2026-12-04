@@ -78,6 +78,12 @@ static const u32 sPrismPeoplePic_Brock[] = INCGFX_U32("graphics/prism/ow/game/pe
 static const struct SpriteFrameImage sPrismPeopleTable_Brock[] = {overworld_ascending_frames(sPrismPeoplePic_Brock, 4, 4)};
 static const u32 sPrismPeoplePic_Red[] = INCGFX_U32("graphics/prism/ow/game/people/Red.png", ".4bpp", "-mwidth 4 -mheight 4");
 static const struct SpriteFrameImage sPrismPeopleTable_Red[] = {overworld_ascending_frames(sPrismPeoplePic_Red, 4, 4)};
+static const u32 sPrismPeoplePic_Roxanne[] = INCGFX_U32("graphics/prism/ow/game/people/Roxanne.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_Roxanne[] = {overworld_ascending_frames(sPrismPeoplePic_Roxanne, 4, 4)};
+static const u32 sPrismPeoplePic_Giovanni[] = INCGFX_U32("graphics/prism/ow/game/people/Giovanni.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_Giovanni[] = {overworld_ascending_frames(sPrismPeoplePic_Giovanni, 4, 4)};
+static const u32 sPrismPeoplePic_Lance[] = INCGFX_U32("graphics/prism/ow/game/people/Lance.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_Lance[] = {overworld_ascending_frames(sPrismPeoplePic_Lance, 4, 4)};
 static const u32 sPrismPeoplePic_Steven[] = INCGFX_U32("graphics/prism/ow/game/people/Steven.png", ".4bpp", "-mwidth 4 -mheight 4");
 static const struct SpriteFrameImage sPrismPeopleTable_Steven[] = {overworld_ascending_frames(sPrismPeoplePic_Steven, 4, 4)};
 static const u32 sPrismPeoplePic_SwimmerM[] = INCGFX_U32("graphics/prism/ow/game/people/SwimmerM.png", ".4bpp", "-mwidth 4 -mheight 4");
@@ -256,6 +262,9 @@ static const struct PrismPeopleSet sPrismPeople[] = {
     {&gObjectEventGraphicsInfo_Wallace, sPrismPeopleTable_Wallace, NULL},
     {&gObjectEventGraphicsInfo_Brock, sPrismPeopleTable_Brock, NULL},
     {&gObjectEventGraphicsInfo_Red, sPrismPeopleTable_Red, NULL},
+    {&gObjectEventGraphicsInfo_Roxanne, sPrismPeopleTable_Roxanne, NULL},
+    {&gObjectEventGraphicsInfo_Giovanni, sPrismPeopleTable_Giovanni, NULL},
+    {&gObjectEventGraphicsInfo_Lance, sPrismPeopleTable_Lance, NULL},
     {&gObjectEventGraphicsInfo_Steven, sPrismPeopleTable_Steven, NULL},
     {&gObjectEventGraphicsInfo_SwimmerM, sPrismPeopleTable_SwimmerM, NULL},
     {&gObjectEventGraphicsInfo_SwimmerF, sPrismPeopleTable_SwimmerF, NULL},

@@ -462,4 +462,9 @@ own Gen 4/5-style art), asked whether the back pictures stay Showdown's (picture
   60 more people from DiegoWT's pack by look (people_ow.py BEST). Fixed: hicolor.c table overflow (hang at start).
   103 people swapped; 84 left (story characters, Aqua/Magma, Elite Four, Frontier Brains, Mauville's old men, special
   poses, Kanto story people, the leaders above) - links to find, list in the next review.
-- Next: the leaders' originals and links for the 84; the full check (P7).
+- 23:12 round: Roxanne (PurpleZaffre), Giovanni (pizzasun), Lance (x-5-4-5-2, 1x 3x4 grid) in - 106 people. Gary (both
+  sheets), joojishibuki's previews: compressed (thousands of colours) - not usable. Calem fishing: Brennan's
+  make_calem_fishing.py on the game's Red fishing (his usage line); on Hilbert's DS fishing it keeps Hilbert's white cap.
+  Known flaw to show him: the script leaves the cap blue in most frames (it fixes only the top 34% of a frame) and with
+  the Outfit Case colours that cap turns the jacket's dark grey. Serena: the script has no Serena colours - asked.
+- Next: day-10 review page (questions: Serena fishing, Calem cap, Brock's small FRLG size, Blue); the full check (P7).
