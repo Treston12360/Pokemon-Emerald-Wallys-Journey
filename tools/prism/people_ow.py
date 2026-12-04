@@ -134,9 +134,155 @@ PEOPLE += ['Brawly', 'Flannery', 'Juan', 'Winona', 'Norman', 'Wattson', 'Archie'
 WALK_RUN = {'RivalBrendanNormal': (LD10 + 'brendan_kymotonian_kleinstudio.png', LD10 + 'brendan_running_kleinstudio.png')}
 PEOPLE += list(WALK_RUN)
 PEOPLE += ['SwimmerMLand', 'SwimmerFLand']
+# Brennan 2026-12-04 13:30 (with the Black/White "Friendly Characters - Overworld Entities" sheet, ripped by Barubary -
+# 9_More_from_Brennan): "look at the second picture finding this old man, use his sprite with the changed colors":
+# the bald old man (block at 544,160) for Mauville's five old men and Quinty Plump, each with his outfit tinted; the old
+# man lying down (his body turned 90 degrees, head upright); the sitting boy (the youngster through Brennan's
+# make_bw_sitting_boy.py); the Mystery Event deliveryman (the Black/White deliveryman, block at 608,544); the Union Room
+# attendant (the Black/White Pokemon Center counter lady, block at 288,544 - Claude's pick, asked on the review);
+# Leaf (his sheet, 11_From_Brennan_day14/leaf_bw_style.png). Teachy TV host and the FRLG deliveryman: asked first.
+BWF = Image.open(P('graphics/prism/sources/sheets/9_More_from_Brennan/bw_friendly_characters_overworld_entities_barubary.png')).convert('RGBA')
+LD14 = 'graphics/prism/sources/sheets/11_From_Brennan_day14/'
+RMXP['Leaf'] = LD14 + 'leaf_bw_style.png'
+BW_OLD_MAN = (544, 160)
+# 2-column blocks: rows north (stand, step), south (stand, step), west (stand, step), west (second step); 3-column blocks
+# (stand, step, step): rows north, south, west, east
+BWF2 = {'UnionRoomAttendant': (288, 544)}
+BWF3 = {'MysteryEventDeliveryman': (608, 544)}
+# "Mauville's Bard - Old Man (Bald tint his outfit red/orange)" etc.: jacket -> the first colour, vest and trousers -> the second
+OLD_TINT = {'Bard': ('red', 'orange'), 'Hipster': ('teal', 'purple'), 'Trader': ('tan', 'brown'),
+            'Storyteller': ('blue', 'indigo'), 'Giddy': ('yellow', 'green'), 'QuintyPlump': ('green', 'grey')}
+SHADES = {  # mid, light, dark
+    'red': ((184, 56, 48), (232, 112, 96), (112, 32, 32)), 'orange': ((224, 120, 40), (248, 184, 104), (144, 72, 24)),
+    'teal': ((40, 152, 152), (104, 208, 200), (24, 88, 96)), 'purple': ((136, 72, 176), (192, 136, 224), (80, 40, 112)),
+    'tan': ((200, 168, 112), (232, 208, 160), (136, 104, 64)), 'brown': ((136, 88, 48), (184, 136, 88), (88, 56, 32)),
+    'blue': ((56, 96, 200), (120, 160, 240), (32, 56, 128)), 'indigo': ((72, 56, 152), (128, 112, 208), (40, 32, 96)),
+    'yellow': ((224, 192, 48), (248, 232, 128), (152, 120, 24)), 'green': ((72, 152, 64), (136, 208, 112), (40, 96, 40)),
+    'grey': ((136, 136, 136), (192, 192, 192), (80, 80, 80))}
+OM_SKIN = {(247, 207, 182), (207, 150, 111)}
+OM_JACKET, OM_DARK, OM_VEST, OM_VEST_LIGHT, OM_TROUSERS = (109, 101, 43), (73, 48, 40), (163, 111, 49), (211, 172, 114), (141, 49, 50)
+SPECIAL = {'OldManLyingDown', 'SittingBoy'}
+
+
+def bwf_cell(bx, by, dx, dy, mirror=False):
+    key = BWF.getpixel((bx, by))[:3]
+    c = BWF.crop((bx + dx, by + dy, bx + dx + 32, by + dy + 32))
+    px = c.load()
+    for j in range(32):
+        for i in range(32):
+            if px[i, j][3] < 128 or px[i, j][:3] == key:
+                px[i, j] = (0, 0, 0, 0)
+    return c.transpose(Image.FLIP_LEFT_RIGHT) if mirror else c
+
+
+def bwf2_frames(bx, by):
+    g = lambda dx, dy, m=False: bwf_cell(bx, by, dx, dy, m)
+    return [g(0, 32), g(0, 0), g(0, 64), g(32, 32), g(32, 32, True), g(32, 0), g(32, 0, True), g(32, 64), g(0, 96)]
+
+
+def bwf3_frames(bx, by):
+    g = lambda col, row: bwf_cell(bx, by, col * 32, row * 32)
+    N, S, W = 0, 1, 2
+    return [g(0, S), g(0, N), g(0, W), g(1, S), g(2, S), g(1, N), g(2, N), g(1, W), g(2, W)]
+
+
+def comps(pts):
+    pts, out = set(pts), []
+    while pts:
+        st = [pts.pop()]; c = set(st)
+        while st:
+            x, y = st.pop()
+            for dx in (-1, 0, 1):
+                for dy in (-1, 0, 1):
+                    q = (x + dx, y + dy)
+                    if q in pts:
+                        pts.discard(q); c.add(q); st.append(q)
+        out.append(c)
+    return out
+
+
+def old_man_head(f):
+    """the old man's head: his bald head and face (the skin piece at the top), the beard and eyebrows on it, the
+    mouth - so a tint leaves his face alone"""
+    px = f.load()
+    col = lambda x, y: px[x, y][:3] if px[x, y][3] else None
+    skin = [(x, y) for y in range(32) for x in range(32) if col(x, y) in OM_SKIN]
+    head = min(comps(skin), key=lambda c: min(y for _, y in c))
+    near = lambda c: any((x + dx, y + dy) in head for x, y in c for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+    mask = set(head)
+    for c in comps([(x, y) for y in range(32) for x in range(32) if col(x, y) in (OM_VEST, OM_VEST_LIGHT)]):
+        if near(c):
+            mask |= c                      # beard, eyebrows
+    for c in comps([(x, y) for y in range(32) for x in range(32) if col(x, y) == OM_JACKET]):
+        if len(c) <= 3 and near(c):
+            mask |= c                      # eyebrows
+    for x, y in [(x, y) for y in range(32) for x in range(32) if col(x, y) == OM_DARK]:
+        if near({(x, y)}):
+            mask.add((x, y))               # mouth
+    return mask
+
+
+def tint_old_man(frames, a, b):
+    A, B = SHADES[a], SHADES[b]
+    to = {OM_JACKET: A[0], OM_DARK: A[2], OM_VEST: B[0], OM_VEST_LIGHT: B[1], OM_TROUSERS: B[2]}
+    out = []
+    for f in frames:
+        f = f.copy(); head = old_man_head(f); px = f.load()
+        for y in range(32):
+            for x in range(32):
+                p = px[x, y]
+                if p[3] and p[:3] in to and (x, y) not in head:
+                    px[x, y] = to[p[:3]] + (255,)
+        out.append(f)
+    return out
+
+
+def lying_old_man():
+    """"The Old Man Lying Down - Old Man (Bald rotate his body 90 horizontally (keeping his head upright on the pillow
+    tile)": the front frame's head stays upright on the right (where the game's own sprite has his head); his body
+    below the beard turns 90 degrees so it lies to the left, shoulders against his head"""
+    f = bwf2_frames(*BW_OLD_MAN)[0]
+    cut = 20   # the front frame's beard ends on row 20; his collar (row 21) and everything below is the body
+    bb = f.getbbox()
+    head = f.crop((bb[0], bb[1], bb[2], cut + 2))
+    hp = head.load()
+    for x in range(head.width):     # close the beard's bottom with the outline (its own collar row went to the body)
+        hp[x, head.height - 1] = (0, 0, 0, 255) if hp[x, head.height - 2][3] and hp[x, head.height - 2][:3] != (0, 0, 0) else (0, 0, 0, 0)
+    body = f.crop((bb[0], cut + 1, bb[2], bb[3]))
+    body = body.crop(body.getbbox()).rotate(-90, expand=True)     # clockwise: shoulders (top) -> right
+    hb, bb2 = head.getbbox(), body.getbbox()
+    head, body = head.crop(hb), body.crop(bb2)
+    w = body.width + head.width - 2
+    out = Image.new('RGBA', (32, 32), (0, 0, 0, 0))
+    x0 = (32 - w) // 2
+    base = 31                                                       # his own sprite lies on the frame's bottom rows
+    out.paste(body, (x0, base - (head.height + body.height) // 2), body)
+    out.paste(head, (x0 + body.width - 2, base - head.height + 1), head)
+    return [out] * 9
+
+
+def sitting_boy():
+    """"The Sitting Boy - use the youngster sprite and then i will provide code to create him after": the youngster's
+    standing frames (south, north, west) through Brennan's tools/prism/make_bw_sitting_boy.py as he wrote it"""
+    import subprocess, tempfile
+    yf = frames('Youngster')
+    out = []
+    with tempfile.TemporaryDirectory() as td:
+        for i in (0, 1, 2):
+            src, dst = os.path.join(td, 'in%d.png' % i), os.path.join(td, 'out%d.png' % i)
+            yf[i].save(src)
+            subprocess.run([sys.executable, P('tools/prism/make_bw_sitting_boy.py'), '--src', src, '--out', dst],
+                           check=True, stdout=subprocess.DEVNULL)
+            out.append(Image.open(dst).convert('RGBA'))
+    s, n, w = out
+    return [s, n, w, s, s, n, n, w, w]
+
+
+PEOPLE += list(OLD_TINT) + ['OldManLyingDown', 'SittingBoy'] + list(BWF2) + list(BWF3) + ['Leaf']
 # the cycling triathletes ride with sAnimTable_AcroBike in the game; as people they only ride about, so their new frames
 # (a walk cycle on the bike, no wheelies) take the standard table, which plays the same frames for riding about
-ANIMS_STANDARD = {'CyclingTriathleteM', 'CyclingTriathleteF'}
+ANIMS_STANDARD = {'CyclingTriathleteM': 'sAnimTable_AcroBike', 'CyclingTriathleteF': 'sAnimTable_AcroBike',
+                  'QuintyPlump': 'sAnimTable_QuintyPlump'}   # Quinty Plump's own table: his 7 frames in another order
 
 
 def cells1x_frames(path, cells):
@@ -262,6 +408,16 @@ def cell(fx, fy, dx, dy, mirror=False):
 
 
 def frames(name):
+    if name == 'OldManLyingDown':
+        return lying_old_man()
+    if name == 'SittingBoy':
+        return sitting_boy()
+    if name in OLD_TINT:
+        return tint_old_man(bwf2_frames(*BW_OLD_MAN), *OLD_TINT[name])
+    if name in BWF2:
+        return bwf2_frames(*BWF2[name])
+    if name in BWF3:
+        return bwf3_frames(*BWF3[name])
     if name in WALK_RUN:
         return rmxp_frames(WALK_RUN[name][0]) + rmxp_frames(WALK_RUN[name][1])
     if name in SHRINK:
@@ -329,7 +485,7 @@ def main():
     rows = []
     for name in PEOPLE:
         pal_path, anims = cat.get(name, ('', ''))
-        want = 'sAnimTable_Nurse' if name.startswith('Nurse') else 'sAnimTable_AcroBike' if name in ANIMS_STANDARD else \
+        want = 'sAnimTable_Nurse' if name.startswith('Nurse') else ANIMS_STANDARD[name] if name in ANIMS_STANDARD else \
             'sAnimTable_BrendanMayNormal' if name in WALK_RUN else 'sAnimTable_Standard'
         if anims != want or not pal_path.endswith('.pal'):
             print('SKIP', name, anims, pal_path)

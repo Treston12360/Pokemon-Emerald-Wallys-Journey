@@ -507,3 +507,14 @@ own Gen 4/5-style art), asked whether the back pictures stay Showdown's (picture
   written it put the heads in the wrong place (top-48% head crop; 30x40 cells). Tate/Liza: ROWCUT (2 whole rows out of
   the normal frames, hair and lower body) instead of the area filter - eyes untouched. Receptionists: candidate (white cap,
   green dress) asked before building. 129 people.
+- 2026-12-04 13:30 round (Brennan's list with the Black/White Friendly Characters sheet): the bald old man (BW sheet
+  block 544,160) for Mauville's Bard / Hipster / Trader / Storyteller / Giddy and Quinty Plump, outfit tinted per his list
+  (jacket -> first colour, vest and trousers -> second; face, beard, eyebrows kept); Mauville's old man now swaps too
+  (GetObjectEventGraphicsInfo's early return for OBJ_EVENT_GFX_BARD goes through Prism_PeopleGfxInfo) - checked in game
+  (Mauville Pokemon Center: Giddy). Old man lying down: front frame, head upright on the right, body below the beard
+  turned 90 degrees to the left. Sitting boy: the BW youngster's S/N/W standing frames through Brennan's
+  tools/prism/make_bw_sitting_boy.py as written. Mystery Event deliveryman: BW deliveryman (block 608,544; shows only
+  when a Wonder Card waits). Union Room attendant: BW counter lady (block 288,544) - checked in game (Union Room); asked
+  whether she is right and whether Teala / Cable Club / Union Room receptionists get her too. Leaf: Brennan's sheet
+  (RMXP 2x). Quinty Plump takes sAnimTable_Standard with 9 frames. Asked first: Teachy TV host (no reporter found in the
+  BW sheet), the FRLG deliveryman ("Clerk / Postman variant"). 140 people.

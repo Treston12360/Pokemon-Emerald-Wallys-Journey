@@ -262,6 +262,28 @@ static const u32 sPrismPeoplePic_SwimmerMLand[] = INCGFX_U32("graphics/prism/ow/
 static const struct SpriteFrameImage sPrismPeopleTable_SwimmerMLand[] = {overworld_ascending_frames(sPrismPeoplePic_SwimmerMLand, 4, 4)};
 static const u32 sPrismPeoplePic_SwimmerFLand[] = INCGFX_U32("graphics/prism/ow/game/people/SwimmerFLand.png", ".4bpp", "-mwidth 4 -mheight 4");
 static const struct SpriteFrameImage sPrismPeopleTable_SwimmerFLand[] = {overworld_ascending_frames(sPrismPeoplePic_SwimmerFLand, 4, 4)};
+static const u32 sPrismPeoplePic_Bard[] = INCGFX_U32("graphics/prism/ow/game/people/Bard.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_Bard[] = {overworld_ascending_frames(sPrismPeoplePic_Bard, 4, 4)};
+static const u32 sPrismPeoplePic_Hipster[] = INCGFX_U32("graphics/prism/ow/game/people/Hipster.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_Hipster[] = {overworld_ascending_frames(sPrismPeoplePic_Hipster, 4, 4)};
+static const u32 sPrismPeoplePic_Trader[] = INCGFX_U32("graphics/prism/ow/game/people/Trader.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_Trader[] = {overworld_ascending_frames(sPrismPeoplePic_Trader, 4, 4)};
+static const u32 sPrismPeoplePic_Storyteller[] = INCGFX_U32("graphics/prism/ow/game/people/Storyteller.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_Storyteller[] = {overworld_ascending_frames(sPrismPeoplePic_Storyteller, 4, 4)};
+static const u32 sPrismPeoplePic_Giddy[] = INCGFX_U32("graphics/prism/ow/game/people/Giddy.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_Giddy[] = {overworld_ascending_frames(sPrismPeoplePic_Giddy, 4, 4)};
+static const u32 sPrismPeoplePic_QuintyPlump[] = INCGFX_U32("graphics/prism/ow/game/people/QuintyPlump.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_QuintyPlump[] = {overworld_ascending_frames(sPrismPeoplePic_QuintyPlump, 4, 4)};
+static const u32 sPrismPeoplePic_OldManLyingDown[] = INCGFX_U32("graphics/prism/ow/game/people/OldManLyingDown.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_OldManLyingDown[] = {overworld_ascending_frames(sPrismPeoplePic_OldManLyingDown, 4, 4)};
+static const u32 sPrismPeoplePic_SittingBoy[] = INCGFX_U32("graphics/prism/ow/game/people/SittingBoy.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_SittingBoy[] = {overworld_ascending_frames(sPrismPeoplePic_SittingBoy, 4, 4)};
+static const u32 sPrismPeoplePic_UnionRoomAttendant[] = INCGFX_U32("graphics/prism/ow/game/people/UnionRoomAttendant.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_UnionRoomAttendant[] = {overworld_ascending_frames(sPrismPeoplePic_UnionRoomAttendant, 4, 4)};
+static const u32 sPrismPeoplePic_MysteryEventDeliveryman[] = INCGFX_U32("graphics/prism/ow/game/people/MysteryEventDeliveryman.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_MysteryEventDeliveryman[] = {overworld_ascending_frames(sPrismPeoplePic_MysteryEventDeliveryman, 4, 4)};
+static const u32 sPrismPeoplePic_Leaf[] = INCGFX_U32("graphics/prism/ow/game/people/Leaf.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_Leaf[] = {overworld_ascending_frames(sPrismPeoplePic_Leaf, 4, 4)};
 
 struct PrismPeopleSet
 {
@@ -401,6 +423,17 @@ static const struct PrismPeopleSet sPrismPeople[] = {
     {&gObjectEventGraphicsInfo_RivalBrendanNormal, sPrismPeopleTable_RivalBrendanNormal, NULL, FALSE},
     {&gObjectEventGraphicsInfo_SwimmerMLand, sPrismPeopleTable_SwimmerMLand, NULL, FALSE},
     {&gObjectEventGraphicsInfo_SwimmerFLand, sPrismPeopleTable_SwimmerFLand, NULL, FALSE},
+    {&gObjectEventGraphicsInfo_Bard, sPrismPeopleTable_Bard, NULL, FALSE},
+    {&gObjectEventGraphicsInfo_Hipster, sPrismPeopleTable_Hipster, NULL, FALSE},
+    {&gObjectEventGraphicsInfo_Trader, sPrismPeopleTable_Trader, NULL, FALSE},
+    {&gObjectEventGraphicsInfo_Storyteller, sPrismPeopleTable_Storyteller, NULL, FALSE},
+    {&gObjectEventGraphicsInfo_Giddy, sPrismPeopleTable_Giddy, NULL, FALSE},
+    {&gObjectEventGraphicsInfo_QuintyPlump, sPrismPeopleTable_QuintyPlump, sAnimTable_Standard, FALSE},
+    {&gObjectEventGraphicsInfo_OldManLyingDown, sPrismPeopleTable_OldManLyingDown, NULL, FALSE},
+    {&gObjectEventGraphicsInfo_SittingBoy, sPrismPeopleTable_SittingBoy, NULL, FALSE},
+    {&gObjectEventGraphicsInfo_UnionRoomAttendant, sPrismPeopleTable_UnionRoomAttendant, NULL, FALSE},
+    {&gObjectEventGraphicsInfo_MysteryEventDeliveryman, sPrismPeopleTable_MysteryEventDeliveryman, NULL, FALSE},
+    {&gObjectEventGraphicsInfo_Leaf, sPrismPeopleTable_Leaf, NULL, FALSE},
 };
 
 // the person's own graphics info with the Black 2/White 2 frames (32x32), made once

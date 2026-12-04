@@ -172,3 +172,7 @@ pixels untouched except where a sheet came saved as JPEG (cleaned: background of
   Running". Swimmers on land: built by tools/prism/land_swimmers.py from Brennan's body base (walk_body_base.png) and
   DiegoWT's water swimmers' heads, the way of Brennan's make_land_swimmers.py. The Spriters Resource - Pokemon Black
   2/White 2 "Overworld Entities" (asset 48049), saved for the Pokemon Center receptionists (asked which block).
+- **2026-12-04 (day-14 list):** The Spriters Resource - Pokemon Black/White "Friendly Characters - Overworld Entities"
+  (ripped by **Barubary**, "No need for credit, but don't claim as your own") - the bald old man (Mauville's five old
+  men and Quinty Plump, tinted; the old man lying down), the deliveryman, the Pokemon Center counter lady. Leaf: Brennan's
+  sheet (artist not named). Sitting boy: Brennan's make_bw_sitting_boy.py on the Black 2/White 2 youngster.

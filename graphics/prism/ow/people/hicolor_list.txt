@@ -131,3 +131,14 @@ graphics/prism/ow/people/Wally.png graphics/prism/ow/game/people/Wally.png graph
 graphics/prism/ow/people/RivalBrendanNormal.png graphics/prism/ow/game/people/RivalBrendanNormal.png graphics/object_events/palettes/brendan.pal
 graphics/prism/ow/people/SwimmerMLand.png graphics/prism/ow/game/people/SwimmerMLand.png graphics/object_events/palettes/npc_white.pal
 graphics/prism/ow/people/SwimmerFLand.png graphics/prism/ow/game/people/SwimmerFLand.png graphics/object_events/palettes/npc_blue.pal
+graphics/prism/ow/people/Bard.png graphics/prism/ow/game/people/Bard.png graphics/object_events/palettes/npc_1.pal
+graphics/prism/ow/people/Hipster.png graphics/prism/ow/game/people/Hipster.png graphics/object_events/palettes/npc_2.pal
+graphics/prism/ow/people/Trader.png graphics/prism/ow/game/people/Trader.png graphics/object_events/palettes/npc_3.pal
+graphics/prism/ow/people/Storyteller.png graphics/prism/ow/game/people/Storyteller.png graphics/object_events/palettes/npc_1.pal
+graphics/prism/ow/people/Giddy.png graphics/prism/ow/game/people/Giddy.png graphics/object_events/palettes/npc_2.pal
+graphics/prism/ow/people/QuintyPlump.png graphics/prism/ow/game/people/QuintyPlump.png graphics/object_events/palettes/quinty_plump.pal
+graphics/prism/ow/people/OldManLyingDown.png graphics/prism/ow/game/people/OldManLyingDown.png graphics/object_events/palettes/npc_pink.pal
+graphics/prism/ow/people/SittingBoy.png graphics/prism/ow/game/people/SittingBoy.png graphics/object_events/palettes/npc_white.pal
+graphics/prism/ow/people/UnionRoomAttendant.png graphics/prism/ow/game/people/UnionRoomAttendant.png graphics/object_events/palettes/npc_3.pal
+graphics/prism/ow/people/MysteryEventDeliveryman.png graphics/prism/ow/game/people/MysteryEventDeliveryman.png graphics/object_events/palettes/npc_1.pal
+graphics/prism/ow/people/Leaf.png graphics/prism/ow/game/people/Leaf.png graphics/object_events/palettes/red_leaf.pal

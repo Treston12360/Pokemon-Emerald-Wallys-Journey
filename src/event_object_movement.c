@@ -3238,7 +3238,15 @@ const struct ObjectEventGraphicsInfo *GetObjectEventGraphicsInfo(u16 graphicsId)
         graphicsId = VarGetObjectEventGraphicsId(graphicsId - OBJ_EVENT_GFX_VARS);
 
     if (graphicsId == OBJ_EVENT_GFX_BARD)
+    {
+#ifdef PORTABLE
+        // Project Prism (Brennan 2026-12-04 13:30): Mauville's old men as the Black/White bald old man, each tinted
+        const struct ObjectEventGraphicsInfo *bwMan = Prism_PeopleGfxInfo(gMauvilleOldManGraphicsInfoPointers[GetCurrentMauvilleOldMan()]);
+        if (bwMan != NULL)
+            return bwMan;
+#endif
         return gMauvilleOldManGraphicsInfoPointers[GetCurrentMauvilleOldMan()];
+    }
 
     if (graphicsId & OBJ_EVENT_MON)
         return SpeciesToGraphicsInfo(graphicsId & OBJ_EVENT_MON_SPECIES_MASK, graphicsId & OBJ_EVENT_MON_SHINY, graphicsId & OBJ_EVENT_MON_FEMALE);

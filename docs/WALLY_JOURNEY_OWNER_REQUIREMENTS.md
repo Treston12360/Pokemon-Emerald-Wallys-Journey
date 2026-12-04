@@ -2398,3 +2398,11 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   outfit." Day-13 review: 1 B (walking sheet - sent), 2 A (his Aqua sheet is the grunt, PurpleZaffre's is Archie);
   notes: Tate/Liza "their eyes look off, unless you can fix that. try fixing them if it doesnt work change them back to
   before."; "use your sprite for magma and aqua its better disregard the code since its not better".
+- 2026-12-04 13:30 (Project Prism) Brennan, with the Black/White Friendly Characters sheet and two more pictures: "look
+  at the second picture finding this old man, use his sprite with the changed colors as stated below." Mauville's Bard
+  (red/orange), Hipster (teal/purple), Trader (tan/brown), Storyteller (blue/indigo), Giddy (yellow/green), Quinty Plump
+  (green/grey): the bald old man, outfit tinted. "The Sitting Boy - use the youngster sprite" + his make_bw_sitting_boy.py.
+  "The Old Man Lying Down - Old Man (Bald rotate his body 90 horizontally (keeping his head upright on the pillow tile)".
+  "The Teachy TV Host - TV Reporter / Announcer from 2nd picture". "The Two Deliverymen - Mystery Gift Deliveryman (plus
+  the Clerk / Postman variant for the second courier)". "The Union Room Attendant - Pokemon Center Upstairs Union Room /
+  Wi-Fi Club Receptionist". "Leaf - 3rd picture." 13:32: "give me a review after those things i had with my last message."
