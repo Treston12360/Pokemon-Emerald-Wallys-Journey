@@ -72,48 +72,76 @@ static const u32 sPrismPeoplePic_Nurse[] = INCGFX_U32("graphics/prism/ow/game/pe
 static const struct SpriteFrameImage sPrismPeopleTable_Nurse[] = {overworld_ascending_frames(sPrismPeoplePic_Nurse, 4, 4)};
 static const u32 sPrismPeoplePic_NurseFrlg[] = INCGFX_U32("graphics/prism/ow/game/people/NurseFrlg.png", ".4bpp", "-mwidth 4 -mheight 4");
 static const struct SpriteFrameImage sPrismPeopleTable_NurseFrlg[] = {overworld_ascending_frames(sPrismPeoplePic_NurseFrlg, 4, 4)};
+static const u32 sPrismPeoplePic_Steven[] = INCGFX_U32("graphics/prism/ow/game/people/Steven.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_Steven[] = {overworld_ascending_frames(sPrismPeoplePic_Steven, 4, 4)};
+static const u32 sPrismPeoplePic_SwimmerM[] = INCGFX_U32("graphics/prism/ow/game/people/SwimmerM.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_SwimmerM[] = {overworld_ascending_frames(sPrismPeoplePic_SwimmerM, 4, 4)};
+static const u32 sPrismPeoplePic_SwimmerF[] = INCGFX_U32("graphics/prism/ow/game/people/SwimmerF.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_SwimmerF[] = {overworld_ascending_frames(sPrismPeoplePic_SwimmerF, 4, 4)};
+static const u32 sPrismPeoplePic_SwimmerMWater[] = INCGFX_U32("graphics/prism/ow/game/people/SwimmerMWater.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_SwimmerMWater[] = {overworld_ascending_frames(sPrismPeoplePic_SwimmerMWater, 4, 4)};
+static const u32 sPrismPeoplePic_SwimmerFWater[] = INCGFX_U32("graphics/prism/ow/game/people/SwimmerFWater.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_SwimmerFWater[] = {overworld_ascending_frames(sPrismPeoplePic_SwimmerFWater, 4, 4)};
+static const u32 sPrismPeoplePic_CyclingTriathleteM[] = INCGFX_U32("graphics/prism/ow/game/people/CyclingTriathleteM.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_CyclingTriathleteM[] = {overworld_ascending_frames(sPrismPeoplePic_CyclingTriathleteM, 4, 4)};
+static const u32 sPrismPeoplePic_CyclingTriathleteF[] = INCGFX_U32("graphics/prism/ow/game/people/CyclingTriathleteF.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_CyclingTriathleteF[] = {overworld_ascending_frames(sPrismPeoplePic_CyclingTriathleteF, 4, 4)};
+static const u32 sPrismPeoplePic_Biker[] = INCGFX_U32("graphics/prism/ow/game/people/Biker.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_Biker[] = {overworld_ascending_frames(sPrismPeoplePic_Biker, 4, 4)};
+static const u32 sPrismPeoplePic_Twin[] = INCGFX_U32("graphics/prism/ow/game/people/Twin.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_Twin[] = {overworld_ascending_frames(sPrismPeoplePic_Twin, 4, 4)};
 
 struct PrismPeopleSet
 {
     const struct ObjectEventGraphicsInfo *own;
     const struct SpriteFrameImage *images;
+    const union AnimCmd *const *anims; // NULL: the person's own
 };
 
 static const struct PrismPeopleSet sPrismPeople[] = {
-    {&gObjectEventGraphicsInfo_Hiker, sPrismPeopleTable_Hiker},
-    {&gObjectEventGraphicsInfo_HikerFrlg, sPrismPeopleTable_HikerFrlg},
-    {&gObjectEventGraphicsInfo_Sailor, sPrismPeopleTable_Sailor},
-    {&gObjectEventGraphicsInfo_SailorFrlg, sPrismPeopleTable_SailorFrlg},
-    {&gObjectEventGraphicsInfo_Scientist1, sPrismPeopleTable_Scientist1},
-    {&gObjectEventGraphicsInfo_Scientist2, sPrismPeopleTable_Scientist2},
-    {&gObjectEventGraphicsInfo_Scientist, sPrismPeopleTable_Scientist},
-    {&gObjectEventGraphicsInfo_Gentleman, sPrismPeopleTable_Gentleman},
-    {&gObjectEventGraphicsInfo_GentlemanFrlg, sPrismPeopleTable_GentlemanFrlg},
-    {&gObjectEventGraphicsInfo_Policeman, sPrismPeopleTable_Policeman},
-    {&gObjectEventGraphicsInfo_BlackBelt, sPrismPeopleTable_BlackBelt},
-    {&gObjectEventGraphicsInfo_BlackBeltFrlg, sPrismPeopleTable_BlackBeltFrlg},
-    {&gObjectEventGraphicsInfo_Cook, sPrismPeopleTable_Cook},
-    {&gObjectEventGraphicsInfo_Chef, sPrismPeopleTable_Chef},
-    {&gObjectEventGraphicsInfo_WorkerM, sPrismPeopleTable_WorkerM},
-    {&gObjectEventGraphicsInfo_Clerk, sPrismPeopleTable_Clerk},
-    {&gObjectEventGraphicsInfo_MartEmployee, sPrismPeopleTable_MartEmployee},
-    {&gObjectEventGraphicsInfo_OldMan, sPrismPeopleTable_OldMan},
-    {&gObjectEventGraphicsInfo_OldMan1, sPrismPeopleTable_OldMan1},
-    {&gObjectEventGraphicsInfo_OldMan2, sPrismPeopleTable_OldMan2},
-    {&gObjectEventGraphicsInfo_OldWoman, sPrismPeopleTable_OldWoman},
-    {&gObjectEventGraphicsInfo_OldWomanFrlg, sPrismPeopleTable_OldWomanFrlg},
-    {&gObjectEventGraphicsInfo_Youngster, sPrismPeopleTable_Youngster},
-    {&gObjectEventGraphicsInfo_YoungsterFrlg, sPrismPeopleTable_YoungsterFrlg},
-    {&gObjectEventGraphicsInfo_Lass, sPrismPeopleTable_Lass},
-    {&gObjectEventGraphicsInfo_LassFrlg, sPrismPeopleTable_LassFrlg},
-    {&gObjectEventGraphicsInfo_Beauty, sPrismPeopleTable_Beauty},
-    {&gObjectEventGraphicsInfo_BeautyFrlg, sPrismPeopleTable_BeautyFrlg},
-    {&gObjectEventGraphicsInfo_LittleBoy, sPrismPeopleTable_LittleBoy},
-    {&gObjectEventGraphicsInfo_LittleBoyFrlg, sPrismPeopleTable_LittleBoyFrlg},
-    {&gObjectEventGraphicsInfo_LittleGirl, sPrismPeopleTable_LittleGirl},
-    {&gObjectEventGraphicsInfo_LittleGirlFrlg, sPrismPeopleTable_LittleGirlFrlg},
-    {&gObjectEventGraphicsInfo_Nurse, sPrismPeopleTable_Nurse},
-    {&gObjectEventGraphicsInfo_NurseFrlg, sPrismPeopleTable_NurseFrlg},
+    {&gObjectEventGraphicsInfo_Hiker, sPrismPeopleTable_Hiker, NULL},
+    {&gObjectEventGraphicsInfo_HikerFrlg, sPrismPeopleTable_HikerFrlg, NULL},
+    {&gObjectEventGraphicsInfo_Sailor, sPrismPeopleTable_Sailor, NULL},
+    {&gObjectEventGraphicsInfo_SailorFrlg, sPrismPeopleTable_SailorFrlg, NULL},
+    {&gObjectEventGraphicsInfo_Scientist1, sPrismPeopleTable_Scientist1, NULL},
+    {&gObjectEventGraphicsInfo_Scientist2, sPrismPeopleTable_Scientist2, NULL},
+    {&gObjectEventGraphicsInfo_Scientist, sPrismPeopleTable_Scientist, NULL},
+    {&gObjectEventGraphicsInfo_Gentleman, sPrismPeopleTable_Gentleman, NULL},
+    {&gObjectEventGraphicsInfo_GentlemanFrlg, sPrismPeopleTable_GentlemanFrlg, NULL},
+    {&gObjectEventGraphicsInfo_Policeman, sPrismPeopleTable_Policeman, NULL},
+    {&gObjectEventGraphicsInfo_BlackBelt, sPrismPeopleTable_BlackBelt, NULL},
+    {&gObjectEventGraphicsInfo_BlackBeltFrlg, sPrismPeopleTable_BlackBeltFrlg, NULL},
+    {&gObjectEventGraphicsInfo_Cook, sPrismPeopleTable_Cook, NULL},
+    {&gObjectEventGraphicsInfo_Chef, sPrismPeopleTable_Chef, NULL},
+    {&gObjectEventGraphicsInfo_WorkerM, sPrismPeopleTable_WorkerM, NULL},
+    {&gObjectEventGraphicsInfo_Clerk, sPrismPeopleTable_Clerk, NULL},
+    {&gObjectEventGraphicsInfo_MartEmployee, sPrismPeopleTable_MartEmployee, NULL},
+    {&gObjectEventGraphicsInfo_OldMan, sPrismPeopleTable_OldMan, NULL},
+    {&gObjectEventGraphicsInfo_OldMan1, sPrismPeopleTable_OldMan1, NULL},
+    {&gObjectEventGraphicsInfo_OldMan2, sPrismPeopleTable_OldMan2, NULL},
+    {&gObjectEventGraphicsInfo_OldWoman, sPrismPeopleTable_OldWoman, NULL},
+    {&gObjectEventGraphicsInfo_OldWomanFrlg, sPrismPeopleTable_OldWomanFrlg, NULL},
+    {&gObjectEventGraphicsInfo_Youngster, sPrismPeopleTable_Youngster, NULL},
+    {&gObjectEventGraphicsInfo_YoungsterFrlg, sPrismPeopleTable_YoungsterFrlg, NULL},
+    {&gObjectEventGraphicsInfo_Lass, sPrismPeopleTable_Lass, NULL},
+    {&gObjectEventGraphicsInfo_LassFrlg, sPrismPeopleTable_LassFrlg, NULL},
+    {&gObjectEventGraphicsInfo_Beauty, sPrismPeopleTable_Beauty, NULL},
+    {&gObjectEventGraphicsInfo_BeautyFrlg, sPrismPeopleTable_BeautyFrlg, NULL},
+    {&gObjectEventGraphicsInfo_LittleBoy, sPrismPeopleTable_LittleBoy, NULL},
+    {&gObjectEventGraphicsInfo_LittleBoyFrlg, sPrismPeopleTable_LittleBoyFrlg, NULL},
+    {&gObjectEventGraphicsInfo_LittleGirl, sPrismPeopleTable_LittleGirl, NULL},
+    {&gObjectEventGraphicsInfo_LittleGirlFrlg, sPrismPeopleTable_LittleGirlFrlg, NULL},
+    {&gObjectEventGraphicsInfo_Nurse, sPrismPeopleTable_Nurse, NULL},
+    {&gObjectEventGraphicsInfo_NurseFrlg, sPrismPeopleTable_NurseFrlg, NULL},
+    {&gObjectEventGraphicsInfo_Steven, sPrismPeopleTable_Steven, NULL},
+    {&gObjectEventGraphicsInfo_SwimmerM, sPrismPeopleTable_SwimmerM, NULL},
+    {&gObjectEventGraphicsInfo_SwimmerF, sPrismPeopleTable_SwimmerF, NULL},
+    {&gObjectEventGraphicsInfo_SwimmerMWater, sPrismPeopleTable_SwimmerMWater, NULL},
+    {&gObjectEventGraphicsInfo_SwimmerFWater, sPrismPeopleTable_SwimmerFWater, NULL},
+    {&gObjectEventGraphicsInfo_CyclingTriathleteM, sPrismPeopleTable_CyclingTriathleteM, sAnimTable_Standard},
+    {&gObjectEventGraphicsInfo_CyclingTriathleteF, sPrismPeopleTable_CyclingTriathleteF, sAnimTable_Standard},
+    {&gObjectEventGraphicsInfo_Biker, sPrismPeopleTable_Biker, NULL},
+    {&gObjectEventGraphicsInfo_Twin, sPrismPeopleTable_Twin, NULL},
 };
 
 // the person's own graphics info with the Black 2/White 2 frames (32x32), made once
@@ -139,6 +167,8 @@ static const struct ObjectEventGraphicsInfo *Prism_PeopleGfxInfo(const struct Ob
             sPrismPeopleInfo[i].subspriteTables = sOamTables_32x32;
             sPrismPeopleInfo[i].images = sPrismPeople[i].images;
             sPrismPeopleInfo[i].compressed = FALSE;
+            if (sPrismPeople[i].anims != NULL)
+                sPrismPeopleInfo[i].anims = sPrismPeople[i].anims;
             sPrismPeopleReady[i] = TRUE;
         }
         return &sPrismPeopleInfo[i];

@@ -36,3 +36,12 @@ graphics/prism/ow/people/LittleGirl.png graphics/prism/ow/game/people/LittleGirl
 graphics/prism/ow/people/LittleGirlFrlg.png graphics/prism/ow/game/people/LittleGirlFrlg.png graphics/object_events/palettes/npc_pink.pal
 graphics/prism/ow/people/Nurse.png graphics/prism/ow/game/people/Nurse.png graphics/object_events/palettes/npc_1.pal
 graphics/prism/ow/people/NurseFrlg.png graphics/prism/ow/game/people/NurseFrlg.png graphics/object_events/palettes/npc_pink.pal
+graphics/prism/ow/people/Steven.png graphics/prism/ow/game/people/Steven.png graphics/object_events/palettes/npc_4.pal
+graphics/prism/ow/people/SwimmerM.png graphics/prism/ow/game/people/SwimmerM.png graphics/object_events/palettes/npc_1.pal
+graphics/prism/ow/people/SwimmerF.png graphics/prism/ow/game/people/SwimmerF.png graphics/object_events/palettes/npc_2.pal
+graphics/prism/ow/people/SwimmerMWater.png graphics/prism/ow/game/people/SwimmerMWater.png graphics/object_events/palettes/npc_white.pal
+graphics/prism/ow/people/SwimmerFWater.png graphics/prism/ow/game/people/SwimmerFWater.png graphics/object_events/palettes/npc_green.pal
+graphics/prism/ow/people/CyclingTriathleteM.png graphics/prism/ow/game/people/CyclingTriathleteM.png graphics/object_events/palettes/npc_3.pal
+graphics/prism/ow/people/CyclingTriathleteF.png graphics/prism/ow/game/people/CyclingTriathleteF.png graphics/object_events/palettes/npc_1.pal
+graphics/prism/ow/people/Biker.png graphics/prism/ow/game/people/Biker.png graphics/object_events/palettes/npc_pink.pal
+graphics/prism/ow/people/Twin.png graphics/prism/ow/game/people/Twin.png graphics/object_events/palettes/npc_2.pal

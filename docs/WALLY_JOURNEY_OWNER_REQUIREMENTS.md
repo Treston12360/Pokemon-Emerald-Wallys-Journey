@@ -2356,3 +2356,12 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   Black/White-style Phoebe, Sidney, Glacia and Drake ("is this the answer to question one?"); use them, credit vur3.
   The four missing pictures he sent at 19:51 (female Oinkologne shiny front, Unown F back / back shiny / front
   shiny): "A" - from Pokemon Showdown.
+- 2026-12-03 22:1x (Project Prism) Brennan, day-9 review (answers on the page): field move pop-up, Elite Four VS screen,
+  fishing - "all good". Leaders with World Tournament sprites: "B" with the note "only change Kanto's applicable
+  sprites."; asked in chat which he meant (22:3x) -> "Both". Steven: "B" - sent kleinstudio's "Kymotonian Steven
+  complete" (DeviantArt, https://www.deviantart.com/kleinstudio/art/Kymotonian-Steven-complete-209226203). Swimmers,
+  cyclists, biker, twins: "B" (look for other sheets). Calem/Serena fishing: "B" (he sends sheets). Credit for the B2W2
+  people sheet: "B" (just credit The Spriters Resource); he also sent the Black/White hero sheet image (Barubary, the
+  same file already used) and https://www.spriters-resource.com/ds_dsi/pokemonblackwhite/asset/34024/. People: "the ones
+  who do not change with the black/white toggle need a sprite so that all npcs show as black/white." (red boxes on the
+  people left as today's in the Pokemon Center, Contest Hall, Route 116 and Slateport pictures).

@@ -136,5 +136,7 @@ pixels untouched except where a sheet came saved as JPEG (cleaned: background of
   men and women, youngsters, lasses, beauties, little boys and girls, nurses) as their Black 2/White 2 look-alikes:
   The Spriters Resource, "Pokémon Black 2 / White 2 - Overworld - Overworld Entities" (Brennan's download, in
   graphics/prism/sources/sheets/5_SpritersResource_B2W2_Overworld_Entities). Sprites © Nintendo / Game Freak / The
-  Pokémon Company. The ripper's name is not recorded here yet: to be copied from the sheet's page on The Spriters
-  Resource (Brennan has it).
+  Pokémon Company. Credit: The Spriters Resource (Brennan 2026-12-03, day-9: "Just credit The Spriters Resource").
+- **Steven**: kleinstudio, "Kymotonian Steven complete" (DeviantArt; sent by Brennan 2026-12-03, day-9 answer 2).
+- **Swimmers in the water, cycling triathletes, biker (motorcyclist), twin**: DiegoWT's OW PACK v2 (trSwimmer_M/F,
+  trCyclist_M/F, trMotorcyclist, trTwins) - Brennan 2026-12-03, day-9 answer 3 ("look for other sheets").

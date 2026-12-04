@@ -19,9 +19,8 @@ The B2W2 blocks come in two layouts (cells of 32x32, given here from the matched
   B (youngster, lass, black belt): 3 columns (stand, step, step) x 4 rows: north (y -32), south (0), east (32), west (64)
 The game's frame order (sAnimTable_Standard): 0 S, 1 N, 2 W, 3-4 S steps, 5-6 N steps, 7-8 W steps (east = west
 mirrored); the nurse adds 9 = her bow (sAnimTable_Nurse). Each block's plain background colour is made see-through.
-Left out (the game's own sprite stays): Steven (his B2W2 block has no north-facing frames), the swimmers (B2W2's are
-swimming in water, the game's stand on land as well), the cycling triathletes and the biker (riding frames that the game
-plays differently), the twins (one girl in the game, two in B2W2). Hoenn and Kanto leaders that appear in B2W2's World
+Steven, the swimmers in the water, the cycling triathletes, the biker and the twin come from RPG Maker sheets (RMXP
+below: kleinstudio's Steven, DiegoWT's OW PACK) - Brennan's day-9 answers 2 and 3. Hoenn and Kanto leaders that appear in B2W2's World
 Tournament: asked on the review page first.
 """
 import os, re, sys, json
@@ -36,8 +35,40 @@ M = eval(src[src.index('M = {') + 4:src.index('}\n# not Prism') + 1])
 PEOPLE = ['Hiker', 'HikerFrlg', 'Sailor', 'SailorFrlg', 'Scientist1', 'Scientist2', 'Scientist', 'Gentleman', 'GentlemanFrlg',
           'Policeman', 'BlackBelt', 'BlackBeltFrlg', 'Cook', 'Chef', 'WorkerM', 'Clerk', 'MartEmployee', 'OldMan', 'OldMan1',
           'OldMan2', 'OldWoman', 'OldWomanFrlg', 'Youngster', 'YoungsterFrlg', 'Lass', 'LassFrlg', 'Beauty', 'BeautyFrlg',
-          'LittleBoy', 'LittleBoyFrlg', 'LittleGirl', 'LittleGirlFrlg', 'Nurse', 'NurseFrlg']
+          'LittleBoy', 'LittleBoyFrlg', 'LittleGirl', 'LittleGirlFrlg', 'Nurse', 'NurseFrlg',
+          'Steven', 'SwimmerM', 'SwimmerF', 'SwimmerMWater', 'SwimmerFWater', 'CyclingTriathleteM', 'CyclingTriathleteF', 'Biker', 'Twin']
 LAYOUT_B = {(256, 384), (256, 192), (672, 512)}   # youngster, lass, black belt
+# Brennan 2026-12-03 day-9 answers 2 and 3 ("B"): sprites from RPG Maker 4x4 sheets drawn at 2x (rows face down / left /
+# right / up, columns stand / step / stand / step) - Steven: kleinstudio's "Kymotonian Steven complete" (DeviantArt,
+# sent by Brennan); swimmers in the water, cycling triathletes, biker, twin: DiegoWT's OW PACK v2.
+DW = 'graphics/prism/sources/sheets/1_DiegoWT_OW_PACK_v2/OW PACK/'
+RMXP = {'Steven': 'graphics/prism/sources/sheets/6_kleinstudio_Steven/kymotonian_steven_complete.png',
+        'SwimmerMWater': DW + 'trSwimmer_M.png', 'SwimmerFWater': DW + 'trSwimmer_F.png',
+        'SwimmerM': DW + 'trSwimmer_M.png', 'SwimmerF': DW + 'trSwimmer_F.png',   # (Hoenn's swimmers; the two above: Kanto's)
+        'CyclingTriathleteM': DW + 'trCyclist_M.png', 'CyclingTriathleteF': DW + 'trCyclist_F.png',
+        'Biker': DW + 'trMotorcyclist.png', 'Twin': DW + 'trTwins.png'}
+# the cycling triathletes ride with sAnimTable_AcroBike in the game; as people they only ride about, so their new frames
+# (a walk cycle on the bike, no wheelies) take the standard table, which plays the same frames for riding about
+ANIMS_STANDARD = {'CyclingTriathleteM', 'CyclingTriathleteF'}
+
+
+def rmxp_frames(path):
+    sh = Image.open(P(path)).convert('RGBA')
+    cw, ch = sh.width // 4, sh.height // 4
+    def cell(row, col):
+        c = sh.crop((col * cw, row * ch, col * cw + cw, row * ch + ch))
+        out = Image.new('RGBA', (cw // 2, ch // 2), (0, 0, 0, 0))
+        pc, po = c.load(), out.load()
+        for y in range(out.height):
+            for x in range(out.width):
+                q = pc[x * 2, y * 2]
+                po[x, y] = q if q[3] >= 128 else (0, 0, 0, 0)
+        # bottom-centre in a 32x32 frame (a 2x cell of 64x64 is 32x32 already)
+        f = Image.new('RGBA', (32, 32), (0, 0, 0, 0))
+        f.paste(out, ((32 - out.width) // 2, 32 - out.height), out)
+        return f
+    S, W, N = 0, 1, 3
+    return [cell(r, c) for r, c in [(S, 0), (N, 0), (W, 0), (S, 1), (S, 3), (N, 1), (N, 3), (W, 1), (W, 3)]]
 
 
 def cell(fx, fy, dx, dy, mirror=False):
@@ -53,6 +84,8 @@ def cell(fx, fy, dx, dy, mirror=False):
 
 
 def frames(name):
+    if name in RMXP:
+        return rmxp_frames(RMXP[name])
     fx, fy = M[name][:2]
     if (fx, fy) in LAYOUT_B:
         g = lambda row, col: cell(fx, fy, col * 32, row * 32)
@@ -103,7 +136,7 @@ def main():
     rows = []
     for name in PEOPLE:
         pal_path, anims = cat.get(name, ('', ''))
-        want = 'sAnimTable_Nurse' if name.startswith('Nurse') else 'sAnimTable_Standard'
+        want = 'sAnimTable_Nurse' if name.startswith('Nurse') else 'sAnimTable_AcroBike' if name in ANIMS_STANDARD else 'sAnimTable_Standard'
         if anims != want or not pal_path.endswith('.pal'):
             print('SKIP', name, anims, pal_path)
             continue
@@ -125,8 +158,9 @@ def main():
         rows.append(name)
         print(name, len(f), 'frames,', len(set(p[:3] for p in strip.getdata() if p[3])), 'colours, palette', pal_path)
     hdr += ['', 'struct PrismPeopleSet', '{', '    const struct ObjectEventGraphicsInfo *own;',
-            '    const struct SpriteFrameImage *images;', '};', '', 'static const struct PrismPeopleSet sPrismPeople[] = {']
-    hdr += ['    {&gObjectEventGraphicsInfo_%s, sPrismPeopleTable_%s},' % (n, n) for n in rows]
+            '    const struct SpriteFrameImage *images;', '    const union AnimCmd *const *anims; // NULL: the person\'s own', '};', '', 'static const struct PrismPeopleSet sPrismPeople[] = {']
+    hdr += ['    {&gObjectEventGraphicsInfo_%s, sPrismPeopleTable_%s, %s},' % (n, n, 'sAnimTable_Standard' if n in ANIMS_STANDARD else 'NULL')
+            for n in rows]
     hdr += ['};', '', '// the person\'s own graphics info with the Black 2/White 2 frames (32x32), made once',
             'static struct ObjectEventGraphicsInfo sPrismPeopleInfo[ARRAY_COUNT(sPrismPeople)];',
             'static bool8 sPrismPeopleReady[ARRAY_COUNT(sPrismPeople)];', '',
@@ -139,7 +173,8 @@ def main():
             '            sPrismPeopleInfo[i].oam = &gObjectEventBaseOam_32x32;',
             '            sPrismPeopleInfo[i].subspriteTables = sOamTables_32x32;',
             '            sPrismPeopleInfo[i].images = sPrismPeople[i].images;',
-            '            sPrismPeopleInfo[i].compressed = FALSE;', '            sPrismPeopleReady[i] = TRUE;', '        }',
+            '            sPrismPeopleInfo[i].compressed = FALSE;',
+            '            if (sPrismPeople[i].anims != NULL)', '                sPrismPeopleInfo[i].anims = sPrismPeople[i].anims;', '            sPrismPeopleReady[i] = TRUE;', '        }',
             '        return &sPrismPeopleInfo[i];', '    }', '    return NULL;', '}', '']
     open(P('graphics/prism/ow/people/hicolor_list.txt'), 'w').write('\n'.join(lst) + '\n')
     open(P('src/data/object_events/prism_people_gfx.h'), 'w').write('\n'.join(hdr))
