@@ -53,6 +53,11 @@ STAIRS_BY_SET = {"gTileset_Cave": {0x204, 0x363}, "gTileset_MeteorFalls": {0x202
                  # 1F's grey General one - rerun for 336-341 379 380)
                  "gTileset_Lavaridge": {0x2AF, 0x0AF, 0x0CF}}
 STAIRS = STAIRS_BY_SET["gTileset_Cave"]
+# (Project QA 2026-12-03, Brennan's review part 2, Granite Cave B1F: "A" - its sandy slope (0x0E8, rows 9-10) made 3D.
+# The floors either side were one level - the slope the only way between them (the north part reached by its ladders
+# from B2F) - so the slope is a flight here: the north part a rock's height up, the slope a ramp down to the south.
+# voxel_relief.c lays no steps on it (not a stair tile): a slope. Rerun for 133 only.)
+STAIRS_BY_LAYOUT = {133: {0x0E8}}
 
 # Project QA 2026-12-03 (Brennan, the fixes page, Magma Hideout: "Fix door it's scrunched down", "Entrance is scrunched
 # down"): a doorway drawn in the rock's face, its arch (top) and its opening (bottom, the warp) - both passable, so
@@ -209,7 +214,8 @@ def build(entry, face_px, belt_px, edge_floor=False, doors_flat=False):
             if kind[(x, y)] == "F":
                 base[(x, y)] = None if (elev[i] == 0 and not blocked[i]) else level(elev[i])
     if entry["secondary_tileset"] in STAIRS_BY_SET:
-        base, stair_south = cave_levels(W, H, mt, elev, kind, face_px, STAIRS_BY_SET[entry["secondary_tileset"]])
+        base, stair_south = cave_levels(W, H, mt, elev, kind, face_px, STAIRS_BY_SET[entry["secondary_tileset"]]
+                                        | STAIRS_BY_LAYOUT.get(vrf.layout_index(entry["id"]), set()))
     else:
         stair_south = {}
     for (x, y), k in list(kind.items()):
