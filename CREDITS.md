@@ -165,3 +165,5 @@ This project follows the [all-contributors](https://github.com/all-contributors/
   Files: graphics/prism/sources/elite_four/.
 - Female Oinkologne shiny front, Unown F back / back shiny / front shiny: **Pokemon Showdown** sprite library
   (play.pokemonshowdown.com/sprites, Smogon's Black/White-style sprites). Files: graphics/prism/sources/missing/.
+- Unown F front (normal): Black/White sprite by **veekun**, from the Generation 9 Pack v3.3.8 (Pokemon Essentials),
+  shown at its own 96x96 size.
