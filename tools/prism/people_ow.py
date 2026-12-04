@@ -36,17 +36,44 @@ PEOPLE = ['Hiker', 'HikerFrlg', 'Sailor', 'SailorFrlg', 'Scientist1', 'Scientist
           'Policeman', 'BlackBelt', 'BlackBeltFrlg', 'Cook', 'Chef', 'WorkerM', 'Clerk', 'MartEmployee', 'OldMan', 'OldMan1',
           'OldMan2', 'OldWoman', 'OldWomanFrlg', 'Youngster', 'YoungsterFrlg', 'Lass', 'LassFrlg', 'Beauty', 'BeautyFrlg',
           'LittleBoy', 'LittleBoyFrlg', 'LittleGirl', 'LittleGirlFrlg', 'Nurse', 'NurseFrlg',
-          'Steven', 'SwimmerM', 'SwimmerF', 'SwimmerMWater', 'SwimmerFWater', 'CyclingTriathleteM', 'CyclingTriathleteF', 'Biker', 'Twin']
+          'Wallace', 'Brock', 'Red', 'Steven', 'SwimmerM', 'SwimmerF', 'SwimmerMWater', 'SwimmerFWater', 'CyclingTriathleteM', 'CyclingTriathleteF', 'Biker', 'Twin']
 LAYOUT_B = {(256, 384), (256, 192), (672, 512)}   # youngster, lass, black belt
 # Brennan 2026-12-03 day-9 answers 2 and 3 ("B"): sprites from RPG Maker 4x4 sheets drawn at 2x (rows face down / left /
 # right / up, columns stand / step / stand / step) - Steven: kleinstudio's "Kymotonian Steven complete" (DeviantArt,
 # sent by Brennan); swimmers in the water, cycling triathletes, biker, twin: DiegoWT's OW PACK v2.
 DW = 'graphics/prism/sources/sheets/1_DiegoWT_OW_PACK_v2/OW PACK/'
+LD7 = 'graphics/prism/sources/sheets/7_Leaders_from_Brennan/'
 RMXP = {'Steven': 'graphics/prism/sources/sheets/6_kleinstudio_Steven/kymotonian_steven_complete.png',
         'SwimmerMWater': DW + 'trSwimmer_M.png', 'SwimmerFWater': DW + 'trSwimmer_F.png',
         'SwimmerM': DW + 'trSwimmer_M.png', 'SwimmerF': DW + 'trSwimmer_F.png',   # (Hoenn's swimmers; the two above: Kanto's)
         'CyclingTriathleteM': DW + 'trCyclist_M.png', 'CyclingTriathleteF': DW + 'trCyclist_F.png',
-        'Biker': DW + 'trMotorcyclist.png', 'Twin': DW + 'trTwins.png'}
+        'Biker': DW + 'trMotorcyclist.png', 'Twin': DW + 'trTwins.png',
+        # Brennan 2026-12-03 22:47 (day-9 question 1, "you look up links ... i will provide them"): leaders' full sheets
+        'Wallace': LD7 + 'wallace_champion_purplezaffre.png',      # PurpleZaffre, "Commission - Champion Wallace"
+        'Brock': LD7 + 'brock_frlg_anime_zeekeer.png',             # zeekeer, Brock FRLG (anime) style overworld walking
+        'Red': LD7 + 'red_classic_bw_jikaroriginal.png'}           # jikaroriginal, "Red Classic Version Overworld BW"
+# Brennan 2026-12-03 day-9 note on the people: "the ones who do not change with the black/white toggle need a sprite so
+# that all npcs show as black/white", and 22:3x "Build my best matches": Claude's picks from DiegoWT's OW PACK v2 (complete
+# RPG Maker sets), by look (job, age, clothes, hair); the same sheet may stand for several of the game's people. Shown to
+# Brennan on the next review page. People with nothing close (Hoenn/Kanto story characters, Team Aqua/Magma, Frontier
+# Brains, Mauville's old men, special poses such as tubers in floats or sitting/lying people) keep today's sprite.
+BEST = {
+    'Boy1': 'NPC05', 'Boy': 'NPC07', 'Boy2': 'NPC21', 'Boy3': 'NPC23', 'Girl1': 'NPC45', 'Girl2': 'NPC13', 'Girl3': 'NPC46',
+    'RichBoy': 'trRichBoy', 'Woman1': 'NPC24', 'Woman1Frlg': 'NPC24', 'Woman2': 'trLady', 'Woman2Frlg': 'trLady',
+    'Woman3': 'trClerk_F', 'Woman3Frlg': 'trClerk_F', 'Woman4': 'NPC20', 'Woman5': 'NPC46_2', 'FatMan': 'NPC10',
+    'FatManFrlg': 'NPC10', 'BaldingMan': 'NPC30', 'PokefanF': 'trPokeFan_F', 'PokefanM': 'trPokeFan_M', 'Man1': 'NPC04',
+    'Man2': 'NPC25', 'Man3': 'NPC40', 'Man4': 'trClerk_M0', 'Man5': 'NPC44', 'Man': 'NPC01', 'ExpertM': 'NPC02',
+    'ExpertF': 'NPC03', 'HotSpringsOldWoman': 'NPC03', 'Camper': 'NPC17', 'CamperFrlg': 'NPC17', 'Picnicker': 'NPC16',
+    'PicnickerFrlg': 'NPC16', 'PsychicM': 'trPsychic_M', 'HexManiac': 'trPsychic_F', 'SchoolKidM': 'trSchoolKid_M',
+    'Maniac': 'NPC41', 'PokeManiacFrlg': 'NPC41', 'Fisherman': 'trFisher', 'Fisher': 'trFisher',
+    'RunningTriathleteM': 'trStriker', 'RunningTriathleteF': 'trBattleGirl', 'CrushGirl': 'trBattleGirl',
+    'ReporterM': 'NPC37', 'ReporterF': 'NPC20', 'Cameraman': 'NPC37', 'RooftopSaleWoman': 'trClerk_F', 'Artist': 'trArtist',
+    'DevonEmployee': 'trClerk_M1', 'RubySapphireLittleBoy': 'NPC09', 'WorkerF': 'trWorker_2', 'CooltrainerM': 'trAceTrainer_M',
+    'CooltrainerF': 'trAceTrainer_F', 'Captain': 'NPC38', 'Rocker': 'NPC35', 'GymGuy': 'NPC22',
+}
+for _n, _f in BEST.items():
+    RMXP.setdefault(_n, DW + _f + '.png')
+PEOPLE += [n for n in BEST if n not in PEOPLE]
 # the cycling triathletes ride with sAnimTable_AcroBike in the game; as people they only ride about, so their new frames
 # (a walk cycle on the bike, no wheelies) take the standard table, which plays the same frames for riding about
 ANIMS_STANDARD = {'CyclingTriathleteM', 'CyclingTriathleteF'}
@@ -57,12 +84,26 @@ def rmxp_frames(path):
     cw, ch = sh.width // 4, sh.height // 4
     def cell(row, col):
         c = sh.crop((col * cw, row * ch, col * cw + cw, row * ch + ch))
-        out = Image.new('RGBA', (cw // 2, ch // 2), (0, 0, 0, 0))
-        pc, po = c.load(), out.load()
+        pc = c.load()
+        # each cell's own 2x2 grid (jikaroriginal's Red: some cells sit one pixel off the sheet's grid): the phase where
+        # the most 2x2 blocks are one colour
+        def score(dx, dy):
+            n = 0
+            for y in range(dy, ch - 1, 2):
+                for x in range(dx, cw - 1, 2):
+                    if pc[x, y][3] and pc[x, y] == pc[x + 1, y] == pc[x, y + 1] == pc[x + 1, y + 1]:
+                        n += 1
+            return n
+        dx, dy = max(((a, b) for a in (0, 1) for b in (0, 1)), key=lambda t: score(*t))
+        out = Image.new('RGBA', ((cw - dx) // 2, (ch - dy) // 2), (0, 0, 0, 0))
+        po = out.load()
         for y in range(out.height):
             for x in range(out.width):
-                q = pc[x * 2, y * 2]
+                q = pc[dx + x * 2, dy + y * 2]
                 po[x, y] = q if q[3] >= 128 else (0, 0, 0, 0)
+        bb = out.getbbox()
+        if bb and (out.width > 32 or out.height > 32):
+            out = out.crop((max(0, (bb[0] + bb[2]) // 2 - 16), 0, max(0, (bb[0] + bb[2]) // 2 - 16) + 32, bb[3]))
         # bottom-centre in a 32x32 frame (a 2x cell of 64x64 is 32x32 already)
         f = Image.new('RGBA', (32, 32), (0, 0, 0, 0))
         f.paste(out, ((32 - out.width) // 2, 32 - out.height), out)

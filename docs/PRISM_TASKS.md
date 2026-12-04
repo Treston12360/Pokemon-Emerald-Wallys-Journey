@@ -454,4 +454,12 @@ own Gen 4/5-style art), asked whether the back pictures stay Showdown's (picture
   four items above; questions: (1) World Tournament leaders' B2W2 sprites A all / B Hoenn only / C none; (2) Steven
   (no north frames) keep today's / he sends a sheet; (3) swimmers, cyclists, biker, twins leave / look further;
   (4) Calem and Serena fishing keep today's / he sends sheets; (5) the B2W2 entities sheet's ripper for CREDITS.md.
-- Next: his day-9 answers, then the full check (P7).
+- **Day-9 answers (22:1x) done the same night:** Steven (kleinstudio's sheet he sent), swimmers/cyclists/biker/twin (DiegoWT),
+  leaders "Both" (asked in chat) - their B2W2 blocks have no north/step frames, so full sheets from Brennan: Wallace
+  (PurpleZaffre), Brock (zeekeer, FRLG anime style - GBA-sized 16x24), Red (jikaroriginal; cells lined up one by one) in;
+  Roxanne (joojishibuki), Giovanni (joojishibuki), Blue (oceanslugiaspirit's Gary), Lance (x-5-4-5-2) came as compressed
+  previews - originals needed (DeviantArt download needs his login). "All NPCs Black/White" + "Build my best matches":
+  60 more people from DiegoWT's pack by look (people_ow.py BEST). Fixed: hicolor.c table overflow (hang at start).
+  103 people swapped; 84 left (story characters, Aqua/Magma, Elite Four, Frontier Brains, Mauville's old men, special
+  poses, Kanto story people, the leaders above) - links to find, list in the next review.
+- Next: the leaders' originals and links for the 84; the full check (P7).
