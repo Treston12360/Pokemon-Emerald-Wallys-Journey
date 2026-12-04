@@ -41,12 +41,12 @@ t~dome_ace_tucker 80 80 1 0
 t~dragon_tamer 160 160 1 0
 t~elite_four_agatha_frlg 80 80 1 0
 t~elite_four_bruno_frlg 70 70 1 0
-t~elite_four_drake 80 80 1 0
-t~elite_four_glacia 80 80 1 0
+t~elite_four_drake 55 81 1 0
+t~elite_four_glacia 51 80 1 0
 t~elite_four_lance_frlg 38 82 1 0
 t~elite_four_lorelei_frlg 80 80 1 0
-t~elite_four_phoebe 80 80 1 0
-t~elite_four_sidney 44 70 1 0
+t~elite_four_phoebe 34 74 1 0
+t~elite_four_sidney 56 68 1 0
 t~engineer_frlg 80 80 1 0
 t~expert_f 160 160 1 0
 t~expert_m 160 160 1 0
