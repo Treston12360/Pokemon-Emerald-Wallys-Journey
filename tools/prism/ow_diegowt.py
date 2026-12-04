@@ -196,6 +196,10 @@ if teb:
 if sm:
     for folder, who, name in ((os.path.join(sm, 'pokemon_trainer_victor_by_diegowt_dmknht8'), 'Victor', 'victor'),
                               (os.path.join(sm, 'pokemon_trainer_gloria_by_diegowt_dmyv7wy'), 'Gloria', 'gloria')):
+        if not os.path.isdir(folder):
+            # Victor and Gloria are out of the Outfit Case (Brennan 2026-12-03 19:28) and their DiegoWT sheets are not in
+            # graphics/prism/sources/sheets: their strips already in graphics/prism/ow stay as they are.
+            continue
         d = os.path.join(out, name)
         os.makedirs(d, exist_ok=True)
         walk = Image.open(os.path.join(folder, 'trPlayer%s_Walk.png' % who)).convert('RGBA')
