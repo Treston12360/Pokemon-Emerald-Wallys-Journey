@@ -2391,3 +2391,10 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   Team Aqua one ("team magma, team aqua") and his deblur_sprites.py ("try using the below code if it helps with the
   jpeg/pngs for the problem ones"); 3: "6259, 6258, 6257, 6252, 6249 disregard them."; 4 B, "give me a list of what else
   is left in order for these."; notes: fishing "good now"; Tate/Liza "try making them just a bit smaller."; "gotcha".
+- 2026-12-04 13:12 (Project Prism) Brennan: make_land_swimmers.py "for brendan walking" (sic - the attachment is his
+  land-swimmer script), kleinstudio "Kymotonian Brendan Complete", "Pokemon Center upstairs receptionists (Teala and the
+  Cable Club receptionist) (second photo)" = The Spriters Resource B2W2 "Overworld Entities" sheet (asset 48049), "try
+  using that code (if it helps) and the 4th picture to build the missing swimmers by using the original palette and
+  outfit." Day-13 review: 1 B (walking sheet - sent), 2 A (his Aqua sheet is the grunt, PurpleZaffre's is Archie);
+  notes: Tate/Liza "their eyes look off, unless you can fix that. try fixing them if it doesnt work change them back to
+  before."; "use your sprite for magma and aqua its better disregard the code since its not better".

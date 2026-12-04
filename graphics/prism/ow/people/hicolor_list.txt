@@ -128,3 +128,6 @@ graphics/prism/ow/people/MagmaMemberF.png graphics/prism/ow/game/people/MagmaMem
 graphics/prism/ow/people/MagmaMemberM.png graphics/prism/ow/game/people/MagmaMemberM.png graphics/object_events/palettes/npc_2.pal
 graphics/prism/ow/people/AquaMemberM.png graphics/prism/ow/game/people/AquaMemberM.png graphics/object_events/palettes/npc_4.pal
 graphics/prism/ow/people/Wally.png graphics/prism/ow/game/people/Wally.png graphics/object_events/palettes/npc_1.pal
+graphics/prism/ow/people/RivalBrendanNormal.png graphics/prism/ow/game/people/RivalBrendanNormal.png graphics/object_events/palettes/brendan.pal
+graphics/prism/ow/people/SwimmerMLand.png graphics/prism/ow/game/people/SwimmerMLand.png graphics/object_events/palettes/npc_white.pal
+graphics/prism/ow/people/SwimmerFLand.png graphics/prism/ow/game/people/SwimmerFLand.png graphics/object_events/palettes/npc_blue.pal

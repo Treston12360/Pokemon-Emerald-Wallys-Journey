@@ -168,3 +168,7 @@ pixels untouched except where a sheet came saved as JPEG (cleaned: background of
 - **2026-12-04 (day-12):** **kleinstudio** - Wally ("Kymotonian Wally Complete"); Brendan ("Brendan Running", saved,
   not used yet - asked). Team Magma grunts (man, woman) and the Team Aqua grunt (man): Brennan's sheets (artists not
   named), cleaned from JPEG compression by tools/prism/jpeg_sheets.py. tools/prism/deblur_sprites.py: Brennan's script.
+- **2026-12-04 (day-13):** **kleinstudio** - rival Brendan walking ("Kymotonian Brendan Complete") with "Brendan
+  Running". Swimmers on land: built by tools/prism/land_swimmers.py from Brennan's body base (walk_body_base.png) and
+  DiegoWT's water swimmers' heads, the way of Brennan's make_land_swimmers.py. The Spriters Resource - Pokemon Black
+  2/White 2 "Overworld Entities" (asset 48049), saved for the Pokemon Center receptionists (asked which block).

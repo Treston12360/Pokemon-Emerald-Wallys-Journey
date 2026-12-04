@@ -256,6 +256,12 @@ static const u32 sPrismPeoplePic_AquaMemberM[] = INCGFX_U32("graphics/prism/ow/g
 static const struct SpriteFrameImage sPrismPeopleTable_AquaMemberM[] = {overworld_ascending_frames(sPrismPeoplePic_AquaMemberM, 4, 4)};
 static const u32 sPrismPeoplePic_Wally[] = INCGFX_U32("graphics/prism/ow/game/people/Wally.png", ".4bpp", "-mwidth 4 -mheight 4");
 static const struct SpriteFrameImage sPrismPeopleTable_Wally[] = {overworld_ascending_frames(sPrismPeoplePic_Wally, 4, 4)};
+static const u32 sPrismPeoplePic_RivalBrendanNormal[] = INCGFX_U32("graphics/prism/ow/game/people/RivalBrendanNormal.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_RivalBrendanNormal[] = {overworld_ascending_frames(sPrismPeoplePic_RivalBrendanNormal, 4, 4)};
+static const u32 sPrismPeoplePic_SwimmerMLand[] = INCGFX_U32("graphics/prism/ow/game/people/SwimmerMLand.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_SwimmerMLand[] = {overworld_ascending_frames(sPrismPeoplePic_SwimmerMLand, 4, 4)};
+static const u32 sPrismPeoplePic_SwimmerFLand[] = INCGFX_U32("graphics/prism/ow/game/people/SwimmerFLand.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_SwimmerFLand[] = {overworld_ascending_frames(sPrismPeoplePic_SwimmerFLand, 4, 4)};
 
 struct PrismPeopleSet
 {
@@ -392,6 +398,9 @@ static const struct PrismPeopleSet sPrismPeople[] = {
     {&gObjectEventGraphicsInfo_MagmaMemberM, sPrismPeopleTable_MagmaMemberM, NULL, FALSE},
     {&gObjectEventGraphicsInfo_AquaMemberM, sPrismPeopleTable_AquaMemberM, NULL, FALSE},
     {&gObjectEventGraphicsInfo_Wally, sPrismPeopleTable_Wally, NULL, FALSE},
+    {&gObjectEventGraphicsInfo_RivalBrendanNormal, sPrismPeopleTable_RivalBrendanNormal, NULL, FALSE},
+    {&gObjectEventGraphicsInfo_SwimmerMLand, sPrismPeopleTable_SwimmerMLand, NULL, FALSE},
+    {&gObjectEventGraphicsInfo_SwimmerFLand, sPrismPeopleTable_SwimmerFLand, NULL, FALSE},
 };
 
 // the person's own graphics info with the Black 2/White 2 frames (32x32), made once

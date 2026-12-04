@@ -67,8 +67,8 @@ RMXP = {'Steven': 'graphics/prism/sources/sheets/6_kleinstudio_Steven/kymotonian
         # day-11 answer 1 "B": IMG_6240 is Tate, IMG_6241 is Liza (PurpleZaffre); Birch: wolfang62 ("Birch - Sprite Overworld")
         'Tate': LD10 + 'tate_purplezaffre.png', 'Liza': LD10 + 'liza_purplezaffre.png',
         # Brennan 2026-12-04 12:44, "for brendan and wally" (in place of the big sheet, day-12 answer 1 C): kleinstudio's
-        # "Kymotonian Wally Complete" -> the Wally NPC; "Brendan Running" -> the rival Brendan NPC (running poses - asked)
-        'Wally': LD10 + 'wally_kymotonian_kleinstudio.png', 'RivalBrendanNormal': LD10 + 'brendan_running_kleinstudio.png'}
+        # "Kymotonian Wally Complete" -> the Wally NPC
+        'Wally': LD10 + 'wally_kymotonian_kleinstudio.png'}   # Brendan: WALK_RUN below
 # Brennan 2026-12-03 23:21: 1x RPG Maker sheets (4 columns stand/step/stand/step of 32x48, rows S, W, E, N) whose people
 # are taller than 32 (40-42 px): Winona and Tate (aveontrainer, "Winona" / "Tate") - drawn in 64x64 frames at their own
 # size, not shrunk (BIG); Liza: no sheet, keeps today's
@@ -84,12 +84,15 @@ CELLS1X_UNUSED = {'Brawly': (LD7 + 'brawly_gen4_brawlzilla.png',
 GRID35 = {'NinjaBoy': (LD10 + 'ninja_trainers_akizakura16.png', 0), 'Channeler': (LD10 + 'ninja_trainers_akizakura16.png', 141)}
 # Brennan 2026-12-04 (day-11 answers 4 and 5): JPEG sheets made into clean PNG strips by tools/prism/jpeg_sheets.py
 # (9 frames of 32x32 in the game's order): Brock (his IMG_6250, in place of zeekeer's), Team Rocket grunts (IMG_6262)
-STRIP9 = {n: LD10 + 'clean/%s.png' % n for n in ('Brock', 'RocketM', 'RocketF', 'MagmaMemberF', 'MagmaMemberM', 'AquaMemberM')}
+STRIP9 = {n: LD10 + 'clean/%s.png' % n for n in ('Brock', 'RocketM', 'RocketF', 'MagmaMemberF', 'MagmaMemberM', 'AquaMemberM',
+                                                   'SwimmerMLand', 'SwimmerFLand')}
+# (swimmers on land: tools/prism/land_swimmers.py - Brennan 2026-12-04 13:12, his make_land_swimmers.py's way + his body base)
 # (Magma and Aqua grunts: Brennan 2026-12-04 12:44, "team magma, team aqua" - see jpeg_sheets.py teams())
-# Brennan 2026-12-04 (day-12 note on Tate and Liza: "try making them just a bit smaller"): drawn from the 2x sheet at a
-# smaller height (pixels) - each 2x cell scaled down with an area filter, every pixel snapped back to the sheet's own
-# colours (no new colours), placed bottom-centred so the feet stay put. 23 = Roxanne's and Norman's height (they were 26).
-SHRINK = {'Tate': 25, 'Liza': 25}   # 25 at 2x-cell measure gives 23 px drawn
+# Brennan 2026-12-04 (day-12 note on Tate and Liza: "try making them just a bit smaller"; day-13: "their eyes look off,
+# unless you can fix that. try fixing them if it doesnt work change them back to before."): the day-12 way (area filter)
+# blurred the eyes. Now 2 whole rows come out of the normal frames - one in the hair (top 35%), one in the lower body
+# (60-90%), each the row most like the row above it - so the face's pixels are untouched. 26 px -> 24 px.
+SHRINK = {'Tate': 2, 'Liza': 2}   # rows taken out (ROWCUT)
 CELLS1X = {}   # brawlzilla's Brawly replaced by PurpleZaffre's (2026-12-04)
 BIG = set(RMXP1X)
 # 1x sheets of 32x32 cells, 3 columns (stand, step, step), rows by direction: Lance (x-5-4-5-2, "Lance Overworld Sprite
@@ -126,8 +129,11 @@ for _n, _f in BEST.items():
     RMXP.setdefault(_n, DW + _f + '.png')
 PEOPLE += [n for n in BEST if n not in PEOPLE]
 PEOPLE += ['Brawly', 'Flannery', 'Juan', 'Winona', 'Norman', 'Wattson', 'Archie', 'Maxie', 'Lorelei', 'ProfBirch', 'Tate', 'Liza', 'NinjaBoy', 'Channeler', 'RocketM', 'RocketF', 'MagmaMemberF', 'MagmaMemberM', 'AquaMemberM', 'Wally']
-# RivalBrendanNormal: not yet - his graphics have 18 frames (walking + running, sAnimTable_BrendanMayNormal) and the sheet
-# Brennan sent is running poses only; asked on the day-13 review whether it fills both or a walking sheet comes
+# Rival Brendan: his graphics have 18 frames - walking (0-8) and running (9-17, same order), sAnimTable_BrendanMayNormal.
+# Brennan 2026-12-04 13:12, "for brendan walking": kleinstudio "Kymotonian Brendan Complete" (walking) + "Brendan Running"
+WALK_RUN = {'RivalBrendanNormal': (LD10 + 'brendan_kymotonian_kleinstudio.png', LD10 + 'brendan_running_kleinstudio.png')}
+PEOPLE += list(WALK_RUN)
+PEOPLE += ['SwimmerMLand', 'SwimmerFLand']
 # the cycling triathletes ride with sAnimTable_AcroBike in the game; as people they only ride about, so their new frames
 # (a walk cycle on the bike, no wheelies) take the standard table, which plays the same frames for riding about
 ANIMS_STANDARD = {'CyclingTriathleteM', 'CyclingTriathleteF'}
@@ -159,6 +165,27 @@ def rmxp1x_frames(path):
         return f
     S, W, N = 0, 1, 3
     return [cell(r, c) for r, c in [(S, 0), (N, 0), (W, 0), (S, 1), (S, 3), (N, 1), (N, 3), (W, 1), (W, 3)]]
+
+
+def rowcut_frames(frames):
+    out = []
+    for f in frames:
+        px = f.load()
+        bb = f.getbbox()
+        top, bot = bb[1], bb[3]
+        h = bot - top
+        def diff(y):
+            return sum(1 for x in range(32) if px[x, y] != px[x, y - 1])
+        bands = [(top + 1, top + h * 35 // 100), (top + h * 60 // 100, top + h * 90 // 100)]
+        cut = [min(range(a, b), key=lambda y: (diff(y), y)) for a, b in bands]
+        rows = [y for y in range(32) if y not in cut]
+        g = Image.new('RGBA', (32, 32), (0, 0, 0, 0))
+        gp = g.load()
+        for i, y in enumerate(rows):   # rows move down so the feet stay on the bottom
+            for x in range(32):
+                gp[x, i + len(cut)] = px[x, y]
+        out.append(g)
+    return out
 
 
 def shrink_frames(path, target):
@@ -235,8 +262,10 @@ def cell(fx, fy, dx, dy, mirror=False):
 
 
 def frames(name):
+    if name in WALK_RUN:
+        return rmxp_frames(WALK_RUN[name][0]) + rmxp_frames(WALK_RUN[name][1])
     if name in SHRINK:
-        return shrink_frames(RMXP[name], SHRINK[name])
+        return rowcut_frames(rmxp_frames(RMXP[name]))
     if name in RMXP1X:
         return rmxp1x_frames(RMXP1X[name])
     if name in CELLS1X:
@@ -300,7 +329,8 @@ def main():
     rows = []
     for name in PEOPLE:
         pal_path, anims = cat.get(name, ('', ''))
-        want = 'sAnimTable_Nurse' if name.startswith('Nurse') else 'sAnimTable_AcroBike' if name in ANIMS_STANDARD else 'sAnimTable_Standard'
+        want = 'sAnimTable_Nurse' if name.startswith('Nurse') else 'sAnimTable_AcroBike' if name in ANIMS_STANDARD else \
+            'sAnimTable_BrendanMayNormal' if name in WALK_RUN else 'sAnimTable_Standard'
         if anims != want or not pal_path.endswith('.pal'):
             print('SKIP', name, anims, pal_path)
             continue

@@ -500,3 +500,10 @@ own Gen 4/5-style art), asked whether the back pictures stay Showdown's (picture
   (walking + running) and the sheet is running only - asked. Brennan's deblur_sprites.py compared with jpeg_clean.py
   (his leaves a white JPEG fringe; same idea otherwise). IMG_6259/6258/6257/6252/6249 removed ("disregard them").
   126 people. Ordered list of the rest on the day-13 review.
+- 2026-12-04 day-13 round: rival Brendan swapped with all 18 frames (WALK_RUN: walking sheet + running sheet; anims
+  sAnimTable_BrendanMayNormal allowed) - checked in game (Brendan's room, flags 760/745 cleared by the test). Swimmers on
+  land: tools/prism/land_swimmers.py (body shrunk 36 -> 26 px with palette snap; neck found per frame; water-swimmer head
+  cut at the water line; skin and outfit from the water swimmer's palette). Brennan's make_land_swimmers.py kept: as
+  written it put the heads in the wrong place (top-48% head crop; 30x40 cells). Tate/Liza: ROWCUT (2 whole rows out of
+  the normal frames, hair and lower body) instead of the area filter - eyes untouched. Receptionists: candidate (white cap,
+  green dress) asked before building. 129 people.
