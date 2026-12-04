@@ -2406,3 +2406,5 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   "The Teachy TV Host - TV Reporter / Announcer from 2nd picture". "The Two Deliverymen - Mystery Gift Deliveryman (plus
   the Clerk / Postman variant for the second courier)". "The Union Room Attendant - Pokemon Center Upstairs Union Room /
   Wi-Fi Club Receptionist". "Leaf - 3rd picture." 13:32: "give me a review after those things i had with my last message."
+- 2026-12-04 14:02 (Project Prism) Brennan: a sheet signed "ecto" - "Teachy TV Host"; "overlook the review, let me know
+  what else is left".

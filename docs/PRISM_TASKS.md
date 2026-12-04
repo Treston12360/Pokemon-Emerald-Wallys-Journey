@@ -518,3 +518,6 @@ own Gen 4/5-style art), asked whether the back pictures stay Showdown's (picture
   whether she is right and whether Teala / Cable Club / Union Room receptionists get her too. Leaf: Brennan's sheet
   (RMXP 2x). Quinty Plump takes sAnimTable_Standard with 9 frames. Asked first: Teachy TV host (no reporter found in the
   BW sheet), the FRLG deliveryman ("Clerk / Postman variant"). 140 people.
+- 2026-12-04 14:02: Teachy TV host from Brennan's sheet (ecto): the 2x set halved, checkerboard and shadow off by a fill
+  from the cell edges; no side frames on the sheet, so west shows her front. 141 people. Brennan: "overlook the review" -
+  questions 2 (FRLG deliveryman) and 3 (counter lady for Teala / receptionists) still open.

@@ -284,6 +284,8 @@ static const u32 sPrismPeoplePic_MysteryEventDeliveryman[] = INCGFX_U32("graphic
 static const struct SpriteFrameImage sPrismPeopleTable_MysteryEventDeliveryman[] = {overworld_ascending_frames(sPrismPeoplePic_MysteryEventDeliveryman, 4, 4)};
 static const u32 sPrismPeoplePic_Leaf[] = INCGFX_U32("graphics/prism/ow/game/people/Leaf.png", ".4bpp", "-mwidth 4 -mheight 4");
 static const struct SpriteFrameImage sPrismPeopleTable_Leaf[] = {overworld_ascending_frames(sPrismPeoplePic_Leaf, 4, 4)};
+static const u32 sPrismPeoplePic_TeachyTVHost[] = INCGFX_U32("graphics/prism/ow/game/people/TeachyTVHost.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_TeachyTVHost[] = {overworld_ascending_frames(sPrismPeoplePic_TeachyTVHost, 4, 4)};
 
 struct PrismPeopleSet
 {
@@ -434,6 +436,7 @@ static const struct PrismPeopleSet sPrismPeople[] = {
     {&gObjectEventGraphicsInfo_UnionRoomAttendant, sPrismPeopleTable_UnionRoomAttendant, NULL, FALSE},
     {&gObjectEventGraphicsInfo_MysteryEventDeliveryman, sPrismPeopleTable_MysteryEventDeliveryman, NULL, FALSE},
     {&gObjectEventGraphicsInfo_Leaf, sPrismPeopleTable_Leaf, NULL, FALSE},
+    {&gObjectEventGraphicsInfo_TeachyTVHost, sPrismPeopleTable_TeachyTVHost, NULL, FALSE},
 };
 
 // the person's own graphics info with the Black 2/White 2 frames (32x32), made once

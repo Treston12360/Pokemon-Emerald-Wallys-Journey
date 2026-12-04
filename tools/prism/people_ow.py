@@ -279,6 +279,39 @@ def sitting_boy():
 
 
 PEOPLE += list(OLD_TINT) + ['OldManLyingDown', 'SittingBoy'] + list(BWF2) + list(BWF3) + ['Leaf']
+# Brennan 2026-12-04 14:02, "Teachy TV Host": ecto's sheet (signed "ecto") - a 2x "32-bit" set (4 columns x 2 rows of 64x64
+# over a grey checkerboard: south stand, step, stand, step; north the same) and a 16-colour copy. The 2x set halved;
+# the checkerboard taken off by a fill from each cell's edge (her grey shirt keeps its pixels); the drop shadow too.
+# The sheet has no side frames: facing west shows her front until there is a side view.
+TVHOST = LD14 + 'teachy_tv_host_ecto.png'
+
+
+def tvhost_frames():
+    sh = Image.open(P(TVHOST)).convert('RGBA')
+
+    def cell(col, row):
+        c = sh.crop((96 + col * 64, row * 64, 160 + col * 64, 64 + row * 64)).resize((32, 32), Image.NEAREST)
+        px = c.load()
+        bg = lambda q: px[q][3] < 255 or px[q][:3] in ((128, 128, 128), (191, 191, 191))
+        st = [(x, y) for x in range(32) for y in (0, 31)] + [(x, y) for y in range(32) for x in (0, 31)]
+        st = [q for q in st if bg(q)]
+        seen = set(st)
+        while st:
+            x, y = st.pop()
+            for q in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                if 0 <= q[0] < 32 and 0 <= q[1] < 32 and q not in seen and bg(q):
+                    seen.add(q); st.append(q)
+        for q in seen:
+            px[q] = (0, 0, 0, 0)
+        out = Image.new('RGBA', (32, 32), (0, 0, 0, 0))
+        bb = c.getbbox()
+        out.paste(c.crop(bb), (bb[0], 32 - (bb[3] - bb[1])))       # feet on the frame's bottom row
+        return out
+    S, N = 0, 1
+    return [cell(0, S), cell(0, N), cell(0, S), cell(1, S), cell(3, S), cell(1, N), cell(3, N), cell(1, S), cell(3, S)]
+
+
+PEOPLE += ['TeachyTVHost']
 # the cycling triathletes ride with sAnimTable_AcroBike in the game; as people they only ride about, so their new frames
 # (a walk cycle on the bike, no wheelies) take the standard table, which plays the same frames for riding about
 ANIMS_STANDARD = {'CyclingTriathleteM': 'sAnimTable_AcroBike', 'CyclingTriathleteF': 'sAnimTable_AcroBike',
@@ -408,6 +441,8 @@ def cell(fx, fy, dx, dy, mirror=False):
 
 
 def frames(name):
+    if name == 'TeachyTVHost':
+        return tvhost_frames()
     if name == 'OldManLyingDown':
         return lying_old_man()
     if name == 'SittingBoy':

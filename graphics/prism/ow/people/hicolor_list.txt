@@ -142,3 +142,4 @@ graphics/prism/ow/people/SittingBoy.png graphics/prism/ow/game/people/SittingBoy
 graphics/prism/ow/people/UnionRoomAttendant.png graphics/prism/ow/game/people/UnionRoomAttendant.png graphics/object_events/palettes/npc_3.pal
 graphics/prism/ow/people/MysteryEventDeliveryman.png graphics/prism/ow/game/people/MysteryEventDeliveryman.png graphics/object_events/palettes/npc_1.pal
 graphics/prism/ow/people/Leaf.png graphics/prism/ow/game/people/Leaf.png graphics/object_events/palettes/red_leaf.pal
+graphics/prism/ow/people/TeachyTVHost.png graphics/prism/ow/game/people/TeachyTVHost.png graphics/object_events/palettes/npc_white.pal

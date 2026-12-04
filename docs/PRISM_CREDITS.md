@@ -176,3 +176,4 @@ pixels untouched except where a sheet came saved as JPEG (cleaned: background of
   (ripped by **Barubary**, "No need for credit, but don't claim as your own") - the bald old man (Mauville's five old
   men and Quinty Plump, tinted; the old man lying down), the deliveryman, the Pokemon Center counter lady. Leaf: Brennan's
   sheet (artist not named). Sitting boy: Brennan's make_bw_sitting_boy.py on the Black 2/White 2 youngster.
+- **2026-12-04 14:02:** **ecto** - the Teachy TV host (Brennan's sheet, signed "ecto").
