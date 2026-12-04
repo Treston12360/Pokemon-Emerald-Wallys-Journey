@@ -45,3 +45,11 @@ graphics/prism/ow/gloria/normal.png      graphics/prism/ow/game/gloria/normal.pn
 graphics/prism/ow/calem/normal.png       graphics/prism/ow/game/calem/normal.png       graphics/prism/ow/calem/normal.pal
 graphics/prism/ow/calem/mach_bike.png    graphics/prism/ow/game/calem/mach_bike.png    graphics/prism/ow/calem/mach_bike.pal
 graphics/prism/ow/serena/normal.png      graphics/prism/ow/game/serena/normal.png      graphics/prism/ow/serena/normal.pal
+graphics/prism/ow/nate/fishing.png        graphics/prism/ow/game/nate/fishing.png        graphics/prism/ow/nate/fishing.pal
+graphics/prism/ow/rosa/fishing.png        graphics/prism/ow/game/rosa/fishing.png        graphics/prism/ow/rosa/fishing.pal
+graphics/prism/ow/hilbert/fishing.png     graphics/prism/ow/game/hilbert/fishing.png     graphics/prism/ow/hilbert/fishing.pal
+graphics/prism/ow/hilda/fishing.png       graphics/prism/ow/game/hilda/fishing.png       graphics/prism/ow/hilda/fishing.pal
+graphics/prism/ow/elio/fishing.png        graphics/prism/ow/game/elio/fishing.png        graphics/prism/ow/elio/fishing.pal
+graphics/prism/ow/selene/fishing.png      graphics/prism/ow/game/selene/fishing.png      graphics/prism/ow/selene/fishing.pal
+graphics/prism/ow/lucas/fishing.png       graphics/prism/ow/game/lucas/fishing.png       graphics/prism/ow/lucas/fishing.pal
+graphics/prism/ow/dawn/fishing.png        graphics/prism/ow/game/dawn/fishing.png        graphics/prism/ow/dawn/fishing.pal

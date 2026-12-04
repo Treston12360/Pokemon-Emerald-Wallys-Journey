@@ -440,4 +440,8 @@ own Gen 4/5-style art), asked whether the back pictures stay Showdown's (picture
 - Fast test runs: tools/prism/tests/run_fast.sh with run3d_fast.sh and QA_TESTWIN=WJPC_X=1 - only the winshots are drawn
   (software OpenGL takes seconds a frame at 1080p with 4x anti-aliasing): a whole test in ~35 s. Brennan's own save and
   settings (from his game folder, not in git) are the test save.
-- Next: fishing with the DS frames (day-7 Q1 "B"), Black 2/White 2 look-alikes for other people (Q2 "B"), the full check.
+- **Fishing with the DS frames (day-7 Q1 "B"): done** for Nate, Rosa, Hilbert, Hilda, Elio, Selene, Lucas, Dawn
+  (tools/prism/ow_fishing.py; 64x64 frames, feet where the standing frame's are). Checked in the Windows game at Route
+  117's pond with Brennan's save, all eight, Now vs Black-White. Calem and Serena: no fishing frames exist in tebited15's
+  sheets - their fishing stays today's (to tell Brennan).
+- Next: Black 2/White 2 look-alikes for other people (Q2 "B"), the full check.

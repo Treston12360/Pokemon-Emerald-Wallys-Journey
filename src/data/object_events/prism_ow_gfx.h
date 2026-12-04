@@ -52,6 +52,15 @@ static const u16 sPrismOwPal_GloriaNormal[] = INCGFX_U16("graphics/prism/ow/glor
 static const u16 sPrismOwPal_CalemNormal[] = INCGFX_U16("graphics/prism/ow/calem/normal.pal", ".gbapal");
 static const u16 sPrismOwPal_CalemMachBike[] = INCGFX_U16("graphics/prism/ow/calem/mach_bike.pal", ".gbapal");
 static const u16 sPrismOwPal_SerenaNormal[] = INCGFX_U16("graphics/prism/ow/serena/normal.pal", ".gbapal");
+// fishing (Brennan 2026-12-03, day-7 question 1 "B"): the DS frames in 64x64 frames (tools/prism/ow_fishing.py)
+static const u16 sPrismOwPal_NateFishing[] = INCGFX_U16("graphics/prism/ow/nate/fishing.pal", ".gbapal");
+static const u16 sPrismOwPal_RosaFishing[] = INCGFX_U16("graphics/prism/ow/rosa/fishing.pal", ".gbapal");
+static const u16 sPrismOwPal_HilbertFishing[] = INCGFX_U16("graphics/prism/ow/hilbert/fishing.pal", ".gbapal");
+static const u16 sPrismOwPal_HildaFishing[] = INCGFX_U16("graphics/prism/ow/hilda/fishing.pal", ".gbapal");
+static const u16 sPrismOwPal_ElioFishing[] = INCGFX_U16("graphics/prism/ow/elio/fishing.pal", ".gbapal");
+static const u16 sPrismOwPal_SeleneFishing[] = INCGFX_U16("graphics/prism/ow/selene/fishing.pal", ".gbapal");
+static const u16 sPrismOwPal_LucasFishing[] = INCGFX_U16("graphics/prism/ow/lucas/fishing.pal", ".gbapal");
+static const u16 sPrismOwPal_DawnFishing[] = INCGFX_U16("graphics/prism/ow/dawn/fishing.pal", ".gbapal");
 
 static const u32 sPrismPic_NateNormal[] = INCGFX_U32("graphics/prism/ow/game/nate/normal.png", ".4bpp", "-mwidth 4 -mheight 4");
 static const u32 sPrismPic_NateMachBike[] = INCGFX_U32("graphics/prism/ow/game/nate/mach_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
@@ -90,6 +99,14 @@ static const u32 sPrismPic_GloriaNormal[] = INCGFX_U32("graphics/prism/ow/game/g
 static const u32 sPrismPic_CalemNormal[] = INCGFX_U32("graphics/prism/ow/game/calem/normal.png", ".4bpp", "-mwidth 4 -mheight 4");
 static const u32 sPrismPic_CalemMachBike[] = INCGFX_U32("graphics/prism/ow/game/calem/mach_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
 static const u32 sPrismPic_SerenaNormal[] = INCGFX_U32("graphics/prism/ow/game/serena/normal.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u32 sPrismPic_NateFishing[] = INCGFX_U32("graphics/prism/ow/game/nate/fishing.png", ".4bpp", "-mwidth 8 -mheight 8");
+static const u32 sPrismPic_RosaFishing[] = INCGFX_U32("graphics/prism/ow/game/rosa/fishing.png", ".4bpp", "-mwidth 8 -mheight 8");
+static const u32 sPrismPic_HilbertFishing[] = INCGFX_U32("graphics/prism/ow/game/hilbert/fishing.png", ".4bpp", "-mwidth 8 -mheight 8");
+static const u32 sPrismPic_HildaFishing[] = INCGFX_U32("graphics/prism/ow/game/hilda/fishing.png", ".4bpp", "-mwidth 8 -mheight 8");
+static const u32 sPrismPic_ElioFishing[] = INCGFX_U32("graphics/prism/ow/game/elio/fishing.png", ".4bpp", "-mwidth 8 -mheight 8");
+static const u32 sPrismPic_SeleneFishing[] = INCGFX_U32("graphics/prism/ow/game/selene/fishing.png", ".4bpp", "-mwidth 8 -mheight 8");
+static const u32 sPrismPic_LucasFishing[] = INCGFX_U32("graphics/prism/ow/game/lucas/fishing.png", ".4bpp", "-mwidth 8 -mheight 8");
+static const u32 sPrismPic_DawnFishing[] = INCGFX_U32("graphics/prism/ow/game/dawn/fishing.png", ".4bpp", "-mwidth 8 -mheight 8");
 
 // frame tables: the same frames as the outfits' own (src/data/object_events/wj_outfit_gfx.h), 32x32 each
 #define PRISM_OW_TABLES(Name)                                                                                            \
@@ -115,6 +132,9 @@ static const struct SpriteFrameImage sPrismPicTable_##Name##Surfing[] = {       
 };                                                                                                                       \
 static const struct SpriteFrameImage sPrismPicTable_##Name##FieldMove[] = {                                             \
     overworld_ascending_frames(sPrismPic_##Name##FieldMove, 4, 4),                                                       \
+};                                                                                                                       \
+static const struct SpriteFrameImage sPrismPicTable_##Name##Fishing[] = {                                               \
+    overworld_ascending_frames(sPrismPic_##Name##Fishing, 8, 8),                                                         \
 };
 
 PRISM_OW_TABLES(Nate)
@@ -202,21 +222,55 @@ PRISM_OW_INFO(CalemMachBike, sPrismPicTable_CalemMachBike, sAnimTable_Standard, 
 PRISM_OW_INFO(SerenaNormal, sPrismPicTable_SerenaNormal, sAnimTable_BrendanMayNormal, TRACKS_FOOT)
 #undef PRISM_OW_INFO
 
+// Fishing: 64x64 frames (the DS's rod and line reach past a 32x32 frame); the standing figure sits bottom-centre, where
+// the game puts a 32x32 frame's bottom (a 64x64 object event sprite's bottom is a 32x32 one's bottom), so the feet stay
+// on the same spot. The game's own fishing animations (sAnimTable_Fishing: west 0-3, north 4-7, south 8-11).
+#define PRISM_OW_FISH_INFO(Name)                                                                                         \
+static const struct ObjectEventGraphicsInfo sPrismGfxInfo_##Name##Fishing = {                                           \
+    .tileTag = TAG_NONE,                                                                                                 \
+    .paletteTag = OBJ_EVENT_PAL_TAG_WJ_PLAYER,                                                                           \
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_BRIDGE_REFLECTION,                                                         \
+    .size = 2048,                                                                                                        \
+    .width = 64,                                                                                                         \
+    .height = 64,                                                                                                        \
+    .paletteSlot = PALSLOT_PLAYER,                                                                                       \
+    .shadowSize = SHADOW_SIZE_M,                                                                                         \
+    .inanimate = FALSE,                                                                                                  \
+    .compressed = FALSE,                                                                                                 \
+    .tracks = TRACKS_FOOT,                                                                                               \
+    .oam = &gObjectEventBaseOam_64x64,                                                                                   \
+    .subspriteTables = sOamTables_64x64,                                                                                 \
+    .anims = sAnimTable_Fishing,                                                                                         \
+    .images = sPrismPicTable_##Name##Fishing,                                                                            \
+};
+PRISM_OW_FISH_INFO(Nate)
+PRISM_OW_FISH_INFO(Rosa)
+PRISM_OW_FISH_INFO(Hilbert)
+PRISM_OW_FISH_INFO(Hilda)
+PRISM_OW_FISH_INFO(Elio)
+PRISM_OW_FISH_INFO(Selene)
+PRISM_OW_FISH_INFO(Lucas)
+PRISM_OW_FISH_INFO(Dawn)
+#undef PRISM_OW_FISH_INFO
+
 // The Black-White picture for this outfit and action, its palette and each palette slot's Outfit Case layer (so
 // src/wj_outfit.c recolours it with the colours picked, like the outfit's own); NULL = none (the outfit's own is used:
-// acro bike, fishing, watering, decorating, and every other outfit for now).
+// acro bike, watering, decorating, Calem's and Serena's fishing, and every other outfit for now).
 struct PrismOwSet
 {
     u8 outfit;
-    const struct ObjectEventGraphicsInfo *info[4];
-    const u16 *pal[4];
-    const u8 *layers[4];
+    const struct ObjectEventGraphicsInfo *info[5];
+    const u16 *pal[5];
+    const u8 *layers[5];
 };
 
 #define PRISM_OW_SET(OUTFIT, Name) {OUTFIT,                                                                              \
-    {&sPrismGfxInfo_##Name##Normal, &sPrismGfxInfo_##Name##MachBike, &sPrismGfxInfo_##Name##Surfing, &sPrismGfxInfo_##Name##FieldMove}, \
-    {sPrismOwPal_##Name##Normal, sPrismOwPal_##Name##MachBike, sPrismOwPal_##Name##Surfing, sPrismOwPal_##Name##FieldMove},           \
-    {sPrismOwLayers_##Name##Normal, sPrismOwLayers_##Name##MachBike, sPrismOwLayers_##Name##Surfing, sPrismOwLayers_##Name##FieldMove}}
+    {&sPrismGfxInfo_##Name##Normal, &sPrismGfxInfo_##Name##MachBike, &sPrismGfxInfo_##Name##Surfing, &sPrismGfxInfo_##Name##FieldMove, \
+     &sPrismGfxInfo_##Name##Fishing},                                                                                    \
+    {sPrismOwPal_##Name##Normal, sPrismOwPal_##Name##MachBike, sPrismOwPal_##Name##Surfing, sPrismOwPal_##Name##FieldMove,             \
+     sPrismOwPal_##Name##Fishing},                                                                                       \
+    {sPrismOwLayers_##Name##Normal, sPrismOwLayers_##Name##MachBike, sPrismOwLayers_##Name##Surfing, sPrismOwLayers_##Name##FieldMove, \
+     sPrismOwLayers_##Name##Fishing}}
 
 static const struct PrismOwSet sPrismOwSets[] = {
     PRISM_OW_SET(WJ_OUTFIT_NATE, Nate),
@@ -245,6 +299,7 @@ const struct ObjectEventGraphicsInfo *Prism_OwGfxInfo(u32 outfit, u32 slot, cons
     case WJ_OUTFIT_GFX_MACH_BIKE: strip = 1; break;
     case WJ_OUTFIT_GFX_SURFING: strip = 2; break;
     case WJ_OUTFIT_GFX_FIELD_MOVE: strip = 3; break;
+    case WJ_OUTFIT_GFX_FISHING: strip = 4; break; // (Calem and Serena: none - today's fishing sprite)
     default: return NULL;
     }
     for (u32 i = 0; i < ARRAY_COUNT(sPrismOwSets); i++)

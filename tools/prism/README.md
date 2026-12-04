@@ -342,3 +342,18 @@ in the recoloured 16 colours).
   src/platform/sound_mixer.c plays 16-bit samples (WaveData.type 0x5316). Test aids: WJPC_PRISM_CRIES_DIR=folder,
   WJPC_PRISM_LOG=1 (prism_cries.log in the game folder: each cry asked for), WJPC_AUDIO_DUMP=file (the mixer's output,
   f32 stereo 42060 Hz) - tests/runc.sh.
+
+## P5 fishing - ow_fishing.py (Brennan 2026-12-03, day-7 question 1: "B")
+    python3 -I tools/prism/ow_fishing.py graphics/prism/sources/sheets graphics/prism/ow [--report]
+    python3 tools/pc/hicolor.py graphics/hicolor/list.txt graphics/prism/ow/hicolor_list.txt
+    python3 -I tools/prism/ow_layers.py .
+Writes graphics/prism/ow/<outfit>/fishing.png (12 frames of 64x64: west 0-3, north 4-7, south 8-11, rod raised -> line
+out), fishing.pal and the stand-in graphics/prism/ow/game/<outfit>/fishing.png for Nate, Rosa (DiegoWT B2W2), Hilbert,
+Hilda (Black/White's own sheet; up = cells 9, 0, 10, 11), Elio, Selene (DiegoWT Sun/Moon), Lucas, Dawn (Zygoat's Platinum
+sets). RPG Maker sheets: frame k = column 3 - k (Essentials casts columns 3 -> 0). Each direction is lined up with the
+outfit's standing frame (the offset where most opaque pixels match), standing 32x32 frame bottom-centre in the 64x64 one -
+a 64x64 object event's bottom is where a 32x32 one's is, so the feet do not move. The line's tip below the feet (facing
+down) is cut at the feet, as today's fishing sprite is (the 3D card ends at the feet anyway). Calem and Serena: no fishing
+frames - today's sprite. Game side: src/data/object_events/prism_ow_gfx.h (sPrismGfxInfo_<Name>Fishing, 64x64,
+sAnimTable_Fishing), strip 4 of Prism_OwGfxInfo. New assets need building first (see "P5 overworld outfits").
+Test: tests/t_fish_outfit.txt (OUTFIT = the outfit number; Route 117's pond edge, facing west, `state fish 2`).
