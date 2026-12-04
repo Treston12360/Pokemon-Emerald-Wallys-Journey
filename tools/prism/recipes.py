@@ -210,3 +210,210 @@ if __name__ == '__main__':
     tubers()
     contest_judge()
     scott()
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Brennan 2026-12-04 15:42 / 15:43: Glacia, Drake and the Battle Frontier Brains, each "spliced" onto a Black/White base
+# and recoloured with his colours. Parts are picked by the base's own colours, and where a colour is used both on the
+# head and the body, by where it is: the head is the top 62% of the person, the body the rest, the trousers the two rows
+# above the feet. On the head, pixels between the face's first and last skin pixel on each row are never touched (eyes).
+# His colours are the main shade of each part; the base's lighter/darker shades of that part get the same colour made
+# lighter/darker by the same amount.
+
+def shade(hexs, k):
+    c = hexc(hexs)
+    return tuple(max(0, min(255, round(v * k))) for v in c[:3]) + (255,)
+
+
+def lum(c):
+    return 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2]
+
+
+def part(cols, target):
+    """cols: the base's colours of one part, the first being its main shade -> {colour: target made lighter/darker}"""
+    ref = lum(cols[0])
+    return {c: shade(target, lum(c) / ref) for c in cols}
+
+
+def regions(f, skin):
+    px = f.load()
+    bb = f.getbbox()
+    split = bb[1] + (bb[3] - bb[1]) * 62 // 100
+    face = {}
+    for y in range(bb[1], split):
+        xs = [x for x in range(32) if rgb(px[x, y]) in skin]
+        if xs:
+            face[y] = (xs[0], xs[-1])
+    return bb, split, face
+
+
+def apply(fr, rules, skin):
+    """rules: [(region, {colour: new})] - region 'all', 'head', 'body' or 'pants'"""
+    for f in fr:
+        bb, split, face = regions(f, skin)
+        px = f.load()
+        src = f.copy().load()
+        for y in range(32):
+            for x in range(32):
+                c = rgb(src[x, y])
+                if c is None:
+                    continue
+                where = 'head' if y < split else ('pants' if bb[3] - 3 <= y < bb[3] - 1 else 'body')
+                for region, table in rules:
+                    if c in table and (region == 'all' or region == where or (region == 'body' and where == 'pants')):
+                        if region == 'head' and y in face and face[y][0] <= x <= face[y][1]:
+                            continue
+                        px[x, y] = table[c]
+                        break
+    return fr
+
+
+HEX = lambda *hs: [hexc(h)[:3] for h in hs]
+
+
+def drake():
+    """"Best Official BW/B2W2 Splice Base: Crop Clay or Veteran (Male) (or Harbor Captain / Sailor)" - DiegoWT NPC38, the
+    sea captain (his white captain's cap and gold trim stay). "Recolor his coat to Drake's crisp white captain's jacket
+    (#F0F0F8 with #B8C0D0 shading), dark navy pants (#243050), and white hair/mustache" """
+    fr = base('NPC38')
+    coat = {(72, 72, 88): hexc('#F0F0F8'), (40, 40, 48): hexc('#B8C0D0'), (104, 104, 112): hexc('#B8C0D0'),
+            (50, 50, 65): hexc('#B8C0D0'), (24, 24, 40): shade('#B8C0D0', 0.75)}
+    pants = {(72, 72, 88): hexc('#243050'), (40, 40, 48): shade('#243050', 0.7)}
+    hair = {(50, 50, 65): hexc('#E8E8F0'), (24, 24, 40): hexc('#B8C0D0')}
+    save('Drake', apply(fr, [('pants', pants), ('body', coat), ('head', hair)], {(248, 208, 184), (216, 152, 112)}))
+
+
+def glacia():
+    """"Crop the Socialite or Veteran (Female)" - DiegoWT trSocialite (the flower on her head stays). "Recolor her long
+    gown to Glacia's royal blue (#3058B8 midtone, #1E3880 shadow) with white/pale-blue trim (#E8F0F8) and blonde hair
+    (#E8C858)" """
+    fr = base('trSocialite')
+    gown = {(192, 112, 128): hexc('#3058B8'), (136, 80, 92): hexc('#1E3880'), (120, 72, 80): hexc('#1E3880'),
+            (86, 55, 64): shade('#1E3880', 0.7)}
+    trim = {(103, 80, 136): hexc('#E8F0F8'), (123, 96, 176): hexc('#E8F0F8')}
+    hair = part(HEX('#c0c0c8', '#888890', '#e8e8f8'), '#E8C858')
+    save('Glacia', apply(fr, [('body', gown), ('body', trim), ('head', hair)], {(248, 208, 184), (216, 152, 112)}))
+
+
+def noland():
+    """"Splice onto a BW Worker / Depot Agent or Mechanic overworld sheet ... recoloring his headband/vest blue (#3060B8)
+    and shirt orange (#E87828)" - DiegoWT trWorker (his hard hat is the "headband"; his own orange trousers stay)"""
+    fr = base('trWorker')
+    hat = part(HEX('#805848', '#584040', '#403030'), '#3060B8')
+    vest = part(HEX('#405858', '#304040', '#283030'), '#3060B8')
+    shirt = {(232, 232, 248): hexc('#E87828')}
+    save('Noland', apply(fr, [('head', hat), ('body', vest), ('body', shirt)], {(248, 208, 184), (216, 160, 120)}))
+
+
+def greta():
+    """"Splice onto a BW Battle Girl or Ace Trainer (Female) overworld body, recoloring her martial arts top/shorts to
+    crimson (#D83838) and white (#F8F8F8) with dark hair" - DiegoWT trBattleGirl"""
+    fr = base('trBattleGirl')
+    red = part(HEX('#d85060', '#b83040', '#882840'), '#D83838')
+    white = {(232, 232, 248): hexc('#F8F8F8'), (168, 160, 200): shade('#F8F8F8', 0.8)}
+    hair = part(HEX('#505060', '#383840', '#707888'), '#303038')
+    save('Greta', apply(fr, [('body', red), ('body', white), ('head', hair)], {(248, 208, 184), (216, 152, 112)}))
+
+
+def bun(f, cx, top, colour):
+    """a 4x4 round bun of hair, outlined, its top at `top`, its left at cx"""
+    px = f.load()
+    for dy in range(4):
+        for dx in range(4):
+            corner = dy in (0, 3) and dx in (0, 3)
+            if corner:
+                continue
+            edge = dy in (0, 3) or dx in (0, 3)
+            if edge and px[cx + dx, top + dy][3] and rgb(px[cx + dx, top + dy]) != (0, 0, 0):
+                continue                           # keep the hair already there
+            px[cx + dx, top + dy] = (0, 0, 0, 255) if edge else colour
+
+
+def tucker():
+    """"Splice onto a BW Harlequin or Socialite / Dancer base, recoloring his outfit to bright magenta/pink (#E85898)
+    and purple (#7838A8) with twin-bun hair" - DiegoWT trDancer (the harlequin wears a cone hat): top -> magenta,
+    trousers -> purple; a bun on each side of the top of his head (front and back views; one at the back of his head
+    from the side), in his hair's own colour"""
+    fr = base('trDancer')
+    pink = part(HEX('#48a838', '#388000', '#385830'), '#E85898')
+    purple = part(HEX('#a8a0c8', '#707080'), '#7838A8')
+    apply(fr, [('body', pink), ('body', purple)], {(224, 176, 128), (192, 128, 104)})
+    hair = hexc('#605030')
+    for i, f in enumerate(fr):
+        bb = f.getbbox()
+        if i in (2, 7, 8):                         # facing west: the back of the head is on the right
+            bun(f, bb[2] - 4, bb[1] - 1, hair)
+        else:
+            bun(f, bb[0] + 1, bb[1] - 1, hair)
+            bun(f, bb[2] - 5, bb[1] - 1, hair)
+    save('Tucker', fr)
+
+
+def lucy():
+    """"Splice onto a BW Veteran (Female) or Ace Trainer (Female) body with long black hair, recoloring her outfit to
+    black (#282830) with a red/yellow mid-riff/sash (#D83030)" - DiegoWT trAceTrainer_F (her long blue hair -> black)"""
+    fr = base('trAceTrainer_F')
+    hair = part(HEX('#58b0d0', '#4088a0', '#70c0e0'), '#383840')
+    black = part(HEX('#384058', '#586078'), '#282830')
+    sash = part(HEX('#e09028', '#c86000', '#904000'), '#D83030')
+    save('Lucy', apply(fr, [('all', hair), ('body', black), ('body', sash)], {(248, 208, 184), (216, 152, 112)}))
+
+
+def spenser():
+    """"Splice onto a BW Veteran (Male) or Old Man walking sheet, adding a wooden staff and recoloring his robe/shorts
+    to brown (#785030) and teal (#308878)" - the bald old man from the Black/White sheet (as Mauville's old men): jacket
+    -> brown, vest and trousers -> teal; a wooden staff (2 pixels: dark edge, wood) held at his side from the shoulders
+    to the ground (front: his left, back: his right, side: in front of him)"""
+    fr = [f.copy() for f in people_ow.bwf2_frames(*people_ow.BW_OLD_MAN)]
+    j, d, v, vl, t = people_ow.OM_JACKET, people_ow.OM_DARK, people_ow.OM_VEST, people_ow.OM_VEST_LIGHT, people_ow.OM_TROUSERS
+    out = []
+    for i, f in enumerate(fr):
+        head = people_ow.old_man_head(f)
+        px = f.load()
+        to = {j: hexc('#785030'), d: shade('#785030', 0.65), v: hexc('#308878'), vl: shade('#308878', 1.3),
+              t: shade('#308878', 0.7)}
+        for y in range(32):
+            for x in range(32):
+                c = rgb(px[x, y])
+                if c in to and (x, y) not in head:
+                    px[x, y] = to[c]
+        bb = f.getbbox()
+        x = bb[2] - 2 if i in (0, 3, 4) else (bb[0] if i in (1, 5, 6) else bb[0] - 1)   # in his hand, not beside him
+        top = bb[1] + (bb[3] - bb[1]) * 45 // 100
+        for y in range(top, bb[3]):
+            px[x, y] = hexc('#503010')
+            px[x + 1, y] = hexc('#A07040')
+        out.append(f)
+    save('Spenser', out)
+
+
+def brandon():
+    """"Splice onto a BW Hiker or Veteran (Male) body, recoloring his jacket/pants to dark brown (#584030) and khaki
+    (#B89868) with spiky brown hair" - DiegoWT trHiker: jacket -> khaki, trousers -> dark brown (his hat stays and
+    covers his hair)"""
+    fr = base('trHiker')
+    jacket = part(HEX('#907028', '#504810'), '#B89868')
+    pants = part(HEX('#403028',), '#584030')
+    save('Brandon', apply(fr, [('body', jacket), ('all', pants)], {(248, 208, 184), (216, 152, 112)}))
+
+
+def anabel():
+    """"Splice onto a BW Lass or Ace Trainer (Female) body with short purple hair (#8868B8), recoloring her coat/shirt to
+    lavender (#A888D8) and white (#F8F8F8)" - DiegoWT trLass: hair -> purple, top -> lavender, skirt -> white"""
+    fr = base('trLass')
+    hair = part(HEX('#584040', '#805848', '#403030', '#372424'), '#8868B8')
+    top = part(HEX('#b8a028', '#e0d070', '#a08008'), '#A888D8')
+    skirt = part(HEX('#c0c0d0', '#707078'), '#F8F8F8')
+    save('Anabel', apply(fr, [('all', hair), ('body', top), ('body', skirt)], {(248, 208, 184), (216, 152, 112)}))
+
+
+if __name__ == '__main__':
+    drake()
+    glacia()
+    noland()
+    greta()
+    tucker()
+    lucy()
+    spenser()
+    brandon()
+    anabel()

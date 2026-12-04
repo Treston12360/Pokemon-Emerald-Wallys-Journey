@@ -146,7 +146,25 @@ def phoebe():
     OUT = out
 
 
+def aqua_f2():
+    """Brennan 2026-12-04 15:42, "use for team aqua overworld sprite if this one is better": a 2x RPG Maker sheet
+    (4x4 cells of 64x64, rows S, W, E, N; columns stand/step/stand/step) saved through JPEG compression (thousands of
+    colours on lavender #A098C1)."""
+    d18 = os.path.join(REPO, 'graphics/prism/sources/sheets/14_From_Brennan_day18')
+    pick = {'S0': ('S', 0), 'N0': ('N', 0), 'W0': ('W', 0), 'S1': ('S', 1), 'S2': ('S', 3), 'N1': ('N', 1),
+            'N2': ('N', 3), 'W1': ('W', 1), 'W2': ('W', 3)}
+    rows = {'S': 0, 'W': 1, 'E': 2, 'N': 3}
+    boxes = [(pick[k][1] * 64, rows[pick[k][0]] * 64, pick[k][1] * 64 + 64, rows[pick[k][0]] * 64 + 64) for k in ORDER]
+    fr = clean(os.path.join(d18, 'aqua_grunt_f_sheet2.png'), boxes, 2, (160, 152, 193), 14, bg_dist=40, halo=0)
+    fr = [f.crop(f.getbbox()) for f in fr]
+    global OUT
+    out, OUT = OUT, os.path.join(d18, 'clean')
+    strip(fr, 'AquaMemberF')
+    OUT = out
+
+
 if __name__ == '__main__':
+    aqua_f2()
     phoebe()
     may()
     brock()

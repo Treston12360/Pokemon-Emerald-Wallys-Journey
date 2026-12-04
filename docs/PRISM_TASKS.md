@@ -543,3 +543,11 @@ own Gen 4/5-style art), asked whether the back pictures stay Showdown's (picture
   phyromatical Gen 5 sheet is all Pokemon (no people). Checked in game: Brendan's house 1F (both moms), Sidney's and
   Phoebe's rooms, Route 109 (tubers), Lilycove Contest Hall (judge), Fortree (Game Boy kid), Battle Pike lobby (Link
   receptionist), Scott's house, May's room, Weather Institute. 162 people.
+- 2026-12-04 15:42 round (day-18 answers/notes; new Aqua sheet; Glacia/Drake and Frontier Brain recipes): Aqua woman ->
+  Brennan's new sheet (jpeg_sheets.py aqua_f2(), 2x JPEG-cleaned). May: back to full height (his marks: "she looks to
+  scrunched down", "dont like") - asked how to handle the back wall. Kanto mom: keeps today's (answer B). recipes.py:
+  Drake (NPC38 sea captain: coat white, trousers navy, hair white), Glacia (trSocialite: gown blue, trim pale, hair
+  blonde), Noland (trWorker), Greta (trBattleGirl), Tucker (trDancer + two hair buns), Lucy (trAceTrainer_F), Spenser (BW
+  bald old man + wooden staff), Brandon (trHiker), Anabel (trLass) - generic apply(): head (top 62%, face span kept) /
+  body / trousers regions, his colours as each part's main shade. Checked in game: Glacia's and Drake's rooms, Battle
+  Pyramid top (Brandon), Weather Institute (Aqua woman), May's room. The other Brains are placed by scripts. 171 people.

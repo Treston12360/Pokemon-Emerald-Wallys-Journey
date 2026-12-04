@@ -2427,3 +2427,13 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   ("Gentleman / Businessman sprite (recolor the suit to deep navy #283868 with a crimson bow tie #D83030"); "Mom - use 1st
   picture / rival mom - 2nd picture / sidney - 3rd picture / phoebe - 4th picture"; "overlook the 5th picture see if
   theres anything in there that is usable. and overlook the day 17 review."
+- 2026-12-04 15:42 (Project Prism) Brennan, day-18 review: 1 B (Kanto's mom keeps today's); notes "all good"
+  (recipes), "disregard it then." (5th picture); marks: May "dont like" / "she looks to scrunched down", Aqua woman
+  remade "looks worse". Then a new Aqua sheet: "use for team aqua overworld sprite if this one is better." Drake: "Crop
+  Clay or Veteran (Male) (or Harbor Captain / Sailor)", coat white #F0F0F8 / #B8C0D0, pants navy #243050, white
+  hair/mustache. Glacia: "Socialite or Veteran (Female)", gown #3058B8 / #1E3880, trim #E8F0F8, hair #E8C858. 15:43 the
+  Frontier Brains: Noland (Worker / Depot Agent / Mechanic; headband/vest #3060B8, shirt #E87828), Greta (Battle Girl or
+  Ace Trainer F; #D83838 / #F8F8F8, dark hair), Tucker (Harlequin or Socialite / Dancer; #E85898 / #7838A8, twin-bun
+  hair), Lucy (Veteran F or Ace Trainer F, long black hair; #282830 with #D83030 sash), Spenser (Veteran M or Old Man +
+  wooden staff; #785030 / #308878), Brandon (Hiker or Veteran M; #584030 / #B89868, spiky brown hair), Anabel (Lass or
+  Ace Trainer F; hair #8868B8, #A888D8 / #F8F8F8).

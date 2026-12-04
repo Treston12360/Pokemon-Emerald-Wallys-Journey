@@ -185,3 +185,5 @@ pixels untouched except where a sheet came saved as JPEG (cleaned: background of
   tubers, contest judge and Scott: Brennan's recipes on **DiegoWT**'s OW PACK v2 sets (credited above). Saved, not
   used: "YBW Pack Bases 1.8" (credit: Game Freak, **Yamirian**, **Horo**; modifications allowed with that credit) and
   "All Gen 5 Overworld Sprites" (ripped by **phyromatical**; all Pokemon).
+- **2026-12-04 15:42:** the Team Aqua grunt woman: Brennan's second sheet (artist not named). Drake, Glacia and the
+  Frontier Brains: Brennan's recipes on **DiegoWT**'s OW PACK v2 sets and Barubary's Black/White sheet (credited above).

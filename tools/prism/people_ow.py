@@ -415,6 +415,17 @@ def seamcut(img, nrows, ncols):
 
 PEOPLE += ['Mom', 'RivalMom', 'Sidney', 'Phoebe', 'GameboyKid', 'TuberM', 'TuberF', 'ContestJudge', 'Scott',
            'LinkReceptionist'] + list(TUBER_ALSO)
+# Brennan 2026-12-04 15:42 (day-18 marks: the remade Aqua woman "looks worse"; then a new sheet - "use for team aqua
+# overworld sprite if this one is better"): yes - his sheet (2x, JPEG-compressed; jpeg_sheets.py aqua_f2()) is drawn
+# at the Aqua man's size and needs no shrinking. aveontrainer's (and aqua_f_frames) no longer used.
+STRIP9['AquaMemberF'] = 'graphics/prism/sources/sheets/14_From_Brennan_day18/clean/AquaMemberF.png'
+# day-18 marks on May: "she looks to scrunched down" and, on her room, "dont like": the 6 rows go back in (full height,
+# as on day 17) until Brennan picks how to handle the back wall (asked on the day-19 review)
+MAY_CUT = (0, 0)
+# Brennan 2026-12-04 15:42 / 15:43: Drake, Glacia and the Battle Frontier Brains from his recipes (tools/prism/recipes.py)
+STRIP9.update({n: LD17 + 'clean/%s.png' % n for n in ('Drake', 'Glacia', 'Noland', 'Greta', 'Tucker', 'Lucy', 'Spenser',
+                                                    'Brandon', 'Anabel')})
+PEOPLE += ['Drake', 'Glacia', 'Noland', 'Greta', 'Tucker', 'Lucy', 'Spenser', 'Brandon', 'Anabel']
 # the cycling triathletes ride with sAnimTable_AcroBike in the game; as people they only ride about, so their new frames
 # (a walk cycle on the bike, no wheelies) take the standard table, which plays the same frames for riding about
 ANIMS_STANDARD = {'CyclingTriathleteM': 'sAnimTable_AcroBike', 'CyclingTriathleteF': 'sAnimTable_AcroBike',
@@ -552,8 +563,6 @@ def frames(name):
         sh = Image.open(P(MAY_STRIP)).convert('RGBA')
         walk = [rowcut_n(sh.crop((32 * i, 0, 32 * i + 32, 32)), *MAY_CUT) for i in range(9)]
         return walk + walk
-    if name == 'AquaMemberF':
-        return aqua_f_frames()
     if name in SHADOW:
         out = []
         for f in rmxp_frames(RMXP[name]):
