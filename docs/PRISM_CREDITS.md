@@ -157,6 +157,11 @@ pixels untouched except where a sheet came saved as JPEG (cleaned: background of
 - **2026-12-04 (Brennan's day-10 images, graphics/prism/sources/sheets/10_From_Brennan_day10):** PurpleZaffre - Norman
   ("Hoenn Gym Leader Norman"), Wattson ("Commission - Gym Leader Wattson"), Archie ("Team Aqua Boss Archie"), Maxie
   ("Team Magma Boss Maxie"), Lorelei ("Kanto Elite Four Lorelei"), Brawly ("Hoenn Gym Leader Brawly" - in place of
-  brawlzilla's), Winona ("Commission - Gym Leader Winona" - in place of aveontrainer's). Prof. Birch: sheet sent by
-  Brennan (artist not named yet - ask). Serena's fishing: tools/prism/make_serena_fishing.py on the game's Leaf
+  brawlzilla's), Winona ("Commission - Gym Leader Winona" - in place of aveontrainer's). Prof. Birch: **wolfang62**
+  ("Birch - Sprite Overworld", DeviantArt). Serena's fishing: tools/prism/make_serena_fishing.py on the game's Leaf
   fishing sprite, colours from tebited15's Serena.
+- **2026-12-04 (day-11 answers):** PurpleZaffre - Tate ("Hoenn Gym Leader Tate"), Liza ("Hoenn Gym Leader Liza");
+  **akizakura16** - Ninja Boy and Channeler ("Ninja Trainers", DeviantArt); Brock and the Team Rocket grunts: Brennan's
+  JPEG images (IMG_6250, IMG_6262; artists not named), cleaned into PNGs by tools/prism/jpeg_sheets.py. Calem's and
+  Serena's fishing: the official Black/White Hilbert and Hilda fishing frames (The Spriters Resource sheet already
+  credited above), repainted in tebited15's Calem/Serena colours.

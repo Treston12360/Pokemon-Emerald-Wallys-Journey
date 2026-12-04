@@ -32,3 +32,7 @@ of it in the pink area." Cause: they stand on row 7, which the podium model (pla
 covers, but the 3D view draws people at floor level - only deck records lift them (VoxelBuildings_DeckAt). Proposed fix,
 not run: `python3 tools/prism/add_decks.py pc_data/voxel/buildings.bin 108 7 22 25 12` (4 deck records, row 7 only, lift
 12/16 tile; the player still talks to them from row 8 as now). Treston: OK to run it, or do it your way?
+**Done 2026-12-04 on `prism` (Brennan, day-11 review answer 3 "B": "Treston already OK'd it: add it on the prism
+branch"):** the command above was run - pc_data/voxel/buildings.bin now has 578 deck records (was 574); every page's
+texel offset and the ANIM offset moved by 32 bytes, the data after them byte-identical (checked). Only this change; if
+ARIA regenerates buildings.bin, re-run the command (or add the 4 records in the generator).

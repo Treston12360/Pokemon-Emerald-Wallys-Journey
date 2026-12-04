@@ -51,7 +51,7 @@ RMXP = {'Steven': 'graphics/prism/sources/sheets/6_kleinstudio_Steven/kymotonian
         'Biker': DW + 'trMotorcyclist.png', 'Twin': DW + 'trTwins.png',
         # Brennan 2026-12-03 22:47 (day-9 question 1, "you look up links ... i will provide them"): leaders' full sheets
         'Wallace': LD7 + 'wallace_champion_purplezaffre.png',      # PurpleZaffre, "Commission - Champion Wallace"
-        'Brock': LD7 + 'brock_frlg_anime_zeekeer.png',             # zeekeer, Brock FRLG (anime) style overworld walking
+        # Brock: zeekeer's (LD7 brock_frlg_anime_zeekeer.png) replaced 2026-12-04 by Brennan's IMG_6250 (STRIP9) - day-10 answer 5 C
         'Red': LD7 + 'red_classic_bw_jikaroriginal.png',
         # Brennan 2026-12-03 23:12 ("this is the best i can provide"): Roxanne (PurpleZaffre, "Hoenn Gym Leader Roxanne"),
         # Giovanni (pizzasun, "Redesigned Giovanni Gen IV Sprite Sheet")
@@ -63,7 +63,9 @@ RMXP = {'Steven': 'graphics/prism/sources/sheets/6_kleinstudio_Steven/kymotonian
         'Norman': LD10 + 'norman_purplezaffre.png', 'Wattson': LD10 + 'wattson_purplezaffre.png',
         'Archie': LD10 + 'archie_purplezaffre.png', 'Maxie': LD10 + 'maxie_purplezaffre.png',
         'Lorelei': LD10 + 'lorelei_purplezaffre.png', 'Brawly': LD10 + 'brawly_purplezaffre.png',
-        'Winona': LD10 + 'winona_purplezaffre.png', 'ProfBirch': LD10 + 'birch.png'}
+        'Winona': LD10 + 'winona_purplezaffre.png', 'ProfBirch': LD10 + 'birch_wolfang62.png',
+        # day-11 answer 1 "B": IMG_6240 is Tate, IMG_6241 is Liza (PurpleZaffre); Birch: wolfang62 ("Birch - Sprite Overworld")
+        'Tate': LD10 + 'tate_purplezaffre.png', 'Liza': LD10 + 'liza_purplezaffre.png'}
 # Brennan 2026-12-03 23:21: 1x RPG Maker sheets (4 columns stand/step/stand/step of 32x48, rows S, W, E, N) whose people
 # are taller than 32 (40-42 px): Winona and Tate (aveontrainer, "Winona" / "Tate") - drawn in 64x64 frames at their own
 # size, not shrunk (BIG); Liza: no sheet, keeps today's
@@ -73,6 +75,13 @@ RMXP1X = {}   # 2026-12-04: Brennan - aveontrainer's Winona and Tate "way too bi
 # order - (row, col) of each frame the game needs, read by eye: S, N, W, S steps, N steps, W steps
 CELLS1X_UNUSED = {'Brawly': (LD7 + 'brawly_gen4_brawlzilla.png',
                       [(1, 2), (0, 0), (1, 0), (2, 2), (3, 2), (0, 2), (3, 1), (2, 0), (3, 0)])}
+# Brennan 2026-12-04 (day-11 answer 2): IMG_6254 = "ninja boy and channeler(girl)" - akizakura16 "Ninja Trainers": two 1x
+# RPG Maker sheets side by side, 35x35 cells (rows S, W, E, N; columns stand/step/stand/step); each cell's 32x32 window
+# (x 1..32, y 3..34) holds the whole person - no scaling (cut_check() checks no pixel is lost)
+GRID35 = {'NinjaBoy': (LD10 + 'ninja_trainers_akizakura16.png', 0), 'Channeler': (LD10 + 'ninja_trainers_akizakura16.png', 141)}
+# Brennan 2026-12-04 (day-11 answers 4 and 5): JPEG sheets made into clean PNG strips by tools/prism/jpeg_sheets.py
+# (9 frames of 32x32 in the game's order): Brock (his IMG_6250, in place of zeekeer's), Team Rocket grunts (IMG_6262)
+STRIP9 = {n: LD10 + 'clean/%s.png' % n for n in ('Brock', 'RocketM', 'RocketF')}
 CELLS1X = {}   # brawlzilla's Brawly replaced by PurpleZaffre's (2026-12-04)
 BIG = set(RMXP1X)
 # 1x sheets of 32x32 cells, 3 columns (stand, step, step), rows by direction: Lance (x-5-4-5-2, "Lance Overworld Sprite
@@ -108,7 +117,7 @@ BEST = {
 for _n, _f in BEST.items():
     RMXP.setdefault(_n, DW + _f + '.png')
 PEOPLE += [n for n in BEST if n not in PEOPLE]
-PEOPLE += ['Brawly', 'Flannery', 'Juan', 'Winona', 'Norman', 'Wattson', 'Archie', 'Maxie', 'Lorelei', 'ProfBirch']
+PEOPLE += ['Brawly', 'Flannery', 'Juan', 'Winona', 'Norman', 'Wattson', 'Archie', 'Maxie', 'Lorelei', 'ProfBirch', 'Tate', 'Liza', 'NinjaBoy', 'Channeler', 'RocketM', 'RocketF']
 # the cycling triathletes ride with sAnimTable_AcroBike in the game; as people they only ride about, so their new frames
 # (a walk cycle on the bike, no wheelies) take the standard table, which plays the same frames for riding about
 ANIMS_STANDARD = {'CyclingTriathleteM', 'CyclingTriathleteF'}
@@ -117,6 +126,17 @@ ANIMS_STANDARD = {'CyclingTriathleteM', 'CyclingTriathleteF'}
 def cells1x_frames(path, cells):
     sh = Image.open(P(path)).convert('RGBA')
     return [sh.crop((c * 32, r * 32, c * 32 + 32, r * 32 + 32)) for r, c in cells]
+
+
+def grid35_frames(path, x0):
+    sh = Image.open(P(path)).convert('RGBA')
+    def cell(row, col):
+        c = sh.crop((x0 + col * 35, row * 35, x0 + col * 35 + 35, row * 35 + 35))
+        f = c.crop((1, 3, 33, 35))
+        assert sum(1 for p in f.getdata() if p[3]) == sum(1 for p in c.getdata() if p[3]), (path, row, col)
+        return f
+    S, W, N = 0, 1, 3
+    return [cell(r, c) for r, c in [(S, 0), (N, 0), (W, 0), (S, 1), (S, 3), (N, 1), (N, 3), (W, 1), (W, 3)]]
 
 
 def rmxp1x_frames(path):
@@ -181,6 +201,11 @@ def frames(name):
         return rmxp1x_frames(RMXP1X[name])
     if name in CELLS1X:
         return cells1x_frames(*CELLS1X[name])
+    if name in GRID35:
+        return grid35_frames(*GRID35[name])
+    if name in STRIP9:
+        sh = Image.open(P(STRIP9[name])).convert('RGBA')
+        return [sh.crop((32 * i, 0, 32 * i + 32, 32)) for i in range(9)]
     if name in GRID1X:
         return grid1x_frames(*GRID1X[name])
     if name in RMXP:

@@ -118,3 +118,9 @@ graphics/prism/ow/people/Archie.png graphics/prism/ow/game/people/Archie.png gra
 graphics/prism/ow/people/Maxie.png graphics/prism/ow/game/people/Maxie.png graphics/object_events/palettes/npc_2.pal
 graphics/prism/ow/people/Lorelei.png graphics/prism/ow/game/people/Lorelei.png graphics/object_events/palettes/npc_white.pal
 graphics/prism/ow/people/ProfBirch.png graphics/prism/ow/game/people/ProfBirch.png graphics/object_events/palettes/npc_3.pal
+graphics/prism/ow/people/Tate.png graphics/prism/ow/game/people/Tate.png graphics/object_events/palettes/npc_1.pal
+graphics/prism/ow/people/Liza.png graphics/prism/ow/game/people/Liza.png graphics/object_events/palettes/npc_1.pal
+graphics/prism/ow/people/NinjaBoy.png graphics/prism/ow/game/people/NinjaBoy.png graphics/object_events/palettes/npc_1.pal
+graphics/prism/ow/people/Channeler.png graphics/prism/ow/game/people/Channeler.png graphics/object_events/palettes/npc_white.pal
+graphics/prism/ow/people/RocketM.png graphics/prism/ow/game/people/RocketM.png graphics/object_events/palettes/npc_white.pal
+graphics/prism/ow/people/RocketF.png graphics/prism/ow/game/people/RocketF.png graphics/object_events/palettes/npc_white.pal

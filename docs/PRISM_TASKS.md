@@ -486,3 +486,11 @@ own Gen 4/5-style art), asked whether the back pictures stay Showdown's (picture
   bug catcher (38 px tall, like aveontrainer's); IMG_6255 (a swimmer in water, last column cut off). Asked Brennan who
   IMG_6259/6258/6257/6254/6252/6249/6256 are. Answer 7 (look-alikes from the two big sheets) waits for those answers,
   so no one gets a look-alike that he is sending a real sheet for.
+- 2026-12-04 day-11 round: Tate/Liza (PurpleZaffre) in; podium decks run on pc_data/voxel/buildings.bin (Treston OK'd,
+  via Brennan) - Tate and Liza stand on the pink top (checked in game). Ninja Boy, Channeler (akizakura16, 35x35 1x cells,
+  GRID35). JPEGs: tools/prism/jpeg_clean.py + jpeg_sheets.py - Brock and Team Rocket grunts clean (both drawn at 2x,
+  checked by rebuild error); RocketF's last column is cut by the picture's edge (her S/N second steps = first steps
+  mirrored, W = first step). Aqua/Magma tables were enlarged 1.5x before JPEG: rough previews only, not used (asked).
+  Fishing size: Calem and Serena now fish with Hilbert's/Hilda's DS frames repainted (ow_fishing.py RECOLOUR_FROM) -
+  the same size as their walking sprites; the GBA-size Red/Leaf scripts stay in the repo, unused. 122 people.
+  IMG_6256 (13 people, 7 frames each, no south steps, no back view for Brendan/Wally): asked before using.

@@ -2380,3 +2380,9 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   on top of it in the pink area." Then 24 images (PurpleZaffre's Norman, Wattson, Archie, Maxie, Lorelei, Brawly,
   Winona, two Tate/Liza sheets; Birch; others). 09:32: "Overlook the review. These should be the missing sprites
   needed" and "You said He , is me Brennan." - talk to him directly, never about him in the third person.
+- 2026-12-04 11:46 (Project Prism) Brennan, day-11 review: 1 B (IMG_6240 is Tate, IMG_6241 Liza); 2: "Birch -
+  https://www.deviantart.com/wolfang62/art/Birch---Sprite-Overworld-885933292", "6254 - ninja boy and channeler(girl)
+  (https://www.deviantart.com/akizakura16/art/Ninja-Trainers-518448488)", "6256 - should coincide with the actual NPCs of
+  who they are."; 3 B (Treston OK'd the podium decks - add them on prism); 4: "you convert them into PNGs so they can be
+  useable." Red boxes on both fishing close-ups: "sprite is too big compared to the fishing, fix this or make the
+  fishing sprite bigger to the same size."; on the day-10 Tate: "way to big".

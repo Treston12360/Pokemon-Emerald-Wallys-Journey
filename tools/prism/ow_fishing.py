@@ -86,8 +86,67 @@ BWS = P(SHEETS, '3_BW_Hero_and_B2W2_Nate_Rosa', 'hero_mf_overworld_bw.png')
 # Serena (Brennan 2026-12-04, day-10 answer 4 "B"): tools/prism/make_serena_fishing.py on the game's Leaf fishing sprite
 #   python3 -I tools/prism/make_serena_fishing.py --src graphics/object_events/pics/people/leaf/green_fish.png \
 #       --out graphics/prism/sources/sheets/8_Calem_fishing_script/serena_fishing_from_leaf.png
-AS_IS = {'calem': P(SHEETS, '8_Calem_fishing_script', 'calem_fishing_from_red.png'),
-         'serena': P(SHEETS, '8_Calem_fishing_script', 'serena_fishing_from_leaf.png')}
+# 2026-12-04 (day-11 red boxes on both: "sprite is too big compared to the fishing, fix this or make the fishing sprite
+# bigger to the same size"): the scripts above work on the game's GBA-size Red/Leaf frames, a quarter smaller than the
+# DS-size walking sprites. Calem and Serena now fish with the DS-size frames built below for Hilbert and Hilda,
+# repainted in their colours (RECOLOUR_FROM, after SOURCES) - the same size, no stretching. The scripts stay in the repo.
+AS_IS = {}
+# colours: Hilbert's / Hilda's (graphics/prism/ow/<outfit>/fishing.png) -> Calem's / Serena's walking sheet
+# (graphics/prism/ow/<outfit>/normal.png). HAT applies inside the cap/hat (per frame: the patch of HAT colours, 4-connected,
+# reaching highest and starting from the cap's white (HAT_SEED) - at least 8 pixels), REST everywhere else; colours in neither stay.
+RECOLOUR_FROM = {
+    'calem': ('hilbert',
+              # cap: Hilbert's is half red, half white - both halves to Calem's light cap colour, so it reads like his
+              # standing cap (mostly the light shade); the shading to his middle and dark shades
+              {(248, 248, 248): (240, 104, 72), (200, 216, 232): (240, 104, 72), (168, 184, 208): (192, 56, 56),
+               (232, 104, 104): (240, 104, 72), (152, 88, 104): (192, 56, 56)},
+              {(96, 64, 48): (56, 64, 64),                                                      # hair: dark grey
+               (112, 160, 224): (79, 105, 174), (64, 120, 192): (53, 71, 117), (56, 80, 152): (31, 41, 69),  # jacket
+               (88, 88, 128): (66, 65, 73), (64, 64, 88): (40, 39, 44)}),                       # trousers
+    'serena': ('hilda',
+               {(248, 248, 248): (232, 117, 120), (200, 216, 232): (232, 117, 120), (168, 184, 208): (222, 56, 61),
+                (232, 88, 152): (157, 26, 29), (192, 80, 128): (157, 26, 29), (128, 64, 96): (126, 32, 54)},
+               {(96, 64, 56): (194, 142, 46), (120, 88, 80): (247, 212, 77),                    # hair: blond
+                (56, 80, 152): (185, 46, 46), (64, 120, 192): (222, 56, 61),                    # shorts -> red skirt
+                (232, 88, 152): (222, 56, 61), (192, 80, 128): (185, 46, 46), (128, 64, 96): (157, 26, 29)}),  # pinks
+}
+
+
+HAT_SEED = {(248, 248, 248), (200, 216, 232), (168, 184, 208)}   # Hilbert's and Hilda's white cap
+
+
+def recolour_from(src, hat_map, rest_map):
+    im = Image.open(P(OW, src, 'fishing.png')).convert('RGBA')
+    px = im.load()
+    out = im.copy()
+    op = out.load()
+    for f in range(im.width // FW):
+        ox = f * FW
+        seen, hat = set(), set()
+        for y in range(FH):
+            for x in range(ox, ox + FW):
+                if hat or (x, y) in seen or not px[x, y][3] or px[x, y][:3] not in HAT_SEED:
+                    continue   # the hat starts from its white body (the rod can share the brim's colour)
+                todo, comp = [(x, y)], []
+                seen.add((x, y))
+                while todo:
+                    cx, cy = todo.pop()
+                    comp.append((cx, cy))
+                    for nx, ny in ((cx + 1, cy), (cx - 1, cy), (cx, cy + 1), (cx, cy - 1)):
+                        if ox <= nx < ox + FW and 0 <= ny < FH and (nx, ny) not in seen and px[nx, ny][3] \
+                                and px[nx, ny][:3] in hat_map:
+                            seen.add((nx, ny))
+                            todo.append((nx, ny))
+                if len(comp) >= 8:
+                    hat = set(comp)
+        for y in range(FH):
+            for x in range(ox, ox + FW):
+                r, g, b, a = px[x, y]
+                if not a:
+                    continue
+                m = hat_map if (x, y) in hat else rest_map
+                op[x, y] = m.get((r, g, b), (r, g, b)) + (a,)
+    return out
 SOURCES = {
     'nate': lambda: rmxp(P(B2, 'trProtag_BoyFish.png')),
     'rosa': lambda: rmxp(P(B2, 'trProtag_GirlFish.png')),
@@ -206,6 +265,11 @@ def main():
         ncol = palette(outfit, out)
         print('%s: fishing.png %dx%d, %d colours, %d pixels outside the frame %s' % (outfit, out.width, out.height, ncol,
                                                                                         lost, where))
+    for outfit, (src, hat_map, rest_map) in RECOLOUR_FROM.items():
+        out = recolour_from(src, hat_map, rest_map)
+        os.makedirs(P(OW, outfit), exist_ok=True)
+        out.save(P(OW, outfit, 'fishing.png'))
+        print('%s: fishing.png repainted from %s\'s, %d colours' % (outfit, src, palette(outfit, out)))
 
 
 main()

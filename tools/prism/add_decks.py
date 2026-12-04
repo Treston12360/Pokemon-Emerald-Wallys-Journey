@@ -5,8 +5,8 @@ usage: add_decks.py BUILDINGS.bin LAYOUT_ID Y X0 X1 TOP [BOTTOM] [ELEVATION]
   one record per cell x0..x1 of row y; TOP/BOTTOM in sixteenths of a tile (the lift at the cell's north and south
   edge, voxel_building.c VoxelBuildings_DeckAt); ELEVATION 0 = whoever stands there.
 
-Wally's Journey (Project Prism, 2026-12-04). NOT RUN: pc_data/voxel/ is claimed by Project ARIA (docs/WORK_CLAIMS.md) -
-this is a proposal for Treston: python3 tools/prism/add_decks.py pc_data/voxel/buildings.bin 108 7 22 25 12
+Wally's Journey (Project Prism, 2026-12-04). Run on prism 2026-12-04 after Treston OK'd it (Brennan, day-11 answer 3) -
+the command: python3 tools/prism/add_decks.py pc_data/voxel/buildings.bin 108 7 22 25 12
 (LAYOUT_MOSSDEEP_CITY_GYM = 108; the podium model at (22,7) is 4x2 cells, 12 px high). Brennan's red box on the day-10 review - Tate and Liza "look like they're
 behind the podium. They need to be on top of it in the pink area." They stand on row 7 of the Mossdeep Gym, which the
 game draws as part of the podium (model 12 px high over rows 7-8); the 3D view drew them at floor level behind it.

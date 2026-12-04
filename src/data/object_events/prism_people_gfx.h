@@ -236,6 +236,18 @@ static const u32 sPrismPeoplePic_Lorelei[] = INCGFX_U32("graphics/prism/ow/game/
 static const struct SpriteFrameImage sPrismPeopleTable_Lorelei[] = {overworld_ascending_frames(sPrismPeoplePic_Lorelei, 4, 4)};
 static const u32 sPrismPeoplePic_ProfBirch[] = INCGFX_U32("graphics/prism/ow/game/people/ProfBirch.png", ".4bpp", "-mwidth 4 -mheight 4");
 static const struct SpriteFrameImage sPrismPeopleTable_ProfBirch[] = {overworld_ascending_frames(sPrismPeoplePic_ProfBirch, 4, 4)};
+static const u32 sPrismPeoplePic_Tate[] = INCGFX_U32("graphics/prism/ow/game/people/Tate.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_Tate[] = {overworld_ascending_frames(sPrismPeoplePic_Tate, 4, 4)};
+static const u32 sPrismPeoplePic_Liza[] = INCGFX_U32("graphics/prism/ow/game/people/Liza.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_Liza[] = {overworld_ascending_frames(sPrismPeoplePic_Liza, 4, 4)};
+static const u32 sPrismPeoplePic_NinjaBoy[] = INCGFX_U32("graphics/prism/ow/game/people/NinjaBoy.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_NinjaBoy[] = {overworld_ascending_frames(sPrismPeoplePic_NinjaBoy, 4, 4)};
+static const u32 sPrismPeoplePic_Channeler[] = INCGFX_U32("graphics/prism/ow/game/people/Channeler.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_Channeler[] = {overworld_ascending_frames(sPrismPeoplePic_Channeler, 4, 4)};
+static const u32 sPrismPeoplePic_RocketM[] = INCGFX_U32("graphics/prism/ow/game/people/RocketM.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_RocketM[] = {overworld_ascending_frames(sPrismPeoplePic_RocketM, 4, 4)};
+static const u32 sPrismPeoplePic_RocketF[] = INCGFX_U32("graphics/prism/ow/game/people/RocketF.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_RocketF[] = {overworld_ascending_frames(sPrismPeoplePic_RocketF, 4, 4)};
 
 struct PrismPeopleSet
 {
@@ -362,6 +374,12 @@ static const struct PrismPeopleSet sPrismPeople[] = {
     {&gObjectEventGraphicsInfo_Maxie, sPrismPeopleTable_Maxie, NULL, FALSE},
     {&gObjectEventGraphicsInfo_Lorelei, sPrismPeopleTable_Lorelei, NULL, FALSE},
     {&gObjectEventGraphicsInfo_ProfBirch, sPrismPeopleTable_ProfBirch, NULL, FALSE},
+    {&gObjectEventGraphicsInfo_Tate, sPrismPeopleTable_Tate, NULL, FALSE},
+    {&gObjectEventGraphicsInfo_Liza, sPrismPeopleTable_Liza, NULL, FALSE},
+    {&gObjectEventGraphicsInfo_NinjaBoy, sPrismPeopleTable_NinjaBoy, NULL, FALSE},
+    {&gObjectEventGraphicsInfo_Channeler, sPrismPeopleTable_Channeler, NULL, FALSE},
+    {&gObjectEventGraphicsInfo_RocketM, sPrismPeopleTable_RocketM, NULL, FALSE},
+    {&gObjectEventGraphicsInfo_RocketF, sPrismPeopleTable_RocketF, NULL, FALSE},
 };
 
 // the person's own graphics info with the Black 2/White 2 frames (32x32), made once
