@@ -450,4 +450,8 @@ own Gen 4/5-style art), asked whether the back pictures stay Showdown's (picture
   Oldale Pokemon Center (nurse, gentleman), Lilycove contest lobby (black belt, beauty...), Route 116 (youngster, hiker,
   lass), Slateport (sailors). Left out, to ask Brennan: Steven (no north-facing frames on the sheet), swimmers, cycling
   triathletes, biker, twins; the Hoenn/Kanto gym leaders, Wallace, Red, Lance that B2W2's World Tournament has.
-- Next: the day-9 review page; then the full check (P7).
+- **Day-9 review page** published 2026-12-03 ~21:56 (slug f0efc6b1-3bb8-4837-a051-80d7efd16228): before/after for the
+  four items above; questions: (1) World Tournament leaders' B2W2 sprites A all / B Hoenn only / C none; (2) Steven
+  (no north frames) keep today's / he sends a sheet; (3) swimmers, cyclists, biker, twins leave / look further;
+  (4) Calem and Serena fishing keep today's / he sends sheets; (5) the B2W2 entities sheet's ripper for CREDITS.md.
+- Next: his day-9 answers, then the full check (P7).
