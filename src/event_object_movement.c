@@ -501,6 +501,7 @@ const u8 gInitialMovementTypeFacingDirections[NUM_MOVEMENT_TYPES] = {
 #include "data/object_events/wj_outfit_gfx.h"
 #ifdef PORTABLE
 #include "data/object_events/prism_ow_gfx.h" // Project Prism P5: Black-White overworld outfits (Prism_OwGfxInfo)
+#include "data/object_events/prism_people_gfx.h" // Project Prism P5: other people as B2W2 look-alikes (Prism_PeopleGfxInfo)
 #endif
 
 const struct ObjectEventGraphicsInfo *WJ_GetOutfitGfxInfo(u32 outfit, u32 slot)
@@ -3262,6 +3263,14 @@ const struct ObjectEventGraphicsInfo *GetObjectEventGraphicsInfo(u16 graphicsId)
             return outfit;
     }
 
+#ifdef PORTABLE
+    {
+        // Project Prism P5 (Brennan 2026-12-03, day-7 "B"): other people as their Black 2/White 2 look-alikes
+        const struct ObjectEventGraphicsInfo *bw = Prism_PeopleGfxInfo(gObjectEventGraphicsInfoPointers[graphicsId]);
+        if (bw != NULL)
+            return bw;
+    }
+#endif
     return gObjectEventGraphicsInfoPointers[graphicsId];
 }
 

@@ -1,0 +1,38 @@
+# Project Prism P5 (Brennan 2026-12-03, day-7 question 2 "B"): other people as their Black 2/White 2 look-alikes,
+# full colour -> 16-colour stand-ins in each person's own shared palette (tools/prism/people_ow.py makes these).
+# Run: python3 tools/pc/hicolor.py graphics/hicolor/list.txt graphics/prism/ow/hicolor_list.txt graphics/prism/ow/people/hicolor_list.txt
+
+graphics/prism/ow/people/Hiker.png graphics/prism/ow/game/people/Hiker.png graphics/object_events/palettes/npc_1.pal
+graphics/prism/ow/people/HikerFrlg.png graphics/prism/ow/game/people/HikerFrlg.png graphics/object_events/palettes/npc_white.pal
+graphics/prism/ow/people/Sailor.png graphics/prism/ow/game/people/Sailor.png graphics/object_events/palettes/npc_1.pal
+graphics/prism/ow/people/SailorFrlg.png graphics/prism/ow/game/people/SailorFrlg.png graphics/object_events/palettes/npc_pink.pal
+graphics/prism/ow/people/Scientist1.png graphics/prism/ow/game/people/Scientist1.png graphics/object_events/palettes/npc_3.pal
+graphics/prism/ow/people/Scientist2.png graphics/prism/ow/game/people/Scientist2.png graphics/object_events/palettes/npc_1.pal
+graphics/prism/ow/people/Scientist.png graphics/prism/ow/game/people/Scientist.png graphics/object_events/palettes/npc_white.pal
+graphics/prism/ow/people/Gentleman.png graphics/prism/ow/game/people/Gentleman.png graphics/object_events/palettes/npc_3.pal
+graphics/prism/ow/people/GentlemanFrlg.png graphics/prism/ow/game/people/GentlemanFrlg.png graphics/object_events/palettes/npc_white.pal
+graphics/prism/ow/people/Policeman.png graphics/prism/ow/game/people/Policeman.png graphics/object_events/palettes/npc_blue.pal
+graphics/prism/ow/people/BlackBelt.png graphics/prism/ow/game/people/BlackBelt.png graphics/object_events/palettes/npc_3.pal
+graphics/prism/ow/people/BlackBeltFrlg.png graphics/prism/ow/game/people/BlackBeltFrlg.png graphics/object_events/palettes/npc_white.pal
+graphics/prism/ow/people/Cook.png graphics/prism/ow/game/people/Cook.png graphics/object_events/palettes/npc_3.pal
+graphics/prism/ow/people/Chef.png graphics/prism/ow/game/people/Chef.png graphics/object_events/palettes/npc_white.pal
+graphics/prism/ow/people/WorkerM.png graphics/prism/ow/game/people/WorkerM.png graphics/object_events/palettes/npc_white.pal
+graphics/prism/ow/people/Clerk.png graphics/prism/ow/game/people/Clerk.png graphics/object_events/palettes/npc_white.pal
+graphics/prism/ow/people/MartEmployee.png graphics/prism/ow/game/people/MartEmployee.png graphics/object_events/palettes/npc_1.pal
+graphics/prism/ow/people/OldMan.png graphics/prism/ow/game/people/OldMan.png graphics/object_events/palettes/npc_4.pal
+graphics/prism/ow/people/OldMan1.png graphics/prism/ow/game/people/OldMan1.png graphics/object_events/palettes/npc_pink.pal
+graphics/prism/ow/people/OldMan2.png graphics/prism/ow/game/people/OldMan2.png graphics/object_events/palettes/npc_white.pal
+graphics/prism/ow/people/OldWoman.png graphics/prism/ow/game/people/OldWoman.png graphics/object_events/palettes/npc_3.pal
+graphics/prism/ow/people/OldWomanFrlg.png graphics/prism/ow/game/people/OldWomanFrlg.png graphics/object_events/palettes/npc_pink.pal
+graphics/prism/ow/people/Youngster.png graphics/prism/ow/game/people/Youngster.png graphics/object_events/palettes/npc_1.pal
+graphics/prism/ow/people/YoungsterFrlg.png graphics/prism/ow/game/people/YoungsterFrlg.png graphics/object_events/palettes/npc_blue.pal
+graphics/prism/ow/people/Lass.png graphics/prism/ow/game/people/Lass.png graphics/object_events/palettes/npc_4.pal
+graphics/prism/ow/people/LassFrlg.png graphics/prism/ow/game/people/LassFrlg.png graphics/object_events/palettes/npc_blue.pal
+graphics/prism/ow/people/Beauty.png graphics/prism/ow/game/people/Beauty.png graphics/object_events/palettes/npc_3.pal
+graphics/prism/ow/people/BeautyFrlg.png graphics/prism/ow/game/people/BeautyFrlg.png graphics/object_events/palettes/npc_blue.pal
+graphics/prism/ow/people/LittleBoy.png graphics/prism/ow/game/people/LittleBoy.png graphics/object_events/palettes/npc_4.pal
+graphics/prism/ow/people/LittleBoyFrlg.png graphics/prism/ow/game/people/LittleBoyFrlg.png graphics/object_events/palettes/npc_white.pal
+graphics/prism/ow/people/LittleGirl.png graphics/prism/ow/game/people/LittleGirl.png graphics/object_events/palettes/npc_2.pal
+graphics/prism/ow/people/LittleGirlFrlg.png graphics/prism/ow/game/people/LittleGirlFrlg.png graphics/object_events/palettes/npc_pink.pal
+graphics/prism/ow/people/Nurse.png graphics/prism/ow/game/people/Nurse.png graphics/object_events/palettes/npc_1.pal
+graphics/prism/ow/people/NurseFrlg.png graphics/prism/ow/game/people/NurseFrlg.png graphics/object_events/palettes/npc_pink.pal

@@ -444,4 +444,10 @@ own Gen 4/5-style art), asked whether the back pictures stay Showdown's (picture
   (tools/prism/ow_fishing.py; 64x64 frames, feet where the standing frame's are). Checked in the Windows game at Route
   117's pond with Brennan's save, all eight, Now vs Black-White. Calem and Serena: no fishing frames exist in tebited15's
   sheets - their fishing stays today's (to tell Brennan).
-- Next: Black 2/White 2 look-alikes for other people (Q2 "B"), the full check.
+- **Other people as Black 2/White 2 look-alikes (day-7 Q2 "B"): done** for 34 people (tools/prism/people_ow.py, the
+  B2W2 Overworld Entities sheet, the matches made by eye on 2026-11-29 in people_matches.py; 32x32, full colour over
+  each person's own palette; src/event_object_movement.c GetObjectEventGraphicsInfo -> prism_people_gfx.h). Checked:
+  Oldale Pokemon Center (nurse, gentleman), Lilycove contest lobby (black belt, beauty...), Route 116 (youngster, hiker,
+  lass), Slateport (sailors). Left out, to ask Brennan: Steven (no north-facing frames on the sheet), swimmers, cycling
+  triathletes, biker, twins; the Hoenn/Kanto gym leaders, Wallace, Red, Lance that B2W2's World Tournament has.
+- Next: the day-9 review page; then the full check (P7).

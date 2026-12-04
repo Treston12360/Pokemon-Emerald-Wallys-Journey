@@ -1,0 +1,149 @@
+#!/usr/bin/env python3
+"""Project Prism P5: other people in the overworld as their Black 2/White 2 look-alikes (Brennan 2026-12-03, day-7
+question 2: "B" - "Use the Black 2/White 2 look-alikes where one exists (the rest stay)").
+
+usage: people_ow.py REPO
+Reads graphics/prism/sources/sheets/5_SpritersResource_B2W2_Overworld_Entities/overworld_entities.png (The Spriters
+Resource "Pokemon Black 2 / White 2 - Overworld - Overworld Entities"), the matches in tools/prism/people_matches.py
+(made by eye on 2026-11-29: each game person -> the front frame of its B2W2 look-alike) and the game's own people
+(tools/prism/people_catalog.py's way: graphics info -> picture, palette).
+Writes, per person:
+  graphics/prism/ow/people/<Name>.png       the full-colour frames (32x32 each, the game's order)
+  graphics/prism/ow/game/people/<Name>.png  the 16-colour stand-in in the person's own (shared) palette - its pixels are
+                                            written by tools/pc/hicolor.py (graphics/prism/ow/people/hicolor_list.txt)
+  graphics/prism/ow/people/hicolor_list.txt and src/data/object_events/prism_people_gfx.h (the game's table)
+The B2W2 blocks come in two layouts (cells of 32x32, given here from the matched front frame at (0, 0)):
+  A (most):  row 0: north stand (-64,0), north step (-32,0), south stand (0,0), south step (32,0)
+             row 1: west stand (-64,32), west step (-32,32), west step (0,32); the nurse: her bow at (32,32)
+             (one step frame for north and south: the DS draws the other step mirrored - so is it here)
+  B (youngster, lass, black belt): 3 columns (stand, step, step) x 4 rows: north (y -32), south (0), east (32), west (64)
+The game's frame order (sAnimTable_Standard): 0 S, 1 N, 2 W, 3-4 S steps, 5-6 N steps, 7-8 W steps (east = west
+mirrored); the nurse adds 9 = her bow (sAnimTable_Nurse). Each block's plain background colour is made see-through.
+Left out (the game's own sprite stays): Steven (his B2W2 block has no north-facing frames), the swimmers (B2W2's are
+swimming in water, the game's stand on land as well), the cycling triathletes and the biker (riding frames that the game
+plays differently), the twins (one girl in the game, two in B2W2). Hoenn and Kanto leaders that appear in B2W2's World
+Tournament: asked on the review page first.
+"""
+import os, re, sys, json
+from PIL import Image
+
+REPO = sys.argv[1]
+P = lambda *a: os.path.join(REPO, *a)
+ENT = Image.open(P('graphics/prism/sources/sheets/5_SpritersResource_B2W2_Overworld_Entities/overworld_entities.png')).convert('RGBA')
+src = open(P('tools/prism/people_matches.py')).read()
+M = eval(src[src.index('M = {') + 4:src.index('}\n# not Prism') + 1])
+
+PEOPLE = ['Hiker', 'HikerFrlg', 'Sailor', 'SailorFrlg', 'Scientist1', 'Scientist2', 'Scientist', 'Gentleman', 'GentlemanFrlg',
+          'Policeman', 'BlackBelt', 'BlackBeltFrlg', 'Cook', 'Chef', 'WorkerM', 'Clerk', 'MartEmployee', 'OldMan', 'OldMan1',
+          'OldMan2', 'OldWoman', 'OldWomanFrlg', 'Youngster', 'YoungsterFrlg', 'Lass', 'LassFrlg', 'Beauty', 'BeautyFrlg',
+          'LittleBoy', 'LittleBoyFrlg', 'LittleGirl', 'LittleGirlFrlg', 'Nurse', 'NurseFrlg']
+LAYOUT_B = {(256, 384), (256, 192), (672, 512)}   # youngster, lass, black belt
+
+
+def cell(fx, fy, dx, dy, mirror=False):
+    x, y = fx + dx, fy + dy
+    key = ENT.getpixel((fx, fy))[:3]
+    c = ENT.crop((x, y, x + 32, y + 32))
+    px = c.load()
+    for j in range(32):
+        for i in range(32):
+            if px[i, j][3] < 128 or px[i, j][:3] == key:
+                px[i, j] = (0, 0, 0, 0)
+    return c.transpose(Image.FLIP_LEFT_RIGHT) if mirror else c
+
+
+def frames(name):
+    fx, fy = M[name][:2]
+    if (fx, fy) in LAYOUT_B:
+        g = lambda row, col: cell(fx, fy, col * 32, row * 32)
+        N, S, W = -1, 0, 2
+        f = [g(S, 0), g(N, 0), g(W, 0), g(S, 1), g(S, 2), g(N, 1), g(N, 2), g(W, 1), g(W, 2)]
+    else:
+        f = [cell(fx, fy, 0, 0), cell(fx, fy, -64, 0), cell(fx, fy, -64, 32),
+             cell(fx, fy, 32, 0), cell(fx, fy, 32, 0, True), cell(fx, fy, -32, 0), cell(fx, fy, -32, 0, True),
+             cell(fx, fy, -32, 32), cell(fx, fy, 0, 32)]
+        if name.startswith('Nurse'):
+            f.append(cell(fx, fy, 32, 32))
+    return f
+
+
+def catalog():
+    D = P('src/data/object_events/')
+    gfx = open(D + 'object_event_graphics.h').read()
+    pal_file = {m.group(1): m.group(2) for m in re.finditer(r'const u16 (gObjectEventPal_\w+)\[\] = INC\w+\("([^"]+)"', gfx)}
+    mov = open(P('src/event_object_movement.c')).read()
+    tag_pal = {m.group(2): m.group(1) for m in re.finditer(r'\{(gObjectEventPal_\w+),\s*(OBJ_EVENT_PAL_TAG_\w+)\}', mov)}
+    info = open(D + 'object_event_graphics_info.h').read()
+    out = {}
+    for m in re.finditer(r'gObjectEventGraphicsInfo_(\w+) = \{(.*?)\n\};', info, re.S):
+        tag = re.search(r'\.paletteTag = ([^,]+),', m.group(2))
+        anims = re.search(r'\.anims = (\w+)', m.group(2))
+        out[m.group(1)] = (pal_file.get(tag_pal.get(tag.group(1) if tag else '', ''), ''), anims.group(1) if anims else '')
+    return out
+
+
+def read_pal(path):
+    v = open(P(path)).read().split()
+    return [tuple(int(t) for t in v[3 + 3 * i:6 + 3 * i]) for i in range(int(v[2]))]
+
+
+def main():
+    cat = catalog()
+    os.makedirs(P('graphics/prism/ow/people'), exist_ok=True)
+    os.makedirs(P('graphics/prism/ow/game/people'), exist_ok=True)
+    lst = ['# Project Prism P5 (Brennan 2026-12-03, day-7 question 2 "B"): other people as their Black 2/White 2 look-alikes,',
+           '# full colour -> 16-colour stand-ins in each person\'s own shared palette (tools/prism/people_ow.py makes these).',
+           '# Run: python3 tools/pc/hicolor.py graphics/hicolor/list.txt graphics/prism/ow/hicolor_list.txt '
+           'graphics/prism/ow/people/hicolor_list.txt', '']
+    hdr = ['// Project Prism P5 (Brennan 2026-12-03, day-7 question 2 "B": "Use the Black 2/White 2 look-alikes where one exists"):',
+           '// other people as their Black 2/White 2 look-alikes (The Spriters Resource\'s B2W2 Overworld Entities sheet), 32x32',
+           '// frames in the game\'s order, drawn in full colour by ENG-SPRITES (stand-ins in each person\'s own palette).',
+           '// Made by tools/prism/people_ow.py - do not edit. Only with the Black-White option (Prism_OwOn). PC build only.',
+           '// Included by src/event_object_movement.c after prism_ow_gfx.h.', '']
+    rows = []
+    for name in PEOPLE:
+        pal_path, anims = cat.get(name, ('', ''))
+        want = 'sAnimTable_Nurse' if name.startswith('Nurse') else 'sAnimTable_Standard'
+        if anims != want or not pal_path.endswith('.pal'):
+            print('SKIP', name, anims, pal_path)
+            continue
+        f = frames(name)
+        strip = Image.new('RGBA', (32 * len(f), 32), (0, 0, 0, 0))
+        for i, fr in enumerate(f):
+            strip.paste(fr, (32 * i, 0))
+        strip.save(P('graphics/prism/ow/people', name + '.png'))
+        pal = read_pal(pal_path)
+        flat = [v for c in pal for v in c]
+        g = Image.new('P', strip.size, 0)
+        g.putpalette(flat + [0] * (768 - len(flat)))
+        g.save(P('graphics/prism/ow/game/people', name + '.png'))
+        lst.append('graphics/prism/ow/people/%s.png graphics/prism/ow/game/people/%s.png %s' % (name, name, pal_path))
+        hdr.append('static const u32 sPrismPeoplePic_%s[] = INCGFX_U32("graphics/prism/ow/game/people/%s.png", ".4bpp", '
+                   '"-mwidth 4 -mheight 4");' % (name, name))
+        hdr.append('static const struct SpriteFrameImage sPrismPeopleTable_%s[] = {overworld_ascending_frames(sPrismPeoplePic_%s, 4, 4)};'
+                   % (name, name))
+        rows.append(name)
+        print(name, len(f), 'frames,', len(set(p[:3] for p in strip.getdata() if p[3])), 'colours, palette', pal_path)
+    hdr += ['', 'struct PrismPeopleSet', '{', '    const struct ObjectEventGraphicsInfo *own;',
+            '    const struct SpriteFrameImage *images;', '};', '', 'static const struct PrismPeopleSet sPrismPeople[] = {']
+    hdr += ['    {&gObjectEventGraphicsInfo_%s, sPrismPeopleTable_%s},' % (n, n) for n in rows]
+    hdr += ['};', '', '// the person\'s own graphics info with the Black 2/White 2 frames (32x32), made once',
+            'static struct ObjectEventGraphicsInfo sPrismPeopleInfo[ARRAY_COUNT(sPrismPeople)];',
+            'static bool8 sPrismPeopleReady[ARRAY_COUNT(sPrismPeople)];', '',
+            'static const struct ObjectEventGraphicsInfo *Prism_PeopleGfxInfo(const struct ObjectEventGraphicsInfo *own)',
+            '{', '    extern bool32 Prism_OwOn(void);', '    if (own == NULL || !Prism_OwOn())', '        return NULL;',
+            '    for (u32 i = 0; i < ARRAY_COUNT(sPrismPeople); i++)', '    {', '        if (sPrismPeople[i].own != own)',
+            '            continue;', '        if (!sPrismPeopleReady[i])', '        {',
+            '            sPrismPeopleInfo[i] = *own;', '            sPrismPeopleInfo[i].size = 512;',
+            '            sPrismPeopleInfo[i].width = 32;', '            sPrismPeopleInfo[i].height = 32;',
+            '            sPrismPeopleInfo[i].oam = &gObjectEventBaseOam_32x32;',
+            '            sPrismPeopleInfo[i].subspriteTables = sOamTables_32x32;',
+            '            sPrismPeopleInfo[i].images = sPrismPeople[i].images;',
+            '            sPrismPeopleInfo[i].compressed = FALSE;', '            sPrismPeopleReady[i] = TRUE;', '        }',
+            '        return &sPrismPeopleInfo[i];', '    }', '    return NULL;', '}', '']
+    open(P('graphics/prism/ow/people/hicolor_list.txt'), 'w').write('\n'.join(lst) + '\n')
+    open(P('src/data/object_events/prism_people_gfx.h'), 'w').write('\n'.join(hdr))
+    print(len(rows), 'people')
+
+
+main()

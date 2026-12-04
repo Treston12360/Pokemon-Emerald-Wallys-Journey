@@ -127,3 +127,14 @@ pixels untouched except where a sheet came saved as JPEG (cleaned: background of
   please") and "Pokemon Trainer Serena Overworld" ("Give credit if use"), DeviantArt; the rest stays the outfits' own.
 - Colours: only Calem's overworld takes the Outfit Case colours (tools/prism/ow_layers.py, RECOLOUR = {'calem'});
   every other set keeps its artist's colours (Brennan 2026-12-03 09:03, as for the backs above).
+- **Fishing** (Brennan 2026-12-03, day-7 "B"): from the same sheets as each outfit's walking - DiegoWT's OW PACK v2
+  "B2W2 Protagonists" (Nate, Rosa), Black/White's own hero sheet (Barubary; Hilbert, Hilda), DiegoWT's Sun/Moon packs
+  (Elio, Selene), Zygoat's pack / PurpleZaffre (Lucas, Dawn).
+
+## Other overworld people (Brennan 2026-12-03, day-7 question 2 "B")
+- 34 of the game's people (hikers, sailors, scientists, gentlemen, policeman, black belts, cooks, worker, clerks, old
+  men and women, youngsters, lasses, beauties, little boys and girls, nurses) as their Black 2/White 2 look-alikes:
+  The Spriters Resource, "Pokémon Black 2 / White 2 - Overworld - Overworld Entities" (Brennan's download, in
+  graphics/prism/sources/sheets/5_SpritersResource_B2W2_Overworld_Entities). Sprites © Nintendo / Game Freak / The
+  Pokémon Company. The ripper's name is not recorded here yet: to be copied from the sheet's page on The Spriters
+  Resource (Brennan has it).
