@@ -18,7 +18,7 @@ below was saved for the code phrase instead of asking during the night.
 - 3D audit of every Kanto map: see "Audit" below.
 
 ## Questions (story)
-1. **Holding bay** — built from `docs/kanto_mockups/bay2.py` with the Void recolour (pictures in
+1. **[ANSWERED 2026-12-05: "Looks fine" — approved as built]** **Holding bay** — built from `docs/kanto_mockups/bay2.py` with the Void recolour (pictures in
    `docs/kanto_mockups/bay_ingame_*.png`). OK as is? The way back up is an Aqua Hideout wall doorway left of the core.
    Not built yet: the tank "breathing" pulse, Red Alert (ch. 13), the fluid tint on the legendaries.
 2. **Stairs** — FireRed's Rocket Hideout stairs appear in Varnell's office (left side, under his machines) from the

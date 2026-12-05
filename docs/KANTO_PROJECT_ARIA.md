@@ -553,12 +553,29 @@ All of these are in the game since 2026-11-29 (S-BLOCK; how each one opens: `doc
   "Red Alert" (ARIA firing) — palette swap is a live story trigger, plus a breathing pulse on the tanks.
 - Varnell's sprite: an existing scientist/gentleman sprite with a new palette unless a free outside sprite
   is approved.
+- **Holding bay (ch. 12) — APPROVED as built (Treston, 2026-12-05, after the in-game pictures
+  `docs/kanto_mockups/bay_ingame_2d.png` / `_3d.png` / `_logs.png`: "Looks fine").** Still to come: the tank pulse,
+  Red Alert (ch. 13), raised 3D models for the room. Its DRAFT lines are not approved by this.
 - **Varnell's overworld sprite — APPROVED v7 (Treston, 2026-11-15: "Looks good that is his new sprite").**
   A frankensprite of official Gen 3 parts (Steven's hair on top, the Scientist's face/glasses/coat below),
   recoloured and cleaned by hand-picked ramps. In game: `graphics/object_events/pics/people/varnell.png`
   + `graphics/object_events/palettes/varnell.pal` (14 colours). Builder: `tools/aria_varnell_overworld_franken.py`;
   picture `docs/kanto_mockups/varnell_overworld_v7_ingame.png` (2D left, 3D right). Drafts v4–v6 and
   `graphics/hicolor/varnell_overworld_v*_draft.png` are history only, not used.
+- **Varnell's overworld sprite v8 — DS style, DRAFT (2026-12-05), not in the game yet.** Owner: "remake varnells
+  sprite based upon everything Brennen learned with sprites to make it as good as possible". Project Prism (Brennan,
+  branch `prism`) moves people to DS-style 32x32 sprites (official Black 2/White 2 first, then the Facets sets), every
+  source credited. v8 = v7's recipe (Steven's hair + the Scientist's face, glasses and coat; goatee, black turtleneck
+  and gloves, dark trousers, red pin) built from DS-style parts: Facets COMMUNITY Steven (KyleDove, Jext, Hyo) +
+  Facets DIEGO Scientist (DiegoWT), both "free to use with credit" (github.com/ElvieBlooms/facets). 15 colours,
+  nine 32x32 frames. Builder `tools/aria_varnell_overworld_ds.py` -> `graphics/object_events/pics/people/varnell_ds.png`
+  + `palettes/varnell_ds.pal` (hair 'slate' = nearer his battle picture; 'v7' = v7's lighter hair). To put it in the
+  game: `git apply tools/aria_varnell_overworld_ds_switch.patch` (Varnell's graphics info -> 32x32), then
+  `touch src/event_object_movement.c` and rebuild. Tested in game 2D + 3D (Oak's lab, the bay, the warehouse office):
+  works, but he is ~25% bigger than today's Game Boy Advance-size people (head and body), so he stands out until
+  Prism's DS people arrive. Shrinking the DS art to GBA size by script (Prism's shrink method) broke his glasses and
+  face - not offered. Pictures: `docs/kanto_mockups/varnell_overworld_v8.png`, `_lineup.png`, `_ingame.png`.
+  The official B2W2 Steven/Scientist sheets (Spriters Resource) could not be fetched: the site's bot check.
   Build note: the PC makefile does not rebuild `src/event_object_movement.o` when only a sprite PNG
   changes — `touch src/event_object_movement.c` after changing any overworld sprite.
 - **Janine's overworld sprite — APPROVED v2 (Treston, 2026-11-15: "Sounds good" to v2 + cleanup).**

@@ -183,6 +183,11 @@ Owner's handoff list for the Kanto expansion. To hand work to any AI, say:
       (owner: "let's move on and return to this later"). Wanted: Hinata-style hair (blunt bangs, long side strands, long
       in the back), not recognisable as an existing trainer. Read `docs/SPRITING_NOTES.md` first; consider asking Treston
       for reference art (Janine/Varnell battle art came from his own art).
+- [ ] **S-VARNELL-DS. Varnell's sprite remade from what Project Prism learned** (owner 2026-12-05). Overworld v8
+      (DS style, 32x32) built and tested in game, DRAFT, NOT switched on — waiting for the owner: use it now (he stands
+      out among today's smaller people) or keep v7 now and use v8 when Prism's DS people come. Details and files:
+      KANTO_PROJECT_ARIA §7 "v8". Battle picture: his own art stays; more detail for it = ENG-HIRES below / Prism's
+      high-resolution trainer pictures.
 - [ ] **ENG-HIRES. Battle pictures with more pixels — ON HOLD** (owner, 2026-11-15: option 1, "but put that on hold").
       Same on-screen size as every trainer (keeps his 2026-11-14 rule "same size so they don't stick out"), but drawn at
       2x detail: a 128x128 full-colour picture in the 64x64 spot. Needs the PC renderer to draw those sprites at output

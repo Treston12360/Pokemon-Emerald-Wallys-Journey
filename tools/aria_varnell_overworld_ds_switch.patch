@@ -1,0 +1,53 @@
+diff --git a/src/data/object_events/object_event_graphics.h b/src/data/object_events/object_event_graphics.h
+index cddf25a81e..461a2d9c09 100755
+--- a/src/data/object_events/object_event_graphics.h
++++ b/src/data/object_events/object_event_graphics.h
+@@ -540,8 +540,8 @@ const u16 gObjectEventPic_SwimmerMLand[] = INCGFX_U16("graphics/object_events/pi
+ const u16 gObjectEventPic_SwimmerFLand[] = INCGFX_U16("graphics/object_events/pics/people/swimmer_f_land.png", ".4bpp", "-mwidth 2 -mheight 4");
+ const u16 gObjectEventPic_BlackBeltFrlg[] = INCGFX_U16("graphics/object_events/pics/people/black_belt_frlg.png", ".4bpp", "-mwidth 2 -mheight 4");
+ const u16 gObjectEventPic_Scientist[] = INCGFX_U16("graphics/object_events/pics/people/scientist.png", ".4bpp", "-mwidth 2 -mheight 4");
+-const u16 gObjectEventPic_Varnell[] = INCGFX_U16("graphics/object_events/pics/people/varnell.png", ".4bpp", "-mwidth 2 -mheight 4");
+-const u16 gObjectEventPal_Varnell[] = INCGFX_U16("graphics/object_events/palettes/varnell.pal", ".gbapal");
++const u16 gObjectEventPic_Varnell[] = INCGFX_U16("graphics/object_events/pics/people/varnell_ds.png", ".4bpp", "-mwidth 4 -mheight 4"); // TEST v8
++const u16 gObjectEventPal_Varnell[] = INCGFX_U16("graphics/object_events/palettes/varnell_ds.pal", ".gbapal");
+ const u16 gObjectEventPic_Janine[] = INCGFX_U16("graphics/object_events/pics/people/janine.png", ".4bpp", "-mwidth 2 -mheight 4"); // Project ARIA
+ const u16 gObjectEventPal_Janine[] = INCGFX_U16("graphics/object_events/palettes/janine.pal", ".gbapal");
+ const u16 gObjectEventPic_Mimi[] = INCGFX_U16("graphics/object_events/pics/people/mimi.png", ".4bpp", "-mwidth 2 -mheight 4"); // Project ARIA
+diff --git a/src/data/object_events/object_event_graphics_info.h b/src/data/object_events/object_event_graphics_info.h
+index 2c55f5daed..4317ba2d9e 100755
+--- a/src/data/object_events/object_event_graphics_info.h
++++ b/src/data/object_events/object_event_graphics_info.h
+@@ -5385,16 +5385,16 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Varnell = {
+     .tileTag = TAG_NONE,
+     .paletteTag = OBJ_EVENT_PAL_TAG_VARNELL,
+     .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+-    .size = 256,
+-    .width = 16,
++    .size = 512,
++    .width = 32,
+     .height = 32,
+     .paletteSlot = PALSLOT_NPC_SPECIAL,
+     .shadowSize = SHADOW_SIZE_M,
+     .inanimate = FALSE,
+     .compressed = FALSE,
+     .tracks = TRACKS_FOOT,
+-    .oam = &gObjectEventBaseOam_16x32,
+-    .subspriteTables = sOamTables_16x32,
++    .oam = &gObjectEventBaseOam_32x32,
++    .subspriteTables = sOamTables_32x32,
+     .anims = sAnimTable_Standard,
+     .images = sPicTable_Varnell,
+     .affineAnims = gDummySpriteAffineAnimTable,
+diff --git a/src/data/object_events/object_event_pic_tables.h b/src/data/object_events/object_event_pic_tables.h
+index 97dd7f384b..a01f9220bf 100755
+--- a/src/data/object_events/object_event_pic_tables.h
++++ b/src/data/object_events/object_event_pic_tables.h
+@@ -1631,7 +1631,7 @@ static const struct SpriteFrameImage sPicTable_Scientist[] = {
+ };
+ 
+ static const struct SpriteFrameImage sPicTable_Varnell[] = {
+-    overworld_ascending_frames(gObjectEventPic_Varnell, 2, 4),
++    overworld_ascending_frames(gObjectEventPic_Varnell, 4, 4),
+ };
+ 
+ static const struct SpriteFrameImage sPicTable_Janine[] = {
