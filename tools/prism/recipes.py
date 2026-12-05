@@ -362,8 +362,8 @@ def lucy():
 def spenser():
     """"Splice onto a BW Veteran (Male) or Old Man walking sheet, adding a wooden staff and recoloring his robe/shorts
     to brown (#785030) and teal (#308878)" - the bald old man from the Black/White sheet (as Mauville's old men): jacket
-    -> brown, vest and trousers -> teal; a wooden staff (2 pixels: dark edge, wood) held at his side from the shoulders
-    to the ground (front: his left, back: his right, side: in front of him)"""
+    -> brown, vest and trousers -> teal; a wooden staff (wood, with a dark edge on its outer side) from under his hand
+    to the ground"""
     fr = [f.copy() for f in people_ow.bwf2_frames(*people_ow.BW_OLD_MAN)]
     j, d, v, vl, t = people_ow.OM_JACKET, people_ow.OM_DARK, people_ow.OM_VEST, people_ow.OM_VEST_LIGHT, people_ow.OM_TROUSERS
     out = []
@@ -377,12 +377,23 @@ def spenser():
                 c = rgb(px[x, y])
                 if c in to and (x, y) not in head:
                     px[x, y] = to[c]
+        # Brennan, day-19 mark on Spenser: "try shortening his cane and putting his hand on top of it on each way he
+        # looks." His front and side frames show no hands (his sleeves hang over them), so each direction gets a hand
+        # (2x2 skin, outlined) at the edge of his body at hip height (front: right of the picture; back: left; side:
+        # in front), and the cane goes from under it to the ground.
         bb = f.getbbox()
-        x = bb[2] - 2 if i in (0, 3, 4) else (bb[0] if i in (1, 5, 6) else bb[0] - 1)   # in his hand, not beside him
-        top = bb[1] + (bb[3] - bb[1]) * 45 // 100
-        for y in range(top, bb[3]):
-            px[x, y] = hexc('#503010')
-            px[x + 1, y] = hexc('#A07040')
+        hy = bb[1] + (bb[3] - bb[1]) * 68 // 100
+        row = [x for x in range(32) if px[x, hy][3]]       # his body's edge at hip height (not his widest point)
+        cx, outer = (row[-1] + 1, 1) if i in (0, 3, 4) else (row[0] - 1, -1)
+        for y in range(hy + 1, bb[3]):
+            px[cx, y] = hexc('#A07040')
+            px[cx + outer, y] = hexc('#503010')
+        for dy in (-1, 0):
+            for dx in (0, -outer):
+                px[cx + dx, hy + dy] = (247, 207, 182, 255)
+        for x, y in ((cx + outer, hy - 1), (cx + outer, hy), (cx, hy - 2), (cx - outer, hy - 2), (cx, hy + 1)):
+            if not px[x, y][3] or rgb(px[x, y]) in ((160, 112, 64),):
+                px[x, y] = (0, 0, 0, 255) if (x, y) != (cx, hy + 1) else px[x, y]
         out.append(f)
     save('Spenser', out)
 
@@ -407,7 +418,70 @@ def anabel():
     save('Anabel', apply(fr, [('all', hair), ('body', top), ('body', skirt)], {(248, 208, 184), (216, 152, 112)}))
 
 
+def bug_catcher():
+    """Brennan 2026-12-04 18:54: "Bug Catchers - Crop the Youngster 4x4 walking sheet from The Spriters Resource -
+    Pokemon Black / White Overworld Entities" - DiegoWT trYoungster (the Black/White youngster, 4x4 RPG Maker set).
+    "Straw Hat: Recolor his cap to warm straw yellow (#E8C858 highlight, #B89030 shadow) and widen the brim by 1 pixel on
+    each side." - the cap's light orange -> #E8C858, its mid orange -> #B89030, its dark edge a darker straw; the brim
+    (the cap's widest row in its lower half) gets one more straw pixel and its outline on each side.
+    "Outfit: Recolor his shirt to forest/olive green (#488840) and shorts to khaki (#C8A870)."
+    "Bug Net: Draw a 1px wooden handle (#885830) and a 3x3 white/light-cyan mesh net (#E8F4F8) held at his side." - the
+    handle goes up 4 pixels from his hand at the edge of his body (front: right of the picture; back: left; side: at his
+    back, so it doesn't cover his face), the net on top of it beside his chest, with a dark outline so it shows on
+    light ground."""
+    fr = base('trYoungster')
+    cap = {(248, 152, 40): hexc('#E8C858'), (200, 96, 0): hexc('#B89030'), (144, 64, 0): shade('#B89030', 0.7)}
+    shirt = part(HEX('#f89828', '#c86000', '#904000'), '#488840')
+    shorts = part(HEX('#d8d0e8', '#a8a0c8', '#9898b8', '#605850'), '#C8A870')
+    skin = {(248, 208, 184), (216, 160, 120)}
+    out = []
+    for i, f in enumerate(fr):
+        bb0 = f.getbbox()
+        apply([f], [('body', shirt), ('body', shorts)], skin)
+        px = f.load()
+        # the cap: its rows only (the top 11 rows of him - his hair and eyebrows below share its oranges)
+        for y in range(bb0[1], bb0[1] + 11):
+            for x in range(32):
+                if rgb(px[x, y]) in cap:
+                    px[x, y] = cap[rgb(px[x, y])]
+        # widen the brim
+        split = bb0[1] + (bb0[3] - bb0[1]) * 62 // 100
+        straw = {hexc('#E8C858')[:3], hexc('#B89030')[:3], shade('#B89030', 0.7)[:3]}
+        rows = {y: [x for x in range(32) if rgb(px[x, y]) in straw] for y in range(bb0[1], split)}
+        rows = {y: xs for y, xs in rows.items() if xs}
+        top, bot = min(rows), max(rows)
+        brim = max((y for y in rows if y >= (top + bot) // 2), key=lambda y: (rows[y][-1] - rows[y][0], y))
+        for x0, step in ((rows[brim][0], -1), (rows[brim][-1], 1)):
+            xa = x0 + step
+            while px[xa, brim][3] and rgb(px[xa, brim]) not in straw and rgb(px[xa, brim]) == (0, 0, 0):
+                break
+            px[x0 + 2 * step, brim] = hexc('#B89030') if not (0 <= x0 + 2 * step < 32) else px[x0 + 2 * step, brim]
+            px[x0 + step, brim] = hexc('#B89030')
+            px[x0 + 2 * step, brim] = (0, 0, 0, 255)
+        # the net
+        bb = f.getbbox()
+        hand = bb[1] + (bb[3] - bb[1]) * 75 // 100
+        row = [x for x in range(32) if px[x, hand][3]]
+        right = i not in (1, 5, 6)                         # front and side: right of the picture (from the side
+        hx = row[-1] + 1 if right else row[0] - 1          # that is behind him, so the net doesn't cover his face);
+        outer = 1 if right else -1                         # back: left of the picture
+        for y in range(hand - 3, hand + 1):
+            px[hx, y] = hexc('#885830')
+        ny, nx = hand - 6, hx + outer                      # the net beside his chest, just outside his body
+        for dy in range(-1, 4):
+            for dx in range(-2, 3):
+                x, y = nx + dx, ny + dy
+                inner = 0 <= dy <= 2 and -1 <= dx <= 1
+                if inner:
+                    px[x, y] = hexc('#E8F4F8')
+                elif not px[x, y][3]:
+                    px[x, y] = hexc('#303038')
+        out.append(f)
+    save('BugCatcher', out)
+
+
 if __name__ == '__main__':
+    bug_catcher()
     drake()
     glacia()
     noland()

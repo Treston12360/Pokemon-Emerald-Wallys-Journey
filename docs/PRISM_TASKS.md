@@ -551,3 +551,12 @@ own Gen 4/5-style art), asked whether the back pictures stay Showdown's (picture
   bald old man + wooden staff), Brandon (trHiker), Anabel (trLass) - generic apply(): head (top 62%, face span kept) /
   body / trousers regions, his colours as each part's main shade. Checked in game: Glacia's and Drake's rooms, Battle
   Pyramid top (Brandon), Weather Institute (Aqua woman), May's room. The other Brains are placed by scripts. 171 people.
+- 2026-12-04 18:54 round (day-19 answers: May A = full height; Aqua/Drake/Glacia/Brains "all good"; Spenser's cane:
+  "try shortening his cane and putting his hand on top of it on each way he looks" - a 2x2 hand at hip height at his
+  body's edge, the cane from under it to the ground; the pyramid-not-3D note went into Project QA's open list on polish
+  as E5, docs only). Bug catcher recipe (recipes.py bug_catcher: DiegoWT trYoungster, straw cap + brim 1 px wider each
+  side, olive shirt, khaki shorts, net + handle) for BugCatcher and BugCatcherFrlg. HGSS sheet blocks by the sheet's own
+  order: Blue (= Brennan's picture), Lt. Surge, Sabrina, Misty, Erika, Janine, Blaine (row 4), Koga, Bruno (row 3);
+  hgss_frames stops at each block's own right edge (some are 94 wide). Asked: Prof. Oak, Bill, Agatha, Daisy (not
+  matched with confidence) and what Lyra's/Ethan's sheets are for. Checked in game: Petalburg Woods (bug catcher), the
+  Celadon, Cerulean, Vermilion and Cinnabar gyms, Bruno's room. 182 people.

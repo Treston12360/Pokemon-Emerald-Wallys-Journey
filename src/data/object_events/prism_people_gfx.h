@@ -346,6 +346,28 @@ static const u32 sPrismPeoplePic_Brandon[] = INCGFX_U32("graphics/prism/ow/game/
 static const struct SpriteFrameImage sPrismPeopleTable_Brandon[] = {overworld_ascending_frames(sPrismPeoplePic_Brandon, 4, 4)};
 static const u32 sPrismPeoplePic_Anabel[] = INCGFX_U32("graphics/prism/ow/game/people/Anabel.png", ".4bpp", "-mwidth 4 -mheight 4");
 static const struct SpriteFrameImage sPrismPeopleTable_Anabel[] = {overworld_ascending_frames(sPrismPeoplePic_Anabel, 4, 4)};
+static const u32 sPrismPeoplePic_BugCatcher[] = INCGFX_U32("graphics/prism/ow/game/people/BugCatcher.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_BugCatcher[] = {overworld_ascending_frames(sPrismPeoplePic_BugCatcher, 4, 4)};
+static const u32 sPrismPeoplePic_BugCatcherFrlg[] = INCGFX_U32("graphics/prism/ow/game/people/BugCatcherFrlg.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_BugCatcherFrlg[] = {overworld_ascending_frames(sPrismPeoplePic_BugCatcherFrlg, 4, 4)};
+static const u32 sPrismPeoplePic_Blue[] = INCGFX_U32("graphics/prism/ow/game/people/Blue.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_Blue[] = {overworld_ascending_frames(sPrismPeoplePic_Blue, 4, 4)};
+static const u32 sPrismPeoplePic_LtSurge[] = INCGFX_U32("graphics/prism/ow/game/people/LtSurge.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_LtSurge[] = {overworld_ascending_frames(sPrismPeoplePic_LtSurge, 4, 4)};
+static const u32 sPrismPeoplePic_Sabrina[] = INCGFX_U32("graphics/prism/ow/game/people/Sabrina.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_Sabrina[] = {overworld_ascending_frames(sPrismPeoplePic_Sabrina, 4, 4)};
+static const u32 sPrismPeoplePic_Misty[] = INCGFX_U32("graphics/prism/ow/game/people/Misty.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_Misty[] = {overworld_ascending_frames(sPrismPeoplePic_Misty, 4, 4)};
+static const u32 sPrismPeoplePic_Erika[] = INCGFX_U32("graphics/prism/ow/game/people/Erika.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_Erika[] = {overworld_ascending_frames(sPrismPeoplePic_Erika, 4, 4)};
+static const u32 sPrismPeoplePic_Janine[] = INCGFX_U32("graphics/prism/ow/game/people/Janine.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_Janine[] = {overworld_ascending_frames(sPrismPeoplePic_Janine, 4, 4)};
+static const u32 sPrismPeoplePic_Blaine[] = INCGFX_U32("graphics/prism/ow/game/people/Blaine.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_Blaine[] = {overworld_ascending_frames(sPrismPeoplePic_Blaine, 4, 4)};
+static const u32 sPrismPeoplePic_Koga[] = INCGFX_U32("graphics/prism/ow/game/people/Koga.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_Koga[] = {overworld_ascending_frames(sPrismPeoplePic_Koga, 4, 4)};
+static const u32 sPrismPeoplePic_Bruno[] = INCGFX_U32("graphics/prism/ow/game/people/Bruno.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_Bruno[] = {overworld_ascending_frames(sPrismPeoplePic_Bruno, 4, 4)};
 
 struct PrismPeopleSet
 {
@@ -528,6 +550,17 @@ static const struct PrismPeopleSet sPrismPeople[] = {
     {&gObjectEventGraphicsInfo_Spenser, sPrismPeopleTable_Spenser, NULL, FALSE, 0xFFFF, 0xFFFF},
     {&gObjectEventGraphicsInfo_Brandon, sPrismPeopleTable_Brandon, NULL, FALSE, 0xFFFF, 0xFFFF},
     {&gObjectEventGraphicsInfo_Anabel, sPrismPeopleTable_Anabel, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&gObjectEventGraphicsInfo_BugCatcher, sPrismPeopleTable_BugCatcher, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&gObjectEventGraphicsInfo_BugCatcherFrlg, sPrismPeopleTable_BugCatcherFrlg, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&gObjectEventGraphicsInfo_Blue, sPrismPeopleTable_Blue, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&gObjectEventGraphicsInfo_LtSurge, sPrismPeopleTable_LtSurge, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&gObjectEventGraphicsInfo_Sabrina, sPrismPeopleTable_Sabrina, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&gObjectEventGraphicsInfo_Misty, sPrismPeopleTable_Misty, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&gObjectEventGraphicsInfo_Erika, sPrismPeopleTable_Erika, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&gObjectEventGraphicsInfo_Janine, sPrismPeopleTable_Janine, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&gObjectEventGraphicsInfo_Blaine, sPrismPeopleTable_Blaine, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&gObjectEventGraphicsInfo_Koga, sPrismPeopleTable_Koga, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&gObjectEventGraphicsInfo_Bruno, sPrismPeopleTable_Bruno, NULL, FALSE, 0xFFFF, 0xFFFF},
 };
 
 // the person's own graphics info with the Black 2/White 2 frames (32x32), made once

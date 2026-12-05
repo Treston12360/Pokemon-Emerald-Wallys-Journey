@@ -173,3 +173,14 @@ graphics/prism/ow/people/Lucy.png graphics/prism/ow/game/people/Lucy.png graphic
 graphics/prism/ow/people/Spenser.png graphics/prism/ow/game/people/Spenser.png graphics/object_events/palettes/npc_1.pal
 graphics/prism/ow/people/Brandon.png graphics/prism/ow/game/people/Brandon.png graphics/object_events/palettes/npc_3.pal
 graphics/prism/ow/people/Anabel.png graphics/prism/ow/game/people/Anabel.png graphics/object_events/palettes/npc_4.pal
+graphics/prism/ow/people/BugCatcher.png graphics/prism/ow/game/people/BugCatcher.png graphics/object_events/palettes/npc_1.pal
+graphics/prism/ow/people/BugCatcherFrlg.png graphics/prism/ow/game/people/BugCatcherFrlg.png graphics/object_events/palettes/npc_green.pal
+graphics/prism/ow/people/Blue.png graphics/prism/ow/game/people/Blue.png graphics/object_events/palettes/npc_green.pal
+graphics/prism/ow/people/LtSurge.png graphics/prism/ow/game/people/LtSurge.png graphics/object_events/palettes/npc_green.pal
+graphics/prism/ow/people/Sabrina.png graphics/prism/ow/game/people/Sabrina.png graphics/object_events/palettes/npc_blue.pal
+graphics/prism/ow/people/Misty.png graphics/prism/ow/game/people/Misty.png graphics/object_events/palettes/npc_blue.pal
+graphics/prism/ow/people/Erika.png graphics/prism/ow/game/people/Erika.png graphics/object_events/palettes/npc_blue.pal
+graphics/prism/ow/people/Janine.png graphics/prism/ow/game/people/Janine.png graphics/object_events/palettes/janine.pal
+graphics/prism/ow/people/Blaine.png graphics/prism/ow/game/people/Blaine.png graphics/object_events/palettes/npc_pink.pal
+graphics/prism/ow/people/Koga.png graphics/prism/ow/game/people/Koga.png graphics/object_events/palettes/npc_white.pal
+graphics/prism/ow/people/Bruno.png graphics/prism/ow/game/people/Bruno.png graphics/object_events/palettes/npc_white.pal

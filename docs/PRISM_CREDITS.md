@@ -187,3 +187,6 @@ pixels untouched except where a sheet came saved as JPEG (cleaned: background of
   "All Gen 5 Overworld Sprites" (ripped by **phyromatical**; all Pokemon).
 - **2026-12-04 15:42:** the Team Aqua grunt woman: Brennan's second sheet (artist not named). Drake, Glacia and the
   Frontier Brains: Brennan's recipes on **DiegoWT**'s OW PACK v2 sets and Barubary's Black/White sheet (credited above).
+- **2026-12-04 18:54:** the bug catchers: Brennan's recipe on DiegoWT's trYoungster. Blue, Lt. Surge, Sabrina, Misty,
+  Erika, Janine, Blaine, Koga, Bruno: the HGSS "Trainers Overworld" sheet (**Dragoon**, credited above). Saved, not used
+  yet: HGSS Lyra and Ethan (The Spriters Resource, ripped by **Dazz**, "Credit Not Required").

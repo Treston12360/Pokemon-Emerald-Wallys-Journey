@@ -2437,3 +2437,10 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   hair), Lucy (Veteran F or Ace Trainer F, long black hair; #282830 with #D83030 sash), Spenser (Veteran M or Old Man +
   wooden staff; #785030 / #308878), Brandon (Hiker or Veteran M; #584030 / #B89868, spiky brown hair), Anabel (Lass or
   Ace Trainer F; hair #8868B8, #A888D8 / #F8F8F8).
+- 2026-12-04 18:54 (Project Prism) Brennan, day-19 review: 1 A (May full height); notes "team aqua girl looks much
+  better", "all good", "all good, show me all pictures of each person in the frontier brains so i can see them. also i
+  dont think the battle frontier pyramid is 3D? - add this in Project QA for a fix needing to be looked at."; mark on
+  Spenser "try shortening his cane and putting his hand on top of it on each way he looks." Then the bug catcher recipe
+  (BW Youngster; straw cap #E8C858 / #B89030, brim 1 px wider each side; shirt #488840; shorts #C8A870; 1px handle
+  #885830, 3x3 net #E8F4F8 "held at his side") and "use the pictures above for Blue trainer or anyone for kanto" (the HGSS
+  trainers sheet, a Blue picture, Lyra's and Ethan's HGSS sheets by Dazz).

@@ -321,13 +321,17 @@ def hgss_frames(bx, by):
     steps (2,2) (2,3); north stand (0,0), steps (2,0) (1,3); west stand (0,2), steps (0,1) (0,3); east (col 1) unused.
     Stand frames: the narrowest legs of each direction's three (worked out on the Teachy TV host's block)."""
     key = HGSS.getpixel((bx, by))[:3]
+    # the block's right edge: where its background colour stops along its top row (most blocks are 96 wide; a few
+    # in the rip are 94, so the third column's last pixels would belong to the next block)
+    right = next((x for x in range(bx + 60, min(bx + 96, HGSS.width)) if HGSS.getpixel((x, by + 1))[:3] != key),
+                 min(bx + 96, HGSS.width))
 
     def g(c, r):
         f = HGSS.crop((bx + c * 32, by + r * 32, bx + c * 32 + 32, by + r * 32 + 32))
         px = f.load()
         for j in range(32):
             for i in range(32):
-                if px[i, j][:3] == key or (bx + c * 32 + i) >= bx + 96:
+                if px[i, j][:3] == key or (bx + c * 32 + i) >= right:
                     px[i, j] = (0, 0, 0, 0)
         return f
     return [g(2, 1), g(0, 0), g(0, 2), g(2, 2), g(2, 3), g(2, 0), g(1, 3), g(0, 1), g(0, 3)]
@@ -426,6 +430,18 @@ MAY_CUT = (0, 0)
 STRIP9.update({n: LD17 + 'clean/%s.png' % n for n in ('Drake', 'Glacia', 'Noland', 'Greta', 'Tucker', 'Lucy', 'Spenser',
                                                     'Brandon', 'Anabel')})
 PEOPLE += ['Drake', 'Glacia', 'Noland', 'Greta', 'Tucker', 'Lucy', 'Spenser', 'Brandon', 'Anabel']
+
+# Brennan 2026-12-04 18:54: the bug catcher recipe (tools/prism/recipes.py bug_catcher) for both bug catchers; "use the
+# pictures above for Blue trainer or anyone for kanto" - the HGSS trainers sheet (Dragoon) again, his Blue picture (the
+# same block, 4x), Lyra's and Ethan's HGSS sheets (Dazz; asked what they are for). Blocks matched by the sheet's own
+# order: row 3 ends with the Elite Four (Will, Koga, Bruno, Karen), row 4 is Lance and the Kanto gym leaders (Lt. Surge,
+# Sabrina, Misty, Erika, Janine, Brock, Blaine) and Blue; exact edges found by each block's background (96x128 each).
+STRIP9['BugCatcher'] = LD17 + 'clean/BugCatcher.png'
+STRIP9['BugCatcherFrlg'] = LD17 + 'clean/BugCatcher.png'
+HGSS_AT.update({'Blue': (861, 512), 'LtSurge': (191, 512), 'Sabrina': (287, 512), 'Misty': (383, 512),
+                'Erika': (479, 512), 'Janine': (575, 512), 'Blaine': (765, 512), 'Koga': (671, 384), 'Bruno': (765, 384)})
+PEOPLE += ['BugCatcher', 'BugCatcherFrlg', 'Blue', 'LtSurge', 'Sabrina', 'Misty', 'Erika', 'Janine', 'Blaine', 'Koga',
+           'Bruno']
 # the cycling triathletes ride with sAnimTable_AcroBike in the game; as people they only ride about, so their new frames
 # (a walk cycle on the bike, no wheelies) take the standard table, which plays the same frames for riding about
 ANIMS_STANDARD = {'CyclingTriathleteM': 'sAnimTable_AcroBike', 'CyclingTriathleteF': 'sAnimTable_AcroBike',
