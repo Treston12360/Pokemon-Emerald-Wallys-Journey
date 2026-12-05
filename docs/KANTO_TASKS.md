@@ -184,8 +184,9 @@ Owner's handoff list for the Kanto expansion. To hand work to any AI, say:
       in the back), not recognisable as an existing trainer. Read `docs/SPRITING_NOTES.md` first; consider asking Treston
       for reference art (Janine/Varnell battle art came from his own art).
 - [ ] **S-VARNELL-DS. Varnell's sprite remade from what Project Prism learned** (owner 2026-12-05). Overworld v8
-      (DS style, 32x32) built and tested in game, DRAFT, NOT switched on — waiting for the owner: use it now (he stands
-      out among today's smaller people) or keep v7 now and use v8 when Prism's DS people come. Details and files:
+      (DS style, 32x32) built and tested in game; **APPROVED 2026-12-05 ("Looks good", slate hair)**; owner chose
+      **"Wait for DS people"**: v7 stays in the game until Prism's DS-style people go in, then switch (row in
+      docs/TASKS.md so Polish/Prism knows). Details and files:
       KANTO_PROJECT_ARIA §7 "v8". Battle picture: his own art stays; more detail for it = ENG-HIRES below / Prism's
       high-resolution trainer pictures.
 - [ ] **ENG-HIRES. Battle pictures with more pixels — ON HOLD** (owner, 2026-11-15: option 1, "but put that on hold").

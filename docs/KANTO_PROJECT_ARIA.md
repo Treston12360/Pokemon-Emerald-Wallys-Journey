@@ -562,7 +562,10 @@ All of these are in the game since 2026-11-29 (S-BLOCK; how each one opens: `doc
   + `graphics/object_events/palettes/varnell.pal` (14 colours). Builder: `tools/aria_varnell_overworld_franken.py`;
   picture `docs/kanto_mockups/varnell_overworld_v7_ingame.png` (2D left, 3D right). Drafts v4–v6 and
   `graphics/hicolor/varnell_overworld_v*_draft.png` are history only, not used.
-- **Varnell's overworld sprite v8 — DS style, DRAFT (2026-12-05), not in the game yet.** Owner: "remake varnells
+- **Varnell's overworld sprite v8 — DS style, APPROVED (Treston, 2026-12-05: "Looks good"; slate hair, as in the
+  game screenshots). Goes in WHEN PROJECT PRISM'S DS-STYLE PEOPLE GO INTO THE GAME (owner picked "Wait for DS people")
+  — v7 stays until then. If Prism makes people an Options toggle (Now / Black-White), Varnell follows it: v7 on Now,
+  v8 on Black-White.** Owner: "remake varnells
   sprite based upon everything Brennen learned with sprites to make it as good as possible". Project Prism (Brennan,
   branch `prism`) moves people to DS-style 32x32 sprites (official Black 2/White 2 first, then the Facets sets), every
   source credited. v8 = v7's recipe (Steven's hair + the Scientist's face, glasses and coat; goatee, black turtleneck
