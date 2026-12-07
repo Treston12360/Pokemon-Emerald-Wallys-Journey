@@ -2453,3 +2453,13 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
 - 2026-12-06 18:12 (Project Prism) Brennan: "provide me in the review of all characters of the before and after for all
   the sprites (hoenn & kanto) so i can see them all and see if they are correct or what needs fixing or added/searched
   for." (day-21 review: every person sprite, today vs Black-White, the missing ones marked; Kanto story people left out).
+- 2026-12-06 19:28 (Project Prism) Brennan, day-21 review ("overlook the review"): 1 B (player sprites: "Yes: look for
+  sheets yourself and show me"), 2 B (Hoenn beauty stays), 3 A (Kanto Game Boy kid = the Hoenn one), 4 A (he will send
+  Mr. Fuji and Celio too). About 65 red boxes on the gallery, each a note (all quoted in tools/prism/people_edits.py),
+  e.g. "blue shirt", "wrong sprite", "this should be a man not a woman.", "add him holding up a camera", "needs bald
+  down middle of hair", "needs white hair around the back and sides of  head.", "no pigtail needs to be buns on left
+  and right of head, brown hair", "dont like these, need new ones try making a male/female sprite black slate into a
+  swimmer", "it looks to much like ash, try changing hair color to light brown and black sleeves on his arms", "leave
+  as emerald sprite" (Tucker, Greta, Spenser, Noland, Lucy, Brandon), "get rid of this sprite" (Quinty Plump); on the
+  day-20 fixes: beauty "take the band off her head, pink/blue dress", gym guide "blue clothes with red tie in middle",
+  bug catchers "blue shirt" (Hoenn) / "purple shirt" (Kanto).

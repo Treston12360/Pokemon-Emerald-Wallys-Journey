@@ -193,3 +193,7 @@ pixels untouched except where a sheet came saved as JPEG (cleaned: background of
 - **2026-12-06:** Ethan and Lyra (Outfit Case, Black-White option): HGSS overworld sheets, The Spriters Resource, ripped by
   **Dazz** ("Credit Not Required", thanks to PokeTex); Daisy from the HGSS sheet (**Dragoon**); Celadon beauties and the
   gym guide: **DiegoWT** trBeauty, trScientist_M; Cerulean picnicker: DiegoWT trBreeder_F recoloured.
+- **2026-12-06 (day-21 marks):** more **DiegoWT** OW PACK v2 bases (trRival01, NPC41_2, NPC37, NPC45, trDepotAgent,
+  trWaitress, NPC43, trJanitor, NPC07, NPC44, trSchoolKid_F, NPC05, trBenga, trWaiter), recoloured or edited by
+  tools/prism/people_edits.py; the B2W2 Overworld Entities sheet (The Spriters Resource, credited above): the green-cap
+  man (Mystery Gift deliveryman) and the chef's hat on the Kanto chef.

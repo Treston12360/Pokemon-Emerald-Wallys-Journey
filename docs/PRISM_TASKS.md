@@ -570,3 +570,13 @@ own Gen 4/5-style art), asked whether the back pictures stay Showdown's (picture
   test command for them). Day-21 review: the whole gallery (all 236 person sprites minus the story people). Open:
   player sprites (Brendan/May/Red/Leaf, rival bike/surf), Hoenn beauty, Kanto GBA kid, Mr. Fuji, Celio; Oak, Bill,
   Agatha waiting for Brennan's pictures. 183 people.
+- 2026-12-06 round 2 (day-21 marks): new tools/prism/people_edits.py - colour marks (each part keeps its light and
+  shade) and drawn changes (Man1 bald stripe, OldMan2 white hair ring, Cameraman camera, Chef = DiegoWT trWaiter + the
+  B2W2 chef's hat); people_ow.py calls it on every person. New bases for "wrong sprite" (people_ow.py rebase(): Maniac and
+  PokeManiacFrlg trRival01, Man5 NPC41_2, ReporterM NPC37, ReporterF NPC45, MartEmployee trDepotAgent, RooftopSaleWoman
+  trWaitress, Teala NPC43, TrainerTowerDude trJanitor, WorkerM NPC07, WorkerF NPC44, Woman1Frlg trSchoolKid_F, swimmers on
+  land NPC05/NPC45 as swimmers, Sidney trBenga, MGDeliveryman B2W2 green-cap man (320,864)). Dropped (back to today's):
+  Quinty Plump, Tucker, Greta, Spenser, Noland, Lucy, Brandon (their strips removed). GBAKid = GameboyKid. Checked in
+  game: Lilycove contest lobby, S.S. Anne kitchen, Slateport, Celadon and Cerulean gyms (tests/t_d22.txt). Day-22
+  review: the marks, the gallery again, and the player-sheet search (walking sheets in the project for all four; hyo-oppa's
+  Gen 4 Brendan on DeviantArt not reachable from here). 177 people.

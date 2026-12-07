@@ -25,6 +25,8 @@ Tournament: asked on the review page first.
 """
 import os, re, sys, json
 from PIL import Image
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import people_edits  # noqa: E402  (Brennan's colour marks and drawn changes, day-21 review on)
 
 REPO = sys.argv[1]
 P = lambda *a: os.path.join(REPO, *a)
@@ -646,6 +648,31 @@ def frames(name):
     return f
 
 
+# Brennan 2026-12-06 19:28 (day-21 review, the gallery of everyone): "wrong sprite" marks get new bases (picked to look
+# like today's sprite; shown on the day-22 review), "leave as emerald sprite" (Tucker, Greta, Spenser, Noland, Lucy,
+# Brandon) and "get rid of this sprite" (Quinty Plump) go back to today's sprites; question 3 "A": the Kanto Game Boy
+# kid uses the Hoenn one. The colour marks and drawn changes are in tools/prism/people_edits.py.
+_SOURCES = ('HGSS_AT', 'TUBER_ALSO', 'SHADOW', 'OLD_TINT', 'BWF2', 'BWF3', 'WALK_RUN', 'SHRINK', 'RMXP1X', 'CELLS1X',
+            'GRID35', 'STRIP9', 'GRID1X', 'RMXP', 'M')
+
+
+def rebase(name, kind, value):
+    for d in _SOURCES:
+        globals().get(d, {}).pop(name, None)
+    globals()[kind][name] = value
+
+
+for _n, _f in {'Maniac': 'trRival01', 'PokeManiacFrlg': 'trRival01', 'Man5': 'NPC41_2', 'ReporterM': 'NPC37',
+               'ReporterF': 'NPC45', 'MartEmployee': 'trDepotAgent', 'RooftopSaleWoman': 'trWaitress', 'Teala': 'NPC43',
+               'TrainerTowerDude': 'trJanitor', 'WorkerM': 'NPC07', 'WorkerF': 'NPC44', 'Woman1Frlg': 'trSchoolKid_F',
+               'SwimmerMLand': 'NPC05', 'SwimmerFLand': 'NPC45', 'Sidney': 'trBenga', 'Chef': 'trWaiter'}.items():
+    rebase(_n, 'RMXP', DW + _f + '.png')
+rebase('MGDeliveryman', 'M', (320, 864, 'look-alike', 'B2W2 man in a green cap and uniform'))
+TUBER_ALSO['GBAKid'] = 'GameboyKid'
+DROP = {'QuintyPlump', 'Tucker', 'Greta', 'Spenser', 'Noland', 'Lucy', 'Brandon'}
+PEOPLE = [n for n in PEOPLE if n not in DROP] + ['GBAKid']
+
+
 def catalog():
     D = P('src/data/object_events/')
     gfx = open(D + 'object_event_graphics.h').read()
@@ -687,7 +714,7 @@ def main():
         if anims != want or not pal_path.endswith('.pal'):
             print('SKIP', name, anims, pal_path)
             continue
-        f = frames(name)
+        f = people_edits.apply(name, frames(name))
         fs = 64 if name in BIG else 32
         strip = Image.new('RGBA', (fs * len(f), fs), (0, 0, 0, 0))
         for i, fr in enumerate(f):
