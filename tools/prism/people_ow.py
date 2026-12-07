@@ -442,6 +442,19 @@ HGSS_AT.update({'Blue': (861, 512), 'LtSurge': (191, 512), 'Sabrina': (287, 512)
                 'Erika': (479, 512), 'Janine': (575, 512), 'Blaine': (765, 512), 'Koga': (671, 384), 'Bruno': (765, 384)})
 PEOPLE += ['BugCatcher', 'BugCatcherFrlg', 'Blue', 'LtSurge', 'Sabrina', 'Misty', 'Erika', 'Janine', 'Blaine', 'Koga',
            'Bruno']
+# Brennan 2026-12-06 (day-20 review): question 1 "C" - "only daisy is in this list, ill send the other 3" with a red box
+# on the HGSS index, row 6 column 9: "this is daisy"; question 2: "Lyra and Ethan are the protagonist for
+# Heartgold/soulsilver for costumes in outfit case." (asked how on the day-21 review); marks: the Kanto beauties in
+# Celadon Gym "wrong sprite needs different girl sprite." -> DiegoWT trBeauty (the Black/White Beauty; the Hoenn beauty
+# keeps the B2W2 lady - asked); the Kanto picnicker "needs to be girl with green clothing" -> recipes.py picnicker_frlg;
+# the gym guide "needs to be guy with blue and white shirt with glasses black hair" -> DiegoWT trScientist_M (black hair,
+# glasses, white shirt with a blue tie); bug catcher "remove the wooden paddle, everything else is good" (recipes.py);
+# Spenser "leave as before sprite." (recipes.py: the day-19 staff again).
+HGSS_AT['Daisy'] = (861, 768)
+RMXP['BeautyFrlg'] = DW + 'trBeauty.png'
+RMXP['GymGuy'] = DW + 'trScientist_M.png'
+STRIP9['PicnickerFrlg'] = LD17 + 'clean/PicnickerFrlg.png'
+PEOPLE += ['Daisy']
 # the cycling triathletes ride with sAnimTable_AcroBike in the game; as people they only ride about, so their new frames
 # (a walk cycle on the bike, no wheelies) take the standard table, which plays the same frames for riding about
 ANIMS_STANDARD = {'CyclingTriathleteM': 'sAnimTable_AcroBike', 'CyclingTriathleteF': 'sAnimTable_AcroBike',

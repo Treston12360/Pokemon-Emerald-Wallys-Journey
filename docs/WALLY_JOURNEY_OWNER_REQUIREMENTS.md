@@ -2444,3 +2444,12 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   (BW Youngster; straw cap #E8C858 / #B89030, brim 1 px wider each side; shirt #488840; shorts #C8A870; 1px handle
   #885830, 3x3 net #E8F4F8 "held at his side") and "use the pictures above for Blue trainer or anyone for kanto" (the HGSS
   trainers sheet, a Blue picture, Lyra's and Ethan's HGSS sheets by Dazz).
+- 2026-12-06 18:08 (Project Prism) Brennan, day-20 review ("overlook the review"): 1 C "only daisy is in this list,
+  ill send the other 3" (a red box "this is daisy" on the HGSS sheet: row 6, column 9; Oak, Bill, Agatha to come);
+  2 A "Lyra and Ethan are the protagonist for Heartgold/soulsilver for costumes in outfit case."; Spenser "leave as
+  before sprite."; marks: Celadon beauties "wrong sprite needs different girl sprite.", Cerulean picnicker "wrong
+  sprite, needs to be girl with green clothing", gym guide "wrong sprite, needs to be guy with blue and white shirt with
+  glasses black hair", bug catchers "remove the wooden paddle, everything else is good".
+- 2026-12-06 18:12 (Project Prism) Brennan: "provide me in the review of all characters of the before and after for all
+  the sprites (hoenn & kanto) so i can see them all and see if they are correct or what needs fixing or added/searched
+  for." (day-21 review: every person sprite, today vs Black-White, the missing ones marked; Kanto story people left out).

@@ -26,7 +26,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 REPO = sys.argv[1]
 SHEET = sys.argv[2] if len(sys.argv) > 2 else None
 OUTFITS = {'nate': 'NATE', 'rosa': 'ROSA', 'hilbert': 'HILBERT', 'hilda': 'HILDA', 'elio': 'ELIO', 'selene': 'SELENE',
-           'lucas': 'LUCAS', 'dawn': 'DAWN', 'victor': 'VICTOR', 'gloria': 'GLORIA', 'calem': 'CALEM', 'serena': 'SERENA'}
+           'lucas': 'LUCAS', 'dawn': 'DAWN', 'victor': 'VICTOR', 'gloria': 'GLORIA', 'calem': 'CALEM', 'serena': 'SERENA',
+           'ethan': 'ETHAN', 'lyra': 'LYRA'}
 SKIN, PRIMARY, SECONDARY = 1, 2, 3
 STRIPS = [('normal', 'Normal'), ('mach_bike', 'MachBike'), ('surfing', 'Surfing'), ('field_move', 'FieldMove'), ('fishing', 'Fishing')]
 # Brennan 2026-12-03 (day-5 review): "The only one that needed to be changed was Calems to the grey. Everyone else's

@@ -368,6 +368,8 @@ static const u32 sPrismPeoplePic_Koga[] = INCGFX_U32("graphics/prism/ow/game/peo
 static const struct SpriteFrameImage sPrismPeopleTable_Koga[] = {overworld_ascending_frames(sPrismPeoplePic_Koga, 4, 4)};
 static const u32 sPrismPeoplePic_Bruno[] = INCGFX_U32("graphics/prism/ow/game/people/Bruno.png", ".4bpp", "-mwidth 4 -mheight 4");
 static const struct SpriteFrameImage sPrismPeopleTable_Bruno[] = {overworld_ascending_frames(sPrismPeoplePic_Bruno, 4, 4)};
+static const u32 sPrismPeoplePic_Daisy[] = INCGFX_U32("graphics/prism/ow/game/people/Daisy.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_Daisy[] = {overworld_ascending_frames(sPrismPeoplePic_Daisy, 4, 4)};
 
 struct PrismPeopleSet
 {
@@ -561,6 +563,7 @@ static const struct PrismPeopleSet sPrismPeople[] = {
     {&gObjectEventGraphicsInfo_Blaine, sPrismPeopleTable_Blaine, NULL, FALSE, 0xFFFF, 0xFFFF},
     {&gObjectEventGraphicsInfo_Koga, sPrismPeopleTable_Koga, NULL, FALSE, 0xFFFF, 0xFFFF},
     {&gObjectEventGraphicsInfo_Bruno, sPrismPeopleTable_Bruno, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&gObjectEventGraphicsInfo_Daisy, sPrismPeopleTable_Daisy, NULL, FALSE, 0xFFFF, 0xFFFF},
 };
 
 // the person's own graphics info with the Black 2/White 2 frames (32x32), made once

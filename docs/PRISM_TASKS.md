@@ -560,3 +560,13 @@ own Gen 4/5-style art), asked whether the back pictures stay Showdown's (picture
   hgss_frames stops at each block's own right edge (some are 94 wide). Asked: Prof. Oak, Bill, Agatha, Daisy (not
   matched with confidence) and what Lyra's/Ethan's sheets are for. Checked in game: Petalburg Woods (bug catcher), the
   Celadon, Cerulean, Vermilion and Cinnabar gyms, Bruno's room. 182 people.
+- 2026-12-06 round (day-20 answers): Daisy = HGSS block (861,768); Celadon beauties (BeautyFrlg) = DiegoWT trBeauty;
+  Cerulean picnicker = recipes.py picnicker_frlg (trBreeder_F, top recoloured green #398B00); gym guide (GymGuy) =
+  DiegoWT trScientist_M (black hair, glasses, white shirt, blue tie); bug catcher net removed; Spenser back to the
+  day-19 staff. Ethan and Lyra outfits: tools/prism/ow_hgss.py cuts Dazz's HGSS sheets (walk, run, Mach Bike, surf,
+  field move, fishing) into graphics/prism/ow/{ethan,lyra}/, wired in prism_ow_gfx.h (PRISM_OW_SET), hicolor list,
+  ow_layers.py (no recolour). Checked in game: Celadon/Cerulean gyms, Daisy's house, Petalburg Woods; Ethan and Lyra
+  walking, running, turning, fishing (tests t_d21, t_ow_ethan, t_ow_lyra). Bike and surf strips not seen in game (no
+  test command for them). Day-21 review: the whole gallery (all 236 person sprites minus the story people). Open:
+  player sprites (Brendan/May/Red/Leaf, rival bike/surf), Hoenn beauty, Kanto GBA kid, Mr. Fuji, Celio; Oak, Bill,
+  Agatha waiting for Brennan's pictures. 183 people.

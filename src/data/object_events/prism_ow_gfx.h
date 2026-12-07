@@ -10,6 +10,8 @@
 // full-colour pixels, so Nate's 16th and 17th colours are not lost. One palette per strip
 // (graphics/prism/ow/<outfit>/<strip>.pal), put in the player's outfit palette by src/wj_outfit.c when it shows.
 // Used only for the player, only with the Black-White option (WJ_ClassicGfx(WJGFX_POKEMON_SPRITES) or WJPC_PRISM=1).
+// Ethan and Lyra (Brennan 2026-12-06, day-20 question 2 "A"): Dazz's HeartGold/SoulSilver rips, cut by
+// tools/prism/ow_hgss.py.
 // Included by src/event_object_movement.c (for the animation tables); PC build only.
 
 #include "prism_ow_layers.h" // each strip palette slot's Outfit Case layer (tools/prism/ow_layers.py)
@@ -47,6 +49,14 @@ static const u16 sPrismOwPal_DawnNormal[] = INCGFX_U16("graphics/prism/ow/dawn/n
 static const u16 sPrismOwPal_DawnMachBike[] = INCGFX_U16("graphics/prism/ow/dawn/mach_bike.pal", ".gbapal");
 static const u16 sPrismOwPal_DawnSurfing[] = INCGFX_U16("graphics/prism/ow/dawn/surfing.pal", ".gbapal");
 static const u16 sPrismOwPal_DawnFieldMove[] = INCGFX_U16("graphics/prism/ow/dawn/field_move.pal", ".gbapal");
+static const u16 sPrismOwPal_LyraNormal[] = INCGFX_U16("graphics/prism/ow/lyra/normal.pal", ".gbapal");
+static const u16 sPrismOwPal_LyraMachBike[] = INCGFX_U16("graphics/prism/ow/lyra/mach_bike.pal", ".gbapal");
+static const u16 sPrismOwPal_LyraSurfing[] = INCGFX_U16("graphics/prism/ow/lyra/surfing.pal", ".gbapal");
+static const u16 sPrismOwPal_LyraFieldMove[] = INCGFX_U16("graphics/prism/ow/lyra/field_move.pal", ".gbapal");
+static const u16 sPrismOwPal_EthanNormal[] = INCGFX_U16("graphics/prism/ow/ethan/normal.pal", ".gbapal");
+static const u16 sPrismOwPal_EthanMachBike[] = INCGFX_U16("graphics/prism/ow/ethan/mach_bike.pal", ".gbapal");
+static const u16 sPrismOwPal_EthanSurfing[] = INCGFX_U16("graphics/prism/ow/ethan/surfing.pal", ".gbapal");
+static const u16 sPrismOwPal_EthanFieldMove[] = INCGFX_U16("graphics/prism/ow/ethan/field_move.pal", ".gbapal");
 static const u16 sPrismOwPal_VictorNormal[] = INCGFX_U16("graphics/prism/ow/victor/normal.pal", ".gbapal");
 static const u16 sPrismOwPal_GloriaNormal[] = INCGFX_U16("graphics/prism/ow/gloria/normal.pal", ".gbapal");
 static const u16 sPrismOwPal_CalemNormal[] = INCGFX_U16("graphics/prism/ow/calem/normal.pal", ".gbapal");
@@ -61,6 +71,8 @@ static const u16 sPrismOwPal_ElioFishing[] = INCGFX_U16("graphics/prism/ow/elio/
 static const u16 sPrismOwPal_SeleneFishing[] = INCGFX_U16("graphics/prism/ow/selene/fishing.pal", ".gbapal");
 static const u16 sPrismOwPal_LucasFishing[] = INCGFX_U16("graphics/prism/ow/lucas/fishing.pal", ".gbapal");
 static const u16 sPrismOwPal_DawnFishing[] = INCGFX_U16("graphics/prism/ow/dawn/fishing.pal", ".gbapal");
+static const u16 sPrismOwPal_LyraFishing[] = INCGFX_U16("graphics/prism/ow/lyra/fishing.pal", ".gbapal");
+static const u16 sPrismOwPal_EthanFishing[] = INCGFX_U16("graphics/prism/ow/ethan/fishing.pal", ".gbapal");
 // Calem: Brennan's make_calem_fishing.py on the game's Red fishing sprite (2026-12-03 23:12)
 static const u16 sPrismOwPal_CalemFishing[] = INCGFX_U16("graphics/prism/ow/calem/fishing.pal", ".gbapal");
 // Serena: tools/prism/make_serena_fishing.py on the game's Leaf fishing sprite (Brennan 2026-12-04, day-10 answer 4 "B")
@@ -98,6 +110,14 @@ static const u32 sPrismPic_DawnNormal[] = INCGFX_U32("graphics/prism/ow/game/daw
 static const u32 sPrismPic_DawnMachBike[] = INCGFX_U32("graphics/prism/ow/game/dawn/mach_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
 static const u32 sPrismPic_DawnSurfing[] = INCGFX_U32("graphics/prism/ow/game/dawn/surfing.png", ".4bpp", "-mwidth 4 -mheight 4");
 static const u32 sPrismPic_DawnFieldMove[] = INCGFX_U32("graphics/prism/ow/game/dawn/field_move.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u32 sPrismPic_LyraNormal[] = INCGFX_U32("graphics/prism/ow/game/lyra/normal.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u32 sPrismPic_LyraMachBike[] = INCGFX_U32("graphics/prism/ow/game/lyra/mach_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u32 sPrismPic_LyraSurfing[] = INCGFX_U32("graphics/prism/ow/game/lyra/surfing.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u32 sPrismPic_LyraFieldMove[] = INCGFX_U32("graphics/prism/ow/game/lyra/field_move.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u32 sPrismPic_EthanNormal[] = INCGFX_U32("graphics/prism/ow/game/ethan/normal.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u32 sPrismPic_EthanMachBike[] = INCGFX_U32("graphics/prism/ow/game/ethan/mach_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u32 sPrismPic_EthanSurfing[] = INCGFX_U32("graphics/prism/ow/game/ethan/surfing.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u32 sPrismPic_EthanFieldMove[] = INCGFX_U32("graphics/prism/ow/game/ethan/field_move.png", ".4bpp", "-mwidth 4 -mheight 4");
 static const u32 sPrismPic_VictorNormal[] = INCGFX_U32("graphics/prism/ow/game/victor/normal.png", ".4bpp", "-mwidth 4 -mheight 4");
 static const u32 sPrismPic_GloriaNormal[] = INCGFX_U32("graphics/prism/ow/game/gloria/normal.png", ".4bpp", "-mwidth 4 -mheight 4");
 static const u32 sPrismPic_CalemNormal[] = INCGFX_U32("graphics/prism/ow/game/calem/normal.png", ".4bpp", "-mwidth 4 -mheight 4");
@@ -111,6 +131,8 @@ static const u32 sPrismPic_ElioFishing[] = INCGFX_U32("graphics/prism/ow/game/el
 static const u32 sPrismPic_SeleneFishing[] = INCGFX_U32("graphics/prism/ow/game/selene/fishing.png", ".4bpp", "-mwidth 8 -mheight 8");
 static const u32 sPrismPic_LucasFishing[] = INCGFX_U32("graphics/prism/ow/game/lucas/fishing.png", ".4bpp", "-mwidth 8 -mheight 8");
 static const u32 sPrismPic_DawnFishing[] = INCGFX_U32("graphics/prism/ow/game/dawn/fishing.png", ".4bpp", "-mwidth 8 -mheight 8");
+static const u32 sPrismPic_LyraFishing[] = INCGFX_U32("graphics/prism/ow/game/lyra/fishing.png", ".4bpp", "-mwidth 8 -mheight 8");
+static const u32 sPrismPic_EthanFishing[] = INCGFX_U32("graphics/prism/ow/game/ethan/fishing.png", ".4bpp", "-mwidth 8 -mheight 8");
 static const u32 sPrismPic_CalemFishing[] = INCGFX_U32("graphics/prism/ow/game/calem/fishing.png", ".4bpp", "-mwidth 8 -mheight 8");
 static const u32 sPrismPic_SerenaFishing[] = INCGFX_U32("graphics/prism/ow/game/serena/fishing.png", ".4bpp", "-mwidth 8 -mheight 8");
 
@@ -151,6 +173,8 @@ PRISM_OW_TABLES(Elio)
 PRISM_OW_TABLES(Selene)
 PRISM_OW_TABLES(Lucas)
 PRISM_OW_TABLES(Dawn)
+PRISM_OW_TABLES(Lyra)
+PRISM_OW_TABLES(Ethan)
 #undef PRISM_OW_TABLES
 // Victor and Gloria: walking only (DiegoWT) with today's running frames - "Mix new + today's" (Brennan 2026-11-29)
 static const struct SpriteFrameImage sPrismPicTable_VictorNormal[] = {
@@ -227,6 +251,14 @@ PRISM_OW_INFO(DawnNormal, sPrismPicTable_DawnNormal, sAnimTable_BrendanMayNormal
 PRISM_OW_INFO(DawnMachBike, sPrismPicTable_DawnMachBike, sAnimTable_Standard, TRACKS_BIKE_TIRE)
 PRISM_OW_INFO(DawnSurfing, sPrismPicTable_DawnSurfing, sAnimTable_Surfing, TRACKS_FOOT)
 PRISM_OW_INFO(DawnFieldMove, sPrismPicTable_DawnFieldMove, sAnimTable_FieldMove, TRACKS_FOOT)
+PRISM_OW_INFO(LyraNormal, sPrismPicTable_LyraNormal, sAnimTable_BrendanMayNormal, TRACKS_FOOT)
+PRISM_OW_INFO(LyraMachBike, sPrismPicTable_LyraMachBike, sAnimTable_Standard, TRACKS_BIKE_TIRE)
+PRISM_OW_INFO(LyraSurfing, sPrismPicTable_LyraSurfing, sAnimTable_Surfing, TRACKS_FOOT)
+PRISM_OW_INFO(LyraFieldMove, sPrismPicTable_LyraFieldMove, sAnimTable_FieldMove, TRACKS_FOOT)
+PRISM_OW_INFO(EthanNormal, sPrismPicTable_EthanNormal, sAnimTable_BrendanMayNormal, TRACKS_FOOT)
+PRISM_OW_INFO(EthanMachBike, sPrismPicTable_EthanMachBike, sAnimTable_Standard, TRACKS_BIKE_TIRE)
+PRISM_OW_INFO(EthanSurfing, sPrismPicTable_EthanSurfing, sAnimTable_Surfing, TRACKS_FOOT)
+PRISM_OW_INFO(EthanFieldMove, sPrismPicTable_EthanFieldMove, sAnimTable_FieldMove, TRACKS_FOOT)
 PRISM_OW_INFO(VictorNormal, sPrismPicTable_VictorNormal, sAnimTable_BrendanMayNormal, TRACKS_FOOT)
 PRISM_OW_INFO(GloriaNormal, sPrismPicTable_GloriaNormal, sAnimTable_BrendanMayNormal, TRACKS_FOOT)
 PRISM_OW_INFO(CalemNormal, sPrismPicTable_CalemNormal, sAnimTable_BrendanMayNormal, TRACKS_FOOT)
@@ -263,6 +295,8 @@ PRISM_OW_FISH_INFO(Elio)
 PRISM_OW_FISH_INFO(Selene)
 PRISM_OW_FISH_INFO(Lucas)
 PRISM_OW_FISH_INFO(Dawn)
+PRISM_OW_FISH_INFO(Lyra)
+PRISM_OW_FISH_INFO(Ethan)
 PRISM_OW_FISH_INFO(Calem)
 PRISM_OW_FISH_INFO(Serena)
 #undef PRISM_OW_FISH_INFO
@@ -295,6 +329,8 @@ static const struct PrismOwSet sPrismOwSets[] = {
     PRISM_OW_SET(WJ_OUTFIT_SELENE, Selene),
     PRISM_OW_SET(WJ_OUTFIT_LUCAS, Lucas),
     PRISM_OW_SET(WJ_OUTFIT_DAWN, Dawn),
+    PRISM_OW_SET(WJ_OUTFIT_LYRA, Lyra),
+    PRISM_OW_SET(WJ_OUTFIT_ETHAN, Ethan),
     // walking (and today's running) only: bike, surfing and field move stay the outfit's own sprites
     {WJ_OUTFIT_VICTOR, {&sPrismGfxInfo_VictorNormal}, {sPrismOwPal_VictorNormal}, {sPrismOwLayers_VictorNormal}},
     {WJ_OUTFIT_GLORIA, {&sPrismGfxInfo_GloriaNormal}, {sPrismOwPal_GloriaNormal}, {sPrismOwLayers_GloriaNormal}},

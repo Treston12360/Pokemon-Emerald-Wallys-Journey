@@ -55,3 +55,14 @@ graphics/prism/ow/lucas/fishing.png       graphics/prism/ow/game/lucas/fishing.p
 graphics/prism/ow/dawn/fishing.png        graphics/prism/ow/game/dawn/fishing.png        graphics/prism/ow/dawn/fishing.pal
 graphics/prism/ow/calem/fishing.png       graphics/prism/ow/game/calem/fishing.png       graphics/prism/ow/calem/fishing.pal
 graphics/prism/ow/serena/fishing.png      graphics/prism/ow/game/serena/fishing.png      graphics/prism/ow/serena/fishing.pal
+# Ethan and Lyra (Brennan 2026-12-06): Dazz HGSS rips, tools/prism/ow_hgss.py
+graphics/prism/ow/ethan/normal.png  graphics/prism/ow/game/ethan/normal.png  graphics/prism/ow/ethan/normal.pal
+graphics/prism/ow/ethan/mach_bike.png  graphics/prism/ow/game/ethan/mach_bike.png  graphics/prism/ow/ethan/mach_bike.pal
+graphics/prism/ow/ethan/surfing.png  graphics/prism/ow/game/ethan/surfing.png  graphics/prism/ow/ethan/surfing.pal
+graphics/prism/ow/ethan/field_move.png  graphics/prism/ow/game/ethan/field_move.png  graphics/prism/ow/ethan/field_move.pal
+graphics/prism/ow/ethan/fishing.png  graphics/prism/ow/game/ethan/fishing.png  graphics/prism/ow/ethan/fishing.pal
+graphics/prism/ow/lyra/normal.png  graphics/prism/ow/game/lyra/normal.png  graphics/prism/ow/lyra/normal.pal
+graphics/prism/ow/lyra/mach_bike.png  graphics/prism/ow/game/lyra/mach_bike.png  graphics/prism/ow/lyra/mach_bike.pal
+graphics/prism/ow/lyra/surfing.png  graphics/prism/ow/game/lyra/surfing.png  graphics/prism/ow/lyra/surfing.pal
+graphics/prism/ow/lyra/field_move.png  graphics/prism/ow/game/lyra/field_move.png  graphics/prism/ow/lyra/field_move.pal
+graphics/prism/ow/lyra/fishing.png  graphics/prism/ow/game/lyra/fishing.png  graphics/prism/ow/lyra/fishing.pal

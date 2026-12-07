@@ -362,8 +362,9 @@ def lucy():
 def spenser():
     """"Splice onto a BW Veteran (Male) or Old Man walking sheet, adding a wooden staff and recoloring his robe/shorts
     to brown (#785030) and teal (#308878)" - the bald old man from the Black/White sheet (as Mauville's old men): jacket
-    -> brown, vest and trousers -> teal; a wooden staff (wood, with a dark edge on its outer side) from under his hand
-    to the ground"""
+    -> brown, vest and trousers -> teal; a wooden staff (2 pixels: dark edge, wood) held at his side from the shoulders
+    to the ground (front: his left, back: his right, side: in front of him). (Day 20 tried a shorter cane under a drawn
+    hand - Brennan's day-20 note: "leave as before sprite." - so this is the day-19 staff again.)"""
     fr = [f.copy() for f in people_ow.bwf2_frames(*people_ow.BW_OLD_MAN)]
     j, d, v, vl, t = people_ow.OM_JACKET, people_ow.OM_DARK, people_ow.OM_VEST, people_ow.OM_VEST_LIGHT, people_ow.OM_TROUSERS
     out = []
@@ -377,23 +378,12 @@ def spenser():
                 c = rgb(px[x, y])
                 if c in to and (x, y) not in head:
                     px[x, y] = to[c]
-        # Brennan, day-19 mark on Spenser: "try shortening his cane and putting his hand on top of it on each way he
-        # looks." His front and side frames show no hands (his sleeves hang over them), so each direction gets a hand
-        # (2x2 skin, outlined) at the edge of his body at hip height (front: right of the picture; back: left; side:
-        # in front), and the cane goes from under it to the ground.
         bb = f.getbbox()
-        hy = bb[1] + (bb[3] - bb[1]) * 68 // 100
-        row = [x for x in range(32) if px[x, hy][3]]       # his body's edge at hip height (not his widest point)
-        cx, outer = (row[-1] + 1, 1) if i in (0, 3, 4) else (row[0] - 1, -1)
-        for y in range(hy + 1, bb[3]):
-            px[cx, y] = hexc('#A07040')
-            px[cx + outer, y] = hexc('#503010')
-        for dy in (-1, 0):
-            for dx in (0, -outer):
-                px[cx + dx, hy + dy] = (247, 207, 182, 255)
-        for x, y in ((cx + outer, hy - 1), (cx + outer, hy), (cx, hy - 2), (cx - outer, hy - 2), (cx, hy + 1)):
-            if not px[x, y][3] or rgb(px[x, y]) in ((160, 112, 64),):
-                px[x, y] = (0, 0, 0, 255) if (x, y) != (cx, hy + 1) else px[x, y]
+        x = bb[2] - 2 if i in (0, 3, 4) else (bb[0] if i in (1, 5, 6) else bb[0] - 1)   # in his hand, not beside him
+        top = bb[1] + (bb[3] - bb[1]) * 45 // 100
+        for y in range(top, bb[3]):
+            px[x, y] = hexc('#503010')
+            px[x + 1, y] = hexc('#A07040')
         out.append(f)
     save('Spenser', out)
 
@@ -425,10 +415,8 @@ def bug_catcher():
     each side." - the cap's light orange -> #E8C858, its mid orange -> #B89030, its dark edge a darker straw; the brim
     (the cap's widest row in its lower half) gets one more straw pixel and its outline on each side.
     "Outfit: Recolor his shirt to forest/olive green (#488840) and shorts to khaki (#C8A870)."
-    "Bug Net: Draw a 1px wooden handle (#885830) and a 3x3 white/light-cyan mesh net (#E8F4F8) held at his side." - the
-    handle goes up 4 pixels from his hand at the edge of his body (front: right of the picture; back: left; side: at his
-    back, so it doesn't cover his face), the net on top of it beside his chest, with a dark outline so it shows on
-    light ground."""
+    (The bug net he asked for was drawn on day 20; his day-20 note: "remove the wooden paddle, everything else is good"
+    - so no net.)"""
     fr = base('trYoungster')
     cap = {(248, 152, 40): hexc('#E8C858'), (200, 96, 0): hexc('#B89030'), (144, 64, 0): shade('#B89030', 0.7)}
     shirt = part(HEX('#f89828', '#c86000', '#904000'), '#488840')
@@ -458,29 +446,21 @@ def bug_catcher():
             px[x0 + 2 * step, brim] = hexc('#B89030') if not (0 <= x0 + 2 * step < 32) else px[x0 + 2 * step, brim]
             px[x0 + step, brim] = hexc('#B89030')
             px[x0 + 2 * step, brim] = (0, 0, 0, 255)
-        # the net
-        bb = f.getbbox()
-        hand = bb[1] + (bb[3] - bb[1]) * 75 // 100
-        row = [x for x in range(32) if px[x, hand][3]]
-        right = i not in (1, 5, 6)                         # front and side: right of the picture (from the side
-        hx = row[-1] + 1 if right else row[0] - 1          # that is behind him, so the net doesn't cover his face);
-        outer = 1 if right else -1                         # back: left of the picture
-        for y in range(hand - 3, hand + 1):
-            px[hx, y] = hexc('#885830')
-        ny, nx = hand - 6, hx + outer                      # the net beside his chest, just outside his body
-        for dy in range(-1, 4):
-            for dx in range(-2, 3):
-                x, y = nx + dx, ny + dy
-                inner = 0 <= dy <= 2 and -1 <= dx <= 1
-                if inner:
-                    px[x, y] = hexc('#E8F4F8')
-                elif not px[x, y][3]:
-                    px[x, y] = hexc('#303038')
         out.append(f)
     save('BugCatcher', out)
 
 
+def picnicker_frlg():
+    """Brennan, day-20 mark on the Kanto picnicker in Cerulean Gym: "wrong sprite, needs to be girl with green clothing"
+    (today's Kanto picnicker: green cap and green clothes, brown hair). DiegoWT trBreeder_F already has a green
+    bandana and brown hair; her red top and skirt become green, the greens of today's picnicker (#398B00 main)."""
+    fr = base('trBreeder_F')
+    green = part(HEX('#e86048', '#b83830'), '#398B00')
+    save('PicnickerFrlg', apply(fr, [('body', green)], {(248, 208, 184), (216, 152, 112)}))
+
+
 if __name__ == '__main__':
+    picnicker_frlg()
     bug_catcher()
     drake()
     glacia()

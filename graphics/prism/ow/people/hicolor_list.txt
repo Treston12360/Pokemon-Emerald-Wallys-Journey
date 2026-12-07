@@ -184,3 +184,4 @@ graphics/prism/ow/people/Janine.png graphics/prism/ow/game/people/Janine.png gra
 graphics/prism/ow/people/Blaine.png graphics/prism/ow/game/people/Blaine.png graphics/object_events/palettes/npc_pink.pal
 graphics/prism/ow/people/Koga.png graphics/prism/ow/game/people/Koga.png graphics/object_events/palettes/npc_white.pal
 graphics/prism/ow/people/Bruno.png graphics/prism/ow/game/people/Bruno.png graphics/object_events/palettes/npc_white.pal
+graphics/prism/ow/people/Daisy.png graphics/prism/ow/game/people/Daisy.png graphics/object_events/palettes/npc_green.pal

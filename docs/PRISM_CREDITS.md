@@ -190,3 +190,6 @@ pixels untouched except where a sheet came saved as JPEG (cleaned: background of
 - **2026-12-04 18:54:** the bug catchers: Brennan's recipe on DiegoWT's trYoungster. Blue, Lt. Surge, Sabrina, Misty,
   Erika, Janine, Blaine, Koga, Bruno: the HGSS "Trainers Overworld" sheet (**Dragoon**, credited above). Saved, not used
   yet: HGSS Lyra and Ethan (The Spriters Resource, ripped by **Dazz**, "Credit Not Required").
+- **2026-12-06:** Ethan and Lyra (Outfit Case, Black-White option): HGSS overworld sheets, The Spriters Resource, ripped by
+  **Dazz** ("Credit Not Required", thanks to PokeTex); Daisy from the HGSS sheet (**Dragoon**); Celadon beauties and the
+  gym guide: **DiegoWT** trBeauty, trScientist_M; Cerulean picnicker: DiegoWT trBreeder_F recoloured.
