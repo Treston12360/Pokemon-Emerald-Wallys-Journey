@@ -160,7 +160,8 @@ SHADES = {  # mid, light, dark
     'tan': ((200, 168, 112), (232, 208, 160), (136, 104, 64)), 'brown': ((136, 88, 48), (184, 136, 88), (88, 56, 32)),
     'blue': ((56, 96, 200), (120, 160, 240), (32, 56, 128)), 'indigo': ((72, 56, 152), (128, 112, 208), (40, 32, 96)),
     'yellow': ((224, 192, 48), (248, 232, 128), (152, 120, 24)), 'green': ((72, 152, 64), (136, 208, 112), (40, 96, 40)),
-    'grey': ((136, 136, 136), (192, 192, 192), (80, 80, 80))}
+    'grey': ((136, 136, 136), (192, 192, 192), (80, 80, 80)),
+    'pink': ((224, 120, 168), (248, 176, 208), (160, 72, 112)), 'black': ((56, 56, 64), (88, 88, 104), (32, 32, 40))}
 OM_SKIN = {(247, 207, 182), (207, 150, 111)}
 OM_JACKET, OM_DARK, OM_VEST, OM_VEST_LIGHT, OM_TROUSERS = (109, 101, 43), (73, 48, 40), (163, 111, 49), (211, 172, 114), (141, 49, 50)
 SPECIAL = {'OldManLyingDown', 'SittingBoy'}
@@ -254,7 +255,9 @@ def sitting_boy():
     """Day-16 notes on the sitting boy: "use your before sprite for this." / "sprite looks bad use your sprite you had." and
     a red box on the Black-White youngster's standing frames: "use this one" - his standing frames, as they are
     (Brennan's make_bw_sitting_boy.py is kept in tools/prism, not used)"""
-    yf = frames('Youngster')
+    # Brennan 2026-12-07 (day-22 gallery): "no hat, blonde hair, red shirt" - a boy without a cap (DiegoWT NPC07, the
+    # Kanto boy's base), standing frames as before; hair and shirt coloured in tools/prism/people_edits.py
+    yf = rmxp_frames(DW + 'NPC07.png')
     s, n, w = yf[0], yf[1], yf[2]
     return [s, n, w, s, s, n, n, w, w]
 
@@ -671,6 +674,36 @@ rebase('MGDeliveryman', 'M', (320, 864, 'look-alike', 'B2W2 man in a green cap a
 TUBER_ALSO['GBAKid'] = 'GameboyKid'
 DROP = {'QuintyPlump', 'Tucker', 'Greta', 'Spenser', 'Noland', 'Lucy', 'Brandon'}
 PEOPLE = [n for n in PEOPLE if n not in DROP] + ['GBAKid']
+
+
+# Brennan 2026-12-07 19:36 (day-22 review, his red boxes on the gallery again). New bases where a note asks for another
+# person ("needs to be a girl/guy, use the original sprite for reference", "no hat", "remove briefcase", "should be old
+# lady with apron on") and for the people he now asks to be made ("make sprite referencing old sprite": Tucker, Greta,
+# Spenser, Noland, Lucy, Brandon, Ruby/Sapphire Brendan and May, Prof. Oak, Mr. Fuji, Celio, Agatha, Bill, the Kanto mom).
+# Each base is the DiegoWT/HGSS person most like today's sprite; colours and drawn parts in tools/prism/people_edits.py.
+for _n, _f in {'Girl2': 'NPC14', 'Boy3': 'NPC12', 'Cook': 'trWaiter', 'LinkReceptionist': 'trLady',
+               'CableClubReceptionist': 'trLady', 'UnionRoomAttendant': 'trLady', 'UnionRoomReceptionist': 'trLady',
+               'MartEmployee': 'NPC03', 'RooftopSaleWoman': 'NPC03', 'ContestJudge': 'NPC04', 'TuberF': 'trTwins',
+               'TuberM': 'NPC09', 'Man4': 'trClerk_M1', 'ReporterM': 'trClerk_M0', 'Sidney': 'trRoughneck',
+               'Blaine': 'trRoughneck_2', 'Spenser': 'NPC02', 'Tucker': 'trBlackBelt', 'Greta': 'trSmasher',
+               'Noland': 'trArtist', 'Lucy': 'trBattleGirl', 'Brandon': 'NPC25', 'ProfOak': 'trDoctor', 'MrFuji': 'NPC11',
+               'Celio': 'NPC40', 'Agatha': 'trSocialite', 'Scott': 'NPC21'}.items():
+    rebase(_n, 'RMXP', DW + _f + '.png')
+rebase('Bill', 'HGSS_AT', (96, 768))
+rebase('MomFrlg', 'RMXP', LD17 + 'mom_sheet.png')
+rebase('RubySapphireBrendan', 'RMXP', WALK_RUN['RivalBrendanNormal'][0])
+rebase('RubySapphireMay', 'STRIP9', MAY_STRIP)
+# Mauville's old men: "needs red spiked hair with some balding in the middle, use sprite for reference, red shirt brown
+# pants" (and blue / green / pink-blue / yellow "red/yellow shirt red pants"); the two unused ones: "use same sprite for
+# these 2 as you did for the storyteller, make left one have grey hair, grey shirt brown pants; right one have black
+# hair blue shirt, black pants". (shirt = his jacket, pants = his vest and trousers; spiky hair in people_edits.py)
+OLD_TINT.update({'Hipster': ('red', 'brown'), 'Bard': ('blue', 'brown'), 'Trader': ('green', 'brown'),
+                 'Storyteller': ('pink', 'blue'), 'Giddy': ('yellow', 'red'), 'UnusedMauvilleOldMan1': ('grey', 'brown'),
+                 'UnusedMauvilleOldMan2': ('blue', 'black')})
+PEOPLE += [n for n in ('Tucker', 'Greta', 'Spenser', 'Noland', 'Lucy', 'Brandon', 'RubySapphireBrendan',
+                       'RubySapphireMay', 'ProfOak', 'MrFuji', 'Celio', 'Agatha', 'Bill', 'MomFrlg',
+                       'UnusedMauvilleOldMan1', 'UnusedMauvilleOldMan2') if n not in PEOPLE]   # (Quinty Plump stays
+#                                                                                                          today's)
 
 
 def catalog():

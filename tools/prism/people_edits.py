@@ -5,7 +5,11 @@ Brennan 2026-12-06 19:28 (day-21 review, the gallery of every Hoenn and Kanto pe
 entry below quotes his note. Colour changes keep each part's light and shade: the part's colours (its main colour
 first) become the target colour made lighter or darker by the same amount (or, where a list of targets is given,
 colour by colour). Regions: 'head' (the top 62% of the person, but not the face: the skin columns of each row are
-left alone), 'hair' (the same down to 75%, for hair that hangs lower at the back), 'body' (below 62%), 'all'.
+left alone), 'hair' (the top 75%, face included: Brennan 2026-12-07 "all sprites have one line of miscolored hair" -
+'head' skipped the band of hair level with the ears; the face is now only the skin in the middle half of each row, so the
+ears no longer count), 'top' (the top 62%, face included), 'body' (below 62%), 'chest' (62-80%), 'legs' (the bottom
+22%), 'left' (the left half: the lying man's body, not his head), 'back' (frames from behind, down to 88%: a hair
+shade that is also the face's outline colour), 'all'.
 """
 import os
 import sys
@@ -14,7 +18,8 @@ from PIL import Image
 
 hexc = lambda h: tuple(int(h.lstrip('#')[i:i + 2], 16) for i in (0, 2, 4))
 SKIN = {hexc(h) for h in ('f8d0b8', 'd89870', 'd8a078', 'd09870', 'f0c0b0', 'd09078', 'e0a890', 'f7cfb6', 'f8d0c8',
-                          'e8b898', 'e0b080', 'c08068', 'e8b080', 'f8b0b8')}
+                          'e8b898', 'e0b080', 'c08068', 'e8b080', 'f8b0b8', 'cf966f', 'e3b38f', 'f0c0b0', 'd09078',
+                          'f0cbba', 'c6957e', 'ffd8bf', 'e3ab82', 'f5d0ba', 'e8b080', 'f0b888', 'd8a870')}
 BLUE, RED, GREEN, PURPLE, YELLOW = '#5080D0', '#D84838', '#50A040', '#8858B8', '#E8C030'
 PINK, BLACKH, BROWN, TAN, LBROWN, BLONDE = '#E888B0', '#383840', '#7A4A28', '#C8A070', '#A87848', '#E8C050'
 WHITE3 = ['#C8C8D8', '#F0F0F8', '#8888A0']           # main, light, dark
@@ -41,16 +46,21 @@ def person(f):
 
 
 def recolour(frames, rules):
-    for f in frames:
+    for fi, f in enumerate(frames):
         pb = person(f)
         if pb is None:
             continue
         bb, split = pb
         px = f.load()
         src = f.copy().load()
+        h = bb[3] - bb[1]
         face = {}
         for y in range(bb[1], split):
-            xs = [x for x in range(32) if src[x, y][3] and src[x, y][:3] in SKIN]
+            row = [x for x in range(32) if src[x, y][3]]
+            if not row:
+                continue
+            a, b = row[0] + (row[-1] - row[0]) // 4, row[-1] - (row[-1] - row[0]) // 4   # the middle half of the row:
+            xs = [x for x in range(a, b + 1) if src[x, y][3] and src[x, y][:3] in SKIN]   # face, not the ears
             if xs:
                 face[y] = (xs[0], xs[-1])
         for y in range(32):
@@ -58,11 +68,13 @@ def recolour(frames, rules):
                 p = src[x, y]
                 if not p[3]:
                     continue
-                where = 'head' if y < split else 'body'
-                hairzone = y < bb[1] + (bb[3] - bb[1]) * 75 // 100
+                zone = {'all': True, 'head': y < split, 'body': y >= split, 'top': y < split,
+                        'hair': y < bb[1] + h * 75 // 100, 'legs': y >= bb[1] + h * 78 // 100,
+                        'chest': split <= y < bb[1] + h * 80 // 100, 'left': x < (bb[0] + bb[2]) // 2,
+                        'back': fi in (1, 5, 6) and y < bb[1] + h * 88 // 100}
                 for region, tab in rules:
-                    if p[:3] in tab and (region in ('all', where) or (region == 'hair' and hairzone)):
-                        if region in ('head', 'hair') and y in face and face[y][0] <= x <= face[y][1]:
+                    if p[:3] in tab and zone[region]:
+                        if region == 'head' and y in face and face[y][0] <= x <= face[y][1]:
                             continue
                         px[x, y] = tab[p[:3]] + (255,)
                         break
@@ -89,7 +101,7 @@ COLOURS = {
                     ['#383840', '#606070', '#505058', '#454550', '#202028']),   # "black hair, white shirt"
                   R('body', ['982820', 'c84840', '501818'], WHITE3)],
     'Twin': [R('body', ['c0d858', '929b59'], ['#F0D040', '#C0A020']),                      # "yellow dress, red bow"
-             R('head', ['f88898', 'c06070'], ['#E84848', '#B02828'])],
+             R('hair', ['f88898', 'c06070'], ['#E84848', '#B02828'])],
     'PsychicM': [R('hair', ['405050', '586b6e', '243737'], PURPLE),                        # "purple hair, blue shirt"
                  R('body', ['b8b8d8', 'e8e8f8', '808090'], BLUE)],
     'Picnicker': [R('all', ['d04068', 'e85880', 'b03060'], GREEN)],                        # "green hat, green clothing"
@@ -101,12 +113,12 @@ COLOURS = {
                 R('body', ['907840', 'b8a050', '604810'], BLUE)],                          # facial hair"
     'Woman2': [R('body', ['b8b8d8', 'e8e8f8', '606878'], GREEN)],                          # "green dress"
     'Man3': [R('body', ['e0a850', 'e0d070', 'a08008'], RED)],                              # "red clothing"
-    'Youngster': [R('head', ['b83048', 'e05048', '602838'], BLUE),                         # "blue hair, white clothing"
+    'Youngster': [R('hair', ['b83048', 'e05048', '602838'], BLUE),                         # "blue hair, white clothing"
                   R('all', ['308018', '40a020', '205810'], WHITE3)],
-    'Hiker': [R('head', ['a08030', 'c0a048', '686030', '504028'], PINK),                   # "pink hat, blue shirt"
+    'Hiker': [R('hair', ['a08030', 'c0a048', '686030', '504028'], PINK),                   # "pink hat, blue shirt"
               R('body', ['a08030', 'c0a048', '686030'], BLUE)],
     'RunningTriathleteM': [R('all', ['807840', 'b09848', '585040'], BLACKH)],             # "black hair"
-    'Fisherman': [R('head', ['d6bd8c', '9c8c5a', '6b6331'], RED),                          # "red hat, red clothing"
+    'Fisherman': [R('hair', ['d6bd8c', '9c8c5a', '6b6331'], RED),                          # "red hat, red clothing"
                   R('all', ['387058', '50a078', '284030'], RED)],
     'SchoolKidM': [R('all', ['a07850', 'd0a070', '604840', '605030', '383028'], BLACKH)],  # "black hair"
     'RubySapphireLittleBoy': [R('hair', ['886040', 'c08850', '584038'], BLUE)],            # "needs blue hair"
@@ -115,11 +127,11 @@ COLOURS = {
     # "it looks to much like ash, try changing hair color to light brown and black sleeves on his arms"
     'Red': [R('hair', ['292929', '201f20', '353535', '37373b'], LBROWN),
             R('body', ['f8d0b8', 'd09870', 'c3865e'], ['#484850', '#303038', '#282830'])],
-    'YoungsterFrlg': [R('head', ['b83048', 'e05048', '602838'], YELLOW),                   # "make hat yellow, purple shirt"
+    'YoungsterFrlg': [R('hair', ['b83048', 'e05048', '602838'], YELLOW),                   # "make hat yellow, purple shirt"
                       R('all', ['308018', '40a020', '205810'], PURPLE)],
     'LassFrlg': [R('body', ['d0c8d8', 'f8f8f8', '685868', 'a890b8'], PURPLE)],             # "purple dress instead of white"
     'LittleGirlFrlg': [R('body', ['709850', 'c0d858', '485838'], BLUE),                    # "make shirt blue, hair pink"
-                       R('head', ['705030', 'c88848', 'a06838', '886040', '403028'], PINK)],
+                       R('hair', ['705030', 'c88848', 'a06838', '886040', '403028'], PINK)],
     'Boy': [R('hair', ['784040', '583010', '906048'], BLONDE),                             # "blonde hair, green clothing"
             R('body', ['42608e', '5878a8', '304870', 'a8a8d8'], GREEN)],
     'FatManFrlg': [R('all', ['f89828', 'c86808'], ['#F0F0F8', '#C8C8D8'])],                # "white shirt"
@@ -133,7 +145,7 @@ COLOURS = {
     'TuberFFrlg': [R('all', ['f878a8', 'c85880', 'b05870'], ['#F8D030', '#C8A020', '#A88010'])],  # "yellow tube"
     'Clerk': [R('body', ['505050', '383838', '282828'], RED)],                             # "make red shirt"
     # day-21 marks on the day-20 fixes
-    'BeautyFrlg': [R('head', ['5878c0', '405088'], ['#F0D878', '#C8A848']),   # "take the band off her head, pink/blue
+    'BeautyFrlg': [R('hair', ['5878c0', '405088'], ['#F0D878', '#C8A848']),   # "take the band off her head, pink/blue
                    R('body', ['303038', '181828', '383858'], ['#E080A8', '#A04870', '#C06890'])],  # dress"
     'GymGuy': [R('body', ['b8b8d8', 'e8e8f8', '9898a0', '808090'], BLUE),                 # "blue clothes with red tie in
                R('body', ['5878a8', '304870'], ['#D83838', '#A02020'])],                   # middle"
@@ -142,7 +154,8 @@ COLOURS = {
     # new bases for the "wrong sprite" marks, coloured like today's sprites
     'Man5': [R('all', ['a8d46d', '80a34d'], ['#DCD276', '#A5915C']),                       # "this should be a man"
              R('body', ['484850', '303038', '5078c8', '505888'], ['#C83838', '#902828', '#E85050', '#B03030'])],
-    'Teala': [R('all', ['f08088', 'f8b0b8', 'c84858', 'f8d0c8'], ['#5878D0', '#88A8E8', '#3850A0', '#A8C0F0']),
+    'Teala': [R('back', ['784040'], ['#3048A0']),          # day 22: "not all hair is blue" (her hair's darkest shade,
+              R('all', ['f08088', 'f8b0b8', 'c84858', 'f8d0c8'], ['#5878D0', '#88A8E8', '#3850A0', '#A8C0F0']),
               R('body', ['b8b8d8', 'e8e8f8', '808090'], ['#E888B0', '#F8C8D8', '#B05878'])],
     'MartEmployee': [R('body', ['609858', '406048', '204840'], BLUE)],
     'RooftopSaleWoman': [R('all', ['f89828', 'c86808', '985008'], ['#78A0E0', '#4870C0', '#304890'])],
@@ -151,7 +164,8 @@ COLOURS = {
     'Maniac': [R('hair', ['404868', '607088', '485878'], ['#303038', '#505060', '#404048'])],
     'PokeManiacFrlg': [R('hair', ['404868', '607088', '485878'], ['#303038', '#505060', '#404048'])],
     'TrainerTowerDude': [R('body', ['73a58c', 'bddebd', '217363', '3a5a6b'], TAN)],
-    'WorkerM': [R('body', ['42608e', '5878a8', '304870', 'a8a8d8'], '#8A6038')],           # "brown hair no hat, brown
+    'WorkerM': [R('body', ['42608e', '5878a8', '304870', 'a8a8d8'], '#8A6038'),
+                R('hair', ['583010', '906048', '784040'], ['#C8A040', '#E8C860', '#987028'])],      # day 22: "blonde hair"           # "brown hair no hat, brown
     'WorkerF': [R('body', ['b8b8d8', 'e8e8f8', '686870', '404048'], GREEN)],               # clothing" / "blond hair no
     'Woman1Frlg': [R('body', ['5878e8', '80a0f0', '404078'], '#E07898')],                  # hat, green clothing"
     # "try making a male/female sprite black slate into a swimmer": plain people in swimwear
@@ -266,7 +280,7 @@ def _b2w2_cell(fx, fy, dx, dy):
     return c
 
 
-def chef_hat(frames):
+def chef_hat(frames, sink=3):
     """Chef: "needs to be a man" - the Black/White waiter (a man in a white shirt) with the B2W2 chef's white hat: the
     hat is the chef's rows above her hair (only white, grey and outline), set on his head 3 rows into his hair"""
     hats = {0: _b2w2_cell(64, 864, 0, 0), 1: _b2w2_cell(64, 864, -64, 0), 2: _b2w2_cell(64, 864, -64, 32)}
@@ -288,11 +302,675 @@ def chef_hat(frames):
         hat, _ = hats[d]
         shift = 0
         hx = int(round((x0 + x1 + 1) / 2.0 - hat.width / 2.0))
-        f.alpha_composite(hat, (hx, top + shift + 3 - hat.height))
+        f.alpha_composite(hat, (hx, top + shift + sink - hat.height))
     return frames
 
 
+
+# --- day 22: Brennan 2026-12-07 19:36, his red boxes on the day-22 review (each rule quotes its note) -------------------
+HAIR_LADY = ['604040', '987058', '402820']                      # trLady's hair (main, light, dark)
+DRESS_LADY = ['b8b8d8', 'e8e8f8', 'a078c8', '785890', 'd098e0']  # her white and lilac dress
+HAIR_NPC = ['705030', 'c88848', 'a06838', '886040', '403028']    # the B2W2 kids' hair
+BLACK4 = ['#383840', '#585868', '#2C2C34', '#202028']           # black hair: main, light, darker, darkest
+COLOURS.update({
+    'Girl1': [R('body', ['7098b0', 'a8c8d8', '385870'], RED), R('body', ['d85060'], YELLOW)],   # "red shirt, yellow
+    'Woman3': [R('body', ['f07878', 'b04848', '825c5c'], YELLOW),                               # dress"
+               R('body', ['e8e8f8', 'a8a0c8'], ['#E85848', '#B83830'])],
+    'SwimmerF': [R('hair', ['c07050', '805040', '603828'], ['#D84030', '#A02818', '#701810'])],  # "red hair"
+    'BlackBelt': [R('hair', ['282828', '404040', '686060'], ['#6A4024', '#8A5A30', '#A87848'])],  # "brown hair"
+    'Beauty': [R('hair', ['303030', '505050', '787878', '181818'], ['#307838', '#48A050', '#70C070', '#205828']),
+               R('body', ['b03048', 'e84868', '782030'], WHITE3)],               # "green hair, white clothing"
+    'Scientist1': [R('top', ['384048', '182030'], ['#7A4A28', '#4A2C18'])],      # "brown hair"
+    'Lass': [R('hair', ['a07038', 'c09858', '785030', '503828'], BLACK4)],      # "black hair"
+    'Sailor': [R('body', ['282838', '404050', '081830'], ['#3860B8', '#5080D0', '#203878'])],   # "blue sailor outfit"
+    'RunningTriathleteF': [R('legs', ['505060', '383840', '282830', '707888'],                 # "red shirt, yellow
+                             ['#E8C030', '#C8A020', '#A88010', '#F0D860'])],                    # shorts"
+    'Nurse': [R('all', ['f88080', 'f09088', 'b85058', 'c86858'], ['#78A0E0', '#88B0E8', '#4870C0', '#5880C8']),
+              R('top', ['f8f8f8', 'b0a0b0'], ['#A8C8F0', '#7898D0'])],          # "blue clothing, and blue hat"
+    'DevonEmployee': [R('top', ['303838', '505058', '707080'], ['#6A4024', '#8A5A30', '#A87848']),   # "brown hair, red
+                      R('body', ['383848', '504070', '282030', '505058', '707080', '303838'],          # clothing"
+                        ['#B83030', '#D84838', '#802020', '#C84040', '#E86060', '#902828'])],
+    'Drake': [R('body', ['e8e8f8', 'f0f0f8', 'e8e8f0', 'd0c8e8', 'b8c0d0', 'a8a8b8'],          # "black shirt, brown
+                ['#404048', '#484850', '#404048', '#303038', '#282830', '#202028']),              # hair, white mustache"
+              R('top', ['686870', '484858'], ['#8A5A30', '#6A4024'])],
+    'Roxanne': [R('hair', ['4f3e2d', '68583e', '3e241a', '907848', '685840', '504030', '402820', '917947'],
+                  ['#303038', '#404048', '#202028', '#585868', '#404048', '#383840', '#282830', '#585868'])],  # "black hair"
+    'Brawly': [R('all', ['3eb1c1', '60c9d1', '60c8d0', '40b0c0', '188898', '108999', '186060', '106060'],   # "grey hair"
+                 ['#A0A0B0', '#C0C0D0', '#C0C0D0', '#A0A0B0', '#787888', '#787888', '#505060', '#505060'])],
+    'Wattson': [R('body', ['71603e', '4f3e24', '482818', '472410'], ['#8A5A30', '#6A4024', '#4A2C18', '#4A2C18']),
+                R('body', ['d9a92d', 'a9811a'], ['#F0C830', '#C8A020'])],       # "brown shirt, yellow pants"
+    'Norman': [R('top', ['445157', '70787e', '31526b', '193142', '3e545e'], BLACK4 + ['#303038']),  # "black hair, brown
+               R('body', ['993e3e', '812424'], ['#8A5A30', '#6A4024']),                            # shirt black pants"
+               R('legs', ['445157', '31526b', '193142', '70787e'], ['#303038', '#282830', '#202028', '#404048'])],
+    'ContestJudge': [R('body', ['e8e8f8', 'd0c8d8', '9890b0', '585878', '584040', '503030'],     # "no hat, green
+                       ['#78C868', '#58A848', '#408838', '#286828', '#306828', '#285820'])],     # clothing"
+    'Juan': [R('top', ['3e3e3e', '606060', '404040'], ['#8C8C98', '#B0B0B8', '#8C8C98']),          # "black suit,
+             R('body', ['4789e1', '2468a9', '1a3e60', '2868a8'], ['#404048', '#303038', '#202028', '#303038'])],  # grey hair"
+    'Anabel': [R('top', ['8868b8', '654d88', '503d6c', '886eae'], ['#E890B8', '#C06890', '#A05078', '#E898C0'])],  # "pink hair"
+    'Policeman': [R('all', ['6890c8', '386098', '203860', '081830'], ['#405890', '#283868', '#182448', '#0C1430'])],
+    'LittleBoyFrlg': [R('body', ['c84840', '982820', '501818'], ['#F0F0F8', '#C8C8D8', '#8888A0'])],  # "white clothing"
+    'CrushGirl': [R('hair', ['505060', '383840', '707888', '282830'], ['#E8C050', '#C8A040', '#F0D878', '#987028'])],
+    'FatManFrlg': COLOURS['FatManFrlg'] + [R('legs', ['605070', '403840'], ['#C83838', '#902828'])],   # "red pants"
+    'OldMan1': [R('body', ['705828', 'a07840', '784830'], ['#3860B8', '#5080D0', '#304890']),          # "blue clothes,
+                R('top', ['d8b870', 'a07840'], ['#F0F0F8', '#C8C8D8'])],                               # white facial hair"
+    'Woman2Frlg': COLOURS['Woman2Frlg'] + [R('hair', ['604040', '987058', '402820', 'cf9265'],
+                                             ['#C8A040', '#E8C860', '#987028', '#F0D878'])],           # "blonde hair"
+    'Chef': [R('body', ['303030', '484848', '585050', '202020'], ['#E0E0E8', '#F0F0F8', '#F8F8F8', '#B8B8C8'])],
+    'Cook': [R('body', ['303030', '484848', '585050', '202020'], ['#E0E0E8', '#F0F0F8', '#F8F8F8', '#B8B8C8'])],
+    'OldMan2': [R('top', ['d8b870', 'a07840'], ['#F0F0F8', '#C8C8D8'])],                # "needs white mustache"
+    'OldWomanFrlg': [R('all', ['a04890', '683860'], ['#E888B0', '#B05880'])],                     # "pink clothing"
+    'BlackBeltFrlg': [R('hair', ['282828', '404040', '686060'], ['#C8A040', '#E8C050', '#F0D878']),  # "blonde hair,
+                      R('all', ['c8b8a8', '988878'], ['#F0F0F8', '#C8C8D8']),                       # white clothing,
+                      R('all', ['d84858', '882020'], ['#F0F0F8', '#C8C8D8'])],                      # white sweat band"
+    'Scientist': [R('top', ['384048', '182030'], ['#E8C050', '#A88830'])],                       # "blondde hair"
+    'SailorFrlg': [R('body', ['282838', '404050', '081830', '303030', '202020'], WHITE3 + ['#C8C8D8', '#A0A0B0'])],
+    'Captain': [R('body', ['323241', '181828', '282830', '484858', '686870'],                     # "white clothing"
+                  ['#C8C8D8', '#9898A8', '#B0B0C0', '#E0E0E8', '#F0F0F8'])],
+    'Fisher': [R('hair', ['d6bd8c', '9c8c5a', '6b6331'], ['#D84838', '#A02828', '#701818']),     # "red hat, with white
+               R('body', ['50a078', '387058', '284030'], WHITE3)],                                # circle ..., white clothing"
+    'HikerFrlg': [R('all', ['489858', '306038'], ['#D84838', '#A02828'])],                       # "red backpack"
+    'Biker': [R('top', ['b88888', '805058'], ['#F090C0', '#C06090'])],                            # "pink mohawk"
+    'Rocker': [R('top', ['605038', '907050', '383030'], ['#C8A040', '#E8C860', '#987028'])],     # "blonde hair"
+    'Man': [R('head', ['303030', '202020', '505050'], ['#D8B870', '#B89850', '#E8D090']),        # "light hair, red shirt"
+            R('body', ['303030', '202020', '505050'], ['#C83838', '#902828', '#E05050'])],
+    'Bruno': [R('head', ['707080', '484860', '484848', '282838'], ['#A87848', '#8A5A30', '#8A5A30', '#6A4024'])],
+    'OldManLyingDown': [R('left', ['a36f31', '71482d', 'd3ac72'], ['#5080D0', '#3860A8', '#88B0E8'])],  # "blue shirt"
+    'TrainerTowerDude': COLOURS['TrainerTowerDude'] + [R('head', ['98a8b0', 'c0d0d0', '738494'],
+                                                         ['#383840', '#585868', '#282830'])],     # "needs black hair"
+    'Erika': [R('hair', ['505050', '787068', '303030', '988878'], ['#383840', '#585868', '#202028', '#686878'])],
+    'GBAKid': [R('hair', ['a07850', '604840', '605030', '383028', 'd0a070'], BLACK4 + ['#585868']),   # "black hair,
+               R('body', ['509888', '386860'], ['#E888B0', '#B05880'])],                                # pink shirt"
+    'RichBoy': COLOURS['RichBoy'] + [R('hair', ['886850', '604040', '472a23', 'd19470'],
+                                       ['#7A3828', '#5A2418', '#3E160E', '#A85040'])],              # "dark red brown hair"
+    'SwimmerM': [R('top', ['b8b8d8', 'e8e8f8', '808090'], ['#4878D0', '#78A8E8', '#3058A8'])],    # "needs blue cap"
+    'CyclingTriathleteM': [R('all', ['8880c0', '686098', '484868', 'a098c0'],                     # "needs green bicycle
+                             ['#50A048', '#388030', '#285820', '#78C070'])],                        # helmet"
+    # new bases (people_ow.py): colours like today's sprites and his notes
+    'Girl2': [R('hair', ['805038', 'b87050', '603028'], ['#A83820', '#D05838', '#702010']),
+              R('body', ['70b8c8', '5888a0', '485878'], ['#58B048', '#409038', '#307028'])],
+    'Boy3': [R('hair', ['485880', '383858', '404880'], ['#383840', '#202028', '#303038']),
+             R('body', ['38a8e0', '6888a0', '4080c0'], ['#E06080', '#B04868', '#D05070'])],
+    'LinkReceptionist': [R('hair', HAIR_LADY, ['#40A048', '#68C068', '#287030']),   # "needs brown dress, no top hat
+                         R('body', DRESS_LADY, ['#8A5A30', '#A87848', '#6A4024', '#4A2C18', '#A87848'])],  # only green hair"
+    'CableClubReceptionist': [R('hair', HAIR_LADY, ['#B8A050', '#D8C070', '#887030'])],           # "remove hat"
+    'UnionRoomAttendant': [R('hair', HAIR_LADY, ['#40A048', '#68C068', '#287030'])],              # small hat drawn
+    'UnionRoomReceptionist': [R('hair', HAIR_LADY, ['#D85030', '#F07850', '#A03018']),           # "white dress, small
+                              R('body', DRESS_LADY, ['#E0E0E8', '#F8F8F8', '#C8C8D8', '#A0A0B0', '#E0E0E8'])],  # hat"
+    'MartEmployee': [R('body', ['d858d8', '983898', '5f2a67'], ['#5080D0', '#3860A8', '#283878'])],  # blue shirt, apron
+    'RooftopSaleWoman': [R('body', ['d858d8', '983898', '5f2a67'], ['#5080D0', '#3860A8', '#283878'])],
+    'ReporterM': [R('body', ['484850', '303038', '606068'], ['#803050', '#602040', '#A04868'])],
+    'Sidney': [R('chest', ['484850', '393939', '303038'], ['#D83830', '#A82820', '#802018']),   # "red shirt with black
+               R('all', ['e85028', '904838'], ['#202028', '#181820']),                           # overalls and yellow
+               R('legs', ['484850', '393939', '303038'], ['#E8C030', '#C8A020', '#A88010'])],     # pants"
+    'Blaine': [R('chest', ['484850', '393939', '303038'], ['#F0F0F8', '#C8C8D8', '#A0A0B0']),   # "needs white shit and
+               R('all', ['e85028', '904838'], ['#C8C8D8', '#A0A0B0']),                           # blue pants"
+               R('legs', ['484850', '393939', '303038'], ['#5080D0', '#3860A8', '#283878'])],
+    'Spenser': [R('top', ['b8a050', '907840', '604810'], ['#F8F8F8', '#D8D8E0', '#A8A8B8'])],    # white brows and beard
+    'Tucker': [R('hair', ['504838', '786838', '302828'], ['#E888B0', '#F8B0D0', '#B05880']),    # "pink hair and a white
+               R('all', ['e87060', 'b05048'], ['#F8F8F8', '#C8C8D8']),                            # sweat band ..., pink
+               R('body', ['b8b5a8', 'e8e8e8', '686760'], ['#E888B0', '#F8B8D0', '#B05880']),    # clothing and white
+               R('body', ['302828', '404048', '282828'], ['#F0F0F8', '#C8C8D8', '#C8C8D8'])],   # fighting belt"
+    'Greta': [R('body', ['e8e8f8', 'a8a0c8'], ['#88B0E8', '#5880C8'])],                         # "blonde hair, blue"
+    'Noland': [R('top', ['8c4252', '603040', '451727'], ['#C8A070', '#A07848', '#785030']),     # "light brown artist hat,
+               R('body', ['ffef9c', 'c5ad73', '9c7b52', '5a4229'], ['#F8F8F8', '#D8D8E0', '#B0B0C0', '#888898']),  # white vest
+               R('legs', ['b0b0d0', 'e8e8f8', '686890'], ['#8A5A30', '#A87848', '#5A3818'])],    # and brown pants"
+    'Artist': [R('top', ['8c4252', '603040', '451727'], ['#B05898', '#884070', '#602850']),     # "a white cloak over
+               R('body', ['ffef9c', 'c5ad73', '9c7b52', '5a4229', 'b0b0d0', '686890'],          # his clothing and an
+                 ['#F8F8F8', '#E0E0E8', '#C8C8D8', '#A0A0B0', '#E0E0E8', '#A0A0B0'])],           # artists hat on top"
+    'Lucy': [R('body', ['d85060', 'b83040', '882840'], ['#9868C8', '#7848A8', '#583088']),      # "purple crop top, black
+             R('legs', ['505060', '383840', '707888'], ['#303038', '#202028', '#404048'])],      # hair, black pants"
+    'Brandon': [R('hair', ['887038', 'b09050', '59512d', '484018'], ['#7A4A28', '#A06838', '#5A3418', '#3E2410']),
+                R('legs', ['384040', '406888'], ['#6A4024', '#8A5A30'])],     # "brown hair, green clothing, brown shoes"
+    'ProfOak': [R('top', ['2e6670', '4c8e90', '29434f', 'a3c9c8'], ['#A09080', '#C0B0A0', '#706050', '#D8D0C8']),
+                R('body', ['d0f1e5', 'a3c9c8', '4c8e90', '2e6670', '29434f'],
+                  ['#F0F0F8', '#C8C8D8', '#9090A0', '#C83838', '#383840'])],
+    'MrFuji': [R('all', ['50a078', '387058'], ['#9A8858', '#706038'])],
+    'MomFrlg': [R('hair', ['9f5555', '673636', 'b77777', '341b1b', '945452'],
+                  ['#504080', '#382860', '#7060A0', '#201838', '#504080']),
+                R('body', ['ff9bb0', 'ec7d90'], ['#E05848', '#B83830'])],
+    'Brock': [R('body', ['c96104', '884406'], ['#58A048', '#387830']), R('legs', ['51728e', '3d5674'], ['#8A5A30', '#6A4024'])],
+    'RubySapphireBrendan': [R('all', ['99e17b', '70a363'], ['#F07060', '#C03830'])],
+    'RubySapphireMay': [R('all', ['81a56d', '4d6058'], ['#E05048', '#A02828'])],
+    'Scott': [R('hair', ['886040', 'b08038', '584038'], ['#C8A070', '#E0C090', '#987048']),      # tan hair
+              R('body', ['8868d8', '6048a0'], ['#58A8D8', '#3878A8']), R('legs', ['303858'], ['#B89868'])],
+    'SittingBoy': [R('hair', ['784040', '583010', '906048'], ['#E8C050', '#C8A040', '#F0D878']),   # "no hat, blonde
+                   R('body', ['42608e', '5878a8', '304870', 'a8a8d8'], ['#C83838', '#D84838', '#902828', '#E87060'])],
+    'TuberM': [R('body', ['d85850', 'a03830'], ['#F0C0B0', '#D09078'])],                         # "no hat"
+    'TuberMLand': [R('body', ['d85850', 'a03830'], ['#F0C0B0', '#D09078'])],
+    'TuberMWater': [R('body', ['d85850', 'a03830'], ['#F0C0B0', '#D09078']),
+                    R('hair', ['886040', 'c08850', '584038'], ['#E8C050', '#F0D878', '#B89038'])],   # "no hat, blonde hair"
+    'TuberFFrlg': [R('hair', ['b08040', '785830', '4b432b'], ['#C8C8D0', '#9898A8', '#686878'])],   # "no hat, grey hair"
+})
+
+
+# --- day-22 drawn changes -------------------------------------------------------------------------------------------
+DIRS = (0, 1, 2, 0, 0, 1, 1, 2, 2) + (0,) * 9                   # S, N, W for each of the 9 frames
+OUT = hexc('#000000')
+
+
+def put(px, x, y, c):
+    if 0 <= x < 32 and 0 <= y < 32:
+        px[x, y] = (hexc(c) if isinstance(c, str) else c) + (255,)
+
+
+def face_top(f):
+    """the first row of his face: 3 or more skin pixels in the middle half of the row (None from behind)"""
+    top, split, x0, x1 = head_box(f)
+    px = f.load()
+    for y in range(top, split):
+        row = [x for x in range(32) if px[x, y][3]]
+        if not row:
+            continue
+        a, b = row[0] + (row[-1] - row[0]) // 4, row[-1] - (row[-1] - row[0]) // 4
+        if sum(1 for x in range(a, b + 1) if px[x, y][:3] in SKIN) >= 3:
+            return y
+    return None
+
+
+def eye_row(f):
+    """the eye row: of the first six face rows, the one with the most dark pixels between skin"""
+    px = f.load()
+    ft = face_top(f)
+    if ft is None:
+        return None
+    best, score = ft + 2, 0
+    for y in range(ft, ft + 6):
+        xs = [x for x in range(32) if px[x, y][3] and px[x, y][:3] in SKIN]
+        if not xs:
+            continue
+        n = sum(1 for x in range(xs[0], xs[-1]) if px[x, y][3] and px[x, y][:3] not in SKIN and lum(px[x, y][:3]) < 70)
+        if n > score:
+            best, score = y, n
+    return best
+
+
+def mustache(frames, white='#F0F0F8', grey='#B8B8C8'):
+    """OldMan2 "needs white mustache", Drake "white mustache": 4 pixels under his nose (front), 2 (side)"""
+    for i, f in enumerate(frames):
+        d = DIRS[i]
+        if d == 1:
+            continue
+        top, split, x0, x1 = head_box(f)
+        e = eye_row(f)
+        if e is None:
+            continue
+        px = f.load()
+        y = e + 3
+        if d == 0:
+            cx = (x0 + x1 + 1) // 2
+            for x in range(cx - 2, cx + 2):
+                put(px, x, y, white)
+            put(px, cx - 3, y, grey)
+            put(px, cx + 2, y, grey)
+        else:
+            xs = [x for x in range(32) if px[x, y][3]]
+            for x in (xs[0] + 1, xs[0] + 2):
+                put(px, x, y, white)
+            put(px, xs[0] + 3, y, grey)
+    return frames
+
+
+def glasses(frames, frame='#383848', dark=False):
+    """PokeManiac "needs glasses" (Scott: "black sunglasses"): a dark frame across the eye row round his eyes (the
+    eyes stay); sunglasses fill the lenses and the row under them too"""
+    for i, f in enumerate(frames):
+        d = DIRS[i]
+        if d == 1:
+            continue
+        e = eye_row(f)
+        if e is None:
+            continue
+        px = f.load()
+        xs = [x for x in range(32) if px[x, e][3] and px[x, e][:3] in SKIN]
+        if not xs:
+            continue
+        a, b = (xs[0] + 1, xs[-1] - 1) if d == 0 else (xs[0], xs[0] + 3)
+        for x in range(a, b + 1):
+            if px[x, e][:3] in SKIN or dark:
+                put(px, x, e, '#181820' if dark else frame)
+    return frames
+
+
+def hand(f, side):
+    """(x, y) of his hand on one side of the frame ('left' or 'right' of the picture): the lowest skin pixel beside his
+    body below the head"""
+    top, split, x0, x1 = head_box(f)
+    px = f.load()
+    pts = [(x, y) for y in range(split, 32) for x in range(32) if px[x, y][3] and px[x, y][:3] in SKIN]
+    if not pts:
+        return None
+    pts.sort(key=lambda q: q[0] if side == 'left' else -q[0])
+    return pts[0]
+
+
+def microphone(frames, body='#383840', head='#606070', shine='#A0A0B0'):
+    """Reporters: "make a microphone holding in right hand" - in his right hand (the left of the picture from the front,
+    the right from behind, in front of him from the side): a 1-pixel handle 3 tall under a 2x2 head"""
+    for i, f in enumerate(frames):
+        d = DIRS[i]
+        side = 'left' if d in (0, 2) else 'right'
+        h = hand(f, side)
+        if h is None:
+            continue
+        px = f.load()
+        x, y = h
+        x = x - 1 if side == 'left' else x + 1
+        for yy in (y - 1, y - 2, y - 3):
+            put(px, x, yy, body)
+        for dx in (0, 1 if side == 'right' else -1):
+            put(px, x + dx, y - 4, head)
+            put(px, x + dx, y - 5, head)
+        put(px, x, y - 5, shine)
+    return frames
+
+
+def camera_right(frames):
+    """Cameraman: "camera needs to be on right side of body with arms holding it up." / "try using the original sprite
+    for reference" - like today's: the camera up at his face on his right (the left of the picture from the front, in
+    front of him from the side), his arm under it; from behind it shows past his head on the right"""
+    body, dark, lens, glint = hexc('#303038'), hexc('#18181c'), hexc('#5878A8'), hexc('#C8D8F0')
+    for i, f in enumerate(frames):
+        d = DIRS[i]
+        top, split, x0, x1 = head_box(f)
+        px = f.load()
+        e = eye_row(f) if d != 1 else top + (split - top) * 55 // 100
+        if e is None:
+            e = top + (split - top) * 55 // 100
+        if d == 0:
+            cx = (x0 + x1 + 1) // 2
+            ax = cx - 7                                       # 6 wide, half over his face, half beside it
+            box = [(x, y) for y in range(e - 2, e + 3) for x in range(ax, ax + 6)]
+            lx = ax + 1
+        elif d == 2:
+            xs = [x for x in range(32) if px[x, e][3]]
+            ax = xs[0] - 3
+            box = [(x, y) for y in range(e - 2, e + 2) for x in range(ax, ax + 5)]
+            lx = ax
+        else:
+            ax = x1 - 1
+            box = [(x, y) for y in range(e - 2, e + 2) for x in range(ax, ax + 4)]
+            lx = None
+        xs_, ys_ = [q[0] for q in box], [q[1] for q in box]
+        for x, y in box:
+            edge = x in (min(xs_), max(xs_)) or y in (min(ys_), max(ys_))
+            put(px, x, y, dark if edge else body)
+        if lx is not None:
+            put(px, lx, e, lens)
+            put(px, lx + 1, e, lens)
+            put(px, lx + 1, e - 1, glint)
+        # his arm up to it: two sleeve-coloured pixels under the camera, from the shoulder
+        sleeve = None
+        for y in range(split, 32):
+            for x in range(32):
+                if px[x, y][3] and px[x, y][:3] not in SKIN and px[x, y][:3] != (0, 0, 0):
+                    sleeve = px[x, y][:3]
+                    break
+            if sleeve:
+                break
+        if sleeve and d != 1:
+            arm_x = min(xs_) + 2
+            for y in range(max(ys_) + 1, split + 2):
+                put(px, arm_x, y, sleeve)
+                put(px, arm_x - 1, y, OUT)
+    return frames
+
+
+def mohawk_bald(colour, light, dark):
+    """Sidney: "needs to be bald guy with reed mohawk down middle" / "a red mohawk instead of full head of hair." -
+    on the bald Black/White roughneck: a mohawk 3 pixels wide down the middle of his head, spiking 2 pixels above it"""
+    def draw(frames):
+        for i, f in enumerate(frames):
+            d = DIRS[i]
+            top, split, x0, x1 = head_box(f)
+            px = f.load()
+            cx = (x0 + x1 + 1) // 2
+            if d == 2:
+                cols = range(x0 + (x1 - x0) // 4, x1 - (x1 - x0) // 5)
+                for x in cols:
+                    tip = top - (2 if (x - cols[0]) % 2 == 0 else 1)
+                    put(px, x, tip, OUT)
+                    for y in range(tip + 1, top + 2):
+                        put(px, x, y, light if y == tip + 1 else colour)
+                    put(px, x, top + 2, dark)
+            else:
+                rows = range(top - 2, top + (5 if d == 0 else 9))
+                for y in rows:
+                    put(px, cx - 2, y, OUT)
+                    put(px, cx + 2, y, OUT)
+                    for x in (cx - 1, cx, cx + 1):
+                        put(px, x, y, light if x == cx - 1 else (dark if y == rows[-1] else colour))
+                for x in (cx - 1, cx + 1):
+                    put(px, x, top - 3, OUT)
+                put(px, cx, top - 2, OUT)
+        return frames
+    return draw
+
+
+def overall_straps(frames, strap='#202028'):
+    """Sidney's black overalls over the red shirt: two straps from the shoulders (front and back)"""
+    for i, f in enumerate(frames):
+        d = DIRS[i]
+        if d == 2:
+            continue
+        top, split, x0, x1 = head_box(f)
+        bb = f.getbbox()
+        px = f.load()
+        cx = (bb[0] + bb[2]) // 2
+        for y in range(split, bb[1] + (bb[3] - bb[1]) * 80 // 100):
+            for x in (cx - 3, cx + 2):
+                if px[x, y][3] and px[x, y][:3] not in SKIN:
+                    put(px, x, y, strap)
+    return frames
+
+
+def hair_to_mohawk(frames, skin='#F7CFB6', shade='#CF966F'):
+    """Biker: "pink mohawk" - his hair kept down the middle of his head only; the rest of his head bare"""
+    for i, f in enumerate(frames):
+        d = DIRS[i]
+        top, split, x0, x1 = head_box(f)
+        px = f.load()
+        ft = face_top(f) if d != 1 else None
+        cx = (x0 + x1 + 1) // 2
+        last = ft if ft is not None else top + (split - top) * 70 // 100
+        for y in range(top, last):
+            row = [x for x in range(32) if px[x, y][3]]
+            if not row:
+                continue
+            for x in row:
+                c = px[x, y][:3]
+                if c == (0, 0, 0) or c in SKIN:
+                    continue
+                keep = (abs(x - cx) <= 1) if d != 2 else (y <= top + 2)
+                if not keep:
+                    edge = x in (row[0], row[-1])
+                    put(px, x, y, OUT if edge else (shade if x in (row[0] + 1, row[-1] - 1) else skin))
+    return frames
+
+
+def apron(long_hair=False):
+    """Mart employee / rooftop sale woman: "should be old lady with apron on and blue shirt underneath" (the rooftop one
+    "with long hair") - a white apron over the front of her blue shirt (front), its band and bow behind (back), its edge
+    in front (side); the long hair hangs down her back"""
+    def draw(frames):
+        for i, f in enumerate(frames):
+            d = DIRS[i]
+            top, split, x0, x1 = head_box(f)
+            bb = f.getbbox()
+            px = f.load()
+            cx = (bb[0] + bb[2]) // 2
+            bottom = bb[3] - 3
+            if d == 0:
+                for y in range(split + 1, bottom):
+                    for x in range(cx - 3, cx + 3):
+                        if px[x, y][3] and px[x, y][:3] not in SKIN and px[x, y][:3] != (0, 0, 0):
+                            put(px, x, y, '#C8C8D8' if x in (cx - 3, cx + 2) or y == bottom - 1 else '#F8F8F8')
+            elif d == 1:
+                y = split + (bottom - split) // 2
+                for x in range(bb[0] + 2, bb[2] - 2):
+                    if px[x, y][3] and px[x, y][:3] not in SKIN and px[x, y][:3] != (0, 0, 0):
+                        put(px, x, y, '#F0F0F8')
+                for x, yy in ((cx - 1, y - 1), (cx - 2, y - 1), (cx, y - 1), (cx - 1, y + 1), (cx, y + 1)):
+                    put(px, x, yy, '#F8F8F8')
+            else:
+                for y in range(split + 1, bottom):
+                    xs = [x for x in range(32) if px[x, y][3] and px[x, y][:3] != (0, 0, 0)]
+                    if xs:
+                        put(px, xs[0], y, '#F8F8F8')
+                        put(px, xs[0] + 1, y, '#C8C8D8')
+            if long_hair:
+                hair = [px[x, y][:3] for y in range(top, split) for x in range(32)
+                        if px[x, y][3] and px[x, y][:3] not in SKIN and px[x, y][:3] != (0, 0, 0)]
+                if hair:
+                    main = max(set(hair), key=hair.count)
+                    if d == 1:
+                        for y in range(split - 1, split + 5):
+                            for x in range(cx - 3, cx + 3):
+                                put(px, x, y, OUT if x in (cx - 3, cx + 2) or y == split + 4 else main)
+                    elif d == 2:
+                        for y in range(split - 1, split + 4):
+                            for x in (x1 - 3, x1 - 2, x1 - 1):
+                                put(px, x, y, OUT if x == x1 - 1 or y == split + 3 else main)
+                    else:
+                        for y in range(split - 2, split + 2):
+                            for x in (x0, x1):
+                                put(px, x, y, main)
+        return frames
+    return draw
+
+
+def small_hat(frames, white='#F8F8F8', grey='#B8B8C8'):
+    """Union Room receptionists: "needs only a small hat on top of head" / "small hat in middle of hair" - a little white
+    cap sitting on the top of her head, 6 wide and 2 tall, outlined"""
+    for i, f in enumerate(frames):
+        d = DIRS[i]
+        top, split, x0, x1 = head_box(f)
+        px = f.load()
+        cx = (x0 + x1 + 1) // 2 + (1 if d == 2 else 0)
+        for x in range(cx - 2, cx + 2):
+            put(px, x, top - 2, OUT)
+        for x in range(cx - 3, cx + 3):
+            put(px, x, top - 1, OUT if x in (cx - 3, cx + 2) else white)
+        for x in range(cx - 4, cx + 4):
+            put(px, x, top, OUT if x in (cx - 4, cx + 3) else (grey if x in (cx - 3, cx + 2) else white))
+        for x in range(cx - 4, cx + 4):
+            put(px, x, top + 1, OUT)
+    return frames
+
+
+def heart(frames, pink='#F870A8', dark='#C04878'):
+    """Nurse: "blue hat with pink heart on it in the middle of the front" """
+    for i, f in enumerate(frames):
+        d = DIRS[i]
+        if d == 1:
+            continue
+        top, split, x0, x1 = head_box(f)
+        px = f.load()
+        cx = (x0 + x1 + 1) // 2 if d == 0 else x0 + (x1 - x0) // 3
+        y = top + 2
+        for dx, dy in ((-1, 0), (1, 0), (-1, 1), (0, 1), (1, 1), (0, 2)):
+            put(px, cx + dx, y + dy, dark if dy == 2 else pink)
+    return frames
+
+
+def hat_circle(frames, white='#F8F8F8'):
+    """Fisher: "red hat, with white circle on middle of top of hat" """
+    for i, f in enumerate(frames):
+        top, split, x0, x1 = head_box(f)
+        px = f.load()
+        cx = (x0 + x1 + 1) // 2
+        y = top + 1
+        for dx, dy in ((0, 0), (-1, 0), (0, 1), (-1, 1)):
+            put(px, cx + dx, y + dy, white)
+    return frames
+
+
+def rocket_r(frames, red='#D82020'):
+    """Rocket grunt: "make sprite referencing old sprite, with R in middle of clothing" - a red R on his chest (front)"""
+    pattern = ('110', '101', '110', '101', '101')
+    for i, f in enumerate(frames):
+        if DIRS[i] != 0:
+            continue
+        top, split, x0, x1 = head_box(f)
+        bb = f.getbbox()
+        px = f.load()
+        cx = (bb[0] + bb[2]) // 2 - 1
+        for dy, row in enumerate(pattern):
+            for dx, c in enumerate(row):
+                if c == '1':
+                    put(px, cx + dx, split + 1 + dy, red)
+    return frames
+
+
+def cane(frames, edge='#503010', wood='#A07040'):
+    """Spenser: "bald guy, with white eyebrows, and chin beard, with cane on right side" - a wooden cane in his right hand
+    (the left of the picture from the front, the right from behind, in front of him from the side), from his hand to the
+    ground"""
+    for i, f in enumerate(frames):
+        d = DIRS[i]
+        bb = f.getbbox()
+        px = f.load()
+        h = hand(f, 'left' if d in (0, 2) else 'right')
+        x = (bb[0] - 1) if d in (0, 2) else bb[2]
+        y0 = (h[1] - 1) if h else bb[1] + (bb[3] - bb[1]) * 55 // 100
+        for y in range(y0, bb[3]):
+            put(px, x, y, edge)
+            put(px, x + (1 if d in (0, 2) else -1), y, wood) if y == y0 else None
+        put(px, x, y0 - 1, wood)
+    return frames
+
+
+def spiky_sides(name_colour):
+    """Mauville's old men: "needs <colour> spiked hair with some balding in the middle, use sprite for reference" - like
+    today's: thick spiky hair round the sides and back of his head (3 pixels each side from the front), bald on top"""
+    mid, light, dark = {'red': ('#B83830', '#E87060', '#702020'), 'blue': ('#3860C8', '#78A0F0', '#203880'),
+                        'green': ('#489840', '#88D070', '#286028'), 'pink': ('#E078A8', '#F8B0D0', '#A04870'),
+                        'yellow': ('#E0C030', '#F8E880', '#987818'), 'grey': ('#888888', '#C0C0C0', '#505050'),
+                        'black': ('#383840', '#585868', '#202028')}[name_colour]
+    def draw(frames):
+        for i, f in enumerate(frames):
+            d = DIRS[i]
+            top, split, x0, x1 = head_box(f)
+            px = f.load()
+            src = f.copy().load()
+            h = split - top
+            y0, y1 = top + h * 22 // 100, top + h * 76 // 100
+            for y in range(y0, y1):
+                xs = [x for x in range(32) if src[x, y][3] and src[x, y][:3] in SKIN]
+                if not xs:
+                    continue
+                if d == 0:
+                    pick = [x for x in xs if x <= xs[0] + 2 or x >= xs[-1] - 2]
+                elif d == 1:
+                    pick = xs if y >= top + h * 34 // 100 else [x for x in xs if x <= xs[0] + 2 or x >= xs[-1] - 2]
+                else:
+                    pick = [x for x in xs if x >= (xs[0] + xs[-1]) // 2]
+                for x in pick:
+                    put(px, x, y, light if y == y0 else (dark if y >= y1 - 2 else mid))
+                spike = (y - y0) % 2 == 0
+                sides = [(-1, xs[0]), (1, xs[-1])] if d in (0, 1) else [(1, xs[-1])]
+                for sgn, edge in sides:
+                    if spike:
+                        put(px, edge + sgn, y, mid)
+                        put(px, edge + 2 * sgn, y, mid)
+                        put(px, edge + 3 * sgn, y, OUT)
+                    else:
+                        put(px, edge + sgn, y, dark)
+                        put(px, edge + 2 * sgn, y, OUT)
+                if d == 1 and y == y0:                      # the edge of the bald patch
+                    for x in pick:
+                        put(px, x, y - 1, dark) if px[x, y - 1][:3] in SKIN else None
+        return frames
+    return draw
+
+
+def tube(colour, shade):
+    """tubers: the swim ring round the waist (3 rows ending one above the feet, 2 wider than the body), like the recipe"""
+    def draw(frames):
+        for f in frames:
+            px = f.load()
+            bb = f.getbbox()
+            r0 = bb[3] - 4
+            xs = [x for x in range(32) if px[x, r0 + 1][3]]
+            if not xs:
+                continue
+            a0, a1 = xs[0] - 2, xs[-1] + 2
+            for dy, (a, b) in enumerate(((a0 + 1, a1 - 1), (a0, a1), (a0 + 1, a1 - 1))):
+                for x in range(a, b + 1):
+                    put(px, x, r0 + dy, '#303038' if x in (a, b) else (shade if dy == 2 else colour))
+        return frames
+    return draw
+
+
+def cap_over_hair(colour, light, dark, below_face=0, dome=False):
+    """a cap over the top of his hair: every hair pixel above his face (above the middle of his head from behind)
+    in the cap's colours - SwimmerMLand "needs swim cap on head, like the original sprite." (white), the cyclists'
+    "needs green / pink bicycle helmet" (dome: a rounded helmet shape, the spikes of hair above it taken off)"""
+    def draw(frames):
+        for i, f in enumerate(frames):
+            d = DIRS[i]
+            top, split, x0, x1 = head_box(f)
+            px = f.load()
+            ft = face_top(f) if d != 1 else None
+            last = (ft + below_face) if ft is not None else top + (split - top) * 55 // 100
+            if dome:
+                r = last - 1
+                row = [x for x in range(32) if px[x, r][3]]
+                if not row:
+                    continue
+                xa, xb = row[0], row[-1]
+                insets = (0, 0, 1, 1, 2, 3, 5)
+                for y in range(0, r + 1):
+                    k = r - y
+                    for x in range(32):
+                        c = px[x, y]
+                        if not c[3] or (c[:3] in SKIN and k == 0):
+                            continue
+                        if k >= len(insets) or not (xa + insets[k] <= x <= xb - insets[k]):
+                            px[x, y] = (0, 0, 0, 0)          # spikes of hair above the helmet
+                    if k < len(insets):
+                        a, b = xa + insets[k], xb - insets[k]
+                        for x in range(a, b + 1):
+                            edge = x in (a, b) or k == len(insets) - 1
+                            put(px, x, y, OUT if edge else (light if k >= len(insets) - 3 else (dark if k == 0 else colour)))
+                continue
+            for y in range(top, last):
+                for x in range(32):
+                    c = px[x, y]
+                    if not c[3] or c[:3] in SKIN or c[:3] == (0, 0, 0):
+                        continue
+                    l = lum(c[:3])
+                    put(px, x, y, light if l > 150 else (colour if l > 80 else dark))
+        return frames
+    return draw
+
+
+def hawaiian(frames, dot='#F8E878'):
+    """Scott's shirt: light blue with yellow flowers (dots), as in the recipe"""
+    blue = {hexc('#58A8D8'), hexc('#3878A8')}
+    for f in frames:
+        px = f.load()
+        for y in range(32):
+            for x in range(32):
+                if px[x, y][3] and px[x, y][:3] in blue and (x + 2 * y) % 4 == 0:
+                    put(px, x, y, dot)
+    return frames
+
+
+def chef_hat_low(frames):
+    """Chef / Cook: "white clothing with red tie, fix chef hat" - the hat set lower, 6 rows down over his hair"""
+    return chef_hat(frames, sink=6)
+
+
+def chain(*fns):
+    def run(frames):
+        for fn in fns:
+            frames = fn(frames)
+        return frames
+    return run
+
+
+DRAWN22 = {
+    'OldMan': white_ring, 'OldMan2': white_ring, 'Drake': mustache, 'PokeManiacFrlg': glasses,
+    'ReporterM': microphone, 'ReporterF': microphone, 'Cameraman': camera_right,
+    'Sidney': chain(mohawk_bald('#D83828', '#F06040', '#902018'), overall_straps), 'Biker': hair_to_mohawk,
+    'MartEmployee': apron(), 'RooftopSaleWoman': apron(long_hair=True),
+    'UnionRoomAttendant': small_hat, 'UnionRoomReceptionist': small_hat, 'Nurse': heart, 'Fisher': hat_circle,
+    'RocketM': rocket_r, 'Spenser': cane,
+    'Hipster': spiky_sides('red'), 'Bard': spiky_sides('blue'), 'Trader': spiky_sides('green'),
+    'Storyteller': spiky_sides('pink'), 'Giddy': spiky_sides('yellow'), 'UnusedMauvilleOldMan1': spiky_sides('grey'),
+    'UnusedMauvilleOldMan2': spiky_sides('black'),
+    'TuberM': tube('#F8D030', '#C8A020'), 'TuberF': tube('#F878A8', '#C85880'),
+    'TuberMLand': tube('#B070D8', '#7848A8'), 'TuberMWater': tube('#B070D8', '#7848A8'),
+    'TuberFFrlg': tube('#F8D030', '#C8A020'),
+    'SwimmerMLand': cap_over_hair('#E0E0E8', '#F8F8F8', '#B0B0C0', 1),
+    'CyclingTriathleteM': cap_over_hair('#50A048', '#78C070', '#306828', dome=True),
+    'CyclingTriathleteF': cap_over_hair('#E880A8', '#F8B0C8', '#B05078', dome=True),
+    'Scott': chain(hawaiian, lambda fr: glasses(fr, dark=True)),
+    'Chef': chef_hat_low, 'Cook': chef_hat_low,
+}
+
 DRAWN = {'Man1': bald_stripe, 'OldMan2': white_ring, 'Cameraman': camera, 'Chef': chef_hat}
+DRAWN.update(DRAWN22)
 
 
 def apply(name, frames):

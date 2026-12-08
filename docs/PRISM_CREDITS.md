@@ -197,3 +197,7 @@ pixels untouched except where a sheet came saved as JPEG (cleaned: background of
   trWaitress, NPC43, trJanitor, NPC07, NPC44, trSchoolKid_F, NPC05, trBenga, trWaiter), recoloured or edited by
   tools/prism/people_edits.py; the B2W2 Overworld Entities sheet (The Spriters Resource, credited above): the green-cap
   man (Mystery Gift deliveryman) and the chef's hat on the Kanto chef.
+- **2026-12-07 (day-22 marks):** more **DiegoWT** OW PACK v2 bases (NPC02, NPC03, NPC04, NPC09, NPC11, NPC12, NPC14,
+  NPC21, NPC25, NPC40, trLady, trTwins, trClerk_M0/M1, trRoughneck/_2, trBlackBelt, trSmasher, trArtist, trBattleGirl,
+  trDoctor, trSocialite, trWaiter); Bill from the HGSS trainers sheet (**Dragoon**); Ruby/Sapphire Brendan and May from
+  the walking sheets already credited (**kleinstudio**, **luckygirl88**), recoloured.

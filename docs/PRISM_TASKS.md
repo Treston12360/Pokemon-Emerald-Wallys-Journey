@@ -580,3 +580,16 @@ own Gen 4/5-style art), asked whether the back pictures stay Showdown's (picture
   game: Lilycove contest lobby, S.S. Anne kitchen, Slateport, Celadon and Cerulean gyms (tests/t_d22.txt). Day-22
   review: the marks, the gallery again, and the player-sheet search (walking sheets in the project for all four; hyo-oppa's
   Gen 4 Brendan on DeviantArt not reachable from here). 177 people.
+- 2026-12-07 round (day-22 marks): people_edits.py - recolour engine: the face is only the skin in the middle half of
+  each row (the ears made rows of hair level with them count as face: "one line of miscolored hair"), regions hair/top/
+  chest/legs/left/back; ~70 colour rules; drawn: spiky_sides (Mauville old men, OLD_TINT recoloured red/blue/green/
+  pink-blue/yellow-red, the two unused ones grey/black), microphone, camera_right, mohawk_bald + overall_straps (Sidney
+  on trRoughneck), hair_to_mohawk (Biker), apron (+long hair), small_hat, heart, hat_circle, rocket_r, cane, tube,
+  cap_over_hair (swim cap; cyclists' dome helmets), glasses, chef hat lower. people_ow.py day-22 block: new bases
+  (Girl2 NPC14, Boy3 NPC12, Cook trWaiter, receptionists trLady, Mart/Rooftop NPC03, ContestJudge NPC04, tubers trTwins/
+  NPC09, Man4 trClerk_M1, ReporterM trClerk_M0, Blaine trRoughneck_2, Scott NPC21, Spenser NPC02, Tucker trBlackBelt, Greta
+  trSmasher, Noland trArtist, Lucy trBattleGirl, Brandon NPC25, Oak trDoctor, Fuji NPC11, Celio NPC40, Agatha trSocialite,
+  Bill HGSS (96,768), Kanto mom = mom sheet, RS Brendan/May = the Emerald walking sheets in red); SittingBoy on NPC07.
+  Checked in game: Mauville, Slateport, Route 110, One Island PC, Lilycove lobby (tests/t_d23.txt). Day-23 review:
+  marks with names, gallery again, question on the player head-swap (scratch demo: Brendan's head on Ethan's strips)
+  and Man 2's hair. 193 people.

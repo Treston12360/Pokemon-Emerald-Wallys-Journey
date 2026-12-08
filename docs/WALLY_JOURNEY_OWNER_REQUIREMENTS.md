@@ -2463,3 +2463,14 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   as emerald sprite" (Tucker, Greta, Spenser, Noland, Lucy, Brandon), "get rid of this sprite" (Quinty Plump); on the
   day-20 fixes: beauty "take the band off her head, pink/blue dress", gym guide "blue clothes with red tie in middle",
   bug catchers "blue shirt" (Hoenn) / "purple shirt" (Kanto).
+- 2026-12-07 19:36 (Project Prism) Brennan, day-22 review ("overlook the review."): f1 "all good"; on every gallery page
+  "all sprites have one line of miscolored hair, this needs fixed."; "i need the original sprites to have their names
+  instead of like Kanto 19 or Hoenn 136 so i can know who the person is."; question 1 (player sprites): "is it possible to
+  use the current sprites walking, bike, running etc and just make the characters that dont have them by moving over
+  their sprites to have them move just like the ones we do have?"; about 100 red boxes (each quoted in
+  tools/prism/people_edits.py / people_ow.py), among them "make sprite referencing old sprite" for Tucker, Greta, Spenser,
+  Noland, Lucy, Brandon, Ruby/Sapphire Brendan and May, Prof. Oak, Mr. Fuji, Celio, Agatha, Brock, Rocket M, Bill and the
+  Kanto mom (so the earlier "leave as emerald sprite" for the Brains and "Kanto mom B (keep)" are superseded); and on the
+  S.S. Anne kitchen picture: "we need to make sure the S.S. Anne is 3D, add this to QA to check for this" (QA E6 on
+  polish). His box on Man 2 says "hair is still some of the old color, fix it to all black" (day 21 asked "dark red/brown
+  hair"): kept dark red-brown and asked on day 23.
