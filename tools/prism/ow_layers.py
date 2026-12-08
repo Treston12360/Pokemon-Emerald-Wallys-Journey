@@ -27,9 +27,11 @@ REPO = sys.argv[1]
 SHEET = sys.argv[2] if len(sys.argv) > 2 else None
 OUTFITS = {'nate': 'NATE', 'rosa': 'ROSA', 'hilbert': 'HILBERT', 'hilda': 'HILDA', 'elio': 'ELIO', 'selene': 'SELENE',
            'lucas': 'LUCAS', 'dawn': 'DAWN', 'victor': 'VICTOR', 'gloria': 'GLORIA', 'calem': 'CALEM', 'serena': 'SERENA',
-           'ethan': 'ETHAN', 'lyra': 'LYRA'}
+           'ethan': 'ETHAN', 'lyra': 'LYRA', 'brendan': 'BRENDAN', 'may': 'MAY', 'red': 'RED', 'leaf': 'LEAF'}
 SKIN, PRIMARY, SECONDARY = 1, 2, 3
-STRIPS = [('normal', 'Normal'), ('mach_bike', 'MachBike'), ('surfing', 'Surfing'), ('field_move', 'FieldMove'), ('fishing', 'Fishing')]
+STRIPS = [('normal', 'Normal'), ('mach_bike', 'MachBike'), ('surfing', 'Surfing'), ('field_move', 'FieldMove'), ('fishing', 'Fishing'),
+          ('acro_bike', 'AcroBike'), ('watering', 'Watering'), ('decorating', 'Decorating')]   # (the last 3: the players,
+#                                                                tools/prism/players_bw.py - Brennan 2026-12-07, day 23)
 # Brennan 2026-12-03 (day-5 review): "The only one that needed to be changed was Calems to the grey. Everyone else's
 # stays whatever color they were before." - only these take the Outfit Case's colours; the others' tables are all 0
 # (no layer: the artist's palette, and the full colours drawn); the check sheet still shows every outfit
@@ -117,7 +119,7 @@ def coloured(im, pal555):
 
 def main():
     s = open(os.path.join(REPO, 'src/data/wj_outfits.h')).read()
-    blocks = dict(re.findall(r'\[WJ_OUTFIT_(\w+)\] = \{(.*?)\n    \},', s, re.S))
+    blocks = dict(re.findall(r'\n    \[WJ_OUTFIT_(\w+)\] = \{(.*?)\n    \},', s, re.S))   # (not the array's own [WJ_OUTFIT_COUNT])
     rows = []
     tiles = []
     for name, key in OUTFITS.items():

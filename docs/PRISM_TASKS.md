@@ -593,3 +593,23 @@ own Gen 4/5-style art), asked whether the back pictures stay Showdown's (picture
   Checked in game: Mauville, Slateport, Route 110, One Island PC, Lilycove lobby (tests/t_d23.txt). Day-23 review:
   marks with names, gallery again, question on the player head-swap (scratch demo: Brendan's head on Ethan's strips)
   and Man 2's hair. 193 people.
+- 2026-12-07 round (day-23 marks): people_edits.py day-23 block - "dirty blonde" ramp (DIRTY: today's Kanto khaki made
+  lighter) for the 11 marked; colour fixes (Man 3 blonde, Woman 2 darker brown, Scientist/Scientist 1 hair circle, Girl 1
+  yellow skirt, running triathlete yellow shorts, Game Boy kid green hair brown shorts, Kanto water swimmer green hair,
+  Brandon/Noland dark brown, RS Brendan black band, lying old man white beard, Teala's darkest hair shade); new drawers:
+  mauville_hair (spiky hair from a mask: the head 1 px bigger plus spikes pointing out, rising above the head), square
+  glasses (Scott, PokeManiac), helmet (cyclists, as wide as the head), nurse_cap (3D cap with heart), spenser (beard
+  found by flood from the chin, blue shirt, khaki trousers, cane with hand and arm where today's is), even_heads
+  (Blaine), bigger_circle (Fisher), bald_top (Man 1), hair_round_back (Noland), slick_right (Contest judge),
+  long_hair_back (rooftop sale woman), back_band (Kanto black belt), teala_hair, hiker_hat (flood from the top), tube at
+  the waist (Hoenn tuber in the water). people_ow.py: new bases Boy 1 NPC23, Woman 1 HGSS old woman (96,256), Rocker
+  trRival03, Brock HGSS (671,512), Rocket M HGSS (96,640); HEAD_SWAP (head_swapped): Swimmer (land) gets the
+  Black-White swimmer's capped head, the Biker the bald roughneck's (mohawk drawn). New tools/prism/players_bw.py: the
+  players in every motion (Brendan, May, Red, Leaf; rivals and link players from the same frames) - each one's own
+  Black-White head on Ethan's/Lyra's body for that motion, the head's chin on the old chin in every frame (the day-23
+  "head off his body" fix), the body recoloured in their clothes; acro bike from the bike frames (lifted/crouched/tilted
+  like the game's own 27), watering (pail), decorating (box), underwater (dark blues), VS Seeker (device; on the bike
+  too). Wired: people_ow.py PLAYERS (own animations, frames in the game's picture-table order, checked entry by entry),
+  prism_ow_gfx.h PRISM_OW_SET8 (the player's own sprite in the Brendan/May/Red/Leaf outfits, all 8 WJ_OUTFIT_GFX slots;
+  PrismOwSet now 8 slots), ow_layers.py (the 4 outfits, 3 more strips; its outfit-block regex no longer catches
+  [WJ_OUTFIT_COUNT]). 235 people.

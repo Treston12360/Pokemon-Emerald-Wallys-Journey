@@ -66,3 +66,37 @@ graphics/prism/ow/lyra/mach_bike.png  graphics/prism/ow/game/lyra/mach_bike.png 
 graphics/prism/ow/lyra/surfing.png  graphics/prism/ow/game/lyra/surfing.png  graphics/prism/ow/lyra/surfing.pal
 graphics/prism/ow/lyra/field_move.png  graphics/prism/ow/game/lyra/field_move.png  graphics/prism/ow/lyra/field_move.pal
 graphics/prism/ow/lyra/fishing.png  graphics/prism/ow/game/lyra/fishing.png  graphics/prism/ow/lyra/fishing.pal
+# The player characters (Brennan 2026-12-07 20:58, day 23: "create all these based on other sprites, with these
+# motions"): Brendan, May, Red, Leaf in every motion, tools/prism/players_bw.py --write
+graphics/prism/ow/brendan/normal.png  graphics/prism/ow/game/brendan/normal.png  graphics/prism/ow/brendan/normal.pal
+graphics/prism/ow/brendan/mach_bike.png  graphics/prism/ow/game/brendan/mach_bike.png  graphics/prism/ow/brendan/mach_bike.pal
+graphics/prism/ow/brendan/acro_bike.png  graphics/prism/ow/game/brendan/acro_bike.png  graphics/prism/ow/brendan/acro_bike.pal
+graphics/prism/ow/brendan/surfing.png  graphics/prism/ow/game/brendan/surfing.png  graphics/prism/ow/brendan/surfing.pal
+graphics/prism/ow/brendan/field_move.png  graphics/prism/ow/game/brendan/field_move.png  graphics/prism/ow/brendan/field_move.pal
+graphics/prism/ow/brendan/fishing.png  graphics/prism/ow/game/brendan/fishing.png  graphics/prism/ow/brendan/fishing.pal
+graphics/prism/ow/brendan/watering.png  graphics/prism/ow/game/brendan/watering.png  graphics/prism/ow/brendan/watering.pal
+graphics/prism/ow/brendan/decorating.png  graphics/prism/ow/game/brendan/decorating.png  graphics/prism/ow/brendan/decorating.pal
+graphics/prism/ow/may/normal.png  graphics/prism/ow/game/may/normal.png  graphics/prism/ow/may/normal.pal
+graphics/prism/ow/may/mach_bike.png  graphics/prism/ow/game/may/mach_bike.png  graphics/prism/ow/may/mach_bike.pal
+graphics/prism/ow/may/acro_bike.png  graphics/prism/ow/game/may/acro_bike.png  graphics/prism/ow/may/acro_bike.pal
+graphics/prism/ow/may/surfing.png  graphics/prism/ow/game/may/surfing.png  graphics/prism/ow/may/surfing.pal
+graphics/prism/ow/may/field_move.png  graphics/prism/ow/game/may/field_move.png  graphics/prism/ow/may/field_move.pal
+graphics/prism/ow/may/fishing.png  graphics/prism/ow/game/may/fishing.png  graphics/prism/ow/may/fishing.pal
+graphics/prism/ow/may/watering.png  graphics/prism/ow/game/may/watering.png  graphics/prism/ow/may/watering.pal
+graphics/prism/ow/may/decorating.png  graphics/prism/ow/game/may/decorating.png  graphics/prism/ow/may/decorating.pal
+graphics/prism/ow/red/normal.png  graphics/prism/ow/game/red/normal.png  graphics/prism/ow/red/normal.pal
+graphics/prism/ow/red/mach_bike.png  graphics/prism/ow/game/red/mach_bike.png  graphics/prism/ow/red/mach_bike.pal
+graphics/prism/ow/red/acro_bike.png  graphics/prism/ow/game/red/acro_bike.png  graphics/prism/ow/red/acro_bike.pal
+graphics/prism/ow/red/surfing.png  graphics/prism/ow/game/red/surfing.png  graphics/prism/ow/red/surfing.pal
+graphics/prism/ow/red/field_move.png  graphics/prism/ow/game/red/field_move.png  graphics/prism/ow/red/field_move.pal
+graphics/prism/ow/red/fishing.png  graphics/prism/ow/game/red/fishing.png  graphics/prism/ow/red/fishing.pal
+graphics/prism/ow/red/watering.png  graphics/prism/ow/game/red/watering.png  graphics/prism/ow/red/watering.pal
+graphics/prism/ow/red/decorating.png  graphics/prism/ow/game/red/decorating.png  graphics/prism/ow/red/decorating.pal
+graphics/prism/ow/leaf/normal.png  graphics/prism/ow/game/leaf/normal.png  graphics/prism/ow/leaf/normal.pal
+graphics/prism/ow/leaf/mach_bike.png  graphics/prism/ow/game/leaf/mach_bike.png  graphics/prism/ow/leaf/mach_bike.pal
+graphics/prism/ow/leaf/acro_bike.png  graphics/prism/ow/game/leaf/acro_bike.png  graphics/prism/ow/leaf/acro_bike.pal
+graphics/prism/ow/leaf/surfing.png  graphics/prism/ow/game/leaf/surfing.png  graphics/prism/ow/leaf/surfing.pal
+graphics/prism/ow/leaf/field_move.png  graphics/prism/ow/game/leaf/field_move.png  graphics/prism/ow/leaf/field_move.pal
+graphics/prism/ow/leaf/fishing.png  graphics/prism/ow/game/leaf/fishing.png  graphics/prism/ow/leaf/fishing.pal
+graphics/prism/ow/leaf/watering.png  graphics/prism/ow/game/leaf/watering.png  graphics/prism/ow/leaf/watering.pal
+graphics/prism/ow/leaf/decorating.png  graphics/prism/ow/game/leaf/decorating.png  graphics/prism/ow/leaf/decorating.pal

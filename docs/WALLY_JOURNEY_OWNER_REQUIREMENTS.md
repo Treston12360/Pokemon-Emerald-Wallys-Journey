@@ -2474,3 +2474,27 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   S.S. Anne kitchen picture: "we need to make sure the S.S. Anne is 3D, add this to QA to check for this" (QA E6 on
   polish). His box on Man 2 says "hair is still some of the old color, fix it to all black" (day 21 asked "dark red/brown
   hair"): kept dark red-brown and asked on day 23.
+- 2026-12-07 20:58 (Project Prism) Brennan, day-23 review: "overlook review thoroughly and fix what needs to be fixed
+  before sending me a new one." Answers: y1 (player head swap) "brendans head is not correct or off his body in certain
+  parts of moving, needs fixed."; y2 A (Man 2 keeps dark red-brown hair); Kanto page 5 "these are good". Red boxes over
+  every pink player tile (Brendan, May, the rivals, link players, Red and Green): "create all these based on other
+  sprites, with these motions". On the mark sheets and gallery (each quoted in tools/prism/people_edits.py /
+  people_ow.py): "dirty blonde" / "dirty blonde hair" (Sitting boy, Crush girl, Kanto women 2 and 3, Worker, Kanto
+  black belt, Scientist "get rid of circle in middle of hair", Man, Bruno, Cable Club receptionist, Prof. Oak "use old
+  sprite for reference"); Mauville old men "raise back of hair higher than top of head" / "hair needs to be higher up ion
+  the back of head going upright."; Boy 1 "needs to be guy"; Girl 1 "yellow dress"; Woman 1 "needs to be old lady"; Man 1
+  "make bald spot bigger"; Woman 2 "brown hair"; Man 3 "blonde hair"; Scientist 1 "remove circle on top of head";
+  running triathlete "yellow shorts"; Hiker "top of shirt is pink, needs to be blue"; cyclists "middle is too tall, and
+  head is squished down" / "not correct"; Nurse "hat needs to be 3D"; Teala "wrong bottom of hair color" / "all of hair
+  needs to be blue"; Game Boy kid "green hair, brown shorts"; Contest judge "grey hair with slick to right side hair";
+  Scott "fix glasses still wrong needs to be black squares on left and right with small line connecting them"; tuber in
+  the water "needs yellow tube around body"; Spenser "use old sprite for reference still wrong" / "right hand needs to be
+  on cane in each frame, and only left hand behind his back"; Noland "dark brown, no hair on back of head, needs hair,
+  dark brown pants"; Brandon "dark brown hair"; Ruby/Sapphire Brendan "black head band"; Kanto swimmer in the water "green
+  hair"; Fisher "bigger circle on top of head"; Biker "remove this part of hair should only be Mohawk" / "needs to be only
+  mohawk not back hair"; lying old man "facial hair needs to be white"; Brock "needs new sprite, get rid of the sprite and
+  create a new one"; Swimmer (land) "fix cap, use old sprite for reference."; Kanto black belt "fix back of hair";
+  PokeManiac "fix glasses use original sprite for reference"; Rocker "needs to be a guy"; Rocket grunt "make sprite
+  taller like al other black/white sprites"; Blaine "3 seperate heights need to be all same"; rooftop sale woman "fix
+  this" (her long hair). And on the game pictures: "when taking pictures the whole map needs to be loaded so no blue sky
+  shows and its the actually area." (game screenshots: wait for the whole map, camera inside the map).

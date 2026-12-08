@@ -390,6 +390,90 @@ static const u32 sPrismPeoplePic_UnusedMauvilleOldMan1[] = INCGFX_U32("graphics/
 static const struct SpriteFrameImage sPrismPeopleTable_UnusedMauvilleOldMan1[] = {overworld_ascending_frames(sPrismPeoplePic_UnusedMauvilleOldMan1, 4, 4)};
 static const u32 sPrismPeoplePic_UnusedMauvilleOldMan2[] = INCGFX_U32("graphics/prism/ow/game/people/UnusedMauvilleOldMan2.png", ".4bpp", "-mwidth 4 -mheight 4");
 static const struct SpriteFrameImage sPrismPeopleTable_UnusedMauvilleOldMan2[] = {overworld_ascending_frames(sPrismPeoplePic_UnusedMauvilleOldMan2, 4, 4)};
+static const u32 sPrismPeoplePic_BrendanNormal[] = INCGFX_U32("graphics/prism/ow/game/people/BrendanNormal.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_BrendanNormal[] = {overworld_ascending_frames(sPrismPeoplePic_BrendanNormal, 4, 4)};
+static const u32 sPrismPeoplePic_BrendanMachBike[] = INCGFX_U32("graphics/prism/ow/game/people/BrendanMachBike.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_BrendanMachBike[] = {overworld_ascending_frames(sPrismPeoplePic_BrendanMachBike, 4, 4)};
+static const u32 sPrismPeoplePic_BrendanAcroBike[] = INCGFX_U32("graphics/prism/ow/game/people/BrendanAcroBike.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_BrendanAcroBike[] = {overworld_ascending_frames(sPrismPeoplePic_BrendanAcroBike, 4, 4)};
+static const u32 sPrismPeoplePic_BrendanSurfing[] = INCGFX_U32("graphics/prism/ow/game/people/BrendanSurfing.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_BrendanSurfing[] = {overworld_ascending_frames(sPrismPeoplePic_BrendanSurfing, 4, 4)};
+static const u32 sPrismPeoplePic_BrendanFieldMove[] = INCGFX_U32("graphics/prism/ow/game/people/BrendanFieldMove.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_BrendanFieldMove[] = {overworld_ascending_frames(sPrismPeoplePic_BrendanFieldMove, 4, 4)};
+static const u32 sPrismPeoplePic_BrendanUnderwater[] = INCGFX_U32("graphics/prism/ow/game/people/BrendanUnderwater.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_BrendanUnderwater[] = {overworld_ascending_frames(sPrismPeoplePic_BrendanUnderwater, 4, 4)};
+static const u32 sPrismPeoplePic_BrendanFishing[] = INCGFX_U32("graphics/prism/ow/game/people/BrendanFishing.png", ".4bpp", "-mwidth 8 -mheight 8");
+static const struct SpriteFrameImage sPrismPeopleTable_BrendanFishing[] = {overworld_ascending_frames(sPrismPeoplePic_BrendanFishing, 8, 8)};
+static const u32 sPrismPeoplePic_BrendanWatering[] = INCGFX_U32("graphics/prism/ow/game/people/BrendanWatering.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_BrendanWatering[] = {overworld_ascending_frames(sPrismPeoplePic_BrendanWatering, 4, 4)};
+static const u32 sPrismPeoplePic_BrendanDecorating[] = INCGFX_U32("graphics/prism/ow/game/people/BrendanDecorating.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_BrendanDecorating[] = {overworld_ascending_frames(sPrismPeoplePic_BrendanDecorating, 4, 4)};
+static const u32 sPrismPeoplePic_MayNormal[] = INCGFX_U32("graphics/prism/ow/game/people/MayNormal.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_MayNormal[] = {overworld_ascending_frames(sPrismPeoplePic_MayNormal, 4, 4)};
+static const u32 sPrismPeoplePic_MayMachBike[] = INCGFX_U32("graphics/prism/ow/game/people/MayMachBike.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_MayMachBike[] = {overworld_ascending_frames(sPrismPeoplePic_MayMachBike, 4, 4)};
+static const u32 sPrismPeoplePic_MayAcroBike[] = INCGFX_U32("graphics/prism/ow/game/people/MayAcroBike.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_MayAcroBike[] = {overworld_ascending_frames(sPrismPeoplePic_MayAcroBike, 4, 4)};
+static const u32 sPrismPeoplePic_MaySurfing[] = INCGFX_U32("graphics/prism/ow/game/people/MaySurfing.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_MaySurfing[] = {overworld_ascending_frames(sPrismPeoplePic_MaySurfing, 4, 4)};
+static const u32 sPrismPeoplePic_MayFieldMove[] = INCGFX_U32("graphics/prism/ow/game/people/MayFieldMove.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_MayFieldMove[] = {overworld_ascending_frames(sPrismPeoplePic_MayFieldMove, 4, 4)};
+static const u32 sPrismPeoplePic_MayUnderwater[] = INCGFX_U32("graphics/prism/ow/game/people/MayUnderwater.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_MayUnderwater[] = {overworld_ascending_frames(sPrismPeoplePic_MayUnderwater, 4, 4)};
+static const u32 sPrismPeoplePic_MayFishing[] = INCGFX_U32("graphics/prism/ow/game/people/MayFishing.png", ".4bpp", "-mwidth 8 -mheight 8");
+static const struct SpriteFrameImage sPrismPeopleTable_MayFishing[] = {overworld_ascending_frames(sPrismPeoplePic_MayFishing, 8, 8)};
+static const u32 sPrismPeoplePic_MayWatering[] = INCGFX_U32("graphics/prism/ow/game/people/MayWatering.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_MayWatering[] = {overworld_ascending_frames(sPrismPeoplePic_MayWatering, 4, 4)};
+static const u32 sPrismPeoplePic_MayDecorating[] = INCGFX_U32("graphics/prism/ow/game/people/MayDecorating.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_MayDecorating[] = {overworld_ascending_frames(sPrismPeoplePic_MayDecorating, 4, 4)};
+static const u32 sPrismPeoplePic_RivalBrendanMachBike[] = INCGFX_U32("graphics/prism/ow/game/people/RivalBrendanMachBike.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_RivalBrendanMachBike[] = {overworld_ascending_frames(sPrismPeoplePic_RivalBrendanMachBike, 4, 4)};
+static const u32 sPrismPeoplePic_RivalBrendanAcroBike[] = INCGFX_U32("graphics/prism/ow/game/people/RivalBrendanAcroBike.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_RivalBrendanAcroBike[] = {overworld_ascending_frames(sPrismPeoplePic_RivalBrendanAcroBike, 4, 4)};
+static const u32 sPrismPeoplePic_RivalBrendanSurfing[] = INCGFX_U32("graphics/prism/ow/game/people/RivalBrendanSurfing.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_RivalBrendanSurfing[] = {overworld_ascending_frames(sPrismPeoplePic_RivalBrendanSurfing, 4, 4)};
+static const u32 sPrismPeoplePic_RivalBrendanFieldMove[] = INCGFX_U32("graphics/prism/ow/game/people/RivalBrendanFieldMove.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_RivalBrendanFieldMove[] = {overworld_ascending_frames(sPrismPeoplePic_RivalBrendanFieldMove, 4, 4)};
+static const u32 sPrismPeoplePic_RivalMayMachBike[] = INCGFX_U32("graphics/prism/ow/game/people/RivalMayMachBike.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_RivalMayMachBike[] = {overworld_ascending_frames(sPrismPeoplePic_RivalMayMachBike, 4, 4)};
+static const u32 sPrismPeoplePic_RivalMayAcroBike[] = INCGFX_U32("graphics/prism/ow/game/people/RivalMayAcroBike.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_RivalMayAcroBike[] = {overworld_ascending_frames(sPrismPeoplePic_RivalMayAcroBike, 4, 4)};
+static const u32 sPrismPeoplePic_RivalMaySurfing[] = INCGFX_U32("graphics/prism/ow/game/people/RivalMaySurfing.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_RivalMaySurfing[] = {overworld_ascending_frames(sPrismPeoplePic_RivalMaySurfing, 4, 4)};
+static const u32 sPrismPeoplePic_RivalMayFieldMove[] = INCGFX_U32("graphics/prism/ow/game/people/RivalMayFieldMove.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_RivalMayFieldMove[] = {overworld_ascending_frames(sPrismPeoplePic_RivalMayFieldMove, 4, 4)};
+static const u32 sPrismPeoplePic_LinkBrendan[] = INCGFX_U32("graphics/prism/ow/game/people/LinkBrendan.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_LinkBrendan[] = {overworld_ascending_frames(sPrismPeoplePic_LinkBrendan, 4, 4)};
+static const u32 sPrismPeoplePic_LinkMay[] = INCGFX_U32("graphics/prism/ow/game/people/LinkMay.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_LinkMay[] = {overworld_ascending_frames(sPrismPeoplePic_LinkMay, 4, 4)};
+static const u32 sPrismPeoplePic_RedNormal[] = INCGFX_U32("graphics/prism/ow/game/people/RedNormal.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_RedNormal[] = {overworld_ascending_frames(sPrismPeoplePic_RedNormal, 4, 4)};
+static const u32 sPrismPeoplePic_RedBike[] = INCGFX_U32("graphics/prism/ow/game/people/RedBike.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_RedBike[] = {overworld_ascending_frames(sPrismPeoplePic_RedBike, 4, 4)};
+static const u32 sPrismPeoplePic_RedSurf[] = INCGFX_U32("graphics/prism/ow/game/people/RedSurf.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_RedSurf[] = {overworld_ascending_frames(sPrismPeoplePic_RedSurf, 4, 4)};
+static const u32 sPrismPeoplePic_RedFieldMove[] = INCGFX_U32("graphics/prism/ow/game/people/RedFieldMove.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_RedFieldMove[] = {overworld_ascending_frames(sPrismPeoplePic_RedFieldMove, 4, 4)};
+static const u32 sPrismPeoplePic_RedFish[] = INCGFX_U32("graphics/prism/ow/game/people/RedFish.png", ".4bpp", "-mwidth 8 -mheight 8");
+static const struct SpriteFrameImage sPrismPeopleTable_RedFish[] = {overworld_ascending_frames(sPrismPeoplePic_RedFish, 8, 8)};
+static const u32 sPrismPeoplePic_RedVSSeeker[] = INCGFX_U32("graphics/prism/ow/game/people/RedVSSeeker.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_RedVSSeeker[] = {overworld_ascending_frames(sPrismPeoplePic_RedVSSeeker, 4, 4)};
+static const u32 sPrismPeoplePic_RedVSSeekerBike[] = INCGFX_U32("graphics/prism/ow/game/people/RedVSSeekerBike.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_RedVSSeekerBike[] = {overworld_ascending_frames(sPrismPeoplePic_RedVSSeekerBike, 4, 4)};
+static const u32 sPrismPeoplePic_GreenNormal[] = INCGFX_U32("graphics/prism/ow/game/people/GreenNormal.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_GreenNormal[] = {overworld_ascending_frames(sPrismPeoplePic_GreenNormal, 4, 4)};
+static const u32 sPrismPeoplePic_GreenBike[] = INCGFX_U32("graphics/prism/ow/game/people/GreenBike.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_GreenBike[] = {overworld_ascending_frames(sPrismPeoplePic_GreenBike, 4, 4)};
+static const u32 sPrismPeoplePic_GreenSurf[] = INCGFX_U32("graphics/prism/ow/game/people/GreenSurf.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_GreenSurf[] = {overworld_ascending_frames(sPrismPeoplePic_GreenSurf, 4, 4)};
+static const u32 sPrismPeoplePic_GreenFieldMove[] = INCGFX_U32("graphics/prism/ow/game/people/GreenFieldMove.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_GreenFieldMove[] = {overworld_ascending_frames(sPrismPeoplePic_GreenFieldMove, 4, 4)};
+static const u32 sPrismPeoplePic_GreenFish[] = INCGFX_U32("graphics/prism/ow/game/people/GreenFish.png", ".4bpp", "-mwidth 8 -mheight 8");
+static const struct SpriteFrameImage sPrismPeopleTable_GreenFish[] = {overworld_ascending_frames(sPrismPeoplePic_GreenFish, 8, 8)};
+static const u32 sPrismPeoplePic_GreenVSSeeker[] = INCGFX_U32("graphics/prism/ow/game/people/GreenVSSeeker.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_GreenVSSeeker[] = {overworld_ascending_frames(sPrismPeoplePic_GreenVSSeeker, 4, 4)};
+static const u32 sPrismPeoplePic_GreenVSSeekerBike[] = INCGFX_U32("graphics/prism/ow/game/people/GreenVSSeekerBike.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_GreenVSSeekerBike[] = {overworld_ascending_frames(sPrismPeoplePic_GreenVSSeekerBike, 4, 4)};
 
 struct PrismPeopleSet
 {
@@ -594,6 +678,48 @@ static const struct PrismPeopleSet sPrismPeople[] = {
     {&gObjectEventGraphicsInfo_MomFrlg, sPrismPeopleTable_MomFrlg, NULL, FALSE, 0xFFFF, 0xFFFF},
     {&gObjectEventGraphicsInfo_UnusedMauvilleOldMan1, sPrismPeopleTable_UnusedMauvilleOldMan1, NULL, FALSE, 0xFFFF, 0xFFFF},
     {&gObjectEventGraphicsInfo_UnusedMauvilleOldMan2, sPrismPeopleTable_UnusedMauvilleOldMan2, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&gObjectEventGraphicsInfo_BrendanNormal, sPrismPeopleTable_BrendanNormal, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&gObjectEventGraphicsInfo_BrendanMachBike, sPrismPeopleTable_BrendanMachBike, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&gObjectEventGraphicsInfo_BrendanAcroBike, sPrismPeopleTable_BrendanAcroBike, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&gObjectEventGraphicsInfo_BrendanSurfing, sPrismPeopleTable_BrendanSurfing, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&gObjectEventGraphicsInfo_BrendanFieldMove, sPrismPeopleTable_BrendanFieldMove, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&gObjectEventGraphicsInfo_BrendanUnderwater, sPrismPeopleTable_BrendanUnderwater, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&gObjectEventGraphicsInfo_BrendanFishing, sPrismPeopleTable_BrendanFishing, NULL, TRUE, 0xFFFF, 0xFFFF},
+    {&gObjectEventGraphicsInfo_BrendanWatering, sPrismPeopleTable_BrendanWatering, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&gObjectEventGraphicsInfo_BrendanDecorating, sPrismPeopleTable_BrendanDecorating, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&gObjectEventGraphicsInfo_MayNormal, sPrismPeopleTable_MayNormal, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&gObjectEventGraphicsInfo_MayMachBike, sPrismPeopleTable_MayMachBike, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&gObjectEventGraphicsInfo_MayAcroBike, sPrismPeopleTable_MayAcroBike, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&gObjectEventGraphicsInfo_MaySurfing, sPrismPeopleTable_MaySurfing, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&gObjectEventGraphicsInfo_MayFieldMove, sPrismPeopleTable_MayFieldMove, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&gObjectEventGraphicsInfo_MayUnderwater, sPrismPeopleTable_MayUnderwater, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&gObjectEventGraphicsInfo_MayFishing, sPrismPeopleTable_MayFishing, NULL, TRUE, 0xFFFF, 0xFFFF},
+    {&gObjectEventGraphicsInfo_MayWatering, sPrismPeopleTable_MayWatering, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&gObjectEventGraphicsInfo_MayDecorating, sPrismPeopleTable_MayDecorating, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&gObjectEventGraphicsInfo_RivalBrendanMachBike, sPrismPeopleTable_RivalBrendanMachBike, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&gObjectEventGraphicsInfo_RivalBrendanAcroBike, sPrismPeopleTable_RivalBrendanAcroBike, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&gObjectEventGraphicsInfo_RivalBrendanSurfing, sPrismPeopleTable_RivalBrendanSurfing, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&gObjectEventGraphicsInfo_RivalBrendanFieldMove, sPrismPeopleTable_RivalBrendanFieldMove, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&gObjectEventGraphicsInfo_RivalMayMachBike, sPrismPeopleTable_RivalMayMachBike, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&gObjectEventGraphicsInfo_RivalMayAcroBike, sPrismPeopleTable_RivalMayAcroBike, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&gObjectEventGraphicsInfo_RivalMaySurfing, sPrismPeopleTable_RivalMaySurfing, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&gObjectEventGraphicsInfo_RivalMayFieldMove, sPrismPeopleTable_RivalMayFieldMove, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&gObjectEventGraphicsInfo_LinkBrendan, sPrismPeopleTable_LinkBrendan, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&gObjectEventGraphicsInfo_LinkMay, sPrismPeopleTable_LinkMay, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&gObjectEventGraphicsInfo_RedNormal, sPrismPeopleTable_RedNormal, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&gObjectEventGraphicsInfo_RedBike, sPrismPeopleTable_RedBike, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&gObjectEventGraphicsInfo_RedSurf, sPrismPeopleTable_RedSurf, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&gObjectEventGraphicsInfo_RedFieldMove, sPrismPeopleTable_RedFieldMove, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&gObjectEventGraphicsInfo_RedFish, sPrismPeopleTable_RedFish, NULL, TRUE, 0xFFFF, 0xFFFF},
+    {&gObjectEventGraphicsInfo_RedVSSeeker, sPrismPeopleTable_RedVSSeeker, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&gObjectEventGraphicsInfo_RedVSSeekerBike, sPrismPeopleTable_RedVSSeekerBike, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&gObjectEventGraphicsInfo_GreenNormal, sPrismPeopleTable_GreenNormal, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&gObjectEventGraphicsInfo_GreenBike, sPrismPeopleTable_GreenBike, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&gObjectEventGraphicsInfo_GreenSurf, sPrismPeopleTable_GreenSurf, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&gObjectEventGraphicsInfo_GreenFieldMove, sPrismPeopleTable_GreenFieldMove, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&gObjectEventGraphicsInfo_GreenFish, sPrismPeopleTable_GreenFish, NULL, TRUE, 0xFFFF, 0xFFFF},
+    {&gObjectEventGraphicsInfo_GreenVSSeeker, sPrismPeopleTable_GreenVSSeeker, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&gObjectEventGraphicsInfo_GreenVSSeekerBike, sPrismPeopleTable_GreenVSSeekerBike, NULL, FALSE, 0xFFFF, 0xFFFF},
 };
 
 // the person's own graphics info with the Black 2/White 2 frames (32x32), made once

@@ -301,26 +301,210 @@ PRISM_OW_FISH_INFO(Calem)
 PRISM_OW_FISH_INFO(Serena)
 #undef PRISM_OW_FISH_INFO
 
-// The Black-White picture for this outfit and action, its palette and each palette slot's Outfit Case layer (so
-// src/wj_outfit.c recolours it with the colours picked, like the outfit's own); NULL = none (the outfit's own is used:
-// acro bike, watering, decorating, and every other outfit for now).
+// The player characters (Brennan 2026-12-07 20:58, day-23 review: "create all these based on other sprites, with these
+// motions"): Brendan, May, Red and Leaf in all eight motions, made by tools/prism/players_bw.py (each one's own
+// Black-White head on Ethan's or Lyra's body for that motion, recoloured in their clothes; acro bike, watering,
+// decorating made from those). The same frames are the rivals' and the link-room players' (prism_people_gfx.h).
+static const u16 sPrismOwPal_BrendanNormal[] = INCGFX_U16("graphics/prism/ow/brendan/normal.pal", ".gbapal");
+static const u16 sPrismOwPal_BrendanMachBike[] = INCGFX_U16("graphics/prism/ow/brendan/mach_bike.pal", ".gbapal");
+static const u16 sPrismOwPal_BrendanAcroBike[] = INCGFX_U16("graphics/prism/ow/brendan/acro_bike.pal", ".gbapal");
+static const u16 sPrismOwPal_BrendanSurfing[] = INCGFX_U16("graphics/prism/ow/brendan/surfing.pal", ".gbapal");
+static const u16 sPrismOwPal_BrendanFieldMove[] = INCGFX_U16("graphics/prism/ow/brendan/field_move.pal", ".gbapal");
+static const u16 sPrismOwPal_BrendanFishing[] = INCGFX_U16("graphics/prism/ow/brendan/fishing.pal", ".gbapal");
+static const u16 sPrismOwPal_BrendanWatering[] = INCGFX_U16("graphics/prism/ow/brendan/watering.pal", ".gbapal");
+static const u16 sPrismOwPal_BrendanDecorating[] = INCGFX_U16("graphics/prism/ow/brendan/decorating.pal", ".gbapal");
+static const u32 sPrismPic_BrendanNormal[] = INCGFX_U32("graphics/prism/ow/game/brendan/normal.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u32 sPrismPic_BrendanMachBike[] = INCGFX_U32("graphics/prism/ow/game/brendan/mach_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u32 sPrismPic_BrendanAcroBike[] = INCGFX_U32("graphics/prism/ow/game/brendan/acro_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u32 sPrismPic_BrendanSurfing[] = INCGFX_U32("graphics/prism/ow/game/brendan/surfing.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u32 sPrismPic_BrendanFieldMove[] = INCGFX_U32("graphics/prism/ow/game/brendan/field_move.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u32 sPrismPic_BrendanFishing[] = INCGFX_U32("graphics/prism/ow/game/brendan/fishing.png", ".4bpp", "-mwidth 8 -mheight 8");
+static const u32 sPrismPic_BrendanWatering[] = INCGFX_U32("graphics/prism/ow/game/brendan/watering.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u32 sPrismPic_BrendanDecorating[] = INCGFX_U32("graphics/prism/ow/game/brendan/decorating.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u16 sPrismOwPal_MayNormal[] = INCGFX_U16("graphics/prism/ow/may/normal.pal", ".gbapal");
+static const u16 sPrismOwPal_MayMachBike[] = INCGFX_U16("graphics/prism/ow/may/mach_bike.pal", ".gbapal");
+static const u16 sPrismOwPal_MayAcroBike[] = INCGFX_U16("graphics/prism/ow/may/acro_bike.pal", ".gbapal");
+static const u16 sPrismOwPal_MaySurfing[] = INCGFX_U16("graphics/prism/ow/may/surfing.pal", ".gbapal");
+static const u16 sPrismOwPal_MayFieldMove[] = INCGFX_U16("graphics/prism/ow/may/field_move.pal", ".gbapal");
+static const u16 sPrismOwPal_MayFishing[] = INCGFX_U16("graphics/prism/ow/may/fishing.pal", ".gbapal");
+static const u16 sPrismOwPal_MayWatering[] = INCGFX_U16("graphics/prism/ow/may/watering.pal", ".gbapal");
+static const u16 sPrismOwPal_MayDecorating[] = INCGFX_U16("graphics/prism/ow/may/decorating.pal", ".gbapal");
+static const u32 sPrismPic_MayNormal[] = INCGFX_U32("graphics/prism/ow/game/may/normal.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u32 sPrismPic_MayMachBike[] = INCGFX_U32("graphics/prism/ow/game/may/mach_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u32 sPrismPic_MayAcroBike[] = INCGFX_U32("graphics/prism/ow/game/may/acro_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u32 sPrismPic_MaySurfing[] = INCGFX_U32("graphics/prism/ow/game/may/surfing.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u32 sPrismPic_MayFieldMove[] = INCGFX_U32("graphics/prism/ow/game/may/field_move.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u32 sPrismPic_MayFishing[] = INCGFX_U32("graphics/prism/ow/game/may/fishing.png", ".4bpp", "-mwidth 8 -mheight 8");
+static const u32 sPrismPic_MayWatering[] = INCGFX_U32("graphics/prism/ow/game/may/watering.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u32 sPrismPic_MayDecorating[] = INCGFX_U32("graphics/prism/ow/game/may/decorating.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u16 sPrismOwPal_RedNormal[] = INCGFX_U16("graphics/prism/ow/red/normal.pal", ".gbapal");
+static const u16 sPrismOwPal_RedMachBike[] = INCGFX_U16("graphics/prism/ow/red/mach_bike.pal", ".gbapal");
+static const u16 sPrismOwPal_RedAcroBike[] = INCGFX_U16("graphics/prism/ow/red/acro_bike.pal", ".gbapal");
+static const u16 sPrismOwPal_RedSurfing[] = INCGFX_U16("graphics/prism/ow/red/surfing.pal", ".gbapal");
+static const u16 sPrismOwPal_RedFieldMove[] = INCGFX_U16("graphics/prism/ow/red/field_move.pal", ".gbapal");
+static const u16 sPrismOwPal_RedFishing[] = INCGFX_U16("graphics/prism/ow/red/fishing.pal", ".gbapal");
+static const u16 sPrismOwPal_RedWatering[] = INCGFX_U16("graphics/prism/ow/red/watering.pal", ".gbapal");
+static const u16 sPrismOwPal_RedDecorating[] = INCGFX_U16("graphics/prism/ow/red/decorating.pal", ".gbapal");
+static const u32 sPrismPic_RedNormal[] = INCGFX_U32("graphics/prism/ow/game/red/normal.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u32 sPrismPic_RedMachBike[] = INCGFX_U32("graphics/prism/ow/game/red/mach_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u32 sPrismPic_RedAcroBike[] = INCGFX_U32("graphics/prism/ow/game/red/acro_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u32 sPrismPic_RedSurfing[] = INCGFX_U32("graphics/prism/ow/game/red/surfing.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u32 sPrismPic_RedFieldMove[] = INCGFX_U32("graphics/prism/ow/game/red/field_move.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u32 sPrismPic_RedFishing[] = INCGFX_U32("graphics/prism/ow/game/red/fishing.png", ".4bpp", "-mwidth 8 -mheight 8");
+static const u32 sPrismPic_RedWatering[] = INCGFX_U32("graphics/prism/ow/game/red/watering.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u32 sPrismPic_RedDecorating[] = INCGFX_U32("graphics/prism/ow/game/red/decorating.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u16 sPrismOwPal_LeafNormal[] = INCGFX_U16("graphics/prism/ow/leaf/normal.pal", ".gbapal");
+static const u16 sPrismOwPal_LeafMachBike[] = INCGFX_U16("graphics/prism/ow/leaf/mach_bike.pal", ".gbapal");
+static const u16 sPrismOwPal_LeafAcroBike[] = INCGFX_U16("graphics/prism/ow/leaf/acro_bike.pal", ".gbapal");
+static const u16 sPrismOwPal_LeafSurfing[] = INCGFX_U16("graphics/prism/ow/leaf/surfing.pal", ".gbapal");
+static const u16 sPrismOwPal_LeafFieldMove[] = INCGFX_U16("graphics/prism/ow/leaf/field_move.pal", ".gbapal");
+static const u16 sPrismOwPal_LeafFishing[] = INCGFX_U16("graphics/prism/ow/leaf/fishing.pal", ".gbapal");
+static const u16 sPrismOwPal_LeafWatering[] = INCGFX_U16("graphics/prism/ow/leaf/watering.pal", ".gbapal");
+static const u16 sPrismOwPal_LeafDecorating[] = INCGFX_U16("graphics/prism/ow/leaf/decorating.pal", ".gbapal");
+static const u32 sPrismPic_LeafNormal[] = INCGFX_U32("graphics/prism/ow/game/leaf/normal.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u32 sPrismPic_LeafMachBike[] = INCGFX_U32("graphics/prism/ow/game/leaf/mach_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u32 sPrismPic_LeafAcroBike[] = INCGFX_U32("graphics/prism/ow/game/leaf/acro_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u32 sPrismPic_LeafSurfing[] = INCGFX_U32("graphics/prism/ow/game/leaf/surfing.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u32 sPrismPic_LeafFieldMove[] = INCGFX_U32("graphics/prism/ow/game/leaf/field_move.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u32 sPrismPic_LeafFishing[] = INCGFX_U32("graphics/prism/ow/game/leaf/fishing.png", ".4bpp", "-mwidth 8 -mheight 8");
+static const u32 sPrismPic_LeafWatering[] = INCGFX_U32("graphics/prism/ow/game/leaf/watering.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u32 sPrismPic_LeafDecorating[] = INCGFX_U32("graphics/prism/ow/game/leaf/decorating.png", ".4bpp", "-mwidth 4 -mheight 4");
+#define PRISM_OW_PLAYER_TABLES(Name) \
+static const struct SpriteFrameImage sPrismPicTable_##Name##Normal[] = { \
+    overworld_ascending_frames(sPrismPic_##Name##Normal, 4, 4), \
+}; \
+static const struct SpriteFrameImage sPrismPicTable_##Name##MachBike[] = { \
+    overworld_ascending_frames(sPrismPic_##Name##MachBike, 4, 4), \
+}; \
+static const struct SpriteFrameImage sPrismPicTable_##Name##AcroBike[] = { \
+    overworld_ascending_frames(sPrismPic_##Name##AcroBike, 4, 4), \
+}; \
+static const struct SpriteFrameImage sPrismPicTable_##Name##Surfing[] = { \
+    overworld_frame(sPrismPic_##Name##Surfing, 4, 4, 0), \
+    overworld_frame(sPrismPic_##Name##Surfing, 4, 4, 2), \
+    overworld_frame(sPrismPic_##Name##Surfing, 4, 4, 4), \
+    overworld_frame(sPrismPic_##Name##Surfing, 4, 4, 0), \
+    overworld_frame(sPrismPic_##Name##Surfing, 4, 4, 0), \
+    overworld_frame(sPrismPic_##Name##Surfing, 4, 4, 2), \
+    overworld_frame(sPrismPic_##Name##Surfing, 4, 4, 2), \
+    overworld_frame(sPrismPic_##Name##Surfing, 4, 4, 4), \
+    overworld_frame(sPrismPic_##Name##Surfing, 4, 4, 4), \
+    overworld_frame(sPrismPic_##Name##Surfing, 4, 4, 1), \
+    overworld_frame(sPrismPic_##Name##Surfing, 4, 4, 3), \
+    overworld_frame(sPrismPic_##Name##Surfing, 4, 4, 5), \
+}; \
+static const struct SpriteFrameImage sPrismPicTable_##Name##FieldMove[] = { \
+    overworld_ascending_frames(sPrismPic_##Name##FieldMove, 4, 4), \
+}; \
+static const struct SpriteFrameImage sPrismPicTable_##Name##Fishing[] = { \
+    overworld_ascending_frames(sPrismPic_##Name##Fishing, 8, 8), \
+}; \
+static const struct SpriteFrameImage sPrismPicTable_##Name##Watering[] = { \
+    overworld_frame(sPrismPic_##Name##Watering, 4, 4, 0), \
+    overworld_frame(sPrismPic_##Name##Watering, 4, 4, 2), \
+    overworld_frame(sPrismPic_##Name##Watering, 4, 4, 4), \
+    overworld_frame(sPrismPic_##Name##Watering, 4, 4, 1), \
+    overworld_frame(sPrismPic_##Name##Watering, 4, 4, 1), \
+    overworld_frame(sPrismPic_##Name##Watering, 4, 4, 3), \
+    overworld_frame(sPrismPic_##Name##Watering, 4, 4, 3), \
+    overworld_frame(sPrismPic_##Name##Watering, 4, 4, 5), \
+    overworld_frame(sPrismPic_##Name##Watering, 4, 4, 5), \
+}; \
+static const struct SpriteFrameImage sPrismPicTable_##Name##Decorating[] = { \
+    overworld_frame(sPrismPic_##Name##Decorating, 4, 4, 0), \
+};
+PRISM_OW_PLAYER_TABLES(Brendan)
+PRISM_OW_PLAYER_TABLES(May)
+PRISM_OW_PLAYER_TABLES(Red)
+PRISM_OW_PLAYER_TABLES(Leaf)
+#undef PRISM_OW_PLAYER_TABLES
+#define PRISM_OW_PLAYER_INFO(Name, Pics, Anims, Tracks, Big)                                                       \
+static const struct ObjectEventGraphicsInfo sPrismGfxInfo_##Name = {                                                    \
+    .tileTag = TAG_NONE,                                                                                                 \
+    .paletteTag = OBJ_EVENT_PAL_TAG_WJ_PLAYER,                                                                           \
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_BRIDGE_REFLECTION,                                                         \
+    .size = (Big) ? 2048 : 512,                                                                                          \
+    .width = (Big) ? 64 : 32,                                                                                            \
+    .height = (Big) ? 64 : 32,                                                                                           \
+    .paletteSlot = PALSLOT_PLAYER,                                                                                       \
+    .shadowSize = SHADOW_SIZE_M,                                                                                         \
+    .inanimate = FALSE,                                                                                                  \
+    .compressed = FALSE,                                                                                                 \
+    .tracks = Tracks,                                                                                                    \
+    .oam = (Big) ? &gObjectEventBaseOam_64x64 : &gObjectEventBaseOam_32x32,                                              \
+    .subspriteTables = (Big) ? sOamTables_64x64 : sOamTables_32x32,                                                      \
+    .anims = Anims,                                                                                                      \
+    .images = Pics,                                                                                                      \
+};
+PRISM_OW_PLAYER_INFO(BrendanNormal, sPrismPicTable_BrendanNormal, sAnimTable_BrendanMayNormal, TRACKS_FOOT, 0)
+PRISM_OW_PLAYER_INFO(BrendanMachBike, sPrismPicTable_BrendanMachBike, sAnimTable_Standard, TRACKS_BIKE_TIRE, 0)
+PRISM_OW_PLAYER_INFO(BrendanAcroBike, sPrismPicTable_BrendanAcroBike, sAnimTable_AcroBike, TRACKS_BIKE_TIRE, 0)
+PRISM_OW_PLAYER_INFO(BrendanSurfing, sPrismPicTable_BrendanSurfing, sAnimTable_Surfing, TRACKS_FOOT, 0)
+PRISM_OW_PLAYER_INFO(BrendanFieldMove, sPrismPicTable_BrendanFieldMove, sAnimTable_FieldMove, TRACKS_FOOT, 0)
+PRISM_OW_PLAYER_INFO(BrendanFishing, sPrismPicTable_BrendanFishing, sAnimTable_Fishing, TRACKS_FOOT, 1)
+PRISM_OW_PLAYER_INFO(BrendanWatering, sPrismPicTable_BrendanWatering, sAnimTable_Standard, TRACKS_FOOT, 0)
+PRISM_OW_PLAYER_INFO(BrendanDecorating, sPrismPicTable_BrendanDecorating, sAnimTable_Inanimate, TRACKS_FOOT, 0)
+PRISM_OW_PLAYER_INFO(MayNormal, sPrismPicTable_MayNormal, sAnimTable_BrendanMayNormal, TRACKS_FOOT, 0)
+PRISM_OW_PLAYER_INFO(MayMachBike, sPrismPicTable_MayMachBike, sAnimTable_Standard, TRACKS_BIKE_TIRE, 0)
+PRISM_OW_PLAYER_INFO(MayAcroBike, sPrismPicTable_MayAcroBike, sAnimTable_AcroBike, TRACKS_BIKE_TIRE, 0)
+PRISM_OW_PLAYER_INFO(MaySurfing, sPrismPicTable_MaySurfing, sAnimTable_Surfing, TRACKS_FOOT, 0)
+PRISM_OW_PLAYER_INFO(MayFieldMove, sPrismPicTable_MayFieldMove, sAnimTable_FieldMove, TRACKS_FOOT, 0)
+PRISM_OW_PLAYER_INFO(MayFishing, sPrismPicTable_MayFishing, sAnimTable_Fishing, TRACKS_FOOT, 1)
+PRISM_OW_PLAYER_INFO(MayWatering, sPrismPicTable_MayWatering, sAnimTable_Standard, TRACKS_FOOT, 0)
+PRISM_OW_PLAYER_INFO(MayDecorating, sPrismPicTable_MayDecorating, sAnimTable_Inanimate, TRACKS_FOOT, 0)
+PRISM_OW_PLAYER_INFO(RedNormal, sPrismPicTable_RedNormal, sAnimTable_BrendanMayNormal, TRACKS_FOOT, 0)
+PRISM_OW_PLAYER_INFO(RedMachBike, sPrismPicTable_RedMachBike, sAnimTable_Standard, TRACKS_BIKE_TIRE, 0)
+PRISM_OW_PLAYER_INFO(RedAcroBike, sPrismPicTable_RedAcroBike, sAnimTable_AcroBike, TRACKS_BIKE_TIRE, 0)
+PRISM_OW_PLAYER_INFO(RedSurfing, sPrismPicTable_RedSurfing, sAnimTable_Surfing, TRACKS_FOOT, 0)
+PRISM_OW_PLAYER_INFO(RedFieldMove, sPrismPicTable_RedFieldMove, sAnimTable_FieldMove, TRACKS_FOOT, 0)
+PRISM_OW_PLAYER_INFO(RedFishing, sPrismPicTable_RedFishing, sAnimTable_Fishing, TRACKS_FOOT, 1)
+PRISM_OW_PLAYER_INFO(RedWatering, sPrismPicTable_RedWatering, sAnimTable_Standard, TRACKS_FOOT, 0)
+PRISM_OW_PLAYER_INFO(RedDecorating, sPrismPicTable_RedDecorating, sAnimTable_Inanimate, TRACKS_FOOT, 0)
+PRISM_OW_PLAYER_INFO(LeafNormal, sPrismPicTable_LeafNormal, sAnimTable_BrendanMayNormal, TRACKS_FOOT, 0)
+PRISM_OW_PLAYER_INFO(LeafMachBike, sPrismPicTable_LeafMachBike, sAnimTable_Standard, TRACKS_BIKE_TIRE, 0)
+PRISM_OW_PLAYER_INFO(LeafAcroBike, sPrismPicTable_LeafAcroBike, sAnimTable_AcroBike, TRACKS_BIKE_TIRE, 0)
+PRISM_OW_PLAYER_INFO(LeafSurfing, sPrismPicTable_LeafSurfing, sAnimTable_Surfing, TRACKS_FOOT, 0)
+PRISM_OW_PLAYER_INFO(LeafFieldMove, sPrismPicTable_LeafFieldMove, sAnimTable_FieldMove, TRACKS_FOOT, 0)
+PRISM_OW_PLAYER_INFO(LeafFishing, sPrismPicTable_LeafFishing, sAnimTable_Fishing, TRACKS_FOOT, 1)
+PRISM_OW_PLAYER_INFO(LeafWatering, sPrismPicTable_LeafWatering, sAnimTable_Standard, TRACKS_FOOT, 0)
+PRISM_OW_PLAYER_INFO(LeafDecorating, sPrismPicTable_LeafDecorating, sAnimTable_Inanimate, TRACKS_FOOT, 0)
+#undef PRISM_OW_PLAYER_INFO
+
+// The Black-White picture for this outfit and action (WJ_OUTFIT_GFX_*: normal, mach bike, acro bike, surfing, field move,
+// fishing, watering, decorating), its palette and each palette slot's Outfit Case layer (so src/wj_outfit.c recolours
+// it with the colours picked, like the outfit's own); NULL = none (the outfit's own is used).
 struct PrismOwSet
 {
     u8 outfit;
-    const struct ObjectEventGraphicsInfo *info[5];
-    const u16 *pal[5];
-    const u8 *layers[5];
+    const struct ObjectEventGraphicsInfo *info[WJ_OUTFIT_GFX_COUNT];
+    const u16 *pal[WJ_OUTFIT_GFX_COUNT];
+    const u8 *layers[WJ_OUTFIT_GFX_COUNT];
 };
 
 #define PRISM_OW_SET(OUTFIT, Name) {OUTFIT,                                                                              \
-    {&sPrismGfxInfo_##Name##Normal, &sPrismGfxInfo_##Name##MachBike, &sPrismGfxInfo_##Name##Surfing, &sPrismGfxInfo_##Name##FieldMove, \
-     &sPrismGfxInfo_##Name##Fishing},                                                                                    \
-    {sPrismOwPal_##Name##Normal, sPrismOwPal_##Name##MachBike, sPrismOwPal_##Name##Surfing, sPrismOwPal_##Name##FieldMove,             \
-     sPrismOwPal_##Name##Fishing},                                                                                       \
-    {sPrismOwLayers_##Name##Normal, sPrismOwLayers_##Name##MachBike, sPrismOwLayers_##Name##Surfing, sPrismOwLayers_##Name##FieldMove, \
-     sPrismOwLayers_##Name##Fishing}}
+    {&sPrismGfxInfo_##Name##Normal, &sPrismGfxInfo_##Name##MachBike, NULL, &sPrismGfxInfo_##Name##Surfing,                \
+     &sPrismGfxInfo_##Name##FieldMove, &sPrismGfxInfo_##Name##Fishing},                                                  \
+    {sPrismOwPal_##Name##Normal, sPrismOwPal_##Name##MachBike, NULL, sPrismOwPal_##Name##Surfing,                        \
+     sPrismOwPal_##Name##FieldMove, sPrismOwPal_##Name##Fishing},                                                        \
+    {sPrismOwLayers_##Name##Normal, sPrismOwLayers_##Name##MachBike, NULL, sPrismOwLayers_##Name##Surfing,               \
+     sPrismOwLayers_##Name##FieldMove, sPrismOwLayers_##Name##Fishing}}
+// all eight (the players, day 23)
+#define PRISM_OW_SET8(OUTFIT, Name) {OUTFIT,                                                                             \
+    {&sPrismGfxInfo_##Name##Normal, &sPrismGfxInfo_##Name##MachBike, &sPrismGfxInfo_##Name##AcroBike,                    \
+     &sPrismGfxInfo_##Name##Surfing, &sPrismGfxInfo_##Name##FieldMove, &sPrismGfxInfo_##Name##Fishing,                   \
+     &sPrismGfxInfo_##Name##Watering, &sPrismGfxInfo_##Name##Decorating},                                                \
+    {sPrismOwPal_##Name##Normal, sPrismOwPal_##Name##MachBike, sPrismOwPal_##Name##AcroBike, sPrismOwPal_##Name##Surfing,\
+     sPrismOwPal_##Name##FieldMove, sPrismOwPal_##Name##Fishing, sPrismOwPal_##Name##Watering,                           \
+     sPrismOwPal_##Name##Decorating},                                                                                    \
+    {sPrismOwLayers_##Name##Normal, sPrismOwLayers_##Name##MachBike, sPrismOwLayers_##Name##AcroBike,                    \
+     sPrismOwLayers_##Name##Surfing, sPrismOwLayers_##Name##FieldMove, sPrismOwLayers_##Name##Fishing,                   \
+     sPrismOwLayers_##Name##Watering, sPrismOwLayers_##Name##Decorating}}
 
 static const struct PrismOwSet sPrismOwSets[] = {
+    PRISM_OW_SET8(WJ_OUTFIT_BRENDAN, Brendan),
+    PRISM_OW_SET8(WJ_OUTFIT_MAY, May),
+    PRISM_OW_SET8(WJ_OUTFIT_RED, Red),
+    PRISM_OW_SET8(WJ_OUTFIT_LEAF, Leaf),
     PRISM_OW_SET(WJ_OUTFIT_NATE, Nate),
     PRISM_OW_SET(WJ_OUTFIT_ROSA, Rosa),
     PRISM_OW_SET(WJ_OUTFIT_HILBERT, Hilbert),
@@ -334,27 +518,22 @@ static const struct PrismOwSet sPrismOwSets[] = {
     // walking (and today's running) only: bike, surfing and field move stay the outfit's own sprites
     {WJ_OUTFIT_VICTOR, {&sPrismGfxInfo_VictorNormal}, {sPrismOwPal_VictorNormal}, {sPrismOwLayers_VictorNormal}},
     {WJ_OUTFIT_GLORIA, {&sPrismGfxInfo_GloriaNormal}, {sPrismOwPal_GloriaNormal}, {sPrismOwLayers_GloriaNormal}},
-    {WJ_OUTFIT_CALEM, {&sPrismGfxInfo_CalemNormal, &sPrismGfxInfo_CalemMachBike, NULL, NULL, &sPrismGfxInfo_CalemFishing},
-     {sPrismOwPal_CalemNormal, sPrismOwPal_CalemMachBike, NULL, NULL, sPrismOwPal_CalemFishing},
-     {sPrismOwLayers_CalemNormal, sPrismOwLayers_CalemMachBike, NULL, NULL, sPrismOwLayers_CalemFishing}},
-    {WJ_OUTFIT_SERENA, {&sPrismGfxInfo_SerenaNormal, NULL, NULL, NULL, &sPrismGfxInfo_SerenaFishing},
-     {sPrismOwPal_SerenaNormal, NULL, NULL, NULL, sPrismOwPal_SerenaFishing},
-     {sPrismOwLayers_SerenaNormal, NULL, NULL, NULL, sPrismOwLayers_SerenaFishing}},
+    {WJ_OUTFIT_CALEM, {&sPrismGfxInfo_CalemNormal, &sPrismGfxInfo_CalemMachBike, NULL, NULL, NULL, &sPrismGfxInfo_CalemFishing},
+     {sPrismOwPal_CalemNormal, sPrismOwPal_CalemMachBike, NULL, NULL, NULL, sPrismOwPal_CalemFishing},
+     {sPrismOwLayers_CalemNormal, sPrismOwLayers_CalemMachBike, NULL, NULL, NULL, sPrismOwLayers_CalemFishing}},
+    {WJ_OUTFIT_SERENA, {&sPrismGfxInfo_SerenaNormal, NULL, NULL, NULL, NULL, &sPrismGfxInfo_SerenaFishing},
+     {sPrismOwPal_SerenaNormal, NULL, NULL, NULL, NULL, sPrismOwPal_SerenaFishing},
+     {sPrismOwLayers_SerenaNormal, NULL, NULL, NULL, NULL, sPrismOwLayers_SerenaFishing}},
 };
 #undef PRISM_OW_SET
+#undef PRISM_OW_SET8
 
 const struct ObjectEventGraphicsInfo *Prism_OwGfxInfo(u32 outfit, u32 slot, const u16 **pal, const u8 **layers)
 {
-    int strip;
-    switch (slot)
-    {
-    case WJ_OUTFIT_GFX_NORMAL: strip = 0; break;
-    case WJ_OUTFIT_GFX_MACH_BIKE: strip = 1; break;
-    case WJ_OUTFIT_GFX_SURFING: strip = 2; break;
-    case WJ_OUTFIT_GFX_FIELD_MOVE: strip = 3; break;
-    case WJ_OUTFIT_GFX_FISHING: strip = 4; break; // (Calem: Brennan's script on Red's; Serena: make_serena_fishing.py on Leaf's)
-    default: return NULL;
-    }
+    // (Calem's fishing: Brennan's script on Red's; Serena's: make_serena_fishing.py on Leaf's)
+    u32 strip = slot;
+    if (strip >= WJ_OUTFIT_GFX_COUNT)
+        return NULL;
     for (u32 i = 0; i < ARRAY_COUNT(sPrismOwSets); i++)
         if (sPrismOwSets[i].outfit == outfit)
         {

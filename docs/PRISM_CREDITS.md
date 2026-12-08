@@ -201,3 +201,7 @@ pixels untouched except where a sheet came saved as JPEG (cleaned: background of
   NPC21, NPC25, NPC40, trLady, trTwins, trClerk_M0/M1, trRoughneck/_2, trBlackBelt, trSmasher, trArtist, trBattleGirl,
   trDoctor, trSocialite, trWaiter); Bill from the HGSS trainers sheet (**Dragoon**); Ruby/Sapphire Brendan and May from
   the walking sheets already credited (**kleinstudio**, **luckygirl88**), recoloured.
+- **2026-12-07 (day-23 marks):** more **DiegoWT** OW PACK v2 bases (NPC23, trRival03, trSwimmer_M's head, trRoughneck's
+  head); from the HGSS trainers sheet (**Dragoon**): the old woman, Brock and the Rocket grunt. The players' motions are
+  built from sprites already credited: **kleinstudio**'s Brendan, the May strip, the Black-White Red and Leaf, and
+  **Dazz**'s HeartGold/SoulSilver Ethan and Lyra bodies (tools/prism/players_bw.py).

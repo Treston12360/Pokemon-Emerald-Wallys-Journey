@@ -588,7 +588,58 @@ def cell(fx, fy, dx, dy, mirror=False):
     return c.transpose(Image.FLIP_LEFT_RIGHT) if mirror else c
 
 
+def head_swapped(body, heads):
+    """another person's head (heads: their S, N, W stand frames) on these frames: the old head (every pixel above its
+    chin) taken off, the new one's chin on the old chin and its centre on the old head's centre, frame by frame (so it
+    bobs with the body); tools/prism/players_bw.py's way for the players"""
+    import players_bw as PB
+    hb = PB.head_height(body[0])
+    hh = {d: PB.head_height(heads[i]) for i, d in enumerate('SNW')}
+    hh = {d: hh['S'] for d in 'SNW'}
+    out = []
+    for i, f in enumerate(body):
+        d = 'SNWSSNNWW'[i % 9]
+        g = f.copy()
+        px = g.load()
+        top = g.getbbox()[1]
+        neck = top + hb
+        xs = [x for y in range(top, neck) for x in range(32) if px[x, y][3]]
+        ox0, ox1 = min(xs), max(xs)
+        for y in range(0, neck):
+            for x in range(32):
+                px[x, y] = (0, 0, 0, 0)
+        hf = heads['SNW'.index(d)]
+        hp = hf.load()
+        ht = hf.getbbox()[1]
+        n = hh[d]
+        hxs = [x for y in range(ht, ht + n) for x in range(32) if hp[x, y][3]]
+        hx0, hx1 = min(hxs), max(hxs)
+        dx = (ox1 - hx1) if d == 'W' else int(round((ox0 + ox1) / 2.0 - (hx0 + hx1) / 2.0))
+        dy = neck - (ht + n)
+        for y in range(ht, ht + n):
+            for x in range(32):
+                if hp[x, y][3] and 0 <= x + dx < 32 and 0 <= y + dy < 32:
+                    px[x + dx, y + dy] = hp[x, y]
+        out.append(g)
+    return out
+
+
+# day 23: Swimmer (land) "fix cap, use old sprite for reference." - the Black-White swimmer's own head (white swim cap and
+# goggles, like today's) on the land body; Biker "needs to be only mohawk not back hair" - the bald roughneck's head on
+# the motorcyclist (his long hair was the "back hair"), the pink mohawk drawn on it (people_edits.py)
+HEAD_SWAP = {'SwimmerMLand': DW + 'trSwimmer_M.png', 'Biker': DW + 'trRoughneck.png'}
+
+
 def frames(name):
+    if name in HEAD_SWAP:
+        body = frames_base(name)
+        return head_swapped(body, rmxp_frames(HEAD_SWAP[name])[:3])
+    return frames_base(name)
+
+
+def frames_base(name):
+    if name in PLAYERS:
+        return [f.copy() for f in PLAYERS[name]]
     if name in HGSS_AT:
         return hgss_frames(*HGSS_AT[name])
     if name in TUBER_ALSO:
@@ -705,6 +756,37 @@ PEOPLE += [n for n in ('Tucker', 'Greta', 'Spenser', 'Noland', 'Lucy', 'Brandon'
                        'UnusedMauvilleOldMan1', 'UnusedMauvilleOldMan2') if n not in PEOPLE]   # (Quinty Plump stays
 #                                                                                                          today's)
 
+# --- day 23: Brennan 2026-12-07 20:58, his red boxes on the day-23 review ("overlook review thoroughly and fix what needs
+# to be fixed before sending me a new one") - new bases where he asked for another person:
+#   Boy 1 "needs to be guy" (the bowl-cut NPC05 read as a girl) -> NPC23, a boy with short hair;
+#   Woman 1 "needs to be old lady" -> the HGSS old woman (hair kept brown, his day-21 note);
+#   Kanto Rocker "needs to be a guy" (trGuitarist is a girl) -> trRival03, a spiky-haired young man (blonde, day 22);
+#   Brock "needs new sprite, get rid of the sprite and create a new one" / "use another sprite to replace this one for a
+#   better one" -> HGSS Brock (Dragoon's rip);
+#   Rocket grunt "make sprite taller like al other black/white sprites" (the small FRLG-size strip) -> the HGSS Rocket
+#   grunt, full Black-White height.
+rebase('Boy1', 'RMXP', DW + 'NPC23.png')
+rebase('Woman1', 'HGSS_AT', (96, 256))
+rebase('Rocker', 'RMXP', DW + 'trRival03.png')
+rebase('Brock', 'HGSS_AT', (671, 512))
+rebase('RocketM', 'HGSS_AT', (96, 640))
+# the players, every motion ("create all these based on other sprites, with these motions" over the pink "Player - not
+# changed yet" tiles): made by tools/prism/players_bw.py (each one's own Black-White head on Ethan's or Lyra's body for
+# that motion, the head following the body frame by frame); frames in the game's own picture-table order, so their own
+# animations play. (The player's own sprite in the Outfit Case's Brendan / May / Red / Leaf comes from the same frames:
+# src/data/object_events/prism_ow_gfx.h.) Filled in main().
+PLAYERS = {}
+PLAYER_NAMES = ['BrendanNormal', 'BrendanMachBike', 'BrendanAcroBike', 'BrendanSurfing', 'BrendanFieldMove',
+                'BrendanUnderwater', 'BrendanFishing', 'BrendanWatering', 'BrendanDecorating',
+                'MayNormal', 'MayMachBike', 'MayAcroBike', 'MaySurfing', 'MayFieldMove', 'MayUnderwater', 'MayFishing',
+                'MayWatering', 'MayDecorating', 'RivalBrendanMachBike', 'RivalBrendanAcroBike', 'RivalBrendanSurfing',
+                'RivalBrendanFieldMove', 'RivalMayMachBike', 'RivalMayAcroBike', 'RivalMaySurfing', 'RivalMayFieldMove',
+                'LinkBrendan', 'LinkMay', 'RedNormal', 'RedBike', 'RedSurf', 'RedFieldMove', 'RedFish', 'RedVSSeeker',
+                'RedVSSeekerBike', 'GreenNormal', 'GreenBike', 'GreenSurf', 'GreenFieldMove', 'GreenFish',
+                'GreenVSSeeker', 'GreenVSSeekerBike']
+BIG |= {'BrendanFishing', 'MayFishing', 'RedFish', 'GreenFish'}
+PEOPLE += [n for n in PLAYER_NAMES if n not in PEOPLE]
+
 
 def catalog():
     D = P('src/data/object_events/')
@@ -740,10 +822,14 @@ def main():
            '// Made by tools/prism/people_ow.py - do not edit. Only with the Black-White option (Prism_OwOn). PC build only.',
            '// Included by src/event_object_movement.c after prism_ow_gfx.h.', '']
     rows = []
+    import players_bw
+    PLAYERS.update({k: v for k, v in players_bw.people(REPO).items() if k in PLAYER_NAMES or k == 'RivalMayNormal'})
     for name in PEOPLE:
         pal_path, anims = cat.get(OWNER.get(name, name), ('', ''))
         want = 'sAnimTable_Nurse' if name.startswith('Nurse') else ANIMS_STANDARD[name] if name in ANIMS_STANDARD else \
             'sAnimTable_BrendanMayNormal' if name in WALK_RUN or name == 'RivalMayNormal' else 'sAnimTable_Standard'
+        if name in PLAYER_NAMES:                                  # the players keep their own animations
+            want = anims
         if anims != want or not pal_path.endswith('.pal'):
             print('SKIP', name, anims, pal_path)
             continue
