@@ -2567,3 +2567,7 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   sprites for all the frontier brains except for spencer and roland." (Roland = Noland). Asked on day 31: the art's
   colours (lilac Anabel, purple Tucker) or the earlier "pink hair" notes; Brandon's hair dark brown (his day-22 note,
   Bulbapedia) or the art's grey-green.
+- 2026-12-08 22:39 (Project Prism) Brennan, day-31 review: "Overlook review". Answers: 1 "A" (keep the art's colours:
+  lilac Anabel, purple Tucker - not the earlier pink); 2 "B" (Brandon's hair grey-green like the art). Boxes: Greta
+  "Bottom of hair is not the same color. Needs fixed."; Brandon "Hair color needs fixed, look at the picture and match
+  his hair color to it."

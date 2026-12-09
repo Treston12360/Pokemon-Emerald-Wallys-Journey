@@ -685,3 +685,7 @@ own Gen 4/5-style art), asked whether the back pictures stay Showdown's (picture
   brown boots. Tried and dropped: NPC42_2 for Tucker (twin tails cut off at 32 px, odd blue sticks), NPC46 for Woman 4
   (buns on top, hers are at the sides). Original overworld Pokemon, decorations and world objects stay (answer C).
   Test: tools/prism/tests/t_d31.txt (Battle Frontier Woman 4, Battle Pyramid top Brandon).
+- 2026-12-08 round (day-31 boxes): Greta's hair rule zone 'top' -> 'hair' (her darkest hair rows at the ends, below the
+  head split, stayed dark brown); Brandon's hair the art's grey-green sampled from frontier_brains_art.png (#A8B098 /
+  #889078 / #586C68; zone the top 70% so his hand outlines stay), collar brown from behind made green. Test
+  tools/prism/tests/t_d32.txt (Pyramid top Brandon).

@@ -1,0 +1,73 @@
+ff 6
+warp 0 32 30 16
+waitfor free 1500
+ff 6
+state outfit 0 0
+warp 26 27 17 12
+waitfor free 1500
+ff 0
+wait 150
+winshot shots/_w_p0.png
+wait 3
+winshot shots/_w_p1.png
+wait 3
+winshot shots/_w_p2.png
+wait 3
+winshot shots/_w_p3.png
+wait 3
+winshot shots/_w_p4.png
+wait 3
+winshot shots/_w_p5.png
+wait 3
+winshot shots/_w_p6.png
+wait 3
+winshot shots/_w_p7.png
+wait 3
+winshot shots/_w_p8.png
+wait 3
+winshot shots/_w_p9.png
+wait 3
+winshot shots/_w_p10.png
+wait 3
+winshot shots/_w_p11.png
+wait 3
+winshot shots/_w_p12.png
+wait 3
+winshot shots/_w_p13.png
+wait 3
+winshot shots/_w_p14.png
+wait 3
+winshot shots/_w_p15.png
+wait 3
+winshot shots/_w_p16.png
+wait 3
+winshot shots/_w_p17.png
+wait 3
+winshot shots/_w_p18.png
+wait 3
+winshot shots/_w_p19.png
+wait 3
+winshot shots/_w_p20.png
+wait 3
+winshot shots/_w_p21.png
+wait 3
+winshot shots/_w_p22.png
+wait 3
+winshot shots/_w_p23.png
+wait 3
+winshot shots/_w_p24.png
+wait 3
+winshot shots/_w_p25.png
+wait 3
+winshot shots/_w_p26.png
+wait 3
+winshot shots/_w_p27.png
+wait 3
+winshot shots/_w_p28.png
+wait 3
+winshot shots/_w_p29.png
+wait 3
+press U 1
+wait 30
+winshot shots/pyramid_brandon.png
+wait 20

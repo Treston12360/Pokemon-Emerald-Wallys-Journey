@@ -2853,8 +2853,9 @@ COLOURS['Tucker'] = [R('all', ['585080', '303050'], ['#9060C0', '#603890']),
                      R('all', ['c09888', '905848', '705040', '503030'], ['#F8D0B8', '#D89870', '#B07850', '#784040']),
                      R('all', ['e8e0a8', 'b0a868'], ['#B078D8', '#8050B0']),
                      R('all', ['e880a0', 'a05878'], ['#F0F0F8', '#C0C0D8'])]
-# Greta: a blonde bob, a black jacket, blue trousers
-COLOURS['Greta'] = [R('top', ['805848', '584040', '403030', '372424'], ['#F8E890', '#E8C850', '#B89028', '#806010']),
+# Greta: a blonde bob (day-31 box "Bottom of hair is not the same color": the hair's darkest rows down to its ends
+# blonde too, 'hair' zone not 'top'), a black jacket, blue trousers
+COLOURS['Greta'] = [R('hair', ['805848', '584040', '403030', '372424'], ['#F8E890', '#E8C850', '#B89028', '#806010']),
                     R('all', ['e0d070', 'b8a028', 'a08008'], ['#585860', '#404048', '#282830']),
                     R('chest', ['c0c0d0', '707078', '383838'], ['#E85898', '#B83070', '#802050']),   # the pink stripe
                     R('all', ['c0c0d0', '707078', '383838'], ['#58B8F0', '#3088D0', '#205890'])]
@@ -2862,10 +2863,13 @@ COLOURS['Greta'] = [R('top', ['805848', '584040', '403030', '372424'], ['#F8E890
 COLOURS['Lucy'] = [R('all', ['c0d0d0', '98a8b0', '708080', '405050'], ['#585860', '#404048', '#303038', '#18181C']),
                    R('all', ['f0c828', 'e09800', 'c08000'], ['#A880E0', '#8860C0', '#6040A0']),
                    R('legs', ['e8e8f8', 'b0b0c0', '303048'], ['#383840', '#282830', '#282830'])]   # black trousers
-# Brandon: dark brown hair (his day-22 note), green fatigues
-COLOURS['Brandon'] = [R('top', ['bd6b52', '844a29', '523131'], ['#7A4A2C', '#5A3420', '#3E2214']),
+# Brandon: green fatigues; hair grey-green like the art (day-31 answer 2 "B" and box "Hair color needs fixed, look at
+# the picture and match his hair color to it."; was dark brown, his day-22 note)
+COLOURS['Brandon'] = [R(lambda x, y, fi, bb: y < bb[1] + (bb[3] - bb[1]) * 70 // 100, ['bd6b52', '844a29', '523131'], ['#A8B098', '#889078', '#586C68']),   # day 31: the art's grey-green
                       R('all', ['80c058', '388000', '305000', 'c05070', '803848'],
                         ['#88C858', '#58A030', '#387018', '#58A030', '#387018']),
+                      R(lambda x, y, fi, bb: y < bb[1] + (bb[3] - bb[1]) * 76 // 100, ['844a29', 'bd6b52'],
+                        ['#387018', '#58A030']),   # (his collar from behind: green, not brown)
                       R('legs', ['844a29', '523131', 'bd6b52'], ['#282830', '#284810', '#58A030'])]   # black belt
 #D31END
 
