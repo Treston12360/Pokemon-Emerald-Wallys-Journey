@@ -1,0 +1,14 @@
+#!/bin/bash
+# Copy into a lane folder as run_lane.sh and set the three paths. MODE: 1 = 3D, 0 = 2D.
+# The game runs under Wine in a virtual X screen; WJPC_TEST_WINDOW=1 makes "winshot" save the whole window.
+LANE=/path/to/lane            # this folder: WallysJourney.exe, SDL2*.dll, voxel/, WallysJourney.cfg, g.sav
+WINE=/path/to/wine            # e.g. wine-10.0-amd64-wow64/bin/wine
+export WINEPREFIX=/path/to/a/wineprefix   # one prefix per lane if lanes run at the same time
+cd "$LANE"; m=$1
+sed -i "s/^world3d=.*/world3d=$m/" WallysJourney.cfg
+rm -rf c6; mkdir c6
+timeout 1500 xvfb-run -a -s "-screen 0 1280x800x24" env WINEDEBUG=-all SDL_AUDIODRIVER=dummy \
+  WJPC_RTC_EPOCH=1795287600 WJPC_SCRIPT=${SCR:-chunk.txt} WJPC_SAVE=g.sav WJPC_TEST_NO_BATTLES=1 WJPC_TEST_WINDOW=1 \
+  "$WINE" WallysJourney.exe > log_$m.txt 2>&1
+rm -rf c6_$m; mv c6 c6_$m
+sed -i "s/^world3d=.*/world3d=1/" WallysJourney.cfg

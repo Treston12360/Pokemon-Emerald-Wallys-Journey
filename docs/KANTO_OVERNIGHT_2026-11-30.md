@@ -36,7 +36,12 @@ below was saved for the code phrase instead of asking during the night.
 
 ## Questions (other)
 8. Kanto Mart items: which shops sell which new items (not changed overnight).
-9. Fog maps (Navel Rock, Dotted Hole, Lost Cave) look washed out in 2D — FireRed's own fog. Keep?
+9. ~~Fog maps (Navel Rock, Dotted Hole, Lost Cave) look washed out in 2D — FireRed's own fog. Keep?~~
+   **CORRECTED 2026-12-09: that was wrong.** In FireRed only Lost Cave has fog; Navel Rock and Dotted Hole have
+   none (WEATHER_NONE). The wash-out is ours: the **Gamma Lighting** option's glow (bloom, DLX-9) piles up when most
+   of the screen is white, in 2D and 3D. With Gamma Lighting off (the default) they draw like FireRed. Hit hardest:
+   all of Navel Rock and Dotted Hole, then Icefall Cave and Seafoam Islands. Details, numbers and pictures:
+   `docs/DELUXE_WORK_QUEUE.md` DLX-29. Question for the owner there (glow off in caves, like indoors?).
 10. Kanto mountains and cave cliffs are flat in 3D (cliff shapes not solved yet for FireRed maps). Next 3D task?
 
 ## Audit
@@ -52,3 +57,22 @@ Found and fixed:
 Still open (pictures in the audit sheets):
 - Cerulean bike shop / Lost Cave entrance (grey screen) and Cerulean House 1 (black floor, magenta rug): retested on
   their own in 2D and 3D 2026-11-30 07:2x - all three draw correctly. The bad audit pictures were taken mid-load.
+
+### Audit continued 2026-12-09 (owner: "Continue the audit.")
+All 419 Kanto maps shot again in 3D (build of 2026-12-05, Gamma Lighting on, autumn) and every sheet looked at.
+Tools now in the repo: `tools/kanto_visual_audit/` (README), `tools/gamma_lighting/washout/`.
+- **Pokémon Tower 7F: green spikes all over the room in 3D** (and one thin green sheet on 6F). A bad model in the
+  3D data, placed 39 times (made before the generator could read the Tower's tile set). FIXED: those placements
+  removed from `pc_data/voxel/buildings.bin` (`tools/voxel3ds/drop_placements.py`); the graves under them are
+  drawn flat, as the 3DS reference leaves furniture it has no model for.
+- **White caves wash out with Gamma Lighting on** (Navel Rock, Dotted Hole, Icefall Cave, Seafoam Islands; 2D and
+  3D). Not FireRed fog (Q9 corrected). Question for the owner: DLX-29 in `docs/DELUXE_WORK_QUEUE.md`.
+- With Gamma Lighting on, the black void between passages (Mt. Moon B1F, SS Anne 2F corridor) is dark blue in 3D;
+  black with it off. Noted under DLX-29.
+- Pictures caught mid-load (grey transition squares, the previous map, people still dark from the fade-in):
+  16, 56, 60, 83, 129, 146, 194, 225, 228, 231, 236, 319, 360 - retaken with a longer wait (300-420 frames):
+  16 Celadon City, 56 Lost Cave entrance, 60 Lost Cave room 13 draw correctly; the rest are being retaken.
+- Pictures: `docs/kanto_mockups/audit_2026-12-09_pokemon_tower.png` (Tower fix), `docs/dlx_reports/2026-12-09/`
+  (white caves).
+- "Same as the previous picture" flags are look-alike rooms (Lost Cave, SS Anne cabins, Trainer Tower floors, Tanoby
+  chambers, Dotted Hole and Navel Rock floors): fine.

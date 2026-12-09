@@ -389,6 +389,31 @@ Picture: fa34c54f, fd24e386. Checked against the 3DS reference: our ship is the 
 Checked against the 3DS reference: 3DS VOXEL_STATUS.md lists 46 interiors as "Walls only; the furniture is still flat on the floor" and Pokémon Center 1F "The glass table and stools still to review". Ours matches the reference's unfinished state. UPDATE 2026-11-13: owner wants furniture 3D in ALL houses. The zip sent earlier had an old voxel/ folder (Center stools/table were flat because of that; fixed zip sent). Work started — see docs/KANTO_TASKS.md 'Also open on the 3D side' and tools/voxel3ds/.
 Chairs and tables look flat, half walls show lines. Pictures: f1550854 (Silph-style railings), 7e0beffa (house). Images in `docs/dlx_reports/2026-11-13/`.
 
+### DLX-29 Gamma Lighting washes out the white caves, 2D and 3D (ASK owner, found 2026-12-09, session 019khs4X)
+Found in the Kanto 3D audit. With Gamma Lighting on (off by default), Navel Rock and Dotted Hole go almost white
+(the room barely visible), Icefall Cave and Seafoam Islands are heavily washed, Tanoby chambers a little. With it off
+they draw like FireRed. Not FireRed fog (only Lost Cave has fog; Navel Rock/Dotted Hole are WEATHER_NONE).
+Cause: DLX-9's Gamma bloom. Its bright pass is luminance x exposure 2.06 minus threshold 0.4 (Gamma's own
+exposure is 0.36, so in Gamma only very bright highlights pass); at 2.06 most light art passes, and with intensity 6
+a screen that is mostly white (FireRed's white rock border fills the wide view) gets bloom everywhere. Caves are lit
+as outdoors without clouds (`WideView_GammaRoom()` 3; 3D the same), so nothing darkens them first.
+Measured with the game's own `gamma2d.c` on every Kanto outdoor/cave map (`tools/gamma_lighting/washout/`, matches
+the game's window shot): contrast kept outdoors 0.74-1.0, dark caves 0.7-1.2, Navel Rock 0.08-0.22, Dotted Hole
+0.23-0.27, Icefall 0.28-0.54, Seafoam 0.41-0.47. In 3D the same caves wash out (audit pictures 85, 86, 144, 303, 344).
+References: Gamma has no white caves; Emerald 3DS lights caves like outdoors with its own small bloom (0.07,
+ctr_voxel.c BaseLightFor) and has no bloom indoors - the rule the owner approved for indoors in DLX-23.
+**Question for the owner** (pictures: `docs/dlx_reports/2026-12-09/gamma_caves_2d.png`, `gamma_caves_3d.png`): turn the glow
+off in caves too, like indoors (white caves readable again; dark caves barely change), half glow, or keep as is?
+If "off": 2D `gamma2d.c` skips the bloom for room 3, 3D `voxel_gl.c` bloom x0 when underground (like
+`IndoorBloomScale()`); Granite Cave (room 1, Gamma's own trigger) unchanged unless he says otherwise.
+3D "no glow" pictures were taken with the existing test switch `WJPC_3D_NOBLOOM=1` (same exe, nothing else changed).
+Also seen, same mode only: in 3D with Gamma Lighting on, FireRed's black void between passages (Mt. Moon B1F, the
+SS Anne 2F corridor) shows as a dark blue floor (about RGB 11,20,34); with Gamma Lighting off it is black, as in
+2D. Cause: the Gamma path's distance haze (`voxel_gl.c` world shader, `mix(rgb, vec3(0.2, 0.467, 1.0) * hazeMul,
+amt)`, up to 0.35) is applied on every map, caves and rooms included; black plus a little blue haze, through the
+exposure, is that blue. The normal 3D mode has no haze in caves (2026-11-13 owner round: "Caves ... no haze").
+Same question: no Gamma haze in caves either?
+
 ## How to build and test (short)
 - Linux: `make -f Makefile.pc -j3`; Windows: `make -f Makefile.pc WIN=1`.
 - 3D data (`voxel/` folder next to the exe) comes from Emerald 3DS's generators run on this repo's
