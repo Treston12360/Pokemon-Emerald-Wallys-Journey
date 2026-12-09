@@ -627,17 +627,91 @@ def head_swapped(body, heads):
 # day 23: Swimmer (land) "fix cap, use old sprite for reference." - the Black-White swimmer's own head (white swim cap and
 # goggles, like today's) on the land body; Biker "needs to be only mohawk not back hair" - the bald roughneck's head on
 # the motorcyclist (his long hair was the "back hair"), the pink mohawk drawn on it (people_edits.py)
-HEAD_SWAP = {'SwimmerMLand': DW + 'trSwimmer_M.png', 'Biker': DW + 'trRoughneck.png'}
+HEAD_SWAP = {'Biker': DW + 'trRoughneck.png'}
+
+
+def swimmer_cap(body):
+    """Swimmer (land), day 24: "body is cut off and too short" / "sprite is wrong, needs to be taller as his body is cut
+    off." (day 23 put the water swimmer's head, which is only cap and goggles, on the neck) - now the land swimmer keeps
+    his own face and body; only his bowl of hair is taken off and the Black-White swimmer's white cap and goggles go on,
+    the goggles on his eyes"""
+    import people_edits as PE
+    caps = rmxp_frames(DW + 'trSwimmer_M.png')[:3]
+    hair = {(0x80, 0x50, 0x38), (0x60, 0x30, 0x28), (0xb8, 0x70, 0x50)}
+    eS = PE.eye_row(body[0])
+    off = eS - body[0].getbbox()[1]
+    out = []
+    for i, f in enumerate(body):
+        d = 'SNWSSNNWW'[i % 9]
+        g = f.copy()
+        px = g.load()
+        top = g.getbbox()[1]
+        e = (PE.eye_row(g) if d != 'N' else None) or (top + off)
+        # the bowl: every hair pixel, and above the eyes every outline pixel too (from behind, the hair below the cap
+        # is the back of his neck)
+        for y in range(0, e + 4):
+            for x in range(32):
+                c = px[x, y]
+                if d == 'N' and y >= e - 1 and c[3] and c[:3] in hair:
+                    px[x, y] = ((0xf8, 0xd0, 0xb8) if c[:3] != (0x60, 0x30, 0x28) else (0xd8, 0x98, 0x70)) + (255,)
+                elif c[3] and (c[:3] in hair or (y < e - 1 and c[:3] == (0, 0, 0))):
+                    px[x, y] = (0, 0, 0, 0)
+        cf = caps['SNW'.index(d)]
+        cp = cf.load()
+        ct = cf.getbbox()[1]
+        gr = next((y for y in range(ct + 6, 32) if any(cp[x, y][3] and cp[x, y][:3] == (0x70, 0x78, 0x90)
+                                                        for x in range(32))), ct + 10)
+        cxs = [x for y in range(ct, gr + 1) for x in range(32) if cp[x, y][3]]
+        fxs = [x for x in range(32) if px[x, e][3]]
+        dx = int(round((min(fxs) + max(fxs)) / 2.0 - (min(cxs) + max(cxs)) / 2.0)) if fxs else 0
+        dy = e - gr - 2                                # the goggles on his forehead, his eyes showing (like today's)
+        for y in range(ct, gr + 1):
+            for x in range(32):
+                if cp[x, y][3] and 0 <= x + dx < 32 and 0 <= y + dy < 32:
+                    px[x + dx, y + dy] = cp[x, y]
+        # outline again round the face where the hair was beside it
+        src = g.copy().load()
+        for y in range(0, 32):
+            for x in range(32):
+                if src[x, y][3]:
+                    continue
+                if any(0 <= x + a < 32 and 0 <= y + b < 32 and src[x + a, y + b][3] and src[x + a, y + b][:3] != (0, 0, 0)
+                       for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                    px[x, y] = (0, 0, 0, 255)
+        out.append(g)
+    return out
 
 
 def frames(name):
+    if name == 'SwimmerMLand':
+        return swimmer_cap(frames_base(name))
     if name in HEAD_SWAP:
         body = frames_base(name)
         return head_swapped(body, rmxp_frames(HEAD_SWAP[name])[:3])
     return frames_base(name)
 
 
+def clean_lines(fr):
+    """a few HGSS blocks' walking frames pick up a line of the next block's border along their bottom row (a run of
+    one colour across the frame): that row is cleared"""
+    for f in fr:
+        px = f.load()
+        w, h = f.size
+        for y in (h - 1, h - 2):
+            row = [px[x, y] for x in range(w) if px[x, y][3]]
+            if len(row) >= 12 and len({p[:3] for p in row}) <= 2 and all(p[:3] != (0, 0, 0) for p in row):
+                for x in range(w):
+                    px[x, y] = (0, 0, 0, 0)
+    return fr
+
+
 def frames_base(name):
+    if name in HGSS_AT:
+        return clean_lines(frames_base2(name))
+    return frames_base2(name)
+
+
+def frames_base2(name):
     if name in PLAYERS:
         return [f.copy() for f in PLAYERS[name]]
     if name in HGSS_AT:
@@ -770,6 +844,16 @@ rebase('Woman1', 'HGSS_AT', (96, 256))
 rebase('Rocker', 'RMXP', DW + 'trRival03.png')
 rebase('Brock', 'HGSS_AT', (671, 512))
 rebase('RocketM', 'HGSS_AT', (96, 640))
+# --- day 24: Brennan 2026-12-08 17:01, his red boxes on the day-24 review ("overlook the review"):
+#   Boy 1 still "needs to be guy" (NPC23's round hair read as a girl) -> NPC22, a boy with short parted hair;
+#   Mr. Fuji "needs to be old man" -> HGSS's bald old man with the white hair ring and moustache (0,256);
+#   Captain "needs white beard." -> HGSS's sea captain, white beard and moustache (191,768);
+#   Prof. Oak "fix hair, fix sprite doesnt look right, use old for reference." -> HGSS's Prof. Oak (383,384): his own
+#   swept-up hair, lab coat (hair made dirty blonde in people_edits.py, his day-23 note).
+rebase('Boy1', 'RMXP', DW + 'NPC22.png')
+rebase('MrFuji', 'HGSS_AT', (0, 256))
+rebase('Captain', 'HGSS_AT', (191, 768))
+rebase('ProfOak', 'HGSS_AT', (383, 384))
 # the players, every motion ("create all these based on other sprites, with these motions" over the pink "Player - not
 # changed yet" tiles): made by tools/prism/players_bw.py (each one's own Black-White head on Ethan's or Lyra's body for
 # that motion, the head following the body frame by frame); frames in the game's own picture-table order, so their own

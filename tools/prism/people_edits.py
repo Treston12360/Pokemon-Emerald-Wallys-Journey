@@ -1748,6 +1748,335 @@ DRAWN.update({
 })
 
 
+
+# --- day 24: Brennan 2026-12-08 17:01, his red boxes on the day-24 review ("overlook the review"); each rule quotes him -
+PINK3 = ['#E878A0', '#B05078', '#F8A8C8']
+BROWN3 = ['#7A4A28', '#5A3418', '#A06840', '#3E2410']
+YELLOW_P = ['#E8C030', '#B89020', '#F0D860', '#A08018']                 # "yellow pants"
+lower = lambda pct: (lambda x, y, fi, bb: y < bb[1] + (bb[3] - bb[1]) * pct // 100)
+for _n, _r in {
+    'NinjaBoy': [R('top', ['504030', '382020', '706040'], PINK3)],                                # "pink hair"
+    # Woman 1: "dirty blonde hair" (the later of your two notes: question 1 had said white - asked again)
+    'Woman1': [R('hair', ['f8f8f8', 'c0c0d0', 'a8a0c8', '505060'], [D_LIGHT, D_MAIN, D_DARK, D_DARKEST])],
+    'PokefanM': [R('legs', ['404058'], ['#D8B028'])],                                          # "yellow pants"
+    # Woman 4 and 5: "should have no hat, only her hair, remove headset as well." - the visor and headset in her hair's
+    # colours (and the visor's point off the side view, hiding_visor below)
+    'Woman4': [R('top', ['e8e8f8', 'd0c8e8', 'a8a8d8', '484868', '70b8c8', 'd85060'],
+                 ['#684838', '#684838', '#472c23', '#302828', '#472c23', '#472c23'])],
+    'Woman5': [R('low', ['a8a8d8', 'e8e8f8', 'd0c8e8', '484868'], [YELLOW_P[0], YELLOW_P[2], YELLOW_P[2], YELLOW_P[3]]),
+               R('top', ['e8e8f8', 'd0c8e8', 'a8a8d8', '484868', '70b8c8', 'd85060'],
+                 ['#784040', '#784040', '#583010', '#481818', '#583010', '#583010']),
+               R('body', ['a8a8d8', 'e8e8f8', 'd0c8e8'], ['#B83040', '#D85060', '#D85060'])],        # "red shirt"
+    # Hex Maniac "black hair, black shirt, purple pants"
+    'HexManiac': [R('low', ['b8b8d8', 'e8e8f8', '303050', '4b4775'], ['#6A4088', '#8A58A8', '#4A2868', '#6A4088']),
+                  R('all', ['5c445c', '754d82', '383040'], ['#383840', '#585868', '#202028']),
+                  R('body', ['b8b8d8', 'e8e8f8', '808090', '687088'], ['#383840', '#585868', '#282830', '#383840'])],
+    'RunningTriathleteF': [R(lower(82), ['505060', '383840', '707888', '282830'], BROWN3)],    # "brown hair"
+    'ReporterF': [R('top', ['a8c8d8', '7098b0', '385870'], ['#606070', '#404048', '#282830'])],     # "remove headband"
+    'MartEmployee': [R('hair', ['888890', 'c0c0c8', '505060'], [D_MAIN, D_LIGHT, D_DARK])],  # "dirty blonde hair"
+    'RooftopSaleWoman': [R('hair', ['888890', 'c0c0c8', '505060'], [D_MAIN, D_LIGHT, D_DARK])],
+    'Sidney': [R('low', ['603838', '202028'], ['#C89818', '#A88010'])],                           # "yellow pants."
+    # Anabel "bottom of hair is not same color as other hair": its purple ends and the light purple shine made pink
+    'Anabel': [R('top', ['bc8ffe'], ['#F8B8D8']), R('chest', ['503d6c', '654d88'], ['#A05078', '#C06890'])],
+    'Woman1Frlg': [R('hair', ['805038', '603028', 'b87050'], [D_MAIN, D_DARK, D_LIGHT])],     # "dirty blonde hair"
+    'Bill': [R('hair', ['a07850', '604840', 'd0a070'], [D_MAIN, D_DARK, D_LIGHT])],           # "dirty blonde hair"
+    # Nurse "bright pink hair" (her white band under the cap pink too)
+    'Nurse': [R('top', ['f8f8f8', 'b0a0b0', '707098', 'b85058', 'f88080'],
+                ['#F8A0C0', '#F070A0', '#F070A0', '#F8A0C0', '#F8A0C0']),
+              R('all', ['702838', '502818'], ['#F070A0', '#C04878'])],
+}.items():
+    COLOURS[_n] = _r + [r for r in COLOURS.get(_n, []) if not (_n == 'Nurse' and r is COLOURS['Nurse'][-1])]
+# Noland "artist hat needs to be red" (day 23 had made the beret dark brown with his hair)
+COLOURS['Noland'] = [R('top', ['8c4252', '603040', '451727'], ['#E85848', '#C83030', '#882020'])] + COLOURS['Noland'][1:]
+# new bases (people_ow.py day 24)
+COLOURS['MrFuji'] = [R('all', ['88a858', '608040', '303820'], ['#9A8858', '#706038', '#403020'])]
+COLOURS['ProfOak'] = [R('hair', ['e8e8f8', 'c0c0c8', '888888', '606060'], [D_MAIN, D_LIGHT, D_DARK, D_DARKEST]),
+                      R('all', ['5878a8', '304870'], ['#E8E8F0', '#A8A8B8'])]         # today's white lab coat
+COLOURS['Boy1'] = [R('hair', ['505850', '303038', '808868'], ['#943929', '#521000', '#CD624A']),
+                   R('low', ['486888', '4898b0'], ['#2E5808', '#4E9010']),
+                   R('body', ['803848', '582828', 'c05070'], ['#6A6AA0', '#4A4A7B', '#9C9CBD'])]
+COLOURS.pop('Captain', None)                                   # HGSS's captain: white already, beard his own
+
+
+def bald_brown(frames):
+    """Man 1 "change hair color to brown" / "brown hair": the ring of hair round his bald patch brown (today's)"""
+    tab = table(['b0b0a8', '909080', 'd0c8d8', '707068', 'e8e8f8'], ['#A06840', '#7A4A28', '#C08858', '#5A3418', '#C08858'])
+    for f in frames:
+        top, split, x0, x1 = head_box(f)
+        px = f.load()
+        for y in range(top, split + 1):
+            for x in range(32):
+                c = px[x, y]
+                if c[3] and c[:3] in tab:
+                    px[x, y] = tab[c[:3]] + (255,)
+    return frames
+
+
+def hiding_visor(frames):
+    """Woman 4 and 5, side view: the visor's point sticking up off the front of her head goes - the top of her head is
+    round (as wide as her head at the face, as tall as it was), the visor's edge lines inside her hair are hair"""
+    for i, f in enumerate(frames):
+        if DIRS[i] != 2:
+            continue
+        px = f.load()
+        bb = f.getbbox()
+        ft = next((y for y in range(bb[1], bb[3]) if sum(1 for x in range(32) if px[x, y][3] and px[x, y][:3] in SKIN) >= 2), None)
+        if ft is None:
+            continue
+        xs = [x for x in range(32) if px[x, ft - 1][3]]
+        cx, rx = (xs[0] + xs[-1]) / 2.0, (xs[-1] - xs[0]) / 2.0
+        top = bb[1] + 1
+        ry = ft - 1 - top
+        cy = ft - 1
+        cols = [px[x, y][:3] for y in range(top, ft) for x in range(32) if px[x, y][3] and px[x, y][:3] != (0, 0, 0)]
+        main = max(set(cols), key=cols.count)
+        dark_line = min(set(cols), key=lambda c: sum(c))
+        for y in range(0, ft - 1):
+            for x in range(32):
+                inside = ((x - cx) / (rx + 0.5)) ** 2 + ((y - cy) / (ry + 0.5)) ** 2 <= 1.0
+                if not inside:
+                    px[x, y] = (0, 0, 0, 0)
+                elif not px[x, y][3] or px[x, y][:3] in ((0, 0, 0), dark_line):
+                    px[x, y] = main + (255,)
+        reoutline(f)
+    return frames
+
+
+def straw_brim(frames, light='#E8C858', mid='#B89030', dark='#816522'):
+    """Bug catchers "needs to be a straw hat that circles around the head": the hat gets a brim all the way round, 2
+    pixels wider than the hat each side (front and back) and front and back from the side, light on top, dark under"""
+    hat = {hexc(h) for h in ('b89030', 'e8c858', '816522', 'f89828')}
+    for i, f in enumerate(frames):
+        top, split, x0, x1 = head_box(f)
+        px = f.load()
+        rows = [y for y in range(top, split) if sum(1 for x in range(32) if px[x, y][3] and px[x, y][:3] in hat) >= 8]
+        if not rows:
+            continue
+        yb = max(rows)
+        xs = [x for x in range(32) if px[x, yb][3]]
+        a, b = min(xs) - 2, max(xs) + 2
+        for x in range(a, b + 1):
+            outside = x < min(xs) or x > max(xs)
+            if outside:
+                put(px, x, yb - 2, OUT)
+                put(px, x, yb + 1, OUT)
+            put(px, x, yb - 1, light if a < x < b else OUT)
+            put(px, x, yb, dark if a < x < b else OUT)
+    return frames
+
+
+def dark_hair_ends(hair_dark):
+    """Black belt "bottom of hair is black needs to be brown like rest of hair": black pixels inside his hair (all
+    their neighbours hair or black, none skin) are hair"""
+    def draw(frames):
+        for f in frames:
+            top, split, x0, x1 = head_box(f)
+            px = f.load()
+            src = f.copy().load()
+            for y in range(top, split):
+                for x in range(1, 31):
+                    if not (src[x, y][3] and src[x, y][:3] == (0, 0, 0)):
+                        continue
+                    nb = [src[x + dx, y + dy] for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))]
+                    if all(q[3] for q in nb) and not any(q[:3] in SKIN for q in nb) and \
+                            sum(1 for q in nb if q[:3] != (0, 0, 0)) >= 2:
+                        px[x, y] = hexc(hair_dark) + (255,)
+        return frames
+    return draw
+
+
+def white_circle(frames):
+    """Fisherman "needs medium white circle on top of hat middle of it" (like the Fisher's)"""
+    return bigger_circle(frames)
+
+
+def grey_back_hair(frames):
+    """Artist "should be grey hair flowing from the back of head": grey hair round the sides and back of his head
+    under his beret (as Noland's), hanging a little lower at the back"""
+    return hair_round_back('#A8A8B0', '#D0D0D8', '#707078')(frames)
+
+
+def buzzcut(frames):
+    """Scott "hair needs to be buzzcut, reference original sprite for this": like his Emerald sprite - short round hair
+    on top, his forehead showing under it (front and side), smooth (no strands) and darker than his skin"""
+    hair = {hexc('#C8A070'), hexc('#E0C090'), hexc('#987048')}
+    main, light, dark = hexc('#B08850'), hexc('#C8A070'), hexc('#7A5A38')     # short tan hair, darker than skin
+    sk, sh = hexc('#F8D0B8'), hexc('#D89870')
+    for i, f in enumerate(frames):
+        d = DIRS[i]
+        px = f.load()
+        ft = face_top(f)
+        e = eye_row(f) if d != 1 else None
+        stop = (e - 4) if e is not None else (ft if ft is not None else 20)
+        # forehead: the hair over it, from three rows above the eyes down, is skin
+        if e is not None:
+            xs = [x for x in range(32) if px[x, e + 1][3] and px[x, e + 1][:3] in SKIN]
+            if xs:
+                for y in range(e - 4, e):
+                    inset = max(0, e - 2 - y)
+                    for x in range(xs[0] + inset, xs[-1] + 1 - inset):
+                        c = px[x, y]
+                        if c[3] and (c[:3] in hair or c[:3] == (0, 0, 0)) and c[:3] not in SKIN:
+                            px[x, y] = (sh if x in (xs[0] + inset, xs[-1] - inset) else sk) + (255,)
+        # smooth: strands (dark lines inside) are hair; light on the top two hair rows, dark on the lowest at the sides
+        hair |= {main, light, dark}
+        ys = [y for y in range(32) for x in range(32) if px[x, y][3] and px[x, y][:3] in hair]
+        if not ys:
+            continue
+        t, bot = min(ys), max(ys)
+        for y in range(t, bot + 1):
+            for x in range(32):
+                if px[x, y][3] and px[x, y][:3] in hair:
+                    side = not (px[x - 1, y][3] and px[x - 1, y][:3] in hair) or \
+                        not (px[x + 1, y][3] and px[x + 1, y][:3] in hair)
+                    px[x, y] = (light if y <= t + 1 and not side else (dark if side or y == bot else main)) + (255,)
+    return frames
+
+
+def bowtie(frames, red='#D83030', dark='#901818'):
+    """Contest judge "needs red bowtie.": a red bow tie under his chin (front; a corner of it from the side)"""
+    for i, f in enumerate(frames):
+        d = DIRS[i]
+        if d == 1:
+            continue
+        px = f.load()
+        ft = face_top(f)
+        if ft is None:
+            continue
+        chin = max(y for y in range(ft, 32) if any(px[x, y][3] and px[x, y][:3] in SKIN
+                                                   for x in range(32)) and y < ft + 8)
+        xs = [x for x in range(32) if px[x, chin][3] and px[x, chin][:3] in SKIN]
+        cx = (xs[0] + xs[-1] + 1) // 2 if xs else 16
+        if d == 0:
+            stamp(px, cx - 3, chin + 1, ['RR.RR', 'RRDRR', 'RR.RR'], {'R': red, 'D': dark})
+        else:
+            stamp(px, xs[0] if xs else cx, chin + 1, ['RD', 'RR'], {'R': red, 'D': dark})
+    return frames
+
+
+def mirror_s_arms(frames):
+    """Blaine "hands need to be down by side." / "hands need to be down at his sides like the other frames": in the
+    standing front frame his left arm was raised to his face; that side is his other side mirrored (arm down)"""
+    f = frames[0]
+    bb = f.getbbox()
+    src = f.copy().load()
+    px = f.load()
+    c = (bb[0] + bb[2] - 1) / 2.0
+    for y in range(bb[1], bb[3]):
+        for x in range(bb[0] - 1, int(c)):
+            mx = int(round(2 * c - x))
+            px[x, y] = src[mx, y] if 0 <= mx < 32 else (0, 0, 0, 0)
+    return frames
+
+
+def wide_gba(frames):
+    """GBA kid "make GBA cube wider as if hes playing it, reference original sprite.": a Game Boy Advance held in both
+    hands, 10 wide with its green screen (front); from the side the one he holds out already shows"""
+    pal = {'o': '#000000', 'P': '#7858C8', 'L': '#9880E0', 'G': '#98E078', 'g': '#58A048'}
+    for i, f in enumerate(frames):
+        d = DIRS[i]
+        if d != 0:
+            continue
+        px = f.load()
+        bb = f.getbbox()
+        h = bb[3] - bb[1]
+        y = bb[1] + h * 70 // 100
+        if d == 0:
+            cx = (bb[0] + bb[2]) // 2
+            stamp(px, cx - 5, y, ['.oooooooo.', 'oLPGGGGPLo', 'oPPgGGgPPo', '.oooooooo.'], pal)
+
+    return frames
+
+
+def spenser_hand_on_top(frames):
+    """Spenser, day 24: "their only needs to be one hand behind his back being his right hand, the left hand needs to be
+    on top of the cane in each frame" - the cane stays where it is (his left hand); his hand now sits ON its top (the
+    cane starts under his hand), a 3x2 hand with its outline; his right hand stays behind his back"""
+    sk, sh = hexc('#F8D0B8'), hexc('#D89870')
+    wood = {hexc('#A07040'), hexc('#503010')}
+    for i, f in enumerate(frames):
+        px = f.load()
+        cane = [(x, y) for y in range(32) for x in range(32) if px[x, y][3] and px[x, y][:3] in wood]
+        if not cane:
+            continue
+        xs = {}
+        for x, y in cane:
+            xs[x] = xs.get(x, 0) + 1
+        cx = max(xs, key=xs.get)
+        ys = [y for x, y in cane if x == cx]
+        ct = min(ys)
+        # the cane's top 3 rows become the hand gripping it
+        for y in range(ct - 2, ct + 2):
+            for x in range(cx - 1, cx + 2):
+                put(px, x, y, (0, 0, 0))
+        for (dx, dy, c) in ((-1, -1, sk), (0, -1, sk), (1, -1, sh), (-1, 0, sh), (0, 0, sk), (1, 0, sh)):
+            put(px, cx + dx, ct + dy, c)
+        put(px, cx, ct + 1, '#A07040')
+        if DIRS[i] == 1:
+            # from behind: only his right hand (your right) on his back - the left one there goes (it is on the cane)
+            bb = f.getbbox()
+            mid = (bb[0] + bb[2]) // 2
+            hand = {hexc('#784040'), sk, sh}
+            body = [y for y in range(32) if px[mid, y][3] and px[mid, y][:3] in {hexc('#3A6898'), hexc('#5A8BBD')}]
+            for y in range(min(body), max(body) + 1):
+                row = [x for x in range(cx + 2, mid) if px[x, y][3]]
+                for x in row:
+                    if px[x, y][:3] in hand:
+                        nx = next((q for q in range(x + 1, mid + 1) if px[q, y][:3] not in hand), mid)
+                        px[x, y] = px[nx, y]
+    return frames
+
+
+def long_hair_back2(frames):
+    """long hair down the back (Rooftop sale woman: "fix 3rd frame sprite" / "3 frame body looks off"; trainer tower
+    man: "long hair down back"): behind, the hair hangs down the middle of the back; from the side it hangs behind the
+    back of the head (3 wide, over the back edge of the body), never across the body"""
+    for i, f in enumerate(frames):
+        d = DIRS[i]
+        if d == 0:
+            continue
+        top, split, x0, x1 = head_box(f)
+        bb = f.getbbox()
+        px = f.load()
+        hair = [px[x, y][:3] for y in range(top, top + 6) for x in range(32)
+                if px[x, y][3] and px[x, y][:3] not in SKIN and px[x, y][:3] != (0, 0, 0)]
+        if not hair:
+            continue
+        main = max(set(hair), key=hair.count)
+        darker = tuple(max(0, v * 7 // 10) for v in main)
+        lighter = tuple(min(255, v + 40) for v in main)
+        if d == 1:
+            cx = (bb[0] + bb[2]) // 2
+            widths = (6, 6, 6, 5, 4, 2)
+        else:
+            # the back of her head where it meets her neck (not a bun sticking out above it)
+            hx = max(x for y in range(split - 3, split) for x in range(32) if px[x, y][3])
+            cx = hx - 2
+            widths = (3, 3, 3, 2)
+        for k, w in enumerate(widths):
+            y = split - 2 + k
+            a = cx - w // 2
+            for x in range(a, a + w):
+                put(px, x, y, darker if x in (a, a + w - 1) or k == len(widths) - 1 else (lighter if x == a + 1 else main))
+            put(px, a - 1, y, OUT) if d == 1 else None
+            put(px, a + w, y, OUT)
+        y = split - 2 + len(widths)
+        a = cx - widths[-1] // 2
+        for x in range(a, a + widths[-1]):
+            put(px, x, y, OUT)
+    return frames
+
+
+DRAWN.update({
+    'Man1': chain(bald_top, bald_brown), 'Woman4': hiding_visor, 'Woman5': hiding_visor,
+    'BugCatcher': straw_brim, 'BugCatcherFrlg': straw_brim, 'BlackBelt': dark_hair_ends('#6A4024'),
+    'Fisherman': white_circle, 'Artist': grey_back_hair, 'Scott': chain(hawaiian, buzzcut, square_glasses),
+    'ContestJudge': chain(slick_right, bowtie), 'Blaine': chain(even_heads, mirror_s_arms), 'GBAKid': wide_gba,
+    'Spenser': chain(spenser, spenser_hand_on_top), 'RooftopSaleWoman': chain(apron(), long_hair_back2),
+    'TrainerTowerDude': long_hair_back2,
+})
+
+
 def apply(name, frames):
     frames = [f.copy().convert('RGBA') for f in frames]
     if name in COLOURS:

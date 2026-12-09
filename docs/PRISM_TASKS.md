@@ -613,3 +613,24 @@ own Gen 4/5-style art), asked whether the back pictures stay Showdown's (picture
   prism_ow_gfx.h PRISM_OW_SET8 (the player's own sprite in the Brendan/May/Red/Leaf outfits, all 8 WJ_OUTFIT_GFX slots;
   PrismOwSet now 8 slots), ow_layers.py (the 4 outfits, 3 more strips; its outfit-block regex no longer catches
   [WJ_OUTFIT_COUNT]). 235 people.
+- 2026-12-08 round (day-24 marks, "overlook the review"): people_ow.py - new bases Boy 1 NPC22, Mr. Fuji HGSS (0,256),
+  Captain HGSS (191,768), Prof. Oak HGSS (383,384); clean_lines (HGSS bases: a bottom row that is one colour run is
+  cleared); swimmer_cap (Swimmer on land: NPC05's full body, its bowl hair off, trSwimmer_M's cap pasted with the goggles
+  on the forehead; replaces the day-23 head swap, which cut his body short). people_edits.py day-24 block: colour rules
+  (pink, brown, dirty blonde, yellow pants, Hex Maniac black/purple, Nurse bright pink, Noland red beret, Anabel's ends,
+  Reporter F no band; new rules for Mr. Fuji/Prof. Oak/Boy 1, the Captain keeps HGSS colours); drawers bald_brown (Man 1),
+  hiding_visor (Woman 4/5 side view: the top of the head round), straw_brim (both bug catchers), dark_hair_ends (Black
+  Belt), white_circle (Fisherman), grey_back_hair (Artist), buzzcut (Scott: forehead showing, smooth darker tan hair - an
+  erosion of the hair silhouette was tried and made his head pointed, dropped), bowtie (Contest judge), mirror_s_arms
+  (Blaine frame 0), wide_gba (front only; the side already shows the device), spenser_hand_on_top (hand on the cane's top,
+  from behind only the right hand on his back), long_hair_back2 (Trainer Tower man; Rooftop sale woman's side view hangs
+  from the back of the head at the neck, not past her bun). players_bw.py: field move frames 0-2 standing with a Poke Ball
+  (ball_frame; Red/Leaf item frames follow), May and Red walking built like running (same size), the fishing rod a
+  straight line (RANSAC fit through its open pixels; the hidden part drawn back in front (S/W) or behind (N); reaches the
+  hands or brings the hands back), decorating box at the body, W head flood 3 px further back (a stray pixel behind Red's
+  head). Gallery: fishing tiles show S/N/W and the whole rod. Build order matters: players_bw --write, people_ow,
+  hicolor.py (rewrites the game PNGs), THEN the outfit and people 4bpp, then delete event_object_movement.o (its INCGFX
+  pictures are not make dependencies) and build - a stale outfit 4bpp made the player invisible with the option on.
+  Checked in game (tests/t_d25.txt, t_d25w.txt, t_d24.txt; ~30 warm-up shots per map): Brendan and May fishing on Route
+  117, May walking/running, Mauville, Mauville PC, Lilycove rooftop. Day-25 review: question on Woman 1's hair (her
+  day-24 answer said white, her later gallery box dirty blonde).

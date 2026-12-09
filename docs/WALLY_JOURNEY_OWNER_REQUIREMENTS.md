@@ -2498,3 +2498,25 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   taller like al other black/white sprites"; Blaine "3 seperate heights need to be all same"; rooftop sale woman "fix
   this" (her long hair). And on the game pictures: "when taking pictures the whole map needs to be loaded so no blue sky
   shows and its the actually area." (game screenshots: wait for the whole map, camera inside the map).
+- 2026-12-08 17:01 (Project Prism) Brennan, day-24 review: "overlook the review". Answers: z1 A (Woman 1 keeps her
+  white hair) - but his later red box on the gallery says "dirty blonde hair" for her, so she is dirty blonde and the
+  day-25 review asks which; z2 (Spenser): "their only needs to be one hand behind his back being his right hand, the
+  left hand needs to be on top of the cane in each frame". Notes: "all good, just one fix" (Mauville hat NPC), "much
+  better hat on the nurse good job on this, fix the 4 fixes", the others "all good other than" the boxes. Players:
+  Brendan's field move frames 0-2 "needs fixed" (the crouched body made the head cover him); the fishing rod "disappears
+  in some frames" (Brendan, May, Leaf), in the game "fishing pole is bent" / "no rod out"; Red Fish "fishing rod when back
+  is not straight"; Green Fish "sprites chopped off here" (gallery tile); May "sprites need to be the same size" (walk vs
+  run); May Decorating "bring box closer to sprite". People (each quoted in tools/prism/people_edits.py /
+  people_ow.py): Ninja Boy "pink hair"; Man 1 "change hair color to brown" / "brown hair"; Pokefan M "yellow pants";
+  Woman 4 "should have no hat, only her hair, remove headset as well."; Woman 5 the same "should be yellow pants, red
+  shirt"; Bug catchers "needs to be a straw hat that circles around the head"; Hex Maniac "black hair, black shirt,
+  purple pants"; Black Belt "bottom of hair is black needs to be brown like rest of hair"; Fisherman "needs medium white
+  circle on top of hat middle of it"; Running triathlete F "brown hair"; Nurse "bright pink hair"; Reporter F "remove
+  headband"; Mart employee, Kanto Woman 1, Bill "dirty blonde hair"; Rooftop sale woman "dirty blonde hair, fix 3rd frame
+  sprite" / "3 frame body looks off"; Artist "should be grey hair flowing from the back of head"; Sidney "yellow pants.";
+  Scott "hair needs to be buzzcut, reference original sprite for this"; Anabel "bottom of hair is not same color as other
+  hair"; Noland "artist hat needs to be red"; Swimmer (land) "body is cut off and too short" / "needs to be taller as his
+  body is cut off."; Captain "needs white beard."; Mr. Fuji "needs to be old man"; Trainer Tower man "long hair down
+  back"; Blaine "hands need to be down by side." / "hands need to be down at his sides like the other frames"; GBA kid
+  "make GBA cube wider as if hes playing it, reference original sprite."; Boy 1 "needs to be guy"; Contest judge "needs
+  red bowtie."; Prof. Oak "fix hair, fix sprite doesnt look right, use old for reference.".

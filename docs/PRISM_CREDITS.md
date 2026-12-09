@@ -205,3 +205,6 @@ pixels untouched except where a sheet came saved as JPEG (cleaned: background of
   head); from the HGSS trainers sheet (**Dragoon**): the old woman, Brock and the Rocket grunt. The players' motions are
   built from sprites already credited: **kleinstudio**'s Brendan, the May strip, the Black-White Red and Leaf, and
   **Dazz**'s HeartGold/SoulSilver Ethan and Lyra bodies (tools/prism/players_bw.py).
+- **2026-12-08 (day-24 marks):** from the HGSS trainers sheet (**Dragoon**, credited above): Mr. Fuji (the bald old
+  man), the Captain and Prof. Oak; **DiegoWT** OW PACK v2 NPC22 (Boy 1). Swimmer (land) is NPC05's body with
+  trSwimmer_M's cap (both **DiegoWT**).

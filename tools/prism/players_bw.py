@@ -109,6 +109,8 @@ def swap(body, who, hb, head, d, rod=False):
     margin = 8 if who == 'lyra' else 3                # (Lyra's pigtails stand out past her hat)
     c0 = min(x for x, y in seeds) - margin if seeds else 0
     c1 = max(x for x, y in seeds) + margin if seeds else w - 1
+    if d == 'W':                                      # facing left: the back of his hair reaches further back
+        c1 += 3
     while stack:
         x, y = stack.pop()
         for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
@@ -139,16 +141,96 @@ def swap(body, who, hb, head, d, rod=False):
                 X, Y = x + dx, y + dy
                 if 0 <= X < w and 0 <= Y < hgt:
                     px[X, Y] = p
-    if rod:                                           # fishing: the rod's pixels past the hat come back
+    if rod:
+        # fishing (Brennan 2026-12-08: "rod disappears in some frames", "fishing pole is bent", "fishing rod when back
+        # is not straight"): the rod is a straight line - fitted through its pixels that the old head didn't cover
+        # (beside it, and above it); its pixels the old head did cover, on that line, come back too. In front of the
+        # new head when he faces you or the side, behind it (only where nothing is) when his back is to you.
+        reds = {hexc(h) for h in ('c83838', 'f86860', 'c03838', 'f06848')}
+        darks = {hexc(h) for h in ('784040', '384040')}
         hx = [x for x, y in seeds]
         a, b = min(hx), max(hx)
-        reds = {hexc(h) for h in ('c83838', 'f86860', 'c03838', 'f06848')}
-        back = {q for q, p in old.items() if (q[0] < a or q[0] > b) and p[:3] in reds}
-        back |= {q for q, p in old.items() if (q[0] < a or q[0] > b) and p[:3] == hexc('784040') and
-                 any((q[0] + dx, q[1] + dy) in back for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))}
-        for q in back:
-            if not px[q][3]:
-                px[q] = old[q]
+        bp = body.load()
+
+        def thin(x, y):                               # a rod pixel out in the open (not a cuff or a hair tie)
+            return sum(1 for ex in (-1, 0, 1) for ey in (-1, 0, 1) if (ex or ey) and
+                       (not (0 <= x + ex < w and 0 <= y + ey < hgt) or not bp[x + ex, y + ey][3])) >= 3
+        pts = [(x, y) for y in range(0, neck) for x in range(w) if bp[x, y][3] and bp[x, y][:3] in reds and
+               (y < top or x < a or x > b) and thin(x, y)]
+        keep = {}
+        fill = []
+        if len(pts) >= 3:
+            # the straight line through the most of them (a red hair tie off the line doesn't count), then fitted
+            best = []
+            for i1 in range(len(pts)):
+                for i2 in range(i1 + 1, len(pts)):
+                    (x1, y1), (x2, y2) = pts[i1], pts[i2]
+                    L = math.hypot(x2 - x1, y2 - y1)
+                    if L < 2:
+                        continue
+                    inl = [q for q in pts if abs((x2 - x1) * (y1 - q[1]) - (x1 - q[0]) * (y2 - y1)) / L <= 1.0]
+                    if len(inl) > len(best):
+                        best = inl
+            pts = best
+        if len(pts) >= 3:
+            mx = sum(q[0] for q in pts) / float(len(pts))
+            my = sum(q[1] for q in pts) / float(len(pts))
+            sxx = sum((q[0] - mx) ** 2 for q in pts)
+            syy = sum((q[1] - my) ** 2 for q in pts)
+            sxy = sum((q[0] - mx) * (q[1] - my) for q in pts)
+            ang = 0.5 * math.atan2(2 * sxy, sxx - syy)
+            ux, uy = math.cos(ang), math.sin(ang)
+            proj = [(q[0] - mx) * ux + (q[1] - my) * uy for q in pts]
+            # where the old head hid the rod and the new head doesn't: the line drawn on, behind everything
+            t = min(proj)
+            while t <= max(proj):
+                q = (int(round(mx + t * ux)), int(round(my + t * uy)))
+                src = min(pts, key=lambda r: (r[0] - q[0]) ** 2 + (r[1] - q[1]) ** 2)
+                fill.append((q, bp[src] if src[1] < top else old.get(src, bp[src])))
+                t += 0.5
+            hcx, hcy = (a + b) / 2.0, (top + neck) / 2.0
+            t0, t1 = min(proj), max(proj)
+            ends = [(t0, -1), (t1, 1)]
+            tn, sgn = min(ends, key=lambda e: (mx + e[0] * ux - hcx) ** 2 + (my + e[0] * uy - hcy) ** 2)
+            col = fill[0][1] if sgn < 0 else fill[-1][1]
+            ext = []
+            for k in range(1, 21):                    # only when it reaches him within 10 pixels (no dangling line)
+                tt = tn + sgn * 0.5 * k
+                q = (int(round(mx + tt * ux)), int(round(my + tt * uy)))
+                if not (0 <= q[0] < w and 0 <= q[1] < hgt):
+                    ext = []
+                    break
+                if px[q][3] and px[q][:3] in reds | darks:      # still the rod itself: on past it
+                    continue
+                if px[q][3]:
+                    fill += ext
+                    ext = None
+                    break
+                ext.append((q, col))
+            if ext is not None:
+                # it doesn't reach him: his hands on the rod's end were under the old head - they come back
+                for q, p in old.items():
+                    t = ((q[0] - mx) * ux + (q[1] - my) * uy - tn) * sgn
+                    dist = abs(-(q[0] - mx) * uy + (q[1] - my) * ux)
+                    if 0 < t <= 5 and dist <= 2.5 and not px[q][3]:
+                        px[q] = p
+            lo, hi = min(proj) - 3, max(proj) + 3
+            for q, p in old.items():
+                t = (q[0] - mx) * ux + (q[1] - my) * uy
+                dist = abs(-(q[0] - mx) * uy + (q[1] - my) * ux)
+                if lo <= t <= hi and ((p[:3] in reds and dist <= 1.0) or (p[:3] in darks and dist <= 0.75)):
+                    keep[q] = p
+        for q, p in old.items():                      # the rod beside the old head, as before
+            if (q[0] < a or q[0] > b) and (p[:3] in reds or (p[:3] in darks and any(
+                    (q[0] + ex, q[1] + ey) in old and old[(q[0] + ex, q[1] + ey)][:3] in reds
+                    for ex, ey in ((1, 0), (-1, 0), (0, 1), (0, -1))))):
+                keep[q] = p
+        for q, p in keep.items():
+            if d != 'N' or not px[q][3]:
+                px[q] = p
+        for q, p in fill:
+            if 0 <= q[0] < w and 0 <= q[1] < hgt and not px[q][3]:
+                px[q] = p
     return out
 
 
@@ -289,7 +371,8 @@ BOX = {'o': '#000000', 'r': '#D84838', 'l': '#F08060', 'd': '#902820', 'y': '#F8
 def decorating(stand_w):
     f = stand_w.copy()
     bb = f.getbbox()
-    stamp(f, bb[0] - 4, bb[1] + 15, ['oooooo', 'ollllo', 'orryro', 'orryro', 'oddddo', 'oooooo'], BOX)
+    # 'bring box closer to sprite' (Brennan 2026-12-08): held against him, over his hands
+    stamp(f, bb[0] - 1, bb[1] + 15, ['oooooo', 'ollllo', 'orryro', 'orryro', 'oddddo', 'oooooo'], BOX)
     return f
 
 
@@ -307,6 +390,24 @@ def underwater(f):
                 l = lum(p[:3])
                 px[x, y] = UNDER[0 if l < 60 else 1 if l < 120 else 2 if l < 190 else 3] + (255,)
     return g
+
+
+BALL = {'o': '#000000', 'r': '#E83830', 'w': '#F8F8F8', 'g': '#B0B0C0'}
+
+
+def ball_frame(stand, k):
+    """field move frames 0-2 (Brennan 2026-12-08, Brendan's field move "needs fixed": the crouched body made the head
+    look as if it covered the body): him standing facing you - 0 hand at his belt, 1 the Poke Ball in his hand at his
+    side, 2 the ball held up in front of his chest (as Emerald's frames)"""
+    f = stand.copy()
+    bb = f.getbbox()
+    if k == 1:
+        x, y = hand_at(f, 'right')
+        stamp(f, x - 1, y - 2, ['.oo.', 'orro', 'owwo', '.oo.'], BALL)
+    elif k == 2:
+        cx = (bb[0] + bb[2]) // 2
+        stamp(f, cx - 2, bb[1] + 17, ['.oo.', 'orro', 'owgo', '.oo.'], BALL)
+    return f
 
 
 SEEKER = {'o': '#000000', 'g': '#A8A8B8', 'd': '#585868', 's': '#58C8F8', 'L': '#F8F8A0'}
@@ -349,8 +450,12 @@ def build(repo):
         m = {}
         if who == 'brendan':
             m['normal'] = walk[who][:18]
-        else:
+        elif who == 'leaf':
             m['normal'] = walk[who][:9] + [S(f, DIRS9[i]) for i, f in enumerate(B['normal'][9:18])]
+        else:
+            # May and Red: "sprites need to be the same size" (Brennan 2026-12-08) - their own walking frames were
+            # taller than the running ones, so walking is built like running: the body's frames with their head
+            m['normal'] = [S(f, DIRS9[i % 9]) for i, f in enumerate(B['normal'][:18])]
         m['mach_bike'] = [S(f, DIRS9[i]) for i, f in enumerate(B['mach_bike'])]
         base = {'S': m['mach_bike'][0], 'N': m['mach_bike'][1], 'W': m['mach_bike'][2]}
         acro = list(m['mach_bike'])
@@ -364,6 +469,7 @@ def build(repo):
         m['field_move'] = [S(f, 'S' if i < 3 else 'W') for i, f in enumerate(B['field_move'])]
         m['fishing'] = [S(f, d, 'rod') for f, d in zip(B['fishing'], 'WWWWNNNNSSSS')]
         st = {'S': m['normal'][0], 'N': m['normal'][1], 'W': m['normal'][2]}
+        m['field_move'][:3] = [ball_frame(st['S'], k) for k in range(3)]
         m['watering'] = [watering(st[d], d, k) for d in 'SNW' for k in (0, 1)]
         m['decorating'] = [decorating(st['W'])]
         sv = {'S': m['surfing'][0], 'N': m['surfing'][2], 'W': m['surfing'][4]}
