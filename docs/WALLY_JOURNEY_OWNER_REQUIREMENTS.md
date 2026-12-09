@@ -698,3 +698,8 @@ These are **wishlist items, not claims of implementation**. Adapt the design pri
   only raises caves drawn with the outdoor mountain rock; Granite Cave and Victory Road are drawn with cave tiles,
   as all of Kanto's caves are): **"Raise cave walls anyway"** (new design with no reference - ask him how before
   building).
+- 2026-12-09 (owner, picked from in-game pictures): the bay's glass pods, stools and single computers standing
+  (pods turned like Mauville Gym's coils, stools like the Centers' stools, each lone computer the desk's left
+  half; shown with the catch that you walk on the stool squares, so a stool shows at your feet): **"All three as
+  shown"**. Kanto's cave walls: **"Like Meteor Falls"** - the cave's rock read as a mountain, with the reader
+  used for Kanto's outdoor mountains (as Emerald 3DS reads Meteor Falls' first room), after the outdoor mountains.

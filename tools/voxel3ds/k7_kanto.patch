@@ -1,6 +1,6 @@
 diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/assets/voxel/interior_lint_allow.toml b/3ds_port/assets/voxel/interior_lint_allow.toml
 --- a/3ds_port/assets/voxel/interior_lint_allow.toml	2026-12-09 14:56:48.469726024 -0600
-+++ b/3ds_port/assets/voxel/interior_lint_allow.toml	2026-12-09 15:49:25.527599956 -0600
++++ b/3ds_port/assets/voxel/interior_lint_allow.toml	2026-12-09 17:08:33.695952848 -0600
 @@ -214,3 +214,40 @@
  
  [allow.sky_pillar_1f_rubble_13_13]
@@ -108,7 +108,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/dump_re
          return b"", []
 diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_voxel_buildings.py b/3ds_port/scripts/gen_voxel_buildings.py
 --- a/3ds_port/scripts/gen_voxel_buildings.py	2026-12-09 14:56:52.656647258 -0600
-+++ b/3ds_port/scripts/gen_voxel_buildings.py	2026-12-09 15:49:25.521241098 -0600
++++ b/3ds_port/scripts/gen_voxel_buildings.py	2026-12-09 17:08:33.690488363 -0600
 @@ -3537,7 +3537,7 @@
                      starts[first] = first == template[j0 * w + i0] or (
                          "interior" not in model.spec and "owned" not in model.spec
@@ -147,7 +147,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_vox
  
 diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_voxel_relief.py b/3ds_port/scripts/gen_voxel_relief.py
 --- a/3ds_port/scripts/gen_voxel_relief.py	2026-12-09 14:56:52.657876438 -0600
-+++ b/3ds_port/scripts/gen_voxel_relief.py	2026-12-09 14:56:52.819148265 -0600
++++ b/3ds_port/scripts/gen_voxel_relief.py	2026-12-09 17:08:33.693299141 -0600
 @@ -175,7 +175,7 @@
  
  # Maps the relief is solved for. Others keep the region extrusion until each
@@ -157,10 +157,214 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_vox
  
  RELIEF_ROLES = {"cliff", "shelf", "stair"}
  
+@@ -438,7 +438,10 @@
+ def alias_of(lid, layouts=ALIAS_LAYOUTS):
+     """({own id: General id}, {General id: own id}, {own colour: General
+     colour}) of a layout drawn with an ALIAS_TILESETS tileset, else None.
+-    `layouts`: the maps read so (the world's solve: ALIAS_LAYOUTS)."""
++    `layouts`: the maps read so (the world's solve: ALIAS_LAYOUTS). A FireRed
++    map in FRLG_LAYOUTS: frlg_alias (WJ K7)."""
++    if lid in FRLG_LAYOUTS:
++        return frlg_alias(lid)
+     if lid not in layouts:
+         return None
+     if lid in _ALIAS:
+@@ -532,7 +535,7 @@
+     """The layout's drawing for the analysis (cached)."""
+     if lid not in _ART:
+         a = alias_of(lid)
+-        _ART[lid] = AliasArt(lid, a) if a else vb.LayoutArt(lid)
++        _ART[lid] = (FrlgArt(lid, a) if lid in FRLG_LAYOUTS else AliasArt(lid, a)) if a else vb.LayoutArt(lid)
+     return _ART[lid]
+ 
+ 
+@@ -568,6 +571,152 @@
+     return own_id(lid, m, ALIAS_LAYOUTS | ALIAS_TERRACES)
+ 
+ 
++# ── WJ (Project ARIA K7): Kanto's mountains ─────────────────────────────────
++#
++# Owner 2026-12-09: "let's get those 3D". FireRed draws its mountains with the
++# General tileset's own pieces drawn again in its own hand
++# (gTileset_General_Frlg: the same corners, bands, faces and feet, most at the
++# same metatile numbers, in FireRed's rock colours, FRLG_ROCK). A FireRed map
++# in FRLG_LAYOUTS (env KANTO_DRAWN, comma-separated layout ids) is read as a
++# General map: each of its rock tiles is its General twin (frlg_twins: the
++# General rock tile whose pixels, read as the analysis reads them - top, rim,
++# face, fleck, ground - are most like its own), drawn as the General draws it;
++# every other tile is its own drawing, numbered past every General id
++# (FRLG_OWN + its id: an alien tile, as a secondary tileset's), its rock
++# colours never read as rock. Its roles (walls, trees, water, ledges) are its
++# own. The export writes its own tiles back (FrlgArt.own_metatile, own_id).
++# As the alias maps', its ledges and berry soil keep the shape they had.
++
++FRLG_LAYOUTS = {l for l in os.environ.get("KANTO_DRAWN", "").split(",") if l}
++FRLG_OWN = 0x1000
++# FireRed's rock colours as the General's (the same palette entries' roles:
++# each pair drawn at the same pixels of the same corners, bands and faces)
++FRLG_ROCK = {(0xde, 0xc5, 0xa4): (0xde, 0xb4, 0xa4), (0xbd, 0x94, 0x8b): (0xbd, 0x94, 0x8b),
++             (0xee, 0xd5, 0xc5): (0xee, 0xd5, 0xcd), (0x94, 0x6a, 0x6a): (0x9c, 0x73, 0x73),
++             (0x7b, 0x4a, 0x4a): (0x83, 0x5a, 0x5a), (0x5a, 0x39, 0x41): (0x62, 0x41, 0x52)}
++FRLG_TWIN_ROCK = 64     # pixels of FireRed rock a tile needs to have a twin (a quarter of it)
++FRLG_TWIN_MATCH = 0.5   # and the share of its pixels its twin must read alike
++FRLG_TWIN_SAME = 0.9    # the same number is the twin while its match is this near the best's
++# {FireRed id: General id}, where the match is wrong (each checked on the map's drawing): FireRed's cave mouth
++# in a face (Mt. Moon's on Route 4) is the General's (0a7), not the white wall its dark arch matches
++FRLG_TWIN_FIX = {0x0a9: 0x0a7}
++_FRLG = {}
++
++
++def _frlg_classes(img, colour=None):
++    """A tile's pixels as the analysis reads them: T top, R rim, F face, K
++    fleck; the rest w water (blue: a rock over the sea is not one over
++    grass) or . anything else."""
++    out = []
++    for c in img.convert("RGB").getdata():
++        c = colour.get(c, c) if colour else c
++        out.append("T" if c in ROCK_TOP else "R" if c in ROCK_RIM else "F" if c in ROCK_FACE
++                   else "K" if c in ROCK_FLECK else "w" if c[2] >= 0x9c and c[2] > c[0] + 0x30 else ".")
++    return out
++
++
++def frlg_twins(lid):
++    """{FireRed id: General id} for the layout's rock tiles (FRLG_TWIN_ROCK)."""
++    own, ref = vb.LayoutArt(lid), vb.LayoutArt(ALIAS_REFERENCE)
++    # the General's mountain tiles (voxel_terraces.MOUNTAIN, read at load time)
++    mountain = ((set(range(0x064, 0x0c0)) | set(range(0x172, 0x193)) | {0x1a0, 0x1a8, 0x1b0, 0x1f0, 0x1f1}
++                 | FACE_SOUTH | BOULDER) - DIRT)
++    general = sorted(m for m in mountain if m < vb.NUM_PRIMARY)
++    if "ref" not in _FRLG:
++        _FRLG["ref"] = {g: _frlg_classes(ref.cell_image(g)) for g in general}
++    refc = _FRLG["ref"]
++    out = {}
++    for m in sorted({own.metatile(x, y) for y in range(own.h) for x in range(own.w)}):
++        if m in FRLG_TWIN_FIX:
++            out[m] = FRLG_TWIN_FIX[m]
++            continue
++        key = (own.primary, own.secondary, m)
++        if key not in _FRLG:
++            mine = _frlg_classes(own.cell_image(m), FRLG_ROCK)
++            if sum(1 for c in mine if c not in ".w") < FRLG_TWIN_ROCK:
++                _FRLG[key] = None
++            else:
++                scores = {g: sum(a == b for a, b in zip(mine, refc[g])) for g in general}
++                best = max(scores.values())
++                # the same number first (FireRed kept the General's pieces there), then the lowest
++                near = [g for g in general if scores[g] >= FRLG_TWIN_SAME * best]
++                g = m if m in near else min(g for g in general if scores[g] == best)
++                _FRLG[key] = g if scores[g] >= FRLG_TWIN_MATCH * len(mine) else None
++        if _FRLG[key] is not None:
++            out[m] = _FRLG[key]
++    return out
++
++
++def frlg_alias(lid):
++    """alias_of for a FireRed map: ({own id: General twin}, {General id: the
++    own id drawn most often for it}, FRLG_ROCK)."""
++    if ("alias", lid) not in _FRLG:
++        twins = frlg_twins(lid)
++        own = vb.LayoutArt(lid)
++        used = collections.Counter(own.metatile(x, y) for y in range(own.h) for x in range(own.w))
++        back = {}
++        for m, g in sorted(twins.items(), key=lambda kv: -used[kv[0]]):
++            back.setdefault(g, m)
++        for m in used:
++            back.setdefault(FRLG_OWN + m, m)
++        _FRLG[("alias", lid)] = (twins, back, dict(FRLG_ROCK))
++    return _FRLG[("alias", lid)]
++
++
++class FrlgArt(AliasArt):
++    """A FireRed layout's drawing as the analysis reads it (see above): its
++    rock tiles their General twins, drawn as the General draws them; the rest
++    its own (FRLG_OWN + id), its rock colours not rock."""
++
++    def __init__(self, layout_id, alias):
++        own, ref = vb.LayoutArt(layout_id), vb.LayoutArt(ALIAS_REFERENCE)
++        self.__dict__.update(own.__dict__)
++        self._own, self._ref = own, ref
++        self.alias, self.back, self.colour = alias
++        self._images = {}
++        self.own_tilesets = (own.primary, own.secondary)
++        self.primary = "gTileset_General"       # read as a General map
++
++    def metatile(self, x, y):
++        m = self._own.metatile(x, y)
++        return self.alias.get(m, FRLG_OWN + m)
++
++    def own_metatile(self, x, y):
++        return self._own.metatile(x, y)
++
++    def _which(self, m):
++        return (self._own, m - FRLG_OWN) if m >= FRLG_OWN else (self._ref, m)
++
++    def entries(self, m):
++        a, n = self._which(m)
++        return a.entries(n)
++
++    def subtiles(self, m, layer):
++        a, n = self._which(m)
++        return a.subtiles(n, layer)
++
++    def layer_pixels(self, m, layer):
++        a, n = self._which(m)
++        return a.layer_pixels(n, layer)
++
++    def cell_image(self, m, layers=(0, 1)):
++        key = (m, layers)
++        if key not in self._images:
++            a, n = self._which(m)
++            img = a.cell_image(n, layers)
++            if a is self._own:
++                # its own: no pixel of it read as rock
++                img = img.copy()
++                px = img.load()
++                for j in range(16):
++                    for i in range(16):
++                        c = px[i, j]
++                        if c[:3] in ROCK_ALL:
++                            px[i, j] = (0x73, 0xcd, 0xa4) + tuple(c[3:])
++            self._images[key] = img
++        return self._images[key]
++
++
+ # ── mountains read off the drawing ──────────────────────────────────────────
+ #
+ # The mountains of the General tileset (Route 116, Verdanturf, ...) are drawn
+@@ -707,7 +856,7 @@
+     for lid, e in layouts.items():
+         if lid in alternates:
+             continue
+-        if e.get("primary_tileset") != "gTileset_General":
++        if e.get("primary_tileset") != "gTileset_General" and lid not in FRLG_LAYOUTS:
+             continue
+         path = os.path.join(root, e["blockdata_filepath"])
+         if not os.path.exists(path):
+@@ -716,7 +865,8 @@
+         ms = [v & 0x3FF for v in struct.unpack("<%dH" % (len(raw) // 2), raw)]
+         a = alias_of(lid)
+         if a:
+-            ms = [a[0].get(m, m) for m in ms]
++            # (a FireRed map's tile with no twin: its own, alien - WJ K7)
++            ms = [a[0].get(m, FRLG_OWN + m if lid in FRLG_LAYOUTS else m) for m in ms]
+         n = sum(1 for m in ms if m in ROCK_TILES)
+         if n and lid in outdoor:
+             blocks[lid] = ms
+@@ -4199,7 +4349,9 @@
+                 # the console's own tile there (alias_of), cut as its twin is
+                 m = art.own_metatile(x, y) if hasattr(art, "own_metatile") else m
+                 ground = None if ground is None else own_id(lid, ground)
+-                key = (art.primary if m < 512 else art.secondary, m, tuple(mask))
++                own_ts = getattr(art, "own_tilesets", None)     # (WJ K7: a FireRed map's, split at 640)
++                key = ((own_ts[0] if m < 640 else own_ts[1]) if own_ts else
++                       art.primary if m < 512 else art.secondary, m, tuple(mask))
+                 if key not in variants:
+                     variants[key] = (len(variants), index[lid])
+                 k = variants[key][0]
 diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/kanto_specs.py b/3ds_port/scripts/kanto_specs.py
 --- a/3ds_port/scripts/kanto_specs.py	1969-12-31 18:00:00.000000000 -0600
-+++ b/3ds_port/scripts/kanto_specs.py	2026-12-09 15:49:25.516918108 -0600
-@@ -0,0 +1,415 @@
++++ b/3ds_port/scripts/kanto_specs.py	2026-12-09 17:08:33.687128042 -0600
+@@ -0,0 +1,433 @@
 +"""Project ARIA K7: Kanto (FireRed layouts) in 3D. Specs added to voxel_building_specs.SPECS.
 +
 +Interiors: every FireRed indoor layout gets its room's shell (back wall + side walls, voxel_building_specs.room_shell),
@@ -478,8 +682,15 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/kanto_s
 +#   BAY_CAPSULES   Shipyard 1F's capsule (40 px) and the nose in front of it (12 px), as on B1F and B2F.
 +#   BAY_ROBOTS     Shipyard 1F's robot arm with its console (24 px), as on 1F, B1F, B2F.
 +#   BAY_TABLES     Shipyard 1F's tables (6 px); BAY_DESKS its desks with their computers (desk_n, 10 px).
-+# Left flat as the hideout leaves them (no piece stands on those tiles anywhere): the stools (21d), a computer
-+# without its desk's other half (241 over 249 alone), the glass pods (3e9 over 3e8).
++# What the hideout leaves flat (no Emerald 3DS piece stands on those tiles anywhere) stands too, owner
++# 2026-12-09 "Stand them up anyway" - no reference, so each as the nearest Emerald 3DS piece of its kind:
++#   BAY_PODS       the glass pods (3e9 over 3e8, standing on the 3e8 cell): turned, as Mauville Gym's coils
++#                  (a thing one cell wide, its head on the cell above; the coil 22 px over a 29 px drawing, the
++#                  pod 17 over its 24).
++#   BAY_STOOLS     the stools (21d): turned, 6 px, the Centers' stools' height. They stand on cells the player
++#                  walks on - Emerald 3DS leaves such stools drawn (Lilycove's store, the Day Care): shown to the
++#                  owner so.
++#   BAY_COMPUTERS  a computer without its desk's other half (241 over 249 alone): the left half of desk_n.
 +# Colours: AQUA_FLOOR, AQUA_SEE and SHIPYARD_FLOOR through the bay's palettes, each the same palette entry
 +# (the hideout's 526ad5 is drawn nowhere in the bay).
 +BAY_FLOOR = ("5a5262", "4a4152", "cdc5de", "39394a", "5a4a6a", "625273", "7b7b8b", "62dede", "6aeeee")
@@ -490,11 +701,16 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/kanto_s
 +BAY_ROBOTS = ((15, 0), (33, 0))                                   # 253 254 over 25b 25c, 263 264, 26b 26c
 +BAY_TABLES = ((23, 16), (25, 16), (24, 31))                       # 20c 20d over 214 215
 +BAY_DESKS = ((28, 15), (27, 30))                                  # 241 242 over 249 24a
++BAY_PODS = tuple((x, y) for y in (7, 21, 25) for x in (22, 23, 26, 27))   # 3e9 over 3e8
++BAY_STOOLS = ((21, 17), (29, 17), (22, 32), (28, 32))              # 21d
++BAY_COMPUTERS = ((21, 15), (22, 30))                               # 241 over 249, no desk half beside it
 +# the tiles each stands on, checked against the layout (a map changed under them fails the build)
 +BAY_TILES = ([(x, y, 0x288) for (x, y) in BAY_TANKS] + [(x, y, 0x22b) for (x, y) in BAY_CAPSULES]
 +             + [(x + 1, y + 5, 0x255) for (x, y) in BAY_CAPSULES] + [(x, y, 0x253) for (x, y) in BAY_ROBOTS]
 +             + [(x, y, 0x20c) for (x, y) in BAY_TABLES] + [(x, y, 0x241) for (x, y) in BAY_DESKS]
-+             + [(x + 1, y + 1, 0x24a) for (x, y) in BAY_DESKS])
++             + [(x + 1, y + 1, 0x24a) for (x, y) in BAY_DESKS] + [(x, y, 0x3e9) for (x, y) in BAY_PODS]
++             + [(x, y + 1, 0x3e8) for (x, y) in BAY_PODS] + [(x, y, 0x21d) for (x, y) in BAY_STOOLS]
++             + [(x, y, 0x241) for (x, y) in BAY_COMPUTERS] + [(x, y + 1, 0x249) for (x, y) in BAY_COMPUTERS])
 +BAY_MAP = """
 +##################################################
 +#####################.############################
@@ -556,6 +772,12 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/kanto_s
 +            for (x, y) in BAY_ROBOTS]
 +    out += [piece("table_%d_%d" % (x, y), [(x * 16, y * 16, x * 16 + 32, y * 16 + 32)], 6, leave=fl, solid=True)
 +            for (x, y) in BAY_TABLES]
++    out += [piece("stool_%d_%d" % (x, y), [(x * 16, y * 16 + 1, x * 16 + 16, y * 16 + 15)], 6, round="lathe",
++                  leave=BAY_FLOOR) for (x, y) in BAY_STOOLS]
++    out += [piece("computer_%d_%d" % (x, y), [(x * 16, y * 16 + 2, x * 16 + 16, y * 16 + 33)], 10, leave=fl,
++                  solid=True) for (x, y) in BAY_COMPUTERS]
++    out += [piece("pod_%d_%d" % (x, y), [(x * 16, y * 16 + 8, x * 16 + 16, y * 16 + 32)], 17, round="lathe",
++                  leave=BAY_FLOOR) for (x, y) in BAY_PODS]
 +    out += [piece("desk_n_%d_%d" % (x, y), [(x * 16, y * 16 + 2, x * 16 + 32, y * 16 + 33)], 10, leave=fl,
 +                  solid=True, side=(x * 16 + 18, y * 16 + 14, x * 16 + 30, y * 16 + 24))
 +            for (x, y) in BAY_DESKS]

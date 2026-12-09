@@ -128,8 +128,10 @@ Owner's handoff list for the Kanto expansion. To hand work to any AI, say:
         walls; `BAY_MAP` is the bay read as `AQUA_MAPS` reads those tiles), railings round the four tanks 12 px with
         the floor and the fluid seen through them (the west ones 15 px, as the hideout's), the tanks with pipes 20 px
         (`AQUA_TANKS`), the Shipyard's capsule (40) + its nose (12), robot console (24), tables (6), desks (10).
-        Left flat, as the hideout leaves them: the stools, the two computers without a desk half, the glass pods
-        (**owner 2026-12-09: "Stand them up anyway"** - next: models for them, pictures to the owner first).
+        What the hideout leaves flat stands too (**owner 2026-12-09: "Stand them up anyway", then "All three as
+        shown"** from in-game pictures; no reference, each as the nearest Emerald 3DS piece): the glass pods turned
+        17 px like Mauville Gym's coils, the stools turned 6 px like the Centers' (you walk on their cells, so a
+        stool shows at your feet - the owner saw that and picked it), each lone computer the desk's left half.
         Colours: `AQUA_FLOOR`/`AQUA_SEE`/`SHIPYARD_FLOOR` through the bay's palettes. `--verify`: 0 px off the
         drawing; 13 lint faults allowed with reasons in `assets/voxel/interior_lint_allow.toml` (all the bay's
         palettes: the same pixels pass in the hideout's colours). The generator's page limit is raised from the
@@ -145,7 +147,18 @@ Owner's handoff list for the Kanto expansion. To hand work to any AI, say:
         mountain solver (gen_voxel_relief.py reads General rock by its colours and tiles; FireRed's rock has to be
         read as its General twin). Caves: Emerald 3DS only raises caves drawn in the outdoor mountain rock (Meteor
         Falls 1F_1R, Rusturf Tunnel are in relief.bin); Granite Cave and Victory Road (cave tiles) stay flat, and so
-        would every Kanto cave. **Owner: "Raise cave walls anyway"** - no reference, so ask him how before building.
+        would every Kanto cave. **Owner: "Raise cave walls anyway"**, then how: **"Like Meteor Falls"** - each
+        cave's rock read as a mountain with the same FireRed reader, after the outdoor mountains.
+        **WIP (2026-12-09):** `gen_voxel_relief.py` (in k7_kanto.patch) reads a FireRed map named in env
+        `KANTO_DRAWN` as a General map: `frlg_twins` matches each FireRed rock tile to the General rock tile drawn
+        most like it (FireRed's rock colours as the General's, `FRLG_ROCK`; the same metatile number while it is
+        within 10% of the best; `FRLG_TWIN_FIX` 0a9 -> 0a7, the cave mouth); `FrlgArt` draws the twins as the
+        General does and every other tile as its own (never read as rock); the export writes its own tiles back.
+        Inert without `KANTO_DRAWN`. First run, Route 4 alone (`KANTO_DRAWN=LAYOUT_ROUTE4 VOXEL_RELIEF_CACHE=DIR
+        gen_voxel_relief.py --layouts LAYOUT_ROUTE4 --preview DIR --at 30,8`, 2.5 min with the cache): 13
+        terraces, -8..48 px, cliffs and the Mt. Moon mouth in its face, FireRed's own drawing on them. Left: a
+        stretched strip along the map's south edge; then export, splice into relief.bin, test in the game, the
+        other maps (Route 3 next door), then the caves.
 
 ## Also open on the 3D side (branch `deluxe-3d`, see docs/DELUXE_WORK_QUEUE.md)
 - **DLX-28 furniture in every house 3D** — mostly done 2026-11-13 (session 019khs4X), checked in game: Dewford hall
