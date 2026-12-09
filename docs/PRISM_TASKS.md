@@ -645,3 +645,11 @@ own Gen 4/5-style art), asked whether the back pictures stay Showdown's (picture
   round the crown, back half behind it, front half over the forehead); glasses_up (Scott), bowtie_right, wider_beret
   (Noland), spenser_back_arm. Game pictures moved to the middle of Mauville (whole city drawn, no sky):
   tests/t_d26.txt. Quinty Plump taken out of the review (asked whether out of the game too).
+- 2026-12-08 round (day-26 boxes): players_bw.py swap(center=True) - the new head's middle over the feet (bottom 6
+  rows, rod colours left out), for Brendan's fishing frames 0-3 and May/Leaf's 8-9; the rod's tip above the head comes
+  back where nothing covers it; off-line red pixels (Lyra's hair tie) dropped in those frames. people_edits.py day-26
+  block: Woman 4 hair in fewer, closer blondes; face_side_fill (headset outline bits, Woman 5's side hole; run before
+  slit_eyes); helmet_back_line (Cycling M from behind: the rim line no wider than the helmet, the second black row his
+  hair); glasses_right (Scott); Contest judge back to day 25's tie; noland_look (Emerald-like: big flat red beret 1 px
+  over each side, blue bib over the white shirt). Test tools/prism/tests/t_d27.txt. Quinty Plump: unused in every
+  branch's maps - nothing to remove.

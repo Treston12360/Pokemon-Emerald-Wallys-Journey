@@ -93,7 +93,7 @@ def body_top(f, who):
     return min(ys) if ys else f.getbbox()[1]
 
 
-def swap(body, who, hb, head, d, rod=False, align=False):
+def swap(body, who, hb, head, d, rod=False, align=False, center=False):
     """put head (a 32x32 stand frame: (image, top, height)) on body (any size) facing d, chin on the old chin"""
     img, ht, hh = head
     w, hgt = body.size
@@ -129,7 +129,14 @@ def swap(body, who, hb, head, d, rod=False, align=False):
     hp = img.load()
     hxs = [x for y in range(ht, ht + hh) for x in range(32) if hp[x, y][3]]
     hx0, hx1 = min(hxs), max(hxs)
-    if d == 'W' and (rod or align) and who == 'lyra':
+    if center:
+        # day 26 ("top and bottom of body dont line up", "body is off centered"): the head's middle over his feet's
+        feet = [x for y in range(max(0, hgt - 1), max(0, hgt - 12), -1) for x in range(w) if px[x, y][3]]
+        fy = max(y for y in range(hgt) for x in range(w) if px[x, y][3])
+        feet = [x for y in range(fy - 5, fy + 1) for x in range(w) if px[x, y][3] and px[x, y][:3] not in (
+            hexc('c83838'), hexc('f86860'), hexc('c03838'), hexc('f06848'))]
+        dx = int(round((min(feet) + max(feet)) / 2.0 - (hx0 + hx1) / 2.0))
+    elif d == 'W' and (rod or align) and who == 'lyra':
         # fishing, the girls (day 25, Green Fish "this sprite is not even"): Lyra's pigtails stick out behind her, so
         # backs together put the head too far back - the middle of the new head's top over the middle of her hat
         sx = [x for x, y in seeds]
@@ -230,12 +237,17 @@ def swap(body, who, hb, head, d, rod=False, align=False):
             if (q[0] < a or q[0] > b) and (p[:3] in reds or (p[:3] in darks and any(
                     (q[0] + ex, q[1] + ey) in old and old[(q[0] + ex, q[1] + ey)][:3] in reds
                     for ex, ey in ((1, 0), (-1, 0), (0, 1), (0, -1))))):
+                if center and len(pts) >= 3 and abs(-(q[0] - mx) * uy + (q[1] - my) * ux) > 1.5:
+                    continue                          # (day 26: off the rod's line - a hair tie, not the rod)
                 keep[q] = p
         for q, p in keep.items():
             if d != 'N' or not px[q][3]:
                 px[q] = p
         for q, p in fill:
             if 0 <= q[0] < w and 0 <= q[1] < hgt and not px[q][3]:
+                px[q] = p
+        for q, p in old.items():                      # the rod's tip above his head, where nothing covers it
+            if q[1] < top and p[:3] in reds and not px[q][3]:
                 px[q] = p
     return out
 
@@ -517,7 +529,7 @@ def build(repo):
         table, low = CLOTHES[who]
 
         def S(f, d, kind=''):
-            g = swap(f, b, hb, H[d], d, rod=(kind == 'rod'), align=(kind == 'align'))
+            g = swap(f, b, hb, H[d], d, rod=kind in ('rod', 'rodc'), align=(kind == 'align'), center=kind in ('center', 'rodc'))
             top = body_top(f, b) + hb
             lo = None
             if low:
@@ -550,7 +562,14 @@ def build(repo):
         m['field_move'][:3] = [ball_frame(st['S'], k) for k in range(3)]
         m['field_move'][3:] = [drop_floating(f) for f in m['field_move'][3:]]      # day 25: "these 2 need fixed"
         if who != 'red':                              # (Red's fishing: "all good", day 25)
-            m['fishing'][:2] = [raise_rod(S(f, 'W', 'align'), k) for k, f in enumerate(B['fishing'][:2])]
+            m['fishing'][:2] = [raise_rod(S(f, 'W', 'center' if who == 'brendan' else 'align'), k)
+                                for k, f in enumerate(B['fishing'][:2])]
+            # day 26: Brendan's casting frames and the girls' facing-you ones "body is off centered" - head over feet
+            fix = (2, 3) if who == 'brendan' else (8, 9)
+            for i in fix:
+                m['fishing'][i] = S(B['fishing'][i], 'WWWWNNNNSSSS'[i], 'rodc')
+                if who != 'brendan':                  # a red hair-tie pixel of Lyra's left out beside the hat
+                    m['fishing'][i] = drop_floating(m['fishing'][i], keep=4)
         m['watering'] = [watering(st[d], d, k) for d in 'SNW' for k in (0, 1)]
         m['decorating'] = [decorating(st['W'])]
         sv = {'S': m['surfing'][0], 'N': m['surfing'][2], 'W': m['surfing'][4]}

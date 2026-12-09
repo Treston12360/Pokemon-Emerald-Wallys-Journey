@@ -2534,3 +2534,12 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   "try and fix this differently"; Scott "glasses look to be falling off, put in the middle of his face."; Spenser "remove
   this arm" (from behind); Noland "make the hat wider."; Contest judge "move bowtie to the right a little to make it
   more in the middle.".
+- 2026-12-08 19:37 (Project Prism) Brennan, day-26 review: "overlook the review". Answer z1 B: Quinty Plump out of the
+  game too (he is placed by no map or script on any branch, so players never see him; his data entry stays so other
+  sprite numbers and old saves don't shift; out of Prism's lists for good). Boxes: Brendan fishing "top and bottom of
+  body dont line up" and in the game "body off centered"; May and Leaf fishing (facing you) "body is off centered";
+  Green Fish "body looks off"; Woman 4 "not all hair is same collor, fix it." and "this needs to be fixed." (by her
+  cheek); Woman 5 "this needs to be filled in" (side view); Cycling triathlete M "dont like this" / "dont like this the
+  black line" (from behind); Scott "glasses are still to far to the left needs to be more centered on face."; Contest
+  judge "the tie is too bulky i like the before tie"; Noland "reference the original sprite, this just doesnt look like
+  him and needs fixing.".
