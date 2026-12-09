@@ -93,7 +93,7 @@ def body_top(f, who):
     return min(ys) if ys else f.getbbox()[1]
 
 
-def swap(body, who, hb, head, d, rod=False):
+def swap(body, who, hb, head, d, rod=False, align=False):
     """put head (a 32x32 stand frame: (image, top, height)) on body (any size) facing d, chin on the old chin"""
     img, ht, hh = head
     w, hgt = body.size
@@ -129,7 +129,13 @@ def swap(body, who, hb, head, d, rod=False):
     hp = img.load()
     hxs = [x for y in range(ht, ht + hh) for x in range(32) if hp[x, y][3]]
     hx0, hx1 = min(hxs), max(hxs)
-    if d == 'W':                                      # facing left: the backs of the heads together
+    if d == 'W' and (rod or align) and who == 'lyra':
+        # fishing, the girls (day 25, Green Fish "this sprite is not even"): Lyra's pigtails stick out behind her, so
+        # backs together put the head too far back - the middle of the new head's top over the middle of her hat
+        sx = [x for x, y in seeds]
+        top4 = [x for y in range(ht, ht + 4) for x in range(32) if hp[x, y][3]]
+        dx = int(round((min(sx) + max(sx)) / 2.0 - (min(top4) + max(top4)) / 2.0))
+    elif d == 'W':                                    # facing left: the backs of the heads together
         dx = ox1 - hx1
     else:
         dx = int(round((ox0 + ox1) / 2.0 - (hx0 + hx1) / 2.0))
@@ -371,8 +377,9 @@ BOX = {'o': '#000000', 'r': '#D84838', 'l': '#F08060', 'd': '#902820', 'y': '#F8
 def decorating(stand_w):
     f = stand_w.copy()
     bb = f.getbbox()
-    # 'bring box closer to sprite' (Brennan 2026-12-08): held against him, over his hands
-    stamp(f, bb[0] - 1, bb[1] + 15, ['oooooo', 'ollllo', 'orryro', 'orryro', 'oddddo', 'oooooo'], BOX)
+    # 'bring box closer to sprite' (Brennan 2026-12-08): held against him, over his hands; day 25 "to far into face":
+    # two rows lower and one further out, under his chin
+    stamp(f, bb[0] - 2, bb[1] + 17, ['oooooo', 'ollllo', 'orryro', 'orryro', 'oddddo', 'oooooo'], BOX)
     return f
 
 
@@ -410,6 +417,77 @@ def ball_frame(stand, k):
     return f
 
 
+def drop_floating(f, keep=25):
+    """pieces of the old body left floating after the head swap (an arm's outline with its inside gone): every group
+    of pixels not touching the rest and smaller than `keep` goes"""
+    px = f.load()
+    w, h = f.size
+    seen = set()
+    groups = []
+    for y in range(h):
+        for x in range(w):
+            if px[x, y][3] and (x, y) not in seen:
+                g, st = [], [(x, y)]
+                seen.add((x, y))
+                while st:
+                    q = st.pop()
+                    g.append(q)
+                    for ex in (-1, 0, 1):
+                        for ey in (-1, 0, 1):
+                            r = (q[0] + ex, q[1] + ey)
+                            if 0 <= r[0] < w and 0 <= r[1] < h and r not in seen and px[r][3]:
+                                seen.add(r)
+                                st.append(r)
+                groups.append(g)
+    big = max(groups, key=len) if groups else []
+    for g in groups:
+        if g is not big and len(g) < keep:
+            for q in g:
+                px[q] = (0, 0, 0, 0)
+    return f
+
+
+ROD = {'L': '#F06848', 'D': '#384040'}
+
+
+def raise_rod(f, k, light='#F06848', dark='#384040'):
+    """fishing frames 0 and 1 facing west (Brennan 2026-12-08 day 25, Brendan, May, Leaf: "need fixed"): the rod raised
+    behind his head as in Emerald's frames - 0 leaning back up and to the right, 1 nearly straight up - in place of the
+    short stub the HeartGold/SoulSilver body shows; drawn behind the head (only where nothing is), dark under it"""
+    g = f.copy()
+    px = g.load()
+    w, h = g.size
+    bb = g.getbbox()
+    top = bb[1]
+    reds = {hexc(c) for c in ('c83838', 'f86860', 'c03838', 'f06848', 'd2524a', 'ff7262', '784040', '384040')}
+    rows = [y for y in range(top, top + 12)]
+    hr = max(x for y in rows for x in range(w) if px[x, y][3] and px[x, y][:3] not in reds)
+    for y in range(0, top + 6):                      # the old stub, out past the back of the head
+        for x in range(hr - 1, w):
+            if px[x, y][3] and px[x, y][:3] in reds:
+                px[x, y] = (0, 0, 0, 0)
+    ax, ay = hr - 3, top + 7
+    vx, vy = ((11, -8), (4, -9))[k]
+    n = math.hypot(vx, vy)
+    vx, vy = vx / n, vy / n
+    t, out = 0.0, 0
+    last = None
+    while out < (13 if k == 0 else 11) and t < 40:
+        q = (int(round(ax + t * vx)), int(round(ay + t * vy)))
+        t += 0.5
+        if q == last or not (0 <= q[0] < w and 0 <= q[1] < h):
+            continue
+        last = q
+        if px[q][3] and not (px[q][:3] in (hexc(light), hexc(dark))):
+            continue
+        out += 1
+        px[q] = hexc(light) + (255,)
+        d = (q[0], q[1] + 1) if k == 0 else (q[0] + 1, q[1])
+        if 0 <= d[1] < h and 0 <= d[0] < w and not px[d][3]:
+            px[d] = hexc(dark) + (255,)
+    return g
+
+
 SEEKER = {'o': '#000000', 'g': '#A8A8B8', 'd': '#585868', 's': '#58C8F8', 'L': '#F8F8A0'}
 
 
@@ -439,7 +517,7 @@ def build(repo):
         table, low = CLOTHES[who]
 
         def S(f, d, kind=''):
-            g = swap(f, b, hb, H[d], d, rod=(kind == 'rod'))
+            g = swap(f, b, hb, H[d], d, rod=(kind == 'rod'), align=(kind == 'align'))
             top = body_top(f, b) + hb
             lo = None
             if low:
@@ -470,6 +548,9 @@ def build(repo):
         m['fishing'] = [S(f, d, 'rod') for f, d in zip(B['fishing'], 'WWWWNNNNSSSS')]
         st = {'S': m['normal'][0], 'N': m['normal'][1], 'W': m['normal'][2]}
         m['field_move'][:3] = [ball_frame(st['S'], k) for k in range(3)]
+        m['field_move'][3:] = [drop_floating(f) for f in m['field_move'][3:]]      # day 25: "these 2 need fixed"
+        if who != 'red':                              # (Red's fishing: "all good", day 25)
+            m['fishing'][:2] = [raise_rod(S(f, 'W', 'align'), k) for k, f in enumerate(B['fishing'][:2])]
         m['watering'] = [watering(st[d], d, k) for d in 'SNW' for k in (0, 1)]
         m['decorating'] = [decorating(st['W'])]
         sv = {'S': m['surfing'][0], 'N': m['surfing'][2], 'W': m['surfing'][4]}

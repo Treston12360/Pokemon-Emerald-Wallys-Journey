@@ -634,3 +634,14 @@ own Gen 4/5-style art), asked whether the back pictures stay Showdown's (picture
   Checked in game (tests/t_d25.txt, t_d25w.txt, t_d24.txt; ~30 warm-up shots per map): Brendan and May fishing on Route
   117, May walking/running, Mauville, Mauville PC, Lilycove rooftop. Day-25 review: question on Woman 1's hair (her
   day-24 answer said white, her later gallery box dirty blonde).
+- 2026-12-08 round (day-25 boxes): every sprite without a box is finished (Brennan: "remove any sprites that dont have
+  red boxes as they are all complete and good to go"); the day-26 review shows only the boxed ones. players_bw.py:
+  raise_rod (fishing frames 0-1 for Brendan/May/Leaf: the rod raised behind the head at Emerald's angles in place of
+  the HGSS stub; Red's left as he OK'd it), swap align (girls' fishing to the side: the head centred on the hat, not
+  backs together - Lyra's pigtails pushed it back), drop_floating (field move 3-4: leftover pieces of the old body),
+  decorating box lower. people_edits.py day-25 block: Woman 4/5 headset as a sentinel colour peeled off her edge and
+  filled from its neighbours, slit_eyes (black 1x2 slits as Emerald's), Woman 4 dirty blonde; Link receptionist's last
+  brown; back_hair_dark (Black Belt from behind); helmet as a half circle; straw_hat (bug catchers: an oval brim ring
+  round the crown, back half behind it, front half over the forehead); glasses_up (Scott), bowtie_right, wider_beret
+  (Noland), spenser_back_arm. Game pictures moved to the middle of Mauville (whole city drawn, no sky):
+  tests/t_d26.txt. Quinty Plump taken out of the review (asked whether out of the game too).

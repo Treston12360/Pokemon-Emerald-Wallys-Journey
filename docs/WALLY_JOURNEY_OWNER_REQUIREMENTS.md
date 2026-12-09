@@ -2520,3 +2520,17 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   back"; Blaine "hands need to be down by side." / "hands need to be down at his sides like the other frames"; GBA kid
   "make GBA cube wider as if hes playing it, reference original sprite."; Boy 1 "needs to be guy"; Contest judge "needs
   red bowtie."; Prof. Oak "fix hair, fix sprite doesnt look right, use old for reference.".
+- 2026-12-08 18:57 (Project Prism) Brennan, day-25 review: "overlook review, remove any sprites that dont have red
+  boxes as they are all complete and good to go. if they have a red box or needs a fix keep those in the review." So
+  every sprite without a red box is finished, and reviews from day 26 show only the sprites still being fixed. Answer
+  z1 B: Woman 1 stays dirty blonde. Notes: "when doing these, have to make sure the background and everything is shown
+  and no blue sky showing" (game pictures); "all good here, just remove quinty plump for good." and on his tile "remove
+  this one completely." (taken out of the review; day 26 asks whether out of the game too); the rest "all good" apart
+  from the boxes. Boxes: Brendan field move frames 3-4 "these 2 need fixed", fishing frames 0-1 "need fixed" (Brendan,
+  May, Leaf), decorating "to far into face"; Green Fish "this sprite is not even"; Woman 4 "dirty blonde" and Woman 4/5
+  "eyes need to be fixed, you made them brown, they need to be black up and down slits, reference old sprite with this,
+  the headphone is still on the front of her face needs removed"; Link receptionist "bottom hair is brown needs to be
+  green"; Black Belt "bottom of hair needs to be brown like the top"; cyclists "try making this more round"; bug catchers
+  "try and fix this differently"; Scott "glasses look to be falling off, put in the middle of his face."; Spenser "remove
+  this arm" (from behind); Noland "make the hat wider."; Contest judge "move bowtie to the right a little to make it
+  more in the middle.".

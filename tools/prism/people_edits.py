@@ -1271,7 +1271,7 @@ def helmet(colour, light, dark, stripe):
                 c0 = (xa + xb) / 2.0
                 half = min((xb - xa) / 2.0, (fx1 - fx0) / 2.0)
                 xa, xb = int(round(c0 - half)), int(round(c0 + half))
-            h = max(6, min(9, rim - top))
+            h = max(6, min(9, rim - top, int(round((xb - xa) / 2.0 + 1))))   # day 25 "more round": as tall as half wide
             yt = rim - h
             # take off the hair above the helmet and beside it (above the rim)
             for y in range(0, rim):
@@ -1282,8 +1282,8 @@ def helmet(colour, light, dark, stripe):
             c = (xa + xb) / 2.0
             for k, y in enumerate(range(yt, rim + 1)):
                 t = (rim - y) / float(h)                      # 1 at the top, 0 at the rim
-                half = w * (1 - t ** 2.2) ** 0.5
-                half = max(half, w * 0.45)
+                half = w * max(0.0, 1 - t ** 2) ** 0.5                   # a half circle (day 25 "try making this more round")
+                half = max(half, 1.5)
                 a, b = int(round(c - half)), int(round(c + half))
                 for x in range(a, b + 1):
                     if y == yt or x in (a, b) or y == rim:
@@ -2074,6 +2074,258 @@ DRAWN.update({
     'ContestJudge': chain(slick_right, bowtie), 'Blaine': chain(even_heads, mirror_s_arms), 'GBAKid': wide_gba,
     'Spenser': chain(spenser, spenser_hand_on_top), 'RooftopSaleWoman': chain(apron(), long_hair_back2),
     'TrainerTowerDude': long_hair_back2,
+})
+
+
+
+# --- day 25: Brennan 2026-12-08 18:57, his red boxes on the day-25 review ("overlook review"); each rule quotes him ---
+SENT = '#FF00FF'                                     # a headset pixel to be filled from what is around it
+HEADSET = ['70b8c8', 'd85060', 'd0c8e8', '383838']
+W5 = COLOURS['Woman5']
+# Woman 4: "dirty blonde" and both: "the headphone is still on the front of her face needs removed"
+head17 = lambda x, y, fi, bb: y < bb[1] + 17          # her head down to the chin (the headset's cord too)
+COLOURS['Woman4'] = [R(head17, HEADSET, [SENT] * 4),
+                     R('top', ['e8e8f8', 'a8a8d8', '484868'], [D_MAIN, D_DARK, D_DARKEST]),
+                     R('top', ['684838', '472c23', '302828'], [D_MAIN, D_DARK, D_DARKEST])] + COLOURS['Woman4'][1:]
+COLOURS['Woman5'] = [W5[0], R(head17, HEADSET, [SENT] * 4),
+                     R('top', ['e8e8f8', 'a8a8d8', '484868'], ['#784040', '#583010', '#481818']), W5[2]] + W5[3:]
+# Link receptionist "bottom hair is brown needs to be green": the last brown in her hair
+COLOURS['LinkReceptionist'] = [R('top', ['cf9265', 'a86e48', '8a5a38'], ['#90D890', '#40A048', '#287030'])] + \
+    COLOURS['LinkReceptionist']
+
+
+def fill_sentinel(frames):
+    """the headset's pixels take the colour of what is next to them (her hair, her face, her shirt), from the outside
+    in; one with only background round it goes"""
+    sent = hexc(SENT)
+    for f in frames:
+        px = f.load()
+        peeled = []
+        while True:                                   # the ear cups and cord at her edge go (outlined again below)
+            edge = [(x, y) for y in range(32) for x in range(32) if px[x, y][3] and px[x, y][:3] == sent and any(
+                not (0 <= x + dx < 32 and 0 <= y + dy < 32) or not px[x + dx, y + dy][3] or
+                (px[x + dx, y + dy][:3] == (0, 0, 0) and any(not (0 <= x + dx + ex < 32 and 0 <= y + dy + ey < 32) or
+                 not px[x + dx + ex, y + dy + ey][3] for ex, ey in ((1, 0), (-1, 0), (0, 1), (0, -1))))
+                for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))]
+            if not edge:
+                break
+            for q in edge:
+                px[q] = (0, 0, 0, 0)
+                peeled.append(q)
+        for y in range(32):                           # outline pixels left standing alone out there go too
+            for x in range(32):
+                if px[x, y][3] and px[x, y][:3] == (0, 0, 0) and any(abs(x - a) <= 1 and abs(y - b) <= 1 for a, b in peeled):
+                    if not any(0 <= x + dx < 32 and 0 <= y + dy < 32 and px[x + dx, y + dy][3] and
+                               px[x + dx, y + dy][:3] not in ((0, 0, 0), sent) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                        px[x, y] = (0, 0, 0, 0)
+        reoutline(f, near=lambda x, y: any(abs(x - a) <= 1 and abs(y - b) <= 1 for a, b in peeled))
+        for _ in range(12):
+            todo = [(x, y) for y in range(32) for x in range(32) if px[x, y][3] and px[x, y][:3] == sent]
+            if not todo:
+                break
+            src = f.copy().load()
+            for x, y in todo:
+                nb = [src[x + dx, y + dy][:3] for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))
+                      if 0 <= x + dx < 32 and 0 <= y + dy < 32 and src[x + dx, y + dy][3]
+                      and src[x + dx, y + dy][:3] not in (sent, (0, 0, 0))]
+                if nb:
+                    px[x, y] = max(set(nb), key=nb.count) + (255,)
+        for x, y in [(x, y) for y in range(32) for x in range(32) if px[x, y][3] and px[x, y][:3] == sent]:
+            px[x, y] = (0, 0, 0, 0)
+    return frames
+
+
+def slit_eyes(frames):
+    """Woman 4 and 5 "eyes need to be fixed, you made them brown, they need to be black up and down slits, reference old
+    sprite with this": her eye rows are face again, with a black slit 1 wide and 2 tall for each eye (two from the
+    front, one from the side), as Emerald's"""
+    sk = hexc('#F8D0B8')
+    for i, f in enumerate(frames):
+        d = DIRS[i]
+        if d == 1:
+            continue
+        px = f.load()
+        ft = face_top(f) if d == 0 else next((y for y in range(32) if sum(
+            1 for x in range(32) if px[x, y][3] and px[x, y][:3] in SKIN) >= 2), None)
+        if ft is None:
+            continue
+        xs = [x for x in range(32) if px[x, ft + 2][3] and px[x, ft + 2][:3] in SKIN]
+        if not xs:
+            continue
+        x0, x1 = xs[0], xs[-1]
+        for y in (ft, ft + 1):
+            for x in range(x0 + 1, x1):
+                if px[x, y][3] and px[x, y][:3] not in SKIN:
+                    px[x, y] = sk + (255,)
+        for ex in ((x0 + 2, x1 - 2) if d == 0 else (x0 + 2,)):
+            for y in (ft, ft + 1):
+                px[ex, y] = (0, 0, 0, 255)
+    return frames
+
+
+def straw_hat(frames, light='#E8C858', mid='#C8A040', dark='#816522'):
+    """Bug catchers, day 25 "try and fix this differently" (day 24: "needs to be a straw hat that circles around the
+    head"): the brim is a ring round the crown - an oval 3 pixels wider than the hat each side, its back half behind
+    the crown and its front half over his forehead, outlined, light behind and darker at the front edge; the cap's peak
+    goes under it"""
+    hat = {hexc(h) for h in ('b89030', 'e8c858', '816522', 'f89828')}
+    for i, f in enumerate(frames):
+        top, split, x0, x1 = head_box(f)
+        px = f.load()
+        rows = [y for y in range(top, split) if sum(1 for x in range(32) if px[x, y][3] and px[x, y][:3] in hat) >= 8]
+        if not rows:
+            continue
+        crown = max(rows, key=lambda y: sum(1 for x in range(32) if px[x, y][3] and px[x, y][:3] in hat))
+        xs = [x for x in range(32) if px[x, crown][3] and px[x, crown][:3] in hat]
+        cx = (xs[0] + xs[-1]) / 2.0
+        rx = (xs[-1] - xs[0]) / 2.0 + 3
+        cy = max(rows) - 1
+        ry = 1.6
+        inside = lambda x, y: ((x - cx) / (rx + 0.5)) ** 2 + ((y - cy) / (ry + 0.5)) ** 2 <= 1.0
+        src = f.copy().load()
+        for y in range(int(cy - ry - 2), int(cy + ry + 3)):
+            for x in range(32):
+                if not (0 <= y < 32) or not inside(x, y):
+                    continue
+                edge = not all(inside(x + dx, y + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+                if y < cy:                                       # the back of the brim: behind the crown
+                    if src[x, y][3] and src[x, y][:3] in hat:
+                        continue
+                    if src[x, y][3] and not edge and src[x, y][:3] != (0, 0, 0):
+                        continue
+                    c = OUT if edge else hexc(light)
+                else:
+                    c = OUT if edge else (hexc(dark) if not inside(x, y + 1) or y >= cy + ry - 0.5 else hexc(mid))
+                px[x, y] = c + (255,)
+    return frames
+
+
+def back_hair_dark(hair):
+    """Black belt from behind, day 25 "bottom of hair needs to be brown like the top": the black at the bottom of his hair
+    (inside his head, not its outline) is hair"""
+    def draw(frames):
+        for i, f in enumerate(frames):
+            if DIRS[i] != 1:
+                continue
+            top, split, x0, x1 = head_box(f)
+            px = f.load()
+            src = f.copy().load()
+            for y in range(top, split):
+                for x in range(1, 31):
+                    if src[x, y][3] and src[x, y][:3] == (0, 0, 0) and all(
+                            0 <= y + dy < 32 and src[x + dx, y + dy][3] for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                        px[x, y] = hexc(hair) + (255,)
+        return frames
+    return draw
+
+
+def glasses_up(frames):
+    """Scott "glasses look to be falling off, put in the middle of his face.": the glasses one row higher, over his eyes"""
+    for i, f in enumerate(frames):
+        if DIRS[i] == 1:
+            continue
+        px = f.load()
+        src = f.copy().load()
+        g = hexc('#101018')
+        pts = [(x, y) for y in range(32) for x in range(32) if src[x, y][3] and src[x, y][:3] == g]
+        if not pts:
+            continue
+        under = {}
+        for x, y in pts:
+            if (x, y + 1) not in pts:
+                under[(x, y)] = src[x, y - 1] if src[x, y - 1][:3] != g else (248, 208, 184, 255)
+        for x, y in pts:
+            px[x, y - 1] = src[x, y]
+        bottom = max(y for x, y in pts)
+        for x, y in pts:
+            if y == bottom or (x, y + 1) not in pts:
+                px[x, y] = hexc('#F8D0B8') + (255,) if src[x, y + 1][:3] in SKIN or src[x, y + 1][3] == 0 else src[x, y + 1]
+    return frames
+
+
+def bowtie_right(frames):
+    """Contest judge "move bowtie to the right a little to make it more in the middle.": one pixel to your right"""
+    red, dark = hexc('#D83030'), hexc('#901818')
+    for i, f in enumerate(frames):
+        if DIRS[i] != 0:
+            continue
+        px = f.load()
+        src = f.copy().load()
+        pts = [(x, y) for y in range(32) for x in range(32) if src[x, y][3] and src[x, y][:3] in (red, dark)]
+        if not pts:
+            continue
+        left = min(x for x, y in pts)
+        for x, y in sorted(pts, reverse=True):
+            px[x + 1, y] = src[x, y]
+        for y in {y for x, y in pts}:
+            row = [x for x, yy in pts if yy == y]
+            if min(row) == left:
+                px[left, y] = src[left - 1, y] if src[left - 1, y][3] else src[left + 1, y]
+    return frames
+
+
+def wider_beret(frames):
+    """Noland "make the hat wider.": the red beret one pixel wider each side, on every row but its top"""
+    beret = {hexc('#E85848'), hexc('#C83030'), hexc('#882020')}
+    for i, f in enumerate(frames):
+        px = f.load()
+        src = f.copy().load()
+        ys = [y for y in range(32) if any(src[x, y][3] and src[x, y][:3] in beret for x in range(32))]
+        if not ys:
+            continue
+        for y in ys[1:]:
+            xs = [x for x in range(32) if src[x, y][3] and src[x, y][:3] in beret]
+            a, b = xs[0], xs[-1]
+            for x, out_x in ((a, a - 1), (b, b + 1)):
+                if 0 <= out_x < 32:
+                    px[out_x, y] = hexc('#882020') + (255,)
+                if 0 <= 2 * out_x - x < 32 and (not src[2 * out_x - x, y][3] or src[2 * out_x - x, y][:3] == (0, 0, 0)
+                                                 or src[2 * out_x - x, y][:3] not in SKIN):
+                    px[2 * out_x - x, y] = (0, 0, 0, 255)
+        top = ys[0]
+        xs = [x for x in range(32) if px[x, top + 1][3] and px[x, top + 1][:3] in beret]
+        for x in range(xs[0], xs[-1] + 1):
+            if not px[x, top][3]:
+                px[x, top] = (0, 0, 0, 255)
+    return frames
+
+
+def spenser_back_arm(frames):
+    """Spenser from behind, day 25 "remove this arm": his left sleeve hanging down his back (his left hand is on the
+    cane) is his back's blue"""
+    back = hexc('#3A6898')
+    arm = {hexc('#5A8BBD'), hexc('#1E3E68'), hexc('#784040'), (0, 0, 0)}
+    for i, f in enumerate(frames):
+        if DIRS[i] != 1:
+            continue
+        px = f.load()
+        bb = f.getbbox()
+        mid = (bb[0] + bb[2]) // 2
+        body = [y for y in range(32) if px[mid, y][3] and px[mid, y][:3] in {back, hexc('#1E3E68')}]
+        if not body:
+            continue
+        y0 = min(body) + 1
+        src = f.copy().load()
+        for y in range(y0, max(body) + 1):
+            row = [x for x in range(32) if src[x, y][3] and src[x, y][:3] in (back, hexc('#5A8BBD'))]
+            if not row:
+                continue
+            for x in range(min(row), mid):
+                c = src[x, y]
+                if not c[3] or c[:3] not in arm:
+                    continue
+                if c[:3] == (0, 0, 0) and any(not src[x + dx, y + dy][3] for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                    continue
+                px[x, y] = back + (255,)
+    return frames
+
+
+DRAWN.update({
+    'Woman4': chain(fill_sentinel, hiding_visor, slit_eyes), 'Woman5': chain(fill_sentinel, hiding_visor, slit_eyes),
+    'BugCatcher': straw_hat, 'BugCatcherFrlg': straw_hat,
+    'BlackBelt': chain(DRAWN['BlackBelt'], back_hair_dark('#6A4024')),
+    'Scott': chain(DRAWN['Scott'], glasses_up), 'ContestJudge': chain(DRAWN['ContestJudge'], bowtie_right),
+    'Noland': chain(DRAWN['Noland'], wider_beret), 'Spenser': chain(DRAWN['Spenser'], spenser_back_arm),
 })
 
 
