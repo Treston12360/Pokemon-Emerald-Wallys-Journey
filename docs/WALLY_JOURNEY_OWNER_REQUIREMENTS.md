@@ -691,3 +691,10 @@ These are **wishlist items, not claims of implementation**. Adapt the design pri
   (DLX-23). Granite Cave keeps Gamma's own cave light (it is Gamma's one lit cave) unless he says otherwise.
 - 2026-12-09 (owner, by voice): make the rest of Kanto 3D - the ARIA chapter 12 map's machines (details in ARIA's
   own docs) and Kanto's mountains and cave cliffs ("let's get those 3D").
+- 2026-12-09 (owner, picked from pictures of the Five Island bay in 3D): **"Push it"** (the bay as Emerald 3DS
+  stands the Aqua Hideout's tiles). Then, for what Emerald 3DS leaves flat because it has no model for those tiles
+  anywhere (the bay's glass pods, stools, and computers without a desk half): **"Stand them up anyway"** (new
+  models with no reference - show pictures first). And for Kanto's caves, which Emerald 3DS would leave flat (it
+  only raises caves drawn with the outdoor mountain rock; Granite Cave and Victory Road are drawn with cave tiles,
+  as all of Kanto's caves are): **"Raise cave walls anyway"** (new design with no reference - ask him how before
+  building).

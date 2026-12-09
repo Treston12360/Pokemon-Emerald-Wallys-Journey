@@ -128,7 +128,8 @@ Owner's handoff list for the Kanto expansion. To hand work to any AI, say:
         walls; `BAY_MAP` is the bay read as `AQUA_MAPS` reads those tiles), railings round the four tanks 12 px with
         the floor and the fluid seen through them (the west ones 15 px, as the hideout's), the tanks with pipes 20 px
         (`AQUA_TANKS`), the Shipyard's capsule (40) + its nose (12), robot console (24), tables (6), desks (10).
-        Left flat, as the hideout leaves them: the stools, the two computers without a desk half, the glass pods.
+        Left flat, as the hideout leaves them: the stools, the two computers without a desk half, the glass pods
+        (**owner 2026-12-09: "Stand them up anyway"** - next: models for them, pictures to the owner first).
         Colours: `AQUA_FLOOR`/`AQUA_SEE`/`SHIPYARD_FLOOR` through the bay's palettes. `--verify`: 0 px off the
         drawing; 13 lint faults allowed with reasons in `assets/voxel/interior_lint_allow.toml` (all the bay's
         palettes: the same pixels pass in the hideout's colours). The generator's page limit is raised from the
@@ -139,6 +140,12 @@ Owner's handoff list for the Kanto expansion. To hand work to any AI, say:
       - **Not yet:** relief (Kanto's mountains, ledges and caves stay flat: voxel_cells reads FireRed's trees as
         cliffs, so the relief generator would raise every wood), signposts, rooms wider than 24 cells (S.S. Anne
         decks, big floors).
+      - **Next (owner 2026-12-09, "let's get those 3D"):** Kanto's mountains - about 45 outdoor maps carry FireRed
+        mountain rock (Routes 3, 4, 9, 10, 22, 23, 25, the Sevii Islands...); pilot on Route 4 through Emerald 3DS's
+        mountain solver (gen_voxel_relief.py reads General rock by its colours and tiles; FireRed's rock has to be
+        read as its General twin). Caves: Emerald 3DS only raises caves drawn in the outdoor mountain rock (Meteor
+        Falls 1F_1R, Rusturf Tunnel are in relief.bin); Granite Cave and Victory Road (cave tiles) stay flat, and so
+        would every Kanto cave. **Owner: "Raise cave walls anyway"** - no reference, so ask him how before building.
 
 ## Also open on the 3D side (branch `deluxe-3d`, see docs/DELUXE_WORK_QUEUE.md)
 - **DLX-28 furniture in every house 3D** — mostly done 2026-11-13 (session 019khs4X), checked in game: Dewford hall
