@@ -70,8 +70,11 @@ Tools now in the repo: `tools/kanto_visual_audit/` (README), `tools/gamma_lighti
 - With Gamma Lighting on, the black void between passages (Mt. Moon B1F, SS Anne 2F corridor) is dark blue in 3D;
   black with it off. Noted under DLX-29.
 - Pictures caught mid-load (grey transition squares, the previous map, people still dark from the fade-in):
-  16, 56, 60, 83, 129, 146, 194, 225, 228, 231, 236, 319, 360 - retaken with a longer wait (300-420 frames):
-  16 Celadon City, 56 Lost Cave entrance, 60 Lost Cave room 13 draw correctly; the rest are being retaken.
+  16, 56, 60, 83, 129, 146, 194, 225, 228, 231, 236, 319, 360 - all 13 retaken with a longer wait (300-420 frames):
+  every one draws correctly (people in their normal colours, right map, no transition squares). Four maps a lane
+  ran out of time on (404, 416-418) shot separately: fine. Final count: 419 of 419 pictures; the flagger's only
+  remaining marks are the white caves (DLX-29) and the look-alike rooms below. Pokémon Tower 6F/7F pictures in
+  the set are taken with the fix.
 - Pictures: `docs/kanto_mockups/audit_2026-12-09_pokemon_tower.png` (Tower fix), `docs/dlx_reports/2026-12-09/`
   (white caves).
 - "Same as the previous picture" flags are look-alike rooms (Lost Cave, SS Anne cabins, Trainer Tower floors, Tanoby
