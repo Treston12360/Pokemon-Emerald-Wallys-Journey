@@ -2833,6 +2833,168 @@ def open_coat(frames):
 DRAWN['Noland'] = chain(open_coat, grey_gloves)
 
 
+# --- day 31: Brennan 2026-12-08 21:37 ("overlook"), the day-30 boxes: new bases for Woman 4, Anabel, Tucker, Greta,
+# Lucy and Brandon (people_ow.py); their old colour rules and drawn parts were for the old bases, so they start over
+for _n in ('Woman4', 'Anabel', 'Tucker', 'Greta', 'Lucy', 'Brandon'):
+    COLOURS.pop(_n, None)
+    DRAWN.pop(_n, None)
+
+# Woman 4 on the HGSS woman: her olive hair (today's sprite) and a pink dress with a blue neckline (today's blue)
+COLOURS['Woman4'] = [R('all', ['c89030', '987028', '785830', '503818'], ['#B4A462', '#928A50', '#7B7341', '#4A4420']),
+                     R('all', ['7848b8', '603870', '403050'], ['#E07888', '#B85068', '#803848']),
+                     R('chest', ['d06080', 'a84868'], ['#5A8BBD', '#3A6A9C'])]
+# the Frontier Brains, from Brennan's art (21:44): Anabel lilac hair, a white jacket, lilac trousers
+COLOURS['Anabel'] = [R('head', ['509888', '386860'], ['#9080D0', '#6050A0']),   # lilac eyes
+                     R('top', ['d0a070', 'a07850', '604840', '605030'], ['#D8C8F8', '#B0A0E0', '#7868B0', '#7868B0']),
+                     R('all', ['509888', '386860'], ['#F0F0F8', '#C0C0D8']),
+                     R('legs', ['383028', '605030'], ['#6858A0', '#9888C8'])]
+# Tucker: purple hair, the gold circlet, a purple vest, white trousers, light skin
+COLOURS['Tucker'] = [R('all', ['585080', '303050'], ['#9060C0', '#603890']),
+                     R('all', ['c09888', '905848', '705040', '503030'], ['#F8D0B8', '#D89870', '#B07850', '#784040']),
+                     R('all', ['e8e0a8', 'b0a868'], ['#B078D8', '#8050B0']),
+                     R('all', ['e880a0', 'a05878'], ['#F0F0F8', '#C0C0D8'])]
+# Greta: a blonde bob, a black jacket, blue trousers
+COLOURS['Greta'] = [R('top', ['805848', '584040', '403030', '372424'], ['#F8E890', '#E8C850', '#B89028', '#806010']),
+                    R('all', ['e0d070', 'b8a028', 'a08008'], ['#585860', '#404048', '#282830']),
+                    R('chest', ['c0c0d0', '707078', '383838'], ['#E85898', '#B83070', '#802050']),   # the pink stripe
+                    R('all', ['c0c0d0', '707078', '383838'], ['#58B8F0', '#3088D0', '#205890'])]
+# Lucy: black hair, a purple crop top, black trousers
+COLOURS['Lucy'] = [R('all', ['c0d0d0', '98a8b0', '708080', '405050'], ['#585860', '#404048', '#303038', '#18181C']),
+                   R('all', ['f0c828', 'e09800', 'c08000'], ['#A880E0', '#8860C0', '#6040A0']),
+                   R('legs', ['e8e8f8', 'b0b0c0', '303048'], ['#383840', '#282830', '#282830'])]   # black trousers
+# Brandon: dark brown hair (his day-22 note), green fatigues
+COLOURS['Brandon'] = [R('top', ['bd6b52', '844a29', '523131'], ['#7A4A2C', '#5A3420', '#3E2214']),
+                      R('all', ['80c058', '388000', '305000', 'c05070', '803848'],
+                        ['#88C858', '#58A030', '#387018', '#58A030', '#387018']),
+                      R('legs', ['844a29', '523131', 'bd6b52'], ['#282830', '#284810', '#58A030'])]   # black belt
+#D31END
+
+
+def _rows(f):
+    px = f.load()
+    return px, f.getbbox()
+
+
+def gold_circlet(frames):
+    """Tucker's gold circlet: a gold band across his forehead, on the hair just above his face (front and side)"""
+    gold, gd = hexc('#E8C030'), hexc('#A88010')
+    for i, f in enumerate(frames):
+        if DIRS[i] == 1:
+            continue
+        px = f.load()
+        ft = face_top(f)
+        if ft is None:
+            continue
+        y = ft - 1
+        xs = [x for x in range(32) if px[x, ft][3] and px[x, ft][:3] in SKIN]
+        if not xs:
+            continue
+        for x in range(xs[0] - 1, xs[-1] + 2):
+            if px[x, y][3] and px[x, y][:3] != (0, 0, 0):
+                px[x, y] = (gd if x in (xs[0] - 1, xs[-1] + 1) else gold) + (255,)
+    return frames
+
+
+def boots(colours):
+    """boots: the person's bottom two coloured rows (feet) in these colours"""
+    c1, c2 = hexc(colours[0]), hexc(colours[1])
+
+    def run(frames):
+        for f in frames:
+            px = f.load()
+            bb = f.getbbox()
+            for y in (bb[3] - 2, bb[3] - 3):
+                for x in range(32):
+                    if px[x, y][3] and px[x, y][:3] != (0, 0, 0) and px[x, y][:3] not in SKIN:
+                        px[x, y] = (c1 if y == bb[3] - 3 else c2) + (255,)
+        return frames
+    return run
+
+
+def yellow_trim(frames):
+    """Anabel's jacket: the yellow trim down its front (from the front)"""
+    y1 = hexc('#E8C030')
+    white = {hexc('#F0F0F8'), hexc('#C0C0D8'), hexc('e8e8f8'), hexc('b0b0c0')}
+    for i, f in enumerate(frames):
+        if DIRS[i] != 0:
+            continue
+        px = f.load()
+        bb, split = person(f)
+        mid = (bb[0] + bb[2] - 1) // 2
+        top = next((y for y in range(split, bb[3]) if px[mid, y][3] and px[mid, y][:3] in white), None)
+        if top is None:
+            continue
+        for y in range(top, min(top + 4, bb[3] - 4)):
+            for x in (mid - 1, mid + 2):
+                if px[x, y][3] and px[x, y][:3] in white:
+                    px[x, y] = y1 + (255,)
+    return frames
+
+
+def red_streaks(frames):
+    """Lucy's red streaks: the hair just outside her face, from her eyes down to her shoulders, red (front and side)"""
+    r1, r2 = hexc('#C83030'), hexc('#882020')
+    hair = {hexc(h) for h in ('585860', '404048', '303038', '18181C')}
+    for i, f in enumerate(frames):
+        if DIRS[i] == 1:
+            continue
+        px = f.load()
+        ft = face_top(f)
+        if ft is None:
+            continue
+        bb, split = person(f)
+        for y in range(ft + 2, split + 3):
+            xs = [x for x in range(32) if px[x, y][3] and px[x, y][:3] in SKIN]
+            if not xs:
+                continue
+            sides = ((xs[0], -1), (xs[-1], 1)) if DIRS[i] == 0 else ((xs[-1], 1),)
+            for x0, step in sides:          # the first hair pixel within 2 of the face's edge
+                for x in (x0 + step, x0 + 2 * step):
+                    if 0 <= x < 32 and px[x, y][3] and px[x, y][:3] in hair:
+                        px[x, y] = (r1 if y % 2 else r2) + (255,)
+                        break
+    return frames
+
+
+def white_sash(frames):
+    """Greta's white sash: the first row of her blue trousers white"""
+    blue = {hexc(h) for h in ('58B8F0', '3088D0', '205890')}
+    for f in frames:
+        px = f.load()
+        bb = f.getbbox()
+        y = next((y for y in range(bb[1], bb[3]) if sum(1 for x in range(32) if px[x, y][3] and px[x, y][:3] in blue) >= 3), None)
+        if y is None:
+            continue
+        for x in range(32):
+            if px[x, y][3] and px[x, y][:3] in blue:
+                px[x, y] = hexc('#F0F0F8') + (255,)
+    return frames
+
+
+DRAWN['Tucker'] = chain(gold_circlet, boots(['#9060C0', '#603890']))
+DRAWN['Anabel'] = yellow_trim
+def gold_belt(frames):
+    """Lucy's gold belt: the row under her purple top, gold"""
+    top = {hexc(h) for h in ('A880E0', '8860C0', '6040A0')}
+    g = hexc('#D8B040')
+    for f in frames:
+        px = f.load()
+        bb = f.getbbox()
+        ys = [y for y in range(bb[3] - 4) if sum(1 for x in range(32) if px[x, y][3] and px[x, y][:3] in top) >= 2]
+        if not ys:
+            continue
+        y = ys[-1] + 1
+        for x in range(32):
+            if px[x, y][3] and px[x, y][:3] not in SKIN and px[x, y][:3] != (0, 0, 0):
+                px[x, y] = g + (255,)
+    return frames
+
+
+DRAWN['Lucy'] = chain(red_streaks, gold_belt, boots(['#383840', '#282830']))
+DRAWN['Greta'] = white_sash
+DRAWN['Brandon'] = boots(['#7A4A2C', '#5A3420'])
+
+
 def apply(name, frames):
     frames = [f.copy().convert('RGBA') for f in frames]
     if name in COLOURS:

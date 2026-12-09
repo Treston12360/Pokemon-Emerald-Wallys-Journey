@@ -861,6 +861,22 @@ rebase('Boy1', 'RMXP', DW + 'NPC22.png')
 rebase('Noland', 'RMXP', DW + 'trScientist_M.png')
 HEAD_SWAP['Noland'] = DW + 'trBreeder_M.png'
 HEAD_HB['Noland'] = 16                                # (the scientist's glasses stop head_height at his eyes)
+# Brennan 2026-12-08 21:37 (day-30 review): Woman 4 "try finding a better sprite for this woman to better fit the
+# original sprite"; Anabel, Tucker, Greta, Lucy, Brandon "show me a better sprite that looks more like what the character
+# looks like, research the internet for the best comparison". Researched (Bulbapedia / Pokemon Wiki, and the Emerald
+# battle pictures in graphics/trainers/front_pics): Anabel short messy lilac hair, light jacket, purple trousers; Tucker
+# long pink hair with two thick locks sticking up, gold tiara, purple V-neck vest, white trousers, purple boots; Greta a
+# short blonde bob, dark jacket with red trim, blue trousers, sneakers; Lucy very long black hair with red streaks, purple
+# crop top, black trousers; Brandon a grown man with brown hair in green fatigues with a black belt and brown boots.
+# Then (21:44) Brennan sent the Emerald art of all seven (sheets/16_From_Brennan_day30/frontier_brains_art.png): "use for
+# reference when creating the sprites for all the frontier brains except for spencer and roland" (Spenser, Noland).
+# New bases, the person whose shape is closest to that art (colours and drawn parts in people_edits.py):
+rebase('Woman4', 'HGSS_AT', (575, 128))              # HGSS woman: wavy hair to the shoulders like hers, a dress
+rebase('Anabel', 'RMXP', DW + 'trSchoolKid_M.png')    # short messy hair, boyish shirt and trousers
+rebase('Tucker', 'RMXP', DW + 'trGymLeader08_2.png')  # Iris: two thick spiky locks sticking up, gold ornaments
+rebase('Greta', 'RMXP', DW + 'trLass.png')            # a short bob
+rebase('Lucy', 'HGSS_AT', (861, 384))                 # HGSS Karen: very long hair down her back (not used elsewhere)
+rebase('Brandon', 'RMXP', DW + 'trGymLeader03.png')   # a grown man with full brown hair and green clothes
 rebase('MrFuji', 'HGSS_AT', (0, 256))
 rebase('Captain', 'HGSS_AT', (191, 768))
 rebase('ProfOak', 'HGSS_AT', (383, 384))

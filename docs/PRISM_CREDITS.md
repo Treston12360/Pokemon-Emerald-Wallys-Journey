@@ -210,3 +210,7 @@ pixels untouched except where a sheet came saved as JPEG (cleaned: background of
   trSwimmer_M's cap (both **DiegoWT**).
 - **2026-12-08 (day-29 marks):** Noland from two **DiegoWT** OW PACK v2 sheets (trScientist_M's body, trBreeder_M's
   head).
+- **2026-12-08 (day-30 marks):** **DiegoWT** OW PACK v2 trSchoolKid_M (Anabel), trGymLeader08_2 (Tucker), trLass
+  (Greta), trGymLeader03 (Brandon); the HGSS trainers sheet (**Dragoon**): Karen's block (Lucy) and the woman at
+  (575,128) (Woman 4). Reference only (not in the game): the Emerald art of the Frontier Brains Brennan sent
+  (Game Freak / Ken Sugimori), sheets/16_From_Brennan_day30.

@@ -675,3 +675,13 @@ own Gen 4/5-style art), asked whether the back pictures stay Showdown's (picture
   open coat front, red shoes, grey gloves; the old Noland drawers (beret, bib, tufts) are no longer used. Still
   original (asked on day 30): ~55 overworld Pokemon (P6), ~45 decorations, world objects; Quinty Plump out; two
   Project ARIA characters left alone on purpose.
+- 2026-12-08 round (day-30 boxes, Brennan's Frontier Brain art): new bases in people_ow.py (day-31 block), colours and
+  drawers in people_edits.py (day-31 block: old rules for these six dropped first): Woman 4 HGSS woman (575,128) -
+  shoulder-length wavy hair olive, pink dress, blue neckline; Anabel DiegoWT trSchoolKid_M - lilac hair/eyes, white
+  jacket + yellow_trim, lilac trousers; Tucker DiegoWT trGymLeader08_2 (Iris) - purple hair with two spiky locks and gold
+  ornaments, gold_circlet, purple vest, white trousers, purple boots, light skin; Greta DiegoWT trLass - blonde bob, black
+  jacket with pink stripe, white_sash, blue trousers; Lucy HGSS Karen (861,384) - black hair, red_streaks, purple crop
+  top, gold_belt, black trousers; Brandon DiegoWT trGymLeader03 (Burgh) - dark brown hair, green fatigues, black belt,
+  brown boots. Tried and dropped: NPC42_2 for Tucker (twin tails cut off at 32 px, odd blue sticks), NPC46 for Woman 4
+  (buns on top, hers are at the sides). Original overworld Pokemon, decorations and world objects stay (answer C).
+  Test: tools/prism/tests/t_d31.txt (Battle Frontier Woman 4, Battle Pyramid top Brandon).

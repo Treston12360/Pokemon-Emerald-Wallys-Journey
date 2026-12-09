@@ -2558,3 +2558,12 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   Notes: "was the brain team fixed or no? are there any sprites that still have original and not black/white toggle?"
   (answered on day 30: all seven Frontier Brains have Black-White sprites; still original: overworld Pokemon,
   decorations, world objects - asked which next).
+- 2026-12-08 21:37 (Project Prism) Brennan, day-30 review: "overlook". Answer to "which original sprites next": "C"
+  (leave the overworld Pokemon, decorations and world objects as the originals). Note: "noland is good". Boxes: Woman 4
+  "try finding a better sprite for this woman to better fit the original sprite"; Anabel, Tucker, Greta, Lucy, Brandon
+  (Spenser and Noland not boxed) "show me a better sprite that looks more like what the character looks like, research
+  the internet for the best comparison". 21:44: sent the Emerald art of all seven Frontier Brains
+  (graphics/prism/sources/sheets/16_From_Brennan_day30/frontier_brains_art.png): "use for reference when creating the
+  sprites for all the frontier brains except for spencer and roland." (Roland = Noland). Asked on day 31: the art's
+  colours (lilac Anabel, purple Tucker) or the earlier "pink hair" notes; Brandon's hair dark brown (his day-22 note,
+  Bulbapedia) or the art's grey-green.
