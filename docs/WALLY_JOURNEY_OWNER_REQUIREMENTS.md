@@ -685,3 +685,9 @@ These are **wishlist items, not claims of implementation**. Adapt the design pri
 | 2026-11-13 | "I noticed in Hoenn that you got lazy with the trainers... they would say a random sentence and then battle... no normal person is gonna say 'Roxanne teaches at the school, battle'... we need to go through every trainer and add different dialogue that makes sense for the world" | Every trainer (Hoenn and Kanto) needs their own believable lines that fit who they are; no fact-then-"battle!" filler. Longer dialogue is fine when it helps. Hoenn trainers = polish lane (owner's friend); Kanto = ARIA lane. |
 
 - 2026-11-14 (owner): music tracks may be MP3 files (task ENG-MP3). Sprites have no colour limit, but keep the same sizes as FireRed/Emerald so they don't stick out (task ENG-SPRITES).
+- 2026-12-09 (owner, DLX-29): with Gamma Lighting on, **no glow in caves** ("No glow in caves" picked from 2D/3D
+  pictures of Navel Rock, Dotted Hole, Icefall Cave, Seafoam: the glow washed white caves out). The option text
+  he picked also turns off Gamma's blue distance haze in caves. Same rule as his 2026-11-13 call for indoors
+  (DLX-23). Granite Cave keeps Gamma's own cave light (it is Gamma's one lit cave) unless he says otherwise.
+- 2026-12-09 (owner, by voice): make the rest of Kanto 3D - the ARIA chapter 12 map's machines (details in ARIA's
+  own docs) and Kanto's mountains and cave cliffs ("let's get those 3D").

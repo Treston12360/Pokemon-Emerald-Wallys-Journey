@@ -194,6 +194,7 @@ static GLuint UploadTiled(GLuint tex, const uint16_t *tiled, unsigned w, unsigne
 static GLuint sProgram;
 static GLint sUniUnfade; // POL-16
 static GLint sUniTintMul, sUniTintAdd, sUniHazeMul; // POL-26b
+static GLint sUniHazeOn; // DLX-29
 static GLint sUniGlowStrength, sUniGlowLin; // POL-26b: lit windows
 static GLint sUniLamp; // POL-26b: night lamps
 #define GLOW_UNIT 1 // texture unit of a building page's window mask
@@ -276,6 +277,7 @@ static const char *sFragmentSrc =
     // sprite is thick enough there (1 = even blocks, 2 = rounded: thicker away from the row's edges)
     "uniform vec4 unfade;\n"
     "uniform vec3 tintMul, tintAdd, hazeMul;\n"
+    "uniform float hazeOn;\n" // DLX-29: 0 in caves (but Granite Cave), as the normal 3D mode has no haze there
     // POL-26b: a building page's window-glass mask (buildings.bin L8 glow), lit at night as Emerald 3DS does
     // (ctr_voxel.c BuildingGlowEnv: after the light, the texel goes towards warm light 255,216,160 by
     // mask x strength). glowLin is that colour in the Gamma path's linear light (see Voxel3D_Render).
@@ -323,7 +325,7 @@ static const char *sFragmentSrc =
     // haze (M_StylizedFogPP, day): distances in Gamma units, 64 per tile
     "    float d = length(vWorld - cam) * 64.0;\n"
     /* Gamma's day haze tops out at 0.5; owner asked for it a little weaker (2026-11-13): 0.35 */
-    "    float amt = clamp((d - 10.0) / 39990.0, 0.0, 1.0) * 0.35;\n"
+    "    float amt = clamp((d - 10.0) / 39990.0, 0.0, 1.0) * 0.35 * hazeOn;\n"
     "    vec3 v = normalize(cam - vWorld);\n"
     "    amt = min(amt, clamp(1.0 - 0.4 * (dot(sunDir, v) - 0.5), 0.0, 1.0));\n"
     "    rgb = mix(rgb, vec3(0.2, 0.467, 1.0) * hazeMul, amt);\n"
@@ -454,6 +456,7 @@ static bool MakeProgram(void)
     sUniTintMul = wj_glGetUniformLocation(sProgram, "tintMul");
     sUniTintAdd = wj_glGetUniformLocation(sProgram, "tintAdd");
     sUniHazeMul = wj_glGetUniformLocation(sProgram, "hazeMul");
+    sUniHazeOn = wj_glGetUniformLocation(sProgram, "hazeOn");
     sUniGlowStrength = wj_glGetUniformLocation(sProgram, "glowStrength");
     sUniGlowLin = wj_glGetUniformLocation(sProgram, "glowLin");
     sUniLamp = wj_glGetUniformLocation(sProgram, "lamp");
@@ -461,6 +464,7 @@ static bool MakeProgram(void)
     wj_glUniform3f(sUniTintMul, 1, 1, 1);
     wj_glUniform3f(sUniTintAdd, 0, 0, 0);
     wj_glUniform3f(sUniHazeMul, 1, 1, 1);
+    wj_glUniform1f(sUniHazeOn, 1.0f);
     wj_glUniform1i(wj_glGetUniformLocation(sProgram, "glowTex"), GLOW_UNIT);
     wj_glUniform1f(sUniGlowStrength, 0);
     sUniFog = wj_glGetUniformLocation(sProgram, "fog");
@@ -2120,12 +2124,15 @@ static void PostFinish(GLuint outFbo, int w, int h, const float fade[4], float p
             PostBlur(sBloomFbo[i], sBlurTex[i], sBloomW[i], sBloomH[i], 0.0f, 1.0f, 31.0f);
         }
         int lv = 0;
+        extern int WideView_GammaRoom(void);
+        /* DLX-29 (owner 2026-12-09, "No glow in caves"): as indoors (DLX-23), no bloom in caves - the white ones
+         * (Navel Rock, Dotted Hole, Icefall Cave, Seafoam) washed out. Granite Cave (room 1) is Gamma's own. */
+        bool caveNoGlow = WideView_GammaRoom() == 3;
         wj_glUseProgram(sPostProg);
-        wj_glUniform4f(sPU_misc, sExposure, 1.25f, getenv("WJPC_3D_NOBLOOM") ? 0.0f : 6.0f * (sIndoorNow ? IndoorBloomScale() : 1.0f), 0.4f);
+        wj_glUniform4f(sPU_misc, sExposure, 1.25f, getenv("WJPC_3D_NOBLOOM") || caveNoGlow ? 0.0f : 6.0f * (sIndoorNow ? IndoorBloomScale() : 1.0f), 0.4f);
         wj_glUniform1fv(wj_glGetUniformLocation(sPostProg, "tint"), 6, tint);
         {
             /* Gamma: engine default vignette 0.4; Granite Cave gain 0.49 + vignette 3, Brawly's gym 0.49 + 2 */
-            extern int WideView_GammaRoom(void);
             int room = WideView_GammaRoom();
             wj_glUniform4f(wj_glGetUniformLocation(sPostProg, "room"), room == 1 || room == 2 ? 0.49f : 1.0f,
                            room == 1 ? 3.0f : room == 2 ? 2.0f : 0.4f, (float)h / (float)w, 0.0f);
@@ -3642,6 +3649,10 @@ bool Voxel3D_Render(unsigned colorTexture, int w, int h)
     wj_glUniform3f(sUniTintMul, sTintMul[0], sTintMul[1], sTintMul[2]);
     wj_glUniform3f(sUniTintAdd, sTintAdd[0], sTintAdd[1], sTintAdd[2]);
     wj_glUniform3f(sUniHazeMul, sTintMul[0] + sTintAdd[0], sTintMul[1] + sTintAdd[1], sTintMul[2] + sTintAdd[2]);
+    {
+        extern int WideView_GammaRoom(void);
+        wj_glUniform1f(sUniHazeOn, WideView_GammaRoom() == 3 ? 0.0f : 1.0f); /* DLX-29: no Gamma haze in caves */
+    }
     // the lit window colour in the Gamma path's linear light: c * c / exposure comes out of the screen pass as
     // c (as the backdrop above)
     wj_glUniform3f(sUniGlowLin, 1.0f / sExposure, 0.847f * 0.847f / sExposure, 0.627f * 0.627f / sExposure);

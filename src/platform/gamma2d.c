@@ -501,6 +501,9 @@ void Gamma2D_Apply(uint32_t *argb, const uint16_t *src, int w, int h, int worldX
         job.clouds = room == 0;
     }
     Rows(LightRows, &job, h);
+    // DLX-29 (owner 2026-12-09, "No glow in caves"): no bloom in caves (room 3; Granite Cave, room 1, keeps it),
+    // as indoors - the white caves (Navel Rock, Dotted Hole, Icefall Cave, Seafoam) washed out to white.
+    if (room != 3)
     // Bloom as UE does it: BloomSetup (Rec709 luminance x exposure - threshold, half) at half size, then
     // six stages, each half the size of the last, blurred 31 texels of its own size (r.Filter.LoopMode 0
     // caps the kernel at 32 samples: sigma 31/3), summed with UE's default tints at half size.

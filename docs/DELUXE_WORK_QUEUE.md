@@ -389,7 +389,7 @@ Picture: fa34c54f, fd24e386. Checked against the 3DS reference: our ship is the 
 Checked against the 3DS reference: 3DS VOXEL_STATUS.md lists 46 interiors as "Walls only; the furniture is still flat on the floor" and Pokémon Center 1F "The glass table and stools still to review". Ours matches the reference's unfinished state. UPDATE 2026-11-13: owner wants furniture 3D in ALL houses. The zip sent earlier had an old voxel/ folder (Center stools/table were flat because of that; fixed zip sent). Work started — see docs/KANTO_TASKS.md 'Also open on the 3D side' and tools/voxel3ds/.
 Chairs and tables look flat, half walls show lines. Pictures: f1550854 (Silph-style railings), 7e0beffa (house). Images in `docs/dlx_reports/2026-11-13/`.
 
-### DLX-29 Gamma Lighting washes out the white caves, 2D and 3D (ASK owner, found 2026-12-09, session 019khs4X)
+### DLX-29 Gamma Lighting washes out the white caves, 2D and 3D (OWNER DECIDED 2026-12-09: no glow in caves; session 019khs4X)
 Found in the Kanto 3D audit. With Gamma Lighting on (off by default), Navel Rock and Dotted Hole go almost white
 (the room barely visible), Icefall Cave and Seafoam Islands are heavily washed, Tanoby chambers a little. With it off
 they draw like FireRed. Not FireRed fog (only Lost Cave has fog; Navel Rock/Dotted Hole are WEATHER_NONE).
@@ -413,6 +413,9 @@ SS Anne 2F corridor) shows as a dark blue floor (about RGB 11,20,34); with Gamma
 amt)`, up to 0.35) is applied on every map, caves and rooms included; black plus a little blue haze, through the
 exposure, is that blue. The normal 3D mode has no haze in caves (2026-11-13 owner round: "Caves ... no haze").
 Same question: no Gamma haze in caves either?
+**Owner 2026-12-09: "No glow in caves"** (picked from the pictures; the option also said: no blue haze in caves).
+Done as: 2D `gamma2d.c` no bloom for room 3 (any cave but Granite Cave); 3D `voxel_gl.c` bloom x0 and no Gamma
+haze when the map is underground, Granite Cave (room 1, Gamma's own lit cave) keeps both.
 
 ## How to build and test (short)
 - Linux: `make -f Makefile.pc -j3`; Windows: `make -f Makefile.pc WIN=1`.
