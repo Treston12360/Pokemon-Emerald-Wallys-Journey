@@ -93,7 +93,7 @@ def body_top(f, who):
     return min(ys) if ys else f.getbbox()[1]
 
 
-def swap(body, who, hb, head, d, rod=False, align=False, center=False):
+def swap(body, who, hb, head, d, rod=False, align=False, center=False, median=False):
     """put head (a 32x32 stand frame: (image, top, height)) on body (any size) facing d, chin on the old chin"""
     img, ht, hh = head
     w, hgt = body.size
@@ -135,7 +135,17 @@ def swap(body, who, hb, head, d, rod=False, align=False, center=False):
         fy = max(y for y in range(hgt) for x in range(w) if px[x, y][3])
         feet = [x for y in range(fy - 5, fy + 1) for x in range(w) if px[x, y][3] and px[x, y][:3] not in (
             hexc('c83838'), hexc('f86860'), hexc('c03838'), hexc('f06848'))]
-        dx = int(round((min(feet) + max(feet)) / 2.0 - (hx0 + hx1) / 2.0))
+        # day 27 ("head is still off body"): the middle of the whole body below the neck - the median of each row's
+        # middle (the rod and its dark edge left out), not only the feet
+        rodc = {hexc(h) for h in ('c83838', 'f86860', 'c03838', 'f06848', '384040', '784040')}
+        mids = []
+        for y in range(neck, fy + 1):
+            xs = [x for x in range(w) if px[x, y][3] and px[x, y][:3] not in rodc]
+            if len(xs) >= 4:
+                mids.append((min(xs) + max(xs)) / 2.0)
+        mids.sort()
+        bm = mids[len(mids) // 2] if (mids and median) else (min(feet) + max(feet)) / 2.0   # (May's: feet, OK'd)
+        dx = int(round(bm - (hx0 + hx1) / 2.0))
     elif d == 'W' and (rod or align) and who == 'lyra':
         # fishing, the girls (day 25, Green Fish "this sprite is not even"): Lyra's pigtails stick out behind her, so
         # backs together put the head too far back - the middle of the new head's top over the middle of her hat
@@ -529,7 +539,8 @@ def build(repo):
         table, low = CLOTHES[who]
 
         def S(f, d, kind=''):
-            g = swap(f, b, hb, H[d], d, rod=kind in ('rod', 'rodc'), align=(kind == 'align'), center=kind in ('center', 'rodc'))
+            g = swap(f, b, hb, H[d], d, rod=kind in ('rod', 'rodc', 'rodm'), align=(kind == 'align'),
+                     center=kind in ('center', 'rodc', 'rodm', 'centerm'), median=kind in ('rodm', 'centerm'))
             top = body_top(f, b) + hb
             lo = None
             if low:
@@ -562,12 +573,12 @@ def build(repo):
         m['field_move'][:3] = [ball_frame(st['S'], k) for k in range(3)]
         m['field_move'][3:] = [drop_floating(f) for f in m['field_move'][3:]]      # day 25: "these 2 need fixed"
         if who != 'red':                              # (Red's fishing: "all good", day 25)
-            m['fishing'][:2] = [raise_rod(S(f, 'W', 'center' if who == 'brendan' else 'align'), k)
+            m['fishing'][:2] = [raise_rod(S(f, 'W', 'centerm' if who == 'brendan' else 'align'), k)
                                 for k, f in enumerate(B['fishing'][:2])]
             # day 26: Brendan's casting frames and the girls' facing-you ones "body is off centered" - head over feet
-            fix = (2, 3) if who == 'brendan' else (8, 9)
+            fix = (2, 3, 8, 9) if who == 'brendan' else (8, 9)
             for i in fix:
-                m['fishing'][i] = S(B['fishing'][i], 'WWWWNNNNSSSS'[i], 'rodc')
+                m['fishing'][i] = S(B['fishing'][i], 'WWWWNNNNSSSS'[i], 'rodc' if who == 'may' else 'rodm')
                 if who != 'brendan':                  # a red hair-tie pixel of Lyra's left out beside the hat
                     m['fishing'][i] = drop_floating(m['fishing'][i], keep=4)
         m['watering'] = [watering(st[d], d, k) for d in 'SNW' for k in (0, 1)]

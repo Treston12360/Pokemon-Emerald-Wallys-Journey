@@ -2493,6 +2493,146 @@ DRAWN.update({
 })
 
 
+
+# --- day 27: Brennan 2026-12-08 20:31 (day-27 review): Woman 4 and 5 "there is a gap on the right of her head." -------
+def earcup_mirror(frames):
+    """where the headset's ear cup was taken off, the side of her head had a dent (facing you: on your right) or a bump
+    of filled-in hair (from behind: on your left). That side's outer four columns, from her eyebrows to her chin, are
+    now the other side's, mirrored; from the side the hole where the ear cup was is her hair"""
+    f0 = frames[0]
+    ft0 = face_top(f0)
+    top0 = f0.getbbox()[1]
+    for i, f in enumerate(frames):
+        d = DIRS[i]
+        px = f.load()
+        bb = f.getbbox()
+        if ft0 is None:
+            continue
+        y0, y1 = ft0 - 3 + (bb[1] - top0), ft0 + 4 + (bb[1] - top0)
+        if d in (0, 1):
+            hx = [x for y in range(bb[1], bb[1] + 6) for x in range(32) if px[x, y][3]]
+            c2 = min(hx) + max(hx)                    # twice the middle
+            src = f.copy().load()
+            for y in range(y0, y1 + 1):
+                row = [x for x in range(32) if src[x, y][3]]
+                if not row:
+                    continue
+                if d == 0:                            # your right from your left
+                    good = [x for x in row if 2 * x < c2]
+                    edge = min(good) if good else None
+                    if edge is None:
+                        continue
+                    for x in range(32):
+                        if 2 * x > c2:
+                            mx = c2 - x
+                            if mx < edge + 4 and 0 <= mx < 32:
+                                px[x, y] = src[mx, y]
+                else:                                 # from behind: your left from your right
+                    good = [x for x in row if 2 * x > c2]
+                    edge = max(good) if good else None
+                    if edge is None:
+                        continue
+                    for x in range(32):
+                        if 2 * x < c2:
+                            mx = c2 - x
+                            if mx > edge - 4 and 0 <= mx < 32:
+                                px[x, y] = src[mx, y]
+        else:
+            for _ in range(3):
+                src = f.copy().load()
+                for y in range(y0, y1 + 1):
+                    for x in range(1, 31):
+                        if src[x, y][3]:
+                            continue
+                        lft = [q for q in range(max(0, x - 3), x) if src[q, y][3]]
+                        rgt = [q for q in range(x + 1, min(32, x + 4)) if src[q, y][3]]
+                        if lft and rgt:
+                            hair = [src[q, y] for q in range(x + 1, min(32, x + 6)) if src[q, y][3] and
+                                    src[q, y][:3] != (0, 0, 0) and src[q, y][:3] not in SKIN]
+                            if hair:
+                                px[x, y] = hair[0]
+    for f in frames:                                  # outline pixels left standing alone (nothing coloured next to them)
+        px = f.load()
+        for _ in range(2):
+            src = f.copy().load()
+            for y in range(32):
+                for x in range(32):
+                    if src[x, y][3] and src[x, y][:3] == (0, 0, 0) and not any(
+                            0 <= x + dx < 32 and 0 <= y + dy < 32 and src[x + dx, y + dy][3] and
+                            src[x + dx, y + dy][:3] != (0, 0, 0) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                        px[x, y] = (0, 0, 0, 0)
+    return frames
+
+
+DRAWN.update({
+    'Woman4': chain(fill_sentinel, hiding_visor, earcup_mirror, face_side_fill, slit_eyes),
+    'Woman5': chain(fill_sentinel, hiding_visor, earcup_mirror, face_side_fill, slit_eyes),
+})
+
+
+
+# Noland, day 27 "face looks too scrunched, hat doesnt look like a artist hat anymore": a real artist's beret - puffy,
+# drooping over one side, a little stalk on top, one pixel wider than his head each side - sitting where his old beret
+# sat (its band on the same row), so his face is its full height again; the bib and his hair stay
+BERET_FRONT = ['........ooo........',
+               '.....oooLMooo......',
+               '...ooLLLMMMMMMoo...',
+               '..oLLLMMMMMMMMMMo..',
+               '.oLLMMMMMMMMMMMMMo.',
+               'oLMMMMMMMMMMMMMMMDo',
+               '.oDDDDDDDDDDDDDDDo.',
+               '..ooooooooooooooo..']
+BERET_SIDE = ['......ooo........',
+              '....ooLMoooo.....',
+              '..ooLLMMMMMMoo...',
+              '.oLLMMMMMMMMMMo..',
+              'oLMMMMMMMMMMMMMo.',
+              'oMMMMMMMMMMMMMMDo',
+              '.oDDDDDDDDDDDDDo.',
+              '..ooooooooooooo..']
+
+
+def noland_beret(frames):
+    beret = {hexc('#E85848'), hexc('#C83030'), hexc('#882020')}
+    pal = {'o': '#000000', 'L': '#E85848', 'M': '#C83030', 'D': '#882020'}
+    for i, f in enumerate(frames):
+        d = DIRS[i]
+        px = f.load()
+        bys = [y for y in range(32) if sum(1 for x in range(32) if px[x, y][3] and px[x, y][:3] in beret) >= 3]
+        if not bys:
+            continue
+        yb = bys[-1]
+        if d == 1 or d == 0:
+            pass
+        for y in range(0, yb + 2):                    # the big flat one goes (and its outline)
+            for x in range(32):
+                if px[x, y][3] and (px[x, y][:3] in beret or px[x, y][:3] == (0, 0, 0)):
+                    px[x, y] = (0, 0, 0, 0)
+        hrow = [x for y in range(yb + 2, yb + 5) for x in range(32) if px[x, y][3]]
+        cx = (min(hrow) + max(hrow)) / 2.0
+        pic = BERET_SIDE if d == 2 else BERET_FRONT
+        w = len(pic[0])
+        x0 = int(round(cx - (w - 1) / 2.0)) + (1 if d == 2 else 0)
+        # his face a row taller: the row under the old beret is the face's top row again (a forehead), the beret
+        # one row higher
+        for x in range(32):
+            px[x, yb + 1] = px[x, yb + 2]
+        stamp(px, x0, yb - (len(pic) - 1), pic, pal)
+        reoutline(f, near=lambda x, y: y > yb - 2 and y < yb + 4)
+    return frames
+
+
+_old_noland = noland_look
+
+
+def noland_look2(frames):
+    frames = _old_noland(frames)                      # (its bib and hair; its flat beret is replaced next)
+    return noland_beret(frames)
+
+
+DRAWN['Noland'] = chain(hair_round_back(DKBROWN[0], DKBROWN[1], DKBROWN[2]), noland_look2)
+
+
 def apply(name, frames):
     frames = [f.copy().convert('RGBA') for f in frames]
     if name in COLOURS:

@@ -2543,3 +2543,8 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   black line" (from behind); Scott "glasses are still to far to the left needs to be more centered on face."; Contest
   judge "the tie is too bulky i like the before tie"; Noland "reference the original sprite, this just doesnt look like
   him and needs fixing.".
+- 2026-12-08 20:31 (Project Prism) Brennan, day-27 review: "overlook review". Boxes: Brendan fishing (rod-up frame and
+  facing-you frames) and Leaf facing-you "head is still off body"; May "all good"; Quinty note "good."; Woman 4 and 5
+  "there is a gap on the right of her head."; Noland "face looks too scrunched, hat doesnt look like a artist hat
+  anymore". 20:46: "try researching into how to better your sprite making/fixing skills so you can become proficient in
+  fixing what needs to be fixed. search the internet for this. let me now what you find out and how it helps."

@@ -653,3 +653,9 @@ own Gen 4/5-style art), asked whether the back pictures stay Showdown's (picture
   hair); glasses_right (Scott); Contest judge back to day 25's tie; noland_look (Emerald-like: big flat red beret 1 px
   over each side, blue bib over the white shirt). Test tools/prism/tests/t_d27.txt. Quinty Plump: unused in every
   branch's maps - nothing to remove.
+- 2026-12-08 round (day-27 boxes): players_bw.py swap(median=True) - the head over the median of each body row's
+  middle (rod colours left out), for Brendan's fishing 0-3 and 8-9 and Leaf's 8-9 (May keeps the feet centring he
+  OK'd). people_edits.py day-27 block: earcup_mirror (Woman 4/5: the ear-cup side mirrored from the other side from
+  eyebrows to chin, facing you and from behind; the side view's hole filled with hair; lone outline pixels dropped);
+  noland_beret (an artist's beret template, front/back and side: puffy, drooping, stalk, 1 px over each side, one
+  row higher with the face a row taller). Test tools/prism/tests/t_d28.txt.
