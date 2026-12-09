@@ -659,3 +659,8 @@ own Gen 4/5-style art), asked whether the back pictures stay Showdown's (picture
   eyebrows to chin, facing you and from behind; the side view's hole filled with hair; lone outline pixels dropped);
   noland_beret (an artist's beret template, front/back and side: puffy, drooping, stalk, 1 px over each side, one
   row higher with the face a row taller). Test tools/prism/tests/t_d28.txt.
+- 2026-12-08 round (day-28 boxes): Woman 4's hair ends (472c23/302828 below the old headset rows) dirty blonde;
+  noland_outfit + noland_tufts from research (Pokemon Wiki: puffy crimson cap, short spiky brown hair, long white
+  sleeveless open coat over a black sleeveless top, black trousers with belt, red shoes, grey gloves): black top, bare
+  arms with grey gloves, white coat tails, black trousers, red shoes, hair tufts under the cap. Review boxes now show
+  today's sprite too (scratch ba29.py). Every other sprite is finished (Brennan's marks/notes through day 28).

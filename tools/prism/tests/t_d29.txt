@@ -1,0 +1,73 @@
+ff 6
+warp 0 32 30 16
+waitfor free 1500
+ff 6
+state outfit 0 0
+warp 26 14 54 35
+waitfor free 1500
+ff 0
+wait 150
+winshot shots/_w_f0.png
+wait 3
+winshot shots/_w_f1.png
+wait 3
+winshot shots/_w_f2.png
+wait 3
+winshot shots/_w_f3.png
+wait 3
+winshot shots/_w_f4.png
+wait 3
+winshot shots/_w_f5.png
+wait 3
+winshot shots/_w_f6.png
+wait 3
+winshot shots/_w_f7.png
+wait 3
+winshot shots/_w_f8.png
+wait 3
+winshot shots/_w_f9.png
+wait 3
+winshot shots/_w_f10.png
+wait 3
+winshot shots/_w_f11.png
+wait 3
+winshot shots/_w_f12.png
+wait 3
+winshot shots/_w_f13.png
+wait 3
+winshot shots/_w_f14.png
+wait 3
+winshot shots/_w_f15.png
+wait 3
+winshot shots/_w_f16.png
+wait 3
+winshot shots/_w_f17.png
+wait 3
+winshot shots/_w_f18.png
+wait 3
+winshot shots/_w_f19.png
+wait 3
+winshot shots/_w_f20.png
+wait 3
+winshot shots/_w_f21.png
+wait 3
+winshot shots/_w_f22.png
+wait 3
+winshot shots/_w_f23.png
+wait 3
+winshot shots/_w_f24.png
+wait 3
+winshot shots/_w_f25.png
+wait 3
+winshot shots/_w_f26.png
+wait 3
+winshot shots/_w_f27.png
+wait 3
+winshot shots/_w_f28.png
+wait 3
+winshot shots/_w_f29.png
+wait 3
+press U 1
+wait 30
+winshot shots/frontier_woman4.png
+wait 20

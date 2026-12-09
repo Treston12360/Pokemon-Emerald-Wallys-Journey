@@ -2633,6 +2633,122 @@ def noland_look2(frames):
 DRAWN['Noland'] = chain(hair_round_back(DKBROWN[0], DKBROWN[1], DKBROWN[2]), noland_look2)
 
 
+
+# --- day 28: Brennan 2026-12-08 20:54 ("overlook.") ---------------------------------------------------------------
+# Woman 4 "bottom color of hair is stil wrong": the ends of her hair (below the old headset rows) were still brown
+COLOURS['Woman4'] = [R(lambda x, y, fi, bb: y < bb[1] + (17 if DIRS[fi] == 1 else 16), ['472c23', '302828'],
+                       ['#928A50', D_DARK])] + COLOURS['Woman4']
+
+
+def noland_outfit(frames):
+    """Noland "still doesnt look like Noland research into how his sprite is supposed to be": his Emerald look (Pokemon
+    Wiki: a puffy crimson cap, short spiky brown hair, a long white sleeveless coat worn open over a black sleeveless
+    top, black trousers with a belt, red shoes, grey gloves) - the bib black, the sleeves bare arms with grey gloves,
+    the coat's tails white down the sides of his legs, trousers black, shoes red"""
+    blk, blk2, blk3 = hexc('#383840'), hexc('#202028'), hexc('#505060')
+    red, red2 = hexc('#C83030'), hexc('#882020')
+    skin, skin2 = hexc('#F8D0B8'), hexc('#D89870')
+    glove, glove2 = hexc('#B0B0B8'), hexc('#787880')
+    white = hexc('#E8E8F0')
+    shirt = {hexc(h) for h in ('f8f8f8', 'd8d8e0', 'b0b0c0', '888898', '686890', 'e8e8f8', 'b0b0d0')}
+    bib = {hexc('6878b0'): blk, hexc('485890'): blk2}
+    pants = {hexc('5a3420'): blk, hexc('3e2214'): blk2, hexc('7a4a2c'): blk3}
+    shoes = {hexc('451727'), hexc('603040')}
+    for i, f in enumerate(frames):
+        d = DIRS[i]
+        px = f.load()
+        bb = f.getbbox()
+        B = bb[3] - 1
+        src = f.copy().load()
+        for y in range(bb[1], bb[3]):
+            for x in range(32):
+                c = src[x, y]
+                if not c[3]:
+                    continue
+                k = c[:3]
+                if y >= B - 1 and (k in shoes or k in shirt or k in bib or k in pants):
+                    px[x, y] = (red if k not in (hexc('451727'),) else red2) + (255,)
+                elif k in shoes and y >= B - 3:
+                    px[x, y] = red2 + (255,)
+                elif k in pants and y >= B - 6:              # (his hair is the same browns: only below the waist)
+                    px[x, y] = pants[k] + (255,)
+                elif k in bib and B - 10 <= y:
+                    px[x, y] = bib[k] + (255,)
+        # bare arms and grey gloves: the outermost two coloured pixels of each torso row, and the hands below them
+        torso = [y for y in range(B - 9, B - 3) if sum(1 for x in range(32) if src[x, y][3] and src[x, y][:3] in shirt) >= 3]
+        if d in (0, 1) and torso:
+            for y in torso:
+                row = [x for x in range(32) if px[x, y][3] and px[x, y][:3] != (0, 0, 0)]
+                if len(row) < 8:
+                    continue
+                for x in row[:2] + row[-2:]:
+                    if px[x, y][:3] in shirt:
+                        px[x, y] = (skin2 if x in (row[0], row[-1]) else skin) + (255,)
+            for y in range(max(torso), B - 1):
+                row = [x for x in range(32) if px[x, y][3] and px[x, y][:3] != (0, 0, 0)]
+                if len(row) < 6:
+                    continue
+                for x in row[:2] + row[-2:]:
+                    if px[x, y][:3] in SKIN:
+                        px[x, y] = (glove2 if x in (row[0], row[-1]) else glove) + (255,)
+            # the coat's tails: white down the outside of his legs, from the belt to the knees
+            mid = (bb[0] + bb[2] - 1) / 2.0
+            for y in range(max(torso) + 1, B - 2):
+                for x in range(32):
+                    if px[x, y][3] and px[x, y][:3] in (blk, blk2, blk3) and 3.5 <= abs(x - mid) <= 5.5:
+                        px[x, y] = white + (255,)
+        elif d == 2:
+            for y in range(B - 10, B - 3):
+                for x in range(32):
+                    if px[x, y][3] and px[x, y][:3] in SKIN and any(
+                            px[x + dx, y][3] and px[x + dx, y][:3] in shirt for dx in (-1, 1) if 0 <= x + dx < 32):
+                        pass
+            hands = [(x, y) for y in range(B - 8, B - 2) for x in range(32) if px[x, y][3] and px[x, y][:3] in SKIN]
+            for x, y in hands:
+                if y >= B - 7:
+                    px[x, y] = glove + (255,)
+            for y in range(B - 10, B - 3):
+                for x in range(32):
+                    if px[x, y][3] and px[x, y][:3] in shirt and x <= bb[0] + 3 and y <= B - 7:
+                        px[x, y] = skin + (255,)
+    return frames
+
+
+DRAWN['Noland'] = chain(DRAWN['Noland'], noland_outfit)
+
+
+
+def noland_tufts(frames):
+    """...and his spiky hair flaring out under the cap at both sides, as on his Emerald sprite (from the side: at the back)"""
+    beret = {hexc('#E85848'), hexc('#C83030'), hexc('#882020')}
+    pal = {'o': '#000000', 'H': DKBROWN[0], 'h': DKBROWN[2]}
+    LEFT = ['oo..', 'oHHo', '.oo.']
+    RIGHT = ['..oo', 'oHHo', '.oo.']
+    for i, f in enumerate(frames):
+        d = DIRS[i]
+        px = f.load()
+        ys = [y for y in range(32) if sum(1 for x in range(32) if px[x, y][3] and px[x, y][:3] in beret) >= 3]
+        if not ys:
+            continue
+        run = [ys[0]]
+        for y in ys[1:]:                              # (the cap's rows only - his shoes are red too)
+            if y == run[-1] + 1:
+                run.append(y)
+        band = run[-1] + 1                            # the cap's outline row
+        y0 = band + 1
+        row = [x for x in range(32) if px[x, y0][3]]
+        if not row:
+            continue
+        L, Rr = row[0], row[-1]
+        if d != 2:
+            stamp(px, L - 2, y0, LEFT, pal)
+        stamp(px, Rr - 1, y0, RIGHT, pal)
+    return frames
+
+
+DRAWN['Noland'] = chain(DRAWN['Noland'], noland_tufts)
+
+
 def apply(name, frames):
     frames = [f.copy().convert('RGBA') for f in frames]
     if name in COLOURS:

@@ -2548,3 +2548,8 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   "there is a gap on the right of her head."; Noland "face looks too scrunched, hat doesnt look like a artist hat
   anymore". 20:46: "try researching into how to better your sprite making/fixing skills so you can become proficient in
   fixing what needs to be fixed. search the internet for this. let me now what you find out and how it helps."
+- 2026-12-08 20:54 (Project Prism) Brennan, day-28 review: "overlook." Boxes: Woman 4 "bottom color of hair is stil
+  wrong"; Noland "still doesnt look like Noland research into how his sprite is supposed to be,". Notes: "also still need
+  the original sprite to the left so i can compare and contrast them" (review boxes: today's sprite, the last review's,
+  now); "are there any sprites left that needs fixing other than these?" (answered: no); Brendan and Leaf fishing "all
+  good".
