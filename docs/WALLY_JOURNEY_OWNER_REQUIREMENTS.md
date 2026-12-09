@@ -2571,3 +2571,8 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   lilac Anabel, purple Tucker - not the earlier pink); 2 "B" (Brandon's hair grey-green like the art). Boxes: Greta
   "Bottom of hair is not the same color. Needs fixed."; Brandon "Hair color needs fixed, look at the picture and match
   his hair color to it."
+- 2026-12-09 14:59 (Project Prism) Brennan, day-32 review: notes "All good", "All good now.", "Looks fine." (Greta,
+  Brandon done). "Overlook and let me know if there are any other sprites that don't match up." Audit of all 235 (today
+  vs Black-White): 11 don't match today's colours/shape - Cameraman, Channeler, Celio, Picnicker (FRLG), Pokefan F,
+  Teachy TV host, Winona, Tate, Psychic M, Boy 2, Worker F; asked on day 33 which to redo (Winona/Tate follow the
+  PurpleZaffre sets he picked on day 10).

@@ -689,3 +689,9 @@ own Gen 4/5-style art), asked whether the back pictures stay Showdown's (picture
   head split, stayed dark brown); Brandon's hair the art's grey-green sampled from frontier_brains_art.png (#A8B098 /
   #889078 / #586C68; zone the top 70% so his hand outlines stay), collar brown from behind made green. Test
   tools/prism/tests/t_d32.txt (Pyramid top Brandon).
+- 2026-12-09 audit (Brennan: "let me know if there are any other sprites that don't match up"): every person's
+  today-vs-Black-White S/N/W compared by eye. Not matching: Cameraman (blue vs dark cap/pink top), Channeler
+  (black-pink vs white top/red skirt), Celio (brown hair vs light blonde + glasses), PicnickerFrlg (wide olive hat vs
+  green cap), PokefanF (no hat vs brown hat), TeachyTVHost (blue vs black hair), Winona (light blue/purple vs navy),
+  Tate (bows, lighter hair vs navy), PsychicM (purple vs pink hair), Boy2 (brown hair/purple top vs olive/pink), WorkerF
+  (blonde, pointed bandana vs olive). Waiting on his day-33 answer. Brendan/May Decorating have one frame (as the game).
