@@ -121,6 +121,21 @@ Owner's handoff list for the Kanto expansion. To hand work to any AI, say:
         (`dump_region_art._load_graphics`; before this every Kanto texel came out empty).
         Made with `KANTO_ONLY=1 python3 gen_voxel_buildings.py --output DONOR` and spliced into
         pc_data/voxel/buildings.bin with `tools/voxel3ds/splice_kanto.py OURS DONOR OUT` (Hoenn byte for byte).
+      - **Five Island's bay (LAYOUT_FIVE_ISLAND_ARIA_BAY, layout 788), 2026-12-09** (owner: "let's get those 3D").
+        Its tiles are the Aqua Hideout's (General + Facility, in the bay's own palettes), so `kanto_specs.aria_bay`
+        stands the pieces Emerald 3DS stands on those same tiles in the hideout (`voxel_building_specs.aqua_hideout`
+        and the Stern's Shipyard pieces it finds again): partitions 23 px (back wall, side walls, the two middle
+        walls; `BAY_MAP` is the bay read as `AQUA_MAPS` reads those tiles), railings round the four tanks 12 px with
+        the floor and the fluid seen through them (the west ones 15 px, as the hideout's), the tanks with pipes 20 px
+        (`AQUA_TANKS`), the Shipyard's capsule (40) + its nose (12), robot console (24), tables (6), desks (10).
+        Left flat, as the hideout leaves them: the stools, the two computers without a desk half, the glass pods.
+        Colours: `AQUA_FLOOR`/`AQUA_SEE`/`SHIPYARD_FLOOR` through the bay's palettes. `--verify`: 0 px off the
+        drawing; 13 lint faults allowed with reasons in `assets/voxel/interior_lint_allow.toml` (all the bay's
+        palettes: the same pixels pass in the hideout's colours). The generator's page limit is raised from the
+        3DS's 512x512 to the PC reader's 1024x1024 (`MAX_TEXTURE`; the bay's side walls are 576 px tall). All in
+        k7_kanto.patch. Made with `KANTO_ONLY=1 gen_voxel_buildings.py --only kanto_aria_bay --verify --output
+        DONOR`, spliced with `splice_buildings.py --layout pc_data/voxel/buildings.bin DONOR OUT 788` (a page of its
+        own; every other record byte for byte). Tested in Wine 2D + 3D.
       - **Not yet:** relief (Kanto's mountains, ledges and caves stay flat: voxel_cells reads FireRed's trees as
         cliffs, so the relief generator would raise every wood), signposts, rooms wider than 24 cells (S.S. Anne
         decks, big floors).

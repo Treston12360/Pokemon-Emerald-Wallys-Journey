@@ -1,6 +1,50 @@
-diff -ruN -x __pycache__ -x '*.pyc' a/3ds_port/scripts/dump_region_art.py b/3ds_port/scripts/dump_region_art.py
---- a/3ds_port/scripts/dump_region_art.py	2026-11-30 06:43:54.140348277 -0600
-+++ b/3ds_port/scripts/dump_region_art.py	2026-11-30 06:43:54.916698273 -0600
+diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/assets/voxel/interior_lint_allow.toml b/3ds_port/assets/voxel/interior_lint_allow.toml
+--- a/3ds_port/assets/voxel/interior_lint_allow.toml	2026-12-09 14:56:48.469726024 -0600
++++ b/3ds_port/assets/voxel/interior_lint_allow.toml	2026-12-09 15:49:25.527599956 -0600
+@@ -214,3 +214,40 @@
+ 
+ [allow.sky_pillar_1f_rubble_13_13]
+ under = "the boulder and its stones are drawn in the floor's own greys, inside their outline: their feet are the rubble's, not the floor under it"
++
++# WJ K7: LAYOUT_FIVE_ISLAND_ARIA_BAY - the Aqua Hideout's and the Shipyard's pieces on the same tiles
++# (kanto_specs.aria_bay), in the bay's own palettes. Each fault below is the palette: the same pixels in the
++# hideout's colours pass (checked 2026-12-09 with voxel_defect_scan.copied_lines on both drawings).
++
++[allow.kanto_aria_bay_capsule_6_0]
++under = "its platforms' lower band is drawn in 5a4a6a, which the bay's palettes also give the floor (the Aqua Hideout draws the band acb4bd and the floor 8bb4ac), inside its outline: the capsule, not the floor under it"
++
++[allow.kanto_aria_bay_capsule_23_0]
++under = "its platforms' lower band is drawn in 5a4a6a, which the bay's palettes also give the floor (the Aqua Hideout draws the band acb4bd and the floor 8bb4ac), inside its outline: the capsule, not the floor under it"
++
++[allow.kanto_aria_bay_capsule_40_0]
++under = "its platforms' lower band is drawn in 5a4a6a, which the bay's palettes also give the floor (the Aqua Hideout draws the band acb4bd and the floor 8bb4ac), inside its outline: the capsule, not the floor under it"
++
++[allow.kanto_aria_bay_capsule_6_17]
++under = "its platforms' lower band is drawn in 5a4a6a, which the bay's palettes also give the floor (the Aqua Hideout draws the band acb4bd and the floor 8bb4ac), inside its outline: the capsule, not the floor under it"
++
++[allow.kanto_aria_bay_capsule_40_17]
++under = "its platforms' lower band is drawn in 5a4a6a, which the bay's palettes also give the floor (the Aqua Hideout draws the band acb4bd and the floor 8bb4ac), inside its outline: the capsule, not the floor under it"
++
++[allow.kanto_aria_bay_table_23_16]
++copied = "its sides are its frame's band under its top, as the Shipyard's table's are; the bay's palettes draw the band darker (5a4a6a, 41314a; the hideout's acb4bd, 6a7b7b), dark enough to read as outline: the frame, not a line of its front"
++backdrop = "its own purple outline (8352a4; the hideout's 414a6a) is light enough in the bay's palettes to pass for the room's walls: its outline, not the room round it"
++
++[allow.kanto_aria_bay_table_25_16]
++copied = "its sides are its frame's band under its top, as the Shipyard's table's are; the bay's palettes draw the band darker (5a4a6a, 41314a; the hideout's acb4bd, 6a7b7b), dark enough to read as outline: the frame, not a line of its front"
++backdrop = "its own purple outline (8352a4; the hideout's 414a6a) is light enough in the bay's palettes to pass for the room's walls: its outline, not the room round it"
++
++[allow.kanto_aria_bay_table_24_31]
++copied = "its sides are its frame's band under its top, as the Shipyard's table's are; the bay's palettes draw the band darker (5a4a6a, 41314a; the hideout's acb4bd, 6a7b7b), dark enough to read as outline: the frame, not a line of its front"
++backdrop = "its own purple outline (8352a4; the hideout's 414a6a) is light enough in the bay's palettes to pass for the room's walls: its outline, not the room round it"
++
++[allow.kanto_aria_bay_desk_n_28_15]
++copied = "its sides are its desk top's white with the outline at its end (41314a in the bay's palettes; the hideout's 6a7b7b) dark enough to read as a line: the desk's own end, as the Shipyard's desk's"
++
++[allow.kanto_aria_bay_desk_n_27_30]
++copied = "its sides are its desk top's white with the outline at its end (41314a in the bay's palettes; the hideout's 6a7b7b) dark enough to read as a line: the desk's own end, as the Shipyard's desk's"
+diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/dump_region_art.py b/3ds_port/scripts/dump_region_art.py
+--- a/3ds_port/scripts/dump_region_art.py	2026-12-09 14:56:52.655516988 -0600
++++ b/3ds_port/scripts/dump_region_art.py	2026-12-09 14:56:52.818181389 -0600
 @@ -75,7 +75,60 @@
      return _GRAPHICS[name]
  
@@ -62,9 +106,9 @@ diff -ruN -x __pycache__ -x '*.pyc' a/3ds_port/scripts/dump_region_art.py b/3ds_
      base = tileset_dir(name)
      if base is None:
          return b"", []
-diff -ruN -x __pycache__ -x '*.pyc' a/3ds_port/scripts/gen_voxel_buildings.py b/3ds_port/scripts/gen_voxel_buildings.py
---- a/3ds_port/scripts/gen_voxel_buildings.py	2026-11-30 06:43:54.142428138 -0600
-+++ b/3ds_port/scripts/gen_voxel_buildings.py	2026-11-30 06:43:54.914538834 -0600
+diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_voxel_buildings.py b/3ds_port/scripts/gen_voxel_buildings.py
+--- a/3ds_port/scripts/gen_voxel_buildings.py	2026-12-09 14:56:52.656647258 -0600
++++ b/3ds_port/scripts/gen_voxel_buildings.py	2026-12-09 15:49:25.521241098 -0600
 @@ -3537,7 +3537,7 @@
                      starts[first] = first == template[j0 * w + i0] or (
                          "interior" not in model.spec and "owned" not in model.spec
@@ -89,9 +133,21 @@ diff -ruN -x __pycache__ -x '*.pyc' a/3ds_port/scripts/gen_voxel_buildings.py b/
  def same_building_pixels(model, layout_id, metatile, i, j):
      """Does `metatile` draw every pixel the model owns in its cell (i, j)?
  
-diff -ruN -x __pycache__ -x '*.pyc' a/3ds_port/scripts/gen_voxel_relief.py b/3ds_port/scripts/gen_voxel_relief.py
---- a/3ds_port/scripts/gen_voxel_relief.py	2026-11-30 06:43:54.144123564 -0600
-+++ b/3ds_port/scripts/gen_voxel_relief.py	2026-11-30 06:43:54.911680894 -0600
+@@ -3783,7 +3791,10 @@
+     return spots
+ 
+ 
+-MAX_TEXTURE = (512, 512)   # one page in VRAM; ctr_voxel.c caches four
++# WJ K7 (2026-12-09): the PC game reads pages up to 1024 x 1024 (voxel_building.c TakePage); the 3DS's
++# 512 x 512 (one page in its VRAM, ctr_voxel.c caches four) is a console limit, and the owner's rule is no
++# 3DS limits. A room taller than 32 cells (Five Island's bay, 36) has a side wall drawn 576 px tall.
++MAX_TEXTURE = (1024, 1024)
+ MAX_TEXTURE_SIDE = 1024    # the GPU's largest texture
+ 
+ 
+diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_voxel_relief.py b/3ds_port/scripts/gen_voxel_relief.py
+--- a/3ds_port/scripts/gen_voxel_relief.py	2026-12-09 14:56:52.657876438 -0600
++++ b/3ds_port/scripts/gen_voxel_relief.py	2026-12-09 14:56:52.819148265 -0600
 @@ -175,7 +175,7 @@
  
  # Maps the relief is solved for. Others keep the region extrusion until each
@@ -101,10 +157,10 @@ diff -ruN -x __pycache__ -x '*.pyc' a/3ds_port/scripts/gen_voxel_relief.py b/3ds
  
  RELIEF_ROLES = {"cliff", "shelf", "stair"}
  
-diff -ruN -x __pycache__ -x '*.pyc' a/3ds_port/scripts/kanto_specs.py b/3ds_port/scripts/kanto_specs.py
+diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/kanto_specs.py b/3ds_port/scripts/kanto_specs.py
 --- a/3ds_port/scripts/kanto_specs.py	1969-12-31 18:00:00.000000000 -0600
-+++ b/3ds_port/scripts/kanto_specs.py	2026-11-30 06:43:54.916109681 -0600
-@@ -0,0 +1,299 @@
++++ b/3ds_port/scripts/kanto_specs.py	2026-12-09 15:49:25.516918108 -0600
+@@ -0,0 +1,415 @@
 +"""Project ARIA K7: Kanto (FireRed layouts) in 3D. Specs added to voxel_building_specs.SPECS.
 +
 +Interiors: every FireRed indoor layout gets its room's shell (back wall + side walls, voxel_building_specs.room_shell),
@@ -403,10 +459,126 @@ diff -ruN -x __pycache__ -x '*.pyc' a/3ds_port/scripts/kanto_specs.py b/3ds_port
 +        ]
 +        out.append({"name": "kanto_" + lid[len('LAYOUT_'):].lower(),
 +                    "interior": {"layout": lid, "ground": [f['ground']], "pieces": own_shell(pieces)}})
++    out.append(aria_bay(ns))
 +    return out
-diff -ruN -x __pycache__ -x '*.pyc' a/3ds_port/scripts/voxel_art.py b/3ds_port/scripts/voxel_art.py
---- a/3ds_port/scripts/voxel_art.py	2026-11-30 06:43:47.394723128 -0600
-+++ b/3ds_port/scripts/voxel_art.py	2026-11-30 06:43:54.915953585 -0600
++
++
++# LAYOUT_FIVE_ISLAND_ARIA_BAY (50 x 36), owner 2026-12-09: "let's get those 3D". Its tiles are the Aqua Hideout's
++# (General + gTileset_Facility, every machine tile of it drawn in the hideout too) in the bay's own palettes
++# (data/tilesets/aria_bay), so it stands as Emerald 3DS stands those tiles in the hideout (voxel_building_specs
++# aqua_hideout, with the pieces it finds again from Stern's Shipyard and the Harbor, reuse_pieces). reuse_pieces
++# matches pixels and the bay's palettes recolour them, so the pieces are written out here, each with the rectangle
++# (from the same tile), height and options of the piece the hideout stands there:
++#   BAY_MAP        the bay read as AQUA_MAPS reads those tiles (each tile the character the hideout's maps give
++#                  it): `#` a partition, 23 px; `-` a long railing and `[` `]` the side railings, 12 px, the floor
++#                  and the fluid seen through them; a west railing longer than a cell is the Harbor's or the
++#                  Shipyard's found again: 15 px. The fluid, its banks and the floor's marks stay drawn.
++#   BAY_TANKS      the tanks with pipes: AQUA_TANKS (B2F's are these tiles), 2 x 2 cells from the row under the
++#                  tank's head, 20 px.
++#   BAY_CAPSULES   Shipyard 1F's capsule (40 px) and the nose in front of it (12 px), as on B1F and B2F.
++#   BAY_ROBOTS     Shipyard 1F's robot arm with its console (24 px), as on 1F, B1F, B2F.
++#   BAY_TABLES     Shipyard 1F's tables (6 px); BAY_DESKS its desks with their computers (desk_n, 10 px).
++# Left flat as the hideout leaves them (no piece stands on those tiles anywhere): the stools (21d), a computer
++# without its desk's other half (241 over 249 alone), the glass pods (3e9 over 3e8).
++# Colours: AQUA_FLOOR, AQUA_SEE and SHIPYARD_FLOOR through the bay's palettes, each the same palette entry
++# (the hideout's 526ad5 is drawn nowhere in the bay).
++BAY_FLOOR = ("5a5262", "4a4152", "cdc5de", "39394a", "5a4a6a", "625273", "7b7b8b", "62dede", "6aeeee")
++BAY_SEE = BAY_FLOOR + ("7318b4", "8331c5", "ac5ae6", "735a83", "bd83ee")
++BAY_SHIPYARD_FLOOR = BAY_FLOOR + ("5a5a62",)
++BAY_TANKS = ((18, 7), (30, 7), (18, 12), (30, 12), (18, 24), (30, 24), (18, 29), (30, 29))
++BAY_CAPSULES = ((6, 0), (23, 0), (40, 0), (6, 17), (40, 17))     # the cell of its head's first tile (22b)
++BAY_ROBOTS = ((15, 0), (33, 0))                                   # 253 254 over 25b 25c, 263 264, 26b 26c
++BAY_TABLES = ((23, 16), (25, 16), (24, 31))                       # 20c 20d over 214 215
++BAY_DESKS = ((28, 15), (27, 30))                                  # 241 242 over 249 24a
++# the tiles each stands on, checked against the layout (a map changed under them fails the build)
++BAY_TILES = ([(x, y, 0x288) for (x, y) in BAY_TANKS] + [(x, y, 0x22b) for (x, y) in BAY_CAPSULES]
++             + [(x + 1, y + 5, 0x255) for (x, y) in BAY_CAPSULES] + [(x, y, 0x253) for (x, y) in BAY_ROBOTS]
++             + [(x, y, 0x20c) for (x, y) in BAY_TABLES] + [(x, y, 0x241) for (x, y) in BAY_DESKS]
++             + [(x + 1, y + 1, 0x24a) for (x, y) in BAY_DESKS])
++BAY_MAP = """
++##################################################
++#####################.############################
++#................................................#
++#................................................#
++#................................................#
++#................................................#
++#................................................#
++#.------------......................------------.#
++#.[..........]......................[..........].#
++#.[..........]......................[..........].#
++#.[..........]......................[..........].#
++#.[..........]......................[..........].#
++#.[..........]......................[..........].#
++#.[..........]......................[..........].#
++#.[..........]......................[..........].#
++#.------------......................------------.#
++#................................................#
++#################................#################
++#################................#################
++#...............#................#...............#
++#................................................#
++#................................................#
++#................................................#
++#................................................#
++#.------------......................------------.#
++#.[..........]......................[..........].#
++#.[..........]......................[..........].#
++#.[..........]......................[..........].#
++#.[..........]......................[..........].#
++#.[..........]......................[..........].#
++#.[..........]......................[..........].#
++#.[..........]......................[..........].#
++#.------------......................------------.#
++#................................................#
++#................................................#
++#................................................#
++"""
++
++
++def aria_bay(ns):
++    piece, own_shell = ns['piece'], ns['own_shell']
++    rect_pieces, runs_of, run_rects = ns['rect_pieces'], ns['runs_of'], ns['run_rects']
++    l = _layouts()[0]['LAYOUT_FIVE_ISLAND_ARIA_BAY']
++    blocks = read_blocks(l)
++    for (x, y, mt) in BAY_TILES:
++        assert blocks[y * l['width'] + x] & 0x3FF == mt, 'the bay changed under its pieces at (%d, %d)' % (x, y)
++    rows = BAY_MAP.strip("\n").split("\n")
++    assert (len(rows[0]), len(rows)) == (l['width'], l['height'])
++    at = lambda ch: [(x, y) for y, r in enumerate(rows) for x, c in enumerate(r) if c == ch]  # noqa: E731
++    fl = BAY_SHIPYARD_FLOOR
++    # front first: what stands in front of a partition claims its pixels before the partition does
++    out = []
++    for (x, y) in BAY_CAPSULES:
++        a, b = x * 16, y * 16
++        out += [piece("sub_nose_%d_%d" % (x + 1, y + 4), [(a + 16, b + 72, a + 48, b + 93)], 12, leave=fl),
++                piece("capsule_%d_%d" % (x, y), [(a, b + 8, a + 64, b + 72)], 40, leave=fl)]
++    out += [piece("robot_%d_%d" % (x, y), [(x * 16, y * 16 + 8, x * 16 + 32, y * 16 + 56)], 24, leave=fl)
++            for (x, y) in BAY_ROBOTS]
++    out += [piece("table_%d_%d" % (x, y), [(x * 16, y * 16, x * 16 + 32, y * 16 + 32)], 6, leave=fl, solid=True)
++            for (x, y) in BAY_TABLES]
++    out += [piece("desk_n_%d_%d" % (x, y), [(x * 16, y * 16 + 2, x * 16 + 32, y * 16 + 33)], 10, leave=fl,
++                  solid=True, side=(x * 16 + 18, y * 16 + 14, x * 16 + 30, y * 16 + 24))
++            for (x, y) in BAY_DESKS]
++    # the hideout's own: partitions, railings, tanks (voxel_building_specs.aqua_hideout)
++    out += rect_pieces("partition", runs_of(at("#")), 23, leave=BAY_FLOOR)
++    longs = run_rects(runs_of(at("-")))
++    x0, y0 = longs[0][0], longs[0][1]
++    bars = (x0 + 2, y0, x0 + 14, y0 + 8)
++    out += [piece("edge_rail_%d_%d" % (a // 16, b // 16), [(a, b, c, d)], 12, through=True, leave=BAY_SEE)
++            for (a, b, c, d) in longs]
++    for ch, dx in (("[", 0), ("]", 8)):
++        for (a, b, c, d) in run_rects(runs_of(at(ch))):
++            # a west one longer than a cell: the Harbor's or the Shipyard's railing in the hideout, 15 px
++            tall = 15 if ch == "[" and d - b > 16 else 12
++            out.append(piece("edge_rail_%s_%d_%d" % ("w" if ch == "[" else "e", a // 16, b // 16),
++                             [(a + dx, b, a + dx + 8, d)], tall, through=True, leave=BAY_SEE, side=bars))
++    out += [piece("block_tank_%d_%d" % (x, y), [(x * 16, y * 16, x * 16 + 32, y * 16 + 32)], 20, leave=BAY_FLOOR)
++            for (x, y) in BAY_TANKS]
++    return {"name": "kanto_aria_bay", "interior": {"layout": "LAYOUT_FIVE_ISLAND_ARIA_BAY", "ground": [0x202],
++                                                   "pieces": own_shell(out)}}
+diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/voxel_art.py b/3ds_port/scripts/voxel_art.py
+--- a/3ds_port/scripts/voxel_art.py	2026-12-09 14:56:48.549630383 -0600
++++ b/3ds_port/scripts/voxel_art.py	2026-12-09 14:56:52.819606042 -0600
 @@ -29,6 +29,26 @@
  ATTRIBUTES = _incbin(r"gMetatileAttributes_(\w+)\[\]\s*=\s*INCBIN_U16\(\"([^\"]+)\"\)")
  
@@ -530,9 +702,9 @@ diff -ruN -x __pycache__ -x '*.pyc' a/3ds_port/scripts/voxel_art.py b/3ds_port/s
          pal = palettes[palette_id] if palette_id < len(palettes) else None
          if pal is None:
              return None
-diff -ruN -x __pycache__ -x '*.pyc' a/3ds_port/scripts/voxel_building_specs.py b/3ds_port/scripts/voxel_building_specs.py
---- a/3ds_port/scripts/voxel_building_specs.py	2026-11-30 06:43:54.155498422 -0600
-+++ b/3ds_port/scripts/voxel_building_specs.py	2026-11-30 06:43:54.916715932 -0600
+diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/voxel_building_specs.py b/3ds_port/scripts/voxel_building_specs.py
+--- a/3ds_port/scripts/voxel_building_specs.py	2026-12-09 14:56:52.660004781 -0600
++++ b/3ds_port/scripts/voxel_building_specs.py	2026-12-09 14:56:52.820435245 -0600
 @@ -9257,3 +9257,10 @@
                                           ht, leave=MAGMA_FLOOR)
                                     for (k, x, y, w, h, ht) in machines]}}
@@ -544,9 +716,9 @@ diff -ruN -x __pycache__ -x '*.pyc' a/3ds_port/scripts/voxel_building_specs.py b
 +SPECS += kanto_specs.make(globals())
 +if os.environ.get('KANTO_ONLY'):
 +    SPECS = [s_ for s_ in SPECS if s_.get('name', '').startswith('kanto_') or s_.get('name') in ('curb',)]
-diff -ruN -x __pycache__ -x '*.pyc' a/3ds_port/scripts/voxel_cells.py b/3ds_port/scripts/voxel_cells.py
---- a/3ds_port/scripts/voxel_cells.py	2026-11-30 06:43:54.156431867 -0600
-+++ b/3ds_port/scripts/voxel_cells.py	2026-11-30 06:43:54.916128879 -0600
+diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/voxel_cells.py b/3ds_port/scripts/voxel_cells.py
+--- a/3ds_port/scripts/voxel_cells.py	2026-12-09 14:56:52.660619982 -0600
++++ b/3ds_port/scripts/voxel_cells.py	2026-12-09 14:56:52.824984815 -0600
 @@ -112,6 +112,8 @@
  
  
