@@ -664,3 +664,7 @@ own Gen 4/5-style art), asked whether the back pictures stay Showdown's (picture
   sleeveless open coat over a black sleeveless top, black trousers with belt, red shoes, grey gloves): black top, bare
   arms with grey gloves, white coat tails, black trousers, red shoes, hair tufts under the cap. Review boxes now show
   today's sprite too (scratch ba29.py). Every other sprite is finished (Brennan's marks/notes through day 28).
+- 2026-12-08 21:06 Brennan: "why is the review and pictures taking so long to load?" - the review pages carried
+  every game picture as a full 1920x1080 PNG (about 2.3 MB each; the day-25 page was 22 MB) and asked Google Fonts for
+  its fonts, which the artifact viewer blocks. From day 29: game pictures are lossless WebP at full size (same
+  pixels, about 40% smaller), every picture loads lazily, no outside font request (the page uses system fonts).
