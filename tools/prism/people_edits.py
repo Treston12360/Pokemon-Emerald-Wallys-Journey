@@ -2999,6 +2999,79 @@ DRAWN['Greta'] = white_sash
 DRAWN['Brandon'] = boots(['#7A4A2C', '#5A3420'])
 
 
+# --- day 33: Brennan 2026-12-09 17:14 ("Overlook"; day-33 question 1 "C": only the ones he boxes). Cameraman boxed: "Try
+# fixing this and making the camera like the original sprite." Like today's sprite: a big grey TV camera up at his face
+# on the right of the picture with its lens facing you, a black rod across at the cap's brim; from behind its grey and
+# white back on his neck; from the side in front of his eyes, lens forward, a white viewfinder at the back. His
+# colours as today's: slate cap, dark grey hair, magenta shirt with white, slate trousers.
+CAM_S = [".KKKKKKKK.",
+         "KeeeeeeeeK",
+         "KeeeeeeeeK",
+         "KggggggggK",
+         "KgKKKKKggK",
+         "KKlwlgKggK",
+         "KKwleeKggK",
+         "KKleegKggK",
+         "KgKKKKKggK",
+         ".KKKKKKKK."]
+CAM_N = ["KKKKKKKKKK",
+         "KellwwlleK",
+         "KelwwwwleK",
+         ".KKKKKKKK."]
+CAM_W = ["KKKKKKKKKKKK..",
+         "gKeeeeeeeeeKK.",
+         "eKeeeeeeeeeKwK",
+         "gKggggggggggKK",
+         "KKKKKKKKKKKK.."]
+CAM_COL = {'K': '#000000', 'e': '#8B8B94', 'g': '#414152', 'l': '#D5D5D5', 'w': '#FFFFFF'}
+CAM_CAP = {hexc('#6A8BAC'), hexc('#394A62')}
+
+
+def _stamp(px, tpl, x0, y0):
+    for j, row in enumerate(tpl):
+        for i, ch in enumerate(row):
+            if ch != '.':
+                put(px, x0 + i, y0 + j, CAM_COL[ch])
+
+
+def camera_like_original(frames):
+    for i, f in enumerate(frames):
+        d = DIRS[i]
+        top, split, x0, x1 = head_box(f)
+        px = f.load()
+        cx = (x0 + x1 + 1) // 2
+        caps = [y for y in range(top, split) if sum(1 for x in range(32) if px[x, y][3] and px[x, y][:3] in CAM_CAP) >= 3]
+        capb = caps[-1] if caps else top + (split - top) * 60 // 100
+        if d == 0:
+            ty = capb                                        # its top on the cap's brim, as on today's sprite
+            _stamp(px, CAM_S, cx - 1, ty)
+            for y in (ty + 1, ty + 2):                       # the rod: a stub out of the left of his head, and right
+                xs = [x for x in range(32) if px[x, y][3]]
+                put(px, xs[0] - 1, y, '#000000')
+                put(px, xs[0] - 2, y, '#000000')
+                put(px, cx + 9, y, '#000000')
+                put(px, cx + 10, y, '#000000')
+        elif d == 1:
+            ty = capb + 1
+            _stamp(px, CAM_N, cx - 5, ty)
+            for x in list(range(x0 - 2, cx - 5)) + list(range(cx + 5, x1 + 3)):    # the rod across, past his head
+                put(px, x, ty, '#000000')
+        else:
+            y = capb + 2
+            xs = [x for x in range(32) if px[x, y][3]]
+            front = xs[0] if xs else x0
+            _stamp(px, CAM_W, front - 3, capb - 1)        # over his eyes, his mouth and chin showing under it
+    return frames
+
+
+COLOURS['Cameraman'] = [R('top', ['5878c0', '405088'], ['#6A8BAC', '#394A62']),
+                        R('all', ['503018', '885028'], ['#414152', '#A44173']),
+                        R('body', ['7890a8', 'a8b8d0', '407898'], ['#D573A4', '#F8F8F8', '#A44173']),
+                        R('legs', ['505050', '303030'], ['#394A62', '#202838'])]
+DRAWN['Cameraman'] = camera_like_original
+#D33END
+
+
 def apply(name, frames):
     frames = [f.copy().convert('RGBA') for f in frames]
     if name in COLOURS:

@@ -2576,3 +2576,5 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   vs Black-White): 11 don't match today's colours/shape - Cameraman, Channeler, Celio, Picnicker (FRLG), Pokefan F,
   Teachy TV host, Winona, Tate, Psychic M, Boy 2, Worker F; asked on day 33 which to redo (Winona/Tate follow the
   PurpleZaffre sets he picked on day 10).
+- 2026-12-09 17:14 (Project Prism) Brennan, day-33 review: "Overlook". Question 1 "C" (redo only the ones he boxes; the
+  other 10 of the audit list stay). Boxed Cameraman: "Try fixing this and making the camera like the original sprite."

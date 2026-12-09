@@ -695,3 +695,8 @@ own Gen 4/5-style art), asked whether the back pictures stay Showdown's (picture
   green cap), PokefanF (no hat vs brown hat), TeachyTVHost (blue vs black hair), Winona (light blue/purple vs navy),
   Tate (bows, lighter hair vs navy), PsychicM (purple vs pink hair), Boy2 (brown hair/purple top vs olive/pink), WorkerF
   (blonde, pointed bandana vs olive). Waiting on his day-33 answer. Brendan/May Decorating have one frame (as the game).
+- 2026-12-09 round (day-33 box): Cameraman in people_edits.py (day-33 block): camera_like_original replaces
+  camera_right - a big grey TV camera from templates (CAM_S lens facing you, right of the picture, top on the cap's
+  brim, rod stubs; CAM_N grey/white back on his neck, rod across; CAM_W over his eyes, viewfinder at the back), and
+  today's colours (slate cap, dark grey hair, magenta shirt with white, slate trousers). Test tools/prism/tests/t_d33.txt
+  (Slateport, flag 835 cleared so Gabby and Ty show).
