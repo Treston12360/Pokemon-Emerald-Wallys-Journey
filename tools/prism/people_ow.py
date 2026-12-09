@@ -588,12 +588,15 @@ def cell(fx, fy, dx, dy, mirror=False):
     return c.transpose(Image.FLIP_LEFT_RIGHT) if mirror else c
 
 
-def head_swapped(body, heads):
+HEAD_HB = {}                                          # body head heights where head_height() stops early (glasses)
+
+
+def head_swapped(body, heads, hb=None):
     """another person's head (heads: their S, N, W stand frames) on these frames: the old head (every pixel above its
     chin) taken off, the new one's chin on the old chin and its centre on the old head's centre, frame by frame (so it
     bobs with the body); tools/prism/players_bw.py's way for the players"""
     import players_bw as PB
-    hb = PB.head_height(body[0])
+    hb = hb or PB.head_height(body[0])
     hh = {d: PB.head_height(heads[i]) for i, d in enumerate('SNW')}
     hh = {d: hh['S'] for d in 'SNW'}
     out = []
@@ -687,7 +690,7 @@ def frames(name):
         return swimmer_cap(frames_base(name))
     if name in HEAD_SWAP:
         body = frames_base(name)
-        return head_swapped(body, rmxp_frames(HEAD_SWAP[name])[:3])
+        return head_swapped(body, rmxp_frames(HEAD_SWAP[name])[:3], HEAD_HB.get(name))
     return frames_base(name)
 
 
@@ -851,6 +854,13 @@ rebase('RocketM', 'HGSS_AT', (96, 640))
 #   Prof. Oak "fix hair, fix sprite doesnt look right, use old for reference." -> HGSS's Prof. Oak (383,384): his own
 #   swept-up hair, lab coat (hair made dirty blonde in people_edits.py, his day-23 note).
 rebase('Boy1', 'RMXP', DW + 'NPC22.png')
+# Brennan 2026-12-08 21:10 (day-29 review), Noland: "research into this sprite, it still looks wrong and not good." -
+# researched (Pokemon Wiki: a puffy crimson cap, short spiky brown hair, a long white sleeveless coat worn open over a
+# black sleeveless top, black trousers, red shoes, grey gloves): the B2W2 scientist's long white coat for his body and
+# the Pokemon Breeder boy's puffy red cap and brown hair for his head (head_swapped); colours in people_edits.py
+rebase('Noland', 'RMXP', DW + 'trScientist_M.png')
+HEAD_SWAP['Noland'] = DW + 'trBreeder_M.png'
+HEAD_HB['Noland'] = 16                                # (the scientist's glasses stop head_height at his eyes)
 rebase('MrFuji', 'HGSS_AT', (0, 256))
 rebase('Captain', 'HGSS_AT', (191, 768))
 rebase('ProfOak', 'HGSS_AT', (383, 384))

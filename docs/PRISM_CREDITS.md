@@ -208,3 +208,5 @@ pixels untouched except where a sheet came saved as JPEG (cleaned: background of
 - **2026-12-08 (day-24 marks):** from the HGSS trainers sheet (**Dragoon**, credited above): Mr. Fuji (the bald old
   man), the Captain and Prof. Oak; **DiegoWT** OW PACK v2 NPC22 (Boy 1). Swimmer (land) is NPC05's body with
   trSwimmer_M's cap (both **DiegoWT**).
+- **2026-12-08 (day-29 marks):** Noland from two **DiegoWT** OW PACK v2 sheets (trScientist_M's body, trBreeder_M's
+  head).

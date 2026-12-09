@@ -2553,3 +2553,8 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   the original sprite to the left so i can compare and contrast them" (review boxes: today's sprite, the last review's,
   now); "are there any sprites left that needs fixing other than these?" (answered: no); Brendan and Leaf fishing "all
   good".
+- 2026-12-08 21:10 (Project Prism) Brennan, day-29 review: "overlook reviewe". Boxes: Woman 4 side view "one black spot
+  needs fixed." and "clothes are wrong color"; Noland "research into this sprite, it still looks wrong and not good.".
+  Notes: "was the brain team fixed or no? are there any sprites that still have original and not black/white toggle?"
+  (answered on day 30: all seven Frontier Brains have Black-White sprites; still original: overworld Pokemon,
+  decorations, world objects - asked which next).

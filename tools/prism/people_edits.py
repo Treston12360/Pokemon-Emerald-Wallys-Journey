@@ -2749,6 +2749,90 @@ def noland_tufts(frames):
 DRAWN['Noland'] = chain(DRAWN['Noland'], noland_tufts)
 
 
+
+# --- day 29: Brennan 2026-12-08 21:10 ("overlook reviewe") --------------------------------------------------------
+def woman4_side_fix(frames):
+    """Woman 4 from the side: "one black spot needs fixed." (a 2x2 black block in her hair behind her face) and "clothes
+    are wrong color" (the headset's cord and mic left dark grey and pink on her chest): the block is hair, the cord and
+    mic her red top, as from the front"""
+    red = hexc('#B83040')
+    for i, f in enumerate(frames):
+        if DIRS[i] != 2:
+            continue
+        px = f.load()
+        top, split, x0, x1 = head_box(f)
+        src = f.copy().load()
+        hair = {hexc(h) for h in ('928A50', 'A89A58', '7B7341', '5A5430', 'CDB86A')}
+        for y in range(top + 2, split + 3):
+            for x in range(1, 31):
+                if src[x, y][:3] != (0, 0, 0) or not src[x, y][3]:
+                    continue
+                nb = [src[x + dx, y + dy] for dx in (-2, -1, 1, 2) for dy in (-1, 0, 1)
+                      if 0 <= x + dx < 32 and 0 <= y + dy < 32]
+                inside = all(src[x + dx, y][3] for dx in (-1, 1)) and all(src[x, y + dy][3] for dy in (-1, 1))
+                hn = [q for q in nb if q[3] and q[:3] in hair]
+                if inside and len(hn) >= 3 and not any(q[3] and q[:3] in SKIN for q in
+                                                       (src[x - 1, y], src[x, y - 1], src[x, y + 1])):
+                    px[x, y] = max(set(q[:3] for q in hn), key=[q[:3] for q in hn].count) + (255,)
+        for y in range(split - 1, 32):
+            for x in range(32):
+                if px[x, y][3] and px[x, y][:3] in (hexc('383838'), hexc('D85060')):
+                    px[x, y] = red + (255,)
+    return frames
+
+
+DRAWN['Woman4'] = chain(DRAWN['Woman4'], woman4_side_fix)
+
+
+
+# Noland, day 29 "research into this sprite, it still looks wrong and not good.": a new base (people_ow.py: the B2W2
+# scientist's long white coat, the Pokemon Breeder's puffy red cap and brown hair). From the research: the cap plain
+# crimson (the breeder's white ball badge off), a black top under the open white coat (his blue shirt and tie and the
+# breeder's green collar black), red shoes, grey gloves
+COLOURS['Noland'] = [
+    R(lambda x, y, fi, bb: y < bb[1] + 12, ['e8e8f8', 'c0c0d0'], ['#D85850', '#B83830']),
+    R('all', ['38700e', '305000', '304870', '5878a8'], ['#383840', '#202028', '#202028', '#383840']),
+    R(lambda x, y, fi, bb: y >= bb[3] - 2, ['282840', '484860'], ['#C83030', '#882020'])]
+
+
+def grey_gloves(frames):
+    """...his hands in grey gloves (the skin at the ends of his sleeves)"""
+    g1, g2 = hexc('#B0B0B8'), hexc('#787880')
+    for i, f in enumerate(frames):
+        px = f.load()
+        bb = f.getbbox()
+        B = bb[3] - 1
+        for y in range(B - 9, B - 2):
+            row = [x for x in range(32) if px[x, y][3] and px[x, y][:3] != (0, 0, 0)]
+            if len(row) < 4:
+                continue
+            for x in row[:2] + row[-2:]:
+                if px[x, y][:3] in SKIN:
+                    px[x, y] = (g2 if px[x, y][:3] in (hexc('d89870'), hexc('d8a078')) else g1) + (255,)
+    return frames
+
+
+def open_coat(frames):
+    """...and his coat open over the black top from the front: the middle of his chest black down to his belt"""
+    coat = {hexc(h) for h in ('e8e8f8', 'b8b8d8', '9898a0', '808090', '6b6b8d')}
+    blk, blk2 = hexc('#383840'), hexc('#202028')
+    for i, f in enumerate(frames):
+        if DIRS[i] != 0:
+            continue
+        px = f.load()
+        bb = f.getbbox()
+        B = bb[3] - 1
+        mid = (bb[0] + bb[2] - 1) / 2.0
+        for y in range(B - 9, B - 3):
+            for x in range(int(mid - 1.5), int(mid + 2.5)):
+                if px[x, y][3] and px[x, y][:3] in coat:
+                    px[x, y] = (blk2 if abs(x - mid) > 1 else blk) + (255,)
+    return frames
+
+
+DRAWN['Noland'] = chain(open_coat, grey_gloves)
+
+
 def apply(name, frames):
     frames = [f.copy().convert('RGBA') for f in frames]
     if name in COLOURS:
