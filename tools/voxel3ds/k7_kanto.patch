@@ -1,6 +1,6 @@
 diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/assets/voxel/interior_lint_allow.toml b/3ds_port/assets/voxel/interior_lint_allow.toml
 --- a/3ds_port/assets/voxel/interior_lint_allow.toml	2026-12-09 14:56:48.469726024 -0600
-+++ b/3ds_port/assets/voxel/interior_lint_allow.toml	2026-12-09 17:08:33.695952848 -0600
++++ b/3ds_port/assets/voxel/interior_lint_allow.toml	2026-12-09 21:57:51.008667244 -0600
 @@ -214,3 +214,40 @@
  
  [allow.sky_pillar_1f_rubble_13_13]
@@ -44,7 +44,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/assets/voxel/in
 +copied = "its sides are its desk top's white with the outline at its end (41314a in the bay's palettes; the hideout's 6a7b7b) dark enough to read as a line: the desk's own end, as the Shipyard's desk's"
 diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/dump_region_art.py b/3ds_port/scripts/dump_region_art.py
 --- a/3ds_port/scripts/dump_region_art.py	2026-12-09 14:56:52.655516988 -0600
-+++ b/3ds_port/scripts/dump_region_art.py	2026-12-09 14:56:52.818181389 -0600
++++ b/3ds_port/scripts/dump_region_art.py	2026-12-09 21:57:51.014181218 -0600
 @@ -75,7 +75,60 @@
      return _GRAPHICS[name]
  
@@ -108,9 +108,234 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/dump_re
          return b"", []
 diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_voxel_buildings.py b/3ds_port/scripts/gen_voxel_buildings.py
 --- a/3ds_port/scripts/gen_voxel_buildings.py	2026-12-09 14:56:52.656647258 -0600
-+++ b/3ds_port/scripts/gen_voxel_buildings.py	2026-12-09 17:08:33.690488363 -0600
-@@ -3537,7 +3537,7 @@
-                     starts[first] = first == template[j0 * w + i0] or (
++++ b/3ds_port/scripts/gen_voxel_buildings.py	2026-12-09 21:57:51.020135137 -0600
+@@ -252,6 +252,20 @@
+            "south": south, "north": north, "east": east, "west": west,
+            "patch_own": spec.get("patch_own", False),
+            **{k: spec[k] for k in ("ground_rgb", "ground_fixed") if k in spec}}
++    if comp.get("part"):
++        # (WJ, Project ARIA K7) only these rectangles of these metatiles are
++        # the object's (FireRed's fence down a column starts in the corner's
++        # cell, under the corner post the fence along the row stands for)
++        nprim = 640 if entry.get("layout_version") == "frlg" else vb.NUM_PRIMARY
++        keep, cut = [], False
++        for (i, j, m) in pattern[:len(owned)]:
++            tileset = entry["primary_tileset"] if m < nprim else entry["secondary_tileset"]
++            rects = comp["part"].get(tileset, {}).get(m)
++            cut = cut or rects is not None
++            keep += [(i * 16 + a, j * 16 + b, i * 16 + c, j * 16 + d)
++                     for (a, b, c, d) in (rects if rects is not None else [(0, 0, 16, 16)])]
++        if cut:
++            out["keep"] = keep
+     if out.get("ground_fixed") is True and any(m >= vb.NUM_PRIMARY for (_, _, m) in pattern[:len(owned)]):
+         # a piece with a secondary tileset's metatiles (`also`) stands on
+         # that tileset's own ground, not on the one the spec fixes
+@@ -259,6 +273,19 @@
+     return out
+ 
+ 
++def _runs_without(W, v, out):
++    """The runs [a, c) of row v's pixels 0..W that are not in `out`."""
++    runs, start = [], None
++    for u in range(W + 1):
++        mine = u < W and (u, v) not in out
++        if mine and start is None:
++            start = u
++        elif not mine and start is not None:
++            runs.append((start, u))
++            start = None
++    return runs
++
++
+ def kept_by_others(layout_id):
+     """The map's pixels (X, Y) a building of its own keeps (its cells, or
+     with `keep` only those rectangles of them): a fence sharing a cell with
+@@ -324,6 +351,26 @@
+                 apx[u, v] = (0, 0, 0, 0)
+ 
+ 
++def part_mask(spec, layout, X, Y, img):
++    """(WJ, Project ARIA K7) A cell's drawing less what is not the object's:
++    the component's `part` rectangles of the cell's metatile (FireRed's fence
++    down a column: its ends drawn in the corners' cells), as piece_spec's
++    `keep` cuts the block's own cells."""
++    part = spec.get("relief", {}).get("part")
++    if not part or not (0 <= X < layout.w and 0 <= Y < layout.h):
++        return img
++    m = layout.metatile(X, Y)
++    rects = part.get(layout.primary if m < layout.num_primary else layout.secondary, {}).get(m)
++    if rects is None:
++        return img
++    px = img.load()
++    for v in range(img.height):
++        for u in range(img.width):
++            if not any(a <= u < c and b <= v < d for (a, b, c, d) in rects):
++                px[u, v] = (0, 0, 0, 0)
++    return img
++
++
+ def seam_art(layout, spec, art, height, ground, ground_px):
+     """A block's drawing with the run it goes on into: `height` rows of the
+     cell south of each seam below it, so its top runs on to where the next
+@@ -359,8 +406,9 @@
+         out.paste(art, (0, 0))
+         opx = out.load()
+         for (i, j) in south:
+-            cell = layout.building_art(x + i, y + j + 1, 1, 1, ground, ground_px=ground_px,
+-                                       upper=spec["relief"].get("upper", False))
++            cell = part_mask(spec, layout, x + i, y + j + 1,
++                             layout.building_art(x + i, y + j + 1, 1, 1, ground, ground_px=ground_px,
++                                                 upper=spec["relief"].get("upper", False)))
+             cpx = cell.load()
+             for k in range(16):
+                 u = i * 16 + k
+@@ -371,8 +419,9 @@
+                 if carries(cell, k, height + 1):
+                     open_s.add(u)
+     for (i, j) in north:
+-        cell = layout.building_art(x + i, y + j - 1, 1, 1, ground, ground_px=ground_px,
+-                                   upper=spec["relief"].get("upper", False))
++        cell = part_mask(spec, layout, x + i, y + j - 1,
++                         layout.building_art(x + i, y + j - 1, 1, 1, ground, ground_px=ground_px,
++                                             upper=spec["relief"].get("upper", False)))
+         cpx = cell.load()
+         for k in range(16):
+             u = i * 16 + k
+@@ -2966,8 +3015,9 @@
+             # a fence of posts or logs: each one stands where its top is
+             # drawn (voxel_fence.py), judged against the block's own drawing
+             art, parts, spec["drawing"] = voxel_fence.build(layout, spec, spec["relief"]["posts"],
+-                                                            kept_by_others(lid))
+-            spec["exact"] = [(0, 0, w * 16, h * 16)]
++                                                            kept_by_others(lid), spec["relief"].get("leave"))
++            # (WJ, Project ARIA K7: less the pixels another fence stands for, `leave`)
++            spec["exact"] = spec.pop("fence_exact", None) or [(0, 0, w * 16, h * 16)]
+         elif "relief" in spec:
+             height = spec["relief"]["height"]
+             relief = spec["relief"]
+@@ -2983,6 +3033,22 @@
+                                seam=(h * 16, open_s, open_n), flank_tile=flank,
+                                seam_x=(spec.get("west", ()), spec.get("east", ())))]
+             spec["exact"] = [(0, 0, w * 16, h * 16)]
++            if (relief.get("part") or spec["name"].startswith("kanto_")) and open_n:
++                # (WJ, Project ARIA K7) a run no longer than `height` coming in
++                # from the block north is that block's to draw (Relief.runs):
++                # judged there, not here - FireRed's column ending in its
++                # corner's cell two rows past a block's seam, Saffron's
++                # railing ending a few rows into the cell past one
++                apx, theirs = art.load(), set()
++                for u in open_n:
++                    b = 0
++                    while b < h * 16 and apx[u, b][3] >= 128:
++                        b += 1
++                    if b <= height:
++                        theirs |= {(u, v) for v in range(b)}
++                if theirs:
++                    spec["exact"] = [(a, v, c, v + 1) for v in range(h * 16)
++                                     for (a, c) in _runs_without(w * 16, v, theirs)]
+         elif "parts_art" in spec:
+             # parts read off the drawing itself (a battle tent's dome), at
+             # the spec's level of detail ("lod": HeightSolid step, cell, tol)
+@@ -2999,6 +3065,10 @@
+         else:
+             parts = spec["parts"]()
+         model = vb.Model(spec["name"], art, parts, (w, h), spec["ground"][0])
++        if "relief" in spec and spec["name"].startswith("kanto_") and not model.mesh.tris:
++            # (WJ, Project ARIA K7) a block holding only the end of a run the
++            # block north draws (its corner's two rows): nothing to place
++            continue
+         if spec.get("clip_art"):
+             model.spec = spec
+             clip_to_art(model)
+@@ -3458,6 +3528,70 @@
+             GROUND_REPORT.append((models[index].name, name, px, py, ground, cells))
+ 
+ 
++def kanto_one_box_each(models, found):
++    """WJ (Project ARIA K7): Kanto's town buildings are boxes (kanto_specs.make, spec "kanto_box": each map's own
++    buildings as kanto_specs reads them), each placed wherever its drawing is found, so one building can be found
++    by two of them: a Center by its own town's box and by a box one row shorter from a town whose rectangle left
++    the roof's top row out, a house by its own box and by a narrower one (Saffron's house whose last column is
++    hidden behind its neighbour), or the same box made twice. One box stands per building: the same box twice
++    stands once; a box inside one the map reads as its own building gives way to it; of a box and the one a row
++    taller at the top (the roof's top row), the taller stands. Any other overlap is an error to fix in
++    kanto_specs.MANUAL."""
++    def rect(f):
++        w, h = models[f[1]].cells
++        return (f[2], f[3], w, h)
++
++    def inside(r, s):
++        return s[0] <= r[0] and s[1] <= r[1] and r[0] + r[2] <= s[0] + s[2] and r[1] + r[3] <= s[1] + s[3]
++    drop, by_map, own = set(), collections.defaultdict(list), {}
++    family = collections.defaultdict(list)     # a modelled kind's placements (kanto_specs._families)
++    for k, f in enumerate(found):
++        if models[f[1]].spec.get("kanto_box"):
++            by_map[f[6]].append(k)
++            own = models[f[1]].spec["kanto_box"]
++        elif models[f[1]].spec.get("kanto_family"):
++            family[f[6]].append(rect(f))
++    # a box where a modelled kind stands gives way to it
++    for name, ks in by_map.items():
++        for k in ks:
++            r = rect(found[k])
++            if any(not (r[0] >= s[0] + s[2] or s[0] >= r[0] + r[2] or r[1] >= s[1] + s[3] or s[1] >= r[1] + r[3])
++                   for s in family.get(name, ())):
++                drop.add(k)
++    for name, ks in sorted(by_map.items()):
++        first = {}
++        for k in ks:
++            if rect(found[k]) in first:
++                drop.add(k)
++            else:
++                first[rect(found[k])] = k
++        live = [k for k in ks if k not in drop]
++        mine = own.get(name, set())
++        for a in live:
++            for b in live:
++                if a >= b or a in drop or b in drop:
++                    continue
++                (ax, ay, aw, ah), (bx, by, bw, bh) = ra, rb = rect(found[a]), rect(found[b])
++                if ax >= bx + bw or bx >= ax + aw or ay >= by + bh or by >= ay + ah:
++                    continue
++                if inside(rb, ra) and ra in mine and rb not in mine:
++                    drop.add(b)
++                    continue
++                if inside(ra, rb) and rb in mine and ra not in mine:
++                    drop.add(a)
++                    continue
++                if ax == bx and aw == bw and ay + ah == by + bh and abs(ah - bh) == 1:
++                    drop.add(a if ah < bh else b)
++                    continue
++                raise SystemExit("kanto boxes overlap in %s: %s at %d,%d (%dx%d) and %s at %d,%d (%dx%d) - "
++                                 "split the block in kanto_specs.MANUAL"
++                                 % (name, models[found[a][1]].name, ax, ay, aw, ah,
++                                    models[found[b][1]].name, bx, by, bw, bh))
++    if drop:
++        print("voxel buildings: %d Kanto box placement(s) dropped, a building found twice" % len(drop))
++    return [f for k, f in enumerate(found) if k not in drop]
++
++
+ def find_placements(model, layouts_json):
+     """Every place in Hoenn the building stands, with the ground around it.
+ 
+@@ -3525,6 +3659,10 @@
+             continue
+         blocks = vb.read_u16(path)
+         lw, lh = entry["width"], entry["height"]
++        # WJ (Project ARIA K7): a Kanto kind found in another town's own tiles (`anywhere`, each Sevii Island its
++        # tileset) is that town's metatile only by its pixels - the same number in another secondary tileset is
++        # another drawing (the harbour's east boarding bridge has the west one's numbers on Six and Seven Island)
++        strict = bool(model.spec.get("kanto_family")) and entry.get("secondary_tileset") != ref.secondary
+         i0, j0 = core[0]
+         # the first cell may be another metatile drawing the same building
+         # (Dewford paints the gym with its own tiles, sand where Petalburg
+@@ -3534,15 +3672,17 @@
+             for px in range(lw - w + 1):
+                 first = blocks[(py + j0) * lw + px + i0] & 0x3FF
+                 if first not in starts:
+-                    starts[first] = first == template[j0 * w + i0] or (
++                    starts[first] = (first == template[j0 * w + i0]
++                                     and not (strict and first >= vb.NUM_PRIMARY)) or (
                          "interior" not in model.spec and "owned" not in model.spec
                          and entry.get("secondary_tileset") not in ("0", "NULL")
 -                        and same_building_pixels(model, entry["id"], first, i0, j0))
@@ -118,7 +343,28 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_vox
                  if not starts[first]:
                      continue
                  if first != template[j0 * w + i0] and (entry["id"], px, py) in _canonical_at(model):
-@@ -3684,6 +3684,14 @@
+                     continue    # another spec models this copy (Rustboro's gym)
+-                if not all((blocks[(py + j) * lw + px + i] & 0x3FF) == template[j * w + i]
++                if not all(((blocks[(py + j) * lw + px + i] & 0x3FF) == template[j * w + i]
++                            and not (strict and template[j * w + i] >= vb.NUM_PRIMARY))
+                            or same_building_pixels(model, entry["id"],
+                                                    blocks[(py + j) * lw + px + i] & 0x3FF, i, j)
+                            for i, j in core):
+@@ -3643,9 +3783,11 @@
+ 
+ 
+ def _canonical_at(model):
+-    """Where the other specs' own copies stand: (layout, x, y)."""
++    """Where the other specs' own copies stand: (layout, x, y). (WJ, Project ARIA K7: not a Kanto box's - a box
++    stands only where no modelled kind is found, kanto_one_box_each - so a kind drawn in another island's tiles
++    is still found where a box was read.)"""
+     return {(s["layout"], s["rect"][0], s["rect"][1]) for s in specs.SPECS
+-            if "rect" in s and "layout" in s and s["name"] != model.spec["name"]}
++            if "rect" in s and "layout" in s and s["name"] != model.spec["name"] and not s.get("kanto_box")}
+ 
+ 
+ def _layout_art(layout_id):
+@@ -3684,6 +3826,14 @@
      return _SIGN_METATILES[layout_id]
  
  
@@ -133,7 +379,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_vox
  def same_building_pixels(model, layout_id, metatile, i, j):
      """Does `metatile` draw every pixel the model owns in its cell (i, j)?
  
-@@ -3783,7 +3791,10 @@
+@@ -3783,7 +3933,10 @@
      return spots
  
  
@@ -145,9 +391,17 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_vox
  MAX_TEXTURE_SIDE = 1024    # the GPU's largest texture
  
  
+@@ -4395,6 +4548,7 @@
+             if odd:
+                 print("  %s: %s at %d,%d differs in %d cell(s), %d patched from the map"
+                       % (m.name, name, px, py, len(odd), len(cells)))
++    found = kanto_one_box_each(models, found)
+     report_grounds(models, found)
+     if GROUND_REPORT:
+         # what to fix, and with which spec key: README, the ground chosen
 diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_voxel_relief.py b/3ds_port/scripts/gen_voxel_relief.py
 --- a/3ds_port/scripts/gen_voxel_relief.py	2026-12-09 14:56:52.657876438 -0600
-+++ b/3ds_port/scripts/gen_voxel_relief.py	2026-12-09 17:08:33.693299141 -0600
++++ b/3ds_port/scripts/gen_voxel_relief.py	2026-12-09 21:57:51.026235745 -0600
 @@ -175,7 +175,7 @@
  
  # Maps the relief is solved for. Others keep the region extrusion until each
@@ -178,7 +432,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_vox
      return _ART[lid]
  
  
-@@ -568,6 +571,152 @@
+@@ -568,6 +571,160 @@
      return own_id(lid, m, ALIAS_LAYOUTS | ALIAS_TERRACES)
  
  
@@ -199,6 +453,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_vox
 +# As the alias maps', its ledges and berry soil keep the shape they had.
 +
 +FRLG_LAYOUTS = {l for l in os.environ.get("KANTO_DRAWN", "").split(",") if l}
++_HUNG_FROM_NOTHING = {}     # group -> rock cells nothing round them gave a level (solve_drawn)
 +FRLG_OWN = 0x1000
 +# FireRed's rock colours as the General's (the same palette entries' roles:
 +# each pair drawn at the same pixels of the same corners, bands and faces)
@@ -208,9 +463,14 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_vox
 +FRLG_TWIN_ROCK = 64     # pixels of FireRed rock a tile needs to have a twin (a quarter of it)
 +FRLG_TWIN_MATCH = 0.5   # and the share of its pixels its twin must read alike
 +FRLG_TWIN_SAME = 0.9    # the same number is the twin while its match is this near the best's
-+# {FireRed id: General id}, where the match is wrong (each checked on the map's drawing): FireRed's cave mouth
-+# in a face (Mt. Moon's on Route 4) is the General's (0a7), not the white wall its dark arch matches
-+FRLG_TWIN_FIX = {0x0a9: 0x0a7}
++# {(tileset, its own id): General id, or None for no twin}, where the match is wrong (each checked on the map's
++# drawing): FireRed's cave mouth in a face (Mt. Moon's on Route 4) is the General's (0a7), not the white wall its
++# dark arch matches; the row of Route 4's face that the Pokemon Center's roof is drawn over is the Center's (its
++# model stands there), not a face - read as one, its cut walls showed the roof's empty pixels as blue slivers
++FRLG_TWIN_FIX = {("gTileset_General_Frlg", 0x0a9): 0x0a7,
++                 ("gTileset_CeruleanCity", 0x280): None, ("gTileset_CeruleanCity", 0x281): None,
++                 ("gTileset_CeruleanCity", 0x282): None, ("gTileset_CeruleanCity", 0x283): None,
++                 ("gTileset_CeruleanCity", 0x284): None}
 +_FRLG = {}
 +
 +
@@ -238,8 +498,10 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_vox
 +    refc = _FRLG["ref"]
 +    out = {}
 +    for m in sorted({own.metatile(x, y) for y in range(own.h) for x in range(own.w)}):
-+        if m in FRLG_TWIN_FIX:
-+            out[m] = FRLG_TWIN_FIX[m]
++        fix = (own.primary if m < own.num_primary else own.secondary, m)
++        if fix in FRLG_TWIN_FIX:
++            if FRLG_TWIN_FIX[fix] is not None:
++                out[m] = FRLG_TWIN_FIX[fix]
 +            continue
 +        key = (own.primary, own.secondary, m)
 +        if key not in _FRLG:
@@ -331,7 +593,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_vox
  # ── mountains read off the drawing ──────────────────────────────────────────
  #
  # The mountains of the General tileset (Route 116, Verdanturf, ...) are drawn
-@@ -707,7 +856,7 @@
+@@ -707,7 +864,7 @@
      for lid, e in layouts.items():
          if lid in alternates:
              continue
@@ -340,7 +602,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_vox
              continue
          path = os.path.join(root, e["blockdata_filepath"])
          if not os.path.exists(path):
-@@ -716,7 +865,8 @@
+@@ -716,7 +873,8 @@
          ms = [v & 0x3FF for v in struct.unpack("<%dH" % (len(raw) // 2), raw)]
          a = alias_of(lid)
          if a:
@@ -350,7 +612,19 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_vox
          n = sum(1 for m in ms if m in ROCK_TILES)
          if n and lid in outdoor:
              blocks[lid] = ms
-@@ -4199,7 +4349,9 @@
+@@ -2482,6 +2640,11 @@
+             rects = [(x, y) for (x, y) in hangs_from(cx, cy) if height_of(x, y, (cx, cy)) is not None]
+         if (cx, cy) in crests:
+             rects = [(cx + side[cy][cx], cy)]   # it falls away from the crest line
++        if not rects:
++            # (WJ K7) nothing round it has a level - rock among rock that no
++            # terrace reaches (Sevault Canyon's): left to the rock round it
++            _HUNG_FROM_NOTHING.setdefault(name, []).append((cx, cy))
++            continue
+         # never below the land it falls to: the last ring onto the grass is
+         # flat. Only the downhill side counts - a face's south, a band's low
+         # side, a corner's neighbours other than what holds it up - never the
+@@ -4199,7 +4362,9 @@
                  # the console's own tile there (alias_of), cut as its twin is
                  m = art.own_metatile(x, y) if hasattr(art, "own_metatile") else m
                  ground = None if ground is None else own_id(lid, ground)
@@ -363,15 +637,16 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_vox
                  k = variants[key][0]
 diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/kanto_specs.py b/3ds_port/scripts/kanto_specs.py
 --- a/3ds_port/scripts/kanto_specs.py	1969-12-31 18:00:00.000000000 -0600
-+++ b/3ds_port/scripts/kanto_specs.py	2026-12-09 17:08:33.687128042 -0600
-@@ -0,0 +1,433 @@
++++ b/3ds_port/scripts/kanto_specs.py	2026-12-09 21:57:51.032673215 -0600
+@@ -0,0 +1,1305 @@
 +"""Project ARIA K7: Kanto (FireRed layouts) in 3D. Specs added to voxel_building_specs.SPECS.
 +
 +Interiors: every FireRed indoor layout gets its room's shell (back wall + side walls, voxel_building_specs.room_shell),
 +read off the layout: the floor is the most common walkable metatile, the back wall's foot the rows from the top that
 +are (nearly) all blocked, the side walls at the floor's outermost columns.
 +"""
-+import collections, glob, json, os, struct
++import collections
++import math, glob, json, os, struct
 +
 +ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 +VOID = {0x000, 0x008}
@@ -460,6 +735,12 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/kanto_s
 +                v = b[y * w + x]
 +                if not (v >> 10) & 3:
 +                    c[v & 0x3FF] += 1
++    if not c:
++        # nothing walkable round it (a harbour's boarding bridge in the sea, against the harbour): what is there
++        for y in range(y0 - 1, y0 + rh + 1):
++            for x in range(x0 - 1, x0 + rw + 1):
++                if 0 <= x < w and 0 <= y < h and not (x0 <= x < x0 + rw and y0 <= y < y0 + rh):
++                    c[b[y * w + x] & 0x3FF] += 1
 +    return [k for k, _ in c.most_common(3)]
 +
 +
@@ -479,9 +760,9 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/kanto_s
 +# (cells: x, y, w, h; the roof row over the collision included). Owner order 2026-11-30 (K7 overnight).
 +MANUAL = {
 +    'LAYOUT_CELADON_CITY': [(4, 4, 5, 8), (9, 5, 9, 10), (18, 4, 7, 8), (27, 4, 7, 8), (34, 7, 4, 5), (38, 7, 4, 5),
-+                            (42, 7, 4, 5), (46, 7, 5, 5), (24, 16, 6, 3), (31, 17, 7, 5), (38, 17, 3, 5),
++                            (42, 7, 4, 5), (46, 7, 5, 5), (24, 16, 6, 3), (31, 17, 7, 5), (38, 17, 3, 4),
 +                            (44, 17, 4, 5), (48, 17, 4, 5), (4, 25, 4, 5), (8, 26, 8, 5), (16, 25, 4, 5),
-+                            (20, 26, 4, 9), (32, 25, 4, 5), (36, 25, 4, 5), (40, 25, 4, 5), (44, 25, 4, 5),
++                            (20, 26, 4, 4), (20, 29, 4, 6), (32, 25, 4, 5), (36, 25, 4, 5), (40, 25, 4, 5), (44, 25, 4, 5),
 +                            (48, 25, 4, 5)],
 +    'LAYOUT_SAFFRON_CITY': [(32, 0, 6, 6), (37, 8, 6, 5), (43, 8, 7, 5), (50, 8, 4, 4), (17, 10, 4, 5),
 +                            (21, 10, 4, 5), (25, 10, 4, 5), (18, 17, 4, 5), (22, 18, 4, 4), (26, 17, 3, 5),
@@ -489,7 +770,8 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/kanto_s
 +                            (24, 25, 5, 6), (38, 25, 5, 6), (43, 25, 5, 6), (18, 34, 4, 5), (22, 34, 5, 5),
 +                            (27, 34, 4, 5), (31, 34, 4, 5), (35, 34, 4, 5), (41, 34, 5, 5), (46, 34, 4, 5),
 +                            (19, 41, 4, 4), (23, 41, 4, 4), (27, 41, 4, 4), (39, 41, 4, 4), (43, 41, 4, 4),
-+                            (47, 41, 4, 4), (32, 46, 6, 6), (2, 24, 6, 5), (59, 24, 6, 5)],
++                            (47, 41, 4, 4), (32, 47, 6, 6), (2, 24, 6, 5), (59, 24, 6, 5)],
++    # (the south gate is the north one's drawing at rows 47-52; it was read as 46-51, a row of grass on its roof)
 +    'LAYOUT_FUCHSIA_CITY': [(22, 0, 6, 6), (9, 12, 4, 4), (26, 12, 6, 5), (6, 28, 7, 5), (13, 28, 5, 4),
 +                            (18, 28, 5, 4), (23, 27, 5, 5), (32, 28, 5, 4), (37, 28, 5, 4)],
 +    'LAYOUT_CINNABAR_ISLAND': [(5, 0, 7, 4), (17, 0, 6, 5), (5, 6, 7, 5), (12, 7, 5, 5), (17, 8, 4, 4)],
@@ -499,7 +781,20 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/kanto_s
 +    'LAYOUT_CERULEAN_CITY': [(8, 7, 7, 5), (15, 7, 6, 5), (28, 7, 7, 5), (38, 7, 6, 4), (13, 14, 7, 4),
 +                             (20, 15, 5, 5), (28, 17, 7, 5), (12, 23, 4, 6), (21, 25, 6, 4), (27, 25, 4, 4),
 +                             (31, 25, 5, 4)],
++    # 2026-12-09 (the boxes' first look in game): blocks the auto search read as one box, split building by
++    # building off the drawing - Two Island's house + Game Corner, Three Island's house + Mart, Four Island's
++    # Mart + house; Indigo Plateau's League without the statues and benches of its square (rows 6-7). (Four
++    # Island's trees and log fence at 19, 4 were a box until the buildings were modelled: they are not one.)
++    'LAYOUT_TWO_ISLAND': [(19, 2, 5, 6), (32, 5, 5, 5), (37, 5, 5, 5), (7, 8, 7, 6)],
++    'LAYOUT_THREE_ISLAND': [(11, 9, 5, 4), (16, 9, 4, 4), (12, 16, 5, 4), (12, 23, 5, 5), (2, 27, 5, 5)],
++    'LAYOUT_FOUR_ISLAND': [(11, 10, 4, 4), (24, 10, 5, 5), (16, 16, 5, 5), (32, 19, 5, 5),
++                           (20, 23, 4, 4), (24, 23, 5, 4), (7, 28, 7, 6)],
++    'LAYOUT_INDIGO_PLATEAU_EXTERIOR': [(6, 0, 11, 6)],
 +}
++# The Saffron the routes round it show (SaffronCity_Connection, 48x40) is Saffron's own drawing from its cell
++# (10, 7), cell for cell: Saffron's boxes, moved (read as one block, its gyms and houses were two boxes)
++MANUAL['LAYOUT_SAFFRON_CITY_CONNECTION'] = [(x - 10, y - 7, w, h) for (x, y, w, h) in MANUAL['LAYOUT_SAFFRON_CITY']
++                                            if x >= 10 and y >= 7 and x - 10 + w <= 48 and y - 7 + h <= 40]
 +# routes whose buildings are boxes (the rest of the routes' blocked art is trees, rocks and cliffs)
 +ROUTE_BUILDINGS = {'LAYOUT_ROUTE4', 'LAYOUT_ROUTE10', 'LAYOUT_ROUTE22', 'LAYOUT_ROUTE25', 'LAYOUT_ROUTE5'}
 +
@@ -593,15 +888,863 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/kanto_s
 +    return [r for r in out if r[3] < h and (r[2] - r[0]) * (r[3] - r[1]) >= 2]
 +
 +
++def frlg_center_or_mart(ns, width, front, wall_top, band_rise, top, top_repeat, top_tail, wall_wrap, band_wrap,
++                        chamfer=4, back=16):
++    """FireRed's Pokemon Center and Poke Mart, built as Emerald 3DS builds its own (voxel_building_specs.
++    center_or_mart): walls on an octagon (the drawing's corners are cut, the plinth and the eave running round
++    them), a band of roof sloping in at 45 degrees `band_rise` high, and a flat top laid with the drawing's grid
++    from its front edge back to the collision's (`top` rows, `top_repeat` repeating, `top_tail` the back edge).
++    Real depth: the collision rows, z `back` to `front`."""
++    Frustum, Strip = ns['Frustum'], ns['Strip']
++    c = chamfer
++    plan = [(c, front), (width - c, front), (width, front - c), (width, back + c),
++            (width - c, back), (c, back), (0, back + c), (0, front - c)]
++    facade_top = front - wall_top
++    return [Frustum("body", plan, wall_top=wall_top,
++                    wall_side=Strip((facade_top, front), wrap=wall_wrap),
++                    band_rise=band_rise,
++                    band_side=Strip((facade_top - 2 * band_rise, facade_top), wrap=band_wrap),
++                    top=Strip(top, repeat=top_repeat, tail=top_tail, wrap=(8, width - 8)))]
++
++
++def frlg_gym(ns, width, back=16):
++    """FireRed's Gym (96, 112 or 128 wide; the General's tiles): a flat slatted roof (slats every 2 rows, 4-40;
++    its back rim rows 1-4) behind its front rim (rows 40-47), walls 23 high (rows 47-70) dressed on the sides as
++    Emerald 3DS dresses its own Gym's (voxel_building_specs.gym: a window bay, the corner post at its ends) - the
++    bay x 72-88 (the window, the two small ones under it), the white post x 0-8 - and before the door, at x 40-72
++    whatever the width, the porch (10 deep to z 80): its front the doors and the gold emblem panel over them (rows
++    51-80, 29 high, up to the rim), its top rows 41-51, its sides a pillar. `back`: the back wall's Z (the
++    collision's first row)."""
++    Prism, Proj, Band, Tile = ns['Prism'], ns['Proj'], ns['Band'], ns['Tile']
++    return ns['flat_block'](width, 70, ((4, 40), (4, 6), (1, 4)), (40, 47), 47, brick=(72, 47, 88, 70),
++                            pilaster=(0, 47, 8, 70), back=back) + [
++        Prism("porch", 40, 72, [(70, -1), (80, -1), (80, 29), (70, 29)],
++              edges={1: Proj(51, 80), 2: Proj(41, 51)}, skip=(0, 3),
++              caps=[Band(-1, 30, Tile(42, 64, 48, 76, top=12), 80)])]
++
++
++def frlg_gym_exact(width):
++    return [(8, 47, 40, 69), (72, 47, width - 8, 69), (40, 51, 72, 80), (8, 4, width - 8, 40)]
++
++
++def saffron_house(ns, width, foot):
++    """Saffron's green-roofed houses (64 or 80 wide; one storey, foot 64, or two, foot 80): the roof's top outline
++    row 8, its face rows 9-39 (courses lined at rows 12, 19, 27, 35), the hips the 12 columns at either end (drawn
++    from the eave's ends up to the top outline 12 in), the eave rows 40-42 (dark, green, dark), the wall from row 43
++    (the eave's shade 43-47, the yellow siding, its purple plinth, the foot); the sides dressed with the yellow at
++    x 3-7. Built as Pallet's houses (voxel_building_specs.pitched_house)."""
++    return ns['pitched_house'](width, (8, 9), (8, 9), (9, 40), (19, 27), (40, 43), foot, (16, width - 16),
++                               (16, width - 16), (3, 7), run=12)
++
++
++def saffron_house_exact(width, foot):
++    return [(2, 43, width - 2, foot), (16, 9, width - 16, 40)]
++
++
++def frlg_block(ns, width, foot, tall=False, unit=None, plain=(24, 40), back=16):
++    """FireRed's flat-roofed blocks - Celadon's green blocks of flats, Fuchsia's grey-roofed houses, Lavender's
++    purple ones (the same rows in each town's colours) - built as Emerald 3DS builds Rustboro's (voxel_building_specs
++    flat_block):
++    a flat roof inside a pale rim - its back rows 8-12, the grid of slabs lined every 8 rows (rows 12-36, or to 52
++    on the tall ones), the rim's top and front (rows 36-43, or 52-59) - the dotted green facade below it to the
++    foot (two storeys of windows, or four), the plinth along its foot. `unit`: the fan box on the roof (x0, x1; its
++    top drawn rows 11-24 - the dark frame, the fan seen from above - its front 24-28 down to its foot on the roof).
++    The sides dressed with a stretch of the facade (`plain`: its columns - the plain wall between the windows, or
++    a bay of them) its whole height, the corner's columns x 0-8 at their ends."""
++    if tall:
++        roof, cornice, top = ((12, 52), (20, 28), (8, 12)), (52, 59), 59
++    else:
++        roof, cornice, top = ((12, 36), (20, 28), (8, 12)), (36, 43), 43
++    return ns['flat_block'](width, foot, roof, cornice, top,
++                            unit=(unit[0], unit[1], 11, 24, 28) if unit else None,
++                            brick=(plain[0], top, plain[1], foot), pilaster=(0, top, 8, foot), back=back)
++
++
++def frlg_block_exact(width, foot, tall=False, unit=None):
++    c0, top = (52, 59) if tall else (36, 43)
++    if unit:
++        return [(0, top, width, foot), (0, c0, width, top), (0, 12, unit[0], c0), (unit[1], 12, width, c0)]
++    return [(0, top, width, foot), (0, 12, width, top)]
++
++
++def cerulean_house(ns, width):
++    """Cerulean's blue-roofed houses (80, 96 or 112 wide, 64 high): the roof's top outline row 8, its face rows
++    9-39 (courses lined every 4 rows, at 11, 15, ... 39), the hips the 12 columns at either end, the eave rows 40-42
++    (dark, blue, dark), the wall from row 43 (the eave's shade 43-45, the cream siding lined every 4 rows, the blue
++    plinth, the foot at 64); the sides dressed with the siding at x 8-16. Built as Pallet's houses
++    (voxel_building_specs.pitched_house)."""
++    return ns['pitched_house'](width, (8, 9), (8, 9), (9, 40), (12, 16), (40, 43), 64, (16, width - 16),
++                               (16, width - 16), (8, 16), run=12)
++
++
++def cerulean_house_exact(width):
++    return [(2, 43, width - 2, 64), (16, 9, width - 16, 40)]
++
++
++def gable_house(ns, width, cap, teeth, slope, fascia, foot, wall, gable, fascia_wrap=(8, 16), back_z=16,
++                overhang=2, inset=2, cut=None):
++    """A house whose roof's ends are drawn straight down (no hips: the corrugated and slatted roofs of Vermilion
++    and the Sevii Islands), built as Emerald 3DS builds the Trick House's gabled roofs (voxel_building_specs.
++    GableRoof: the front and back slopes run to the ends, the ends are gables) over pitched_house's walls: `cap`
++    and `teeth` the ridge's rows, `slope` a Strip of the slope's drawn columns from the eave up, `fascia` the
++    eave's rows (its own columns along the front, `fascia_wrap` round the rest), the wall from the fascia's foot
++    down to `foot`; `wall` the facade's columns the sides are dressed with, `gable` the Tile the gables are.
++    Real depth: the collision rows, z `back_z` to `foot`. `cut`: "w" or "e", the end where a map's edge cuts the
++    house (its walls run to that edge; the rest of it is the next map's, built there)."""
++    GableRoof, Strip, Tile, Prism, Proj, Band = (ns['GableRoof'], ns['Strip'], ns['Tile'], ns['Prism'], ns['Proj'],
++                                                 ns['Band'])
++    front_z = foot
++    y0 = front_z + overhang - fascia[1]
++    roof = GableRoof("roof", 0, width, zf=front_z + overhang, zb=back_z - overhang, y0=y0,
++                     fascia=Strip(fascia, wrap=fascia_wrap), front=Strip(fascia), slope=slope,
++                     teeth=teeth, cap=cap, pitch=22.0, ridge_u=(0, width),
++                     end_tile=Tile(fascia_wrap[0], teeth[0], fascia_wrap[0] + 8, teeth[1]), gable=gable)
++    wall_top = y0
++    boards = Tile(wall[0], fascia[1], wall[1], foot, top=wall_top - 4)
++    base = Prism(
++        "ground_floor", 0 if cut == "w" else inset,
++        width if cut == "e" else (width - inset + 1 if inset == 2 else width - inset),
++        [(front_z, 0), (front_z, wall_top), (back_z, wall_top), (back_z, 0)],
++        edges={0: Proj(fascia[1], foot), 2: boards}, skip=(1, 3),
++        caps=[Band(0, wall_top - 4, boards, front_z, front=boards, back=boards, z1=back_z),
++              Band(wall_top - 4, wall_top + 1, Tile(wall[0], fascia[1], wall[1], fascia[1] + 1, top=wall_top),
++                   front_z)])
++    return [base, roof]
++
++
++def sevii_house(ns, wall=(3, 9)):
++    """The Sevii Islands' purple-roofed house (80 x 64; a red one on Three Island): the ridge - its cap the pink
++    band of rows 8-16 (the flutes' scalloped ends its top outline), its front the trim rows 16-20 - the purple
++    flutes from row 20 to the eave (rows 42-46), the wall to the foot (64); dressed with the white louvres at
++    x 3-9. gable_house."""
++    Strip, Tile = ns['Strip'], ns['Tile']
++    return gable_house(ns, 80, (8, 16), (16, 20), Strip((20, 42), repeat=(24, 32)), (42, 46), 64, wall,
++                       Tile(wall[0], 48, wall[1], 64))
++
++
++def chimney(ns, roof, x0, x1, top, face, foot, side_x):
++    """A chimney on a roof's front slope, built as flat_block builds a unit on a flat roof (its top drawn from row
++    `top`, its front from `face` to its foot at `foot`) and standing on the slope where the slope is drawn at its
++    foot's row, as Emerald 3DS stands Fallarbor's antenna (voxel_building_specs.cozmo_house); its sides and back
++    the front's columns `side_x` (a plain stretch of it). Its foot is the slope's height under its front: the
++    slope rises behind it, so its back stands in the roof."""
++    Prism, Proj, Band, Tile = ns['Prism'], ns['Proj'], ns['Band'], ns['Tile']
++    t = math.tan(math.radians(roof.pitch))
++    z = (foot + roof.ye + roof.zf * t) / (1 + t)
++    yb, yt = z - foot, z - face
++    side = Tile(side_x[0], face, side_x[1], foot, top=yt)
++    return Prism("chimney", x0, x1, [(z, yb), (z, yt), (z - (face - top), yt), (z - (face - top), yb)],
++                 edges={0: Proj(face, foot), 1: Proj(top, face), 2: side}, skip=(3,),
++                 caps=[Band(yb, yt + 1, side, z)])
++
++
++def viridian_house(ns):
++    """Viridian's green house: sevii_house's build (the ridge rows 8-20, the flutes 20-42, the eave 42-46, the wall
++    to 64), the slope under its chimney (x 46-66) laid with plain flutes from x 22, and the chimney on it: its top
++    the vent seen from above (rows 8-22), its front the brickwork (rows 22-39)."""
++    Strip, Tile = ns['Strip'], ns['Tile']
++    slope = Strip((20, 42), repeat=(24, 32))
++    plain = Strip((20, 42), repeat=(24, 32), offset=-24)
++    parts = gable_house(ns, 80, (8, 16), (16, 20), slope, (42, 46), 64, (32, 40), Tile(32, 48, 40, 64))
++    roof = parts[1]
++    roof.pieces = [(0, 46, slope), (46, 66, plain), (66, 80, slope)]
++    return parts + [chimney(ns, roof, 46, 66, 8, 22, 39, (50, 54))]
++
++
++# Silph Co.'s glass vault: its front arch read off the drawing column by column (x, height over the roof), as
++# Emerald 3DS reads the Center's crown (voxel_building_specs.CENTER_ARCH)
++SILPH_ARCH = [(48, 0), (49, 2), (50, 4), (51, 5), (52, 6), (53, 7), (54, 8), (56, 9), (58, 10), (60, 11), (63, 12),
++              (67, 13), (77, 13), (81, 12), (84, 11), (86, 10), (88, 9), (90, 8), (91, 7), (92, 6), (93, 5), (94, 4),
++              (95, 2), (96, 0)]
++
++
++def silph(ns):
++    """Silph Co. (144 x 240): a flat roof - its back rim rows 8-11, the purple striped deck 11-79 (its stripes run
++    front to back), the cornice rows 79-86 - over eleven storeys of windows (rows 86-240; the entrance's canopy
++    drawn on the facade), and on the roof the glass vault (x 48-96), a barrel running front to back as Emerald
++    3DS builds the Center's crown (voxel_building_specs Vault, its arch SILPH_ARCH): its front arch's foot on
++    the roof's front edge (drawn row 78), its top the glass back to the back arch drawn at row 1 (64 deep).
++    Real depth: the collision rows, Z 16-240. Dressed with the window bay at x 16-32."""
++    parts = ns['flat_block'](144, 240, ((11, 79), (20, 28), (8, 11)), (79, 86), 86, brick=(16, 86, 32, 240),
++                             pilaster=(0, 86, 8, 240))
++    y0 = 240 - 86 + (86 - 79)
++    zf = 78 + y0
++    return parts + [ns['Vault']("vault", SILPH_ARCH, zf=zf, zb=zf - 64, y0=y0)]
++
++
++def lavender_tower(ns):
++    """Lavender's Pokemon Tower, its lower half (its upper half and its dome are Route 10's, over the seam): the
++    ground floor's block across the whole front (rows 81-112: its grey wall and the door, 31 high), its flat roof
++    drawn rows 71-80, and standing on it 10 back from its front (z 102) the tower - its storeys of windows drawn
++    rows 0-70 (the ledge over the ground floor's roof rows 58-70), up to the map's edge, open at the seam (Z 0),
++    as Emerald 3DS leaves the Safari Zone's building open where the map ends (voxel_building_specs.safari_wing).
++    Built of voxel_building_specs.flat_part; dressed with the window columns at x 16-32. (The ledge's foot is
++    drawn round the octagon - rows 68-70 - where the tower's straight front meets the ground floor's roof: not
++    proved.)"""
++    flat_part = ns['flat_part']
++    base = flat_part("base", 0, 112, 112, 0, ((71, 80), (71, 79), None), (80, 81), 81,
++                     (16, 81, 32, 112), (16, 80, 32, 81))
++    tower = flat_part("tower", 0, 112, 102, 0, ((0, 1), None, None), (0, 1), 1, (16, 1, 32, 57), (16, 0, 32, 1))
++    return base + tower
++
++
++def cinnabar_lab(ns, zc=37.0, rz=24.0, ry=36.0, steps=12):
++    """Cinnabar's Pokemon Lab (112 x 64): a capsule lying along X - its drawing the curved white bands round it,
++    the ribs over it, the red band and the door in its middle (rows 0-61), its rounded ends - its section a half
++    ellipse over the collision's rows (its foot at z 61, its back at 13; 36 high, so that its crown is the
++    drawing's top row at 45 degrees), built as Emerald 3DS builds Lilycove's harbour roof (voxel_building_specs
++    SectionPrism: the section runs across, every face turned up or south takes the drawing projected - at 45
++    degrees the drawing itself, from anywhere else a round roof - the far half the near one mirrored, its ends
++    dressed with the drawing's west end, x 2-10)."""
++    pts = [(zc + rz * math.cos(math.radians(a)), ry * math.sin(math.radians(a))) for a in
++           [180.0 * k / steps for k in range(steps + 1)]]
++    return [ns['SectionPrism']("capsule", pts, 0, 112, (2, 10, 50))]
++
++
++def boarding_bridges(ns, px0, px1):
++    """A Sevii harbour's two boarding bridges at one side of it (16 x 96): each a red truss deck drawn from above
++    (rows 26-39, its front edge rows 39-40; the second 32 rows on) on a pillar (x px0-px1, its front rows 40-50)
++    standing in the sea - built as flat_block's box on a roof (its top and its front the drawing projected,
++    its sides a stretch of its front)."""
++    Prism, Proj, Band, Tile = ns['Prism'], ns['Proj'], ns['Band'], ns['Tile']
++    parts = []
++    for o in (0, 32):
++        side = Tile(px0 + 2, 40 + o, px0 + 6, 50 + o, top=10)
++        parts.append(Prism("pillar_%d" % o, px0, px1, [(50 + o, -1), (50 + o, 10), (40 + o, 10), (40 + o, -1)],
++                           edges={0: Proj(40 + o, 50 + o), 2: side}, skip=(1, 3),
++                           caps=[Band(-1, 11, side, 50 + o)]))
++        rim = Tile(2, 39 + o, 14, 40 + o, top=11)
++        parts.append(Prism("deck_%d" % o, 0, 16, [(50 + o, 10), (50 + o, 11), (37 + o, 11), (37 + o, 10)],
++                           edges={0: Proj(39 + o, 40 + o), 1: Proj(26 + o, 39 + o), 2: rim}, skip=(3,),
++                           caps=[Band(10, 12, rim, 50 + o)]))
++    return parts
++
++
++def pewter_museum(ns, low_pitch=15.0):
++    """Pewter's Museum of Science (176 x 112), built as Emerald 3DS builds the Trick House (voxel_building_specs.
++    trick_house: a full-width lower roof, gabled, and an upper storey coming up through it with its own gabled
++    roof):
++
++        rows  9-48  the upper roof's pink flutes (their pale upper ends rows 10-24), the white posts at its ends
++        rows 48-51  its eave            rows 51-55  the upper storey's wall (a clerestory: a band of posts)
++        rows 55-67  the lower roof's flutes, round the upper storey
++        rows 67-72  the lower eave      rows 72-96  the ground floor (columns, windows), the foot at 96
++        x 64-112    the porch, out to its door's foot at 112: its top rows 72-88, its front 88-112
++
++    Real depth: the collision rows 1-5, Z 16-96 (row 0 is the trees'). The lower roof is flatter (15 degrees, as
++    the Trick House's) so its ridge stays inside the upper storey, which stands where the lower slope reaches its
++    drawn top row (55) and is as high as its drawn band; the upper roof sits on it (its eave drawn rows 48-51)."""
++    GableRoof, Strip, Tile, Prism, Proj, Band = (ns['GableRoof'], ns['Strip'], ns['Tile'], ns['Prism'], ns['Proj'],
++                                                 ns['Band'])
++    front_z, back_z, overhang = 96, 16, 2
++    wall = Tile(16, 72, 24, 90)
++    zf_lo, zb_lo = front_z + overhang, back_z - overhang
++    roof_lo = GableRoof(
++        "roof_lo", 0, 176, zf=zf_lo, zb=zb_lo, y0=zf_lo - 72,
++        fascia=Strip((67, 72), wrap=(16, 24)), front=Strip((67, 72)), slope=Strip((55, 67), repeat=(57, 65)),
++        teeth=(55, 56), cap=(55, 56), pitch=low_pitch, ridge_u=(0, 176), end_tile=Tile(16, 55, 24, 56),
++        ridge_wrap=(16, 24), gable=wall)
++    t = math.tan(math.radians(low_pitch))
++    run = 12.0 / (1 + t)                    # the lower slope's 12 drawn rows
++    z_front, z_back = zf_lo - run, zb_lo + run
++    y_base = roof_lo.ye + run * t
++    zf_hi = z_front + overhang
++    y_top = zf_hi - 51                      # the upper eave's foot, drawn at row 51
++    roof_hi = GableRoof(
++        "roof_hi", 0, 176, zf=zf_hi, zb=z_back - overhang, y0=y_top,
++        fascia=Strip((48, 51), wrap=(16, 24)), front=Strip((48, 51)),
++        slope=Strip((24, 48), repeat=(28, 36), tail=(10, 24)),
++        teeth=(9, 10), cap=(9, 10), pitch=22.0, ridge_u=(0, 176), end_tile=Tile(16, 9, 24, 10),
++        ridge_wrap=(16, 24), gable=Tile(16, 51, 24, 55))
++    band = Tile(16, 51, 24, 55, top=y_top)
++    storey = Prism(
++        "storey", 2, 174, [(z_front, y_base - 4), (z_front, y_top), (z_back, y_top), (z_back, y_base - 4)],
++        edges={0: Proj(51, 55), 2: band}, skip=(1, 3),
++        caps=[Band(-64, 200, band, z_front, front=band, back=band, z1=z_back)])
++    wall_top = roof_lo.y0
++    base = Prism(
++        "ground_floor", 2, 174, [(front_z, 0), (front_z, wall_top), (back_z, wall_top), (back_z, 0)],
++        edges={0: Proj(72, 96), 2: Tile(16, 72, 24, 96, top=wall_top)}, skip=(1, 3),
++        caps=[Band(0, wall_top, Tile(16, 72, 24, 96, top=wall_top), front_z,
++                   front=Tile(2, 72, 8, 96, top=wall_top), back=Tile(2, 72, 8, 96, top=wall_top), z1=back_z)])
++    porch_side = Tile(66, 88, 70, 112, top=24)
++    porch = Prism("porch", 64, 112, [(112, -1), (112, 24), (96, 24), (96, -1)],
++                  edges={0: Proj(88, 112), 1: Proj(72, 88)}, skip=(2, 3),
++                  caps=[Band(-1, 25, porch_side, 112)])
++    return [base, roof_lo, storey, roof_hi, porch]
++
++
++# Kanto's buildings modelled the way Emerald 3DS models Hoenn's (owner 2026-12-09, picture of Pallet's boxes: "the
++# roofs messed up"): each kind of building once, by its drawing's rows, with the reference's own builders -
++# voxel_building_specs.pitched_house (walls, a hipped roof laid with the drawing's courses from the eave up, real
++# depth from the collision rows) and flat_block (a flat roof behind a parapet, a box on it). Found by its tiles
++# wherever it is drawn (gen_voxel_buildings.find_placements); a building one of these covers gets no box.
++# Each entry: (name, layout, rect, match_rows or None, parts(ns), exact).
++def _families(ns):
++    pitched_house, flat_block = ns['pitched_house'], ns['flat_block']
++    return [
++        # The Pokemon Center (80 x 80; the General's tiles, so every town's): its flat top a grid of tiles lined
++        # every 4 rows (12-38; its back edge rows 10-12), the band round it sloping down to the walls (rows 38-52:
++        # the grid's last rows and the dark red eave), the walls 26 high (rows 52-78) with the emblem over the door
++        # and the corners cut 4 px, as Emerald 3DS's own Center; its sides and the band over them dressed as that
++        # Center's, with the bay just inside a chamfer (its x 8-16) - here the east one, x 64-72 (a window, the
++        # plain wall under it): the west one holds the sign's red letters.
++        ("kanto_pokemon_center", "LAYOUT_VIRIDIAN_CITY", (24, 22, 5, 5), (1, 5),
++         lambda: frlg_center_or_mart(ns, 80, 78, 26, 7, (12, 38), (14, 18), (10, 12), (64, 72), (64, 72)),
++         [(8, 52, 72, 78), (8, 12, 72, 38)]),
++        # The Poke Mart (64 x 64): the same building in blue - its top rows 4-30 (lined every 4; its back edge
++        # rows 2-4), the band rows 30-44, the walls 18 high (rows 44-62); its sides the bay x 48-56.
++        ("kanto_poke_mart", "LAYOUT_VIRIDIAN_CITY", (34, 16, 4, 4), (1, 4),
++         lambda: frlg_center_or_mart(ns, 64, 62, 18, 7, (4, 30), (6, 10), (2, 4), (48, 56), (48, 56)),
++         [(8, 44, 56, 62), (8, 4, 56, 30)]),
++        # The Gym (96 x 80; the General's tiles): see frlg_gym. Cinnabar's (rows 0-4 its collision, a sign
++        # painted in its last cell) is its own entry below.
++        ("kanto_gym", "LAYOUT_VIRIDIAN_CITY", (33, 6, 6, 5), (1, 5), lambda: frlg_gym(ns, 96), frlg_gym_exact(96)),
++        # the same Gym 112 wide (Cerulean, Pewter, Vermilion, Fuchsia, Saffron: their collision covers the
++        # drawing's top row, so they stand back to Z 0) and 128 (Celadon's, back to Z 16 as Viridian's)
++        ("kanto_gym_112", "LAYOUT_CERULEAN_CITY", (28, 17, 7, 5), (1, 4), lambda: frlg_gym(ns, 112, back=0),
++         frlg_gym_exact(112)),
++        ("kanto_gym_128", "LAYOUT_CELADON_CITY", (8, 26, 8, 5), (1, 4), lambda: frlg_gym(ns, 128), frlg_gym_exact(128)),
++        ("kanto_gym_cinnabar", "LAYOUT_CINNABAR_ISLAND", (17, 0, 6, 5), (0, 5), lambda: frlg_gym(ns, 96, back=0),
++         frlg_gym_exact(96)),
++        # Pallet's two houses (80 x 80): the roof's top outline row 8, its face rows 9-39 (courses lined at rows
++        # 12, 19, 27, 35; the hips the columns either side of x 12-66), the eave rows 40-42 (dark, red, dark), the
++        # wall from row 43 (the eave's shade 43-47, two storeys of siding to the foot at 80); a clean stretch of
++        # siding at x 8-16 dresses the sides. No ridge is drawn: its 1-row cap and teeth are the top outline.
++        ("kanto_pallet_house", "LAYOUT_PALLET_TOWN", (5, 3, 5, 5), (1, 5),
++         lambda: pitched_house(80, (8, 9), (8, 9), (9, 40), (19, 27), (40, 43), 80, (16, 64), (16, 64), (8, 16),
++                               run=11),
++         [(2, 43, 78, 80), (16, 9, 64, 40)]),
++        # Professor Oak's lab (112 x 80): a flat roof behind a parapet - the back rim rows 8-16, the panels rows
++        # 16-40 in courses of 8 (lined at 20, 28, 36), the parapet's front rows 40-48 - and on it the red box
++        # (x 80-102, its top drawn rows 10-24, its front 24-36 down to its foot on the roof); the brick facade
++        # rows 48-80, its sides dressed with the brick at x 3-11.
++        ("kanto_oaks_lab", "LAYOUT_PALLET_TOWN", (13, 9, 7, 5), (1, 5),
++         lambda: flat_block(112, 80, ((16, 40), (20, 28), (8, 16)), (40, 48), 48, unit=(80, 102, 10, 24, 36),
++                            brick=(3, 50, 11, 74)),
++         [(0, 48, 112, 80), (0, 40, 80, 48)]),
++        # Pallet's mailboxes, and the same mailbox drawn in other towns' tiles (Saffron's; found by its pixels,
++        # ANYWHERE) (16 x 32: the rounded top drawn in the cell north, rows 10-19, the front with its flap
++        # rows 19-31 down to the post's foot): no reference draws a mailbox - a box 12 wide (x 2-14), 12 high and
++        # 9 deep, its top and front the drawing projected, its sides a clean column of its front
++        ("kanto_mailbox_pallet", "LAYOUT_PALLET_TOWN", (4, 6, 1, 2), None,
++         lambda: [ns['PlanPrism']("mailbox", [(2, 22), (14, 22), (14, 31), (2, 31)], -1, 12, (6, 10, 31))],
++         [(2, 10, 14, 31)]),
++        # Saffron's houses (saffron_house): two storeys 64 wide, with and without a door; the one whose east
++        # column is Silph Co.'s (48 wide: its east end stands against Silph's west wall); 80 wide with a door;
++        # one storey 64 wide (its top row the town's paving or trees: matched from its roof down), and the same
++        # with the bushes of the row south drawn over its foot
++        ("kanto_saffron_house2", "LAYOUT_SAFFRON_CITY", (17, 10, 4, 5), (1, 5), lambda: saffron_house(ns, 64, 80),
++         saffron_house_exact(64, 80)),
++        ("kanto_saffron_house2_door", "LAYOUT_SAFFRON_CITY", (21, 10, 4, 5), (1, 5),
++         lambda: saffron_house(ns, 64, 80), saffron_house_exact(64, 80)),
++        # (its rectangle takes in Silph's column, so that it is found only here and not inside every house
++        # whose first three columns it repeats; the model stands on its own three)
++        ("kanto_saffron_house2_cut", "LAYOUT_SAFFRON_CITY", (26, 17, 4, 5), (1, 5),
++         lambda: saffron_house(ns, 48, 80), [(2, 43, 46, 80), (16, 9, 32, 40)]),
++        ("kanto_saffron_house2_wide", "LAYOUT_SAFFRON_CITY", (41, 34, 5, 5), (1, 5),
++         lambda: saffron_house(ns, 80, 80), saffron_house_exact(80, 80)),
++        ("kanto_saffron_house1", "LAYOUT_SAFFRON_CITY", (22, 18, 4, 4), (1, 4), lambda: saffron_house(ns, 64, 64),
++         saffron_house_exact(64, 64)),
++        ("kanto_saffron_house1_bush", "LAYOUT_SAFFRON_CITY", (19, 41, 4, 4), (1, 4),
++         lambda: saffron_house(ns, 64, 64), saffron_house_exact(64, 64)),
++        # The gatehouses at Saffron's four gates (and the routes' gates drawn the same: Routes 5-8, 11, 15, 18),
++        # built as Emerald 3DS builds the cycling road's (voxel_building_specs flat_block): a flat roof of
++        # corrugated metal (its flutes run front to back, a light line every 8 columns; rows 2-43, the back rim
++        # rows 0-2), its front edge and the dark eave (rows 43-48), the facade from row 48 (a band of windows,
++        # stone, the white posts at its ends; the door under its canopy in the north/south one, 96 high). Their
++        # collision covers the drawing's top row: back to Z 0. Sides dressed with the facade's columns x 8-16
++        # (windows over stone) its whole height, the posts x 0-8 at their ends.
++        ("kanto_saffron_gate", "LAYOUT_SAFFRON_CITY", (32, 0, 6, 6), None,
++         lambda: ns['flat_block'](96, 96, ((2, 43), (2, 10), (0, 2)), (43, 48), 48, brick=(8, 48, 16, 96),
++                                  pilaster=(0, 48, 8, 96), back=0),
++         [(0, 2, 96, 96)]),
++        ("kanto_saffron_gate_side", "LAYOUT_SAFFRON_CITY", (2, 24, 6, 5), None,
++         lambda: ns['flat_block'](96, 80, ((2, 43), (2, 10), (0, 2)), (43, 48), 48, brick=(8, 48, 16, 80),
++                                  pilaster=(0, 48, 8, 80), back=0),
++         [(0, 2, 96, 80)]),
++        # Saffron's yellow block of flats (80 x 96): a flat roof inside a thick yellow rim - the green slats
++        # (lined every 4 rows, 5-36; the back rim rows 0-5) and the rim's front (rows 36-44) - and on it the yellow
++        # box (x 48-70: its top drawn rows 2-13, its front 13-28 down to its foot on the roof); three storeys of
++        # windows (rows 44-96), the sides dressed with the facade's columns x 8-24 (the windows) its whole height.
++        ("kanto_saffron_flats", "LAYOUT_SAFFRON_CITY", (19, 25, 5, 6), (1, 6),
++         lambda: ns['flat_block'](80, 96, ((5, 36), (10, 14), (0, 5)), (36, 44), 44, unit=(48, 70, 2, 13, 28),
++                                  brick=(8, 44, 24, 96), pilaster=(0, 44, 8, 96)),
++         [(0, 44, 80, 96), (0, 36, 80, 44), (0, 5, 48, 36), (70, 5, 80, 36)]),
++        # Celadon's green blocks (frlg_block): two storeys 64 wide, plain, with the fan box (x 33-55), with
++        # the box and a door; four storeys 80 wide with the box (x 49-71); four storeys 112 wide with purple
++        # piers, the box at x 81-103, plain or with the door (the Condominiums: its collision covers the drawing's
++        # top row, its roof's plants and sign - back to Z 0). Matched from the roof down: the row over their roofs
++        # is the town's (grass, posts, trees). Celadon's stacked pair (20, 26) is two of them, split in MANUAL.
++        ("kanto_celadon_block", "LAYOUT_CELADON_CITY", (34, 7, 4, 5), (1, 5),
++         lambda: frlg_block(ns, 64, 80), frlg_block_exact(64, 80)),
++        ("kanto_celadon_block_unit", "LAYOUT_CELADON_CITY", (38, 7, 4, 5), (1, 5),
++         lambda: frlg_block(ns, 64, 80, unit=(33, 55)), frlg_block_exact(64, 80, unit=(33, 55))),
++        ("kanto_celadon_block_door", "LAYOUT_CELADON_CITY", (44, 17, 4, 5), (1, 5),
++         lambda: frlg_block(ns, 64, 80, unit=(33, 55), plain=(32, 40)),
++         frlg_block_exact(64, 80, unit=(33, 55))),
++        ("kanto_celadon_block_tall", "LAYOUT_CELADON_CITY", (4, 4, 5, 8), (1, 8),
++         lambda: frlg_block(ns, 80, 128, tall=True, unit=(49, 71), plain=(24, 32)),
++         frlg_block_exact(80, 128, tall=True, unit=(49, 71))),
++        ("kanto_celadon_block_wide", "LAYOUT_CELADON_CITY", (18, 4, 7, 8), (1, 8),
++         lambda: frlg_block(ns, 112, 128, tall=True, unit=(81, 103), plain=(22, 29)),
++         frlg_block_exact(112, 128, tall=True, unit=(81, 103))),
++        ("kanto_celadon_block_wide_door", "LAYOUT_CELADON_CITY", (27, 4, 7, 8), (1, 8),
++         lambda: frlg_block(ns, 112, 128, tall=True, unit=(81, 103), plain=(22, 29), back=0),
++         frlg_block_exact(112, 128, tall=True, unit=(81, 103))),
++        # the stacked pair: the one behind (its foot hidden by the one in front: drawn to row 48 of its four
++        # cells, it stands on its collision rows 27-29), and the one in front, three storeys (its rows 0-8 the
++        # one behind's wall)
++        ("kanto_celadon_block_rear", "LAYOUT_CELADON_CITY", (20, 26, 4, 4), (1, 4),
++         lambda: frlg_block(ns, 64, 64), [(0, 12, 64, 48)]),
++        ("kanto_celadon_block_front", "LAYOUT_CELADON_CITY", (20, 29, 4, 6), (1, 6),
++         lambda: frlg_block(ns, 64, 96, unit=(33, 55)), frlg_block_exact(64, 96, unit=(33, 55))),
++        # Cerulean's houses (cerulean_house), four cells high (where a fence or flowers stand on the row over
++        # one, its rectangle in MANUAL is five: matched from its roof's second row down): 112 wide with a door,
++        # 96 with a door, 96 with only windows (a pole stands on its roof's back row), 80 with only windows
++        ("kanto_cerulean_house_112", "LAYOUT_CERULEAN_CITY", (13, 14, 7, 4), (1, 4),
++         lambda: cerulean_house(ns, 112), cerulean_house_exact(112)),
++        ("kanto_cerulean_house_96", "LAYOUT_CERULEAN_CITY", (21, 25, 6, 4), (1, 4),
++         lambda: cerulean_house(ns, 96), cerulean_house_exact(96)),
++        ("kanto_cerulean_house_96w", "LAYOUT_CERULEAN_CITY", (38, 7, 6, 4), (1, 4),
++         lambda: cerulean_house(ns, 96), [(2, 43, 94, 64), (24, 9, 80, 40)]),
++        ("kanto_cerulean_house_80", "LAYOUT_CERULEAN_CITY", (31, 25, 5, 4), (1, 4),
++         lambda: cerulean_house(ns, 80), cerulean_house_exact(80)),
++        # Cerulean's bike shop (64 x 96): a flat glass roof in a grey rim - the rim's back rows 8-12, the glass
++        # 13-51 (its diamonds repeat every 8 rows), the rim's front 51-56 - over the grey wall with its windows,
++        # the striped awning drawn on it and the shop's open front under it (rows 56-96); built as flat_block,
++        # its sides dressed with the wall's east columns x 56-62, the corner x 0-8 at their ends.
++        ("kanto_cerulean_bike_shop", "LAYOUT_CERULEAN_CITY", (12, 23, 4, 6), (1, 6),
++         lambda: ns['flat_block'](64, 96, ((12, 51), (13, 21), (8, 12)), (51, 56), 56, brick=(56, 56, 62, 96),
++                                  pilaster=(0, 56, 8, 96)),
++         [(0, 56, 64, 96), (8, 12, 56, 56)]),
++        # Celadon's blue-roofed house (96 x 48, three cells): the Cerulean house's build - its roof's top outline
++        # row 0, its face rows 1-23 (courses lined every 8: 4, 11, 19), hips 12 wide, the eave rows 24-26, the wall
++        # (the eave's shade 27-31, white between yellow posts) to its foot at 48; sides dressed with the white
++        # wall at x 40-48.
++        ("kanto_celadon_house", "LAYOUT_CELADON_CITY", (24, 16, 6, 3), None,
++         lambda: ns['pitched_house'](96, (0, 1), (0, 1), (1, 24), (12, 20), (24, 27), 48, (16, 80), (16, 80),
++                                     (40, 48), run=12),
++         [(2, 27, 94, 48), (16, 1, 80, 24)]),
++        # The Sevii Islands' purple house (sevii_house): Seven, Six, Four, Three, Two and One Islands' (its top
++        # row the town's: rocks, trees, grass, a fence - their rectangles in MANUAL are five rows where it is),
++        # and Three Island's red one by the trees (its rows over the roof the log fence's)
++        ("kanto_sevii_house", "LAYOUT_SEVEN_ISLAND", (10, 6, 5, 4), (1, 4), lambda: sevii_house(ns),
++         [(2, 46, 78, 64), (0, 20, 80, 42)]),
++        ("kanto_sevii_house_red", "LAYOUT_THREE_ISLAND", (2, 28, 5, 4), (1, 4), lambda: sevii_house(ns),
++         [(2, 46, 78, 64), (0, 20, 80, 42)]),
++        # Five Island's purple house stands on the map's east edge: its west three columns are Five Island's
++        # (21, 6), its east two the Meadow's (0, 6) - each built as the house is, its walls run to the edge
++        ("kanto_sevii_house_cut_w", "LAYOUT_FIVE_ISLAND", (21, 6, 3, 4), (1, 4),
++         lambda: gable_house(ns, 48, (8, 16), (16, 20), ns['Strip']((20, 42), repeat=(24, 32)), (42, 46), 64,
++                             (3, 9), ns['Tile'](3, 48, 9, 64), cut="e"),
++         [(2, 46, 48, 64), (0, 20, 48, 42)]),
++        ("kanto_sevii_house_cut_e", "LAYOUT_FIVE_ISLAND_MEADOW", (0, 6, 2, 4), (1, 4),
++         lambda: gable_house(ns, 32, (8, 16), (16, 20), ns['Strip']((20, 42), repeat=(24, 32)), (42, 46), 64,
++                             (23, 29), ns['Tile'](23, 48, 29, 64), cut="w"),
++         [(0, 46, 30, 64), (0, 20, 32, 42)]),
++        # Four Island's orange house (64 x 64): corrugated sheets - their pale upper ends rows 8-16 and the seam
++        # rows 16-20 the ridge, the flutes rows 20-44 - the eave rows 44-46, the wall to the foot; dressed with
++        # its white wall at x 2-8. gable_house.
++        ("kanto_four_island_house", "LAYOUT_FOUR_ISLAND", (11, 10, 4, 4), (1, 4),
++         lambda: gable_house(ns, 64, (8, 16), (16, 20), ns['Strip']((20, 44), repeat=(24, 32)), (44, 46), 64,
++                             (2, 8), ns['Tile'](2, 48, 8, 64)),
++         [(2, 46, 62, 64), (0, 20, 64, 44)]),
++        # Vermilion's orange houses (64 or 80 wide, 64 high): corrugated sheets drawn from the eave up, their
++        # rounded ends (rows 8-11) the ridge's - its cap the outline row 8, its front the ends - the flutes rows
++        # 11-41, the eave rows 41-43, the yellow wall to the foot; dressed with the dotted wall at x 6-14.
++        # gable_house. 64 wide with a door, 80 with a door, 80 with only windows.
++        ("kanto_vermilion_house_64", "LAYOUT_VERMILION_CITY", (18, 3, 4, 4), (1, 4),
++         lambda: gable_house(ns, 64, (8, 9), (9, 11), ns['Strip']((11, 41), repeat=(16, 24)), (41, 43), 64,
++                             (6, 14), ns['Tile'](6, 44, 14, 57)),
++         [(2, 43, 62, 64), (0, 11, 64, 41)]),
++        ("kanto_vermilion_house_80", "LAYOUT_VERMILION_CITY", (8, 3, 5, 4), (1, 4),
++         lambda: gable_house(ns, 80, (8, 9), (9, 11), ns['Strip']((11, 41), repeat=(16, 24)), (41, 43), 64,
++                             (6, 14), ns['Tile'](6, 44, 14, 57)),
++         [(2, 43, 78, 64), (0, 11, 80, 41)]),
++        ("kanto_vermilion_house_80w", "LAYOUT_VERMILION_CITY", (25, 3, 5, 4), (1, 4),
++         lambda: gable_house(ns, 80, (8, 9), (9, 11), ns['Strip']((11, 41), repeat=(16, 24)), (41, 43), 64,
++                             (6, 14), ns['Tile'](6, 44, 14, 57)),
++         [(2, 43, 78, 64), (0, 11, 80, 41)]),
++        # Fuchsia's grey-roofed houses and Lavender's purple ones (frlg_block, 80 x 64; Lavender's three the same
++        # from their roofs down): Fuchsia's dressed with its brick at x 4-12, Lavender's with the bay of two
++        # windows at x 6-28
++        ("kanto_fuchsia_house", "LAYOUT_FUCHSIA_CITY", (32, 28, 5, 4), (1, 4),
++         lambda: frlg_block(ns, 80, 64, plain=(4, 12)), frlg_block_exact(80, 64)),
++        ("kanto_lavender_house", "LAYOUT_LAVENDER_TOWN", (8, 8, 5, 4), (1, 4),
++         lambda: frlg_block(ns, 80, 64, plain=(6, 28)), frlg_block_exact(80, 64)),
++        # Pewter's grey house (80 x 64): its roof's ends drawn straight down (pale trim at x 1-3 and 77-79) - the
++        # ridge's cap the white slats rows 9-17, its front rows 17-21, the dark slats (lined every 4 rows) 21-43,
++        # the eave rows 43-45 - the white siding to the foot; dressed with the siding at x 8-16. gable_house.
++        ("kanto_pewter_house", "LAYOUT_PEWTER_CITY", (32, 8, 5, 4), (1, 4),
++         lambda: gable_house(ns, 80, (9, 17), (17, 21), ns['Strip']((21, 43), repeat=(23, 27)), (43, 45), 64,
++                             (8, 16), ns['Tile'](8, 48, 16, 61)),
++         [(2, 45, 78, 64), (0, 21, 80, 43)]),
++        # Viridian's green house (80 x 64; its rectangle in MANUAL takes in the bushes' row under it): the Sevii
++        # house's build in green (sevii_house's rows) and the chimney on its front slope (viridian_house); dressed
++        # with the white wall at x 32-40. The same with flowers drawn along its foot (the school).
++        ("kanto_viridian_house", "LAYOUT_VIRIDIAN_CITY", (24, 8, 5, 4), (1, 4),
++         lambda: viridian_house(ns), [(2, 46, 78, 64), (0, 20, 46, 42), (66, 20, 80, 42)]),
++        ("kanto_viridian_house_b", "LAYOUT_VIRIDIAN_CITY", (24, 15, 5, 4), (1, 4),
++         lambda: viridian_house(ns), [(2, 46, 78, 64), (0, 20, 46, 42), (66, 20, 80, 42)]),
++        # Fuchsia's yellow-roofed house (96 x 80): a flat roof - its back edge rows 8-9, the yellow studded with
++        # squares every 8 rows (9-52), its front rim rows 52-57 - over the striped wall with a hedge drawn along
++        # its foot; built as flat_block, dressed with the stripes at x 75-91. The Safari Zone's gate (96 x 96)
++        # is the same building at the top of the town, its collision from the drawing's top row (back to Z 0).
++        ("kanto_fuchsia_hall", "LAYOUT_FUCHSIA_CITY", (26, 12, 6, 5), (1, 5),
++         lambda: ns['flat_block'](96, 80, ((9, 52), (13, 21), (8, 9)), (52, 57), 57, brick=(75, 57, 91, 80),
++                                  pilaster=(0, 57, 8, 80)),
++         [(0, 57, 96, 80), (0, 9, 96, 57)]),
++        ("kanto_safari_gate", "LAYOUT_FUCHSIA_CITY", (22, 0, 6, 6), None,
++         lambda: ns['flat_block'](96, 96, ((1, 56), (5, 13), (0, 1)), (56, 61), 61, brick=(72, 61, 88, 96),
++                                  pilaster=(0, 61, 8, 96), back=0),
++         [(0, 61, 96, 96), (0, 1, 96, 61)]),
++        # Celadon's Game Corner (112 x 80) and its prize house (48 x 64): their drawings are all front - the
++        # white posts of a railing along the roof's front edge (rows 2-9), the cream upper storey with its
++        # windows, a ledge, the orange tiles of the ground floor (the arched door drawn on them) - and their
++        # roofs are not drawn: flat_block with the railing as the parapet's front and the roof holding the white
++        # row under it (as the reference holds a face the drawing hides). Their collision covers the drawing's
++        # top row: back to Z 0. Dressed with the facade's columns x 8-16 its whole height.
++        ("kanto_celadon_game_corner", "LAYOUT_CELADON_CITY", (31, 17, 7, 5), None,
++         lambda: ns['flat_block'](112, 80, ((9, 10), None, None), (2, 9), 9, brick=(8, 9, 16, 80),
++                                  pilaster=(0, 9, 8, 80), back=0),
++         [(0, 2, 112, 80)]),
++        ("kanto_celadon_prize_house", "LAYOUT_CELADON_CITY", (38, 17, 3, 4), None,
++         lambda: ns['flat_block'](48, 64, ((9, 10), None, None), (2, 9), 9, brick=(8, 9, 16, 64),
++                                  pilaster=(0, 9, 8, 64), back=0),
++         [(0, 2, 48, 64)]),
++        # Cinnabar's burnt mansion (112 x 64, at the map's top edge, its collision from the top row: back to Z
++        # 0): its brown roof with three dormers drawn rows 0-24 (the map cuts its back), the cornice rows 24-31,
++        # two storeys of windows and the balcony rows 31-64; flat_block, the dormers drawn on its roof, dressed
++        # with the facade's columns x 8-24.
++        ("kanto_cinnabar_mansion", "LAYOUT_CINNABAR_ISLAND", (5, 0, 7, 4), None,
++         lambda: ns['flat_block'](112, 64, ((0, 24), (0, 8), None), (24, 31), 31, brick=(8, 31, 24, 64),
++                                  pilaster=(0, 31, 8, 64), back=0),
++         [(0, 0, 112, 64)]),
++        # Two Island's Game Corner (80 x 80): a flat roof - its rim (rows 16-22), the blue skylight 22-50, the
++        # rim's front 50-59 - over the yellow facade with its diamonds and the pink sign over the door (drawn
++        # on it); flat_block, dressed with the diamonds at x 8-24. (The mast behind it is the town's.)
++        ("kanto_two_island_game_corner", "LAYOUT_TWO_ISLAND", (37, 5, 5, 5), (1, 5),
++         lambda: ns['flat_block'](80, 80, ((20, 50), (22, 30), (16, 20)), (50, 59), 59, brick=(8, 59, 24, 80),
++                                  pilaster=(0, 59, 8, 80)),
++         [(0, 59, 80, 80), (0, 20, 80, 59)]),
++        # Route 5's Day Care (80 x 80): Saffron's house in orange (saffron_house's rows), dressed with the cream
++        # siding at x 5-9
++        ("kanto_route5_day_care", "LAYOUT_ROUTE5", (21, 21, 5, 5), (1, 5),
++         lambda: ns['pitched_house'](80, (8, 9), (8, 9), (9, 40), (19, 27), (40, 43), 80, (16, 64), (16, 64),
++                                     (5, 9), run=12),
++         saffron_house_exact(80, 80)),
++        # The Sevii Islands' harbour (Two, Four, Five and Seven Islands': the ferry's building, 80 wide, between
++        # the mooring posts at its sides, which stand on their own): its red corrugated roof drawn straight at its
++        # ends (the flutes rows 18-59 from the outline at 16), the eave rows 59-64, the grey wall with the
++        # harbour's emblem to its foot at 88 (the sea under it); gable_house, dressed with the wall's stripes at
++        # x 4-12. Matched from its roof down: the pier's planks over it and the sea under it are each island's.
++        ("kanto_sevii_harbour", "LAYOUT_FOUR_ISLAND", (8, 28, 5, 6), (1, 5),
++         lambda: gable_house(ns, 80, (16, 17), (17, 18), ns['Strip']((18, 59), repeat=(24, 32)), (59, 64), 88,
++                             (4, 12), ns['Tile'](4, 66, 12, 87)),
++         [(2, 64, 78, 87), (0, 18, 80, 59)]),
++        # its boarding bridges, west and east of it (boarding_bridges; the sea seen through their trusses is the
++        # drawing's ground, a hole in the deck: proved on their pillars)
++        ("kanto_sevii_harbour_bridges_w", "LAYOUT_FOUR_ISLAND", (7, 28, 1, 6), (1, 6),
++         lambda: boarding_bridges(ns, 0, 11), [(1, 40, 11, 50), (1, 72, 11, 82)]),
++        ("kanto_sevii_harbour_bridges_e", "LAYOUT_FOUR_ISLAND", (13, 28, 1, 6), (1, 6),
++         lambda: boarding_bridges(ns, 5, 16), [(5, 40, 15, 50), (5, 72, 15, 82)]),
++        # the same bridges at Five Island's harbour, their trusses painted dark (its own palette)
++        ("kanto_sevii_harbour_bridges_w_dark", "LAYOUT_FIVE_ISLAND", (9, 14, 1, 6), (1, 6),
++         lambda: boarding_bridges(ns, 0, 11), [(1, 40, 11, 50), (1, 72, 11, 82)]),
++        ("kanto_sevii_harbour_bridges_e_dark", "LAYOUT_FIVE_ISLAND", (15, 14, 1, 6), (1, 6),
++         lambda: boarding_bridges(ns, 5, 16), [(5, 40, 15, 50), (5, 72, 15, 82)]),
++        # One Island's Pokemon Net Center (112 x 96): the Center's build (frlg_center_or_mart) in orange - its
++        # flat top the grid lined every 4 rows (11-54; its back edge row 10), the band to the walls (54-68), the
++        # walls 25 high (68-93); the network's emblem drawn on its top, the round porch on its front. Its sides
++        # dressed with the bay inside the east chamfer (x 96-104). (The cliff over it is the island's.)
++        ("kanto_one_island_center", "LAYOUT_ONE_ISLAND", (11, 0, 7, 6), (1, 6),
++         lambda: frlg_center_or_mart(ns, 112, 93, 25, 7, (11, 54), (12, 16), (10, 11), (96, 104), (96, 104)),
++         [(8, 68, 104, 93), (8, 11, 104, 54)]),
++        # Seven Island's Center, cut by the map's top edge (its rows 16-80 drawn in the map's rows 0-3): the
++        # Center (kanto_pokemon_center) with its top's back rows off the map, standing back to the edge (Z 0)
++        ("kanto_pokemon_center_cut", "LAYOUT_SEVEN_ISLAND", (10, 0, 5, 4), None,
++         lambda: frlg_center_or_mart(ns, 80, 62, 26, 7, (0, 22), (2, 6), None, (64, 72), (64, 72), back=0),
++         [(8, 36, 72, 62), (8, 0, 72, 22)]),
++        # Saffron's Fighting Dojo (96 x 80, its collision from the drawing's top row: back to Z 0): its roof's
++        # ends drawn straight down - the ridge's cap the striped beige rows 9-18, its front the white beam 18-23,
++        # the tan tiles (lined every 4 rows) 23-51 - the eave rows 51-54, the wall to its foot at 72 (dressed
++        # with the window bay at x 16-40), and before the door the Gym's porch (x 40-72, 8 deep to z 80: the
++        # emblem panel and the doors, rows 51-80; its sides a pillar). gable_house; the trees over it are the
++        # town's.
++        ("kanto_saffron_dojo", "LAYOUT_SAFFRON_CITY", (37, 8, 6, 5), (1, 5),
++         lambda: gable_house(ns, 96, (9, 18), (18, 23), ns['Strip']((23, 51), repeat=(25, 29)), (51, 54), 72,
++                             (16, 40), ns['Tile'](16, 54, 40, 70), back_z=0) + [
++             ns['Prism']("porch", 40, 72, [(72, -1), (80, -1), (80, 29), (72, 29)],
++                         edges={1: ns['Proj'](51, 80), 2: ns['Proj'](43, 51)}, skip=(0, 3),
++                         caps=[ns['Band'](-1, 30, ns['Tile'](42, 64, 48, 76, top=12), 80)])],
++         [(2, 54, 40, 72), (72, 54, 94, 72), (40, 51, 72, 80), (0, 23, 96, 51)]),
++        # Celadon's Department Store (144 x 160): a flat roof - its back rim rows 0-6, the grey vents 6-55 and
++        # the plain grey before them 55-61, the purple cornice rows 61-71 - over its storeys of windows and the two
++        # signs (rows 71-160), and on the roof the rooftop's box (x 32-112: its top, the yellow deck inside a green
++        # rail, drawn rows 4-40, its front the band of windows 40-55 down to its foot on the roof); flat_block,
++        # dressed with the window bay x 56-88. Behind its drawn rows the roof goes on plain grey (rows 56-60): the
++        # box is wider than the vents beside it, and flat_block lays the roof behind a box from the roof's own
++        # columns beside it.
++        ("kanto_celadon_dept_store", "LAYOUT_CELADON_CITY", (9, 5, 9, 10), (1, 10),
++         lambda: ns['flat_block'](144, 160, ((6, 61), (56, 60), (0, 6)), (61, 71), 71, unit=(32, 112, 4, 40, 55),
++                                  brick=(56, 71, 88, 160), pilaster=(0, 71, 8, 160)),
++         [(0, 71, 144, 160), (0, 61, 144, 71), (2, 6, 32, 61), (112, 6, 142, 61)]),
++        # Silph Co. (silph)
++        ("kanto_silph", "LAYOUT_SAFFRON_CITY", (29, 16, 9, 15), (1, 15), lambda: silph(ns),
++         [(0, 86, 144, 240), (0, 79, 144, 86), (0, 11, 48, 79), (96, 11, 144, 79)]),
++        # Lavender's Pokemon Tower (lavender_tower)
++        ("kanto_lavender_tower", "LAYOUT_LAVENDER_TOWN", (15, 0, 7, 7), None, lambda: lavender_tower(ns),
++         [(0, 81, 112, 112), (0, 72, 112, 81), (0, 0, 112, 66)]),
++        # The gate of the Pokemon League on Route 22 (144 x 96) and the Indigo Plateau's League (176 x 96), both
++        # at their map's top edge (their collision from the top row: back to Z 0): a flat roof of pale corrugated
++        # sheets (their flutes run front to back; rows 0-50, or 0-58), the eave (rows 50-56, or 58-64), the brown
++        # wooden facade with its windows and door (the trees before it drawn on it); flat_block, dressed with the
++        # facade's columns x 8-24.
++        ("kanto_league_gate", "LAYOUT_ROUTE22", (4, 0, 9, 6), None,
++         lambda: ns['flat_block'](144, 96, ((0, 50), (8, 16), None), (50, 56), 56, brick=(8, 56, 24, 96),
++                                  pilaster=(0, 56, 8, 96), back=0),
++         [(0, 0, 144, 96)]),
++        ("kanto_indigo_plateau", "LAYOUT_INDIGO_PLATEAU_EXTERIOR", (6, 0, 11, 6), None,
++         lambda: ns['flat_block'](176, 96, ((0, 58), (8, 16), None), (58, 64), 64, brick=(8, 64, 24, 96),
++                                  pilaster=(0, 64, 8, 96), back=0),
++         [(0, 0, 176, 96)]),
++        # Cinnabar's Pokemon Lab (cinnabar_lab; its sign in the row under it stands on its own)
++        ("kanto_cinnabar_lab", "LAYOUT_CINNABAR_ISLAND", (5, 6, 7, 4), (1, 4), lambda: cinnabar_lab(ns),
++         [(24, 2, 88, 60)]),
++        # Vermilion's Pokemon Fan Club (80 x 64): its roof's ends drawn straight down - the ridge's cap the pale
++        # upper ends of the green flutes (rows 0-9), the flutes rows 10-38 (the bolted band at their foot, the
++        # club's sign over the door drawn on them), the eave rows 38-42 - the cream wall to the foot; dressed
++        # with the plain wall at x 2-8. gable_house.
++        ("kanto_vermilion_fan_club", "LAYOUT_VERMILION_CITY", (11, 14, 5, 4), (1, 4),
++         lambda: gable_house(ns, 80, (0, 9), (9, 10), ns['Strip']((10, 38), repeat=(12, 20)), (38, 42), 64,
++                             (2, 8), ns['Tile'](2, 44, 8, 62)),
++         [(2, 42, 78, 64), (0, 10, 80, 38)]),
++        # Pewter's Museum of Science (pewter_museum) and its annex east of it (80 wide: its pink flutes rows 19-58
++        # from the outline at 17, the eave rows 58-64, the wall to its foot at 80; its collision rows 2-4, back to
++        # Z 32; gable_house, dressed with the wall at x 4-12). The trees over them are the town's.
++        ("kanto_pewter_museum", "LAYOUT_PEWTER_CITY", (12, 0, 11, 7), (1, 6), lambda: pewter_museum(ns),
++         [(8, 72, 64, 96), (112, 72, 168, 96), (64, 88, 112, 112), (0, 67, 176, 72), (8, 55, 64, 67),
++          (112, 55, 168, 67)]),
++        ("kanto_pewter_museum_annex", "LAYOUT_PEWTER_CITY", (23, 0, 5, 5), (1, 5),
++         lambda: gable_house(ns, 80, (17, 18), (18, 19), ns['Strip']((32, 58), repeat=(36, 44), tail=(19, 32)),
++                             (58, 64), 80, (4, 12), ns['Tile'](4, 64, 12, 78), back_z=32),
++         [(2, 64, 78, 80), (0, 32, 80, 58)]),
++        # Vermilion's orange house 64 wide with flower boxes along its foot (two of them)
++        ("kanto_vermilion_house_64f", "LAYOUT_VERMILION_CITY", (18, 14, 4, 4), (1, 4),
++         lambda: gable_house(ns, 64, (8, 9), (9, 11), ns['Strip']((11, 41), repeat=(16, 24)), (41, 43), 64,
++                             (6, 14), ns['Tile'](6, 44, 14, 57)),
++         [(2, 43, 62, 64), (0, 11, 64, 41)]),
++    ]
++
++
++# kinds drawn alike in other towns' own tiles (each Sevii Island its own tileset): found by their pixels in every
++# secondary tileset, as Emerald 3DS finds its battle tents (gen_voxel_buildings.find_placements, `anywhere`)
++ANYWHERE = {"kanto_sevii_house", "kanto_sevii_harbour", "kanto_sevii_harbour_bridges_w",
++            "kanto_sevii_harbour_bridges_e", "kanto_sevii_harbour_bridges_w_dark", "kanto_sevii_harbour_bridges_e_dark",
++            "kanto_mailbox_pallet"}
++# kinds whose drawing takes in a column of the ground beside them (the Sevii house's x 0: grass on Seven Island,
++# sand or a path on the others): their ground's pixels are not theirs (spec "ground_px", as the reference's
++# Mossdeep house), so another ground there is still the same building
++GROUND_PX = {"kanto_sevii_house", "kanto_sevii_house_cut_w", "kanto_mailbox_pallet"}
++# the rectangles of a kind's drawing that are its own (spec "keep", as the reference's kit house): the Sevii house's
++# column 0 beside its wall (rows 45-64) is the island's ground
++KEEP = {"kanto_sevii_house": [(0, 0, 80, 45), (1, 45, 80, 64)],
++        "kanto_sevii_house_cut_w": [(0, 0, 48, 45), (1, 45, 48, 64)]}
++# kinds that stand only where they were read (spec "owned": every cell): Seven Island's Center cut by the map's
++# top edge is every Center's rows 1-4, and would stand again a row under each whole Center
++ONLY_HERE = {"kanto_pokemon_center_cut", "kanto_sevii_house_cut_w", "kanto_sevii_house_cut_e"}
++# kinds built of SectionPrism (their hidden faces read the drawing's grown band: voxel_building_specs.flat)
++PARTS_ART = {"kanto_cinnabar_lab"}
++
++
++# FireRed's picket fences, post by post as Emerald 3DS builds the General's grey one (voxel_fence.py): each post
++# found by its cap (rows 3-4 at x 2-5: light grey, white), 6 wide with its outline (x 1-7), its top 2 deep from row
++# 2, its front down to its foot where the shadow starts (row 13); the rail between two posts its drawn rows 6-9 -
++# its top 2 rows, 2 thick at 3-5 high. Pallet's tiles (0x284 a run along a row, 0x287 its end).
++KANTO_FENCE_POSTS = {
++    "kind": "box", "ref": 0x284, "find": (2, 3, 4, 2), "post": (1, 7), "top": 2, "depth": 2,
++    "scan": 3, "hidden": 10, "rail": (3, 5),
++    "body": (2, 3, 6, 12), "trunk": (2, 4, 6, 13), "strip": (3, 5, 5, 12),
++}
++
++
++# The same fence in the General's tiles (Celadon, Cerulean, Fuchsia, Lavender, Five Island's resort, the routes)
++# and drawn again in towns' own tiles where it meets something of theirs (an end against a ledge, a cliff, a house):
++# every metatile of FireRed's with a post's cap drawn on it at (2, 3) or (10, 3), found off the drawings (the
++# fence's run 0e7, its ends and corners 0ec-0ef, 0f6, 0f7, 0fc, 0fd, over a ledge 0df, at a column's top 135-136,
++# alone 1f0). Its posts as Pallet's (KANTO_FENCE_POSTS), the sides from its run's tile.
++KANTO_FENCE_GENERAL = {0x0DF, 0x0E7, 0x0EC, 0x0ED, 0x0EE, 0x0EF, 0x0F6, 0x0F7, 0x0FC, 0x0FD, 0x135, 0x136, 0x1F0}
++KANTO_FENCE_ALSO = {
++    "gTileset_CeruleanCity": {0x285, 0x286},
++    "gTileset_LavenderTown": {0x2D8, 0x336, 0x337, 0x33F},
++    "gTileset_SeviiIslands123": {0x329, 0x32A, 0x32B, 0x32C, 0x32D, 0x32E},
++    "gTileset_VermilionCity": {0x288, 0x289},
++}
++
++
++# FireRed draws its fence down a column narrower than along a row (4 wide: kanto_fence_column), and its ends in
++# the corners' own cells: under a corner's post its first post's top rows 9-13 and front 14-15, and over the corner
++# post at its foot the last post's front, rows 0-1 - x 2-5 at a post at x 1-6, x 10-13 at one at x 9-14 (every
++# such metatile, found off the drawings: a first post by its top's first two rows, a last by its front's two rows).
++# Those pixels are the column's: its band starts and ends there (kanto_fence_column "part"), and the fence along
++# the row leaves them ("leave"), a corner post's foot read on down its outline (voxel_fence._foot) where the
++# column's first post covers its middle.
++L_TOP, R_TOP = (2, 9, 6, 16), (10, 9, 14, 16)
++L_END, R_END = (2, 0, 6, 2), (10, 0, 14, 2)
++KANTO_COLUMN_ENDS = {
++    "gTileset_General_Frlg": {0x0EC: [L_TOP], 0x0EF: [L_TOP], 0x135: [L_TOP], 0x1F0: [L_TOP],
++                              0x0ED: [R_TOP], 0x0EE: [R_TOP], 0x136: [R_TOP],
++                              0x0F7: [L_END], 0x0FC: [L_END], 0x0F6: [R_END], 0x0FD: [R_END]},
++    "gTileset_CeruleanCity": {0x285: [R_TOP], 0x286: [L_TOP]},
++    "gTileset_LavenderTown": {0x336: [L_TOP, R_TOP], 0x337: [L_TOP, R_TOP], 0x33F: [L_END, R_END]},
++    "gTileset_SeviiIslands123": {0x329: [L_TOP], 0x32A: [R_TOP], 0x32B: [L_TOP], 0x32E: [L_END], 0x32C: [R_END]},
++    "gTileset_FuchsiaCity": {0x337: [R_TOP]},
++}
++
++
++def _fences():
++    return [{
++        "name": "kanto_fence_pallet",
++        "components": {"secondary": "gTileset_PalletTown", "tiles": {0x284, 0x287}, "block": 4, "upper": True,
++                       "posts": KANTO_FENCE_POSTS},
++        "ground": [0x296, 0x28e, 0x004],
++        "ground_fixed": True,
++        "kanto_family": True,
++    }, {
++        "name": "kanto_fence_general",
++        "components": {"primary": "gTileset_General_Frlg", "tiles": KANTO_FENCE_GENERAL, "also": KANTO_FENCE_ALSO,
++                       "block": 4, "upper": True, "posts": dict(KANTO_FENCE_POSTS, ref=0x0E7), "skip": RS_LAYOUTS,
++                       "leave": KANTO_COLUMN_ENDS},
++        "ground": [0x001],
++        "ground_fixed": True,
++        "kanto_family": True,
++    }, {
++        # the same fence down a column: drawn as its rail from above (x 2-7, or 10-15), the posts' white tops on
++        # it - read column by column as Emerald 3DS reads Lilycove's railings (voxel_building_specs
++        # railing_lilycove), a band as high as the fence's posts (10) with the drawing on its top and front
++        "name": "kanto_fence_column",
++        "components": {"primary": "gTileset_General_Frlg",
++                       "tiles": {0x0F4, 0x0F5} | set(KANTO_COLUMN_ENDS["gTileset_General_Frlg"]),
++                       "also": {"gTileset_LavenderTown": {0x33E} | set(KANTO_COLUMN_ENDS["gTileset_LavenderTown"]),
++                                "gTileset_SeviiIslands123": {0x324, 0x326, 0x327, 0x328}
++                                | set(KANTO_COLUMN_ENDS["gTileset_SeviiIslands123"]),
++                                "gTileset_CeruleanCity": set(KANTO_COLUMN_ENDS["gTileset_CeruleanCity"])},
++                       "height": 10, "block": 4, "upper": True, "skip": RS_LAYOUTS, "part": KANTO_COLUMN_ENDS},
++        "ground": [0x001],
++        "kanto_family": True,
++    }, {
++        "name": "kanto_logs",
++        "components": {"primary": "gTileset_General_Frlg", "tiles": KANTO_LOGS,
++                       "also": {"gTileset_ViridianForest": {0x28B, 0x28D, 0x2A6, 0x2A7}},
++                       "block": 4, "upper": True, "posts": KANTO_LOG_POSTS, "skip": RS_LAYOUTS},
++        "ground": [0x001],
++        "kanto_family": True,
++    }, {
++        # Fuchsia's fence round the pond by the pens: the General's fence (its row 0e7, the corner with the column's
++        # top 0ed, the column 0f4) drawn again in Fuchsia's own tiles, whole on the bottom layer (336, 337, 33f):
++        # stood the same way, its posts' outline and shadow read off that layer too (voxel_fence "lower"), the
++        # cells laid with the General's grass under them
++        "name": "kanto_fence_fuchsia",
++        "components": {"secondary": "gTileset_FuchsiaCity", "tiles": {0x336, 0x337}, "block": 4,
++                       "posts": dict(KANTO_FENCE_POSTS, ref=0x0E7, lower=FENCE_EDGE), "leave": KANTO_COLUMN_ENDS},
++        "ground": [0x001],
++        "ground_fixed": True,
++        "kanto_family": True,
++    }, {
++        # and its column (33f; its first post in 337's cell), a band as the General's (kanto_fence_column): the
++        # column and its shadow, x 10-15 (the cell's west half is the lawn)
++        "name": "kanto_fence_column_fuchsia",
++        "components": {"secondary": "gTileset_FuchsiaCity", "tiles": {0x33F, 0x337}, "height": 10, "block": 4,
++                       "part": {"gTileset_FuchsiaCity": {0x33F: [(10, 0, 16, 16)], 0x337: [R_TOP]}}},
++        "ground": [0x001],
++        "kanto_family": True,
++    }, {
++        # Fuchsia's pens and walls: the green walls round the pens (their top 294, sides 293/295/29b, ends 29c) and
++        # the grey panel walls (28e; with the pens' name plates 28f/296/339; 338), read column by column as Emerald
++        # 3DS reads Petalburg's hedges and Sootopolis's walls: 11 high, the green wall's front rows 5-15 under its
++        # top (the panel wall's the same), drawn whole on the upper layer
++        "name": "kanto_wall_fuchsia",
++        "components": {"secondary": "gTileset_FuchsiaCity", "tiles": FUCHSIA_WALL, "height": 11, "block": 4,
++                       "upper": True},
++        "ground": [0x001],
++        "kanto_family": True,
++    }, {
++        # Saffron's blue iron railings (round its blocks, Silph Co.'s yard, the gates' walks), read column by
++        # column as Emerald 3DS reads Lilycove's and Rustboro's blue railings ("railing_lilycove", "railing": the
++        # same drawing - a light top rail over its bars, a line down a column - and the same numbers): its row
++        # 319/30d/329, its column 320/322/344/345, its ends and corners; down a column its sides take the row's bars
++        "name": "kanto_railing_saffron",
++        "components": {"secondary": "gTileset_SaffronCity", "tiles": SAFFRON_RAILING,
++                       "height": 12, "hull": 12, "bridge": 3, "block": 4, "upper": True, "flank": 0x319},
++        "ground": [0x2E9],
++        "kanto_family": True,
++    }]
++
++
++# a fence post's outline and its cap's edge and shadow (the General's 5a5a73, 7b7b83)
++FENCE_EDGE = {(0x5A, 0x5A, 0x73), (0x7B, 0x7B, 0x83)}
++# Fuchsia's walls (found off the drawings)
++FUCHSIA_WALL = {0x28E, 0x28F, 0x296, 0x338, 0x339, 0x293, 0x294, 0x295, 0x29B, 0x29C}
++# Saffron's railing metatiles (found off the drawings: the blue rail drawn on the upper layer)
++SAFFRON_RAILING = {0x319, 0x30D, 0x329, 0x320, 0x322, 0x344, 0x345, 0x31D, 0x31E, 0x31C, 0x318, 0x323, 0x31A,
++                   0x32E, 0x32D, 0x326, 0x325, 0x328, 0x32A, 0x346, 0x347}
++
++
++# FireRed's log fences (Pewter's pens, Routes 2, 11, 18, Three/Four/Six Island, Viridian Forest), log by log as
++# Emerald 3DS builds Mauville's fence of short logs (voxel_building_specs "stakes", voxel_fence kind "log"): each
++# an upright log 6 across (x 1-7, its centre column 4), its cut face the drawn ellipse (rows 2-7, its middle row 4;
++# its two full rows at x 2-5, rows 4-5), its bark from row 7 to its foot where the shadow starts (row 13), two to a
++# cell (x 1-7 and 9-15). The General's metatiles with a log's face
++# drawn (0de, 0e6, 0e8-0eb, 0f8, 0f9, found off the drawings) and the columns' 0f0, 0f1; Viridian Forest's own.
++KANTO_LOG_POSTS = {
++    "kind": "log", "ref": 0x0E6, "find": (2, 4, 4, 2), "log": (4.0, 3.0, 2.0), "top": 4,
++    "scan": 3, "trunk_row": 7, "hidden": 7, "sides": 16,
++    "body": (1, 2, 7, 13), "trunk": (1, 7, 7, 13), "strip": (1, 7, 7, 13),
++}
++KANTO_LOGS = {0x0DE, 0x0E6, 0x0E8, 0x0E9, 0x0EA, 0x0EB, 0x0F0, 0x0F1, 0x0F8, 0x0F9}
++
++
++# FireRed's leftover Ruby/Sapphire maps (unused, in FireRed's tiles): no fence of theirs is stood up
++RS_LAYOUTS = ('LAYOUT_RS_SAFARI_ZONE_NORTHEAST', 'LAYOUT_RS_SAFARI_ZONE_SOUTHWEST', 'LAYOUT_RS_SAFARI_ZONE_SOUTHEAST',
++              'LAYOUT_RS_BATTLE_TOWER')
++
++
 +def make(ns):
 +    out = []
 +    if os.environ.get('KANTO_EXTERIORS', '1') == '1':
 +        L, types = _layouts()
 +        ext, seen_art = [], set()
++        # the modelled kinds first; a box is made only for a building none of them draws
++        for (name, lid, rect, match, parts, exact) in _families(ns):
++            l = L[lid]; b = read_blocks(l)
++            x0, y0, rw, rh = rect
++            seen_art.add((rw, rh, tuple(b[y * l['width'] + x] & 0x3FF
++                                        for y in range(y0, y0 + rh) for x in range(x0, x0 + rw))))
++            spec = {"name": name, "layout": lid, "rect": rect, "ground": ring_ground(l, rect),
++                    "exact": exact, "kanto_family": True}
++            if name in PARTS_ART:
++                spec["parts_art"] = ns['flat'](parts)     # SectionPrism and kin, on the drawing's grown band
++            else:
++                spec["parts"] = parts
++            if name in ANYWHERE:
++                spec["anywhere"] = True
++            if name in GROUND_PX:
++                spec["ground_px"] = True
++            if name in ONLY_HERE:
++                spec["owned"] = {(i, j) for i in range(rw) for j in range(rh)}
++            if name in KEEP:
++                spec["keep"] = KEEP[name]
++            if match:
++                spec["match_rows"] = match
++            out.append(spec)
++        out += _fences()
++        own = {}        # each map's own buildings, as read here (gen_voxel_buildings.kanto_one_box_each)
 +        for lid in sorted(types):
 +            if 'MAP_TYPE_TOWN' not in types[lid] and lid not in ROUTE_BUILDINGS:
 +                continue
 +            l = L[lid]; b = read_blocks(l)
++            own[lid] = set(MANUAL.get(lid) or buildings(l))
 +            for rect in MANUAL.get(lid) or buildings(l):
 +                x0, y0, rw, rh = rect
 +                art = tuple(b[y * l['width'] + x] & 0x3FF for y in range(y0, y0 + rh) for x in range(x0, x0 + rw))
@@ -614,13 +1757,16 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/kanto_s
 +            W, H = rect[2] * 16, rect[3] * 16
 +            out.append({"name": name, "layout": lid, "rect": rect, "ground": ring_ground(L[lid], rect),
 +                        "parts": (lambda W=W, H=H, wall=wall: box(ns, W, H, wall)),
-+                        "exact": [(0, 0, W, H)]})
++                        "exact": [(0, 0, W, H)],
++                        # one box per building where two find the same one (gen_voxel_buildings.kanto_one_box_each)
++                        "kanto_box": own})
 +    if os.environ.get('KANTO_INTERIORS', '1') != '1':
 +        return out
 +    piece = ns['piece']
 +    own_shell = ns['own_shell']
 +    L, types = _layouts()
-+    out = []
++    # (the rooms go on after the towns' boxes: an `out = []` here from 2026-11-30 to 12-09 threw every town's
++    # boxes away whenever the rooms were made in the same run, and no Kanto building outside ever stood)
 +    for lid in sorted(types):
 +        if 'MAP_TYPE_INDOOR' not in types[lid]:
 +            continue
@@ -800,7 +1946,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/kanto_s
 +                                                   "pieces": own_shell(out)}}
 diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/voxel_art.py b/3ds_port/scripts/voxel_art.py
 --- a/3ds_port/scripts/voxel_art.py	2026-12-09 14:56:48.549630383 -0600
-+++ b/3ds_port/scripts/voxel_art.py	2026-12-09 14:56:52.819606042 -0600
++++ b/3ds_port/scripts/voxel_art.py	2026-12-09 21:57:51.039873089 -0600
 @@ -29,6 +29,26 @@
  ATTRIBUTES = _incbin(r"gMetatileAttributes_(\w+)\[\]\s*=\s*INCBIN_U16\(\"([^\"]+)\"\)")
  
@@ -926,8 +2072,32 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/voxel_a
              return None
 diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/voxel_building_specs.py b/3ds_port/scripts/voxel_building_specs.py
 --- a/3ds_port/scripts/voxel_building_specs.py	2026-12-09 14:56:52.660004781 -0600
-+++ b/3ds_port/scripts/voxel_building_specs.py	2026-12-09 14:56:52.820435245 -0600
-@@ -9257,3 +9257,10 @@
++++ b/3ds_port/scripts/voxel_building_specs.py	2026-12-09 21:57:51.044241174 -0600
+@@ -457,7 +457,7 @@
+ GYM_EXACT = [(2, 45, 40, 72), (72, 45, 94, 72), (3, 5, 93, 45), (40, 41, 72, 80)]
+ 
+ def flat_block(width, height, roof, cornice, facade_top, unit=None, brick=None, rim=None,
+-               x0=0, x1=None, pilaster=None):
++               x0=0, x1=None, pilaster=None, back=16):
+     """A flat-roofed block: parapeted roof, cornice, facade (any size).
+ 
+     `roof` = (fixed, repeat, tail): the roof's rows as the drawing lays them
+@@ -482,9 +482,13 @@
+     not fill the whole rectangle (the gatehouses start a column in, the
+     ground's, and end a column early, their shadow's): a block over the
+     clear columns had them as slits up its corners and along its roof.
++
++    `back`: where the back wall stands, by default Z 16 (WJ, Project ARIA K7:
++    Kanto's blocks whose collision covers the drawing's top row stand back to
++    Z 0, as devon() and gym() here do for theirs).
+     """
+     x1 = width if x1 is None else x1
+-    front, back = height, 16
++    front = height
+     wall = height - facade_top
+     c0, c1 = cornice
+     top = wall + (c1 - c0)
+@@ -9257,3 +9261,10 @@
                                           ht, leave=MAGMA_FLOOR)
                                     for (k, x, y, w, h, ht) in machines]}}
            for f, machines in MAGMA_MACHINES.items()]
@@ -940,7 +2110,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/voxel_b
 +    SPECS = [s_ for s_ in SPECS if s_.get('name', '').startswith('kanto_') or s_.get('name') in ('curb',)]
 diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/voxel_cells.py b/3ds_port/scripts/voxel_cells.py
 --- a/3ds_port/scripts/voxel_cells.py	2026-12-09 14:56:52.660619982 -0600
-+++ b/3ds_port/scripts/voxel_cells.py	2026-12-09 14:56:52.824984815 -0600
++++ b/3ds_port/scripts/voxel_cells.py	2026-12-09 21:57:51.050817270 -0600
 @@ -112,6 +112,8 @@
  
  
@@ -950,3 +2120,113 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/voxel_c
  
  
  # WJ (Project ARIA K7): the tilesets FireRed's layouts use - 640-metatile primaries, 32-bit attributes
+diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/voxel_fence.py b/3ds_port/scripts/voxel_fence.py
+--- a/3ds_port/scripts/voxel_fence.py	2026-12-09 14:56:48.550097776 -0600
++++ b/3ds_port/scripts/voxel_fence.py	2026-12-09 21:57:51.054239855 -0600
+@@ -122,15 +122,22 @@
+     return out
+ 
+ 
+-def _foot(img, u, v, trunk, body, drawn):
++def _foot(img, u, v, trunk, body, drawn, left=(), edge=None):
+     """Down column u from row v: the row where the post's front ends on the
+     ground, or None where another of the fence's drawing goes on over it
+     (the next post south hides its foot), or it runs into a cell that is
+-    not composed (the next map's, over a seam) or off the art."""
++    not composed (the next map's, over a seam) or off the art. (WJ, Project
++    ARIA K7: where it runs into pixels another model stands for - `left`, the
++    first post of a FireRed fence down a column, drawn over the middle of the
++    corner's post - read on down the post's outline column `edge`.)"""
+     W, H = img.size
+     px = img.load()
+     while v < H and px[u, v][3] >= 128 and px[u, v][:3] in trunk:
+         v += 1
++    if (u, v) in left and edge is not None:
++        u = edge
++        while v < H and px[u, v][3] >= 128 and px[u, v][:3] in trunk:
++            v += 1
+     if v >= H or (u // CELL, v // CELL) not in drawn:
+         return None
+     if px[u, v][3] >= 128 and px[u, v][:3] in body:
+@@ -148,10 +155,15 @@
+     return {(k % W, k // W) for k, o in enumerate(ras.owner) if o is not None}
+ 
+ 
+-def build(layout, spec, family, foreign=()):
++def build(layout, spec, family, foreign=(), leave=None):
+     """(art, parts, reference) of one block of a fence run: the posts whose
+     tops it draws, the rails from them, the drawing's leftovers on the
+-    ground. `foreign`: the map's pixels another model keeps."""
++    ground. `foreign`: the map's pixels another model keeps. (WJ, Project
++    ARIA K7) `leave`: {tileset: {metatile: [rects]}}, the cells' pixels
++    another of the fences stands for (FireRed's fence down a column, its
++    first post drawn in the corner's cell): kept in the texture, where the
++    corner post's front runs on behind them, but not laid on the ground nor
++    judged here - the spec's `exact` leaves them out."""
+     x, y, w, h = spec["rect"]
+     owned = spec["owned"]
+     ref = _ref_image(layout, family["ref"])
+@@ -165,7 +177,9 @@
+     cells = {(x + i, y + j) for (i, j) in owned}
+     cells |= {(x + i, y + j - 1) for (i, j) in spec.get("north", ())}
+     cells |= {(x + i, y + j + 1) for (i, j) in spec.get("south", ())}
+-    ext = _compose(layout, cells, x, y - 1, w, h + 2, body)
++    # (WJ, Project ARIA K7: `lower`, more of the fence's colours drawn on the
++    # bottom layer - FireRed's fence in Fuchsia's own tiles, drawn whole there)
++    ext = _compose(layout, cells, x, y - 1, w, h + 2, body | set(family.get("lower", ())))
+     # what another model keeps of these cells (a building's wall) is not
+     # the fence's
+     epx = ext.load()
+@@ -175,6 +189,15 @@
+             epx[u, v] = (0, 0, 0, 0)
+     drawn = {(X - x, Y - y + 1) for (X, Y) in cells}
+     W, H0 = w * CELL, h * CELL
++    # the pixels another fence stands for, in ext's rows
++    left = set()
++    for (X, Y) in (cells if leave else ()):
++        if not (0 <= X < layout.w and 0 <= Y < layout.h):
++            continue
++        m = layout.metatile(X, Y)
++        tileset = layout.primary if m < layout.num_primary else layout.secondary
++        for (a, b, c, d) in leave.get(tileset, {}).get(m, ()):
++            left |= {((X - x) * CELL + u, (Y - y + 1) * CELL + v) for v in range(b, d) for u in range(a, c)}
+     # ext rows: 16 north, then the block's, then 16 south; model z = row - 16
+     posts = []
+     for (u, v) in _find(ext, pattern):
+@@ -186,7 +209,7 @@
+             d = family["depth"]
+             top = r - fv + family["top"]          # the cap's first row
+             foot = _foot(ext, u - fu + family["scan"], v - fv + family["top"] + d,
+-                         trunk, body, drawn)
++                         trunk, body, drawn, left, px0)
+             hgt = foot - CELL - top - d if foot is not None else family["hidden"]
+             z0 = top + hgt
+             posts.append(Post(px0, px1, z0, z0 + d, hgt, own))
+@@ -291,7 +314,7 @@
+     for v in range(H0):
+         for u in range(W):
+             c = apx[u, v]
+-            if c[3] < 128 or (u, v) in covered or (u, v) in north or c[:3] in body:
++            if c[3] < 128 or (u, v) in covered or (u, v) in north or c[:3] in body or (u, v + CELL) in left:
+                 continue
+             tpx[u, o + v] = c
+             cell = (u // CELL, v // CELL)
+@@ -307,4 +330,18 @@
+     rpx2 = reference.load()
+     for (u, v) in north:
+         rpx2[u, v] = (0, 0, 0, 0)
++    if left:
++        # judged where this block stands for its drawing: row by row, the
++        # runs of its pixels that are not another fence's
++        exact = []
++        for v in range(H0):
++            run = None
++            for u in range(W + 1):
++                mine = u < W and (u, v + CELL) not in left
++                if mine and run is None:
++                    run = u
++                elif not mine and run is not None:
++                    exact.append((run, v, u, v + 1))
++                    run = None
++        spec["fence_exact"] = exact
+     return tex, parts, reference

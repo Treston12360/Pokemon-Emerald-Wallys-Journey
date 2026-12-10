@@ -66,3 +66,14 @@ then only Kanto's records are taken (pc_data's Hoenn records come from other run
     splice_relief.py pc_data/voxel/relief.bin DONOR OUT $(kanto_relief_changed.py pc_data/voxel/relief.bin DONOR)
 Checked with voxel_relief_check.py (Route 116 is the reference: 34 flagged cells of 488 rock).
 
+## Kanto's towns: buildings, fences, mailboxes (Project ARIA K7, 2026-12-09, session 019khs4X)
+Owner: "Get all towns done"; "the fences and mailbox are flat when they should be 3d". Every Kanto building
+outside is built with Emerald 3DS's own builders, one kind per drawing (`kanto_specs._families` in
+k7_kanto.patch); FireRed's fences post by post (voxel_fence.py), its log fences log by log, the fence down a column
+as a railing band, Saffron's railings and Fuchsia's walls read column by column (as Lilycove's railings, Petalburg's
+hedges). Details and the generator changes: docs/KANTO_TASKS.md K7. Made and spliced with:
+    KANTO_ONLY=1 KANTO_INTERIORS=0 python3 scripts/gen_voxel_buildings.py --output DONOR     (35 s)
+    python3 tools/voxel3ds/splice_kanto.py pc_data/voxel/buildings.bin DONOR OUT             (59 layouts)
+Check one kind: `KANTO_ONLY=1 KANTO_INTERIORS=0 gen_voxel_buildings.py --only kanto_gym --verify --preview DIR`
+(every kind must print `exact: wrong=0 missing=0 extra=0  texel density: 0 bad`; with no `--only` the run also
+fails on Hoenn's room allowances it did not build and on the box fallbacks, which are never exact).

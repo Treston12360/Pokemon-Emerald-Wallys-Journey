@@ -3,7 +3,8 @@
 
 usage: splice_kanto.py OURS.bin DONOR.bin OUT.bin
 The donor is made by the 3DS generator with only the Kanto specs (KANTO_ONLY=1, 3ds_port/scripts/kanto_specs.py:
-the room shells of every FireRed indoor layout, the boxes of the towns' buildings). Each FireRed layout's placements
+the room shells of every FireRed indoor layout; the towns' buildings, fences and mailboxes - with
+KANTO_INTERIORS=0 only these outdoor ones, so the rooms in OURS stay as they are). Each FireRed layout's placements
 replace OURS's (none before K7) via splice_buildings.splice_layout: a page of their own per layout. Hoenn's layouts
 are left byte for byte. Layout ids are layouts.json's order + 1, as the generator numbers them.
 """
