@@ -470,6 +470,395 @@ PRISM_OW_PLAYER_INFO(LeafWatering, sPrismPicTable_LeafWatering, sAnimTable_Stand
 PRISM_OW_PLAYER_INFO(LeafDecorating, sPrismPicTable_LeafDecorating, sAnimTable_Inanimate, TRACKS_FOOT, 0)
 #undef PRISM_OW_PLAYER_INFO
 
+
+// P6b (Brennan 2026-12-09 19:57, day-37 review question 1 "A": "Build all of them from each outfit's Black-White
+// frames"): the motions the other outfits had no Black-White picture for (today's showed) - acro bike, watering and
+// decorating for Ethan, Lyra, Lucas, Dawn, Hilbert, Hilda, Nate, Rosa, Elio and Selene; those and surfing and field
+// move for Calem; those and bike, surfing and field move for Serena. Made by tools/prism/outfits_extra.py.
+static const u16 sPrismOwPal_EthanAcroBike[] = INCGFX_U16("graphics/prism/ow/ethan/acro_bike.pal", ".gbapal");
+static const u32 sPrismPic_EthanAcroBike[] = INCGFX_U32("graphics/prism/ow/game/ethan/acro_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u16 sPrismOwPal_EthanWatering[] = INCGFX_U16("graphics/prism/ow/ethan/watering.pal", ".gbapal");
+static const u32 sPrismPic_EthanWatering[] = INCGFX_U32("graphics/prism/ow/game/ethan/watering.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u16 sPrismOwPal_EthanDecorating[] = INCGFX_U16("graphics/prism/ow/ethan/decorating.pal", ".gbapal");
+static const u32 sPrismPic_EthanDecorating[] = INCGFX_U32("graphics/prism/ow/game/ethan/decorating.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u16 sPrismOwPal_LyraAcroBike[] = INCGFX_U16("graphics/prism/ow/lyra/acro_bike.pal", ".gbapal");
+static const u32 sPrismPic_LyraAcroBike[] = INCGFX_U32("graphics/prism/ow/game/lyra/acro_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u16 sPrismOwPal_LyraWatering[] = INCGFX_U16("graphics/prism/ow/lyra/watering.pal", ".gbapal");
+static const u32 sPrismPic_LyraWatering[] = INCGFX_U32("graphics/prism/ow/game/lyra/watering.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u16 sPrismOwPal_LyraDecorating[] = INCGFX_U16("graphics/prism/ow/lyra/decorating.pal", ".gbapal");
+static const u32 sPrismPic_LyraDecorating[] = INCGFX_U32("graphics/prism/ow/game/lyra/decorating.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u16 sPrismOwPal_LucasAcroBike[] = INCGFX_U16("graphics/prism/ow/lucas/acro_bike.pal", ".gbapal");
+static const u32 sPrismPic_LucasAcroBike[] = INCGFX_U32("graphics/prism/ow/game/lucas/acro_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u16 sPrismOwPal_LucasWatering[] = INCGFX_U16("graphics/prism/ow/lucas/watering.pal", ".gbapal");
+static const u32 sPrismPic_LucasWatering[] = INCGFX_U32("graphics/prism/ow/game/lucas/watering.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u16 sPrismOwPal_LucasDecorating[] = INCGFX_U16("graphics/prism/ow/lucas/decorating.pal", ".gbapal");
+static const u32 sPrismPic_LucasDecorating[] = INCGFX_U32("graphics/prism/ow/game/lucas/decorating.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u16 sPrismOwPal_DawnAcroBike[] = INCGFX_U16("graphics/prism/ow/dawn/acro_bike.pal", ".gbapal");
+static const u32 sPrismPic_DawnAcroBike[] = INCGFX_U32("graphics/prism/ow/game/dawn/acro_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u16 sPrismOwPal_DawnWatering[] = INCGFX_U16("graphics/prism/ow/dawn/watering.pal", ".gbapal");
+static const u32 sPrismPic_DawnWatering[] = INCGFX_U32("graphics/prism/ow/game/dawn/watering.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u16 sPrismOwPal_DawnDecorating[] = INCGFX_U16("graphics/prism/ow/dawn/decorating.pal", ".gbapal");
+static const u32 sPrismPic_DawnDecorating[] = INCGFX_U32("graphics/prism/ow/game/dawn/decorating.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u16 sPrismOwPal_HilbertAcroBike[] = INCGFX_U16("graphics/prism/ow/hilbert/acro_bike.pal", ".gbapal");
+static const u32 sPrismPic_HilbertAcroBike[] = INCGFX_U32("graphics/prism/ow/game/hilbert/acro_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u16 sPrismOwPal_HilbertWatering[] = INCGFX_U16("graphics/prism/ow/hilbert/watering.pal", ".gbapal");
+static const u32 sPrismPic_HilbertWatering[] = INCGFX_U32("graphics/prism/ow/game/hilbert/watering.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u16 sPrismOwPal_HilbertDecorating[] = INCGFX_U16("graphics/prism/ow/hilbert/decorating.pal", ".gbapal");
+static const u32 sPrismPic_HilbertDecorating[] = INCGFX_U32("graphics/prism/ow/game/hilbert/decorating.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u16 sPrismOwPal_HildaAcroBike[] = INCGFX_U16("graphics/prism/ow/hilda/acro_bike.pal", ".gbapal");
+static const u32 sPrismPic_HildaAcroBike[] = INCGFX_U32("graphics/prism/ow/game/hilda/acro_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u16 sPrismOwPal_HildaWatering[] = INCGFX_U16("graphics/prism/ow/hilda/watering.pal", ".gbapal");
+static const u32 sPrismPic_HildaWatering[] = INCGFX_U32("graphics/prism/ow/game/hilda/watering.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u16 sPrismOwPal_HildaDecorating[] = INCGFX_U16("graphics/prism/ow/hilda/decorating.pal", ".gbapal");
+static const u32 sPrismPic_HildaDecorating[] = INCGFX_U32("graphics/prism/ow/game/hilda/decorating.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u16 sPrismOwPal_NateAcroBike[] = INCGFX_U16("graphics/prism/ow/nate/acro_bike.pal", ".gbapal");
+static const u32 sPrismPic_NateAcroBike[] = INCGFX_U32("graphics/prism/ow/game/nate/acro_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u16 sPrismOwPal_NateWatering[] = INCGFX_U16("graphics/prism/ow/nate/watering.pal", ".gbapal");
+static const u32 sPrismPic_NateWatering[] = INCGFX_U32("graphics/prism/ow/game/nate/watering.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u16 sPrismOwPal_NateDecorating[] = INCGFX_U16("graphics/prism/ow/nate/decorating.pal", ".gbapal");
+static const u32 sPrismPic_NateDecorating[] = INCGFX_U32("graphics/prism/ow/game/nate/decorating.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u16 sPrismOwPal_RosaAcroBike[] = INCGFX_U16("graphics/prism/ow/rosa/acro_bike.pal", ".gbapal");
+static const u32 sPrismPic_RosaAcroBike[] = INCGFX_U32("graphics/prism/ow/game/rosa/acro_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u16 sPrismOwPal_RosaWatering[] = INCGFX_U16("graphics/prism/ow/rosa/watering.pal", ".gbapal");
+static const u32 sPrismPic_RosaWatering[] = INCGFX_U32("graphics/prism/ow/game/rosa/watering.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u16 sPrismOwPal_RosaDecorating[] = INCGFX_U16("graphics/prism/ow/rosa/decorating.pal", ".gbapal");
+static const u32 sPrismPic_RosaDecorating[] = INCGFX_U32("graphics/prism/ow/game/rosa/decorating.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u16 sPrismOwPal_ElioAcroBike[] = INCGFX_U16("graphics/prism/ow/elio/acro_bike.pal", ".gbapal");
+static const u32 sPrismPic_ElioAcroBike[] = INCGFX_U32("graphics/prism/ow/game/elio/acro_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u16 sPrismOwPal_ElioWatering[] = INCGFX_U16("graphics/prism/ow/elio/watering.pal", ".gbapal");
+static const u32 sPrismPic_ElioWatering[] = INCGFX_U32("graphics/prism/ow/game/elio/watering.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u16 sPrismOwPal_ElioDecorating[] = INCGFX_U16("graphics/prism/ow/elio/decorating.pal", ".gbapal");
+static const u32 sPrismPic_ElioDecorating[] = INCGFX_U32("graphics/prism/ow/game/elio/decorating.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u16 sPrismOwPal_SeleneAcroBike[] = INCGFX_U16("graphics/prism/ow/selene/acro_bike.pal", ".gbapal");
+static const u32 sPrismPic_SeleneAcroBike[] = INCGFX_U32("graphics/prism/ow/game/selene/acro_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u16 sPrismOwPal_SeleneWatering[] = INCGFX_U16("graphics/prism/ow/selene/watering.pal", ".gbapal");
+static const u32 sPrismPic_SeleneWatering[] = INCGFX_U32("graphics/prism/ow/game/selene/watering.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u16 sPrismOwPal_SeleneDecorating[] = INCGFX_U16("graphics/prism/ow/selene/decorating.pal", ".gbapal");
+static const u32 sPrismPic_SeleneDecorating[] = INCGFX_U32("graphics/prism/ow/game/selene/decorating.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u16 sPrismOwPal_CalemSurfing[] = INCGFX_U16("graphics/prism/ow/calem/surfing.pal", ".gbapal");
+static const u32 sPrismPic_CalemSurfing[] = INCGFX_U32("graphics/prism/ow/game/calem/surfing.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u16 sPrismOwPal_CalemFieldMove[] = INCGFX_U16("graphics/prism/ow/calem/field_move.pal", ".gbapal");
+static const u32 sPrismPic_CalemFieldMove[] = INCGFX_U32("graphics/prism/ow/game/calem/field_move.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u16 sPrismOwPal_CalemAcroBike[] = INCGFX_U16("graphics/prism/ow/calem/acro_bike.pal", ".gbapal");
+static const u32 sPrismPic_CalemAcroBike[] = INCGFX_U32("graphics/prism/ow/game/calem/acro_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u16 sPrismOwPal_CalemWatering[] = INCGFX_U16("graphics/prism/ow/calem/watering.pal", ".gbapal");
+static const u32 sPrismPic_CalemWatering[] = INCGFX_U32("graphics/prism/ow/game/calem/watering.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u16 sPrismOwPal_CalemDecorating[] = INCGFX_U16("graphics/prism/ow/calem/decorating.pal", ".gbapal");
+static const u32 sPrismPic_CalemDecorating[] = INCGFX_U32("graphics/prism/ow/game/calem/decorating.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u16 sPrismOwPal_SerenaMachBike[] = INCGFX_U16("graphics/prism/ow/serena/mach_bike.pal", ".gbapal");
+static const u32 sPrismPic_SerenaMachBike[] = INCGFX_U32("graphics/prism/ow/game/serena/mach_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u16 sPrismOwPal_SerenaSurfing[] = INCGFX_U16("graphics/prism/ow/serena/surfing.pal", ".gbapal");
+static const u32 sPrismPic_SerenaSurfing[] = INCGFX_U32("graphics/prism/ow/game/serena/surfing.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u16 sPrismOwPal_SerenaFieldMove[] = INCGFX_U16("graphics/prism/ow/serena/field_move.pal", ".gbapal");
+static const u32 sPrismPic_SerenaFieldMove[] = INCGFX_U32("graphics/prism/ow/game/serena/field_move.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u16 sPrismOwPal_SerenaAcroBike[] = INCGFX_U16("graphics/prism/ow/serena/acro_bike.pal", ".gbapal");
+static const u32 sPrismPic_SerenaAcroBike[] = INCGFX_U32("graphics/prism/ow/game/serena/acro_bike.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u16 sPrismOwPal_SerenaWatering[] = INCGFX_U16("graphics/prism/ow/serena/watering.pal", ".gbapal");
+static const u32 sPrismPic_SerenaWatering[] = INCGFX_U32("graphics/prism/ow/game/serena/watering.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const u16 sPrismOwPal_SerenaDecorating[] = INCGFX_U16("graphics/prism/ow/serena/decorating.pal", ".gbapal");
+static const u32 sPrismPic_SerenaDecorating[] = INCGFX_U32("graphics/prism/ow/game/serena/decorating.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPicTable_EthanAcroBike[] = {
+    overworld_ascending_frames(sPrismPic_EthanAcroBike, 4, 4),
+};
+static const struct SpriteFrameImage sPrismPicTable_EthanWatering[] = {
+    overworld_frame(sPrismPic_EthanWatering, 4, 4, 0),
+    overworld_frame(sPrismPic_EthanWatering, 4, 4, 2),
+    overworld_frame(sPrismPic_EthanWatering, 4, 4, 4),
+    overworld_frame(sPrismPic_EthanWatering, 4, 4, 1),
+    overworld_frame(sPrismPic_EthanWatering, 4, 4, 1),
+    overworld_frame(sPrismPic_EthanWatering, 4, 4, 3),
+    overworld_frame(sPrismPic_EthanWatering, 4, 4, 3),
+    overworld_frame(sPrismPic_EthanWatering, 4, 4, 5),
+    overworld_frame(sPrismPic_EthanWatering, 4, 4, 5),
+};
+static const struct SpriteFrameImage sPrismPicTable_EthanDecorating[] = {
+    overworld_frame(sPrismPic_EthanDecorating, 4, 4, 0),
+};
+static const struct SpriteFrameImage sPrismPicTable_LyraAcroBike[] = {
+    overworld_ascending_frames(sPrismPic_LyraAcroBike, 4, 4),
+};
+static const struct SpriteFrameImage sPrismPicTable_LyraWatering[] = {
+    overworld_frame(sPrismPic_LyraWatering, 4, 4, 0),
+    overworld_frame(sPrismPic_LyraWatering, 4, 4, 2),
+    overworld_frame(sPrismPic_LyraWatering, 4, 4, 4),
+    overworld_frame(sPrismPic_LyraWatering, 4, 4, 1),
+    overworld_frame(sPrismPic_LyraWatering, 4, 4, 1),
+    overworld_frame(sPrismPic_LyraWatering, 4, 4, 3),
+    overworld_frame(sPrismPic_LyraWatering, 4, 4, 3),
+    overworld_frame(sPrismPic_LyraWatering, 4, 4, 5),
+    overworld_frame(sPrismPic_LyraWatering, 4, 4, 5),
+};
+static const struct SpriteFrameImage sPrismPicTable_LyraDecorating[] = {
+    overworld_frame(sPrismPic_LyraDecorating, 4, 4, 0),
+};
+static const struct SpriteFrameImage sPrismPicTable_LucasAcroBike[] = {
+    overworld_ascending_frames(sPrismPic_LucasAcroBike, 4, 4),
+};
+static const struct SpriteFrameImage sPrismPicTable_LucasWatering[] = {
+    overworld_frame(sPrismPic_LucasWatering, 4, 4, 0),
+    overworld_frame(sPrismPic_LucasWatering, 4, 4, 2),
+    overworld_frame(sPrismPic_LucasWatering, 4, 4, 4),
+    overworld_frame(sPrismPic_LucasWatering, 4, 4, 1),
+    overworld_frame(sPrismPic_LucasWatering, 4, 4, 1),
+    overworld_frame(sPrismPic_LucasWatering, 4, 4, 3),
+    overworld_frame(sPrismPic_LucasWatering, 4, 4, 3),
+    overworld_frame(sPrismPic_LucasWatering, 4, 4, 5),
+    overworld_frame(sPrismPic_LucasWatering, 4, 4, 5),
+};
+static const struct SpriteFrameImage sPrismPicTable_LucasDecorating[] = {
+    overworld_frame(sPrismPic_LucasDecorating, 4, 4, 0),
+};
+static const struct SpriteFrameImage sPrismPicTable_DawnAcroBike[] = {
+    overworld_ascending_frames(sPrismPic_DawnAcroBike, 4, 4),
+};
+static const struct SpriteFrameImage sPrismPicTable_DawnWatering[] = {
+    overworld_frame(sPrismPic_DawnWatering, 4, 4, 0),
+    overworld_frame(sPrismPic_DawnWatering, 4, 4, 2),
+    overworld_frame(sPrismPic_DawnWatering, 4, 4, 4),
+    overworld_frame(sPrismPic_DawnWatering, 4, 4, 1),
+    overworld_frame(sPrismPic_DawnWatering, 4, 4, 1),
+    overworld_frame(sPrismPic_DawnWatering, 4, 4, 3),
+    overworld_frame(sPrismPic_DawnWatering, 4, 4, 3),
+    overworld_frame(sPrismPic_DawnWatering, 4, 4, 5),
+    overworld_frame(sPrismPic_DawnWatering, 4, 4, 5),
+};
+static const struct SpriteFrameImage sPrismPicTable_DawnDecorating[] = {
+    overworld_frame(sPrismPic_DawnDecorating, 4, 4, 0),
+};
+static const struct SpriteFrameImage sPrismPicTable_HilbertAcroBike[] = {
+    overworld_ascending_frames(sPrismPic_HilbertAcroBike, 4, 4),
+};
+static const struct SpriteFrameImage sPrismPicTable_HilbertWatering[] = {
+    overworld_frame(sPrismPic_HilbertWatering, 4, 4, 0),
+    overworld_frame(sPrismPic_HilbertWatering, 4, 4, 2),
+    overworld_frame(sPrismPic_HilbertWatering, 4, 4, 4),
+    overworld_frame(sPrismPic_HilbertWatering, 4, 4, 1),
+    overworld_frame(sPrismPic_HilbertWatering, 4, 4, 1),
+    overworld_frame(sPrismPic_HilbertWatering, 4, 4, 3),
+    overworld_frame(sPrismPic_HilbertWatering, 4, 4, 3),
+    overworld_frame(sPrismPic_HilbertWatering, 4, 4, 5),
+    overworld_frame(sPrismPic_HilbertWatering, 4, 4, 5),
+};
+static const struct SpriteFrameImage sPrismPicTable_HilbertDecorating[] = {
+    overworld_frame(sPrismPic_HilbertDecorating, 4, 4, 0),
+};
+static const struct SpriteFrameImage sPrismPicTable_HildaAcroBike[] = {
+    overworld_ascending_frames(sPrismPic_HildaAcroBike, 4, 4),
+};
+static const struct SpriteFrameImage sPrismPicTable_HildaWatering[] = {
+    overworld_frame(sPrismPic_HildaWatering, 4, 4, 0),
+    overworld_frame(sPrismPic_HildaWatering, 4, 4, 2),
+    overworld_frame(sPrismPic_HildaWatering, 4, 4, 4),
+    overworld_frame(sPrismPic_HildaWatering, 4, 4, 1),
+    overworld_frame(sPrismPic_HildaWatering, 4, 4, 1),
+    overworld_frame(sPrismPic_HildaWatering, 4, 4, 3),
+    overworld_frame(sPrismPic_HildaWatering, 4, 4, 3),
+    overworld_frame(sPrismPic_HildaWatering, 4, 4, 5),
+    overworld_frame(sPrismPic_HildaWatering, 4, 4, 5),
+};
+static const struct SpriteFrameImage sPrismPicTable_HildaDecorating[] = {
+    overworld_frame(sPrismPic_HildaDecorating, 4, 4, 0),
+};
+static const struct SpriteFrameImage sPrismPicTable_NateAcroBike[] = {
+    overworld_ascending_frames(sPrismPic_NateAcroBike, 4, 4),
+};
+static const struct SpriteFrameImage sPrismPicTable_NateWatering[] = {
+    overworld_frame(sPrismPic_NateWatering, 4, 4, 0),
+    overworld_frame(sPrismPic_NateWatering, 4, 4, 2),
+    overworld_frame(sPrismPic_NateWatering, 4, 4, 4),
+    overworld_frame(sPrismPic_NateWatering, 4, 4, 1),
+    overworld_frame(sPrismPic_NateWatering, 4, 4, 1),
+    overworld_frame(sPrismPic_NateWatering, 4, 4, 3),
+    overworld_frame(sPrismPic_NateWatering, 4, 4, 3),
+    overworld_frame(sPrismPic_NateWatering, 4, 4, 5),
+    overworld_frame(sPrismPic_NateWatering, 4, 4, 5),
+};
+static const struct SpriteFrameImage sPrismPicTable_NateDecorating[] = {
+    overworld_frame(sPrismPic_NateDecorating, 4, 4, 0),
+};
+static const struct SpriteFrameImage sPrismPicTable_RosaAcroBike[] = {
+    overworld_ascending_frames(sPrismPic_RosaAcroBike, 4, 4),
+};
+static const struct SpriteFrameImage sPrismPicTable_RosaWatering[] = {
+    overworld_frame(sPrismPic_RosaWatering, 4, 4, 0),
+    overworld_frame(sPrismPic_RosaWatering, 4, 4, 2),
+    overworld_frame(sPrismPic_RosaWatering, 4, 4, 4),
+    overworld_frame(sPrismPic_RosaWatering, 4, 4, 1),
+    overworld_frame(sPrismPic_RosaWatering, 4, 4, 1),
+    overworld_frame(sPrismPic_RosaWatering, 4, 4, 3),
+    overworld_frame(sPrismPic_RosaWatering, 4, 4, 3),
+    overworld_frame(sPrismPic_RosaWatering, 4, 4, 5),
+    overworld_frame(sPrismPic_RosaWatering, 4, 4, 5),
+};
+static const struct SpriteFrameImage sPrismPicTable_RosaDecorating[] = {
+    overworld_frame(sPrismPic_RosaDecorating, 4, 4, 0),
+};
+static const struct SpriteFrameImage sPrismPicTable_ElioAcroBike[] = {
+    overworld_ascending_frames(sPrismPic_ElioAcroBike, 4, 4),
+};
+static const struct SpriteFrameImage sPrismPicTable_ElioWatering[] = {
+    overworld_frame(sPrismPic_ElioWatering, 4, 4, 0),
+    overworld_frame(sPrismPic_ElioWatering, 4, 4, 2),
+    overworld_frame(sPrismPic_ElioWatering, 4, 4, 4),
+    overworld_frame(sPrismPic_ElioWatering, 4, 4, 1),
+    overworld_frame(sPrismPic_ElioWatering, 4, 4, 1),
+    overworld_frame(sPrismPic_ElioWatering, 4, 4, 3),
+    overworld_frame(sPrismPic_ElioWatering, 4, 4, 3),
+    overworld_frame(sPrismPic_ElioWatering, 4, 4, 5),
+    overworld_frame(sPrismPic_ElioWatering, 4, 4, 5),
+};
+static const struct SpriteFrameImage sPrismPicTable_ElioDecorating[] = {
+    overworld_frame(sPrismPic_ElioDecorating, 4, 4, 0),
+};
+static const struct SpriteFrameImage sPrismPicTable_SeleneAcroBike[] = {
+    overworld_ascending_frames(sPrismPic_SeleneAcroBike, 4, 4),
+};
+static const struct SpriteFrameImage sPrismPicTable_SeleneWatering[] = {
+    overworld_frame(sPrismPic_SeleneWatering, 4, 4, 0),
+    overworld_frame(sPrismPic_SeleneWatering, 4, 4, 2),
+    overworld_frame(sPrismPic_SeleneWatering, 4, 4, 4),
+    overworld_frame(sPrismPic_SeleneWatering, 4, 4, 1),
+    overworld_frame(sPrismPic_SeleneWatering, 4, 4, 1),
+    overworld_frame(sPrismPic_SeleneWatering, 4, 4, 3),
+    overworld_frame(sPrismPic_SeleneWatering, 4, 4, 3),
+    overworld_frame(sPrismPic_SeleneWatering, 4, 4, 5),
+    overworld_frame(sPrismPic_SeleneWatering, 4, 4, 5),
+};
+static const struct SpriteFrameImage sPrismPicTable_SeleneDecorating[] = {
+    overworld_frame(sPrismPic_SeleneDecorating, 4, 4, 0),
+};
+static const struct SpriteFrameImage sPrismPicTable_CalemSurfing[] = {
+    overworld_frame(sPrismPic_CalemSurfing, 4, 4, 0),
+    overworld_frame(sPrismPic_CalemSurfing, 4, 4, 2),
+    overworld_frame(sPrismPic_CalemSurfing, 4, 4, 4),
+    overworld_frame(sPrismPic_CalemSurfing, 4, 4, 0),
+    overworld_frame(sPrismPic_CalemSurfing, 4, 4, 0),
+    overworld_frame(sPrismPic_CalemSurfing, 4, 4, 2),
+    overworld_frame(sPrismPic_CalemSurfing, 4, 4, 2),
+    overworld_frame(sPrismPic_CalemSurfing, 4, 4, 4),
+    overworld_frame(sPrismPic_CalemSurfing, 4, 4, 4),
+    overworld_frame(sPrismPic_CalemSurfing, 4, 4, 1),
+    overworld_frame(sPrismPic_CalemSurfing, 4, 4, 3),
+    overworld_frame(sPrismPic_CalemSurfing, 4, 4, 5),
+};
+static const struct SpriteFrameImage sPrismPicTable_CalemFieldMove[] = {
+    overworld_ascending_frames(sPrismPic_CalemFieldMove, 4, 4),
+};
+static const struct SpriteFrameImage sPrismPicTable_CalemAcroBike[] = {
+    overworld_ascending_frames(sPrismPic_CalemAcroBike, 4, 4),
+};
+static const struct SpriteFrameImage sPrismPicTable_CalemWatering[] = {
+    overworld_frame(sPrismPic_CalemWatering, 4, 4, 0),
+    overworld_frame(sPrismPic_CalemWatering, 4, 4, 2),
+    overworld_frame(sPrismPic_CalemWatering, 4, 4, 4),
+    overworld_frame(sPrismPic_CalemWatering, 4, 4, 1),
+    overworld_frame(sPrismPic_CalemWatering, 4, 4, 1),
+    overworld_frame(sPrismPic_CalemWatering, 4, 4, 3),
+    overworld_frame(sPrismPic_CalemWatering, 4, 4, 3),
+    overworld_frame(sPrismPic_CalemWatering, 4, 4, 5),
+    overworld_frame(sPrismPic_CalemWatering, 4, 4, 5),
+};
+static const struct SpriteFrameImage sPrismPicTable_CalemDecorating[] = {
+    overworld_frame(sPrismPic_CalemDecorating, 4, 4, 0),
+};
+static const struct SpriteFrameImage sPrismPicTable_SerenaMachBike[] = {
+    overworld_ascending_frames(sPrismPic_SerenaMachBike, 4, 4),
+};
+static const struct SpriteFrameImage sPrismPicTable_SerenaSurfing[] = {
+    overworld_frame(sPrismPic_SerenaSurfing, 4, 4, 0),
+    overworld_frame(sPrismPic_SerenaSurfing, 4, 4, 2),
+    overworld_frame(sPrismPic_SerenaSurfing, 4, 4, 4),
+    overworld_frame(sPrismPic_SerenaSurfing, 4, 4, 0),
+    overworld_frame(sPrismPic_SerenaSurfing, 4, 4, 0),
+    overworld_frame(sPrismPic_SerenaSurfing, 4, 4, 2),
+    overworld_frame(sPrismPic_SerenaSurfing, 4, 4, 2),
+    overworld_frame(sPrismPic_SerenaSurfing, 4, 4, 4),
+    overworld_frame(sPrismPic_SerenaSurfing, 4, 4, 4),
+    overworld_frame(sPrismPic_SerenaSurfing, 4, 4, 1),
+    overworld_frame(sPrismPic_SerenaSurfing, 4, 4, 3),
+    overworld_frame(sPrismPic_SerenaSurfing, 4, 4, 5),
+};
+static const struct SpriteFrameImage sPrismPicTable_SerenaFieldMove[] = {
+    overworld_ascending_frames(sPrismPic_SerenaFieldMove, 4, 4),
+};
+static const struct SpriteFrameImage sPrismPicTable_SerenaAcroBike[] = {
+    overworld_ascending_frames(sPrismPic_SerenaAcroBike, 4, 4),
+};
+static const struct SpriteFrameImage sPrismPicTable_SerenaWatering[] = {
+    overworld_frame(sPrismPic_SerenaWatering, 4, 4, 0),
+    overworld_frame(sPrismPic_SerenaWatering, 4, 4, 2),
+    overworld_frame(sPrismPic_SerenaWatering, 4, 4, 4),
+    overworld_frame(sPrismPic_SerenaWatering, 4, 4, 1),
+    overworld_frame(sPrismPic_SerenaWatering, 4, 4, 1),
+    overworld_frame(sPrismPic_SerenaWatering, 4, 4, 3),
+    overworld_frame(sPrismPic_SerenaWatering, 4, 4, 3),
+    overworld_frame(sPrismPic_SerenaWatering, 4, 4, 5),
+    overworld_frame(sPrismPic_SerenaWatering, 4, 4, 5),
+};
+static const struct SpriteFrameImage sPrismPicTable_SerenaDecorating[] = {
+    overworld_frame(sPrismPic_SerenaDecorating, 4, 4, 0),
+};
+#define PRISM_OW_X_INFO(Name, Anims, Tracks)                                                                             \
+static const struct ObjectEventGraphicsInfo sPrismGfxInfo_##Name = {                                                 \
+    .tileTag = TAG_NONE,                                                                                             \
+    .paletteTag = OBJ_EVENT_PAL_TAG_WJ_PLAYER,                                                                       \
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_BRIDGE_REFLECTION,                                                     \
+    .size = 512,                                                                                                     \
+    .width = 32,                                                                                                     \
+    .height = 32,                                                                                                    \
+    .paletteSlot = PALSLOT_PLAYER,                                                                                   \
+    .shadowSize = SHADOW_SIZE_M,                                                                                     \
+    .inanimate = FALSE,                                                                                              \
+    .compressed = FALSE,                                                                                             \
+    .tracks = Tracks,                                                                                                \
+    .oam = &gObjectEventBaseOam_32x32,                                                                               \
+    .subspriteTables = sOamTables_32x32,                                                                             \
+    .anims = Anims,                                                                                                  \
+    .images = sPrismPicTable_##Name,                                                                                 \
+};
+PRISM_OW_X_INFO(EthanAcroBike, sAnimTable_AcroBike, TRACKS_BIKE_TIRE)
+PRISM_OW_X_INFO(EthanWatering, sAnimTable_Standard, TRACKS_FOOT)
+PRISM_OW_X_INFO(EthanDecorating, sAnimTable_Inanimate, TRACKS_FOOT)
+PRISM_OW_X_INFO(LyraAcroBike, sAnimTable_AcroBike, TRACKS_BIKE_TIRE)
+PRISM_OW_X_INFO(LyraWatering, sAnimTable_Standard, TRACKS_FOOT)
+PRISM_OW_X_INFO(LyraDecorating, sAnimTable_Inanimate, TRACKS_FOOT)
+PRISM_OW_X_INFO(LucasAcroBike, sAnimTable_AcroBike, TRACKS_BIKE_TIRE)
+PRISM_OW_X_INFO(LucasWatering, sAnimTable_Standard, TRACKS_FOOT)
+PRISM_OW_X_INFO(LucasDecorating, sAnimTable_Inanimate, TRACKS_FOOT)
+PRISM_OW_X_INFO(DawnAcroBike, sAnimTable_AcroBike, TRACKS_BIKE_TIRE)
+PRISM_OW_X_INFO(DawnWatering, sAnimTable_Standard, TRACKS_FOOT)
+PRISM_OW_X_INFO(DawnDecorating, sAnimTable_Inanimate, TRACKS_FOOT)
+PRISM_OW_X_INFO(HilbertAcroBike, sAnimTable_AcroBike, TRACKS_BIKE_TIRE)
+PRISM_OW_X_INFO(HilbertWatering, sAnimTable_Standard, TRACKS_FOOT)
+PRISM_OW_X_INFO(HilbertDecorating, sAnimTable_Inanimate, TRACKS_FOOT)
+PRISM_OW_X_INFO(HildaAcroBike, sAnimTable_AcroBike, TRACKS_BIKE_TIRE)
+PRISM_OW_X_INFO(HildaWatering, sAnimTable_Standard, TRACKS_FOOT)
+PRISM_OW_X_INFO(HildaDecorating, sAnimTable_Inanimate, TRACKS_FOOT)
+PRISM_OW_X_INFO(NateAcroBike, sAnimTable_AcroBike, TRACKS_BIKE_TIRE)
+PRISM_OW_X_INFO(NateWatering, sAnimTable_Standard, TRACKS_FOOT)
+PRISM_OW_X_INFO(NateDecorating, sAnimTable_Inanimate, TRACKS_FOOT)
+PRISM_OW_X_INFO(RosaAcroBike, sAnimTable_AcroBike, TRACKS_BIKE_TIRE)
+PRISM_OW_X_INFO(RosaWatering, sAnimTable_Standard, TRACKS_FOOT)
+PRISM_OW_X_INFO(RosaDecorating, sAnimTable_Inanimate, TRACKS_FOOT)
+PRISM_OW_X_INFO(ElioAcroBike, sAnimTable_AcroBike, TRACKS_BIKE_TIRE)
+PRISM_OW_X_INFO(ElioWatering, sAnimTable_Standard, TRACKS_FOOT)
+PRISM_OW_X_INFO(ElioDecorating, sAnimTable_Inanimate, TRACKS_FOOT)
+PRISM_OW_X_INFO(SeleneAcroBike, sAnimTable_AcroBike, TRACKS_BIKE_TIRE)
+PRISM_OW_X_INFO(SeleneWatering, sAnimTable_Standard, TRACKS_FOOT)
+PRISM_OW_X_INFO(SeleneDecorating, sAnimTable_Inanimate, TRACKS_FOOT)
+PRISM_OW_X_INFO(CalemSurfing, sAnimTable_Surfing, TRACKS_FOOT)
+PRISM_OW_X_INFO(CalemFieldMove, sAnimTable_FieldMove, TRACKS_FOOT)
+PRISM_OW_X_INFO(CalemAcroBike, sAnimTable_AcroBike, TRACKS_BIKE_TIRE)
+PRISM_OW_X_INFO(CalemWatering, sAnimTable_Standard, TRACKS_FOOT)
+PRISM_OW_X_INFO(CalemDecorating, sAnimTable_Inanimate, TRACKS_FOOT)
+PRISM_OW_X_INFO(SerenaMachBike, sAnimTable_Standard, TRACKS_BIKE_TIRE)
+PRISM_OW_X_INFO(SerenaSurfing, sAnimTable_Surfing, TRACKS_FOOT)
+PRISM_OW_X_INFO(SerenaFieldMove, sAnimTable_FieldMove, TRACKS_FOOT)
+PRISM_OW_X_INFO(SerenaAcroBike, sAnimTable_AcroBike, TRACKS_BIKE_TIRE)
+PRISM_OW_X_INFO(SerenaWatering, sAnimTable_Standard, TRACKS_FOOT)
+PRISM_OW_X_INFO(SerenaDecorating, sAnimTable_Inanimate, TRACKS_FOOT)
+#undef PRISM_OW_X_INFO
+
 // The Black-White picture for this outfit and action (WJ_OUTFIT_GFX_*: normal, mach bike, acro bike, surfing, field move,
 // fishing, watering, decorating), its palette and each palette slot's Outfit Case layer (so src/wj_outfit.c recolours
 // it with the colours picked, like the outfit's own); NULL = none (the outfit's own is used).
@@ -505,25 +894,21 @@ static const struct PrismOwSet sPrismOwSets[] = {
     PRISM_OW_SET8(WJ_OUTFIT_MAY, May),
     PRISM_OW_SET8(WJ_OUTFIT_RED, Red),
     PRISM_OW_SET8(WJ_OUTFIT_LEAF, Leaf),
-    PRISM_OW_SET(WJ_OUTFIT_NATE, Nate),
-    PRISM_OW_SET(WJ_OUTFIT_ROSA, Rosa),
-    PRISM_OW_SET(WJ_OUTFIT_HILBERT, Hilbert),
-    PRISM_OW_SET(WJ_OUTFIT_HILDA, Hilda),
-    PRISM_OW_SET(WJ_OUTFIT_ELIO, Elio),
-    PRISM_OW_SET(WJ_OUTFIT_SELENE, Selene),
-    PRISM_OW_SET(WJ_OUTFIT_LUCAS, Lucas),
-    PRISM_OW_SET(WJ_OUTFIT_DAWN, Dawn),
-    PRISM_OW_SET(WJ_OUTFIT_LYRA, Lyra),
-    PRISM_OW_SET(WJ_OUTFIT_ETHAN, Ethan),
-    // walking (and today's running) only: bike, surfing and field move stay the outfit's own sprites
+    PRISM_OW_SET8(WJ_OUTFIT_NATE, Nate),
+    PRISM_OW_SET8(WJ_OUTFIT_ROSA, Rosa),
+    PRISM_OW_SET8(WJ_OUTFIT_HILBERT, Hilbert),
+    PRISM_OW_SET8(WJ_OUTFIT_HILDA, Hilda),
+    PRISM_OW_SET8(WJ_OUTFIT_ELIO, Elio),
+    PRISM_OW_SET8(WJ_OUTFIT_SELENE, Selene),
+    PRISM_OW_SET8(WJ_OUTFIT_LUCAS, Lucas),
+    PRISM_OW_SET8(WJ_OUTFIT_DAWN, Dawn),
+    PRISM_OW_SET8(WJ_OUTFIT_LYRA, Lyra),
+    PRISM_OW_SET8(WJ_OUTFIT_ETHAN, Ethan),
+    // (Victor, Gloria: walking (and today's running) only - out of the Outfit Case since day 6)
     {WJ_OUTFIT_VICTOR, {&sPrismGfxInfo_VictorNormal}, {sPrismOwPal_VictorNormal}, {sPrismOwLayers_VictorNormal}},
     {WJ_OUTFIT_GLORIA, {&sPrismGfxInfo_GloriaNormal}, {sPrismOwPal_GloriaNormal}, {sPrismOwLayers_GloriaNormal}},
-    {WJ_OUTFIT_CALEM, {&sPrismGfxInfo_CalemNormal, &sPrismGfxInfo_CalemMachBike, NULL, NULL, NULL, &sPrismGfxInfo_CalemFishing},
-     {sPrismOwPal_CalemNormal, sPrismOwPal_CalemMachBike, NULL, NULL, NULL, sPrismOwPal_CalemFishing},
-     {sPrismOwLayers_CalemNormal, sPrismOwLayers_CalemMachBike, NULL, NULL, NULL, sPrismOwLayers_CalemFishing}},
-    {WJ_OUTFIT_SERENA, {&sPrismGfxInfo_SerenaNormal, NULL, NULL, NULL, NULL, &sPrismGfxInfo_SerenaFishing},
-     {sPrismOwPal_SerenaNormal, NULL, NULL, NULL, NULL, sPrismOwPal_SerenaFishing},
-     {sPrismOwLayers_SerenaNormal, NULL, NULL, NULL, NULL, sPrismOwLayers_SerenaFishing}},
+    PRISM_OW_SET8(WJ_OUTFIT_CALEM, Calem),
+    PRISM_OW_SET8(WJ_OUTFIT_SERENA, Serena),
 };
 #undef PRISM_OW_SET
 #undef PRISM_OW_SET8

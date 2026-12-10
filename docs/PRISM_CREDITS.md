@@ -214,3 +214,6 @@ pixels untouched except where a sheet came saved as JPEG (cleaned: background of
   (Greta), trGymLeader03 (Brandon); the HGSS trainers sheet (**Dragoon**): Karen's block (Lucy) and the woman at
   (575,128) (Woman 4). Reference only (not in the game): the Emerald art of the Frontier Brains Brennan sent
   (Game Freak / Ken Sugimori), sheets/16_From_Brennan_day30.
+- **2026-12-09 (P6b, made from sprites already credited):** the other outfits' acro bike, watering and decorating from
+  their own Black-White frames (credits above per outfit); Calem's surfing and field move and Serena's bike, surfing
+  and field move use **Dazz**'s HeartGold/SoulSilver Ethan and Lyra rips as the body, with their own heads (tebited15).

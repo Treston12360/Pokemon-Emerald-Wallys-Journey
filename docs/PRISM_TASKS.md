@@ -717,3 +717,13 @@ own Gen 4/5-style art), asked whether the back pictures stay Showdown's (picture
   Case. Still missing (Prism_OwGfxInfo NULL -> today's): the PRISM_OW_SET outfits' acro bike, watering, decorating;
   Calem's surfing, field move; Serena's mach bike, surfing, field move. Battle backs: Brendan, May, Ethan use the game's
   own (no p~ file). Sheets: /home/claude/scratch/miss37.py (not in repo).
+- [x] 2026-12-09 P6b built (day-37 "A"): tools/prism/outfits_extra.py - acro bike (own bike frames + players_bw.ACRO),
+  watering (players_bw.watering), decorating (box under the chin, held against the front) for Ethan, Lyra, Lucas, Dawn,
+  Hilbert, Hilda, Nate, Rosa, Elio, Selene, Calem, Serena; Calem's surfing/field move on Ethan's HGSS body, Serena's
+  bike/surfing/field move on Lyra's (own head, clothes recoloured - CLOTHES). prism_ow_gfx.h: all 12 now
+  PRISM_OW_SET8 (the new strips' pals, pics, tables, PRISM_OW_X_INFO); hicolor_list.txt and prism_ow_layers.h
+  (ow_layers.py) updated. players_bw.write_strip split out of write_outfits. Watering from the side: the pail's back
+  edge on his front at the hand rows (day-37 box "to far from sprite", all four players and the new ones). Test
+  tools/prism/tests/t_d37.txt (Calem, Serena surfing at Mauville 38,17; "fieldmove" shows the black cut-in at those
+  frames). Rebuild: rebuild.sh's outfit loop now covers all 16 outfits. Acro bike, watering and decorating could not be
+  staged in the test harness (no command) - checked on the sheets.

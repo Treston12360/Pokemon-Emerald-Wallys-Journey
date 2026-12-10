@@ -386,7 +386,13 @@ def watering(stand, d, pour):
         if pour:
             stamp(f, x - 4, y + 4, ['w.w.'], CAN)
     else:
-        x, y = bb[0] - 3, bb[1] + 16
+        # Brennan 2026-12-09 (day-37 box on Red's side frame): "to far from sprite" - the pail held against him: its
+        # back edge on his front at the hand's rows (it was 3 past the head's front, a gap from his body below it)
+        y = bb[1] + 16
+        px = f.load()
+        fronts = [min(x for x in range(32) if px[x, yy][3]) for yy in range(y + 1, y + 5)
+                  if any(px[x, yy][3] for x in range(32))]
+        x = (max(fronts) if fronts else bb[0]) - 4
         stamp(f, x, y, ['o.....', 'bo.oo.', '.oblbo', '..obbo', '..oddo', '...oo.'], CAN)
         if pour:
             stamp(f, x - 1, y + 2, ['w', '.', 'w'], CAN)
@@ -654,33 +660,37 @@ def write_outfits(repo, sets):
     """the player's own sprite in the Outfit Case's Brendan / May / Red / Leaf: graphics/prism/ow/<outfit>/<strip>.png
     (full colour, the outfit sheets' own order: walking and running, bike, acro bike, surfing S S' N N' W W', field move,
     fishing W N S x4 in 64x64, watering S S' N N' W W', decorating), a palette per strip and the P-mode game picture"""
-    out = os.path.join(repo, 'graphics/prism/ow')
     for who, m in sets.items():
-        d = os.path.join(out, who)
-        os.makedirs(d, exist_ok=True)
-        os.makedirs(os.path.join(out, 'game', who), exist_ok=True)
         for k in OUTFIT_STRIPS:
-            fr = m[k][:18] if k == 'normal' else m[k]
-            fs = fr[0].width
-            im = Image.new('RGBA', (fs * len(fr), fs), (0, 0, 0, 0))
-            for i, f in enumerate(fr):
-                im.paste(f, (fs * i, 0))
-            im.save(os.path.join(d, k + '.png'))
-            count = {}
-            for p in im.getdata():
-                if p[3]:
-                    count[p[:3]] = count.get(p[:3], 0) + 1
-            pal = [(115, 197, 165)] + pick_palette(count)
-            while len(pal) < 16:
-                pal.append((0, 0, 0))
-            with open(os.path.join(d, k + '.pal'), 'w', newline='\r\n') as fp:
-                fp.write('JASC-PAL\n0100\n16\n' + ''.join('%d %d %d\n' % c for c in pal))
-            flat = [v for c in pal for v in c]
-            g = Image.new('P', im.size, 0)
-            g.putpalette(flat + [0] * (768 - len(flat)))
-            g.save(os.path.join(out, 'game', who, k + '.png'))
-            print(who, k, im.size, len(count), 'colours')
+            write_strip(repo, who, k, m[k][:18] if k == 'normal' else m[k])
 
+
+def write_strip(repo, who, k, fr):
+    """one strip: graphics/prism/ow/<who>/<k>.png (full colour), its .pal and the stand-in game picture (also used by
+    tools/prism/outfits_extra.py for the other outfits)"""
+    out = os.path.join(repo, 'graphics/prism/ow')
+    d = os.path.join(out, who)
+    os.makedirs(d, exist_ok=True)
+    os.makedirs(os.path.join(out, 'game', who), exist_ok=True)
+    fs = fr[0].width
+    im = Image.new('RGBA', (fs * len(fr), fs), (0, 0, 0, 0))
+    for i, f in enumerate(fr):
+        im.paste(f, (fs * i, 0))
+    im.save(os.path.join(d, k + '.png'))
+    count = {}
+    for p in im.getdata():
+        if p[3]:
+            count[p[:3]] = count.get(p[:3], 0) + 1
+    pal = [(115, 197, 165)] + pick_palette(count)
+    while len(pal) < 16:
+        pal.append((0, 0, 0))
+    with open(os.path.join(d, k + '.pal'), 'w', newline='\r\n') as fp:
+        fp.write('JASC-PAL\n0100\n16\n' + ''.join('%d %d %d\n' % c for c in pal))
+    flat = [v for c in pal for v in c]
+    g = Image.new('P', im.size, 0)
+    g.putpalette(flat + [0] * (768 - len(flat)))
+    g.save(os.path.join(out, 'game', who, k + '.png'))
+    print(who, k, im.size, len(count), 'colours')
 
 if __name__ == '__main__':
     repo = sys.argv[1]

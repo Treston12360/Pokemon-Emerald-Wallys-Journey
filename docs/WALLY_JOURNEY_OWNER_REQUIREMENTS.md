@@ -2590,3 +2590,5 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   ones). Day-37 review: still missing a Black-White version (today's shows) - Acro Bike, watering, decorating for Ethan,
   Lyra, Lucas, Dawn, Hilbert, Hilda, Nate, Rosa, Elio, Selene; plus surfing and field move for Calem; plus Mach Bike,
   surfing and field move for Serena. Asked: build them all from each outfit's Black-White frames / only boxed / leave.
+- 2026-12-09 19:57 (Project Prism) Brennan, day-37 review: question 1 "A" - build all the missing outfit pictures from
+  each outfit's Black-White frames. Box on Red's watering (side view): "to far from sprite".
