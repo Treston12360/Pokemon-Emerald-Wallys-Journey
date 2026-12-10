@@ -707,6 +707,7 @@ These are **wishlist items, not claims of implementation**. Adapt the design pri
   Meteor Falls 1F_1R or Rusturf Tunnel with the mountain reader; their heights were typed in by hand
   (`assets/voxel/relief_fixes.json`: "cells" for every lifted cell, "drawn", edge fills / a belt). The owner
   picked on the wrong facts, so ask him again (hand heights like the reference, or the reader) before caves.
+  (Asked 2026-12-10: **"By hand"** - see that day's entry.)
 - 2026-12-09 (owner, from a picture of Route 4 in 3D): "the pc is flat" - Kanto's buildings outside must stand in
   3D (they never had: see KANTO_TASKS K7). Then **"Get all towns done"**, and from a picture of Pallet with box
   buildings: **"the roofs messed up, the fences and mailbox are flat when they should be 3d"** - every town's
@@ -731,3 +732,19 @@ These are **wishlist items, not claims of implementation**. Adapt the design pri
   **"Make them move"**. And, by voice, the rule behind all of it: "We checked all the things that we decided to
   be 3D in Hoenn, and kind of used that to determine what we'd want to be 3D. Because in Hoenn, the fence posts
   and mailboxes were already 3D" - what stands in Kanto follows what stands in Hoenn.
+- 2026-12-10, 16:15 (owner, relaying Brennan): asked whether Brennan fixes the static-model shading - the models
+  the PC draws from their own mesh (`voxel_gl.c` `StaticModel`, in Brennan's static model upload claim; Indigo's
+  statues among them) kept the shades they were drawn with, where the models copied into the chunk (Indigo's posts,
+  Vermilion's dock lights) are shaded by the sun, as Emerald 3DS shades both - or Claude does it with Brennan's
+  OK: **"He's said it's ok"**. Taken as Brennan's OK for Claude to fix it as Emerald 3DS does (told the owner so,
+  to correct it if he meant otherwise).
+- 2026-12-10, ~17:00 (owner, from the pictures: the fountain jets moving in 3D; the statues before/after the
+  shading fix, now dark green on the side facing the camera like the posts; and the earlier sheets of the statues,
+  Vermilion's gate and dock lights, Indigo's stairs and Nugget Bridge's raised deck): statues' shading first **"Keep
+  it"**, then at 17:01 **"No make them grey again sorry"** - the shading change taken out before it was pushed, the
+  statues bright grey as before (the PC keeps static models' drawn shades; ask him before porting the 3DS's
+  shading of them again); **"Good, push it all"** (the new buildings.bin with the no-reference pieces, Nugget Bridge and Celadon's
+  jets, and the commits waiting); Route 23's grey gate walls by the water (flat, no Hoenn piece like them):
+  **"Stand them up"** (built like the nearest Emerald 3DS wall, pictures first); Kanto's caves (Mt. Moon, Rock
+  Tunnel, Victory Road...): **"By hand"** - heights typed in as Emerald 3DS typed Meteor Falls' (relief_fixes.json
+  "cells"), not the mountain reader. This settles the 2026-12-09 cave question above.

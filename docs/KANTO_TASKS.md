@@ -212,9 +212,16 @@ Owner's handoff list for the Kanto expansion. To hand work to any AI, say:
         dock lights' towers. A model drawn from its own mesh (static: the statues, the sea rocks, Slateport's urns)
         is not shaded on the PC - `voxel_gl.c` `StaticModel` keeps its baked shade, where the 3DS's
         `StaticBuildSlice` applies the same `VoxelLighting_ModelShade` - so on the PC those look brighter than the
-        3DS draws them. That upload is in Brennan's claim (POL-8/39): told the owner, nothing changed.)
+        3DS draws them. That upload is in Brennan's claim (POL-8/39): told the owner.) **Tried 2026-12-10 with
+        Brennan's OK (through the owner: "He's said it's ok"), then undone on the owner's word:** `StaticModel` gave a
+        lit model's triangles `VoxelLighting_ModelShade` as the 3DS's `StaticBuildSlice` does (the Gamma switch
+        freeing the lit ones, as `StaticMeshesRelight`). In Wine 3D the statues at Indigo and on Route 23 came out
+        like the posts - dark green on the side facing the camera, Gamma's sun being behind the scene - and the sea
+        rocks a little darker in front. From the before/after pictures the owner first said "Keep it", then **"No
+        make them grey again sorry"**: taken out before it was pushed. The PC keeps a static model's drawn shades,
+        unlike the 3DS, on the owner's word - ask him before porting that shading again.
         **No-reference pieces (2026-12-10, owner: "Stand them up, pictures first" - each as the nearest Emerald 3DS
-        piece; pictures sent, the owner to look):** every model exact against its drawing.
+        piece; from the pictures, owner: "Good, push it all"):** every model exact against its drawing.
         - The statues: 39 (`voxel_props` objects `kanto_statue` - 6 at Indigo, 6 on Route 23 - and
           `kanto_statue_pillar` - Route 23's 27 in front of a gate wall's pillar, whose orange foot is drawn in the
           head's own tiles): the museum statue's build (`voxel_building_specs` museum_1f `statue_h` on
@@ -237,8 +244,9 @@ Owner's handoff list for the Kanto expansion. To hand work to any AI, say:
           against Indigo's drawing, 352 of 352 pixels); the four pillars 22 high on the walls; the two arches on the
           pillars' caps 33 up, walked under, their openings the drawing's own; the small statues on the walls' south
           ends turned as the big ones. The walls' tops under the pillars and statues laid from a band of their own.
-        Asked the owner: Route 23's gate walls (grey, orange pillars, by the water) are flat in 3D (the relief
-        reads them as level ground) - stand them too? Hoenn has nothing like them.
+        Route 23's gate walls (grey, orange pillars, by the water) are flat in 3D (the relief reads them as level
+        ground); Hoenn has nothing like them. **Owner 2026-12-10: "Stand them up"** - next, built like the nearest
+        Emerald 3DS wall, pictures first.
         **Nugget Bridge (2026-12-10, owner: "Raise the whole deck" - as Route 110's cycling road):** drawn on the
         upper layer over the grass (Route 24 9-13 x 17-39, Cerulean 21-25 x 0-4), walked at elevation 3. Its south
         steps measure it - four of 2 px - so the deck stands 8 px up, its drawing laid on it 8 rows south of where
@@ -333,7 +341,8 @@ Owner's handoff list for the Kanto expansion. To hand work to any AI, say:
         pc_data/voxel/relief.bin (`splice_relief.py` with `kanto_relief_changed.py`; every Hoenn record byte for
         byte). Tested in Wine 3D (Routes 3/4/9/10/22/23, Cerulean, Lavender, Two Island, Ruin Valley, Sevault
         Canyon, Indigo Plateau; Route 111 as before) and 2D. Seen in the pictures, there before the fills too:
-        thin light slivers at a few maps' top edges (Cerulean, Route 4, Ruin Valley). Caves: still to ask.
+        thin light slivers at a few maps' top edges (Cerulean, Route 4, Ruin Valley). Caves: **owner 2026-12-10 "By
+        hand"** - their heights typed in as Emerald 3DS typed Meteor Falls' (relief_fixes.json "cells"), not read.
 
 ## Also open on the 3D side (branch `deluxe-3d`, see docs/DELUXE_WORK_QUEUE.md)
 - **DLX-28 furniture in every house 3D** — mostly done 2026-11-13 (session 019khs4X), checked in game: Dewford hall
