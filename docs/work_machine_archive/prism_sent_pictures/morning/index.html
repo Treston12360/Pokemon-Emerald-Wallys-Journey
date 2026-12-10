@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prism overnight review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a work report for one person - plain, exact, pictures first.
+   IDEA: a Pokedex-style review sheet: each change is an entry, "Now" next to "Black-White".
+   PICTURE: a before/after slider at the game's full size for every change.
+   COLOUR and TYPE: white ground, ink, one slab of yellow behind the questions; Manrope.
+   LAYOUT: questions first (what needs an answer), then the changes, then the trainer sheets. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#5a6470,#9aa4ae);
+--line:light-dark(#e3e6ea,#28303a);--hi:light-dark(#ffd84a,#5a4a10);--card:light-dark(#f6f7f9,#161c22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.2vw,46px);line-height:1.05;margin:0 0 10px;text-wrap:balance;font-weight:800}
+h2{font-size:28px;line-height:1.1;margin:0 0 14px;font-weight:800}
+h3{font-size:19px;margin:0 0 6px}
+p{max-width:70ch;margin:0 0 10px}
+.mute{color:var(--mute)}
+.nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.nav a{color:var(--ink);font-weight:600}
+.qs{background:var(--hi)}
+.qs ol{margin:0;padding-left:22px;max-width:80ch}
+.qs li{margin:0 0 12px}
+.qs a{color:inherit;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,560px),1fr));gap:22px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.item img{display:block;width:100%;height:auto;image-rendering:pixelated;border-radius:6px}
+.cmp{position:relative;margin:10px 0 6px;overflow:hidden;border-radius:6px}
+.cmp img{display:block;width:100%;height:auto}
+.cmp .after{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x,50%))}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;background:#ffd84a;box-shadow:0 0 0 1px #101418}
+.cmp .tag{position:absolute;top:8px;font:700 13px Manrope,sans-serif;background:#101418;color:#fff;padding:2px 8px;border-radius:4px}
+.cmp .l{left:8px}.cmp .r{right:8px}
+input[type=range]{width:100%;height:44px;accent-color:#101418}
+.links{display:flex;gap:16px;flex-wrap:wrap;font-size:14px}
+.links a{color:var(--ink)}
+video{width:100%;height:auto;border-radius:6px;background:#000}
+.sheets img{width:100%;height:auto;border:1px solid var(--line);border-radius:6px;margin:0 0 18px}
+details{margin-top:6px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+</style>
+</head>
+<body>
+<div class="band"><div class="wrap">
+<h1>Project Prism - what got done overnight</h1>
+<p>Everything is on the <b>prism</b> branch only (nothing released). Black-White trainer pictures work in battle; two
+bugs found and fixed; three Pokemon had the wrong picture and are fixed; Showdown's cries are in (you chose them on Nov 29); a prototype puts the Black-White pictures on the
+Pokedex and summary screens too - your call whether it stays. Drag the yellow line on any picture to compare.</p>
+<div class="nav"><a href="#questions">7 questions</a><a href="#changes">Before / after</a><a href="#videos">Videos</a><a href="#cries">Cries</a><a href="#sheets">All trainer picks</a></div>
+</div></div>
+
+<div class="band qs" id="questions"><div class="wrap">
+<h2>Questions for you</h2>
+<ol id="qlist"></ol>
+</div></div>
+
+<div class="band" id="changes"><div class="wrap">
+<h2>Before / after (full size, Prism off and on)</h2>
+<div class="grid" id="grid"></div>
+</div></div>
+
+<div class="band" id="videos"><div class="wrap">
+<h2>Videos: a trainer sends out their Pokemon</h2>
+<p class="mute">Each plays "Now", then "Black-White", at real speed and then half speed.</p>
+<div class="grid">
+<div class="item"><h3>Leader Roxanne</h3><video controls preload="metadata" src="V1_roxanne_send_out.mp4"></video></div>
+<div class="item"><h3>Interviewer Gabby &amp; Ty (double battle)</h3><video controls preload="metadata" src="V2_gabby_ty_send_out.mp4"></video></div>
+</div>
+</div></div>
+
+<div class="band" id="cries"><div class="wrap">
+<h2>Cries: Showdown's recordings with the Black-White option</h2>
+<p>You picked "Showdown's for all" on Nov 29, so the Black-White option now plays Pokemon Showdown's cries (Now keeps
+today's). The game still plays each cry its own way (pitch, length, echo for each kind of cry); only the recording
+changes. Each clip plays today's cry, then Showdown's, twice. Turned up so they are easy to hear (both by the same amount).</p>
+<div class="grid">
+<div class="item"><h3>Wild Pikachu appears (with the battle music)</h3><video controls preload="metadata" src="A1_cry_wild_pikachu_with_music.mp4"></video></div>
+<div class="item"><h3>Wild Pikachu appears (cry only)</h3><video controls preload="metadata" src="A2_cry_wild_pikachu_cry_only.mp4"></video></div>
+<div class="item"><h3>Zangoose's summary page (cry only)</h3><video controls preload="metadata" src="A3_cry_summary_zangoose_cry_only.mp4"></video></div>
+<div class="item"><h3>Every kind of cry the game plays (Zangoose)</h3><p class="mute">Normal, double battle, wild encounter, Howl, Hyper Voice start and end, fainting, Roar 1 and 2, Growl 1 and 2, weak, weak in doubles, Dynamax - 2 seconds apart: today's 14, then Showdown's 14.</p><video controls preload="metadata" src="A4_cry_modes_zangoose.mp4"></video></div>
+</div>
+</div></div>
+
+<div class="band sheets" id="sheets"><div class="wrap">
+<h2>Every trainer pick (today left, Black-White right)</h2>
+<p class="mute">Drawn at today's height, as the game does now (question 4 asks about that rule).</p>
+<div id="sheetlist"></div>
+</div></div>
+
+<script>
+{
+const Q = [
+  ["Trainer pictures still waiting for your pick: Archie A or B, Brendan A or B, May A or B, Brendan and May in their Ruby/Sapphire outfits yes or no, and the Kanto ones that have Showdown pictures (Lorelei, Agatha, Oak, Channeler, Leaf) - use them, or keep today's?", "Q1_trainer_picks_held.png"],
+  ["Trainer pictures stay still (the DS games animate them; these files are stills). Keep them still, or give them the same breathing as the still Pokemon? Note: Kyledove and the Showdown artists ask that their pictures are not edited, and the breathing stretches the picture as it moves - for theirs that could need their OK; the official Nintendo ones are fine.", ""],
+  ["Pokemon with no Black-White picture keep the game's own sprite. Many turned out to be in Showdown under other names - the picture of that very form (Minior's cores and meteor colours, Xerneas Active, Totem Mimikyu, Ogerpon, Terapagos, Dudunsparce, Gimmighoul, Sinistcha, Palafin, Tatsugiri, Squawkabilly, Maushold, Oinkologne, Zygarde, Rockruff Own Tempo, Greninja Battle Bond, Vivillon Meadow, Mothim, Scatterbug/Spewpa patterns, strawberry Alcremie): use them? The really missing ones (Furfrou trims, Alcremie's other sweets, female Oinkologne, Pawmo, Naclstack, Wattrel, Toedscruel, Rellor, Rabsca, Farigiraf, Poltchageist, Iron Crown, shadow Lugia, spiky-eared Pichu, the new Megas): keep the game's own, or something else?", "Q3_found_under_other_names.png"],
+  ["Trainer size: each Black-White picture is drawn as tall as today's picture. A raised-arm pose then looks smaller than the rest (Kyledove's youngster). Keep that (A), or one scale for every trainer, as the DS draws them (B)?", "Q4_trainer_size.png"],
+  ["Black-White pictures on the other screens too (prototype, pictures 09-13 and 23-25: Pokedex list and entry, summary with its shadow, the evolution scene)? Keep it, or battles only? (The PC boxes show only the small icons, so nothing changes there.)", "09_menus_pokedex_list_closeup.png"],
+  ["Your own back picture in battle stays today's (no Black-White pick yet). Look for Black-White back pictures for the player outfits, or keep today's?", ""],
+  ["Overworld people and outfits: your sheet picks are made (Nov 29), so this is about putting them in. DiegoWT's sheets are drawn at 2x - show them at the real DS size (every other pixel), 32x32 frames in place of today's 16x32. Some have 16 colours, one more than a GBA sprite holds - draw those in full colour rather than drop a colour. Same Black-White option (and rename the row, e.g. \"Sprites: Now / Black-White\")? OK to start with Nate and Rosa (walk, run, bike, surf, fishing, HM)?", "Q7_overworld_nate.png"]
+];
+const ITEMS = [
+  ["01_wild_pikachu_female_and_shiny_zangoose", "Wild battle: female Pikachu, your shiny Zangoose", 2],
+  ["02_double_battle", "Double battle: all four Pokemon", 2],
+  ["03_trainer_roxanne", "Trainer picture: Leader Roxanne (official B2W2)", 1],
+  ["04_trainer_gabby_and_ty", "Trainer picture: Gabby & Ty (Kyledove)", 1],
+  ["05_trainer_drake", "Trainer picture: Drake (duncapham)", 1],
+  ["06_trainer_calvin", "Trainer picture: Youngster Calvin (Kyledove) - see question 4", 1],
+  ["07_trainer_tabitha", "Trainer picture: Tabitha (Showdown)", 1],
+  ["08_trainer_wally", "Trainer picture: Champion Wally (fan-made BW)", 1],
+  ["09_menus_pokedex_list", "Prototype (question 5): Pokedex list", 1],
+  ["10_menus_pokedex_entry", "Prototype (question 5): Pokedex entry", 1],
+  ["11_menus_pokedex_caterpie", "Prototype (question 5): Pokedex, another Pokemon", 1],
+  ["12_menus_summary", "Prototype (question 5): summary - the shadow follows the new picture", 1],
+  ["13_menus_summary_page2", "Prototype (question 5): summary page 2", 1],
+  ["14_options_row_fix", "Fixed: the Options row read \"Black-Whi\"", 1, true],
+  ["15_double_overlap_fix", "Fixed: a Pokemon behind another was cut in a straight line (Exploud's spikes)", 1, true],
+  ["16_wrong_form_fix_galar_darmanitan", "Fixed: Galarian Darmanitan had Unova's picture", 1, true],
+  ["17_wrong_form_fix_minior_meteor", "Fixed: Minior's meteor form had the red core", 1, true],
+  ["18_wrong_form_fix_spiky_pichu", "Fixed: spiky-eared Pichu had the ordinary Pichu (now the game's own - question 3)", 1, true],
+  ["19_3d_battle_wild_brennans_settings", "3D battle with your own settings (3D battles on)", 2],
+  ["20_1440p_double_battle", "2560x1440: double battle", 1],
+  ["21_1440p_wild_battle", "2560x1440: wild battle", 1],
+  ["22_3d_battle_roxanne_brennans_settings", "3D battle with your own settings: Leader Roxanne", 1],
+  ["23_menus_evolution_start", "Prototype (question 5): evolution - start", 1],
+  ["24_menus_evolution_silhouettes", "Prototype (question 5): evolution - the flashing silhouettes", 1],
+  ["25_menus_evolution_end", "Prototype (question 5): evolution - done", 1]
+];
+const SHEETS = ["P1_all_trainer_picks_1.png", "P2_all_trainer_picks_2.png", "P3_all_trainer_picks_3.png", "P4_all_trainer_picks_4.png", "P5_trainers_kept_today.png"];
+const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+
+document.getElementById('qlist').innerHTML = Q.map(([t, pic]) =>
+  `<li>${esc(t)}${pic ? ` <a href="${pic}">picture</a>` : ''}</li>`).join('');
+
+document.getElementById('grid').innerHTML = ITEMS.map(([n, title, closeups, fix], i) => {
+  const L = fix ? 'Before the fix' : 'Now', R = fix ? 'After the fix' : 'Black-White';
+  const cu = closeups === 1 ? [`${n}_closeup.png`] : [1, 2].map(k => `${n}_closeup${k}.png`);
+  return `<div class="item" id="c${n.slice(0, 2)}">
+    <h3>${n.slice(0, 2)}. ${esc(title)}</h3>
+    <div class="cmp" style="--x:50%"><img src="${n}_before.png" alt="${esc(L)}" loading="lazy">
+      <img class="after" src="${n}_after.png" alt="${esc(R)}" loading="lazy"><div class="bar"></div>
+      <span class="tag l">${L}</span><span class="tag r">${R}</span></div>
+    <input type="range" min="0" max="100" value="50" aria-label="Compare ${esc(title)}">
+    <details><summary>Close-up${closeups > 1 ? 's' : ''}</summary>${cu.map(c => `<img src="${c}" alt="close-up" loading="lazy">`).join('')}</details>
+    <div class="links"><a href="${n}_before.png">${L} (full size)</a><a href="${n}_after.png">${R} (full size)</a></div>
+  </div>`;
+}).join('');
+
+for (const r of document.querySelectorAll('.item input[type=range]')) {
+  const c = r.previousElementSibling;
+  r.addEventListener('input', () => c.style.setProperty('--x', r.value + '%'));
+}
+
+document.getElementById('sheetlist').innerHTML = SHEETS.map(s => `<img src="${s}" alt="trainer picks" loading="lazy">`).join('');
+}
+</script>
+</body>
+</html>
