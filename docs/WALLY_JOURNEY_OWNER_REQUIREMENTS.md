@@ -2581,3 +2581,6 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
 - 2026-12-09 19:09 (Project Prism) Brennan, day-34 review: "overlook". Cameraman boxes: from behind "camera is too in
   the middle of his head"; from the side "his arm needs to be up like hes holding it."; note "i like the size of the
   camera but needs fixed."
+- 2026-12-09 19:19 (Project Prism) Brennan, day-35 review: "overlook". Cameraman boxes (from behind): the rod across his
+  head to the right "this needs fixed"; "hand not holding camera in this frame"; note on the side view "i like the second
+  photo of how he holds the camera up".

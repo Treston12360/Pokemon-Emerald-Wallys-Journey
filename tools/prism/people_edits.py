@@ -3056,6 +3056,25 @@ def raise_arm_w(px, fx, y0, split):
                 put(px, fx + i, y0 + j, ARM_COL[ch])
 
 
+# day 35 box "hand not holding camera in this frame" (from behind) and note "i like the second photo of how he holds the
+# camera up" (the side view): from behind his left arm is up too, the hand under the camera, the hanging hand gone
+ARM_N = ["KOOK..",
+         "KFOLK.",
+         ".KLLMK"]
+
+
+def raise_arm_n(px, x0, ty, cx):
+    skin = {hexc('#F8D0B8'), hexc('#D89870'), hexc('#784040')}
+    for y in range(ty + 7, ty + 11):
+        for x in range(0, cx - 3):
+            if px[x, y][3] and px[x, y][:3] in skin:
+                px[x, y] = (0, 0, 0, 0)
+    for j, row in enumerate(ARM_N):
+        for i, ch in enumerate(row):
+            if ch != '.':
+                put(px, x0 - 3 + i, ty + 5 + j, ARM_COL[ch])
+
+
 def camera_like_original(frames):
     for i, f in enumerate(frames):
         d = DIRS[i]
@@ -3077,9 +3096,12 @@ def camera_like_original(frames):
             ty = capb + 1
             # day 34 box "camera is too in the middle of his head": from behind it sits on his left shoulder - the left
             # of the picture, as it is on the right of the picture from the front - not in the middle of his head
-            for x in range(x0 - 2, x1 + 3):                  # the rod across, past his head
+            # day 35 box "this needs fixed" (the rod across the rest of his head and out past it on the right): the
+            # rod is only over the camera now, sticking out 2 past it on the left
+            for x in range(x0 - 4, x0 + 8):
                 put(px, x, ty, '#000000')
             _stamp(px, CAM_N, x0 - 2, ty + 1)
+            raise_arm_n(px, x0, ty, cx)
         else:
             y = capb + 2
             xs = [x for x in range(32) if px[x, y][3]]

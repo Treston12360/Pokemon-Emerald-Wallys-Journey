@@ -704,3 +704,6 @@ own Gen 4/5-style art), asked whether the back pictures stay Showdown's (picture
   same shoulder as the right of the picture from the front), rod still across; from the side - raise_arm_w: hand under
   the camera's front, magenta sleeve back down to his shoulder (ARM_W), the hanging hand painted out. Camera size kept.
   Test t_d33.txt.
+- 2026-12-09 round (day-35 boxes): Cameraman from behind - the rod only over the camera (2 past it on the left), the
+  rest of his head back as it was; raise_arm_n: left hand up under the camera (ARM_N), the hanging hand cleared. Side
+  view kept (he likes it). Test t_d33.txt.
