@@ -584,12 +584,9 @@ static void PlayerBack(u32 battler)
             if (memcmp(vram, (const u8 *)img->data + fr * img->size, img->size) == 0)
             {
                 gPrismFrame.pose[b] = sPose[n][r->hoenn ? sHoennStep[fr] : fr];
-                // Brennan 2026-12-03 (day-5 review, the official Black/White backs that show no arms standing):
-                // "Start them at the second pose" - Nate, Rosa, Hilbert and Hilda stand with the ball raised
-                if (gPrismFrame.pose[b] == 0 && n > 1
-                    && (outfit == WJ_OUTFIT_NATE || outfit == WJ_OUTFIT_ROSA || outfit == WJ_OUTFIT_HILBERT
-                        || outfit == WJ_OUTFIT_HILDA))
-                    gPrismFrame.pose[b] = 1;
+                // (Brennan 2026-12-03 "Start them at the second pose" - Nate, Rosa, Hilbert and Hilda had no arms
+                // standing - ended 2026-12-10: their standing pose has the sheets' own arm now (back_arms.py), and
+                // day-42 question 1 "A": start them standing like every other outfit)
                 break;
             }
     }

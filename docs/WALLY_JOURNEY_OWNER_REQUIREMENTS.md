@@ -2619,3 +2619,8 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
 - 2026-12-09 22:42 Brennan: "Everything that you have on only your machine put into a GitHub folder so that the new
   chat can read through or have all photos/videos of everything we have completed/talked about." - done:
   docs/work_machine_archive/ on the prism and qa branches (README.md there says what is in it and what was left out).
+- 2026-12-10 06:06 (Project Prism) Brennan: "Relook through the GitHub for help on the arm problem for the back
+  pictures of the characters. There should be new stuff in the GitHub that was on the other machine that you can see
+  now, so overlook the GitHub for new info that you didn't have before And overlook the review." Day-42 review:
+  question 1 (start Hilbert/Hilda/Nate/Rosa standing once the arms are right) "A", "The arms are still wrong.";
+  question 2 (the sheets) "C" - "Re look through the GitHub"; done items "These are good."

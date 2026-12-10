@@ -779,3 +779,12 @@ Everything that was only on the 12-02/12-03 work machine is in `docs/work_machin
 review pages with all their pictures, pictures and videos sent in chat, Brennan's uploads, the source packs, scripts,
 test plans and notes, unsaved code changes. Start with its README.md.
 
+- 2026-12-10 (day-42 answers): **back-picture arms from the originals** - graphics/prism/sources/back_sheets/ (put in
+  GitHub by the other session 2026-12-09 22:38) has the Black/White and Black 2/White 2 sheets; their panels keep the
+  standing arm as loose pieces right of the poses. tools/prism/back_arms.py rewritten: Hilbert/Hilda = upper arm +
+  forearm-with-fist pieces, Nate/Rosa = one hanging-arm piece; placed by rules fitted on Hilbert against Tebited15's
+  Calem (Hilbert's pose with that arm put together): upper arm top at row 51, its top right on the body's side, behind
+  the body; forearm's top on the upper arm's bottom, 1 px left. Rosa's arm in front of her twin tails except its open
+  top. Calem keeps his see-through gap (his artist's arm). **Start standing** (day-42 "A"): prism_bw.c PlayerBack no
+  longer moves Hilbert/Hilda/Nate/Rosa to pose 2. Tests tools/prism/tests/t_d43_back_<outfit>.txt (slide-in every 4
+  frames).
