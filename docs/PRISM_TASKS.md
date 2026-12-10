@@ -772,3 +772,10 @@ own Gen 4/5-style art), asked whether the back pictures stay Showdown's (picture
   14 sheets were still on the 12-02 work machine; now in graphics/prism/sources/back_sheets/ (README there says which
   sheet makes which outfit). outfit_backs.py run on that folder rebuilds every pc_data/prism/backs picture byte for
   byte (Calem, Hilbert, Hilda, Nate, Rosa match backs_before_arms/, i.e. before back_arms.py).
+
+## Work machine archive (2026-12-09)
+
+Everything that was only on the 12-02/12-03 work machine is in `docs/work_machine_archive/` (also on the qa branch):
+review pages with all their pictures, pictures and videos sent in chat, Brennan's uploads, the source packs, scripts,
+test plans and notes, unsaved code changes. Start with its README.md.
+

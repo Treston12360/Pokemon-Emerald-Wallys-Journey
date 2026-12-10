@@ -2616,3 +2616,6 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
 - 2026-12-09 22:36 (Project Prism) Brennan: "Provide me the trainer back pictures for all the outfit case characters.
   You didn't provide them to me in GitHub when I gave them too you." - the original back sheets he sent 2026-12-02 are
   now in graphics/prism/sources/back_sheets/, and sent to him as a zip.
+- 2026-12-09 22:42 Brennan: "Everything that you have on only your machine put into a GitHub folder so that the new
+  chat can read through or have all photos/videos of everything we have completed/talked about." - done:
+  docs/work_machine_archive/ on the prism and qa branches (README.md there says what is in it and what was left out).
