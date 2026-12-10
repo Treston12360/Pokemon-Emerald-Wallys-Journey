@@ -29,4 +29,9 @@ cp pc_data/prism/shiny/*.png "$OUT"/
 cp pc_data/prism/backs/p~*.png "$OUT"/
 cat "$OUT/index.txt" pc_data/prism/trainers/index.txt pc_data/prism/pokemon/index.txt pc_data/prism/backs/index.txt \
     | LC_ALL=C sort -u > "$OUT/index.new" && mv "$OUT/index.new" "$OUT/index.txt"
+# and the real backs (Gen 9 Pack) where Showdown's back is only its front flipped (in git: pc_data/prism/gen9backs, made
+# by tools/prism/gen9_backs.py - Brennan 2026-12-10, day-47 review: they "look to be facing the camera"); still
+# pictures, so their index lines take the place of Showdown's
+cp pc_data/prism/gen9backs/*.png "$OUT"/
+python3 -I tools/prism/index_override.py "$OUT/index.txt" pc_data/prism/gen9backs/index.txt
 echo "$OUT ($(ls "$OUT" | wc -l) files)"

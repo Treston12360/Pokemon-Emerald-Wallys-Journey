@@ -2650,3 +2650,8 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   of them look good. But one thing I don't like is the bigger pokemon sprites go up and into the enemy HP bar and cuts
   off their heads, maybe if the pokemon is very big we pull them down a bit like the original games sprites so that the
   tops don't get cut off."
+- 2026-12-10 11:49 (Project Prism) Brennan: "Overlook review" Day-47 review: small Pokemon size "B" (52); f2 (shiny)
+  "Looks good"; f4 "Check some of the backs of pokemon. They look to be facing the camera when they should be facing
+  away. Them facing the screen is incorrect if they are on our team we should be seeing the back of the pokemon check
+  this on all"; boxes: Eternatus Eternamax, Urshifu Rapid Strike, Calyrex Shadow "Still inside the hp box"; double
+  battle Lugia "Handle this. Too low in double battles."

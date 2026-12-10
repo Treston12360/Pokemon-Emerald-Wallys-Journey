@@ -837,3 +837,13 @@ test plans and notes, unsaved code changes. Start with its README.md.
   PRISM_BACK_SCALE in prism_bw.c - one number scales every Black-White back the same way ("reflect the same zoomed in
   sprite on black/white").
   Review day 47: ed1577b5-6401-4926-958c-b15e3576f72f (size choice A 44 / B 52 / C 60 / D keep; full battle check again: 0 missing).
+- 2026-12-10 11:49 round (day-47 answers): size "B" -> PRISM_BACK_MIN 52 (a back's longer side at least 52 game px;
+  WJPC_PRISM_BACKMIN still overrides for tests). Facing the camera: 132 Showdown "backs" are only the front flipped
+  (Gen 9 and a few: Ogerpon, Tauros Paldea, Squawkabilly, Mega Dragonite/Victreebel...) - tools/prism/gen9_backs.py finds
+  them (back frame == front frame mirrored) and puts the real back from Brennan's Gen 9 Pack
+  (docs/work_machine_archive/downloads/gen9_pack_graphics/Pokemon/Back, Back shiny; 3x -> 1x) in
+  pc_data/prism/gen9backs (+ index.txt, put in place of Showdown's lines by tools/prism/index_override.py in
+  bw_fetch.sh); forms picked by hand (FORMS). HP box: single-battle line 42 -> 46 and a still's breathing (2 rows)
+  counted. Double battles: a too-tall back is made smaller to fit between the foe HP boxes (line 56) and the text
+  box instead of pulled down, and moved in from the left screen edge.
+  Review day 48: fa62ceba-db40-4939-8111-8cbe597a0312 (full battle check again: 0 missing).

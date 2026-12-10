@@ -58,8 +58,9 @@ u8 gPrismOamBattler[128];
 u8 gPrismOamGrow[128];
 #define PRISM_GROW 56           // texture pixels a battle Pokemon's mask reaches past its 64x64 box
 #define PRISM_BACK_SCALE 0.94   // game pixels per Black-White pixel, every battle Pokemon's back picture
+#define PRISM_BACK_MIN 52       // game pixels: a back picture's longer side at least this (day-47 answer B)
 #define PRISM_BACK_FEET_Y 113   // screen line a battle Pokemon's back sprite stands on (its picture's bottom, every species)
-#define PRISM_BACK_TOP_SINGLE 42 // a back picture's top no higher than this: below the foe's HP box (single battle)
+#define PRISM_BACK_TOP_SINGLE 46 // a back picture's top no higher than this: below the foe's HP box (single battle)
 #define PRISM_BACK_TOP_DOUBLE 56 //   (double battle: two foe HP boxes)
 u8 gPrismBgOwner[4], gPrismBgPal[4];
 struct PrismFrame gPrismFrame;
@@ -1247,12 +1248,12 @@ void Prism_DrawOverlay(SDL_Renderer *rd, const struct PrismFrame *f, SDL_Rect vp
             // middle of the old sizes, so a Zangoose-sized one stays as it was), standing on the game's sprite's
             // bottom, centred on it - a big one reaches up and out from the bottom left, a small one stays small.
             k = PRISM_BACK_SCALE;
-            // test aid (day-46 answer 1 "B": the small ones bigger, "I will show you sizes to pick from"): a back
-            // picture at least WJPC_PRISM_BACKMIN game pixels on its longer side
+            // A small one made bigger (Brennan 2026-12-10, day-46 answer 1 "B", day-47 answer "B"): a back picture at
+            // least PRISM_BACK_MIN game pixels on its longer side (test aid: WJPC_PRISM_BACKMIN=N for another size)
             {
                 static int minSide = -1;
                 if (minSide < 0)
-                    minSide = getenv("WJPC_PRISM_BACKMIN") != NULL ? atoi(getenv("WJPC_PRISM_BACKMIN")) : 0;
+                    minSide = getenv("WJPC_PRISM_BACKMIN") != NULL ? atoi(getenv("WJPC_PRISM_BACKMIN")) : PRISM_BACK_MIN;
                 int side = a->wid > a->hgt ? a->wid : a->hgt;
                 if (minSide > 0 && side > 0 && k * side < minSide)
                     k = (double)minSide / side;
@@ -1265,11 +1266,24 @@ void Prism_DrawOverlay(SDL_Renderer *rd, const struct PrismFrame *f, SDL_Rect vp
             // its animation - the top of its picture; a still's own top) no higher than the bottom of the foe's HP
             // box. The game's sprite stands at screen line PRISM_BACK_FEET_Y, so the top is that minus its reach.
             {
-                int reach = a->fy - (a->still ? a->ty : 0);
+                // (a still's breathing stretches it up to 2 rows taller)
+                int reach = a->fy - (a->still ? a->ty - 2 : 0);
                 double top = PRISM_BACK_FEET_Y - reach * k;
-                double limit = (gBattleTypeFlags & BATTLE_TYPE_DOUBLE) ? PRISM_BACK_TOP_DOUBLE : PRISM_BACK_TOP_SINGLE;
-                if (top < limit)
-                    gy += limit - top;
+                if (gBattleTypeFlags & BATTLE_TYPE_DOUBLE)
+                {
+                    // a double battle (day-47 box on Lugia: "Handle this. Too low in double battles."): pulled down
+                    // below both foe HP boxes a big one was mostly gone, so instead it is made smaller until it fits
+                    // between them and the text box, feet where they were, and moved in from the screen's left edge
+                    if (top < PRISM_BACK_TOP_DOUBLE)
+                        k = (PRISM_BACK_FEET_Y - PRISM_BACK_TOP_DOUBLE) / (double)reach;
+                    // (its picture's left edge on the screen, while the game's sprite is not turned or scaled)
+                    double left = bx->x + gx - ancX * k;
+                    bool plain = !bx->affine || (bx->m[0] == 256 && bx->m[1] == 0 && bx->m[2] == 0 && bx->m[3] == 256);
+                    if (left < 0 && plain && !bx->dbl)
+                        gx -= left;
+                }
+                else if (top < PRISM_BACK_TOP_SINGLE)
+                    gy += PRISM_BACK_TOP_SINGLE - top;
             }
         }
         if (rec.trainer && rec.back)
