@@ -1,6 +1,6 @@
 diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/assets/voxel/interior_lint_allow.toml b/3ds_port/assets/voxel/interior_lint_allow.toml
---- a/3ds_port/assets/voxel/interior_lint_allow.toml	2026-12-09 14:56:48.469726024 -0600
-+++ b/3ds_port/assets/voxel/interior_lint_allow.toml	2026-12-09 21:57:51.008667244 -0600
+--- a/3ds_port/assets/voxel/interior_lint_allow.toml	2026-12-09 23:40:44.969144504 -0600
++++ b/3ds_port/assets/voxel/interior_lint_allow.toml	2026-12-09 23:40:44.955012862 -0600
 @@ -214,3 +214,40 @@
  
  [allow.sky_pillar_1f_rubble_13_13]
@@ -42,9 +42,397 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/assets/voxel/in
 +
 +[allow.kanto_aria_bay_desk_n_27_30]
 +copied = "its sides are its desk top's white with the outline at its end (41314a in the bay's palettes; the hideout's 6a7b7b) dark enough to read as a line: the desk's own end, as the Shipyard's desk's"
+diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/assets/voxel/relief_fixes.json b/3ds_port/assets/voxel/relief_fixes.json
+--- a/3ds_port/assets/voxel/relief_fixes.json	2026-12-09 23:40:44.969164410 -0600
++++ b/3ds_port/assets/voxel/relief_fixes.json	2026-12-09 23:40:44.962779951 -0600
+@@ -15157,6 +15157,31 @@
+     }
+    }
+   },
++  "LAYOUT_CERULEAN_CITY": {
++   "edges": [
++    {
++     "edge": "W",
++     "first": null,
++     "last": null,
++     "metatile": 113,
++     "top": 32
++    },
++    {
++     "edge": "E",
++     "first": null,
++     "last": null,
++     "metatile": 113,
++     "top": 32
++    },
++    {
++     "edge": "N",
++     "first": null,
++     "last": null,
++     "metatile": 113,
++     "top": 32
++    }
++   ]
++  },
+   "LAYOUT_EVER_GRANDE_CITY": {
+    "base": 176,
+    "terraces": {
+@@ -23982,6 +24007,17 @@
+     }
+    }
+   },
++  "LAYOUT_LAVENDER_TOWN": {
++   "edges": [
++    {
++     "edge": "E",
++     "first": null,
++     "last": null,
++     "metatile": 113,
++     "top": 32
++    }
++   ]
++  },
+   "LAYOUT_LILYCOVE_CITY": {
+    "base": 96,
+    "terraces": {
+@@ -38846,6 +38882,63 @@
+     }
+    }
+   },
++  "LAYOUT_MT_EMBER_EXTERIOR": {
++   "edges": [
++    {
++     "edge": "W",
++     "first": null,
++     "last": null,
++     "metatile": 113,
++     "top": 32
++    },
++    {
++     "edge": "E",
++     "first": null,
++     "last": null,
++     "metatile": 113,
++     "top": 32
++    },
++    {
++     "edge": "N",
++     "first": null,
++     "last": null,
++     "metatile": 113,
++     "top": 32
++    },
++    {
++     "edge": "S",
++     "first": null,
++     "last": null,
++     "metatile": 113,
++     "top": 32
++    }
++   ]
++  },
++  "LAYOUT_ROUTE10": {
++   "edges": [
++    {
++     "edge": "W",
++     "first": null,
++     "last": null,
++     "metatile": 113,
++     "top": 32
++    },
++    {
++     "edge": "E",
++     "first": null,
++     "last": null,
++     "metatile": 113,
++     "top": 32
++    },
++    {
++     "edge": "N",
++     "first": null,
++     "last": null,
++     "metatile": 113,
++     "top": 32
++    }
++   ]
++  },
+   "LAYOUT_ROUTE111": {
+    "behind": {
+     "31,117": 1
+@@ -85549,6 +85642,167 @@
+     }
+    }
+   },
++  "LAYOUT_ROUTE22": {
++   "edges": [
++    {
++     "edge": "W",
++     "first": null,
++     "last": null,
++     "metatile": 113,
++     "top": 32
++    },
++    {
++     "edge": "N",
++     "first": null,
++     "last": null,
++     "metatile": 113,
++     "top": 32
++    },
++    {
++     "edge": "S",
++     "first": null,
++     "last": null,
++     "metatile": 113,
++     "top": 32
++    }
++   ]
++  },
++  "LAYOUT_ROUTE24": {
++   "edges": [
++    {
++     "edge": "W",
++     "first": null,
++     "last": null,
++     "metatile": 113,
++     "top": 32
++    },
++    {
++     "edge": "E",
++     "first": null,
++     "last": null,
++     "metatile": 113,
++     "top": 32
++    },
++    {
++     "edge": "N",
++     "first": null,
++     "last": null,
++     "metatile": 113,
++     "top": 32
++    }
++   ]
++  },
++  "LAYOUT_ROUTE25": {
++   "edges": [
++    {
++     "edge": "E",
++     "first": null,
++     "last": null,
++     "metatile": 113,
++     "top": 32
++    },
++    {
++     "edge": "N",
++     "first": null,
++     "last": null,
++     "metatile": 113,
++     "top": 32
++    },
++    {
++     "edge": "S",
++     "first": null,
++     "last": null,
++     "metatile": 113,
++     "top": 32
++    }
++   ]
++  },
++  "LAYOUT_ROUTE3": {
++   "edges": [
++    {
++     "edge": "E",
++     "first": null,
++     "last": null,
++     "metatile": 113,
++     "top": 32
++    },
++    {
++     "edge": "N",
++     "first": null,
++     "last": null,
++     "metatile": 113,
++     "top": 32
++    },
++    {
++     "edge": "S",
++     "first": null,
++     "last": null,
++     "metatile": 113,
++     "top": 32
++    }
++   ]
++  },
++  "LAYOUT_ROUTE4": {
++   "edges": [
++    {
++     "edge": "W",
++     "first": null,
++     "last": null,
++     "metatile": 113,
++     "top": 32
++    },
++    {
++     "edge": "N",
++     "first": null,
++     "last": null,
++     "metatile": 113,
++     "top": 32
++    },
++    {
++     "edge": "S",
++     "first": null,
++     "last": null,
++     "metatile": 113,
++     "top": 32
++    }
++   ]
++  },
++  "LAYOUT_ROUTE8": {
++   "edges": [
++    {
++     "edge": "N",
++     "first": null,
++     "last": null,
++     "metatile": 113,
++     "top": 32
++    },
++    {
++     "edge": "S",
++     "first": null,
++     "last": null,
++     "metatile": 113,
++     "top": 32
++    }
++   ]
++  },
++  "LAYOUT_ROUTE9": {
++   "edges": [
++    {
++     "edge": "N",
++     "first": null,
++     "last": null,
++     "metatile": 113,
++     "top": 32
++    },
++    {
++     "edge": "S",
++     "first": null,
++     "last": null,
++     "metatile": 113,
++     "top": 32
++    }
++   ]
++  },
+   "LAYOUT_RUSTBORO_CITY": {
+    "edges": [
+     {
+@@ -90833,6 +91087,63 @@
+     }
+    }
+   },
++  "LAYOUT_SEVEN_ISLAND_SEVAULT_CANYON": {
++   "edges": [
++    {
++     "edge": "W",
++     "first": null,
++     "last": null,
++     "metatile": 113,
++     "top": 32
++    },
++    {
++     "edge": "E",
++     "first": null,
++     "last": null,
++     "metatile": 113,
++     "top": 32
++    },
++    {
++     "edge": "N",
++     "first": null,
++     "last": null,
++     "metatile": 113,
++     "top": 32
++    }
++   ]
++  },
++  "LAYOUT_SIX_ISLAND_RUIN_VALLEY": {
++   "edges": [
++    {
++     "edge": "W",
++     "first": null,
++     "last": null,
++     "metatile": 113,
++     "top": 32
++    },
++    {
++     "edge": "E",
++     "first": null,
++     "last": null,
++     "metatile": 113,
++     "top": 32
++    },
++    {
++     "edge": "N",
++     "first": null,
++     "last": null,
++     "metatile": 113,
++     "top": 32
++    },
++    {
++     "edge": "S",
++     "first": null,
++     "last": null,
++     "metatile": 113,
++     "top": 32
++    }
++   ]
++  },
+   "LAYOUT_SOOTOPOLIS_CITY": {
+    "behind": {
+     "10,48": 113,
+@@ -103409,6 +103720,38 @@
+     }
+    }
+   },
++  "LAYOUT_TWO_ISLAND": {
++   "edges": [
++    {
++     "edge": "W",
++     "first": null,
++     "last": null,
++     "metatile": 113,
++     "top": 32
++    },
++    {
++     "edge": "E",
++     "first": null,
++     "last": null,
++     "metatile": 113,
++     "top": 32
++    },
++    {
++     "edge": "N",
++     "first": null,
++     "last": null,
++     "metatile": 113,
++     "top": 32
++    },
++    {
++     "edge": "S",
++     "first": null,
++     "last": null,
++     "metatile": 113,
++     "top": 32
++    }
++   ]
++  },
+   "LAYOUT_VERDANTURF_TOWN": {
+    "terraces": {
+     "0,3": {
 diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/dump_region_art.py b/3ds_port/scripts/dump_region_art.py
---- a/3ds_port/scripts/dump_region_art.py	2026-12-09 14:56:52.655516988 -0600
-+++ b/3ds_port/scripts/dump_region_art.py	2026-12-09 21:57:51.014181218 -0600
+--- a/3ds_port/scripts/dump_region_art.py	2026-12-09 23:40:44.996888137 -0600
++++ b/3ds_port/scripts/dump_region_art.py	2026-12-09 23:40:44.955219600 -0600
 @@ -75,7 +75,60 @@
      return _GRAPHICS[name]
  
@@ -107,8 +495,8 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/dump_re
      if base is None:
          return b"", []
 diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_voxel_buildings.py b/3ds_port/scripts/gen_voxel_buildings.py
---- a/3ds_port/scripts/gen_voxel_buildings.py	2026-12-09 14:56:52.656647258 -0600
-+++ b/3ds_port/scripts/gen_voxel_buildings.py	2026-12-09 21:57:51.020135137 -0600
+--- a/3ds_port/scripts/gen_voxel_buildings.py	2026-12-09 23:40:44.992149158 -0600
++++ b/3ds_port/scripts/gen_voxel_buildings.py	2026-12-09 23:40:44.955708763 -0600
 @@ -252,6 +252,20 @@
             "south": south, "north": north, "east": east, "west": west,
             "patch_own": spec.get("patch_own", False),
@@ -400,8 +788,8 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_vox
      if GROUND_REPORT:
          # what to fix, and with which spec key: README, the ground chosen
 diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_voxel_relief.py b/3ds_port/scripts/gen_voxel_relief.py
---- a/3ds_port/scripts/gen_voxel_relief.py	2026-12-09 14:56:52.657876438 -0600
-+++ b/3ds_port/scripts/gen_voxel_relief.py	2026-12-09 21:57:51.026235745 -0600
+--- a/3ds_port/scripts/gen_voxel_relief.py	2026-12-09 23:40:44.992523288 -0600
++++ b/3ds_port/scripts/gen_voxel_relief.py	2026-12-09 23:40:44.957024367 -0600
 @@ -175,7 +175,7 @@
  
  # Maps the relief is solved for. Others keep the region extrusion until each
@@ -637,7 +1025,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_vox
                  k = variants[key][0]
 diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/kanto_specs.py b/3ds_port/scripts/kanto_specs.py
 --- a/3ds_port/scripts/kanto_specs.py	1969-12-31 18:00:00.000000000 -0600
-+++ b/3ds_port/scripts/kanto_specs.py	2026-12-09 21:57:51.032673215 -0600
++++ b/3ds_port/scripts/kanto_specs.py	2026-12-09 23:40:44.957511412 -0600
 @@ -0,0 +1,1305 @@
 +"""Project ARIA K7: Kanto (FireRed layouts) in 3D. Specs added to voxel_building_specs.SPECS.
 +
@@ -1945,8 +2333,8 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/kanto_s
 +    return {"name": "kanto_aria_bay", "interior": {"layout": "LAYOUT_FIVE_ISLAND_ARIA_BAY", "ground": [0x202],
 +                                                   "pieces": own_shell(out)}}
 diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/voxel_art.py b/3ds_port/scripts/voxel_art.py
---- a/3ds_port/scripts/voxel_art.py	2026-12-09 14:56:48.549630383 -0600
-+++ b/3ds_port/scripts/voxel_art.py	2026-12-09 21:57:51.039873089 -0600
+--- a/3ds_port/scripts/voxel_art.py	2026-12-09 23:40:44.993102400 -0600
++++ b/3ds_port/scripts/voxel_art.py	2026-12-09 23:40:44.958480822 -0600
 @@ -29,6 +29,26 @@
  ATTRIBUTES = _incbin(r"gMetatileAttributes_(\w+)\[\]\s*=\s*INCBIN_U16\(\"([^\"]+)\"\)")
  
@@ -2071,8 +2459,8 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/voxel_a
          if pal is None:
              return None
 diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/voxel_building_specs.py b/3ds_port/scripts/voxel_building_specs.py
---- a/3ds_port/scripts/voxel_building_specs.py	2026-12-09 14:56:52.660004781 -0600
-+++ b/3ds_port/scripts/voxel_building_specs.py	2026-12-09 21:57:51.044241174 -0600
+--- a/3ds_port/scripts/voxel_building_specs.py	2026-12-09 23:40:44.993219185 -0600
++++ b/3ds_port/scripts/voxel_building_specs.py	2026-12-09 23:40:44.959251053 -0600
 @@ -457,7 +457,7 @@
  GYM_EXACT = [(2, 45, 40, 72), (72, 45, 94, 72), (3, 5, 93, 45), (40, 41, 72, 80)]
  
@@ -2109,8 +2497,8 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/voxel_b
 +if os.environ.get('KANTO_ONLY'):
 +    SPECS = [s_ for s_ in SPECS if s_.get('name', '').startswith('kanto_') or s_.get('name') in ('curb',)]
 diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/voxel_cells.py b/3ds_port/scripts/voxel_cells.py
---- a/3ds_port/scripts/voxel_cells.py	2026-12-09 14:56:52.660619982 -0600
-+++ b/3ds_port/scripts/voxel_cells.py	2026-12-09 21:57:51.050817270 -0600
+--- a/3ds_port/scripts/voxel_cells.py	2026-12-09 23:40:44.993520617 -0600
++++ b/3ds_port/scripts/voxel_cells.py	2026-12-09 23:40:44.960041701 -0600
 @@ -112,6 +112,8 @@
  
  
@@ -2121,8 +2509,8 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/voxel_c
  
  # WJ (Project ARIA K7): the tilesets FireRed's layouts use - 640-metatile primaries, 32-bit attributes
 diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/voxel_fence.py b/3ds_port/scripts/voxel_fence.py
---- a/3ds_port/scripts/voxel_fence.py	2026-12-09 14:56:48.550097776 -0600
-+++ b/3ds_port/scripts/voxel_fence.py	2026-12-09 21:57:51.054239855 -0600
+--- a/3ds_port/scripts/voxel_fence.py	2026-12-09 23:40:44.994800170 -0600
++++ b/3ds_port/scripts/voxel_fence.py	2026-12-09 23:40:44.960239904 -0600
 @@ -122,15 +122,22 @@
      return out
  

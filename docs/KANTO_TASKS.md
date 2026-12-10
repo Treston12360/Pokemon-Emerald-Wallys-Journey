@@ -209,9 +209,18 @@ Owner's handoff list for the Kanto expansion. To hand work to any AI, say:
         General does and every other tile as its own (never read as rock); the export writes its own tiles back.
         Inert without `KANTO_DRAWN`. First run, Route 4 alone (`KANTO_DRAWN=LAYOUT_ROUTE4 VOXEL_RELIEF_CACHE=DIR
         gen_voxel_relief.py --layouts LAYOUT_ROUTE4 --preview DIR --at 30,8`, 2.5 min with the cache): 13
-        terraces, -8..48 px, cliffs and the Mt. Moon mouth in its face, FireRed's own drawing on them. Left: a
-        stretched strip along the map's south edge; then export, splice into relief.bin, test in the game, the
-        other maps (Route 3 next door), then the caves.
+        terraces, -8..48 px, cliffs and the Mt. Moon mouth in its face, FireRed's own drawing on them.
+        **Done 2026-12-09:** every FireRed outdoor map on the General's tiles solved (`KANTO_DRAWN` =
+        `kanto_relief_changed.py --drawn`, 72 maps; 49 of them get relief), and where a map's edge meets no other
+        map and its border block is FireRed's mountain top (0x71), the edge is filled the way Emerald 3DS fills
+        Route 111's and Fallarbor's: the border block, its top 32 px over the base, the whole edge (owner, from
+        pictures of three ways: the Hoenn way). Those fills are in `assets/voxel/relief_fixes.json` (k7_kanto.patch;
+        14 maps: Cerulean, Lavender, Routes 3/4/8/9/10/22/24/25, Two Island, Ruin Valley, Sevault Canyon, Mt. Ember),
+        made by the rule in session scratch `kanto_fills.py H`. Only Kanto's records are taken into
+        pc_data/voxel/relief.bin (`splice_relief.py` with `kanto_relief_changed.py`; every Hoenn record byte for
+        byte). Tested in Wine 3D (Routes 3/4/9/10/22/23, Cerulean, Lavender, Two Island, Ruin Valley, Sevault
+        Canyon, Indigo Plateau; Route 111 as before) and 2D. Seen in the pictures, there before the fills too:
+        thin light slivers at a few maps' top edges (Cerulean, Route 4, Ruin Valley). Caves: still to ask.
 
 ## Also open on the 3D side (branch `deluxe-3d`, see docs/DELUXE_WORK_QUEUE.md)
 - **DLX-28 furniture in every house 3D** — mostly done 2026-11-13 (session 019khs4X), checked in game: Dewford hall

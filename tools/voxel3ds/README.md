@@ -65,6 +65,9 @@ Without `KANTO_DRAWN` nothing changes. Made with (5 min with a warm cache, all o
 then only Kanto's records are taken (pc_data's Hoenn records come from other runs, see above):
     splice_relief.py pc_data/voxel/relief.bin DONOR OUT $(kanto_relief_changed.py pc_data/voxel/relief.bin DONOR)
 Checked with voxel_relief_check.py (Route 116 is the reference: 34 flagged cells of 488 rock).
+The open edges of the maps whose border block is FireRed's mountain top (0x71) are filled as Emerald 3DS fills
+Route 111's (the border block, 32 px, the whole edge): "edges" in assets/voxel/relief_fixes.json, which the
+export applies (owner: the Hoenn way, 2026-12-09).
 
 ## Kanto's towns: buildings, fences, mailboxes (Project ARIA K7, 2026-12-09, session 019khs4X)
 Owner: "Get all towns done"; "the fences and mailbox are flat when they should be 3d". Every Kanto building
