@@ -207,11 +207,12 @@ Owner's handoff list for the Kanto expansion. To hand work to any AI, say:
         Seen in the Wine shots: the flat tops of small models (Indigo's posts, the crates' lids, the fountain's rim)
         come out dark - Hoenn's Slateport market does the same (its crates, urns and baskets), so it is the renderer's
         lighting, not these models.
-        Left: Nugget Bridge's walkway (Cerulean 21-25 x 0-4, Route 24 9-13 x 17-39): drawn raised a level with
-        steps at the Cerulean end, walked at the ground's level (elevation 3, its side beams blocked) - the owner
-        to say: its beams stood up as railings (Rustboro's/Lilycove's), or the deck raised like Route 110's
-        cycling road. And what Emerald 3DS has no model for - Indigo's and Route 23's statues, Cerulean's lamp
-        post, Vermilion's dock lights and gate, Indigo's stair pillars: the owner to say.
+        Left: Nugget Bridge's walkway (Cerulean 21-25 x 0-4, Route 24 9-13 x 17-39): drawn raised a level with steps
+        at the Cerulean end, walked at the ground's level (elevation 3, its side beams blocked) - the owner to say:
+        its beams stood up as railings (Rustboro's/Lilycove's), or the deck raised like Route 110's cycling road. And
+        what Emerald 3DS has no model for - Indigo's and Route 23's statues, Vermilion's dock lights and gate,
+        Indigo's stair pillars: the owner to say. (Cerulean's "lamp post" at 41,11, listed here first, is the top post
+        of a fence down a column - 0x0EF over 0x0F4 - which kanto_fence_column stands already.)
         **Signs (2026-12-09, fixed):** `pc_data/voxel/signposts.bin` (the signs the game stands as cards; Nov 13)
         was made when layouts.json numbered Kanto's layouts otherwise: its 250 Kanto records stood other maps' signs
         on wrong maps (27 on Route 23, which has one sign; 8 in Seafoam B3F; cells in Cinnabar Lab's rooms, Silph
