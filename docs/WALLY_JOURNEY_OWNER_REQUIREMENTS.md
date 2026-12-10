@@ -2666,3 +2666,7 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   like. I think you can search to find the packs for all animations for all pokemon find them for me and show me what
   they look like in small videos." 13:38: "Look into how pokemon showdown does all generations. I believe they do
   animations for all pokemon"
+- 2026-12-10 16:22 (Project Prism) Brennan: "overlook the review" Day-51 review (animation test video): question 1
+  "A" - "Black-White style for all Gen 6-9 (matches Gen 1-5)": every Pokemon and form that is a still picture today
+  gets the Black-White style animation (PokeAPI/sprites black-white/animated = Showdown "gen5ani": front, back, shiny,
+  back shiny, female). No notes or red boxes.

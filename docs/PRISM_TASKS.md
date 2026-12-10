@@ -865,3 +865,19 @@ test plans and notes, unsaved code changes. Start with its README.md.
   Gholdengo, Koraidon) packed with bw_pack.py into copies of gen5 (scratch gen5_A / gen5_B, canvases cropped to the
   frames' union), battle filmed at 1280x720, 30 fps -> review day 51 video (53a225d5-9125-4b49-a4d8-1b5df66a87ce).
   B needs its own back size (Corviknight's back flaps so high it is pulled under the text box). Waiting for his pick.
+- 2026-12-10 16:22 (day-51 answer "A", Black-White style animations for all): DONE in tools/prism/bw_fetch.sh's last
+  step. tools/prism/ani_map.py matches each still front picture of the gen5 folder to a PokeAPI file by name
+  (tools/prism/pokeapi_pokemon.csv; a short hand list for names PokeAPI spells differently: Maushold four, Dusk
+  Rockruff, Gmax Toxtricity/Urshifu, Mega Meowstic, Alcremie sweets, Minior, Zygarde-c3, Eevee starter, Totem Salazzle,
+  Poltchageist/Sinistcha forms) -> pc_data/prism/ani_map.txt (794 matched). tools/prism/ani_fill.py puts in every
+  animated file of the match (<id>, back/, shiny/, back/shiny/, female/ ...: 3203 pictures), packed by bw_pack.py
+  and cut to what the frames use; they take the place of the stills, Gen 9 Pack backs included. Where PokeAPI's shiny
+  animation is the same as the normal one (or does not read: shiny Origin Palkia), the shiny is made from a colour
+  change: the other side's new pair, else the old still pair laid on the first frame (Pangoro front/back, Origin Palkia,
+  Gmax Centiskorch). Checked by eye: for Honedge (front/back), Malamar (front/back) and Kubfu's back that came out in
+  the wrong colours, so they keep their old Black-White still shiny (KEEP_STILL_SHINY in ani_fill.py) - asked him in
+  the day-52 review. Armarouge/Ceruledge backs and Gmax Butterfree's back: no source has a different shiny (as
+  before). Still stills (no animation anywhere): the CAP Pokemon (not real Pokemon, Showdown-only), Ogerpon's 4 Tera
+  forms, Neutral Xerneas, Eternamax Eternatus's back, Dada Zarude's back, Spiky-eared Pichu's back.
+  gen5 folder 88 MB -> 171 MB. Full battle check with the animations (1,571 species/forms at 1920x1080, p16): all
+  loaded, 0 missing; review day 52.

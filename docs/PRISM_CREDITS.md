@@ -13,6 +13,16 @@ Nothing reaches players until the whole project is finished and Brennan OKs it (
   every other artist in the Smogon Sprite Project credit charts). Smogon: "free for non-profit use", credit required.
   Not in git (85 MB): fetched when the game is packaged.
 
+- **The Black-White style animations of the later Pokémon and forms** (Brennan 2026-12-10, day-51 answer "A"; not in
+  git, fetched by tools/prism/bw_fetch.sh at a pinned commit): **PokeAPI/sprites** (github.com/PokeAPI/sprites,
+  sprites/pokemon/versions/generation-v/black-white/animated, the same files as Pokémon Showdown's "gen5ani"): front,
+  back, shiny and female animations. #1-649 are Pokémon Black/White's own; #650 on and the new forms are the **Smogon
+  Sprite Project**'s animated Black/White-style sprites by community artists (credit charts:
+  https://www.smogon.com/forums/threads/sword-shield-sprite-project.3647722/ and the X/Y, Sun/Moon and
+  Scarlet/Violet sprite project threads; artist per sprite in the sheet
+  https://docs.google.com/spreadsheets/d/1acgzAjh0dnFRQnjZu8kSjS177rKCzpFfEHRLtwuuXRU). Same terms: non-profit use,
+  credit the artists.
+
 - **The 123 species and forms Showdown has no picture for** (Brennan 2026-12-02, day-2 review; in git:
   pc_data/prism/pokemon, made by tools/prism/missing_fill.py; list: docs/prism_reports/2026-12-02_missing_online.md):
   - 112 from **PokeAPI/sprites** (github.com/PokeAPI/sprites, sprites/pokemon/versions/generation-v/black-white):
