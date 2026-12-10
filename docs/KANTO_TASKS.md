@@ -117,6 +117,56 @@ Owner's handoff list for the Kanto expansion. To hand work to any AI, say:
         side walls dressed with its most common wall column) and its furniture blocks (blocked rectangles 2+ cells
         wide, one row taller when drawn so); every town's buildings are boxes that are their drawing in the GBA
         projection (auto-found blocked masses, by hand for Celadon/Saffron/Fuchsia/Cinnabar/Cerulean - `MANUAL`).
+        **Correction 2026-12-09 (owner caught it: "the pc is flat"): the town boxes never shipped.** `kanto_specs.make()`
+        had a second `out = []` before the rooms, so every run that made rooms (all of them) threw the towns' boxes
+        away; buildings.bin had 0 placements on all 72 outdoor Kanto layouts in every version since cb67ecfd97, and
+        every building outside stood flat in 3D. The line said "every town's buildings are boxes" without anyone
+        looking at a town in 3D. Fixed in k7_kanto.patch; the boxes are made with `KANTO_ONLY=1 KANTO_INTERIORS=0
+        gen_voxel_buildings.py --output DONOR` (12 s; `--verify` also lists the Hoenn allowances it did not lint) and
+        spliced with `splice_kanto.py` (only the outdoor layouts are in that donor, so the rooms stay byte for byte).
+        **Then the boxes were replaced (2026-12-09, owner: "Get all towns done"; "the roofs messed up, the fences and
+        mailbox are flat when they should be 3d"):** every town building is built with Emerald 3DS's own builders
+        (voxel_building_specs: `pitched_house`, `GableRoof`, `flat_block`/`flat_part`, `Frustum`, `Prism` with
+        Proj/Tile/Band edges, `Vault`, `SectionPrism`, `PlanPrism`), one kind per drawing in `kanto_specs._families`
+        (name, layout, rectangle, rows matched, parts, exact rectangles), found wherever its metatiles are drawn
+        (`ANYWHERE`: by its pixels in every Sevii island's own tiles; Five Island's harbour bridges are painted dark,
+        a kind of their own). A building a map's edge cuts is built in two, each map its part, the walls running
+        to the edge (`gable_house(cut=)`: Five Island's purple house, its east two columns the Meadow's; the
+        `ONLY_HERE` kinds). Each kind's real depth is its collision rows
+        (a blocked row 0 is often a tree or fence, not the building). Every kind passes `--verify`: exact 0/0/0 and
+        texel density 0. A box (`kanto_box`) is made only for a building no kind draws, and stands only where no kind
+        stands (`kanto_one_box_each`); three are left, all on routes: Route 10's Power Plant (2,33), the Pokemon
+        Tower's top rows drawn on Route 10 (15,73), Bill's cottage on Route 25 (49,0). Count and overlaps:
+        `coverage.py` (session scratch; 1284 Kanto placements modelled, 3 boxes, no cell stood on twice).
+        Fences: FireRed's grey picket fence post by post with `voxel_fence.py` as Emerald 3DS builds the General's
+        (`KANTO_FENCE_POSTS`, the General's metatiles with a post's cap drawn, `KANTO_FENCE_ALSO` in towns' own
+        tiles); FireRed draws the fence down a column 4 wide, so that is a railing band 10 high read column by column
+        as Emerald 3DS reads Lilycove's railings (`kanto_fence_column`); its first and last posts are drawn in the
+        corners' own cells (`KANTO_COLUMN_ENDS`): the column takes those pixels (component `part`, a `keep` per
+        metatile; `seam_art` masks a corner cell the same way; a 2-row end past a block's seam is judged in the block
+        north, which draws it, and an empty block is not placed), the row's fence leaves them (`leave`: kept in its
+        texture, not laid on the ground nor judged; a corner post's foot read down its outline where the column's
+        post covers its middle - `voxel_fence._foot`). Log fences log by log (`KANTO_LOG_POSTS`, voxel_fence kind
+        "log", as Mauville's stakes). Fuchsia's fence round the pond is the same fence drawn whole on the bottom
+        layer of Fuchsia's tiles (`kanto_fence_fuchsia`, voxel_fence `lower`: the posts' outline and shadow read off
+        that layer too; its column `kanto_fence_column_fuchsia`). Saffron's blue iron railings as Emerald 3DS's
+        Lilycove/Rustboro railings (`kanto_railing_saffron`: height 12, hull 12, bridge 3, the row's bars on a
+        column's sides), Fuchsia's pen walls and grey panel walls as Petalburg's hedges (`kanto_wall_fuchsia`,
+        11 high); a run ending within `height` rows past a block's seam is judged in the block north, which draws
+        it (as for the column's ends). Pallet's mailboxes: boxes (`kanto_mailbox_pallet`; the same mailbox drawn in other towns' tiles found by its pixels: Saffron, Fuchsia, Four Island, Five Island's resort, Route 25). Generator changes, all
+        marked `WJ (Project ARIA K7)` and leaving Hoenn's output as it was: `flat_block(back=16)` (a block whose
+        collision starts at its drawing's top row stands back to Z 0), `_canonical_at` ignores Kanto boxes, a Kanto
+        kind is matched by pixels only in another island's tiles (`strict`), component `part`/`leave`. Donor:
+        `KANTO_ONLY=1 KANTO_INTERIORS=0 gen_voxel_buildings.py --output DONOR` (35 s; `--verify` lists every model
+        but also fails on the Hoenn rooms' lint allowances, which KANTO_ONLY does not build, and on the box
+        fallbacks, which are never exact), then `splice_kanto.py pc_data/voxel/buildings.bin DONOR OUT`: 59 outdoor
+        layouts, 1287 placements. Not modelled yet (no building, no fence): signs, statues, bollards, small bushes
+        and cut trees, Two Island's market stalls, Cerulean's bridge sides, Celadon's fountain.
+        **Found, not fixed (2026-12-09):** `pc_data/voxel/signposts.bin` (signs standing as cards; Nov 13, made before
+        the generators read FireRed's attributes) holds 250 Kanto sign cells; `gen_voxel_sign_masks.py` with the
+        FireRed reader finds 142, only 102 of them the same. The old file has cells in rooms and caves where no sign is
+        (Cinnabar Lab's experiment room 9, Seafoam B3F 10, Silph Co.'s elevator 3, the Dojo 2...). Its Hoenn cells
+        differ too (292 old, 329 now, 290 shared), so only Kanto's records should be swapped. Look in 3D first.
         The generator also reads the built .4bpp/.gbapal under build/assets and FireRed's shared tile graphics
         (`dump_region_art._load_graphics`; before this every Kanto texel came out empty).
         Made with `KANTO_ONLY=1 python3 gen_voxel_buildings.py --output DONOR` and spliced into
@@ -149,6 +199,9 @@ Owner's handoff list for the Kanto expansion. To hand work to any AI, say:
         Falls 1F_1R, Rusturf Tunnel are in relief.bin); Granite Cave and Victory Road (cave tiles) stay flat, and so
         would every Kanto cave. **Owner: "Raise cave walls anyway"**, then how: **"Like Meteor Falls"** - each
         cave's rock read as a mountain with the same FireRed reader, after the outdoor mountains.
+        **Correction 2026-12-09 (told the owner):** Emerald 3DS did NOT read Meteor Falls 1F_1R / Rusturf Tunnel
+        with the solver - relief_fixes.json types their heights in by hand ("cells", "drawn", edges / belt). He
+        picked on that wrong fact: ask again (hand heights as the reference, or the reader) before any cave.
         **WIP (2026-12-09):** `gen_voxel_relief.py` (in k7_kanto.patch) reads a FireRed map named in env
         `KANTO_DRAWN` as a General map: `frlg_twins` matches each FireRed rock tile to the General rock tile drawn
         most like it (FireRed's rock colours as the General's, `FRLG_ROCK`; the same metatile number while it is
