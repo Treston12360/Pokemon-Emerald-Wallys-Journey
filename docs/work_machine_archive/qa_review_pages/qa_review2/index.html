@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project QA - Hoenn 3D review: two picks before the fixes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a short work note - plain and direct. IDEA: the same review sheet as the Prism pages.
+   PICTURE: each option at full size, switched with buttons. COLOUR/TYPE: white, ink, one yellow band; Manrope. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#5a6470,#9aa4ae);
+--line:light-dark(#e3e6ea,#28303a);--hi:light-dark(#ffd84a,#5a4a10);--card:light-dark(#f6f7f9,#161c22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.08;margin:0 0 10px;text-wrap:balance;font-weight:800}
+h2{font-size:26px;line-height:1.1;margin:0 0 14px;font-weight:800}h3{font-size:18px;margin:0 0 8px}
+p,li{max-width:75ch}.qs{background:var(--hi)}.qs ol{margin:0;padding-left:22px}.qs li{margin:0 0 12px}
+.mute{color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,560px),1fr));gap:22px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.item img{display:block;width:100%;height:auto;border-radius:6px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.tabs button{font:600 14px Manrope,sans-serif;min-height:44px;padding:0 12px;border-radius:8px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.tabs button.on{background:var(--ink);color:var(--bg)}
+</style></head><body>
+<div class="band"><div class="wrap">
+<h1>Project QA - the Hoenn 3D review: two picks before the fixes</h1>
+<p>I read all 107 of your notes (saved in Project QA, sorted by kind). The two problems that show up on the most maps
+are each one setting for the whole region, so you can pick how they should look before I change them. The pictures
+are the game itself (this morning's build, 1920x1080, the game's own camera). Click a picture for full size.</p>
+</div></div>
+<div class="band qs"><div class="wrap">
+<h2>Questions for you</h2>
+<ol>
+<li><b>"Dim the glow, too bright" (caves, Abandoned Ship, Magma Hideout, Mirage Tower, Shoal Cave, under water)</b> -
+these are lit like the outdoors: the glow round bright things, and the floor at full light. Which look: <b>A</b>
+today, <b>B</b> no glow, <b>C</b> no glow and a bit darker, <b>D</b> a little glow and a little darker? And should it
+go on <b>every</b> cave and underwater map, or only the ones you marked (Victory Road below is one you didn't mark)?</li>
+<li><b>Green forest floor under the trees</b> - since Nov 26 the floor between the 3D trees shows the trees' leaves (you
+had asked for no lanes of snow between the rows then). Your note now: the ground under the trees, snowy in winter,
+regular ground the rest of the year. Option <b>B</b> lays the map's ground under every wood. Is B what you mean?
+(Today's test save is in autumn, so the ground is autumn's; in winter it is the snow.)</li>
+</ol>
+</div></div>
+<div class="band"><div class="wrap"><h2>1. The glow in caves and under water</h2><div class="grid">
+<div class="item"><h3>Abandoned Ship, captain&#39;s office</h3><div class="tabs" data-set="glow_AbandonedShip_CaptainsOffice"><button data-o="A" class="on">A - today</button><button data-o="B">B - no glow</button><button data-o="C">C - no glow, a bit darker</button><button data-o="D">D - a little glow, a little darker</button></div><a href="glow_AbandonedShip_CaptainsOffice_A.jpg"><img src="glow_AbandonedShip_CaptainsOffice_A.jpg" alt="Abandoned Ship, captain&#39;s office, option A" loading="lazy"></a></div>
+<div class="item"><h3>Meteor Falls 1F</h3><div class="tabs" data-set="glow_MeteorFalls_1F_1R"><button data-o="A" class="on">A - today</button><button data-o="B">B - no glow</button><button data-o="C">C - no glow, a bit darker</button><button data-o="D">D - a little glow, a little darker</button></div><a href="glow_MeteorFalls_1F_1R_A.jpg"><img src="glow_MeteorFalls_1F_1R_A.jpg" alt="Meteor Falls 1F, option A" loading="lazy"></a></div>
+<div class="item"><h3>Under water, Route 105</h3><div class="tabs" data-set="glow_Underwater_Route105"><button data-o="A" class="on">A - today</button><button data-o="B">B - no glow</button><button data-o="C">C - no glow, a bit darker</button><button data-o="D">D - a little glow, a little darker</button></div><a href="glow_Underwater_Route105_A.jpg"><img src="glow_Underwater_Route105_A.jpg" alt="Under water, Route 105, option A" loading="lazy"></a></div>
+<div class="item"><h3>Magma Hideout 1F</h3><div class="tabs" data-set="glow_MagmaHideout_1F"><button data-o="A" class="on">A - today</button><button data-o="B">B - no glow</button><button data-o="C">C - no glow, a bit darker</button><button data-o="D">D - a little glow, a little darker</button></div><a href="glow_MagmaHideout_1F_A.jpg"><img src="glow_MagmaHideout_1F_A.jpg" alt="Magma Hideout 1F, option A" loading="lazy"></a></div>
+<div class="item"><h3>Victory Road 1F (you didn&#39;t mark this one - to show what a change for every cave would do)</h3><div class="tabs" data-set="glow_VictoryRoad_1F"><button data-o="A" class="on">A - today</button><button data-o="B">B - no glow</button><button data-o="C">C - no glow, a bit darker</button><button data-o="D">D - a little glow, a little darker</button></div><a href="glow_VictoryRoad_1F_A.jpg"><img src="glow_VictoryRoad_1F_A.jpg" alt="Victory Road 1F (you didn&#39;t mark this one - to show what a change for every cave would do), option A" loading="lazy"></a></div>
+</div></div></div>
+<div class="band"><div class="wrap"><h2>2. The floor under the woods</h2><div class="grid">
+<div class="item"><h3>Littleroot Town</h3><div class="tabs" data-set="wood_LittlerootTown"><button data-o="A" class="on">A - today (leaves)</button><button data-o="B">B - ground under the trees</button></div><a href="wood_LittlerootTown_A.jpg"><img src="wood_LittlerootTown_A.jpg" alt="Littleroot Town, option A" loading="lazy"></a></div>
+<div class="item"><h3>Route 102</h3><div class="tabs" data-set="wood_Route102"><button data-o="A" class="on">A - today (leaves)</button><button data-o="B">B - ground under the trees</button></div><a href="wood_Route102_A.jpg"><img src="wood_Route102_A.jpg" alt="Route 102, option A" loading="lazy"></a></div>
+<div class="item"><h3>Rustboro City</h3><div class="tabs" data-set="wood_RustboroCity"><button data-o="A" class="on">A - today (leaves)</button><button data-o="B">B - ground under the trees</button></div><a href="wood_RustboroCity_A.jpg"><img src="wood_RustboroCity_A.jpg" alt="Rustboro City, option A" loading="lazy"></a></div>
+<div class="item"><h3>Route 116</h3><div class="tabs" data-set="wood_Route116"><button data-o="A" class="on">A - today (leaves)</button><button data-o="B">B - ground under the trees</button></div><a href="wood_Route116_A.jpg"><img src="wood_Route116_A.jpg" alt="Route 116, option A" loading="lazy"></a></div>
+<div class="item"><h3>Route 121</h3><div class="tabs" data-set="wood_Route121"><button data-o="A" class="on">A - today (leaves)</button><button data-o="B">B - ground under the trees</button></div><a href="wood_Route121_A.jpg"><img src="wood_Route121_A.jpg" alt="Route 121, option A" loading="lazy"></a></div>
+</div></div></div>
+<script>
+for (const t of document.querySelectorAll('.tabs')) {
+  t.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    for (const x of t.querySelectorAll('button')) x.classList.toggle('on', x === b);
+    const src = t.dataset.set + '_' + b.dataset.o + '.jpg';
+    const img = t.parentElement.querySelector('img'); img.src = src; img.parentElement.href = src;
+    img.alt = img.alt.replace(/option [A-D]$/, 'option ' + b.dataset.o);
+  });
+}
+</script>
+</body></html>
