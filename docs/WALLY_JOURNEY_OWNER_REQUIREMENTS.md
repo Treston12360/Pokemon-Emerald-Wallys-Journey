@@ -720,3 +720,14 @@ These are **wishlist items, not claims of implementation**. Adapt the design pri
   cottage), **the town props** (signs, statues, bollards, small bushes, Two Island's stalls, Cerulean's bridge
   sides, Celadon's fountain) and **the mountains**, with the Hoenn-style edges (offered as "I'll use the
   Hoenn-style edges unless you pick flush": he did not pick flush).
+- 2026-12-10 (owner, from in-game pictures of the route buildings and the town props in 3D, and of Nugget Bridge's
+  walkway and the pieces Emerald 3DS has no model for): **"Push it"** (the mountains, signs, route buildings,
+  town props and the two PC renderer fixes). Nugget Bridge's walkway (Cerulean 21-25 x 0-4, Route 24 9-13 x
+  17-39), drawn raised with steps but walked at the ground's level in the game data: **"Raise the whole deck"** -
+  like Route 110's cycling road, the player lifted onto it, the steps real. The statues at Indigo Plateau and
+  Route 23, Vermilion's dock lights and gate, Indigo's stair pillars and arches: **"Stand them up, pictures
+  first"** - each built like the closest Emerald 3DS piece, shown to him before it is final. The fountain jets
+  (Celadon's, and Rustboro's in Hoenn), still in 3D because the PC renderer never animates model textures:
+  **"Make them move"**. And, by voice, the rule behind all of it: "We checked all the things that we decided to
+  be 3D in Hoenn, and kind of used that to determine what we'd want to be 3D. Because in Hoenn, the fence posts
+  and mailboxes were already 3D" - what stands in Kanto follows what stands in Hoenn.
