@@ -2584,3 +2584,5 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
 - 2026-12-09 19:19 (Project Prism) Brennan, day-35 review: "overlook". Cameraman boxes (from behind): the rod across his
   head to the right "this needs fixed"; "hand not holding camera in this frame"; note on the side view "i like the second
   photo of how he holds the camera up".
+- 2026-12-09 19:27 (Project Prism) Brennan, day-36 review: "overlook" - note on the Cameraman close-up "this looks fine",
+  no red boxes. The Cameraman is done; every people/player overworld sprite he has boxed is finished.

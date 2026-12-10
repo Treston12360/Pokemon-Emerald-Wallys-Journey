@@ -707,3 +707,7 @@ own Gen 4/5-style art), asked whether the back pictures stay Showdown's (picture
 - 2026-12-09 round (day-35 boxes): Cameraman from behind - the rod only over the camera (2 past it on the left), the
   rest of his head back as it was; raise_arm_n: left hand up under the camera (ARM_N), the hanging hand cleared. Side
   view kept (he likes it). Test t_d33.txt.
+- 2026-12-09 19:27: day-36 review "this looks fine", no boxes - the Cameraman is done. All 235 people/player overworld
+  sprites are finished as far as Brennan's reviews go (the other 10 of the day-33 audit list stay, his answer "C";
+  original overworld Pokemon, decorations and world objects stay, day-30 answer "C"). Left in the plan: P6b missing
+  ones again, P7 full check -> Brennan's OK -> merge.
