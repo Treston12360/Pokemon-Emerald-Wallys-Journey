@@ -80,3 +80,10 @@ hedges). Details and the generator changes: docs/KANTO_TASKS.md K7. Made and spl
 Check one kind: `KANTO_ONLY=1 KANTO_INTERIORS=0 gen_voxel_buildings.py --only kanto_gym --verify --preview DIR`
 (every kind must print `exact: wrong=0 missing=0 extra=0  texel density: 0 bad`; with no `--only` the run also
 fails on Hoenn's room allowances it did not build and on the box fallbacks, which are never exact).
+
+## Kanto's signs (Project ARIA K7, 2026-12-09, session 019khs4X)
+signposts.bin's Kanto records were made when layouts.json numbered Kanto's layouts otherwise (signs on the wrong
+maps). Kanto's records are made again and only they are swapped:
+    cd 3ds_port/scripts && python3 -c "import gen_voxel_sign_masks as g; g.OUT = 'DONOR'; g.main()"
+    python3 tools/voxel3ds/splice_signs_kanto.py pc_data/voxel/signposts.bin DONOR OUT   (Hoenn byte for byte)
+Whoever renumbers layouts (a new layout before Kanto's in layouts.json) must run it again.

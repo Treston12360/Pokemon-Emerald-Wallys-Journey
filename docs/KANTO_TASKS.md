@@ -160,13 +160,16 @@ Owner's handoff list for the Kanto expansion. To hand work to any AI, say:
         `KANTO_ONLY=1 KANTO_INTERIORS=0 gen_voxel_buildings.py --output DONOR` (35 s; `--verify` lists every model
         but also fails on the Hoenn rooms' lint allowances, which KANTO_ONLY does not build, and on the box
         fallbacks, which are never exact), then `splice_kanto.py pc_data/voxel/buildings.bin DONOR OUT`: 59 outdoor
-        layouts, 1287 placements. Not modelled yet (no building, no fence): signs, statues, bollards, small bushes
+        layouts, 1287 placements. Not modelled yet (no building, no fence): statues, bollards, small bushes
         and cut trees, Two Island's market stalls, Cerulean's bridge sides, Celadon's fountain.
-        **Found, not fixed (2026-12-09):** `pc_data/voxel/signposts.bin` (signs standing as cards; Nov 13, made before
-        the generators read FireRed's attributes) holds 250 Kanto sign cells; `gen_voxel_sign_masks.py` with the
-        FireRed reader finds 142, only 102 of them the same. The old file has cells in rooms and caves where no sign is
-        (Cinnabar Lab's experiment room 9, Seafoam B3F 10, Silph Co.'s elevator 3, the Dojo 2...). Its Hoenn cells
-        differ too (292 old, 329 now, 290 shared), so only Kanto's records should be swapped. Look in 3D first.
+        **Signs (2026-12-09, fixed):** `pc_data/voxel/signposts.bin` (the signs the game stands as cards; Nov 13)
+        was made when layouts.json numbered Kanto's layouts otherwise: its 250 Kanto records stood other maps' signs
+        on wrong maps (27 on Route 23, which has one sign; 8 in Seafoam B3F; cells in Cinnabar Lab's rooms, Silph
+        Co.'s elevator, the Dojo) and left most real signs flat (Saffron's, Cerulean's Gym sign). Emerald 3DS's
+        `gen_voxel_sign_masks.py` run on this repo finds 142 Kanto signs; only Kanto's records are swapped
+        (`tools/voxel3ds/splice_signs_kanto.py`: Hoenn's 292 byte for byte - a fresh run differs from them: 329
+        found, 290 shared). Tested in Wine 3D: Cerulean (the Gym sign stands), Saffron, Route 23 (its one sign),
+        Route 25.
         The generator also reads the built .4bpp/.gbapal under build/assets and FireRed's shared tile graphics
         (`dump_region_art._load_graphics`; before this every Kanto texel came out empty).
         Made with `KANTO_ONLY=1 python3 gen_voxel_buildings.py --output DONOR` and spliced into
