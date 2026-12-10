@@ -711,3 +711,9 @@ own Gen 4/5-style art), asked whether the back pictures stay Showdown's (picture
   sprites are finished as far as Brennan's reviews go (the other 10 of the day-33 audit list stay, his answer "C";
   original overworld Pokemon, decorations and world objects stay, day-30 answer "C"). Left in the plan: P6b missing
   ones again, P7 full check -> Brennan's OK -> merge.
+- 2026-12-09 P6b status (day-37 review): done since the day-3 list - all 158 trainer battle pictures (swimming female
+  triathlete, cool couple, copycat), Ethan/Lyra field move, Red/Leaf full sets, Brendan/May/Red/Leaf Acro Bike,
+  watering, decorating, Archie/Steven overworld sets (credited); Florian/Juliana/Leaf/Victor/Gloria out of the Outfit
+  Case. Still missing (Prism_OwGfxInfo NULL -> today's): the PRISM_OW_SET outfits' acro bike, watering, decorating;
+  Calem's surfing, field move; Serena's mach bike, surfing, field move. Battle backs: Brendan, May, Ethan use the game's
+  own (no p~ file). Sheets: /home/claude/scratch/miss37.py (not in repo).

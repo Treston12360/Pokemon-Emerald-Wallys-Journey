@@ -2586,3 +2586,7 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   photo of how he holds the camera up".
 - 2026-12-09 19:27 (Project Prism) Brennan, day-36 review: "overlook" - note on the Cameraman close-up "this looks fine",
   no red boxes. The Cameraman is done; every people/player overworld sprite he has boxed is finished.
+- 2026-12-09 19:29 (Project Prism) Brennan: "show me them in a review so i can see the missing sprites" (the P6b missing
+  ones). Day-37 review: still missing a Black-White version (today's shows) - Acro Bike, watering, decorating for Ethan,
+  Lyra, Lucas, Dawn, Hilbert, Hilda, Nate, Rosa, Elio, Selene; plus surfing and field move for Calem; plus Mach Bike,
+  surfing and field move for Serena. Asked: build them all from each outfit's Black-White frames / only boxed / leave.
