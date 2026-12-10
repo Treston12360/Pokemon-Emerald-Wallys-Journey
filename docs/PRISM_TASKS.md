@@ -855,3 +855,13 @@ test plans and notes, unsaved code changes. Start with its README.md.
 - 2026-12-10 12:51 (day-49 answers): medium "C" -> PRISM_BACK_BIG 130 (he saw no difference between A/B/C - they are
   close: Butterfree's longer side ~64/65/66 game px); doubles "A" -> PRISM_BACK_DOUBLE_MIN 0.75 (as it was).
   Full battle check again: 0 missing. Review day 50 (merge question): 4158b283-3e81-4b29-9ef5-25d35418d0c8.
+- 2026-12-10 13:3x ANIMATION TEST (nothing in the game changed): today Gen 1-5 animate (Showdown gen5 GIFs), Gen 6-9 and
+  most forms are stills with the breathing. Sources found, both reachable through git (github.com/PokeAPI/sprites,
+  sparse checkout; play.pokemonshowdown.com itself is blocked here): A = sprites/pokemon/versions/generation-v/
+  black-white/animated (+back/) = Showdown "gen5ani": real BW for Gen 1-5, Smogon fan animations for Gen 6-9 (fronts
+  ~all animated, backs: Gen 6 64/72, Gen 9 92/120 with >=8 frames); B = sprites/pokemon/other/showdown (+back/) =
+  Showdown "ani", the 3D games' models (X/Y-S/V) for Gen 1-9 (Gen 9 106/120). Files by national dex number (forms
+  10001+). Test: 10 Pokemon (Greninja, Talonflame, Sylveon, Decidueye, Mimikyu, Corviknight, Dragapult, Sprigatito,
+  Gholdengo, Koraidon) packed with bw_pack.py into copies of gen5 (scratch gen5_A / gen5_B, canvases cropped to the
+  frames' union), battle filmed at 1280x720, 30 fps -> review day 51 video (53a225d5-9125-4b49-a4d8-1b5df66a87ce).
+  B needs its own back size (Corviknight's back flaps so high it is pulled under the text box). Waiting for his pick.

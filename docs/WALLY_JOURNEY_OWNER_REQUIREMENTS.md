@@ -2661,3 +2661,8 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   need to stay medium not be small.").
 - 2026-12-10 12:51 (Project Prism) Brennan: "Overlook review" Day-49 review: medium size "C" - "All 3 choices look
   exactly the same to me lol"; double battles "A" (at least 3/4 of its size).
+- 2026-12-10 13:30 (Project Prism) Brennan: "Do all pokemon have animations like in the games?" 13:33: "I want to see
+  how we could get animations from all other games for all other pokemon, this will be a test just to see what they look
+  like. I think you can search to find the packs for all animations for all pokemon find them for me and show me what
+  they look like in small videos." 13:38: "Look into how pokemon showdown does all generations. I believe they do
+  animations for all pokemon"
