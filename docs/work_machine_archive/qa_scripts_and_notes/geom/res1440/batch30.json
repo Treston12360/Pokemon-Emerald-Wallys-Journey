@@ -1,0 +1,5309 @@
+{
+"batch": 30,
+"version_1080": [
+3
+],
+"pictures_1440": 40,
+"pictures_1080": 40,
+"only_1440": [],
+"only_1080": [],
+"new": [
+{
+"shot": "EverGrandeCity_ChampionsRoom_00",
+"kind": "hole",
+"box": [
+2042,
+940,
+2043,
+941
+],
+"gap_px": 1,
+"home": "16_4",
+"samples": [
+{
+"box": [
+2042,
+940,
+2043,
+941
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 116,
+"centre_px": [
+2049.5,
+947.5
+],
+"border": [
+{
+"source": "16_4.page0",
+"kind": "ground",
+"samples": 35,
+"cells": [
+"13,4"
+],
+"heights": [
+0.42,
+0.83
+]
+}
+],
+"gap": null,
+"los_point_home": [
+13.068,
+1.059,
+4.283
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 16_4.page0 (ground, cells 13,4, height 0.42/0.83).",
+"crop": "/home/claude/qa/geom/crops/res1440/b30_EverGrandeCity_ChampionsRoom_00_hole_2042_940.png",
+"batch": 30,
+"at_1080": {
+"px": 1537.1,
+"py": 710.6,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1530,
+704,
+1534,
+707
+],
+"game": {
+"sub": 2,
+"empty_samples": 62,
+"samples": 80,
+"pixels_half_empty": 16
+},
+"fine": {
+"sub": 6,
+"empty_samples": 551,
+"samples": 720,
+"pixels_half_empty": 15
+}
+}
+},
+{
+"shot": "EverGrandeCity_ChampionsRoom_00",
+"kind": "hole",
+"box": [
+1852,
+735,
+1853,
+736
+],
+"gap_px": 1,
+"home": "16_4",
+"samples": [
+{
+"box": [
+1852,
+735,
+1853,
+736
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 110,
+"centre_px": [
+1859.5,
+742.5
+],
+"border": [
+{
+"source": "16_4.page0",
+"kind": "ground",
+"samples": 33,
+"cells": [
+"12,1"
+],
+"heights": [
+0.42,
+0.83
+]
+}
+],
+"gap": null,
+"los_point_home": [
+12.075,
+0.787,
+1.275
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 16_4.page0 (ground, cells 12,1, height 0.42/0.83).",
+"crop": "/home/claude/qa/geom/crops/res1440/b30_EverGrandeCity_ChampionsRoom_00_hole_1852_735.png",
+"batch": 30,
+"at_1080": {
+"px": 1394.6,
+"py": 556.9,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1388,
+550,
+1391,
+553
+],
+"game": {
+"sub": 2,
+"empty_samples": 45,
+"samples": 64,
+"pixels_half_empty": 12
+},
+"fine": {
+"sub": 6,
+"empty_samples": 413,
+"samples": 576,
+"pixels_half_empty": 12
+}
+}
+},
+{
+"shot": "EverGrandeCity_ChampionsRoom_00",
+"kind": "hole",
+"box": [
+1251,
+662,
+1252,
+663
+],
+"gap_px": 1,
+"home": "16_4",
+"samples": [
+{
+"box": [
+1251,
+662,
+1252,
+663
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 182,
+"centre_px": [
+1245.5,
+669.5
+],
+"border": [
+{
+"source": "belt",
+"kind": "belt ground",
+"samples": 14,
+"cells": [
+"6,3"
+],
+"heights": [
+4.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+6.231,
+3.923,
+4.062
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by belt (belt ground, cells 6,3, height 4).",
+"crop": "/home/claude/qa/geom/crops/res1440/b30_EverGrandeCity_ChampionsRoom_00_hole_1251_662.png",
+"batch": 30,
+"at_1080": {
+"px": 934.1,
+"py": 502.1,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+937,
+495,
+940,
+499
+],
+"game": {
+"sub": 2,
+"empty_samples": 80,
+"samples": 80,
+"pixels_half_empty": 20
+},
+"fine": {
+"sub": 6,
+"empty_samples": 720,
+"samples": 720,
+"pixels_half_empty": 20
+}
+}
+},
+{
+"shot": "EverGrandeCity_DrakesRoom_00",
+"kind": "hole",
+"box": [
+1951,
+662,
+1952,
+663
+],
+"gap_px": 1,
+"home": "16_3",
+"samples": [
+{
+"box": [
+1951,
+662,
+1952,
+663
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 116,
+"centre_px": [
+1958.5,
+669.5
+],
+"border": [
+{
+"source": "16_3.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"8,2"
+],
+"heights": [
+0.62
+]
+}
+],
+"gap": null,
+"los_point_home": [
+13.078,
+1.503,
+2.03
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 16_3.models (model, cells 8,2, height 0.62).",
+"crop": "/home/claude/qa/geom/crops/res1440/b30_EverGrandeCity_DrakesRoom_00_hole_1951_662.png",
+"batch": 30,
+"at_1080": {
+"px": 1468.8,
+"py": 502.2,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1462,
+495,
+1465,
+499
+],
+"game": {
+"sub": 2,
+"empty_samples": 59,
+"samples": 80,
+"pixels_half_empty": 16
+},
+"fine": {
+"sub": 6,
+"empty_samples": 530,
+"samples": 720,
+"pixels_half_empty": 14
+}
+}
+},
+{
+"shot": "EverGrandeCity_GlaciasRoom_00",
+"kind": "hole",
+"box": [
+1951,
+662,
+1952,
+663
+],
+"gap_px": 1,
+"home": "16_2",
+"samples": [
+{
+"box": [
+1951,
+662,
+1952,
+663
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 116,
+"centre_px": [
+1958.5,
+669.5
+],
+"border": [
+{
+"source": "16_2.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"8,2"
+],
+"heights": [
+0.62
+]
+}
+],
+"gap": null,
+"los_point_home": [
+13.078,
+1.503,
+2.03
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 16_2.models (model, cells 8,2, height 0.62).",
+"crop": "/home/claude/qa/geom/crops/res1440/b30_EverGrandeCity_GlaciasRoom_00_hole_1951_662.png",
+"batch": 30,
+"at_1080": {
+"px": 1468.8,
+"py": 502.2,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1462,
+495,
+1465,
+499
+],
+"game": {
+"sub": 2,
+"empty_samples": 59,
+"samples": 80,
+"pixels_half_empty": 16
+},
+"fine": {
+"sub": 6,
+"empty_samples": 530,
+"samples": 720,
+"pixels_half_empty": 14
+}
+}
+},
+{
+"shot": "EverGrandeCity_Hall4_00",
+"kind": "hole",
+"box": [
+1784,
+657,
+1785,
+658
+],
+"gap_px": 1,
+"home": "16_8",
+"samples": [
+{
+"box": [
+1784,
+657,
+1785,
+658
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 107,
+"centre_px": [
+1791.5,
+651.5
+],
+"border": [
+{
+"source": "16_8.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"11,9"
+],
+"heights": [
+2.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+11.086,
+3.031,
+9.449
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 16_8.models (model, cells 11,9, height 2.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b30_EverGrandeCity_Hall4_00_hole_1784_657.png",
+"batch": 30,
+"at_1080": {
+"px": 1343.6,
+"py": 488.7,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1337,
+491,
+1340,
+495
+],
+"game": {
+"sub": 2,
+"empty_samples": 55,
+"samples": 80,
+"pixels_half_empty": 14
+},
+"fine": {
+"sub": 6,
+"empty_samples": 491,
+"samples": 720,
+"pixels_half_empty": 13
+}
+}
+},
+{
+"shot": "EverGrandeCity_Hall4_01",
+"kind": "hole",
+"box": [
+1790,
+679,
+1791,
+680
+],
+"gap_px": 1,
+"home": "16_8",
+"samples": [
+{
+"box": [
+1790,
+679,
+1791,
+680
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 107,
+"centre_px": [
+1797.5,
+673.5
+],
+"border": [
+{
+"source": "16_8.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"11,28"
+],
+"heights": [
+2.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+11.085,
+3.031,
+28.831
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 16_8.models (model, cells 11,28, height 2.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b30_EverGrandeCity_Hall4_01_hole_1790_679.png",
+"batch": 30,
+"at_1080": {
+"px": 1348.1,
+"py": 505.1,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1341,
+508,
+1345,
+511
+],
+"game": {
+"sub": 2,
+"empty_samples": 52,
+"samples": 80,
+"pixels_half_empty": 14
+},
+"fine": {
+"sub": 6,
+"empty_samples": 466,
+"samples": 720,
+"pixels_half_empty": 13
+}
+}
+},
+{
+"shot": "EverGrandeCity_Hall4_01",
+"kind": "hole",
+"box": [
+1784,
+657,
+1785,
+658
+],
+"gap_px": 1,
+"home": "16_8",
+"samples": [
+{
+"box": [
+1784,
+657,
+1785,
+658
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 107,
+"centre_px": [
+1791.5,
+651.5
+],
+"border": [
+{
+"source": "16_8.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"11,28"
+],
+"heights": [
+2.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+11.086,
+3.031,
+28.449
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 16_8.models (model, cells 11,28, height 2.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b30_EverGrandeCity_Hall4_01_hole_1784_657.png",
+"batch": 30,
+"at_1080": {
+"px": 1343.6,
+"py": 488.7,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1337,
+491,
+1340,
+495
+],
+"game": {
+"sub": 2,
+"empty_samples": 55,
+"samples": 80,
+"pixels_half_empty": 14
+},
+"fine": {
+"sub": 6,
+"empty_samples": 491,
+"samples": 720,
+"pixels_half_empty": 13
+}
+}
+},
+{
+"shot": "EverGrandeCity_Hall4_01",
+"kind": "hole",
+"box": [
+1778,
+635,
+1779,
+636
+],
+"gap_px": 1,
+"home": "16_8",
+"samples": [
+{
+"box": [
+1778,
+635,
+1779,
+636
+],
+"samples_per_px": 1,
+"empty_samples": 3,
+"empty_pixels": 3,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 106,
+"centre_px": [
+1785.5,
+629.5
+],
+"border": [
+{
+"source": "16_8.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"11,27",
+"11,28"
+],
+"heights": [
+2.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+11.087,
+3.031,
+28.057
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 3 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 16_8.models (model, cells 11,27 11,28, height 2.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b30_EverGrandeCity_Hall4_01_hole_1778_635.png",
+"batch": 30,
+"at_1080": {
+"px": 1339.1,
+"py": 472.2,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1332,
+475,
+1336,
+478
+],
+"game": {
+"sub": 2,
+"empty_samples": 51,
+"samples": 80,
+"pixels_half_empty": 14
+},
+"fine": {
+"sub": 6,
+"empty_samples": 463,
+"samples": 720,
+"pixels_half_empty": 13
+}
+}
+},
+{
+"shot": "EverGrandeCity_Hall4_01",
+"kind": "hole",
+"box": [
+1694,
+326,
+1695,
+327
+],
+"gap_px": 1,
+"home": "16_8",
+"samples": [
+{
+"box": [
+1694,
+326,
+1695,
+327
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 107,
+"centre_px": [
+1701.5,
+320.5
+],
+"border": [
+{
+"source": "16_8.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"11,21"
+],
+"heights": [
+1.67,
+2.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+11.105,
+3.038,
+21.356
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 16_8.models (model, cells 11,21, height 1.67/2.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b30_EverGrandeCity_Hall4_01_hole_1694_326.png",
+"batch": 30,
+"at_1080": {
+"px": 1276.1,
+"py": 240.4,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1269,
+243,
+1273,
+247
+],
+"game": {
+"sub": 2,
+"empty_samples": 64,
+"samples": 100,
+"pixels_half_empty": 17
+},
+"fine": {
+"sub": 6,
+"empty_samples": 574,
+"samples": 900,
+"pixels_half_empty": 16
+}
+}
+},
+{
+"shot": "EverGrandeCity_Hall4_01",
+"kind": "hole",
+"box": [
+1692,
+319,
+1693,
+320
+],
+"gap_px": 1,
+"home": "16_8",
+"samples": [
+{
+"box": [
+1692,
+319,
+1693,
+320
+],
+"samples_per_px": 1,
+"empty_samples": 3,
+"empty_pixels": 3,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 106,
+"centre_px": [
+1699.5,
+313.5
+],
+"border": [
+{
+"source": "16_8.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"11,20",
+"11,21"
+],
+"heights": [
+2.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+11.105,
+3.038,
+21.171
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 3 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 16_8.models (model, cells 11,20 11,21, height 2.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b30_EverGrandeCity_Hall4_01_hole_1692_319.png",
+"batch": 30,
+"at_1080": {
+"px": 1274.6,
+"py": 235.1,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1268,
+238,
+1271,
+241
+],
+"game": {
+"sub": 2,
+"empty_samples": 43,
+"samples": 64,
+"pixels_half_empty": 11
+},
+"fine": {
+"sub": 6,
+"empty_samples": 387,
+"samples": 576,
+"pixels_half_empty": 11
+}
+}
+},
+{
+"shot": "EverGrandeCity_PhoebesRoom_00",
+"kind": "hole",
+"box": [
+1951,
+662,
+1952,
+663
+],
+"gap_px": 1,
+"home": "16_1",
+"samples": [
+{
+"box": [
+1951,
+662,
+1952,
+663
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 116,
+"centre_px": [
+1958.5,
+669.5
+],
+"border": [
+{
+"source": "16_1.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"8,2"
+],
+"heights": [
+0.62
+]
+}
+],
+"gap": null,
+"los_point_home": [
+13.078,
+1.503,
+2.03
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 16_1.models (model, cells 8,2, height 0.62).",
+"crop": "/home/claude/qa/geom/crops/res1440/b30_EverGrandeCity_PhoebesRoom_00_hole_1951_662.png",
+"batch": 30,
+"at_1080": {
+"px": 1468.8,
+"py": 502.2,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1462,
+495,
+1465,
+499
+],
+"game": {
+"sub": 2,
+"empty_samples": 59,
+"samples": 80,
+"pixels_half_empty": 16
+},
+"fine": {
+"sub": 6,
+"empty_samples": 530,
+"samples": 720,
+"pixels_half_empty": 14
+}
+}
+},
+{
+"shot": "EverGrandeCity_SidneysRoom_00",
+"kind": "hole",
+"box": [
+1951,
+662,
+1952,
+663
+],
+"gap_px": 1,
+"home": "16_0",
+"samples": [
+{
+"box": [
+1951,
+662,
+1952,
+663
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 116,
+"centre_px": [
+1958.5,
+669.5
+],
+"border": [
+{
+"source": "16_0.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"8,2"
+],
+"heights": [
+0.62
+]
+}
+],
+"gap": null,
+"los_point_home": [
+13.078,
+1.503,
+2.03
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 16_0.models (model, cells 8,2, height 0.62).",
+"crop": "/home/claude/qa/geom/crops/res1440/b30_EverGrandeCity_SidneysRoom_00_hole_1951_662.png",
+"batch": 30,
+"at_1080": {
+"px": 1468.8,
+"py": 502.2,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1462,
+495,
+1465,
+499
+],
+"game": {
+"sub": 2,
+"empty_samples": 59,
+"samples": 80,
+"pixels_half_empty": 16
+},
+"fine": {
+"sub": 6,
+"empty_samples": 530,
+"samples": 720,
+"pixels_half_empty": 14
+}
+}
+},
+{
+"shot": "Route104_MrBrineysHouse_00",
+"kind": "hole",
+"box": [
+1873,
+605,
+1874,
+606
+],
+"gap_px": 1,
+"home": "17_0",
+"samples": [
+{
+"box": [
+1873,
+605,
+1874,
+606
+],
+"samples_per_px": 1,
+"empty_samples": 3,
+"empty_pixels": 3,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 105,
+"centre_px": [
+1880.5,
+599.5
+],
+"border": [
+{
+"source": "17_0.models",
+"kind": "model",
+"samples": 37,
+"cells": [
+"12,4"
+],
+"heights": [
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+12.071,
+2.031,
+4.681
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 3 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 17_0.models (model, cells 12,4, height 1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b30_Route104_MrBrineysHouse_00_hole_1873_605.png",
+"batch": 30,
+"at_1080": {
+"px": 1410.4,
+"py": 449.6,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1403,
+452,
+1407,
+456
+],
+"game": {
+"sub": 2,
+"empty_samples": 55,
+"samples": 100,
+"pixels_half_empty": 15
+},
+"fine": {
+"sub": 6,
+"empty_samples": 505,
+"samples": 900,
+"pixels_half_empty": 13
+}
+}
+},
+{
+"shot": "Route110_TrickHouseEntrance_00",
+"kind": "hole",
+"box": [
+1779,
+657,
+1780,
+658
+],
+"gap_px": 1,
+"home": "29_0",
+"samples": [
+{
+"box": [
+1779,
+657,
+1780,
+658
+],
+"samples_per_px": 1,
+"empty_samples": 2,
+"empty_pixels": 2,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 103,
+"centre_px": [
+1786.5,
+651.5
+],
+"border": [
+{
+"source": "29_0.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"12,5"
+],
+"heights": [
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+12.069,
+2.025,
+5.452
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 29_0.models (model, cells 12,5, height 1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b30_Route110_TrickHouseEntrance_00_hole_1779_657.png",
+"batch": 30,
+"at_1080": {
+"px": 1339.9,
+"py": 488.6,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1333,
+491,
+1336,
+495
+],
+"game": {
+"sub": 2,
+"empty_samples": 45,
+"samples": 80,
+"pixels_half_empty": 12
+},
+"fine": {
+"sub": 6,
+"empty_samples": 401,
+"samples": 720,
+"pixels_half_empty": 12
+}
+}
+},
+{
+"shot": "Route110_TrickHouseEntrance_00",
+"kind": "hole",
+"box": [
+1767,
+612,
+1768,
+613
+],
+"gap_px": 1,
+"home": "29_0",
+"samples": [
+{
+"box": [
+1767,
+612,
+1768,
+613
+],
+"samples_per_px": 1,
+"empty_samples": 3,
+"empty_pixels": 3,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 104,
+"centre_px": [
+1774.5,
+606.5
+],
+"border": [
+{
+"source": "29_0.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"12,4"
+],
+"heights": [
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+12.071,
+2.026,
+4.782
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 3 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 29_0.models (model, cells 12,4, height 1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b30_Route110_TrickHouseEntrance_00_hole_1767_612.png",
+"batch": 30,
+"at_1080": {
+"px": 1330.9,
+"py": 454.9,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1324,
+458,
+1327,
+461
+],
+"game": {
+"sub": 2,
+"empty_samples": 36,
+"samples": 64,
+"pixels_half_empty": 10
+},
+"fine": {
+"sub": 6,
+"empty_samples": 325,
+"samples": 576,
+"pixels_half_empty": 9
+}
+}
+},
+{
+"shot": "Route110_TrickHouseEntrance_00",
+"kind": "hole",
+"box": [
+1766,
+608,
+1767,
+609
+],
+"gap_px": 1,
+"home": "29_0",
+"samples": [
+{
+"box": [
+1766,
+608,
+1767,
+609
+],
+"samples_per_px": 1,
+"empty_samples": 3,
+"empty_pixels": 3,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 105,
+"centre_px": [
+1773.5,
+602.5
+],
+"border": [
+{
+"source": "29_0.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"12,4"
+],
+"heights": [
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+12.072,
+2.026,
+4.721
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 3 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 29_0.models (model, cells 12,4, height 1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b30_Route110_TrickHouseEntrance_00_hole_1766_608.png",
+"batch": 30,
+"at_1080": {
+"px": 1330.1,
+"py": 451.9,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1323,
+455,
+1327,
+458
+],
+"game": {
+"sub": 2,
+"empty_samples": 49,
+"samples": 80,
+"pixels_half_empty": 13
+},
+"fine": {
+"sub": 6,
+"empty_samples": 441,
+"samples": 720,
+"pixels_half_empty": 12
+}
+}
+},
+{
+"shot": "Route110_TrickHouseEntrance_00",
+"kind": "hole",
+"box": [
+1758,
+578,
+1759,
+579
+],
+"gap_px": 1,
+"home": "29_0",
+"samples": [
+{
+"box": [
+1758,
+578,
+1759,
+579
+],
+"samples_per_px": 1,
+"empty_samples": 3,
+"empty_pixels": 3,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 106,
+"centre_px": [
+1765.5,
+572.5
+],
+"border": [
+{
+"source": "29_0.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"12,4"
+],
+"heights": [
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+12.074,
+2.027,
+4.253
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 3 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 29_0.models (model, cells 12,4, height 1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b30_Route110_TrickHouseEntrance_00_hole_1758_578.png",
+"batch": 30,
+"at_1080": {
+"px": 1324.1,
+"py": 429.3,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1317,
+432,
+1321,
+436
+],
+"game": {
+"sub": 2,
+"empty_samples": 62,
+"samples": 100,
+"pixels_half_empty": 17
+},
+"fine": {
+"sub": 6,
+"empty_samples": 563,
+"samples": 900,
+"pixels_half_empty": 16
+}
+}
+},
+{
+"shot": "Route110_TrickHouseEntrance_00",
+"kind": "hole",
+"box": [
+1752,
+556,
+1753,
+557
+],
+"gap_px": 1,
+"home": "29_0",
+"samples": [
+{
+"box": [
+1752,
+556,
+1753,
+557
+],
+"samples_per_px": 1,
+"empty_samples": 3,
+"empty_pixels": 3,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 105,
+"centre_px": [
+1759.5,
+550.5
+],
+"border": [
+{
+"source": "29_0.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"12,3",
+"12,4"
+],
+"heights": [
+0.67,
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+12.074,
+2.027,
+3.9
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 3 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 29_0.models (model, cells 12,3 12,4, height 0.67/1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b30_Route110_TrickHouseEntrance_00_hole_1752_556.png",
+"batch": 30,
+"at_1080": {
+"px": 1319.6,
+"py": 412.9,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1313,
+416,
+1316,
+419
+],
+"game": {
+"sub": 2,
+"empty_samples": 41,
+"samples": 64,
+"pixels_half_empty": 11
+},
+"fine": {
+"sub": 6,
+"empty_samples": 371,
+"samples": 576,
+"pixels_half_empty": 10
+}
+}
+},
+{
+"shot": "Route110_TrickHouseEntrance_00",
+"kind": "hole",
+"box": [
+1744,
+526,
+1745,
+527
+],
+"gap_px": 1,
+"home": "29_0",
+"samples": [
+{
+"box": [
+1744,
+526,
+1745,
+527
+],
+"samples_per_px": 1,
+"empty_samples": 3,
+"empty_pixels": 3,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 106,
+"centre_px": [
+1751.5,
+520.5
+],
+"border": [
+{
+"source": "29_0.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"12,3"
+],
+"heights": [
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+12.076,
+2.027,
+3.404
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 3 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 29_0.models (model, cells 12,3, height 1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b30_Route110_TrickHouseEntrance_00_hole_1744_526.png",
+"batch": 30,
+"at_1080": {
+"px": 1313.6,
+"py": 390.4,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1307,
+393,
+1310,
+397
+],
+"game": {
+"sub": 2,
+"empty_samples": 52,
+"samples": 80,
+"pixels_half_empty": 14
+},
+"fine": {
+"sub": 6,
+"empty_samples": 475,
+"samples": 720,
+"pixels_half_empty": 13
+}
+}
+},
+{
+"shot": "Route110_TrickHouseEntrance_00",
+"kind": "hole",
+"box": [
+1738,
+504,
+1739,
+505
+],
+"gap_px": 1,
+"home": "29_0",
+"samples": [
+{
+"box": [
+1738,
+504,
+1739,
+505
+],
+"samples_per_px": 1,
+"empty_samples": 3,
+"empty_pixels": 3,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 105,
+"centre_px": [
+1745.5,
+498.5
+],
+"border": [
+{
+"source": "29_0.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"12,2",
+"12,3"
+],
+"heights": [
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+12.077,
+2.028,
+3.028
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 3 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 29_0.models (model, cells 12,2 12,3, height 1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b30_Route110_TrickHouseEntrance_00_hole_1738_504.png",
+"batch": 30,
+"at_1080": {
+"px": 1309.1,
+"py": 373.8,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1302,
+377,
+1306,
+380
+],
+"game": {
+"sub": 2,
+"empty_samples": 50,
+"samples": 80,
+"pixels_half_empty": 13
+},
+"fine": {
+"sub": 6,
+"empty_samples": 445,
+"samples": 720,
+"pixels_half_empty": 13
+}
+}
+},
+{
+"shot": "Route110_TrickHouseEntrance_00",
+"kind": "hole",
+"box": [
+1724,
+452,
+1725,
+453
+],
+"gap_px": 1,
+"home": "29_0",
+"samples": [
+{
+"box": [
+1724,
+452,
+1725,
+453
+],
+"samples_per_px": 1,
+"empty_samples": 3,
+"empty_pixels": 3,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 105,
+"centre_px": [
+1731.5,
+446.5
+],
+"border": [
+{
+"source": "29_0.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"12,2",
+"8,2"
+],
+"heights": [
+0.62,
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+12.079,
+2.028,
+2.102
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 3 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 29_0.models (model, cells 12,2 8,2, height 0.62/1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b30_Route110_TrickHouseEntrance_00_hole_1724_452.png",
+"batch": 30,
+"at_1080": {
+"px": 1298.6,
+"py": 334.9,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1292,
+338,
+1295,
+341
+],
+"game": {
+"sub": 2,
+"empty_samples": 42,
+"samples": 64,
+"pixels_half_empty": 11
+},
+"fine": {
+"sub": 6,
+"empty_samples": 374,
+"samples": 576,
+"pixels_half_empty": 10
+}
+}
+},
+{
+"shot": "Route111_OldLadysRestStop_00",
+"kind": "hole",
+"box": [
+1700,
+1022,
+1701,
+1024
+],
+"gap_px": 2,
+"home": "18_1",
+"samples": [
+{
+"box": [
+1700,
+1022,
+1701,
+1024
+],
+"samples_per_px": 1,
+"empty_samples": 6,
+"empty_pixels": 6,
+"box_pixels": 6,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 118,
+"centre_px": [
+1707.5,
+1030.5
+],
+"border": [
+{
+"source": "18_1.models",
+"kind": "model",
+"samples": 31,
+"cells": [
+"10,7",
+"9,7"
+],
+"heights": [
+-0.04,
+0.03,
+0.67,
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+10.058,
+0.027,
+8.052
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 6 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 18_1.models (model, cells 10,7 9,7, height -0.04/0.03/0.67/1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b30_Route111_OldLadysRestStop_00_hole_1700_1022.png",
+"batch": 30,
+"at_1080": {
+"px": 1280.6,
+"py": 772.9,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1274,
+765,
+1277,
+769
+],
+"game": {
+"sub": 2,
+"empty_samples": 57,
+"samples": 80,
+"pixels_half_empty": 15
+},
+"fine": {
+"sub": 6,
+"empty_samples": 519,
+"samples": 720,
+"pixels_half_empty": 15
+}
+}
+},
+{
+"shot": "Route111_OldLadysRestStop_00",
+"kind": "hole",
+"box": [
+1666,
+564,
+1667,
+565
+],
+"gap_px": 1,
+"home": "18_1",
+"samples": [
+{
+"box": [
+1666,
+564,
+1667,
+565
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 107,
+"centre_px": [
+1673.5,
+558.5
+],
+"border": [
+{
+"source": "18_1.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"10,3",
+"10,4"
+],
+"heights": [
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+10.072,
+2.021,
+4.128
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 18_1.models (model, cells 10,3 10,4, height 1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b30_Route111_OldLadysRestStop_00_hole_1666_564.png",
+"batch": 30,
+"at_1080": {
+"px": 1255.1,
+"py": 418.9,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1248,
+422,
+1252,
+425
+],
+"game": {
+"sub": 2,
+"empty_samples": 51,
+"samples": 80,
+"pixels_half_empty": 13
+},
+"fine": {
+"sub": 6,
+"empty_samples": 459,
+"samples": 720,
+"pixels_half_empty": 13
+}
+}
+},
+{
+"shot": "Route111_OldLadysRestStop_00",
+"kind": "hole",
+"box": [
+1662,
+546,
+1663,
+547
+],
+"gap_px": 1,
+"home": "18_1",
+"samples": [
+{
+"box": [
+1662,
+546,
+1663,
+547
+],
+"samples_per_px": 1,
+"empty_samples": 3,
+"empty_pixels": 3,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 106,
+"centre_px": [
+1669.5,
+540.5
+],
+"border": [
+{
+"source": "18_1.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"10,3",
+"10,4"
+],
+"heights": [
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+10.072,
+2.021,
+3.848
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 3 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 18_1.models (model, cells 10,3 10,4, height 1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b30_Route111_OldLadysRestStop_00_hole_1662_546.png",
+"batch": 30,
+"at_1080": {
+"px": 1252.1,
+"py": 405.4,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1245,
+408,
+1249,
+412
+],
+"game": {
+"sub": 2,
+"empty_samples": 63,
+"samples": 100,
+"pixels_half_empty": 17
+},
+"fine": {
+"sub": 6,
+"empty_samples": 567,
+"samples": 900,
+"pixels_half_empty": 16
+}
+}
+},
+{
+"shot": "Route111_OldLadysRestStop_00",
+"kind": "hole",
+"box": [
+1658,
+528,
+1659,
+529
+],
+"gap_px": 1,
+"home": "18_1",
+"samples": [
+{
+"box": [
+1658,
+528,
+1659,
+529
+],
+"samples_per_px": 1,
+"empty_samples": 3,
+"empty_pixels": 3,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 106,
+"centre_px": [
+1665.5,
+522.5
+],
+"border": [
+{
+"source": "18_1.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"10,3"
+],
+"heights": [
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+10.073,
+2.021,
+3.561
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 3 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 18_1.models (model, cells 10,3, height 1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b30_Route111_OldLadysRestStop_00_hole_1658_528.png",
+"batch": 30,
+"at_1080": {
+"px": 1249.2,
+"py": 391.9,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1242,
+395,
+1246,
+398
+],
+"game": {
+"sub": 2,
+"empty_samples": 50,
+"samples": 80,
+"pixels_half_empty": 13
+},
+"fine": {
+"sub": 6,
+"empty_samples": 448,
+"samples": 720,
+"pixels_half_empty": 12
+}
+}
+},
+{
+"shot": "Route111_OldLadysRestStop_00",
+"kind": "hole",
+"box": [
+1648,
+482,
+1649,
+483
+],
+"gap_px": 1,
+"home": "18_1",
+"samples": [
+{
+"box": [
+1648,
+482,
+1649,
+483
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 107,
+"centre_px": [
+1655.5,
+476.5
+],
+"border": [
+{
+"source": "18_1.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"10,2"
+],
+"heights": [
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+10.075,
+2.022,
+2.803
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 18_1.models (model, cells 10,2, height 1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b30_Route111_OldLadysRestStop_00_hole_1648_482.png",
+"batch": 30,
+"at_1080": {
+"px": 1241.6,
+"py": 357.4,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1235,
+360,
+1238,
+364
+],
+"game": {
+"sub": 2,
+"empty_samples": 53,
+"samples": 80,
+"pixels_half_empty": 14
+},
+"fine": {
+"sub": 6,
+"empty_samples": 483,
+"samples": 720,
+"pixels_half_empty": 13
+}
+}
+},
+{
+"shot": "Route111_OldLadysRestStop_00",
+"kind": "hole",
+"box": [
+1644,
+464,
+1645,
+465
+],
+"gap_px": 1,
+"home": "18_1",
+"samples": [
+{
+"box": [
+1644,
+464,
+1645,
+465
+],
+"samples_per_px": 1,
+"empty_samples": 3,
+"empty_pixels": 3,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 106,
+"centre_px": [
+1651.5,
+458.5
+],
+"border": [
+{
+"source": "18_1.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"10,2"
+],
+"heights": [
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+10.076,
+2.022,
+2.494
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 3 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 18_1.models (model, cells 10,2, height 1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b30_Route111_OldLadysRestStop_00_hole_1644_464.png",
+"batch": 30,
+"at_1080": {
+"px": 1238.6,
+"py": 343.9,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1232,
+347,
+1235,
+350
+],
+"game": {
+"sub": 2,
+"empty_samples": 43,
+"samples": 64,
+"pixels_half_empty": 12
+},
+"fine": {
+"sub": 6,
+"empty_samples": 381,
+"samples": 576,
+"pixels_half_empty": 11
+}
+}
+},
+{
+"shot": "Route114_FossilManiacsHouse_00",
+"kind": "hole",
+"box": [
+1774,
+556,
+1775,
+557
+],
+"gap_px": 1,
+"home": "20_0",
+"samples": [
+{
+"box": [
+1774,
+556,
+1775,
+557
+],
+"samples_per_px": 1,
+"empty_samples": 3,
+"empty_pixels": 3,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 106,
+"centre_px": [
+1781.5,
+550.5
+],
+"border": [
+{
+"source": "20_0.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"10,3",
+"10,4"
+],
+"heights": [
+0.67,
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+10.071,
+2.027,
+4.012
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 3 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 20_0.models (model, cells 10,3 10,4, height 0.67/1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b30_Route114_FossilManiacsHouse_00_hole_1774_556.png",
+"batch": 30,
+"at_1080": {
+"px": 1336.1,
+"py": 412.9,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1329,
+416,
+1333,
+419
+],
+"game": {
+"sub": 2,
+"empty_samples": 49,
+"samples": 80,
+"pixels_half_empty": 13
+},
+"fine": {
+"sub": 6,
+"empty_samples": 443,
+"samples": 720,
+"pixels_half_empty": 13
+}
+}
+},
+{
+"shot": "Route114_FossilManiacsHouse_00",
+"kind": "hole",
+"box": [
+1770,
+542,
+1771,
+543
+],
+"gap_px": 1,
+"home": "20_0",
+"samples": [
+{
+"box": [
+1770,
+542,
+1771,
+543
+],
+"samples_per_px": 1,
+"empty_samples": 3,
+"empty_pixels": 3,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 104,
+"centre_px": [
+1777.5,
+536.5
+],
+"border": [
+{
+"source": "20_0.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"10,3"
+],
+"heights": [
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+10.071,
+2.027,
+3.792
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 3 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 20_0.models (model, cells 10,3, height 1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b30_Route114_FossilManiacsHouse_00_hole_1770_542.png",
+"batch": 30,
+"at_1080": {
+"px": 1333.1,
+"py": 402.3,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1326,
+405,
+1330,
+409
+],
+"game": {
+"sub": 2,
+"empty_samples": 61,
+"samples": 100,
+"pixels_half_empty": 17
+},
+"fine": {
+"sub": 6,
+"empty_samples": 547,
+"samples": 900,
+"pixels_half_empty": 15
+}
+}
+},
+{
+"shot": "Route114_FossilManiacsHouse_00",
+"kind": "hole",
+"box": [
+1752,
+478,
+1753,
+479
+],
+"gap_px": 1,
+"home": "20_0",
+"samples": [
+{
+"box": [
+1752,
+478,
+1753,
+479
+],
+"samples_per_px": 1,
+"empty_samples": 3,
+"empty_pixels": 3,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 106,
+"centre_px": [
+1759.5,
+472.5
+],
+"border": [
+{
+"source": "20_0.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"10,2"
+],
+"heights": [
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+10.074,
+2.028,
+2.744
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 3 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 20_0.models (model, cells 10,2, height 1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b30_Route114_FossilManiacsHouse_00_hole_1752_478.png",
+"batch": 30,
+"at_1080": {
+"px": 1319.6,
+"py": 354.4,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1313,
+357,
+1316,
+361
+],
+"game": {
+"sub": 2,
+"empty_samples": 51,
+"samples": 80,
+"pixels_half_empty": 13
+},
+"fine": {
+"sub": 6,
+"empty_samples": 464,
+"samples": 720,
+"pixels_half_empty": 13
+}
+}
+},
+{
+"shot": "Route114_FossilManiacsHouse_00",
+"kind": "hole",
+"box": [
+1748,
+464,
+1749,
+465
+],
+"gap_px": 1,
+"home": "20_0",
+"samples": [
+{
+"box": [
+1748,
+464,
+1749,
+465
+],
+"samples_per_px": 1,
+"empty_samples": 3,
+"empty_pixels": 3,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 104,
+"centre_px": [
+1755.5,
+458.5
+],
+"border": [
+{
+"source": "20_0.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"10,2"
+],
+"heights": [
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+10.075,
+2.028,
+2.503
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 3 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 20_0.models (model, cells 10,2, height 1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b30_Route114_FossilManiacsHouse_00_hole_1748_464.png",
+"batch": 30,
+"at_1080": {
+"px": 1316.7,
+"py": 343.9,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1310,
+347,
+1313,
+350
+],
+"game": {
+"sub": 2,
+"empty_samples": 41,
+"samples": 64,
+"pixels_half_empty": 11
+},
+"fine": {
+"sub": 6,
+"empty_samples": 366,
+"samples": 576,
+"pixels_half_empty": 10
+}
+}
+},
+{
+"shot": "Route114_FossilManiacsTunnel_00",
+"kind": "hole",
+"box": [
+1774,
+638,
+1775,
+639
+],
+"gap_px": 1,
+"home": "20_1",
+"samples": [
+{
+"box": [
+1774,
+638,
+1775,
+639
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 109,
+"centre_px": [
+1781.5,
+632.5
+],
+"border": [
+{
+"source": "20_1.page0",
+"kind": "ground",
+"samples": 36,
+"cells": [
+"12,5"
+],
+"heights": [
+0.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+13.106,
+0.038,
+5.252
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 20_1.page0 (ground, cells 12,5, height 0).",
+"crop": "/home/claude/qa/geom/crops/res1440/b30_Route114_FossilManiacsTunnel_00_hole_1774_638.png",
+"batch": 30,
+"at_1080": {
+"px": 1336.2,
+"py": 474.4,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1329,
+477,
+1333,
+481
+],
+"game": {
+"sub": 2,
+"empty_samples": 65,
+"samples": 100,
+"pixels_half_empty": 17
+},
+"fine": {
+"sub": 6,
+"empty_samples": 587,
+"samples": 900,
+"pixels_half_empty": 17
+}
+}
+},
+{
+"shot": "Route114_FossilManiacsTunnel_00",
+"kind": "hole",
+"box": [
+1754,
+564,
+1755,
+565
+],
+"gap_px": 1,
+"home": "20_1",
+"samples": [
+{
+"box": [
+1754,
+564,
+1755,
+565
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 107,
+"centre_px": [
+1761.5,
+558.5
+],
+"border": [
+{
+"source": "20_1.page0",
+"kind": "ground",
+"samples": 34,
+"cells": [
+"12,3"
+],
+"heights": [
+0.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+13.109,
+0.039,
+3.598
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 20_1.page0 (ground, cells 12,3, height 0).",
+"crop": "/home/claude/qa/geom/crops/res1440/b30_Route114_FossilManiacsTunnel_00_hole_1754_564.png",
+"batch": 30,
+"at_1080": {
+"px": 1321.1,
+"py": 418.9,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1314,
+422,
+1318,
+425
+],
+"game": {
+"sub": 2,
+"empty_samples": 51,
+"samples": 80,
+"pixels_half_empty": 14
+},
+"fine": {
+"sub": 6,
+"empty_samples": 461,
+"samples": 720,
+"pixels_half_empty": 13
+}
+}
+},
+{
+"shot": "Route114_FossilManiacsTunnel_00",
+"kind": "hole",
+"box": [
+1746,
+534,
+1747,
+535
+],
+"gap_px": 1,
+"home": "20_1",
+"samples": [
+{
+"box": [
+1746,
+534,
+1747,
+535
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 109,
+"centre_px": [
+1753.5,
+528.5
+],
+"border": [
+{
+"source": "20_1.page0",
+"kind": "ground",
+"samples": 36,
+"cells": [
+"12,2",
+"12,3"
+],
+"heights": [
+0.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+13.112,
+0.04,
+2.888
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 20_1.page0 (ground, cells 12,2 12,3, height 0).",
+"crop": "/home/claude/qa/geom/crops/res1440/b30_Route114_FossilManiacsTunnel_00_hole_1746_534.png",
+"batch": 30,
+"at_1080": {
+"px": 1315.1,
+"py": 396.4,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1308,
+399,
+1312,
+403
+],
+"game": {
+"sub": 2,
+"empty_samples": 65,
+"samples": 100,
+"pixels_half_empty": 17
+},
+"fine": {
+"sub": 6,
+"empty_samples": 589,
+"samples": 900,
+"pixels_half_empty": 17
+}
+}
+},
+{
+"shot": "Route114_FossilManiacsTunnel_01",
+"kind": "hole",
+"box": [
+1774,
+638,
+1775,
+639
+],
+"gap_px": 1,
+"home": "20_1",
+"samples": [
+{
+"box": [
+1774,
+638,
+1775,
+639
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 109,
+"centre_px": [
+1781.5,
+632.5
+],
+"border": [
+{
+"source": "20_1.page0",
+"kind": "ground",
+"samples": 36,
+"cells": [
+"12,16"
+],
+"heights": [
+0.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+13.106,
+0.038,
+16.252
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 20_1.page0 (ground, cells 12,16, height 0).",
+"crop": "/home/claude/qa/geom/crops/res1440/b30_Route114_FossilManiacsTunnel_01_hole_1774_638.png",
+"batch": 30,
+"at_1080": {
+"px": 1336.2,
+"py": 474.4,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1329,
+477,
+1333,
+481
+],
+"game": {
+"sub": 2,
+"empty_samples": 65,
+"samples": 100,
+"pixels_half_empty": 17
+},
+"fine": {
+"sub": 6,
+"empty_samples": 587,
+"samples": 900,
+"pixels_half_empty": 17
+}
+}
+},
+{
+"shot": "Route114_FossilManiacsTunnel_01",
+"kind": "hole",
+"box": [
+1754,
+564,
+1755,
+565
+],
+"gap_px": 1,
+"home": "20_1",
+"samples": [
+{
+"box": [
+1754,
+564,
+1755,
+565
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 107,
+"centre_px": [
+1761.5,
+558.5
+],
+"border": [
+{
+"source": "20_1.page0",
+"kind": "ground",
+"samples": 34,
+"cells": [
+"12,14"
+],
+"heights": [
+0.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+13.109,
+0.039,
+14.598
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 20_1.page0 (ground, cells 12,14, height 0).",
+"crop": "/home/claude/qa/geom/crops/res1440/b30_Route114_FossilManiacsTunnel_01_hole_1754_564.png",
+"batch": 30,
+"at_1080": {
+"px": 1321.1,
+"py": 418.9,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1314,
+422,
+1318,
+425
+],
+"game": {
+"sub": 2,
+"empty_samples": 51,
+"samples": 80,
+"pixels_half_empty": 14
+},
+"fine": {
+"sub": 6,
+"empty_samples": 461,
+"samples": 720,
+"pixels_half_empty": 13
+}
+}
+},
+{
+"shot": "Route114_FossilManiacsTunnel_01",
+"kind": "hole",
+"box": [
+1746,
+534,
+1747,
+535
+],
+"gap_px": 1,
+"home": "20_1",
+"samples": [
+{
+"box": [
+1746,
+534,
+1747,
+535
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 109,
+"centre_px": [
+1753.5,
+528.5
+],
+"border": [
+{
+"source": "20_1.page0",
+"kind": "ground",
+"samples": 36,
+"cells": [
+"12,13",
+"12,14"
+],
+"heights": [
+0.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+13.112,
+0.04,
+13.888
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 20_1.page0 (ground, cells 12,13 12,14, height 0).",
+"crop": "/home/claude/qa/geom/crops/res1440/b30_Route114_FossilManiacsTunnel_01_hole_1746_534.png",
+"batch": 30,
+"at_1080": {
+"px": 1315.1,
+"py": 396.4,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1308,
+399,
+1312,
+403
+],
+"game": {
+"sub": 2,
+"empty_samples": 65,
+"samples": 100,
+"pixels_half_empty": 17
+},
+"fine": {
+"sub": 6,
+"empty_samples": 589,
+"samples": 900,
+"pixels_half_empty": 17
+}
+}
+},
+{
+"shot": "Route116_TunnelersRestHouse_00",
+"kind": "hole",
+"box": [
+1774,
+556,
+1775,
+557
+],
+"gap_px": 1,
+"home": "21_0",
+"samples": [
+{
+"box": [
+1774,
+556,
+1775,
+557
+],
+"samples_per_px": 1,
+"empty_samples": 3,
+"empty_pixels": 3,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 106,
+"centre_px": [
+1781.5,
+550.5
+],
+"border": [
+{
+"source": "21_0.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"10,3",
+"10,4"
+],
+"heights": [
+0.67,
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+10.071,
+2.027,
+4.012
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 3 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 21_0.models (model, cells 10,3 10,4, height 0.67/1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b30_Route116_TunnelersRestHouse_00_hole_1774_556.png",
+"batch": 30,
+"at_1080": {
+"px": 1336.1,
+"py": 412.9,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1329,
+416,
+1333,
+419
+],
+"game": {
+"sub": 2,
+"empty_samples": 49,
+"samples": 80,
+"pixels_half_empty": 13
+},
+"fine": {
+"sub": 6,
+"empty_samples": 443,
+"samples": 720,
+"pixels_half_empty": 13
+}
+}
+},
+{
+"shot": "Route116_TunnelersRestHouse_00",
+"kind": "hole",
+"box": [
+1770,
+542,
+1771,
+543
+],
+"gap_px": 1,
+"home": "21_0",
+"samples": [
+{
+"box": [
+1770,
+542,
+1771,
+543
+],
+"samples_per_px": 1,
+"empty_samples": 3,
+"empty_pixels": 3,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 104,
+"centre_px": [
+1777.5,
+536.5
+],
+"border": [
+{
+"source": "21_0.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"10,3"
+],
+"heights": [
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+10.071,
+2.027,
+3.792
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 3 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 21_0.models (model, cells 10,3, height 1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b30_Route116_TunnelersRestHouse_00_hole_1770_542.png",
+"batch": 30,
+"at_1080": {
+"px": 1333.1,
+"py": 402.3,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1326,
+405,
+1330,
+409
+],
+"game": {
+"sub": 2,
+"empty_samples": 61,
+"samples": 100,
+"pixels_half_empty": 17
+},
+"fine": {
+"sub": 6,
+"empty_samples": 547,
+"samples": 900,
+"pixels_half_empty": 15
+}
+}
+},
+{
+"shot": "Route116_TunnelersRestHouse_00",
+"kind": "hole",
+"box": [
+1752,
+478,
+1753,
+479
+],
+"gap_px": 1,
+"home": "21_0",
+"samples": [
+{
+"box": [
+1752,
+478,
+1753,
+479
+],
+"samples_per_px": 1,
+"empty_samples": 3,
+"empty_pixels": 3,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 106,
+"centre_px": [
+1759.5,
+472.5
+],
+"border": [
+{
+"source": "21_0.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"10,2"
+],
+"heights": [
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+10.074,
+2.028,
+2.744
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 3 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 21_0.models (model, cells 10,2, height 1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b30_Route116_TunnelersRestHouse_00_hole_1752_478.png",
+"batch": 30,
+"at_1080": {
+"px": 1319.6,
+"py": 354.4,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1313,
+357,
+1316,
+361
+],
+"game": {
+"sub": 2,
+"empty_samples": 51,
+"samples": 80,
+"pixels_half_empty": 13
+},
+"fine": {
+"sub": 6,
+"empty_samples": 464,
+"samples": 720,
+"pixels_half_empty": 13
+}
+}
+},
+{
+"shot": "Route116_TunnelersRestHouse_00",
+"kind": "hole",
+"box": [
+1748,
+464,
+1749,
+465
+],
+"gap_px": 1,
+"home": "21_0",
+"samples": [
+{
+"box": [
+1748,
+464,
+1749,
+465
+],
+"samples_per_px": 1,
+"empty_samples": 3,
+"empty_pixels": 3,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 104,
+"centre_px": [
+1755.5,
+458.5
+],
+"border": [
+{
+"source": "21_0.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"10,2"
+],
+"heights": [
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+10.075,
+2.028,
+2.503
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 3 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 21_0.models (model, cells 10,2, height 1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b30_Route116_TunnelersRestHouse_00_hole_1748_464.png",
+"batch": 30,
+"at_1080": {
+"px": 1316.7,
+"py": 343.9,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1310,
+347,
+1313,
+350
+],
+"game": {
+"sub": 2,
+"empty_samples": 41,
+"samples": 64,
+"pixels_half_empty": 11
+},
+"fine": {
+"sub": 6,
+"empty_samples": 366,
+"samples": 576,
+"pixels_half_empty": 10
+}
+}
+},
+{
+"shot": "SootopolisCity_House4_00",
+"kind": "hole",
+"box": [
+1710,
+673,
+1711,
+674
+],
+"gap_px": 1,
+"home": "15_8",
+"samples": [
+{
+"box": [
+1710,
+673,
+1711,
+674
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 108,
+"centre_px": [
+1717.5,
+667.5
+],
+"border": [
+{
+"source": "15_8.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"8,3"
+],
+"heights": [
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+8.065,
+2.02,
+3.742
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 15_8.models (model, cells 8,3, height 1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b30_SootopolisCity_House4_00_hole_1710_673.png",
+"batch": 30,
+"at_1080": {
+"px": 1288.1,
+"py": 500.6,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1281,
+503,
+1285,
+507
+],
+"game": {
+"sub": 2,
+"empty_samples": 66,
+"samples": 100,
+"pixels_half_empty": 17
+},
+"fine": {
+"sub": 6,
+"empty_samples": 592,
+"samples": 900,
+"pixels_half_empty": 17
+}
+}
+},
+{
+"shot": "SootopolisCity_House5_00",
+"kind": "hole",
+"box": [
+1710,
+673,
+1711,
+674
+],
+"gap_px": 1,
+"home": "15_9",
+"samples": [
+{
+"box": [
+1710,
+673,
+1711,
+674
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 108,
+"centre_px": [
+1717.5,
+667.5
+],
+"border": [
+{
+"source": "15_9.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"8,3"
+],
+"heights": [
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+8.065,
+2.02,
+3.742
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 15_9.models (model, cells 8,3, height 1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b30_SootopolisCity_House5_00_hole_1710_673.png",
+"batch": 30,
+"at_1080": {
+"px": 1288.1,
+"py": 500.6,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1281,
+503,
+1285,
+507
+],
+"game": {
+"sub": 2,
+"empty_samples": 66,
+"samples": 100,
+"pixels_half_empty": 17
+},
+"fine": {
+"sub": 6,
+"empty_samples": 592,
+"samples": 900,
+"pixels_half_empty": 17
+}
+}
+},
+{
+"shot": "SootopolisCity_House6_00",
+"kind": "hole",
+"box": [
+1710,
+673,
+1711,
+674
+],
+"gap_px": 1,
+"home": "15_10",
+"samples": [
+{
+"box": [
+1710,
+673,
+1711,
+674
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 108,
+"centre_px": [
+1717.5,
+667.5
+],
+"border": [
+{
+"source": "15_10.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"8,4"
+],
+"heights": [
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+8.065,
+2.02,
+4.742
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 15_10.models (model, cells 8,4, height 1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b30_SootopolisCity_House6_00_hole_1710_673.png",
+"batch": 30,
+"at_1080": {
+"px": 1288.1,
+"py": 500.6,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1281,
+503,
+1285,
+507
+],
+"game": {
+"sub": 2,
+"empty_samples": 66,
+"samples": 100,
+"pixels_half_empty": 17
+},
+"fine": {
+"sub": 6,
+"empty_samples": 592,
+"samples": 900,
+"pixels_half_empty": 17
+}
+}
+},
+{
+"shot": "SootopolisCity_House7_00",
+"kind": "hole",
+"box": [
+1710,
+673,
+1711,
+674
+],
+"gap_px": 1,
+"home": "15_11",
+"samples": [
+{
+"box": [
+1710,
+673,
+1711,
+674
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 108,
+"centre_px": [
+1717.5,
+667.5
+],
+"border": [
+{
+"source": "15_11.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"8,3"
+],
+"heights": [
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+8.065,
+2.02,
+3.742
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 15_11.models (model, cells 8,3, height 1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b30_SootopolisCity_House7_00_hole_1710_673.png",
+"batch": 30,
+"at_1080": {
+"px": 1288.1,
+"py": 500.6,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1281,
+503,
+1285,
+507
+],
+"game": {
+"sub": 2,
+"empty_samples": 66,
+"samples": 100,
+"pixels_half_empty": 17
+},
+"fine": {
+"sub": 6,
+"empty_samples": 592,
+"samples": 900,
+"pixels_half_empty": 17
+}
+}
+},
+{
+"shot": "SootopolisCity_LotadAndSeedotHouse_00",
+"kind": "hole",
+"box": [
+1710,
+673,
+1711,
+674
+],
+"gap_px": 1,
+"home": "15_12",
+"samples": [
+{
+"box": [
+1710,
+673,
+1711,
+674
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 108,
+"centre_px": [
+1717.5,
+667.5
+],
+"border": [
+{
+"source": "15_12.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"8,3"
+],
+"heights": [
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+8.065,
+2.02,
+3.742
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 15_12.models (model, cells 8,3, height 1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b30_SootopolisCity_LotadAndSeedotHouse_00_hole_1710_673.png",
+"batch": 30,
+"at_1080": {
+"px": 1288.1,
+"py": 500.6,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1281,
+503,
+1285,
+507
+],
+"game": {
+"sub": 2,
+"empty_samples": 66,
+"samples": 100,
+"pixels_half_empty": 17
+},
+"fine": {
+"sub": 6,
+"empty_samples": 592,
+"samples": 900,
+"pixels_half_empty": 17
+}
+}
+}
+],
+"gone": [
+{
+"shot": "EverGrandeCity_Hall1_00",
+"kind": "hole",
+"box_1080": [
+1100,
+967,
+1101,
+968
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 16_5.models (model, cells 7,12 7,13, height -0.04/0.29/0.33/0.65); 16_5.page0 (ground, cells 6,12, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_EverGrandeCity_Hall1_00_hole_1100_967.png"
+},
+{
+"shot": "EverGrandeCity_Hall2_00",
+"kind": "hole",
+"box_1080": [
+1100,
+967,
+1101,
+968
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 16_6.models (model, cells 7,12 7,13, height -0.04/0.29/0.33/0.65); 16_6.page0 (ground, cells 6,12, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_EverGrandeCity_Hall2_00_hole_1100_967.png"
+},
+{
+"shot": "EverGrandeCity_Hall3_00",
+"kind": "hole",
+"box_1080": [
+1100,
+967,
+1101,
+968
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 16_7.models (model, cells 7,12 7,13, height -0.04/0.29/0.33/0.65); 16_7.page0 (ground, cells 6,12, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_EverGrandeCity_Hall3_00_hole_1100_967.png"
+},
+{
+"shot": "EverGrandeCity_Hall4_00",
+"kind": "hole",
+"box_1080": [
+1284,
+293,
+1285,
+295
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 6 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 16_8.models (model, cells 11,3 11,4, height 1.67/2.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_EverGrandeCity_Hall4_00_hole_1284_293.png"
+},
+{
+"shot": "EverGrandeCity_Hall4_00",
+"kind": "hole",
+"box_1080": [
+1281,
+282,
+1282,
+284
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 6 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 16_8.models (model, cells 11,3, height 2.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_EverGrandeCity_Hall4_00_hole_1281_282.png"
+},
+{
+"shot": "EverGrandeCity_Hall4_00",
+"kind": "hole",
+"box_1080": [
+1278,
+271,
+1279,
+273
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 6 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 16_8.models (model, cells 11,3 7,3, height 0.96/2.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_EverGrandeCity_Hall4_00_hole_1278_271.png"
+},
+{
+"shot": "EverGrandeCity_Hall4_00",
+"kind": "hole",
+"box_1080": [
+598,
+430,
+599,
+431
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 16_8.models (model, cells 0,7 0,8, height 1.67/2.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_EverGrandeCity_Hall4_00_hole_598_430.png"
+},
+{
+"shot": "EverGrandeCity_Hall4_01",
+"kind": "hole",
+"box_1080": [
+1309,
+385,
+1310,
+387
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 6 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 16_8.models (model, cells 11,25, height 2.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_EverGrandeCity_Hall4_01_hole_1309_385.png"
+},
+{
+"shot": "EverGrandeCity_Hall4_01",
+"kind": "hole",
+"box_1080": [
+1306,
+374,
+1307,
+376
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 6 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 16_8.models (model, cells 11,25, height 1.67/2.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_EverGrandeCity_Hall4_01_hole_1306_374.png"
+},
+{
+"shot": "EverGrandeCity_Hall4_01",
+"kind": "hole",
+"box_1080": [
+1303,
+363,
+1304,
+365
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 6 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 16_8.models (model, cells 11,24 11,25, height 1.67/2.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_EverGrandeCity_Hall4_01_hole_1303_363.png"
+},
+{
+"shot": "EverGrandeCity_Hall4_01",
+"kind": "hole",
+"box_1080": [
+598,
+430,
+599,
+431
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 16_8.models (model, cells 0,26 0,27, height 1.67/2.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_EverGrandeCity_Hall4_01_hole_598_430.png"
+},
+{
+"shot": "EverGrandeCity_Hall5_00",
+"kind": "hole",
+"box_1080": [
+1100,
+967,
+1101,
+968
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 16_9.models (model, cells 7,12 7,13, height -0.04/0.29/0.33/0.65); 16_9.page0 (ground, cells 6,12, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_EverGrandeCity_Hall5_00_hole_1100_967.png"
+},
+{
+"shot": "Route111_WinstrateFamilysHouse_00",
+"kind": "hole",
+"box_1080": [
+467,
+563,
+468,
+564
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 18_0.models (model, cells 0,5, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_Route111_WinstrateFamilysHouse_00_hole_467_563.png"
+},
+{
+"shot": "Route111_WinstrateFamilysHouse_00",
+"kind": "hole",
+"box_1080": [
+466,
+566,
+467,
+567
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 18_0.models (model, cells 0,5, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_Route111_WinstrateFamilysHouse_00_hole_466_566.png"
+},
+{
+"shot": "Route111_WinstrateFamilysHouse_00",
+"kind": "hole",
+"box_1080": [
+465,
+569,
+466,
+570
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 18_0.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_Route111_WinstrateFamilysHouse_00_hole_465_569.png"
+},
+{
+"shot": "Route111_WinstrateFamilysHouse_00",
+"kind": "hole",
+"box_1080": [
+464,
+572,
+465,
+573
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 18_0.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_Route111_WinstrateFamilysHouse_00_hole_464_572.png"
+},
+{
+"shot": "Route111_WinstrateFamilysHouse_00",
+"kind": "hole",
+"box_1080": [
+463,
+575,
+464,
+576
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 18_0.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_Route111_WinstrateFamilysHouse_00_hole_463_575.png"
+},
+{
+"shot": "Route111_WinstrateFamilysHouse_00",
+"kind": "hole",
+"box_1080": [
+462,
+578,
+463,
+579
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 18_0.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_Route111_WinstrateFamilysHouse_00_hole_462_578.png"
+},
+{
+"shot": "Route111_WinstrateFamilysHouse_00",
+"kind": "hole",
+"box_1080": [
+461,
+581,
+462,
+582
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 18_0.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_Route111_WinstrateFamilysHouse_00_hole_461_581.png"
+},
+{
+"shot": "Route111_WinstrateFamilysHouse_00",
+"kind": "hole",
+"box_1080": [
+460,
+584,
+461,
+585
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 18_0.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_Route111_WinstrateFamilysHouse_00_hole_460_584.png"
+},
+{
+"shot": "Route111_WinstrateFamilysHouse_00",
+"kind": "hole",
+"box_1080": [
+459,
+587,
+460,
+588
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 18_0.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_Route111_WinstrateFamilysHouse_00_hole_459_587.png"
+},
+{
+"shot": "Route114_FossilManiacsTunnel_00",
+"kind": "hole",
+"box_1080": [
+1371,
+628,
+1372,
+630
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 6 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 20_1.page0 (ground, cells 12,9, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_Route114_FossilManiacsTunnel_00_hole_1371_628.png"
+},
+{
+"shot": "Route114_FossilManiacsTunnel_00",
+"kind": "hole",
+"box_1080": [
+1368,
+617,
+1369,
+619
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 6 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 20_1.page0 (ground, cells 12,8 12,9, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_Route114_FossilManiacsTunnel_00_hole_1368_617.png"
+},
+{
+"shot": "Route114_FossilManiacsTunnel_00",
+"kind": "hole",
+"box_1080": [
+1364,
+602,
+1365,
+604
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 6 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 20_1.page0 (ground, cells 12,8, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_Route114_FossilManiacsTunnel_00_hole_1364_602.png"
+},
+{
+"shot": "Route114_FossilManiacsTunnel_00",
+"kind": "hole",
+"box_1080": [
+1361,
+591,
+1362,
+593
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 6 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 20_1.page0 (ground, cells 12,8, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_Route114_FossilManiacsTunnel_00_hole_1361_591.png"
+},
+{
+"shot": "Route114_FossilManiacsTunnel_00",
+"kind": "hole",
+"box_1080": [
+1357,
+576,
+1358,
+578
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 6 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 20_1.page0 (ground, cells 12,7 12,8, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_Route114_FossilManiacsTunnel_00_hole_1357_576.png"
+},
+{
+"shot": "Route114_FossilManiacsTunnel_00",
+"kind": "hole",
+"box_1080": [
+1354,
+565,
+1355,
+567
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 6 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 20_1.page0 (ground, cells 12,7, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_Route114_FossilManiacsTunnel_00_hole_1354_565.png"
+},
+{
+"shot": "Route114_FossilManiacsTunnel_00",
+"kind": "hole",
+"box_1080": [
+1350,
+550,
+1351,
+552
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 6 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 20_1.page0 (ground, cells 12,7, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_Route114_FossilManiacsTunnel_00_hole_1350_550.png"
+},
+{
+"shot": "Route114_FossilManiacsTunnel_00",
+"kind": "hole",
+"box_1080": [
+1347,
+539,
+1348,
+541
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 6 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 20_1.page0 (ground, cells 12,6 12,7, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_Route114_FossilManiacsTunnel_00_hole_1347_539.png"
+},
+{
+"shot": "Route114_FossilManiacsTunnel_00",
+"kind": "hole",
+"box_1080": [
+1343,
+524,
+1344,
+526
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 6 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 20_1.page0 (ground, cells 12,6, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_Route114_FossilManiacsTunnel_00_hole_1343_524.png"
+},
+{
+"shot": "Route114_FossilManiacsTunnel_00",
+"kind": "hole",
+"box_1080": [
+1340,
+513,
+1341,
+515
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 6 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 20_1.page0 (ground, cells 12,6, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_Route114_FossilManiacsTunnel_00_hole_1340_513.png"
+},
+{
+"shot": "Route114_FossilManiacsTunnel_00",
+"kind": "hole",
+"box_1080": [
+1333,
+487,
+1334,
+489
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 6 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 20_1.page0 (ground, cells 12,5, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_Route114_FossilManiacsTunnel_00_hole_1333_487.png"
+},
+{
+"shot": "Route114_FossilManiacsTunnel_00",
+"kind": "hole",
+"box_1080": [
+572,
+539,
+573,
+541
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 3 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 20_1.page0 (ground, cells 0,6 0,7, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_Route114_FossilManiacsTunnel_00_hole_572_539.png"
+},
+{
+"shot": "Route114_FossilManiacsTunnel_00",
+"kind": "hole",
+"box_1080": [
+558,
+591,
+559,
+593
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 3 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 20_1.page0 (ground, cells 0,8, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_Route114_FossilManiacsTunnel_00_hole_558_591.png"
+},
+{
+"shot": "Route114_FossilManiacsTunnel_00",
+"kind": "hole",
+"box_1080": [
+555,
+602,
+556,
+604
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 3 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 20_1.page0 (ground, cells 0,8, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_Route114_FossilManiacsTunnel_00_hole_555_602.png"
+},
+{
+"shot": "Route114_FossilManiacsTunnel_00",
+"kind": "hole",
+"box_1080": [
+551,
+617,
+552,
+619
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 3 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 20_1.page0 (ground, cells 0,8 0,9, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_Route114_FossilManiacsTunnel_00_hole_551_617.png"
+},
+{
+"shot": "Route114_FossilManiacsTunnel_00",
+"kind": "hole",
+"box_1080": [
+548,
+628,
+549,
+630
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 3 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 20_1.page0 (ground, cells 0,9, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_Route114_FossilManiacsTunnel_00_hole_548_628.png"
+},
+{
+"shot": "Route114_FossilManiacsTunnel_00",
+"kind": "hole",
+"box_1080": [
+544,
+643,
+545,
+645
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 3 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 20_1.page0 (ground, cells 0,9, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_Route114_FossilManiacsTunnel_00_hole_544_643.png"
+},
+{
+"shot": "Route114_FossilManiacsTunnel_00",
+"kind": "hole",
+"box_1080": [
+541,
+654,
+542,
+656
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 3 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 20_1.page0 (ground, cells 0,9, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_Route114_FossilManiacsTunnel_00_hole_541_654.png"
+},
+{
+"shot": "Route114_FossilManiacsTunnel_00",
+"kind": "hole",
+"box_1080": [
+537,
+669,
+538,
+671
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 3 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 20_1.page0 (ground, cells 0,10 0,9, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_Route114_FossilManiacsTunnel_00_hole_537_669.png"
+},
+{
+"shot": "Route114_FossilManiacsTunnel_00",
+"kind": "hole",
+"box_1080": [
+569,
+551,
+570,
+552
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 20_1.page0 (ground, cells 0,7, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_Route114_FossilManiacsTunnel_00_hole_569_551.png"
+},
+{
+"shot": "Route114_FossilManiacsTunnel_00",
+"kind": "hole",
+"box_1080": [
+566,
+562,
+567,
+563
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 20_1.page0 (ground, cells 0,7, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_Route114_FossilManiacsTunnel_00_hole_566_562.png"
+},
+{
+"shot": "Route114_FossilManiacsTunnel_00",
+"kind": "hole",
+"box_1080": [
+565,
+566,
+566,
+567
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 20_1.page0 (ground, cells 0,7, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_Route114_FossilManiacsTunnel_00_hole_565_566.png"
+},
+{
+"shot": "Route114_FossilManiacsTunnel_00",
+"kind": "hole",
+"box_1080": [
+563,
+573,
+564,
+574
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 20_1.page0 (ground, cells 0,7 0,8, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_Route114_FossilManiacsTunnel_00_hole_563_573.png"
+},
+{
+"shot": "Route114_FossilManiacsTunnel_00",
+"kind": "hole",
+"box_1080": [
+562,
+577,
+563,
+578
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 20_1.page0 (ground, cells 0,7 0,8, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_Route114_FossilManiacsTunnel_00_hole_562_577.png"
+},
+{
+"shot": "Route114_FossilManiacsTunnel_00",
+"kind": "hole",
+"box_1080": [
+556,
+599,
+557,
+600
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 20_1.page0 (ground, cells 0,8, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_Route114_FossilManiacsTunnel_00_hole_556_599.png"
+},
+{
+"shot": "Route114_FossilManiacsTunnel_01",
+"kind": "hole",
+"box_1080": [
+1343,
+524,
+1344,
+526
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 6 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 20_1.page0 (ground, cells 12,17, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_Route114_FossilManiacsTunnel_01_hole_1343_524.png"
+},
+{
+"shot": "Route114_FossilManiacsTunnel_01",
+"kind": "hole",
+"box_1080": [
+1340,
+513,
+1341,
+515
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 6 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 20_1.page0 (ground, cells 12,17, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_Route114_FossilManiacsTunnel_01_hole_1340_513.png"
+},
+{
+"shot": "Route114_FossilManiacsTunnel_01",
+"kind": "hole",
+"box_1080": [
+1333,
+487,
+1334,
+489
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 6 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 20_1.page0 (ground, cells 12,16, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_Route114_FossilManiacsTunnel_01_hole_1333_487.png"
+},
+{
+"shot": "Route114_FossilManiacsTunnel_01",
+"kind": "hole",
+"box_1080": [
+572,
+539,
+573,
+541
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 3 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 20_1.page0 (ground, cells 0,17 0,18, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_Route114_FossilManiacsTunnel_01_hole_572_539.png"
+},
+{
+"shot": "Route114_FossilManiacsTunnel_01",
+"kind": "hole",
+"box_1080": [
+558,
+591,
+559,
+593
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 3 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 20_1.page0 (ground, cells 0,19, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_Route114_FossilManiacsTunnel_01_hole_558_591.png"
+},
+{
+"shot": "Route114_FossilManiacsTunnel_01",
+"kind": "hole",
+"box_1080": [
+555,
+602,
+556,
+604
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 3 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 20_1.page0 (ground, cells 0,19, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_Route114_FossilManiacsTunnel_01_hole_555_602.png"
+},
+{
+"shot": "Route114_FossilManiacsTunnel_01",
+"kind": "hole",
+"box_1080": [
+551,
+617,
+552,
+619
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 3 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 20_1.page0 (ground, cells 0,19 0,20, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_Route114_FossilManiacsTunnel_01_hole_551_617.png"
+},
+{
+"shot": "Route114_FossilManiacsTunnel_01",
+"kind": "hole",
+"box_1080": [
+548,
+628,
+549,
+630
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 3 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 20_1.page0 (ground, cells 0,20, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_Route114_FossilManiacsTunnel_01_hole_548_628.png"
+},
+{
+"shot": "Route114_FossilManiacsTunnel_01",
+"kind": "hole",
+"box_1080": [
+544,
+643,
+545,
+645
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 3 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 20_1.page0 (ground, cells 0,20, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_Route114_FossilManiacsTunnel_01_hole_544_643.png"
+},
+{
+"shot": "Route114_FossilManiacsTunnel_01",
+"kind": "hole",
+"box_1080": [
+541,
+654,
+542,
+656
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 3 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 20_1.page0 (ground, cells 0,20, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_Route114_FossilManiacsTunnel_01_hole_541_654.png"
+},
+{
+"shot": "Route114_FossilManiacsTunnel_01",
+"kind": "hole",
+"box_1080": [
+537,
+669,
+538,
+671
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 3 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 20_1.page0 (ground, cells 0,20 0,21, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_Route114_FossilManiacsTunnel_01_hole_537_669.png"
+},
+{
+"shot": "Route114_FossilManiacsTunnel_01",
+"kind": "hole",
+"box_1080": [
+569,
+551,
+570,
+552
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 20_1.page0 (ground, cells 0,18, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_Route114_FossilManiacsTunnel_01_hole_569_551.png"
+},
+{
+"shot": "Route114_FossilManiacsTunnel_01",
+"kind": "hole",
+"box_1080": [
+566,
+562,
+567,
+563
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 20_1.page0 (ground, cells 0,18, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_Route114_FossilManiacsTunnel_01_hole_566_562.png"
+},
+{
+"shot": "Route114_FossilManiacsTunnel_01",
+"kind": "hole",
+"box_1080": [
+565,
+566,
+566,
+567
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 20_1.page0 (ground, cells 0,18, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_Route114_FossilManiacsTunnel_01_hole_565_566.png"
+},
+{
+"shot": "Route114_FossilManiacsTunnel_01",
+"kind": "hole",
+"box_1080": [
+563,
+573,
+564,
+574
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 20_1.page0 (ground, cells 0,18 0,19, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_Route114_FossilManiacsTunnel_01_hole_563_573.png"
+},
+{
+"shot": "Route114_FossilManiacsTunnel_01",
+"kind": "hole",
+"box_1080": [
+562,
+577,
+563,
+578
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 20_1.page0 (ground, cells 0,18 0,19, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_Route114_FossilManiacsTunnel_01_hole_562_577.png"
+},
+{
+"shot": "Route114_FossilManiacsTunnel_01",
+"kind": "hole",
+"box_1080": [
+556,
+599,
+557,
+600
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 20_1.page0 (ground, cells 0,19, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_Route114_FossilManiacsTunnel_01_hole_556_599.png"
+},
+{
+"shot": "SootopolisCity_House4_00",
+"kind": "hole",
+"box_1080": [
+561,
+448,
+562,
+449
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 15_8.models (model, cells 0,2, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_SootopolisCity_House4_00_hole_561_448.png"
+},
+{
+"shot": "SootopolisCity_House4_00",
+"kind": "hole",
+"box_1080": [
+556,
+465,
+557,
+466
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 15_8.models (model, cells 0,2 0,3, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_SootopolisCity_House4_00_hole_556_465.png"
+},
+{
+"shot": "SootopolisCity_House4_00",
+"kind": "hole",
+"box_1080": [
+553,
+475,
+554,
+476
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 15_8.models (model, cells 0,2 0,3, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_SootopolisCity_House4_00_hole_553_475.png"
+},
+{
+"shot": "SootopolisCity_House4_00",
+"kind": "hole",
+"box_1080": [
+551,
+482,
+552,
+483
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 15_8.models (model, cells 0,3, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_SootopolisCity_House4_00_hole_551_482.png"
+},
+{
+"shot": "SootopolisCity_House4_00",
+"kind": "hole",
+"box_1080": [
+548,
+492,
+549,
+493
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 15_8.models (model, cells 0,3, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_SootopolisCity_House4_00_hole_548_492.png"
+},
+{
+"shot": "SootopolisCity_House5_00",
+"kind": "hole",
+"box_1080": [
+561,
+448,
+562,
+449
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 15_9.models (model, cells 0,2, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_SootopolisCity_House5_00_hole_561_448.png"
+},
+{
+"shot": "SootopolisCity_House5_00",
+"kind": "hole",
+"box_1080": [
+556,
+465,
+557,
+466
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 15_9.models (model, cells 0,2 0,3, height 1.27/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_SootopolisCity_House5_00_hole_556_465.png"
+},
+{
+"shot": "SootopolisCity_House5_00",
+"kind": "hole",
+"box_1080": [
+553,
+475,
+554,
+476
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 15_9.models (model, cells 0,3, height 1.27/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_SootopolisCity_House5_00_hole_553_475.png"
+},
+{
+"shot": "SootopolisCity_House5_00",
+"kind": "hole",
+"box_1080": [
+551,
+482,
+552,
+483
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 15_9.models (model, cells 0,3, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_SootopolisCity_House5_00_hole_551_482.png"
+},
+{
+"shot": "SootopolisCity_House5_00",
+"kind": "hole",
+"box_1080": [
+548,
+492,
+549,
+493
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 15_9.models (model, cells 0,3, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_SootopolisCity_House5_00_hole_548_492.png"
+},
+{
+"shot": "SootopolisCity_House6_00",
+"kind": "hole",
+"box_1080": [
+561,
+448,
+562,
+449
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 15_10.models (model, cells 0,3, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_SootopolisCity_House6_00_hole_561_448.png"
+},
+{
+"shot": "SootopolisCity_House6_00",
+"kind": "hole",
+"box_1080": [
+556,
+465,
+557,
+466
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 15_10.models (model, cells 0,3 0,4, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_SootopolisCity_House6_00_hole_556_465.png"
+},
+{
+"shot": "SootopolisCity_House6_00",
+"kind": "hole",
+"box_1080": [
+553,
+475,
+554,
+476
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 15_10.models (model, cells 0,3 0,4, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_SootopolisCity_House6_00_hole_553_475.png"
+},
+{
+"shot": "SootopolisCity_House6_00",
+"kind": "hole",
+"box_1080": [
+551,
+482,
+552,
+483
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 15_10.models (model, cells 0,4, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_SootopolisCity_House6_00_hole_551_482.png"
+},
+{
+"shot": "SootopolisCity_House6_00",
+"kind": "hole",
+"box_1080": [
+548,
+492,
+549,
+493
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 15_10.models (model, cells 0,4, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_SootopolisCity_House6_00_hole_548_492.png"
+},
+{
+"shot": "SootopolisCity_House7_00",
+"kind": "hole",
+"box_1080": [
+561,
+448,
+562,
+449
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 15_11.models (model, cells 0,2, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_SootopolisCity_House7_00_hole_561_448.png"
+},
+{
+"shot": "SootopolisCity_House7_00",
+"kind": "hole",
+"box_1080": [
+556,
+465,
+557,
+466
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 15_11.models (model, cells 0,2 0,3, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_SootopolisCity_House7_00_hole_556_465.png"
+},
+{
+"shot": "SootopolisCity_House7_00",
+"kind": "hole",
+"box_1080": [
+553,
+475,
+554,
+476
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 15_11.models (model, cells 0,2 0,3, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_SootopolisCity_House7_00_hole_553_475.png"
+},
+{
+"shot": "SootopolisCity_House7_00",
+"kind": "hole",
+"box_1080": [
+551,
+482,
+552,
+483
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 15_11.models (model, cells 0,3, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_SootopolisCity_House7_00_hole_551_482.png"
+},
+{
+"shot": "SootopolisCity_House7_00",
+"kind": "hole",
+"box_1080": [
+548,
+492,
+549,
+493
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 15_11.models (model, cells 0,3, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_SootopolisCity_House7_00_hole_548_492.png"
+},
+{
+"shot": "SootopolisCity_LotadAndSeedotHouse_00",
+"kind": "hole",
+"box_1080": [
+561,
+448,
+562,
+449
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 15_12.models (model, cells 0,2, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_SootopolisCity_LotadAndSeedotHouse_00_hole_561_448.png"
+},
+{
+"shot": "SootopolisCity_LotadAndSeedotHouse_00",
+"kind": "hole",
+"box_1080": [
+556,
+465,
+557,
+466
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 15_12.models (model, cells 0,2 0,3, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_SootopolisCity_LotadAndSeedotHouse_00_hole_556_465.png"
+},
+{
+"shot": "SootopolisCity_LotadAndSeedotHouse_00",
+"kind": "hole",
+"box_1080": [
+553,
+475,
+554,
+476
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 15_12.models (model, cells 0,2 0,3, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_SootopolisCity_LotadAndSeedotHouse_00_hole_553_475.png"
+},
+{
+"shot": "SootopolisCity_LotadAndSeedotHouse_00",
+"kind": "hole",
+"box_1080": [
+551,
+482,
+552,
+483
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 15_12.models (model, cells 0,3, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_SootopolisCity_LotadAndSeedotHouse_00_hole_551_482.png"
+},
+{
+"shot": "SootopolisCity_LotadAndSeedotHouse_00",
+"kind": "hole",
+"box_1080": [
+548,
+492,
+549,
+493
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 15_12.models (model, cells 0,3, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_SootopolisCity_LotadAndSeedotHouse_00_hole_548_492.png"
+},
+{
+"shot": "SootopolisCity_MysteryEventsHouse_1F_00",
+"kind": "hole",
+"box_1080": [
+467,
+563,
+468,
+564
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 15_13.models (model, cells 0,6, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_SootopolisCity_MysteryEventsHouse_1F_00_hole_467_563.png"
+},
+{
+"shot": "SootopolisCity_MysteryEventsHouse_1F_00",
+"kind": "hole",
+"box_1080": [
+466,
+566,
+467,
+567
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 15_13.models (model, cells 0,6, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_SootopolisCity_MysteryEventsHouse_1F_00_hole_466_566.png"
+},
+{
+"shot": "SootopolisCity_MysteryEventsHouse_1F_00",
+"kind": "hole",
+"box_1080": [
+465,
+569,
+466,
+570
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 15_13.models (model, cells 0,6 0,7, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_SootopolisCity_MysteryEventsHouse_1F_00_hole_465_569.png"
+},
+{
+"shot": "SootopolisCity_MysteryEventsHouse_1F_00",
+"kind": "hole",
+"box_1080": [
+464,
+572,
+465,
+573
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 15_13.models (model, cells 0,6 0,7, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_SootopolisCity_MysteryEventsHouse_1F_00_hole_464_572.png"
+},
+{
+"shot": "SootopolisCity_MysteryEventsHouse_1F_00",
+"kind": "hole",
+"box_1080": [
+463,
+575,
+464,
+576
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 15_13.models (model, cells 0,6 0,7, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_SootopolisCity_MysteryEventsHouse_1F_00_hole_463_575.png"
+},
+{
+"shot": "SootopolisCity_MysteryEventsHouse_1F_00",
+"kind": "hole",
+"box_1080": [
+462,
+578,
+463,
+579
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 15_13.models (model, cells 0,6 0,7, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_SootopolisCity_MysteryEventsHouse_1F_00_hole_462_578.png"
+},
+{
+"shot": "SootopolisCity_MysteryEventsHouse_1F_00",
+"kind": "hole",
+"box_1080": [
+461,
+581,
+462,
+582
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 15_13.models (model, cells 0,6 0,7, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_SootopolisCity_MysteryEventsHouse_1F_00_hole_461_581.png"
+},
+{
+"shot": "SootopolisCity_MysteryEventsHouse_1F_00",
+"kind": "hole",
+"box_1080": [
+460,
+584,
+461,
+585
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 15_13.models (model, cells 0,6 0,7, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_SootopolisCity_MysteryEventsHouse_1F_00_hole_460_584.png"
+},
+{
+"shot": "SootopolisCity_MysteryEventsHouse_1F_00",
+"kind": "hole",
+"box_1080": [
+459,
+587,
+460,
+588
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 15_13.models (model, cells 0,6 0,7, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_SootopolisCity_MysteryEventsHouse_1F_00_hole_459_587.png"
+},
+{
+"shot": "SootopolisCity_MysteryEventsHouse_B1F_00",
+"kind": "hole",
+"box_1080": [
+1199,
+249,
+1200,
+250
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 15_14.models (model, cells 12,2, height 1.29).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_SootopolisCity_MysteryEventsHouse_B1F_00_hole_1199_249.png"
+},
+{
+"shot": "SootopolisCity_MysteryEventsHouse_B1F_00",
+"kind": "hole",
+"box_1080": [
+1198,
+244,
+1199,
+245
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 15_14.models (model, cells 12,2 8,1, height 0.6/0.65/1.29).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_SootopolisCity_MysteryEventsHouse_B1F_00_hole_1198_244.png"
+},
+{
+"shot": "SootopolisCity_MysteryEventsHouse_B1F_00",
+"kind": "hole",
+"box_1080": [
+1194,
+225,
+1195,
+226
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 15_14.models (model, cells 12,2 4,1 8,1, height 0.6/0.65/1.27/1.29).",
+"crop_1080": "/home/claude/qa/geom/crops/b30_SootopolisCity_MysteryEventsHouse_B1F_00_hole_1194_225.png"
+}
+],
+"matched": [
+{
+"shot": "EverGrandeCity_ChampionsRoom_00",
+"kind": "hole",
+"box": [
+709,
+751,
+711,
+755
+],
+"px": 5,
+"px_1080": [
+3,
+3,
+1
+]
+},
+{
+"shot": "EverGrandeCity_ChampionsRoom_00",
+"kind": "hole",
+"box": [
+1849,
+754,
+1850,
+755
+],
+"px": 1,
+"px_1080": [
+1
+]
+},
+{
+"shot": "Route114_FossilManiacsTunnel_00",
+"kind": "hole",
+"box": [
+1768,
+616,
+1769,
+617
+],
+"px": 1,
+"px_1080": [
+2
+]
+},
+{
+"shot": "Route114_FossilManiacsTunnel_00",
+"kind": "hole",
+"box": [
+1766,
+609,
+1767,
+610
+],
+"px": 1,
+"px_1080": [
+2
+]
+},
+{
+"shot": "Route114_FossilManiacsTunnel_00",
+"kind": "hole",
+"box": [
+1760,
+586,
+1761,
+587
+],
+"px": 1,
+"px_1080": [
+2
+]
+},
+{
+"shot": "Route114_FossilManiacsTunnel_00",
+"kind": "hole",
+"box": [
+1758,
+579,
+1759,
+580
+],
+"px": 1,
+"px_1080": [
+2
+]
+},
+{
+"shot": "Route114_FossilManiacsTunnel_01",
+"kind": "hole",
+"box": [
+1795,
+715,
+1796,
+716
+],
+"px": 1,
+"px_1080": [
+2
+]
+},
+{
+"shot": "Route114_FossilManiacsTunnel_01",
+"kind": "hole",
+"box": [
+1768,
+616,
+1769,
+617
+],
+"px": 1,
+"px_1080": [
+2
+]
+},
+{
+"shot": "Route114_FossilManiacsTunnel_01",
+"kind": "hole",
+"box": [
+1766,
+609,
+1767,
+610
+],
+"px": 1,
+"px_1080": [
+2
+]
+},
+{
+"shot": "Route114_FossilManiacsTunnel_01",
+"kind": "hole",
+"box": [
+1760,
+586,
+1761,
+587
+],
+"px": 1,
+"px_1080": [
+2
+]
+},
+{
+"shot": "Route114_FossilManiacsTunnel_01",
+"kind": "hole",
+"box": [
+1758,
+579,
+1759,
+580
+],
+"px": 1,
+"px_1080": [
+2
+]
+}
+],
+"notes": [],
+"scale": 1.3333333333333333
+}

@@ -1,0 +1,5 @@
+warp 0 38 20 10
+waitfor free 1500
+wait 700
+winshot shots/r123w.png
+wait 30

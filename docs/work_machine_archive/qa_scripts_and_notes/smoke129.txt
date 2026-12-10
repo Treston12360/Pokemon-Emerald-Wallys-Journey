@@ -1,0 +1,16 @@
+warp 24 21 22 30
+waitfor free 1500
+wait 240
+winshot shots/pyre.png
+wait 120
+warp 24 22 20 30
+waitfor free 1500
+wait 120
+winshot shots/summit.png
+wait 120
+warp 0 38 120 8
+waitfor free 1500
+wait 120
+winshot shots/r123.png
+wait 120
+quit

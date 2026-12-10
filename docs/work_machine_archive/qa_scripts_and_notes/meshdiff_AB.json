@@ -1,0 +1,70 @@
+{
+"0_0": {
+"map": "PetalburgCity",
+"layers": {
+"0": {
+"added": 8,
+"removed": 0,
+"box": [
+0.0,
+30.0,
+1.0,
+30.0
+]
+}
+}
+},
+"0_1": {
+"map": "SlateportCity",
+"layers": {
+"0": {
+"added": 640,
+"removed": 0,
+"box": [
+0.0,
+0.0,
+40.0,
+60.0
+]
+}
+}
+},
+"0_2": {
+"map": "MauvilleCity",
+"layers": {}
+},
+"0_3": {
+"map": "RustboroCity",
+"layers": {
+"0": {
+"added": 384,
+"removed": 0,
+"box": [
+0.0,
+36.0,
+0.0,
+60.0
+]
+}
+}
+},
+"0_4": {
+"map": "FortreeCity",
+"layers": {}
+},
+"0_5": {
+"map": "LilycoveCity",
+"layers": {
+"0": {
+"added": 976,
+"removed": 0,
+"box": [
+0.0,
+6.0,
+80.0,
+46.0
+]
+}
+}
+}
+}

@@ -1,0 +1,439 @@
+{
+"BattleFrontier_OutsideEast_c": {
+"magenta": 0,
+"edge_magenta": 0,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [],
+"version": 3
+},
+"BattleFrontier_OutsideWest_c": {
+"magenta": 0,
+"edge_magenta": 0,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [],
+"version": 3
+},
+"NavelRock_B1F_c": {
+"magenta": 1582630,
+"edge_magenta": 1582630,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+1582630,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"NavelRock_Bottom_c": {
+"magenta": 1162542,
+"edge_magenta": 1162542,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+1162542,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"NavelRock_Down01_c": {
+"magenta": 1839647,
+"edge_magenta": 1839647,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+1839647,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"NavelRock_Down02_c": {
+"magenta": 1839826,
+"edge_magenta": 1839826,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+1839826,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"NavelRock_Down03_c": {
+"magenta": 1839647,
+"edge_magenta": 1839647,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+1839647,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"NavelRock_Down04_c": {
+"magenta": 1839826,
+"edge_magenta": 1839826,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+1839826,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"NavelRock_Down05_c": {
+"magenta": 1839647,
+"edge_magenta": 1839647,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+1839647,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"NavelRock_Down06_c": {
+"magenta": 1839826,
+"edge_magenta": 1839826,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+1839826,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"NavelRock_Down07_c": {
+"magenta": 1839647,
+"edge_magenta": 1839647,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+1839647,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"NavelRock_Down08_c": {
+"magenta": 1839826,
+"edge_magenta": 1839826,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+1839826,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"NavelRock_Down09_c": {
+"magenta": 1839647,
+"edge_magenta": 1839647,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+1839647,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"NavelRock_Down10_c": {
+"magenta": 1839826,
+"edge_magenta": 1839826,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+1839826,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"NavelRock_Down11_c": {
+"magenta": 1839647,
+"edge_magenta": 1839647,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+1839647,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"NavelRock_Entrance_c": {
+"magenta": 1219840,
+"edge_magenta": 1219840,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+1219840,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"NavelRock_Fork_c": {
+"magenta": 598241,
+"edge_magenta": 598241,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+299965,
+0,
+0,
+530,
+1080
+],
+[
+298276,
+1390,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"NavelRock_Top_c": {
+"magenta": 982500,
+"edge_magenta": 982498,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+982498,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"NavelRock_Up1_c": {
+"magenta": 1839647,
+"edge_magenta": 1839647,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+1839647,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"NavelRock_Up2_c": {
+"magenta": 1839826,
+"edge_magenta": 1839826,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+1839826,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"NavelRock_Up3_c": {
+"magenta": 1839647,
+"edge_magenta": 1839647,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+1839647,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"NavelRock_Up4_c": {
+"magenta": 1839826,
+"edge_magenta": 1839826,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+1839826,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"SafariZone_North_c": {
+"magenta": 0,
+"edge_magenta": 0,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [],
+"version": 3
+},
+"SafariZone_Northeast_c": {
+"magenta": 0,
+"edge_magenta": 0,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [],
+"version": 3
+},
+"SafariZone_Northwest_c": {
+"magenta": 0,
+"edge_magenta": 0,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [],
+"version": 3
+},
+"SafariZone_South_c": {
+"magenta": 0,
+"edge_magenta": 0,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [],
+"version": 3
+},
+"SafariZone_Southeast_c": {
+"magenta": 0,
+"edge_magenta": 0,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [],
+"version": 3
+},
+"SafariZone_Southwest_c": {
+"magenta": 0,
+"edge_magenta": 0,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [],
+"version": 3
+},
+"SouthernIsland_Exterior_c": {
+"magenta": 0,
+"edge_magenta": 0,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [],
+"version": 3
+},
+"SouthernIsland_Interior_c": {
+"magenta": 0,
+"edge_magenta": 0,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [],
+"version": 3
+}
+}

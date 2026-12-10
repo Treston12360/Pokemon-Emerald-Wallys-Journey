@@ -1,0 +1,306 @@
+{
+ "F23_fallarbor_seam": {
+  "1920x1080_angle0": [
+   "/home/claude/qa/geom/crops/route113/poi/F23_fallarbor_seam_1920x1080_angle0_Route113_00.png",
+   "Route113_00.jpg",
+   692,
+   525
+  ],
+  "1920x1080_angle1": [
+   "/home/claude/qa/geom/crops/route113/poi/F23_fallarbor_seam_1920x1080_angle1_Route113_00.png",
+   "Route113_00.jpg",
+   664,
+   527
+  ],
+  "1920x1080_angle2": [
+   "/home/claude/qa/geom/crops/route113/poi/F23_fallarbor_seam_1920x1080_angle2_Route113_00.png",
+   "Route113_00.png",
+   647,
+   529
+  ],
+  "2560x1440_angle0": [
+   "/home/claude/qa/geom/crops/route113/poi/F23_fallarbor_seam_2560x1440_angle0_Route113_00.png",
+   "Route113_00.jpg",
+   922,
+   700
+  ],
+  "2560x1440_angle1": [
+   "/home/claude/qa/geom/crops/route113/poi/F23_fallarbor_seam_2560x1440_angle1_Route113_00.png",
+   "Route113_00.jpg",
+   885,
+   703
+  ],
+  "2560x1440_angle2": [
+   "/home/claude/qa/geom/crops/route113/poi/F23_fallarbor_seam_2560x1440_angle2_Route113_00.png",
+   "Route113_00.png",
+   862,
+   706
+  ]
+ },
+ "W1_wedge_39": {
+  "1920x1080_angle0": [
+   "/home/claude/qa/geom/crops/route113/poi/W1_wedge_39_1920x1080_angle0_Route113_13.png",
+   "Route113_13.jpg",
+   1182,
+   610
+  ],
+  "1920x1080_angle1": [
+   "/home/claude/qa/geom/crops/route113/poi/W1_wedge_39_1920x1080_angle1_Route113_13.png",
+   "Route113_13.jpg",
+   1209,
+   593
+  ],
+  "1920x1080_angle2": [
+   "/home/claude/qa/geom/crops/route113/poi/W1_wedge_39_1920x1080_angle2_Route113_13.png",
+   "Route113_13.png",
+   1227,
+   575
+  ],
+  "2560x1440_angle0": [
+   "/home/claude/qa/geom/crops/route113/poi/W1_wedge_39_2560x1440_angle0_Route113_13.png",
+   "Route113_13.jpg",
+   1576,
+   813
+  ],
+  "2560x1440_angle1": [
+   "/home/claude/qa/geom/crops/route113/poi/W1_wedge_39_2560x1440_angle1_Route113_13.png",
+   "Route113_13.jpg",
+   1612,
+   791
+  ],
+  "2560x1440_angle2": [
+   "/home/claude/qa/geom/crops/route113/poi/W1_wedge_39_2560x1440_angle2_Route113_13.png",
+   "Route113_13.png",
+   1636,
+   767
+  ]
+ },
+ "F1_roof_crack": {
+  "1920x1080_angle0": [
+   "/home/claude/qa/geom/crops/route113/poi/F1_roof_crack_1920x1080_angle0_Route113_03.png",
+   "Route113_03.jpg",
+   831,
+   571
+  ],
+  "1920x1080_angle1": [
+   "/home/claude/qa/geom/crops/route113/poi/F1_roof_crack_1920x1080_angle1_Route113_03.png",
+   "Route113_03.jpg",
+   815,
+   541
+  ],
+  "1920x1080_angle2": [
+   "/home/claude/qa/geom/crops/route113/poi/F1_roof_crack_1920x1080_angle2_Route113_03.png",
+   "Route113_03.png",
+   805,
+   513
+  ],
+  "2560x1440_angle0": [
+   "/home/claude/qa/geom/crops/route113/poi/F1_roof_crack_2560x1440_angle0_Route113_03.png",
+   "Route113_03.jpg",
+   1108,
+   762
+  ],
+  "2560x1440_angle1": [
+   "/home/claude/qa/geom/crops/route113/poi/F1_roof_crack_2560x1440_angle1_Route113_03.png",
+   "Route113_03.jpg",
+   1087,
+   721
+  ],
+  "2560x1440_angle2": [
+   "/home/claude/qa/geom/crops/route113/poi/F1_roof_crack_2560x1440_angle2_Route113_03.png",
+   "Route113_03.png",
+   1074,
+   684
+  ]
+ },
+ "W2_wedge_43": {
+  "1920x1080_angle0": [
+   "/home/claude/qa/geom/crops/route113/poi/W2_wedge_43_1920x1080_angle0_Route113_14.png",
+   "Route113_14.jpg",
+   856,
+   609
+  ],
+  "1920x1080_angle1": [
+   "/home/claude/qa/geom/crops/route113/poi/W2_wedge_43_1920x1080_angle1_Route113_14.png",
+   "Route113_14.jpg",
+   843,
+   592
+  ],
+  "1920x1080_angle2": [
+   "/home/claude/qa/geom/crops/route113/poi/W2_wedge_43_1920x1080_angle2_Route113_14.png",
+   "Route113_14.png",
+   835,
+   575
+  ],
+  "2560x1440_angle0": [
+   "/home/claude/qa/geom/crops/route113/poi/W2_wedge_43_2560x1440_angle0_Route113_14.png",
+   "Route113_14.jpg",
+   1142,
+   812
+  ],
+  "2560x1440_angle1": [
+   "/home/claude/qa/geom/crops/route113/poi/W2_wedge_43_2560x1440_angle1_Route113_14.png",
+   "Route113_14.jpg",
+   1124,
+   790
+  ],
+  "2560x1440_angle2": [
+   "/home/claude/qa/geom/crops/route113/poi/W2_wedge_43_2560x1440_angle2_Route113_14.png",
+   "Route113_14.png",
+   1114,
+   766
+  ]
+ },
+ "F12_crack_86": {
+  "1920x1080_angle0": [
+   "/home/claude/qa/geom/crops/route113/poi/F12_crack_86_1920x1080_angle0_Route113_08.png",
+   "Route113_08.jpg",
+   985,
+   577
+  ],
+  "1920x1080_angle1": [
+   "/home/claude/qa/geom/crops/route113/poi/F12_crack_86_1920x1080_angle1_Route113_08.png",
+   "Route113_08.jpg",
+   988,
+   574
+  ],
+  "1920x1080_angle2": [
+   "/home/claude/qa/geom/crops/route113/poi/F12_crack_86_1920x1080_angle2_Route113_08.png",
+   "Route113_08.png",
+   990,
+   571
+  ],
+  "2560x1440_angle0": [
+   "/home/claude/qa/geom/crops/route113/poi/F12_crack_86_2560x1440_angle0_Route113_08.png",
+   "Route113_08.jpg",
+   1314,
+   770
+  ],
+  "2560x1440_angle1": [
+   "/home/claude/qa/geom/crops/route113/poi/F12_crack_86_2560x1440_angle1_Route113_08.png",
+   "Route113_08.jpg",
+   1318,
+   766
+  ],
+  "2560x1440_angle2": [
+   "/home/claude/qa/geom/crops/route113/poi/F12_crack_86_2560x1440_angle2_Route113_08.png",
+   "Route113_08.png",
+   1320,
+   761
+  ]
+ },
+ "H4_belt_hairline": {
+  "1920x1080_angle0": [
+   "/home/claude/qa/geom/crops/route113/poi/H4_belt_hairline_1920x1080_angle0_Route113_35.png",
+   "Route113_35.png",
+   1286,
+   679
+  ],
+  "1920x1080_angle1": [
+   "/home/claude/qa/geom/crops/route113/poi/H4_belt_hairline_1920x1080_angle1_Route113_35.png",
+   "Route113_35.png",
+   1328,
+   670
+  ],
+  "1920x1080_angle2": [
+   "/home/claude/qa/geom/crops/route113/poi/H4_belt_hairline_1920x1080_angle2_Route113_35.png",
+   "Route113_35.png",
+   1356,
+   656
+  ],
+  "2560x1440_angle0": [
+   "/home/claude/qa/geom/crops/route113/poi/H4_belt_hairline_2560x1440_angle0_Route113_35.png",
+   "Route113_35.png",
+   1714,
+   906
+  ],
+  "2560x1440_angle1": [
+   "/home/claude/qa/geom/crops/route113/poi/H4_belt_hairline_2560x1440_angle1_Route113_35.png",
+   "Route113_35.png",
+   1771,
+   894
+  ],
+  "2560x1440_angle2": [
+   "/home/claude/qa/geom/crops/route113/poi/H4_belt_hairline_2560x1440_angle2_Route113_35.png",
+   "Route113_35.png",
+   1809,
+   874
+  ]
+ },
+ "H2_belt_step": {
+  "1920x1080_angle0": [
+   "/home/claude/qa/geom/crops/route113/poi/H2_belt_step_1920x1080_angle0_Route113_35.png",
+   "Route113_35.png",
+   1114,
+   853
+  ],
+  "1920x1080_angle1": [
+   "/home/claude/qa/geom/crops/route113/poi/H2_belt_step_1920x1080_angle1_Route113_35.png",
+   "Route113_35.png",
+   1140,
+   833
+  ],
+  "1920x1080_angle2": [
+   "/home/claude/qa/geom/crops/route113/poi/H2_belt_step_1920x1080_angle2_Route113_35.png",
+   "Route113_35.png",
+   1158,
+   799
+  ],
+  "2560x1440_angle0": [
+   "/home/claude/qa/geom/crops/route113/poi/H2_belt_step_2560x1440_angle0_Route113_35.png",
+   "Route113_35.png",
+   1485,
+   1137
+  ],
+  "2560x1440_angle1": [
+   "/home/claude/qa/geom/crops/route113/poi/H2_belt_step_2560x1440_angle1_Route113_35.png",
+   "Route113_35.png",
+   1520,
+   1111
+  ],
+  "2560x1440_angle2": [
+   "/home/claude/qa/geom/crops/route113/poi/H2_belt_step_2560x1440_angle2_Route113_35.png",
+   "Route113_35.png",
+   1544,
+   1065
+  ]
+ },
+ "H1_r112_west": {
+  "1920x1080_angle0": [
+   "/home/claude/qa/geom/crops/route113/poi/H1_r112_west_1920x1080_angle0_Route113_35.png",
+   "Route113_35.png",
+   1558,
+   1065
+  ],
+  "1920x1080_angle1": [
+   "/home/claude/qa/geom/crops/route113/poi/H1_r112_west_1920x1080_angle1_Route113_35.png",
+   "Route113_35.png",
+   1700,
+   1003
+  ],
+  "1920x1080_angle2": [
+   "/home/claude/qa/geom/crops/route113/poi/H1_r112_west_1920x1080_angle2_Route113_36.png",
+   "Route113_36.png",
+   512,
+   1064
+  ],
+  "2560x1440_angle0": [
+   "/home/claude/qa/geom/crops/route113/poi/H1_r112_west_2560x1440_angle0_Route113_35.png",
+   "Route113_35.png",
+   2077,
+   1420
+  ],
+  "2560x1440_angle1": [
+   "/home/claude/qa/geom/crops/route113/poi/H1_r112_west_2560x1440_angle1_Route113_35.png",
+   "Route113_35.png",
+   2267,
+   1338
+  ],
+  "2560x1440_angle2": [
+   "/home/claude/qa/geom/crops/route113/poi/H1_r112_west_2560x1440_angle2_Route113_36.png",
+   "Route113_36.png",
+   683,
+   1418
+  ]
+ }
+}

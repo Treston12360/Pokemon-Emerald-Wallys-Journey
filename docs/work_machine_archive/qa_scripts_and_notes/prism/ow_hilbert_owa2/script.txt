@@ -1,0 +1,34 @@
+wait 200
+press A 3
+wait 120
+press A 3
+wait 120
+press A 3
+wait 200
+press A 3
+wait 300
+press A 3
+wait 560
+ff 6
+warp 0 32 30 16
+waitfor free 1500
+wait 30
+state outfit 0 4
+warp 0 32 30 16
+waitfor free 1500
+ff 0
+wait 60
+winshot shots/o1_stand.png
+press L 4
+winshot shots/o2_walk.png
+wait 30
+winshot shots/o3_faceW.png
+press BU 4
+winshot shots/o4_run.png
+wait 40
+winshot shots/o5_faceN.png
+press D 2
+wait 30
+winshot shots/o6_faceS.png
+wait 60
+quit

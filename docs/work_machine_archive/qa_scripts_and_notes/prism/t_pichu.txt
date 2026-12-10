@@ -1,0 +1,30 @@
+ff 6
+warp 0 32 30 16
+waitfor free 1500
+wait 30
+wildbattle 1023 30
+press B 2
+wait 50
+press B 2
+wait 50
+press B 2
+wait 50
+press B 2
+wait 50
+press B 2
+wait 50
+press B 2
+wait 50
+press B 2
+wait 50
+press B 2
+wait 50
+press B 2
+wait 50
+press B 2
+wait 50
+waitfor action 3000
+ff 0
+wait 40
+winshot shots/pichu.png
+wait 20

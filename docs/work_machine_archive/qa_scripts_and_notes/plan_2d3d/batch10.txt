@@ -1,0 +1,495 @@
+warp 26 0 23 19
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/SafariZone_Northwest_game.png
+mvp shots/SafariZone_Northwest_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/SafariZone_Northwest_east.png
+mvp shots/SafariZone_Northwest_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/SafariZone_Northwest_north.png
+mvp shots/SafariZone_Northwest_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/SafariZone_Northwest_west.png
+mvp shots/SafariZone_Northwest_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/SafariZone_Northwest_low.png
+mvp shots/SafariZone_Northwest_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 26 1 24 19
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/SafariZone_North_game.png
+mvp shots/SafariZone_North_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/SafariZone_North_east.png
+mvp shots/SafariZone_North_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/SafariZone_North_north.png
+mvp shots/SafariZone_North_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/SafariZone_North_west.png
+mvp shots/SafariZone_North_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/SafariZone_North_low.png
+mvp shots/SafariZone_North_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 26 2 24 19
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/SafariZone_Southwest_game.png
+mvp shots/SafariZone_Southwest_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/SafariZone_Southwest_east.png
+mvp shots/SafariZone_Southwest_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/SafariZone_Southwest_north.png
+mvp shots/SafariZone_Southwest_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/SafariZone_Southwest_west.png
+mvp shots/SafariZone_Southwest_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/SafariZone_Southwest_low.png
+mvp shots/SafariZone_Southwest_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 26 3 16 19
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/SafariZone_South_game.png
+mvp shots/SafariZone_South_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/SafariZone_South_east.png
+mvp shots/SafariZone_South_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/SafariZone_South_north.png
+mvp shots/SafariZone_South_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/SafariZone_South_west.png
+mvp shots/SafariZone_South_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/SafariZone_South_low.png
+mvp shots/SafariZone_South_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 26 4 40 34
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/BattleFrontier_OutsideWest_game.png
+mvp shots/BattleFrontier_OutsideWest_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/BattleFrontier_OutsideWest_east.png
+mvp shots/BattleFrontier_OutsideWest_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/BattleFrontier_OutsideWest_north.png
+mvp shots/BattleFrontier_OutsideWest_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/BattleFrontier_OutsideWest_west.png
+mvp shots/BattleFrontier_OutsideWest_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/BattleFrontier_OutsideWest_low.png
+mvp shots/BattleFrontier_OutsideWest_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 26 9 16 8
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/SouthernIsland_Exterior_game.png
+mvp shots/SouthernIsland_Exterior_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/SouthernIsland_Exterior_east.png
+mvp shots/SouthernIsland_Exterior_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/SouthernIsland_Exterior_north.png
+mvp shots/SouthernIsland_Exterior_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/SouthernIsland_Exterior_west.png
+mvp shots/SouthernIsland_Exterior_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/SouthernIsland_Exterior_low.png
+mvp shots/SouthernIsland_Exterior_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 26 10 13 16
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/SouthernIsland_Interior_game.png
+mvp shots/SouthernIsland_Interior_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/SouthernIsland_Interior_east.png
+mvp shots/SouthernIsland_Interior_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/SouthernIsland_Interior_north.png
+mvp shots/SouthernIsland_Interior_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/SouthernIsland_Interior_west.png
+mvp shots/SouthernIsland_Interior_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/SouthernIsland_Interior_low.png
+mvp shots/SouthernIsland_Interior_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 26 12 24 19
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/SafariZone_Northeast_game.png
+mvp shots/SafariZone_Northeast_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/SafariZone_Northeast_east.png
+mvp shots/SafariZone_Northeast_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/SafariZone_Northeast_north.png
+mvp shots/SafariZone_Northeast_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/SafariZone_Northeast_west.png
+mvp shots/SafariZone_Northeast_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/SafariZone_Northeast_low.png
+mvp shots/SafariZone_Northeast_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 26 13 17 19
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/SafariZone_Southeast_game.png
+mvp shots/SafariZone_Southeast_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/SafariZone_Southeast_east.png
+mvp shots/SafariZone_Southeast_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/SafariZone_Southeast_north.png
+mvp shots/SafariZone_Southeast_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/SafariZone_Southeast_west.png
+mvp shots/SafariZone_Southeast_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/SafariZone_Southeast_low.png
+mvp shots/SafariZone_Southeast_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 26 14 56 35
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/BattleFrontier_OutsideEast_game.png
+mvp shots/BattleFrontier_OutsideEast_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/BattleFrontier_OutsideEast_east.png
+mvp shots/BattleFrontier_OutsideEast_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/BattleFrontier_OutsideEast_north.png
+mvp shots/BattleFrontier_OutsideEast_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/BattleFrontier_OutsideEast_west.png
+mvp shots/BattleFrontier_OutsideEast_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/BattleFrontier_OutsideEast_low.png
+mvp shots/BattleFrontier_OutsideEast_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 26 68 10 24
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/NavelRock_Entrance_game.png
+mvp shots/NavelRock_Entrance_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/NavelRock_Entrance_east.png
+mvp shots/NavelRock_Entrance_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/NavelRock_Entrance_north.png
+mvp shots/NavelRock_Entrance_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/NavelRock_Entrance_west.png
+mvp shots/NavelRock_Entrance_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/NavelRock_Entrance_low.png
+mvp shots/NavelRock_Entrance_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 26 69 11 5
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/NavelRock_B1F_game.png
+mvp shots/NavelRock_B1F_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/NavelRock_B1F_east.png
+mvp shots/NavelRock_B1F_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/NavelRock_B1F_north.png
+mvp shots/NavelRock_B1F_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/NavelRock_B1F_west.png
+mvp shots/NavelRock_B1F_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/NavelRock_B1F_low.png
+mvp shots/NavelRock_B1F_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 26 70 13 50
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/NavelRock_Fork_game.png
+mvp shots/NavelRock_Fork_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/NavelRock_Fork_east.png
+mvp shots/NavelRock_Fork_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/NavelRock_Fork_north.png
+mvp shots/NavelRock_Fork_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/NavelRock_Fork_west.png
+mvp shots/NavelRock_Fork_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/NavelRock_Fork_low.png
+mvp shots/NavelRock_Fork_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 26 71 4 4
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/NavelRock_Up1_game.png
+mvp shots/NavelRock_Up1_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/NavelRock_Up1_east.png
+mvp shots/NavelRock_Up1_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/NavelRock_Up1_north.png
+mvp shots/NavelRock_Up1_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/NavelRock_Up1_west.png
+mvp shots/NavelRock_Up1_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/NavelRock_Up1_low.png
+mvp shots/NavelRock_Up1_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 26 72 4 4
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/NavelRock_Up2_game.png
+mvp shots/NavelRock_Up2_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/NavelRock_Up2_east.png
+mvp shots/NavelRock_Up2_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/NavelRock_Up2_north.png
+mvp shots/NavelRock_Up2_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/NavelRock_Up2_west.png
+mvp shots/NavelRock_Up2_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/NavelRock_Up2_low.png
+mvp shots/NavelRock_Up2_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10

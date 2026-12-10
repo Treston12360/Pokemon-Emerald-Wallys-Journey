@@ -1,0 +1,11 @@
+warp 24 22 20 30
+waitfor free 1500
+wait 200
+qastill 1
+wait 4
+winshot shots/sum.png
+mvp shots/sum.mvp
+wait 20
+fxkey 7
+wait 8
+winshot shots/sum.gap.png

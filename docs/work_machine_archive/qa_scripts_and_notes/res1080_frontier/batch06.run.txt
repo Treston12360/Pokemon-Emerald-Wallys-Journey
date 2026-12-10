@@ -1,0 +1,3 @@
+2
+1 pictures, 1 with holes
+1 pictures; blown in 1, enclosed black in 0, flat areas in 1

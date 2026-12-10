@@ -1,0 +1,13 @@
+wait 30
+winshot shots/a_ws1.png
+press START 4
+wait 30
+winshot shots/b_menu_ws1.png
+press B 4
+wait 30
+set widescreen 0
+wait 60
+winshot shots/c_ws0.png
+press START 4
+wait 30
+winshot shots/d_menu_ws0.png

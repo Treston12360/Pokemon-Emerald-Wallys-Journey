@@ -1,0 +1,389 @@
+{
+ "maps": [
+  {
+   "name": "Route111",
+   "group": 0,
+   "num": 26,
+   "w": 40,
+   "h": 140,
+   "type": "MAP_TYPE_ROUTE",
+   "stops": [
+    {
+     "x": 15,
+     "y": 7,
+     "grid": [
+      15,
+      7
+     ],
+     "passable": true
+    },
+    {
+     "x": 24,
+     "y": 7,
+     "grid": [
+      24,
+      7
+     ],
+     "passable": true
+    },
+    {
+     "x": 15,
+     "y": 21,
+     "grid": [
+      15,
+      21
+     ],
+     "passable": true
+    },
+    {
+     "x": 24,
+     "y": 21,
+     "grid": [
+      24,
+      21
+     ],
+     "passable": true
+    },
+    {
+     "x": 15,
+     "y": 35,
+     "grid": [
+      15,
+      35
+     ],
+     "passable": true
+    },
+    {
+     "x": 24,
+     "y": 37,
+     "grid": [
+      24,
+      35
+     ],
+     "passable": true
+    },
+    {
+     "x": 15,
+     "y": 49,
+     "grid": [
+      15,
+      49
+     ],
+     "passable": true
+    },
+    {
+     "x": 24,
+     "y": 49,
+     "grid": [
+      24,
+      49
+     ],
+     "passable": true
+    },
+    {
+     "x": 14,
+     "y": 63,
+     "grid": [
+      15,
+      63
+     ],
+     "passable": true
+    },
+    {
+     "x": 24,
+     "y": 63,
+     "grid": [
+      24,
+      63
+     ],
+     "passable": true
+    },
+    {
+     "x": 13,
+     "y": 76,
+     "grid": [
+      15,
+      76
+     ],
+     "passable": true
+    },
+    {
+     "x": 24,
+     "y": 76,
+     "grid": [
+      24,
+      76
+     ],
+     "passable": true
+    },
+    {
+     "x": 15,
+     "y": 89,
+     "grid": [
+      15,
+      90
+     ],
+     "passable": true
+    },
+    {
+     "x": 24,
+     "y": 90,
+     "grid": [
+      24,
+      90
+     ],
+     "passable": true
+    },
+    {
+     "x": 15,
+     "y": 104,
+     "grid": [
+      15,
+      104
+     ],
+     "passable": true
+    },
+    {
+     "x": 23,
+     "y": 104,
+     "grid": [
+      24,
+      104
+     ],
+     "passable": true
+    },
+    {
+     "x": 15,
+     "y": 118,
+     "grid": [
+      15,
+      118
+     ],
+     "passable": true
+    },
+    {
+     "x": 24,
+     "y": 118,
+     "grid": [
+      24,
+      118
+     ],
+     "passable": true
+    },
+    {
+     "x": 15,
+     "y": 127,
+     "grid": [
+      15,
+      132
+     ],
+     "passable": false,
+     "clamped": true
+    },
+    {
+     "x": 24,
+     "y": 127,
+     "grid": [
+      24,
+      132
+     ],
+     "passable": true,
+     "clamped": true
+    }
+   ]
+  },
+  {
+   "name": "Route119",
+   "group": 0,
+   "num": 34,
+   "w": 40,
+   "h": 140,
+   "type": "MAP_TYPE_ROUTE",
+   "stops": [
+    {
+     "x": 15,
+     "y": 7,
+     "grid": [
+      15,
+      7
+     ],
+     "passable": true
+    },
+    {
+     "x": 24,
+     "y": 7,
+     "grid": [
+      24,
+      7
+     ],
+     "passable": true
+    },
+    {
+     "x": 14,
+     "y": 21,
+     "grid": [
+      15,
+      21
+     ],
+     "passable": true
+    },
+    {
+     "x": 26,
+     "y": 22,
+     "grid": [
+      24,
+      21
+     ],
+     "passable": true
+    },
+    {
+     "x": 15,
+     "y": 34,
+     "grid": [
+      15,
+      35
+     ],
+     "passable": true
+    },
+    {
+     "x": 24,
+     "y": 35,
+     "grid": [
+      24,
+      35
+     ],
+     "passable": true
+    },
+    {
+     "x": 15,
+     "y": 49,
+     "grid": [
+      15,
+      49
+     ],
+     "passable": true
+    },
+    {
+     "x": 24,
+     "y": 49,
+     "grid": [
+      24,
+      49
+     ],
+     "passable": true
+    },
+    {
+     "x": 15,
+     "y": 63,
+     "grid": [
+      15,
+      63
+     ],
+     "passable": true
+    },
+    {
+     "x": 24,
+     "y": 64,
+     "grid": [
+      24,
+      63
+     ],
+     "passable": true
+    },
+    {
+     "x": 12,
+     "y": 75,
+     "grid": [
+      15,
+      76
+     ],
+     "passable": true
+    },
+    {
+     "x": 24,
+     "y": 75,
+     "grid": [
+      24,
+      76
+     ],
+     "passable": true
+    },
+    {
+     "x": 15,
+     "y": 90,
+     "grid": [
+      15,
+      90
+     ],
+     "passable": true
+    },
+    {
+     "x": 26,
+     "y": 91,
+     "grid": [
+      24,
+      90
+     ],
+     "passable": true
+    },
+    {
+     "x": 15,
+     "y": 104,
+     "grid": [
+      15,
+      104
+     ],
+     "passable": true
+    },
+    {
+     "x": 24,
+     "y": 104,
+     "grid": [
+      24,
+      104
+     ],
+     "passable": true
+    },
+    {
+     "x": 15,
+     "y": 118,
+     "grid": [
+      15,
+      118
+     ],
+     "passable": true
+    },
+    {
+     "x": 24,
+     "y": 118,
+     "grid": [
+      24,
+      118
+     ],
+     "passable": true
+    },
+    {
+     "x": 15,
+     "y": 127,
+     "grid": [
+      15,
+      132
+     ],
+     "passable": true,
+     "clamped": true
+    },
+    {
+     "x": 24,
+     "y": 127,
+     "grid": [
+      24,
+      132
+     ],
+     "passable": true,
+     "clamped": true
+    }
+   ]
+  }
+ ],
+ "skipped": []
+}

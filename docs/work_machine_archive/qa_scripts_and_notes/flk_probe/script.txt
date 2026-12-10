@@ -1,0 +1,50 @@
+wait 200
+press A 3
+wait 120
+press A 3
+wait 120
+press A 3
+wait 200
+press A 3
+wait 300
+press A 3
+wait 560
+warp 0 37 22 31
+waitfor free 1500
+wait 240
+qastill 1
+qacam 0 40 0 0 0 0
+wait 2
+winshot shots/r122_p40_f0.png
+wait 2
+qacam 0 40 0 0 0 0.004
+wait 2
+winshot shots/r122_p40_f1.png
+wait 2
+qacam 0 40 0 0 0 0
+wait 2
+winshot shots/r122_p40_f2.png
+wait 2
+qacam 0 40 0 0 0 0.004
+wait 2
+winshot shots/r122_p40_f3.png
+wait 2
+qacam 0 26 0 0 0 0
+wait 2
+winshot shots/r122_p26_f0.png
+wait 2
+qacam 0 26 0 0 0 0.004
+wait 2
+winshot shots/r122_p26_f1.png
+wait 2
+qacam 0 26 0 0 0 0
+wait 2
+winshot shots/r122_p26_f2.png
+wait 2
+qacam 0 26 0 0 0 0.004
+wait 2
+winshot shots/r122_p26_f3.png
+wait 2
+qacam off
+wait 60
+quit

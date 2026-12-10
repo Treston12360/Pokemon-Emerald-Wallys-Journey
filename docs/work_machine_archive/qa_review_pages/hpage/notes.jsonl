@@ -1,0 +1,98 @@
+{"id": "EverGrandeCity", "data": {"note": "bottom left there is a black smudge of rock, on right side of lower mountain a black face of rock."}}
+{"id": "FallarborTown", "data": {"note": "nothside the whole front of the forest looks to be flat or 2D.\non the bottom right part of forest there is a tree cut off from top to bottom in the middle of fit.\nbehind the contest tent the back ground looks raised in the left and right top corner"}}
+{"id": "LittlerootTown", "data": {"note": "the forest floor is all green this needs to be like the snowed ground underneath it. (regular ground when not in season)"}}
+{"id": "MauvilleCity", "data": {"note": "top left bottom of the rock formation above the gym there is a black triangle"}}
+{"id": "MossdeepCity", "data": {"note": "the big medium trees are still 2D, they need to be 3D"}}
+{"id": "PacifidlogTown", "data": {"note": "the buildings and chimneys look jagged and not correct."}}
+{"id": "RustboroCity", "data": {"note": "right side forest the ground is all green this needs to be the regular ground underneath it\ncorreect me if im wrong but the fountain looks 2D, needs to be 3D."}}
+{"id": "SootopolisCity", "data": {"note": "all the stairs here look straight upright.\nthe mountain on the right needs to be slanted with the same texture as the other ridges below it."}}
+{"id": "Route102", "data": {"note": "the north forest floor is all green, needs to be regular ground."}}
+{"id": "Route103", "data": {"note": "the north forest looks raised and has the green forest floor like the others, this needs to be regular ground .\nthe south forest also has the green ground."}}
+{"id": "Route106", "data": {"note": "shadow looks weird in the middle"}}
+{"id": "Route107", "data": {"note": "shadows on west south rock needs fixed"}}
+{"id": "Route110", "data": {"note": "the cycle bridge needs to be all the light color, as only small pats are the light color and most is the dark."}}
+{"id": "Route113", "data": {"note": "south forest has lines/chopped off trees.\nthe small rocks/boulders are 2D, needs to be 3D."}}
+{"id": "Route115", "data": {"note": "the right side of the mountain needs to be extended to the right flowing down meshing into the ground below making to all match the surrounding area. (= E4)"}}
+{"id": "Route116", "data": {"note": "the north trees have green underneath, this needs to be regular ground."}}
+{"id": "Route117", "data": {"note": "north mountain the trees tops are going into the mountain"}}
+{"id": "Route118", "data": {"note": "the pine tree little south of the big rock looks to be 2D, needs to be 3D.\non left side the small rock ahs a weird shadow to the right of it on the ridged ground."}}
+{"id": "Route119", "data": {"note": "pine tree again is 2D, needs to be 3D."}}
+{"id": "Route120", "data": {"note": "forest ground on right side looks to have green ground, make it regular ground(find this across the region its a common error im finding.)"}}
+{"id": "Route121", "data": {"note": "north forest green flooring again, fix.\npine tree 2D, needs to be 3D."}}
+{"id": "Route133", "data": {"note": "bottom right has a black block"}}
+{"id": "AbandonedShip_Deck", "data": {"note": "the doors and stairs are not 3D.\nactually this whole indoor area is 2D, needs to be 3D."}}
+{"id": "BattleFrontier_OutsideEast", "data": {"note": "left side, 2D trees on the ground, and the gateway is partially in the ground\nthe right south trees on the left of them has a rock wall on them.\nthe building to the left, fences are not 3D."}}
+{"id": "BattleFrontier_OutsideWest", "data": {"note": "blob in top middle\nthe round bushs need to be 3D.\nthe trim around the water on the pathway needs to be 3D. seems to be around the Battle frontier check it around"}}
+{"id": "JaggedPass", "data": {"note": "one tree in bottom middle is 2D still."}}
+{"id": "MtChimney", "data": {"note": "bottom right, one tree is beneath a overhang of ground and tree, remove the one tree and make the ground mesh into the surrounding,\nstairs not 3D."}}
+{"id": "MtPyre_Exterior", "data": {"note": "shadows are all wrong , alot of black boxes around.\ngravestones are still 2D, need to be 3D."}}
+{"id": "MtPyre_Summit", "data": {"note": "the middle behind the old couple the podium is 2D laying on the ground, needs to be 3D."}}
+{"id": "SafariZone_North", "data": {"note": "pebble ricks are 2D, needs to be 3D.\nnorth tree is green ground, needs fixed."}}
+{"id": "SafariZone_Northeast", "data": {"note": "right side trees need ficed and north trees ground needs fixed."}}
+{"id": "SafariZone_Northwest", "data": {"note": "north trees ground need fixed\nmake sure the boxes in the middle of the grass are 3D."}}
+{"id": "SafariZone_South", "data": {"note": "the Acro bike pathway is wrong whenever you get on it you are not on it exactly. the ground beneath it is also messed up. also above it."}}
+{"id": "SafariZone_Southeast", "data": {"note": "forest right side ground needs fixed."}}
+{"id": "SafariZone_Southwest", "data": {"note": "the mud slide on top left needs to be 3D or slanted."}}
+{"id": "SkyPillar_Outside", "data": {"note": "box around sky pillar needs removed and the sea fixed around it.\nadd the smaller rocks surrounding the island."}}
+{"id": "SouthernIsland_Exterior", "data": {"note": "left side south tree is cut off by the ground, and the top left rock is an upside triangle needs fixed.\nthe bridge edge(trim) needs to be 3D."}}
+{"id": "SouthernIsland_Interior", "data": {"note": "surrounding forest on left and right and south and north needs ground fixed\nmiddle rock needs to be 3D."}}
+{"id": "AbandonedShip_CaptainsOffice", "data": {"note": "this area is way to bright. dim the glow a bit."}}
+{"id": "AbandonedShip_Corridors_1F", "data": {"note": "dim the glow, too bright."}}
+{"id": "AbandonedShip_Corridors_B1F", "data": {"note": "dim the glow, too bright.\nstairs 3D\nright side door messed up/chopped off."}}
+{"id": "AbandonedShip_HiddenFloorCorridors", "data": {"note": "dim the glow, too bright.\nsouth left door chopped off."}}
+{"id": "AbandonedShip_HiddenFloorRooms", "data": {"note": "dim the glow, too bright.\nchairs are not 3D, same with trashcans"}}
+{"id": "AbandonedShip_Room_B1F", "data": {"note": "dim the glow, too bright."}}
+{"id": "AbandonedShip_Rooms2_1F", "data": {"note": "dim the glow, too bright.\nchairs and trashcan need to be 3D."}}
+{"id": "AbandonedShip_Rooms2_B1F", "data": {"note": "dim the glow, too bright.\nchairs and trashcan need to be 3D."}}
+{"id": "AbandonedShip_Rooms_1F", "data": {"note": "dim the glow, too bright.\nchairs and trashcan need to be 3D."}}
+{"id": "AbandonedShip_Rooms_B1F", "data": {"note": "dim the glow, too bright.\nchairs and trashcan need to be 3D."}}
+{"id": "AbandonedShip_Underwater1", "data": {"note": "dim the glow, too bright."}}
+{"id": "AbandonedShip_Underwater2", "data": {"note": "dim the glow, too bright."}}
+{"id": "ArtisanCave_B1F", "data": {"note": "black box middle right"}}
+{"id": "GraniteCave_B1F", "data": {"note": "mud slide needs to be 3D or slanted.\nladder going up needs to be 3D."}}
+{"id": "GraniteCave_B2F", "data": {"note": "ladder going up needs to be 3D."}}
+{"id": "IslandCave", "data": {"note": "too much glow."}}
+{"id": "MagmaHideout_1F", "data": {"note": "too much glow, dim it.\nbuildings are wrong, not bult right and falling apart.\ncave entrance at top right looks scrunched down.\nstairs not 3D."}}
+{"id": "MagmaHideout_2F_1R", "data": {"note": "stairs not 3D.\ntoo much glow, dim it.\nwhole 2D area is not 3D, i think."}}
+{"id": "MagmaHideout_2F_2R", "data": {"note": "stairs are not 3D\ntoo much glow, dim it."}}
+{"id": "MagmaHideout_2F_3R", "data": {"note": "too much glow, dim it.\nstairs not 3D.\nentrance is cut off\ndrills not 3D."}}
+{"id": "MagmaHideout_3F_1R", "data": {"note": "too much glow, dim it.\nstairs not 3D."}}
+{"id": "MagmaHideout_3F_2R", "data": {"note": "too much glow, dim it.\ndrills not 3D.\nbuilding is done incorrectly, falling apart"}}
+{"id": "MagmaHideout_3F_3R", "data": {"note": "too much glow, dim it.\nstairs not 3D.\nentrance is scrunched down\ndrill not 3D.\narea does not look 3D in general"}}
+{"id": "MagmaHideout_4F", "data": {"note": "too much glow, dim it.\nstairs not 3D.\ndrill not 3D."}}
+{"id": "MarineCave_Entrance", "data": {"note": "too much glow, dim it."}}
+{"id": "MeteorFalls_1F_1R", "data": {"note": "too much glow, dim it."}}
+{"id": "MeteorFalls_1F_2R", "data": {"note": "too much glow, dim it.\narea on left side looks too slanted in like its caving in."}}
+{"id": "MeteorFalls_B1F_1R", "data": {"note": "too much glow, dim it.\ncheck the heights , things look slanted inward."}}
+{"id": "MeteorFalls_StevensCave", "data": {"note": "too much glow, dim it.\ndoes not look 3D."}}
+{"id": "MirageTower_1F", "data": {"note": "too much glow, dim it.\ndoes not look 3D."}}
+{"id": "MirageTower_2F", "data": {"note": "too much glow, dim it.\ndoes not look 3D."}}
+{"id": "MirageTower_3F", "data": {"note": "too much glow, dim it.\ndoes not look 3D."}}
+{"id": "MirageTower_4F", "data": {"note": "too much glow, dim it.\ndoes not look 3D."}}
+{"id": "NavelRock_Entrance", "data": {"note": "too much glow, dim it.\nrocks not 3D."}}
+{"id": "NavelRock_Top", "data": {"note": "fix the far edge is like pillars off the edges.\ndoes not look 3D."}}
+{"id": "NewMauville_Inside", "data": {"note": "the shelfs look 2D, not 3D.\nboxes are not boxed, they are cut off or forced backwards.\nthe generators are cut off at the top."}}
+{"id": "PetalburgWoods", "data": {"note": "check the surrounding forest ground."}}
+{"id": "RusturfTunnel", "data": {"note": "stairs not 3D."}}
+{"id": "SeafloorCavern_Entrance", "data": {"note": "too much glow, dim it."}}
+{"id": "SealedChamber_InnerRoom", "data": {"note": "does not look 3D"}}
+{"id": "SealedChamber_OuterRoom", "data": {"note": "does not look 3D"}}
+{"id": "ShoalCave_LowTideIceRoom", "data": {"note": "to bright, dim it."}}
+{"id": "ShoalCave_LowTideInnerRoom", "data": {"note": "top bridge is going into the ground.\nsouth stair case looks like 2 on top of one another instead of one full"}}
+{"id": "ShoalCave_LowTideStairsRoom", "data": {"note": "fix the top edges.\ndoes not look 3D."}}
+{"id": "SkyPillar_Top", "data": {"note": "stairs and door and wall doesnt look 3D\nwhole area doesnt look 3D.\nmake the surrounding area like the sky not just blue."}}
+{"id": "VictoryRoad_B2F", "data": {"note": "fix top edges."}}
+{"id": "Underwater_Route105", "data": {"note": "too bright, dim it."}}
+{"id": "Underwater_Route124", "data": {"note": "too bright, dim it."}}
+{"id": "Underwater_Route125", "data": {"note": "too bright, dim it."}}
+{"id": "Underwater_Route126", "data": {"note": "too bright, dim it."}}
+{"id": "Underwater_Route127", "data": {"note": "too bright, dim it."}}
+{"id": "Underwater_Route128", "data": {"note": "too bright, dim it."}}
+{"id": "Underwater_Route129", "data": {"note": "too bright, dim it."}}
+{"id": "Underwater_Route134", "data": {"note": "too bright, dim it."}}
+{"id": "Underwater_SeafloorCavern", "data": {"note": "too bright, dim it."}}
+{"id": "Underwater_SealedChamber", "data": {"note": "too bright, dim it."}}
+{"id": "Underwater_MarineCave", "data": {"note": "too bright, dim it."}}
+{"id": "ShoalCave_HighTideEntranceRoom", "data": {"note": "to much glow, dim it."}}
+{"id": "ShoalCave_HighTideInnerRoom", "data": {"note": "to much glow, dim it."}}
+{"id": "ShoalCave_LowTideEntranceRoom", "data": {"note": "to much glow, dim it."}}

@@ -1,0 +1,55 @@
+warp 24 43 30 22
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/VictoryRoad_1F_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 24 7 26 7
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/GraniteCave_1F_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 26 68 10 24
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/NavelRock_Entrance_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 24 46 15 9
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/ShoalCave_LowTideEntranceRoom_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 24 67 8 25
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/IslandCave_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10

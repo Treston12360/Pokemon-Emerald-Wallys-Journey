@@ -1,0 +1,1708 @@
+{
+"batch": 15,
+"version_1080": [
+3
+],
+"pictures_1440": 36,
+"pictures_1080": 36,
+"only_1440": [],
+"only_1080": [],
+"new": [
+{
+"shot": "MtPyre_1F_00",
+"kind": "hole",
+"box": [
+1770,
+365,
+1773,
+368
+],
+"gap_px": 7,
+"home": "24_15",
+"samples": [
+{
+"box": [
+1770,
+365,
+1773,
+368
+],
+"samples_per_px": 1,
+"empty_samples": 15,
+"empty_pixels": 15,
+"box_pixels": 16,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 88,
+"centre_px": [
+1764.5,
+359.5
+],
+"border": [
+{
+"source": "24_15.models",
+"kind": "model",
+"samples": 52,
+"cells": [
+"17,1",
+"18,1",
+"18,2"
+],
+"heights": [
+1.15,
+1.31
+]
+}
+],
+"gap": null,
+"los_point_home": [
+17.933,
+1.812,
+1.713
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 15 of the 16 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 24_15.models (model, cells 17,1 18,1 18,2, height 1.15/1.31).",
+"crop": "/home/claude/qa/geom/crops/res1440/b15_MtPyre_1F_00_hole_1770_365.png",
+"batch": 15,
+"at_1080": {
+"px": 1323.4,
+"py": 269.6,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1326,
+272,
+1331,
+277
+],
+"game": {
+"sub": 2,
+"empty_samples": 76,
+"samples": 144,
+"pixels_half_empty": 21
+},
+"fine": {
+"sub": 6,
+"empty_samples": 684,
+"samples": 1296,
+"pixels_half_empty": 19
+}
+}
+},
+{
+"shot": "MtPyre_1F_00",
+"kind": "hole",
+"box": [
+2136,
+665,
+2137,
+666
+],
+"gap_px": 1,
+"home": "24_15",
+"samples": [
+{
+"box": [
+2136,
+665,
+2137,
+666
+],
+"samples_per_px": 1,
+"empty_samples": 3,
+"empty_pixels": 3,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 97,
+"centre_px": [
+2143.5,
+659.5
+],
+"border": [
+{
+"source": "24_15.models",
+"kind": "model",
+"samples": 40,
+"cells": [
+"21,6"
+],
+"heights": [
+0.56
+]
+}
+],
+"gap": null,
+"los_point_home": [
+21.826,
+0.637,
+6.634
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 3 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 24_15.models (model, cells 21,6, height 0.56).",
+"crop": "/home/claude/qa/geom/crops/res1440/b15_MtPyre_1F_00_hole_2136_665.png",
+"batch": 15,
+"at_1080": {
+"px": 1607.6,
+"py": 494.6,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1601,
+497,
+1604,
+501
+],
+"game": {
+"sub": 2,
+"empty_samples": 45,
+"samples": 80,
+"pixels_half_empty": 12
+},
+"fine": {
+"sub": 6,
+"empty_samples": 383,
+"samples": 720,
+"pixels_half_empty": 10
+}
+}
+},
+{
+"shot": "MtPyre_1F_01",
+"kind": "hole",
+"box": [
+2194,
+779,
+2195,
+780
+],
+"gap_px": 1,
+"home": "24_15",
+"samples": [
+{
+"box": [
+2194,
+779,
+2195,
+780
+],
+"samples_per_px": 1,
+"empty_samples": 3,
+"empty_pixels": 3,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 101,
+"centre_px": [
+2201.5,
+773.5
+],
+"border": [
+{
+"source": "24_15.models",
+"kind": "model",
+"samples": 38,
+"cells": [
+"21,12"
+],
+"heights": [
+0.56
+]
+}
+],
+"gap": null,
+"los_point_home": [
+21.884,
+0.633,
+12.693
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 3 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 24_15.models (model, cells 21,12, height 0.56).",
+"crop": "/home/claude/qa/geom/crops/res1440/b15_MtPyre_1F_01_hole_2194_779.png",
+"batch": 15,
+"at_1080": {
+"px": 1651.1,
+"py": 580.2,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1644,
+583,
+1648,
+586
+],
+"game": {
+"sub": 2,
+"empty_samples": 44,
+"samples": 80,
+"pixels_half_empty": 12
+},
+"fine": {
+"sub": 6,
+"empty_samples": 406,
+"samples": 720,
+"pixels_half_empty": 11
+}
+}
+},
+{
+"shot": "MtPyre_3F_00",
+"kind": "hole",
+"box": [
+869,
+1188,
+871,
+1189
+],
+"gap_px": 2,
+"home": "24_17",
+"samples": [
+{
+"box": [
+869,
+1188,
+871,
+1189
+],
+"samples_per_px": 1,
+"empty_samples": 0,
+"empty_pixels": 0,
+"box_pixels": 6,
+"verdict": "covered",
+"covering": [
+{
+"source": "24_17.models",
+"map": "24_17",
+"layer": "models",
+"tri": 3512,
+"kind": "model",
+"where": "24_17.models cell 3,13",
+"cell": [
+3.1,
+13.0
+],
+"height": 0.146
+}
+]
+},
+{
+"box": [
+869,
+1188,
+871,
+1189
+],
+"samples_per_px": 64,
+"empty_samples": 0,
+"empty_pixels": 0,
+"box_pixels": 6,
+"verdict": "covered",
+"covering": [
+{
+"source": "24_17.models",
+"map": "24_17",
+"layer": "models",
+"tri": 3512,
+"kind": "model",
+"where": "24_17.models cell 3,13",
+"cell": [
+3.1,
+13.0
+],
+"height": 0.146
+},
+{
+"source": "24_17.models",
+"map": "24_17",
+"layer": "models",
+"tri": 3517,
+"kind": "model",
+"where": "24_17.models cell 3,13",
+"cell": [
+3.15,
+13.0
+],
+"height": 0.354
+}
+],
+"fine_sampling": true
+}
+],
+"text": "The mesh dump covers this spot, even at 64 samples a pixel (model, 24_17.models cell 3,13): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop": "/home/claude/qa/geom/crops/res1440/b15_MtPyre_3F_00_hole_869_1188.png",
+"batch": 15
+},
+{
+"shot": "MtPyre_3F_00",
+"kind": "hole",
+"box": [
+1826,
+441,
+1827,
+442
+],
+"gap_px": 1,
+"home": "24_17",
+"samples": [
+{
+"box": [
+1826,
+441,
+1827,
+442
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 87,
+"centre_px": [
+1833.5,
+438.5
+],
+"border": [
+{
+"source": "24_17.models",
+"kind": "model",
+"samples": 42,
+"cells": [
+"12,1",
+"12,2",
+"13,1"
+],
+"heights": [
+0.03,
+0.54,
+0.56,
+1.15
+]
+}
+],
+"gap": {
+"width": 0.7603,
+"width_512": 389.3,
+"a": {
+"source": "24_17.models",
+"map": "24_17",
+"layer": "models",
+"tri": 1938,
+"kind": "model",
+"where": "24_17.models cell 13,1",
+"cell": [
+13.0,
+1.92
+],
+"height": 1.146
+},
+"b": {
+"source": "24_17.models",
+"map": "24_17",
+"layer": "models",
+"tri": 1994,
+"kind": "model",
+"where": "24_17.models cell 12,2",
+"cell": [
+12.85,
+2.83
+],
+"height": 0.562
+},
+"a_open": true,
+"b_open": true,
+"a_point": [
+13.0,
+0.562,
+2.0
+],
+"b_point": [
+12.875,
+0.562,
+2.75
+],
+"across_line_of_sight": 0.8461,
+"dy": 0.0,
+"a_point_home": [
+13.0,
+0.562,
+2.0
+],
+"b_point_home": [
+12.875,
+0.562,
+2.75
+]
+},
+"los_point_home": [
+13.079,
+0.191,
+2.023
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 24_17.models (model, cells 12,1 12,2 13,1, height 0.03/0.54/0.56/1.15). The gap is inside map 24_17, between its model and its model: 24_17.models cell 13,1 (model, triangle 1938) and 24_17.models cell 12,2 (model, triangle 1994). Their nearest open edges are 0.760 tiles apart (389/512 tile; height difference 0.000), at [13.0, 0.562, 2.0] and [12.875, 0.562, 2.75] (home-map cells x, height, z); across the line of sight through the hole the opening is 0.846 tiles (13.5 texture pixels).",
+"crop": "/home/claude/qa/geom/crops/res1440/b15_MtPyre_3F_00_hole_1826_441.png",
+"batch": 15,
+"at_1080": {
+"px": 1375.1,
+"py": 328.9,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1368,
+329,
+1372,
+333
+],
+"game": {
+"sub": 2,
+"empty_samples": 68,
+"samples": 100,
+"pixels_half_empty": 18
+},
+"fine": {
+"sub": 6,
+"empty_samples": 613,
+"samples": 900,
+"pixels_half_empty": 17
+}
+}
+},
+{
+"shot": "MtPyre_3F_00",
+"kind": "hole",
+"box": [
+1806,
+309,
+1807,
+310
+],
+"gap_px": 1,
+"home": "24_17",
+"samples": [
+{
+"box": [
+1806,
+309,
+1807,
+310
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 61,
+"centre_px": [
+1813.5,
+303.5
+],
+"border": [
+{
+"source": "24_17.models",
+"kind": "model",
+"samples": 36,
+"cells": [
+"12,1",
+"12,2"
+],
+"heights": [
+0.62,
+1.15,
+1.31
+]
+}
+],
+"gap": {
+"width": 0.25,
+"width_512": 128.0,
+"a": {
+"source": "24_17.models",
+"map": "24_17",
+"layer": "models",
+"tri": 172,
+"kind": "model",
+"where": "24_17.models cell 12,2",
+"cell": [
+12.33,
+2.0
+],
+"height": 0.625
+},
+"b": {
+"source": "24_17.models",
+"map": "24_17",
+"layer": "models",
+"tri": 1940,
+"kind": "model",
+"where": "24_17.models cell 12,1",
+"cell": [
+12.83,
+1.75
+],
+"height": 1.146
+},
+"a_open": true,
+"b_open": true,
+"a_point": [
+12.5,
+1.75,
+2.0
+],
+"b_point": [
+12.5,
+1.75,
+1.75
+],
+"across_line_of_sight": 0.385,
+"dy": 0.0,
+"a_point_home": [
+12.5,
+1.75,
+2.0
+],
+"b_point_home": [
+12.5,
+1.75,
+1.75
+]
+},
+"los_point_home": [
+12.57,
+2.004,
+2.016
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 24_17.models (model, cells 12,1 12,2, height 0.62/1.15/1.31). The gap is inside map 24_17, between its model and its model: 24_17.models cell 12,2 (model, triangle 172) and 24_17.models cell 12,1 (model, triangle 1940). Their nearest open edges are 0.250 tiles apart (128/512 tile; height difference 0.000), at [12.5, 1.75, 2.0] and [12.5, 1.75, 1.75] (home-map cells x, height, z); across the line of sight through the hole the opening is 0.385 tiles (6.2 texture pixels).",
+"crop": "/home/claude/qa/geom/crops/res1440/b15_MtPyre_3F_00_hole_1806_309.png",
+"batch": 15,
+"at_1080": {
+"px": 1360.1,
+"py": 227.6,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1353,
+230,
+1357,
+234
+],
+"game": {
+"sub": 2,
+"empty_samples": 48,
+"samples": 100,
+"pixels_half_empty": 14
+},
+"fine": {
+"sub": 6,
+"empty_samples": 439,
+"samples": 900,
+"pixels_half_empty": 13
+}
+}
+},
+{
+"shot": "MtPyre_4F_00",
+"kind": "hole",
+"box": [
+2007,
+1001,
+2008,
+1002
+],
+"gap_px": 1,
+"home": "24_18",
+"samples": [
+{
+"box": [
+2007,
+1001,
+2008,
+1002
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 104,
+"centre_px": [
+2014.5,
+1001.5
+],
+"border": [
+{
+"source": "24_18.models",
+"kind": "model",
+"samples": 26,
+"cells": [
+"12,11",
+"12,12"
+],
+"heights": [
+0.01,
+0.1,
+0.15
+]
+},
+{
+"source": "24_18.page0",
+"kind": "ground",
+"samples": 4,
+"cells": [
+"12,11",
+"12,12"
+],
+"heights": [
+0.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+13.057,
+0.046,
+11.964
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 24_18.models (model, cells 12,11 12,12, height 0.01/0.1/0.15); 24_18.page0 (ground, cells 12,11 12,12, height 0).",
+"crop": "/home/claude/qa/geom/crops/res1440/b15_MtPyre_4F_00_hole_2007_1001.png",
+"batch": 15,
+"at_1080": {
+"px": 1510.8,
+"py": 751.1,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1504,
+749,
+1507,
+753
+],
+"game": {
+"sub": 2,
+"empty_samples": 54,
+"samples": 80,
+"pixels_half_empty": 15
+},
+"fine": {
+"sub": 6,
+"empty_samples": 490,
+"samples": 720,
+"pixels_half_empty": 14
+}
+}
+},
+{
+"shot": "MtPyre_4F_00",
+"kind": "hole",
+"box": [
+516,
+1052,
+517,
+1053
+],
+"gap_px": 1,
+"home": "24_18",
+"samples": [
+{
+"box": [
+516,
+1052,
+517,
+1053
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 119,
+"centre_px": [
+510.5,
+1046.5
+],
+"border": [
+{
+"source": "24_18.models",
+"kind": "model",
+"samples": 36,
+"cells": [
+"0,12",
+"0,13"
+],
+"heights": [
+0.27,
+0.35
+]
+}
+],
+"gap": null,
+"los_point_home": [
+0.013,
+0.594,
+12.989
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 24_18.models (model, cells 0,12 0,13, height 0.27/0.35).",
+"crop": "/home/claude/qa/geom/crops/res1440/b15_MtPyre_4F_00_hole_516_1052.png",
+"batch": 15,
+"at_1080": {
+"px": 382.8,
+"py": 784.8,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+386,
+788,
+389,
+791
+],
+"game": {
+"sub": 2,
+"empty_samples": 22,
+"samples": 64,
+"pixels_half_empty": 6
+},
+"fine": {
+"sub": 6,
+"empty_samples": 214,
+"samples": 576,
+"pixels_half_empty": 6
+}
+}
+},
+{
+"shot": "MtPyre_5F_00",
+"kind": "hole",
+"box": [
+516,
+1052,
+517,
+1053
+],
+"gap_px": 1,
+"home": "24_19",
+"samples": [
+{
+"box": [
+516,
+1052,
+517,
+1053
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 119,
+"centre_px": [
+510.5,
+1046.5
+],
+"border": [
+{
+"source": "24_19.models",
+"kind": "model",
+"samples": 36,
+"cells": [
+"0,11",
+"0,12"
+],
+"heights": [
+0.27,
+0.35
+]
+}
+],
+"gap": null,
+"los_point_home": [
+0.013,
+0.594,
+11.989
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 24_19.models (model, cells 0,11 0,12, height 0.27/0.35).",
+"crop": "/home/claude/qa/geom/crops/res1440/b15_MtPyre_5F_00_hole_516_1052.png",
+"batch": 15,
+"at_1080": {
+"px": 382.8,
+"py": 784.8,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+386,
+788,
+389,
+791
+],
+"game": {
+"sub": 2,
+"empty_samples": 22,
+"samples": 64,
+"pixels_half_empty": 6
+},
+"fine": {
+"sub": 6,
+"empty_samples": 214,
+"samples": 576,
+"pixels_half_empty": 6
+}
+}
+},
+{
+"shot": "MtPyre_6F_00",
+"kind": "hole",
+"box": [
+1937,
+764,
+1938,
+766
+],
+"gap_px": 2,
+"home": "24_20",
+"samples": [
+{
+"box": [
+1937,
+764,
+1938,
+766
+],
+"samples_per_px": 1,
+"empty_samples": 6,
+"empty_pixels": 6,
+"box_pixels": 6,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 78,
+"centre_px": [
+1944.5,
+758.5
+],
+"border": [
+{
+"source": "24_20.models",
+"kind": "model",
+"samples": 42,
+"cells": [
+"12,5",
+"12,6",
+"12,7"
+],
+"heights": [
+0.1,
+0.15,
+0.35,
+1.15
+]
+}
+],
+"gap": {
+"width": 1.8125,
+"width_512": 928.0,
+"a": {
+"source": "24_20.models",
+"map": "24_20",
+"layer": "models",
+"tri": 1386,
+"kind": "model",
+"where": "24_20.models cell 12,5",
+"cell": [
+12.98,
+5.94
+],
+"height": 0.104
+},
+"b": {
+"source": "24_20.models",
+"map": "24_20",
+"layer": "models",
+"tri": 1008,
+"kind": "model",
+"where": "24_20.models cell 12,7",
+"cell": [
+12.5,
+7.75
+],
+"height": 1.146
+},
+"a_open": true,
+"b_open": true,
+"a_point": [
+13.0,
+-0.062,
+5.938
+],
+"b_point": [
+13.0,
+-0.062,
+7.75
+],
+"across_line_of_sight": 2.3963,
+"dy": 0.0,
+"a_point_home": [
+13.0,
+-0.062,
+5.938
+],
+"b_point_home": [
+13.0,
+-0.062,
+7.75
+]
+},
+"los_point_home": [
+13.053,
+0.308,
+5.958
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 6 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 24_20.models (model, cells 12,5 12,6 12,7, height 0.1/0.15/0.35/1.15). The gap is inside map 24_20, between its model and its model: 24_20.models cell 12,5 (model, triangle 1386) and 24_20.models cell 12,7 (model, triangle 1008). Their nearest open edges are 1.812 tiles apart (928/512 tile; height difference 0.000), at [13.0, -0.062, 5.938] and [13.0, -0.062, 7.75] (home-map cells x, height, z); across the line of sight through the hole the opening is 2.396 tiles (38.3 texture pixels).",
+"crop": "/home/claude/qa/geom/crops/res1440/b15_MtPyre_6F_00_hole_1937_764.png",
+"batch": 15,
+"at_1080": {
+"px": 1458.3,
+"py": 568.9,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1451,
+572,
+1455,
+576
+],
+"game": {
+"sub": 2,
+"empty_samples": 56,
+"samples": 100,
+"pixels_half_empty": 15
+},
+"fine": {
+"sub": 6,
+"empty_samples": 534,
+"samples": 900,
+"pixels_half_empty": 14
+}
+}
+},
+{
+"shot": "MtPyre_6F_00",
+"kind": "hole",
+"box": [
+1874,
+602,
+1875,
+603
+],
+"gap_px": 1,
+"home": "24_20",
+"samples": [
+{
+"box": [
+1874,
+602,
+1875,
+603
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 102,
+"centre_px": [
+1881.5,
+596.5
+],
+"border": [
+{
+"source": "24_20.page0",
+"kind": "ground",
+"samples": 21,
+"cells": [
+"12,2",
+"12,3"
+],
+"heights": [
+0.0
+]
+},
+{
+"source": "24_20.models",
+"kind": "model",
+"samples": 15,
+"cells": [
+"12,2",
+"12,3"
+],
+"heights": [
+0.03,
+0.1,
+0.15
+]
+}
+],
+"gap": null,
+"los_point_home": [
+13.075,
+0.064,
+2.976
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 24_20.page0 (ground, cells 12,2 12,3, height 0); 24_20.models (model, cells 12,2 12,3, height 0.03/0.1/0.15).",
+"crop": "/home/claude/qa/geom/crops/res1440/b15_MtPyre_6F_00_hole_1874_602.png",
+"batch": 15,
+"at_1080": {
+"px": 1411.1,
+"py": 447.4,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1404,
+450,
+1408,
+454
+],
+"game": {
+"sub": 2,
+"empty_samples": 59,
+"samples": 100,
+"pixels_half_empty": 15
+},
+"fine": {
+"sub": 6,
+"empty_samples": 534,
+"samples": 900,
+"pixels_half_empty": 15
+}
+}
+}
+],
+"gone": [
+{
+"shot": "MtPyre_2F_00",
+"kind": "hole",
+"box_1080": [
+1407,
+437,
+1408,
+438
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 24_16.models (model, cells 12,3 12,4, height 0.1/0.15/0.27/0.35).",
+"crop_1080": "/home/claude/qa/geom/crops/b15_MtPyre_2F_00_hole_1407_437.png"
+},
+{
+"shot": "MtPyre_2F_00",
+"kind": "hole",
+"box_1080": [
+1406,
+442,
+1407,
+443
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 24_16.models (model, cells 12,3 12,4, height 0.01/0.1/0.15/0.27).",
+"crop_1080": "/home/claude/qa/geom/crops/b15_MtPyre_2F_00_hole_1406_442.png"
+},
+{
+"shot": "MtPyre_2F_00",
+"kind": "hole",
+"box_1080": [
+1392,
+406,
+1393,
+407
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 24_16.models (model, cells 12,2 12,3, height 0.03/0.1/0.35/0.56).",
+"crop_1080": "/home/claude/qa/geom/crops/b15_MtPyre_2F_00_hole_1392_406.png"
+},
+{
+"shot": "MtPyre_3F_00",
+"kind": "hole",
+"box_1080": [
+1318,
+234,
+1320,
+236
+],
+"px_1080": 3,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 9 of the 9 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 24_17.models (model, cells 10,2 11,1 12,1 12,2, height 0.62/1.15/1.31). The gap is inside map 24_17, between its model and its model: 24_17.models cell 12,2 (model, triangle 173) and 24_17.models cell 10,2 (model, triangle 170). Their nearest open edges are 0.062 tiles apart (32/512 tile; height difference 0.000), at [12.0, -0.062, 2.0] and [11.938, -0.062, 2.0] (home-map cells x, height, z); across the line of sight through the hole the opening is 0.063 tiles (1.0 texture pixels).",
+"crop_1080": "/home/claude/qa/geom/crops/b15_MtPyre_3F_00_hole_1318_234.png"
+},
+{
+"shot": "MtPyre_3F_00",
+"kind": "hole",
+"box_1080": [
+1420,
+485,
+1421,
+486
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 24_17.models (model, cells 12,5 12,6, height 0.01/0.1/0.15/0.27).",
+"crop_1080": "/home/claude/qa/geom/crops/b15_MtPyre_3F_00_hole_1420_485.png"
+},
+{
+"shot": "MtPyre_4F_00",
+"kind": "hole",
+"box_1080": [
+1393,
+338,
+1395,
+340
+],
+"px_1080": 3,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 9 of the 9 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 24_18.models (model, cells 12,5 12,6, height 0.62/1.15/1.31).",
+"crop_1080": "/home/claude/qa/geom/crops/b15_MtPyre_4F_00_hole_1393_338.png"
+},
+{
+"shot": "MtPyre_4F_00",
+"kind": "hole",
+"box_1080": [
+1407,
+446,
+1408,
+448
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 6 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 24_18.models (model, cells 12,5 12,6 13,5, height 0.03/0.54/0.56/1.15). The gap is inside map 24_18, between its model and its model: 24_18.models cell 12,6 (model, triangle 1872) and 24_18.models cell 13,5 (model, triangle 1476). Their nearest open edges are 0.760 tiles apart (389/512 tile; height difference 0.000), at [12.875, 0.562, 6.75] and [13.0, 0.562, 6.0] (home-map cells x, height, z); across the line of sight through the hole the opening is 0.863 tiles (13.8 texture pixels).",
+"crop_1080": "/home/claude/qa/geom/crops/b15_MtPyre_4F_00_hole_1407_446.png"
+},
+{
+"shot": "MtPyre_4F_00",
+"kind": "hole",
+"box_1080": [
+512,
+446,
+513,
+448
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 6 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 24_18.models (model, cells 0,5 0,6, height 0.03/0.54/0.56).",
+"crop_1080": "/home/claude/qa/geom/crops/b15_MtPyre_4F_00_hole_512_446.png"
+},
+{
+"shot": "MtPyre_4F_00",
+"kind": "hole",
+"box_1080": [
+1510,
+725,
+1511,
+726
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 24_18.models (model, cells 12,11 12,12, height 0.1/0.15/0.27/0.35).",
+"crop_1080": "/home/claude/qa/geom/crops/b15_MtPyre_4F_00_hole_1510_725.png"
+},
+{
+"shot": "MtPyre_4F_00",
+"kind": "hole",
+"box_1080": [
+1420,
+485,
+1421,
+486
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 24_18.models (model, cells 12,6 12,7, height 0.03/0.1/0.15/0.35).",
+"crop_1080": "/home/claude/qa/geom/crops/b15_MtPyre_4F_00_hole_1420_485.png"
+},
+{
+"shot": "MtPyre_5F_00",
+"kind": "hole",
+"box_1080": [
+1435,
+531,
+1436,
+532
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 24_19.models (model, cells 12,6 12,7, height 0.03/0.1/0.15/0.35).",
+"crop_1080": "/home/claude/qa/geom/crops/b15_MtPyre_5F_00_hole_1435_531.png"
+},
+{
+"shot": "MtPyre_6F_00",
+"kind": "hole",
+"box_1080": [
+577,
+304,
+579,
+306
+],
+"px_1080": 4,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 9 of the 9 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 24_20.models (model, cells 0,2 1,1 2,2, height 0.62/1.15/1.31). The gap is inside map 24_20, between its model and its model: 24_20.models cell 0,2 (model, triangle 110) and 24_20.models cell 2,2 (model, triangle 113). Their nearest open edges are 0.062 tiles apart (32/512 tile; height difference 0.000), at [1.0, -0.062, 2.0] and [1.062, -0.062, 2.0] (home-map cells x, height, z); across the line of sight through the hole the opening is 0.063 tiles (1.0 texture pixels).",
+"crop_1080": "/home/claude/qa/geom/crops/b15_MtPyre_6F_00_hole_577_304.png"
+},
+{
+"shot": "MtPyre_6F_00",
+"kind": "hole",
+"box_1080": [
+1394,
+404,
+1395,
+407
+],
+"px_1080": 3,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 8 of the 8 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 24_20.models (model, cells 10,1 12,1 12,2 13,1, height 0.03/0.54/0.56/1.15).",
+"crop_1080": "/home/claude/qa/geom/crops/b15_MtPyre_6F_00_hole_1394_404.png"
+},
+{
+"shot": "MtPyre_6F_00",
+"kind": "hole",
+"box_1080": [
+1510,
+725,
+1511,
+726
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 24_20.models (model, cells 12,8 12,9, height 0.1/0.15/0.27/0.35).",
+"crop_1080": "/home/claude/qa/geom/crops/b15_MtPyre_6F_00_hole_1510_725.png"
+},
+{
+"shot": "MtPyre_6F_00",
+"kind": "hole",
+"box_1080": [
+1407,
+437,
+1408,
+438
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 24_20.models (model, cells 12,2 12,3, height 0.1/0.15/0.27/0.35).",
+"crop_1080": "/home/claude/qa/geom/crops/b15_MtPyre_6F_00_hole_1407_437.png"
+},
+{
+"shot": "MtPyre_6F_00",
+"kind": "hole",
+"box_1080": [
+1406,
+442,
+1407,
+443
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 24_20.models (model, cells 12,2 12,3, height 0.03/0.1/0.15/0.35).",
+"crop_1080": "/home/claude/qa/geom/crops/b15_MtPyre_6F_00_hole_1406_442.png"
+},
+{
+"shot": "PetalburgWoods_02",
+"kind": "hole",
+"box_1080": [
+903,
+91,
+904,
+92
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 24_11.trees (tree card, cells 13,1 13,3, height 0.47/1.34); 24_11.page0 (ground, cells 14,0, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b15_PetalburgWoods_02_hole_903_91.png"
+}
+],
+"matched": [
+{
+"shot": "FieryPath_04",
+"kind": "edge_area",
+"box": [
+2491,
+0,
+2560,
+73
+],
+"px": 2902,
+"px_1080": [
+1605
+]
+},
+{
+"shot": "FieryPath_05",
+"kind": "edge_area",
+"box": [
+1141,
+0,
+1747,
+39
+],
+"px": 19869,
+"px_1080": [
+11010
+]
+},
+{
+"shot": "MtChimney_05",
+"kind": "hole",
+"box": [
+2197,
+1125,
+2219,
+1144
+],
+"px": 190,
+"px_1080": [
+105
+]
+},
+{
+"shot": "MtPyre_1F_00",
+"kind": "hole",
+"box": [
+705,
+492,
+708,
+500
+],
+"px": 11,
+"px_1080": [
+3
+]
+},
+{
+"shot": "MtPyre_2F_00",
+"kind": "hole",
+"box": [
+1772,
+356,
+1775,
+363
+],
+"px": 10,
+"px_1080": [
+6
+]
+},
+{
+"shot": "MtPyre_3F_00",
+"kind": "hole",
+"box": [
+1916,
+680,
+1917,
+682
+],
+"px": 2,
+"px_1080": [
+2
+]
+},
+{
+"shot": "MtPyre_3F_00",
+"kind": "hole",
+"box": [
+1912,
+715,
+1913,
+717
+],
+"px": 2,
+"px_1080": [
+1,
+1
+]
+},
+{
+"shot": "MtPyre_3F_00",
+"kind": "hole",
+"box": [
+2043,
+1052,
+2044,
+1053
+],
+"px": 1,
+"px_1080": [
+1
+]
+},
+{
+"shot": "MtPyre_3F_00",
+"kind": "hole",
+"box": [
+1892,
+655,
+1893,
+656
+],
+"px": 1,
+"px_1080": [
+1
+]
+},
+{
+"shot": "MtPyre_4F_00",
+"kind": "hole",
+"box": [
+1956,
+848,
+1957,
+850
+],
+"px": 2,
+"px_1080": [
+3
+]
+},
+{
+"shot": "MtPyre_5F_00",
+"kind": "hole",
+"box": [
+1916,
+680,
+1917,
+682
+],
+"px": 2,
+"px_1080": [
+2
+]
+},
+{
+"shot": "MtPyre_5F_00",
+"kind": "hole",
+"box": [
+2043,
+1052,
+2044,
+1053
+],
+"px": 1,
+"px_1080": [
+1
+]
+},
+{
+"shot": "MtPyre_5F_00",
+"kind": "hole",
+"box": [
+1913,
+718,
+1914,
+719
+],
+"px": 1,
+"px_1080": [
+1
+]
+},
+{
+"shot": "PetalburgWoods_00",
+"kind": "hole",
+"box": [
+1184,
+464,
+1194,
+495
+],
+"px": 189,
+"px_1080": [
+103
+]
+},
+{
+"shot": "PetalburgWoods_00",
+"kind": "hole",
+"box": [
+1309,
+464,
+1317,
+479
+],
+"px": 74,
+"px_1080": [
+39
+]
+},
+{
+"shot": "PetalburgWoods_00",
+"kind": "hole",
+"box": [
+1309,
+487,
+1317,
+495
+],
+"px": 46,
+"px_1080": [
+27
+]
+},
+{
+"shot": "PetalburgWoods_00",
+"kind": "hole",
+"box": [
+1422,
+490,
+1425,
+495
+],
+"px": 14,
+"px_1080": [
+6
+]
+},
+{
+"shot": "PetalburgWoods_00",
+"kind": "hole",
+"box": [
+1077,
+490,
+1078,
+495
+],
+"px": 5,
+"px_1080": [
+3
+]
+},
+{
+"shot": "PetalburgWoods_01",
+"kind": "hole",
+"box": [
+169,
+464,
+222,
+495
+],
+"px": 1259,
+"px_1080": [
+697
+]
+},
+{
+"shot": "PetalburgWoods_01",
+"kind": "hole",
+"box": [
+407,
+462,
+423,
+475
+],
+"px": 110,
+"px_1080": [
+57
+]
+},
+{
+"shot": "PetalburgWoods_02",
+"kind": "hole",
+"box": [
+1303,
+118,
+1312,
+132
+],
+"px": 83,
+"px_1080": [
+49
+]
+},
+{
+"shot": "PetalburgWoods_02",
+"kind": "hole",
+"box": [
+1389,
+122,
+1394,
+131
+],
+"px": 27,
+"px_1080": [
+14
+]
+},
+{
+"shot": "PetalburgWoods_02",
+"kind": "hole",
+"box": [
+1121,
+126,
+1123,
+129
+],
+"px": 5,
+"px_1080": [
+3
+]
+},
+{
+"shot": "PetalburgWoods_02",
+"kind": "hole",
+"box": [
+1199,
+130,
+1200,
+131
+],
+"px": 1,
+"px_1080": [
+1
+]
+},
+{
+"shot": "PetalburgWoods_03",
+"kind": "hole",
+"box": [
+421,
+93,
+458,
+112
+],
+"px": 477,
+"px_1080": [
+271
+]
+},
+{
+"shot": "PetalburgWoods_03",
+"kind": "hole",
+"box": [
+603,
+110,
+606,
+112
+],
+"px": 4,
+"px_1080": [
+4,
+2
+]
+}
+],
+"notes": [],
+"scale": 1.3333333333333333
+}

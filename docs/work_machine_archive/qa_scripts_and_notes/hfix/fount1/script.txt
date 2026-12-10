@@ -1,0 +1,24 @@
+wait 200
+press A 3
+wait 120
+press A 3
+wait 120
+press A 3
+wait 200
+press A 3
+wait 300
+press A 3
+wait 560
+warp 0 3 24 37
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/RustboroCity_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+wait 60
+quit

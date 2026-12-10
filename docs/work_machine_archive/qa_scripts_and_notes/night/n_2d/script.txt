@@ -1,0 +1,35 @@
+wait 200
+press A 3
+wait 120
+press A 3
+wait 120
+press A 3
+wait 200
+press A 3
+wait 300
+press A 3
+wait 560
+warp 0 37 12 22
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/p1_r122w.png
+warp 0 37 14 31
+waitfor free 1500
+wait 120
+winshot shots/p2_r122s.png
+warp 0 38 122 8
+waitfor free 1500
+wait 120
+winshot shots/p3_pier.png
+warp 0 38 60 9
+waitfor free 1500
+wait 120
+winshot shots/p4_r123.png
+warp 0 2 22 7
+waitfor free 1500
+wait 120
+winshot shots/p5_mauville.png
+wait 60
+quit

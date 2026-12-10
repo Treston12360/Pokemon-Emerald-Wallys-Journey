@@ -1,0 +1,226 @@
+{
+"batch": 17,
+"home_maps": [
+"26_32"
+],
+"home_names": {
+"26_32": "BattleFrontier_BattleFactoryPreBattleRoom"
+},
+"findings": [
+{
+"map": "26_32",
+"map_name": "BattleFrontier_BattleFactoryPreBattleRoom",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 17.0,
+"y": -0.0674,
+"z": 6.4639,
+"pos": "17.00, 6.46 (height -0.07)",
+"size": 0.0098,
+"size_text": "0.0098 gap x 0.93 long",
+"score": 14.25,
+"visible": 0.2,
+"text": "Map tile about 17, 6 (x, row; drawn at x 17.00, z 6.46, height -0.07). Gap of 0.0098 tiles between page0 and models, along 0.93 tiles: the two surfaces meet but their edges are not joined, so a line of background 2.0 px wide at 4K (1.0 at 1080p) at normal zoom. Covered from 4 of 5 usual camera angles. Through the gap one sees the other surface itself (it goes on behind the edge, 0.008 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 8 findings of this kind in a group here (x 17.0-17.0, z 6.5-13.0); this is the most visible one.",
+"tri": 536,
+"group_count": 8,
+"partner_map": "26_32",
+"partner_layer": "models",
+"partner_tri": 52,
+"behind": {
+"distance": 0.008,
+"map": "26_32",
+"layer": "page0",
+"tri": 536,
+"is_partner": true
+}
+},
+{
+"map": "26_32",
+"map_name": "BattleFrontier_BattleFactoryPreBattleRoom",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 0.0,
+"y": -0.0674,
+"z": 6.4639,
+"pos": "0.00, 6.46 (height -0.07)",
+"size": 0.0098,
+"size_text": "0.0098 gap x 0.93 long",
+"score": 14.25,
+"visible": 0.2,
+"text": "Map tile about 0, 6 (x, row; drawn at x 0.00, z 6.46, height -0.07). Gap of 0.0098 tiles between page0 and models, along 0.93 tiles: the two surfaces meet but their edges are not joined, so a line of background 2.0 px wide at 4K (1.0 at 1080p) at normal zoom. Covered from 4 of 5 usual camera angles. Through the gap one sees the other surface itself (it goes on behind the edge, 0.008 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 8 findings of this kind in a group here (x 0.0-0.0, z 6.5-13.5); this is the most visible one.",
+"tri": 193,
+"group_count": 8,
+"partner_map": "26_32",
+"partner_layer": "models",
+"partner_tri": 32,
+"behind": {
+"distance": 0.008,
+"map": "26_32",
+"layer": "page0",
+"tri": 193,
+"is_partner": true
+}
+},
+{
+"map": "26_32",
+"map_name": "BattleFrontier_BattleFactoryPreBattleRoom",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 3.0,
+"y": 0.5,
+"z": 12.0,
+"pos": "3.00, 12.00 (height 0.50)",
+"size": 1.0625,
+"size_text": "1.06 long",
+"score": 8.48,
+"visible": 1.0,
+"text": "Map tile about 3, 11 (x, row; drawn at x 3.00, z 12.00, height 0.50). T-junction between models and models along 1.06 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 0.75 tiles further from the camera, is other models geometry (BattleFrontier_BattleFactoryPreBattleRoom), so the line shows that surface rather than the sky/void. 17 findings of this kind in a group here (x 0.5-3.0, z 11.0-12.0); this is the most visible one.",
+"tri": 124,
+"group_count": 17,
+"partner_map": "26_32",
+"partner_layer": "models",
+"partner_tri": 149,
+"behind": {
+"distance": 0.754,
+"map": "26_32",
+"layer": "models",
+"tri": 154
+}
+},
+{
+"map": "26_32",
+"map_name": "BattleFrontier_BattleFactoryPreBattleRoom",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 15.0,
+"y": 0.5,
+"z": 12.0,
+"pos": "15.00, 12.00 (height 0.50)",
+"size": 1.0625,
+"size_text": "1.06 long",
+"score": 8.48,
+"visible": 1.0,
+"text": "Map tile about 15, 11 (x, row; drawn at x 15.00, z 12.00, height 0.50). T-junction between models and models along 1.06 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 0.75 tiles further from the camera, is other models geometry (BattleFrontier_BattleFactoryPreBattleRoom), so the line shows that surface rather than the sky/void. 17 findings of this kind in a group here (x 14.0-16.5, z 11.0-12.0); this is the most visible one.",
+"tri": 182,
+"group_count": 17,
+"partner_map": "26_32",
+"partner_layer": "models",
+"partner_tri": 207,
+"behind": {
+"distance": 0.754,
+"map": "26_32",
+"layer": "models",
+"tri": 212
+}
+},
+{
+"map": "26_32",
+"map_name": "BattleFrontier_BattleFactoryPreBattleRoom",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 17.0,
+"y": -0.0312,
+"z": 6.0,
+"pos": "17.00, 6.00 (height -0.03)",
+"size": 6.0625,
+"size_text": "6.06 long",
+"score": 2.8,
+"visible": 0.2,
+"text": "Map tile about 17, 6 (x, row; drawn at x 17.00, z 6.00, height -0.03). T-junction between models and models along 6.06 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 4 of 5 usual camera angles. Behind the gap, 0.06 tiles further from the camera, is other page0 geometry (BattleFrontier_BattleFactoryPreBattleRoom), so the line shows that surface rather than the sky/void.",
+"tri": 0,
+"group_count": 1,
+"partner_map": "26_32",
+"partner_layer": "models",
+"partner_tri": 53,
+"behind": {
+"distance": 0.064,
+"map": "26_32",
+"layer": "page0",
+"tri": 536
+}
+},
+{
+"map": "26_32",
+"map_name": "BattleFrontier_BattleFactoryPreBattleRoom",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 0.0,
+"y": -0.0312,
+"z": 6.0,
+"pos": "0.00, 6.00 (height -0.03)",
+"size": 6.0625,
+"size_text": "6.06 long",
+"score": 2.8,
+"visible": 0.2,
+"text": "Map tile about 0, 6 (x, row; drawn at x 0.00, z 6.00, height -0.03). T-junction between models and models along 6.06 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 4 of 5 usual camera angles. Behind the gap, 0.06 tiles further from the camera, is other page0 geometry (BattleFrontier_BattleFactoryPreBattleRoom), so the line shows that surface rather than the sky/void.",
+"tri": 1,
+"group_count": 1,
+"partner_map": "26_32",
+"partner_layer": "models",
+"partner_tri": 32,
+"behind": {
+"distance": 0.064,
+"map": "26_32",
+"layer": "page0",
+"tri": 193
+}
+}
+],
+"counts": {
+"26_32": {
+"crack": {
+"CONFIRMED": 16,
+"SUSPECTED": 0,
+"INFO": 0
+},
+"t_junction": {
+"CONFIRMED": 36,
+"SUSPECTED": 0,
+"INFO": 0
+},
+"coplanar": {
+"CONFIRMED": 0,
+"SUSPECTED": 0,
+"INFO": 1
+}
+}
+},
+"vis_counts": {
+"26_32": {
+"CONFIRMED": 2,
+"SUSPECTED": 0,
+"T_JUNCTION": 4
+}
+},
+"holes": [
+{
+"shot": "BattleFrontier_BattleFactoryPreBattleRoom_00",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+605
+],
+"gap_px": 504890,
+"home": "26_32",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (504890 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+}
+],
+"unrated": [],
+"seams": [],
+"notes": [],
+"seconds": 0.3
+}

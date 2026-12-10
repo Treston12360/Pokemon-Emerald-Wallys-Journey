@@ -1,0 +1,277 @@
+wait 200
+press A 3
+wait 120
+press A 3
+wait 120
+press A 3
+wait 200
+press A 3
+wait 300
+press A 3
+wait 560
+warp 0 3 24 37
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/RustboroCity_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 0 1 23 37
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/SlateportCity_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 0 5 39 19
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/LilycoveCity_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 0 4 24 12
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/FortreeCity_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 0 2 24 11
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/MauvilleCity_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 0 0 15 9
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/PetalburgCity_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 0 9 10 12
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/LittlerootTown_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 0 10 10 12
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/OldaleTown_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 0 11 10 12
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/DewfordTown_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 0 13 10 8
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/FallarborTown_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 0 14 10 11
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/VerdanturfTown_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 0 15 10 19
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/PacifidlogTown_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 0 6 39 19
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/MossdeepCity_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 0 7 44 37
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/SootopolisCity_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 0 8 24 46
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/EverGrandeCity_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 26 4 40 34
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/BattleFrontier_OutsideWest_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 26 14 56 35
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/BattleFrontier_OutsideEast_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 0 25 24 49
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/Route110_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 0 33 39 11
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/Route118_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 0 21 45 11
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/Route106_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 0 22 44 12
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/Route107_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 24 21 22 29
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/MtPyre_Exterior_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 24 22 34 18
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/MtPyre_Summit_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 26 3 16 19
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/SafariZone_South_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+wait 60
+quit

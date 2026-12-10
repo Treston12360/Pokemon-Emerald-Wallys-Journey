@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prism review - day 4 and what is left</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a work review - plain, direct, his comments answered one by one.
+   IDEA: the same review sheet as days 1 and 2 (he knows how to read it).
+   PICTURE: each change as a before/after slider at the game's full size.
+   COLOUR and TYPE: white, ink, one warm yellow band for the questions; Manrope.
+   LAYOUT: questions first, then done-list, then the sliders, then the sheets. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#5a6470,#9aa4ae);
+--line:light-dark(#e3e6ea,#28303a);--hi:light-dark(#ffd84a,#5a4a10);--card:light-dark(#f6f7f9,#161c22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.2vw,46px);line-height:1.05;margin:0 0 10px;text-wrap:balance;font-weight:800}
+h2{font-size:28px;line-height:1.1;margin:0 0 14px;font-weight:800}
+h3{font-size:19px;margin:0 0 6px}
+p{max-width:70ch;margin:0 0 10px}
+.mute{color:var(--mute)}
+.nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.nav a{color:var(--ink);font-weight:600}
+.qs{background:var(--hi)}
+.qs ol{margin:0;padding-left:22px;max-width:80ch}
+.qs li{margin:0 0 12px}
+.qs a{color:inherit;font-weight:700}
+.done ul{max-width:80ch;padding-left:22px;margin:0}.done li{margin:0 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,560px),1fr));gap:22px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.item img{display:block;width:100%;height:auto;image-rendering:pixelated;border-radius:6px}
+.cmp{position:relative;margin:10px 0 6px;overflow:hidden;border-radius:6px}
+.cmp img{display:block;width:100%;height:auto}
+.cmp .after{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x,50%))}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;background:#ffd84a;box-shadow:0 0 0 1px #101418}
+.cmp .tag{position:absolute;top:8px;font:700 13px Manrope,sans-serif;background:#101418;color:#fff;padding:2px 8px;border-radius:4px}
+.cmp .l{left:8px}.cmp .r{right:8px}
+input[type=range]{width:100%;height:44px;accent-color:#101418}
+.links{display:flex;gap:16px;flex-wrap:wrap;font-size:14px}
+.links a{color:var(--ink)}
+.sheets img{width:100%;height:auto;border:1px solid var(--line);border-radius:6px;margin:0 0 18px;image-rendering:pixelated}
+details{margin-top:6px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.qs ul{margin:6px 0 0;padding-left:20px}.qs li li{margin:0 0 4px}
+table{border-collapse:collapse;width:100%;max-width:980px;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:800}
+.ok{font-weight:700}.no{font-weight:700;color:light-dark(#9a2b1f,#ff9a8a)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="band"><div class="wrap">
+<h1>Project Prism - day 4, and what is left</h1>
+<p>Done from your day-3 comments and the pictures you sent tonight: Black/White-style battle back pictures for
+<b>15 outfits</b> (Nate, Rosa, Red, Hilbert, Hilda, Ethan, Lyra, Lucas, Dawn, Brendan, Calem, Elio, Selene, Victor, May),
+Nate, Rosa, Elio, Selene and Victor back in the Outfit Case (their back pictures show with both Sprites settings),
+Leaf, Juliana and Florian out of it, your Sis and Bro picture and the female swimmer in battle. All on the
+<b>prism</b> branch only. Drag the yellow line on any picture to compare.</p>
+<div class="nav"><a href="#update">Update 22:38</a><a href="#left">What is left</a><a href="#questions">Questions</a><a href="#done">Done</a><a href="#backs">Back pictures in battle</a><a href="#case">Outfit Case</a><a href="#trainers">Sis and Bro, swimmer</a><a href="#sheets">All back pictures</a><a href="#pick">Waiting for your pick</a></div>
+</div></div>
+
+<div class="band" id="update"><div class="wrap">
+<h2>Update (your 22:38 message)</h2>
+<ul class="facts" style="max-width:80ch;padding-left:22px">
+<li><b>Gloria: "use one that hasnt been used"</b> - paradigmi's "Female trainer backsprite" (pink cap, an edit of Black
+2/White 2's female back; "Feel free to use and edit."). Gloria is back in the Outfit Case, her back picture shows with
+both Sprites settings - now <b>17 outfits</b>. It doesn't look like Gloria's own clothes; if you'd rather a different
+one, say which.</li>
+<li><b>Shadow Lugia: removed</b> (picture and credits gone; the picture list now counts 1,571).</li>
+<li><b>Female Oinkologne's back and shiny back</b> - FishyTheMedic's ("Free to use, credit appreciated."). Her shiny
+<i>front</i> is still missing.</li>
+<li><b>Credits</b> read from the pages you sent: Kris - Kimba616 ("please please please! Give me credit!"); Calem - the
+back pictures were added by MohammadAtaya to tedbited15's sheet ("Give credit to tedbited15 if used").</li>
+<li><b>seiyouh's BackSprites</b> - the copy you sent is shrunk and blurred (tens of thousands of colours), so it isn't
+usable as it is. It has Wally, Lance, Brendan, May (red bandana), Steven, Brock, Giovanni, Cynthia and more, all with
+throw frames. Nothing in it is needed for the outfits now; if you want something from it (for example its May with a
+full throw instead of luckygirl88's one pose - though that May wears her red Omega Ruby/Alpha Sapphire bandana), send
+the original file.</li>
+</ul>
+<div class="grid" id="g3"></div>
+</div></div>
+
+<div class="band" id="left"><div class="wrap">
+<h2>What is left in Project Prism</h2>
+<p class="mute">Everything still open after tonight, so you can mark what to do, drop or leave for later. Nothing on
+the prism branch reaches players until you OK the whole project.</p>
+<table class="stack">
+<thead><tr><th>Area</th><th>What is left</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Your answers</td><td>The 7 questions on this page (Serena, May's one pose, Elio's outfit, Selene and Victor, Leaf,
+credits, originals)</td><td>Waiting for you</td></tr>
+<tr><td>Battle back pictures</td><td>All outfits in the Outfit Case have one now. Serena: waiting for your pick. The Black-White
+back pictures and overworld sprites use the artist's colours, not the colours picked in the Outfit Case (see Calem and May
+below)</td><td>Serena: your pick</td></tr>
+<tr><td>Overworld: player outfits</td><td>Only Nate and Rosa walk around in Black/White style so far (DiegoWT's sheets).
+Next: Hilbert and Hilda, then the other outfits DiegoWT's pack covers. Not in his pack for anyone: fishing (his frames
+are taller than a sprite - to do), acro bike, watering, decorating (those keep the outfit's own sprite)</td><td>To do</td></tr>
+<tr><td>Overworld: other people</td><td>The game's ~175 people (NPCs) are still today's 16x32 sprites. Black 2/White 2
+look-alikes exist for some (hiker, youngster, policeman, sailor, scientist, nurse, Steven, old man, gentleman); Hoenn
+characters (Wally, Team Aqua/Magma, the leaders) have no Black/White version - needs a source or your call</td><td>Not started - your call</td></tr>
+<tr><td>Two overworld screens</td><td>Black-White pictures on the field move pop-up ("the Pokemon shows itself") and the
+Elite Four VS picture - drawn over the overworld, which needs more engine work</td><td>To do</td></tr>
+<tr><td>Following Pokemon</td><td>Already the same art as Black 2/White 2's overworld Pokemon - nothing to change as far as I
+found</td><td>Nothing to do</td></tr>
+<tr><td>Missing pictures</td><td>Female Oinkologne's shiny front; Unown F's back and shinies (Showdown has only its front).
+Those show the game's own sprite</td><td>Need a source</td></tr>
+<tr><td>Credits</td><td>Sis and Bro artist; swimmer = swimmerf-gen6? (question 6)</td><td>Waiting for you</td></tr>
+<tr><td>Sharper originals</td><td>Kris, Elio, Victor, May, Serena came saved as JPEG (cleaned). Originals
+would be sharper (question 7)</td><td>Optional</td></tr>
+<tr><td>Full check (last step)</td><td>Every species in battle, the menus, summary, Pokedex; 3D battles; 1080p, 1440p and 4K;
+the packaged game carrying all the new picture folders; then your OK, then it goes into the main game</td><td>At the end</td></tr>
+<tr><td>Decided: not doing</td><td>Move animations (leave as they are), VS intro screens</td><td>Closed</td></tr>
+</tbody></table>
+</div></div>
+
+<div class="band qs" id="questions"><div class="wrap">
+<h2>Questions for you</h2>
+<ol>
+
+<li><b>Serena</b> (<a href="#pick">picture</a>): DestvoL's back (the page credits Ayrafeneres for it) is GBA style, not
+Black/White, and the game already has a GBA Serena back. Replace the game's Serena back with it, use it only for
+Black-White, or keep today's?</li>
+<li><b>May</b>: luckygirl88 drew only one pose ("I only did one frame pose"), so with Black-White May stands still while
+the ball is thrown. OK, or keep the game's own May back?</li>
+<li><b>Elio</b>: JrFort's back pictures wear his Ultra Moon outfit (teal tank top), while the game's Elio front picture
+wears his Sun/Moon outfit (striped shirt). Fine?</li>
+<li><b>Selene and Victor</b>: I put them back in the Outfit Case too, with the back pictures you sent (both Sprites
+settings, like Nate, Rosa and Elio). OK? (Gloria too now - see the update.)</li>
+<li><b>Leaf</b> ("get rid of Leaf, Juliana, Florian"): out of the Outfit Case. A save wearing Leaf switches to May when
+it loads, as with the other hidden outfits. OK?</li>
+<li><b>Credits</b>: is the female swimmer Showdown's swimmerf-gen6 (kyledove)? And who made the Sis and Bro picture?</li>
+<li><b>Originals</b>: I can't open the DeviantArt links in your page comments (only links in your chat messages open
+on the work machine). Five of tonight's pictures also came saved as JPEG (blurry): Victor, May, Red (Tebited15), Serena
+and Elio - all cleaned. If you can, download the originals with DeviantArt's Download button and send them: Kris
+(Kimba616: 474x491, 38 KB), Elio (JrFort), Victor (Zatozhi), May (luckygirl88), Red (Tebited15), Serena (DestvoL).</li>
+</ol>
+</div></div>
+
+<div class="band done" id="done"><div class="wrap">
+<h2>Done from your comments</h2>
+<ul>
+<li><b>Move animations: "leave them how they are."</b> - left as they are. <b>VS screens: "nah dont do them"</b> - not
+done. <b>Red and Leaf backs: "whatever you think is best"</b> - Red gets EBDX's (5 frames, clean, the same Black/White
+look as Tebited15's, and it throws in 5 steps like the game's own); Leaf is out of the Outfit Case, so hers isn't
+needed.</li>
+<li><b>Copycat: "use the far left trainer sprite"</b> - that's the one in the game (the small full-body Kris). Credit:
+kimba616.</li>
+<li><b>Credits</b>: Kris sheet - kimba616 ("HGSS Kris Sprites"); Calem sheet - Tebited15 (uploaded by mohammadataya).
+Tonight's: Red - Tebited15; May - luckygirl88; Serena - DestvoL (back by Ayrafeneres); Selene - Mid117 ("Give credit if
+used."); Victor - back pictures by Zatozhi (front by Mid117). All in docs/PRISM_CREDITS.md.</li>
+<li><b>Nate, Rosa, Elio: "thats fine"</b> - back in the Outfit Case; their Black/White back picture shows with Sprites
+on Black-White <i>and</i> on Now (the game has none of its own for them). Selene and Victor the same (question 5).</li>
+<li><b>"get rid of Leaf, Juliana, Florian"</b> - out of the Outfit Case.</li>
+<li><b>Sis and Bro</b> - your picture. It's GBA size (64x64), so it's drawn pixel for pixel, not at the DS scale.</li>
+<li><b>Swimming female triathlete</b> - the swimmer you sent (question 7).</li>
+<li><b>Back pictures</b> for 15 outfits from your sheets (<a href="#sheets">all of them</a>). Each throws in step with the
+game: standing, ball up, throw. GBA-size ones (Victor) are drawn frame for frame like the game's own; the DS-size ones
+at the one trainer scale (B).</li>
+</ul>
+</div></div>
+
+<div class="band" id="backs"><div class="wrap">
+<h2>Back pictures in battle</h2>
+<p class="mute">The same trainer battle for each outfit, as the battle starts. Close-ups: today, now, then now raising the ball and throwing. Left of the line: today. Right: now. Elio and Victor are shown
+with Sprites on <b>Now</b>, to show their new back picture works with that setting too.</p>
+<div class="grid" id="g0"></div>
+</div></div>
+
+<div class="band" id="case"><div class="wrap">
+<h2>The Outfit Case</h2>
+<p class="mute">Pressing right through the outfits. Before: 12 outfits (Brendan, May, Red, Leaf, Hilbert, Ethan, Lyra,
+Lucas, Dawn, Hilda, Calem, Serena). Now: 16 - Leaf is gone; Nate, Rosa, Elio, Selene and Victor are back. Same press,
+same spot in the list.</p>
+<div class="grid" id="g2"></div>
+<details><summary>Every press, before and now</summary>
+<img src="outfitcase_before_contact.png" alt="Outfit Case before" loading="lazy" style="width:100%;height:auto">
+<img src="outfitcase_after_contact.png" alt="Outfit Case now" loading="lazy" style="width:100%;height:auto;margin-top:10px">
+</details>
+</div></div>
+
+<div class="band" id="trainers"><div class="wrap">
+<h2>Sis and Bro, and the female swimmer</h2>
+<div class="grid" id="g1"></div>
+</div></div>
+
+<div class="band sheets" id="sheets"><div class="wrap">
+<h2>All the back pictures now in the game</h2>
+<img src="backs_1.png" alt="back pictures 1" loading="lazy">
+<img src="backs_2.png" alt="back pictures 2" loading="lazy">
+<h2 id="pick">Serena: waiting for your pick (and Red, now in)</h2>
+<img src="candidates.png" alt="Serena candidates and Red" loading="lazy">
+</div></div>
+
+<script>
+{
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const G = {
+ g0: [["back_red","Red - EBDX","Today","Now"],["back_hilda","Hilda - Black/White","Today","Now"],["back_ethan","Ethan - HeartGold/SoulSilver","Today","Now"],["back_lucas","Lucas - Diamond/Pearl","Today","Now"],
+      ["back_brendan","Brendan - Wolfang62","Today","Now"],["back_calem","Calem - Tebited15 (today's colours come from the Outfit Case; the new one keeps Tebited15's)","Today","Now"],
+      ["back_may","May - luckygirl88, one pose (same note on colours)","Today","Now"],["back_selene","Selene - Mid117","Today (May's)","Now"],
+      ["back_elio","Elio - JrFort, with Sprites on Now","Today (Brendan's)","Now"],["back_victor","Victor - Zatozhi, with Sprites on Now","Today (Brendan's)","Now"]],
+ g1: [["tr_sisbro","Sis and Bro (Kanto) - your picture","Today","Now"],["tr_swimf","Swimming triathlete (female) - the swimmer you sent","Today","Now"]],
+ g3: [["back_gloria","Gloria - paradigmi's female trainer back, Sprites on Black-White","Today (May's)","Now"],["back_gloria_now","Gloria - with Sprites on Now","Today (May's)","Now"],["mon_oink_back","Female Oinkologne's back (your Zangoose turned into one for the test)","Today (game's own)","Now"],["case_gloria","The Outfit Case: Gloria between Victor and Brendan","Before","Now"]],
+ g2: [["case_leaf","5th press: Leaf before, Hilbert now (Leaf is gone)","Before","Now"],["case_nate","11th press: Calem before, Rosa now","Before","Now"]],
+};
+for (const [id, items] of Object.entries(G))
+  document.getElementById(id).innerHTML = items.map(([n, title, L = "Today", R = "Now"]) => `<div class="item">
+    <h3>${esc(title)}</h3>
+    <div class="cmp" style="--x:50%"><img src="${n}_before.png" alt="${esc(L)}" loading="lazy">
+      <img class="after" src="${n}_after.png" alt="${esc(R)}" loading="lazy"><div class="bar"></div>
+      <span class="tag l">${esc(L)}</span><span class="tag r">${esc(R)}</span></div>
+    <input type="range" min="0" max="100" value="50" aria-label="Compare ${esc(title)}">
+    <details><summary>Close-up</summary><img src="${n}_closeup.png" alt="close-up" loading="lazy"></details>
+    <div class="links"><a href="${n}_before.png">${esc(L)} (full size)</a><a href="${n}_after.png">${esc(R)} (full size)</a></div>
+  </div>`).join('');
+for (const r of document.querySelectorAll('.item input[type=range]')) {
+  const c = r.previousElementSibling;
+  r.addEventListener('input', () => c.style.setProperty('--x', r.value + '%'));
+}
+}
+</script>
+</body>
+</html>

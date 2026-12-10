@@ -1,0 +1,480 @@
+warp 10 7 5 4
+waitfor free 1500
+wait 240
+winshot shots/MauvilleCity_Mart_00.png
+objcount MauvilleCity_Mart_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/MauvilleCity_Mart_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 11 0 8 4
+waitfor free 1500
+wait 240
+winshot shots/RustboroCity_DevonCorp_1F_00.png
+objcount RustboroCity_DevonCorp_1F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/RustboroCity_DevonCorp_1F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 11 1 9 4
+waitfor free 1500
+wait 240
+winshot shots/RustboroCity_DevonCorp_2F_00.png
+objcount RustboroCity_DevonCorp_2F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/RustboroCity_DevonCorp_2F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 11 2 9 3
+waitfor free 1500
+wait 240
+winshot shots/RustboroCity_DevonCorp_3F_00.png
+objcount RustboroCity_DevonCorp_3F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/RustboroCity_DevonCorp_3F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 11 3 5 8
+waitfor free 1500
+wait 240
+winshot shots/RustboroCity_Gym_00.png
+objcount RustboroCity_Gym_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/RustboroCity_Gym_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 11 3 5 12
+waitfor free 1500
+wait 240
+winshot shots/RustboroCity_Gym_01.png
+objcount RustboroCity_Gym_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/RustboroCity_Gym_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 11 4 6 5
+waitfor free 1500
+wait 240
+winshot shots/RustboroCity_PokemonSchool_00.png
+objcount RustboroCity_PokemonSchool_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/RustboroCity_PokemonSchool_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 11 5 7 4
+waitfor free 1500
+wait 240
+winshot shots/RustboroCity_PokemonCenter_1F_00.png
+objcount RustboroCity_PokemonCenter_1F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/RustboroCity_PokemonCenter_1F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 11 6 7 5
+waitfor free 1500
+wait 240
+winshot shots/RustboroCity_PokemonCenter_2F_00.png
+objcount RustboroCity_PokemonCenter_2F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/RustboroCity_PokemonCenter_2F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 11 7 5 4
+waitfor free 1500
+wait 240
+winshot shots/RustboroCity_Mart_00.png
+objcount RustboroCity_Mart_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/RustboroCity_Mart_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 11 8 7 4
+waitfor free 1500
+wait 240
+winshot shots/RustboroCity_Flat1_1F_00.png
+objcount RustboroCity_Flat1_1F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/RustboroCity_Flat1_1F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 11 9 7 4
+waitfor free 1500
+wait 240
+winshot shots/RustboroCity_Flat1_2F_00.png
+objcount RustboroCity_Flat1_2F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/RustboroCity_Flat1_2F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 11 10 6 4
+waitfor free 1500
+wait 240
+winshot shots/RustboroCity_House1_00.png
+objcount RustboroCity_House1_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/RustboroCity_House1_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 11 11 5 4
+waitfor free 1500
+wait 240
+winshot shots/RustboroCity_CuttersHouse_00.png
+objcount RustboroCity_CuttersHouse_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/RustboroCity_CuttersHouse_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 11 12 6 3
+waitfor free 1500
+wait 240
+winshot shots/RustboroCity_House2_00.png
+objcount RustboroCity_House2_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/RustboroCity_House2_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 11 13 7 4
+waitfor free 1500
+wait 240
+winshot shots/RustboroCity_Flat2_1F_00.png
+objcount RustboroCity_Flat2_1F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/RustboroCity_Flat2_1F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 11 14 7 4
+waitfor free 1500
+wait 240
+winshot shots/RustboroCity_Flat2_2F_00.png
+objcount RustboroCity_Flat2_2F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/RustboroCity_Flat2_2F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 11 15 7 4
+waitfor free 1500
+wait 240
+winshot shots/RustboroCity_Flat2_3F_00.png
+objcount RustboroCity_Flat2_3F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/RustboroCity_Flat2_3F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 11 16 6 3
+waitfor free 1500
+wait 240
+winshot shots/RustboroCity_House3_00.png
+objcount RustboroCity_House3_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/RustboroCity_House3_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 12 0 5 3
+waitfor free 1500
+wait 240
+winshot shots/FortreeCity_House1_00.png
+objcount FortreeCity_House1_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/FortreeCity_House1_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 12 1 9 8
+waitfor free 1500
+wait 240
+winshot shots/FortreeCity_Gym_00.png
+objcount FortreeCity_Gym_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/FortreeCity_Gym_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 12 1 8 16
+waitfor free 1500
+wait 240
+winshot shots/FortreeCity_Gym_01.png
+objcount FortreeCity_Gym_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/FortreeCity_Gym_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 12 2 7 4
+waitfor free 1500
+wait 240
+winshot shots/FortreeCity_PokemonCenter_1F_00.png
+objcount FortreeCity_PokemonCenter_1F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/FortreeCity_PokemonCenter_1F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 12 3 7 5
+waitfor free 1500
+wait 240
+winshot shots/FortreeCity_PokemonCenter_2F_00.png
+objcount FortreeCity_PokemonCenter_2F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/FortreeCity_PokemonCenter_2F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 12 4 5 4
+waitfor free 1500
+wait 240
+winshot shots/FortreeCity_Mart_00.png
+objcount FortreeCity_Mart_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/FortreeCity_Mart_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 12 5 5 3
+waitfor free 1500
+wait 240
+winshot shots/FortreeCity_House2_00.png
+objcount FortreeCity_House2_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/FortreeCity_House2_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 12 6 5 3
+waitfor free 1500
+wait 240
+winshot shots/FortreeCity_House3_00.png
+objcount FortreeCity_House3_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/FortreeCity_House3_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 12 7 5 3
+waitfor free 1500
+wait 240
+winshot shots/FortreeCity_House4_00.png
+objcount FortreeCity_House4_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/FortreeCity_House4_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 12 8 5 3
+waitfor free 1500
+wait 240
+winshot shots/FortreeCity_House5_00.png
+objcount FortreeCity_House5_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/FortreeCity_House5_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 12 9 4 4
+waitfor free 1500
+wait 240
+winshot shots/FortreeCity_DecorationShop_00.png
+objcount FortreeCity_DecorationShop_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/FortreeCity_DecorationShop_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 13 0 6 4
+waitfor free 1500
+wait 240
+winshot shots/LilycoveCity_CoveLilyMotel_1F_00.png
+objcount LilycoveCity_CoveLilyMotel_1F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/LilycoveCity_CoveLilyMotel_1F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 13 1 6 4
+waitfor free 1500
+wait 240
+winshot shots/LilycoveCity_CoveLilyMotel_2F_00.png
+objcount LilycoveCity_CoveLilyMotel_2F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/LilycoveCity_CoveLilyMotel_2F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 13 2 10 7
+waitfor free 1500
+wait 240
+winshot shots/LilycoveCity_LilycoveMuseum_1F_00.png
+objcount LilycoveCity_LilycoveMuseum_1F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/LilycoveCity_LilycoveMuseum_1F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 13 3 11 7
+waitfor free 1500
+wait 240
+winshot shots/LilycoveCity_LilycoveMuseum_2F_00.png
+objcount LilycoveCity_LilycoveMuseum_2F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/LilycoveCity_LilycoveMuseum_2F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 13 4 15 6
+waitfor free 1500
+wait 240
+winshot shots/LilycoveCity_ContestLobby_00.png
+objcount LilycoveCity_ContestLobby_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/LilycoveCity_ContestLobby_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 13 5 15 7
+waitfor free 1500
+wait 240
+winshot shots/LilycoveCity_ContestHall_00.png
+objcount LilycoveCity_ContestHall_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/LilycoveCity_ContestHall_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 13 5 35 7
+waitfor free 1500
+wait 240
+winshot shots/LilycoveCity_ContestHall_01.png
+objcount LilycoveCity_ContestHall_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/LilycoveCity_ContestHall_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 13 5 15 25
+waitfor free 1500
+wait 240
+winshot shots/LilycoveCity_ContestHall_02.png
+objcount LilycoveCity_ContestHall_02
+wait 40
+fxkey 7
+wait 8
+winshot shots/LilycoveCity_ContestHall_02.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 13 5 35 25
+waitfor free 1500
+wait 240
+winshot shots/LilycoveCity_ContestHall_03.png
+objcount LilycoveCity_ContestHall_03
+wait 40
+fxkey 7
+wait 8
+winshot shots/LilycoveCity_ContestHall_03.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 13 6 7 4
+waitfor free 1500
+wait 240
+winshot shots/LilycoveCity_PokemonCenter_1F_00.png
+objcount LilycoveCity_PokemonCenter_1F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/LilycoveCity_PokemonCenter_1F_00.gap.png
+wait 40
+fxkey 7
+wait 20

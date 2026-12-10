@@ -1,0 +1,19 @@
+warp 24 78 14 15
+waitfor free 1500
+wait 300
+qastill 1
+wait 4
+winshot shots/sp.png
+wait 20
+fxkey 7
+wait 8
+winshot shots/sp.gap.png
+wait 30
+fxkey 7
+wait 4
+qastill 0
+warp 0 38 69 12
+waitfor free 1500
+wait 300
+winshot shots/r123.png
+wait 20

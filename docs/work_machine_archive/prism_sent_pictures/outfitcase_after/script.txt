@@ -1,0 +1,77 @@
+wait 200
+press A 3
+wait 120
+press A 3
+wait 120
+press A 3
+wait 200
+press A 3
+wait 300
+press A 3
+wait 560
+ff 6
+warp 0 32 30 16
+waitfor free 1500
+wait 30
+state outfit 0 0
+warp 0 32 30 16
+waitfor free 1500
+wait 30
+ff 0
+outfitcase
+wait 90
+winshot shots/c00.png
+press RIGHT 4
+wait 40
+winshot shots/c01.png
+press RIGHT 4
+wait 40
+winshot shots/c02.png
+press RIGHT 4
+wait 40
+winshot shots/c03.png
+press RIGHT 4
+wait 40
+winshot shots/c04.png
+press RIGHT 4
+wait 40
+winshot shots/c05.png
+press RIGHT 4
+wait 40
+winshot shots/c06.png
+press RIGHT 4
+wait 40
+winshot shots/c07.png
+press RIGHT 4
+wait 40
+winshot shots/c08.png
+press RIGHT 4
+wait 40
+winshot shots/c09.png
+press RIGHT 4
+wait 40
+winshot shots/c10.png
+press RIGHT 4
+wait 40
+winshot shots/c11.png
+press RIGHT 4
+wait 40
+winshot shots/c12.png
+press RIGHT 4
+wait 40
+winshot shots/c13.png
+press RIGHT 4
+wait 40
+winshot shots/c14.png
+press RIGHT 4
+wait 40
+winshot shots/c15.png
+press RIGHT 4
+wait 40
+winshot shots/c16.png
+press RIGHT 4
+wait 40
+winshot shots/c17.png
+wait 10
+wait 60
+quit

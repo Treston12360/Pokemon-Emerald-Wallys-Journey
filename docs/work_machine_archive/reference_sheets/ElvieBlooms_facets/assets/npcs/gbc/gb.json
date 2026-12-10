@@ -1,0 +1,918 @@
+{
+  "frlg": {
+    "LITTLE_BOY": {
+      "sprite": "little_boy",
+      "palette": "PAL_OW_BLUE"
+    },
+    "LITTLE_GIRL": {
+      "sprite": "little_girl",
+      "palette": "PAL_OW_RED"
+    },
+    "YOUNGSTER": {
+      "sprite": "youngster",
+      "palette": "PAL_OW_BLUE"
+    },
+    "BOY": {
+      "sprite": "youngster",
+      "palette": "PAL_OW_RED"
+    },
+    "BUG_CATCHER": {
+      "sprite": "bug_catcher",
+      "palette": "PAL_OW_BLUE"
+    },
+    "LASS": {
+      "sprite": "lass",
+      "palette": "PAL_OW_RED"
+    },
+    "WOMAN_1": {
+      "sprite": "girl",
+      "palette": "PAL_OW_RED"
+    },
+    "MAN": {
+      "sprite": "middle_aged_man",
+      "palette": "PAL_OW_BROWN"
+    },
+    "ROCKER": {
+      "sprite": "rocker",
+      "palette": "PAL_OW_GREEN"
+    },
+    "WOMAN_2": {
+      "sprite": "middle_aged_woman",
+      "palette": "PAL_OW_RED"
+    },
+    "BEAUTY": {
+      "sprite": "beauty",
+      "palette": "PAL_OW_BLUE"
+    },
+    "BALDING_MAN": {
+      "sprite": "balding_guy",
+      "palette": "PAL_OW_BROWN"
+    },
+    "WOMAN_3": {
+      "sprite": "brunette_girl",
+      "palette": "PAL_OW_BROWN"
+    },
+    "OLD_MAN_1": {
+      "sprite": "gambler",
+      "palette": "PAL_OW_BLUE"
+    },
+    "OLD_MAN_2": {
+      "sprite": "gramps",
+      "palette": "PAL_OW_BROWN"
+    },
+    "OLD_MAN_LYING_DOWN": {
+      "sprite": "gambler_asleep",
+      "palette": "PAL_OW_BROWN"
+    },
+    "OLD_WOMAN": {
+      "sprite": "granny",
+      "palette": "PAL_OW_BROWN"
+    },
+    "CAMPER": {
+      "sprite": "youngster",
+      "palette": "PAL_OW_GREEN"
+    },
+    "PICNICKER": {
+      "sprite": "lass",
+      "palette": "PAL_OW_GREEN"
+    },
+    "COOLTRAINER_M": {
+      "sprite": "cooltrainer_m",
+      "palette": "PAL_OW_BLUE"
+    },
+    "COOLTRAINER_F": {
+      "sprite": "cooltrainer_f",
+      "palette": "PAL_OW_BLUE"
+    },
+    "SWIMMER_M_WATER": {
+      "sprite": "swimmer_guy",
+      "palette": "PAL_OW_BLUE"
+    },
+    "SWIMMER_F_WATER": {
+      "sprite": "swimmer_girl",
+      "palette": "PAL_OW_BLUE"
+    },
+    "ROCKET_M": {
+      "sprite": "rocket",
+      "palette": "PAL_OW_BROWN"
+    },
+    "ROCKET_F": {
+      "sprite": "rocket_girl",
+      "palette": "PAL_OW_BROWN"
+    },
+    "GBA_KID": {
+      "sprite": "gameboy_kid",
+      "palette": "PAL_OW_GREEN"
+    },
+    "POKE_MANIAC": {
+      "sprite": "super_nerd",
+      "palette": "PAL_OW_BLUE"
+    },
+    "BIKER": {
+      "sprite": "biker",
+      "palette": "PAL_OW_BROWN"
+    },
+    "BLACK_BELT": {
+      "sprite": "black_belt",
+      "palette": "PAL_OW_BROWN"
+    },
+    "SCIENTIST": {
+      "sprite": "scientist",
+      "palette": "PAL_OW_BLUE"
+    },
+    "HIKER": {
+      "sprite": "hiker",
+      "palette": "PAL_OW_BROWN"
+    },
+    "FISHER": {
+      "sprite": "fisher",
+      "palette": "PAL_OW_BLUE"
+    },
+    "CHANNELER": {
+      "sprite": "channeler",
+      "palette": "PAL_OW_RED"
+    },
+    "CHEF": {
+      "sprite": "cook",
+      "palette": "PAL_OW_BROWN"
+    },
+    "POLICEMAN": {
+      "sprite": "officer",
+      "palette": "PAL_OW_BLUE"
+    },
+    "GENTLEMAN": {
+      "sprite": "gentleman",
+      "palette": "PAL_OW_BLUE"
+    },
+    "SAILOR": {
+      "sprite": "sailor",
+      "palette": "PAL_OW_BLUE"
+    },
+    "CAPTAIN": {
+      "sprite": "captain",
+      "palette": "PAL_OW_BROWN"
+    },
+    "NURSE": {
+      "sprite": "nurse",
+      "palette": "PAL_OW_RED"
+    },
+    "CABLE_CLUB_RECEPTIONIST": {
+      "sprite": "link_receptionist",
+      "palette": "PAL_OW_RED"
+    },
+    "UNION_ROOM_RECEPTIONIST": {
+      "sprite": "receptionist",
+      "palette": "PAL_OW_BLUE"
+    },
+    "CLERK": {
+      "sprite": "clerk",
+      "palette": "PAL_OW_GREEN"
+    },
+    "PROF_OAK": {
+      "sprite": "oak",
+      "palette": "PAL_OW_BROWN"
+    },
+    "BILL": {
+      "sprite": "bill",
+      "palette": "PAL_OW_RED"
+    },
+    "LANCE": {
+      "sprite": "lance",
+      "palette": "PAL_OW_RED"
+    },
+    "AGATHA": {
+      "sprite": "agatha",
+      "palette": "PAL_OW_BLUE"
+    },
+    "DAISY": {
+      "sprite": "daisy",
+      "palette": "PAL_OW_BLUE"
+    },
+    "LORELEI": {
+      "sprite": "lorelei",
+      "palette": "PAL_OW_RED"
+    },
+    "MR_FUJI": {
+      "sprite": "mr_fuji",
+      "palette": "PAL_OW_BROWN"
+    },
+    "BRUNO": {
+      "sprite": "bruno",
+      "palette": "PAL_OW_RED"
+    },
+    "BROCK": {
+      "sprite": "brock",
+      "palette": "PAL_OW_BROWN"
+    },
+    "MISTY": {
+      "sprite": "misty",
+      "palette": "PAL_OW_BLUE"
+    },
+    "LT_SURGE": {
+      "sprite": "surge",
+      "palette": "PAL_OW_GREEN"
+    },
+    "ERIKA": {
+      "sprite": "erika",
+      "palette": "PAL_OW_GREEN"
+    },
+    "KOGA": {
+      "sprite": "koga",
+      "palette": "PAL_OW_BROWN"
+    },
+    "SABRINA": {
+      "sprite": "sabrina",
+      "palette": "PAL_OW_RED"
+    },
+    "BLAINE": {
+      "sprite": "blaine",
+      "palette": "PAL_OW_BROWN"
+    },
+    "GIOVANNI": {
+      "sprite": "giovanni",
+      "palette": "PAL_OW_BROWN"
+    },
+    "MOM": {
+      "sprite": "reds_mom",
+      "palette": "PAL_OW_RED"
+    },
+    "GYM_GUY": {
+      "sprite": "gym_guide",
+      "palette": "PAL_OW_BLUE"
+    },
+    "SITTING_BOY": {
+      "strip": "SITTING_BOY"
+    },
+    "CRUSH_GIRL": {
+      "strip": "CRUSH_GIRL"
+    },
+    "FAT_MAN": {
+      "strip": "FAT_MAN"
+    },
+    "TUBER_F": {
+      "strip": "TUBER_F"
+    },
+    "TUBER_M_LAND": {
+      "strip": "TUBER_M"
+    },
+    "TUBER_M_WATER": {
+      "strip": "TUBER_M"
+    },
+    "SWIMMER_M_LAND": {
+      "strip": "SWIMMER_M_LAND"
+    },
+    "SWIMMER_F_LAND": {
+      "strip": "SWIMMER_F_LAND"
+    },
+    "WORKER_M": {
+      "strip": "WORKER_M"
+    },
+    "WORKER_F": {
+      "strip": "WORKER_F"
+    },
+    "MG_DELIVERYMAN": {
+      "strip": "DELIVERY"
+    },
+    "TRAINER_TOWER_DUDE": {
+      "strip": "TRAINER_TOWER_DUDE"
+    },
+    "CELIO": {
+      "strip": "CELIO"
+    },
+    "TEACHY_TV_HOST": {
+      "strip": "TEACHY_TV_HOST"
+    },
+    "ARTICUNO": {
+      "sprite": "bird",
+      "palette": "PAL_OW_BLUE"
+    },
+    "ZAPDOS": {
+      "sprite": "bird",
+      "palette": "PAL_OW_BROWN"
+    },
+    "MOLTRES": {
+      "sprite": "bird",
+      "palette": "PAL_OW_RED"
+    },
+    "CELEBI": {
+      "icon": "humanshape",
+      "palette": "PAL_OW_GREEN"
+    },
+    "CHANSEY": {
+      "sprite": "chansey",
+      "palette": "PAL_OW_PINK"
+    },
+    "CLEFAIRY": {
+      "sprite": "fairy",
+      "palette": "PAL_OW_PINK"
+    },
+    "CUBONE": {
+      "sprite": "monster",
+      "palette": "PAL_OW_BROWN"
+    },
+    "DODUO": {
+      "sprite": "bird",
+      "palette": "PAL_OW_BROWN"
+    },
+    "ENTEI": {
+      "sprite": "entei",
+      "palette": "PAL_OW_RED"
+    },
+    "RAIKOU": {
+      "sprite": "raikou",
+      "palette": "PAL_OW_RED"
+    },
+    "SUICUNE": {
+      "sprite": "suicune",
+      "palette": "PAL_OW_BLUE"
+    },
+    "FEAROW": {
+      "sprite": "bird",
+      "palette": "PAL_OW_BROWN"
+    },
+    "PIDGEY": {
+      "sprite": "bird",
+      "palette": "PAL_OW_BROWN"
+    },
+    "PIDGEOT": {
+      "sprite": "bird",
+      "palette": "PAL_OW_BROWN"
+    },
+    "SPEAROW": {
+      "sprite": "bird",
+      "palette": "PAL_OW_BROWN"
+    },
+    "HO_OH": {
+      "icon": "ho_oh",
+      "palette": "PAL_OW_RED"
+    },
+    "LUGIA": {
+      "icon": "lugia",
+      "palette": "PAL_OW_BLUE"
+    },
+    "JIGGLYPUFF": {
+      "sprite": "jigglypuff",
+      "palette": "PAL_OW_PINK"
+    },
+    "WIGGLYTUFF": {
+      "icon": "jigglypuff",
+      "palette": "PAL_OW_PINK"
+    },
+    "KABUTO": {
+      "icon": "shell",
+      "palette": "PAL_OW_BROWN"
+    },
+    "OMANYTE": {
+      "icon": "shell",
+      "palette": "PAL_OW_BLUE"
+    },
+    "KANGASKHAN": {
+      "sprite": "monster",
+      "palette": "PAL_OW_BROWN"
+    },
+    "LAPRAS": {
+      "icon": "lapras",
+      "palette": "PAL_OW_BLUE"
+    },
+    "MACHOP": {
+      "icon": "fighter",
+      "palette": "PAL_OW_BLUE"
+    },
+    "MACHOKE": {
+      "icon": "fighter",
+      "palette": "PAL_OW_BLUE"
+    },
+    "MEOWTH": {
+      "icon": "fox",
+      "palette": "PAL_OW_BROWN"
+    },
+    "MEW": {
+      "icon": "humanshape",
+      "palette": "PAL_OW_PINK"
+    },
+    "MEWTWO": {
+      "icon": "humanshape",
+      "palette": "PAL_OW_PINK"
+    },
+    "NIDORAN_F": {
+      "icon": "fox",
+      "palette": "PAL_OW_BLUE"
+    },
+    "NIDORAN_M": {
+      "icon": "fox",
+      "palette": "PAL_OW_PINK"
+    },
+    "NIDORINO": {
+      "icon": "fox",
+      "palette": "PAL_OW_PINK"
+    },
+    "PIKACHU": {
+      "sprite": "pikachu",
+      "palette": "PAL_OW_RED"
+    },
+    "POLIWRATH": {
+      "icon": "poliwag",
+      "palette": "PAL_OW_BLUE"
+    },
+    "PSYDUCK": {
+      "sprite": "monster",
+      "palette": "PAL_OW_BROWN"
+    },
+    "SEEL": {
+      "sprite": "seel",
+      "palette": "PAL_OW_BLUE"
+    },
+    "SLOWPOKE": {
+      "sprite": "slowpoke",
+      "palette": "PAL_OW_PINK"
+    },
+    "SLOWBRO": {
+      "icon": "slowpoke",
+      "palette": "PAL_OW_PINK"
+    },
+    "SNORLAX": {
+      "sprite": "big_snorlax",
+      "palette": "PAL_OW_BLUE",
+      "big": true
+    },
+    "VOLTORB": {
+      "icon": "voltorb",
+      "palette": "PAL_OW_RED"
+    },
+    "DEOXYS_A": {
+      "icon": "humanshape",
+      "palette": "PAL_OW_RED"
+    },
+    "DEOXYS_D": {
+      "icon": "humanshape",
+      "palette": "PAL_OW_RED"
+    },
+    "DEOXYS_N": {
+      "icon": "humanshape",
+      "palette": "PAL_OW_RED"
+    },
+    "ITEM_BALL": {
+      "sprite": "poke_ball",
+      "palette": "PAL_OW_RED",
+      "still": true
+    }
+  },
+  "rse": {
+    "LITTLE_BOY": {
+      "sprite": "little_boy",
+      "palette": "PAL_OW_BLUE"
+    },
+    "LITTLE_GIRL": {
+      "sprite": "little_girl",
+      "palette": "PAL_OW_RED"
+    },
+    "TWIN": {
+      "sprite": "twin",
+      "palette": "PAL_OW_RED"
+    },
+    "YOUNGSTER": {
+      "sprite": "youngster",
+      "palette": "PAL_OW_BLUE"
+    },
+    "BUG_CATCHER": {
+      "sprite": "bug_catcher",
+      "palette": "PAL_OW_BLUE"
+    },
+    "LASS": {
+      "sprite": "lass",
+      "palette": "PAL_OW_RED"
+    },
+    "BEAUTY": {
+      "sprite": "beauty",
+      "palette": "PAL_OW_BLUE"
+    },
+    "CAMPER": {
+      "sprite": "youngster",
+      "palette": "PAL_OW_GREEN"
+    },
+    "PICNICKER": {
+      "sprite": "lass",
+      "palette": "PAL_OW_GREEN"
+    },
+    "MAN_3": {
+      "sprite": "cooltrainer_m",
+      "palette": "PAL_OW_BLUE"
+    },
+    "WOMAN_5": {
+      "sprite": "cooltrainer_f",
+      "palette": "PAL_OW_BLUE"
+    },
+    "MAN_5": {
+      "sprite": "rocker",
+      "palette": "PAL_OW_GREEN"
+    },
+    "POKEFAN_M": {
+      "sprite": "pokefan_m",
+      "palette": "PAL_OW_BROWN"
+    },
+    "POKEFAN_F": {
+      "sprite": "pokefan_f",
+      "palette": "PAL_OW_BROWN"
+    },
+    "MANIAC": {
+      "sprite": "super_nerd",
+      "palette": "PAL_OW_BLUE"
+    },
+    "SWIMMER_M": {
+      "sprite": "swimmer_guy",
+      "palette": "PAL_OW_BLUE"
+    },
+    "SWIMMER_F": {
+      "sprite": "swimmer_girl",
+      "palette": "PAL_OW_BLUE"
+    },
+    "BLACK_BELT": {
+      "sprite": "black_belt",
+      "palette": "PAL_OW_BROWN"
+    },
+    "SCIENTIST_1": {
+      "sprite": "scientist",
+      "palette": "PAL_OW_BLUE"
+    },
+    "SCIENTIST_2": {
+      "sprite": "scientist",
+      "palette": "PAL_OW_GREEN"
+    },
+    "GENTLEMAN": {
+      "sprite": "gentleman",
+      "palette": "PAL_OW_BLUE"
+    },
+    "SAILOR": {
+      "sprite": "sailor",
+      "palette": "PAL_OW_BLUE"
+    },
+    "FISHERMAN": {
+      "sprite": "fisher",
+      "palette": "PAL_OW_BLUE"
+    },
+    "HIKER": {
+      "sprite": "hiker",
+      "palette": "PAL_OW_BROWN"
+    },
+    "EXPERT_M": {
+      "sprite": "sage",
+      "palette": "PAL_OW_BROWN"
+    },
+    "EXPERT_F": {
+      "sprite": "granny",
+      "palette": "PAL_OW_BROWN"
+    },
+    "OLD_MAN": {
+      "sprite": "gramps",
+      "palette": "PAL_OW_BROWN"
+    },
+    "OLD_WOMAN": {
+      "sprite": "granny",
+      "palette": "PAL_OW_BROWN"
+    },
+    "COOK": {
+      "sprite": "cook",
+      "palette": "PAL_OW_BROWN"
+    },
+    "NURSE": {
+      "sprite": "nurse",
+      "palette": "PAL_OW_RED"
+    },
+    "MART_EMPLOYEE": {
+      "sprite": "clerk",
+      "palette": "PAL_OW_GREEN"
+    },
+    "LINK_RECEPTIONIST": {
+      "sprite": "link_receptionist",
+      "palette": "PAL_OW_RED"
+    },
+    "UNION_ROOM_NURSE": {
+      "sprite": "receptionist",
+      "palette": "PAL_OW_BLUE"
+    },
+    "GAMEBOY_KID": {
+      "sprite": "gameboy_kid",
+      "palette": "PAL_OW_GREEN"
+    },
+    "TEALA": {
+      "sprite": "teacher",
+      "palette": "PAL_OW_RED"
+    },
+    "NINJA_BOY": {
+      "strip": "NINJA_BOY"
+    },
+    "BOY_1": {
+      "strip": "BOY_1"
+    },
+    "GIRL_1": {
+      "strip": "GIRL_1"
+    },
+    "BOY_2": {
+      "strip": "BOY_2"
+    },
+    "GIRL_2": {
+      "strip": "GIRL_2"
+    },
+    "BOY_3": {
+      "strip": "BOY_3"
+    },
+    "GIRL_3": {
+      "strip": "GIRL_3"
+    },
+    "RICH_BOY": {
+      "strip": "RICH_BOY"
+    },
+    "WOMAN_1": {
+      "strip": "WOMAN_1"
+    },
+    "FAT_MAN": {
+      "strip": "FAT_MAN"
+    },
+    "MAN_1": {
+      "strip": "MAN_1"
+    },
+    "WOMAN_2": {
+      "strip": "WOMAN_2"
+    },
+    "MAN_2": {
+      "strip": "MAN_2"
+    },
+    "WOMAN_3": {
+      "strip": "WOMAN_3"
+    },
+    "WOMAN_4": {
+      "strip": "WOMAN_4"
+    },
+    "PSYCHIC_M": {
+      "strip": "PSYCHIC_M"
+    },
+    "SCHOOL_KID_M": {
+      "strip": "SCHOOL_KID_M"
+    },
+    "HEX_MANIAC": {
+      "strip": "HEX_MANIAC"
+    },
+    "RUNNING_TRIATHLETE_M": {
+      "strip": "RUNNING_TRIATHLETE_M"
+    },
+    "RUNNING_TRIATHLETE_F": {
+      "strip": "RUNNING_TRIATHLETE_F"
+    },
+    "TUBER_F": {
+      "strip": "TUBER_F"
+    },
+    "TUBER_M": {
+      "strip": "TUBER_M"
+    },
+    "TUBER_M_SWIMMING": {
+      "strip": "TUBER_M"
+    },
+    "CYCLING_TRIATHLETE_M": {
+      "strip": "CYCLING_TRIATHLETE_M"
+    },
+    "PROF_BIRCH": {
+      "strip": "PROF_BIRCH"
+    },
+    "MAN_4": {
+      "strip": "MAN_4"
+    },
+    "REPORTER_M": {
+      "strip": "REPORTER_M"
+    },
+    "REPORTER_F": {
+      "strip": "REPORTER_F"
+    },
+    "BARD": {
+      "strip": "BARD"
+    },
+    "ANABEL": {
+      "strip": "ANABEL"
+    },
+    "TUCKER": {
+      "strip": "TUCKER"
+    },
+    "GRETA": {
+      "strip": "GRETA"
+    },
+    "SPENSER": {
+      "strip": "SPENSER"
+    },
+    "NOLAND": {
+      "strip": "NOLAND"
+    },
+    "LUCY": {
+      "strip": "LUCY"
+    },
+    "BRANDON": {
+      "strip": "BRANDON"
+    },
+    "SCOTT": {
+      "strip": "SCOTT"
+    },
+    "ROOFTOP_SALE_WOMAN": {
+      "strip": "ROOFTOP_SALE_WOMAN"
+    },
+    "ARTIST": {
+      "strip": "ARTIST"
+    },
+    "CAMERAMAN": {
+      "strip": "CAMERAMAN"
+    },
+    "DEVON_EMPLOYEE": {
+      "strip": "DEVON_EMPLOYEE"
+    },
+    "AQUA_MEMBER_M": {
+      "strip": "AQUA_MEMBER_M"
+    },
+    "AQUA_MEMBER_F": {
+      "strip": "AQUA_MEMBER_F"
+    },
+    "MAGMA_MEMBER_M": {
+      "strip": "MAGMA_MEMBER_M"
+    },
+    "MAGMA_MEMBER_F": {
+      "strip": "MAGMA_MEMBER_F"
+    },
+    "SIDNEY": {
+      "strip": "SIDNEY"
+    },
+    "PHOEBE": {
+      "strip": "PHOEBE"
+    },
+    "GLACIA": {
+      "strip": "GLACIA"
+    },
+    "DRAKE": {
+      "strip": "DRAKE"
+    },
+    "ROXANNE": {
+      "strip": "ROXANNE"
+    },
+    "BRAWLY": {
+      "strip": "BRAWLY"
+    },
+    "WATTSON": {
+      "strip": "WATTSON"
+    },
+    "FLANNERY": {
+      "strip": "FLANNERY"
+    },
+    "NORMAN": {
+      "strip": "NORMAN"
+    },
+    "WINONA": {
+      "strip": "WINONA"
+    },
+    "TATE": {
+      "strip": "TATE"
+    },
+    "LIZA": {
+      "strip": "LIZA"
+    },
+    "JUAN": {
+      "strip": "JUAN"
+    },
+    "WALLACE": {
+      "strip": "WALLACE"
+    },
+    "STEVEN": {
+      "strip": "STEVEN"
+    },
+    "WALLY": {
+      "strip": "WALLY"
+    },
+    "ARCHIE": {
+      "strip": "ARCHIE"
+    },
+    "MAXIE": {
+      "strip": "MAXIE"
+    },
+    "MOM": {
+      "strip": "MOM_RSE"
+    },
+    "LITTLE_BOY_3": {
+      "strip": "LITTLE_BOY_3"
+    },
+    "HOT_SPRINGS_OLD_WOMAN": {
+      "strip": "HOT_SPRINGS_OLD_WOMAN"
+    },
+    "CONTEST_JUDGE": {
+      "strip": "CONTEST_JUDGE"
+    },
+    "MYSTERY_GIFT_MAN": {
+      "strip": "MYSTERY_GIFT_MAN"
+    },
+    "CYCLING_TRIATHLETE_F": {
+      "strip": "CYCLING_TRIATHLETE_F"
+    },
+    "AZUMARILL": {
+      "icon": "jigglypuff",
+      "palette": "PAL_OW_BLUE"
+    },
+    "AZURILL": {
+      "icon": "jigglypuff",
+      "palette": "PAL_OW_BLUE"
+    },
+    "DEOXYS": {
+      "icon": "humanshape",
+      "palette": "PAL_OW_RED"
+    },
+    "DUSCLOPS": {
+      "icon": "ghost",
+      "palette": "PAL_OW_BLUE"
+    },
+    "GROUDON_ASLEEP": {
+      "icon": "bigmon",
+      "palette": "PAL_OW_RED"
+    },
+    "GROUDON_FRONT": {
+      "icon": "bigmon",
+      "palette": "PAL_OW_RED"
+    },
+    "GROUDON_SIDE": {
+      "icon": "bigmon",
+      "palette": "PAL_OW_RED"
+    },
+    "KYOGRE_ASLEEP": {
+      "icon": "lapras",
+      "palette": "PAL_OW_BLUE"
+    },
+    "KYOGRE_FRONT": {
+      "icon": "lapras",
+      "palette": "PAL_OW_BLUE"
+    },
+    "KYOGRE_SIDE": {
+      "icon": "lapras",
+      "palette": "PAL_OW_BLUE"
+    },
+    "HOOH": {
+      "icon": "ho_oh",
+      "palette": "PAL_OW_RED"
+    },
+    "LUGIA": {
+      "icon": "lugia",
+      "palette": "PAL_OW_BLUE"
+    },
+    "KECLEON": {
+      "sprite": "monster",
+      "palette": "PAL_OW_GREEN"
+    },
+    "KIRLIA": {
+      "icon": "humanshape",
+      "palette": "PAL_OW_GREEN"
+    },
+    "LATIAS": {
+      "sprite": "bird",
+      "palette": "PAL_OW_RED"
+    },
+    "LATIOS": {
+      "sprite": "bird",
+      "palette": "PAL_OW_BLUE"
+    },
+    "MEW": {
+      "icon": "humanshape",
+      "palette": "PAL_OW_PINK"
+    },
+    "PIKACHU": {
+      "sprite": "pikachu",
+      "palette": "PAL_OW_RED"
+    },
+    "POOCHYENA": {
+      "icon": "fox",
+      "palette": "PAL_OW_BROWN"
+    },
+    "SKITTY": {
+      "icon": "fox",
+      "palette": "PAL_OW_PINK"
+    },
+    "SUDOWOODO": {
+      "sprite": "sudowoodo",
+      "palette": "PAL_OW_GREEN"
+    },
+    "VIGOROTH_CARRYING_BOX": {
+      "sprite": "monster",
+      "palette": "PAL_OW_BROWN"
+    },
+    "VIGOROTH_FACING_AWAY": {
+      "sprite": "monster",
+      "palette": "PAL_OW_BROWN"
+    },
+    "WINGULL": {
+      "sprite": "bird",
+      "palette": "PAL_OW_BLUE"
+    },
+    "ZIGZAGOON_1": {
+      "icon": "fox",
+      "palette": "PAL_OW_BROWN"
+    },
+    "ZIGZAGOON_2": {
+      "icon": "fox",
+      "palette": "PAL_OW_BROWN"
+    },
+    "ITEM_BALL": {
+      "sprite": "poke_ball",
+      "palette": "PAL_OW_RED",
+      "still": true
+    }
+  }
+}

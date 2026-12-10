@@ -1,0 +1,12 @@
+warp 26 16 8 2
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_BattleTowerMultiCorridor_00.png
+objcount BattleFrontier_BattleTowerMultiCorridor_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_BattleTowerMultiCorridor_00.gap.png
+wait 40
+fxkey 7
+wait 20

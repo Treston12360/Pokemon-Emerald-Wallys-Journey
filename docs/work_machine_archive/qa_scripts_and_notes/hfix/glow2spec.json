@@ -1,0 +1,3 @@
+[{"name":"glow2_VictoryRoad_1F","before":"/home/claude/qa/hfix/glow_before2/shots/VictoryRoad_1F_game.png","after":"/home/claude/qa/hfix/glow_b11/shots/VictoryRoad_1F_game.png","box":[480,240,1440,780]},
+ {"name":"glow2_GraniteCave_1F","before":"/home/claude/qa/hfix/glow_before2/shots/GraniteCave_1F_game.png","after":"/home/claude/qa/hfix/glow_b11/shots/GraniteCave_1F_game.png","box":[480,240,1440,780]},
+ {"name":"glow2_NavelRock_Entrance","before":"/home/claude/qa/hfix/glow_before2/shots/NavelRock_Entrance_game.png","after":"/home/claude/qa/hfix/glow_b11/shots/NavelRock_Entrance_game.png","box":[400,100,1500,880]}]

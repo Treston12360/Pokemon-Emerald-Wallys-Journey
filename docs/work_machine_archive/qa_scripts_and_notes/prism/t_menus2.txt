@@ -1,0 +1,112 @@
+ff 6
+warp 0 32 30 16
+waitfor free 1500
+wait 30
+ff 0
+press START 2
+wait 40
+winshot shots/a1.png
+press B 2
+wait 30
+winshot shots/a2.png
+press DOWN 2
+wait 12
+press DOWN 2
+wait 12
+press DOWN 2
+wait 12
+press DOWN 2
+wait 12
+press DOWN 2
+wait 12
+press DOWN 2
+wait 12
+winshot shots/a3.png
+press A 2
+wait 100
+winshot shots/a4.png
+press DOWN 2
+wait 6
+press DOWN 2
+wait 6
+press DOWN 2
+wait 6
+press DOWN 2
+wait 6
+press DOWN 2
+wait 6
+press DOWN 2
+wait 6
+press DOWN 2
+wait 6
+press DOWN 2
+wait 6
+press DOWN 2
+wait 6
+press DOWN 2
+wait 6
+press DOWN 2
+wait 6
+press DOWN 2
+wait 6
+press DOWN 2
+wait 6
+press DOWN 2
+wait 6
+press DOWN 2
+wait 6
+press DOWN 2
+wait 6
+press DOWN 2
+wait 6
+press DOWN 2
+wait 6
+press DOWN 2
+wait 6
+press DOWN 2
+wait 6
+press DOWN 2
+wait 6
+press DOWN 2
+wait 6
+press DOWN 2
+wait 6
+press DOWN 2
+wait 6
+wait 20
+winshot shots/a5_row.png
+press RIGHT 2
+wait 20
+winshot shots/a6_row_bw.png
+press LEFT 2
+wait 20
+press B 2
+wait 100
+winshot shots/a7.png
+press START 2
+wait 40
+winshot shots/b1.png
+press UP 2
+wait 12
+press UP 2
+wait 12
+press UP 2
+wait 12
+press UP 2
+wait 12
+press UP 2
+wait 12
+winshot shots/b2.png
+press A 2
+wait 100
+winshot shots/b3_party.png
+press A 2
+wait 30
+winshot shots/b4_partymenu.png
+press A 2
+wait 100
+winshot shots/b5_summary.png
+press RIGHT 2
+wait 40
+winshot shots/b6_summary2.png
+wait 20

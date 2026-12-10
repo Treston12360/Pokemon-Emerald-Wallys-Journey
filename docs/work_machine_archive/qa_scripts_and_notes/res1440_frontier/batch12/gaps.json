@@ -1,0 +1,112 @@
+{
+"BattleFrontier_BattlePyramidTop_00": {
+"magenta": 810436,
+"edge_magenta": 810436,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+810436,
+0,
+0,
+2560,
+671
+]
+],
+"version": 3
+},
+"BattleFrontier_BattlePyramidTop_01": {
+"magenta": 803935,
+"edge_magenta": 803935,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+803935,
+0,
+0,
+2560,
+793
+]
+],
+"version": 3
+},
+"BattleFrontier_BattlePyramidTop_02": {
+"magenta": 827686,
+"edge_magenta": 827686,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+280217,
+0,
+0,
+1109,
+792
+],
+[
+190458,
+1451,
+0,
+2560,
+469
+],
+[
+178573,
+1451,
+1240,
+2560,
+1440
+],
+[
+178438,
+0,
+1240,
+1109,
+1440
+]
+],
+"version": 3
+},
+"BattleFrontier_BattlePyramidTop_03": {
+"magenta": 827936,
+"edge_magenta": 827935,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+280461,
+1451,
+0,
+2560,
+793
+],
+[
+190351,
+0,
+0,
+1109,
+469
+],
+[
+178569,
+0,
+1240,
+1109,
+1440
+],
+[
+178554,
+1451,
+1240,
+2560,
+1440
+]
+],
+"version": 3
+}
+}

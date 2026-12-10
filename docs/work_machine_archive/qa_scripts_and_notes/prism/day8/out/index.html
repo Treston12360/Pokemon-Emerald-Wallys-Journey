@@ -1,0 +1,136 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prism review - day 8: two questions</title>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@600&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f8f6,#0d1712);--card:light-dark(#fff,#15231c);--ink:light-dark(#10201a,#e6f2ec);--mute:light-dark(#55665e,#93a89d);--em:#0f8a57;--em2:light-dark(#0b6b44,#3fcf8e);--red:light-dark(#b8241e,#ff7a73);--line:light-dark(#dbe5df,#24372d);--q:light-dark(#fff6cc,#2b2610)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--em);color:#fff;padding:clamp(24px,4vw,48px) max(5vw,16px) 22px}
+h1{font:600 clamp(30px,5vw,48px)/1.05 "Pixelify Sans",system-ui,sans-serif;margin:0 0 10px;text-wrap:balance}
+header p{margin:0;max-width:75ch}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px)}
+nav a{flex:none;color:var(--em2);font-weight:700;text-decoration:none;padding:8px 12px;border-radius:8px}
+nav a:hover,nav a:focus-visible{background:var(--line)}
+.band{padding:24px max(5vw,16px) 12px}.band>.in{max-width:1500px;margin:0 auto}
+.qband{background:var(--q)}
+h2{font:600 28px/1.1 "Pixelify Sans",sans-serif;margin:8px 0 14px;color:var(--em2)}
+h3{font:600 23px/1.15 "Pixelify Sans",sans-serif;margin:0 0 8px;color:var(--em2)}
+h4{font-size:17px;margin:0 0 4px}
+p,li{max-width:85ch}
+[id]{scroll-margin-top:64px}
+.q,.fix{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 20px}
+fieldset{border:2px solid var(--em);border-radius:10px;margin:14px 0 0;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+legend{font-weight:700;padding:0 6px}
+.opt{display:flex;gap:8px;align-items:flex-start;min-height:44px;padding:8px 4px;cursor:pointer}
+.opt input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--em)}
+textarea{font:16px "Nunito Sans",sans-serif;min-height:76px;border-radius:8px;border:1px solid var(--line);padding:8px;background:var(--bg);color:var(--ink)}
+.state{color:var(--mute)}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,560px),1fr));gap:18px;margin-top:10px}
+.item{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px}
+.item>img{display:block;width:100%;height:auto;border-radius:6px}
+details img{display:block;width:100%;height:auto;border-radius:6px}
+.cmp{position:relative;margin:8px 0 4px;overflow:hidden;border-radius:6px}
+.cmp img{display:block;width:100%;height:auto}
+.cmp .after{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x,50%))}
+.cmp .sbar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;background:#ffd84a;box-shadow:0 0 0 1px #101418}
+.cmp .tag{position:absolute;top:8px;font:700 13px "Nunito Sans",sans-serif;background:#101418;color:#fff;padding:2px 8px;border-radius:4px}
+.cmp .l{left:8px}.cmp .r{right:8px}
+input[type=range]{width:100%;height:44px;accent-color:#e0a800}
+.links{display:flex;gap:16px;flex-wrap:wrap;font-size:14px}.links a{color:var(--em2)}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+table{border-collapse:collapse;width:100%;max-width:1100px;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+footer{padding:24px max(5vw,16px);color:var(--mute);font-size:14px}
+@media(max-width:600px){thead{display:none}tr{display:grid;padding-block:10px}td{border:0;padding:3px 0}}
+
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.mkbtn{font:700 14px "Nunito Sans",sans-serif;min-height:44px;padding:8px 14px;border-radius:8px;border:2px solid #d62020;background:var(--card);color:light-dark(#a01010,#ff8080);cursor:pointer}
+.mkbtn:hover,.mkbtn:focus-visible{background:light-dark(#ffe9e9,#3a1414)}
+.mkw{position:relative}.mkw>img{display:block;width:100%;height:auto;border-radius:6px}
+.mkov{position:absolute;inset:0;pointer-events:none}
+.cmp .mkov.l{clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}.cmp .mkov.r{clip-path:inset(0 0 0 var(--x,50%))}
+.rbox{position:absolute;border:3px solid #ff2020;box-shadow:0 0 0 1px #000;border-radius:2px}
+.rbox span{position:absolute;left:-3px;top:-24px;background:#ff2020;color:#fff;font:700 13px "Nunito Sans",sans-serif;padding:1px 6px;border-radius:3px;white-space:nowrap}
+#mk{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.86);display:none;flex-direction:column;align-items:center;gap:10px;padding:12px;overflow:auto}
+#mk.on{display:flex}
+#mk .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;color:#fff;max-width:1400px;width:100%}
+#mk .bar b{flex:1 1 260px}
+#mk button{font:700 15px "Nunito Sans",sans-serif;min-height:44px;padding:8px 16px;border-radius:8px;border:0;cursor:pointer}
+#mk .done{background:#0f8a57;color:#fff}#mk .undo,#mk .clear{background:#eee;color:#111}
+#mkstage{position:relative;touch-action:none;cursor:crosshair;max-width:min(1400px,96vw);user-select:none}
+#mkstage img{display:block;max-width:min(1400px,96vw);max-height:72vh;width:auto;height:auto}
+#mklist{width:100%;max-width:1400px;display:flex;flex-direction:column;gap:6px;color:#fff}
+#mklist label{display:flex;gap:8px;align-items:center}
+#mklist input{flex:1;font:15px "Nunito Sans",sans-serif;padding:8px;border-radius:6px;border:0;min-height:40px}
+#mklist button{background:#d62020;color:#fff}
+</style></head><body>
+<header><h1>Prism review - day 8: two questions</h1>
+<p>Your day-7 answers are taken: fishing with the DS frames, the Black 2/White 2 look-alikes for other people, the field move pop-up and the Elite Four screen, and the four missing pictures. Two things need your call before I build them. I am working on the rest meanwhile.</p></header>
+<div class="band qband" id="questions"><div class="in"><h2>Questions for you</h2><article class="q" id="e1"><h3>Question 1. Elite Four VS screen: which pictures?</h3><p>You asked for Black/White pictures of Hoenn's Elite Four (Sidney, Phoebe, Glacia, Drake). <b>None exist from Game Freak:</b> the Hoenn Elite Four aren't in Black/White or Black 2/White 2 at all (they come back only in Omega Ruby/Alpha Sapphire, which is 3D). I searched for fan-made Black/White-style ones and found none to use. Fan trainer-sprite projects exist, but none had these four. The options:</p><ul><li><b>A</b> - the VS screen keeps the four's GBA pictures (as now).</li><li><b>B</b> - the VS screen shows each member's <b>ace Pokemon</b> as its Black/White sprite beside or instead of the trainer (Sidney's Absol, Phoebe's Dusclops, Glacia's Walrein, Drake's Salamence).</li><li><b>C</b> - you find a Black/White-style sprite of the four and send it (I'll credit the artist).</li></ul><div class="pics"></div><fieldset><legend>Your answer</legend><label class="opt"><input type="radio" name="e1" value="A"> <b>A</b> - Keep the GBA pictures</label><label class="opt"><input type="radio" name="e1" value="B"> <b>B</b> - Show their ace Pokemon&#x27;s Black/White sprites</label><label class="opt"><input type="radio" name="e1" value="C"> <b>C</b> - I&#x27;ll find and send sprites</label><textarea data-q="e1" placeholder="Anything to add, or your answer in your own words"></textarea><small class="state" data-q="e1"></small></fieldset></article><article class="q" id="e2"><h3>Question 2. Credit for the four missing pictures you sent</h3><p>The female Oinkologne shiny front and the Unown F back, back shiny and front shiny you sent at 19:51 are the right size and style. Where are they from (Pokemon Showdown, Smogon, PokeAPI or another site)? I'll write the source in CREDITS.md when they go in.</p><div class="pics"></div><fieldset><legend>Your answer</legend><label class="opt"><input type="radio" name="e2" value="A"> <b>A</b> - Pokemon Showdown</label><label class="opt"><input type="radio" name="e2" value="B"> <b>B</b> - Smogon sprite project</label><label class="opt"><input type="radio" name="e2" value="C"> <b>C</b> - Somewhere else (say where)</label><textarea data-q="e2" placeholder="Anything to add, or your answer in your own words"></textarea><small class="state" data-q="e2"></small></fieldset></article></div></div>
+<div class="band"><div class="in"><h2>Done</h2><ul><li><b>Victor and Gloria</b> - out of the Outfit Case.</li><li><b>Missing pictures</b> - received: female Oinkologne's shiny front, Unown F's back and shinies (going in next, with before/after).</li><li><b>Your day-7 answers</b> - recorded in the project docs, word for word.</li><li><b>To build next</b> - fishing with the DS frames; Black 2/White 2 look-alikes for the general trainers; the field move pop-up with the Pokemon's Black/White sprite; then the full check.</li></ul>
+<p>All on the <b>prism</b> branch. It goes into the main game only after your answers and the full check.</p></div></div>
+<footer>Project Prism. Answers are saved in this browser and with the page.</footer>
+<div id="mk" role="dialog" aria-modal="true" aria-labelledby="mktitle"><div class="bar"><b id="mktitle">Draw red boxes</b>
+<button type="button" class="undo">Undo</button><button type="button" class="clear">Clear all</button><button type="button" class="cancel undo">Cancel</button><button type="button" class="done">Save boxes</button></div>
+<div id="mkstage"><img id="mkimg" alt="Picture to mark" draggable="false"></div><div id="mklist"></div></div>
+<script>
+for(const r of document.querySelectorAll('.item input[type=range]')){const c=r.previousElementSibling;r.addEventListener('input',()=>c.style.setProperty('--x',r.value+'%'))}
+let db=null;
+const KEY='prism8-v1';let st={answers:{},notes:{}};try{st=Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const said=(attr,id,t)=>{const s=document.querySelector('.state['+attr+'="'+id+'"]');if(s)s.textContent=t};
+const QIDS=[...document.querySelectorAll('.q')].map(a=>a.id),NIDS=[...document.querySelectorAll('textarea[data-n]')].map(t=>t.dataset.n);
+const paintQ=q=>{const a=st.answers[q]||{};document.querySelectorAll('input[name="'+q+'"]').forEach(r=>r.checked=r.value===a.choice);const t=document.querySelector('textarea[data-q="'+q+'"]');if(t&&document.activeElement!==t)t.value=a.note||''};
+const paintN=n=>{const t=document.querySelector('textarea[data-n="'+n+'"]');if(t&&document.activeElement!==t)t.value=(st.notes[n]||{}).note||''};
+QIDS.forEach(q=>{paintQ(q);if(st.answers[q])said('data-q',q,'Saved in this browser')});
+NIDS.forEach(n=>{paintN(n);if(st.notes[n])said('data-n',n,'Saved in this browser')});
+const busy={},again={},timers={};
+async function push(col,id){const attr=col==='answers'?'data-q':'data-n';if(!db){said(attr,id,'Saved in this browser');return}
+ const k=col+id;if(busy[k]){again[k]=true;return}busy[k]=true;
+ try{do{again[k]=false;const v=st[col][id];const ref=db.collection(col).doc(id);if(v)await ref.set(col==='answers'?{choice:String(v.choice||''),note:String(v.note||'')}:{note:String(v.note||'')});else await ref.delete()}while(again[k]);said(attr,id,'Saved with the page - Claude can read it')}
+ catch(e){said(attr,id,'Saved in this browser only (the page could not save it)')}finally{busy[k]=false}}
+const soon=(col,id)=>{clearTimeout(timers[col+id]);timers[col+id]=setTimeout(()=>push(col,id),700)};
+const updQ=q=>{const r=document.querySelector('input[name="'+q+'"]:checked'),t=document.querySelector('textarea[data-q="'+q+'"]');const a={choice:r?r.value:'',note:t?t.value:''};if(!a.choice&&!a.note)delete st.answers[q];else st.answers[q]=a;keep();soon('answers',q)};
+const updN=n=>{const t=document.querySelector('textarea[data-n="'+n+'"]');if(!t.value)delete st.notes[n];else st.notes[n]={note:t.value};keep();soon('notes',n)};
+QIDS.forEach(q=>{document.querySelectorAll('input[name="'+q+'"]').forEach(r=>r.addEventListener('change',()=>updQ(q)));const t=document.querySelector('textarea[data-q="'+q+'"]');if(t)t.addEventListener('input',()=>updQ(q))});
+NIDS.forEach(n=>document.querySelector('textarea[data-n="'+n+'"]').addEventListener('input',()=>updN(n)));
+(async()=>{if(!window.claude||!window.claude.use)return;
+ try{db=await window.claude.use('db');if(!db)return;window.__db=db;window.__marksLoad(db);
+  for(const [col,ids,paint,attr] of [['answers',QIDS,paintQ,'data-q'],['notes',NIDS,paintN,'data-n']]){
+   const snap=await db.collection(col).get();const remote={};
+   snap.docs.forEach(d=>{if(d.exists){const v=d.data()||{};remote[d.id]=col==='answers'?{choice:typeof v.choice==='string'?v.choice:'',note:typeof v.note==='string'?v.note:''}:{note:typeof v.note==='string'?v.note:''}}});
+   const up=ids.filter(i=>st[col][i]&&!remote[i]);for(const i in remote)if(ids.includes(i))st[col][i]=remote[i];keep();
+   ids.forEach(i=>{paint(i);if(st[col][i])said(attr,i,'Saved with the page - Claude can read it')});for(const i of up)await push(col,i)}
+ }catch(e){}})();
+
+const MKKEY='prism8-marks-v1';let marks={};try{marks=JSON.parse(localStorage.getItem(MKKEY)||'{}')}catch(e){}
+const mkSave=()=>{try{localStorage.setItem(MKKEY,JSON.stringify(marks))}catch(e){}};
+const docId=f=>f.replace(/[^A-Za-z0-9_-]/g,'_');
+function paintMarks(f){const bx=marks[f]||[];document.querySelectorAll('.mkov[data-file="'+CSS.escape(f)+'"]').forEach(ov=>{ov.innerHTML='';bx.forEach((b,i)=>{const d=document.createElement('div');d.className='rbox';d.style.left=(b[0]*100)+'%';d.style.top=(b[1]*100)+'%';d.style.width=(b[2]*100)+'%';d.style.height=(b[3]*100)+'%';const s=document.createElement('span');s.textContent=(i+1)+(b[4]?': '+b[4]:'');d.appendChild(s);ov.appendChild(d)})});
+ document.querySelectorAll('.mkbtn[data-file="'+CSS.escape(f)+'"]').forEach(btn=>{const n=bx.length;btn.dataset.n=n;if(!btn.dataset.label)btn.dataset.label=btn.textContent;btn.textContent=btn.dataset.label+(n?' ('+n+' drawn)':'')})}
+const allFiles=[...new Set([...document.querySelectorAll('.mkov')].map(o=>o.dataset.file))];
+allFiles.forEach(paintMarks);
+const mkBusy={},mkAgain={};
+async function pushMarks(f){if(!window.__db)return;const k=f;if(mkBusy[k]){mkAgain[k]=true;return}mkBusy[k]=true;
+ try{do{mkAgain[k]=false;const ref=window.__db.collection('marks').doc(docId(f));const bx=marks[f]||[];if(bx.length)await ref.set({file:f,boxes:JSON.stringify(bx)});else await ref.delete()}while(mkAgain[k])}catch(e){}finally{mkBusy[k]=false}}
+const ov=document.getElementById('mk'),stage=document.getElementById('mkstage'),mimg=document.getElementById('mkimg'),list=document.getElementById('mklist'),title=document.getElementById('mktitle');
+let cur=null,work=[],drag=null,back=null;
+function drawWork(){stage.querySelectorAll('.rbox').forEach(e=>e.remove());work.forEach((b,i)=>{const d=document.createElement('div');d.className='rbox';d.style.left=(b[0]*100)+'%';d.style.top=(b[1]*100)+'%';d.style.width=(b[2]*100)+'%';d.style.height=(b[3]*100)+'%';const s=document.createElement('span');s.textContent=String(i+1);d.appendChild(s);stage.appendChild(d)});
+ list.innerHTML='';work.forEach((b,i)=>{const l=document.createElement('label');l.innerHTML='<b>Box '+(i+1)+'</b>';const inp=document.createElement('input');inp.placeholder='What is wrong here? (optional)';inp.value=b[4]||'';inp.addEventListener('input',()=>{b[4]=inp.value});const del=document.createElement('button');del.type='button';del.textContent='Remove';del.addEventListener('click',()=>{work.splice(i,1);drawWork()});l.append(inp,del);list.appendChild(l)});
+ if(!work.length){const p=document.createElement('p');p.textContent='Press and drag on the picture to draw a red box. Draw as many as you need.';list.appendChild(p)}}
+function openMk(f,btn){cur=f;back=btn;work=JSON.parse(JSON.stringify(marks[f]||[]));mimg.src='fix/'+f;title.textContent='Draw red boxes on: '+f.replace(/_/g,' ').replace(/\.(jpg|png)$/,'');ov.classList.add('on');document.body.style.overflow='hidden';drawWork();ov.querySelector('.done').focus()}
+function closeMk(save){if(save&&cur){work=work.filter(b=>b[2]>0.004&&b[3]>0.004);if(work.length)marks[cur]=work;else delete marks[cur];mkSave();paintMarks(cur);pushMarks(cur)}ov.classList.remove('on');document.body.style.overflow='';cur=null;if(back)back.focus()}
+document.addEventListener('click',e=>{const b=e.target.closest('.mkbtn');if(b)openMk(b.dataset.file,b)});
+ov.querySelector('.done').addEventListener('click',()=>closeMk(true));
+ov.querySelector('.cancel').addEventListener('click',()=>closeMk(false));
+ov.querySelector('.undo').addEventListener('click',()=>{work.pop();drawWork()});
+ov.querySelector('.clear').addEventListener('click',()=>{work=[];drawWork()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('on'))closeMk(false)});
+const pt=e=>{const r=mimg.getBoundingClientRect();return[Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))]};
+stage.addEventListener('pointerdown',e=>{if(e.target.closest('.rbox span'))return;e.preventDefault();stage.setPointerCapture(e.pointerId);const p=pt(e);drag={x:p[0],y:p[1],b:[p[0],p[1],0,0,'']};work.push(drag.b);drawWork()});
+stage.addEventListener('pointermove',e=>{if(!drag)return;const p=pt(e);drag.b[0]=Math.min(drag.x,p[0]);drag.b[1]=Math.min(drag.y,p[1]);drag.b[2]=Math.abs(p[0]-drag.x);drag.b[3]=Math.abs(p[1]-drag.y);const last=stage.querySelectorAll('.rbox');const d=last[last.length-1];if(d){d.style.left=(drag.b[0]*100)+'%';d.style.top=(drag.b[1]*100)+'%';d.style.width=(drag.b[2]*100)+'%';d.style.height=(drag.b[3]*100)+'%'}});
+const endDrag=()=>{if(!drag)return;if(drag.b[2]<0.004||drag.b[3]<0.004)work.pop();drag=null;drawWork()};
+stage.addEventListener('pointerup',endDrag);stage.addEventListener('pointercancel',endDrag);
+window.__marksLoad=async db=>{try{const snap=await db.collection('marks').get();const remote={};snap.docs.forEach(d=>{if(!d.exists)return;const v=d.data()||{};if(typeof v.file!=='string'||typeof v.boxes!=='string')return;try{const bx=JSON.parse(v.boxes);if(Array.isArray(bx))remote[v.file]=bx.filter(b=>Array.isArray(b)&&b.length>=4).map(b=>[+b[0]||0,+b[1]||0,+b[2]||0,+b[3]||0,typeof b[4]==='string'?b[4]:''])}catch(e){}});
+ const up=Object.keys(marks).filter(f=>!remote[f]);Object.assign(marks,remote);mkSave();allFiles.forEach(paintMarks);for(const f of up)await pushMarks(f)}catch(e){}};
+</script></body></html>

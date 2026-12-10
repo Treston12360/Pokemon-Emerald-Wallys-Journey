@@ -1,0 +1,33 @@
+warp 24 11 14 6
+waitfor free 1500
+wait 400
+qastill 1
+wait 4
+winshot shots/PetalburgWoods_0.png
+wait 80
+qastill 0
+warp 26 12 32 30
+waitfor free 1500
+wait 400
+qastill 1
+wait 4
+winshot shots/SafariZone_Northeast_1.png
+wait 80
+qastill 0
+warp 26 10 18 11
+waitfor free 1500
+wait 400
+qastill 1
+wait 4
+winshot shots/SouthernIsland_Interior_2.png
+wait 80
+qastill 0
+warp 26 10 13 16
+waitfor free 1500
+wait 400
+qastill 1
+wait 4
+winshot shots/SouthernIsland_Interior_3.png
+wait 80
+qastill 0
+quit

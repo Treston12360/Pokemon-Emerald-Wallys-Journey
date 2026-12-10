@@ -1,0 +1,8 @@
+# FortreeCity_DecorationShop (warp 12 9)
+- **CONFIRMED hole** at stop 0 (player at tile 4,4): 3 spot(s), 9 pixels where nothing was drawn (sky/void shows through). Largest: 4px at (594,490), 3px at (598,486), 2px at (592,499)
+  ![FortreeCity_DecorationShop_00 hole 0](../img/FortreeCity_DecorationShop_00.hole0.jpg)
+  ![FortreeCity_DecorationShop_00 hole 1](../img/FortreeCity_DecorationShop_00.hole1.jpg)
+  ![FortreeCity_DecorationShop_00 hole 2](../img/FortreeCity_DecorationShop_00.hole2.jpg)
+- CONFIRMED geometry (gap_hole, -): Gap test hole in FortreeCity_DecorationShop_00 (4 px at [594, 490, 596, 493]). Nothing is drawn here in the mesh either: 12 of the 12 pixels in the box are empty (sky/clear colour), as the gap test found. at tile 0.00, 0.00 (height 0.00)
+- CONFIRMED geometry (gap_hole, -): Gap test hole in FortreeCity_DecorationShop_00 (3 px at [598, 486, 600, 488]). Nothing is drawn here in the mesh either: 9 of the 9 pixels in the box are empty (sky/clear colour), as the gap test found. at tile 0.00, 0.00 (height 0.00)
+- CONFIRMED geometry (gap_hole, -): Gap test hole in FortreeCity_DecorationShop_00 (2 px at [592, 499, 593, 501]). Nothing is drawn here in the mesh either: 6 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. at tile 0.00, 0.00 (height 0.00)

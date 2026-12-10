@@ -1,0 +1,8663 @@
+{
+"label": "1920x1080_angle2",
+"map": "0_28",
+"holes": [
+{
+"shot": "Route113_09",
+"kind": "hole",
+"box": [
+634,
+29,
+637,
+31
+],
+"gap_px": 5,
+"home": "0_28",
+"samples": [
+{
+"box": [
+634,
+29,
+637,
+31
+],
+"samples_per_px": 4,
+"empty_samples": 48,
+"empty_pixels": 12,
+"box_pixels": 12,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 576,
+"centre_px": [
+628.2,
+23.2
+],
+"border": [
+{
+"source": "belt",
+"kind": "belt ground",
+"samples": 64,
+"cells": [
+"74,-53",
+"74,-54",
+"75,-53",
+"75,-54"
+],
+"heights": [
+0.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+74.667,
+0.412,
+-54.067
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 12 of the 12 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by belt (belt ground, cells 74,-53 74,-54 75,-53 75,-54, height 0).",
+"crop": "/home/claude/qa/geom/crops/route113/1920x1080_angle2/b00_Route113_09_hole_634_29.png",
+"batch": 0
+},
+{
+"shot": "Route113_10",
+"kind": "hole",
+"box": [
+525,
+24,
+530,
+28
+],
+"gap_px": 14,
+"home": "0_28",
+"samples": [
+{
+"box": [
+525,
+24,
+530,
+28
+],
+"samples_per_px": 4,
+"empty_samples": 120,
+"empty_pixels": 30,
+"box_pixels": 30,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 1008,
+"centre_px": [
+519.2,
+18.2
+],
+"border": [
+{
+"source": "belt",
+"kind": "belt ground",
+"samples": 72,
+"cells": [
+"-16,-54",
+"-17,-54"
+],
+"heights": [
+0.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+-16.845,
+0.652,
+-54.104
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 30 of the 30 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by belt (belt ground, cells -16,-54 -17,-54, height 0).",
+"crop": "/home/claude/qa/geom/crops/route113/1920x1080_angle2/b00_Route113_10_hole_525_24.png",
+"batch": 0
+},
+{
+"shot": "Route113_20",
+"kind": "hole",
+"box": [
+689,
+25,
+695,
+28
+],
+"gap_px": 10,
+"home": "0_28",
+"samples": [
+{
+"box": [
+689,
+25,
+695,
+28
+],
+"samples_per_px": 4,
+"empty_samples": 98,
+"empty_pixels": 28,
+"box_pixels": 28,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 722,
+"centre_px": [
+683.2,
+19.2
+],
+"border": [
+{
+"source": "belt",
+"kind": "belt ground",
+"samples": 76,
+"cells": [
+"-4,-19",
+"-4,-20",
+"-5,-20"
+],
+"heights": [
+4.96,
+4.98,
+5.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+-3.991,
+5.244,
+-20.086
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 28 of the 28 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by belt (belt ground, cells -4,-19 -4,-20 -5,-20, height 4.96/4.98/5).",
+"crop": "/home/claude/qa/geom/crops/route113/1920x1080_angle2/b00_Route113_20_hole_689_25.png",
+"batch": 0
+},
+{
+"shot": "Route113_20",
+"kind": "hole",
+"box": [
+832,
+26,
+834,
+27
+],
+"gap_px": 2,
+"home": "0_28",
+"samples": [
+{
+"box": [
+832,
+26,
+834,
+27
+],
+"samples_per_px": 4,
+"empty_samples": 24,
+"empty_pixels": 6,
+"box_pixels": 6,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 510,
+"centre_px": [
+826.2,
+20.2
+],
+"border": [
+{
+"source": "belt",
+"kind": "belt ground",
+"samples": 60,
+"cells": [
+"0,-20",
+"1,-19",
+"1,-20"
+],
+"heights": [
+4.96,
+4.98,
+5.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+0.913,
+5.212,
+-20.081
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 6 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by belt (belt ground, cells 0,-20 1,-19 1,-20, height 4.96/4.98/5).",
+"crop": "/home/claude/qa/geom/crops/route113/1920x1080_angle2/b00_Route113_20_hole_832_26.png",
+"batch": 0
+},
+{
+"shot": "Route113_20",
+"kind": "hole",
+"box": [
+833,
+24,
+834,
+25
+],
+"gap_px": 1,
+"home": "0_28",
+"samples": [
+{
+"box": [
+833,
+24,
+834,
+25
+],
+"samples_per_px": 4,
+"empty_samples": 16,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 588,
+"centre_px": [
+827.2,
+18.2
+],
+"border": [
+{
+"source": "belt",
+"kind": "belt ground",
+"samples": 56,
+"cells": [
+"0,-20",
+"1,-20"
+],
+"heights": [
+4.96,
+4.98
+]
+}
+],
+"gap": null,
+"los_point_home": [
+0.948,
+5.276,
+-20.091
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by belt (belt ground, cells 0,-20 1,-20, height 4.96/4.98).",
+"crop": "/home/claude/qa/geom/crops/route113/1920x1080_angle2/b00_Route113_20_hole_833_24.png",
+"batch": 0
+},
+{
+"shot": "Route113_21",
+"kind": "hole",
+"box": [
+449,
+19,
+450,
+20
+],
+"gap_px": 1,
+"home": "0_28",
+"samples": [
+{
+"box": [
+449,
+19,
+450,
+20
+],
+"samples_per_px": 4,
+"empty_samples": 16,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 784,
+"centre_px": [
+449.2,
+26.2
+],
+"border": [],
+"gap": null,
+"los_point_home": null
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found.",
+"crop": "/home/claude/qa/geom/crops/route113/1920x1080_angle2/b00_Route113_21_hole_449_19.png",
+"batch": 0
+},
+{
+"shot": "Route113_22",
+"kind": "hole",
+"box": [
+275,
+1,
+276,
+2
+],
+"gap_px": 1,
+"home": "0_28",
+"samples": [
+{
+"box": [
+275,
+1,
+276,
+2
+],
+"samples_per_px": 4,
+"empty_samples": 16,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 504,
+"centre_px": [
+279.2,
+8.2
+],
+"border": [],
+"gap": null,
+"los_point_home": null
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found.",
+"crop": "/home/claude/qa/geom/crops/route113/1920x1080_angle2/b00_Route113_22_hole_275_1.png",
+"batch": 0
+},
+{
+"shot": "Route113_22",
+"kind": "hole",
+"box": [
+219,
+1,
+220,
+2
+],
+"gap_px": 1,
+"home": "0_28",
+"samples": [
+{
+"box": [
+219,
+1,
+220,
+2
+],
+"samples_per_px": 4,
+"empty_samples": 16,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 504,
+"centre_px": [
+223.2,
+8.2
+],
+"border": [],
+"gap": null,
+"los_point_home": null
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found.",
+"crop": "/home/claude/qa/geom/crops/route113/1920x1080_angle2/b00_Route113_22_hole_219_1.png",
+"batch": 0
+},
+{
+"shot": "Route113_22",
+"kind": "hole",
+"box": [
+86,
+20,
+87,
+21
+],
+"gap_px": 1,
+"home": "0_28",
+"samples": [
+{
+"box": [
+86,
+20,
+87,
+21
+],
+"samples_per_px": 4,
+"empty_samples": 16,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 784,
+"centre_px": [
+86.2,
+27.2
+],
+"border": [],
+"gap": null,
+"los_point_home": null
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found.",
+"crop": "/home/claude/qa/geom/crops/route113/1920x1080_angle2/b00_Route113_22_hole_86_20.png",
+"batch": 0
+},
+{
+"shot": "Route113_22",
+"kind": "hole",
+"box": [
+49,
+24,
+50,
+25
+],
+"gap_px": 1,
+"home": "0_28",
+"samples": [
+{
+"box": [
+49,
+24,
+50,
+25
+],
+"samples_per_px": 4,
+"empty_samples": 16,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 588,
+"centre_px": [
+43.2,
+18.2
+],
+"border": [
+{
+"source": "belt",
+"kind": "belt ground",
+"samples": 56,
+"cells": [
+"-6,-20"
+],
+"heights": [
+4.96,
+4.98
+]
+}
+],
+"gap": null,
+"los_point_home": [
+-5.933,
+5.276,
+-20.091
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by belt (belt ground, cells -6,-20, height 4.96/4.98).",
+"crop": "/home/claude/qa/geom/crops/route113/1920x1080_angle2/b00_Route113_22_hole_49_24.png",
+"batch": 0
+},
+{
+"shot": "Route113_25",
+"kind": "hole",
+"box": [
+1040,
+1021,
+1062,
+1022
+],
+"gap_px": 22,
+"home": "0_28",
+"samples": [
+{
+"box": [
+1040,
+1021,
+1062,
+1022
+],
+"samples_per_px": 4,
+"empty_samples": 138,
+"empty_pixels": 46,
+"box_pixels": 46,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 267,
+"centre_px": [
+1068.8,
+1021.8
+],
+"border": [
+{
+"source": "belt",
+"kind": "belt ground",
+"samples": 142,
+"cells": [
+"55,25",
+"55,26"
+],
+"heights": [
+1.91,
+2.0
+]
+}
+],
+"gap": {
+"width": 0.0205,
+"width_512": 10.5,
+"a": {
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 14740,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell 55,26",
+"cell": [
+55.34,
+26.68
+],
+"height": 2.0
+},
+"b": {
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 11307,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell 55,25",
+"cell": [
+55.33,
+25.82
+],
+"height": 1.912
+},
+"a_open": true,
+"b_open": true,
+"a_point": [
+55.984,
+2.0,
+26.024
+],
+"b_point": [
+55.984,
+2.018,
+26.014
+],
+"across_line_of_sight": 0.0253,
+"dy": 0.0179,
+"a_point_home": [
+55.984,
+2.0,
+26.024
+],
+"b_point_home": [
+55.984,
+2.018,
+26.014
+]
+},
+"los_point_home": [
+55.688,
+2.006,
+26.02
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 46 of the 46 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by belt (belt ground, cells 55,25 55,26, height 1.91/2). The gap is inside the belt (far ground ring) itself, between two of its pieces: belt (far ground ring) at home-map cell 55,26 (belt ground, triangle 14740) and belt (far ground ring) at home-map cell 55,25 (belt ground, triangle 11307). Their nearest open edges are 0.021 tiles apart (10/512 tile; height difference 0.018), at [55.984, 2.0, 26.024] and [55.984, 2.018, 26.014] (home-map cells x, height, z); across the line of sight through the hole the opening is 0.025 tiles (0.4 texture pixels).",
+"crop": "/home/claude/qa/geom/crops/route113/1920x1080_angle2/b00_Route113_25_hole_1040_1021.png",
+"batch": 0
+},
+{
+"shot": "Route113_25",
+"kind": "hole",
+"box": [
+1029,
+1021,
+1034,
+1022
+],
+"gap_px": 5,
+"home": "0_28",
+"samples": [
+{
+"box": [
+1029,
+1021,
+1034,
+1022
+],
+"samples_per_px": 4,
+"empty_samples": 36,
+"empty_pixels": 12,
+"box_pixels": 12,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 144,
+"centre_px": [
+1040.8,
+1021.2
+],
+"border": [
+{
+"source": "belt",
+"kind": "belt ground",
+"samples": 72,
+"cells": [
+"55,25",
+"55,26"
+],
+"heights": [
+1.91,
+2.0
+]
+}
+],
+"gap": {
+"width": 0.0205,
+"width_512": 10.5,
+"a": {
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 11307,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell 55,25",
+"cell": [
+55.33,
+25.82
+],
+"height": 1.912
+},
+"b": {
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 14740,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell 55,26",
+"cell": [
+55.34,
+26.68
+],
+"height": 2.0
+},
+"a_open": true,
+"b_open": true,
+"a_point": [
+55.984,
+2.018,
+26.014
+],
+"b_point": [
+55.984,
+2.0,
+26.024
+],
+"across_line_of_sight": 0.0271,
+"dy": -0.0179,
+"a_point_home": [
+55.984,
+2.018,
+26.014
+],
+"b_point_home": [
+55.984,
+2.0,
+26.024
+]
+},
+"los_point_home": [
+55.381,
+2.023,
+26.031
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 12 of the 12 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by belt (belt ground, cells 55,25 55,26, height 1.91/2). The gap is inside the belt (far ground ring) itself, between two of its pieces: belt (far ground ring) at home-map cell 55,25 (belt ground, triangle 11307) and belt (far ground ring) at home-map cell 55,26 (belt ground, triangle 14740). Their nearest open edges are 0.021 tiles apart (10/512 tile; height difference -0.018), at [55.984, 2.018, 26.014] and [55.984, 2.0, 26.024] (home-map cells x, height, z); across the line of sight through the hole the opening is 0.027 tiles (0.4 texture pixels).",
+"crop": "/home/claude/qa/geom/crops/route113/1920x1080_angle2/b00_Route113_25_hole_1029_1021.png",
+"batch": 0
+},
+{
+"shot": "Route113_30",
+"kind": "hole",
+"box": [
+708,
+5,
+714,
+7
+],
+"gap_px": 10,
+"home": "0_28",
+"samples": [
+{
+"box": [
+708,
+5,
+714,
+7
+],
+"samples_per_px": 4,
+"empty_samples": 84,
+"empty_pixels": 21,
+"box_pixels": 21,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 760,
+"centre_px": [
+702.2,
+0.2
+],
+"border": [
+{
+"source": "belt",
+"kind": "belt ground",
+"samples": 76,
+"cells": [
+"-4,-19",
+"-4,-20"
+],
+"heights": [
+4.96,
+5.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+-3.878,
+5.274,
+-20.087
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 21 of the 21 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by belt (belt ground, cells -4,-19 -4,-20, height 4.96/5).",
+"crop": "/home/claude/qa/geom/crops/route113/1920x1080_angle2/b00_Route113_30_hole_708_5.png",
+"batch": 0
+},
+{
+"shot": "Route113_30",
+"kind": "hole",
+"box": [
+924,
+7,
+927,
+10
+],
+"gap_px": 5,
+"home": "0_28",
+"samples": [
+{
+"box": [
+924,
+7,
+927,
+10
+],
+"samples_per_px": 4,
+"empty_samples": 48,
+"empty_pixels": 12,
+"box_pixels": 16,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 576,
+"centre_px": [
+918.2,
+1.2
+],
+"border": [
+{
+"source": "belt",
+"kind": "belt ground",
+"samples": 64,
+"cells": [
+"3,-20",
+"4,-19",
+"4,-20"
+],
+"heights": [
+4.96,
+4.98,
+5.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+3.981,
+5.239,
+-20.082
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 12 of the 16 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by belt (belt ground, cells 3,-20 4,-19 4,-20, height 4.96/4.98/5).",
+"crop": "/home/claude/qa/geom/crops/route113/1920x1080_angle2/b00_Route113_30_hole_924_7.png",
+"batch": 0
+},
+{
+"shot": "Route113_30",
+"kind": "hole",
+"box": [
+927,
+3,
+929,
+6
+],
+"gap_px": 4,
+"home": "0_28",
+"samples": [
+{
+"box": [
+927,
+3,
+929,
+6
+],
+"samples_per_px": 4,
+"empty_samples": 48,
+"empty_pixels": 12,
+"box_pixels": 12,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 600,
+"centre_px": [
+921.2,
+0.2
+],
+"border": [
+{
+"source": "belt",
+"kind": "belt ground",
+"samples": 60,
+"cells": [
+"4,-20"
+],
+"heights": [
+4.96,
+4.98
+]
+}
+],
+"gap": null,
+"los_point_home": [
+4.09,
+5.274,
+-20.087
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 12 of the 12 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by belt (belt ground, cells 4,-20, height 4.96/4.98).",
+"crop": "/home/claude/qa/geom/crops/route113/1920x1080_angle2/b00_Route113_30_hole_927_3.png",
+"batch": 0
+},
+{
+"shot": "Route113_30",
+"kind": "hole",
+"box": [
+704,
+4,
+706,
+5
+],
+"gap_px": 2,
+"home": "0_28",
+"samples": [
+{
+"box": [
+704,
+4,
+706,
+5
+],
+"samples_per_px": 4,
+"empty_samples": 24,
+"empty_pixels": 6,
+"box_pixels": 6,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 600,
+"centre_px": [
+698.2,
+0.2
+],
+"border": [
+{
+"source": "belt",
+"kind": "belt ground",
+"samples": 60,
+"cells": [
+"-4,-20",
+"-5,-20"
+],
+"heights": [
+4.96,
+4.98
+]
+}
+],
+"gap": null,
+"los_point_home": [
+-4.024,
+5.274,
+-20.087
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 6 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by belt (belt ground, cells -4,-20 -5,-20, height 4.96/4.98).",
+"crop": "/home/claude/qa/geom/crops/route113/1920x1080_angle2/b00_Route113_30_hole_704_4.png",
+"batch": 0
+},
+{
+"shot": "Route113_30",
+"kind": "hole",
+"box": [
+796,
+9,
+797,
+10
+],
+"gap_px": 1,
+"home": "0_28",
+"samples": [
+{
+"box": [
+796,
+9,
+797,
+10
+],
+"samples_per_px": 4,
+"empty_samples": 8,
+"empty_pixels": 2,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 392,
+"centre_px": [
+790.2,
+3.2
+],
+"border": [
+{
+"source": "belt",
+"kind": "belt ground",
+"samples": 56,
+"cells": [
+"-1,-19",
+"-1,-20"
+],
+"heights": [
+4.96,
+5.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+-0.68,
+5.171,
+-20.072
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by belt (belt ground, cells -1,-19 -1,-20, height 4.96/5).",
+"crop": "/home/claude/qa/geom/crops/route113/1920x1080_angle2/b00_Route113_30_hole_796_9.png",
+"batch": 0
+},
+{
+"shot": "Route113_30",
+"kind": "hole",
+"box": [
+784,
+5,
+785,
+6
+],
+"gap_px": 1,
+"home": "0_28",
+"samples": [
+{
+"box": [
+784,
+5,
+785,
+6
+],
+"samples_per_px": 4,
+"empty_samples": 16,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 560,
+"centre_px": [
+778.2,
+0.2
+],
+"border": [
+{
+"source": "belt",
+"kind": "belt ground",
+"samples": 56,
+"cells": [
+"-1,-20",
+"-2,-20"
+],
+"heights": [
+4.96,
+4.98
+]
+}
+],
+"gap": null,
+"los_point_home": [
+-1.113,
+5.274,
+-20.087
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by belt (belt ground, cells -1,-20 -2,-20, height 4.96/4.98).",
+"crop": "/home/claude/qa/geom/crops/route113/1920x1080_angle2/b00_Route113_30_hole_784_5.png",
+"batch": 0
+},
+{
+"shot": "Route113_31",
+"kind": "hole",
+"box": [
+646,
+10,
+654,
+12
+],
+"gap_px": 16,
+"home": "0_28",
+"samples": [
+{
+"box": [
+646,
+10,
+654,
+12
+],
+"samples_per_px": 4,
+"empty_samples": 108,
+"empty_pixels": 27,
+"box_pixels": 27,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 882,
+"centre_px": [
+640.2,
+4.2
+],
+"border": [
+{
+"source": "belt",
+"kind": "belt ground",
+"samples": 84,
+"cells": [
+"4,-19",
+"4,-20"
+],
+"heights": [
+4.96,
+4.98,
+5.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+4.034,
+5.285,
+-20.09
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 27 of the 27 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by belt (belt ground, cells 4,-19 4,-20, height 4.96/4.98/5).",
+"crop": "/home/claude/qa/geom/crops/route113/1920x1080_angle2/b00_Route113_31_hole_646_10.png",
+"batch": 0
+},
+{
+"shot": "Route113_31",
+"kind": "hole",
+"box": [
+590,
+10,
+596,
+12
+],
+"gap_px": 10,
+"home": "0_28",
+"samples": [
+{
+"box": [
+590,
+10,
+596,
+12
+],
+"samples_per_px": 4,
+"empty_samples": 84,
+"empty_pixels": 21,
+"box_pixels": 21,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 798,
+"centre_px": [
+584.2,
+4.2
+],
+"border": [
+{
+"source": "belt",
+"kind": "belt ground",
+"samples": 76,
+"cells": [
+"2,-19",
+"2,-20"
+],
+"heights": [
+4.96,
+4.98,
+5.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+2.026,
+5.285,
+-20.09
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 21 of the 21 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by belt (belt ground, cells 2,-19 2,-20, height 4.96/4.98/5).",
+"crop": "/home/claude/qa/geom/crops/route113/1920x1080_angle2/b00_Route113_31_hole_590_10.png",
+"batch": 0
+},
+{
+"shot": "Route113_31",
+"kind": "hole",
+"box": [
+655,
+9,
+656,
+10
+],
+"gap_px": 1,
+"home": "0_28",
+"samples": [
+{
+"box": [
+655,
+9,
+656,
+10
+],
+"samples_per_px": 4,
+"empty_samples": 16,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 644,
+"centre_px": [
+649.2,
+3.2
+],
+"border": [
+{
+"source": "belt",
+"kind": "belt ground",
+"samples": 56,
+"cells": [
+"4,-20"
+],
+"heights": [
+4.96,
+4.98
+]
+}
+],
+"gap": null,
+"los_point_home": [
+4.359,
+5.319,
+-20.095
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by belt (belt ground, cells 4,-20, height 4.96/4.98).",
+"crop": "/home/claude/qa/geom/crops/route113/1920x1080_angle2/b00_Route113_31_hole_655_9.png",
+"batch": 0
+},
+{
+"shot": "Route113_31",
+"kind": "hole",
+"box": [
+580,
+10,
+581,
+11
+],
+"gap_px": 1,
+"home": "0_28",
+"samples": [
+{
+"box": [
+580,
+10,
+581,
+11
+],
+"samples_per_px": 4,
+"empty_samples": 16,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 588,
+"centre_px": [
+574.2,
+4.2
+],
+"border": [
+{
+"source": "belt",
+"kind": "belt ground",
+"samples": 56,
+"cells": [
+"1,-19",
+"1,-20",
+"2,-19",
+"2,-20"
+],
+"heights": [
+4.96,
+4.98,
+5.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+1.667,
+5.285,
+-20.09
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by belt (belt ground, cells 1,-19 1,-20 2,-19 2,-20, height 4.96/4.98/5).",
+"crop": "/home/claude/qa/geom/crops/route113/1920x1080_angle2/b00_Route113_31_hole_580_10.png",
+"batch": 0
+},
+{
+"shot": "Route113_31",
+"kind": "hole",
+"box": [
+524,
+11,
+525,
+12
+],
+"gap_px": 1,
+"home": "0_28",
+"samples": [
+{
+"box": [
+524,
+11,
+525,
+12
+],
+"samples_per_px": 4,
+"empty_samples": 16,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 532,
+"centre_px": [
+518.2,
+5.2
+],
+"border": [
+{
+"source": "belt",
+"kind": "belt ground",
+"samples": 56,
+"cells": [
+"-1,-19",
+"-1,-20",
+"0,-19",
+"0,-20"
+],
+"heights": [
+4.96,
+4.98,
+5.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+-0.343,
+5.251,
+-20.085
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by belt (belt ground, cells -1,-19 -1,-20 0,-19 0,-20, height 4.96/4.98/5).",
+"crop": "/home/claude/qa/geom/crops/route113/1920x1080_angle2/b00_Route113_31_hole_524_11.png",
+"batch": 0
+},
+{
+"shot": "Route113_31",
+"kind": "hole",
+"box": [
+521,
+11,
+522,
+12
+],
+"gap_px": 1,
+"home": "0_28",
+"samples": [
+{
+"box": [
+521,
+11,
+522,
+12
+],
+"samples_per_px": 4,
+"empty_samples": 16,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 532,
+"centre_px": [
+515.2,
+5.2
+],
+"border": [
+{
+"source": "belt",
+"kind": "belt ground",
+"samples": 56,
+"cells": [
+"-1,-19",
+"-1,-20",
+"0,-19",
+"0,-20"
+],
+"heights": [
+4.96,
+4.98,
+5.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+-0.451,
+5.251,
+-20.085
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by belt (belt ground, cells -1,-19 -1,-20 0,-19 0,-20, height 4.96/4.98/5).",
+"crop": "/home/claude/qa/geom/crops/route113/1920x1080_angle2/b00_Route113_31_hole_521_11.png",
+"batch": 0
+},
+{
+"shot": "Route113_31",
+"kind": "hole",
+"box": [
+444,
+14,
+445,
+15
+],
+"gap_px": 1,
+"home": "0_28",
+"samples": [
+{
+"box": [
+444,
+14,
+445,
+15
+],
+"samples_per_px": 4,
+"empty_samples": 4,
+"empty_pixels": 2,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 364,
+"centre_px": [
+438.2,
+8.2
+],
+"border": [
+{
+"source": "belt",
+"kind": "belt ground",
+"samples": 56,
+"cells": [
+"-3,-19",
+"-3,-20",
+"-4,-20"
+],
+"heights": [
+4.96,
+4.98,
+5.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+-3.222,
+5.149,
+-20.07
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by belt (belt ground, cells -3,-19 -3,-20 -4,-20, height 4.96/4.98/5).",
+"crop": "/home/claude/qa/geom/crops/route113/1920x1080_angle2/b00_Route113_31_hole_444_14.png",
+"batch": 0
+},
+{
+"shot": "Route113_32",
+"kind": "hole",
+"box": [
+268,
+5,
+271,
+7
+],
+"gap_px": 5,
+"home": "0_28",
+"samples": [
+{
+"box": [
+268,
+5,
+271,
+7
+],
+"samples_per_px": 4,
+"empty_samples": 48,
+"empty_pixels": 12,
+"box_pixels": 12,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 640,
+"centre_px": [
+262.2,
+0.2
+],
+"border": [
+{
+"source": "belt",
+"kind": "belt ground",
+"samples": 64,
+"cells": [
+"0,-19",
+"0,-20",
+"1,-19"
+],
+"heights": [
+4.96,
+5.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+0.112,
+5.274,
+-20.087
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 12 of the 12 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by belt (belt ground, cells 0,-19 0,-20 1,-19, height 4.96/5).",
+"crop": "/home/claude/qa/geom/crops/route113/1920x1080_angle2/b00_Route113_32_hole_268_5.png",
+"batch": 0
+},
+{
+"shot": "Route113_32",
+"kind": "hole",
+"box": [
+119,
+9,
+120,
+10
+],
+"gap_px": 1,
+"home": "0_28",
+"samples": [
+{
+"box": [
+119,
+9,
+120,
+10
+],
+"samples_per_px": 4,
+"empty_samples": 8,
+"empty_pixels": 2,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 392,
+"centre_px": [
+113.2,
+3.2
+],
+"border": [
+{
+"source": "belt",
+"kind": "belt ground",
+"samples": 56,
+"cells": [
+"-5,-19",
+"-5,-20",
+"-6,-20"
+],
+"heights": [
+4.96,
+4.98,
+5.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+-5.325,
+5.171,
+-20.072
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by belt (belt ground, cells -5,-19 -5,-20 -6,-20, height 4.96/4.98/5).",
+"crop": "/home/claude/qa/geom/crops/route113/1920x1080_angle2/b00_Route113_32_hole_119_9.png",
+"batch": 0
+},
+{
+"shot": "Route113_35",
+"kind": "hole",
+"box": [
+1163,
+765,
+1201,
+766
+],
+"gap_px": 38,
+"home": "0_28",
+"samples": [
+{
+"box": [
+1163,
+765,
+1201,
+766
+],
+"samples_per_px": 4,
+"empty_samples": 231,
+"empty_pixels": 76,
+"box_pixels": 78,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 378,
+"centre_px": [
+1157.2,
+766.8
+],
+"border": [
+{
+"source": "belt",
+"kind": "belt ground",
+"samples": 206,
+"cells": [
+"55,25",
+"55,26",
+"56,25"
+],
+"heights": [
+1.67,
+1.91,
+2.0
+]
+}
+],
+"gap": {
+"width": 0.0234,
+"width_512": 12.0,
+"a": {
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 14786,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell 55,26",
+"cell": [
+55.34,
+26.68
+],
+"height": 2.0
+},
+"b": {
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 11769,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell 55,25",
+"cell": [
+55.33,
+25.82
+],
+"height": 1.912
+},
+"a_open": true,
+"b_open": true,
+"a_point": [
+56.0,
+2.0,
+26.023
+],
+"b_point": [
+56.0,
+2.023,
+26.023
+],
+"across_line_of_sight": 0.0284,
+"dy": 0.0234,
+"a_point_home": [
+56.0,
+2.0,
+26.023
+],
+"b_point_home": [
+56.0,
+2.023,
+26.023
+]
+},
+"los_point_home": [
+55.172,
+2.008,
+26.023
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 76 of the 78 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by belt (belt ground, cells 55,25 55,26 56,25, height 1.67/1.91/2). The gap is inside the belt (far ground ring) itself, between two of its pieces: belt (far ground ring) at home-map cell 55,26 (belt ground, triangle 14786) and belt (far ground ring) at home-map cell 55,25 (belt ground, triangle 11769). Their nearest open edges are 0.023 tiles apart (12/512 tile; height difference 0.023), at [56.0, 2.0, 26.023] and [56.0, 2.023, 26.023] (home-map cells x, height, z); across the line of sight through the hole the opening is 0.028 tiles (0.5 texture pixels).",
+"crop": "/home/claude/qa/geom/crops/route113/1920x1080_angle2/b00_Route113_35_hole_1163_765.png",
+"batch": 0
+},
+{
+"shot": "Route113_35",
+"kind": "hole",
+"box": [
+1162,
+766,
+1163,
+767
+],
+"gap_px": 1,
+"home": "0_28",
+"samples": [
+{
+"box": [
+1162,
+766,
+1163,
+767
+],
+"samples_per_px": 4,
+"empty_samples": 12,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 112,
+"centre_px": [
+1169.8,
+766.2
+],
+"border": [
+{
+"source": "belt",
+"kind": "belt ground",
+"samples": 56,
+"cells": [
+"55,25",
+"55,26"
+],
+"heights": [
+1.91,
+2.0
+]
+}
+],
+"gap": {
+"width": 0.0205,
+"width_512": 10.5,
+"a": {
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 11769,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell 55,25",
+"cell": [
+55.33,
+25.82
+],
+"height": 1.912
+},
+"b": {
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 14786,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell 55,26",
+"cell": [
+55.34,
+26.68
+],
+"height": 2.0
+},
+"a_open": true,
+"b_open": true,
+"a_point": [
+55.984,
+2.018,
+26.014
+],
+"b_point": [
+55.984,
+2.0,
+26.024
+],
+"across_line_of_sight": 0.0274,
+"dy": -0.0179,
+"a_point_home": [
+55.984,
+2.018,
+26.014
+],
+"b_point_home": [
+55.984,
+2.0,
+26.024
+]
+},
+"los_point_home": [
+55.34,
+2.021,
+26.031
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by belt (belt ground, cells 55,25 55,26, height 1.91/2). The gap is inside the belt (far ground ring) itself, between two of its pieces: belt (far ground ring) at home-map cell 55,25 (belt ground, triangle 11769) and belt (far ground ring) at home-map cell 55,26 (belt ground, triangle 14786). Their nearest open edges are 0.021 tiles apart (10/512 tile; height difference -0.018), at [55.984, 2.018, 26.014] and [55.984, 2.0, 26.024] (home-map cells x, height, z); across the line of sight through the hole the opening is 0.027 tiles (0.4 texture pixels).",
+"crop": "/home/claude/qa/geom/crops/route113/1920x1080_angle2/b00_Route113_35_hole_1162_766.png",
+"batch": 0
+},
+{
+"shot": "Route113_00",
+"kind": "edge_area",
+"box": [
+1407,
+0,
+1819,
+91
+],
+"gap_px": 27042,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_00",
+"kind": "edge_area",
+"box": [
+409,
+0,
+534,
+99
+],
+"gap_px": 3301,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_01",
+"kind": "edge_area",
+"box": [
+1382,
+0,
+1800,
+98
+],
+"gap_px": 26808,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_01",
+"kind": "edge_area",
+"box": [
+280,
+0,
+477,
+99
+],
+"gap_px": 11502,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_02",
+"kind": "edge_area",
+"box": [
+1487,
+0,
+1890,
+48
+],
+"gap_px": 9427,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_02",
+"kind": "edge_area",
+"box": [
+53,
+0,
+462,
+39
+],
+"gap_px": 9289,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_03",
+"kind": "edge_area",
+"box": [
+40,
+0,
+428,
+36
+],
+"gap_px": 9803,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_03",
+"kind": "edge_area",
+"box": [
+1516,
+0,
+1899,
+61
+],
+"gap_px": 9769,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_04",
+"kind": "edge_area",
+"box": [
+42,
+0,
+375,
+43
+],
+"gap_px": 8294,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_04",
+"kind": "edge_area",
+"box": [
+1503,
+0,
+1874,
+35
+],
+"gap_px": 7037,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_05",
+"kind": "edge_area",
+"box": [
+26,
+0,
+443,
+44
+],
+"gap_px": 9173,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_05",
+"kind": "edge_area",
+"box": [
+1541,
+0,
+1896,
+43
+],
+"gap_px": 9107,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_06",
+"kind": "edge_area",
+"box": [
+115,
+0,
+519,
+46
+],
+"gap_px": 8956,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_06",
+"kind": "edge_area",
+"box": [
+1418,
+0,
+1686,
+42
+],
+"gap_px": 6853,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_07",
+"kind": "edge_area",
+"box": [
+143,
+0,
+471,
+39
+],
+"gap_px": 7472,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_07",
+"kind": "edge_area",
+"box": [
+1273,
+0,
+1487,
+40
+],
+"gap_px": 2430,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_08",
+"kind": "edge_area",
+"box": [
+81,
+0,
+497,
+45
+],
+"gap_px": 9405,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_08",
+"kind": "edge_area",
+"box": [
+1260,
+0,
+1261,
+1
+],
+"gap_px": 1,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_09",
+"kind": "edge_area",
+"box": [
+47,
+0,
+428,
+27
+],
+"gap_px": 3488,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_10",
+"kind": "edge_area",
+"box": [
+1477,
+0,
+1869,
+29
+],
+"gap_px": 3931,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_10",
+"kind": "edge_area",
+"box": [
+456,
+0,
+501,
+5
+],
+"gap_px": 90,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_11",
+"kind": "edge_area",
+"box": [
+1410,
+0,
+1831,
+31
+],
+"gap_px": 4050,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_11",
+"kind": "edge_area",
+"box": [
+276,
+0,
+557,
+28
+],
+"gap_px": 1820,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_12",
+"kind": "edge_area",
+"box": [
+1404,
+0,
+1820,
+31
+],
+"gap_px": 4094,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_12",
+"kind": "edge_area",
+"box": [
+107,
+0,
+532,
+18
+],
+"gap_px": 2617,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_13",
+"kind": "edge_area",
+"box": [
+112,
+0,
+501,
+18
+],
+"gap_px": 3722,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_13",
+"kind": "edge_area",
+"box": [
+1520,
+0,
+1825,
+29
+],
+"gap_px": 2199,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_14",
+"kind": "edge_area",
+"box": [
+16,
+0,
+404,
+23
+],
+"gap_px": 3298,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_14",
+"kind": "edge_area",
+"box": [
+1503,
+0,
+1903,
+18
+],
+"gap_px": 2260,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_15",
+"kind": "edge_area",
+"box": [
+1458,
+0,
+1850,
+24
+],
+"gap_px": 3418,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_15",
+"kind": "edge_area",
+"box": [
+62,
+0,
+406,
+25
+],
+"gap_px": 3322,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_15",
+"kind": "edge_area",
+"box": [
+1551,
+0,
+1552,
+1
+],
+"gap_px": 1,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_16",
+"kind": "edge_area",
+"box": [
+92,
+0,
+472,
+25
+],
+"gap_px": 3333,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_16",
+"kind": "edge_area",
+"box": [
+1418,
+0,
+1658,
+24
+],
+"gap_px": 2776,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_17",
+"kind": "edge_area",
+"box": [
+123,
+0,
+535,
+32
+],
+"gap_px": 4713,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_17",
+"kind": "edge_area",
+"box": [
+1390,
+0,
+1465,
+29
+],
+"gap_px": 636,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_18",
+"kind": "edge_area",
+"box": [
+56,
+0,
+428,
+25
+],
+"gap_px": 4321,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_19",
+"kind": "edge_area",
+"box": [
+93,
+0,
+509,
+57
+],
+"gap_px": 11640,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_19",
+"kind": "edge_area",
+"box": [
+1073,
+0,
+1074,
+2
+],
+"gap_px": 2,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_20",
+"kind": "edge_area",
+"box": [
+1520,
+0,
+1891,
+33
+],
+"gap_px": 5568,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_20",
+"kind": "edge_area",
+"box": [
+558,
+0,
+563,
+2
+],
+"gap_px": 7,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_20",
+"kind": "edge_area",
+"box": [
+1021,
+0,
+1023,
+1
+],
+"gap_px": 2,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_20",
+"kind": "edge_area",
+"box": [
+753,
+0,
+755,
+1
+],
+"gap_px": 2,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_20",
+"kind": "edge_area",
+"box": [
+693,
+0,
+695,
+1
+],
+"gap_px": 2,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_20",
+"kind": "edge_area",
+"box": [
+1091,
+0,
+1092,
+1
+],
+"gap_px": 1,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_20",
+"kind": "edge_area",
+"box": [
+1019,
+0,
+1020,
+1
+],
+"gap_px": 1,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_21",
+"kind": "edge_area",
+"box": [
+1514,
+0,
+1880,
+31
+],
+"gap_px": 5594,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_21",
+"kind": "edge_area",
+"box": [
+455,
+0,
+470,
+5
+],
+"gap_px": 39,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_21",
+"kind": "edge_area",
+"box": [
+395,
+0,
+411,
+5
+],
+"gap_px": 39,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_21",
+"kind": "edge_area",
+"box": [
+798,
+0,
+800,
+1
+],
+"gap_px": 2,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_21",
+"kind": "edge_area",
+"box": [
+792,
+0,
+794,
+1
+],
+"gap_px": 2,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_21",
+"kind": "edge_area",
+"box": [
+745,
+0,
+746,
+2
+],
+"gap_px": 2,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_21",
+"kind": "edge_area",
+"box": [
+742,
+0,
+743,
+1
+],
+"gap_px": 1,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_22",
+"kind": "edge_area",
+"box": [
+1438,
+0,
+1856,
+35
+],
+"gap_px": 6526,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_22",
+"kind": "edge_area",
+"box": [
+475,
+0,
+488,
+9
+],
+"gap_px": 45,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_22",
+"kind": "edge_area",
+"box": [
+509,
+0,
+524,
+4
+],
+"gap_px": 23,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_22",
+"kind": "edge_area",
+"box": [
+160,
+0,
+171,
+2
+],
+"gap_px": 20,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_22",
+"kind": "edge_area",
+"box": [
+381,
+0,
+389,
+2
+],
+"gap_px": 12,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_22",
+"kind": "edge_area",
+"box": [
+588,
+0,
+590,
+6
+],
+"gap_px": 9,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_22",
+"kind": "edge_area",
+"box": [
+609,
+0,
+610,
+8
+],
+"gap_px": 8,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_22",
+"kind": "edge_area",
+"box": [
+215,
+0,
+216,
+1
+],
+"gap_px": 1,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_23",
+"kind": "edge_area",
+"box": [
+1490,
+0,
+1852,
+36
+],
+"gap_px": 7578,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_23",
+"kind": "edge_area",
+"box": [
+328,
+0,
+516,
+27
+],
+"gap_px": 1988,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_23",
+"kind": "edge_area",
+"box": [
+284,
+0,
+302,
+15
+],
+"gap_px": 101,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_23",
+"kind": "edge_area",
+"box": [
+174,
+0,
+193,
+4
+],
+"gap_px": 37,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_23",
+"kind": "edge_area",
+"box": [
+237,
+0,
+241,
+10
+],
+"gap_px": 34,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_23",
+"kind": "edge_area",
+"box": [
+134,
+0,
+136,
+1
+],
+"gap_px": 2,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_24",
+"kind": "edge_area",
+"box": [
+1487,
+0,
+1885,
+45
+],
+"gap_px": 9975,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_24",
+"kind": "edge_area",
+"box": [
+36,
+0,
+441,
+33
+],
+"gap_px": 6697,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_25",
+"kind": "edge_area",
+"box": [
+1491,
+0,
+1861,
+42
+],
+"gap_px": 7390,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_25",
+"kind": "edge_area",
+"box": [
+46,
+0,
+444,
+36
+],
+"gap_px": 5224,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_26",
+"kind": "edge_area",
+"box": [
+145,
+0,
+549,
+35
+],
+"gap_px": 7522,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_26",
+"kind": "edge_area",
+"box": [
+1388,
+0,
+1686,
+42
+],
+"gap_px": 6553,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_27",
+"kind": "edge_area",
+"box": [
+145,
+0,
+489,
+28
+],
+"gap_px": 5919,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_27",
+"kind": "edge_area",
+"box": [
+1360,
+0,
+1479,
+42
+],
+"gap_px": 926,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_28",
+"kind": "edge_area",
+"box": [
+164,
+0,
+494,
+45
+],
+"gap_px": 6294,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_28",
+"kind": "edge_area",
+"box": [
+1252,
+0,
+1298,
+22
+],
+"gap_px": 77,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_29",
+"kind": "edge_area",
+"box": [
+99,
+0,
+461,
+41
+],
+"gap_px": 9051,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_29",
+"kind": "edge_area",
+"box": [
+1068,
+0,
+1069,
+3
+],
+"gap_px": 3,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_30",
+"kind": "edge_area",
+"box": [
+1544,
+0,
+1920,
+49
+],
+"gap_px": 9936,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_30",
+"kind": "edge_area",
+"box": [
+1180,
+0,
+1183,
+1
+],
+"gap_px": 3,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_31",
+"kind": "edge_area",
+"box": [
+1527,
+0,
+1917,
+56
+],
+"gap_px": 12850,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_32",
+"kind": "edge_area",
+"box": [
+1471,
+0,
+1822,
+55
+],
+"gap_px": 12305,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_32",
+"kind": "edge_area",
+"box": [
+644,
+0,
+645,
+1
+],
+"gap_px": 1,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_33",
+"kind": "edge_area",
+"box": [
+1408,
+0,
+1780,
+53
+],
+"gap_px": 9684,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_33",
+"kind": "edge_area",
+"box": [
+347,
+0,
+607,
+53
+],
+"gap_px": 4579,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_33",
+"kind": "edge_area",
+"box": [
+310,
+0,
+342,
+28
+],
+"gap_px": 267,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_33",
+"kind": "edge_area",
+"box": [
+276,
+0,
+278,
+1
+],
+"gap_px": 2,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_34",
+"kind": "edge_area",
+"box": [
+1515,
+0,
+1840,
+43
+],
+"gap_px": 10194,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_34",
+"kind": "edge_area",
+"box": [
+138,
+0,
+471,
+49
+],
+"gap_px": 8166,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_35",
+"kind": "edge_area",
+"box": [
+1491,
+0,
+1883,
+48
+],
+"gap_px": 11469,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_35",
+"kind": "edge_area",
+"box": [
+48,
+0,
+396,
+43
+],
+"gap_px": 9097,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_36",
+"kind": "edge_area",
+"box": [
+108,
+0,
+545,
+56
+],
+"gap_px": 12688,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_36",
+"kind": "edge_area",
+"box": [
+1402,
+0,
+1755,
+61
+],
+"gap_px": 11422,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_37",
+"kind": "edge_area",
+"box": [
+155,
+0,
+576,
+53
+],
+"gap_px": 9122,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+},
+{
+"shot": "Route113_37",
+"kind": "edge_area",
+"box": [
+1364,
+0,
+1502,
+46
+],
+"gap_px": 2517,
+"home": "0_28",
+"skipped": true,
+"top_edge": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Reaches the top edge of the picture: the sky above the horizon.",
+"batch": 0
+}
+],
+"seen": {
+"16": [
+{
+"pic": "Route113_00",
+"batch": 0,
+"px": 1320.4,
+"py": 495.4,
+"covered": false,
+"centre": 0.458
+},
+{
+"pic": "Route113_01",
+"batch": 0,
+"px": 994.0,
+"py": 495.4,
+"covered": false,
+"centre": 0.118
+},
+{
+"pic": "Route113_02",
+"batch": 0,
+"px": 1.5,
+"py": 402.8,
+"covered": false,
+"centre": 1.253
+},
+{
+"pic": "Route113_10",
+"batch": 0,
+"px": 1315.0,
+"py": 304.7,
+"covered": false,
+"centre": 0.806
+},
+{
+"pic": "Route113_11",
+"batch": 0,
+"px": 832.8,
+"py": 304.7,
+"covered": false,
+"centre": 0.568
+},
+{
+"pic": "Route113_12",
+"batch": 0,
+"px": 243.4,
+"py": 304.7,
+"covered": false,
+"centre": 1.182
+},
+{
+"pic": "Route113_20",
+"batch": 0,
+"px": 1271.2,
+"py": 230.7,
+"covered": false,
+"centre": 0.897
+},
+{
+"pic": "Route113_21",
+"batch": 0,
+"px": 801.5,
+"py": 230.7,
+"covered": false,
+"centre": 0.738
+},
+{
+"pic": "Route113_22",
+"batch": 0,
+"px": 331.7,
+"py": 230.7,
+"covered": false,
+"centre": 1.227
+},
+{
+"pic": "Route113_30",
+"batch": 0,
+"px": 1243.3,
+"py": 183.5,
+"covered": false,
+"centre": 0.955
+},
+{
+"pic": "Route113_31",
+"batch": 0,
+"px": 812.4,
+"py": 194.5,
+"covered": false,
+"centre": 0.794
+},
+{
+"pic": "Route113_32",
+"batch": 0,
+"px": 388.1,
+"py": 183.5,
+"covered": false,
+"centre": 1.256
+}
+],
+"17": [
+{
+"pic": "Route113_00",
+"batch": 0,
+"px": 631.5,
+"py": 572.9,
+"covered": false,
+"centre": 0.403
+},
+{
+"pic": "Route113_01",
+"batch": 0,
+"px": 273.1,
+"py": 572.9,
+"covered": false,
+"centre": 0.776
+},
+{
+"pic": "Route113_10",
+"batch": 0,
+"px": 636.9,
+"py": 362.5,
+"covered": false,
+"centre": 0.665
+},
+{
+"pic": "Route113_11",
+"batch": 0,
+"px": 108.3,
+"py": 362.5,
+"covered": false,
+"centre": 1.216
+},
+{
+"pic": "Route113_20",
+"batch": 0,
+"px": 680.1,
+"py": 274.6,
+"covered": false,
+"centre": 0.783
+},
+{
+"pic": "Route113_21",
+"batch": 0,
+"px": 171.1,
+"py": 274.6,
+"covered": false,
+"centre": 1.313
+},
+{
+"pic": "Route113_30",
+"batch": 0,
+"px": 707.1,
+"py": 219.6,
+"covered": false,
+"centre": 0.857
+},
+{
+"pic": "Route113_31",
+"batch": 0,
+"px": 229.6,
+"py": 232.3,
+"covered": false,
+"centre": 1.331
+}
+],
+"23": [
+{
+"pic": "Route113_00",
+"batch": 0,
+"px": 646.7,
+"py": 529.4,
+"covered": false,
+"centre": 0.346
+},
+{
+"pic": "Route113_01",
+"batch": 0,
+"px": 304.9,
+"py": 529.4,
+"covered": false,
+"centre": 0.702
+},
+{
+"pic": "Route113_10",
+"batch": 0,
+"px": 651.6,
+"py": 329.2,
+"covered": true,
+"centre": 0.712
+},
+{
+"pic": "Route113_11",
+"batch": 0,
+"px": 147.0,
+"py": 329.2,
+"covered": true,
+"centre": 1.237
+},
+{
+"pic": "Route113_20",
+"batch": 0,
+"px": 691.2,
+"py": 249.1,
+"covered": true,
+"centre": 0.819
+},
+{
+"pic": "Route113_21",
+"batch": 0,
+"px": 202.4,
+"py": 249.1,
+"covered": true,
+"centre": 1.328
+},
+{
+"pic": "Route113_30",
+"batch": 0,
+"px": 716.2,
+"py": 198.5,
+"covered": true,
+"centre": 0.886
+},
+{
+"pic": "Route113_31",
+"batch": 0,
+"px": 256.5,
+"py": 210.2,
+"covered": true,
+"centre": 1.343
+}
+],
+"0": [
+{
+"pic": "Route113_02",
+"batch": 0,
+"px": 1909.2,
+"py": 753.8,
+"covered": true,
+"centre": 1.385
+},
+{
+"pic": "Route113_03",
+"batch": 0,
+"px": 1360.3,
+"py": 753.8,
+"covered": true,
+"centre": 0.813
+},
+{
+"pic": "Route113_04",
+"batch": 0,
+"px": 497.7,
+"py": 753.8,
+"covered": true,
+"centre": 0.878
+},
+{
+"pic": "Route113_12",
+"batch": 0,
+"px": 1877.3,
+"py": 574.8,
+"covered": true,
+"centre": 1.02
+},
+{
+"pic": "Route113_13",
+"batch": 0,
+"px": 1227.0,
+"py": 574.8,
+"covered": true,
+"centre": 0.343
+},
+{
+"pic": "Route113_14",
+"batch": 0,
+"px": 576.6,
+"py": 574.8,
+"covered": true,
+"centre": 0.464
+},
+{
+"pic": "Route113_22",
+"batch": 0,
+"px": 1743.6,
+"py": 448.0,
+"covered": true,
+"centre": 0.987
+},
+{
+"pic": "Route113_23",
+"batch": 0,
+"px": 1188.0,
+"py": 448.0,
+"covered": true,
+"centre": 0.408
+},
+{
+"pic": "Route113_24",
+"batch": 0,
+"px": 565.5,
+"py": 470.3,
+"covered": true,
+"centre": 0.54
+},
+{
+"pic": "Route113_25",
+"batch": 0,
+"px": 132.5,
+"py": 448.0,
+"covered": true,
+"centre": 1.032
+},
+{
+"pic": "Route113_32",
+"batch": 0,
+"px": 1661.7,
+"py": 370.3,
+"covered": true,
+"centre": 1.045
+},
+{
+"pic": "Route113_33",
+"batch": 0,
+"px": 1062.1,
+"py": 353.4,
+"covered": false,
+"centre": 0.452
+},
+{
+"pic": "Route113_34",
+"batch": 0,
+"px": 666.7,
+"py": 370.3,
+"covered": true,
+"centre": 0.62
+},
+{
+"pic": "Route113_35",
+"batch": 0,
+"px": 334.8,
+"py": 353.4,
+"covered": true,
+"centre": 0.997
+}
+],
+"1": [
+{
+"pic": "Route113_02",
+"batch": 0,
+"px": 1273.8,
+"py": 513.4,
+"covered": false,
+"centre": 0.376
+},
+{
+"pic": "Route113_03",
+"batch": 0,
+"px": 805.5,
+"py": 513.4,
+"covered": false,
+"centre": 0.21
+},
+{
+"pic": "Route113_04",
+"batch": 0,
+"px": 69.5,
+"py": 513.4,
+"covered": false,
+"centre": 0.977
+},
+{
+"pic": "Route113_12",
+"batch": 0,
+"px": 1340.8,
+"py": 392.6,
+"covered": false,
+"centre": 0.67
+},
+{
+"pic": "Route113_13",
+"batch": 0,
+"px": 771.6,
+"py": 392.6,
+"covered": false,
+"centre": 0.469
+},
+{
+"pic": "Route113_14",
+"batch": 0,
+"px": 202.5,
+"py": 392.6,
+"covered": false,
+"centre": 1.062
+},
+{
+"pic": "Route113_21",
+"batch": 0,
+"px": 1786.5,
+"py": 303.2,
+"covered": false,
+"centre": 1.299
+},
+{
+"pic": "Route113_22",
+"batch": 0,
+"px": 1291.3,
+"py": 303.2,
+"covered": false,
+"centre": 0.784
+},
+{
+"pic": "Route113_23",
+"batch": 0,
+"px": 796.1,
+"py": 303.2,
+"covered": false,
+"centre": 0.609
+},
+{
+"pic": "Route113_24",
+"batch": 0,
+"px": 232.5,
+"py": 319.2,
+"covered": false,
+"centre": 1.167
+},
+{
+"pic": "Route113_31",
+"batch": 0,
+"px": 1726.7,
+"py": 259.9,
+"covered": false,
+"centre": 1.317
+},
+{
+"pic": "Route113_32",
+"batch": 0,
+"px": 1260.1,
+"py": 246.9,
+"covered": false,
+"centre": 0.855
+},
+{
+"pic": "Route113_33",
+"batch": 0,
+"px": 727.3,
+"py": 234.4,
+"covered": false,
+"centre": 0.808
+},
+{
+"pic": "Route113_34",
+"batch": 0,
+"px": 363.0,
+"py": 246.9,
+"covered": false,
+"centre": 1.165
+},
+{
+"pic": "Route113_35",
+"batch": 0,
+"px": 69.9,
+"py": 234.4,
+"covered": false,
+"centre": 1.493
+}
+],
+"3": [
+{
+"pic": "Route113_02",
+"batch": 0,
+"px": 1506.3,
+"py": 498.9,
+"covered": false,
+"centre": 0.645
+},
+{
+"pic": "Route113_03",
+"batch": 0,
+"px": 1041.6,
+"py": 498.9,
+"covered": false,
+"centre": 0.161
+},
+{
+"pic": "Route113_04",
+"batch": 0,
+"px": 311.3,
+"py": 498.9,
+"covered": false,
+"centre": 0.752
+},
+{
+"pic": "Route113_12",
+"batch": 0,
+"px": 1538.3,
+"py": 381.1,
+"covered": false,
+"centre": 0.897
+},
+{
+"pic": "Route113_13",
+"batch": 0,
+"px": 972.9,
+"py": 381.1,
+"covered": false,
+"centre": 0.308
+},
+{
+"pic": "Route113_14",
+"batch": 0,
+"px": 407.5,
+"py": 381.1,
+"covered": false,
+"centre": 0.87
+},
+{
+"pic": "Route113_22",
+"batch": 0,
+"px": 1463.6,
+"py": 293.7,
+"covered": false,
+"centre": 0.981
+},
+{
+"pic": "Route113_23",
+"batch": 0,
+"px": 971.3,
+"py": 293.7,
+"covered": false,
+"centre": 0.468
+},
+{
+"pic": "Route113_24",
+"batch": 0,
+"px": 415.6,
+"py": 309.3,
+"covered": false,
+"centre": 0.994
+},
+{
+"pic": "Route113_25",
+"batch": 0,
+"px": 35.8,
+"py": 293.7,
+"covered": false,
+"centre": 1.419
+},
+{
+"pic": "Route113_31",
+"batch": 0,
+"px": 1884.3,
+"py": 251.3,
+"covered": false,
+"centre": 1.497
+},
+{
+"pic": "Route113_32",
+"batch": 0,
+"px": 1416.4,
+"py": 238.5,
+"covered": false,
+"centre": 1.034
+},
+{
+"pic": "Route113_33",
+"batch": 0,
+"px": 882.8,
+"py": 226.3,
+"covered": false,
+"centre": 0.661
+},
+{
+"pic": "Route113_34",
+"batch": 0,
+"px": 524.0,
+"py": 238.5,
+"covered": false,
+"centre": 1.013
+},
+{
+"pic": "Route113_35",
+"batch": 0,
+"px": 228.7,
+"py": 226.3,
+"covered": false,
+"centre": 1.343
+}
+],
+"6": [
+{
+"pic": "Route113_02",
+"batch": 0,
+"px": 1483.0,
+"py": 465.1,
+"covered": true,
+"centre": 0.683
+},
+{
+"pic": "Route113_03",
+"batch": 0,
+"px": 1039.1,
+"py": 465.1,
+"covered": false,
+"centre": 0.221
+},
+{
+"pic": "Route113_04",
+"batch": 0,
+"px": 341.5,
+"py": 465.1,
+"covered": false,
+"centre": 0.783
+},
+{
+"pic": "Route113_12",
+"batch": 0,
+"px": 1517.1,
+"py": 356.6,
+"covered": true,
+"centre": 0.92
+},
+{
+"pic": "Route113_13",
+"batch": 0,
+"px": 973.4,
+"py": 356.6,
+"covered": false,
+"centre": 0.354
+},
+{
+"pic": "Route113_14",
+"batch": 0,
+"px": 429.7,
+"py": 356.6,
+"covered": false,
+"centre": 0.892
+},
+{
+"pic": "Route113_22",
+"batch": 0,
+"px": 1447.6,
+"py": 275.2,
+"covered": true,
+"centre": 0.998
+},
+{
+"pic": "Route113_23",
+"batch": 0,
+"px": 971.8,
+"py": 275.2,
+"covered": false,
+"centre": 0.503
+},
+{
+"pic": "Route113_24",
+"batch": 0,
+"px": 435.3,
+"py": 289.8,
+"covered": false,
+"centre": 1.01
+},
+{
+"pic": "Route113_25",
+"batch": 0,
+"px": 67.7,
+"py": 275.2,
+"covered": false,
+"centre": 1.42
+},
+{
+"pic": "Route113_31",
+"batch": 0,
+"px": 1856.2,
+"py": 235.5,
+"covered": true,
+"centre": 1.498
+},
+{
+"pic": "Route113_32",
+"batch": 0,
+"px": 1403.3,
+"py": 223.4,
+"covered": true,
+"centre": 1.048
+},
+{
+"pic": "Route113_33",
+"batch": 0,
+"px": 885.9,
+"py": 211.9,
+"covered": false,
+"centre": 0.685
+},
+{
+"pic": "Route113_34",
+"batch": 0,
+"px": 538.1,
+"py": 223.4,
+"covered": false,
+"centre": 1.026
+},
+{
+"pic": "Route113_35",
+"batch": 0,
+"px": 251.4,
+"py": 211.9,
+"covered": false,
+"centre": 1.346
+}
+],
+"10": [
+{
+"pic": "Route113_02",
+"batch": 0,
+"px": 1278.9,
+"py": 488.4,
+"covered": false,
+"centre": 0.428
+},
+{
+"pic": "Route113_03",
+"batch": 0,
+"px": 816.8,
+"py": 488.4,
+"covered": false,
+"centre": 0.245
+},
+{
+"pic": "Route113_04",
+"batch": 0,
+"px": 90.6,
+"py": 488.4,
+"covered": false,
+"centre": 1.001
+},
+{
+"pic": "Route113_12",
+"batch": 0,
+"px": 1344.4,
+"py": 372.7,
+"covered": false,
+"centre": 0.71
+},
+{
+"pic": "Route113_13",
+"batch": 0,
+"px": 781.7,
+"py": 372.7,
+"covered": false,
+"centre": 0.496
+},
+{
+"pic": "Route113_14",
+"batch": 0,
+"px": 219.0,
+"py": 372.7,
+"covered": false,
+"centre": 1.082
+},
+{
+"pic": "Route113_21",
+"batch": 0,
+"px": 1785.2,
+"py": 286.8,
+"covered": false,
+"centre": 1.329
+},
+{
+"pic": "Route113_22",
+"batch": 0,
+"px": 1294.9,
+"py": 286.8,
+"covered": false,
+"centre": 0.818
+},
+{
+"pic": "Route113_23",
+"batch": 0,
+"px": 804.6,
+"py": 286.8,
+"covered": false,
+"centre": 0.631
+},
+{
+"pic": "Route113_24",
+"batch": 0,
+"px": 247.0,
+"py": 302.1,
+"covered": false,
+"centre": 1.183
+},
+{
+"pic": "Route113_31",
+"batch": 0,
+"px": 1726.1,
+"py": 245.0,
+"covered": false,
+"centre": 1.344
+},
+{
+"pic": "Route113_32",
+"batch": 0,
+"px": 1263.7,
+"py": 232.4,
+"covered": false,
+"centre": 0.886
+},
+{
+"pic": "Route113_33",
+"batch": 0,
+"px": 735.5,
+"py": 220.4,
+"covered": false,
+"centre": 0.826
+},
+{
+"pic": "Route113_34",
+"batch": 0,
+"px": 374.6,
+"py": 232.4,
+"covered": false,
+"centre": 1.179
+},
+{
+"pic": "Route113_35",
+"batch": 0,
+"px": 83.8,
+"py": 220.4,
+"covered": false,
+"centre": 1.504
+}
+],
+"2": [
+{
+"pic": "Route113_03",
+"batch": 0,
+"px": 1671.3,
+"py": 753.7,
+"covered": true,
+"centre": 1.137
+},
+{
+"pic": "Route113_04",
+"batch": 0,
+"px": 809.4,
+"py": 753.7,
+"covered": true,
+"centre": 0.553
+},
+{
+"pic": "Route113_05",
+"batch": 0,
+"px": 104.2,
+"py": 753.7,
+"covered": true,
+"centre": 1.287
+},
+{
+"pic": "Route113_13",
+"batch": 0,
+"px": 1485.0,
+"py": 574.8,
+"covered": true,
+"centre": 0.611
+},
+{
+"pic": "Route113_14",
+"batch": 0,
+"px": 835.1,
+"py": 574.8,
+"covered": true,
+"centre": 0.195
+},
+{
+"pic": "Route113_15",
+"batch": 0,
+"px": 250.2,
+"py": 574.8,
+"covered": true,
+"centre": 0.804
+},
+{
+"pic": "Route113_23",
+"batch": 0,
+"px": 1408.5,
+"py": 448.0,
+"covered": true,
+"centre": 0.637
+},
+{
+"pic": "Route113_24",
+"batch": 0,
+"px": 792.9,
+"py": 470.4,
+"covered": true,
+"centre": 0.303
+},
+{
+"pic": "Route113_25",
+"batch": 0,
+"px": 353.6,
+"py": 448.0,
+"covered": false,
+"centre": 0.802
+},
+{
+"pic": "Route113_32",
+"batch": 0,
+"px": 1859.0,
+"py": 370.5,
+"covered": true,
+"centre": 1.25
+},
+{
+"pic": "Route113_33",
+"batch": 0,
+"px": 1254.6,
+"py": 353.5,
+"covered": true,
+"centre": 0.652
+},
+{
+"pic": "Route113_34",
+"batch": 0,
+"px": 864.4,
+"py": 370.5,
+"covered": true,
+"centre": 0.414
+},
+{
+"pic": "Route113_35",
+"batch": 0,
+"px": 527.6,
+"py": 353.5,
+"covered": true,
+"centre": 0.796
+}
+],
+"4": [
+{
+"pic": "Route113_03",
+"batch": 0,
+"px": 1708.4,
+"py": 896.0,
+"covered": false,
+"centre": 1.439
+},
+{
+"pic": "Route113_04",
+"batch": 0,
+"px": 727.7,
+"py": 896.0,
+"covered": false,
+"centre": 0.901
+},
+{
+"pic": "Route113_13",
+"batch": 0,
+"px": 1494.3,
+"py": 670.2,
+"covered": false,
+"centre": 0.798
+},
+{
+"pic": "Route113_14",
+"batch": 0,
+"px": 771.7,
+"py": 670.2,
+"covered": false,
+"centre": 0.437
+},
+{
+"pic": "Route113_15",
+"batch": 0,
+"px": 121.5,
+"py": 670.2,
+"covered": false,
+"centre": 1.115
+},
+{
+"pic": "Route113_23",
+"batch": 0,
+"px": 1409.1,
+"py": 516.3,
+"covered": false,
+"centre": 0.512
+},
+{
+"pic": "Route113_24",
+"batch": 0,
+"px": 733.8,
+"py": 543.0,
+"covered": false,
+"centre": 0.241
+},
+{
+"pic": "Route113_25",
+"batch": 0,
+"px": 255.1,
+"py": 516.3,
+"covered": false,
+"centre": 0.778
+},
+{
+"pic": "Route113_32",
+"batch": 0,
+"px": 1897.0,
+"py": 424.5,
+"covered": false,
+"centre": 1.19
+},
+{
+"pic": "Route113_33",
+"batch": 0,
+"px": 1242.6,
+"py": 404.7,
+"covered": false,
+"centre": 0.545
+},
+{
+"pic": "Route113_34",
+"batch": 0,
+"px": 819.6,
+"py": 424.5,
+"covered": false,
+"centre": 0.36
+},
+{
+"pic": "Route113_35",
+"batch": 0,
+"px": 456.8,
+"py": 404.7,
+"covered": false,
+"centre": 0.775
+}
+],
+"9": [
+{
+"pic": "Route113_03",
+"batch": 0,
+"px": 1626.6,
+"py": 749.5,
+"covered": true,
+"centre": 1.082
+},
+{
+"pic": "Route113_04",
+"batch": 0,
+"px": 768.2,
+"py": 749.5,
+"covered": true,
+"centre": 0.588
+},
+{
+"pic": "Route113_05",
+"batch": 0,
+"px": 65.8,
+"py": 749.5,
+"covered": true,
+"centre": 1.319
+},
+{
+"pic": "Route113_13",
+"batch": 0,
+"px": 1448.5,
+"py": 571.9,
+"covered": true,
+"centre": 0.568
+},
+{
+"pic": "Route113_14",
+"batch": 0,
+"px": 800.8,
+"py": 571.9,
+"covered": true,
+"centre": 0.225
+},
+{
+"pic": "Route113_15",
+"batch": 0,
+"px": 217.8,
+"py": 571.9,
+"covered": true,
+"centre": 0.832
+},
+{
+"pic": "Route113_23",
+"batch": 0,
+"px": 1377.5,
+"py": 445.9,
+"covered": true,
+"centre": 0.609
+},
+{
+"pic": "Route113_24",
+"batch": 0,
+"px": 762.8,
+"py": 468.1,
+"covered": true,
+"centre": 0.339
+},
+{
+"pic": "Route113_25",
+"batch": 0,
+"px": 325.6,
+"py": 445.9,
+"covered": true,
+"centre": 0.835
+},
+{
+"pic": "Route113_32",
+"batch": 0,
+"px": 1830.0,
+"py": 368.7,
+"covered": true,
+"centre": 1.223
+},
+{
+"pic": "Route113_33",
+"batch": 0,
+"px": 1227.9,
+"py": 351.9,
+"covered": true,
+"centre": 0.627
+},
+{
+"pic": "Route113_34",
+"batch": 0,
+"px": 838.1,
+"py": 368.7,
+"covered": true,
+"centre": 0.444
+},
+{
+"pic": "Route113_35",
+"batch": 0,
+"px": 502.8,
+"py": 351.9,
+"covered": true,
+"centre": 0.825
+}
+],
+"18": [
+{
+"pic": "Route113_03",
+"batch": 0,
+"px": 1411.0,
+"py": 795.5,
+"covered": true,
+"centre": 0.943
+},
+{
+"pic": "Route113_04",
+"batch": 0,
+"px": 509.0,
+"py": 795.5,
+"covered": true,
+"centre": 0.943
+},
+{
+"pic": "Route113_13",
+"batch": 0,
+"px": 1263.7,
+"py": 602.3,
+"covered": true,
+"centre": 0.432
+},
+{
+"pic": "Route113_14",
+"batch": 0,
+"px": 588.8,
+"py": 602.3,
+"covered": true,
+"centre": 0.502
+},
+{
+"pic": "Route113_22",
+"batch": 0,
+"px": 1791.3,
+"py": 467.3,
+"covered": true,
+"centre": 1.001
+},
+{
+"pic": "Route113_23",
+"batch": 0,
+"px": 1218.0,
+"py": 467.3,
+"covered": true,
+"centre": 0.403
+},
+{
+"pic": "Route113_24",
+"batch": 0,
+"px": 575.8,
+"py": 490.9,
+"covered": true,
+"centre": 0.491
+},
+{
+"pic": "Route113_25",
+"batch": 0,
+"px": 128.7,
+"py": 467.3,
+"covered": true,
+"centre": 1.001
+},
+{
+"pic": "Route113_32",
+"batch": 0,
+"px": 1702.0,
+"py": 385.4,
+"covered": true,
+"centre": 1.059
+},
+{
+"pic": "Route113_33",
+"batch": 0,
+"px": 1084.6,
+"py": 367.6,
+"covered": true,
+"centre": 0.449
+},
+{
+"pic": "Route113_34",
+"batch": 0,
+"px": 678.5,
+"py": 385.4,
+"covered": true,
+"centre": 0.58
+},
+{
+"pic": "Route113_35",
+"batch": 0,
+"px": 337.1,
+"py": 367.6,
+"covered": true,
+"centre": 0.968
+}
+],
+"7": [
+{
+"pic": "Route113_07",
+"batch": 0,
+"px": 1275.1,
+"py": 946.6,
+"covered": false,
+"centre": 1.081
+},
+{
+"pic": "Route113_08",
+"batch": 0,
+"px": 217.9,
+"py": 1010.2,
+"covered": false,
+"centre": 1.644
+},
+{
+"pic": "Route113_17",
+"batch": 0,
+"px": 1234.9,
+"py": 788.3,
+"covered": true,
+"centre": 0.746
+},
+{
+"pic": "Route113_18",
+"batch": 0,
+"px": 446.9,
+"py": 744.1,
+"covered": true,
+"centre": 0.912
+},
+{
+"pic": "Route113_26",
+"batch": 0,
+"px": 1824.4,
+"py": 568.1,
+"covered": true,
+"centre": 0.952
+},
+{
+"pic": "Route113_27",
+"batch": 0,
+"px": 1179.1,
+"py": 568.1,
+"covered": true,
+"centre": 0.28
+},
+{
+"pic": "Route113_28",
+"batch": 0,
+"px": 585.6,
+"py": 598.4,
+"covered": true,
+"centre": 0.498
+},
+{
+"pic": "Route113_36",
+"batch": 0,
+"px": 1803.2,
+"py": 488.5,
+"covered": true,
+"centre": 0.974
+},
+{
+"pic": "Route113_37",
+"batch": 0,
+"px": 1147.3,
+"py": 443.1,
+"covered": true,
+"centre": 0.375
+}
+],
+"8": [
+{
+"pic": "Route113_07",
+"batch": 0,
+"px": 1700.0,
+"py": 932.3,
+"covered": false,
+"centre": 1.497
+},
+{
+"pic": "Route113_08",
+"batch": 0,
+"px": 579.2,
+"py": 1000.4,
+"covered": false,
+"centre": 1.249
+},
+{
+"pic": "Route113_09",
+"batch": 0,
+"px": 165.6,
+"py": 719.2,
+"covered": true,
+"centre": 1.159
+},
+{
+"pic": "Route113_17",
+"batch": 0,
+"px": 1599.3,
+"py": 765.2,
+"covered": true,
+"centre": 1.083
+},
+{
+"pic": "Route113_18",
+"batch": 0,
+"px": 744.5,
+"py": 719.2,
+"covered": true,
+"centre": 0.556
+},
+{
+"pic": "Route113_27",
+"batch": 0,
+"px": 1462.5,
+"py": 538.3,
+"covered": true,
+"centre": 0.527
+},
+{
+"pic": "Route113_28",
+"batch": 0,
+"px": 846.9,
+"py": 569.1,
+"covered": true,
+"centre": 0.172
+},
+{
+"pic": "Route113_29",
+"batch": 0,
+"px": 37.6,
+"py": 602.3,
+"covered": true,
+"centre": 1.076
+},
+{
+"pic": "Route113_37",
+"batch": 0,
+"px": 1386.4,
+"py": 412.1,
+"covered": true,
+"centre": 0.681
+}
+],
+"11": [
+{
+"pic": "Route113_07",
+"batch": 0,
+"px": 1634.5,
+"py": 549.5,
+"covered": true,
+"centre": 0.72
+},
+{
+"pic": "Route113_08",
+"batch": 0,
+"px": 993.2,
+"py": 576.2,
+"covered": true,
+"centre": 0.102
+},
+{
+"pic": "Route113_09",
+"batch": 0,
+"px": 676.5,
+"py": 457.2,
+"covered": true,
+"centre": 0.449
+},
+{
+"pic": "Route113_17",
+"batch": 0,
+"px": 1577.7,
+"py": 478.3,
+"covered": true,
+"centre": 0.758
+},
+{
+"pic": "Route113_18",
+"batch": 0,
+"px": 1040.7,
+"py": 457.2,
+"covered": true,
+"centre": 0.237
+},
+{
+"pic": "Route113_19",
+"batch": 0,
+"px": 532.2,
+"py": 437.2,
+"covered": true,
+"centre": 0.636
+},
+{
+"pic": "Route113_27",
+"batch": 0,
+"px": 1488.7,
+"py": 366.8,
+"covered": true,
+"centre": 0.871
+},
+{
+"pic": "Route113_28",
+"batch": 0,
+"px": 1079.6,
+"py": 383.1,
+"covered": true,
+"centre": 0.415
+},
+{
+"pic": "Route113_29",
+"batch": 0,
+"px": 553.7,
+"py": 400.3,
+"covered": true,
+"centre": 0.682
+},
+{
+"pic": "Route113_37",
+"batch": 0,
+"px": 1432.0,
+"py": 295.8,
+"covered": true,
+"centre": 0.944
+}
+],
+"12": [
+{
+"pic": "Route113_07",
+"batch": 0,
+"px": 1629.6,
+"py": 544.0,
+"covered": true,
+"centre": 0.705
+},
+{
+"pic": "Route113_08",
+"batch": 0,
+"px": 990.0,
+"py": 570.5,
+"covered": true,
+"centre": 0.088
+},
+{
+"pic": "Route113_09",
+"batch": 0,
+"px": 674.6,
+"py": 452.6,
+"covered": true,
+"centre": 0.459
+},
+{
+"pic": "Route113_17",
+"batch": 0,
+"px": 1573.4,
+"py": 473.5,
+"covered": true,
+"centre": 0.762
+},
+{
+"pic": "Route113_18",
+"batch": 0,
+"px": 1037.8,
+"py": 452.6,
+"covered": true,
+"centre": 0.243
+},
+{
+"pic": "Route113_19",
+"batch": 0,
+"px": 530.7,
+"py": 432.8,
+"covered": true,
+"centre": 0.646
+},
+{
+"pic": "Route113_27",
+"batch": 0,
+"px": 1485.2,
+"py": 363.0,
+"covered": true,
+"centre": 0.875
+},
+{
+"pic": "Route113_28",
+"batch": 0,
+"px": 1077.0,
+"py": 379.1,
+"covered": true,
+"centre": 0.42
+},
+{
+"pic": "Route113_29",
+"batch": 0,
+"px": 552.3,
+"py": 396.1,
+"covered": true,
+"centre": 0.691
+},
+{
+"pic": "Route113_36",
+"batch": 0,
+"px": 1918.6,
+"py": 318.8,
+"covered": true,
+"centre": 1.408
+},
+{
+"pic": "Route113_37",
+"batch": 0,
+"px": 1429.0,
+"py": 292.5,
+"covered": true,
+"centre": 0.947
+}
+],
+"5": [
+{
+"pic": "Route113_09",
+"batch": 0,
+"px": 739.8,
+"py": 821.1,
+"covered": false,
+"centre": 0.75
+},
+{
+"pic": "Route113_18",
+"batch": 0,
+"px": 1378.3,
+"py": 821.1,
+"covered": false,
+"centre": 0.956
+},
+{
+"pic": "Route113_19",
+"batch": 0,
+"px": 488.8,
+"py": 770.1,
+"covered": false,
+"centre": 0.917
+},
+{
+"pic": "Route113_28",
+"batch": 0,
+"px": 1387.6,
+"py": 641.7,
+"covered": false,
+"centre": 0.634
+},
+{
+"pic": "Route113_29",
+"batch": 0,
+"px": 528.2,
+"py": 680.9,
+"covered": false,
+"centre": 0.711
+},
+{
+"pic": "Route113_37",
+"batch": 0,
+"px": 1859.7,
+"py": 459.7,
+"covered": true,
+"centre": 1.086
+}
+],
+"19": [
+{
+"pic": "Route113_09",
+"batch": 0,
+"px": 1441.8,
+"py": 394.6,
+"covered": false,
+"centre": 0.771
+},
+{
+"pic": "Route113_18",
+"batch": 0,
+"px": 1838.6,
+"py": 394.6,
+"covered": true,
+"centre": 1.184
+},
+{
+"pic": "Route113_19",
+"batch": 0,
+"px": 1262.8,
+"py": 374.7,
+"covered": false,
+"centre": 0.622
+},
+{
+"pic": "Route113_28",
+"batch": 0,
+"px": 1795.8,
+"py": 321.3,
+"covered": true,
+"centre": 1.276
+},
+{
+"pic": "Route113_29",
+"batch": 0,
+"px": 1246.2,
+"py": 338.1,
+"covered": false,
+"centre": 0.672
+}
+],
+"20": [
+{
+"pic": "Route113_09",
+"batch": 0,
+"px": 1765.7,
+"py": 963.8,
+"covered": false,
+"centre": 1.624
+},
+{
+"pic": "Route113_19",
+"batch": 0,
+"px": 1456.6,
+"py": 904.1,
+"covered": false,
+"centre": 1.192
+},
+{
+"pic": "Route113_29",
+"batch": 0,
+"px": 1413.6,
+"py": 800.3,
+"covered": true,
+"centre": 0.955
+}
+],
+"15": [
+{
+"pic": "Route113_16",
+"batch": 0,
+"px": 1851.4,
+"py": 1020.9,
+"covered": true,
+"centre": 1.819
+},
+{
+"pic": "Route113_18",
+"batch": 0,
+"px": 22.9,
+"py": 1020.9,
+"covered": true,
+"centre": 1.867
+},
+{
+"pic": "Route113_26",
+"batch": 0,
+"px": 1678.9,
+"py": 766.3,
+"covered": true,
+"centre": 1.168
+},
+{
+"pic": "Route113_27",
+"batch": 0,
+"px": 941.6,
+"py": 766.3,
+"covered": true,
+"centre": 0.438
+},
+{
+"pic": "Route113_28",
+"batch": 0,
+"px": 250.5,
+"py": 809.0,
+"covered": true,
+"centre": 1.237
+},
+{
+"pic": "Route113_36",
+"batch": 0,
+"px": 1670.2,
+"py": 655.8,
+"covered": true,
+"centre": 0.954
+},
+{
+"pic": "Route113_37",
+"batch": 0,
+"px": 944.6,
+"py": 594.2,
+"covered": true,
+"centre": 0.116
+}
+],
+"14": [
+{
+"pic": "Route113_19",
+"batch": 0,
+"px": 1392.1,
+"py": 1021.5,
+"covered": true,
+"centre": 1.342
+},
+{
+"pic": "Route113_29",
+"batch": 0,
+"px": 1354.4,
+"py": 906.7,
+"covered": true,
+"centre": 1.09
+}
+],
+"22": [
+{
+"pic": "Route113_19",
+"batch": 0,
+"px": 1394.3,
+"py": 1020.9,
+"covered": true,
+"centre": 1.343
+},
+{
+"pic": "Route113_29",
+"batch": 0,
+"px": 1356.3,
+"py": 905.7,
+"covered": true,
+"centre": 1.09
+}
+],
+"13": [
+{
+"pic": "Route113_26",
+"batch": 0,
+"px": 1800.1,
+"py": 810.4,
+"covered": true,
+"centre": 1.376
+},
+{
+"pic": "Route113_27",
+"batch": 0,
+"px": 1036.4,
+"py": 810.4,
+"covered": true,
+"centre": 0.58
+},
+{
+"pic": "Route113_28",
+"batch": 0,
+"px": 323.5,
+"py": 856.6,
+"covered": true,
+"centre": 1.249
+},
+{
+"pic": "Route113_36",
+"batch": 0,
+"px": 1778.1,
+"py": 691.7,
+"covered": true,
+"centre": 1.133
+},
+{
+"pic": "Route113_37",
+"batch": 0,
+"px": 1023.6,
+"py": 625.8,
+"covered": true,
+"centre": 0.225
+}
+],
+"21": [
+{
+"pic": "Route113_26",
+"batch": 0,
+"px": 1822.9,
+"py": 809.0,
+"covered": true,
+"centre": 1.397
+},
+{
+"pic": "Route113_27",
+"batch": 0,
+"px": 1055.9,
+"py": 809.0,
+"covered": true,
+"centre": 0.598
+},
+{
+"pic": "Route113_28",
+"batch": 0,
+"px": 340.6,
+"py": 855.3,
+"covered": true,
+"centre": 1.229
+},
+{
+"pic": "Route113_36",
+"batch": 0,
+"px": 1798.4,
+"py": 690.0,
+"covered": true,
+"centre": 1.151
+},
+{
+"pic": "Route113_37",
+"batch": 0,
+"px": 1039.8,
+"py": 624.0,
+"covered": true,
+"centre": 0.239
+}
+]
+},
+"belts": {
+"Route113_00": {
+"corners": 79494,
+"near": 20031,
+"offgrid_near": 1079,
+"offgrid_all": 31547,
+"sample": [
+[
+0.0,
+1.111,
+29.0
+],
+[
+0.0,
+1.328,
+28.0
+],
+[
+0.0,
+1.529,
+27.0
+],
+[
+0.0,
+1.703,
+26.0
+],
+[
+0.0,
+1.841,
+25.0
+],
+[
+0.0,
+1.938,
+24.0
+],
+[
+0.0,
+1.987,
+23.0
+],
+[
+1.0,
+0.223,
+29.0
+],
+[
+1.0,
+0.656,
+28.0
+],
+[
+1.0,
+1.057,
+27.0
+],
+[
+1.0,
+1.405,
+26.0
+],
+[
+1.0,
+1.683,
+25.0
+]
+]
+},
+"Route113_01": {
+"corners": 79494,
+"near": 20031,
+"offgrid_near": 1079,
+"offgrid_all": 31547,
+"sample": [
+[
+0.0,
+1.111,
+29.0
+],
+[
+0.0,
+1.328,
+28.0
+],
+[
+0.0,
+1.529,
+27.0
+],
+[
+0.0,
+1.703,
+26.0
+],
+[
+0.0,
+1.841,
+25.0
+],
+[
+0.0,
+1.938,
+24.0
+],
+[
+0.0,
+1.987,
+23.0
+],
+[
+1.0,
+0.223,
+29.0
+],
+[
+1.0,
+0.656,
+28.0
+],
+[
+1.0,
+1.057,
+27.0
+],
+[
+1.0,
+1.405,
+26.0
+],
+[
+1.0,
+1.683,
+25.0
+]
+]
+},
+"Route113_02": {
+"corners": 79494,
+"near": 21327,
+"offgrid_near": 1191,
+"offgrid_all": 29389,
+"sample": [
+[
+0.0,
+1.111,
+29.0
+],
+[
+0.0,
+1.328,
+28.0
+],
+[
+0.0,
+1.529,
+27.0
+],
+[
+0.0,
+1.703,
+26.0
+],
+[
+0.0,
+1.841,
+25.0
+],
+[
+0.0,
+1.938,
+24.0
+],
+[
+0.0,
+1.987,
+23.0
+],
+[
+1.0,
+0.223,
+29.0
+],
+[
+1.0,
+0.656,
+28.0
+],
+[
+1.0,
+1.057,
+27.0
+],
+[
+1.0,
+1.405,
+26.0
+],
+[
+1.0,
+1.683,
+25.0
+]
+]
+},
+"Route113_03": {
+"corners": 79494,
+"near": 21327,
+"offgrid_near": 1191,
+"offgrid_all": 29389,
+"sample": [
+[
+0.0,
+1.111,
+29.0
+],
+[
+0.0,
+1.328,
+28.0
+],
+[
+0.0,
+1.529,
+27.0
+],
+[
+0.0,
+1.703,
+26.0
+],
+[
+0.0,
+1.841,
+25.0
+],
+[
+0.0,
+1.938,
+24.0
+],
+[
+0.0,
+1.987,
+23.0
+],
+[
+1.0,
+0.223,
+29.0
+],
+[
+1.0,
+0.656,
+28.0
+],
+[
+1.0,
+1.057,
+27.0
+],
+[
+1.0,
+1.405,
+26.0
+],
+[
+1.0,
+1.683,
+25.0
+]
+]
+},
+"Route113_04": {
+"corners": 77766,
+"near": 23277,
+"offgrid_near": 1367,
+"offgrid_all": 29685,
+"sample": [
+[
+0.0,
+1.111,
+29.0
+],
+[
+0.0,
+1.328,
+28.0
+],
+[
+0.0,
+1.529,
+27.0
+],
+[
+0.0,
+1.703,
+26.0
+],
+[
+0.0,
+1.841,
+25.0
+],
+[
+0.0,
+1.938,
+24.0
+],
+[
+0.0,
+1.987,
+23.0
+],
+[
+1.0,
+0.223,
+29.0
+],
+[
+1.0,
+0.656,
+28.0
+],
+[
+1.0,
+1.057,
+27.0
+],
+[
+1.0,
+1.405,
+26.0
+],
+[
+1.0,
+1.683,
+25.0
+]
+]
+},
+"Route113_05": {
+"corners": 85872,
+"near": 25536,
+"offgrid_near": 2072,
+"offgrid_all": 41762,
+"sample": [
+[
+0.0,
+1.111,
+29.0
+],
+[
+0.0,
+1.328,
+28.0
+],
+[
+0.0,
+1.529,
+27.0
+],
+[
+0.0,
+1.703,
+26.0
+],
+[
+0.0,
+1.841,
+25.0
+],
+[
+0.0,
+1.938,
+24.0
+],
+[
+0.0,
+1.987,
+23.0
+],
+[
+1.0,
+0.223,
+29.0
+],
+[
+1.0,
+0.656,
+28.0
+],
+[
+1.0,
+1.057,
+27.0
+],
+[
+1.0,
+1.405,
+26.0
+],
+[
+1.0,
+1.683,
+25.0
+]
+]
+},
+"Route113_06": {
+"corners": 85296,
+"near": 24431,
+"offgrid_near": 2176,
+"offgrid_all": 45039,
+"sample": [
+[
+4.0,
+0.223,
+29.0
+],
+[
+4.0,
+0.656,
+28.0
+],
+[
+4.0,
+1.057,
+27.0
+],
+[
+4.0,
+1.405,
+26.0
+],
+[
+4.0,
+1.683,
+25.0
+],
+[
+4.0,
+1.876,
+24.0
+],
+[
+4.0,
+1.975,
+23.0
+],
+[
+5.0,
+0.223,
+29.0
+],
+[
+5.0,
+0.656,
+28.0
+],
+[
+5.0,
+1.057,
+27.0
+],
+[
+5.0,
+1.405,
+26.0
+],
+[
+5.0,
+1.475,
+47.987
+]
+]
+},
+"Route113_07": {
+"corners": 85296,
+"near": 24431,
+"offgrid_near": 2176,
+"offgrid_all": 45039,
+"sample": [
+[
+4.0,
+0.223,
+29.0
+],
+[
+4.0,
+0.656,
+28.0
+],
+[
+4.0,
+1.057,
+27.0
+],
+[
+4.0,
+1.405,
+26.0
+],
+[
+4.0,
+1.683,
+25.0
+],
+[
+4.0,
+1.876,
+24.0
+],
+[
+4.0,
+1.975,
+23.0
+],
+[
+5.0,
+0.223,
+29.0
+],
+[
+5.0,
+0.656,
+28.0
+],
+[
+5.0,
+1.057,
+27.0
+],
+[
+5.0,
+1.405,
+26.0
+],
+[
+5.0,
+1.475,
+47.987
+]
+]
+},
+"Route113_08": {
+"corners": 71526,
+"near": 18722,
+"offgrid_near": 1889,
+"offgrid_all": 41010,
+"sample": [
+[
+28.0,
+0.223,
+-5.0
+],
+[
+28.0,
+0.223,
+29.056
+],
+[
+28.0,
+0.656,
+-4.0
+],
+[
+28.0,
+0.656,
+28.164
+],
+[
+28.0,
+1.057,
+-3.0
+],
+[
+28.0,
+1.057,
+27.264
+],
+[
+28.0,
+1.405,
+-2.0
+],
+[
+28.0,
+1.405,
+26.351
+],
+[
+28.0,
+1.683,
+-1.0
+],
+[
+28.0,
+1.683,
+25.421
+],
+[
+28.0,
+1.876,
+0.0
+],
+[
+28.0,
+1.876,
+24.469
+]
+]
+},
+"Route113_09": {
+"corners": 71526,
+"near": 18722,
+"offgrid_near": 1889,
+"offgrid_all": 41010,
+"sample": [
+[
+28.0,
+0.223,
+-5.0
+],
+[
+28.0,
+0.223,
+29.056
+],
+[
+28.0,
+0.656,
+-4.0
+],
+[
+28.0,
+0.656,
+28.164
+],
+[
+28.0,
+1.057,
+-3.0
+],
+[
+28.0,
+1.057,
+27.264
+],
+[
+28.0,
+1.405,
+-2.0
+],
+[
+28.0,
+1.405,
+26.351
+],
+[
+28.0,
+1.683,
+-1.0
+],
+[
+28.0,
+1.683,
+25.421
+],
+[
+28.0,
+1.876,
+0.0
+],
+[
+28.0,
+1.876,
+24.469
+]
+]
+},
+"Route113_10": {
+"corners": 79494,
+"near": 20031,
+"offgrid_near": 1079,
+"offgrid_all": 31547,
+"sample": [
+[
+0.0,
+1.111,
+29.0
+],
+[
+0.0,
+1.328,
+28.0
+],
+[
+0.0,
+1.529,
+27.0
+],
+[
+0.0,
+1.703,
+26.0
+],
+[
+0.0,
+1.841,
+25.0
+],
+[
+0.0,
+1.938,
+24.0
+],
+[
+0.0,
+1.987,
+23.0
+],
+[
+1.0,
+0.223,
+29.0
+],
+[
+1.0,
+0.656,
+28.0
+],
+[
+1.0,
+1.057,
+27.0
+],
+[
+1.0,
+1.405,
+26.0
+],
+[
+1.0,
+1.683,
+25.0
+]
+]
+},
+"Route113_11": {
+"corners": 79494,
+"near": 20031,
+"offgrid_near": 1079,
+"offgrid_all": 31547,
+"sample": [
+[
+0.0,
+1.111,
+29.0
+],
+[
+0.0,
+1.328,
+28.0
+],
+[
+0.0,
+1.529,
+27.0
+],
+[
+0.0,
+1.703,
+26.0
+],
+[
+0.0,
+1.841,
+25.0
+],
+[
+0.0,
+1.938,
+24.0
+],
+[
+0.0,
+1.987,
+23.0
+],
+[
+1.0,
+0.223,
+29.0
+],
+[
+1.0,
+0.656,
+28.0
+],
+[
+1.0,
+1.057,
+27.0
+],
+[
+1.0,
+1.405,
+26.0
+],
+[
+1.0,
+1.683,
+25.0
+]
+]
+},
+"Route113_12": {
+"corners": 79494,
+"near": 21327,
+"offgrid_near": 1191,
+"offgrid_all": 29389,
+"sample": [
+[
+0.0,
+1.111,
+29.0
+],
+[
+0.0,
+1.328,
+28.0
+],
+[
+0.0,
+1.529,
+27.0
+],
+[
+0.0,
+1.703,
+26.0
+],
+[
+0.0,
+1.841,
+25.0
+],
+[
+0.0,
+1.938,
+24.0
+],
+[
+0.0,
+1.987,
+23.0
+],
+[
+1.0,
+0.223,
+29.0
+],
+[
+1.0,
+0.656,
+28.0
+],
+[
+1.0,
+1.057,
+27.0
+],
+[
+1.0,
+1.405,
+26.0
+],
+[
+1.0,
+1.683,
+25.0
+]
+]
+},
+"Route113_13": {
+"corners": 79494,
+"near": 21975,
+"offgrid_near": 1247,
+"offgrid_all": 29225,
+"sample": [
+[
+0.0,
+1.111,
+29.0
+],
+[
+0.0,
+1.328,
+28.0
+],
+[
+0.0,
+1.529,
+27.0
+],
+[
+0.0,
+1.703,
+26.0
+],
+[
+0.0,
+1.841,
+25.0
+],
+[
+0.0,
+1.938,
+24.0
+],
+[
+0.0,
+1.987,
+23.0
+],
+[
+1.0,
+0.223,
+29.0
+],
+[
+1.0,
+0.656,
+28.0
+],
+[
+1.0,
+1.057,
+27.0
+],
+[
+1.0,
+1.405,
+26.0
+],
+[
+1.0,
+1.683,
+25.0
+]
+]
+},
+"Route113_14": {
+"corners": 77766,
+"near": 23277,
+"offgrid_near": 1367,
+"offgrid_all": 29685,
+"sample": [
+[
+0.0,
+1.111,
+29.0
+],
+[
+0.0,
+1.328,
+28.0
+],
+[
+0.0,
+1.529,
+27.0
+],
+[
+0.0,
+1.703,
+26.0
+],
+[
+0.0,
+1.841,
+25.0
+],
+[
+0.0,
+1.938,
+24.0
+],
+[
+0.0,
+1.987,
+23.0
+],
+[
+1.0,
+0.223,
+29.0
+],
+[
+1.0,
+0.656,
+28.0
+],
+[
+1.0,
+1.057,
+27.0
+],
+[
+1.0,
+1.405,
+26.0
+],
+[
+1.0,
+1.683,
+25.0
+]
+]
+},
+"Route113_15": {
+"corners": 77766,
+"near": 23277,
+"offgrid_near": 1367,
+"offgrid_all": 29685,
+"sample": [
+[
+0.0,
+1.111,
+29.0
+],
+[
+0.0,
+1.328,
+28.0
+],
+[
+0.0,
+1.529,
+27.0
+],
+[
+0.0,
+1.703,
+26.0
+],
+[
+0.0,
+1.841,
+25.0
+],
+[
+0.0,
+1.938,
+24.0
+],
+[
+0.0,
+1.987,
+23.0
+],
+[
+1.0,
+0.223,
+29.0
+],
+[
+1.0,
+0.656,
+28.0
+],
+[
+1.0,
+1.057,
+27.0
+],
+[
+1.0,
+1.405,
+26.0
+],
+[
+1.0,
+1.683,
+25.0
+]
+]
+},
+"Route113_16": {
+"corners": 85296,
+"near": 24431,
+"offgrid_near": 2176,
+"offgrid_all": 45039,
+"sample": [
+[
+4.0,
+0.223,
+29.0
+],
+[
+4.0,
+0.656,
+28.0
+],
+[
+4.0,
+1.057,
+27.0
+],
+[
+4.0,
+1.405,
+26.0
+],
+[
+4.0,
+1.683,
+25.0
+],
+[
+4.0,
+1.876,
+24.0
+],
+[
+4.0,
+1.975,
+23.0
+],
+[
+5.0,
+0.223,
+29.0
+],
+[
+5.0,
+0.656,
+28.0
+],
+[
+5.0,
+1.057,
+27.0
+],
+[
+5.0,
+1.405,
+26.0
+],
+[
+5.0,
+1.475,
+47.987
+]
+]
+},
+"Route113_17": {
+"corners": 82326,
+"near": 22403,
+"offgrid_near": 2118,
+"offgrid_all": 45383,
+"sample": [
+[
+12.0,
+0.223,
+29.0
+],
+[
+12.0,
+0.656,
+28.0
+],
+[
+12.0,
+1.057,
+27.0
+],
+[
+12.0,
+1.405,
+26.0
+],
+[
+12.0,
+1.683,
+25.0
+],
+[
+12.0,
+1.876,
+24.0
+],
+[
+12.0,
+1.975,
+23.0
+],
+[
+13.0,
+0.223,
+29.0
+],
+[
+13.0,
+0.656,
+28.0
+],
+[
+13.0,
+1.057,
+27.0
+],
+[
+13.0,
+1.405,
+26.0
+],
+[
+13.0,
+1.683,
+25.0
+]
+]
+},
+"Route113_18": {
+"corners": 71526,
+"near": 18722,
+"offgrid_near": 1889,
+"offgrid_all": 41010,
+"sample": [
+[
+28.0,
+0.223,
+-5.0
+],
+[
+28.0,
+0.223,
+29.056
+],
+[
+28.0,
+0.656,
+-4.0
+],
+[
+28.0,
+0.656,
+28.164
+],
+[
+28.0,
+1.057,
+-3.0
+],
+[
+28.0,
+1.057,
+27.264
+],
+[
+28.0,
+1.405,
+-2.0
+],
+[
+28.0,
+1.405,
+26.351
+],
+[
+28.0,
+1.683,
+-1.0
+],
+[
+28.0,
+1.683,
+25.421
+],
+[
+28.0,
+1.876,
+0.0
+],
+[
+28.0,
+1.876,
+24.469
+]
+]
+},
+"Route113_19": {
+"corners": 68868,
+"near": 16729,
+"offgrid_near": 1712,
+"offgrid_all": 43111,
+"sample": [
+[
+36.0,
+0.223,
+-5.0
+],
+[
+36.0,
+0.223,
+29.056
+],
+[
+36.0,
+0.656,
+-4.0
+],
+[
+36.0,
+0.656,
+28.164
+],
+[
+36.0,
+1.0,
+46.731
+],
+[
+36.0,
+1.057,
+-3.0
+],
+[
+36.0,
+1.057,
+27.264
+],
+[
+36.0,
+1.405,
+-2.0
+],
+[
+36.0,
+1.405,
+26.351
+],
+[
+36.0,
+1.683,
+-1.0
+],
+[
+36.0,
+1.683,
+25.421
+],
+[
+36.0,
+1.876,
+0.0
+]
+]
+},
+"Route113_20": {
+"corners": 83040,
+"near": 20031,
+"offgrid_near": 1079,
+"offgrid_all": 34960,
+"sample": [
+[
+0.0,
+1.111,
+29.0
+],
+[
+0.0,
+1.328,
+28.0
+],
+[
+0.0,
+1.529,
+27.0
+],
+[
+0.0,
+1.703,
+26.0
+],
+[
+0.0,
+1.841,
+25.0
+],
+[
+0.0,
+1.938,
+24.0
+],
+[
+0.0,
+1.987,
+23.0
+],
+[
+1.0,
+0.223,
+29.0
+],
+[
+1.0,
+0.656,
+28.0
+],
+[
+1.0,
+1.057,
+27.0
+],
+[
+1.0,
+1.405,
+26.0
+],
+[
+1.0,
+1.683,
+25.0
+]
+]
+},
+"Route113_21": {
+"corners": 83040,
+"near": 20031,
+"offgrid_near": 1079,
+"offgrid_all": 34960,
+"sample": [
+[
+0.0,
+1.111,
+29.0
+],
+[
+0.0,
+1.328,
+28.0
+],
+[
+0.0,
+1.529,
+27.0
+],
+[
+0.0,
+1.703,
+26.0
+],
+[
+0.0,
+1.841,
+25.0
+],
+[
+0.0,
+1.938,
+24.0
+],
+[
+0.0,
+1.987,
+23.0
+],
+[
+1.0,
+0.223,
+29.0
+],
+[
+1.0,
+0.656,
+28.0
+],
+[
+1.0,
+1.057,
+27.0
+],
+[
+1.0,
+1.405,
+26.0
+],
+[
+1.0,
+1.683,
+25.0
+]
+]
+},
+"Route113_22": {
+"corners": 83040,
+"near": 21327,
+"offgrid_near": 1191,
+"offgrid_all": 33210,
+"sample": [
+[
+0.0,
+1.111,
+29.0
+],
+[
+0.0,
+1.328,
+28.0
+],
+[
+0.0,
+1.529,
+27.0
+],
+[
+0.0,
+1.703,
+26.0
+],
+[
+0.0,
+1.841,
+25.0
+],
+[
+0.0,
+1.938,
+24.0
+],
+[
+0.0,
+1.987,
+23.0
+],
+[
+1.0,
+0.223,
+29.0
+],
+[
+1.0,
+0.656,
+28.0
+],
+[
+1.0,
+1.057,
+27.0
+],
+[
+1.0,
+1.405,
+26.0
+],
+[
+1.0,
+1.683,
+25.0
+]
+]
+},
+"Route113_23": {
+"corners": 83040,
+"near": 21975,
+"offgrid_near": 1247,
+"offgrid_all": 33118,
+"sample": [
+[
+0.0,
+1.111,
+29.0
+],
+[
+0.0,
+1.328,
+28.0
+],
+[
+0.0,
+1.529,
+27.0
+],
+[
+0.0,
+1.703,
+26.0
+],
+[
+0.0,
+1.841,
+25.0
+],
+[
+0.0,
+1.938,
+24.0
+],
+[
+0.0,
+1.987,
+23.0
+],
+[
+1.0,
+0.223,
+29.0
+],
+[
+1.0,
+0.656,
+28.0
+],
+[
+1.0,
+1.057,
+27.0
+],
+[
+1.0,
+1.405,
+26.0
+],
+[
+1.0,
+1.683,
+25.0
+]
+]
+},
+"Route113_24": {
+"corners": 80928,
+"near": 23277,
+"offgrid_near": 1367,
+"offgrid_all": 33554,
+"sample": [
+[
+0.0,
+1.111,
+29.0
+],
+[
+0.0,
+1.328,
+28.0
+],
+[
+0.0,
+1.529,
+27.0
+],
+[
+0.0,
+1.703,
+26.0
+],
+[
+0.0,
+1.841,
+25.0
+],
+[
+0.0,
+1.938,
+24.0
+],
+[
+0.0,
+1.987,
+23.0
+],
+[
+1.0,
+0.223,
+29.0
+],
+[
+1.0,
+0.656,
+28.0
+],
+[
+1.0,
+1.057,
+27.0
+],
+[
+1.0,
+1.405,
+26.0
+],
+[
+1.0,
+1.683,
+25.0
+]
+]
+},
+"Route113_25": {
+"corners": 80928,
+"near": 23277,
+"offgrid_near": 1367,
+"offgrid_all": 33554,
+"sample": [
+[
+0.0,
+1.111,
+29.0
+],
+[
+0.0,
+1.328,
+28.0
+],
+[
+0.0,
+1.529,
+27.0
+],
+[
+0.0,
+1.703,
+26.0
+],
+[
+0.0,
+1.841,
+25.0
+],
+[
+0.0,
+1.938,
+24.0
+],
+[
+0.0,
+1.987,
+23.0
+],
+[
+1.0,
+0.223,
+29.0
+],
+[
+1.0,
+0.656,
+28.0
+],
+[
+1.0,
+1.057,
+27.0
+],
+[
+1.0,
+1.405,
+26.0
+],
+[
+1.0,
+1.683,
+25.0
+]
+]
+},
+"Route113_26": {
+"corners": 86250,
+"near": 24431,
+"offgrid_near": 2176,
+"offgrid_all": 46700,
+"sample": [
+[
+4.0,
+0.223,
+29.0
+],
+[
+4.0,
+0.656,
+28.0
+],
+[
+4.0,
+1.057,
+27.0
+],
+[
+4.0,
+1.405,
+26.0
+],
+[
+4.0,
+1.683,
+25.0
+],
+[
+4.0,
+1.876,
+24.0
+],
+[
+4.0,
+1.975,
+23.0
+],
+[
+5.0,
+0.223,
+29.0
+],
+[
+5.0,
+0.656,
+28.0
+],
+[
+5.0,
+1.057,
+27.0
+],
+[
+5.0,
+1.405,
+26.0
+],
+[
+5.0,
+1.475,
+47.987
+]
+]
+},
+"Route113_27": {
+"corners": 80598,
+"near": 22403,
+"offgrid_near": 2118,
+"offgrid_all": 44715,
+"sample": [
+[
+12.0,
+0.223,
+29.0
+],
+[
+12.0,
+0.656,
+28.0
+],
+[
+12.0,
+1.057,
+27.0
+],
+[
+12.0,
+1.405,
+26.0
+],
+[
+12.0,
+1.683,
+25.0
+],
+[
+12.0,
+1.876,
+24.0
+],
+[
+12.0,
+1.975,
+23.0
+],
+[
+13.0,
+0.223,
+29.0
+],
+[
+13.0,
+0.656,
+28.0
+],
+[
+13.0,
+1.057,
+27.0
+],
+[
+13.0,
+1.405,
+26.0
+],
+[
+13.0,
+1.683,
+25.0
+]
+]
+},
+"Route113_28": {
+"corners": 74046,
+"near": 20519,
+"offgrid_near": 2013,
+"offgrid_all": 41722,
+"sample": [
+[
+20.0,
+0.223,
+-5.0
+],
+[
+20.0,
+0.223,
+29.0
+],
+[
+20.0,
+0.656,
+-4.0
+],
+[
+20.0,
+0.656,
+28.0
+],
+[
+20.0,
+1.057,
+-3.0
+],
+[
+20.0,
+1.057,
+27.0
+],
+[
+20.0,
+1.405,
+-2.0
+],
+[
+20.0,
+1.405,
+26.0
+],
+[
+20.0,
+1.683,
+-1.0
+],
+[
+20.0,
+1.683,
+25.0
+],
+[
+20.0,
+1.876,
+0.0
+],
+[
+20.0,
+1.876,
+24.0
+]
+]
+},
+"Route113_29": {
+"corners": 68868,
+"near": 16729,
+"offgrid_near": 1712,
+"offgrid_all": 43111,
+"sample": [
+[
+36.0,
+0.223,
+-5.0
+],
+[
+36.0,
+0.223,
+29.056
+],
+[
+36.0,
+0.656,
+-4.0
+],
+[
+36.0,
+0.656,
+28.164
+],
+[
+36.0,
+1.0,
+46.731
+],
+[
+36.0,
+1.057,
+-3.0
+],
+[
+36.0,
+1.057,
+27.264
+],
+[
+36.0,
+1.405,
+-2.0
+],
+[
+36.0,
+1.405,
+26.351
+],
+[
+36.0,
+1.683,
+-1.0
+],
+[
+36.0,
+1.683,
+25.421
+],
+[
+36.0,
+1.876,
+0.0
+]
+]
+},
+"Route113_30": {
+"corners": 84384,
+"near": 20031,
+"offgrid_near": 1079,
+"offgrid_all": 34720,
+"sample": [
+[
+0.0,
+1.111,
+29.0
+],
+[
+0.0,
+1.328,
+28.0
+],
+[
+0.0,
+1.529,
+27.0
+],
+[
+0.0,
+1.703,
+26.0
+],
+[
+0.0,
+1.841,
+25.0
+],
+[
+0.0,
+1.938,
+24.0
+],
+[
+0.0,
+1.987,
+23.0
+],
+[
+1.0,
+0.223,
+29.0
+],
+[
+1.0,
+0.656,
+28.0
+],
+[
+1.0,
+1.057,
+27.0
+],
+[
+1.0,
+1.405,
+26.0
+],
+[
+1.0,
+1.683,
+25.0
+]
+]
+},
+"Route113_31": {
+"corners": 84384,
+"near": 20031,
+"offgrid_near": 1079,
+"offgrid_all": 34720,
+"sample": [
+[
+0.0,
+1.111,
+29.0
+],
+[
+0.0,
+1.328,
+28.0
+],
+[
+0.0,
+1.529,
+27.0
+],
+[
+0.0,
+1.703,
+26.0
+],
+[
+0.0,
+1.841,
+25.0
+],
+[
+0.0,
+1.938,
+24.0
+],
+[
+0.0,
+1.987,
+23.0
+],
+[
+1.0,
+0.223,
+29.0
+],
+[
+1.0,
+0.656,
+28.0
+],
+[
+1.0,
+1.057,
+27.0
+],
+[
+1.0,
+1.405,
+26.0
+],
+[
+1.0,
+1.683,
+25.0
+]
+]
+},
+"Route113_32": {
+"corners": 84384,
+"near": 21327,
+"offgrid_near": 1191,
+"offgrid_all": 33378,
+"sample": [
+[
+0.0,
+1.111,
+29.0
+],
+[
+0.0,
+1.328,
+28.0
+],
+[
+0.0,
+1.529,
+27.0
+],
+[
+0.0,
+1.703,
+26.0
+],
+[
+0.0,
+1.841,
+25.0
+],
+[
+0.0,
+1.938,
+24.0
+],
+[
+0.0,
+1.987,
+23.0
+],
+[
+1.0,
+0.223,
+29.0
+],
+[
+1.0,
+0.656,
+28.0
+],
+[
+1.0,
+1.057,
+27.0
+],
+[
+1.0,
+1.405,
+26.0
+],
+[
+1.0,
+1.683,
+25.0
+]
+]
+},
+"Route113_33": {
+"corners": 84384,
+"near": 22623,
+"offgrid_near": 1303,
+"offgrid_all": 33673,
+"sample": [
+[
+0.0,
+1.111,
+29.0
+],
+[
+0.0,
+1.328,
+28.0
+],
+[
+0.0,
+1.529,
+27.0
+],
+[
+0.0,
+1.703,
+26.0
+],
+[
+0.0,
+1.841,
+25.0
+],
+[
+0.0,
+1.938,
+24.0
+],
+[
+0.0,
+1.987,
+23.0
+],
+[
+1.0,
+0.223,
+29.0
+],
+[
+1.0,
+0.656,
+28.0
+],
+[
+1.0,
+1.057,
+27.0
+],
+[
+1.0,
+1.405,
+26.0
+],
+[
+1.0,
+1.683,
+25.0
+]
+]
+},
+"Route113_34": {
+"corners": 84384,
+"near": 22623,
+"offgrid_near": 1303,
+"offgrid_all": 33673,
+"sample": [
+[
+0.0,
+1.111,
+29.0
+],
+[
+0.0,
+1.328,
+28.0
+],
+[
+0.0,
+1.529,
+27.0
+],
+[
+0.0,
+1.703,
+26.0
+],
+[
+0.0,
+1.841,
+25.0
+],
+[
+0.0,
+1.938,
+24.0
+],
+[
+0.0,
+1.987,
+23.0
+],
+[
+1.0,
+0.223,
+29.0
+],
+[
+1.0,
+0.656,
+28.0
+],
+[
+1.0,
+1.057,
+27.0
+],
+[
+1.0,
+1.405,
+26.0
+],
+[
+1.0,
+1.683,
+25.0
+]
+]
+},
+"Route113_35": {
+"corners": 86346,
+"near": 25536,
+"offgrid_near": 2072,
+"offgrid_all": 42217,
+"sample": [
+[
+0.0,
+1.111,
+29.0
+],
+[
+0.0,
+1.328,
+28.0
+],
+[
+0.0,
+1.529,
+27.0
+],
+[
+0.0,
+1.703,
+26.0
+],
+[
+0.0,
+1.841,
+25.0
+],
+[
+0.0,
+1.938,
+24.0
+],
+[
+0.0,
+1.987,
+23.0
+],
+[
+1.0,
+0.223,
+29.0
+],
+[
+1.0,
+0.656,
+28.0
+],
+[
+1.0,
+1.057,
+27.0
+],
+[
+1.0,
+1.405,
+26.0
+],
+[
+1.0,
+1.683,
+25.0
+]
+]
+},
+"Route113_36": {
+"corners": 86346,
+"near": 25536,
+"offgrid_near": 2072,
+"offgrid_all": 42217,
+"sample": [
+[
+0.0,
+1.111,
+29.0
+],
+[
+0.0,
+1.328,
+28.0
+],
+[
+0.0,
+1.529,
+27.0
+],
+[
+0.0,
+1.703,
+26.0
+],
+[
+0.0,
+1.841,
+25.0
+],
+[
+0.0,
+1.938,
+24.0
+],
+[
+0.0,
+1.987,
+23.0
+],
+[
+1.0,
+0.223,
+29.0
+],
+[
+1.0,
+0.656,
+28.0
+],
+[
+1.0,
+1.057,
+27.0
+],
+[
+1.0,
+1.405,
+26.0
+],
+[
+1.0,
+1.683,
+25.0
+]
+]
+},
+"Route113_37": {
+"corners": 77814,
+"near": 22403,
+"offgrid_near": 2118,
+"offgrid_all": 42123,
+"sample": [
+[
+12.0,
+0.223,
+29.0
+],
+[
+12.0,
+0.656,
+28.0
+],
+[
+12.0,
+1.057,
+27.0
+],
+[
+12.0,
+1.405,
+26.0
+],
+[
+12.0,
+1.683,
+25.0
+],
+[
+12.0,
+1.876,
+24.0
+],
+[
+12.0,
+1.975,
+23.0
+],
+[
+13.0,
+0.223,
+29.0
+],
+[
+13.0,
+0.656,
+28.0
+],
+[
+13.0,
+1.057,
+27.0
+],
+[
+13.0,
+1.405,
+26.0
+],
+[
+13.0,
+1.683,
+25.0
+]
+]
+}
+},
+"notes": [],
+"pictures": [
+{
+"name": "Route113_00",
+"batch": 0,
+"pic": "/home/claude/qa/deep_route113/1920x1080_angle2/batch00/shots/Route113_00.png",
+"size": [
+1920,
+1080
+],
+"belt": true
+},
+{
+"name": "Route113_01",
+"batch": 0,
+"pic": "/home/claude/qa/deep_route113/1920x1080_angle2/batch00/shots/Route113_01.png",
+"size": [
+1920,
+1080
+],
+"belt": true
+},
+{
+"name": "Route113_02",
+"batch": 0,
+"pic": "/home/claude/qa/deep_route113/1920x1080_angle2/batch00/shots/Route113_02.png",
+"size": [
+1920,
+1080
+],
+"belt": true
+},
+{
+"name": "Route113_03",
+"batch": 0,
+"pic": "/home/claude/qa/deep_route113/1920x1080_angle2/batch00/shots/Route113_03.png",
+"size": [
+1920,
+1080
+],
+"belt": true
+},
+{
+"name": "Route113_04",
+"batch": 0,
+"pic": "/home/claude/qa/deep_route113/1920x1080_angle2/batch00/shots/Route113_04.png",
+"size": [
+1920,
+1080
+],
+"belt": true
+},
+{
+"name": "Route113_05",
+"batch": 0,
+"pic": "/home/claude/qa/deep_route113/1920x1080_angle2/batch00/shots/Route113_05.png",
+"size": [
+1920,
+1080
+],
+"belt": true
+},
+{
+"name": "Route113_06",
+"batch": 0,
+"pic": "/home/claude/qa/deep_route113/1920x1080_angle2/batch00/shots/Route113_06.png",
+"size": [
+1920,
+1080
+],
+"belt": true
+},
+{
+"name": "Route113_07",
+"batch": 0,
+"pic": "/home/claude/qa/deep_route113/1920x1080_angle2/batch00/shots/Route113_07.png",
+"size": [
+1920,
+1080
+],
+"belt": true
+},
+{
+"name": "Route113_08",
+"batch": 0,
+"pic": "/home/claude/qa/deep_route113/1920x1080_angle2/batch00/shots/Route113_08.png",
+"size": [
+1920,
+1080
+],
+"belt": true
+},
+{
+"name": "Route113_09",
+"batch": 0,
+"pic": "/home/claude/qa/deep_route113/1920x1080_angle2/batch00/shots/Route113_09.png",
+"size": [
+1920,
+1080
+],
+"belt": true
+},
+{
+"name": "Route113_10",
+"batch": 0,
+"pic": "/home/claude/qa/deep_route113/1920x1080_angle2/batch00/shots/Route113_10.png",
+"size": [
+1920,
+1080
+],
+"belt": true
+},
+{
+"name": "Route113_11",
+"batch": 0,
+"pic": "/home/claude/qa/deep_route113/1920x1080_angle2/batch00/shots/Route113_11.png",
+"size": [
+1920,
+1080
+],
+"belt": true
+},
+{
+"name": "Route113_12",
+"batch": 0,
+"pic": "/home/claude/qa/deep_route113/1920x1080_angle2/batch00/shots/Route113_12.png",
+"size": [
+1920,
+1080
+],
+"belt": true
+},
+{
+"name": "Route113_13",
+"batch": 0,
+"pic": "/home/claude/qa/deep_route113/1920x1080_angle2/batch00/shots/Route113_13.png",
+"size": [
+1920,
+1080
+],
+"belt": true
+},
+{
+"name": "Route113_14",
+"batch": 0,
+"pic": "/home/claude/qa/deep_route113/1920x1080_angle2/batch00/shots/Route113_14.png",
+"size": [
+1920,
+1080
+],
+"belt": true
+},
+{
+"name": "Route113_15",
+"batch": 0,
+"pic": "/home/claude/qa/deep_route113/1920x1080_angle2/batch00/shots/Route113_15.png",
+"size": [
+1920,
+1080
+],
+"belt": true
+},
+{
+"name": "Route113_16",
+"batch": 0,
+"pic": "/home/claude/qa/deep_route113/1920x1080_angle2/batch00/shots/Route113_16.png",
+"size": [
+1920,
+1080
+],
+"belt": true
+},
+{
+"name": "Route113_17",
+"batch": 0,
+"pic": "/home/claude/qa/deep_route113/1920x1080_angle2/batch00/shots/Route113_17.png",
+"size": [
+1920,
+1080
+],
+"belt": true
+},
+{
+"name": "Route113_18",
+"batch": 0,
+"pic": "/home/claude/qa/deep_route113/1920x1080_angle2/batch00/shots/Route113_18.png",
+"size": [
+1920,
+1080
+],
+"belt": true
+},
+{
+"name": "Route113_19",
+"batch": 0,
+"pic": "/home/claude/qa/deep_route113/1920x1080_angle2/batch00/shots/Route113_19.png",
+"size": [
+1920,
+1080
+],
+"belt": true
+},
+{
+"name": "Route113_20",
+"batch": 0,
+"pic": "/home/claude/qa/deep_route113/1920x1080_angle2/batch00/shots/Route113_20.png",
+"size": [
+1920,
+1080
+],
+"belt": true
+},
+{
+"name": "Route113_21",
+"batch": 0,
+"pic": "/home/claude/qa/deep_route113/1920x1080_angle2/batch00/shots/Route113_21.png",
+"size": [
+1920,
+1080
+],
+"belt": true
+},
+{
+"name": "Route113_22",
+"batch": 0,
+"pic": "/home/claude/qa/deep_route113/1920x1080_angle2/batch00/shots/Route113_22.png",
+"size": [
+1920,
+1080
+],
+"belt": true
+},
+{
+"name": "Route113_23",
+"batch": 0,
+"pic": "/home/claude/qa/deep_route113/1920x1080_angle2/batch00/shots/Route113_23.png",
+"size": [
+1920,
+1080
+],
+"belt": true
+},
+{
+"name": "Route113_24",
+"batch": 0,
+"pic": "/home/claude/qa/deep_route113/1920x1080_angle2/batch00/shots/Route113_24.png",
+"size": [
+1920,
+1080
+],
+"belt": true
+},
+{
+"name": "Route113_25",
+"batch": 0,
+"pic": "/home/claude/qa/deep_route113/1920x1080_angle2/batch00/shots/Route113_25.png",
+"size": [
+1920,
+1080
+],
+"belt": true
+},
+{
+"name": "Route113_26",
+"batch": 0,
+"pic": "/home/claude/qa/deep_route113/1920x1080_angle2/batch00/shots/Route113_26.png",
+"size": [
+1920,
+1080
+],
+"belt": true
+},
+{
+"name": "Route113_27",
+"batch": 0,
+"pic": "/home/claude/qa/deep_route113/1920x1080_angle2/batch00/shots/Route113_27.png",
+"size": [
+1920,
+1080
+],
+"belt": true
+},
+{
+"name": "Route113_28",
+"batch": 0,
+"pic": "/home/claude/qa/deep_route113/1920x1080_angle2/batch00/shots/Route113_28.png",
+"size": [
+1920,
+1080
+],
+"belt": true
+},
+{
+"name": "Route113_29",
+"batch": 0,
+"pic": "/home/claude/qa/deep_route113/1920x1080_angle2/batch00/shots/Route113_29.png",
+"size": [
+1920,
+1080
+],
+"belt": true
+},
+{
+"name": "Route113_30",
+"batch": 0,
+"pic": "/home/claude/qa/deep_route113/1920x1080_angle2/batch00/shots/Route113_30.png",
+"size": [
+1920,
+1080
+],
+"belt": true
+},
+{
+"name": "Route113_31",
+"batch": 0,
+"pic": "/home/claude/qa/deep_route113/1920x1080_angle2/batch00/shots/Route113_31.png",
+"size": [
+1920,
+1080
+],
+"belt": true
+},
+{
+"name": "Route113_32",
+"batch": 0,
+"pic": "/home/claude/qa/deep_route113/1920x1080_angle2/batch00/shots/Route113_32.png",
+"size": [
+1920,
+1080
+],
+"belt": true
+},
+{
+"name": "Route113_33",
+"batch": 0,
+"pic": "/home/claude/qa/deep_route113/1920x1080_angle2/batch00/shots/Route113_33.png",
+"size": [
+1920,
+1080
+],
+"belt": true
+},
+{
+"name": "Route113_34",
+"batch": 0,
+"pic": "/home/claude/qa/deep_route113/1920x1080_angle2/batch00/shots/Route113_34.png",
+"size": [
+1920,
+1080
+],
+"belt": true
+},
+{
+"name": "Route113_35",
+"batch": 0,
+"pic": "/home/claude/qa/deep_route113/1920x1080_angle2/batch00/shots/Route113_35.png",
+"size": [
+1920,
+1080
+],
+"belt": true
+},
+{
+"name": "Route113_36",
+"batch": 0,
+"pic": "/home/claude/qa/deep_route113/1920x1080_angle2/batch00/shots/Route113_36.png",
+"size": [
+1920,
+1080
+],
+"belt": true
+},
+{
+"name": "Route113_37",
+"batch": 0,
+"pic": "/home/claude/qa/deep_route113/1920x1080_angle2/batch00/shots/Route113_37.png",
+"size": [
+1920,
+1080
+],
+"belt": true
+}
+]
+}

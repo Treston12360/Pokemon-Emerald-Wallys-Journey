@@ -1,0 +1,19 @@
+{
+"BattleFrontier_BattleTowerMultiBattleRoom_00": {
+"magenta": 1786426,
+"edge_magenta": 1786177,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+1786177,
+0,
+0,
+2560,
+1440
+]
+],
+"version": 3
+}
+}

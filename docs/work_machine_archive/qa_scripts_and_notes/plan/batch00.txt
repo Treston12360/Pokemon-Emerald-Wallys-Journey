@@ -1,0 +1,420 @@
+warp 0 0 15 9
+waitfor free 1500
+wait 240
+winshot shots/PetalburgCity_00.png
+objcount PetalburgCity_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/PetalburgCity_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 0 15 22
+waitfor free 1500
+wait 240
+winshot shots/PetalburgCity_01.png
+objcount PetalburgCity_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/PetalburgCity_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 1 14 7
+waitfor free 1500
+wait 240
+winshot shots/SlateportCity_00.png
+objcount SlateportCity_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SlateportCity_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 1 23 7
+waitfor free 1500
+wait 240
+winshot shots/SlateportCity_01.png
+objcount SlateportCity_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/SlateportCity_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 1 15 22
+waitfor free 1500
+wait 240
+winshot shots/SlateportCity_02.png
+objcount SlateportCity_02
+wait 40
+fxkey 7
+wait 8
+winshot shots/SlateportCity_02.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 1 24 22
+waitfor free 1500
+wait 240
+winshot shots/SlateportCity_03.png
+objcount SlateportCity_03
+wait 40
+fxkey 7
+wait 8
+winshot shots/SlateportCity_03.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 1 15 37
+waitfor free 1500
+wait 240
+winshot shots/SlateportCity_04.png
+objcount SlateportCity_04
+wait 40
+fxkey 7
+wait 8
+winshot shots/SlateportCity_04.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 1 23 37
+waitfor free 1500
+wait 240
+winshot shots/SlateportCity_05.png
+objcount SlateportCity_05
+wait 40
+fxkey 7
+wait 8
+winshot shots/SlateportCity_05.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 1 15 52
+waitfor free 1500
+wait 240
+winshot shots/SlateportCity_06.png
+objcount SlateportCity_06
+wait 40
+fxkey 7
+wait 8
+winshot shots/SlateportCity_06.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 1 24 52
+waitfor free 1500
+wait 240
+winshot shots/SlateportCity_07.png
+objcount SlateportCity_07
+wait 40
+fxkey 7
+wait 8
+winshot shots/SlateportCity_07.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 2 15 7
+waitfor free 1500
+wait 240
+winshot shots/MauvilleCity_00.png
+objcount MauvilleCity_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/MauvilleCity_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 2 24 7
+waitfor free 1500
+wait 240
+winshot shots/MauvilleCity_01.png
+objcount MauvilleCity_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/MauvilleCity_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 2 15 11
+waitfor free 1500
+wait 240
+winshot shots/MauvilleCity_02.png
+objcount MauvilleCity_02
+wait 40
+fxkey 7
+wait 8
+winshot shots/MauvilleCity_02.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 2 24 11
+waitfor free 1500
+wait 240
+winshot shots/MauvilleCity_03.png
+objcount MauvilleCity_03
+wait 40
+fxkey 7
+wait 8
+winshot shots/MauvilleCity_03.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 3 12 6
+waitfor free 1500
+wait 240
+winshot shots/RustboroCity_00.png
+objcount RustboroCity_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/RustboroCity_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 3 24 6
+waitfor free 1500
+wait 240
+winshot shots/RustboroCity_01.png
+objcount RustboroCity_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/RustboroCity_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 3 15 22
+waitfor free 1500
+wait 240
+winshot shots/RustboroCity_02.png
+objcount RustboroCity_02
+wait 40
+fxkey 7
+wait 8
+winshot shots/RustboroCity_02.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 3 24 22
+waitfor free 1500
+wait 240
+winshot shots/RustboroCity_03.png
+objcount RustboroCity_03
+wait 40
+fxkey 7
+wait 8
+winshot shots/RustboroCity_03.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 3 14 37
+waitfor free 1500
+wait 240
+winshot shots/RustboroCity_04.png
+objcount RustboroCity_04
+wait 40
+fxkey 7
+wait 8
+winshot shots/RustboroCity_04.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 3 24 37
+waitfor free 1500
+wait 240
+winshot shots/RustboroCity_05.png
+objcount RustboroCity_05
+wait 40
+fxkey 7
+wait 8
+winshot shots/RustboroCity_05.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 3 15 52
+waitfor free 1500
+wait 240
+winshot shots/RustboroCity_06.png
+objcount RustboroCity_06
+wait 40
+fxkey 7
+wait 8
+winshot shots/RustboroCity_06.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 3 24 52
+waitfor free 1500
+wait 240
+winshot shots/RustboroCity_07.png
+objcount RustboroCity_07
+wait 40
+fxkey 7
+wait 8
+winshot shots/RustboroCity_07.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 4 13 8
+waitfor free 1500
+wait 240
+winshot shots/FortreeCity_00.png
+objcount FortreeCity_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/FortreeCity_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 4 25 7
+waitfor free 1500
+wait 240
+winshot shots/FortreeCity_01.png
+objcount FortreeCity_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/FortreeCity_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 4 15 14
+waitfor free 1500
+wait 240
+winshot shots/FortreeCity_02.png
+objcount FortreeCity_02
+wait 40
+fxkey 7
+wait 8
+winshot shots/FortreeCity_02.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 4 24 12
+waitfor free 1500
+wait 240
+winshot shots/FortreeCity_03.png
+objcount FortreeCity_03
+wait 40
+fxkey 7
+wait 8
+winshot shots/FortreeCity_03.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 5 15 8
+waitfor free 1500
+wait 240
+winshot shots/LilycoveCity_00.png
+objcount LilycoveCity_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/LilycoveCity_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 5 39 7
+waitfor free 1500
+wait 240
+winshot shots/LilycoveCity_01.png
+objcount LilycoveCity_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/LilycoveCity_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 5 64 8
+waitfor free 1500
+wait 240
+winshot shots/LilycoveCity_02.png
+objcount LilycoveCity_02
+wait 40
+fxkey 7
+wait 8
+winshot shots/LilycoveCity_02.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 5 15 18
+waitfor free 1500
+wait 240
+winshot shots/LilycoveCity_03.png
+objcount LilycoveCity_03
+wait 40
+fxkey 7
+wait 8
+winshot shots/LilycoveCity_03.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 5 39 19
+waitfor free 1500
+wait 240
+winshot shots/LilycoveCity_04.png
+objcount LilycoveCity_04
+wait 40
+fxkey 7
+wait 8
+winshot shots/LilycoveCity_04.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 5 64 19
+waitfor free 1500
+wait 240
+winshot shots/LilycoveCity_05.png
+objcount LilycoveCity_05
+wait 40
+fxkey 7
+wait 8
+winshot shots/LilycoveCity_05.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 5 16 32
+waitfor free 1500
+wait 240
+winshot shots/LilycoveCity_06.png
+objcount LilycoveCity_06
+wait 40
+fxkey 7
+wait 8
+winshot shots/LilycoveCity_06.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 5 39 32
+waitfor free 1500
+wait 240
+winshot shots/LilycoveCity_07.png
+objcount LilycoveCity_07
+wait 40
+fxkey 7
+wait 8
+winshot shots/LilycoveCity_07.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 5 64 32
+waitfor free 1500
+wait 240
+winshot shots/LilycoveCity_08.png
+objcount LilycoveCity_08
+wait 40
+fxkey 7
+wait 8
+winshot shots/LilycoveCity_08.gap.png
+wait 40
+fxkey 7
+wait 20

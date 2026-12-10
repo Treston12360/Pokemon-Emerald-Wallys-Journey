@@ -1,0 +1,26 @@
+wait 200
+press A 3
+wait 120
+press A 3
+wait 120
+press A 3
+wait 200
+press A 3
+wait 300
+press A 3
+wait 560
+warp 0 42 64 72
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/Route127_17.png
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route127_17.gap.png
+wait 40
+fxkey 7
+wait 20
+wait 60
+quit

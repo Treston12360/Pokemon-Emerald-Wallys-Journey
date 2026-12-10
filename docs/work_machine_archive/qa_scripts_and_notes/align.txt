@@ -1,0 +1,73 @@
+warp 0 0 7 23
+waitfor free 1500
+wait 400
+qastill 1
+wait 4
+winshot shots/PetalburgCity.png
+wait 80
+qastill 0
+warp 24 11 14 6
+waitfor free 1500
+wait 400
+qastill 1
+wait 4
+winshot shots/PetalburgWoods.png
+wait 80
+qastill 0
+warp 0 19 33 24
+waitfor free 1500
+wait 400
+qastill 1
+wait 4
+winshot shots/Route104.png
+wait 80
+qastill 0
+warp 0 36 30 6
+waitfor free 1500
+wait 400
+qastill 1
+wait 4
+winshot shots/Route121.png
+wait 80
+qastill 0
+warp 0 3 33 35
+waitfor free 1500
+wait 400
+qastill 1
+wait 4
+winshot shots/RustboroCity.png
+wait 80
+qastill 0
+warp 26 12 32 30
+waitfor free 1500
+wait 400
+qastill 1
+wait 4
+winshot shots/SafariZone_Northeast.png
+wait 80
+qastill 0
+warp 26 0 7 24
+waitfor free 1500
+wait 400
+qastill 1
+wait 4
+winshot shots/SafariZone_Northwest.png
+wait 80
+qastill 0
+warp 26 13 6 31
+waitfor free 1500
+wait 400
+qastill 1
+wait 4
+winshot shots/SafariZone_Southeast.png
+wait 80
+qastill 0
+warp 26 10 18 11
+waitfor free 1500
+wait 400
+qastill 1
+wait 4
+winshot shots/SouthernIsland_Interior.png
+wait 80
+qastill 0
+quit

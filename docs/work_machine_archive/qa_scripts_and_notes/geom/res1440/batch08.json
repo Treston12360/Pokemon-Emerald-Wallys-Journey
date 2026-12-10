@@ -1,0 +1,350 @@
+{
+"batch": 8,
+"version_1080": [
+2
+],
+"pictures_1440": 27,
+"pictures_1080": 27,
+"only_1440": [],
+"only_1080": [],
+"new": [
+{
+"shot": "Route124_15",
+"kind": "hole",
+"box": [
+378,
+1130,
+379,
+1131
+],
+"gap_px": 1,
+"home": "0_39",
+"samples": [
+{
+"box": [
+378,
+1130,
+379,
+1131
+],
+"samples_per_px": 1,
+"empty_samples": 2,
+"empty_pixels": 2,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 10,
+"centre_px": [
+376.5,
+1130.5
+],
+"border": [
+{
+"source": "0_39.page0",
+"kind": "ground",
+"samples": 14,
+"cells": [
+"4,81"
+],
+"heights": [
+1.67
+]
+},
+{
+"source": "0_41.page0",
+"kind": "ground",
+"samples": 12,
+"cells": [
+"4,2"
+],
+"heights": [
+1.93
+]
+}
+],
+"gap": {
+"width": 0.0,
+"width_512": 0.0,
+"a": {
+"source": "0_39.page0",
+"map": "0_39",
+"layer": "page0",
+"tri": 51497,
+"kind": "ground",
+"where": "0_39.page0 cell 4,81",
+"cell": [
+4.33,
+81.33
+],
+"height": 1.667
+},
+"b": {
+"source": "0_41.page0",
+"map": "0_41",
+"layer": "page0",
+"tri": 14,
+"kind": "ground",
+"where": "0_41.page0 cell 4,2",
+"cell": [
+4.67,
+2.26
+],
+"height": 1.928
+},
+"a_open": true,
+"b_open": true,
+"a_point": [
+4.072,
+1.928,
+81.928
+],
+"b_point": [
+4.072,
+1.928,
+81.928
+],
+"across_line_of_sight": 0.1065,
+"dy": 0.0,
+"a_point_home": [
+4.072,
+1.928,
+81.928
+],
+"b_point_home": [
+4.072,
+1.928,
+81.928
+]
+},
+"los_point_home": [
+4.142,
+1.857,
+81.858
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 0_39.page0 (ground, cells 4,81, height 1.67); 0_41.page0 (ground, cells 4,2, height 1.93). The gap is between maps 0_39 and 0_41 (a seam): 0_39.page0 cell 4,81 (ground, triangle 51497) and 0_41.page0 cell 4,2 (ground, triangle 14). Their open edges touch at one corner ([4.072, 1.928, 81.928], home-map cells x, height, z) and open out from it: a wedge-shaped opening; across the line of sight through the hole the opening is 0.106 tiles (1.7 texture pixels).",
+"crop": "/home/claude/qa/geom/crops/res1440/b08_Route124_15_hole_378_1130.png",
+"batch": 8,
+"at_1080": {
+"px": 282.3,
+"py": 847.9,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+282,
+846,
+286,
+850
+],
+"game": {
+"sub": 2,
+"empty_samples": 17,
+"samples": 100,
+"pixels_half_empty": 8
+},
+"fine": {
+"sub": 6,
+"empty_samples": 118,
+"samples": 900,
+"pixels_half_empty": 1
+}
+}
+}
+],
+"gone": [
+{
+"shot": "Route124_17",
+"kind": "hole",
+"box_1080": [
+1798,
+866,
+1861,
+877
+],
+"px_1080": 635,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 630 of the 768 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 0_41.page0 (ground, cells 76,2 76,3 77,3 78,2, height 1.91/1.93/2.93/3); 0_39.page1 (ground, cells 77,81, height 2); 0_41.page1 (ground, cells 76,3, height 3). The gap is between maps 0_39 and 0_41 (a seam): 0_39.page1 cell 77,81 (ground, triangle 8233) and 0_41.page0 cell 76,3 (ground, triangle 6188). Their nearest open edges are 1.436 tiles apart (735/512 tile; height difference 1.000), at [77.0, 2.0, 82.0] and [76.75, 3.0, 83.0] (home-map cells x, height, z); across the line of sight through the hole the opening is 1.571 tiles (25.1 texture pixe",
+"crop_1080": "/home/claude/qa/geom/crops/b08_Route124_17_hole_1798_866.png",
+"at_1440": {
+"empty_samples": 2322,
+"samples": 2921,
+"belt": true,
+"belt_from": "1440",
+"picture_kept": true
+}
+}
+],
+"matched": [
+{
+"shot": "Route124_15",
+"kind": "hole",
+"box": [
+386,
+1128,
+395,
+1131
+],
+"px": 12,
+"px_1080": [
+12
+]
+},
+{
+"shot": "Route124_15",
+"kind": "hole",
+"box": [
+499,
+1121,
+505,
+1122
+],
+"px": 6,
+"px_1080": [
+4
+]
+},
+{
+"shot": "Route124_15",
+"kind": "hole",
+"box": [
+381,
+1131,
+386,
+1132
+],
+"px": 5,
+"px_1080": [
+12
+]
+},
+{
+"shot": "Route124_15",
+"kind": "hole",
+"box": [
+498,
+1119,
+499,
+1120
+],
+"px": 1,
+"px_1080": [
+4
+]
+},
+{
+"shot": "Route124_16",
+"kind": "hole",
+"box": [
+2049,
+1132,
+2110,
+1142
+],
+"px": 591,
+"px_1080": [
+366
+]
+},
+{
+"shot": "Route124_17",
+"kind": "hole",
+"box": [
+50,
+1132,
+112,
+1143
+],
+"px": 621,
+"px_1080": [
+358
+]
+},
+{
+"shot": "Route124_17",
+"kind": "hole",
+"box": [
+1926,
+1153,
+1931,
+1154
+],
+"px": 5,
+"px_1080": [
+16
+]
+},
+{
+"shot": "Route124_17",
+"kind": "hole",
+"box": [
+1927,
+1155,
+1931,
+1156
+],
+"px": 4,
+"px_1080": [
+16
+]
+},
+{
+"shot": "Route124_17",
+"kind": "hole",
+"box": [
+1938,
+1154,
+1939,
+1155
+],
+"px": 1,
+"px_1080": [
+16
+]
+},
+{
+"shot": "Route124_17",
+"kind": "hole",
+"box": [
+1932,
+1153,
+1933,
+1154
+],
+"px": 1,
+"px_1080": [
+16
+]
+},
+{
+"shot": "Route125_07",
+"kind": "edge_area",
+"box": [
+2157,
+1411,
+2308,
+1440
+],
+"px": 3498,
+"px_1080": [
+2155
+]
+},
+{
+"shot": "Route125_08",
+"kind": "hole",
+"box": [
+49,
+1385,
+157,
+1416
+],
+"px": 2017,
+"px_1080": [
+1300
+]
+}
+],
+"notes": [],
+"scale": 1.3333333333333333
+}

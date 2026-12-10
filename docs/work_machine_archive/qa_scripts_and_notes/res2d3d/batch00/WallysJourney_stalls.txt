@@ -1,0 +1,40 @@
+MAP LATE frame 12: map 0:28 drawn after 11 frames missing (not built yet); the player came within 9 tiles of it
+MAP LATE frame 17: map 0:27 drawn after 16 frames missing (not built yet); the player came within 9 tiles of it
+MAP LATE frame 607: map 0:19 drawn after 5 frames missing (not built yet); the player came within 15 tiles of it
+MAP LATE frame 609: map 0:17 drawn after 7 frames missing (not built yet); the player came within 15 tiles of it
+    15.5s F5: depth blur OFF
+    43.3s F5: depth blur on again
+    44.6s F5: depth blur OFF
+    67.0s F5: depth blur on again
+    68.3s F5: depth blur OFF
+    97.7s F5: depth blur on again
+   100.1s F5: depth blur OFF
+   130.1s F5: depth blur on again
+MAP LATE frame 2922: map 0:35 drawn after 7 frames missing (not built yet); the player came within 16 tiles of it
+   131.8s F5: depth blur OFF
+   162.0s F5: depth blur on again
+   163.8s F5: depth blur OFF
+   195.0s F5: depth blur on again
+   197.0s F5: depth blur OFF
+   227.7s F5: depth blur on again
+   229.3s F5: depth blur OFF
+   259.6s F5: depth blur on again
+   260.8s F5: depth blur OFF
+   291.6s F5: depth blur on again
+MAP LATE frame 5864: map 0:16 drawn after 4 frames missing (not built yet); the player came within 12 tiles of it
+   295.2s F5: depth blur OFF
+   323.9s F5: depth blur on again
+   326.3s F5: depth blur OFF
+   356.0s F5: depth blur on again
+MAP LATE frame 7043: map 0:22 drawn after 5 frames missing (not built yet); the player came within 10 tiles of it
+   358.2s F5: depth blur OFF
+   387.6s F5: depth blur on again
+MAP LATE frame 7632: map 0:27 drawn after 5 frames missing (not built yet); the player came within 10 tiles of it
+   391.0s F5: depth blur OFF
+   420.0s F5: depth blur on again
+MAP LATE frame 8228: map 0:29 drawn after 12 frames missing (not built yet); the player came within 10 tiles of it
+   421.9s F5: depth blur OFF
+   451.2s F5: depth blur on again
+MAP LATE frame 8805: map 0:32 drawn after 5 frames missing (not built yet); the player came within 10 tiles of it
+   454.7s F5: depth blur OFF
+   486.1s F5: depth blur on again

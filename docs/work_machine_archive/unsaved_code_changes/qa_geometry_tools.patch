@@ -1,0 +1,118 @@
+diff --git a/tools/qa/geometry/cmp1440.py b/tools/qa/geometry/cmp1440.py
+index 383141f5..a5ed0c42 100644
+--- a/tools/qa/geometry/cmp1440.py
++++ b/tools/qa/geometry/cmp1440.py
+@@ -44,9 +44,9 @@ TOL = 6          # px at 1440 a box is grown by before matching
+ SCALE = 2560 / 1920.0   # picture size of the 1440 pass over the 1080 pass (--scale)
+ 
+ 
+-def openings(v):
++def openings(v, big=BIG):
+     out = [('hole', h) for h in v.get('holes', [])]
+-    out += [('edge_area', e) for e in v.get('edge_areas', []) if e[0] < BIG]
++    out += [('edge_area', e) for e in v.get('edge_areas', []) if e[0] < big]
+     return out
+ 
+ 
+@@ -157,7 +157,7 @@ def do_batch(nn, r14, r10, plan, geom, out):
+     res['scale'] = S
+     new_by_pic = {}
+     for name in both:
+-        o14 = openings(g14[name])
++        o14 = openings(g14[name], BIG * S * S)       # the 'space past the map' cut-off grows with the picture
+         o10 = openings(g10[name])
+         used10 = set()
+         for k14, b14 in o14:
+@@ -178,6 +178,54 @@ def do_batch(nn, r14, r10, plan, geom, out):
+                                     mesh_1080=mv[0]['verdict'] if mv else 'not analysed',
+                                     text_1080=(mv[0]['text'][:700] if mv else ''),
+                                     crop_1080=mv[0].get('crop') if mv else None))
++    # gone ones (5 px or more at 1080): is the 1440 frame itself still open there? Both passes draw the same
++    # 3840x2160 frame, so this is drawn at the render size, one sample per drawn pixel (the game's own points)
++    gone5 = [g for g in res['gone'] if g['px_1080'] >= 5]
++    if gone5:
++        tmpg = tempfile.mkdtemp(prefix='g14_%02d_' % nn, dir=os.path.join(geom, 'tmp'))
++        try:
++            dumpg = qabatch.unpack(os.path.join(B14, 'dump.tar.xz'), tmpg)
++            alpha_g = holecheck.load_tree_alpha(REPO)
++            by_shot = {}
++            for g in gone5:
++                by_shot.setdefault(g['shot'], []).append(g)
++            for name, lst in by_shot.items():
++                try:
++                    fr = holecheck.load_frame(os.path.join(B14, 'shots'), name)
++                    belt_from = '1440' if fr['belt'] else None
++                    if fr['belt'] is None:
++                        # run_all.sh keeps a picture's belt only where the gap test found something; the 1080
++                        # picture's belt is the same mesh when camera, map places and belt shift are identical
++                        try:
++                            f10 = holecheck.load_frame(os.path.join(B10, 'shots'), name)
++                            if (f10['belt'] and np.allclose(f10['M'], fr['M'], atol=1e-6)
++                                    and f10['origins'] == fr['origins'] and (f10['bsx'], f10['bsz']) == (fr['bsx'], fr['bsz'])):
++                                fr['belt'] = f10['belt']
++                                belt_from = '1080 (same camera and places)'
++                        except Exception:      # noqa: BLE001
++                            pass
++                    sc = holecheck.Scene(dumpg, fr)
++                    RW, RH = fr['RW'], fr['RH']
++                    R4 = holecheck.Raster(sc, fr, RW, RH, alpha_g)
++                    R4.sub = 1
++                    k10 = RW / 1920.0          # 1080 picture px -> drawn px
++                    for g in lst:
++                        b = g['box_1080']
++                        x0, y0 = max(0, int(b[0] * k10)), max(0, int(b[1] * k10))
++                        x1, y1 = min(RW - 1, int(math.ceil(b[2] * k10))), min(RH - 1, int(math.ceil(b[3] * k10)))
++                        if (x1 - x0 + 1) * (y1 - y0 + 1) > 60000:
++                            g['at_1440'] = dict(note='too big to draw')
++                            continue
++                        r = R4.render(x0, y0, x1, y1)
++                        e = ~np.isfinite(r['depth'])
++                        g['at_1440'] = dict(empty_samples=int(e.sum()), samples=int(e.size),
++                                            belt=bool(fr['belt']), belt_from=belt_from, picture_kept=bool(fr['pic']))
++                    del R4, sc
++                except Exception as ex:      # noqa: BLE001
++                    for g in lst:
++                        g['at_1440'] = dict(note='not checked: %r' % ex)
++        finally:
++            shutil.rmtree(tmpg, ignore_errors=True)
+     # explain the new ones from the mesh
+     if new_by_pic:
+         tmp = tempfile.mkdtemp(prefix='c14_%02d_' % nn, dir=os.path.join(geom, 'tmp'))
+@@ -291,9 +339,22 @@ def summary(out, md):
+         for g in sorted(r['gone'], key=lambda x: -x['px_1080']):
+             if g['px_1080'] < 5:
+                 continue
+-            L.append('- batch %02d **%s** %s %s at 1080 (%d px; 1080 mesh verdict: %s). %s' % (
++            a14 = g.get('at_1440') or {}
++            if 'empty_samples' in a14:
++                t14 = ('**At 1440 the drawn frame is still open there** (%d of %d of the game\'s own samples empty%s): '
++                       'the hole is in the 1440 picture too, the 1440 gap test did not count it.'
++                       % (a14['empty_samples'], a14['samples'],
++                          '' if a14['belt'] and a14.get('belt_from') == '1440' else
++                          '; belt taken from the 1080 picture, same camera' if a14['belt'] else
++                          '; belt not kept: maps only, not valid for a belt hole')
++                       if a14['empty_samples'] else
++                       'At 1440 the drawn frame is covered there (0 of %d samples empty)%s.'
++                       % (a14['samples'], '' if a14['belt'] else ' (belt not kept for that picture: maps only)'))
++            else:
++                t14 = a14.get('note', '')
++            L.append('- batch %02d **%s** %s %s at 1080 (%d px; 1080 mesh verdict: %s). %s 1080 explanation: %s' % (
+                 r['batch'], g['shot'], g['kind'].replace('_', ' '), g['box_1080'], g['px_1080'], g['mesh_1080'],
+-                g['text_1080'][:500]))
++                t14, g['text_1080'][:400]))
+     L.append('\n## Pictures only in one pass\n')
+     for r in rs:
+         if r['only_1440'] or r['only_1080']:
+diff --git a/tools/qa/geometry/qabatch.py b/tools/qa/geometry/qabatch.py
+index b4dfdceb..3a9fe73d 100644
+--- a/tools/qa/geometry/qabatch.py
++++ b/tools/qa/geometry/qabatch.py
+@@ -173,7 +173,7 @@ def hole_text(h, fr):
+                 % (c['kind'], c['where']) if c else 'The mesh covers this spot.')
+     parts = []
+     if h.get('fine_sampling'):
+-        parts.append('At 4 samples a pixel the mesh covers this spot, but at 64 samples a pixel %d of them are empty: '
++        parts.append('At the picture\'s own sampling the mesh covers this spot, but at 64 samples a pixel %d of them are empty: '
+                      'a sub-pixel opening (thinner than a pixel), so it shows as single pixels that come and go.'
+                      % h['empty_samples'])
+     else:

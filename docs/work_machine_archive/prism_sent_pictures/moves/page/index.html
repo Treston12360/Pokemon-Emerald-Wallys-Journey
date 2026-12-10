@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prism - move animation packs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a short findings review - what is in his three packs, what we can use, a choice for him.
+   IDEA: the same review sheet as the day reviews (questions on yellow first).
+   PICTURE: the Flamethrower video - today's against the EBDX-style mock-up - then the packs' own pictures.
+   COLOUR and TYPE: white, ink, warm yellow for the questions; Manrope.
+   LAYOUT: questions, the answer in one paragraph, the video, then each pack, then the Team Aqua page. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#5a6470,#9aa4ae);
+--line:light-dark(#e3e6ea,#28303a);--hi:light-dark(#ffd84a,#5a4a10);--card:light-dark(#f6f7f9,#161c22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.2vw,46px);line-height:1.05;margin:0 0 10px;text-wrap:balance;font-weight:800}
+h2{font-size:28px;line-height:1.1;margin:0 0 14px;font-weight:800}
+h3{font-size:19px;margin:18px 0 6px}
+p{max-width:72ch;margin:0 0 10px}
+.mute{color:var(--mute)}
+.nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}.nav a{color:var(--ink);font-weight:600}
+.qs{background:var(--hi)}.qs ol{margin:0;padding-left:22px;max-width:80ch}.qs li{margin:0 0 12px}.qs a{color:inherit;font-weight:700}
+ul.facts{max-width:80ch;padding-left:22px;margin:0 0 10px}ul.facts li{margin:0 0 6px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+video{width:100%;height:auto;border-radius:6px;background:#000;display:block}
+img.sheet{width:100%;height:auto;border:1px solid var(--line);border-radius:6px;margin:6px 0 18px;display:block}
+.pix{image-rendering:pixelated}
+table{border-collapse:collapse;width:100%;max-width:1000px;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:800}
+code{font-size:14px;overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}.chips span{border:1px solid var(--line);border-radius:4px;padding:1px 7px;font-size:13px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="band"><div class="wrap">
+<h1>Your three packs: move animations and other ideas</h1>
+<p><b>Short answer:</b> none of the three has real Black/White move animations. The closest is <b>EBDX</b> (Elite Battle:
+DX, by Luka S.J.): about 54 moves animated in its own Black/White-era style - the screen dims, effects fly smoothly
+from one Pokemon to the other, the target flashes and shakes. That covers 54 of the game's ~940 moves. <b>EBS4</b> is
+the older version of the same system (same effect pictures). <b>PE19</b> is Pokemon Essentials itself: 212 move
+animations in Essentials' older style, not Black/White. A bonus find: EBDX has <b>Black/White-style Red and Leaf back
+pictures</b> - two of the outfits that had none.</p>
+<div class="nav"><a href="#questions">Questions</a><a href="#video">Flamethrower: today vs the idea</a><a href="#ebdx">EBDX</a><a href="#ebs4">EBS4</a><a href="#pe19">PE19</a><a href="#backs">Red and Leaf backs</a><a href="#aqua">Team Aqua's page</a></div>
+</div></div>
+
+<div class="band qs" id="questions"><div class="wrap">
+<h2>Questions for you</h2>
+<ol>
+<li><b>Move animations - which way?</b>
+<br>A) Bring EBDX's ~54 move animations into the game for the Sprites: Black-White setting (the other ~880 moves keep
+today's animation). A big job: each one is a script I'd rewrite for our game, a few at a time, starting with the
+most-used moves. <br>B) Smaller: only EBDX's "every battle" effects - the Poke Ball bursts when a Pokemon comes out (a
+burst for each ball type) and the status effects (burn, poison, paralysis, sleep, freeze, confusion, stat up/down,
+shiny sparkle). <br>C) Leave move animations as they are.</li>
+<li><b>Red and Leaf back pictures</b> (<a href="#backs">picture</a>): use EBDX's Black/White-style ones for the Red and
+Leaf outfits (Sprites: Black-White)?</li>
+<li><b>VS screens</b>: EBDX and EBS4 have Black/White-era "VS" intros for trainer battles (a gym leader's picture
+sliding in with a VS banner, special ones for villain teams and legendaries). Want me to look into those as a
+separate item?</li>
+</ol>
+</div></div>
+
+<div class="band" id="video"><div class="wrap">
+<h2>Flamethrower: today, and the EBDX idea</h2>
+<p class="mute">Left: the game today (a wild Furfrou uses Flamethrower on Zangoose, recorded in the game). Right: a
+mock-up of EBDX's Flamethrower drawn over the same battle - the same steps, timings and numbers as EBDX's own script
+(16 flames streaming to the target, growing as they come, the screen dimming toward red, then fading back), made from
+its flame picture. It's a picture of the idea, not the game yet; EBDX also shakes and red-tints the target, which the
+mock-up leaves out.</p>
+<div class="two">
+<div class="card"><h3>Today (the game's own)</h3><video src="flame_today.mp4" controls loop muted playsinline></video></div>
+<div class="card"><h3>EBDX-style (mock-up)</h3><video src="flame_ebdx_mock.mp4" controls loop muted playsinline></video></div>
+</div>
+</div></div>
+
+<div class="band" id="ebdx"><div class="wrap">
+<h2>EBDX (Elite Battle: DX v1.2.6, Luka S.J.)</h2>
+<p>A battle add-on for Pokemon Essentials, styled on Black/White ("not styled with the likes of Gen 6 and above" in its
+own words). What's in it for us:</p>
+<ul class="facts">
+<li><b>54 move animations</b>, each a short script (positions, sizes, fading, shaking) using 141 effect pictures. Not
+ripped from Black/White - made for EBDX in that style.</li>
+<li><b>17 "common" animations</b>: burn, frozen, paralysis, poison, sleep, confusion, stat up, stat down, health up,
+shiny sparkle, substitute, roar, use item, form change, mega evolution, aura flare, distortion.</li>
+<li><b>Poke Ball bursts</b>: 72 pictures - a different burst (glow, rays, particles) for each ball type.</li>
+<li><b>Battle intros</b>: VS screens and transitions (143 pictures).</li>
+<li>Also: Black/White Pokemon sprite sheets for #1-649 (we already have Showdown's), battle backgrounds (we have 3D
+ones), music, Red and Leaf back pictures.</li>
+</ul>
+<p class="mute">Terms on Luka's page: "Make sure to give full credits whenever using this resource" - credits: Luka S.J.,
+Maruno, Marin, Pokecheck.org, PinkCatDragon, Tebited15, BadSamaritan, WolfPP, redblueyellow, Damien, Issei Hyoudou,
+Nasasu, luckygirl88 (and GameFreak for the original Black/White material). Nothing on the page about use outside
+Essentials, so we'd credit all of them.</p>
+<h3>The 54 moves</h3>
+<div class="chips" id="moves54"></div>
+<h3>Its effect pictures</h3>
+<img class="sheet" src="ebdx_move_graphics_1.png" alt="EBDX move effect pictures, part 1" loading="lazy">
+<img class="sheet" src="ebdx_move_graphics_2.png" alt="EBDX move effect pictures, part 2" loading="lazy">
+<h3>Poke Ball bursts (part)</h3>
+<img class="sheet" src="ebdx_ballburst.png" alt="EBDX ball burst pictures" loading="lazy">
+<h3>Battle intro pictures (part)</h3>
+<img class="sheet" src="ebdx_transitions.png" alt="EBDX transition pictures" loading="lazy">
+</div></div>
+
+<div class="band" id="ebs4"><div class="wrap">
+<h2>EBS4 (Elite Battle System v4.4.10, Luka S.J.)</h2>
+<p>The older version of the same system, for Essentials v17. Its move effect pictures are the same eb-numbered set as
+EBDX's; its scripts are packed inside a data file. Extra over EBDX: "Sun/Moon" style VS intros, and a Black/White-style
+Red back picture (4 frames). Nothing EBDX doesn't already give us for moves.</p>
+</div></div>
+
+<div class="band" id="pe19"><div class="wrap">
+<h2>PE19 (Pokemon Essentials v19.1)</h2>
+<p>The engine itself (two copies in the zip, v19.0 and v19.1). Its battle animations: <b>212 moves and 24 common
+animations</b> in Essentials' own frame-by-frame style - an older, DS-era look, not Black/White, and many look rougher
+than our GBA ones. Ideas worth noting from it: the per-move list shows which moves it covers (handy if we ever want a
+second source), and its weather effects were redone in v19. I don't suggest using its animations.</p>
+<details><summary>The 212 moves it animates</summary><div class="chips" id="moves212"></div></details>
+</div></div>
+
+<div class="band" id="backs"><div class="wrap">
+<h2>Bonus: Red and Leaf back pictures (EBDX)</h2>
+<p class="mute">Black/White-style throwing frames: Red (5 frames), Leaf (5 frames), and EBS4's Red (4 frames, right).
+Red and Leaf were on the "nothing found" list for back pictures.</p>
+<img class="sheet pix" src="red_leaf_backs.png" alt="Red and Leaf back pictures" loading="lazy">
+</div></div>
+
+<div class="band" id="aqua"><div class="wrap">
+<h2>Team Aqua's Asset Repo: feature branches</h2>
+<p>I read the whole page. For Black/White it lists the <b>BW Battle UI</b> (Mudskip), the <b>BW Summary Screen</b>
+(RavePossum), a <b>Gen 5ish Party Menu</b> and <b>Nico's Cool UI</b> (a BW-inspired battle UI). <b>The game already has
+the first three</b>: the Black/White battle screen (your pick on Nov 3), the Black/White summary screen and the Gen 5
+party menu (each with a New/Classic option). Nothing on the page does move animations, battle intros or sprites. Small
+ideas that are new to us: "Use DNS in battles" (day/night tint on battle backgrounds and sprites) and "Seasons"
+(Gen 5-style seasons - your Living Hoenn plan already has seasons). Nothing there I'd add for Prism.</p>
+</div></div>
+
+<script>
+{
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const M54 = "Absorb Air Slash Aura Sphere Aurora Beam Bite Bolt Strike Bug Bite Charge Charge Beam Close Combat Crabhammer Crunch Dragon Breath Dragon Claw Earth Power Fire Fang Fire Punch Flamethrower Flare Blitz Flash Cannon Fly Gunk Shot Heat Wave Hydro Pump Hyper Beam Ice Beam Ice Fang Ice Punch Icicle Crash Icy Wind Iron Head Leaf Storm Magnet Bomb Metal Claw Night Shade Night Slash Poison Jab Psybeam Psychic Psycho Cut Rock Slide Shadow Ball Shadow Claw Sludge Bomb Solar Beam Struggle Bug Tackle Thunderbolt Thunder Fang Thunder Punch Vine Whip Water Gun Whirlwind Wing Attack";
+const M212 = "Absorb Acid Acid Armor Acid Spray Acrobatics Acupressure Aerial Ace Agility Ally Switch Amnesia Ancient Power Aqua Ring Aromatherapy Aurora Beam Barrier Beat Up Bind Bite Blast Burn Block Blue Flare Body Slam Brick Break Bubble Bubble Beam Bulk Up Bullet Punch Bullet Seed Charge Charm Clear Smog Close Combat Comet Punch Confuse Ray Cotton Guard Cotton Spore Counter Crunch Crush Claw Curse Cut Defense Curl Detect Disable Dizzy Punch Double-Edge Double Kick Double Slap Dragon Breath Dragon Claw Dragon Dance Dragon Rage Dynamic Punch Ember Encore Energy Ball Eruption Explosion Fake Out Fake Tears Fiery Dance Final Gambit Fire Blast Fire Fang Fire Pledge Fire Punch Fire Spin Flail Flame Burst Flame Charge Flamethrower Flame Wheel Flash Fly Focus Energy Follow Me Foresight Frenzy Plant Fury Attack Fury Cutter Fury Swipes Future Sight Gastro Acid Giga Drain Glare Grass Whistle Growl Grudge Gust Hail Harden Headbutt Heat Wave High Jump Kick Horn Attack Hydro Pump Hyper Fang Ice Ball Ice Fang Ice Punch Icicle Spear Icy Wind Inferno Iron Head Jump Kick Karate Chop Kinesis Leaf Blade Leech Life Leech Seed Leer Lick Light Screen Lock-On Lovely Kiss Low Kick Lucky Chant Mach Punch Magic Coat Mean Look Mega Drain Megahorn Mega Kick Mega Punch Metal Claw Meteor Mash Metronome Mist Mist Ball Moonlight Morning Sun Nightmare Outrage Overheat Pay Day Petal Dance Pin Missile Poison Fang Poison Gas Poison Powder Poison Sting Poison Tail Pound Psychic Psycho Cut Quick Attack Rain Dance Razor Leaf Reflect Rest Roar Rock Smash Rock Throw Rolling Kick Sand Attack Sandstorm Scary Face Scratch Screech Self-Destruct Shadow Ball Signal Beam Silver Wind Sing Sketch Slam Slash Sleep Powder Sludge Sludge Bomb Smog Smokescreen Spider Web Spike Cannon Spikes Splash Spore Stealth Rock Stomp String Shot Struggle Stun Spore Sunny Day Supersonic Swagger Sweet Kiss Swift Swords Dance Tackle Tail Glow Tail Whip Teleport Thunder Thunderbolt Thunder Fang Thunder Punch Thunder Shock Thunder Wave Toxic Trick Room Twineedle Twister Vine Whip Water Gun Water Pulse Whirlwind Will-O-Wisp Wing Attack Wrap Wring Out X-Scissor Zap Cannon";
+document.getElementById('moves54').innerHTML = M54.split(' ').map(m => `<span>${esc(m)}</span>`).join('');
+document.getElementById('moves212').innerHTML = M212.split(' ').map(m => `<span>${esc(m)}</span>`).join('');
+}
+</script>
+</body>
+</html>

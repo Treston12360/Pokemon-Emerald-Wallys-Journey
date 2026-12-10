@@ -1,0 +1,106 @@
+wait 200
+press A 3
+wait 120
+press A 3
+wait 120
+press A 3
+wait 200
+press A 3
+wait 300
+press A 3
+wait 560
+ff 6
+warp 0 32 30 16
+waitfor free 1500
+wait 30
+ff 0
+press START 2
+wait 40
+press B 2
+wait 30
+press DOWN 2
+wait 12
+press DOWN 2
+wait 12
+press DOWN 2
+wait 12
+press DOWN 2
+wait 12
+press DOWN 2
+wait 12
+press DOWN 2
+wait 12
+press A 2
+wait 100
+press DOWN 2
+wait 12
+press A 2
+wait 40
+press DOWN 2
+wait 8
+press DOWN 2
+wait 8
+press DOWN 2
+wait 8
+press DOWN 2
+wait 8
+press DOWN 2
+wait 8
+press DOWN 2
+wait 8
+press DOWN 2
+wait 8
+press DOWN 2
+wait 8
+press DOWN 2
+wait 8
+press DOWN 2
+wait 8
+press DOWN 2
+wait 8
+press DOWN 2
+wait 8
+press DOWN 2
+wait 8
+press DOWN 2
+wait 8
+press DOWN 2
+wait 8
+press DOWN 2
+wait 8
+wait 20
+winshot shots/e1_row_now.png
+press RIGHT 2
+wait 20
+winshot shots/e2_row_bw.png
+press LEFT 2
+wait 20
+press B 2
+wait 30
+press B 2
+wait 120
+press UP 2
+wait 12
+press UP 2
+wait 12
+press UP 2
+wait 12
+press UP 2
+wait 12
+press UP 2
+wait 12
+press A 2
+wait 100
+press A 2
+wait 30
+press A 2
+wait 100
+winshot shots/e3_summary.png
+wait 45
+winshot shots/e3b_summary.png
+press RIGHT 2
+wait 40
+winshot shots/e4_summary2.png
+wait 20
+wait 60
+quit

@@ -1,0 +1,334 @@
+{
+"batch": 20,
+"home_maps": [
+"26_35"
+],
+"home_names": {
+"26_35": "BattleFrontier_BattlePikeCorridor"
+},
+"findings": [
+{
+"map": "26_35",
+"map_name": "BattleFrontier_BattlePikeCorridor",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 14.0,
+"y": -0.0674,
+"z": 4.4639,
+"pos": "14.00, 4.46 (height -0.07)",
+"size": 0.0098,
+"size_text": "0.0098 gap x 0.93 long",
+"score": 14.25,
+"visible": 0.2,
+"text": "Map tile about 14, 4 (x, row; drawn at x 14.00, z 4.46, height -0.07). Gap of 0.0098 tiles between page0 and models, along 0.93 tiles: the two surfaces meet but their edges are not joined, so a line of background 2.0 px wide at 4K (1.0 at 1080p) at normal zoom. Covered from 4 of 5 usual camera angles. Through the gap one sees the other surface itself (it goes on behind the edge, 0.008 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 4 findings of this kind in a group here (x 14.0-14.0, z 4.5-7.0); this is the most visible one.",
+"tri": 362,
+"group_count": 4,
+"partner_map": "26_35",
+"partner_layer": "models",
+"partner_tri": 420,
+"behind": {
+"distance": 0.008,
+"map": "26_35",
+"layer": "page0",
+"tri": 362,
+"is_partner": true
+}
+},
+{
+"map": "26_35",
+"map_name": "BattleFrontier_BattlePikeCorridor",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 0.0,
+"y": -0.0674,
+"z": 4.4639,
+"pos": "0.00, 4.46 (height -0.07)",
+"size": 0.0098,
+"size_text": "0.0098 gap x 0.93 long",
+"score": 14.25,
+"visible": 0.2,
+"text": "Map tile about 0, 4 (x, row; drawn at x 0.00, z 4.46, height -0.07). Gap of 0.0098 tiles between page0 and models, along 0.93 tiles: the two surfaces meet but their edges are not joined, so a line of background 2.0 px wide at 4K (1.0 at 1080p) at normal zoom. Covered from 4 of 5 usual camera angles. Through the gap one sees the other surface itself (it goes on behind the edge, 0.008 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 4 findings of this kind in a group here (x 0.0-0.0, z 4.5-7.5); this is the most visible one.",
+"tri": 129,
+"group_count": 4,
+"partner_map": "26_35",
+"partner_layer": "models",
+"partner_tri": 212,
+"behind": {
+"distance": 0.008,
+"map": "26_35",
+"layer": "page0",
+"tri": 129,
+"is_partner": true
+}
+},
+{
+"map": "26_35",
+"map_name": "BattleFrontier_BattlePikeCorridor",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 2.8125,
+"y": 0.5,
+"z": 8.0,
+"pos": "2.81, 8.00 (height 0.50)",
+"size": 1.75,
+"size_text": "1.75 long",
+"score": 8.48,
+"visible": 1.0,
+"text": "Map tile about 2, 7 (x, row; drawn at x 2.81, z 8.00, height 0.50). T-junction between models and models along 1.75 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 0.76 tiles further from the camera, is other models geometry (BattleFrontier_BattlePikeCorridor), so the line shows that surface rather than the sky/void. 12 findings of this kind in a group here (x 2.1-2.9, z 7.4-8.0); this is the most visible one.",
+"tri": 66,
+"group_count": 12,
+"partner_map": "26_35",
+"partner_layer": "models",
+"partner_tri": 77,
+"behind": {
+"distance": 0.763,
+"map": "26_35",
+"layer": "models",
+"tri": 88
+}
+},
+{
+"map": "26_35",
+"map_name": "BattleFrontier_BattlePikeCorridor",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 4.8125,
+"y": 0.5,
+"z": 7.0,
+"pos": "4.81, 7.00 (height 0.50)",
+"size": 1.75,
+"size_text": "1.75 long",
+"score": 8.48,
+"visible": 1.0,
+"text": "Map tile about 4, 6 (x, row; drawn at x 4.81, z 7.00, height 0.50). T-junction between models and models along 1.75 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 0.76 tiles further from the camera, is other models geometry (BattleFrontier_BattlePikeCorridor), so the line shows that surface rather than the sky/void. 12 findings of this kind in a group here (x 4.1-4.9, z 6.4-7.0); this is the most visible one.",
+"tri": 156,
+"group_count": 12,
+"partner_map": "26_35",
+"partner_layer": "models",
+"partner_tri": 167,
+"behind": {
+"distance": 0.763,
+"map": "26_35",
+"layer": "models",
+"tri": 178
+}
+},
+{
+"map": "26_35",
+"map_name": "BattleFrontier_BattlePikeCorridor",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 4.0,
+"y": 0.6562,
+"z": 5.0,
+"pos": "4.00, 5.00 (height 0.66)",
+"size": 1.375,
+"size_text": "1.38 long",
+"score": 8.48,
+"visible": 1.0,
+"text": "Map tile about 4, 4 (x, row; drawn at x 4.00, z 5.00, height 0.66). T-junction between models and models along 1.38 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 0.82 tiles further from the camera, is other models geometry (BattleFrontier_BattlePikeCorridor), so the line shows that surface rather than the sky/void. 4 findings of this kind in a group here (x 3.0-4.0, z 4.4-5.0); this is the most visible one.",
+"tri": 182,
+"group_count": 4,
+"partner_map": "26_35",
+"partner_layer": "models",
+"partner_tri": 191,
+"behind": {
+"distance": 0.816,
+"map": "26_35",
+"layer": "models",
+"tri": 185
+}
+},
+{
+"map": "26_35",
+"map_name": "BattleFrontier_BattlePikeCorridor",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 8.8125,
+"y": 0.5,
+"z": 7.0,
+"pos": "8.81, 7.00 (height 0.50)",
+"size": 1.75,
+"size_text": "1.75 long",
+"score": 8.48,
+"visible": 1.0,
+"text": "Map tile about 8, 6 (x, row; drawn at x 8.81, z 7.00, height 0.50). T-junction between models and models along 1.75 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 0.76 tiles further from the camera, is other models geometry (BattleFrontier_BattlePikeCorridor), so the line shows that surface rather than the sky/void. 12 findings of this kind in a group here (x 8.1-8.9, z 6.4-7.0); this is the most visible one.",
+"tri": 288,
+"group_count": 12,
+"partner_map": "26_35",
+"partner_layer": "models",
+"partner_tri": 299,
+"behind": {
+"distance": 0.763,
+"map": "26_35",
+"layer": "models",
+"tri": 310
+}
+},
+{
+"map": "26_35",
+"map_name": "BattleFrontier_BattlePikeCorridor",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 10.8125,
+"y": 0.5,
+"z": 8.0,
+"pos": "10.81, 8.00 (height 0.50)",
+"size": 1.75,
+"size_text": "1.75 long",
+"score": 8.48,
+"visible": 1.0,
+"text": "Map tile about 10, 7 (x, row; drawn at x 10.81, z 8.00, height 0.50). T-junction between models and models along 1.75 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 0.76 tiles further from the camera, is other models geometry (BattleFrontier_BattlePikeCorridor), so the line shows that surface rather than the sky/void. 12 findings of this kind in a group here (x 10.1-10.9, z 7.4-8.0); this is the most visible one.",
+"tri": 378,
+"group_count": 12,
+"partner_map": "26_35",
+"partner_layer": "models",
+"partner_tri": 389,
+"behind": {
+"distance": 0.763,
+"map": "26_35",
+"layer": "models",
+"tri": 400
+}
+},
+{
+"map": "26_35",
+"map_name": "BattleFrontier_BattlePikeCorridor",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 10.0,
+"y": 0.6562,
+"z": 5.0,
+"pos": "10.00, 5.00 (height 0.66)",
+"size": 1.375,
+"size_text": "1.38 long",
+"score": 8.48,
+"visible": 1.0,
+"text": "Map tile about 10, 4 (x, row; drawn at x 10.00, z 5.00, height 0.66). T-junction between models and models along 1.38 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 0.82 tiles further from the camera, is other models geometry (BattleFrontier_BattlePikeCorridor), so the line shows that surface rather than the sky/void. 4 findings of this kind in a group here (x 9.0-10.0, z 4.4-5.0); this is the most visible one.",
+"tri": 404,
+"group_count": 4,
+"partner_map": "26_35",
+"partner_layer": "models",
+"partner_tri": 413,
+"behind": {
+"distance": 0.816,
+"map": "26_35",
+"layer": "models",
+"tri": 407
+}
+},
+{
+"map": "26_35",
+"map_name": "BattleFrontier_BattlePikeCorridor",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 0.25,
+"y": 0.0312,
+"z": 5.0312,
+"pos": "0.25, 5.03 (height 0.03)",
+"size": 0.5,
+"size_text": "0.50 long",
+"score": 4.07,
+"visible": 0.8,
+"text": "Map tile about 0, 5 (x, row; drawn at x 0.25, z 5.03, height 0.03). T-junction between models and models along 0.50 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 1 of 5 usual camera angles. Behind the gap, 0.05 tiles further from the camera, is other page0 geometry (BattleFrontier_BattlePikeCorridor), so the line shows that surface rather than the sky/void. 2 findings of this kind in a group here (x 0.0-0.2, z 4.0-5.0); this is the most visible one.",
+"tri": 215,
+"group_count": 2,
+"partner_map": "26_35",
+"partner_layer": "models",
+"partner_tri": 216,
+"behind": {
+"distance": 0.049,
+"map": "26_35",
+"layer": "page0",
+"tri": 145
+}
+},
+{
+"map": "26_35",
+"map_name": "BattleFrontier_BattlePikeCorridor",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 14.0,
+"y": -0.0312,
+"z": 4.0,
+"pos": "14.00, 4.00 (height -0.03)",
+"size": 4.0625,
+"size_text": "4.06 long",
+"score": 2.8,
+"visible": 0.2,
+"text": "Map tile about 14, 4 (x, row; drawn at x 14.00, z 4.00, height -0.03). T-junction between models and models along 4.06 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 4 of 5 usual camera angles. Behind the gap, 0.06 tiles further from the camera, is other page0 geometry (BattleFrontier_BattlePikeCorridor), so the line shows that surface rather than the sky/void.",
+"tri": 196,
+"group_count": 1,
+"partner_map": "26_35",
+"partner_layer": "models",
+"partner_tri": 421,
+"behind": {
+"distance": 0.064,
+"map": "26_35",
+"layer": "page0",
+"tri": 362
+}
+}
+],
+"counts": {
+"26_35": {
+"crack": {
+"CONFIRMED": 8,
+"SUSPECTED": 0,
+"INFO": 0
+},
+"t_junction": {
+"CONFIRMED": 59,
+"SUSPECTED": 0,
+"INFO": 0
+},
+"coplanar": {
+"CONFIRMED": 0,
+"SUSPECTED": 0,
+"INFO": 1
+}
+}
+},
+"vis_counts": {
+"26_35": {
+"CONFIRMED": 2,
+"SUSPECTED": 0,
+"T_JUNCTION": 8
+}
+},
+"holes": [
+{
+"shot": "BattleFrontier_BattlePikeCorridor_00",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+1080
+],
+"gap_px": 855159,
+"home": "26_35",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (855159 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+}
+],
+"unrated": [],
+"seams": [],
+"notes": [],
+"seconds": 0.3
+}

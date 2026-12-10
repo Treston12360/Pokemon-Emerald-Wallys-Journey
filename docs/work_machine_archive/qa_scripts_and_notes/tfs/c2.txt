@@ -1,0 +1,150 @@
+warp 0 0 15 9
+waitfor free 1500
+wait 700
+winshot shots/m0_0_60.png
+wait 30
+warp 0 1 23 37
+waitfor free 1500
+wait 700
+winshot shots/m0_1_61.png
+wait 30
+warp 0 2 24 11
+waitfor free 1500
+wait 700
+winshot shots/m0_2_62.png
+wait 30
+warp 0 3 24 37
+waitfor free 1500
+wait 700
+winshot shots/m0_3_63.png
+wait 30
+warp 0 4 24 12
+waitfor free 1500
+wait 700
+winshot shots/m0_4_64.png
+wait 30
+warp 0 5 39 19
+waitfor free 1500
+wait 700
+winshot shots/m0_5_65.png
+wait 30
+warp 0 6 39 19
+waitfor free 1500
+wait 700
+winshot shots/m0_6_66.png
+wait 30
+warp 0 7 44 37
+waitfor free 1500
+wait 700
+winshot shots/m0_7_67.png
+wait 30
+warp 0 8 24 46
+waitfor free 1500
+wait 700
+winshot shots/m0_8_68.png
+wait 30
+warp 0 9 10 12
+waitfor free 1500
+wait 700
+winshot shots/m0_9_69.png
+wait 30
+warp 0 10 10 12
+waitfor free 1500
+wait 700
+winshot shots/m0_10_70.png
+wait 30
+warp 0 11 10 12
+waitfor free 1500
+wait 700
+winshot shots/m0_11_71.png
+wait 30
+warp 0 12 10 12
+waitfor free 1500
+wait 700
+winshot shots/m0_12_72.png
+wait 30
+warp 0 13 10 8
+waitfor free 1500
+wait 700
+winshot shots/m0_13_73.png
+wait 30
+warp 0 14 10 11
+waitfor free 1500
+wait 700
+winshot shots/m0_14_74.png
+wait 30
+warp 0 15 10 19
+waitfor free 1500
+wait 700
+winshot shots/m0_15_75.png
+wait 30
+warp 0 16 10 12
+waitfor free 1500
+wait 700
+winshot shots/m0_16_76.png
+wait 30
+warp 0 17 33 7
+waitfor free 1500
+wait 700
+winshot shots/m0_17_77.png
+wait 30
+warp 0 18 40 14
+waitfor free 1500
+wait 700
+winshot shots/m0_18_78.png
+wait 30
+warp 0 19 24 46
+waitfor free 1500
+wait 700
+winshot shots/m0_19_79.png
+wait 30
+warp 0 20 24 46
+waitfor free 1500
+wait 700
+winshot shots/m0_20_80.png
+wait 30
+warp 0 21 45 11
+waitfor free 1500
+wait 700
+winshot shots/m0_21_81.png
+wait 30
+warp 0 22 44 12
+waitfor free 1500
+wait 700
+winshot shots/m0_22_82.png
+wait 30
+warp 0 23 44 12
+waitfor free 1500
+wait 700
+winshot shots/m0_23_83.png
+wait 30
+warp 0 24 24 39
+waitfor free 1500
+wait 700
+winshot shots/m0_24_84.png
+wait 30
+warp 0 25 24 49
+waitfor free 1500
+wait 700
+winshot shots/m0_25_85.png
+wait 30
+warp 0 26 24 76
+waitfor free 1500
+wait 700
+winshot shots/m0_26_86.png
+wait 30
+warp 0 27 20 22
+waitfor free 1500
+wait 700
+winshot shots/m0_27_87.png
+wait 30
+warp 0 28 49 12
+waitfor free 1500
+wait 700
+winshot shots/m0_28_88.png
+wait 30
+warp 0 29 24 45
+waitfor free 1500
+wait 700
+winshot shots/m0_29_89.png
+wait 30

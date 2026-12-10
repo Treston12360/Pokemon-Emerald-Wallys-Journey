@@ -1,0 +1,11 @@
+warp 24 22 20 30
+waitfor free 1500
+wait 200
+qastill 1
+wait 4
+winshot shots/top.png
+mvp shots/top.mvp
+qacam 0 26 0
+wait 6
+winshot shots/low.png
+mvp shots/low.mvp

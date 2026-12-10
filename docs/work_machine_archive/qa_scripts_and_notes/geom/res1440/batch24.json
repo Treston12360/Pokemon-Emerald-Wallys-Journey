@@ -1,0 +1,1654 @@
+{
+"batch": 24,
+"version_1080": [
+3
+],
+"pictures_1440": 40,
+"pictures_1080": 40,
+"only_1440": [],
+"only_1080": [],
+"new": [
+{
+"shot": "BattleFrontier_RankingHall_00",
+"kind": "hole",
+"box": [
+1700,
+669,
+1702,
+670
+],
+"gap_px": 2,
+"home": "26_40",
+"samples": [
+{
+"box": [
+1700,
+669,
+1702,
+670
+],
+"samples_per_px": 1,
+"empty_samples": 3,
+"empty_pixels": 3,
+"box_pixels": 6,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 61,
+"centre_px": [
+1694.5,
+663.5
+],
+"border": [
+{
+"source": "26_40.page0",
+"kind": "ground",
+"samples": 36,
+"cells": [
+"18,6",
+"19,5",
+"19,6"
+],
+"heights": [
+-0.07,
+0.0
+]
+}
+],
+"gap": {
+"width": 0.1022,
+"width_512": 52.3,
+"a": {
+"source": "26_40.page0",
+"map": "26_40",
+"layer": "page0",
+"tri": 348,
+"kind": "ground",
+"where": "26_40.page0 cell 18,6",
+"cell": [
+18.67,
+6.33
+],
+"height": 0.0
+},
+"b": {
+"source": "26_40.page0",
+"map": "26_40",
+"layer": "page0",
+"tri": 309,
+"kind": "ground",
+"where": "26_40.page0 cell 19,5",
+"cell": [
+19.33,
+5.59
+],
+"height": -0.072
+},
+"a_open": true,
+"b_open": true,
+"a_point": [
+19.0,
+0.0,
+6.0
+],
+"b_point": [
+19.0,
+-0.072,
+5.928
+],
+"across_line_of_sight": 0.3083,
+"dy": -0.0723,
+"a_point_home": [
+19.0,
+0.0,
+6.0
+],
+"b_point_home": [
+19.0,
+-0.072,
+5.928
+]
+},
+"los_point_home": [
+18.86,
+0.069,
+5.945
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 3 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_40.page0 (ground, cells 18,6 19,5 19,6, height -0.07/0). The gap is inside map 26_40, between its ground and its ground: 26_40.page0 cell 18,6 (ground, triangle 348) and 26_40.page0 cell 19,5 (ground, triangle 309). Their nearest open edges are 0.102 tiles apart (52/512 tile; height difference -0.072), at [19.0, 0.0, 6.0] and [19.0, -0.072, 5.928] (home-map cells x, height, z); across the line of sight through the hole the opening is 0.308 tiles (4.9 texture pixels).",
+"crop": "/home/claude/qa/geom/crops/res1440/b24_BattleFrontier_RankingHall_00_hole_1700_669.png",
+"batch": 24,
+"at_1080": {
+"px": 1270.9,
+"py": 497.6,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1274,
+500,
+1278,
+504
+],
+"game": {
+"sub": 2,
+"empty_samples": 34,
+"samples": 100,
+"pixels_half_empty": 10
+},
+"fine": {
+"sub": 6,
+"empty_samples": 330,
+"samples": 900,
+"pixels_half_empty": 9
+}
+}
+},
+{
+"shot": "BattleFrontier_RankingHall_01",
+"kind": "hole",
+"box": [
+858,
+669,
+859,
+670
+],
+"gap_px": 1,
+"home": "26_40",
+"samples": [
+{
+"box": [
+858,
+669,
+859,
+670
+],
+"samples_per_px": 1,
+"empty_samples": 2,
+"empty_pixels": 2,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 61,
+"centre_px": [
+864.5,
+663.5
+],
+"border": [
+{
+"source": "26_40.page0",
+"kind": "ground",
+"samples": 36,
+"cells": [
+"33,5",
+"33,6",
+"34,6"
+],
+"heights": [
+-0.07,
+0.0
+]
+}
+],
+"gap": {
+"width": 0.1022,
+"width_512": 52.3,
+"a": {
+"source": "26_40.page0",
+"map": "26_40",
+"layer": "page0",
+"tri": 654,
+"kind": "ground",
+"where": "26_40.page0 cell 33,5",
+"cell": [
+33.67,
+5.26
+],
+"height": -0.072
+},
+"b": {
+"source": "26_40.page0",
+"map": "26_40",
+"layer": "page0",
+"tri": 684,
+"kind": "ground",
+"where": "26_40.page0 cell 34,6",
+"cell": [
+34.67,
+6.33
+],
+"height": 0.0
+},
+"a_open": true,
+"b_open": true,
+"a_point": [
+34.0,
+-0.072,
+5.928
+],
+"b_point": [
+34.0,
+0.0,
+6.0
+],
+"across_line_of_sight": 0.2988,
+"dy": 0.0723,
+"a_point_home": [
+34.0,
+-0.072,
+5.928
+],
+"b_point_home": [
+34.0,
+0.0,
+6.0
+]
+},
+"los_point_home": [
+34.08,
+-0.095,
+5.74
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_40.page0 (ground, cells 33,5 33,6 34,6, height -0.07/0). The gap is inside map 26_40, between its ground and its ground: 26_40.page0 cell 33,5 (ground, triangle 654) and 26_40.page0 cell 34,6 (ground, triangle 684). Their nearest open edges are 0.102 tiles apart (52/512 tile; height difference 0.072), at [34.0, -0.072, 5.928] and [34.0, 0.0, 6.0] (home-map cells x, height, z); across the line of sight through the hole the opening is 0.299 tiles (4.8 texture pixels).",
+"crop": "/home/claude/qa/geom/crops/res1440/b24_BattleFrontier_RankingHall_01_hole_858_669.png",
+"batch": 24,
+"at_1080": {
+"px": 648.4,
+"py": 497.6,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+642,
+500,
+646,
+504
+],
+"game": {
+"sub": 2,
+"empty_samples": 44,
+"samples": 100,
+"pixels_half_empty": 13
+},
+"fine": {
+"sub": 6,
+"empty_samples": 426,
+"samples": 900,
+"pixels_half_empty": 12
+}
+}
+},
+{
+"shot": "BattleFrontier_RankingHall_01",
+"kind": "hole",
+"box": [
+589,
+1036,
+590,
+1037
+],
+"gap_px": 1,
+"home": "26_40",
+"samples": [
+{
+"box": [
+589,
+1036,
+590,
+1037
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 115,
+"centre_px": [
+596.5,
+1043.5
+],
+"border": [
+{
+"source": "26_40.page0",
+"kind": "ground",
+"samples": 35,
+"cells": [
+"31,12"
+],
+"heights": [
+-0.07,
+0.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+32.091,
+-0.109,
+12.326
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_40.page0 (ground, cells 31,12, height -0.07/0).",
+"crop": "/home/claude/qa/geom/crops/res1440/b24_BattleFrontier_RankingHall_01_hole_589_1036.png",
+"batch": 24,
+"at_1080": {
+"px": 447.4,
+"py": 782.6,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+440,
+776,
+444,
+779
+],
+"game": {
+"sub": 2,
+"empty_samples": 56,
+"samples": 80,
+"pixels_half_empty": 15
+},
+"fine": {
+"sub": 6,
+"empty_samples": 505,
+"samples": 720,
+"pixels_half_empty": 14
+}
+}
+},
+{
+"shot": "BattleFrontier_RankingHall_01",
+"kind": "hole",
+"box": [
+580,
+1064,
+581,
+1065
+],
+"gap_px": 1,
+"home": "26_40",
+"samples": [
+{
+"box": [
+580,
+1064,
+581,
+1065
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 111,
+"centre_px": [
+587.5,
+1071.5
+],
+"border": [
+{
+"source": "26_40.page0",
+"kind": "ground",
+"samples": 36,
+"cells": [
+"31,12"
+],
+"heights": [
+-0.07,
+0.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+32.087,
+-0.107,
+12.726
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_40.page0 (ground, cells 31,12, height -0.07/0).",
+"crop": "/home/claude/qa/geom/crops/res1440/b24_BattleFrontier_RankingHall_01_hole_580_1064.png",
+"batch": 24,
+"at_1080": {
+"px": 440.6,
+"py": 803.6,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+434,
+797,
+437,
+800
+],
+"game": {
+"sub": 2,
+"empty_samples": 48,
+"samples": 64,
+"pixels_half_empty": 13
+},
+"fine": {
+"sub": 6,
+"empty_samples": 433,
+"samples": 576,
+"pixels_half_empty": 12
+}
+}
+},
+{
+"shot": "BattleFrontier_ReceptionGate_00",
+"kind": "hole",
+"box": [
+782,
+945,
+783,
+947
+],
+"gap_px": 2,
+"home": "26_50",
+"samples": [
+{
+"box": [
+782,
+945,
+783,
+947
+],
+"samples_per_px": 1,
+"empty_samples": 6,
+"empty_pixels": 6,
+"box_pixels": 6,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 210,
+"centre_px": [
+789.5,
+953.5
+],
+"border": [],
+"gap": null,
+"los_point_home": null
+}
+],
+"text": "Nothing is drawn here in the mesh either: 6 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found.",
+"crop": "/home/claude/qa/geom/crops/res1440/b24_BattleFrontier_ReceptionGate_00_hole_782_945.png",
+"batch": 24
+},
+{
+"shot": "BattleFrontier_ScottsHouse_00",
+"kind": "hole",
+"box": [
+1591,
+1036,
+1592,
+1039
+],
+"gap_px": 3,
+"home": "26_46",
+"samples": [
+{
+"box": [
+1591,
+1036,
+1592,
+1039
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 8,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 111,
+"centre_px": [
+1585.5,
+1045.5
+],
+"border": [
+{
+"source": "26_46.models",
+"kind": "model",
+"samples": 20,
+"cells": [
+"6,7"
+],
+"heights": [
+-0.04,
+0.67
+]
+}
+],
+"gap": null,
+"los_point_home": [
+5.942,
+-0.073,
+7.961
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 8 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_46.models (model, cells 6,7, height -0.04/0.67).",
+"crop": "/home/claude/qa/geom/crops/res1440/b24_BattleFrontier_ScottsHouse_00_hole_1591_1036.png",
+"batch": 24,
+"at_1080": {
+"px": 1189.1,
+"py": 784.1,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1192,
+776,
+1195,
+781
+],
+"game": {
+"sub": 2,
+"empty_samples": 51,
+"samples": 96,
+"pixels_half_empty": 14
+},
+"fine": {
+"sub": 6,
+"empty_samples": 461,
+"samples": 864,
+"pixels_half_empty": 12
+}
+}
+},
+{
+"shot": "BattleFrontier_ScottsHouse_00",
+"kind": "hole",
+"box": [
+906,
+424,
+907,
+425
+],
+"gap_px": 1,
+"home": "26_46",
+"samples": [
+{
+"box": [
+906,
+424,
+907,
+425
+],
+"samples_per_px": 1,
+"empty_samples": 2,
+"empty_pixels": 2,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 116,
+"centre_px": [
+900.5,
+418.5
+],
+"border": [
+{
+"source": "26_46.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"0,2",
+"2,2"
+],
+"heights": [
+1.31,
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+-0.069,
+2.022,
+1.999
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_46.models (model, cells 0,2 2,2, height 1.31/1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b24_BattleFrontier_ScottsHouse_00_hole_906_424.png",
+"batch": 24,
+"at_1080": {
+"px": 675.3,
+"py": 313.9,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+678,
+317,
+682,
+320
+],
+"game": {
+"sub": 2,
+"empty_samples": 36,
+"samples": 80,
+"pixels_half_empty": 10
+},
+"fine": {
+"sub": 6,
+"empty_samples": 317,
+"samples": 720,
+"pixels_half_empty": 9
+}
+}
+},
+{
+"shot": "BattleFrontier_ScottsHouse_00",
+"kind": "hole",
+"box": [
+904,
+433,
+905,
+434
+],
+"gap_px": 1,
+"home": "26_46",
+"samples": [
+{
+"box": [
+904,
+433,
+905,
+434
+],
+"samples_per_px": 1,
+"empty_samples": 2,
+"empty_pixels": 2,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 97,
+"centre_px": [
+898.5,
+427.5
+],
+"border": [
+{
+"source": "26_46.models",
+"kind": "model",
+"samples": 33,
+"cells": [
+"0,2",
+"2,2"
+],
+"heights": [
+1.31,
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+-0.068,
+2.021,
+2.153
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_46.models (model, cells 0,2 2,2, height 1.31/1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b24_BattleFrontier_ScottsHouse_00_hole_904_433.png",
+"batch": 24,
+"at_1080": {
+"px": 673.9,
+"py": 320.6,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+677,
+323,
+680,
+327
+],
+"game": {
+"sub": 2,
+"empty_samples": 34,
+"samples": 80,
+"pixels_half_empty": 9
+},
+"fine": {
+"sub": 6,
+"empty_samples": 308,
+"samples": 720,
+"pixels_half_empty": 8
+}
+}
+},
+{
+"shot": "BattleFrontier_ScottsHouse_00",
+"kind": "hole",
+"box": [
+898,
+459,
+899,
+460
+],
+"gap_px": 1,
+"home": "26_46",
+"samples": [
+{
+"box": [
+898,
+459,
+899,
+460
+],
+"samples_per_px": 1,
+"empty_samples": 2,
+"empty_pixels": 2,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 97,
+"centre_px": [
+892.5,
+453.5
+],
+"border": [
+{
+"source": "26_46.models",
+"kind": "model",
+"samples": 33,
+"cells": [
+"0,2"
+],
+"heights": [
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+-0.067,
+2.021,
+2.591
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_46.models (model, cells 0,2, height 1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b24_BattleFrontier_ScottsHouse_00_hole_898_459.png",
+"batch": 24,
+"at_1080": {
+"px": 669.4,
+"py": 340.1,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+672,
+343,
+676,
+346
+],
+"game": {
+"sub": 2,
+"empty_samples": 36,
+"samples": 80,
+"pixels_half_empty": 10
+},
+"fine": {
+"sub": 6,
+"empty_samples": 321,
+"samples": 720,
+"pixels_half_empty": 9
+}
+}
+},
+{
+"shot": "BattleFrontier_ScottsHouse_00",
+"kind": "hole",
+"box": [
+892,
+485,
+893,
+486
+],
+"gap_px": 1,
+"home": "26_46",
+"samples": [
+{
+"box": [
+892,
+485,
+893,
+486
+],
+"samples_per_px": 1,
+"empty_samples": 2,
+"empty_pixels": 2,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 97,
+"centre_px": [
+886.5,
+479.5
+],
+"border": [
+{
+"source": "26_46.models",
+"kind": "model",
+"samples": 33,
+"cells": [
+"0,2",
+"0,3"
+],
+"heights": [
+0.67,
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+-0.066,
+2.02,
+3.017
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_46.models (model, cells 0,2 0,3, height 0.67/1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b24_BattleFrontier_ScottsHouse_00_hole_892_485.png",
+"batch": 24,
+"at_1080": {
+"px": 664.9,
+"py": 359.7,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+668,
+362,
+671,
+366
+],
+"game": {
+"sub": 2,
+"empty_samples": 35,
+"samples": 80,
+"pixels_half_empty": 9
+},
+"fine": {
+"sub": 6,
+"empty_samples": 313,
+"samples": 720,
+"pixels_half_empty": 9
+}
+}
+},
+{
+"shot": "BattleFrontier_ScottsHouse_00",
+"kind": "hole",
+"box": [
+858,
+961,
+859,
+962
+],
+"gap_px": 1,
+"home": "26_46",
+"samples": [
+{
+"box": [
+858,
+961,
+859,
+962
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 111,
+"centre_px": [
+865.5,
+968.5
+],
+"border": [
+{
+"source": "26_46.models",
+"kind": "model",
+"samples": 32,
+"cells": [
+"0,7"
+],
+"heights": [
+-0.04,
+-0.02,
+0.67
+]
+}
+],
+"gap": null,
+"los_point_home": [
+0.067,
+-0.079,
+7.107
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_46.models (model, cells 0,7, height -0.04/-0.02/0.67).",
+"crop": "/home/claude/qa/geom/crops/res1440/b24_BattleFrontier_ScottsHouse_00_hole_858_961.png",
+"batch": 24,
+"at_1080": {
+"px": 649.1,
+"py": 726.3,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+642,
+719,
+646,
+723
+],
+"game": {
+"sub": 2,
+"empty_samples": 68,
+"samples": 100,
+"pixels_half_empty": 18
+},
+"fine": {
+"sub": 6,
+"empty_samples": 614,
+"samples": 900,
+"pixels_half_empty": 17
+}
+}
+},
+{
+"shot": "TrainerHill_4F_01",
+"kind": "hole",
+"box": [
+1850,
+790,
+1851,
+791
+],
+"gap_px": 1,
+"home": "26_64",
+"samples": [
+{
+"box": [
+1850,
+790,
+1851,
+791
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 108,
+"centre_px": [
+1857.5,
+784.5
+],
+"border": [
+{
+"source": "26_64.page0",
+"kind": "ground",
+"samples": 36,
+"cells": [
+"14,14"
+],
+"heights": [
+0.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+15.091,
+0.035,
+14.186
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_64.page0 (ground, cells 14,14, height 0).",
+"crop": "/home/claude/qa/geom/crops/res1440/b24_TrainerHill_4F_01_hole_1850_790.png",
+"batch": 24,
+"at_1080": {
+"px": 1393.1,
+"py": 588.3,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1386,
+591,
+1390,
+595
+],
+"game": {
+"sub": 2,
+"empty_samples": 64,
+"samples": 100,
+"pixels_half_empty": 17
+},
+"fine": {
+"sub": 6,
+"empty_samples": 583,
+"samples": 900,
+"pixels_half_empty": 17
+}
+}
+}
+],
+"gone": [
+{
+"shot": "BattleFrontier_BattlePikeRoomWildMons_01",
+"kind": "hole",
+"box_1080": [
+1246,
+186,
+1247,
+188
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 6 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_39.models (model, cells 9,6 9,7, height 1.33/2.67).",
+"crop_1080": "/home/claude/qa/geom/crops/b24_BattleFrontier_BattlePikeRoomWildMons_01_hole_1246_186.png"
+},
+{
+"shot": "BattleFrontier_ScottsHouse_00",
+"kind": "hole",
+"box_1080": [
+644,
+471,
+645,
+473
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 3 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_46.models (model, cells 0,4 0,5, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b24_BattleFrontier_ScottsHouse_00_hole_644_471.png"
+},
+{
+"shot": "BattleFrontier_ScottsHouse_00",
+"kind": "hole",
+"box_1080": [
+642,
+480,
+643,
+482
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 3 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_46.models (model, cells 0,4 0,5, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b24_BattleFrontier_ScottsHouse_00_hole_642_480.png"
+},
+{
+"shot": "BattleFrontier_ScottsHouse_00",
+"kind": "hole",
+"box_1080": [
+641,
+484,
+642,
+486
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 3 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_46.models (model, cells 0,5, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b24_BattleFrontier_ScottsHouse_00_hole_641_484.png"
+},
+{
+"shot": "BattleFrontier_ScottsHouse_00",
+"kind": "hole",
+"box_1080": [
+639,
+493,
+640,
+495
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 3 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_46.models (model, cells 0,5, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b24_BattleFrontier_ScottsHouse_00_hole_639_493.png"
+},
+{
+"shot": "BattleFrontier_ScottsHouse_00",
+"kind": "hole",
+"box_1080": [
+636,
+759,
+637,
+761
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 6 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_46.models (model, cells 0,7, height -0.04/-0.02/0.67).",
+"crop_1080": "/home/claude/qa/geom/crops/b24_BattleFrontier_ScottsHouse_00_hole_636_759.png"
+},
+{
+"shot": "BattleFrontier_ScottsHouse_00",
+"kind": "hole",
+"box_1080": [
+635,
+764,
+636,
+766
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 6 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_46.models (model, cells 0,7, height -0.04/-0.02/0.67).",
+"crop_1080": "/home/claude/qa/geom/crops/b24_BattleFrontier_ScottsHouse_00_hole_635_764.png"
+},
+{
+"shot": "BattleFrontier_ScottsHouse_00",
+"kind": "hole",
+"box_1080": [
+1184,
+716,
+1185,
+717
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_46.models (model, cells 6,6 6,7, height -0.04/-0.02/0.67/1.33); 26_46.page0 (ground, cells 5,6, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b24_BattleFrontier_ScottsHouse_00_hole_1184_716.png"
+},
+{
+"shot": "BattleFrontier_ScottsHouse_00",
+"kind": "hole",
+"box_1080": [
+650,
+446,
+651,
+447
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_46.models (model, cells 0,4, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b24_BattleFrontier_ScottsHouse_00_hole_650_446.png"
+},
+{
+"shot": "BattleFrontier_ScottsHouse_00",
+"kind": "hole",
+"box_1080": [
+647,
+459,
+648,
+460
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_46.models (model, cells 0,4 0,5, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b24_BattleFrontier_ScottsHouse_00_hole_647_459.png"
+},
+{
+"shot": "BattleFrontier_ScottsHouse_00",
+"kind": "hole",
+"box_1080": [
+638,
+498,
+639,
+499
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_46.models (model, cells 0,5, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b24_BattleFrontier_ScottsHouse_00_hole_638_498.png"
+},
+{
+"shot": "TrainerHill_1F_01",
+"kind": "hole",
+"box_1080": [
+842,
+181,
+843,
+182
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_61.page0 (ground, cells 6,1 6,4, height 0.33/2).",
+"crop_1080": "/home/claude/qa/geom/crops/b24_TrainerHill_1F_01_hole_842_181.png"
+},
+{
+"shot": "TrainerHill_2F_00",
+"kind": "hole",
+"box_1080": [
+1390,
+597,
+1391,
+598
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_62.page0 (ground, cells 14,8, height 0/0.27/0.41).",
+"crop_1080": "/home/claude/qa/geom/crops/b24_TrainerHill_2F_00_hole_1390_597.png"
+},
+{
+"shot": "TrainerHill_2F_01",
+"kind": "hole",
+"box_1080": [
+1390,
+597,
+1391,
+598
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_62.page0 (ground, cells 14,14, height 0/0.27/0.41).",
+"crop_1080": "/home/claude/qa/geom/crops/b24_TrainerHill_2F_01_hole_1390_597.png"
+},
+{
+"shot": "TrainerHill_2F_01",
+"kind": "hole",
+"box_1080": [
+842,
+181,
+843,
+182
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_62.page0 (ground, cells 6,1 6,4, height 0.33/2).",
+"crop_1080": "/home/claude/qa/geom/crops/b24_TrainerHill_2F_01_hole_842_181.png"
+},
+{
+"shot": "TrainerHill_3F_01",
+"kind": "hole",
+"box_1080": [
+842,
+181,
+843,
+182
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_63.page0 (ground, cells 6,1 6,4, height 0.33/2).",
+"crop_1080": "/home/claude/qa/geom/crops/b24_TrainerHill_3F_01_hole_842_181.png"
+},
+{
+"shot": "TrainerHill_4F_00",
+"kind": "hole",
+"box_1080": [
+1400,
+636,
+1401,
+637
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_64.page0 (ground, cells 14,9, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b24_TrainerHill_4F_00_hole_1400_636.png"
+},
+{
+"shot": "TrainerHill_4F_00",
+"kind": "hole",
+"box_1080": [
+1398,
+629,
+1399,
+630
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_64.page0 (ground, cells 14,8 14,9, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b24_TrainerHill_4F_00_hole_1398_629.png"
+},
+{
+"shot": "TrainerHill_4F_00",
+"kind": "hole",
+"box_1080": [
+1390,
+597,
+1391,
+598
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_64.page0 (ground, cells 14,8, height 0/0.27/0.41).",
+"crop_1080": "/home/claude/qa/geom/crops/b24_TrainerHill_4F_00_hole_1390_597.png"
+},
+{
+"shot": "TrainerHill_4F_01",
+"kind": "hole",
+"box_1080": [
+1400,
+636,
+1401,
+637
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_64.page0 (ground, cells 14,15, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b24_TrainerHill_4F_01_hole_1400_636.png"
+},
+{
+"shot": "TrainerHill_4F_01",
+"kind": "hole",
+"box_1080": [
+1398,
+629,
+1399,
+630
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_64.page0 (ground, cells 14,14 14,15, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b24_TrainerHill_4F_01_hole_1398_629.png"
+},
+{
+"shot": "TrainerHill_4F_01",
+"kind": "hole",
+"box_1080": [
+1396,
+622,
+1397,
+623
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_64.page0 (ground, cells 14,14 14,15, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b24_TrainerHill_4F_01_hole_1396_622.png"
+},
+{
+"shot": "TrainerHill_4F_01",
+"kind": "hole",
+"box_1080": [
+1384,
+580,
+1385,
+581
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_64.page0 (ground, cells 14,13 14,14, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b24_TrainerHill_4F_01_hole_1384_580.png"
+},
+{
+"shot": "TrainerHill_4F_01",
+"kind": "hole",
+"box_1080": [
+1382,
+573,
+1383,
+574
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_64.page0 (ground, cells 14,13, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b24_TrainerHill_4F_01_hole_1382_573.png"
+},
+{
+"shot": "TrainerHill_4F_01",
+"kind": "hole",
+"box_1080": [
+1380,
+566,
+1381,
+567
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_64.page0 (ground, cells 14,13, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b24_TrainerHill_4F_01_hole_1380_566.png"
+},
+{
+"shot": "TrainerHill_4F_01",
+"kind": "hole",
+"box_1080": [
+1378,
+559,
+1379,
+560
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_64.page0 (ground, cells 14,13, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b24_TrainerHill_4F_01_hole_1378_559.png"
+},
+{
+"shot": "TrainerHill_4F_01",
+"kind": "hole",
+"box_1080": [
+842,
+181,
+843,
+182
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_64.page0 (ground, cells 6,1 6,4, height 0.33/2).",
+"crop_1080": "/home/claude/qa/geom/crops/b24_TrainerHill_4F_01_hole_842_181.png"
+},
+{
+"shot": "TrainerHill_Entrance_01",
+"kind": "hole",
+"box_1080": [
+1105,
+222,
+1106,
+224
+],
+"px_1080": 2,
+"mesh_1080": "covered",
+"text_1080": "The mesh dump covers this spot, even at 64 samples a pixel (belt ground, belt (far ground ring) at home-map cell 12,-1): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop_1080": "/home/claude/qa/geom/crops/b24_TrainerHill_Entrance_01_hole_1105_222.png"
+},
+{
+"shot": "TrainerHill_Entrance_01",
+"kind": "hole",
+"box_1080": [
+1106,
+231,
+1107,
+232
+],
+"px_1080": 1,
+"mesh_1080": "covered",
+"text_1080": "The mesh dump covers this spot, even at 64 samples a pixel (belt ground, belt (far ground ring) at home-map cell 12,-1): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop_1080": "/home/claude/qa/geom/crops/b24_TrainerHill_Entrance_01_hole_1106_231.png"
+}
+],
+"matched": [
+{
+"shot": "BattleFrontier_RankingHall_00",
+"kind": "hole",
+"box": [
+1796,
+576,
+1827,
+578
+],
+"px": 32,
+"px_1080": [
+1
+]
+},
+{
+"shot": "BattleFrontier_RankingHall_01",
+"kind": "hole",
+"box": [
+732,
+575,
+766,
+578
+],
+"px": 36,
+"px_1080": [
+1
+]
+},
+{
+"shot": "BattleFrontier_ReceptionGate_00",
+"kind": "hole",
+"box": [
+1667,
+521,
+1669,
+522
+],
+"px": 2,
+"px_1080": [
+1
+]
+},
+{
+"shot": "BattleFrontier_ReceptionGate_00",
+"kind": "hole",
+"box": [
+892,
+521,
+893,
+522
+],
+"px": 1,
+"px_1080": [
+1,
+1
+]
+},
+{
+"shot": "BattleFrontier_ScottsHouse_00",
+"kind": "hole",
+"box": [
+850,
+1002,
+851,
+1004
+],
+"px": 2,
+"px_1080": [
+1,
+1
+]
+},
+{
+"shot": "TrainerHill_1F_01",
+"kind": "hole",
+"box": [
+1112,
+242,
+1113,
+243
+],
+"px": 1,
+"px_1080": [
+2
+]
+},
+{
+"shot": "TrainerHill_2F_00",
+"kind": "hole",
+"box": [
+1931,
+1068,
+1932,
+1070
+],
+"px": 2,
+"px_1080": [
+1
+]
+},
+{
+"shot": "TrainerHill_2F_01",
+"kind": "hole",
+"box": [
+1931,
+1068,
+1932,
+1070
+],
+"px": 2,
+"px_1080": [
+1
+]
+},
+{
+"shot": "TrainerHill_2F_01",
+"kind": "hole",
+"box": [
+1112,
+242,
+1113,
+243
+],
+"px": 1,
+"px_1080": [
+2
+]
+},
+{
+"shot": "TrainerHill_3F_01",
+"kind": "hole",
+"box": [
+1112,
+242,
+1113,
+243
+],
+"px": 1,
+"px_1080": [
+2
+]
+},
+{
+"shot": "TrainerHill_4F_01",
+"kind": "hole",
+"box": [
+1858,
+818,
+1859,
+819
+],
+"px": 1,
+"px_1080": [
+1,
+1
+]
+},
+{
+"shot": "TrainerHill_4F_01",
+"kind": "hole",
+"box": [
+1854,
+804,
+1855,
+805
+],
+"px": 1,
+"px_1080": [
+1
+]
+},
+{
+"shot": "TrainerHill_4F_01",
+"kind": "hole",
+"box": [
+1112,
+242,
+1113,
+243
+],
+"px": 1,
+"px_1080": [
+2
+]
+},
+{
+"shot": "TrainerHill_Entrance_01",
+"kind": "hole",
+"box": [
+1476,
+318,
+1477,
+319
+],
+"px": 1,
+"px_1080": [
+1
+]
+}
+],
+"notes": [],
+"scale": 1.3333333333333333
+}

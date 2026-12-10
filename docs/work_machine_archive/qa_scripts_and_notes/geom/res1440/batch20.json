@@ -1,0 +1,94 @@
+{
+"batch": 20,
+"version_1080": [
+3
+],
+"pictures_1440": 40,
+"pictures_1080": 40,
+"only_1440": [],
+"only_1080": [],
+"new": [],
+"gone": [
+{
+"shot": "ArtisanCave_B1F_03",
+"kind": "hole",
+"box_1080": [
+189,
+673,
+259,
+798
+],
+"px_1080": 1471,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 91 of the 91 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 24_99.page0 (ground, cells 17,24 17,25, height 1.65/1.69/1.88/1.96). The gap is inside map 24_99, between its ground and its ground: 24_99.page0 cell 17,25 (ground, triangle 16409) and 24_99.page0 cell 17,24 (ground, triangle 16251). Their nearest open edges are 0.210 tiles apart (108/512 tile; height difference 0.128), at [17.0, 2.0, 25.25] and [17.0, 2.128, 25.083] (home-map cells x, height, z); across the line of sight through the hole the opening is 0.679 tiles (10.9 texture pixels). Checked at 3 points along the area: nearest edges 0.210 (openin",
+"crop_1080": "/home/claude/qa/geom/crops/b20_ArtisanCave_B1F_03_hole_189_673.png",
+"at_1440": {
+"empty_samples": 7803,
+"samples": 35391,
+"belt": true,
+"belt_from": "1440",
+"picture_kept": true
+}
+},
+{
+"shot": "ArtisanCave_B1F_03",
+"kind": "edge_area",
+"box_1080": [
+1919,
+853,
+1920,
+854
+],
+"px_1080": 1,
+"mesh_1080": "covered",
+"text_1080": "The mesh dump covers this spot, even at 64 samples a pixel (belt ground, belt (far ground ring) at home-map cell 44,32): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop_1080": "/home/claude/qa/geom/crops/b20_ArtisanCave_B1F_03_edge_area_1919_853.png"
+}
+],
+"matched": [
+{
+"shot": "ArtisanCave_B1F_04",
+"kind": "edge_area",
+"box": [
+2517,
+0,
+2560,
+39
+],
+"px": 1038,
+"px_1080": [
+595
+]
+},
+{
+"shot": "ArtisanCave_B1F_05",
+"kind": "edge_area",
+"box": [
+0,
+0,
+170,
+184
+],
+"px": 15682,
+"px_1080": [
+8834
+]
+},
+{
+"shot": "ArtisanCave_B1F_07",
+"kind": "edge_area",
+"box": [
+0,
+0,
+31,
+27
+],
+"px": 520,
+"px_1080": [
+295
+]
+}
+],
+"notes": [],
+"scale": 1.3333333333333333
+}

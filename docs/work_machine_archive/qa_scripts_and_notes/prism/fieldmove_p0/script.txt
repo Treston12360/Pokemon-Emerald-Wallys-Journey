@@ -1,0 +1,60 @@
+wait 200
+press A 3
+wait 120
+press A 3
+wait 120
+press A 3
+wait 200
+press A 3
+wait 300
+press A 3
+wait 560
+ff 6
+warp 0 32 30 16
+waitfor free 1500
+wait 30
+ff 0
+fieldmove
+wait 6
+winshot shots/f01.png
+wait 6
+winshot shots/f02.png
+wait 6
+winshot shots/f03.png
+wait 6
+winshot shots/f04.png
+wait 6
+winshot shots/f05.png
+wait 6
+winshot shots/f06.png
+wait 6
+winshot shots/f07.png
+wait 6
+winshot shots/f08.png
+wait 6
+winshot shots/f09.png
+wait 6
+winshot shots/f10.png
+wait 6
+winshot shots/f11.png
+wait 6
+winshot shots/f12.png
+wait 6
+winshot shots/f13.png
+wait 6
+winshot shots/f14.png
+wait 6
+winshot shots/f15.png
+wait 6
+winshot shots/f16.png
+wait 6
+winshot shots/f17.png
+wait 6
+winshot shots/f18.png
+wait 6
+winshot shots/f19.png
+wait 6
+winshot shots/f20.png
+wait 60
+wait 60
+quit

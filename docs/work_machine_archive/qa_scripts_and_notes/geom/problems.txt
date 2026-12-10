@@ -1,0 +1,2 @@
+batch 23: the 24 Battle Frontier rooms 26_15-26_38 were missing from its dump; re-run one room per game run (res1080_frontier, results frontier.json/.md): 22 checked; Battle Tower Multi Partner Room (26_15, black picture) and Battle Pike Room Normal (26_37, no picture) hang without a challenge and are not in the dump: not checked.
+batch 16 and 19: one picture each with a camera file cut short (MagmaHideout_2F_2R_00.mvp; batch 00 LilycoveCity_04.mvp): skipped.

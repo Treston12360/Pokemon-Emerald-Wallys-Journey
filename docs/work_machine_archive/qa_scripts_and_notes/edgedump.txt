@@ -1,0 +1,5 @@
+warp 0 30 30 65
+waitfor free 1500
+wait 300
+winshot shots/r115_edge.png
+wait 120

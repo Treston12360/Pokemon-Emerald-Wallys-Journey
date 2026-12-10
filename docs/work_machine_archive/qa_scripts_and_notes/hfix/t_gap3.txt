@@ -1,0 +1,52 @@
+warp 0 28 49 12
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/Route113.png
+fxkey 7
+wait 8
+winshot shots/Route113.gap.png
+fxkey 7
+wait 4
+qastill 0
+wait 10
+warp 26 1 24 19
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/SafariZone_North.png
+fxkey 7
+wait 8
+winshot shots/SafariZone_North.gap.png
+fxkey 7
+wait 4
+qastill 0
+wait 10
+warp 26 3 16 19
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/SafariZone_South.png
+fxkey 7
+wait 8
+winshot shots/SafariZone_South.gap.png
+fxkey 7
+wait 4
+qastill 0
+wait 10
+warp 0 26 24 76
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/Route111.png
+fxkey 7
+wait 8
+winshot shots/Route111.gap.png
+fxkey 7
+wait 4
+qastill 0
+wait 10

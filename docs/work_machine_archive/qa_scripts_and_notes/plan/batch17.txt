@@ -1,0 +1,480 @@
+warp 24 35 5 7
+waitfor free 1500
+wait 240
+winshot shots/SeafloorCavern_Room8_00.png
+objcount SeafloorCavern_Room8_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SeafloorCavern_Room8_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 36 13 6
+waitfor free 1500
+wait 240
+winshot shots/SeafloorCavern_Room9_00.png
+objcount SeafloorCavern_Room9_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SeafloorCavern_Room9_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 36 13 23
+waitfor free 1500
+wait 240
+winshot shots/SeafloorCavern_Room9_01.png
+objcount SeafloorCavern_Room9_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/SeafloorCavern_Room9_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 36 13 38
+waitfor free 1500
+wait 240
+winshot shots/SeafloorCavern_Room9_02.png
+objcount SeafloorCavern_Room9_02
+wait 40
+fxkey 7
+wait 8
+winshot shots/SeafloorCavern_Room9_02.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 37 9 7
+waitfor free 1500
+wait 240
+winshot shots/CaveOfOrigin_Entrance_00.png
+objcount CaveOfOrigin_Entrance_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/CaveOfOrigin_Entrance_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 37 9 18
+waitfor free 1500
+wait 240
+winshot shots/CaveOfOrigin_Entrance_01.png
+objcount CaveOfOrigin_Entrance_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/CaveOfOrigin_Entrance_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 38 11 7
+waitfor free 1500
+wait 240
+winshot shots/CaveOfOrigin_1F_00.png
+objcount CaveOfOrigin_1F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/CaveOfOrigin_1F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 38 11 15
+waitfor free 1500
+wait 240
+winshot shots/CaveOfOrigin_1F_01.png
+objcount CaveOfOrigin_1F_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/CaveOfOrigin_1F_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 42 9 7
+waitfor free 1500
+wait 240
+winshot shots/CaveOfOrigin_B1F_00.png
+objcount CaveOfOrigin_B1F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/CaveOfOrigin_B1F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 42 9 11
+waitfor free 1500
+wait 240
+winshot shots/CaveOfOrigin_B1F_01.png
+objcount CaveOfOrigin_B1F_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/CaveOfOrigin_B1F_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 43 15 13
+waitfor free 1500
+wait 240
+winshot shots/VictoryRoad_1F_00.png
+objcount VictoryRoad_1F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/VictoryRoad_1F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 43 30 7
+waitfor free 1500
+wait 240
+winshot shots/VictoryRoad_1F_01.png
+objcount VictoryRoad_1F_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/VictoryRoad_1F_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 43 15 22
+waitfor free 1500
+wait 240
+winshot shots/VictoryRoad_1F_02.png
+objcount VictoryRoad_1F_02
+wait 40
+fxkey 7
+wait 8
+winshot shots/VictoryRoad_1F_02.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 43 30 22
+waitfor free 1500
+wait 240
+winshot shots/VictoryRoad_1F_03.png
+objcount VictoryRoad_1F_03
+wait 40
+fxkey 7
+wait 8
+winshot shots/VictoryRoad_1F_03.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 43 15 37
+waitfor free 1500
+wait 240
+winshot shots/VictoryRoad_1F_04.png
+objcount VictoryRoad_1F_04
+wait 40
+fxkey 7
+wait 8
+winshot shots/VictoryRoad_1F_04.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 43 30 37
+waitfor free 1500
+wait 240
+winshot shots/VictoryRoad_1F_05.png
+objcount VictoryRoad_1F_05
+wait 40
+fxkey 7
+wait 8
+winshot shots/VictoryRoad_1F_05.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 44 15 7
+waitfor free 1500
+wait 240
+winshot shots/VictoryRoad_B1F_00.png
+objcount VictoryRoad_B1F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/VictoryRoad_B1F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 44 30 8
+waitfor free 1500
+wait 240
+winshot shots/VictoryRoad_B1F_01.png
+objcount VictoryRoad_B1F_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/VictoryRoad_B1F_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 44 15 23
+waitfor free 1500
+wait 240
+winshot shots/VictoryRoad_B1F_02.png
+objcount VictoryRoad_B1F_02
+wait 40
+fxkey 7
+wait 8
+winshot shots/VictoryRoad_B1F_02.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 44 30 25
+waitfor free 1500
+wait 240
+winshot shots/VictoryRoad_B1F_03.png
+objcount VictoryRoad_B1F_03
+wait 40
+fxkey 7
+wait 8
+winshot shots/VictoryRoad_B1F_03.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 45 15 7
+waitfor free 1500
+wait 240
+winshot shots/VictoryRoad_B2F_00.png
+objcount VictoryRoad_B2F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/VictoryRoad_B2F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 45 29 7
+waitfor free 1500
+wait 240
+winshot shots/VictoryRoad_B2F_01.png
+objcount VictoryRoad_B2F_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/VictoryRoad_B2F_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 45 15 23
+waitfor free 1500
+wait 240
+winshot shots/VictoryRoad_B2F_02.png
+objcount VictoryRoad_B2F_02
+wait 40
+fxkey 7
+wait 8
+winshot shots/VictoryRoad_B2F_02.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 45 32 23
+waitfor free 1500
+wait 240
+winshot shots/VictoryRoad_B2F_03.png
+objcount VictoryRoad_B2F_03
+wait 40
+fxkey 7
+wait 8
+winshot shots/VictoryRoad_B2F_03.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 46 15 9
+waitfor free 1500
+wait 240
+winshot shots/ShoalCave_LowTideEntranceRoom_00.png
+objcount ShoalCave_LowTideEntranceRoom_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/ShoalCave_LowTideEntranceRoom_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 46 19 7
+waitfor free 1500
+wait 240
+winshot shots/ShoalCave_LowTideEntranceRoom_01.png
+objcount ShoalCave_LowTideEntranceRoom_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/ShoalCave_LowTideEntranceRoom_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 46 15 27
+waitfor free 1500
+wait 240
+winshot shots/ShoalCave_LowTideEntranceRoom_02.png
+objcount ShoalCave_LowTideEntranceRoom_02
+wait 40
+fxkey 7
+wait 8
+winshot shots/ShoalCave_LowTideEntranceRoom_02.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 46 19 27
+waitfor free 1500
+wait 240
+winshot shots/ShoalCave_LowTideEntranceRoom_03.png
+objcount ShoalCave_LowTideEntranceRoom_03
+wait 40
+fxkey 7
+wait 8
+winshot shots/ShoalCave_LowTideEntranceRoom_03.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 47 15 7
+waitfor free 1500
+wait 240
+winshot shots/ShoalCave_LowTideInnerRoom_00.png
+objcount ShoalCave_LowTideInnerRoom_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/ShoalCave_LowTideInnerRoom_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 47 30 7
+waitfor free 1500
+wait 240
+winshot shots/ShoalCave_LowTideInnerRoom_01.png
+objcount ShoalCave_LowTideInnerRoom_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/ShoalCave_LowTideInnerRoom_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 47 15 19
+waitfor free 1500
+wait 240
+winshot shots/ShoalCave_LowTideInnerRoom_02.png
+objcount ShoalCave_LowTideInnerRoom_02
+wait 40
+fxkey 7
+wait 8
+winshot shots/ShoalCave_LowTideInnerRoom_02.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 47 30 19
+waitfor free 1500
+wait 240
+winshot shots/ShoalCave_LowTideInnerRoom_03.png
+objcount ShoalCave_LowTideInnerRoom_03
+wait 40
+fxkey 7
+wait 8
+winshot shots/ShoalCave_LowTideInnerRoom_03.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 47 15 30
+waitfor free 1500
+wait 240
+winshot shots/ShoalCave_LowTideInnerRoom_04.png
+objcount ShoalCave_LowTideInnerRoom_04
+wait 40
+fxkey 7
+wait 8
+winshot shots/ShoalCave_LowTideInnerRoom_04.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 47 30 29
+waitfor free 1500
+wait 240
+winshot shots/ShoalCave_LowTideInnerRoom_05.png
+objcount ShoalCave_LowTideInnerRoom_05
+wait 40
+fxkey 7
+wait 8
+winshot shots/ShoalCave_LowTideInnerRoom_05.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 48 10 6
+waitfor free 1500
+wait 240
+winshot shots/ShoalCave_LowTideStairsRoom_00.png
+objcount ShoalCave_LowTideStairsRoom_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/ShoalCave_LowTideStairsRoom_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 49 15 6
+waitfor free 1500
+wait 240
+winshot shots/ShoalCave_LowTideLowerRoom_00.png
+objcount ShoalCave_LowTideLowerRoom_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/ShoalCave_LowTideLowerRoom_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 50 15 7
+waitfor free 1500
+wait 240
+winshot shots/ShoalCave_HighTideEntranceRoom_00.png
+objcount ShoalCave_HighTideEntranceRoom_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/ShoalCave_HighTideEntranceRoom_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 50 19 7
+waitfor free 1500
+wait 240
+winshot shots/ShoalCave_HighTideEntranceRoom_01.png
+objcount ShoalCave_HighTideEntranceRoom_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/ShoalCave_HighTideEntranceRoom_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 50 15 27
+waitfor free 1500
+wait 240
+winshot shots/ShoalCave_HighTideEntranceRoom_02.png
+objcount ShoalCave_HighTideEntranceRoom_02
+wait 40
+fxkey 7
+wait 8
+winshot shots/ShoalCave_HighTideEntranceRoom_02.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 50 19 27
+waitfor free 1500
+wait 240
+winshot shots/ShoalCave_HighTideEntranceRoom_03.png
+objcount ShoalCave_HighTideEntranceRoom_03
+wait 40
+fxkey 7
+wait 8
+winshot shots/ShoalCave_HighTideEntranceRoom_03.gap.png
+wait 40
+fxkey 7
+wait 20

@@ -1,0 +1,6 @@
+warp 24 22 6 12
+waitfor free 1500
+wait 200
+qastill 1
+wait 4
+winshot shots/nw.png

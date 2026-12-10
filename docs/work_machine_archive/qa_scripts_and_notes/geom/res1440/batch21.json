@@ -1,0 +1,371 @@
+{
+"batch": 21,
+"version_1080": [
+3
+],
+"pictures_1440": 38,
+"pictures_1080": 38,
+"only_1440": [],
+"only_1080": [],
+"new": [
+{
+"shot": "SafariZone_South_01",
+"kind": "hole",
+"box": [
+1310,
+551,
+1312,
+565
+],
+"gap_px": 17,
+"home": "26_3",
+"samples": [
+{
+"box": [
+1310,
+551,
+1312,
+565
+],
+"samples_per_px": 1,
+"empty_samples": 27,
+"empty_pixels": 27,
+"box_pixels": 45,
+"verdict": "empty",
+"touches_window_edge": false,
+"comp_samples": 28,
+"centre_px": [
+1310.5,
+550.5
+],
+"border": [
+{
+"source": "26_3.page0",
+"kind": "ground",
+"samples": 38,
+"cells": [
+"24,2",
+"24,3",
+"25,3",
+"25,4"
+],
+"heights": [
+-0.07,
+0.0,
+1.0
+]
+}
+],
+"gap": {
+"width": 1.3133,
+"width_512": 672.4,
+"a": {
+"source": "26_3.page0",
+"map": "26_3",
+"layer": "page0",
+"tri": 1095,
+"kind": "ground",
+"where": "26_3.page0 cell 24,3",
+"cell": [
+24.33,
+3.67
+],
+"height": 1.0
+},
+"b": {
+"source": "26_3.page0",
+"map": "26_3",
+"layer": "page0",
+"tri": 1074,
+"kind": "ground",
+"where": "26_3.page0 cell 24,2",
+"cell": [
+24.67,
+2.26
+],
+"height": -0.072
+},
+"a_open": true,
+"b_open": true,
+"a_point": [
+24.0,
+1.0,
+3.0
+],
+"b_point": [
+24.536,
+-0.072,
+2.464
+],
+"across_line_of_sight": 1.8338,
+"dy": -1.0723,
+"a_point_home": [
+24.0,
+1.0,
+3.0
+],
+"b_point_home": [
+24.536,
+-0.072,
+2.464
+]
+},
+"los_point_home": [
+24.985,
+0.999,
+4.0
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 27 of the 45 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_3.page0 (ground, cells 24,2 24,3 25,3 25,4, height -0.07/0/1). The gap is inside map 26_3, between its ground and its ground: 26_3.page0 cell 24,3 (ground, triangle 1095) and 26_3.page0 cell 24,2 (ground, triangle 1074). Their nearest open edges are 1.313 tiles apart (672/512 tile; height difference -1.072), at [24.0, 1.0, 3.0] and [24.536, -0.072, 2.464] (home-map cells x, height, z); across the line of sight through the hole the opening is 1.834 tiles (29.3 texture pixels).",
+"crop": "/home/claude/qa/geom/crops/res1440/b21_SafariZone_South_01_hole_1310_551.png",
+"batch": 21,
+"at_1080": {
+"px": 982.9,
+"py": 412.9,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+981,
+412,
+985,
+425
+],
+"game": {
+"sub": 2,
+"empty_samples": 49,
+"samples": 280,
+"pixels_half_empty": 22
+},
+"fine": {
+"sub": 6,
+"empty_samples": 447,
+"samples": 2520,
+"pixels_half_empty": 17
+}
+}
+},
+{
+"shot": "SafariZone_South_01",
+"kind": "hole",
+"box": [
+1214,
+49,
+1219,
+53
+],
+"gap_px": 13,
+"home": "26_3",
+"samples": [
+{
+"box": [
+1214,
+49,
+1219,
+53
+],
+"samples_per_px": 1,
+"empty_samples": 0,
+"empty_pixels": 0,
+"box_pixels": 30,
+"verdict": "covered",
+"covering": [
+{
+"source": "26_1.page0",
+"map": "26_1",
+"layer": "page0",
+"tri": 7055,
+"kind": "ground",
+"where": "26_1.page0 cell 23,24",
+"cell": [
+23.33,
+24.17
+],
+"height": 0.5
+}
+]
+},
+{
+"box": [
+1214,
+49,
+1219,
+53
+],
+"samples_per_px": 64,
+"empty_samples": 0,
+"empty_pixels": 0,
+"box_pixels": 30,
+"verdict": "covered",
+"covering": [
+{
+"source": "26_1.page0",
+"map": "26_1",
+"layer": "page0",
+"tri": 7055,
+"kind": "ground",
+"where": "26_1.page0 cell 23,24",
+"cell": [
+23.33,
+24.17
+],
+"height": 0.5
+},
+{
+"source": "26_1.page0",
+"map": "26_1",
+"layer": "page0",
+"tri": 7008,
+"kind": "ground",
+"where": "26_1.page0 cell 22,23",
+"cell": [
+22.67,
+23.83
+],
+"height": 0.5
+}
+],
+"fine_sampling": true
+}
+],
+"text": "The mesh dump covers this spot, even at 64 samples a pixel (ground, 26_1.page0 cell 23,24): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop": "/home/claude/qa/geom/crops/res1440/b21_SafariZone_South_01_hole_1214_49.png",
+"batch": 21
+}
+],
+"gone": [
+{
+"shot": "SafariZone_South_02",
+"kind": "hole",
+"box_1080": [
+1237,
+148,
+1240,
+149
+],
+"px_1080": 3,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 8 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_3.page0 (ground, cells 23,1 23,3 24,2 24,3, height -0.12/-0.07/1). The gap is inside map 26_3, between its ground and its ground: 26_3.page0 cell 23,1 (ground, triangle 392) and 26_3.page0 cell 23,3 (ground, triangle 513). Their nearest open edges are 1.877 tiles apart (961/512 tile; height difference 1.125), at [24.062, -0.125, 1.938] and [23.0, 1.0, 3.0] (home-map cells x, height, z); across the line of sight through the hole the opening is 2.489 tiles (39.8 texture pixels).",
+"crop_1080": "/home/claude/qa/geom/crops/b21_SafariZone_South_02_hole_1237_148.png"
+},
+{
+"shot": "SafariZone_South_02",
+"kind": "hole",
+"box_1080": [
+1233,
+148,
+1235,
+149
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 3 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_3.page0 (ground, cells 23,1 23,2 23,3 24,2, height -0.12/-0.07/1). The gap is inside map 26_3, between its ground and its ground: 26_3.page0 cell 23,1 (ground, triangle 392) and 26_3.page0 cell 23,3 (ground, triangle 513). Their nearest open edges are 1.877 tiles apart (961/512 tile; height difference 1.125), at [24.062, -0.125, 1.938] and [23.0, 1.0, 3.0] (home-map cells x, height, z); across the line of sight through the hole the opening is 2.489 tiles (39.8 texture pixels).",
+"crop_1080": "/home/claude/qa/geom/crops/b21_SafariZone_South_02_hole_1233_148.png"
+},
+{
+"shot": "SafariZone_South_02",
+"kind": "hole",
+"box_1080": [
+1241,
+148,
+1242,
+149
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_3.page0 (ground, cells 23,3 24,2 24,3, height -0.07/1). The gap is inside map 26_3, between its ground and its ground: 26_3.page0 cell 23,3 (ground, triangle 513) and 26_3.page0 cell 24,2 (ground, triangle 1074). Their nearest open edges are 1.816 tiles apart (930/512 tile; height difference -1.072), at [23.0, 1.0, 3.0] and [24.036, -0.072, 1.964] (home-map cells x, height, z); across the line of sight through the hole the opening is 2.362 tiles (37.8 texture pixels).",
+"crop_1080": "/home/claude/qa/geom/crops/b21_SafariZone_South_02_hole_1241_148.png"
+}
+],
+"matched": [
+{
+"shot": "MeteorFalls_StevensCave_00",
+"kind": "edge_area",
+"box": [
+0,
+1068,
+3,
+1071
+],
+"px": 7,
+"px_1080": [
+4,
+1
+]
+},
+{
+"shot": "MeteorFalls_StevensCave_00",
+"kind": "edge_area",
+"box": [
+0,
+1072,
+1,
+1073
+],
+"px": 1,
+"px_1080": [
+4,
+1
+]
+},
+{
+"shot": "SafariZone_Northwest_02",
+"kind": "hole",
+"box": [
+1474,
+18,
+1574,
+39
+],
+"px": 881,
+"px_1080": [
+463
+]
+},
+{
+"shot": "SafariZone_Northwest_03",
+"kind": "hole",
+"box": [
+1041,
+18,
+1141,
+40
+],
+"px": 895,
+"px_1080": [
+471,
+2
+]
+},
+{
+"shot": "SafariZone_South_00",
+"kind": "hole",
+"box": [
+1830,
+564,
+1859,
+578
+],
+"px": 353,
+"px_1080": [
+190
+]
+},
+{
+"shot": "SafariZone_South_02",
+"kind": "hole",
+"box": [
+1688,
+198,
+1711,
+215
+],
+"px": 326,
+"px_1080": [
+187
+]
+}
+],
+"notes": [],
+"scale": 1.3333333333333333
+}

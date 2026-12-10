@@ -1,0 +1,101 @@
+{
+"batch": 0,
+"version_1080": [
+2
+],
+"pictures_1440": 35,
+"pictures_1080": 35,
+"only_1440": [],
+"only_1080": [],
+"new": [],
+"gone": [
+{
+"shot": "MauvilleCity_00",
+"kind": "hole",
+"box_1080": [
+1645,
+129,
+1647,
+131
+],
+"px_1080": 3,
+"mesh_1080": "covered",
+"text_1080": "The mesh dump covers this spot, even at 64 samples a pixel (ground, 0_26.page1 cell 33,133): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop_1080": "/home/claude/qa/geom/crops/b00_MauvilleCity_00_hole_1645_129.png"
+},
+{
+"shot": "MauvilleCity_02",
+"kind": "hole",
+"box_1080": [
+18,
+49,
+20,
+51
+],
+"px_1080": 3,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 9 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by belt (belt ground, cells -12,-10 -12,-11 -13,-11, height 0.81/1.08/1.31/1.33). The gap is inside the belt (far ground ring) itself, between two of its pieces: belt (far ground ring) at home-map cell -13,-11 (belt ground, triangle 8823) and belt (far ground ring) at home-map cell -13,-11 (belt ground, triangle 8868). Their open edges touch at one corner ([-12.0, 1.172, -10.101], home-map cells x, height, z) and open out from it: a wedge-shaped opening; across the line of sight through the hole the opening is 0.212 tiles (3.4 texture pixels).",
+"crop_1080": "/home/claude/qa/geom/crops/b00_MauvilleCity_02_hole_18_49.png"
+},
+{
+"shot": "MauvilleCity_02",
+"kind": "hole",
+"box_1080": [
+1601,
+62,
+1602,
+63
+],
+"px_1080": 1,
+"mesh_1080": "covered",
+"text_1080": "The mesh dump covers this spot, even at 64 samples a pixel (ground, 0_26.page1 cell 33,133): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop_1080": "/home/claude/qa/geom/crops/b00_MauvilleCity_02_hole_1601_62.png"
+},
+{
+"shot": "PetalburgCity_01",
+"kind": "hole",
+"box_1080": [
+219,
+1058,
+220,
+1060
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by belt (belt ground, cells 4,34, height -0.67/-0.33/0). The gap is inside the belt (far ground ring) itself, between two of its pieces: belt (far ground ring) at home-map cell 4,34 (belt ground, triangle 8552) and belt (far ground ring) at home-map cell 4,34 (belt ground, triangle 8550). Their nearest open edges are 0.577 tiles apart (296/512 tile; height difference -0.333), at [4.333, 0.0, 34.333] and [4.0, -0.333, 34.667] (home-map cells x, height, z); across the line of sight through the hole the opening is 1.394 tiles (22.3 texture pixels).",
+"crop_1080": "/home/claude/qa/geom/crops/b00_PetalburgCity_01_hole_219_1058.png"
+}
+],
+"matched": [
+{
+"shot": "PetalburgCity_01",
+"kind": "hole",
+"box": [
+278,
+1322,
+304,
+1335
+],
+"px": 275,
+"px_1080": [
+210
+]
+},
+{
+"shot": "PetalburgCity_01",
+"kind": "hole",
+"box": [
+169,
+1187,
+196,
+1195
+],
+"px": 173,
+"px_1080": [
+123
+]
+}
+],
+"notes": [],
+"scale": 1.3333333333333333
+}

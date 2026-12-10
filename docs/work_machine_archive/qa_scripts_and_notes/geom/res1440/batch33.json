@@ -1,0 +1,1176 @@
+{
+"batch": 33,
+"version_1080": [
+3
+],
+"pictures_1440": 7,
+"pictures_1080": 7,
+"only_1440": [],
+"only_1080": [],
+"new": [
+{
+"shot": "BattlePyramidSquare12_00",
+"kind": "hole",
+"box": [
+1142,
+436,
+1144,
+437
+],
+"gap_px": 2,
+"home": "25_55",
+"samples": [
+{
+"box": [
+1142,
+436,
+1144,
+437
+],
+"samples_per_px": 1,
+"empty_samples": 6,
+"empty_pixels": 6,
+"box_pixels": 6,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 210,
+"centre_px": [
+1145.5,
+442.5
+],
+"border": [],
+"gap": null,
+"los_point_home": null
+}
+],
+"text": "Nothing is drawn here in the mesh either: 6 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found.",
+"crop": "/home/claude/qa/geom/crops/res1440/b33_BattlePyramidSquare12_00_hole_1142_436.png",
+"batch": 33
+},
+{
+"shot": "BattlePyramidSquare13_00",
+"kind": "hole",
+"box": [
+953,
+443,
+955,
+448
+],
+"gap_px": 6,
+"home": "25_56",
+"samples": [
+{
+"box": [
+953,
+443,
+955,
+448
+],
+"samples_per_px": 1,
+"empty_samples": 18,
+"empty_pixels": 18,
+"box_pixels": 18,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 270,
+"centre_px": [
+954.5,
+453.5
+],
+"border": [],
+"gap": null,
+"los_point_home": null
+}
+],
+"text": "Nothing is drawn here in the mesh either: 18 of the 18 pixels in the box are empty (sky/clear colour), as the gap test found.",
+"crop": "/home/claude/qa/geom/crops/res1440/b33_BattlePyramidSquare13_00_hole_953_443.png",
+"batch": 33
+},
+{
+"shot": "BattlePyramidSquare13_00",
+"kind": "hole",
+"box": [
+1411,
+453,
+1412,
+454
+],
+"gap_px": 1,
+"home": "25_56",
+"samples": [
+{
+"box": [
+1411,
+453,
+1412,
+454
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 196,
+"centre_px": [
+1413.5,
+459.5
+],
+"border": [],
+"gap": null,
+"los_point_home": null
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found.",
+"crop": "/home/claude/qa/geom/crops/res1440/b33_BattlePyramidSquare13_00_hole_1411_453.png",
+"batch": 33
+},
+{
+"shot": "BattlePyramidSquare13_00",
+"kind": "hole",
+"box": [
+990,
+447,
+991,
+448
+],
+"gap_px": 1,
+"home": "25_56",
+"samples": [
+{
+"box": [
+990,
+447,
+991,
+448
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 196,
+"centre_px": [
+992.5,
+453.5
+],
+"border": [],
+"gap": null,
+"los_point_home": null
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found.",
+"crop": "/home/claude/qa/geom/crops/res1440/b33_BattlePyramidSquare13_00_hole_990_447.png",
+"batch": 33
+},
+{
+"shot": "BattlePyramidSquare14_00",
+"kind": "hole",
+"box": [
+779,
+762,
+782,
+766
+],
+"gap_px": 7,
+"home": "25_57",
+"samples": [
+{
+"box": [
+779,
+762,
+782,
+766
+],
+"samples_per_px": 1,
+"empty_samples": 20,
+"empty_pixels": 20,
+"box_pixels": 20,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 202,
+"centre_px": [
+773.5,
+756.5
+],
+"border": [
+{
+"source": "25_57.page0",
+"kind": "ground",
+"samples": 42,
+"cells": [
+"0,4"
+],
+"heights": [
+0.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+-0.11,
+0.037,
+4.561
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 20 of the 20 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 25_57.page0 (ground, cells 0,4, height 0).",
+"crop": "/home/claude/qa/geom/crops/res1440/b33_BattlePyramidSquare14_00_hole_779_762.png",
+"batch": 33,
+"at_1080": {
+"px": 580.2,
+"py": 567.4,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+583,
+570,
+588,
+576
+],
+"game": {
+"sub": 2,
+"empty_samples": 158,
+"samples": 168,
+"pixels_half_empty": 40
+},
+"fine": {
+"sub": 6,
+"empty_samples": 1414,
+"samples": 1512,
+"pixels_half_empty": 39
+}
+}
+},
+{
+"shot": "BattlePyramidSquare14_00",
+"kind": "hole",
+"box": [
+785,
+715,
+786,
+717
+],
+"gap_px": 2,
+"home": "25_57",
+"samples": [
+{
+"box": [
+785,
+715,
+786,
+717
+],
+"samples_per_px": 1,
+"empty_samples": 6,
+"empty_pixels": 6,
+"box_pixels": 6,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 210,
+"centre_px": [
+792.5,
+723.5
+],
+"border": [],
+"gap": null,
+"los_point_home": null
+}
+],
+"text": "Nothing is drawn here in the mesh either: 6 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found.",
+"crop": "/home/claude/qa/geom/crops/res1440/b33_BattlePyramidSquare14_00_hole_785_715.png",
+"batch": 33
+},
+{
+"shot": "BattlePyramidSquare14_00",
+"kind": "hole",
+"box": [
+1575,
+447,
+1576,
+448
+],
+"gap_px": 1,
+"home": "25_57",
+"samples": [
+{
+"box": [
+1575,
+447,
+1576,
+448
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 196,
+"centre_px": [
+1577.5,
+453.5
+],
+"border": [],
+"gap": null,
+"los_point_home": null
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found.",
+"crop": "/home/claude/qa/geom/crops/res1440/b33_BattlePyramidSquare14_00_hole_1575_447.png",
+"batch": 33
+},
+{
+"shot": "BattlePyramidSquare14_00",
+"kind": "hole",
+"box": [
+1009,
+473,
+1010,
+474
+],
+"gap_px": 1,
+"home": "25_57",
+"samples": [
+{
+"box": [
+1009,
+473,
+1010,
+474
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 154,
+"centre_px": [
+1003.5,
+467.5
+],
+"border": [
+{
+"source": "25_57.page0",
+"kind": "ground",
+"samples": 28,
+"cells": [
+"1,0"
+],
+"heights": [
+0.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+1.559,
+0.096,
+-0.064
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 25_57.page0 (ground, cells 1,0, height 0).",
+"crop": "/home/claude/qa/geom/crops/res1440/b33_BattlePyramidSquare14_00_hole_1009_473.png",
+"batch": 33,
+"at_1080": {
+"px": 752.7,
+"py": 350.6,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+755,
+353,
+759,
+357
+],
+"game": {
+"sub": 2,
+"empty_samples": 100,
+"samples": 100,
+"pixels_half_empty": 25
+},
+"fine": {
+"sub": 6,
+"empty_samples": 900,
+"samples": 900,
+"pixels_half_empty": 25
+}
+}
+},
+{
+"shot": "BattlePyramidSquare14_00",
+"kind": "hole",
+"box": [
+789,
+710,
+790,
+711
+],
+"gap_px": 1,
+"home": "25_57",
+"samples": [
+{
+"box": [
+789,
+710,
+790,
+711
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 196,
+"centre_px": [
+791.5,
+716.5
+],
+"border": [],
+"gap": null,
+"los_point_home": null
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found.",
+"crop": "/home/claude/qa/geom/crops/res1440/b33_BattlePyramidSquare14_00_hole_789_710.png",
+"batch": 33
+},
+{
+"shot": "BattlePyramidSquare15_00",
+"kind": "hole",
+"box": [
+1510,
+417,
+1511,
+418
+],
+"gap_px": 1,
+"home": "25_58",
+"samples": [
+{
+"box": [
+1510,
+417,
+1511,
+418
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 196,
+"centre_px": [
+1512.5,
+423.5
+],
+"border": [],
+"gap": null,
+"los_point_home": null
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found.",
+"crop": "/home/claude/qa/geom/crops/res1440/b33_BattlePyramidSquare15_00_hole_1510_417.png",
+"batch": 33
+},
+{
+"shot": "BattlePyramidSquare16_00",
+"kind": "hole",
+"box": [
+1515,
+417,
+1516,
+418
+],
+"gap_px": 1,
+"home": "25_59",
+"samples": [
+{
+"box": [
+1515,
+417,
+1516,
+418
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 196,
+"centre_px": [
+1517.5,
+423.5
+],
+"border": [],
+"gap": null,
+"los_point_home": null
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found.",
+"crop": "/home/claude/qa/geom/crops/res1440/b33_BattlePyramidSquare16_00_hole_1515_417.png",
+"batch": 33
+},
+{
+"shot": "BattlePyramidSquare16_00",
+"kind": "hole",
+"box": [
+1442,
+437,
+1443,
+438
+],
+"gap_px": 1,
+"home": "25_59",
+"samples": [
+{
+"box": [
+1442,
+437,
+1443,
+438
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 196,
+"centre_px": [
+1444.5,
+443.5
+],
+"border": [],
+"gap": null,
+"los_point_home": null
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found.",
+"crop": "/home/claude/qa/geom/crops/res1440/b33_BattlePyramidSquare16_00_hole_1442_437.png",
+"batch": 33
+},
+{
+"shot": "BattlePyramidSquare16_00",
+"kind": "hole",
+"box": [
+970,
+393,
+971,
+394
+],
+"gap_px": 1,
+"home": "25_59",
+"samples": [
+{
+"box": [
+970,
+393,
+971,
+394
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 196,
+"centre_px": [
+972.5,
+399.5
+],
+"border": [],
+"gap": null,
+"los_point_home": null
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found.",
+"crop": "/home/claude/qa/geom/crops/res1440/b33_BattlePyramidSquare16_00_hole_970_393.png",
+"batch": 33
+},
+{
+"shot": "UnionRoom_00",
+"kind": "hole",
+"box": [
+554,
+1079,
+555,
+1080
+],
+"gap_px": 1,
+"home": "25_60",
+"samples": [
+{
+"box": [
+554,
+1079,
+555,
+1080
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 78,
+"centre_px": [
+561.5,
+1086.5
+],
+"border": [
+{
+"source": "25_60.models",
+"kind": "model",
+"samples": 29,
+"cells": [
+"0,10",
+"0,11"
+],
+"heights": [
+0.03
+]
+},
+{
+"source": "25_60.page0",
+"kind": "ground",
+"samples": 13,
+"cells": [
+"0,10",
+"1,10"
+],
+"heights": [
+0.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+1.051,
+-0.05,
+11.058
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 25_60.models (model, cells 0,10 0,11, height 0.03); 25_60.page0 (ground, cells 0,10 1,10, height 0).",
+"crop": "/home/claude/qa/geom/crops/res1440/b33_UnionRoom_00_hole_554_1079.png",
+"batch": 33,
+"at_1080": {
+"px": 421.1,
+"py": 814.9,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+414,
+808,
+418,
+811
+],
+"game": {
+"sub": 2,
+"empty_samples": 49,
+"samples": 80,
+"pixels_half_empty": 14
+},
+"fine": {
+"sub": 6,
+"empty_samples": 459,
+"samples": 720,
+"pixels_half_empty": 14
+}
+}
+}
+],
+"gone": [
+{
+"shot": "BattlePyramidSquare12_00",
+"kind": "hole",
+"box_1080": [
+861,
+318,
+862,
+321
+],
+"px_1080": 3,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 8 of the 8 pixels in the box are empty (sky/clear colour), as the gap test found.",
+"crop_1080": "/home/claude/qa/geom/crops/b33_BattlePyramidSquare12_00_hole_861_318.png"
+},
+{
+"shot": "BattlePyramidSquare12_00",
+"kind": "hole",
+"box_1080": [
+911,
+320,
+912,
+321
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found.",
+"crop_1080": "/home/claude/qa/geom/crops/b33_BattlePyramidSquare12_00_hole_911_320.png"
+},
+{
+"shot": "BattlePyramidSquare13_00",
+"kind": "hole",
+"box_1080": [
+1015,
+337,
+1016,
+340
+],
+"px_1080": 3,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 8 of the 8 pixels in the box are empty (sky/clear colour), as the gap test found.",
+"crop_1080": "/home/claude/qa/geom/crops/b33_BattlePyramidSquare13_00_hole_1015_337.png"
+},
+{
+"shot": "BattlePyramidSquare13_00",
+"kind": "hole",
+"box_1080": [
+704,
+355,
+706,
+356
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 6 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 25_56.page0 (ground, cells 0,0 1,0, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b33_BattlePyramidSquare13_00_hole_704_355.png"
+},
+{
+"shot": "BattlePyramidSquare13_00",
+"kind": "hole",
+"box_1080": [
+756,
+345,
+757,
+346
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found.",
+"crop_1080": "/home/claude/qa/geom/crops/b33_BattlePyramidSquare13_00_hole_756_345.png"
+},
+{
+"shot": "BattlePyramidSquare15_00",
+"kind": "hole",
+"box_1080": [
+793,
+339,
+794,
+341
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 6 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found.",
+"crop_1080": "/home/claude/qa/geom/crops/b33_BattlePyramidSquare15_00_hole_793_339.png"
+},
+{
+"shot": "BattlePyramidSquare15_00",
+"kind": "hole",
+"box_1080": [
+1087,
+303,
+1088,
+304
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found.",
+"crop_1080": "/home/claude/qa/geom/crops/b33_BattlePyramidSquare15_00_hole_1087_303.png"
+},
+{
+"shot": "BattlePyramidSquare15_00",
+"kind": "hole",
+"box_1080": [
+789,
+345,
+790,
+346
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found.",
+"crop_1080": "/home/claude/qa/geom/crops/b33_BattlePyramidSquare15_00_hole_789_345.png"
+},
+{
+"shot": "BattlePyramidSquare15_00",
+"kind": "hole",
+"box_1080": [
+781,
+349,
+782,
+350
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found.",
+"crop_1080": "/home/claude/qa/geom/crops/b33_BattlePyramidSquare15_00_hole_781_349.png"
+},
+{
+"shot": "BattlePyramidSquare16_00",
+"kind": "hole",
+"box_1080": [
+715,
+328,
+716,
+329
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found.",
+"crop_1080": "/home/claude/qa/geom/crops/b33_BattlePyramidSquare16_00_hole_715_328.png"
+}
+],
+"matched": [
+{
+"shot": "BattlePyramidSquare12_00",
+"kind": "hole",
+"box": [
+779,
+762,
+782,
+766
+],
+"px": 7,
+"px_1080": [
+2
+]
+},
+{
+"shot": "BattlePyramidSquare12_00",
+"kind": "hole",
+"box": [
+767,
+731,
+770,
+734
+],
+"px": 7,
+"px_1080": [
+6,
+4,
+2
+]
+},
+{
+"shot": "BattlePyramidSquare12_00",
+"kind": "hole",
+"box": [
+770,
+756,
+774,
+758
+],
+"px": 6,
+"px_1080": [
+6,
+2
+]
+},
+{
+"shot": "BattlePyramidSquare12_00",
+"kind": "hole",
+"box": [
+1677,
+731,
+1678,
+734
+],
+"px": 3,
+"px_1080": [
+3
+]
+},
+{
+"shot": "BattlePyramidSquare12_00",
+"kind": "hole",
+"box": [
+766,
+722,
+768,
+724
+],
+"px": 3,
+"px_1080": [
+4,
+4
+]
+},
+{
+"shot": "BattlePyramidSquare12_00",
+"kind": "hole",
+"box": [
+764,
+750,
+766,
+752
+],
+"px": 3,
+"px_1080": [
+6,
+2
+]
+},
+{
+"shot": "BattlePyramidSquare12_00",
+"kind": "hole",
+"box": [
+764,
+731,
+766,
+732
+],
+"px": 2,
+"px_1080": [
+6,
+4
+]
+},
+{
+"shot": "BattlePyramidSquare12_00",
+"kind": "hole",
+"box": [
+770,
+742,
+771,
+743
+],
+"px": 1,
+"px_1080": [
+2,
+1
+]
+},
+{
+"shot": "BattlePyramidSquare13_00",
+"kind": "hole",
+"box": [
+944,
+453,
+945,
+454
+],
+"px": 1,
+"px_1080": [
+1,
+1
+]
+},
+{
+"shot": "BattlePyramidSquare13_00",
+"kind": "hole",
+"box": [
+938,
+460,
+939,
+461
+],
+"px": 1,
+"px_1080": [
+1,
+1
+]
+},
+{
+"shot": "BattlePyramidSquare14_00",
+"kind": "hole",
+"box": [
+772,
+756,
+774,
+758
+],
+"px": 3,
+"px_1080": [
+2
+]
+},
+{
+"shot": "BattlePyramidSquare14_00",
+"kind": "hole",
+"box": [
+762,
+734,
+764,
+736
+],
+"px": 3,
+"px_1080": [
+2,
+1
+]
+},
+{
+"shot": "BattlePyramidSquare14_00",
+"kind": "hole",
+"box": [
+768,
+729,
+769,
+730
+],
+"px": 1,
+"px_1080": [
+2,
+1
+]
+},
+{
+"shot": "BattlePyramidSquare16_00",
+"kind": "hole",
+"box": [
+743,
+807,
+748,
+810
+],
+"px": 7,
+"px_1080": [
+2,
+2
+]
+},
+{
+"shot": "BattlePyramidSquare16_00",
+"kind": "hole",
+"box": [
+744,
+830,
+746,
+834
+],
+"px": 6,
+"px_1080": [
+3,
+1
+]
+},
+{
+"shot": "BattlePyramidSquare16_00",
+"kind": "hole",
+"box": [
+757,
+842,
+761,
+844
+],
+"px": 5,
+"px_1080": [
+1,
+1
+]
+},
+{
+"shot": "BattlePyramidSquare16_00",
+"kind": "hole",
+"box": [
+752,
+836,
+754,
+840
+],
+"px": 5,
+"px_1080": [
+1,
+1
+]
+},
+{
+"shot": "BattlePyramidSquare16_00",
+"kind": "hole",
+"box": [
+946,
+414,
+947,
+418
+],
+"px": 4,
+"px_1080": [
+3
+]
+},
+{
+"shot": "BattlePyramidSquare16_00",
+"kind": "hole",
+"box": [
+768,
+788,
+771,
+790
+],
+"px": 4,
+"px_1080": [
+3
+]
+},
+{
+"shot": "BattlePyramidSquare16_00",
+"kind": "hole",
+"box": [
+758,
+800,
+760,
+803
+],
+"px": 4,
+"px_1080": [
+3,
+2
+]
+},
+{
+"shot": "BattlePyramidSquare16_00",
+"kind": "hole",
+"box": [
+1461,
+396,
+1462,
+398
+],
+"px": 2,
+"px_1080": [
+1,
+1
+]
+},
+{
+"shot": "BattlePyramidSquare16_00",
+"kind": "hole",
+"box": [
+946,
+430,
+948,
+431
+],
+"px": 2,
+"px_1080": [
+1
+]
+},
+{
+"shot": "BattlePyramidSquare16_00",
+"kind": "hole",
+"box": [
+761,
+843,
+762,
+845
+],
+"px": 2,
+"px_1080": [
+1
+]
+}
+],
+"notes": [],
+"scale": 1.3333333333333333
+}

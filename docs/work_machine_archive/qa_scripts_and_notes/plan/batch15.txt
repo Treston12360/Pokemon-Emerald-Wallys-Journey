@@ -1,0 +1,432 @@
+warp 24 8 13 9
+waitfor free 1500
+wait 240
+winshot shots/GraniteCave_B1F_00.png
+objcount GraniteCave_B1F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/GraniteCave_B1F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 8 18 6
+waitfor free 1500
+wait 240
+winshot shots/GraniteCave_B1F_01.png
+objcount GraniteCave_B1F_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/GraniteCave_B1F_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 8 13 18
+waitfor free 1500
+wait 240
+winshot shots/GraniteCave_B1F_02.png
+objcount GraniteCave_B1F_02
+wait 40
+fxkey 7
+wait 8
+winshot shots/GraniteCave_B1F_02.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 8 14 20
+waitfor free 1500
+wait 240
+winshot shots/GraniteCave_B1F_03.png
+objcount GraniteCave_B1F_03
+wait 40
+fxkey 7
+wait 8
+winshot shots/GraniteCave_B1F_03.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 9 18 6
+waitfor free 1500
+wait 240
+winshot shots/GraniteCave_B2F_00.png
+objcount GraniteCave_B2F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/GraniteCave_B2F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 9 15 18
+waitfor free 1500
+wait 240
+winshot shots/GraniteCave_B2F_01.png
+objcount GraniteCave_B2F_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/GraniteCave_B2F_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 9 16 18
+waitfor free 1500
+wait 240
+winshot shots/GraniteCave_B2F_02.png
+objcount GraniteCave_B2F_02
+wait 40
+fxkey 7
+wait 8
+winshot shots/GraniteCave_B2F_02.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 10 7 7
+waitfor free 1500
+wait 240
+winshot shots/GraniteCave_StevensRoom_00.png
+objcount GraniteCave_StevensRoom_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/GraniteCave_StevensRoom_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 11 15 7
+waitfor free 1500
+wait 240
+winshot shots/PetalburgWoods_00.png
+objcount PetalburgWoods_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/PetalburgWoods_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 11 32 7
+waitfor free 1500
+wait 240
+winshot shots/PetalburgWoods_01.png
+objcount PetalburgWoods_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/PetalburgWoods_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 11 15 21
+waitfor free 1500
+wait 240
+winshot shots/PetalburgWoods_02.png
+objcount PetalburgWoods_02
+wait 40
+fxkey 7
+wait 8
+winshot shots/PetalburgWoods_02.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 11 32 22
+waitfor free 1500
+wait 240
+winshot shots/PetalburgWoods_03.png
+objcount PetalburgWoods_03
+wait 40
+fxkey 7
+wait 8
+winshot shots/PetalburgWoods_03.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 11 15 36
+waitfor free 1500
+wait 240
+winshot shots/PetalburgWoods_04.png
+objcount PetalburgWoods_04
+wait 40
+fxkey 7
+wait 8
+winshot shots/PetalburgWoods_04.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 11 32 35
+waitfor free 1500
+wait 240
+winshot shots/PetalburgWoods_05.png
+objcount PetalburgWoods_05
+wait 40
+fxkey 7
+wait 8
+winshot shots/PetalburgWoods_05.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 12 14 7
+waitfor free 1500
+wait 240
+winshot shots/MtChimney_00.png
+objcount MtChimney_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/MtChimney_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 12 29 7
+waitfor free 1500
+wait 240
+winshot shots/MtChimney_01.png
+objcount MtChimney_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/MtChimney_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 12 15 21
+waitfor free 1500
+wait 240
+winshot shots/MtChimney_02.png
+objcount MtChimney_02
+wait 40
+fxkey 7
+wait 8
+winshot shots/MtChimney_02.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 12 24 23
+waitfor free 1500
+wait 240
+winshot shots/MtChimney_03.png
+objcount MtChimney_03
+wait 40
+fxkey 7
+wait 8
+winshot shots/MtChimney_03.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 12 16 38
+waitfor free 1500
+wait 240
+winshot shots/MtChimney_04.png
+objcount MtChimney_04
+wait 40
+fxkey 7
+wait 8
+winshot shots/MtChimney_04.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 12 24 38
+waitfor free 1500
+wait 240
+winshot shots/MtChimney_05.png
+objcount MtChimney_05
+wait 40
+fxkey 7
+wait 8
+winshot shots/MtChimney_05.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 13 14 7
+waitfor free 1500
+wait 240
+winshot shots/JaggedPass_00.png
+objcount JaggedPass_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/JaggedPass_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 13 15 22
+waitfor free 1500
+wait 240
+winshot shots/JaggedPass_01.png
+objcount JaggedPass_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/JaggedPass_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 13 15 38
+waitfor free 1500
+wait 240
+winshot shots/JaggedPass_02.png
+objcount JaggedPass_02
+wait 40
+fxkey 7
+wait 8
+winshot shots/JaggedPass_02.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 14 18 7
+waitfor free 1500
+wait 240
+winshot shots/FieryPath_00.png
+objcount FieryPath_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/FieryPath_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 14 19 7
+waitfor free 1500
+wait 240
+winshot shots/FieryPath_01.png
+objcount FieryPath_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/FieryPath_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 14 18 19
+waitfor free 1500
+wait 240
+winshot shots/FieryPath_02.png
+objcount FieryPath_02
+wait 40
+fxkey 7
+wait 8
+winshot shots/FieryPath_02.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 14 19 19
+waitfor free 1500
+wait 240
+winshot shots/FieryPath_03.png
+objcount FieryPath_03
+wait 40
+fxkey 7
+wait 8
+winshot shots/FieryPath_03.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 14 10 32
+waitfor free 1500
+wait 240
+winshot shots/FieryPath_04.png
+objcount FieryPath_04
+wait 40
+fxkey 7
+wait 8
+winshot shots/FieryPath_04.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 14 19 24
+waitfor free 1500
+wait 240
+winshot shots/FieryPath_05.png
+objcount FieryPath_05
+wait 40
+fxkey 7
+wait 8
+winshot shots/FieryPath_05.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 15 11 7
+waitfor free 1500
+wait 240
+winshot shots/MtPyre_1F_00.png
+objcount MtPyre_1F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/MtPyre_1F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 15 11 11
+waitfor free 1500
+wait 240
+winshot shots/MtPyre_1F_01.png
+objcount MtPyre_1F_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/MtPyre_1F_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 16 6 6
+waitfor free 1500
+wait 240
+winshot shots/MtPyre_2F_00.png
+objcount MtPyre_2F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/MtPyre_2F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 17 6 7
+waitfor free 1500
+wait 240
+winshot shots/MtPyre_3F_00.png
+objcount MtPyre_3F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/MtPyre_3F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 18 6 8
+waitfor free 1500
+wait 240
+winshot shots/MtPyre_4F_00.png
+objcount MtPyre_4F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/MtPyre_4F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 19 6 7
+waitfor free 1500
+wait 240
+winshot shots/MtPyre_5F_00.png
+objcount MtPyre_5F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/MtPyre_5F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 20 6 5
+waitfor free 1500
+wait 240
+winshot shots/MtPyre_6F_00.png
+objcount MtPyre_6F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/MtPyre_6F_00.gap.png
+wait 40
+fxkey 7
+wait 20

@@ -1,0 +1,44 @@
+wait 200
+press A 3
+wait 120
+press A 3
+wait 120
+press A 3
+wait 200
+press A 3
+wait 300
+press A 3
+wait 560
+ff 6
+warp 0 32 30 16
+waitfor free 1500
+wait 30
+partyspecies 0 1300
+wildbattle 990 30
+press B 2
+wait 50
+press B 2
+wait 50
+press B 2
+wait 50
+press B 2
+wait 50
+press B 2
+wait 50
+press B 2
+wait 50
+press B 2
+wait 50
+press B 2
+wait 50
+press B 2
+wait 50
+press B 2
+wait 50
+waitfor action 3000
+ff 0
+wait 40
+winshot shots/oink.png
+wait 20
+wait 60
+quit

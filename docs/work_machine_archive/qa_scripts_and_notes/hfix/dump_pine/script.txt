@@ -1,0 +1,68 @@
+wait 200
+press A 3
+wait 120
+press A 3
+wait 120
+press A 3
+wait 200
+press A 3
+wait 300
+press A 3
+wait 560
+warp 0 34 24 75
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/Route119_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 0 33 39 11
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/Route118_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 0 36 39 12
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/Route121_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 24 13 15 22
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/JaggedPass_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 0 6 39 19
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/MossdeepCity_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+wait 60
+quit

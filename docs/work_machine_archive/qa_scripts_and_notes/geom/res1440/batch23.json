@@ -1,0 +1,231 @@
+{
+"batch": 23,
+"version_1080": [
+3
+],
+"pictures_1440": 40,
+"pictures_1080": 40,
+"only_1440": [],
+"only_1080": [],
+"new": [
+{
+"shot": "BattleFrontier_OutsideEast_06",
+"kind": "hole",
+"box": [
+1152,
+1285,
+1153,
+1286
+],
+"gap_px": 1,
+"home": "26_14",
+"samples": [
+{
+"box": [
+1152,
+1285,
+1153,
+1286
+],
+"samples_per_px": 1,
+"empty_samples": 0,
+"empty_pixels": 0,
+"box_pixels": 4,
+"verdict": "covered",
+"covering": [
+{
+"source": "26_14.page1",
+"map": "26_14",
+"layer": "page1",
+"tri": 4046,
+"kind": "ground",
+"where": "26_14.page1 cell 15,60",
+"cell": [
+15.33,
+60.59
+],
+"height": -0.072
+}
+]
+},
+{
+"box": [
+1152,
+1285,
+1153,
+1286
+],
+"samples_per_px": 64,
+"empty_samples": 38,
+"empty_pixels": 0,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 213,
+"centre_px": [
+1152.3,
+1282.1
+],
+"border": [
+{
+"source": "26_14.trees",
+"kind": "tree-cell ground",
+"samples": 72,
+"cells": [
+"14,60"
+],
+"heights": [
+0.0
+]
+},
+{
+"source": "26_14.page1",
+"kind": "ground",
+"samples": 70,
+"cells": [
+"15,60"
+],
+"heights": [
+-0.07
+]
+}
+],
+"gap": {
+"width": 0.0723,
+"width_512": 37.0,
+"a": {
+"source": "26_14.page1",
+"map": "26_14",
+"layer": "page1",
+"tri": 4046,
+"kind": "ground",
+"where": "26_14.page1 cell 15,60",
+"cell": [
+15.33,
+60.59
+],
+"height": -0.072
+},
+"b": {
+"source": "26_14.trees",
+"map": "26_14",
+"layer": "trees",
+"tri": 2388,
+"kind": "tree-cell ground",
+"where": "26_14.trees cell 14,60",
+"cell": [
+14.83,
+60.17
+],
+"height": 0.0
+},
+"a_open": true,
+"b_open": true,
+"a_point": [
+15.0,
+-0.072,
+60.0
+],
+"b_point": [
+15.0,
+0.0,
+60.0
+],
+"across_line_of_sight": 0.0894,
+"dy": 0.0723,
+"a_point_home": [
+15.0,
+-0.072,
+60.0
+],
+"b_point_home": [
+15.0,
+0.0,
+60.0
+]
+},
+"los_point_home": [
+14.998,
+-0.072,
+60.201
+],
+"fine_sampling": true
+}
+],
+"text": "At the picture's own sampling the mesh covers this spot, but at 64 samples a pixel 38 of them are empty: a sub-pixel opening (thinner than a pixel), so it shows as single pixels that come and go. It is bordered by 26_14.trees (tree-cell ground, cells 14,60, height 0); 26_14.page1 (ground, cells 15,60, height -0.07). The gap is inside map 26_14, between its ground and its tree-cell ground: 26_14.page1 cell 15,60 (ground, triangle 4046) and 26_14.trees cell 14,60 (tree-cell ground, triangle 2388). Their nearest open edges are 0.072 tiles apart (37/512 tile; height difference 0.072), at [15.0, -0.072, 60.0] and [15.0, 0.0, 60.0] (home-map cells x, height, z); across the line of sight through the hole the opening is 0.089 tiles (1.4 texture pixels). Checked at 2 points along the area: nearest edges 0.072 (opening 0.089) at [15.0, -0.072, 60.0] tiles.",
+"crop": "/home/claude/qa/geom/crops/res1440/b23_BattleFrontier_OutsideEast_06_hole_1152_1285.png",
+"batch": 23,
+"at_1080": {
+"px": 864.2,
+"py": 961.5,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+863,
+962,
+866,
+966
+],
+"game": {
+"sub": 2,
+"empty_samples": 4,
+"samples": 80,
+"pixels_half_empty": 2
+},
+"fine": {
+"sub": 6,
+"empty_samples": 58,
+"samples": 720,
+"pixels_half_empty": 0
+}
+}
+}
+],
+"gone": [
+{
+"shot": "BattleFrontier_OutsideEast_06",
+"kind": "hole",
+"box_1080": [
+865,
+939,
+866,
+944
+],
+"px_1080": 5,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 5 of the 12 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_14.trees (tree-cell ground, cells 14,59, height 0); 26_14.page1 (ground, cells 15,59, height -0.07). The gap is inside map 26_14, between its tree-cell ground and its ground: 26_14.trees cell 14,59 (tree-cell ground, triangle 2367) and 26_14.page1 cell 15,59 (ground, triangle 4044). Their nearest open edges are 0.072 tiles apart (37/512 tile; height difference -0.072), at [15.0, 0.0, 59.928] and [15.0, -0.072, 59.928] (home-map cells x, height, z); across the line of sight through the hole the opening is 0.090 tiles (1.4 texture pixels).",
+"crop_1080": "/home/claude/qa/geom/crops/b23_BattleFrontier_OutsideEast_06_hole_865_939.png",
+"at_1440": {
+"empty_samples": 11,
+"samples": 33,
+"belt": true,
+"belt_from": "1440",
+"picture_kept": true
+}
+},
+{
+"shot": "BattleFrontier_OutsideEast_06",
+"kind": "hole",
+"box_1080": [
+864,
+949,
+865,
+954
+],
+"px_1080": 5,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 5 of the 12 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_14.trees (tree-cell ground, cells 14,60, height 0); 26_14.page1 (ground, cells 15,60, height -0.07). The gap is inside map 26_14, between its tree-cell ground and its ground: 26_14.trees cell 14,60 (tree-cell ground, triangle 2388) and 26_14.page1 cell 15,60 (ground, triangle 4046). Their nearest open edges are 0.072 tiles apart (37/512 tile; height difference -0.072), at [15.0, 0.0, 60.0] and [15.0, -0.072, 60.0] (home-map cells x, height, z); across the line of sight through the hole the opening is 0.090 tiles (1.4 texture pixels).",
+"crop_1080": "/home/claude/qa/geom/crops/b23_BattleFrontier_OutsideEast_06_hole_864_949.png",
+"at_1440": {
+"empty_samples": 10,
+"samples": 33,
+"belt": true,
+"belt_from": "1440",
+"picture_kept": true
+}
+}
+],
+"matched": [],
+"notes": [],
+"scale": 1.3333333333333333
+}

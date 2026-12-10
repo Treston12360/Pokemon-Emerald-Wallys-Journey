@@ -1,0 +1,46 @@
+wait 200
+press A 3
+wait 120
+press A 3
+wait 120
+press A 3
+wait 200
+press A 3
+wait 300
+press A 3
+wait 560
+warp 0 36 39 12
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/Route121_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 26 1 24 19
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/SafariZone_North_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 26 0 23 19
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/SafariZone_Northwest_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+wait 60
+quit

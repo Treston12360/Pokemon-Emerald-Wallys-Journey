@@ -1,0 +1,508 @@
+wait 200
+press A 3
+wait 120
+press A 3
+wait 120
+press A 3
+wait 200
+press A 3
+wait 300
+press A 3
+wait 560
+warp 0 15 10 19
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/PacifidlogTown_game.png
+mvp shots/PacifidlogTown_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/PacifidlogTown_east.png
+mvp shots/PacifidlogTown_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/PacifidlogTown_north.png
+mvp shots/PacifidlogTown_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/PacifidlogTown_west.png
+mvp shots/PacifidlogTown_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/PacifidlogTown_low.png
+mvp shots/PacifidlogTown_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 0 16 10 12
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/Route101_game.png
+mvp shots/Route101_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/Route101_east.png
+mvp shots/Route101_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/Route101_north.png
+mvp shots/Route101_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/Route101_west.png
+mvp shots/Route101_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/Route101_low.png
+mvp shots/Route101_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 0 17 33 7
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/Route102_game.png
+mvp shots/Route102_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/Route102_east.png
+mvp shots/Route102_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/Route102_north.png
+mvp shots/Route102_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/Route102_west.png
+mvp shots/Route102_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/Route102_low.png
+mvp shots/Route102_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 0 18 40 14
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/Route103_game.png
+mvp shots/Route103_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/Route103_east.png
+mvp shots/Route103_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/Route103_north.png
+mvp shots/Route103_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/Route103_west.png
+mvp shots/Route103_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/Route103_low.png
+mvp shots/Route103_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 0 19 24 46
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/Route104_game.png
+mvp shots/Route104_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/Route104_east.png
+mvp shots/Route104_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/Route104_north.png
+mvp shots/Route104_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/Route104_west.png
+mvp shots/Route104_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/Route104_low.png
+mvp shots/Route104_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 0 20 24 46
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/Route105_game.png
+mvp shots/Route105_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/Route105_east.png
+mvp shots/Route105_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/Route105_north.png
+mvp shots/Route105_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/Route105_west.png
+mvp shots/Route105_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/Route105_low.png
+mvp shots/Route105_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 0 21 45 11
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/Route106_game.png
+mvp shots/Route106_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/Route106_east.png
+mvp shots/Route106_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/Route106_north.png
+mvp shots/Route106_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/Route106_west.png
+mvp shots/Route106_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/Route106_low.png
+mvp shots/Route106_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 0 22 44 12
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/Route107_game.png
+mvp shots/Route107_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/Route107_east.png
+mvp shots/Route107_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/Route107_north.png
+mvp shots/Route107_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/Route107_west.png
+mvp shots/Route107_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/Route107_low.png
+mvp shots/Route107_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 0 23 44 12
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/Route108_game.png
+mvp shots/Route108_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/Route108_east.png
+mvp shots/Route108_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/Route108_north.png
+mvp shots/Route108_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/Route108_west.png
+mvp shots/Route108_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/Route108_low.png
+mvp shots/Route108_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 0 24 24 39
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/Route109_game.png
+mvp shots/Route109_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/Route109_east.png
+mvp shots/Route109_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/Route109_north.png
+mvp shots/Route109_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/Route109_west.png
+mvp shots/Route109_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/Route109_low.png
+mvp shots/Route109_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 0 25 24 49
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/Route110_game.png
+mvp shots/Route110_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/Route110_east.png
+mvp shots/Route110_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/Route110_north.png
+mvp shots/Route110_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/Route110_west.png
+mvp shots/Route110_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/Route110_low.png
+mvp shots/Route110_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 0 26 24 76
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/Route111_game.png
+mvp shots/Route111_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/Route111_east.png
+mvp shots/Route111_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/Route111_north.png
+mvp shots/Route111_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/Route111_west.png
+mvp shots/Route111_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/Route111_low.png
+mvp shots/Route111_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 0 27 20 22
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/Route112_game.png
+mvp shots/Route112_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/Route112_east.png
+mvp shots/Route112_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/Route112_north.png
+mvp shots/Route112_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/Route112_west.png
+mvp shots/Route112_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/Route112_low.png
+mvp shots/Route112_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 0 28 49 12
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/Route113_game.png
+mvp shots/Route113_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/Route113_east.png
+mvp shots/Route113_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/Route113_north.png
+mvp shots/Route113_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/Route113_west.png
+mvp shots/Route113_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/Route113_low.png
+mvp shots/Route113_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 0 29 24 45
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/Route114_game.png
+mvp shots/Route114_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/Route114_east.png
+mvp shots/Route114_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/Route114_north.png
+mvp shots/Route114_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/Route114_west.png
+mvp shots/Route114_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/Route114_low.png
+mvp shots/Route114_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+wait 60
+quit

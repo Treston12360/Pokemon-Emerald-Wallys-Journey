@@ -1,0 +1,50 @@
+warp 0 34 24 75
+waitfor free 1500
+wait 700
+qastill 1
+wait 4
+winshot shots/q0.png
+wait 30
+qastill 0
+warp 0 35 24 49
+waitfor free 1500
+wait 700
+qastill 1
+wait 4
+winshot shots/q1.png
+wait 30
+qastill 0
+warp 0 36 39 12
+waitfor free 1500
+wait 700
+qastill 1
+wait 4
+winshot shots/q2.png
+wait 30
+qastill 0
+warp 0 37 32 23
+waitfor free 1500
+wait 700
+qastill 1
+wait 4
+winshot shots/q3.png
+wait 30
+qastill 0
+warp 0 38 69 12
+waitfor free 1500
+wait 700
+qastill 1
+wait 4
+winshot shots/q4.png
+wait 30
+qastill 0
+warp 0 2 10 10
+waitfor free 1500
+wait 200
+warp 0 38 69 12
+waitfor free 1500
+wait 700
+qastill 1
+wait 4
+winshot shots/q_after_mauville.png
+wait 30

@@ -1,0 +1,195 @@
+wait 200
+press A 3
+wait 120
+press A 3
+wait 120
+press A 3
+wait 200
+press A 3
+wait 300
+press A 3
+wait 560
+warp 0 36 39 12
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/Route121.png
+fxkey 7
+wait 8
+winshot shots/Route121.gap.png
+fxkey 7
+wait 4
+qastill 0
+wait 10
+warp 26 1 24 19
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/SafariZone_North.png
+fxkey 7
+wait 8
+winshot shots/SafariZone_North.gap.png
+fxkey 7
+wait 4
+qastill 0
+wait 10
+warp 26 0 23 19
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/SafariZone_Northwest.png
+fxkey 7
+wait 8
+winshot shots/SafariZone_Northwest.gap.png
+fxkey 7
+wait 4
+qastill 0
+wait 10
+warp 0 31 49 9
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/Route116.png
+fxkey 7
+wait 8
+winshot shots/Route116.gap.png
+fxkey 7
+wait 4
+qastill 0
+wait 10
+warp 0 18 40 14
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/Route103.png
+fxkey 7
+wait 8
+winshot shots/Route103.gap.png
+fxkey 7
+wait 4
+qastill 0
+wait 10
+warp 24 11 32 22
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/PetalburgWoods.png
+fxkey 7
+wait 8
+winshot shots/PetalburgWoods.gap.png
+fxkey 7
+wait 4
+qastill 0
+wait 10
+warp 26 10 13 16
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/SouthernIsland_Interior.png
+fxkey 7
+wait 8
+winshot shots/SouthernIsland_Interior.gap.png
+fxkey 7
+wait 4
+qastill 0
+wait 10
+warp 0 9 10 12
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/LittlerootTown.png
+fxkey 7
+wait 8
+winshot shots/LittlerootTown.gap.png
+fxkey 7
+wait 4
+qastill 0
+wait 10
+warp 26 13 17 19
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/SafariZone_Southeast.png
+fxkey 7
+wait 8
+winshot shots/SafariZone_Southeast.gap.png
+fxkey 7
+wait 4
+qastill 0
+wait 10
+warp 0 6 39 19
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/MossdeepCity.png
+fxkey 7
+wait 8
+winshot shots/MossdeepCity.gap.png
+fxkey 7
+wait 4
+qastill 0
+wait 10
+warp 24 54 11 11
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/AbandonedShip_Deck.png
+fxkey 7
+wait 8
+winshot shots/AbandonedShip_Deck.gap.png
+fxkey 7
+wait 4
+qastill 0
+wait 10
+warp 24 85 13 16
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/SkyPillar_Top.png
+fxkey 7
+wait 8
+winshot shots/SkyPillar_Top.gap.png
+fxkey 7
+wait 4
+qastill 0
+wait 10
+warp 24 90 10 9
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/MagmaHideout_3F_2R.png
+fxkey 7
+wait 8
+winshot shots/MagmaHideout_3F_2R.gap.png
+fxkey 7
+wait 4
+qastill 0
+wait 10
+warp 24 8 13 9
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/GraniteCave_B1F.png
+fxkey 7
+wait 8
+winshot shots/GraniteCave_B1F.gap.png
+fxkey 7
+wait 4
+qastill 0
+wait 10
+wait 60
+quit
