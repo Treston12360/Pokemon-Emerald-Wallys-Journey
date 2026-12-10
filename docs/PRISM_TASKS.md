@@ -852,3 +852,6 @@ test plans and notes, unsaved code changes. Start with its README.md.
   C 130 shown; test aid WJPC_PRISM_BACKBIG). Doubles: a too-tall back made no smaller than PRISM_BACK_DOUBLE_MIN
   (0.75 = choice A; B 0.875 shown; test aid WJPC_PRISM_DMIN), the rest pulled down. Review day 49 (two questions):
   779d5072-b1ad-4b2c-80a6-1d78ed15d763.
+- 2026-12-10 12:51 (day-49 answers): medium "C" -> PRISM_BACK_BIG 130 (he saw no difference between A/B/C - they are
+  close: Butterfree's longer side ~64/65/66 game px); doubles "A" -> PRISM_BACK_DOUBLE_MIN 0.75 (as it was).
+  Full battle check again: 0 missing. Review day 50 (merge question): 4158b283-3e81-4b29-9ef5-25d35418d0c8.

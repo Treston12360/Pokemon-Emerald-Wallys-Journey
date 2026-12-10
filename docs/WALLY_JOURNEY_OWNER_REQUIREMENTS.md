@@ -2659,3 +2659,5 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   f2 (HP box gap) "These look good"; f3 (double battles) "They're too small."; f4 (small at 52) "They look good."; f5
   "Medium pokemon need to stay medium not be small like the small pokemon" (box on Butterfree: "Medium sized pokemon
   need to stay medium not be small.").
+- 2026-12-10 12:51 (Project Prism) Brennan: "Overlook review" Day-49 review: medium size "C" - "All 3 choices look
+  exactly the same to me lol"; double battles "A" (at least 3/4 of its size).

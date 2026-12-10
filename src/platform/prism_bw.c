@@ -60,7 +60,7 @@ u8 gPrismOamGrow[128];
 #define PRISM_BACK_SCALE 0.94   // game pixels per Black-White pixel, every battle Pokemon's back picture
 #define PRISM_BACK_MIN 52       // game pixels: a back picture's longer side at least this (day-47 answer B)
 #define PRISM_BACK_SMALL 40      // Black-White pixels: a back this long or shorter is made PRISM_BACK_MIN
-#define PRISM_BACK_BIG 90        // ... and from there up to this it grows evenly to the one-size scale (medium ones)
+#define PRISM_BACK_BIG 130       // ... and from there up to this it grows evenly to the one-size scale (medium ones; day-49 answer C)
 #define PRISM_BACK_DOUBLE_MIN 0.75 // a double battle's too-tall back made no smaller than this, the rest pulled down
 #define PRISM_BACK_FEET_Y 113   // screen line a battle Pokemon's back sprite stands on (its picture's bottom, every species)
 #define PRISM_BACK_TOP_SINGLE 46 // a back picture's top no higher than this: below the foe's HP box (single battle)
