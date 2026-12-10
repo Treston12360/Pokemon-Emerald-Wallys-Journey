@@ -1,0 +1,30 @@
+wait 200
+press A 3
+wait 120
+press A 3
+wait 120
+press A 3
+wait 200
+press A 3
+wait 300
+press A 3
+wait 560
+warp 0 38 120 8
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/pier.png
+qacam 0 26 0
+wait 4
+winshot shots/pierlow.png
+qacam 25 30 0
+wait 4
+winshot shots/pierside.png
+qacam off
+warp 0 19 4 22
+waitfor free 1500
+wait 120
+winshot shots/r110.png
+wait 60
+quit

@@ -1,0 +1,3840 @@
+{
+"batch": 20,
+"home_maps": [
+"24_91",
+"24_92",
+"24_93",
+"24_94",
+"24_95",
+"24_96",
+"24_97",
+"24_98",
+"24_99",
+"24_100",
+"24_101"
+],
+"home_names": {
+"24_91": "MagmaHideout_4F",
+"24_92": "MagmaHideout_3F_3R",
+"24_93": "MagmaHideout_2F_3R",
+"24_94": "MirageTower_1F",
+"24_95": "MirageTower_2F",
+"24_96": "MirageTower_3F",
+"24_97": "MirageTower_4F",
+"24_98": "DesertUnderpass",
+"24_99": "ArtisanCave_B1F",
+"24_100": "ArtisanCave_1F",
+"24_101": "Underwater_MarineCave"
+},
+"findings": [
+{
+"map": "24_99",
+"map_name": "ArtisanCave_B1F",
+"check": "gap_hole",
+"label": "CONFIRMED",
+"layer": "-",
+"x": 0.0,
+"y": 0.0,
+"z": 0.0,
+"pos": "0.00, 0.00 (height 0.00)",
+"size": 0.0,
+"size_text": "8834 px in picture ArtisanCave_B1F_05; gap 0.000 tiles",
+"score": 600.0,
+"visible": 1.0,
+"text": "Gap test edge area in ArtisanCave_B1F_05 (8834 px at [0, 0, 127, 138]). Nothing is drawn here in the mesh either: 91 of the 91 pixels in the box are empty (sky/clear colour), as the gap test found.",
+"crop": "/home/claude/qa/geom/crops/b20_ArtisanCave_B1F_05_edge_area_0_0.png"
+},
+{
+"map": "24_99",
+"map_name": "ArtisanCave_B1F",
+"check": "gap_hole",
+"label": "CONFIRMED",
+"layer": "24_99.page0 / 24_99.page0",
+"x": 17.0,
+"y": 2.0,
+"z": 25.25,
+"pos": "17.00, 25.25 (height 2.00)",
+"size": 0.2103,
+"size_text": "1471 px in picture ArtisanCave_B1F_03; gap 0.210 tiles",
+"score": 247.1,
+"visible": 1.0,
+"text": "Gap test hole in ArtisanCave_B1F_03 (1471 px at [189, 673, 259, 798]). Nothing is drawn here in the mesh either: 91 of the 91 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 24_99.page0 (ground, cells 17,24 17,25, height 1.65/1.69/1.88/1.96). The gap is inside map 24_99, between its ground and its ground: 24_99.page0 cell 17,25 (ground, triangle 16409) and 24_99.page0 cell 17,24 (ground, triangle 16251). Their nearest open edges are 0.210 tiles apart (108/512 tile; height difference 0.128), at [17.0, 2.0, 25.25] and [17.0, 2.128, 25.083] (home-map cells x, height, z); across the line of sight through the hole the opening is 0.679 tiles (10.9 texture pixels). Checked at 3 points along the area: nearest edges 0.210 (opening 0.679) at [17.0, 2.0, 25.25]; 0.812 (opening 0.998) at [17.0, 2.188, 26.188]; 1.602 (opening 2.186) at [16.0, 0.928, 25.928] tiles.",
+"crop": "/home/claude/qa/geom/crops/b20_ArtisanCave_B1F_03_hole_189_673.png"
+},
+{
+"map": "24_99",
+"map_name": "ArtisanCave_B1F",
+"check": "gap_hole",
+"label": "SUSPECTED",
+"layer": "-",
+"x": 0.0,
+"y": 0.0,
+"z": 0.0,
+"pos": "0.00, 0.00 (height 0.00)",
+"size": 0.0,
+"size_text": "595 px in picture ArtisanCave_B1F_04; gap 0.000 tiles",
+"score": 159.5,
+"visible": 1.0,
+"text": "Gap test edge area in ArtisanCave_B1F_04 (595 px at [1888, 0, 1920, 29]). The mesh dump covers this spot, even at 64 samples a pixel (belt ground, belt (far ground ring) at home-map cell 42,16): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop": "/home/claude/qa/geom/crops/b20_ArtisanCave_B1F_04_edge_area_1888_0.png"
+},
+{
+"map": "24_99",
+"map_name": "ArtisanCave_B1F",
+"check": "gap_hole",
+"label": "CONFIRMED",
+"layer": "-",
+"x": -0.31,
+"y": 0.431,
+"z": 11.433,
+"pos": "-0.31, 11.43 (height 0.43)",
+"size": 0.0,
+"size_text": "295 px in picture ArtisanCave_B1F_07; gap 0.000 tiles",
+"score": 129.5,
+"visible": 1.0,
+"text": "Gap test edge area in ArtisanCave_B1F_07 (295 px at [0, 0, 23, 21]). Nothing is drawn here in the mesh either: 78 of the 78 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 24_99.page0 (ground, cells 0,10 0,11, height 0).",
+"crop": "/home/claude/qa/geom/crops/b20_ArtisanCave_B1F_07_edge_area_0_0.png"
+},
+{
+"map": "24_99",
+"map_name": "ArtisanCave_B1F",
+"check": "gap_hole",
+"label": "SUSPECTED",
+"layer": "-",
+"x": 0.0,
+"y": 0.0,
+"z": 0.0,
+"pos": "0.00, 0.00 (height 0.00)",
+"size": 0.0,
+"size_text": "1 px in picture ArtisanCave_B1F_03; gap 0.000 tiles",
+"score": 100.1,
+"visible": 1.0,
+"text": "Gap test edge area in ArtisanCave_B1F_03 (1 px at [1919, 853, 1920, 854]). The mesh dump covers this spot, even at 64 samples a pixel (belt ground, belt (far ground ring) at home-map cell 44,32): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop": "/home/claude/qa/geom/crops/b20_ArtisanCave_B1F_03_edge_area_1919_853.png"
+},
+{
+"map": "24_99",
+"map_name": "ArtisanCave_B1F",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 29.0,
+"y": 3.0049,
+"z": 44.875,
+"pos": "29.00, 44.88 (height 3.00)",
+"size": 0.0098,
+"size_text": "0.0098 gap x 1.00 long",
+"score": 48.59,
+"visible": 1.0,
+"text": "Map tile about 29, 41 (x, row; drawn at x 29.00, z 44.88, height 3.00). Gap of 0.0098 tiles between models and page0, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 2.0 px wide at 4K (1.0 at 1080p) at normal zoom. Behind the gap, 0.01 tiles further from the camera, is other page0 geometry (ArtisanCave_B1F), so the line shows that surface rather than the sky/void. 3 findings of this kind in a group here (x 28.0-29.0, z 43.8-44.9); this is the most visible one.",
+"tri": 2576,
+"group_count": 3,
+"partner_map": "24_99",
+"partner_layer": "page0",
+"partner_tri": 33408,
+"behind": {
+"distance": 0.008,
+"map": "24_99",
+"layer": "page0",
+"tri": 33410
+},
+"crop": "/home/claude/qa/geom/crops/b20_find00_crack_24_99_ArtisanCave_B1F_07_815_632.png",
+"crop_picture": "ArtisanCave_B1F_07",
+"crop_pixel": [
+815,
+632
+]
+},
+{
+"map": "24_91",
+"map_name": "MagmaHideout_4F",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 6.25,
+"y": 1.3799,
+"z": 25.375,
+"pos": "6.25, 25.38 (height 1.38)",
+"size": 0.0098,
+"size_text": "0.0098 gap x 0.50 long",
+"score": 38.87,
+"visible": 1.0,
+"text": "Map tile about 6, 23 (x, row; drawn at x 6.25, z 25.38, height 1.38). Gap of 0.0098 tiles between models and page0, along 0.50 tiles: the two surfaces meet but their edges are not joined, so a line of background 2.0 px wide at 4K (1.0 at 1080p) at normal zoom. Behind the gap, 0.10 tiles further from the camera, is other page0 geometry (MagmaHideout_4F), so the line shows that surface rather than the sky/void. 4 findings of this kind in a group here (x 5.0-6.2, z 23.4-25.4); this is the most visible one.",
+"tri": 2285,
+"group_count": 4,
+"partner_map": "24_91",
+"partner_layer": "page0",
+"partner_tri": 18266,
+"behind": {
+"distance": 0.105,
+"map": "24_91",
+"layer": "page0",
+"tri": 13887
+},
+"crop": "/home/claude/qa/geom/crops/b20_find01_crack_24_91_MagmaHideout_4F_02_438_638.png",
+"crop_picture": "MagmaHideout_4F_02",
+"crop_pixel": [
+439,
+639
+]
+},
+{
+"map": "24_91",
+"map_name": "MagmaHideout_4F",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 7.0,
+"y": 0.5049,
+"z": 5.125,
+"pos": "7.00, 5.12 (height 0.50)",
+"size": 0.0098,
+"size_text": "0.0098 gap x 0.50 long",
+"score": 38.87,
+"visible": 1.0,
+"text": "Map tile about 7, 4 (x, row; drawn at x 7.00, z 5.12, height 0.50). Gap of 0.0098 tiles between models and page0, along 0.50 tiles: the two surfaces meet but their edges are not joined, so a line of background 2.0 px wide at 4K (1.0 at 1080p) at normal zoom. Behind the gap, 0.01 tiles further from the camera, is other page0 geometry (MagmaHideout_4F), so the line shows that surface rather than the sky/void.",
+"tri": 179,
+"group_count": 1,
+"partner_map": "24_91",
+"partner_layer": "page0",
+"partner_tri": 1002,
+"behind": {
+"distance": 0.008,
+"map": "24_91",
+"layer": "page0",
+"tri": 1015
+},
+"crop": "/home/claude/qa/geom/crops/b20_find02_crack_24_91_MagmaHideout_4F_00_543_493.png",
+"crop_picture": "MagmaHideout_4F_00",
+"crop_pixel": [
+544,
+494
+]
+},
+{
+"map": "24_91",
+"map_name": "MagmaHideout_4F",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 41.0,
+"y": 0.5049,
+"z": 16.125,
+"pos": "41.00, 16.12 (height 0.50)",
+"size": 0.0098,
+"size_text": "0.0098 gap x 0.50 long",
+"score": 38.87,
+"visible": 1.0,
+"text": "Map tile about 41, 15 (x, row; drawn at x 41.00, z 16.12, height 0.50). Gap of 0.0098 tiles between models and page0, along 0.50 tiles: the two surfaces meet but their edges are not joined, so a line of background 2.0 px wide at 4K (1.0 at 1080p) at normal zoom. Behind the gap, 0.01 tiles further from the camera, is other page0 geometry (MagmaHideout_4F), so the line shows that surface rather than the sky/void.",
+"tri": 1691,
+"group_count": 1,
+"partner_map": "24_91",
+"partner_layer": "page0",
+"partner_tri": 11838,
+"behind": {
+"distance": 0.008,
+"map": "24_91",
+"layer": "page0",
+"tri": 11851
+},
+"crop": "/home/claude/qa/geom/crops/b20_find03_crack_24_91_MagmaHideout_4F_03_845_407.png",
+"crop_picture": "MagmaHideout_4F_03",
+"crop_pixel": [
+845,
+408
+]
+},
+{
+"map": "24_91",
+"map_name": "MagmaHideout_4F",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 3.125,
+"y": 1.5,
+"z": 1.4844,
+"pos": "3.12, 1.48 (height 1.50)",
+"size": 0.0312,
+"size_text": "0.0312 gap x 1.00 long",
+"score": 37.04,
+"visible": 1.0,
+"text": "Map tile about 3, -1 (x, row; drawn at x 3.12, z 1.48, height 1.50). Gap of 0.0312 tiles between page0 and page0, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 6.3 px wide at 4K (3.1 at 1080p) at normal zoom. The gap is exactly 1/32 tile (half a texture pixel): the mesh builder makes offsets of this size on purpose in places (voxel_mesh_builder.c: EmitReliefSpan lays rock over flat ground \"half a pixel over it\"; EdgeOverBelt stands a north edge's wall 1/32 behind the edge against z-fighting). If this is one of those, it is intended; a screenshot shows whether a line is seen. Through the gap one sees the other surface itself (it goes on behind the edge, 0.020 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 72 findings of this kind in a group here (x 0.4-58.6, z 1.5-1.5); this is the most visible one.",
+"tri": 232,
+"group_count": 72,
+"partner_map": "24_91",
+"partner_layer": "page0",
+"partner_tri": 79,
+"behind": {
+"distance": 0.02,
+"map": "24_91",
+"layer": "page0",
+"tri": 79,
+"is_partner": true
+},
+"crop": "/home/claude/qa/geom/crops/b20_find04_crack_24_91_MagmaHideout_4F_00_389_353.png",
+"crop_picture": "MagmaHideout_4F_00",
+"crop_pixel": [
+389,
+353
+]
+},
+{
+"map": "24_92",
+"map_name": "MagmaHideout_3F_3R",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 14.125,
+"y": 1.5,
+"z": 1.4844,
+"pos": "14.12, 1.48 (height 1.50)",
+"size": 0.0312,
+"size_text": "0.0312 gap x 1.00 long",
+"score": 37.04,
+"visible": 1.0,
+"text": "Map tile about 14, -1 (x, row; drawn at x 14.12, z 1.48, height 1.50). Gap of 0.0312 tiles between page0 and page0, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 6.3 px wide at 4K (3.1 at 1080p) at normal zoom. The gap is exactly 1/32 tile (half a texture pixel): the mesh builder makes offsets of this size on purpose in places (voxel_mesh_builder.c: EmitReliefSpan lays rock over flat ground \"half a pixel over it\"; EdgeOverBelt stands a north edge's wall 1/32 behind the edge against z-fighting). If this is one of those, it is intended; a screenshot shows whether a line is seen. Through the gap one sees the other surface itself (it goes on behind the edge, 0.020 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 18 findings of this kind in a group here (x 0.4-14.1, z 1.5-1.5); this is the most visible one.",
+"tri": 1142,
+"group_count": 18,
+"partner_map": "24_92",
+"partner_layer": "page0",
+"partner_tri": 1047,
+"behind": {
+"distance": 0.02,
+"map": "24_92",
+"layer": "page0",
+"tri": 1047,
+"is_partner": true
+},
+"crop": "/home/claude/qa/geom/crops/b20_find05_crack_24_92_MagmaHideout_3F_3R_00_896_353.png",
+"crop_picture": "MagmaHideout_3F_3R_00",
+"crop_pixel": [
+897,
+353
+]
+},
+{
+"map": "24_92",
+"map_name": "MagmaHideout_3F_3R",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 18.125,
+"y": 1.5,
+"z": 1.4844,
+"pos": "18.12, 1.48 (height 1.50)",
+"size": 0.0312,
+"size_text": "0.0312 gap x 1.00 long",
+"score": 37.04,
+"visible": 1.0,
+"text": "Map tile about 18, -1 (x, row; drawn at x 18.12, z 1.48, height 1.50). Gap of 0.0312 tiles between page0 and page0, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 6.3 px wide at 4K (3.1 at 1080p) at normal zoom. The gap is exactly 1/32 tile (half a texture pixel): the mesh builder makes offsets of this size on purpose in places (voxel_mesh_builder.c: EmitReliefSpan lays rock over flat ground \"half a pixel over it\"; EdgeOverBelt stands a north edge's wall 1/32 behind the edge against z-fighting). If this is one of those, it is intended; a screenshot shows whether a line is seen. Through the gap one sees the other surface itself (it goes on behind the edge, 0.020 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 18 findings of this kind in a group here (x 18.1-32.6, z 1.5-1.5); this is the most visible one.",
+"tri": 2606,
+"group_count": 18,
+"partner_map": "24_92",
+"partner_layer": "page0",
+"partner_tri": 2481,
+"behind": {
+"distance": 0.02,
+"map": "24_92",
+"layer": "page0",
+"tri": 2481,
+"is_partner": true
+},
+"crop": "/home/claude/qa/geom/crops/b20_find06_crack_24_92_MagmaHideout_3F_3R_01_988_353.png",
+"crop_picture": "MagmaHideout_3F_3R_01",
+"crop_pixel": [
+989,
+353
+]
+},
+{
+"map": "24_98",
+"map_name": "DesertUnderpass",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 30.125,
+"y": 1.5,
+"z": 1.4844,
+"pos": "30.12, 1.48 (height 1.50)",
+"size": 0.0312,
+"size_text": "0.0312 gap x 1.00 long",
+"score": 37.04,
+"visible": 1.0,
+"text": "Map tile about 30, -1 (x, row; drawn at x 30.12, z 1.48, height 1.50). Gap of 0.0312 tiles between page0 and page0, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 6.3 px wide at 4K (3.1 at 1080p) at normal zoom. The gap is exactly 1/32 tile (half a texture pixel): the mesh builder makes offsets of this size on purpose in places (voxel_mesh_builder.c: EmitReliefSpan lays rock over flat ground \"half a pixel over it\"; EdgeOverBelt stands a north edge's wall 1/32 behind the edge against z-fighting). If this is one of those, it is intended; a screenshot shows whether a line is seen. Through the gap one sees the other surface itself (it goes on behind the edge, 0.020 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 39 findings of this kind in a group here (x 23.1-50.1, z 1.5-1.5); this is the most visible one.",
+"tri": 3932,
+"group_count": 39,
+"partner_map": "24_98",
+"partner_layer": "page0",
+"partner_tri": 3823,
+"behind": {
+"distance": 0.02,
+"map": "24_98",
+"layer": "page0",
+"tri": 3823,
+"is_partner": true
+},
+"crop": "/home/claude/qa/geom/crops/b20_find07_crack_24_98_DesertUnderpass_00_1575_327.png",
+"crop_picture": "DesertUnderpass_00",
+"crop_pixel": [
+1576,
+328
+]
+},
+{
+"map": "24_98",
+"map_name": "DesertUnderpass",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 62.125,
+"y": 1.5,
+"z": 1.4844,
+"pos": "62.12, 1.48 (height 1.50)",
+"size": 0.0312,
+"size_text": "0.0312 gap x 1.00 long",
+"score": 37.04,
+"visible": 1.0,
+"text": "Map tile about 62, -1 (x, row; drawn at x 62.12, z 1.48, height 1.50). Gap of 0.0312 tiles between page0 and page0, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 6.3 px wide at 4K (3.1 at 1080p) at normal zoom. The gap is exactly 1/32 tile (half a texture pixel): the mesh builder makes offsets of this size on purpose in places (voxel_mesh_builder.c: EmitReliefSpan lays rock over flat ground \"half a pixel over it\"; EdgeOverBelt stands a north edge's wall 1/32 behind the edge against z-fighting). If this is one of those, it is intended; a screenshot shows whether a line is seen. Through the gap one sees the other surface itself (it goes on behind the edge, 0.020 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 26 findings of this kind in a group here (x 60.1-78.1, z 1.5-1.5); this is the most visible one.",
+"tri": 8466,
+"group_count": 26,
+"partner_map": "24_98",
+"partner_layer": "page0",
+"partner_tri": 8357,
+"behind": {
+"distance": 0.02,
+"map": "24_98",
+"layer": "page0",
+"tri": 8357,
+"is_partner": true
+}
+},
+{
+"map": "24_98",
+"map_name": "DesertUnderpass",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 81.125,
+"y": 1.5,
+"z": 1.4844,
+"pos": "81.12, 1.48 (height 1.50)",
+"size": 0.0312,
+"size_text": "0.0312 gap x 1.00 long",
+"score": 37.04,
+"visible": 1.0,
+"text": "Map tile about 81, -1 (x, row; drawn at x 81.12, z 1.48, height 1.50). Gap of 0.0312 tiles between page0 and page0, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 6.3 px wide at 4K (3.1 at 1080p) at normal zoom. The gap is exactly 1/32 tile (half a texture pixel): the mesh builder makes offsets of this size on purpose in places (voxel_mesh_builder.c: EmitReliefSpan lays rock over flat ground \"half a pixel over it\"; EdgeOverBelt stands a north edge's wall 1/32 behind the edge against z-fighting). If this is one of those, it is intended; a screenshot shows whether a line is seen. Through the gap one sees the other surface itself (it goes on behind the edge, 0.020 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 7 findings of this kind in a group here (x 80.6-83.6, z 1.5-1.5); this is the most visible one.",
+"tri": 11656,
+"group_count": 7,
+"partner_map": "24_98",
+"partner_layer": "page0",
+"partner_tri": 11551,
+"behind": {
+"distance": 0.02,
+"map": "24_98",
+"layer": "page0",
+"tri": 11551,
+"is_partner": true
+}
+},
+{
+"map": "24_98",
+"map_name": "DesertUnderpass",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 89.125,
+"y": 1.5,
+"z": 1.4844,
+"pos": "89.12, 1.48 (height 1.50)",
+"size": 0.0312,
+"size_text": "0.0312 gap x 1.00 long",
+"score": 37.04,
+"visible": 1.0,
+"text": "Map tile about 89, -1 (x, row; drawn at x 89.12, z 1.48, height 1.50). Gap of 0.0312 tiles between page0 and page0, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 6.3 px wide at 4K (3.1 at 1080p) at normal zoom. The gap is exactly 1/32 tile (half a texture pixel): the mesh builder makes offsets of this size on purpose in places (voxel_mesh_builder.c: EmitReliefSpan lays rock over flat ground \"half a pixel over it\"; EdgeOverBelt stands a north edge's wall 1/32 behind the edge against z-fighting). If this is one of those, it is intended; a screenshot shows whether a line is seen. Through the gap one sees the other surface itself (it goes on behind the edge, 0.020 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 6 findings of this kind in a group here (x 89.1-93.1, z 1.5-1.5); this is the most visible one.",
+"tri": 12798,
+"group_count": 6,
+"partner_map": "24_98",
+"partner_layer": "page0",
+"partner_tri": 12659,
+"behind": {
+"distance": 0.02,
+"map": "24_98",
+"layer": "page0",
+"tri": 12659,
+"is_partner": true
+}
+},
+{
+"map": "24_98",
+"map_name": "DesertUnderpass",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 96.125,
+"y": 1.5,
+"z": 1.4844,
+"pos": "96.12, 1.48 (height 1.50)",
+"size": 0.0312,
+"size_text": "0.0312 gap x 1.00 long",
+"score": 37.04,
+"visible": 1.0,
+"text": "Map tile about 96, -1 (x, row; drawn at x 96.12, z 1.48, height 1.50). Gap of 0.0312 tiles between page0 and page0, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 6.3 px wide at 4K (3.1 at 1080p) at normal zoom. The gap is exactly 1/32 tile (half a texture pixel): the mesh builder makes offsets of this size on purpose in places (voxel_mesh_builder.c: EmitReliefSpan lays rock over flat ground \"half a pixel over it\"; EdgeOverBelt stands a north edge's wall 1/32 behind the edge against z-fighting). If this is one of those, it is intended; a screenshot shows whether a line is seen. Through the gap one sees the other surface itself (it goes on behind the edge, 0.020 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 35 findings of this kind in a group here (x 95.6-121.1, z 1.5-1.5); this is the most visible one.",
+"tri": 14010,
+"group_count": 35,
+"partner_map": "24_98",
+"partner_layer": "page0",
+"partner_tri": 13885,
+"behind": {
+"distance": 0.02,
+"map": "24_98",
+"layer": "page0",
+"tri": 13885,
+"is_partner": true
+}
+},
+{
+"map": "24_98",
+"map_name": "DesertUnderpass",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 124.125,
+"y": 1.5,
+"z": 1.4844,
+"pos": "124.12, 1.48 (height 1.50)",
+"size": 0.0312,
+"size_text": "0.0312 gap x 1.00 long",
+"score": 37.04,
+"visible": 1.0,
+"text": "Map tile about 124, -1 (x, row; drawn at x 124.12, z 1.48, height 1.50). Gap of 0.0312 tiles between page0 and page0, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 6.3 px wide at 4K (3.1 at 1080p) at normal zoom. The gap is exactly 1/32 tile (half a texture pixel): the mesh builder makes offsets of this size on purpose in places (voxel_mesh_builder.c: EmitReliefSpan lays rock over flat ground \"half a pixel over it\"; EdgeOverBelt stands a north edge's wall 1/32 behind the edge against z-fighting). If this is one of those, it is intended; a screenshot shows whether a line is seen. Through the gap one sees the other surface itself (it goes on behind the edge, 0.020 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 21 findings of this kind in a group here (x 123.6-138.6, z 1.5-1.5); this is the most visible one.",
+"tri": 17122,
+"group_count": 21,
+"partner_map": "24_98",
+"partner_layer": "page0",
+"partner_tri": 16979,
+"behind": {
+"distance": 0.02,
+"map": "24_98",
+"layer": "page0",
+"tri": 16979,
+"is_partner": true
+}
+},
+{
+"map": "24_91",
+"map_name": "MagmaHideout_4F",
+"check": "coplanar",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 8.0833,
+"y": 0.9375,
+"z": 23.9375,
+"pos": "8.08, 23.94 (height 0.94)",
+"size": 0.0781,
+"size_text": "0.078 sq. tiles, same plane",
+"score": 35.48,
+"visible": 0.8,
+"text": "Map tile about 8, 23 (x, row; drawn at x 8.08, z 23.94, height 0.94). Two triangles in exactly the same plane overlap by 0.078 sq. tiles (page0 and page0) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. Covered from 1 of 5 usual camera angles. 36 findings of this kind in a group here (x 3.1-8.9, z 21.0-25.4); this is the most visible one.",
+"tri": 14431,
+"group_count": 36,
+"partner_map": "24_91",
+"partner_layer": "page0",
+"partner_tri": 14479,
+"separation": 0.0
+},
+{
+"map": "24_91",
+"map_name": "MagmaHideout_4F",
+"check": "coplanar",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 12.9167,
+"y": 0.8333,
+"z": 24.8333,
+"pos": "12.92, 24.83 (height 0.83)",
+"size": 0.0781,
+"size_text": "0.078 sq. tiles, same plane",
+"score": 35.48,
+"visible": 0.8,
+"text": "Map tile about 12, 24 (x, row; drawn at x 12.92, z 24.83, height 0.83). Two triangles in exactly the same plane overlap by 0.078 sq. tiles (page0 and page0) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. Covered from 1 of 5 usual camera angles. 35 findings of this kind in a group here (x 12.1-15.0, z 24.3-26.3); this is the most visible one.",
+"tri": 14516,
+"group_count": 35,
+"partner_map": "24_91",
+"partner_layer": "page0",
+"partner_tri": 18638,
+"separation": 0.0
+},
+{
+"map": "24_91",
+"map_name": "MagmaHideout_4F",
+"check": "coplanar",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 41.0,
+"y": 0.5,
+"z": 19.8333,
+"pos": "41.00, 19.83 (height 0.50)",
+"size": 0.0625,
+"size_text": "0.062 sq. tiles, same plane",
+"score": 35.0,
+"visible": 1.0,
+"text": "Map tile about 41, 19 (x, row; drawn at x 41.00, z 19.83, height 0.50). Two triangles in exactly the same plane overlap by 0.062 sq. tiles (page0 and page0) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. 26 findings of this kind in a group here (x 40.1-42.0, z 18.8-20.1); this is the most visible one.",
+"tri": 16801,
+"group_count": 26,
+"partner_map": "24_91",
+"partner_layer": "page0",
+"partner_tri": 16819,
+"separation": 0.0
+},
+{
+"map": "24_91",
+"map_name": "MagmaHideout_4F",
+"check": "coplanar",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 48.0,
+"y": 0.5,
+"z": 18.8333,
+"pos": "48.00, 18.83 (height 0.50)",
+"size": 0.0625,
+"size_text": "0.062 sq. tiles, same plane",
+"score": 35.0,
+"visible": 1.0,
+"text": "Map tile about 48, 18 (x, row; drawn at x 48.00, z 18.83, height 0.50). Two triangles in exactly the same plane overlap by 0.062 sq. tiles (page0 and page0) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. 26 findings of this kind in a group here (x 47.1-49.0, z 17.8-19.1); this is the most visible one.",
+"tri": 16767,
+"group_count": 26,
+"partner_map": "24_91",
+"partner_layer": "page0",
+"partner_tri": 17209,
+"separation": 0.0
+},
+{
+"map": "24_91",
+"map_name": "MagmaHideout_4F",
+"check": "coplanar",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 28.0,
+"y": 0.75,
+"z": 11.875,
+"pos": "28.00, 11.88 (height 0.75)",
+"size": 0.0625,
+"size_text": "0.062 sq. tiles, same plane",
+"score": 35.0,
+"visible": 1.0,
+"text": "Map tile about 28, 11 (x, row; drawn at x 28.00, z 11.88, height 0.75). Two triangles in exactly the same plane overlap by 0.062 sq. tiles (page0 and page0) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. 29 findings of this kind in a group here (x 27.1-30.0, z 10.2-12.2); this is the most visible one.",
+"tri": 10215,
+"group_count": 29,
+"partner_map": "24_91",
+"partner_layer": "page0",
+"partner_tri": 10233,
+"separation": 0.0
+},
+{
+"map": "24_91",
+"map_name": "MagmaHideout_4F",
+"check": "coplanar",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 6.0,
+"y": 0.5,
+"z": 8.8333,
+"pos": "6.00, 8.83 (height 0.50)",
+"size": 0.0625,
+"size_text": "0.062 sq. tiles, same plane",
+"score": 35.0,
+"visible": 1.0,
+"text": "Map tile about 6, 8 (x, row; drawn at x 6.00, z 8.83, height 0.50). Two triangles in exactly the same plane overlap by 0.062 sq. tiles (page0 and page0) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. 40 findings of this kind in a group here (x 4.0-7.0, z 6.0-9.1); this is the most visible one.",
+"tri": 8169,
+"group_count": 40,
+"partner_map": "24_91",
+"partner_layer": "page0",
+"partner_tri": 8187,
+"separation": 0.0
+},
+{
+"map": "24_92",
+"map_name": "MagmaHideout_3F_3R",
+"check": "coplanar",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 18.9167,
+"y": 0.75,
+"z": 21.75,
+"pos": "18.92, 21.75 (height 0.75)",
+"size": 0.0703,
+"size_text": "0.070 sq. tiles, same plane",
+"score": 34.14,
+"visible": 0.8,
+"text": "Map tile about 18, 21 (x, row; drawn at x 18.92, z 21.75, height 0.75). Two triangles in exactly the same plane overlap by 0.070 sq. tiles (page0 and page0) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. Covered from 1 of 5 usual camera angles. 20 findings of this kind in a group here (x 18.1-19.0, z 21.3-23.1); this is the most visible one.",
+"tri": 9824,
+"group_count": 20,
+"partner_map": "24_92",
+"partner_layer": "page0",
+"partner_tri": 9960,
+"separation": 0.0
+},
+{
+"map": "24_99",
+"map_name": "ArtisanCave_B1F",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 29.0,
+"y": 3.0049,
+"z": 33.125,
+"pos": "29.00, 33.12 (height 3.00)",
+"size": 0.0098,
+"size_text": "0.0098 gap x 0.50 long",
+"score": 33.43,
+"visible": 0.8,
+"text": "Map tile about 29, 30 (x, row; drawn at x 29.00, z 33.12, height 3.00). Gap of 0.0098 tiles between models and page0, along 0.50 tiles: the two surfaces meet but their edges are not joined, so a line of background 2.0 px wide at 4K (1.0 at 1080p) at normal zoom. Covered from 1 of 5 usual camera angles. Behind the gap, 0.01 tiles further from the camera, is other page0 geometry (ArtisanCave_B1F), so the line shows that surface rather than the sky/void.",
+"tri": 2064,
+"group_count": 1,
+"partner_map": "24_99",
+"partner_layer": "page0",
+"partner_tri": 23793,
+"behind": {
+"distance": 0.008,
+"map": "24_99",
+"layer": "page0",
+"tri": 23790
+}
+},
+{
+"map": "24_99",
+"map_name": "ArtisanCave_B1F",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 44.125,
+"y": 3.5,
+"z": 3.4844,
+"pos": "44.12, 3.48 (height 3.50)",
+"size": 0.0312,
+"size_text": "0.0312 gap x 1.00 long",
+"score": 32.86,
+"visible": 1.0,
+"text": "Map tile about 44, -1 (x, row; drawn at x 44.12, z 3.48, height 3.50). Gap of 0.0312 tiles between page0 and page0, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 6.3 px wide at 4K (3.1 at 1080p) at normal zoom. The gap is exactly 1/32 tile (half a texture pixel): the mesh builder makes offsets of this size on purpose in places (voxel_mesh_builder.c: EmitReliefSpan lays rock over flat ground \"half a pixel over it\"; EdgeOverBelt stands a north edge's wall 1/32 behind the edge against z-fighting). If this is one of those, it is intended; a screenshot shows whether a line is seen. Through the gap one sees the other surface itself (it goes on behind the edge, 0.020 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 12 findings of this kind in a group here (x 40.6-45.6, z 3.5-3.5); this is the most visible one.",
+"tri": 7136,
+"group_count": 12,
+"partner_map": "24_99",
+"partner_layer": "page0",
+"partner_tri": 6985,
+"behind": {
+"distance": 0.02,
+"map": "24_99",
+"layer": "page0",
+"tri": 6985,
+"is_partner": true
+}
+},
+{
+"map": "24_98",
+"map_name": "DesertUnderpass",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 1.125,
+"y": 1.5,
+"z": 1.4844,
+"pos": "1.12, 1.48 (height 1.50)",
+"size": 0.0312,
+"size_text": "0.0312 gap x 1.00 long",
+"score": 32.86,
+"visible": 1.0,
+"text": "Map tile about 1, -1 (x, row; drawn at x 1.12, z 1.48, height 1.50). Gap of 0.0312 tiles between page0 and page0, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 6.3 px wide at 4K (3.1 at 1080p) at normal zoom. The gap is exactly 1/32 tile (half a texture pixel): the mesh builder makes offsets of this size on purpose in places (voxel_mesh_builder.c: EmitReliefSpan lays rock over flat ground \"half a pixel over it\"; EdgeOverBelt stands a north edge's wall 1/32 behind the edge against z-fighting). If this is one of those, it is intended; a screenshot shows whether a line is seen. Through the gap one sees the other surface itself (it goes on behind the edge, 0.020 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 25 findings of this kind in a group here (x 0.4-19.6, z 1.5-1.5); this is the most visible one.",
+"tri": 162,
+"group_count": 25,
+"partner_map": "24_98",
+"partner_layer": "page0",
+"partner_tri": 47,
+"behind": {
+"distance": 0.02,
+"map": "24_98",
+"layer": "page0",
+"tri": 47,
+"is_partner": true
+}
+},
+{
+"map": "24_98",
+"map_name": "DesertUnderpass",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 55.125,
+"y": 1.5,
+"z": 1.4844,
+"pos": "55.12, 1.48 (height 1.50)",
+"size": 0.0312,
+"size_text": "0.0312 gap x 1.00 long",
+"score": 32.86,
+"visible": 1.0,
+"text": "Map tile about 55, -1 (x, row; drawn at x 55.12, z 1.48, height 1.50). Gap of 0.0312 tiles between page0 and page0, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 6.3 px wide at 4K (3.1 at 1080p) at normal zoom. The gap is exactly 1/32 tile (half a texture pixel): the mesh builder makes offsets of this size on purpose in places (voxel_mesh_builder.c: EmitReliefSpan lays rock over flat ground \"half a pixel over it\"; EdgeOverBelt stands a north edge's wall 1/32 behind the edge against z-fighting). If this is one of those, it is intended; a screenshot shows whether a line is seen. Through the gap one sees the other surface itself (it goes on behind the edge, 0.020 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void.",
+"tri": 7348,
+"group_count": 1,
+"partner_map": "24_98",
+"partner_layer": "page0",
+"partner_tri": 7247,
+"behind": {
+"distance": 0.02,
+"map": "24_98",
+"layer": "page0",
+"tri": 7247,
+"is_partner": true
+}
+},
+{
+"map": "24_93",
+"map_name": "MagmaHideout_2F_3R",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 1.125,
+"y": 1.5,
+"z": 1.4844,
+"pos": "1.12, 1.48 (height 1.50)",
+"size": 0.0312,
+"size_text": "0.0312 gap x 1.00 long",
+"score": 32.86,
+"visible": 1.0,
+"text": "Map tile about 1, -1 (x, row; drawn at x 1.12, z 1.48, height 1.50). Gap of 0.0312 tiles between page0 and page0, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 6.3 px wide at 4K (3.1 at 1080p) at normal zoom. The gap is exactly 1/32 tile (half a texture pixel): the mesh builder makes offsets of this size on purpose in places (voxel_mesh_builder.c: EmitReliefSpan lays rock over flat ground \"half a pixel over it\"; EdgeOverBelt stands a north edge's wall 1/32 behind the edge against z-fighting). If this is one of those, it is intended; a screenshot shows whether a line is seen. Through the gap one sees the other surface itself (it goes on behind the edge, 0.020 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 19 findings of this kind in a group here (x 0.4-14.6, z 1.5-1.5); this is the most visible one.",
+"tri": 162,
+"group_count": 19,
+"partner_map": "24_93",
+"partner_layer": "page0",
+"partner_tri": 47,
+"behind": {
+"distance": 0.02,
+"map": "24_93",
+"layer": "page0",
+"tri": 47,
+"is_partner": true
+}
+},
+{
+"map": "24_93",
+"map_name": "MagmaHideout_2F_3R",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 19.125,
+"y": 1.5,
+"z": 1.4844,
+"pos": "19.12, 1.48 (height 1.50)",
+"size": 0.0312,
+"size_text": "0.0312 gap x 1.00 long",
+"score": 32.86,
+"visible": 1.0,
+"text": "Map tile about 19, -1 (x, row; drawn at x 19.12, z 1.48, height 1.50). Gap of 0.0312 tiles between page0 and page0, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 6.3 px wide at 4K (3.1 at 1080p) at normal zoom. The gap is exactly 1/32 tile (half a texture pixel): the mesh builder makes offsets of this size on purpose in places (voxel_mesh_builder.c: EmitReliefSpan lays rock over flat ground \"half a pixel over it\"; EdgeOverBelt stands a north edge's wall 1/32 behind the edge against z-fighting). If this is one of those, it is intended; a screenshot shows whether a line is seen. Through the gap one sees the other surface itself (it goes on behind the edge, 0.020 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 35 findings of this kind in a group here (x 18.1-47.6, z 1.5-1.5); this is the most visible one.",
+"tri": 2484,
+"group_count": 35,
+"partner_map": "24_93",
+"partner_layer": "page0",
+"partner_tri": 2351,
+"behind": {
+"distance": 0.02,
+"map": "24_93",
+"layer": "page0",
+"tri": 2351,
+"is_partner": true
+}
+},
+{
+"map": "24_93",
+"map_name": "MagmaHideout_2F_3R",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 53.125,
+"y": 1.5,
+"z": 1.4844,
+"pos": "53.12, 1.48 (height 1.50)",
+"size": 0.0312,
+"size_text": "0.0312 gap x 1.00 long",
+"score": 32.86,
+"visible": 1.0,
+"text": "Map tile about 53, -1 (x, row; drawn at x 53.12, z 1.48, height 1.50). Gap of 0.0312 tiles between page0 and page0, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 6.3 px wide at 4K (3.1 at 1080p) at normal zoom. The gap is exactly 1/32 tile (half a texture pixel): the mesh builder makes offsets of this size on purpose in places (voxel_mesh_builder.c: EmitReliefSpan lays rock over flat ground \"half a pixel over it\"; EdgeOverBelt stands a north edge's wall 1/32 behind the edge against z-fighting). If this is one of those, it is intended; a screenshot shows whether a line is seen. Through the gap one sees the other surface itself (it goes on behind the edge, 0.020 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 14 findings of this kind in a group here (x 51.1-59.6, z 1.5-1.5); this is the most visible one.",
+"tri": 6708,
+"group_count": 14,
+"partner_map": "24_93",
+"partner_layer": "page0",
+"partner_tri": 6557,
+"behind": {
+"distance": 0.02,
+"map": "24_93",
+"layer": "page0",
+"tri": 6557,
+"is_partner": true
+}
+},
+{
+"map": "24_100",
+"map_name": "ArtisanCave_1F",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 1.125,
+"y": 1.5,
+"z": 1.4844,
+"pos": "1.12, 1.48 (height 1.50)",
+"size": 0.0312,
+"size_text": "0.0312 gap x 1.00 long",
+"score": 32.86,
+"visible": 1.0,
+"text": "Map tile about 1, -1 (x, row; drawn at x 1.12, z 1.48, height 1.50). Gap of 0.0312 tiles between page0 and page0, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 6.3 px wide at 4K (3.1 at 1080p) at normal zoom. The gap is exactly 1/32 tile (half a texture pixel): the mesh builder makes offsets of this size on purpose in places (voxel_mesh_builder.c: EmitReliefSpan lays rock over flat ground \"half a pixel over it\"; EdgeOverBelt stands a north edge's wall 1/32 behind the edge against z-fighting). If this is one of those, it is intended; a screenshot shows whether a line is seen. Through the gap one sees the other surface itself (it goes on behind the edge, 0.020 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 23 findings of this kind in a group here (x 0.4-20.6, z 1.5-1.5); this is the most visible one.",
+"tri": 162,
+"group_count": 23,
+"partner_map": "24_100",
+"partner_layer": "page0",
+"partner_tri": 47,
+"behind": {
+"distance": 0.02,
+"map": "24_100",
+"layer": "page0",
+"tri": 47,
+"is_partner": true
+}
+},
+{
+"map": "24_98",
+"map_name": "DesertUnderpass",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 84.1302,
+"y": 1.4349,
+"z": 1.4193,
+"pos": "84.13, 1.42 (height 1.43)",
+"size": 0.0285,
+"size_text": "0.0285 gap x 0.60 long",
+"score": 30.95,
+"visible": 1.0,
+"text": "Map tile about 84, -1 (x, row; drawn at x 84.13, z 1.42, height 1.43). Gap of 0.0285 tiles between page0 and page0, along 0.60 tiles: the two surfaces meet but their edges are not joined, so a line of background 5.7 px wide at 4K (2.9 at 1080p) at normal zoom. Through the gap one sees the other surface itself (it goes on behind the edge, 0.020 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 2 findings of this kind in a group here (x 84.1-84.5, z 1.2-1.4); this is the most visible one.",
+"tri": 11700,
+"group_count": 2,
+"partner_map": "24_98",
+"partner_layer": "page0",
+"partner_tri": 11599,
+"behind": {
+"distance": 0.02,
+"map": "24_98",
+"layer": "page0",
+"tri": 11599,
+"is_partner": true
+}
+},
+{
+"map": "24_91",
+"map_name": "MagmaHideout_4F",
+"check": "coplanar",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 8.0,
+"y": 0.75,
+"z": 4.8333,
+"pos": "8.00, 4.83 (height 0.75)",
+"size": 0.0625,
+"size_text": "0.062 sq. tiles, same plane",
+"score": 30.1,
+"visible": 0.8,
+"text": "Map tile about 8, 4 (x, row; drawn at x 8.00, z 4.83, height 0.75). Two triangles in exactly the same plane overlap by 0.062 sq. tiles (page0 and page0) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. Covered from 1 of 5 usual camera angles. 114 findings of this kind in a group here (x 8.0-15.9, z 3.5-5.5); this is the most visible one.",
+"tri": 1007,
+"group_count": 114,
+"partner_map": "24_91",
+"partner_layer": "page0",
+"partner_tri": 2237,
+"separation": 0.0
+},
+{
+"map": "24_91",
+"map_name": "MagmaHideout_4F",
+"check": "coplanar",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 42.0,
+"y": 0.75,
+"z": 15.8333,
+"pos": "42.00, 15.83 (height 0.75)",
+"size": 0.0625,
+"size_text": "0.062 sq. tiles, same plane",
+"score": 30.1,
+"visible": 0.8,
+"text": "Map tile about 42, 15 (x, row; drawn at x 42.00, z 15.83, height 0.75). Two triangles in exactly the same plane overlap by 0.062 sq. tiles (page0 and page0) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. Covered from 1 of 5 usual camera angles. 30 findings of this kind in a group here (x 42.0-45.0, z 14.2-16.2); this is the most visible one.",
+"tri": 11843,
+"group_count": 30,
+"partner_map": "24_91",
+"partner_layer": "page0",
+"partner_tri": 11861,
+"separation": 0.0
+},
+{
+"map": "24_98",
+"map_name": "DesertUnderpass",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 20.25,
+"y": 1.375,
+"z": 1.3594,
+"pos": "20.25, 1.36 (height 1.38)",
+"size": 0.0285,
+"size_text": "0.0285 gap x 0.31 long",
+"score": 28.64,
+"visible": 1.0,
+"text": "Map tile about 20, -1 (x, row; drawn at x 20.25, z 1.36, height 1.38). Gap of 0.0285 tiles between page0 and page0, along 0.31 tiles: the two surfaces meet but their edges are not joined, so a line of background 5.7 px wide at 4K (2.9 at 1080p) at normal zoom. Behind the gap, 0.02 tiles further from the camera, is other page0 geometry (DesertUnderpass), so the line shows that surface rather than the sky/void. 3 findings of this kind in a group here (x 20.1-20.5, z 1.2-1.4); this is the most visible one.",
+"tri": 2724,
+"group_count": 3,
+"partner_map": "24_98",
+"partner_layer": "page0",
+"partner_tri": 2601,
+"behind": {
+"distance": 0.02,
+"map": "24_98",
+"layer": "page0",
+"tri": 2605
+}
+},
+{
+"map": "24_98",
+"map_name": "DesertUnderpass",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 22.25,
+"y": 1.125,
+"z": 1.1094,
+"pos": "22.25, 1.11 (height 1.12)",
+"size": 0.0285,
+"size_text": "0.0285 gap x 0.31 long",
+"score": 28.64,
+"visible": 1.0,
+"text": "Map tile about 22, -1 (x, row; drawn at x 22.25, z 1.11, height 1.12). Gap of 0.0285 tiles between page0 and page0, along 0.31 tiles: the two surfaces meet but their edges are not joined, so a line of background 5.7 px wide at 4K (2.9 at 1080p) at normal zoom. Behind the gap, 0.02 tiles further from the camera, is other page0 geometry (DesertUnderpass), so the line shows that surface rather than the sky/void. 4 findings of this kind in a group here (x 22.2-22.9, z 1.1-1.4); this is the most visible one.",
+"tri": 2760,
+"group_count": 4,
+"partner_map": "24_98",
+"partner_layer": "page0",
+"partner_tri": 2629,
+"behind": {
+"distance": 0.02,
+"map": "24_98",
+"layer": "page0",
+"tri": 2624
+}
+},
+{
+"map": "24_91",
+"map_name": "MagmaHideout_4F",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 44.625,
+"y": 0.5049,
+"z": 13.5,
+"pos": "44.62, 13.50 (height 0.50)",
+"size": 0.0098,
+"size_text": "0.0098 gap x 0.50 long",
+"score": 22.55,
+"visible": 0.4,
+"text": "Map tile about 44, 12 (x, row; drawn at x 44.62, z 13.50, height 0.50). Gap of 0.0098 tiles between models and page0, along 0.50 tiles: the two surfaces meet but their edges are not joined, so a line of background 2.0 px wide at 4K (1.0 at 1080p) at normal zoom. Covered from 3 of 5 usual camera angles. Behind the gap, 0.20 tiles further from the camera, is other page0 geometry (MagmaHideout_4F), so the line shows that surface rather than the sky/void.",
+"tri": 1680,
+"group_count": 1,
+"partner_map": "24_91",
+"partner_layer": "page0",
+"partner_tri": 11680,
+"behind": {
+"distance": 0.202,
+"map": "24_91",
+"layer": "page0",
+"tri": 11637
+}
+},
+{
+"map": "24_99",
+"map_name": "ArtisanCave_B1F",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 26.0,
+"y": 3.0049,
+"z": 11.125,
+"pos": "26.00, 11.12 (height 3.00)",
+"size": 0.0098,
+"size_text": "0.0098 gap x 0.50 long",
+"score": 22.29,
+"visible": 0.8,
+"text": "Map tile about 26, 8 (x, row; drawn at x 26.00, z 11.12, height 3.00). Gap of 0.0098 tiles between models and page0, along 0.50 tiles: the two surfaces meet but their edges are not joined, so a line of background 2.0 px wide at 4K (1.0 at 1080p) at normal zoom. Covered from 1 of 5 usual camera angles. Through the gap one sees the other surface itself (it goes on behind the edge, 0.008 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void.",
+"tri": 1551,
+"group_count": 1,
+"partner_map": "24_99",
+"partner_layer": "page0",
+"partner_tri": 10920,
+"behind": {
+"distance": 0.008,
+"map": "24_99",
+"layer": "page0",
+"tri": 10920,
+"is_partner": true
+}
+},
+{
+"map": "24_98",
+"map_name": "DesertUnderpass",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 61.0,
+"y": 0.0049,
+"z": 16.875,
+"pos": "61.00, 16.88 (height 0.00)",
+"size": 0.0098,
+"size_text": "0.0098 gap x 0.50 long",
+"score": 22.29,
+"visible": 0.8,
+"text": "Map tile about 61, 16 (x, row; drawn at x 61.00, z 16.88, height 0.00). Gap of 0.0098 tiles between models and page0, along 0.50 tiles: the two surfaces meet but their edges are not joined, so a line of background 2.0 px wide at 4K (1.0 at 1080p) at normal zoom. Covered from 1 of 5 usual camera angles. Through the gap one sees the other surface itself (it goes on behind the edge, 0.008 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void.",
+"tri": 9962,
+"group_count": 1,
+"partner_map": "24_98",
+"partner_layer": "page0",
+"partner_tri": 36793,
+"behind": {
+"distance": 0.008,
+"map": "24_98",
+"layer": "page0",
+"tri": 36793,
+"is_partner": true
+}
+},
+{
+"map": "24_98",
+"map_name": "DesertUnderpass",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 74.0,
+"y": 0.0049,
+"z": 20.875,
+"pos": "74.00, 20.88 (height 0.00)",
+"size": 0.0098,
+"size_text": "0.0098 gap x 0.50 long",
+"score": 22.29,
+"visible": 0.8,
+"text": "Map tile about 74, 20 (x, row; drawn at x 74.00, z 20.88, height 0.00). Gap of 0.0098 tiles between models and page0, along 0.50 tiles: the two surfaces meet but their edges are not joined, so a line of background 2.0 px wide at 4K (1.0 at 1080p) at normal zoom. Covered from 1 of 5 usual camera angles. Through the gap one sees the other surface itself (it goes on behind the edge, 0.008 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void.",
+"tri": 10792,
+"group_count": 1,
+"partner_map": "24_98",
+"partner_layer": "page0",
+"partner_tri": 38919,
+"behind": {
+"distance": 0.008,
+"map": "24_98",
+"layer": "page0",
+"tri": 38919,
+"is_partner": true
+}
+},
+{
+"map": "24_91",
+"map_name": "MagmaHideout_4F",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 5.0039,
+"y": 0.5049,
+"z": 7.5,
+"pos": "5.00, 7.50 (height 0.50)",
+"size": 0.0098,
+"size_text": "0.0098 gap x 0.01 long",
+"score": 19.94,
+"visible": 1.0,
+"text": "Map tile about 5, 6 (x, row; drawn at x 5.00, z 7.50, height 0.50). Gap of 0.0098 tiles between models and page0, along 0.01 tiles: the two surfaces meet but their edges are not joined, so a line of background 2.0 px wide at 4K (1.0 at 1080p) at normal zoom. Behind the gap, 0.79 tiles further from the camera, is other page0 geometry (MagmaHideout_4F), so the line shows that surface rather than the sky/void.",
+"tri": 173,
+"group_count": 1,
+"partner_map": "24_91",
+"partner_layer": "page0",
+"partner_tri": 1410,
+"behind": {
+"distance": 0.785,
+"map": "24_91",
+"layer": "page0",
+"tri": 1311
+}
+},
+{
+"map": "24_99",
+"map_name": "ArtisanCave_B1F",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 28.0,
+"y": 3.0049,
+"z": 11.125,
+"pos": "28.00, 11.12 (height 3.00)",
+"size": 0.0098,
+"size_text": "0.0098 gap x 0.25 long",
+"score": 19.24,
+"visible": 0.6,
+"text": "Map tile about 28, 8 (x, row; drawn at x 28.00, z 11.12, height 3.00). Gap of 0.0098 tiles between models and page0, along 0.25 tiles: the two surfaces meet but their edges are not joined, so a line of background 2.0 px wide at 4K (1.0 at 1080p) at normal zoom. Covered from 2 of 5 usual camera angles. Behind the gap, 0.01 tiles further from the camera, is other page0 geometry (ArtisanCave_B1F), so the line shows that surface rather than the sky/void.",
+"tri": 1722,
+"group_count": 1,
+"partner_map": "24_99",
+"partner_layer": "page0",
+"partner_tri": 10951,
+"behind": {
+"distance": 0.008,
+"map": "24_99",
+"layer": "page0",
+"tri": 10948
+}
+},
+{
+"map": "24_98",
+"map_name": "DesertUnderpass",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 63.0938,
+"y": -0.0674,
+"z": 22.9326,
+"pos": "63.09, 22.93 (height -0.07)",
+"size": 0.0138,
+"size_text": "0.0138 gap x 0.38 long",
+"score": 15.97,
+"visible": 0.6,
+"text": "Map tile about 63, 23 (x, row; drawn at x 63.09, z 22.93, height -0.07). Gap of 0.0138 tiles between page0 and models, along 0.38 tiles: the two surfaces meet but their edges are not joined, so a line of background 2.8 px wide at 4K (1.4 at 1080p) at normal zoom. Covered from 2 of 5 usual camera angles. Through the gap one sees the other surface itself (it goes on behind the edge, 0.008 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void.",
+"tri": 37607,
+"group_count": 1,
+"partner_map": "24_98",
+"partner_layer": "models",
+"partner_tri": 10308,
+"behind": {
+"distance": 0.008,
+"map": "24_98",
+"layer": "page0",
+"tri": 37607,
+"is_partner": true
+}
+},
+{
+"map": "24_99",
+"map_name": "ArtisanCave_B1F",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 25.75,
+"y": 2.5625,
+"z": 25.6875,
+"pos": "25.75, 25.69 (height 2.56)",
+"size": 0.7071,
+"size_text": "0.71 long",
+"score": 11.98,
+"visible": 1.0,
+"text": "Map tile about 25, 23 (x, row; drawn at x 25.75, z 25.69, height 2.56). T-junction between page0 and page0 along 0.71 tiles (a corner on the middle of another edge: pixels may blink through now and then). Nothing is behind it within 3 tiles: the sky/clear colour shows through. 4565 findings of this kind in a group here (x 4.0-45.8, z 0.1-57.2); this is the most visible one.",
+"tri": 17702,
+"group_count": 4565,
+"partner_map": "24_99",
+"partner_layer": "page0",
+"partner_tri": 17705,
+"behind": null
+},
+{
+"map": "24_99",
+"map_name": "ArtisanCave_B1F",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 24.125,
+"y": 3.0,
+"z": 13.0,
+"pos": "24.12, 13.00 (height 3.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 9.86,
+"visible": 1.0,
+"text": "Map tile about 24, 10 (x, row; drawn at x 24.12, z 13.00, height 3.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Nothing is behind it within 3 tiles: the sky/clear colour shows through. 62 findings of this kind in a group here (x 24.1-29.1, z 10.1-13.0); this is the most visible one.",
+"tri": 11194,
+"group_count": 62,
+"partner_map": "24_99",
+"partner_layer": "page0",
+"partner_tri": 11059,
+"behind": null
+},
+{
+"map": "24_91",
+"map_name": "MagmaHideout_4F",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 21.75,
+"y": 1.375,
+"z": 27.625,
+"pos": "21.75, 27.62 (height 1.38)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 9.86,
+"visible": 1.0,
+"text": "Map tile about 21, 26 (x, row; drawn at x 21.75, z 27.62, height 1.38). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Nothing is behind it within 3 tiles: the sky/clear colour shows through. 2396 findings of this kind in a group here (x 0.2-58.8, z 0.9-29.2); this is the most visible one.",
+"tri": 19291,
+"group_count": 2396,
+"partner_map": "24_91",
+"partner_layer": "page0",
+"partner_tri": 19292,
+"behind": null
+},
+{
+"map": "24_91",
+"map_name": "MagmaHideout_4F",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 6.0,
+"y": 1.4375,
+"z": 27.6875,
+"pos": "6.00, 27.69 (height 1.44)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 9.86,
+"visible": 1.0,
+"text": "Map tile about 6, 26 (x, row; drawn at x 6.00, z 27.69, height 1.44). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Nothing is behind it within 3 tiles: the sky/clear colour shows through. 179 findings of this kind in a group here (x 0.5-9.1, z 19.7-29.0); this is the most visible one.",
+"tri": 18487,
+"group_count": 179,
+"partner_map": "24_91",
+"partner_layer": "page0",
+"partner_tri": 18476,
+"behind": null
+},
+{
+"map": "24_92",
+"map_name": "MagmaHideout_3F_3R",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 5.0,
+"y": 1.4375,
+"z": 23.5625,
+"pos": "5.00, 23.56 (height 1.44)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 9.86,
+"visible": 1.0,
+"text": "Map tile about 5, 22 (x, row; drawn at x 5.00, z 23.56, height 1.44). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Nothing is behind it within 3 tiles: the sky/clear colour shows through. 1509 findings of this kind in a group here (x 0.5-32.5, z 0.2-25.2); this is the most visible one.",
+"tri": 8606,
+"group_count": 1509,
+"partner_map": "24_92",
+"partner_layer": "page0",
+"partner_tri": 8613,
+"behind": null
+},
+{
+"map": "24_98",
+"map_name": "DesertUnderpass",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 14.75,
+"y": 1.375,
+"z": 22.625,
+"pos": "14.75, 22.62 (height 1.38)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 9.86,
+"visible": 1.0,
+"text": "Map tile about 14, 21 (x, row; drawn at x 14.75, z 22.62, height 1.38). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Nothing is behind it within 3 tiles: the sky/clear colour shows through. 3070 findings of this kind in a group here (x 0.2-75.8, z 0.9-24.2); this is the most visible one.",
+"tri": 32362,
+"group_count": 3070,
+"partner_map": "24_98",
+"partner_layer": "page0",
+"partner_tri": 32369,
+"behind": null
+},
+{
+"map": "24_93",
+"map_name": "MagmaHideout_2F_3R",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 38.25,
+"y": 1.375,
+"z": 18.625,
+"pos": "38.25, 18.62 (height 1.38)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 9.86,
+"visible": 1.0,
+"text": "Map tile about 38, 17 (x, row; drawn at x 38.25, z 18.62, height 1.38). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Nothing is behind it within 3 tiles: the sky/clear colour shows through. 2526 findings of this kind in a group here (x 0.5-59.8, z 0.2-20.2); this is the most visible one.",
+"tri": 16228,
+"group_count": 2526,
+"partner_map": "24_93",
+"partner_layer": "page0",
+"partner_tri": 16233,
+"behind": null
+},
+{
+"map": "24_100",
+"map_name": "ArtisanCave_1F",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 16.0,
+"y": 1.4375,
+"z": 21.6875,
+"pos": "16.00, 21.69 (height 1.44)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 9.86,
+"visible": 1.0,
+"text": "Map tile about 16, 20 (x, row; drawn at x 16.00, z 21.69, height 1.44). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Nothing is behind it within 3 tiles: the sky/clear colour shows through. 832 findings of this kind in a group here (x 0.5-20.5, z 0.9-23.0); this is the most visible one.",
+"tri": 6204,
+"group_count": 832,
+"partner_map": "24_100",
+"partner_layer": "page0",
+"partner_tri": 6615,
+"behind": null
+},
+{
+"map": "24_91",
+"map_name": "MagmaHideout_4F",
+"check": "coplanar",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 48.9792,
+"y": 0.1667,
+"z": 15.1667,
+"pos": "48.98, 15.17 (height 0.17)",
+"size": 0.0078,
+"size_text": "0.008 sq. tiles, same plane",
+"score": 9.01,
+"visible": 0.2,
+"text": "Map tile about 48, 15 (x, row; drawn at x 48.98, z 15.17, height 0.17). Two triangles in exactly the same plane overlap by 0.008 sq. tiles (page0 and page0) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. Covered from 4 of 5 usual camera angles. 34 findings of this kind in a group here (x 47.1-49.0, z 15.2-16.2); this is the most visible one.",
+"tri": 12604,
+"group_count": 34,
+"partner_map": "24_91",
+"partner_layer": "page0",
+"partner_tri": 12722,
+"separation": 0.0
+},
+{
+"map": "24_98",
+"map_name": "DesertUnderpass",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 51.125,
+"y": 1.375,
+"z": 2.625,
+"pos": "51.12, 2.62 (height 1.38)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 8.89,
+"visible": 1.0,
+"text": "Map tile about 51, 1 (x, row; drawn at x 51.12, z 2.62, height 1.38). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 1.75 tiles further from the camera, is other page0 geometry (DesertUnderpass), so the line shows that surface rather than the sky/void. 590 findings of this kind in a group here (x 38.8-66.0, z 0.2-10.0); this is the most visible one.",
+"tri": 7412,
+"group_count": 590,
+"partner_map": "24_98",
+"partner_layer": "page0",
+"partner_tri": 7418,
+"behind": {
+"distance": 1.754,
+"map": "24_98",
+"layer": "page0",
+"tri": 7220
+}
+},
+{
+"map": "24_98",
+"map_name": "DesertUnderpass",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 57.75,
+"y": 1.375,
+"z": 2.625,
+"pos": "57.75, 2.62 (height 1.38)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 8.89,
+"visible": 1.0,
+"text": "Map tile about 57, 1 (x, row; drawn at x 57.75, z 2.62, height 1.38). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 2.14 tiles further from the camera, is other page0 geometry (DesertUnderpass), so the line shows that surface rather than the sky/void. 9 findings of this kind in a group here (x 57.8-60.2, z 0.2-2.6); this is the most visible one.",
+"tri": 8516,
+"group_count": 9,
+"partner_map": "24_98",
+"partner_layer": "page0",
+"partner_tri": 8523,
+"behind": {
+"distance": 2.139,
+"map": "24_98",
+"layer": "page0",
+"tri": 8409
+}
+},
+{
+"map": "24_98",
+"map_name": "DesertUnderpass",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 97.25,
+"y": 1.375,
+"z": 2.125,
+"pos": "97.25, 2.12 (height 1.38)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 8.89,
+"visible": 1.0,
+"text": "Map tile about 97, 0 (x, row; drawn at x 97.25, z 2.12, height 1.38). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 0.50 tiles further from the camera, is other page0 geometry (DesertUnderpass), so the line shows that surface rather than the sky/void. 740 findings of this kind in a group here (x 68.1-101.0, z 0.2-10.0); this is the most visible one.",
+"tri": 14022,
+"group_count": 740,
+"partner_map": "24_98",
+"partner_layer": "page0",
+"partner_tri": 14027,
+"behind": {
+"distance": 0.501,
+"map": "24_98",
+"layer": "page0",
+"tri": 13869
+}
+},
+{
+"map": "24_98",
+"map_name": "DesertUnderpass",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 120.75,
+"y": 1.0625,
+"z": 4.5625,
+"pos": "120.75, 4.56 (height 1.06)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 8.89,
+"visible": 1.0,
+"text": "Map tile about 120, 3 (x, row; drawn at x 120.75, z 4.56, height 1.06). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 1.77 tiles further from the camera, is other page0 geometry (DesertUnderpass), so the line shows that surface rather than the sky/void. 2684 findings of this kind in a group here (x 71.0-138.9, z 0.9-24.2); this is the most visible one.",
+"tri": 17482,
+"group_count": 2684,
+"partner_map": "24_98",
+"partner_layer": "page0",
+"partner_tri": 17481,
+"behind": {
+"distance": 1.765,
+"map": "24_98",
+"layer": "page0",
+"tri": 17464
+}
+},
+{
+"map": "24_91",
+"map_name": "MagmaHideout_4F",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 18.25,
+"y": 0.5,
+"z": 21.0,
+"pos": "18.25, 21.00 (height 0.50)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 8.48,
+"visible": 1.0,
+"text": "Map tile about 18, 20 (x, row; drawn at x 18.25, z 21.00, height 0.50). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 0.89 tiles further from the camera, is other page0 geometry (MagmaHideout_4F), so the line shows that surface rather than the sky/void. 10 findings of this kind in a group here (x 18.2-20.0, z 20.0-21.0); this is the most visible one.",
+"tri": 14865,
+"group_count": 10,
+"partner_map": "24_91",
+"partner_layer": "page0",
+"partner_tri": 14866,
+"behind": {
+"distance": 0.89,
+"map": "24_91",
+"layer": "page0",
+"tri": 14841
+}
+},
+{
+"map": "24_98",
+"map_name": "DesertUnderpass",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 69.25,
+"y": 0.5,
+"z": 9.0,
+"pos": "69.25, 9.00 (height 0.50)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 8.48,
+"visible": 1.0,
+"text": "Map tile about 69, 8 (x, row; drawn at x 69.25, z 9.00, height 0.50). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 0.89 tiles further from the camera, is other page0 geometry (DesertUnderpass), so the line shows that surface rather than the sky/void. 94 findings of this kind in a group here (x 64.0-71.0, z 6.1-10.0); this is the most visible one.",
+"tri": 25153,
+"group_count": 94,
+"partner_map": "24_98",
+"partner_layer": "page0",
+"partner_tri": 25154,
+"behind": {
+"distance": 0.89,
+"map": "24_98",
+"layer": "page0",
+"tri": 25081
+}
+},
+{
+"map": "24_91",
+"map_name": "MagmaHideout_4F",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 1.0,
+"y": 1.4375,
+"z": 18.1875,
+"pos": "1.00, 18.19 (height 1.44)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 7.89,
+"visible": 1.0,
+"text": "Map tile about 1, 16 (x, row; drawn at x 1.00, z 18.19, height 1.44). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 2.35 tiles further from the camera, is other page0 geometry (MagmaHideout_4F), so the line shows that surface rather than the sky/void. 16 findings of this kind in a group here (x 0.2-4.0, z 16.9-18.2); this is the most visible one.",
+"tri": 13092,
+"group_count": 16,
+"partner_map": "24_91",
+"partner_layer": "page0",
+"partner_tri": 13107,
+"behind": {
+"distance": 2.349,
+"map": "24_91",
+"layer": "page0",
+"tri": 13074
+}
+},
+{
+"map": "24_92",
+"map_name": "MagmaHideout_3F_3R",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 14.25,
+"y": 1.4375,
+"z": 24.9375,
+"pos": "14.25, 24.94 (height 1.44)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 7.89,
+"visible": 1.0,
+"text": "Map tile about 14, 23 (x, row; drawn at x 14.25, z 24.94, height 1.44). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 2.35 tiles further from the camera, is other page0 geometry (MagmaHideout_3F_3R), so the line shows that surface rather than the sky/void. 9 findings of this kind in a group here (x 14.2-15.6, z 23.8-24.9); this is the most visible one.",
+"tri": 9464,
+"group_count": 9,
+"partner_map": "24_92",
+"partner_layer": "page0",
+"partner_tri": 9463,
+"behind": {
+"distance": 2.349,
+"map": "24_92",
+"layer": "page0",
+"tri": 9396
+}
+},
+{
+"map": "24_92",
+"map_name": "MagmaHideout_3F_3R",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 0.5,
+"y": 1.5,
+"z": 14.25,
+"pos": "0.50, 14.25 (height 1.50)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 7.89,
+"visible": 1.0,
+"text": "Map tile about 0, 12 (x, row; drawn at x 0.50, z 14.25, height 1.50). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 2.45 tiles further from the camera, is other page0 geometry (MagmaHideout_3F_3R), so the line shows that surface rather than the sky/void. 2 findings of this kind in a group here (x 0.5-1.0, z 14.2-14.2); this is the most visible one.",
+"tri": 5328,
+"group_count": 2,
+"partner_map": "24_92",
+"partner_layer": "page0",
+"partner_tri": 5331,
+"behind": {
+"distance": 2.446,
+"map": "24_92",
+"layer": "page0",
+"tri": 5310
+}
+},
+{
+"map": "24_99",
+"map_name": "ArtisanCave_B1F",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 29.0,
+"y": 0.875,
+"z": 22.0,
+"pos": "29.00, 22.00 (height 0.88)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 7.3,
+"visible": 0.8,
+"text": "Map tile about 29, 21 (x, row; drawn at x 29.00, z 22.00, height 0.88). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 1 of 5 usual camera angles. Behind the gap, 1.47 tiles further from the camera, is other page0 geometry (ArtisanCave_B1F), so the line shows that surface rather than the sky/void. 30 findings of this kind in a group here (x 29.0-30.0, z 22.0-23.0); this is the most visible one.",
+"tri": 17369,
+"group_count": 30,
+"partner_map": "24_99",
+"partner_layer": "page0",
+"partner_tri": 17344,
+"behind": {
+"distance": 1.474,
+"map": "24_99",
+"layer": "page0",
+"tri": 17032
+}
+},
+{
+"map": "24_91",
+"map_name": "MagmaHideout_4F",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 47.625,
+"y": 0.5,
+"z": 18.5,
+"pos": "47.62, 18.50 (height 0.50)",
+"size": 0.5,
+"size_text": "0.50 long",
+"score": 6.31,
+"visible": 1.0,
+"text": "Map tile about 47, 18 (x, row; drawn at x 47.62, z 18.50, height 0.50). T-junction between page0 and page0 along 0.50 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 0.89 tiles further from the camera, is other page0 geometry (MagmaHideout_4F), so the line shows that surface rather than the sky/void. 4 findings of this kind in a group here (x 47.1-48.9, z 18.2-18.5); this is the most visible one.",
+"tri": 16693,
+"group_count": 4,
+"partner_map": "24_91",
+"partner_layer": "page0",
+"partner_tri": 16680,
+"behind": {
+"distance": 0.89,
+"map": "24_91",
+"layer": "page0",
+"tri": 16661
+}
+},
+{
+"map": "24_99",
+"map_name": "ArtisanCave_B1F",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 27.0,
+"y": 2.25,
+"z": 9.0,
+"pos": "27.00, 9.00 (height 2.25)",
+"size": 5.0,
+"size_text": "5.00 long",
+"score": 5.44,
+"visible": 0.8,
+"text": "Map tile about 27, 6 (x, row; drawn at x 27.00, z 9.00, height 2.25). T-junction between page0 and page0 along 5.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 1 of 5 usual camera angles. Nothing is behind it within 3 tiles: the sky/clear colour shows through. 2 findings of this kind in a group here (x 27.0-28.0, z 9.0-9.5); this is the most visible one.",
+"tri": 5124,
+"group_count": 2,
+"partner_map": "24_99",
+"partner_layer": "page0",
+"partner_tri": 5127,
+"behind": null
+},
+{
+"map": "24_99",
+"map_name": "ArtisanCave_B1F",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 34.0,
+"y": 2.625,
+"z": 12.5,
+"pos": "34.00, 12.50 (height 2.62)",
+"size": 5.0,
+"size_text": "5.00 long",
+"score": 5.44,
+"visible": 0.8,
+"text": "Map tile about 34, 9 (x, row; drawn at x 34.00, z 12.50, height 2.62). T-junction between page0 and page0 along 5.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 1 of 5 usual camera angles. Nothing is behind it within 3 tiles: the sky/clear colour shows through. 3 findings of this kind in a group here (x 34.0-34.1, z 11.9-12.5); this is the most visible one.",
+"tri": 11922,
+"group_count": 3,
+"partner_map": "24_99",
+"partner_layer": "page0",
+"partner_tri": 11949,
+"behind": null
+},
+{
+"map": "24_98",
+"map_name": "DesertUnderpass",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 59.375,
+"y": 0.375,
+"z": 11.9688,
+"pos": "59.38, 11.97 (height 0.38)",
+"size": 0.5625,
+"size_text": "0.56 long",
+"score": 5.1,
+"visible": 1.0,
+"text": "Map tile about 59, 11 (x, row; drawn at x 59.38, z 11.97, height 0.38). T-junction between models and models along 0.56 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 0.04 tiles further from the camera, is other models geometry (DesertUnderpass), so the line shows that surface rather than the sky/void. 27 findings of this kind in a group here (x 59.1-59.9, z 11.4-12.0); this is the most visible one.",
+"tri": 6376,
+"group_count": 27,
+"partner_map": "24_98",
+"partner_layer": "models",
+"partner_tri": 6470,
+"behind": {
+"distance": 0.041,
+"map": "24_98",
+"layer": "models",
+"tri": 6387
+}
+},
+{
+"map": "24_99",
+"map_name": "ArtisanCave_B1F",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 34.125,
+"y": 0.0,
+"z": 9.0,
+"pos": "34.12, 9.00 (height 0.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 5.09,
+"visible": 0.8,
+"text": "Map tile about 34, 9 (x, row; drawn at x 34.12, z 9.00, height 0.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 1 of 5 usual camera angles. Behind the gap, 0.11 tiles further from the camera, is other page0 geometry (ArtisanCave_B1F), so the line shows that surface rather than the sky/void. 4 findings of this kind in a group here (x 34.1-35.0, z 9.0-10.6); this is the most visible one.",
+"tri": 11873,
+"group_count": 4,
+"partner_map": "24_99",
+"partner_layer": "page0",
+"partner_tri": 11924,
+"behind": {
+"distance": 0.112,
+"map": "24_99",
+"layer": "page0",
+"tri": 11857
+}
+},
+{
+"map": "24_99",
+"map_name": "ArtisanCave_B1F",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 44.25,
+"y": -0.0723,
+"z": 0.9277,
+"pos": "44.25, 0.93 (height -0.07)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 4.34,
+"visible": 0.2,
+"text": "Map tile about 44, 1 (x, row; drawn at x 44.25, z 0.93, height -0.07). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 4 of 5 usual camera angles. Nothing is behind it within 3 tiles: the sky/clear colour shows through. 54 findings of this kind in a group here (x 44.2-45.0, z 0.9-53.2); this is the most visible one.",
+"tri": 7178,
+"group_count": 54,
+"partner_map": "24_99",
+"partner_layer": "page0",
+"partner_tri": 6839,
+"behind": null
+},
+{
+"map": "24_99",
+"map_name": "ArtisanCave_B1F",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 10.0,
+"y": 0.0,
+"z": 17.125,
+"pos": "10.00, 17.12 (height 0.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 4.26,
+"visible": 0.6,
+"text": "Map tile about 10, 17 (x, row; drawn at x 10.00, z 17.12, height 0.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 2 of 5 usual camera angles. Behind the gap, 0.11 tiles further from the camera, is other page0 geometry (ArtisanCave_B1F), so the line shows that surface rather than the sky/void.",
+"tri": 14332,
+"group_count": 1,
+"partner_map": "24_99",
+"partner_layer": "page0",
+"partner_tri": 14337,
+"behind": {
+"distance": 0.112,
+"map": "24_99",
+"layer": "page0",
+"tri": 14316
+}
+},
+{
+"map": "24_99",
+"map_name": "ArtisanCave_B1F",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 35.0,
+"y": 0.0,
+"z": 17.375,
+"pos": "35.00, 17.38 (height 0.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 4.26,
+"visible": 0.6,
+"text": "Map tile about 35, 17 (x, row; drawn at x 35.00, z 17.38, height 0.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 2 of 5 usual camera angles. Behind the gap, 0.11 tiles further from the camera, is other page0 geometry (ArtisanCave_B1F), so the line shows that surface rather than the sky/void. 2 findings of this kind in a group here (x 35.0-36.0, z 17.4-18.4); this is the most visible one.",
+"tri": 18073,
+"group_count": 2,
+"partner_map": "24_99",
+"partner_layer": "page0",
+"partner_tri": 18059,
+"behind": {
+"distance": 0.112,
+"map": "24_99",
+"layer": "page0",
+"tri": 17980
+}
+}
+],
+"counts": {
+"24_99": {
+"crack": {
+"CONFIRMED": 20,
+"SUSPECTED": 0,
+"INFO": 0
+},
+"t_junction": {
+"CONFIRMED": 4723,
+"SUSPECTED": 0,
+"INFO": 0
+},
+"coplanar": {
+"CONFIRMED": 8,
+"SUSPECTED": 0,
+"INFO": 2
+},
+"degenerate": {
+"CONFIRMED": 0,
+"SUSPECTED": 0,
+"INFO": 1
+}
+},
+"24_91": {
+"crack": {
+"CONFIRMED": 89,
+"SUSPECTED": 0,
+"INFO": 0
+},
+"coplanar": {
+"CONFIRMED": 370,
+"SUSPECTED": 0,
+"INFO": 2
+},
+"t_junction": {
+"CONFIRMED": 2607,
+"SUSPECTED": 0,
+"INFO": 0
+},
+"uv_stretch": {
+"CONFIRMED": 0,
+"SUSPECTED": 20,
+"INFO": 0
+},
+"degenerate": {
+"CONFIRMED": 0,
+"SUSPECTED": 0,
+"INFO": 1
+}
+},
+"24_92": {
+"crack": {
+"CONFIRMED": 36,
+"SUSPECTED": 0,
+"INFO": 0
+},
+"coplanar": {
+"CONFIRMED": 20,
+"SUSPECTED": 0,
+"INFO": 0
+},
+"t_junction": {
+"CONFIRMED": 1522,
+"SUSPECTED": 0,
+"INFO": 0
+},
+"uv_stretch": {
+"CONFIRMED": 0,
+"SUSPECTED": 17,
+"INFO": 0
+},
+"degenerate": {
+"CONFIRMED": 0,
+"SUSPECTED": 0,
+"INFO": 1
+}
+},
+"24_98": {
+"crack": {
+"CONFIRMED": 174,
+"SUSPECTED": 0,
+"INFO": 0
+},
+"t_junction": {
+"CONFIRMED": 7216,
+"SUSPECTED": 0,
+"INFO": 0
+},
+"degenerate": {
+"CONFIRMED": 0,
+"SUSPECTED": 0,
+"INFO": 1
+},
+"coplanar": {
+"CONFIRMED": 0,
+"SUSPECTED": 0,
+"INFO": 1
+}
+},
+"24_93": {
+"crack": {
+"CONFIRMED": 68,
+"SUSPECTED": 0,
+"INFO": 0
+},
+"t_junction": {
+"CONFIRMED": 2528,
+"SUSPECTED": 0,
+"INFO": 0
+},
+"degenerate": {
+"CONFIRMED": 0,
+"SUSPECTED": 0,
+"INFO": 1
+}
+},
+"24_100": {
+"crack": {
+"CONFIRMED": 23,
+"SUSPECTED": 0,
+"INFO": 0
+},
+"t_junction": {
+"CONFIRMED": 834,
+"SUSPECTED": 0,
+"INFO": 0
+},
+"degenerate": {
+"CONFIRMED": 0,
+"SUSPECTED": 0,
+"INFO": 1
+}
+}
+},
+"vis_counts": {
+"24_99": {
+"CONFIRMED": 5,
+"SUSPECTED": 0,
+"T_JUNCTION": 9
+},
+"24_91": {
+"CONFIRMED": 15,
+"SUSPECTED": 0,
+"T_JUNCTION": 5
+},
+"24_92": {
+"CONFIRMED": 3,
+"SUSPECTED": 0,
+"T_JUNCTION": 3
+},
+"24_98": {
+"CONFIRMED": 14,
+"SUSPECTED": 0,
+"T_JUNCTION": 7
+},
+"24_93": {
+"CONFIRMED": 3,
+"SUSPECTED": 0,
+"T_JUNCTION": 1
+},
+"24_100": {
+"CONFIRMED": 1,
+"SUSPECTED": 0,
+"T_JUNCTION": 1
+}
+},
+"holes": [
+{
+"shot": "ArtisanCave_1F_00",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+1080
+],
+"gap_px": 960932,
+"home": "24_100",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (960932 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "ArtisanCave_1F_01",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+1080
+],
+"gap_px": 1270764,
+"home": "24_100",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (1270764 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "ArtisanCave_B1F_00",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+953
+],
+"gap_px": 514658,
+"home": "24_99",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (514658 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "ArtisanCave_B1F_01",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+645
+],
+"gap_px": 449102,
+"home": "24_99",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (449102 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "ArtisanCave_B1F_02",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+1080
+],
+"gap_px": 439189,
+"home": "24_99",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (439189 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "ArtisanCave_B1F_03",
+"kind": "hole",
+"box": [
+189,
+673,
+259,
+798
+],
+"gap_px": 1471,
+"home": "24_99",
+"samples": [
+{
+"box": [
+"237",
+"680",
+"249",
+"686"
+],
+"samples_per_px": 4,
+"empty_samples": 364,
+"empty_pixels": 91,
+"box_pixels": "91",
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 1752,
+"centre_px": [
+231.2,
+692.2
+],
+"border": [
+{
+"source": "24_99.page0",
+"kind": "ground",
+"samples": 75,
+"cells": [
+"17,24",
+"17,25"
+],
+"heights": [
+1.65,
+1.69,
+1.88,
+1.96
+]
+}
+],
+"gap": {
+"width": 0.2103,
+"width_512": 107.7,
+"a": {
+"source": "24_99.page0",
+"map": "24_99",
+"layer": "page0",
+"tri": 16409,
+"kind": "ground",
+"where": "24_99.page0 cell 17,25",
+"cell": [
+17.08,
+25.29
+],
+"height": 1.875
+},
+"b": {
+"source": "24_99.page0",
+"map": "24_99",
+"layer": "page0",
+"tri": 16251,
+"kind": "ground",
+"where": "24_99.page0 cell 17,24",
+"cell": [
+17.17,
+24.88
+],
+"height": 1.958
+},
+"a_open": true,
+"b_open": true,
+"a_point": [
+17.0,
+2.0,
+25.25
+],
+"b_point": [
+17.0,
+2.128,
+25.083
+],
+"across_line_of_sight": 0.6794,
+"dy": 0.1277,
+"a_point_home": [
+17.0,
+2.0,
+25.25
+],
+"b_point_home": [
+17.0,
+2.128,
+25.083
+]
+},
+"los_point_home": [
+16.715,
+2.231,
+25.564
+]
+},
+{
+"box": [
+"221",
+"704",
+"233",
+"710"
+],
+"samples_per_px": 4,
+"empty_samples": 364,
+"empty_pixels": 91,
+"box_pixels": "91",
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 1764,
+"centre_px": [
+235.2,
+698.2
+],
+"border": [
+{
+"source": "24_99.page0",
+"kind": "ground",
+"samples": 89,
+"cells": [
+"15,25",
+"16,26",
+"17,25"
+],
+"heights": [
+0.93,
+1.98,
+3.0
+]
+}
+],
+"gap": {
+"width": 0.8125,
+"width_512": 416.0,
+"a": {
+"source": "24_99.page0",
+"map": "24_99",
+"layer": "page0",
+"tri": 16425,
+"kind": "ground",
+"where": "24_99.page0 cell 17,25",
+"cell": [
+17.08,
+25.9
+],
+"height": 1.979
+},
+"b": {
+"source": "24_99.page0",
+"map": "24_99",
+"layer": "page0",
+"tri": 16400,
+"kind": "ground",
+"where": "24_99.page0 cell 16,26",
+"cell": [
+16.67,
+26.33
+],
+"height": 3.0
+},
+"a_open": true,
+"b_open": true,
+"a_point": [
+17.0,
+2.188,
+26.188
+],
+"b_point": [
+17.0,
+3.0,
+26.188
+],
+"across_line_of_sight": 0.9981,
+"dy": 0.8125,
+"a_point_home": [
+17.0,
+2.188,
+26.188
+],
+"b_point_home": [
+17.0,
+3.0,
+26.188
+]
+},
+"los_point_home": [
+16.877,
+2.29,
+25.782
+]
+},
+{
+"box": [
+"205",
+"748",
+"217",
+"754"
+],
+"samples_per_px": 4,
+"empty_samples": 247,
+"empty_pixels": 63,
+"box_pixels": "91",
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 677,
+"centre_px": [
+216.2,
+742.2
+],
+"border": [
+{
+"source": "24_99.page0",
+"kind": "ground",
+"samples": 154,
+"cells": [
+"15,25",
+"15,26",
+"17,26",
+"17,27"
+],
+"heights": [
+0.93,
+1.98,
+2.1,
+2.15,
+2.19
+]
+}
+],
+"gap": {
+"width": 1.6019,
+"width_512": 820.2,
+"a": {
+"source": "24_99.page0",
+"map": "24_99",
+"layer": "page0",
+"tri": 21258,
+"kind": "ground",
+"where": "24_99.page0 cell 15,25",
+"cell": [
+15.67,
+25.26
+],
+"height": 0.928
+},
+"b": {
+"source": "24_99.page0",
+"map": "24_99",
+"layer": "page0",
+"tri": 22171,
+"kind": "ground",
+"where": "24_99.page0 cell 17,26",
+"cell": [
+17.08,
+26.77
+],
+"height": 2.104
+},
+"a_open": true,
+"b_open": true,
+"a_point": [
+16.0,
+0.928,
+25.928
+],
+"b_point": [
+17.25,
+1.75,
+26.5
+],
+"across_line_of_sight": 2.1862,
+"dy": 0.8223,
+"a_point_home": [
+16.0,
+0.928,
+25.928
+],
+"b_point_home": [
+17.25,
+1.75,
+26.5
+]
+},
+"los_point_home": [
+16.065,
+0.889,
+25.591
+]
+}
+],
+"mesh_empty_pixels": 2032,
+"grid_step": 4,
+"text": "Nothing is drawn here in the mesh either: 91 of the 91 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 24_99.page0 (ground, cells 17,24 17,25, height 1.65/1.69/1.88/1.96). The gap is inside map 24_99, between its ground and its ground: 24_99.page0 cell 17,25 (ground, triangle 16409) and 24_99.page0 cell 17,24 (ground, triangle 16251). Their nearest open edges are 0.210 tiles apart (108/512 tile; height difference 0.128), at [17.0, 2.0, 25.25] and [17.0, 2.128, 25.083] (home-map cells x, height, z); across the line of sight through the hole the opening is 0.679 tiles (10.9 texture pixels). Checked at 3 points along the area: nearest edges 0.210 (opening 0.679) at [17.0, 2.0, 25.25]; 0.812 (opening 0.998) at [17.0, 2.188, 26.188]; 1.602 (opening 2.186) at [16.0, 0.928, 25.928] tiles.",
+"crop": "/home/claude/qa/geom/crops/b20_ArtisanCave_B1F_03_hole_189_673.png"
+},
+{
+"shot": "ArtisanCave_B1F_03",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+852
+],
+"gap_px": 334581,
+"home": "24_99",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (334581 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "ArtisanCave_B1F_03",
+"kind": "edge_area",
+"box": [
+1919,
+853,
+1920,
+854
+],
+"gap_px": 1,
+"home": "24_99",
+"samples": [
+{
+"box": [
+1913,
+850,
+1919,
+856
+],
+"samples_per_px": 4,
+"empty_samples": 0,
+"empty_pixels": 0,
+"box_pixels": 49,
+"verdict": "covered",
+"covering": [
+{
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 13596,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell 44,32",
+"cell": [
+44.13,
+32.7
+],
+"height": 6.333
+}
+]
+},
+{
+"box": [
+1913,
+850,
+1919,
+856
+],
+"samples_per_px": 64,
+"empty_samples": 0,
+"empty_pixels": 0,
+"box_pixels": 49,
+"verdict": "covered",
+"covering": [
+{
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 13596,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell 44,32",
+"cell": [
+44.13,
+32.7
+],
+"height": 6.333
+}
+],
+"fine_sampling": true
+}
+],
+"mesh_empty_pixels": 0,
+"grid_step": 4,
+"text": "The mesh dump covers this spot, even at 64 samples a pixel (belt ground, belt (far ground ring) at home-map cell 44,32): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop": "/home/claude/qa/geom/crops/b20_ArtisanCave_B1F_03_edge_area_1919_853.png"
+},
+{
+"shot": "ArtisanCave_B1F_04",
+"kind": "edge_area",
+"box": [
+0,
+0,
+509,
+1014
+],
+"gap_px": 258603,
+"home": "24_99",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (258603 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "ArtisanCave_B1F_04",
+"kind": "edge_area",
+"box": [
+1888,
+0,
+1920,
+29
+],
+"gap_px": 595,
+"home": "24_99",
+"samples": [
+{
+"box": [
+1898,
+11,
+1910,
+17
+],
+"samples_per_px": 4,
+"empty_samples": 0,
+"empty_pixels": 0,
+"box_pixels": 91,
+"verdict": "covered",
+"covering": [
+{
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 11270,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell 42,16",
+"cell": [
+42.67,
+16.99
+],
+"height": 6.0
+},
+{
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 11314,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell 42,17",
+"cell": [
+42.34,
+17.5
+],
+"height": 6.0
+}
+]
+}
+],
+"mesh_empty_pixels": 0,
+"grid_step": 4,
+"text": "The mesh dump covers this spot, even at 64 samples a pixel (belt ground, belt (far ground ring) at home-map cell 42,16): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop": "/home/claude/qa/geom/crops/b20_ArtisanCave_B1F_04_edge_area_1888_0.png"
+},
+{
+"shot": "ArtisanCave_B1F_05",
+"kind": "edge_area",
+"box": [
+1443,
+0,
+1920,
+885
+],
+"gap_px": 210250,
+"home": "24_99",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (210250 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "ArtisanCave_B1F_05",
+"kind": "edge_area",
+"box": [
+0,
+0,
+127,
+138
+],
+"gap_px": 8834,
+"home": "24_99",
+"samples": [
+{
+"box": [
+"93",
+"6",
+"105",
+"12"
+],
+"samples_per_px": 4,
+"empty_samples": 364,
+"empty_pixels": 91,
+"box_pixels": "91",
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 1900,
+"centre_px": [
+103.2,
+18.2
+],
+"border": [],
+"gap": null,
+"los_point_home": null
+},
+{
+"box": [
+"81",
+"36",
+"93",
+"42"
+],
+"samples_per_px": 4,
+"empty_samples": 337,
+"empty_pixels": 85,
+"box_pixels": "91",
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 1411,
+"centre_px": [
+75.2,
+30.2
+],
+"border": [
+{
+"source": "24_99.page0",
+"kind": "ground",
+"samples": 118,
+"cells": [
+"0,5",
+"0,6"
+],
+"heights": [
+0.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+-0.377,
+0.47,
+6.308
+]
+},
+{
+"box": [
+"3",
+"84",
+"15",
+"90"
+],
+"samples_per_px": 4,
+"empty_samples": 364,
+"empty_pixels": 91,
+"box_pixels": "91",
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 1672,
+"centre_px": [
+13.2,
+96.2
+],
+"border": [],
+"gap": null,
+"los_point_home": null
+}
+],
+"mesh_empty_pixels": 9036,
+"grid_step": 6,
+"text": "Nothing is drawn here in the mesh either: 91 of the 91 pixels in the box are empty (sky/clear colour), as the gap test found.",
+"crop": "/home/claude/qa/geom/crops/b20_ArtisanCave_B1F_05_edge_area_0_0.png"
+},
+{
+"shot": "ArtisanCave_B1F_06",
+"kind": "edge_area",
+"box": [
+0,
+0,
+866,
+1080
+],
+"gap_px": 362185,
+"home": "24_99",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (362185 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "ArtisanCave_B1F_06",
+"kind": "edge_area",
+"box": [
+1022,
+869,
+1920,
+1080
+],
+"gap_px": 142532,
+"home": "24_99",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (142532 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "ArtisanCave_B1F_07",
+"kind": "edge_area",
+"box": [
+1456,
+0,
+1920,
+837
+],
+"gap_px": 192535,
+"home": "24_99",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (192535 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "ArtisanCave_B1F_07",
+"kind": "edge_area",
+"box": [
+0,
+0,
+23,
+21
+],
+"gap_px": 295,
+"home": "24_99",
+"samples": [
+{
+"box": [
+"8",
+0,
+"20",
+"5"
+],
+"samples_per_px": 4,
+"empty_samples": 312,
+"empty_pixels": 78,
+"box_pixels": "78",
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 1008,
+"centre_px": [
+2.2,
+0.2
+],
+"border": [
+{
+"source": "24_99.page0",
+"kind": "ground",
+"samples": 72,
+"cells": [
+"0,10",
+"0,11"
+],
+"heights": [
+0.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+-0.31,
+0.431,
+11.433
+]
+},
+{
+"box": [
+"12",
+"3",
+"24",
+"9"
+],
+"samples_per_px": 4,
+"empty_samples": 298,
+"empty_pixels": 76,
+"box_pixels": "91",
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 966,
+"centre_px": [
+6.2,
+0.2
+],
+"border": [
+{
+"source": "24_99.page0",
+"kind": "ground",
+"samples": 127,
+"cells": [
+"0,10",
+"0,11"
+],
+"heights": [
+0.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+-0.265,
+0.368,
+11.28
+]
+},
+{
+"box": [
+0,
+"11",
+"8",
+"17"
+],
+"samples_per_px": 4,
+"empty_samples": 252,
+"empty_pixels": 63,
+"box_pixels": "63",
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 930,
+"centre_px": [
+0.2,
+5.2
+],
+"border": [
+{
+"source": "24_99.page0",
+"kind": "ground",
+"samples": 74,
+"cells": [
+"0,11",
+"0,12"
+],
+"heights": [
+0.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+-0.273,
+0.378,
+11.718
+]
+}
+],
+"mesh_empty_pixels": 352,
+"grid_step": 4,
+"text": "Nothing is drawn here in the mesh either: 78 of the 78 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 24_99.page0 (ground, cells 0,10 0,11, height 0).",
+"crop": "/home/claude/qa/geom/crops/b20_ArtisanCave_B1F_07_edge_area_0_0.png"
+},
+{
+"shot": "DesertUnderpass_00",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+701
+],
+"gap_px": 518302,
+"home": "24_98",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (518302 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "DesertUnderpass_01",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+321
+],
+"gap_px": 455519,
+"home": "24_98",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (455519 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "DesertUnderpass_02",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+345
+],
+"gap_px": 501872,
+"home": "24_98",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (501872 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "DesertUnderpass_03",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+277
+],
+"gap_px": 368193,
+"home": "24_98",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (368193 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "DesertUnderpass_04",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+810
+],
+"gap_px": 495588,
+"home": "24_98",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (495588 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "DesertUnderpass_05",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+806
+],
+"gap_px": 440882,
+"home": "24_98",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (440882 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "DesertUnderpass_06",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+237
+],
+"gap_px": 293854,
+"home": "24_98",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (293854 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "DesertUnderpass_06",
+"kind": "edge_area",
+"box": [
+0,
+1015,
+1920,
+1080
+],
+"gap_px": 122018,
+"home": "24_98",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (122018 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "DesertUnderpass_07",
+"kind": "edge_area",
+"box": [
+0,
+805,
+1920,
+1080
+],
+"gap_px": 389604,
+"home": "24_98",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (389604 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "DesertUnderpass_07",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+163
+],
+"gap_px": 256432,
+"home": "24_98",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (256432 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "DesertUnderpass_08",
+"kind": "edge_area",
+"box": [
+1154,
+0,
+1920,
+213
+],
+"gap_px": 140967,
+"home": "24_98",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (140967 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "DesertUnderpass_08",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1076,
+236
+],
+"gap_px": 137388,
+"home": "24_98",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (137388 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "DesertUnderpass_08",
+"kind": "edge_area",
+"box": [
+0,
+1014,
+1920,
+1080
+],
+"gap_px": 113334,
+"home": "24_98",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (113334 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "DesertUnderpass_09",
+"kind": "edge_area",
+"box": [
+0,
+850,
+1920,
+1080
+],
+"gap_px": 305852,
+"home": "24_98",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (305852 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "DesertUnderpass_09",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+529
+],
+"gap_px": 281611,
+"home": "24_98",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (281611 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "MagmaHideout_2F_3R_00",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+699
+],
+"gap_px": 501220,
+"home": "24_93",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (501220 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "MagmaHideout_2F_3R_01",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+639
+],
+"gap_px": 416353,
+"home": "24_93",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (416353 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "MagmaHideout_2F_3R_01",
+"kind": "edge_area",
+"box": [
+0,
+899,
+1920,
+1080
+],
+"gap_px": 251879,
+"home": "24_93",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (251879 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "MagmaHideout_2F_3R_02",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+748
+],
+"gap_px": 443017,
+"home": "24_93",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (443017 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "MagmaHideout_2F_3R_02",
+"kind": "edge_area",
+"box": [
+0,
+870,
+1920,
+1080
+],
+"gap_px": 290622,
+"home": "24_93",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (290622 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "MagmaHideout_2F_3R_03",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+636
+],
+"gap_px": 393028,
+"home": "24_93",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (393028 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "MagmaHideout_2F_3R_03",
+"kind": "edge_area",
+"box": [
+0,
+851,
+1920,
+1080
+],
+"gap_px": 297778,
+"home": "24_93",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (297778 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "MagmaHideout_3F_3R_00",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+805
+],
+"gap_px": 558420,
+"home": "24_92",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (558420 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "MagmaHideout_3F_3R_01",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+804
+],
+"gap_px": 558348,
+"home": "24_92",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (558348 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "MagmaHideout_3F_3R_02",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+752
+],
+"gap_px": 417789,
+"home": "24_92",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (417789 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "MagmaHideout_3F_3R_02",
+"kind": "edge_area",
+"box": [
+0,
+867,
+1920,
+1080
+],
+"gap_px": 268916,
+"home": "24_92",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (268916 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "MagmaHideout_3F_3R_03",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+752
+],
+"gap_px": 406537,
+"home": "24_92",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (406537 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "MagmaHideout_3F_3R_03",
+"kind": "edge_area",
+"box": [
+1059,
+861,
+1920,
+1080
+],
+"gap_px": 133210,
+"home": "24_92",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (133210 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "MagmaHideout_3F_3R_03",
+"kind": "edge_area",
+"box": [
+0,
+878,
+862,
+1080
+],
+"gap_px": 124129,
+"home": "24_92",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (124129 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "MagmaHideout_4F_00",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+723
+],
+"gap_px": 528586,
+"home": "24_91",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (528586 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "MagmaHideout_4F_01",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+907
+],
+"gap_px": 487853,
+"home": "24_91",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (487853 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "MagmaHideout_4F_02",
+"kind": "edge_area",
+"box": [
+0,
+788,
+1920,
+1080
+],
+"gap_px": 323537,
+"home": "24_91",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (323537 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "MagmaHideout_4F_02",
+"kind": "edge_area",
+"box": [
+0,
+0,
+558,
+772
+],
+"gap_px": 160952,
+"home": "24_91",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (160952 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "MagmaHideout_4F_02",
+"kind": "edge_area",
+"box": [
+789,
+0,
+1920,
+56
+],
+"gap_px": 42263,
+"home": "24_91",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (42263 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "MagmaHideout_4F_03",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+819
+],
+"gap_px": 257251,
+"home": "24_91",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (257251 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "MagmaHideout_4F_03",
+"kind": "edge_area",
+"box": [
+1057,
+850,
+1920,
+1080
+],
+"gap_px": 151815,
+"home": "24_91",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (151815 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "MagmaHideout_4F_03",
+"kind": "edge_area",
+"box": [
+0,
+880,
+863,
+1080
+],
+"gap_px": 127288,
+"home": "24_91",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (127288 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "MirageTower_1F_00",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+1080
+],
+"gap_px": 778474,
+"home": "24_94",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (778474 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "MirageTower_1F_01",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+1080
+],
+"gap_px": 787907,
+"home": "24_94",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (787907 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "MirageTower_2F_00",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+1080
+],
+"gap_px": 824528,
+"home": "24_95",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (824528 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "MirageTower_2F_01",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+1080
+],
+"gap_px": 803916,
+"home": "24_95",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (803916 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "MirageTower_3F_00",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+1080
+],
+"gap_px": 805454,
+"home": "24_96",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (805454 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "MirageTower_3F_01",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+1080
+],
+"gap_px": 809318,
+"home": "24_96",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (809318 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "MirageTower_4F_00",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+1080
+],
+"gap_px": 1207910,
+"home": "24_97",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (1207910 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+}
+],
+"unrated": [
+{
+"map": "24_91",
+"map_name": "MagmaHideout_4F",
+"check": "uv_stretch",
+"label": "SUSPECTED",
+"layer": "page0",
+"x": 7.1667,
+"y": 1.3542,
+"z": 25.3542,
+"pos": "7.17, 25.35 (height 1.35)",
+"size": 101.5803,
+"size_text": "101.6 px/tile (map median 15.1)",
+"score": 4.0,
+"visible": 0.0,
+"text": "Map tile about 7, 24 (x, row; drawn at x 7.17, z 25.35, height 1.35). The picture on this triangle is squashed (101.6 atlas pixels per tile; most of the map: 15.1). Fine for a deliberately stretched cliff face, otherwise a smeared texture. 16 findings of this kind in a group here (x 6.1-8.6, z 24.3-25.4); this is the most visible one.",
+"tri": 18274,
+"group_count": 16,
+"visible_tested": false
+},
+{
+"map": "24_91",
+"map_name": "MagmaHideout_4F",
+"check": "uv_stretch",
+"label": "SUSPECTED",
+"layer": "page0",
+"x": 12.4167,
+"y": 0.6458,
+"z": 25.6458,
+"pos": "12.42, 25.65 (height 0.65)",
+"size": 101.5803,
+"size_text": "101.6 px/tile (map median 15.1)",
+"score": 4.0,
+"visible": 0.0,
+"text": "Map tile about 12, 25 (x, row; drawn at x 12.42, z 25.65, height 0.65). The picture on this triangle is squashed (101.6 atlas pixels per tile; most of the map: 15.1). Fine for a deliberately stretched cliff face, otherwise a smeared texture. 4 findings of this kind in a group here (x 12.4-13.2, z 25.2-25.8); this is the most visible one.",
+"tri": 18642,
+"group_count": 4,
+"visible_tested": false
+},
+{
+"map": "24_92",
+"map_name": "MagmaHideout_3F_3R",
+"check": "uv_stretch",
+"label": "SUSPECTED",
+"layer": "page0",
+"x": 19.1667,
+"y": 1.0833,
+"z": 22.0833,
+"pos": "19.17, 22.08 (height 1.08)",
+"size": 101.5803,
+"size_text": "101.6 px/tile (map median 15.1)",
+"score": 4.0,
+"visible": 0.0,
+"text": "Map tile about 19, 21 (x, row; drawn at x 19.17, z 22.08, height 1.08). The picture on this triangle is squashed (101.6 atlas pixels per tile; most of the map: 15.1). Fine for a deliberately stretched cliff face, otherwise a smeared texture. 17 findings of this kind in a group here (x 18.4-19.9, z 22.1-23.2); this is the most visible one.",
+"tri": 9836,
+"group_count": 17,
+"visible_tested": false
+}
+],
+"seams": [],
+"notes": [],
+"seconds": 35.3
+}

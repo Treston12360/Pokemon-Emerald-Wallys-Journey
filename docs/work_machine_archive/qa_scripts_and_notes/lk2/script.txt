@@ -1,0 +1,28 @@
+wait 200
+press A 3
+wait 120
+press A 3
+wait 120
+press A 3
+wait 200
+press A 3
+wait 300
+press A 3
+wait 560
+warp 0 27 9 37
+waitfor free 1500
+wait 400
+qastill 1
+wait 4
+winshot shots/r112w.png
+wait 20
+qastill 0
+warp 0 12 19 7
+waitfor free 1500
+wait 400
+qastill 1
+wait 4
+winshot shots/lav.png
+wait 20
+wait 60
+quit

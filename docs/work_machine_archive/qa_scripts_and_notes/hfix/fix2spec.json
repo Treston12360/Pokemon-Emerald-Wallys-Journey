@@ -1,0 +1,2 @@
+[{"name":"c1_Route116_stairs","before":"/home/claude/qa/hfix/woods_c/shots/Route116_game.png","after":"/home/claude/qa/hfix/r116_st/shots/Route116_game.png","box":[980,380,1340,700],"zoom":2},
+ {"name":"c1_SafariZone_Southeast_box","before":"/home/claude/qa/hfix/woods_c/shots/SafariZone_Southeast_game.png","after":"/home/claude/qa/hfix/sse_after/shots/SafariZone_Southeast_game.png","box":[1250,540,1480,720],"zoom":3}]

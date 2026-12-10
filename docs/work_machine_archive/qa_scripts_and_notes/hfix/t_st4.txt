@@ -1,0 +1,66 @@
+warp 24 54 11 11
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/AbandonedShip_Deck_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 24 57 6 5
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/AbandonedShip_Corridors_B1F_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 24 85 13 16
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/SkyPillar_Top_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 24 8 13 9
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/GraniteCave_B1F_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 24 9 16 18
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/GraniteCave_B2F_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 26 2 24 19
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/SafariZone_Southwest_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10

@@ -1,0 +1,14 @@
+warp 0 38 122 8
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/r123pier.png
+warp 0 38 60 9
+waitfor free 1500
+wait 120
+winshot shots/r123mid.png
+warp 0 10 20 17
+waitfor free 1500
+wait 120
+winshot shots/mauville.png

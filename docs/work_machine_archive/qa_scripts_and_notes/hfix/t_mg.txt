@@ -1,0 +1,11 @@
+warp 24 90 10 9
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/MagmaHideout_3F_2R_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10

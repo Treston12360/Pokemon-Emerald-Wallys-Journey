@@ -1,0 +1,189 @@
+MAP LATE frame 12: map 0:28 drawn after 11 frames missing (not built yet); the player came within 9 tiles of it
+MAP LATE frame 16: map 0:27 drawn after 15 frames missing (not built yet); the player came within 9 tiles of it
+    17.1s F7: magenta background (gap test) ON
+    19.2s F7: magenta background (gap test) off again
+    22.2s F7: magenta background (gap test) ON
+    24.3s F7: magenta background (gap test) off again
+    28.6s F7: magenta background (gap test) ON
+    30.8s F7: magenta background (gap test) off again
+    34.1s F7: magenta background (gap test) ON
+    36.2s F7: magenta background (gap test) off again
+    39.0s F7: magenta background (gap test) ON
+    41.1s F7: magenta background (gap test) off again
+    44.0s F7: magenta background (gap test) ON
+    46.2s F7: magenta background (gap test) off again
+    49.0s F7: magenta background (gap test) ON
+    51.2s F7: magenta background (gap test) off again
+    53.9s F7: magenta background (gap test) ON
+    55.9s F7: magenta background (gap test) off again
+    58.6s F7: magenta background (gap test) ON
+    60.7s F7: magenta background (gap test) off again
+    63.7s F7: magenta background (gap test) ON
+    65.8s F7: magenta background (gap test) off again
+    68.7s F7: magenta background (gap test) ON
+    70.8s F7: magenta background (gap test) off again
+    73.8s F7: magenta background (gap test) ON
+    75.9s F7: magenta background (gap test) off again
+    78.7s F7: magenta background (gap test) ON
+    80.7s F7: magenta background (gap test) off again
+    83.3s F7: magenta background (gap test) ON
+    85.4s F7: magenta background (gap test) off again
+    87.7s F7: magenta background (gap test) ON
+    89.7s F7: magenta background (gap test) off again
+    92.2s F7: magenta background (gap test) ON
+    94.1s F7: magenta background (gap test) off again
+    96.5s F7: magenta background (gap test) ON
+    98.4s F7: magenta background (gap test) off again
+   100.8s F7: magenta background (gap test) ON
+   102.8s F7: magenta background (gap test) off again
+   105.0s F7: magenta background (gap test) ON
+   106.9s F7: magenta background (gap test) off again
+   109.3s F7: magenta background (gap test) ON
+   111.2s F7: magenta background (gap test) off again
+   113.5s F7: magenta background (gap test) ON
+   115.5s F7: magenta background (gap test) off again
+   117.9s F7: magenta background (gap test) ON
+   119.8s F7: magenta background (gap test) off again
+   122.8s F7: magenta background (gap test) ON
+   124.8s F7: magenta background (gap test) off again
+   127.4s F7: magenta background (gap test) ON
+   129.4s F7: magenta background (gap test) off again
+   132.4s F7: magenta background (gap test) ON
+   134.4s F7: magenta background (gap test) off again
+   136.9s F7: magenta background (gap test) ON
+   139.0s F7: magenta background (gap test) off again
+   141.3s F7: magenta background (gap test) ON
+   143.2s F7: magenta background (gap test) off again
+   146.1s F7: magenta background (gap test) ON
+   148.1s F7: magenta background (gap test) off again
+   150.7s F7: magenta background (gap test) ON
+   152.7s F7: magenta background (gap test) off again
+   155.1s F7: magenta background (gap test) ON
+   157.0s F7: magenta background (gap test) off again
+   159.9s F7: magenta background (gap test) ON
+   162.0s F7: magenta background (gap test) off again
+   166.4s F7: magenta background (gap test) ON
+   168.5s F7: magenta background (gap test) off again
+   171.3s F7: magenta background (gap test) ON
+   173.3s F7: magenta background (gap test) off again
+   176.1s F7: magenta background (gap test) ON
+   178.2s F7: magenta background (gap test) off again
+MAP LATE frame 14326: map 0:16 drawn after 5 frames missing (not built yet); the player came within 12 tiles of it
+   184.3s F7: magenta background (gap test) ON
+   186.4s F7: magenta background (gap test) off again
+MAP LATE frame 14741: map 0:22 drawn after 5 frames missing (not built yet); the player came within 10 tiles of it
+   189.5s F7: magenta background (gap test) ON
+   191.7s F7: magenta background (gap test) off again
+MAP LATE frame 15159: map 0:28 drawn after 8 frames missing (not built yet); the player came within 10 tiles of it
+   195.6s F7: magenta background (gap test) ON
+   197.7s F7: magenta background (gap test) off again
+MAP LATE frame 15569: map 0:47 drawn after 8 frames missing (not built yet); the player came within 10 tiles of it
+MAP LATE frame 15578: map 0:46 drawn after 17 frames missing (not built yet); the player came within 10 tiles of it
+   200.3s F7: magenta background (gap test) ON
+   202.4s F7: magenta background (gap test) off again
+   207.8s F7: magenta background (gap test) ON
+   209.9s F7: magenta background (gap test) off again
+   214.1s F7: magenta background (gap test) ON
+   216.3s F7: magenta background (gap test) off again
+   219.5s F7: magenta background (gap test) ON
+   221.7s F7: magenta background (gap test) off again
+MAP LATE frame 17141: map 0:24 drawn after 6 frames missing (not built yet); the player came within 16 tiles of it
+   224.4s F7: magenta background (gap test) ON
+   226.6s F7: magenta background (gap test) off again
+   229.7s F7: magenta background (gap test) ON
+   231.9s F7: magenta background (gap test) off again
+   235.1s F7: magenta background (gap test) ON
+   237.4s F7: magenta background (gap test) off again
+   240.8s F7: magenta background (gap test) ON
+   243.0s F7: magenta background (gap test) off again
+MAP LATE frame 18746: map 26:12 drawn after 4 frames missing (not built yet); the player came within 16 tiles of it
+   247.7s F7: magenta background (gap test) ON
+   249.8s F7: magenta background (gap test) off again
+   254.2s F7: magenta background (gap test) ON
+   256.3s F7: magenta background (gap test) off again
+   259.0s F7: magenta background (gap test) ON
+   261.1s F7: magenta background (gap test) off again
+   266.6s F7: magenta background (gap test) ON
+   268.8s F7: magenta background (gap test) off again
+   271.6s F7: magenta background (gap test) ON
+   273.7s F7: magenta background (gap test) off again
+   276.2s F7: magenta background (gap test) ON
+   278.1s F7: magenta background (gap test) off again
+   280.4s F7: magenta background (gap test) ON
+   282.3s F7: magenta background (gap test) off again
+   284.5s F7: magenta background (gap test) ON
+   286.5s F7: magenta background (gap test) off again
+   288.8s F7: magenta background (gap test) ON
+   290.8s F7: magenta background (gap test) off again
+   293.1s F7: magenta background (gap test) ON
+   295.0s F7: magenta background (gap test) off again
+   297.3s F7: magenta background (gap test) ON
+   299.2s F7: magenta background (gap test) off again
+   301.6s F7: magenta background (gap test) ON
+   303.6s F7: magenta background (gap test) off again
+   305.8s F7: magenta background (gap test) ON
+   307.7s F7: magenta background (gap test) off again
+   310.0s F7: magenta background (gap test) ON
+   311.9s F7: magenta background (gap test) off again
+   314.3s F7: magenta background (gap test) ON
+   316.3s F7: magenta background (gap test) off again
+   319.0s F7: magenta background (gap test) ON
+   321.1s F7: magenta background (gap test) off again
+   323.6s F7: magenta background (gap test) ON
+   325.5s F7: magenta background (gap test) off again
+   328.0s F7: magenta background (gap test) ON
+   330.0s F7: magenta background (gap test) off again
+   332.3s F7: magenta background (gap test) ON
+   334.2s F7: magenta background (gap test) off again
+   337.4s F7: magenta background (gap test) ON
+   339.5s F7: magenta background (gap test) off again
+   342.1s F7: magenta background (gap test) ON
+   344.1s F7: magenta background (gap test) off again
+   347.0s F7: magenta background (gap test) ON
+   349.1s F7: magenta background (gap test) off again
+   351.6s F7: magenta background (gap test) ON
+   353.5s F7: magenta background (gap test) off again
+   355.9s F7: magenta background (gap test) ON
+   357.9s F7: magenta background (gap test) off again
+   360.3s F7: magenta background (gap test) ON
+   362.2s F7: magenta background (gap test) off again
+   364.6s F7: magenta background (gap test) ON
+   366.5s F7: magenta background (gap test) off again
+   368.9s F7: magenta background (gap test) ON
+   370.9s F7: magenta background (gap test) off again
+   373.2s F7: magenta background (gap test) ON
+   375.2s F7: magenta background (gap test) off again
+   377.8s F7: magenta background (gap test) ON
+   379.8s F7: magenta background (gap test) off again
+   382.3s F7: magenta background (gap test) ON
+   384.3s F7: magenta background (gap test) off again
+   386.7s F7: magenta background (gap test) ON
+   388.6s F7: magenta background (gap test) off again
+   390.9s F7: magenta background (gap test) ON
+   392.8s F7: magenta background (gap test) off again
+   395.1s F7: magenta background (gap test) ON
+   397.1s F7: magenta background (gap test) off again
+   399.9s F7: magenta background (gap test) ON
+   402.1s F7: magenta background (gap test) off again
+   404.6s F7: magenta background (gap test) ON
+   406.6s F7: magenta background (gap test) off again
+   409.0s F7: magenta background (gap test) ON
+   411.3s F7: magenta background (gap test) off again
+   413.7s F7: magenta background (gap test) ON
+   415.6s F7: magenta background (gap test) off again
+   418.0s F7: magenta background (gap test) ON
+   420.9s F7: magenta background (gap test) off again
+   423.2s F7: magenta background (gap test) ON
+   425.2s F7: magenta background (gap test) off again
+   427.4s F7: magenta background (gap test) ON
+   429.5s F7: magenta background (gap test) off again
+   432.0s F7: magenta background (gap test) ON
+   434.0s F7: magenta background (gap test) off again
+   437.0s F7: magenta background (gap test) ON
+   439.0s F7: magenta background (gap test) off again
+   441.8s F7: magenta background (gap test) ON
+   443.8s F7: magenta background (gap test) off again
+   446.4s F7: magenta background (gap test) ON
+   448.4s F7: magenta background (gap test) off again
+   450.9s F7: magenta background (gap test) ON
+   453.5s F7: magenta background (gap test) off again

@@ -1,0 +1,468 @@
+warp 24 51 15 7
+waitfor free 1500
+wait 240
+winshot shots/ShoalCave_HighTideInnerRoom_00.png
+objcount ShoalCave_HighTideInnerRoom_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/ShoalCave_HighTideInnerRoom_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 51 30 7
+waitfor free 1500
+wait 240
+winshot shots/ShoalCave_HighTideInnerRoom_01.png
+objcount ShoalCave_HighTideInnerRoom_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/ShoalCave_HighTideInnerRoom_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 51 15 19
+waitfor free 1500
+wait 240
+winshot shots/ShoalCave_HighTideInnerRoom_02.png
+objcount ShoalCave_HighTideInnerRoom_02
+wait 40
+fxkey 7
+wait 8
+winshot shots/ShoalCave_HighTideInnerRoom_02.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 51 30 19
+waitfor free 1500
+wait 240
+winshot shots/ShoalCave_HighTideInnerRoom_03.png
+objcount ShoalCave_HighTideInnerRoom_03
+wait 40
+fxkey 7
+wait 8
+winshot shots/ShoalCave_HighTideInnerRoom_03.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 51 15 30
+waitfor free 1500
+wait 240
+winshot shots/ShoalCave_HighTideInnerRoom_04.png
+objcount ShoalCave_HighTideInnerRoom_04
+wait 40
+fxkey 7
+wait 8
+winshot shots/ShoalCave_HighTideInnerRoom_04.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 51 30 30
+waitfor free 1500
+wait 240
+winshot shots/ShoalCave_HighTideInnerRoom_05.png
+objcount ShoalCave_HighTideInnerRoom_05
+wait 40
+fxkey 7
+wait 8
+winshot shots/ShoalCave_HighTideInnerRoom_05.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 52 4 4
+waitfor free 1500
+wait 240
+winshot shots/NewMauville_Entrance_00.png
+objcount NewMauville_Entrance_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/NewMauville_Entrance_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 53 14 7
+waitfor free 1500
+wait 240
+winshot shots/NewMauville_Inside_00.png
+objcount NewMauville_Inside_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/NewMauville_Inside_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 53 25 7
+waitfor free 1500
+wait 240
+winshot shots/NewMauville_Inside_01.png
+objcount NewMauville_Inside_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/NewMauville_Inside_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 53 15 19
+waitfor free 1500
+wait 240
+winshot shots/NewMauville_Inside_02.png
+objcount NewMauville_Inside_02
+wait 40
+fxkey 7
+wait 8
+winshot shots/NewMauville_Inside_02.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 53 25 19
+waitfor free 1500
+wait 240
+winshot shots/NewMauville_Inside_03.png
+objcount NewMauville_Inside_03
+wait 40
+fxkey 7
+wait 8
+winshot shots/NewMauville_Inside_03.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 53 15 34
+waitfor free 1500
+wait 240
+winshot shots/NewMauville_Inside_04.png
+objcount NewMauville_Inside_04
+wait 40
+fxkey 7
+wait 8
+winshot shots/NewMauville_Inside_04.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 53 27 34
+waitfor free 1500
+wait 240
+winshot shots/NewMauville_Inside_05.png
+objcount NewMauville_Inside_05
+wait 40
+fxkey 7
+wait 8
+winshot shots/NewMauville_Inside_05.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 54 11 7
+waitfor free 1500
+wait 240
+winshot shots/AbandonedShip_Deck_00.png
+objcount AbandonedShip_Deck_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/AbandonedShip_Deck_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 54 11 11
+waitfor free 1500
+wait 240
+winshot shots/AbandonedShip_Deck_01.png
+objcount AbandonedShip_Deck_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/AbandonedShip_Deck_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 55 9 6
+waitfor free 1500
+wait 240
+winshot shots/AbandonedShip_Corridors_1F_00.png
+objcount AbandonedShip_Corridors_1F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/AbandonedShip_Corridors_1F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 56 10 7
+waitfor free 1500
+wait 240
+winshot shots/AbandonedShip_Rooms_1F_00.png
+objcount AbandonedShip_Rooms_1F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/AbandonedShip_Rooms_1F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 57 6 5
+waitfor free 1500
+wait 240
+winshot shots/AbandonedShip_Corridors_B1F_00.png
+objcount AbandonedShip_Corridors_B1F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/AbandonedShip_Corridors_B1F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 58 13 4
+waitfor free 1500
+wait 240
+winshot shots/AbandonedShip_Rooms_B1F_00.png
+objcount AbandonedShip_Rooms_B1F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/AbandonedShip_Rooms_B1F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 59 9 4
+waitfor free 1500
+wait 240
+winshot shots/AbandonedShip_Rooms2_B1F_00.png
+objcount AbandonedShip_Rooms2_B1F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/AbandonedShip_Rooms2_B1F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 60 4 4
+waitfor free 1500
+wait 240
+winshot shots/AbandonedShip_Underwater1_00.png
+objcount AbandonedShip_Underwater1_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/AbandonedShip_Underwater1_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 61 4 4
+waitfor free 1500
+wait 240
+winshot shots/AbandonedShip_Room_B1F_00.png
+objcount AbandonedShip_Room_B1F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/AbandonedShip_Room_B1F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 62 4 7
+waitfor free 1500
+wait 240
+winshot shots/AbandonedShip_Rooms2_1F_00.png
+objcount AbandonedShip_Rooms2_1F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/AbandonedShip_Rooms2_1F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 62 4 9
+waitfor free 1500
+wait 240
+winshot shots/AbandonedShip_Rooms2_1F_01.png
+objcount AbandonedShip_Rooms2_1F_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/AbandonedShip_Rooms2_1F_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 63 4 3
+waitfor free 1500
+wait 240
+winshot shots/AbandonedShip_CaptainsOffice_00.png
+objcount AbandonedShip_CaptainsOffice_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/AbandonedShip_CaptainsOffice_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 64 10 3
+waitfor free 1500
+wait 240
+winshot shots/AbandonedShip_Underwater2_00.png
+objcount AbandonedShip_Underwater2_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/AbandonedShip_Underwater2_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 65 6 3
+waitfor free 1500
+wait 240
+winshot shots/AbandonedShip_HiddenFloorCorridors_00.png
+objcount AbandonedShip_HiddenFloorCorridors_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/AbandonedShip_HiddenFloorCorridors_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 66 15 6
+waitfor free 1500
+wait 240
+winshot shots/AbandonedShip_HiddenFloorRooms_00.png
+objcount AbandonedShip_HiddenFloorRooms_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/AbandonedShip_HiddenFloorRooms_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 66 27 6
+waitfor free 1500
+wait 240
+winshot shots/AbandonedShip_HiddenFloorRooms_01.png
+objcount AbandonedShip_HiddenFloorRooms_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/AbandonedShip_HiddenFloorRooms_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 67 8 7
+waitfor free 1500
+wait 240
+winshot shots/IslandCave_00.png
+objcount IslandCave_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/IslandCave_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 67 8 25
+waitfor free 1500
+wait 240
+winshot shots/IslandCave_01.png
+objcount IslandCave_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/IslandCave_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 68 8 7
+waitfor free 1500
+wait 240
+winshot shots/AncientTomb_00.png
+objcount AncientTomb_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/AncientTomb_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 68 8 25
+waitfor free 1500
+wait 240
+winshot shots/AncientTomb_01.png
+objcount AncientTomb_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/AncientTomb_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 69 9 5
+waitfor free 1500
+wait 240
+winshot shots/Underwater_Route134_00.png
+objcount Underwater_Route134_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route134_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 70 9 7
+waitfor free 1500
+wait 240
+winshot shots/Underwater_SealedChamber_00.png
+objcount Underwater_SealedChamber_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_SealedChamber_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 70 11 23
+waitfor free 1500
+wait 240
+winshot shots/Underwater_SealedChamber_01.png
+objcount Underwater_SealedChamber_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_SealedChamber_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 70 11 38
+waitfor free 1500
+wait 240
+winshot shots/Underwater_SealedChamber_02.png
+objcount Underwater_SealedChamber_02
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_SealedChamber_02.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 71 10 7
+waitfor free 1500
+wait 240
+winshot shots/SealedChamber_OuterRoom_00.png
+objcount SealedChamber_OuterRoom_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SealedChamber_OuterRoom_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 71 10 16
+waitfor free 1500
+wait 240
+winshot shots/SealedChamber_OuterRoom_01.png
+objcount SealedChamber_OuterRoom_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/SealedChamber_OuterRoom_01.gap.png
+wait 40
+fxkey 7
+wait 20

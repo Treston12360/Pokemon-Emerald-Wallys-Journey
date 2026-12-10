@@ -1,0 +1,669 @@
+{
+"batch": 6,
+"version_1080": [
+2
+],
+"pictures_1440": 36,
+"pictures_1080": 36,
+"only_1440": [],
+"only_1080": [],
+"new": [
+{
+"shot": "Route117_00",
+"kind": "hole",
+"box": [
+2309,
+464,
+2324,
+465
+],
+"gap_px": 15,
+"home": "0_32",
+"samples": [
+{
+"box": [
+2309,
+464,
+2324,
+465
+],
+"samples_per_px": 1,
+"empty_samples": 0,
+"empty_pixels": 0,
+"box_pixels": 32,
+"verdict": "covered",
+"covering": [
+{
+"source": "0_32.page0",
+"map": "0_32",
+"layer": "page0",
+"tri": 1420,
+"kind": "ground",
+"where": "0_32.page0 cell 33,0",
+"cell": [
+33.67,
+0.26
+],
+"height": -0.072
+}
+]
+},
+{
+"box": [
+2309,
+464,
+2324,
+465
+],
+"samples_per_px": 64,
+"empty_samples": 256,
+"empty_pixels": 0,
+"box_pixels": 32,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 1478,
+"centre_px": [
+2306.2,
+463.7
+],
+"border": [
+{
+"source": "0_32.page0",
+"kind": "ground",
+"samples": 195,
+"cells": [
+"33,0",
+"33,2"
+],
+"heights": [
+-0.07,
+1.33
+]
+},
+{
+"source": "belt",
+"kind": "belt ground",
+"samples": 161,
+"cells": [
+"33,-1"
+],
+"heights": [
+0.0
+]
+}
+],
+"gap": {
+"width": 0.0723,
+"width_512": 37.0,
+"a": {
+"source": "0_32.page0",
+"map": "0_32",
+"layer": "page0",
+"tri": 1420,
+"kind": "ground",
+"where": "0_32.page0 cell 33,0",
+"cell": [
+33.67,
+0.26
+],
+"height": -0.072
+},
+"b": {
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 13703,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell 33,-1",
+"cell": [
+33.33,
+-0.33
+],
+"height": 0.0
+},
+"a_open": true,
+"b_open": true,
+"a_point": [
+33.0,
+-0.072,
+-0.072
+],
+"b_point": [
+33.0,
+0.0,
+-0.072
+],
+"across_line_of_sight": 0.1116,
+"dy": 0.0723,
+"a_point_home": [
+33.0,
+-0.072,
+-0.072
+],
+"b_point_home": [
+33.0,
+0.0,
+-0.072
+]
+},
+"los_point_home": [
+33.519,
+-0.064,
+-0.078
+],
+"fine_sampling": true
+}
+],
+"text": "At the picture's own sampling the mesh covers this spot, but at 64 samples a pixel 256 of them are empty: a sub-pixel opening (thinner than a pixel), so it shows as single pixels that come and go. It is bordered by 0_32.page0 (ground, cells 33,0 33,2, height -0.07/1.33); belt (belt ground, cells 33,-1, height 0). The gap is between map 0_32's edge and the belt (far ground ring past the maps' edges): 0_32.page0 cell 33,0 (ground, triangle 1420) and belt (far ground ring) at home-map cell 33,-1 (belt ground, triangle 13703). Their nearest open edges are 0.072 tiles apart (37/512 tile; height difference 0.072), at [33.0, -0.072, -0.072] and [33.0, 0.0, -0.072] (home-map cells x, height, z); across the line of sight through the hole the opening is 0.112 tiles (1.8 texture pixels). Checked at 2 points along the area: nearest edges 0.072 (opening 0.112) at [33.0, -0.072, -0.072] tiles.",
+"crop": "/home/claude/qa/geom/crops/res1440/b06_Route117_00_hole_2309_464.png",
+"batch": 6,
+"at_1080": {
+"px": 1729.7,
+"py": 347.8,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1730,
+347,
+1744,
+350
+],
+"game": {
+"sub": 2,
+"empty_samples": 59,
+"samples": 240,
+"pixels_half_empty": 15
+},
+"fine": {
+"sub": 6,
+"empty_samples": 620,
+"samples": 2160,
+"pixels_half_empty": 15
+}
+}
+},
+{
+"shot": "Route117_00",
+"kind": "hole",
+"box": [
+2286,
+464,
+2301,
+465
+],
+"gap_px": 15,
+"home": "0_32",
+"samples": [
+{
+"box": [
+2286,
+464,
+2301,
+465
+],
+"samples_per_px": 1,
+"empty_samples": 0,
+"empty_pixels": 0,
+"box_pixels": 32,
+"verdict": "covered",
+"covering": [
+{
+"source": "0_32.page0",
+"map": "0_32",
+"layer": "page0",
+"tri": 1420,
+"kind": "ground",
+"where": "0_32.page0 cell 33,0",
+"cell": [
+33.67,
+0.26
+],
+"height": -0.072
+}
+]
+},
+{
+"box": [
+2286,
+464,
+2301,
+465
+],
+"samples_per_px": 64,
+"empty_samples": 256,
+"empty_pixels": 0,
+"box_pixels": 32,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 1584,
+"centre_px": [
+2283.1,
+463.7
+],
+"border": [
+{
+"source": "0_32.page0",
+"kind": "ground",
+"samples": 176,
+"cells": [
+"33,0"
+],
+"heights": [
+-0.07
+]
+},
+{
+"source": "belt",
+"kind": "belt ground",
+"samples": 176,
+"cells": [
+"33,-1"
+],
+"heights": [
+0.0
+]
+}
+],
+"gap": {
+"width": 0.0723,
+"width_512": 37.0,
+"a": {
+"source": "0_32.page0",
+"map": "0_32",
+"layer": "page0",
+"tri": 1420,
+"kind": "ground",
+"where": "0_32.page0 cell 33,0",
+"cell": [
+33.67,
+0.26
+],
+"height": -0.072
+},
+"b": {
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 13703,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell 33,-1",
+"cell": [
+33.33,
+-0.33
+],
+"height": 0.0
+},
+"a_open": true,
+"b_open": true,
+"a_point": [
+33.0,
+-0.072,
+-0.072
+],
+"b_point": [
+33.0,
+0.0,
+-0.072
+],
+"across_line_of_sight": 0.1112,
+"dy": 0.0723,
+"a_point_home": [
+33.0,
+-0.072,
+-0.072
+],
+"b_point_home": [
+33.0,
+0.0,
+-0.072
+]
+},
+"los_point_home": [
+33.113,
+-0.064,
+-0.078
+],
+"fine_sampling": true
+}
+],
+"text": "At the picture's own sampling the mesh covers this spot, but at 64 samples a pixel 256 of them are empty: a sub-pixel opening (thinner than a pixel), so it shows as single pixels that come and go. It is bordered by 0_32.page0 (ground, cells 33,0, height -0.07); belt (belt ground, cells 33,-1, height 0). The gap is between map 0_32's edge and the belt (far ground ring past the maps' edges): 0_32.page0 cell 33,0 (ground, triangle 1420) and belt (far ground ring) at home-map cell 33,-1 (belt ground, triangle 13703). Their nearest open edges are 0.072 tiles apart (37/512 tile; height difference 0.072), at [33.0, -0.072, -0.072] and [33.0, 0.0, -0.072] (home-map cells x, height, z); across the line of sight through the hole the opening is 0.111 tiles (1.8 texture pixels). Checked at 2 points along the area: nearest edges 0.072 (opening 0.111) at [33.0, -0.072, -0.072] tiles.",
+"crop": "/home/claude/qa/geom/crops/res1440/b06_Route117_00_hole_2286_464.png",
+"batch": 6,
+"at_1080": {
+"px": 1712.3,
+"py": 347.8,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1713,
+347,
+1727,
+350
+],
+"game": {
+"sub": 2,
+"empty_samples": 60,
+"samples": 240,
+"pixels_half_empty": 15
+},
+"fine": {
+"sub": 6,
+"empty_samples": 630,
+"samples": 2160,
+"pixels_half_empty": 15
+}
+}
+}
+],
+"gone": [
+{
+"shot": "Route116_00",
+"kind": "hole",
+"box_1080": [
+834,
+153,
+836,
+156
+],
+"px_1080": 5,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 5 of the 12 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by belt (belt ground, cells 11,-10 11,-11 12,-10 12,-11, height -0.67/-0.33). The gap is inside the belt (far ground ring) itself, between two of its pieces: belt (far ground ring) at home-map cell 11,-11 (belt ground, triangle 2286) and belt (far ground ring) at home-map cell 11,-10 (belt ground, triangle 2266). Their nearest open edges are 0.229 tiles apart (118/512 tile; height difference 0.158), at [11.632, -0.684, -10.053] and [11.474, -0.526, -10.0] (home-map cells x, height, z); across the line of sight through the hole the opening is 0.583 tiles ",
+"crop_1080": "/home/claude/qa/geom/crops/b06_Route116_00_hole_834_153.png",
+"at_1440": {
+"empty_samples": 13,
+"samples": 35,
+"belt": true,
+"belt_from": "1440",
+"picture_kept": true
+}
+},
+{
+"shot": "Route116_03",
+"kind": "hole",
+"box_1080": [
+842,
+90,
+843,
+93
+],
+"px_1080": 3,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 3 of the 8 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by belt (belt ground, cells 11,-10 11,-11 12,-10 12,-11, height -0.67/-0.33). The gap is inside the belt (far ground ring) itself, between two of its pieces: belt (far ground ring) at home-map cell 12,-11 (belt ground, triangle 2141) and belt (far ground ring) at home-map cell 11,-10 (belt ground, triangle 2138). Their open edges touch at one corner ([12.0, 0.0, -10.0], home-map cells x, height, z) and open out from it: a wedge-shaped opening; across the line of sight through the hole the opening is 0.495 tiles (7.9 texture pixels).",
+"crop_1080": "/home/claude/qa/geom/crops/b06_Route116_03_hole_842_90.png"
+},
+{
+"shot": "Route117_03",
+"kind": "hole",
+"box_1080": [
+618,
+219,
+619,
+220
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 0_32.page0 (ground, cells 35,0 35,1 35,2, height -0.07/1.33/1.67); belt (belt ground, cells 35,-1, height 0). The gap is inside map 0_32, between its ground and its ground: 0_32.page0 cell 35,1 (ground, triangle 1448) and 0_32.page0 cell 35,0 (ground, triangle 1426). Their nearest open edges are 1.314 tiles apart (673/512 tile; height difference -1.072), at [36.0, 1.0, 1.0] and [35.5, -0.072, 0.428] (home-map cells x, height, z); across the line of sight through the hole the opening is 2.183 tiles (34.9 texture pixels).",
+"crop_1080": "/home/claude/qa/geom/crops/b06_Route117_03_hole_618_219.png"
+}
+],
+"matched": [
+{
+"shot": "Route116_00",
+"kind": "hole",
+"box": [
+897,
+300,
+901,
+303
+],
+"px": 7,
+"px_1080": [
+6
+]
+},
+{
+"shot": "Route116_00",
+"kind": "hole",
+"box": [
+778,
+353,
+781,
+355
+],
+"px": 6,
+"px_1080": [
+7
+]
+},
+{
+"shot": "Route116_00",
+"kind": "hole",
+"box": [
+1009,
+251,
+1011,
+253
+],
+"px": 4,
+"px_1080": [
+6
+]
+},
+{
+"shot": "Route116_00",
+"kind": "hole",
+"box": [
+902,
+301,
+903,
+302
+],
+"px": 1,
+"px_1080": [
+6
+]
+},
+{
+"shot": "Route116_00",
+"kind": "edge_area",
+"box": [
+440,
+0,
+668,
+396
+],
+"px": 11968,
+"px_1080": [
+7282
+]
+},
+{
+"shot": "Route116_03",
+"kind": "hole",
+"box": [
+812,
+251,
+815,
+254
+],
+"px": 7,
+"px_1080": [
+13
+]
+},
+{
+"shot": "Route116_03",
+"kind": "hole",
+"box": [
+922,
+205,
+925,
+207
+],
+"px": 6,
+"px_1080": [
+9
+]
+},
+{
+"shot": "Route116_03",
+"kind": "hole",
+"box": [
+1026,
+162,
+1027,
+163
+],
+"px": 1,
+"px_1080": [
+4
+]
+},
+{
+"shot": "Route116_03",
+"kind": "hole",
+"box": [
+815,
+249,
+816,
+250
+],
+"px": 1,
+"px_1080": [
+13
+]
+},
+{
+"shot": "Route116_03",
+"kind": "edge_area",
+"box": [
+502,
+0,
+668,
+281
+],
+"px": 8010,
+"px_1080": [
+4869
+]
+},
+{
+"shot": "Route117_02",
+"kind": "hole",
+"box": [
+2192,
+317,
+2235,
+320
+],
+"px": 57,
+"px_1080": [
+63
+]
+},
+{
+"shot": "Route117_02",
+"kind": "hole",
+"box": [
+155,
+279,
+156,
+281
+],
+"px": 2,
+"px_1080": [
+2
+]
+},
+{
+"shot": "Route117_02",
+"kind": "hole",
+"box": [
+153,
+279,
+154,
+280
+],
+"px": 1,
+"px_1080": [
+2
+]
+},
+{
+"shot": "Route118_01",
+"kind": "hole",
+"box": [
+912,
+679,
+924,
+716
+],
+"px": 158,
+"px_1080": [
+96,
+4
+]
+},
+{
+"shot": "Route118_01",
+"kind": "hole",
+"box": [
+906,
+717,
+911,
+718
+],
+"px": 5,
+"px_1080": [
+96,
+4
+]
+},
+{
+"shot": "Route118_04",
+"kind": "hole",
+"box": [
+943,
+529,
+953,
+559
+],
+"px": 135,
+"px_1080": [
+79,
+7
+]
+},
+{
+"shot": "Route118_04",
+"kind": "hole",
+"box": [
+935,
+559,
+942,
+563
+],
+"px": 13,
+"px_1080": [
+79,
+7
+]
+},
+{
+"shot": "Route118_04",
+"kind": "hole",
+"box": [
+930,
+559,
+932,
+560
+],
+"px": 2,
+"px_1080": [
+7
+]
+}
+],
+"notes": [],
+"scale": 1.3333333333333333
+}

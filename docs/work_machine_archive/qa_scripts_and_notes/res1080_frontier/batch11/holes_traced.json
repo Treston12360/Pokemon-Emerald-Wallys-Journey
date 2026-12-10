@@ -1,0 +1,37 @@
+{
+"BattleFrontier_BattlePyramidFloor_00": [
+{
+"hole": [
+15,
+1550,
+461,
+1555,
+465
+],
+"near": [],
+"belt_saved": true
+},
+{
+"hole": [
+15,
+1502,
+461,
+1506,
+465
+],
+"near": [],
+"belt_saved": true
+},
+{
+"hole": [
+1,
+1550,
+480,
+1551,
+481
+],
+"near": [],
+"belt_saved": true
+}
+]
+}

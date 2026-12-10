@@ -1,0 +1,863 @@
+{
+"DewfordTown_00": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 8,
+"flat": [
+[
+960,
+696
+],
+[
+1128,
+696
+],
+[
+1680,
+696
+],
+[
+408,
+1008
+],
+[
+600,
+1008
+],
+[
+672,
+1008
+],
+[
+864,
+1008
+],
+[
+936,
+1008
+]
+],
+"flat_areas": []
+},
+"DewfordTown_01": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 1,
+"flat": [
+[
+576,
+696
+]
+],
+"flat_areas": []
+},
+"EverGrandeCity_00": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 0,
+"flat": [],
+"flat_areas": []
+},
+"EverGrandeCity_01": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 0,
+"flat": [],
+"flat_areas": []
+},
+"EverGrandeCity_02": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 0,
+"flat": [],
+"flat_areas": []
+},
+"EverGrandeCity_03": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 0,
+"flat": [],
+"flat_areas": []
+},
+"EverGrandeCity_04": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 0,
+"flat": [],
+"flat_areas": []
+},
+"EverGrandeCity_05": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 1,
+"flat": [
+[
+552,
+960
+]
+],
+"flat_areas": []
+},
+"EverGrandeCity_06": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 0,
+"flat": [],
+"flat_areas": []
+},
+"EverGrandeCity_07": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 1,
+"flat": [
+[
+672,
+384
+]
+],
+"flat_areas": []
+},
+"EverGrandeCity_08": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 21,
+"flat": [
+[
+960,
+840
+],
+[
+984,
+840
+],
+[
+1008,
+840
+],
+[
+1032,
+840
+],
+[
+1056,
+840
+],
+[
+1080,
+840
+],
+[
+1104,
+840
+],
+[
+1128,
+840
+],
+[
+1152,
+840
+],
+[
+1176,
+840
+],
+[
+1200,
+840
+],
+[
+1224,
+840
+],
+[
+1248,
+840
+],
+[
+1272,
+840
+],
+[
+1296,
+840
+],
+[
+1320,
+840
+],
+[
+1344,
+840
+],
+[
+1368,
+840
+],
+[
+1392,
+840
+],
+[
+1416,
+840
+],
+[
+1440,
+840
+]
+],
+"flat_areas": [
+[
+12096,
+960,
+840,
+1464,
+864
+]
+]
+},
+"EverGrandeCity_09": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 17,
+"flat": [
+[
+552,
+840
+],
+[
+576,
+840
+],
+[
+600,
+840
+],
+[
+624,
+840
+],
+[
+648,
+840
+],
+[
+672,
+840
+],
+[
+696,
+840
+],
+[
+816,
+840
+],
+[
+840,
+840
+],
+[
+864,
+840
+],
+[
+888,
+840
+],
+[
+912,
+840
+],
+[
+936,
+840
+],
+[
+960,
+840
+],
+[
+984,
+840
+],
+[
+1008,
+840
+],
+[
+1032,
+840
+]
+],
+"flat_areas": [
+[
+5760,
+816,
+840,
+1056,
+864
+],
+[
+4032,
+552,
+840,
+720,
+864
+]
+]
+},
+"EverGrandeCity_10": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 0,
+"flat": [],
+"flat_areas": []
+},
+"EverGrandeCity_11": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 0,
+"flat": [],
+"flat_areas": []
+},
+"FallarborTown_00": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 0,
+"flat": [],
+"flat_areas": []
+},
+"FallarborTown_01": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 0,
+"flat": [],
+"flat_areas": []
+},
+"LavaridgeTown_00": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 0,
+"flat": [],
+"flat_areas": []
+},
+"LavaridgeTown_01": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 0,
+"flat": [],
+"flat_areas": []
+},
+"LittlerootTown_00": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 0,
+"flat": [],
+"flat_areas": []
+},
+"LittlerootTown_01": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 0,
+"flat": [],
+"flat_areas": []
+},
+"MossdeepCity_00": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 1,
+"flat": [
+[
+1704,
+1032
+]
+],
+"flat_areas": []
+},
+"MossdeepCity_01": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 10,
+"flat": [
+[
+1584,
+744
+],
+[
+936,
+768
+],
+[
+1608,
+792
+],
+[
+1584,
+816
+],
+[
+1488,
+840
+],
+[
+1560,
+840
+],
+[
+1464,
+864
+],
+[
+1536,
+864
+],
+[
+1608,
+864
+],
+[
+600,
+1008
+]
+],
+"flat_areas": []
+},
+"MossdeepCity_02": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 14,
+"flat": [
+[
+1176,
+552
+],
+[
+1200,
+552
+],
+[
+672,
+576
+],
+[
+1200,
+576
+],
+[
+1224,
+576
+],
+[
+672,
+600
+],
+[
+672,
+624
+],
+[
+792,
+720
+],
+[
+864,
+720
+],
+[
+1032,
+720
+],
+[
+864,
+744
+],
+[
+1032,
+744
+],
+[
+144,
+840
+],
+[
+336,
+1056
+]
+],
+"flat_areas": [
+[
+2304,
+1176,
+552,
+1248,
+600
+],
+[
+1728,
+672,
+576,
+696,
+648
+]
+]
+},
+"MossdeepCity_03": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 7,
+"flat": [
+[
+312,
+600
+],
+[
+240,
+696
+],
+[
+264,
+720
+],
+[
+504,
+984
+],
+[
+408,
+1008
+],
+[
+288,
+1032
+],
+[
+432,
+1032
+]
+],
+"flat_areas": []
+},
+"MossdeepCity_04": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 2,
+"flat": [
+[
+576,
+696
+],
+[
+1656,
+1008
+]
+],
+"flat_areas": []
+},
+"MossdeepCity_05": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 3,
+"flat": [
+[
+744,
+192
+],
+[
+168,
+936
+],
+[
+432,
+936
+]
+],
+"flat_areas": []
+},
+"MossdeepCity_06": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 0,
+"flat": [],
+"flat_areas": []
+},
+"MossdeepCity_07": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 0,
+"flat": [],
+"flat_areas": []
+},
+"MossdeepCity_08": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 0,
+"flat": [],
+"flat_areas": []
+},
+"OldaleTown_00": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 0,
+"flat": [],
+"flat_areas": []
+},
+"OldaleTown_01": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 0,
+"flat": [],
+"flat_areas": []
+},
+"SootopolisCity_00": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 5,
+"flat": [
+[
+336,
+528
+],
+[
+336,
+552
+],
+[
+192,
+576
+],
+[
+288,
+600
+],
+[
+120,
+1032
+]
+],
+"flat_areas": []
+},
+"SootopolisCity_01": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 4,
+"flat": [
+[
+1272,
+408
+],
+[
+1344,
+408
+],
+[
+1608,
+1056
+],
+[
+1776,
+1056
+]
+],
+"flat_areas": []
+},
+"SootopolisCity_02": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 2,
+"flat": [
+[
+456,
+72
+],
+[
+288,
+696
+]
+],
+"flat_areas": []
+},
+"SootopolisCity_03": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 2,
+"flat": [
+[
+1704,
+432
+],
+[
+1392,
+696
+]
+],
+"flat_areas": []
+},
+"SootopolisCity_04": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 2,
+"flat": [
+[
+192,
+1056
+],
+[
+264,
+1056
+]
+],
+"flat_areas": []
+},
+"SootopolisCity_05": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 1,
+"flat": [
+[
+1440,
+504
+]
+],
+"flat_areas": []
+},
+"SootopolisCity_06": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 3,
+"flat": [
+[
+528,
+744
+],
+[
+24,
+1032
+],
+[
+792,
+1032
+]
+],
+"flat_areas": []
+},
+"SootopolisCity_07": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 8,
+"flat": [
+[
+648,
+960
+],
+[
+720,
+960
+],
+[
+1104,
+984
+],
+[
+1344,
+984
+],
+[
+1656,
+984
+],
+[
+792,
+1032
+],
+[
+1272,
+1056
+],
+[
+1440,
+1056
+]
+],
+"flat_areas": []
+}
+}

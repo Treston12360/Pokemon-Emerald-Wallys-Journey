@@ -1,0 +1,5 @@
+/home/claude/wj-qa/tools/qa/run3d.sh: line 46: 25266 Killed                  timeout -s KILL ${QA_TIMEOUT:-3000} xvfb-run -a -s "-screen 0 ${SIZE}x24 +extension GLX" env WJPC_TEST_WINDOW=1 WJPC_WINDOW=$SIZE WJPC_SCRIPT=script.txt WJPC_3D=1 WJPC_NO_UPDATE=1 WJPC_TEST_NO_BATTLES=1 WJPC_RTC_EPOCH=${QA_EPOCH:-1795957200} WJPC_DUMP_TERRAIN_ALL=dump WJPC_DUMP_MVP=mvp.bin WJPC_DUMP_BELT=belt.bin "$@" wine WallysJourney.exe > out.log 2>&1
+head: cannot open 'shots/*.png' for reading: No such file or directory
+0
+0 pictures, 0 with holes
+0 pictures; blown in 0, enclosed black in 0, flat areas in 0

@@ -1,0 +1,6 @@
+MAP LATE frame 21: map 0:28 drawn after 20 frames missing (not built yet); the player came within 9 tiles of it
+MAP LATE frame 28: map 0:27 drawn after 27 frames missing (not built yet); the player came within 9 tiles of it
+    19.4s F7: magenta background (gap test) ON
+    25.4s F7: magenta background (gap test) off again
+    32.4s F7: magenta background (gap test) ON
+    37.7s F7: magenta background (gap test) off again

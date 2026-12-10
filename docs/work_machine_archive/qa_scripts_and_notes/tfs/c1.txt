@@ -1,0 +1,150 @@
+warp 24 45 29 7
+waitfor free 1500
+wait 700
+winshot shots/m24_45_30.png
+wait 30
+warp 24 46 15 9
+waitfor free 1500
+wait 700
+winshot shots/m24_46_31.png
+wait 30
+warp 24 47 30 19
+waitfor free 1500
+wait 700
+winshot shots/m24_47_32.png
+wait 30
+warp 24 48 10 6
+waitfor free 1500
+wait 700
+winshot shots/m24_48_33.png
+wait 30
+warp 24 49 15 6
+waitfor free 1500
+wait 700
+winshot shots/m24_49_34.png
+wait 30
+warp 24 50 19 27
+waitfor free 1500
+wait 700
+winshot shots/m24_50_35.png
+wait 30
+warp 24 51 30 19
+waitfor free 1500
+wait 700
+winshot shots/m24_51_36.png
+wait 30
+warp 24 52 4 4
+waitfor free 1500
+wait 700
+winshot shots/m24_52_37.png
+wait 30
+warp 24 53 25 19
+waitfor free 1500
+wait 700
+winshot shots/m24_53_38.png
+wait 30
+warp 24 54 11 11
+waitfor free 1500
+wait 700
+winshot shots/m24_54_39.png
+wait 30
+warp 24 55 9 6
+waitfor free 1500
+wait 700
+winshot shots/m24_55_40.png
+wait 30
+warp 24 56 10 7
+waitfor free 1500
+wait 700
+winshot shots/m24_56_41.png
+wait 30
+warp 24 57 6 5
+waitfor free 1500
+wait 700
+winshot shots/m24_57_42.png
+wait 30
+warp 24 58 13 4
+waitfor free 1500
+wait 700
+winshot shots/m24_58_43.png
+wait 30
+warp 24 59 9 4
+waitfor free 1500
+wait 700
+winshot shots/m24_59_44.png
+wait 30
+warp 24 60 4 4
+waitfor free 1500
+wait 700
+winshot shots/m24_60_45.png
+wait 30
+warp 24 61 4 4
+waitfor free 1500
+wait 700
+winshot shots/m24_61_46.png
+wait 30
+warp 24 62 4 9
+waitfor free 1500
+wait 700
+winshot shots/m24_62_47.png
+wait 30
+warp 24 63 4 3
+waitfor free 1500
+wait 700
+winshot shots/m24_63_48.png
+wait 30
+warp 24 64 10 3
+waitfor free 1500
+wait 700
+winshot shots/m24_64_49.png
+wait 30
+warp 24 65 6 3
+waitfor free 1500
+wait 700
+winshot shots/m24_65_50.png
+wait 30
+warp 24 66 27 6
+waitfor free 1500
+wait 700
+winshot shots/m24_66_51.png
+wait 30
+warp 24 67 8 25
+waitfor free 1500
+wait 700
+winshot shots/m24_67_52.png
+wait 30
+warp 24 68 8 25
+waitfor free 1500
+wait 700
+winshot shots/m24_68_53.png
+wait 30
+warp 24 69 9 5
+waitfor free 1500
+wait 700
+winshot shots/m24_69_54.png
+wait 30
+warp 24 70 11 23
+waitfor free 1500
+wait 700
+winshot shots/m24_70_55.png
+wait 30
+warp 24 71 10 7
+waitfor free 1500
+wait 700
+winshot shots/m24_71_56.png
+wait 30
+warp 24 72 10 15
+waitfor free 1500
+wait 700
+winshot shots/m24_72_57.png
+wait 30
+warp 24 73 7 12
+waitfor free 1500
+wait 700
+winshot shots/m24_73_58.png
+wait 30
+warp 24 77 8 10
+waitfor free 1500
+wait 700
+winshot shots/m24_77_59.png
+wait 30

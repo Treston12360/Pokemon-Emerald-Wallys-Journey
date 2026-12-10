@@ -1,0 +1,11 @@
+warp 0 31 49 9
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/Route116_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10

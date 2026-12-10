@@ -1,0 +1,4 @@
+sweep_0/out.log warp 26 10 13 16: 24 cells out of line or cut
+  map at (0, 0), east edge, belt column 27: rows 1-23 (21 cells)
+  map at (0, 0), west edge, belt column -1: rows 21-23 (3 cells)
+total: 24

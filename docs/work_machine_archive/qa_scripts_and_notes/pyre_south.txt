@@ -1,0 +1,75 @@
+warp 24 21 22 47
+waitfor free 1500
+wait 240
+qastill 1
+qacam 0 40 0 0 0 0.00
+wait 3
+winshot shots/slide00.png
+wait 20
+qacam 0 40 0 0 0 0.13
+wait 3
+winshot shots/slide01.png
+wait 20
+qacam 0 40 0 0 0 0.26
+wait 3
+winshot shots/slide02.png
+wait 20
+qacam 0 40 0 0 0 0.39
+wait 3
+winshot shots/slide03.png
+wait 20
+qacam 0 40 0 0 0 0.52
+wait 3
+winshot shots/slide04.png
+wait 20
+qacam 0 40 0 0 0 0.65
+wait 3
+winshot shots/slide05.png
+wait 20
+qacam 0 40 0 0 0 0.78
+wait 3
+winshot shots/slide06.png
+wait 20
+qacam 0 40 0 0 0 0.91
+wait 3
+winshot shots/slide07.png
+wait 20
+qacam 0 40 0 0 0 1.04
+wait 3
+winshot shots/slide08.png
+wait 20
+qacam 0 40 0 0 0 1.17
+wait 3
+winshot shots/slide09.png
+wait 20
+qacam off
+wait 10
+fxkey 7
+wait 8
+winshot shots/south.gap.png
+wait 30
+fxkey 7
+qacam 0 22 0 0 0 0.00
+wait 3
+winshot shots/low00.png
+wait 20
+qacam 0 22 0 0 0 0.13
+wait 3
+winshot shots/low01.png
+wait 20
+qacam 0 22 0 0 0 0.26
+wait 3
+winshot shots/low02.png
+wait 20
+qacam 0 22 0 0 0 0.39
+wait 3
+winshot shots/low03.png
+wait 20
+qacam 0 22 0 0 0 0.52
+wait 3
+winshot shots/low04.png
+wait 20
+qacam 0 22 0 0 0 0.65
+wait 3
+winshot shots/low05.png
+wait 20

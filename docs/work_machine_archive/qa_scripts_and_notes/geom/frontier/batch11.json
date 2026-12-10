@@ -1,0 +1,368 @@
+{
+"batch": 11,
+"home_maps": [
+"26_26"
+],
+"home_names": {
+"26_26": "BattleFrontier_BattlePyramidFloor"
+},
+"findings": [
+{
+"map": "26_26",
+"map_name": "BattleFrontier_BattlePyramidFloor",
+"check": "gap_hole",
+"label": "CONFIRMED",
+"layer": "-",
+"x": 0.0,
+"y": 0.0,
+"z": 0.0,
+"pos": "0.00, 0.00 (height 0.00)",
+"size": 0.0,
+"size_text": "15 px in picture BattleFrontier_BattlePyramidFloor_00; gap 0.000 tiles",
+"score": 101.5,
+"visible": 1.0,
+"text": "Gap test hole in BattleFrontier_BattlePyramidFloor_00 (15 px at [1550, 461, 1555, 465]). Nothing is drawn here in the mesh either: 30 of the 30 pixels in the box are empty (sky/clear colour), as the gap test found.",
+"crop": "/home/claude/qa/geom/frontier/crops/b11_BattleFrontier_BattlePyramidFloor_00_hole_1550_461.png"
+},
+{
+"map": "26_26",
+"map_name": "BattleFrontier_BattlePyramidFloor",
+"check": "gap_hole",
+"label": "CONFIRMED",
+"layer": "-",
+"x": 0.0,
+"y": 0.0,
+"z": 0.0,
+"pos": "0.00, 0.00 (height 0.00)",
+"size": 0.0,
+"size_text": "15 px in picture BattleFrontier_BattlePyramidFloor_00; gap 0.000 tiles",
+"score": 101.5,
+"visible": 1.0,
+"text": "Gap test hole in BattleFrontier_BattlePyramidFloor_00 (15 px at [1502, 461, 1506, 465]). Nothing is drawn here in the mesh either: 25 of the 25 pixels in the box are empty (sky/clear colour), as the gap test found.",
+"crop": "/home/claude/qa/geom/frontier/crops/b11_BattleFrontier_BattlePyramidFloor_00_hole_1502_461.png"
+},
+{
+"map": "26_26",
+"map_name": "BattleFrontier_BattlePyramidFloor",
+"check": "gap_hole",
+"label": "CONFIRMED",
+"layer": "-",
+"x": 0.0,
+"y": 0.0,
+"z": 0.0,
+"pos": "0.00, 0.00 (height 0.00)",
+"size": 0.0,
+"size_text": "1 px in picture BattleFrontier_BattlePyramidFloor_00; gap 0.000 tiles",
+"score": 100.1,
+"visible": 1.0,
+"text": "Gap test hole in BattleFrontier_BattlePyramidFloor_00 (1 px at [1550, 480, 1551, 481]). Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found.",
+"crop": "/home/claude/qa/geom/frontier/crops/b11_BattleFrontier_BattlePyramidFloor_00_hole_1550_480.png"
+},
+{
+"map": "26_26",
+"map_name": "BattleFrontier_BattlePyramidFloor",
+"check": "gap_hole",
+"label": "CONFIRMED",
+"layer": "-",
+"x": 0.0,
+"y": 0.0,
+"z": 0.0,
+"pos": "0.00, 0.00 (height 0.00)",
+"size": 0.0,
+"size_text": "1 px in picture BattleFrontier_BattlePyramidFloor_00; gap 0.000 tiles",
+"score": 100.1,
+"visible": 1.0,
+"text": "Gap test hole in BattleFrontier_BattlePyramidFloor_00 (1 px at [1545, 498, 1546, 499]). Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found.",
+"crop": "/home/claude/qa/geom/frontier/crops/b11_BattleFrontier_BattlePyramidFloor_00_hole_1545_498.png"
+},
+{
+"map": "26_26",
+"map_name": "BattleFrontier_BattlePyramidFloor",
+"check": "gap_hole",
+"label": "CONFIRMED",
+"layer": "-",
+"x": 0.0,
+"y": 0.0,
+"z": 0.0,
+"pos": "0.00, 0.00 (height 0.00)",
+"size": 0.0,
+"size_text": "1 px in picture BattleFrontier_BattlePyramidFloor_00; gap 0.000 tiles",
+"score": 100.1,
+"visible": 1.0,
+"text": "Gap test hole in BattleFrontier_BattlePyramidFloor_00 (1 px at [1511, 511, 1512, 512]). Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found.",
+"crop": "/home/claude/qa/geom/frontier/crops/b11_BattleFrontier_BattlePyramidFloor_00_hole_1511_511.png"
+},
+{
+"map": "26_26",
+"map_name": "BattleFrontier_BattlePyramidFloor",
+"check": "gap_hole",
+"label": "CONFIRMED",
+"layer": "-",
+"x": 0.0,
+"y": 0.0,
+"z": 0.0,
+"pos": "0.00, 0.00 (height 0.00)",
+"size": 0.0,
+"size_text": "1 px in picture BattleFrontier_BattlePyramidFloor_00; gap 0.000 tiles",
+"score": 100.1,
+"visible": 1.0,
+"text": "Gap test hole in BattleFrontier_BattlePyramidFloor_00 (1 px at [1082, 844, 1083, 845]). Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found.",
+"crop": "/home/claude/qa/geom/frontier/crops/b11_BattleFrontier_BattlePyramidFloor_00_hole_1082_844.png"
+}
+],
+"counts": {},
+"vis_counts": {},
+"holes": [
+{
+"shot": "BattleFrontier_BattlePyramidFloor_00",
+"kind": "hole",
+"box": [
+1550,
+461,
+1555,
+465
+],
+"gap_px": 15,
+"home": "26_26",
+"samples": [
+{
+"box": [
+1550,
+461,
+1555,
+465
+],
+"samples_per_px": 4,
+"empty_samples": 120,
+"empty_pixels": 30,
+"box_pixels": 30,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 1224,
+"centre_px": [
+1554.2,
+471.2
+],
+"border": [],
+"gap": null,
+"los_point_home": null
+}
+],
+"text": "Nothing is drawn here in the mesh either: 30 of the 30 pixels in the box are empty (sky/clear colour), as the gap test found.",
+"crop": "/home/claude/qa/geom/frontier/crops/b11_BattleFrontier_BattlePyramidFloor_00_hole_1550_461.png"
+},
+{
+"shot": "BattleFrontier_BattlePyramidFloor_00",
+"kind": "hole",
+"box": [
+1502,
+461,
+1506,
+465
+],
+"gap_px": 15,
+"home": "26_26",
+"samples": [
+{
+"box": [
+1502,
+461,
+1506,
+465
+],
+"samples_per_px": 4,
+"empty_samples": 100,
+"empty_pixels": 25,
+"box_pixels": 25,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 1156,
+"centre_px": [
+1505.2,
+471.2
+],
+"border": [],
+"gap": null,
+"los_point_home": null
+}
+],
+"text": "Nothing is drawn here in the mesh either: 25 of the 25 pixels in the box are empty (sky/clear colour), as the gap test found.",
+"crop": "/home/claude/qa/geom/frontier/crops/b11_BattleFrontier_BattlePyramidFloor_00_hole_1502_461.png"
+},
+{
+"shot": "BattleFrontier_BattlePyramidFloor_00",
+"kind": "hole",
+"box": [
+1550,
+480,
+1551,
+481
+],
+"gap_px": 1,
+"home": "26_26",
+"samples": [
+{
+"box": [
+1550,
+480,
+1551,
+481
+],
+"samples_per_px": 4,
+"empty_samples": 16,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 784,
+"centre_px": [
+1550.2,
+487.2
+],
+"border": [],
+"gap": null,
+"los_point_home": null
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found.",
+"crop": "/home/claude/qa/geom/frontier/crops/b11_BattleFrontier_BattlePyramidFloor_00_hole_1550_480.png"
+},
+{
+"shot": "BattleFrontier_BattlePyramidFloor_00",
+"kind": "hole",
+"box": [
+1545,
+498,
+1546,
+499
+],
+"gap_px": 1,
+"home": "26_26",
+"samples": [
+{
+"box": [
+1545,
+498,
+1546,
+499
+],
+"samples_per_px": 4,
+"empty_samples": 16,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 784,
+"centre_px": [
+1545.2,
+505.2
+],
+"border": [],
+"gap": null,
+"los_point_home": null
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found.",
+"crop": "/home/claude/qa/geom/frontier/crops/b11_BattleFrontier_BattlePyramidFloor_00_hole_1545_498.png"
+},
+{
+"shot": "BattleFrontier_BattlePyramidFloor_00",
+"kind": "hole",
+"box": [
+1511,
+511,
+1512,
+512
+],
+"gap_px": 1,
+"home": "26_26",
+"samples": [
+{
+"box": [
+1511,
+511,
+1512,
+512
+],
+"samples_per_px": 4,
+"empty_samples": 16,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 784,
+"centre_px": [
+1511.2,
+518.2
+],
+"border": [],
+"gap": null,
+"los_point_home": null
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found.",
+"crop": "/home/claude/qa/geom/frontier/crops/b11_BattleFrontier_BattlePyramidFloor_00_hole_1511_511.png"
+},
+{
+"shot": "BattleFrontier_BattlePyramidFloor_00",
+"kind": "hole",
+"box": [
+1082,
+844,
+1083,
+845
+],
+"gap_px": 1,
+"home": "26_26",
+"samples": [
+{
+"box": [
+1082,
+844,
+1083,
+845
+],
+"samples_per_px": 4,
+"empty_samples": 16,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 784,
+"centre_px": [
+1082.2,
+851.2
+],
+"border": [],
+"gap": null,
+"los_point_home": null
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found.",
+"crop": "/home/claude/qa/geom/frontier/crops/b11_BattleFrontier_BattlePyramidFloor_00_hole_1082_844.png"
+},
+{
+"shot": "BattleFrontier_BattlePyramidFloor_00",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+1080
+],
+"gap_px": 1215004,
+"home": "26_26",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (1215004 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+}
+],
+"unrated": [],
+"seams": [],
+"notes": [],
+"seconds": 0.6
+}

@@ -1,0 +1,46 @@
+wait 200
+press A 3
+wait 120
+press A 3
+wait 120
+press A 3
+wait 200
+press A 3
+wait 300
+press A 3
+wait 560
+warp 0 10 10 12
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/OldaleTown_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 0 0 15 9
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/PetalburgCity_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 0 19 24 46
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/Route104_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+wait 60
+quit

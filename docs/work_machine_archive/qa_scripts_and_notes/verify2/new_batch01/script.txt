@@ -1,0 +1,463 @@
+wait 200
+press A 3
+wait 120
+press A 3
+wait 120
+press A 3
+wait 200
+press A 3
+wait 300
+press A 3
+wait 560
+warp 0 30 25 46
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/Route115_c.png
+mvp shots/Route115_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route115_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 0 31 49 9
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/Route116_c.png
+mvp shots/Route116_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route116_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 0 32 44 7
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/Route117_c.png
+mvp shots/Route117_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route117_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 0 33 39 11
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/Route118_c.png
+mvp shots/Route118_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route118_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 0 34 24 75
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/Route119_c.png
+mvp shots/Route119_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route119_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 0 35 24 49
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/Route120_c.png
+mvp shots/Route120_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route120_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 0 36 39 12
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/Route121_c.png
+mvp shots/Route121_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route121_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 0 37 32 23
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/Route122_c.png
+mvp shots/Route122_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route122_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 0 38 69 12
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/Route123_c.png
+mvp shots/Route123_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route123_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 0 39 39 46
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/Route124_c.png
+mvp shots/Route124_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route124_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 0 40 39 19
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/Route125_c.png
+mvp shots/Route125_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route125_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 0 41 38 40
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/Route126_c.png
+mvp shots/Route126_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route126_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 0 42 39 46
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/Route127_c.png
+mvp shots/Route127_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route127_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 0 43 74 19
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/Route128_c.png
+mvp shots/Route128_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route128_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 0 44 39 19
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/Route129_c.png
+mvp shots/Route129_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route129_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 0 45 39 19
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/Route130_c.png
+mvp shots/Route130_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route130_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 0 46 44 18
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/Route131_c.png
+mvp shots/Route131_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route131_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 0 47 39 19
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/Route132_c.png
+mvp shots/Route132_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route132_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 0 48 39 19
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/Route133_c.png
+mvp shots/Route133_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route133_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 0 49 39 19
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/Route134_c.png
+mvp shots/Route134_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route134_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 0 50 43 36
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/Underwater_Route124_c.png
+mvp shots/Underwater_Route124_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route124_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 0 51 41 31
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/Underwater_Route126_c.png
+mvp shots/Underwater_Route126_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route126_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 0 52 39 46
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/Underwater_Route127_c.png
+mvp shots/Underwater_Route127_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route127_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 0 53 65 11
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/Underwater_Route128_c.png
+mvp shots/Underwater_Route128_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route128_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 0 54 40 19
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/Underwater_Route129_c.png
+mvp shots/Underwater_Route129_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route129_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 0 55 18 33
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/Underwater_Route105_c.png
+mvp shots/Underwater_Route105_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route105_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 0 56 51 19
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/Underwater_Route125_c.png
+mvp shots/Underwater_Route125_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route125_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 24 0 14 21
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/MeteorFalls_1F_1R_c.png
+mvp shots/MeteorFalls_1F_1R_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/MeteorFalls_1F_1R_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 24 1 15 24
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/MeteorFalls_1F_2R_c.png
+mvp shots/MeteorFalls_1F_2R_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/MeteorFalls_1F_2R_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 24 2 14 19
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/MeteorFalls_B1F_1R_c.png
+mvp shots/MeteorFalls_B1F_1R_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/MeteorFalls_B1F_1R_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+wait 60
+quit

@@ -1,0 +1,480 @@
+warp 13 7 7 5
+waitfor free 1500
+wait 240
+winshot shots/LilycoveCity_PokemonCenter_2F_00.png
+objcount LilycoveCity_PokemonCenter_2F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/LilycoveCity_PokemonCenter_2F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 13 9 6 7
+waitfor free 1500
+wait 240
+winshot shots/LilycoveCity_PokemonTrainerFanClub_00.png
+objcount LilycoveCity_PokemonTrainerFanClub_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/LilycoveCity_PokemonTrainerFanClub_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 13 10 12 11
+waitfor free 1500
+wait 240
+winshot shots/LilycoveCity_Harbor_00.png
+objcount LilycoveCity_Harbor_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/LilycoveCity_Harbor_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 13 11 5 3
+waitfor free 1500
+wait 240
+winshot shots/LilycoveCity_MoveDeletersHouse_00.png
+objcount LilycoveCity_MoveDeletersHouse_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/LilycoveCity_MoveDeletersHouse_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 13 12 5 4
+waitfor free 1500
+wait 240
+winshot shots/LilycoveCity_House1_00.png
+objcount LilycoveCity_House1_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/LilycoveCity_House1_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 13 13 4 4
+waitfor free 1500
+wait 240
+winshot shots/LilycoveCity_House2_00.png
+objcount LilycoveCity_House2_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/LilycoveCity_House2_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 13 14 5 3
+waitfor free 1500
+wait 240
+winshot shots/LilycoveCity_House3_00.png
+objcount LilycoveCity_House3_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/LilycoveCity_House3_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 13 15 5 4
+waitfor free 1500
+wait 240
+winshot shots/LilycoveCity_House4_00.png
+objcount LilycoveCity_House4_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/LilycoveCity_House4_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 13 16 9 4
+waitfor free 1500
+wait 240
+winshot shots/LilycoveCity_DepartmentStore_1F_00.png
+objcount LilycoveCity_DepartmentStore_1F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/LilycoveCity_DepartmentStore_1F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 13 17 9 4
+waitfor free 1500
+wait 240
+winshot shots/LilycoveCity_DepartmentStore_2F_00.png
+objcount LilycoveCity_DepartmentStore_2F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/LilycoveCity_DepartmentStore_2F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 13 18 9 4
+waitfor free 1500
+wait 240
+winshot shots/LilycoveCity_DepartmentStore_3F_00.png
+objcount LilycoveCity_DepartmentStore_3F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/LilycoveCity_DepartmentStore_3F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 13 19 9 4
+waitfor free 1500
+wait 240
+winshot shots/LilycoveCity_DepartmentStore_4F_00.png
+objcount LilycoveCity_DepartmentStore_4F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/LilycoveCity_DepartmentStore_4F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 13 20 9 4
+waitfor free 1500
+wait 240
+winshot shots/LilycoveCity_DepartmentStore_5F_00.png
+objcount LilycoveCity_DepartmentStore_5F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/LilycoveCity_DepartmentStore_5F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 13 21 9 6
+waitfor free 1500
+wait 240
+winshot shots/LilycoveCity_DepartmentStoreRooftop_00.png
+objcount LilycoveCity_DepartmentStoreRooftop_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/LilycoveCity_DepartmentStoreRooftop_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 13 22 2 3
+waitfor free 1500
+wait 240
+winshot shots/LilycoveCity_DepartmentStoreElevator_00.png
+objcount LilycoveCity_DepartmentStoreElevator_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/LilycoveCity_DepartmentStoreElevator_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 14 0 12 6
+waitfor free 1500
+wait 240
+winshot shots/MossdeepCity_Gym_00.png
+objcount MossdeepCity_Gym_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/MossdeepCity_Gym_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 14 0 9 18
+waitfor free 1500
+wait 240
+winshot shots/MossdeepCity_Gym_01.png
+objcount MossdeepCity_Gym_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/MossdeepCity_Gym_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 14 0 13 32
+waitfor free 1500
+wait 240
+winshot shots/MossdeepCity_Gym_02.png
+objcount MossdeepCity_Gym_02
+wait 40
+fxkey 7
+wait 8
+winshot shots/MossdeepCity_Gym_02.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 14 1 5 3
+waitfor free 1500
+wait 240
+winshot shots/MossdeepCity_House1_00.png
+objcount MossdeepCity_House1_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/MossdeepCity_House1_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 14 2 5 4
+waitfor free 1500
+wait 240
+winshot shots/MossdeepCity_House2_00.png
+objcount MossdeepCity_House2_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/MossdeepCity_House2_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 14 3 7 4
+waitfor free 1500
+wait 240
+winshot shots/MossdeepCity_PokemonCenter_1F_00.png
+objcount MossdeepCity_PokemonCenter_1F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/MossdeepCity_PokemonCenter_1F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 14 4 7 5
+waitfor free 1500
+wait 240
+winshot shots/MossdeepCity_PokemonCenter_2F_00.png
+objcount MossdeepCity_PokemonCenter_2F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/MossdeepCity_PokemonCenter_2F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 14 5 5 4
+waitfor free 1500
+wait 240
+winshot shots/MossdeepCity_Mart_00.png
+objcount MossdeepCity_Mart_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/MossdeepCity_Mart_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 14 6 5 3
+waitfor free 1500
+wait 240
+winshot shots/MossdeepCity_House3_00.png
+objcount MossdeepCity_House3_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/MossdeepCity_House3_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 14 7 5 5
+waitfor free 1500
+wait 240
+winshot shots/MossdeepCity_StevensHouse_00.png
+objcount MossdeepCity_StevensHouse_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/MossdeepCity_StevensHouse_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 14 8 5 4
+waitfor free 1500
+wait 240
+winshot shots/MossdeepCity_House4_00.png
+objcount MossdeepCity_House4_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/MossdeepCity_House4_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 14 9 8 5
+waitfor free 1500
+wait 240
+winshot shots/MossdeepCity_SpaceCenter_1F_00.png
+objcount MossdeepCity_SpaceCenter_1F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/MossdeepCity_SpaceCenter_1F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 14 10 8 5
+waitfor free 1500
+wait 240
+winshot shots/MossdeepCity_SpaceCenter_2F_00.png
+objcount MossdeepCity_SpaceCenter_2F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/MossdeepCity_SpaceCenter_2F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 14 11 6 5
+waitfor free 1500
+wait 240
+winshot shots/MossdeepCity_GameCorner_1F_00.png
+objcount MossdeepCity_GameCorner_1F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/MossdeepCity_GameCorner_1F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 14 12 6 4
+waitfor free 1500
+wait 240
+winshot shots/MossdeepCity_GameCorner_B1F_00.png
+objcount MossdeepCity_GameCorner_B1F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/MossdeepCity_GameCorner_B1F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 15 0 8 7
+waitfor free 1500
+wait 240
+winshot shots/SootopolisCity_Gym_1F_00.png
+objcount SootopolisCity_Gym_1F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SootopolisCity_Gym_1F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 15 0 8 18
+waitfor free 1500
+wait 240
+winshot shots/SootopolisCity_Gym_1F_01.png
+objcount SootopolisCity_Gym_1F_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/SootopolisCity_Gym_1F_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 15 1 8 7
+waitfor free 1500
+wait 240
+winshot shots/SootopolisCity_Gym_B1F_00.png
+objcount SootopolisCity_Gym_B1F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SootopolisCity_Gym_B1F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 15 1 8 18
+waitfor free 1500
+wait 240
+winshot shots/SootopolisCity_Gym_B1F_01.png
+objcount SootopolisCity_Gym_B1F_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/SootopolisCity_Gym_B1F_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 15 2 7 4
+waitfor free 1500
+wait 240
+winshot shots/SootopolisCity_PokemonCenter_1F_00.png
+objcount SootopolisCity_PokemonCenter_1F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SootopolisCity_PokemonCenter_1F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 15 3 7 5
+waitfor free 1500
+wait 240
+winshot shots/SootopolisCity_PokemonCenter_2F_00.png
+objcount SootopolisCity_PokemonCenter_2F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SootopolisCity_PokemonCenter_2F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 15 4 5 4
+waitfor free 1500
+wait 240
+winshot shots/SootopolisCity_Mart_00.png
+objcount SootopolisCity_Mart_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SootopolisCity_Mart_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 15 5 4 2
+waitfor free 1500
+wait 240
+winshot shots/SootopolisCity_House1_00.png
+objcount SootopolisCity_House1_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SootopolisCity_House1_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 15 6 4 2
+waitfor free 1500
+wait 240
+winshot shots/SootopolisCity_House2_00.png
+objcount SootopolisCity_House2_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SootopolisCity_House2_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 15 7 4 3
+waitfor free 1500
+wait 240
+winshot shots/SootopolisCity_House3_00.png
+objcount SootopolisCity_House3_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SootopolisCity_House3_00.gap.png
+wait 40
+fxkey 7
+wait 20

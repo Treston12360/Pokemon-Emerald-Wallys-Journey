@@ -1,0 +1,19 @@
+{
+"BattleFrontier_BattleTowerMultiCorridor_00": {
+"magenta": 2311819,
+"edge_magenta": 2311819,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+2311819,
+0,
+0,
+2560,
+1440
+]
+],
+"version": 3
+}
+}

@@ -1,0 +1,73 @@
+ff 6
+warp 0 32 30 16
+waitfor free 1500
+wait 30
+ff 0
+press START 2
+wait 40
+winshot shots/m01_start.png
+press UP 2
+wait 12
+press UP 2
+wait 12
+winshot shots/m02_start_up2.png
+press A 2
+wait 90
+winshot shots/m03_options.png
+press DOWN 2
+wait 6
+press DOWN 2
+wait 6
+press DOWN 2
+wait 6
+press DOWN 2
+wait 6
+press DOWN 2
+wait 6
+press DOWN 2
+wait 6
+press DOWN 2
+wait 6
+press DOWN 2
+wait 6
+press DOWN 2
+wait 6
+press DOWN 2
+wait 6
+press DOWN 2
+wait 6
+press DOWN 2
+wait 6
+press DOWN 2
+wait 6
+press DOWN 2
+wait 6
+press DOWN 2
+wait 6
+press DOWN 2
+wait 6
+press DOWN 2
+wait 6
+press DOWN 2
+wait 6
+press DOWN 2
+wait 6
+press DOWN 2
+wait 6
+press DOWN 2
+wait 6
+press DOWN 2
+wait 6
+press DOWN 2
+wait 6
+press DOWN 2
+wait 20
+winshot shots/m04_options_row.png
+press RIGHT 2
+wait 20
+winshot shots/m05_options_row_bw.png
+press LEFT 2
+wait 20
+press B 2
+wait 90
+winshot shots/m06_back.png

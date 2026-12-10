@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prism review - day 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* Same sheet as the overnight review: questions first on yellow, then each change as a before/after slider at
+   the game's full size, close-ups folded under it. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#5a6470,#9aa4ae);
+--line:light-dark(#e3e6ea,#28303a);--hi:light-dark(#ffd84a,#5a4a10);--card:light-dark(#f6f7f9,#161c22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.2vw,46px);line-height:1.05;margin:0 0 10px;text-wrap:balance;font-weight:800}
+h2{font-size:28px;line-height:1.1;margin:0 0 14px;font-weight:800}
+h3{font-size:19px;margin:0 0 6px}
+p{max-width:70ch;margin:0 0 10px}
+.mute{color:var(--mute)}
+.nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.nav a{color:var(--ink);font-weight:600}
+.qs{background:var(--hi)}
+.qs ol{margin:0;padding-left:22px;max-width:80ch}
+.qs li{margin:0 0 12px}
+.qs a{color:inherit;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,560px),1fr));gap:22px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.item img{display:block;width:100%;height:auto;image-rendering:pixelated;border-radius:6px}
+.cmp{position:relative;margin:10px 0 6px;overflow:hidden;border-radius:6px}
+.cmp img{display:block;width:100%;height:auto}
+.cmp .after{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x,50%))}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;background:#ffd84a;box-shadow:0 0 0 1px #101418}
+.cmp .tag{position:absolute;top:8px;font:700 13px Manrope,sans-serif;background:#101418;color:#fff;padding:2px 8px;border-radius:4px}
+.cmp .l{left:8px}.cmp .r{right:8px}
+input[type=range]{width:100%;height:44px;accent-color:#101418}
+.links{display:flex;gap:16px;flex-wrap:wrap;font-size:14px}
+.links a{color:var(--ink)}
+video{width:100%;height:auto;border-radius:6px;background:#000}
+.sheets img{width:100%;height:auto;border:1px solid var(--line);border-radius:6px;margin:0 0 18px}
+details{margin-top:6px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.qs ul{margin:6px 0 0;padding-left:20px}.qs li li{margin:0 0 4px}
+</style>
+</head>
+<body>
+<div class="band"><div class="wrap">
+<h1>Project Prism - your answers, day 2</h1>
+<p>Done from your comments: the trainer picks you chose, crush girl and cue ball without a background, trainers at one
+scale (B), Showdown's pictures for the forms found under other names, Black-White on the hatching, starter, Hall of Fame
+and trade screens, and DiegoWT's Nate and Rosa walking around in full colour (3D and 2D). Plus a breathing video for
+your yes/no, and what I found online for the missing pictures. All on the <b>prism</b> branch only. Drag the yellow
+line on any picture to compare.</p>
+<div class="nav"><a href="#questions">Questions</a><a href="#breathing">Breathing video</a><a href="#q1">Trainer picks</a><a href="#q4">One scale</a><a href="#q5">Other screens</a><a href="#q7">Nate and Rosa</a><a href="#q3">Missing Pokemon</a></div>
+</div></div>
+
+<div class="band qs" id="questions"><div class="wrap">
+<h2>Questions for you</h2>
+<ol>
+<li><b>Breathing (your question 2):</b> the video below has Archie, Tabitha (Showdown), Calvin and Gabby &amp; Ty (Kyledove)
+breathing in a real battle, the same breathing the still Pokemon get. Yes or no for every Kyledove/Showdown trainer picture?
+These are single pictures, so this breathing is the only animation I can give them without drawing new art.</li>
+<li><b>Trainer size:</b> one scale (B) is in the game now - see "One scale" below (A next to B). Keep B?</li>
+<li><b>The 123 Pokemon still without a picture</b> (<a href="#q3">sheets below</a>):
+<ul>
+<li>112 are in PokeAPI's Black/White folder as DS-style pixel art made by the Smogon community: spiky-eared Pichu, all the
+other Alcremie sweets, female Oinkologne, Pawmo, Naclstack, Wattrel, Toedscruel, Rellor, Rabsca, Farigiraf, Poltchageist,
+Iron Crown and 46 of the 47 new Megas (<a href="https://github.com/PokeAPI/sprites/tree/master/sprites/pokemon/versions/generation-v/black-white">folder</a>).
+Use them? (I can get these myself - no download needed.)</li>
+<li>Furfrou's 9 trims are there only as shrunk 3D pictures, not pixel art (red on sheet 1). Keep the game's own?</li>
+<li>Shadow Lugia: a Black/White-style one by JoeTEStrikesBack ("Feel free to use these for whatever you'd like, just
+make sure to mention that I made them") - <a href="https://art.cleberg.net/post/joetestrikesback/B-W-Shadow-Lugia-Primal-Dialga-Sprites-Updated-338093481">page</a>.
+If you want it, download it and send it to me.</li>
+<li>Mega Zygarde: nothing found. Eevee Expo's Generation 9 Resource Pack has Legends Z-A Mega sprites and every form (maybe
+Furfrou's trims too) - <a href="https://eeveeexpo.com/resources/1101">page</a> (download on MediaFire, which I can't reach).
+Download and send it if you want me to look inside.</li>
+</ul></li>
+<li><b>Back pictures for the outfits (your question 6)</b> - the official DS ones are on The Spriters Resource; download the ones you want and send them:
+<ul>
+<li>Hilbert, Hilda: <a href="https://spriters-resource.com/ds_dsi/pokemonblackwhite/sheet/34020">Black/White "Trainers (Back)"</a></li>
+<li>Nate, Rosa: <a href="https://spriters-resource.com/ds_dsi/pokemonblack2white2/sheet/48032">Black 2/White 2 "Trainers (Back)"</a></li>
+<li>Ethan, Lyra, Lucas, Dawn: <a href="https://www.spriters-resource.com/ds_dsi/pokemonheartgoldsoulsilver/asset/41995/">HeartGold/SoulSilver "Trainers (Back)"</a>
+(Lucas and Dawn also in Zygoat's <a href="https://eeveeexpo.com/resources/531">"ALL Lucas and Dawn Sprites"</a>)</li>
+<li>Brendan: a fan-made <a href="https://www.deviantart.com/wolfang62/art/Brendan-Back-Sprite-BW-Style-772845801">"Brendan Back Sprite BW Style"</a> by Wolfang62</li>
+<li>Nothing found for May, Red, Leaf, Calem, Serena, Elio, Selene, Victor, Gloria, Florian, Juliana.</li>
+</ul></li>
+<li><b>Nate and Rosa</b> are hidden in the Outfit Case (your call on Nov 2: no battle back picture). Black 2/White 2's own
+Nate and Rosa back pictures are in the sheet above - with those, show them in the Outfit Case again? (To test them I set the outfit with a test command.)</li>
+<li><b>Trainers still without a picture</b> (<a href="Q6_kept_trainers.png">picture</a>): Black/White's "Young Couple" for
+the Kanto cool couple? Showdown's female swimmer by kyledove (<a href="https://play.pokemonshowdown.com/sprites/trainers/swimmerf-gen6.png">swimmerf-gen6</a>)
+for the swimming female triathlete? Nothing that matches Sis and Bro (Kanto) or the Copycat - they keep today's.</li>
+<li><b>Still open from this morning:</b> Showdown's cries also when the option is on "Now"? And the battle back pictures of
+Pokemon: keep Showdown's Black/White ones, or the game's own (<a href="S1_not_swapped_which_file.png">picture S1</a>)?</li>
+<li><b>Options name:</b> your outfit's overworld sprite now follows "Pokemon Sprites: Black-White" too. Keep that name, or rename the row to "Sprites"?</li>
+</ol>
+</div></div>
+
+<div class="band" id="breathing"><div class="wrap">
+<h2>Breathing video (question 1)</h2>
+<p class="mute">For each trainer: the whole window at real speed, then a 2x close-up at real speed and at half speed. Size B.</p>
+<video controls preload="metadata" src="Q2_trainer_breathing.mp4"></video>
+</div></div>
+
+<div class="band" id="q1"><div class="wrap">
+<h2>Your trainer picks, in battle</h2>
+<p class="mute">"All picture options - B is fine", Ruby/Sapphire outfits get the Emerald ones, Kanto gets Showdown's. These
+shots were taken before the size change (drawn as tall as today); crush girl and cue ball show the background removal.</p>
+<div class="grid" id="g1"></div>
+</div></div>
+
+<div class="band" id="q4"><div class="wrap">
+<h2>One scale for every trainer (B)</h2>
+<p class="mute">Left of the line: A (as tall as today's picture). Right: B (one scale, as the DS draws them: an 80x80
+picture fills the game's 64x64 frame). With B nothing is cut at the top any more (see Archie's bandana).</p>
+<div class="grid" id="g4"></div>
+</div></div>
+
+<div class="band" id="q5"><div class="wrap">
+<h2>Black-White on the other screens</h2>
+<p class="mute">"Keep it. Should be a black/white option for all these places." Hatching, starter choice, Hall of Fame
+and trade now checked. Found and fixed on the way: the starter was drawn too dark (the screen darkens everything outside
+its white circle; the Black-White picture now skips that inside the circle, as the game's own does). Still to do: the two
+places drawn over the overworld (field move "Pokemon shows itself", the Elite Four VS picture).
+The last two are forms that now use Showdown's picture found under another name (your "Use pokemon showdown pictures
+where they fit").</p>
+<div class="grid" id="g5"></div>
+</div></div>
+
+<div class="band" id="q7"><div class="wrap">
+<h2>Nate and Rosa in the overworld (DiegoWT, full colour)</h2>
+<p class="mute">Shown at the DS's own size (32x32; today's are 16x32). Nate's sheets have 16-17 colours - one or two more
+than a GBA sprite holds - so the extra ones are drawn in full colour, in 3D as well as 2D (nothing dropped). Done:
+walking, running, bike, surfing, field move. Not yet: fishing (DiegoWT's fishing frames are taller than a sprite),
+acro bike, watering, decorating (no DS-style frames exist) - those keep the outfit's own sprite. The outfit colours you
+pick in the Outfit Case don't apply to these sprites (they are DiegoWT's colours). Close-up: standing, walking, facing
+left, running, facing up, facing down. Next: Hilbert and Hilda, then the rest.</p>
+<div class="grid" id="g7"></div>
+</div></div>
+
+<div class="band sheets" id="q3"><div class="wrap">
+<h2>The missing Pokemon: what PokeAPI has (question 3)</h2>
+<p class="mute">Each cell: the game's picture (left, where it could be read) and PokeAPI's (right), 2x. Green = DS-style
+pixel art, red = not pixel art or nothing found.</p>
+<div id="sheetlist"></div>
+</div></div>
+
+<script>
+{
+const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const G = {
+ g1: [["q1_archie","Archie: B (Showdown archie-usum, kyledove)"],["q1_brendan","Brendan: B (Showdown brendan-e, hyo-oppa)"],["q1_may","May: B (Showdown may-e, kyledove)"],
+      ["q1_lorelei","Lorelei (Kanto): Showdown lorelei-lgpe (Brumirage)"],["q1_agatha","Agatha (Kanto): Showdown agatha-lgpe (Brumirage)"],["q1_channeler","Channeler (Kanto): Showdown channeler-lgpe (kyledove)"],
+      ["q1_leaf","Leaf: Showdown leaf-masters (kyledove)"],["q1_crushgirl","Crush girl: no background, only her","With background","Only her"],["q1_cueball","Cue ball: no background, only him","With background","Only him"]],
+ g4: [["q4_calvin","Calvin (Kyledove youngster)","A","B"],["q4_archie","Archie","A","B"],["q4_drake","Drake","A","B"],["q4_tabitha","Tabitha","A","B"],
+      ["q4_wally","Wally","A","B"],["q4_brendan","Brendan","A","B"],["q4_crushgirl","Crush girl","A","B"],["q4_cueball","Cue ball","A","B"]],
+ g5: [["q5_hatch","Egg hatching"],["q5_starter_torchic","Starter choice: Torchic"],["q5_starter_mudkip","Starter choice: Mudkip"],
+      ["q5_hall_of_fame","Hall of Fame: a Pokemon comes in"],["q5_hall_of_fame_later","Hall of Fame: the team (earlier ones faded, as the game does)"],
+      ["q5_trade_send","In-game trade: sending"],["q5_trade_receive","In-game trade: receiving (Seedot's picture today is already close to its Black-White one)"],["q5_maushold","Maushold (family of three) - Showdown's picture now used"],["q5_tatsugiri","Tatsugiri (curly) - Showdown's picture now used"]],
+ g7: [["q7_nate_3D","Nate, 3D (your settings: widest zoom)"],["q7_nate_2D","Nate, 2D"],["q7_rosa_3D","Rosa, 3D"],["q7_rosa_2D","Rosa, 2D"]],
+};
+for (const [id, items] of Object.entries(G))
+  document.getElementById(id).innerHTML = items.map(([n, title, L = "Now", R = "Black-White"]) => `<div class="item">
+    <h3>${esc(title)}</h3>
+    <div class="cmp" style="--x:50%"><img src="${n}_before.png" alt="${esc(L)}" loading="lazy">
+      <img class="after" src="${n}_after.png" alt="${esc(R)}" loading="lazy"><div class="bar"></div>
+      <span class="tag l">${esc(L)}</span><span class="tag r">${esc(R)}</span></div>
+    <input type="range" min="0" max="100" value="50" aria-label="Compare ${esc(title)}">
+    <details><summary>Close-up</summary><img src="${n}_closeup.png" alt="close-up" loading="lazy"></details>
+    <div class="links"><a href="${n}_before.png">${esc(L)} (full size)</a><a href="${n}_after.png">${esc(R)} (full size)</a></div>
+  </div>`).join('');
+for (const r of document.querySelectorAll('.item input[type=range]')) {
+  const c = r.previousElementSibling;
+  r.addEventListener('input', () => c.style.setProperty('--x', r.value + '%'));
+}
+document.getElementById('sheetlist').innerHTML = [1,2,3,4,5].map(i => `<img src="Q3_found_online_${i}.png" alt="missing Pokemon sheet ${i}" loading="lazy">`).join('')
+  + '<h2 style="margin-top:24px">Trainers still without a picture</h2><img src="Q6_kept_trainers.png" alt="trainers without a picture" loading="lazy">';
+}
+</script>
+</body>
+</html>

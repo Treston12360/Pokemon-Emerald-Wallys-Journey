@@ -1,0 +1,5 @@
+m24_3_120: belt trees 1445, floor cells 1532, buried 7
+  7 buried trees x -48--40 rows -5--5 worst 0.50 tiles
+m24_4_121: belt trees 1445, floor cells 1532, buried 7
+  7 buried trees x -48--40 rows -5--5 worst 0.50 tiles
+total buried: 14

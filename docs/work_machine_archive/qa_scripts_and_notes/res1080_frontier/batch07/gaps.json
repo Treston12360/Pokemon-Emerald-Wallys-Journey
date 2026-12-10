@@ -1,0 +1,26 @@
+{
+"BattleFrontier_BattlePalaceLobby_00": {
+"magenta": 727411,
+"edge_magenta": 727406,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+364041,
+0,
+0,
+1920,
+454
+],
+[
+363365,
+0,
+667,
+1920,
+1080
+]
+],
+"version": 3
+}
+}

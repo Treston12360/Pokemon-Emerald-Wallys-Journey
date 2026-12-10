@@ -1,0 +1,2 @@
+MAP LATE frame 11: map 0:28 drawn after 10 frames missing (not built yet); the player came within 9 tiles of it
+MAP LATE frame 16: map 0:27 drawn after 15 frames missing (not built yet); the player came within 9 tiles of it

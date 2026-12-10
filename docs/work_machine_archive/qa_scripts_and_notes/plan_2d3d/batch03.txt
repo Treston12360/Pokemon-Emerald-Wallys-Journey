@@ -1,0 +1,495 @@
+warp 0 45 39 19
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/Route130_game.png
+mvp shots/Route130_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/Route130_east.png
+mvp shots/Route130_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/Route130_north.png
+mvp shots/Route130_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/Route130_west.png
+mvp shots/Route130_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/Route130_low.png
+mvp shots/Route130_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 0 46 44 18
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/Route131_game.png
+mvp shots/Route131_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/Route131_east.png
+mvp shots/Route131_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/Route131_north.png
+mvp shots/Route131_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/Route131_west.png
+mvp shots/Route131_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/Route131_low.png
+mvp shots/Route131_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 0 47 39 19
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/Route132_game.png
+mvp shots/Route132_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/Route132_east.png
+mvp shots/Route132_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/Route132_north.png
+mvp shots/Route132_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/Route132_west.png
+mvp shots/Route132_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/Route132_low.png
+mvp shots/Route132_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 0 48 39 19
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/Route133_game.png
+mvp shots/Route133_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/Route133_east.png
+mvp shots/Route133_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/Route133_north.png
+mvp shots/Route133_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/Route133_west.png
+mvp shots/Route133_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/Route133_low.png
+mvp shots/Route133_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 0 49 39 19
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/Route134_game.png
+mvp shots/Route134_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/Route134_east.png
+mvp shots/Route134_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/Route134_north.png
+mvp shots/Route134_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/Route134_west.png
+mvp shots/Route134_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/Route134_low.png
+mvp shots/Route134_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 0 50 43 36
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/Underwater_Route124_game.png
+mvp shots/Underwater_Route124_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/Underwater_Route124_east.png
+mvp shots/Underwater_Route124_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/Underwater_Route124_north.png
+mvp shots/Underwater_Route124_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/Underwater_Route124_west.png
+mvp shots/Underwater_Route124_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/Underwater_Route124_low.png
+mvp shots/Underwater_Route124_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 0 51 41 31
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/Underwater_Route126_game.png
+mvp shots/Underwater_Route126_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/Underwater_Route126_east.png
+mvp shots/Underwater_Route126_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/Underwater_Route126_north.png
+mvp shots/Underwater_Route126_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/Underwater_Route126_west.png
+mvp shots/Underwater_Route126_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/Underwater_Route126_low.png
+mvp shots/Underwater_Route126_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 0 52 39 46
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/Underwater_Route127_game.png
+mvp shots/Underwater_Route127_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/Underwater_Route127_east.png
+mvp shots/Underwater_Route127_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/Underwater_Route127_north.png
+mvp shots/Underwater_Route127_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/Underwater_Route127_west.png
+mvp shots/Underwater_Route127_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/Underwater_Route127_low.png
+mvp shots/Underwater_Route127_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 0 53 65 11
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/Underwater_Route128_game.png
+mvp shots/Underwater_Route128_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/Underwater_Route128_east.png
+mvp shots/Underwater_Route128_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/Underwater_Route128_north.png
+mvp shots/Underwater_Route128_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/Underwater_Route128_west.png
+mvp shots/Underwater_Route128_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/Underwater_Route128_low.png
+mvp shots/Underwater_Route128_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 0 54 40 19
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/Underwater_Route129_game.png
+mvp shots/Underwater_Route129_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/Underwater_Route129_east.png
+mvp shots/Underwater_Route129_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/Underwater_Route129_north.png
+mvp shots/Underwater_Route129_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/Underwater_Route129_west.png
+mvp shots/Underwater_Route129_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/Underwater_Route129_low.png
+mvp shots/Underwater_Route129_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 0 55 18 33
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/Underwater_Route105_game.png
+mvp shots/Underwater_Route105_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/Underwater_Route105_east.png
+mvp shots/Underwater_Route105_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/Underwater_Route105_north.png
+mvp shots/Underwater_Route105_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/Underwater_Route105_west.png
+mvp shots/Underwater_Route105_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/Underwater_Route105_low.png
+mvp shots/Underwater_Route105_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 0 56 51 19
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/Underwater_Route125_game.png
+mvp shots/Underwater_Route125_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/Underwater_Route125_east.png
+mvp shots/Underwater_Route125_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/Underwater_Route125_north.png
+mvp shots/Underwater_Route125_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/Underwater_Route125_west.png
+mvp shots/Underwater_Route125_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/Underwater_Route125_low.png
+mvp shots/Underwater_Route125_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 24 0 14 21
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/MeteorFalls_1F_1R_game.png
+mvp shots/MeteorFalls_1F_1R_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/MeteorFalls_1F_1R_east.png
+mvp shots/MeteorFalls_1F_1R_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/MeteorFalls_1F_1R_north.png
+mvp shots/MeteorFalls_1F_1R_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/MeteorFalls_1F_1R_west.png
+mvp shots/MeteorFalls_1F_1R_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/MeteorFalls_1F_1R_low.png
+mvp shots/MeteorFalls_1F_1R_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 24 1 15 24
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/MeteorFalls_1F_2R_game.png
+mvp shots/MeteorFalls_1F_2R_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/MeteorFalls_1F_2R_east.png
+mvp shots/MeteorFalls_1F_2R_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/MeteorFalls_1F_2R_north.png
+mvp shots/MeteorFalls_1F_2R_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/MeteorFalls_1F_2R_west.png
+mvp shots/MeteorFalls_1F_2R_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/MeteorFalls_1F_2R_low.png
+mvp shots/MeteorFalls_1F_2R_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 24 2 14 19
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/MeteorFalls_B1F_1R_game.png
+mvp shots/MeteorFalls_B1F_1R_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/MeteorFalls_B1F_1R_east.png
+mvp shots/MeteorFalls_B1F_1R_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/MeteorFalls_B1F_1R_north.png
+mvp shots/MeteorFalls_B1F_1R_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/MeteorFalls_B1F_1R_west.png
+mvp shots/MeteorFalls_B1F_1R_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/MeteorFalls_B1F_1R_low.png
+mvp shots/MeteorFalls_B1F_1R_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10

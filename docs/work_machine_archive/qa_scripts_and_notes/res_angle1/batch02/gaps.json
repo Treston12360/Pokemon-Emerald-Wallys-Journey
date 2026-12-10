@@ -1,0 +1,72 @@
+{
+"DesertRuins_c": {
+"magenta": 1368567,
+"edge_magenta": 1368338,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+1368338,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"GraniteCave_1F_c": {
+"error": "image file is truncated (2688 bytes not processed)"
+},
+"MeteorFalls_B1F_2R_c": {
+"magenta": 1382292,
+"edge_magenta": 1382292,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+1382292,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"RusturfTunnel_c": {
+"magenta": 377063,
+"edge_magenta": 377063,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+245767,
+0,
+0,
+1920,
+459
+],
+[
+131296,
+0,
+996,
+1920,
+1080
+]
+],
+"version": 3
+},
+"Underwater_SootopolisCity_c": {
+"magenta": 0,
+"edge_magenta": 0,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [],
+"version": 3
+}
+}

@@ -1,0 +1,115 @@
+{
+"batch": 9,
+"version_1080": [
+2
+],
+"pictures_1440": 36,
+"pictures_1080": 36,
+"only_1440": [],
+"only_1080": [],
+"new": [],
+"gone": [
+{
+"shot": "Route127_16",
+"kind": "edge_area",
+"box_1080": [
+1895,
+849,
+1920,
+857
+],
+"px_1080": 188,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 49 of the 91 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 0_42.page0 (ground, cells 54,79 55,79, height -0.09/0); 0_43.page0 (ground, cells 54,0 54,1, height -0.12/0.93); 0_42.page1 (ground, cells 54,80, height 0.17/0.33/0.42). The gap is inside map 0_42, between its ground and its ground: 0_42.page0 cell 54,79 (ground, triangle 54406) and 0_42.page0 cell 55,79 (ground, triangle 54447). Their nearest open edges are 0.094 tiles apart (48/512 tile; height difference 0.094), at [55.125, -0.094, 79.625] and [55.125, 0.0, 79.625] (home-map cells x, height, z); across the line of sight through the hole the openin",
+"crop_1080": "/home/claude/qa/geom/crops/b09_Route127_16_edge_area_1895_849.png",
+"at_1440": {
+"empty_samples": 706,
+"samples": 850,
+"belt": true,
+"belt_from": "1440",
+"picture_kept": true
+}
+},
+{
+"shot": "Route127_17",
+"kind": "hole",
+"box_1080": [
+397,
+849,
+803,
+857
+],
+"px_1080": 3236,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 3234 of the 3663 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 0_43.page0 (ground, cells 54,0 55,1 56,1 57,1 58,1, height -0.12/0.93); 0_42.page0 (ground, cells 55,79 56,79 59,79 60,79 61,79, height -0.09/0); 0_42.page1 (ground, cells 57,79 58,79, height 0). The gap is between maps 0_42 and 0_43 (a seam): 0_42.page0 cell 55,79 (ground, triangle 54447) and 0_43.page0 cell 55,1 (ground, triangle 3026). Their nearest open edges are 1.312 tiles apart (672/512 tile; height difference 0.928), at [55.5, 0.0, 80.0] and [55.5, 0.928, 80.928] (home-map cells x, height, z); across the line of sight through the hole the",
+"crop_1080": "/home/claude/qa/geom/crops/b09_Route127_17_hole_397_849.png",
+"at_1440": {
+"empty_samples": 12118,
+"samples": 13821,
+"belt": true,
+"belt_from": "1080 (same camera and places)",
+"picture_kept": false
+}
+},
+{
+"shot": "Route127_17",
+"kind": "hole",
+"box_1080": [
+42,
+857,
+102,
+867
+],
+"px_1080": 545,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 538 of the 671 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 0_43.page0 (ground, cells 49,1 50,2 51,1 51,2, height 0.91/0.93/1.93/2); 0_42.page0 (ground, cells 50,80, height 1); 0_43.page1 (ground, cells 51,2, height 2). The gap is between maps 0_43 and 0_42 (a seam): 0_43.page0 cell 51,2 (ground, triangle 3134) and 0_42.page0 cell 50,80 (ground, triangle 54299). Their nearest open edges are 1.436 tiles apart (735/512 tile; height difference -1.000), at [51.25, 2.0, 82.0] and [51.0, 1.0, 81.0] (home-map cells x, height, z); across the line of sight through the hole the opening is 1.578 tiles (25.2 texture pi",
+"crop_1080": "/home/claude/qa/geom/crops/b09_Route127_17_hole_42_857.png",
+"at_1440": {
+"empty_samples": 2038,
+"samples": 2541,
+"belt": true,
+"belt_from": "1080 (same camera and places)",
+"picture_kept": false
+}
+},
+{
+"shot": "Route127_17",
+"kind": "hole",
+"box_1080": [
+313,
+855,
+323,
+857
+],
+"px_1080": 13,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 19 of the 33 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 0_42.page1 (ground, cells 54,80, height 0.67/0.83/0.92); 0_43.page0 (ground, cells 54,0 54,1, height -0.12/0.93). The gap is between maps 0_42 and 0_43 (a seam): 0_42.page1 cell 54,80 (ground, triangle 4857) and 0_43.page0 cell 54,1 (ground, triangle 3024). Their nearest open edges are 0.251 tiles apart (129/512 tile; height difference 0.178), at [54.25, 0.75, 80.75] and [54.25, 0.928, 80.928] (home-map cells x, height, z); across the line of sight through the hole the opening is 0.288 tiles (4.6 texture pixels).",
+"crop_1080": "/home/claude/qa/geom/crops/b09_Route127_17_hole_313_855.png",
+"at_1440": {
+"empty_samples": 47,
+"samples": 105,
+"belt": true,
+"belt_from": "1080 (same camera and places)",
+"picture_kept": false
+}
+}
+],
+"matched": [
+{
+"shot": "Route127_16",
+"kind": "hole",
+"box": [
+2163,
+1143,
+2238,
+1155
+],
+"px": 842,
+"px_1080": [
+532
+]
+}
+],
+"notes": [],
+"scale": 1.3333333333333333
+}

@@ -1,0 +1,61 @@
+diff --git a/src/platform/sdl2.c b/src/platform/sdl2.c
+index 694a6c74..7c7fcc27 100644
+--- a/src/platform/sdl2.c
++++ b/src/platform/sdl2.c
+@@ -28,6 +28,9 @@
+ #include "tandem_net.h"   /* Project Tandem T1 (docs/TANDEM_TASKS.md) */
+ #include "tandem_save.h"  /* Project Tandem S2: saves on the server */
+ #include "tandem_update.h"  /* Project Tandem S3: the game updates itself */
++#ifndef APIENTRY
++#define APIENTRY
++#endif
+ #include "global.h"
+ #include "battle_setup.h"
+ #include "battle_transition.h"
+diff --git a/src/platform/voxel3d/voxel_env.h b/src/platform/voxel3d/voxel_env.h
+index 247f86c8..f12dfa23 100644
+--- a/src/platform/voxel3d/voxel_env.h
++++ b/src/platform/voxel3d/voxel_env.h
+@@ -4,7 +4,11 @@
+  * ask for test switches (WJPC_...) in their per-cell code, many times a cell; on Windows each getenv() walks the
+  * whole environment. Asked once per switch now: the answer is kept by the name's address (each name is a string
+  * literal), the environment does not change while the game runs. Included last in the files that build scenery. */
++/* (the game's global.h makes abs a macro, which breaks musl's stdlib.h in the Linux build: kept out of its way) */
++#pragma push_macro("abs")
++#undef abs
+ #include <stdlib.h>
++#pragma pop_macro("abs")
+ #include <stdint.h>
+ #include "voxel_thread.h"
+ 
+diff --git a/src/platform/wj_pc_glue.c b/src/platform/wj_pc_glue.c
+index da5488c0..d0209b97 100644
+--- a/src/platform/wj_pc_glue.c
++++ b/src/platform/wj_pc_glue.c
+@@ -74,6 +74,8 @@ void BitUnPack(const void *src, void *dest, const void *paramsVoid)
+ 
+ // Test aid (sdl2.c "enemymoves"): a battler's live moves, full PP.
+ #include "battle.h"
++#include "wj_outfit.h"
++#include "constants/wj_outfits.h"
+ #include "event_data.h"
+ #include "battle_setup.h"
+ #include "save.h"
+@@ -216,6 +218,17 @@ int WJPC_TestState(const char *what, int id, int set, int value)
+             return -1;
+         return GetMonData(&gParties[B_TRAINER_PLAYER][id], !strcmp(what, "level") ? MON_DATA_LEVEL : MON_DATA_EXP);
+     }
++    if (!strcmp(what, "outfit"))
++    {
++        // "state outfit 0 [ID]": the player's outfit (constants/wj_outfits.h), set first if ID is given - test aid,
++        // Project Tandem: two test games from one save in different outfits (a friend's picture in a battle)
++        if (set && value >= 0 && value < WJ_OUTFIT_COUNT)
++        {
++            gSaveBlock3Ptr->wjOutfit = value;
++            WJ_OutfitRefresh();
++        }
++        return gSaveBlock3Ptr->wjOutfit;
++    }
+     if (!strcmp(what, "setmove"))
+     {
+         // "state setmove SLOT MOVE": the first party Pokemon's move in that slot (test aid, POL-25).

@@ -1,0 +1,15 @@
+warp 0 38 69 12
+waitfor free 1500
+wait 700
+winshot shots/s1_r123.png
+wait 30
+warp 0 37 32 23
+waitfor free 1500
+wait 700
+winshot shots/s2_r122.png
+wait 30
+warp 0 38 69 12
+waitfor free 1500
+wait 700
+winshot shots/s3_r123.png
+wait 30

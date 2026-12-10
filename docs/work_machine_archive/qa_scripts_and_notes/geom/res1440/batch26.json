@@ -1,0 +1,3685 @@
+{
+"batch": 26,
+"version_1080": [
+3
+],
+"pictures_1440": 40,
+"pictures_1080": 40,
+"only_1440": [],
+"only_1080": [],
+"new": [
+{
+"shot": "DewfordTown_House1_00",
+"kind": "hole",
+"box": [
+1700,
+1022,
+1701,
+1024
+],
+"gap_px": 2,
+"home": "3_0",
+"samples": [
+{
+"box": [
+1700,
+1022,
+1701,
+1024
+],
+"samples_per_px": 1,
+"empty_samples": 6,
+"empty_pixels": 6,
+"box_pixels": 6,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 118,
+"centre_px": [
+1707.5,
+1030.5
+],
+"border": [
+{
+"source": "3_0.models",
+"kind": "model",
+"samples": 31,
+"cells": [
+"10,7",
+"9,7"
+],
+"heights": [
+-0.04,
+0.03,
+0.67,
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+10.058,
+0.027,
+8.052
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 6 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 3_0.models (model, cells 10,7 9,7, height -0.04/0.03/0.67/1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b26_DewfordTown_House1_00_hole_1700_1022.png",
+"batch": 26,
+"at_1080": {
+"px": 1280.6,
+"py": 772.9,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1274,
+765,
+1277,
+769
+],
+"game": {
+"sub": 2,
+"empty_samples": 57,
+"samples": 80,
+"pixels_half_empty": 15
+},
+"fine": {
+"sub": 6,
+"empty_samples": 519,
+"samples": 720,
+"pixels_half_empty": 15
+}
+}
+},
+{
+"shot": "DewfordTown_House1_00",
+"kind": "hole",
+"box": [
+1666,
+564,
+1667,
+565
+],
+"gap_px": 1,
+"home": "3_0",
+"samples": [
+{
+"box": [
+1666,
+564,
+1667,
+565
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 107,
+"centre_px": [
+1673.5,
+558.5
+],
+"border": [
+{
+"source": "3_0.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"10,3",
+"10,4"
+],
+"heights": [
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+10.072,
+2.021,
+4.128
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 3_0.models (model, cells 10,3 10,4, height 1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b26_DewfordTown_House1_00_hole_1666_564.png",
+"batch": 26,
+"at_1080": {
+"px": 1255.1,
+"py": 418.9,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1248,
+422,
+1252,
+425
+],
+"game": {
+"sub": 2,
+"empty_samples": 51,
+"samples": 80,
+"pixels_half_empty": 13
+},
+"fine": {
+"sub": 6,
+"empty_samples": 459,
+"samples": 720,
+"pixels_half_empty": 13
+}
+}
+},
+{
+"shot": "DewfordTown_House1_00",
+"kind": "hole",
+"box": [
+1662,
+546,
+1663,
+547
+],
+"gap_px": 1,
+"home": "3_0",
+"samples": [
+{
+"box": [
+1662,
+546,
+1663,
+547
+],
+"samples_per_px": 1,
+"empty_samples": 3,
+"empty_pixels": 3,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 106,
+"centre_px": [
+1669.5,
+540.5
+],
+"border": [
+{
+"source": "3_0.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"10,3",
+"10,4"
+],
+"heights": [
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+10.072,
+2.021,
+3.848
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 3 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 3_0.models (model, cells 10,3 10,4, height 1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b26_DewfordTown_House1_00_hole_1662_546.png",
+"batch": 26,
+"at_1080": {
+"px": 1252.1,
+"py": 405.4,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1245,
+408,
+1249,
+412
+],
+"game": {
+"sub": 2,
+"empty_samples": 63,
+"samples": 100,
+"pixels_half_empty": 17
+},
+"fine": {
+"sub": 6,
+"empty_samples": 567,
+"samples": 900,
+"pixels_half_empty": 16
+}
+}
+},
+{
+"shot": "DewfordTown_House1_00",
+"kind": "hole",
+"box": [
+1658,
+528,
+1659,
+529
+],
+"gap_px": 1,
+"home": "3_0",
+"samples": [
+{
+"box": [
+1658,
+528,
+1659,
+529
+],
+"samples_per_px": 1,
+"empty_samples": 3,
+"empty_pixels": 3,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 106,
+"centre_px": [
+1665.5,
+522.5
+],
+"border": [
+{
+"source": "3_0.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"10,3"
+],
+"heights": [
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+10.073,
+2.021,
+3.561
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 3 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 3_0.models (model, cells 10,3, height 1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b26_DewfordTown_House1_00_hole_1658_528.png",
+"batch": 26,
+"at_1080": {
+"px": 1249.2,
+"py": 391.9,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1242,
+395,
+1246,
+398
+],
+"game": {
+"sub": 2,
+"empty_samples": 50,
+"samples": 80,
+"pixels_half_empty": 13
+},
+"fine": {
+"sub": 6,
+"empty_samples": 448,
+"samples": 720,
+"pixels_half_empty": 12
+}
+}
+},
+{
+"shot": "DewfordTown_House1_00",
+"kind": "hole",
+"box": [
+1648,
+482,
+1649,
+483
+],
+"gap_px": 1,
+"home": "3_0",
+"samples": [
+{
+"box": [
+1648,
+482,
+1649,
+483
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 107,
+"centre_px": [
+1655.5,
+476.5
+],
+"border": [
+{
+"source": "3_0.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"10,2"
+],
+"heights": [
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+10.075,
+2.022,
+2.803
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 3_0.models (model, cells 10,2, height 1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b26_DewfordTown_House1_00_hole_1648_482.png",
+"batch": 26,
+"at_1080": {
+"px": 1241.6,
+"py": 357.4,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1235,
+360,
+1238,
+364
+],
+"game": {
+"sub": 2,
+"empty_samples": 53,
+"samples": 80,
+"pixels_half_empty": 14
+},
+"fine": {
+"sub": 6,
+"empty_samples": 483,
+"samples": 720,
+"pixels_half_empty": 13
+}
+}
+},
+{
+"shot": "DewfordTown_House1_00",
+"kind": "hole",
+"box": [
+1644,
+464,
+1645,
+465
+],
+"gap_px": 1,
+"home": "3_0",
+"samples": [
+{
+"box": [
+1644,
+464,
+1645,
+465
+],
+"samples_per_px": 1,
+"empty_samples": 3,
+"empty_pixels": 3,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 106,
+"centre_px": [
+1651.5,
+458.5
+],
+"border": [
+{
+"source": "3_0.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"10,2"
+],
+"heights": [
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+10.076,
+2.022,
+2.494
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 3 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 3_0.models (model, cells 10,2, height 1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b26_DewfordTown_House1_00_hole_1644_464.png",
+"batch": 26,
+"at_1080": {
+"px": 1238.6,
+"py": 343.9,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1232,
+347,
+1235,
+350
+],
+"game": {
+"sub": 2,
+"empty_samples": 43,
+"samples": 64,
+"pixels_half_empty": 12
+},
+"fine": {
+"sub": 6,
+"empty_samples": 381,
+"samples": 576,
+"pixels_half_empty": 11
+}
+}
+},
+{
+"shot": "DewfordTown_House2_00",
+"kind": "hole",
+"box": [
+1774,
+556,
+1775,
+557
+],
+"gap_px": 1,
+"home": "3_5",
+"samples": [
+{
+"box": [
+1774,
+556,
+1775,
+557
+],
+"samples_per_px": 1,
+"empty_samples": 3,
+"empty_pixels": 3,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 106,
+"centre_px": [
+1781.5,
+550.5
+],
+"border": [
+{
+"source": "3_5.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"10,3",
+"10,4"
+],
+"heights": [
+0.67,
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+10.071,
+2.027,
+4.012
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 3 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 3_5.models (model, cells 10,3 10,4, height 0.67/1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b26_DewfordTown_House2_00_hole_1774_556.png",
+"batch": 26,
+"at_1080": {
+"px": 1336.1,
+"py": 412.9,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1329,
+416,
+1333,
+419
+],
+"game": {
+"sub": 2,
+"empty_samples": 49,
+"samples": 80,
+"pixels_half_empty": 13
+},
+"fine": {
+"sub": 6,
+"empty_samples": 443,
+"samples": 720,
+"pixels_half_empty": 13
+}
+}
+},
+{
+"shot": "DewfordTown_House2_00",
+"kind": "hole",
+"box": [
+1770,
+542,
+1771,
+543
+],
+"gap_px": 1,
+"home": "3_5",
+"samples": [
+{
+"box": [
+1770,
+542,
+1771,
+543
+],
+"samples_per_px": 1,
+"empty_samples": 3,
+"empty_pixels": 3,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 104,
+"centre_px": [
+1777.5,
+536.5
+],
+"border": [
+{
+"source": "3_5.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"10,3"
+],
+"heights": [
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+10.071,
+2.027,
+3.792
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 3 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 3_5.models (model, cells 10,3, height 1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b26_DewfordTown_House2_00_hole_1770_542.png",
+"batch": 26,
+"at_1080": {
+"px": 1333.1,
+"py": 402.3,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1326,
+405,
+1330,
+409
+],
+"game": {
+"sub": 2,
+"empty_samples": 61,
+"samples": 100,
+"pixels_half_empty": 17
+},
+"fine": {
+"sub": 6,
+"empty_samples": 547,
+"samples": 900,
+"pixels_half_empty": 15
+}
+}
+},
+{
+"shot": "DewfordTown_House2_00",
+"kind": "hole",
+"box": [
+1752,
+478,
+1753,
+479
+],
+"gap_px": 1,
+"home": "3_5",
+"samples": [
+{
+"box": [
+1752,
+478,
+1753,
+479
+],
+"samples_per_px": 1,
+"empty_samples": 3,
+"empty_pixels": 3,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 106,
+"centre_px": [
+1759.5,
+472.5
+],
+"border": [
+{
+"source": "3_5.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"10,2"
+],
+"heights": [
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+10.074,
+2.028,
+2.744
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 3 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 3_5.models (model, cells 10,2, height 1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b26_DewfordTown_House2_00_hole_1752_478.png",
+"batch": 26,
+"at_1080": {
+"px": 1319.6,
+"py": 354.4,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1313,
+357,
+1316,
+361
+],
+"game": {
+"sub": 2,
+"empty_samples": 51,
+"samples": 80,
+"pixels_half_empty": 13
+},
+"fine": {
+"sub": 6,
+"empty_samples": 464,
+"samples": 720,
+"pixels_half_empty": 13
+}
+}
+},
+{
+"shot": "DewfordTown_House2_00",
+"kind": "hole",
+"box": [
+1748,
+464,
+1749,
+465
+],
+"gap_px": 1,
+"home": "3_5",
+"samples": [
+{
+"box": [
+1748,
+464,
+1749,
+465
+],
+"samples_per_px": 1,
+"empty_samples": 3,
+"empty_pixels": 3,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 104,
+"centre_px": [
+1755.5,
+458.5
+],
+"border": [
+{
+"source": "3_5.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"10,2"
+],
+"heights": [
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+10.075,
+2.028,
+2.503
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 3 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 3_5.models (model, cells 10,2, height 1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b26_DewfordTown_House2_00_hole_1748_464.png",
+"batch": 26,
+"at_1080": {
+"px": 1316.7,
+"py": 343.9,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1310,
+347,
+1313,
+350
+],
+"game": {
+"sub": 2,
+"empty_samples": 41,
+"samples": 64,
+"pixels_half_empty": 11
+},
+"fine": {
+"sub": 6,
+"empty_samples": 366,
+"samples": 576,
+"pixels_half_empty": 10
+}
+}
+},
+{
+"shot": "FallarborTown_BattleTentBattleRoom_00",
+"kind": "hole",
+"box": [
+1792,
+620,
+1793,
+621
+],
+"gap_px": 1,
+"home": "5_3",
+"samples": [
+{
+"box": [
+1792,
+620,
+1793,
+621
+],
+"samples_per_px": 1,
+"empty_samples": 3,
+"empty_pixels": 3,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 104,
+"centre_px": [
+1799.5,
+614.5
+],
+"border": [
+{
+"source": "5_3.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"10,4",
+"10,5"
+],
+"heights": [
+0.67,
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+10.068,
+2.026,
+4.971
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 3 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 5_3.models (model, cells 10,4 10,5, height 0.67/1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b26_FallarborTown_BattleTentBattleRoom_00_hole_1792_620.png",
+"batch": 26,
+"at_1080": {
+"px": 1349.6,
+"py": 460.9,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1343,
+464,
+1346,
+467
+],
+"game": {
+"sub": 2,
+"empty_samples": 41,
+"samples": 64,
+"pixels_half_empty": 11
+},
+"fine": {
+"sub": 6,
+"empty_samples": 366,
+"samples": 576,
+"pixels_half_empty": 10
+}
+}
+},
+{
+"shot": "FallarborTown_BattleTentLobby_00",
+"kind": "hole",
+"box": [
+1942,
+542,
+1943,
+543
+],
+"gap_px": 1,
+"home": "5_1",
+"samples": [
+{
+"box": [
+1942,
+542,
+1943,
+543
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 108,
+"centre_px": [
+1949.5,
+536.5
+],
+"border": [
+{
+"source": "5_1.models",
+"kind": "model",
+"samples": 37,
+"cells": [
+"12,3",
+"12,4"
+],
+"heights": [
+2.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+13.076,
+2.038,
+4.625
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 5_1.models (model, cells 12,3 12,4, height 2).",
+"crop": "/home/claude/qa/geom/crops/res1440/b26_FallarborTown_BattleTentLobby_00_hole_1942_542.png",
+"batch": 26,
+"at_1080": {
+"px": 1462.1,
+"py": 402.4,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1455,
+405,
+1459,
+409
+],
+"game": {
+"sub": 2,
+"empty_samples": 64,
+"samples": 100,
+"pixels_half_empty": 17
+},
+"fine": {
+"sub": 6,
+"empty_samples": 575,
+"samples": 900,
+"pixels_half_empty": 16
+}
+}
+},
+{
+"shot": "FallarborTown_BattleTentLobby_00",
+"kind": "hole",
+"box": [
+647,
+1063,
+648,
+1064
+],
+"gap_px": 1,
+"home": "5_1",
+"samples": [
+{
+"box": [
+647,
+1063,
+648,
+1064
+],
+"samples_per_px": 1,
+"empty_samples": 2,
+"empty_pixels": 2,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 19,
+"centre_px": [
+649.5,
+1057.5
+],
+"border": [
+{
+"source": "5_1.models",
+"kind": "model",
+"samples": 22,
+"cells": [
+"0,9"
+],
+"heights": [
+0.03
+]
+},
+{
+"source": "5_1.page0",
+"kind": "ground",
+"samples": 20,
+"cells": [
+"1,9"
+],
+"heights": [
+0.0
+]
+}
+],
+"gap": {
+"width": 0.0312,
+"width_512": 16.0,
+"a": {
+"source": "5_1.models",
+"map": "5_1",
+"layer": "models",
+"tri": 248,
+"kind": "model",
+"where": "5_1.models cell 0,9",
+"cell": [
+0.67,
+9.36
+],
+"height": 0.031
+},
+"b": {
+"source": "5_1.page0",
+"map": "5_1",
+"layer": "page0",
+"tri": 463,
+"kind": "ground",
+"where": "5_1.page0 cell 1,9",
+"cell": [
+1.33,
+9.67
+],
+"height": 0.0
+},
+"a_open": true,
+"b_open": true,
+"a_point": [
+1.0,
+0.031,
+9.031
+],
+"b_point": [
+1.0,
+0.0,
+9.031
+],
+"across_line_of_sight": 0.0397,
+"dy": -0.0312,
+"a_point_home": [
+1.0,
+0.031,
+9.031
+],
+"b_point_home": [
+1.0,
+0.0,
+9.031
+]
+},
+"los_point_home": [
+1.005,
+0.029,
+9.611
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 5_1.models (model, cells 0,9, height 0.03); 5_1.page0 (ground, cells 1,9, height 0). The gap is inside map 5_1, between its model and its ground: 5_1.models cell 0,9 (model, triangle 248) and 5_1.page0 cell 1,9 (ground, triangle 463). Their nearest open edges are 0.031 tiles apart (16/512 tile; height difference -0.031), at [1.0, 0.031, 9.031] and [1.0, 0.0, 9.031] (home-map cells x, height, z); across the line of sight through the hole the opening is 0.040 tiles (0.6 texture pixels).",
+"crop": "/home/claude/qa/geom/crops/res1440/b26_FallarborTown_BattleTentLobby_00_hole_647_1063.png",
+"batch": 26,
+"at_1080": {
+"px": 487.1,
+"py": 793.1,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+484,
+796,
+487,
+799
+],
+"game": {
+"sub": 2,
+"empty_samples": 15,
+"samples": 64,
+"pixels_half_empty": 5
+},
+"fine": {
+"sub": 6,
+"empty_samples": 142,
+"samples": 576,
+"pixels_half_empty": 4
+}
+}
+},
+{
+"shot": "FallarborTown_BattleTentLobby_00",
+"kind": "hole",
+"box": [
+644,
+1075,
+645,
+1076
+],
+"gap_px": 1,
+"home": "5_1",
+"samples": [
+{
+"box": [
+644,
+1075,
+645,
+1076
+],
+"samples_per_px": 1,
+"empty_samples": 2,
+"empty_pixels": 2,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 19,
+"centre_px": [
+645.5,
+1069.5
+],
+"border": [
+{
+"source": "5_1.page0",
+"kind": "ground",
+"samples": 22,
+"cells": [
+"1,9"
+],
+"heights": [
+0.0
+]
+},
+{
+"source": "5_1.models",
+"kind": "model",
+"samples": 20,
+"cells": [
+"0,9"
+],
+"heights": [
+0.03
+]
+}
+],
+"gap": {
+"width": 0.0312,
+"width_512": 16.0,
+"a": {
+"source": "5_1.models",
+"map": "5_1",
+"layer": "models",
+"tri": 248,
+"kind": "model",
+"where": "5_1.models cell 0,9",
+"cell": [
+0.67,
+9.36
+],
+"height": 0.031
+},
+"b": {
+"source": "5_1.page0",
+"map": "5_1",
+"layer": "page0",
+"tri": 463,
+"kind": "ground",
+"where": "5_1.page0 cell 1,9",
+"cell": [
+1.33,
+9.67
+],
+"height": 0.0
+},
+"a_open": true,
+"b_open": true,
+"a_point": [
+1.0,
+0.031,
+9.031
+],
+"b_point": [
+1.0,
+0.0,
+9.031
+],
+"across_line_of_sight": 0.0395,
+"dy": -0.0312,
+"a_point_home": [
+1.0,
+0.031,
+9.031
+],
+"b_point_home": [
+1.0,
+0.0,
+9.031
+]
+},
+"los_point_home": [
+1.0,
+0.031,
+9.75
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 5_1.page0 (ground, cells 1,9, height 0); 5_1.models (model, cells 0,9, height 0.03). The gap is inside map 5_1, between its model and its ground: 5_1.models cell 0,9 (model, triangle 248) and 5_1.page0 cell 1,9 (ground, triangle 463). Their nearest open edges are 0.031 tiles apart (16/512 tile; height difference -0.031), at [1.0, 0.031, 9.031] and [1.0, 0.0, 9.031] (home-map cells x, height, z); across the line of sight through the hole the opening is 0.040 tiles (0.6 texture pixels).",
+"crop": "/home/claude/qa/geom/crops/res1440/b26_FallarborTown_BattleTentLobby_00_hole_644_1075.png",
+"batch": 26,
+"at_1080": {
+"px": 484.1,
+"py": 802.1,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+482,
+805,
+485,
+808
+],
+"game": {
+"sub": 2,
+"empty_samples": 16,
+"samples": 64,
+"pixels_half_empty": 6
+},
+"fine": {
+"sub": 6,
+"empty_samples": 143,
+"samples": 576,
+"pixels_half_empty": 4
+}
+}
+},
+{
+"shot": "FallarborTown_BattleTentLobby_00",
+"kind": "hole",
+"box": [
+642,
+1082,
+643,
+1083
+],
+"gap_px": 1,
+"home": "5_1",
+"samples": [
+{
+"box": [
+642,
+1082,
+643,
+1083
+],
+"samples_per_px": 1,
+"empty_samples": 2,
+"empty_pixels": 2,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 18,
+"centre_px": [
+644.5,
+1076.5
+],
+"border": [
+{
+"source": "5_1.page0",
+"kind": "ground",
+"samples": 21,
+"cells": [
+"1,9"
+],
+"heights": [
+0.0
+]
+},
+{
+"source": "5_1.models",
+"kind": "model",
+"samples": 21,
+"cells": [
+"0,9"
+],
+"heights": [
+0.03
+]
+}
+],
+"gap": {
+"width": 0.0312,
+"width_512": 16.0,
+"a": {
+"source": "5_1.page0",
+"map": "5_1",
+"layer": "page0",
+"tri": 463,
+"kind": "ground",
+"where": "5_1.page0 cell 1,9",
+"cell": [
+1.33,
+9.67
+],
+"height": 0.0
+},
+"b": {
+"source": "5_1.models",
+"map": "5_1",
+"layer": "models",
+"tri": 248,
+"kind": "model",
+"where": "5_1.models cell 0,9",
+"cell": [
+0.67,
+9.36
+],
+"height": 0.031
+},
+"a_open": true,
+"b_open": true,
+"a_point": [
+1.0,
+0.0,
+10.0
+],
+"b_point": [
+1.0,
+0.031,
+10.0
+],
+"across_line_of_sight": 0.0395,
+"dy": 0.0312,
+"a_point_home": [
+1.0,
+0.0,
+10.0
+],
+"b_point_home": [
+1.0,
+0.031,
+10.0
+]
+},
+"los_point_home": [
+0.997,
+0.001,
+9.803
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 5_1.page0 (ground, cells 1,9, height 0); 5_1.models (model, cells 0,9, height 0.03). The gap is inside map 5_1, between its ground and its model: 5_1.page0 cell 1,9 (ground, triangle 463) and 5_1.models cell 0,9 (model, triangle 248). Their nearest open edges are 0.031 tiles apart (16/512 tile; height difference 0.031), at [1.0, 0.0, 10.0] and [1.0, 0.031, 10.0] (home-map cells x, height, z); across the line of sight through the hole the opening is 0.040 tiles (0.6 texture pixels).",
+"crop": "/home/claude/qa/geom/crops/res1440/b26_FallarborTown_BattleTentLobby_00_hole_642_1082.png",
+"batch": 26,
+"at_1080": {
+"px": 483.4,
+"py": 807.3,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+480,
+810,
+484,
+814
+],
+"game": {
+"sub": 2,
+"empty_samples": 20,
+"samples": 100,
+"pixels_half_empty": 7
+},
+"fine": {
+"sub": 6,
+"empty_samples": 179,
+"samples": 900,
+"pixels_half_empty": 5
+}
+}
+},
+{
+"shot": "FallarborTown_BattleTentLobby_00",
+"kind": "hole",
+"box": [
+527,
+1095,
+528,
+1096
+],
+"gap_px": 1,
+"home": "5_1",
+"samples": [
+{
+"box": [
+527,
+1095,
+528,
+1096
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 125,
+"centre_px": [
+533.5,
+1102.5
+],
+"border": [
+{
+"source": "5_1.models",
+"kind": "model",
+"samples": 40,
+"cells": [
+"0,9"
+],
+"heights": [
+-0.04,
+-0.02,
+0.03,
+0.67
+]
+}
+],
+"gap": null,
+"los_point_home": [
+0.103,
+-0.013,
+10.083
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 5_1.models (model, cells 0,9, height -0.04/-0.02/0.03/0.67).",
+"crop": "/home/claude/qa/geom/crops/res1440/b26_FallarborTown_BattleTentLobby_00_hole_527_1095.png",
+"batch": 26,
+"at_1080": {
+"px": 400.1,
+"py": 826.8,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+394,
+820,
+397,
+823
+],
+"game": {
+"sub": 2,
+"empty_samples": 43,
+"samples": 64,
+"pixels_half_empty": 11
+},
+"fine": {
+"sub": 6,
+"empty_samples": 411,
+"samples": 576,
+"pixels_half_empty": 11
+}
+}
+},
+{
+"shot": "LavaridgeTown_Gym_1F_00",
+"kind": "hole",
+"box": [
+2076,
+733,
+2077,
+734
+],
+"gap_px": 1,
+"home": "4_1",
+"samples": [
+{
+"box": [
+2076,
+733,
+2077,
+734
+],
+"samples_per_px": 1,
+"empty_samples": 3,
+"empty_pixels": 3,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 107,
+"centre_px": [
+2083.5,
+727.5
+],
+"border": [
+{
+"source": "4_1.models",
+"kind": "model",
+"samples": 38,
+"cells": [
+"16,5"
+],
+"heights": [
+1.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+17.081,
+1.044,
+7.369
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 3 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 4_1.models (model, cells 16,5, height 1).",
+"crop": "/home/claude/qa/geom/crops/res1440/b26_LavaridgeTown_Gym_1F_00_hole_2076_733.png",
+"batch": 26,
+"at_1080": {
+"px": 1562.6,
+"py": 545.6,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1556,
+548,
+1559,
+552
+],
+"game": {
+"sub": 2,
+"empty_samples": 55,
+"samples": 80,
+"pixels_half_empty": 14
+},
+"fine": {
+"sub": 6,
+"empty_samples": 495,
+"samples": 720,
+"pixels_half_empty": 14
+}
+}
+},
+{
+"shot": "LavaridgeTown_Gym_1F_00",
+"kind": "hole",
+"box": [
+2000,
+549,
+2001,
+550
+],
+"gap_px": 1,
+"home": "4_1",
+"samples": [
+{
+"box": [
+2000,
+549,
+2001,
+550
+],
+"samples_per_px": 1,
+"empty_samples": 3,
+"empty_pixels": 3,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 106,
+"centre_px": [
+2007.5,
+543.5
+],
+"border": [
+{
+"source": "4_1.models",
+"kind": "model",
+"samples": 38,
+"cells": [
+"16,5"
+],
+"heights": [
+1.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+17.089,
+1.049,
+4.008
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 3 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 4_1.models (model, cells 16,5, height 1).",
+"crop": "/home/claude/qa/geom/crops/res1440/b26_LavaridgeTown_Gym_1F_00_hole_2000_549.png",
+"batch": 26,
+"at_1080": {
+"px": 1505.6,
+"py": 407.6,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1499,
+410,
+1502,
+414
+],
+"game": {
+"sub": 2,
+"empty_samples": 54,
+"samples": 80,
+"pixels_half_empty": 14
+},
+"fine": {
+"sub": 6,
+"empty_samples": 483,
+"samples": 720,
+"pixels_half_empty": 14
+}
+}
+},
+{
+"shot": "LavaridgeTown_Gym_1F_01",
+"kind": "hole",
+"box": [
+2076,
+733,
+2077,
+734
+],
+"gap_px": 1,
+"home": "4_1",
+"samples": [
+{
+"box": [
+2076,
+733,
+2077,
+734
+],
+"samples_per_px": 1,
+"empty_samples": 3,
+"empty_pixels": 3,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 107,
+"centre_px": [
+2083.5,
+727.5
+],
+"border": [
+{
+"source": "4_1.models",
+"kind": "model",
+"samples": 38,
+"cells": [
+"16,5"
+],
+"heights": [
+1.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+17.081,
+1.044,
+12.369
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 3 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 4_1.models (model, cells 16,5, height 1).",
+"crop": "/home/claude/qa/geom/crops/res1440/b26_LavaridgeTown_Gym_1F_01_hole_2076_733.png",
+"batch": 26,
+"at_1080": {
+"px": 1562.6,
+"py": 545.6,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1556,
+548,
+1559,
+552
+],
+"game": {
+"sub": 2,
+"empty_samples": 55,
+"samples": 80,
+"pixels_half_empty": 14
+},
+"fine": {
+"sub": 6,
+"empty_samples": 495,
+"samples": 720,
+"pixels_half_empty": 14
+}
+}
+},
+{
+"shot": "LavaridgeTown_Gym_1F_01",
+"kind": "hole",
+"box": [
+2000,
+549,
+2001,
+550
+],
+"gap_px": 1,
+"home": "4_1",
+"samples": [
+{
+"box": [
+2000,
+549,
+2001,
+550
+],
+"samples_per_px": 1,
+"empty_samples": 3,
+"empty_pixels": 3,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 106,
+"centre_px": [
+2007.5,
+543.5
+],
+"border": [
+{
+"source": "4_1.models",
+"kind": "model",
+"samples": 38,
+"cells": [
+"16,5"
+],
+"heights": [
+1.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+17.089,
+1.049,
+9.008
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 3 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 4_1.models (model, cells 16,5, height 1).",
+"crop": "/home/claude/qa/geom/crops/res1440/b26_LavaridgeTown_Gym_1F_01_hole_2000_549.png",
+"batch": 26,
+"at_1080": {
+"px": 1505.6,
+"py": 407.6,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1499,
+410,
+1502,
+414
+],
+"game": {
+"sub": 2,
+"empty_samples": 54,
+"samples": 80,
+"pixels_half_empty": 14
+},
+"fine": {
+"sub": 6,
+"empty_samples": 483,
+"samples": 720,
+"pixels_half_empty": 14
+}
+}
+},
+{
+"shot": "LavaridgeTown_House_00",
+"kind": "hole",
+"box": [
+1700,
+1022,
+1701,
+1024
+],
+"gap_px": 2,
+"home": "4_3",
+"samples": [
+{
+"box": [
+1700,
+1022,
+1701,
+1024
+],
+"samples_per_px": 1,
+"empty_samples": 6,
+"empty_pixels": 6,
+"box_pixels": 6,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 118,
+"centre_px": [
+1707.5,
+1030.5
+],
+"border": [
+{
+"source": "4_3.models",
+"kind": "model",
+"samples": 31,
+"cells": [
+"10,7",
+"9,7"
+],
+"heights": [
+-0.04,
+0.03,
+0.67,
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+10.058,
+0.027,
+8.052
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 6 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 4_3.models (model, cells 10,7 9,7, height -0.04/0.03/0.67/1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b26_LavaridgeTown_House_00_hole_1700_1022.png",
+"batch": 26,
+"at_1080": {
+"px": 1280.6,
+"py": 772.9,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1274,
+765,
+1277,
+769
+],
+"game": {
+"sub": 2,
+"empty_samples": 57,
+"samples": 80,
+"pixels_half_empty": 15
+},
+"fine": {
+"sub": 6,
+"empty_samples": 519,
+"samples": 720,
+"pixels_half_empty": 15
+}
+}
+},
+{
+"shot": "LavaridgeTown_House_00",
+"kind": "hole",
+"box": [
+1666,
+564,
+1667,
+565
+],
+"gap_px": 1,
+"home": "4_3",
+"samples": [
+{
+"box": [
+1666,
+564,
+1667,
+565
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 107,
+"centre_px": [
+1673.5,
+558.5
+],
+"border": [
+{
+"source": "4_3.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"10,3",
+"10,4"
+],
+"heights": [
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+10.072,
+2.021,
+4.128
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 4_3.models (model, cells 10,3 10,4, height 1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b26_LavaridgeTown_House_00_hole_1666_564.png",
+"batch": 26,
+"at_1080": {
+"px": 1255.1,
+"py": 418.9,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1248,
+422,
+1252,
+425
+],
+"game": {
+"sub": 2,
+"empty_samples": 51,
+"samples": 80,
+"pixels_half_empty": 13
+},
+"fine": {
+"sub": 6,
+"empty_samples": 459,
+"samples": 720,
+"pixels_half_empty": 13
+}
+}
+},
+{
+"shot": "LavaridgeTown_House_00",
+"kind": "hole",
+"box": [
+1662,
+546,
+1663,
+547
+],
+"gap_px": 1,
+"home": "4_3",
+"samples": [
+{
+"box": [
+1662,
+546,
+1663,
+547
+],
+"samples_per_px": 1,
+"empty_samples": 3,
+"empty_pixels": 3,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 106,
+"centre_px": [
+1669.5,
+540.5
+],
+"border": [
+{
+"source": "4_3.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"10,3",
+"10,4"
+],
+"heights": [
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+10.072,
+2.021,
+3.848
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 3 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 4_3.models (model, cells 10,3 10,4, height 1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b26_LavaridgeTown_House_00_hole_1662_546.png",
+"batch": 26,
+"at_1080": {
+"px": 1252.1,
+"py": 405.4,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1245,
+408,
+1249,
+412
+],
+"game": {
+"sub": 2,
+"empty_samples": 63,
+"samples": 100,
+"pixels_half_empty": 17
+},
+"fine": {
+"sub": 6,
+"empty_samples": 567,
+"samples": 900,
+"pixels_half_empty": 16
+}
+}
+},
+{
+"shot": "LavaridgeTown_House_00",
+"kind": "hole",
+"box": [
+1658,
+528,
+1659,
+529
+],
+"gap_px": 1,
+"home": "4_3",
+"samples": [
+{
+"box": [
+1658,
+528,
+1659,
+529
+],
+"samples_per_px": 1,
+"empty_samples": 3,
+"empty_pixels": 3,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 106,
+"centre_px": [
+1665.5,
+522.5
+],
+"border": [
+{
+"source": "4_3.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"10,3"
+],
+"heights": [
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+10.073,
+2.021,
+3.561
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 3 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 4_3.models (model, cells 10,3, height 1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b26_LavaridgeTown_House_00_hole_1658_528.png",
+"batch": 26,
+"at_1080": {
+"px": 1249.2,
+"py": 391.9,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1242,
+395,
+1246,
+398
+],
+"game": {
+"sub": 2,
+"empty_samples": 50,
+"samples": 80,
+"pixels_half_empty": 13
+},
+"fine": {
+"sub": 6,
+"empty_samples": 448,
+"samples": 720,
+"pixels_half_empty": 12
+}
+}
+},
+{
+"shot": "LavaridgeTown_House_00",
+"kind": "hole",
+"box": [
+1648,
+482,
+1649,
+483
+],
+"gap_px": 1,
+"home": "4_3",
+"samples": [
+{
+"box": [
+1648,
+482,
+1649,
+483
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 107,
+"centre_px": [
+1655.5,
+476.5
+],
+"border": [
+{
+"source": "4_3.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"10,2"
+],
+"heights": [
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+10.075,
+2.022,
+2.803
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 4_3.models (model, cells 10,2, height 1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b26_LavaridgeTown_House_00_hole_1648_482.png",
+"batch": 26,
+"at_1080": {
+"px": 1241.6,
+"py": 357.4,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1235,
+360,
+1238,
+364
+],
+"game": {
+"sub": 2,
+"empty_samples": 53,
+"samples": 80,
+"pixels_half_empty": 14
+},
+"fine": {
+"sub": 6,
+"empty_samples": 483,
+"samples": 720,
+"pixels_half_empty": 13
+}
+}
+},
+{
+"shot": "LavaridgeTown_House_00",
+"kind": "hole",
+"box": [
+1644,
+464,
+1645,
+465
+],
+"gap_px": 1,
+"home": "4_3",
+"samples": [
+{
+"box": [
+1644,
+464,
+1645,
+465
+],
+"samples_per_px": 1,
+"empty_samples": 3,
+"empty_pixels": 3,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 106,
+"centre_px": [
+1651.5,
+458.5
+],
+"border": [
+{
+"source": "4_3.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"10,2"
+],
+"heights": [
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+10.076,
+2.022,
+2.494
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 3 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 4_3.models (model, cells 10,2, height 1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b26_LavaridgeTown_House_00_hole_1644_464.png",
+"batch": 26,
+"at_1080": {
+"px": 1238.6,
+"py": 343.9,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1232,
+347,
+1235,
+350
+],
+"game": {
+"sub": 2,
+"empty_samples": 43,
+"samples": 64,
+"pixels_half_empty": 12
+},
+"fine": {
+"sub": 6,
+"empty_samples": 381,
+"samples": 576,
+"pixels_half_empty": 11
+}
+}
+},
+{
+"shot": "PacifidlogTown_House1_00",
+"kind": "hole",
+"box": [
+1774,
+556,
+1775,
+557
+],
+"gap_px": 1,
+"home": "7_2",
+"samples": [
+{
+"box": [
+1774,
+556,
+1775,
+557
+],
+"samples_per_px": 1,
+"empty_samples": 3,
+"empty_pixels": 3,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 106,
+"centre_px": [
+1781.5,
+550.5
+],
+"border": [
+{
+"source": "7_2.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"10,2",
+"10,3"
+],
+"heights": [
+0.67,
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+10.071,
+2.027,
+3.012
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 3 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 7_2.models (model, cells 10,2 10,3, height 0.67/1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b26_PacifidlogTown_House1_00_hole_1774_556.png",
+"batch": 26,
+"at_1080": {
+"px": 1336.1,
+"py": 412.9,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1329,
+416,
+1333,
+419
+],
+"game": {
+"sub": 2,
+"empty_samples": 49,
+"samples": 80,
+"pixels_half_empty": 13
+},
+"fine": {
+"sub": 6,
+"empty_samples": 443,
+"samples": 720,
+"pixels_half_empty": 13
+}
+}
+},
+{
+"shot": "PacifidlogTown_House1_00",
+"kind": "hole",
+"box": [
+1770,
+542,
+1771,
+543
+],
+"gap_px": 1,
+"home": "7_2",
+"samples": [
+{
+"box": [
+1770,
+542,
+1771,
+543
+],
+"samples_per_px": 1,
+"empty_samples": 3,
+"empty_pixels": 3,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 104,
+"centre_px": [
+1777.5,
+536.5
+],
+"border": [
+{
+"source": "7_2.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"10,2"
+],
+"heights": [
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+10.071,
+2.027,
+2.792
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 3 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 7_2.models (model, cells 10,2, height 1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b26_PacifidlogTown_House1_00_hole_1770_542.png",
+"batch": 26,
+"at_1080": {
+"px": 1333.1,
+"py": 402.3,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1326,
+405,
+1330,
+409
+],
+"game": {
+"sub": 2,
+"empty_samples": 61,
+"samples": 100,
+"pixels_half_empty": 17
+},
+"fine": {
+"sub": 6,
+"empty_samples": 547,
+"samples": 900,
+"pixels_half_empty": 15
+}
+}
+},
+{
+"shot": "VerdanturfTown_BattleTentLobby_00",
+"kind": "hole",
+"box": [
+1942,
+542,
+1943,
+543
+],
+"gap_px": 1,
+"home": "6_0",
+"samples": [
+{
+"box": [
+1942,
+542,
+1943,
+543
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 108,
+"centre_px": [
+1949.5,
+536.5
+],
+"border": [
+{
+"source": "6_0.models",
+"kind": "model",
+"samples": 37,
+"cells": [
+"12,3",
+"12,4"
+],
+"heights": [
+2.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+13.076,
+2.038,
+4.625
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 6_0.models (model, cells 12,3 12,4, height 2).",
+"crop": "/home/claude/qa/geom/crops/res1440/b26_VerdanturfTown_BattleTentLobby_00_hole_1942_542.png",
+"batch": 26,
+"at_1080": {
+"px": 1462.1,
+"py": 402.4,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1455,
+405,
+1459,
+409
+],
+"game": {
+"sub": 2,
+"empty_samples": 64,
+"samples": 100,
+"pixels_half_empty": 17
+},
+"fine": {
+"sub": 6,
+"empty_samples": 575,
+"samples": 900,
+"pixels_half_empty": 16
+}
+}
+},
+{
+"shot": "VerdanturfTown_BattleTentLobby_00",
+"kind": "hole",
+"box": [
+647,
+1063,
+648,
+1064
+],
+"gap_px": 1,
+"home": "6_0",
+"samples": [
+{
+"box": [
+647,
+1063,
+648,
+1064
+],
+"samples_per_px": 1,
+"empty_samples": 2,
+"empty_pixels": 2,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 19,
+"centre_px": [
+649.5,
+1057.5
+],
+"border": [
+{
+"source": "6_0.models",
+"kind": "model",
+"samples": 22,
+"cells": [
+"0,9"
+],
+"heights": [
+0.03
+]
+},
+{
+"source": "6_0.page0",
+"kind": "ground",
+"samples": 20,
+"cells": [
+"1,9"
+],
+"heights": [
+0.0
+]
+}
+],
+"gap": {
+"width": 0.0312,
+"width_512": 16.0,
+"a": {
+"source": "6_0.models",
+"map": "6_0",
+"layer": "models",
+"tri": 248,
+"kind": "model",
+"where": "6_0.models cell 0,9",
+"cell": [
+0.67,
+9.36
+],
+"height": 0.031
+},
+"b": {
+"source": "6_0.page0",
+"map": "6_0",
+"layer": "page0",
+"tri": 463,
+"kind": "ground",
+"where": "6_0.page0 cell 1,9",
+"cell": [
+1.33,
+9.67
+],
+"height": 0.0
+},
+"a_open": true,
+"b_open": true,
+"a_point": [
+1.0,
+0.031,
+9.031
+],
+"b_point": [
+1.0,
+0.0,
+9.031
+],
+"across_line_of_sight": 0.0397,
+"dy": -0.0312,
+"a_point_home": [
+1.0,
+0.031,
+9.031
+],
+"b_point_home": [
+1.0,
+0.0,
+9.031
+]
+},
+"los_point_home": [
+1.005,
+0.029,
+9.611
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 6_0.models (model, cells 0,9, height 0.03); 6_0.page0 (ground, cells 1,9, height 0). The gap is inside map 6_0, between its model and its ground: 6_0.models cell 0,9 (model, triangle 248) and 6_0.page0 cell 1,9 (ground, triangle 463). Their nearest open edges are 0.031 tiles apart (16/512 tile; height difference -0.031), at [1.0, 0.031, 9.031] and [1.0, 0.0, 9.031] (home-map cells x, height, z); across the line of sight through the hole the opening is 0.040 tiles (0.6 texture pixels).",
+"crop": "/home/claude/qa/geom/crops/res1440/b26_VerdanturfTown_BattleTentLobby_00_hole_647_1063.png",
+"batch": 26,
+"at_1080": {
+"px": 487.1,
+"py": 793.1,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+484,
+796,
+487,
+799
+],
+"game": {
+"sub": 2,
+"empty_samples": 15,
+"samples": 64,
+"pixels_half_empty": 5
+},
+"fine": {
+"sub": 6,
+"empty_samples": 142,
+"samples": 576,
+"pixels_half_empty": 4
+}
+}
+},
+{
+"shot": "VerdanturfTown_BattleTentLobby_00",
+"kind": "hole",
+"box": [
+644,
+1075,
+645,
+1076
+],
+"gap_px": 1,
+"home": "6_0",
+"samples": [
+{
+"box": [
+644,
+1075,
+645,
+1076
+],
+"samples_per_px": 1,
+"empty_samples": 2,
+"empty_pixels": 2,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 19,
+"centre_px": [
+645.5,
+1069.5
+],
+"border": [
+{
+"source": "6_0.page0",
+"kind": "ground",
+"samples": 22,
+"cells": [
+"1,9"
+],
+"heights": [
+0.0
+]
+},
+{
+"source": "6_0.models",
+"kind": "model",
+"samples": 20,
+"cells": [
+"0,9"
+],
+"heights": [
+0.03
+]
+}
+],
+"gap": {
+"width": 0.0312,
+"width_512": 16.0,
+"a": {
+"source": "6_0.models",
+"map": "6_0",
+"layer": "models",
+"tri": 248,
+"kind": "model",
+"where": "6_0.models cell 0,9",
+"cell": [
+0.67,
+9.36
+],
+"height": 0.031
+},
+"b": {
+"source": "6_0.page0",
+"map": "6_0",
+"layer": "page0",
+"tri": 463,
+"kind": "ground",
+"where": "6_0.page0 cell 1,9",
+"cell": [
+1.33,
+9.67
+],
+"height": 0.0
+},
+"a_open": true,
+"b_open": true,
+"a_point": [
+1.0,
+0.031,
+9.031
+],
+"b_point": [
+1.0,
+0.0,
+9.031
+],
+"across_line_of_sight": 0.0395,
+"dy": -0.0312,
+"a_point_home": [
+1.0,
+0.031,
+9.031
+],
+"b_point_home": [
+1.0,
+0.0,
+9.031
+]
+},
+"los_point_home": [
+1.0,
+0.031,
+9.75
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 6_0.page0 (ground, cells 1,9, height 0); 6_0.models (model, cells 0,9, height 0.03). The gap is inside map 6_0, between its model and its ground: 6_0.models cell 0,9 (model, triangle 248) and 6_0.page0 cell 1,9 (ground, triangle 463). Their nearest open edges are 0.031 tiles apart (16/512 tile; height difference -0.031), at [1.0, 0.031, 9.031] and [1.0, 0.0, 9.031] (home-map cells x, height, z); across the line of sight through the hole the opening is 0.040 tiles (0.6 texture pixels).",
+"crop": "/home/claude/qa/geom/crops/res1440/b26_VerdanturfTown_BattleTentLobby_00_hole_644_1075.png",
+"batch": 26,
+"at_1080": {
+"px": 484.1,
+"py": 802.1,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+482,
+805,
+485,
+808
+],
+"game": {
+"sub": 2,
+"empty_samples": 16,
+"samples": 64,
+"pixels_half_empty": 6
+},
+"fine": {
+"sub": 6,
+"empty_samples": 143,
+"samples": 576,
+"pixels_half_empty": 4
+}
+}
+},
+{
+"shot": "VerdanturfTown_BattleTentLobby_00",
+"kind": "hole",
+"box": [
+642,
+1082,
+643,
+1083
+],
+"gap_px": 1,
+"home": "6_0",
+"samples": [
+{
+"box": [
+642,
+1082,
+643,
+1083
+],
+"samples_per_px": 1,
+"empty_samples": 2,
+"empty_pixels": 2,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 18,
+"centre_px": [
+644.5,
+1076.5
+],
+"border": [
+{
+"source": "6_0.page0",
+"kind": "ground",
+"samples": 21,
+"cells": [
+"1,9"
+],
+"heights": [
+0.0
+]
+},
+{
+"source": "6_0.models",
+"kind": "model",
+"samples": 21,
+"cells": [
+"0,9"
+],
+"heights": [
+0.03
+]
+}
+],
+"gap": {
+"width": 0.0312,
+"width_512": 16.0,
+"a": {
+"source": "6_0.page0",
+"map": "6_0",
+"layer": "page0",
+"tri": 463,
+"kind": "ground",
+"where": "6_0.page0 cell 1,9",
+"cell": [
+1.33,
+9.67
+],
+"height": 0.0
+},
+"b": {
+"source": "6_0.models",
+"map": "6_0",
+"layer": "models",
+"tri": 248,
+"kind": "model",
+"where": "6_0.models cell 0,9",
+"cell": [
+0.67,
+9.36
+],
+"height": 0.031
+},
+"a_open": true,
+"b_open": true,
+"a_point": [
+1.0,
+0.0,
+10.0
+],
+"b_point": [
+1.0,
+0.031,
+10.0
+],
+"across_line_of_sight": 0.0395,
+"dy": 0.0312,
+"a_point_home": [
+1.0,
+0.0,
+10.0
+],
+"b_point_home": [
+1.0,
+0.031,
+10.0
+]
+},
+"los_point_home": [
+0.997,
+0.001,
+9.803
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 6_0.page0 (ground, cells 1,9, height 0); 6_0.models (model, cells 0,9, height 0.03). The gap is inside map 6_0, between its ground and its model: 6_0.page0 cell 1,9 (ground, triangle 463) and 6_0.models cell 0,9 (model, triangle 248). Their nearest open edges are 0.031 tiles apart (16/512 tile; height difference 0.031), at [1.0, 0.0, 10.0] and [1.0, 0.031, 10.0] (home-map cells x, height, z); across the line of sight through the hole the opening is 0.040 tiles (0.6 texture pixels).",
+"crop": "/home/claude/qa/geom/crops/res1440/b26_VerdanturfTown_BattleTentLobby_00_hole_642_1082.png",
+"batch": 26,
+"at_1080": {
+"px": 483.4,
+"py": 807.3,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+480,
+810,
+484,
+814
+],
+"game": {
+"sub": 2,
+"empty_samples": 20,
+"samples": 100,
+"pixels_half_empty": 7
+},
+"fine": {
+"sub": 6,
+"empty_samples": 179,
+"samples": 900,
+"pixels_half_empty": 5
+}
+}
+},
+{
+"shot": "VerdanturfTown_BattleTentLobby_00",
+"kind": "hole",
+"box": [
+527,
+1095,
+528,
+1096
+],
+"gap_px": 1,
+"home": "6_0",
+"samples": [
+{
+"box": [
+527,
+1095,
+528,
+1096
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 125,
+"centre_px": [
+533.5,
+1102.5
+],
+"border": [
+{
+"source": "6_0.models",
+"kind": "model",
+"samples": 40,
+"cells": [
+"0,9"
+],
+"heights": [
+-0.04,
+-0.02,
+0.03,
+0.67
+]
+}
+],
+"gap": null,
+"los_point_home": [
+0.103,
+-0.013,
+10.083
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 6_0.models (model, cells 0,9, height -0.04/-0.02/0.03/0.67).",
+"crop": "/home/claude/qa/geom/crops/res1440/b26_VerdanturfTown_BattleTentLobby_00_hole_527_1095.png",
+"batch": 26,
+"at_1080": {
+"px": 400.1,
+"py": 826.8,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+394,
+820,
+397,
+823
+],
+"game": {
+"sub": 2,
+"empty_samples": 43,
+"samples": 64,
+"pixels_half_empty": 11
+},
+"fine": {
+"sub": 6,
+"empty_samples": 411,
+"samples": 576,
+"pixels_half_empty": 11
+}
+}
+}
+],
+"gone": [
+{
+"shot": "FallarborTown_BattleTentBattleRoom_00",
+"kind": "hole",
+"box_1080": [
+1393,
+773,
+1399,
+794
+],
+"px_1080": 35,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 114 of the 154 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 5_3.models (model, cells 10,8, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b26_FallarborTown_BattleTentBattleRoom_00_hole_1393_773.png",
+"at_1440": {
+"empty_samples": 378,
+"samples": 559,
+"belt": true,
+"belt_from": "1440",
+"picture_kept": true
+}
+},
+{
+"shot": "FallarborTown_CozmosHouse_00",
+"kind": "hole",
+"box_1080": [
+470,
+521,
+471,
+522
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 5_6.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b26_FallarborTown_CozmosHouse_00_hole_470_521.png"
+},
+{
+"shot": "FallarborTown_CozmosHouse_00",
+"kind": "hole",
+"box_1080": [
+469,
+524,
+470,
+525
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 5_6.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b26_FallarborTown_CozmosHouse_00_hole_469_524.png"
+},
+{
+"shot": "FallarborTown_CozmosHouse_00",
+"kind": "hole",
+"box_1080": [
+468,
+527,
+469,
+528
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 5_6.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b26_FallarborTown_CozmosHouse_00_hole_468_527.png"
+},
+{
+"shot": "FallarborTown_CozmosHouse_00",
+"kind": "hole",
+"box_1080": [
+467,
+530,
+468,
+531
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 5_6.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b26_FallarborTown_CozmosHouse_00_hole_467_530.png"
+},
+{
+"shot": "FallarborTown_CozmosHouse_00",
+"kind": "hole",
+"box_1080": [
+466,
+533,
+467,
+534
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 5_6.models (model, cells 0,6, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b26_FallarborTown_CozmosHouse_00_hole_466_533.png"
+},
+{
+"shot": "FallarborTown_CozmosHouse_00",
+"kind": "hole",
+"box_1080": [
+459,
+553,
+460,
+554
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 5_6.models (model, cells 0,6, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b26_FallarborTown_CozmosHouse_00_hole_459_553.png"
+},
+{
+"shot": "FallarborTown_CozmosHouse_00",
+"kind": "hole",
+"box_1080": [
+458,
+556,
+459,
+557
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 5_6.models (model, cells 0,6, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b26_FallarborTown_CozmosHouse_00_hole_458_556.png"
+},
+{
+"shot": "FallarborTown_CozmosHouse_00",
+"kind": "hole",
+"box_1080": [
+457,
+559,
+458,
+560
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 5_6.models (model, cells 0,6, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b26_FallarborTown_CozmosHouse_00_hole_457_559.png"
+},
+{
+"shot": "FallarborTown_CozmosHouse_00",
+"kind": "hole",
+"box_1080": [
+456,
+562,
+457,
+563
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 5_6.models (model, cells 0,6, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b26_FallarborTown_CozmosHouse_00_hole_456_562.png"
+},
+{
+"shot": "FallarborTown_MoveRelearnersHouse_00",
+"kind": "hole",
+"box_1080": [
+467,
+563,
+468,
+564
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 5_7.models (model, cells 0,5, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b26_FallarborTown_MoveRelearnersHouse_00_hole_467_563.png"
+},
+{
+"shot": "FallarborTown_MoveRelearnersHouse_00",
+"kind": "hole",
+"box_1080": [
+466,
+566,
+467,
+567
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 5_7.models (model, cells 0,5, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b26_FallarborTown_MoveRelearnersHouse_00_hole_466_566.png"
+},
+{
+"shot": "FallarborTown_MoveRelearnersHouse_00",
+"kind": "hole",
+"box_1080": [
+465,
+569,
+466,
+570
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 5_7.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b26_FallarborTown_MoveRelearnersHouse_00_hole_465_569.png"
+},
+{
+"shot": "FallarborTown_MoveRelearnersHouse_00",
+"kind": "hole",
+"box_1080": [
+464,
+572,
+465,
+573
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 5_7.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b26_FallarborTown_MoveRelearnersHouse_00_hole_464_572.png"
+},
+{
+"shot": "FallarborTown_MoveRelearnersHouse_00",
+"kind": "hole",
+"box_1080": [
+463,
+575,
+464,
+576
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 5_7.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b26_FallarborTown_MoveRelearnersHouse_00_hole_463_575.png"
+},
+{
+"shot": "FallarborTown_MoveRelearnersHouse_00",
+"kind": "hole",
+"box_1080": [
+462,
+578,
+463,
+579
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 5_7.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b26_FallarborTown_MoveRelearnersHouse_00_hole_462_578.png"
+},
+{
+"shot": "FallarborTown_MoveRelearnersHouse_00",
+"kind": "hole",
+"box_1080": [
+461,
+581,
+462,
+582
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 5_7.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b26_FallarborTown_MoveRelearnersHouse_00_hole_461_581.png"
+},
+{
+"shot": "FallarborTown_MoveRelearnersHouse_00",
+"kind": "hole",
+"box_1080": [
+460,
+584,
+461,
+585
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 5_7.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b26_FallarborTown_MoveRelearnersHouse_00_hole_460_584.png"
+},
+{
+"shot": "FallarborTown_MoveRelearnersHouse_00",
+"kind": "hole",
+"box_1080": [
+459,
+587,
+460,
+588
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 5_7.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b26_FallarborTown_MoveRelearnersHouse_00_hole_459_587.png"
+},
+{
+"shot": "OldaleTown_House2_00",
+"kind": "hole",
+"box_1080": [
+467,
+563,
+468,
+564
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 2_1.models (model, cells 0,5, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b26_OldaleTown_House2_00_hole_467_563.png"
+},
+{
+"shot": "OldaleTown_House2_00",
+"kind": "hole",
+"box_1080": [
+466,
+566,
+467,
+567
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 2_1.models (model, cells 0,5, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b26_OldaleTown_House2_00_hole_466_566.png"
+},
+{
+"shot": "OldaleTown_House2_00",
+"kind": "hole",
+"box_1080": [
+465,
+569,
+466,
+570
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 2_1.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b26_OldaleTown_House2_00_hole_465_569.png"
+},
+{
+"shot": "OldaleTown_House2_00",
+"kind": "hole",
+"box_1080": [
+464,
+572,
+465,
+573
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 2_1.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b26_OldaleTown_House2_00_hole_464_572.png"
+},
+{
+"shot": "OldaleTown_House2_00",
+"kind": "hole",
+"box_1080": [
+463,
+575,
+464,
+576
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 2_1.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b26_OldaleTown_House2_00_hole_463_575.png"
+},
+{
+"shot": "OldaleTown_House2_00",
+"kind": "hole",
+"box_1080": [
+462,
+578,
+463,
+579
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 2_1.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b26_OldaleTown_House2_00_hole_462_578.png"
+},
+{
+"shot": "OldaleTown_House2_00",
+"kind": "hole",
+"box_1080": [
+461,
+581,
+462,
+582
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 2_1.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b26_OldaleTown_House2_00_hole_461_581.png"
+},
+{
+"shot": "OldaleTown_House2_00",
+"kind": "hole",
+"box_1080": [
+460,
+584,
+461,
+585
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 2_1.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b26_OldaleTown_House2_00_hole_460_584.png"
+},
+{
+"shot": "OldaleTown_House2_00",
+"kind": "hole",
+"box_1080": [
+459,
+587,
+460,
+588
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 2_1.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b26_OldaleTown_House2_00_hole_459_587.png"
+},
+{
+"shot": "VerdanturfTown_FriendshipRatersHouse_00",
+"kind": "hole",
+"box_1080": [
+467,
+563,
+468,
+564
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 6_7.models (model, cells 0,5, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b26_VerdanturfTown_FriendshipRatersHouse_00_hole_467_563.png"
+},
+{
+"shot": "VerdanturfTown_FriendshipRatersHouse_00",
+"kind": "hole",
+"box_1080": [
+466,
+566,
+467,
+567
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 6_7.models (model, cells 0,5, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b26_VerdanturfTown_FriendshipRatersHouse_00_hole_466_566.png"
+},
+{
+"shot": "VerdanturfTown_FriendshipRatersHouse_00",
+"kind": "hole",
+"box_1080": [
+465,
+569,
+466,
+570
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 6_7.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b26_VerdanturfTown_FriendshipRatersHouse_00_hole_465_569.png"
+},
+{
+"shot": "VerdanturfTown_FriendshipRatersHouse_00",
+"kind": "hole",
+"box_1080": [
+464,
+572,
+465,
+573
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 6_7.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b26_VerdanturfTown_FriendshipRatersHouse_00_hole_464_572.png"
+},
+{
+"shot": "VerdanturfTown_FriendshipRatersHouse_00",
+"kind": "hole",
+"box_1080": [
+463,
+575,
+464,
+576
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 6_7.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b26_VerdanturfTown_FriendshipRatersHouse_00_hole_463_575.png"
+},
+{
+"shot": "VerdanturfTown_FriendshipRatersHouse_00",
+"kind": "hole",
+"box_1080": [
+462,
+578,
+463,
+579
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 6_7.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b26_VerdanturfTown_FriendshipRatersHouse_00_hole_462_578.png"
+},
+{
+"shot": "VerdanturfTown_FriendshipRatersHouse_00",
+"kind": "hole",
+"box_1080": [
+461,
+581,
+462,
+582
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 6_7.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b26_VerdanturfTown_FriendshipRatersHouse_00_hole_461_581.png"
+},
+{
+"shot": "VerdanturfTown_FriendshipRatersHouse_00",
+"kind": "hole",
+"box_1080": [
+460,
+584,
+461,
+585
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 6_7.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b26_VerdanturfTown_FriendshipRatersHouse_00_hole_460_584.png"
+},
+{
+"shot": "VerdanturfTown_FriendshipRatersHouse_00",
+"kind": "hole",
+"box_1080": [
+459,
+587,
+460,
+588
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 6_7.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b26_VerdanturfTown_FriendshipRatersHouse_00_hole_459_587.png"
+},
+{
+"shot": "VerdanturfTown_House_00",
+"kind": "hole",
+"box_1080": [
+470,
+521,
+471,
+522
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 6_8.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b26_VerdanturfTown_House_00_hole_470_521.png"
+},
+{
+"shot": "VerdanturfTown_House_00",
+"kind": "hole",
+"box_1080": [
+469,
+524,
+470,
+525
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 6_8.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b26_VerdanturfTown_House_00_hole_469_524.png"
+},
+{
+"shot": "VerdanturfTown_House_00",
+"kind": "hole",
+"box_1080": [
+468,
+527,
+469,
+528
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 6_8.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b26_VerdanturfTown_House_00_hole_468_527.png"
+},
+{
+"shot": "VerdanturfTown_House_00",
+"kind": "hole",
+"box_1080": [
+467,
+530,
+468,
+531
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 6_8.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b26_VerdanturfTown_House_00_hole_467_530.png"
+},
+{
+"shot": "VerdanturfTown_House_00",
+"kind": "hole",
+"box_1080": [
+466,
+533,
+467,
+534
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 6_8.models (model, cells 0,6, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b26_VerdanturfTown_House_00_hole_466_533.png"
+},
+{
+"shot": "VerdanturfTown_House_00",
+"kind": "hole",
+"box_1080": [
+459,
+553,
+460,
+554
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 6_8.models (model, cells 0,6, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b26_VerdanturfTown_House_00_hole_459_553.png"
+},
+{
+"shot": "VerdanturfTown_House_00",
+"kind": "hole",
+"box_1080": [
+458,
+556,
+459,
+557
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 6_8.models (model, cells 0,6, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b26_VerdanturfTown_House_00_hole_458_556.png"
+},
+{
+"shot": "VerdanturfTown_House_00",
+"kind": "hole",
+"box_1080": [
+457,
+559,
+458,
+560
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 6_8.models (model, cells 0,6, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b26_VerdanturfTown_House_00_hole_457_559.png"
+},
+{
+"shot": "VerdanturfTown_House_00",
+"kind": "hole",
+"box_1080": [
+456,
+562,
+457,
+563
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 6_8.models (model, cells 0,6, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b26_VerdanturfTown_House_00_hole_456_562.png"
+}
+],
+"matched": [],
+"notes": [],
+"scale": 1.3333333333333333
+}

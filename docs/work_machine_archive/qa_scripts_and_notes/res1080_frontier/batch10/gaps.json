@@ -1,0 +1,50 @@
+{
+"BattleFrontier_BattlePyramidLobby_00": {
+"magenta": 606626,
+"edge_magenta": 606626,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+303477,
+1091,
+0,
+1920,
+1080
+],
+[
+303149,
+0,
+0,
+829,
+1080
+]
+],
+"version": 3
+},
+"BattleFrontier_BattlePyramidLobby_01": {
+"magenta": 784764,
+"edge_magenta": 784764,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+392558,
+1036,
+0,
+1920,
+1080
+],
+[
+392206,
+0,
+0,
+884,
+1080
+]
+],
+"version": 3
+}
+}

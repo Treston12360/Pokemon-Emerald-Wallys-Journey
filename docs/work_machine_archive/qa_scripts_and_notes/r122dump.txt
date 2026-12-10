@@ -1,0 +1,3 @@
+warp 0 37 22 31
+waitfor free 1500
+wait 60

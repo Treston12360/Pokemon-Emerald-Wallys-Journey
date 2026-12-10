@@ -1,0 +1,32 @@
+wait 200
+press A 3
+wait 120
+press A 3
+wait 120
+press A 3
+wait 200
+press A 3
+wait 300
+press A 3
+wait 560
+warp 24 22 20 30
+waitfor free 1500
+wait 200
+qastill 1
+wait 4
+winshot shots/sum.png
+mvp shots/sum.cam
+wait 20
+fxkey 7
+wait 8
+winshot shots/sum.gap.png
+wait 20
+fxkey 7
+qacam 0 26 0
+wait 4
+winshot shots/suml.png
+fxkey 7
+wait 8
+winshot shots/suml.gap.png
+wait 60
+quit

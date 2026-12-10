@@ -1,0 +1,420 @@
+warp 0 52 23 14
+waitfor free 1500
+wait 240
+winshot shots/Underwater_Route127_00.png
+objcount Underwater_Route127_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route127_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 52 27 15
+waitfor free 1500
+wait 240
+winshot shots/Underwater_Route127_01.png
+objcount Underwater_Route127_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route127_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 52 60 9
+waitfor free 1500
+wait 240
+winshot shots/Underwater_Route127_02.png
+objcount Underwater_Route127_02
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route127_02.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 52 23 20
+waitfor free 1500
+wait 240
+winshot shots/Underwater_Route127_03.png
+objcount Underwater_Route127_03
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route127_03.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 52 29 23
+waitfor free 1500
+wait 240
+winshot shots/Underwater_Route127_04.png
+objcount Underwater_Route127_04
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route127_04.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 52 69 18
+waitfor free 1500
+wait 240
+winshot shots/Underwater_Route127_05.png
+objcount Underwater_Route127_05
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route127_05.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 52 13 38
+waitfor free 1500
+wait 240
+winshot shots/Underwater_Route127_06.png
+objcount Underwater_Route127_06
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route127_06.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 52 38 34
+waitfor free 1500
+wait 240
+winshot shots/Underwater_Route127_07.png
+objcount Underwater_Route127_07
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route127_07.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 52 64 32
+waitfor free 1500
+wait 240
+winshot shots/Underwater_Route127_08.png
+objcount Underwater_Route127_08
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route127_08.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 52 15 46
+waitfor free 1500
+wait 240
+winshot shots/Underwater_Route127_09.png
+objcount Underwater_Route127_09
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route127_09.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 52 39 46
+waitfor free 1500
+wait 240
+winshot shots/Underwater_Route127_10.png
+objcount Underwater_Route127_10
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route127_10.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 52 64 40
+waitfor free 1500
+wait 240
+winshot shots/Underwater_Route127_11.png
+objcount Underwater_Route127_11
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route127_11.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 52 15 59
+waitfor free 1500
+wait 240
+winshot shots/Underwater_Route127_12.png
+objcount Underwater_Route127_12
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route127_12.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 52 39 59
+waitfor free 1500
+wait 240
+winshot shots/Underwater_Route127_13.png
+objcount Underwater_Route127_13
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route127_13.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 52 67 58
+waitfor free 1500
+wait 240
+winshot shots/Underwater_Route127_14.png
+objcount Underwater_Route127_14
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route127_14.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 52 16 66
+waitfor free 1500
+wait 240
+winshot shots/Underwater_Route127_15.png
+objcount Underwater_Route127_15
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route127_15.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 52 36 72
+waitfor free 1500
+wait 240
+winshot shots/Underwater_Route127_16.png
+objcount Underwater_Route127_16
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route127_16.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 52 68 60
+waitfor free 1500
+wait 240
+winshot shots/Underwater_Route127_17.png
+objcount Underwater_Route127_17
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route127_17.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 53 29 2
+waitfor free 1500
+wait 240
+winshot shots/Underwater_Route128_00.png
+objcount Underwater_Route128_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route128_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 53 45 9
+waitfor free 1500
+wait 240
+winshot shots/Underwater_Route128_01.png
+objcount Underwater_Route128_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route128_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 53 65 11
+waitfor free 1500
+wait 240
+winshot shots/Underwater_Route128_02.png
+objcount Underwater_Route128_02
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route128_02.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 53 81 21
+waitfor free 1500
+wait 240
+winshot shots/Underwater_Route128_03.png
+objcount Underwater_Route128_03
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route128_03.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 53 25 21
+waitfor free 1500
+wait 240
+winshot shots/Underwater_Route128_04.png
+objcount Underwater_Route128_04
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route128_04.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 53 47 20
+waitfor free 1500
+wait 240
+winshot shots/Underwater_Route128_05.png
+objcount Underwater_Route128_05
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route128_05.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 53 74 19
+waitfor free 1500
+wait 240
+winshot shots/Underwater_Route128_06.png
+objcount Underwater_Route128_06
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route128_06.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 53 25 23
+waitfor free 1500
+wait 240
+winshot shots/Underwater_Route128_07.png
+objcount Underwater_Route128_07
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route128_07.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 53 45 32
+waitfor free 1500
+wait 240
+winshot shots/Underwater_Route128_08.png
+objcount Underwater_Route128_08
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route128_08.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 53 74 23
+waitfor free 1500
+wait 240
+winshot shots/Underwater_Route128_09.png
+objcount Underwater_Route128_09
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route128_09.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 54 16 12
+waitfor free 1500
+wait 240
+winshot shots/Underwater_Route129_00.png
+objcount Underwater_Route129_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route129_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 54 29 7
+waitfor free 1500
+wait 240
+winshot shots/Underwater_Route129_01.png
+objcount Underwater_Route129_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route129_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 54 45 19
+waitfor free 1500
+wait 240
+winshot shots/Underwater_Route129_02.png
+objcount Underwater_Route129_02
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route129_02.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 54 15 18
+waitfor free 1500
+wait 240
+winshot shots/Underwater_Route129_03.png
+objcount Underwater_Route129_03
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route129_03.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 54 40 19
+waitfor free 1500
+wait 240
+winshot shots/Underwater_Route129_04.png
+objcount Underwater_Route129_04
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route129_04.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 54 39 23
+waitfor free 1500
+wait 240
+winshot shots/Underwater_Route129_05.png
+objcount Underwater_Route129_05
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route129_05.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 54 45 22
+waitfor free 1500
+wait 240
+winshot shots/Underwater_Route129_06.png
+objcount Underwater_Route129_06
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route129_06.gap.png
+wait 40
+fxkey 7
+wait 20

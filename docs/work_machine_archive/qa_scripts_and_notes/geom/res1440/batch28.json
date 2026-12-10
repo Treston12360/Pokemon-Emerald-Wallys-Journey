@@ -1,0 +1,1458 @@
+{
+"batch": 28,
+"version_1080": [
+3
+],
+"pictures_1440": 40,
+"pictures_1080": 40,
+"only_1440": [],
+"only_1080": [],
+"new": [
+{
+"shot": "FortreeCity_DecorationShop_00",
+"kind": "hole",
+"box": [
+1682,
+852,
+1683,
+853
+],
+"gap_px": 1,
+"home": "12_9",
+"samples": [
+{
+"box": [
+1682,
+852,
+1683,
+853
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 107,
+"centre_px": [
+1689.5,
+846.5
+],
+"border": [
+{
+"source": "12_9.page0",
+"kind": "ground",
+"samples": 33,
+"cells": [
+"7,5"
+],
+"heights": [
+0.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+8.068,
+0.018,
+5.736
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 12_9.page0 (ground, cells 7,5, height 0).",
+"crop": "/home/claude/qa/geom/crops/res1440/b28_FortreeCity_DecorationShop_00_hole_1682_852.png",
+"batch": 28,
+"at_1080": {
+"px": 1267.1,
+"py": 634.9,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1260,
+638,
+1264,
+641
+],
+"game": {
+"sub": 2,
+"empty_samples": 51,
+"samples": 80,
+"pixels_half_empty": 13
+},
+"fine": {
+"sub": 6,
+"empty_samples": 454,
+"samples": 720,
+"pixels_half_empty": 12
+}
+}
+},
+{
+"shot": "FortreeCity_DecorationShop_00",
+"kind": "hole",
+"box": [
+1680,
+842,
+1681,
+843
+],
+"gap_px": 1,
+"home": "12_9",
+"samples": [
+{
+"box": [
+1680,
+842,
+1681,
+843
+],
+"samples_per_px": 1,
+"empty_samples": 3,
+"empty_pixels": 3,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 105,
+"centre_px": [
+1687.5,
+836.5
+],
+"border": [
+{
+"source": "12_9.page0",
+"kind": "ground",
+"samples": 34,
+"cells": [
+"7,5"
+],
+"heights": [
+0.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+8.068,
+0.018,
+5.608
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 3 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 12_9.page0 (ground, cells 7,5, height 0).",
+"crop": "/home/claude/qa/geom/crops/res1440/b28_FortreeCity_DecorationShop_00_hole_1680_842.png",
+"batch": 28,
+"at_1080": {
+"px": 1265.6,
+"py": 627.3,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1259,
+630,
+1262,
+634
+],
+"game": {
+"sub": 2,
+"empty_samples": 53,
+"samples": 80,
+"pixels_half_empty": 14
+},
+"fine": {
+"sub": 6,
+"empty_samples": 471,
+"samples": 720,
+"pixels_half_empty": 13
+}
+}
+},
+{
+"shot": "FortreeCity_DecorationShop_00",
+"kind": "hole",
+"box": [
+810,
+642,
+811,
+643
+],
+"gap_px": 1,
+"home": "12_9",
+"samples": [
+{
+"box": [
+810,
+642,
+811,
+643
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 164,
+"centre_px": [
+804.5,
+636.5
+],
+"border": [
+{
+"source": "12_9.page0",
+"kind": "ground",
+"samples": 28,
+"cells": [
+"0,2"
+],
+"heights": [
+0.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+-0.112,
+0.038,
+2.785
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 12_9.page0 (ground, cells 0,2, height 0).",
+"crop": "/home/claude/qa/geom/crops/res1440/b28_FortreeCity_DecorationShop_00_hole_810_642.png",
+"batch": 28,
+"at_1080": {
+"px": 603.3,
+"py": 477.4,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+606,
+480,
+610,
+484
+],
+"game": {
+"sub": 2,
+"empty_samples": 100,
+"samples": 100,
+"pixels_half_empty": 25
+},
+"fine": {
+"sub": 6,
+"empty_samples": 900,
+"samples": 900,
+"pixels_half_empty": 25
+}
+}
+},
+{
+"shot": "LilycoveCity_ContestHall_01",
+"kind": "hole",
+"box": [
+1726,
+364,
+1727,
+365
+],
+"gap_px": 1,
+"home": "13_5",
+"samples": [
+{
+"box": [
+1726,
+364,
+1727,
+365
+],
+"samples_per_px": 1,
+"empty_samples": 0,
+"empty_pixels": 0,
+"box_pixels": 4,
+"verdict": "covered",
+"covering": [
+{
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 9644,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell 40,6",
+"cell": [
+40.67,
+6.67
+],
+"height": 5.0
+}
+]
+},
+{
+"box": [
+1726,
+364,
+1727,
+365
+],
+"samples_per_px": 64,
+"empty_samples": 0,
+"empty_pixels": 0,
+"box_pixels": 4,
+"verdict": "covered",
+"covering": [
+{
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 9644,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell 40,6",
+"cell": [
+40.67,
+6.67
+],
+"height": 5.0
+}
+],
+"fine_sampling": true
+}
+],
+"text": "The mesh dump covers this spot, even at 64 samples a pixel (belt ground, belt (far ground ring) at home-map cell 40,6): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop": "/home/claude/qa/geom/crops/res1440/b28_LilycoveCity_ContestHall_01_hole_1726_364.png",
+"batch": 28
+},
+{
+"shot": "LilycoveCity_CoveLilyMotel_1F_00",
+"kind": "hole",
+"box": [
+1873,
+605,
+1874,
+606
+],
+"gap_px": 1,
+"home": "13_0",
+"samples": [
+{
+"box": [
+1873,
+605,
+1874,
+606
+],
+"samples_per_px": 1,
+"empty_samples": 3,
+"empty_pixels": 3,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 105,
+"centre_px": [
+1880.5,
+599.5
+],
+"border": [
+{
+"source": "13_0.models",
+"kind": "model",
+"samples": 37,
+"cells": [
+"12,4"
+],
+"heights": [
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+12.071,
+2.031,
+4.681
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 3 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 13_0.models (model, cells 12,4, height 1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b28_LilycoveCity_CoveLilyMotel_1F_00_hole_1873_605.png",
+"batch": 28,
+"at_1080": {
+"px": 1410.4,
+"py": 449.6,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1403,
+452,
+1407,
+456
+],
+"game": {
+"sub": 2,
+"empty_samples": 55,
+"samples": 100,
+"pixels_half_empty": 15
+},
+"fine": {
+"sub": 6,
+"empty_samples": 505,
+"samples": 900,
+"pixels_half_empty": 13
+}
+}
+},
+{
+"shot": "LilycoveCity_CoveLilyMotel_2F_00",
+"kind": "hole",
+"box": [
+1873,
+605,
+1874,
+606
+],
+"gap_px": 1,
+"home": "13_1",
+"samples": [
+{
+"box": [
+1873,
+605,
+1874,
+606
+],
+"samples_per_px": 1,
+"empty_samples": 3,
+"empty_pixels": 3,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 105,
+"centre_px": [
+1880.5,
+599.5
+],
+"border": [
+{
+"source": "13_1.models",
+"kind": "model",
+"samples": 37,
+"cells": [
+"12,4"
+],
+"heights": [
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+12.071,
+2.031,
+4.681
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 3 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 13_1.models (model, cells 12,4, height 1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b28_LilycoveCity_CoveLilyMotel_2F_00_hole_1873_605.png",
+"batch": 28,
+"at_1080": {
+"px": 1410.4,
+"py": 449.6,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1403,
+452,
+1407,
+456
+],
+"game": {
+"sub": 2,
+"empty_samples": 55,
+"samples": 100,
+"pixels_half_empty": 15
+},
+"fine": {
+"sub": 6,
+"empty_samples": 505,
+"samples": 900,
+"pixels_half_empty": 13
+}
+}
+},
+{
+"shot": "RustboroCity_Gym_00",
+"kind": "hole",
+"box": [
+1840,
+865,
+1841,
+866
+],
+"gap_px": 1,
+"home": "11_3",
+"samples": [
+{
+"box": [
+1840,
+865,
+1841,
+866
+],
+"samples_per_px": 1,
+"empty_samples": 3,
+"empty_pixels": 3,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 106,
+"centre_px": [
+1847.5,
+859.5
+],
+"border": [
+{
+"source": "11_3.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"11,11",
+"11,12"
+],
+"heights": [
+0.52,
+1.04
+]
+}
+],
+"gap": null,
+"los_point_home": [
+11.077,
+1.59,
+12.028
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 3 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 11_3.models (model, cells 11,11 11,12, height 0.52/1.04).",
+"crop": "/home/claude/qa/geom/crops/res1440/b28_RustboroCity_Gym_00_hole_1840_865.png",
+"batch": 28,
+"at_1080": {
+"px": 1385.6,
+"py": 644.6,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1379,
+647,
+1382,
+651
+],
+"game": {
+"sub": 2,
+"empty_samples": 54,
+"samples": 80,
+"pixels_half_empty": 14
+},
+"fine": {
+"sub": 6,
+"empty_samples": 487,
+"samples": 720,
+"pixels_half_empty": 13
+}
+}
+},
+{
+"shot": "RustboroCity_Gym_00",
+"kind": "hole",
+"box": [
+1834,
+843,
+1835,
+844
+],
+"gap_px": 1,
+"home": "11_3",
+"samples": [
+{
+"box": [
+1834,
+843,
+1835,
+844
+],
+"samples_per_px": 1,
+"empty_samples": 3,
+"empty_pixels": 3,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 106,
+"centre_px": [
+1841.5,
+837.5
+],
+"border": [
+{
+"source": "11_3.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"11,11"
+],
+"heights": [
+1.04
+]
+}
+],
+"gap": null,
+"los_point_home": [
+11.078,
+1.591,
+11.712
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 3 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 11_3.models (model, cells 11,11, height 1.04).",
+"crop": "/home/claude/qa/geom/crops/res1440/b28_RustboroCity_Gym_00_hole_1834_843.png",
+"batch": 28,
+"at_1080": {
+"px": 1381.1,
+"py": 628.1,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1374,
+631,
+1378,
+634
+],
+"game": {
+"sub": 2,
+"empty_samples": 51,
+"samples": 80,
+"pixels_half_empty": 14
+},
+"fine": {
+"sub": 6,
+"empty_samples": 459,
+"samples": 720,
+"pixels_half_empty": 13
+}
+}
+},
+{
+"shot": "RustboroCity_Gym_00",
+"kind": "hole",
+"box": [
+1808,
+747,
+1809,
+748
+],
+"gap_px": 1,
+"home": "11_3",
+"samples": [
+{
+"box": [
+1808,
+747,
+1809,
+748
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 107,
+"centre_px": [
+1815.5,
+741.5
+],
+"border": [
+{
+"source": "11_3.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"11,10"
+],
+"heights": [
+0.52,
+1.04
+]
+}
+],
+"gap": null,
+"los_point_home": [
+11.083,
+1.592,
+10.246
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 11_3.models (model, cells 11,10, height 0.52/1.04).",
+"crop": "/home/claude/qa/geom/crops/res1440/b28_RustboroCity_Gym_00_hole_1808_747.png",
+"batch": 28,
+"at_1080": {
+"px": 1361.6,
+"py": 556.1,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1355,
+559,
+1358,
+562
+],
+"game": {
+"sub": 2,
+"empty_samples": 44,
+"samples": 64,
+"pixels_half_empty": 12
+},
+"fine": {
+"sub": 6,
+"empty_samples": 398,
+"samples": 576,
+"pixels_half_empty": 11
+}
+}
+}
+],
+"gone": [
+{
+"shot": "FortreeCity_DecorationShop_00",
+"kind": "hole",
+"box_1080": [
+592,
+499,
+593,
+501
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 6 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found.",
+"crop_1080": "/home/claude/qa/geom/crops/b28_FortreeCity_DecorationShop_00_hole_592_499.png"
+},
+{
+"shot": "FortreeCity_House1_00",
+"kind": "hole",
+"box_1080": [
+469,
+458,
+470,
+459
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 12_0.models (model, cells 0,3 0,4, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b28_FortreeCity_House1_00_hole_469_458.png"
+},
+{
+"shot": "FortreeCity_House1_00",
+"kind": "hole",
+"box_1080": [
+465,
+469,
+466,
+470
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 12_0.models (model, cells 0,3 0,4, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b28_FortreeCity_House1_00_hole_465_469.png"
+},
+{
+"shot": "FortreeCity_House1_00",
+"kind": "hole",
+"box_1080": [
+461,
+480,
+462,
+481
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 12_0.models (model, cells 0,4, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b28_FortreeCity_House1_00_hole_461_480.png"
+},
+{
+"shot": "FortreeCity_House1_00",
+"kind": "hole",
+"box_1080": [
+460,
+483,
+461,
+484
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 12_0.models (model, cells 0,4, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b28_FortreeCity_House1_00_hole_460_483.png"
+},
+{
+"shot": "FortreeCity_House1_00",
+"kind": "hole",
+"box_1080": [
+456,
+494,
+457,
+495
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 12_0.models (model, cells 0,4, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b28_FortreeCity_House1_00_hole_456_494.png"
+},
+{
+"shot": "FortreeCity_House2_00",
+"kind": "hole",
+"box_1080": [
+469,
+458,
+470,
+459
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 12_5.models (model, cells 0,3 0,4, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b28_FortreeCity_House2_00_hole_469_458.png"
+},
+{
+"shot": "FortreeCity_House2_00",
+"kind": "hole",
+"box_1080": [
+465,
+469,
+466,
+470
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 12_5.models (model, cells 0,3 0,4, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b28_FortreeCity_House2_00_hole_465_469.png"
+},
+{
+"shot": "FortreeCity_House2_00",
+"kind": "hole",
+"box_1080": [
+461,
+480,
+462,
+481
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 12_5.models (model, cells 0,4, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b28_FortreeCity_House2_00_hole_461_480.png"
+},
+{
+"shot": "FortreeCity_House2_00",
+"kind": "hole",
+"box_1080": [
+460,
+483,
+461,
+484
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 12_5.models (model, cells 0,4, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b28_FortreeCity_House2_00_hole_460_483.png"
+},
+{
+"shot": "FortreeCity_House2_00",
+"kind": "hole",
+"box_1080": [
+456,
+494,
+457,
+495
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 12_5.models (model, cells 0,4, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b28_FortreeCity_House2_00_hole_456_494.png"
+},
+{
+"shot": "FortreeCity_House3_00",
+"kind": "hole",
+"box_1080": [
+469,
+458,
+470,
+459
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 12_6.models (model, cells 0,3 0,4, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b28_FortreeCity_House3_00_hole_469_458.png"
+},
+{
+"shot": "FortreeCity_House3_00",
+"kind": "hole",
+"box_1080": [
+465,
+469,
+466,
+470
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 12_6.models (model, cells 0,3 0,4, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b28_FortreeCity_House3_00_hole_465_469.png"
+},
+{
+"shot": "FortreeCity_House3_00",
+"kind": "hole",
+"box_1080": [
+461,
+480,
+462,
+481
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 12_6.models (model, cells 0,4, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b28_FortreeCity_House3_00_hole_461_480.png"
+},
+{
+"shot": "FortreeCity_House3_00",
+"kind": "hole",
+"box_1080": [
+460,
+483,
+461,
+484
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 12_6.models (model, cells 0,4, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b28_FortreeCity_House3_00_hole_460_483.png"
+},
+{
+"shot": "FortreeCity_House3_00",
+"kind": "hole",
+"box_1080": [
+456,
+494,
+457,
+495
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 12_6.models (model, cells 0,4, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b28_FortreeCity_House3_00_hole_456_494.png"
+},
+{
+"shot": "FortreeCity_House4_00",
+"kind": "hole",
+"box_1080": [
+469,
+458,
+470,
+459
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 12_7.models (model, cells 0,3 0,4, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b28_FortreeCity_House4_00_hole_469_458.png"
+},
+{
+"shot": "FortreeCity_House4_00",
+"kind": "hole",
+"box_1080": [
+465,
+469,
+466,
+470
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 12_7.models (model, cells 0,3 0,4, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b28_FortreeCity_House4_00_hole_465_469.png"
+},
+{
+"shot": "FortreeCity_House4_00",
+"kind": "hole",
+"box_1080": [
+461,
+480,
+462,
+481
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 12_7.models (model, cells 0,4, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b28_FortreeCity_House4_00_hole_461_480.png"
+},
+{
+"shot": "FortreeCity_House4_00",
+"kind": "hole",
+"box_1080": [
+460,
+483,
+461,
+484
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 12_7.models (model, cells 0,4, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b28_FortreeCity_House4_00_hole_460_483.png"
+},
+{
+"shot": "FortreeCity_House4_00",
+"kind": "hole",
+"box_1080": [
+456,
+494,
+457,
+495
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 12_7.models (model, cells 0,4, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b28_FortreeCity_House4_00_hole_456_494.png"
+},
+{
+"shot": "FortreeCity_House5_00",
+"kind": "hole",
+"box_1080": [
+469,
+458,
+470,
+459
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 12_8.models (model, cells 0,3 0,4, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b28_FortreeCity_House5_00_hole_469_458.png"
+},
+{
+"shot": "FortreeCity_House5_00",
+"kind": "hole",
+"box_1080": [
+465,
+469,
+466,
+470
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 12_8.models (model, cells 0,3 0,4, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b28_FortreeCity_House5_00_hole_465_469.png"
+},
+{
+"shot": "FortreeCity_House5_00",
+"kind": "hole",
+"box_1080": [
+461,
+480,
+462,
+481
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 12_8.models (model, cells 0,4, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b28_FortreeCity_House5_00_hole_461_480.png"
+},
+{
+"shot": "FortreeCity_House5_00",
+"kind": "hole",
+"box_1080": [
+460,
+483,
+461,
+484
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 12_8.models (model, cells 0,4, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b28_FortreeCity_House5_00_hole_460_483.png"
+},
+{
+"shot": "FortreeCity_House5_00",
+"kind": "hole",
+"box_1080": [
+456,
+494,
+457,
+495
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 12_8.models (model, cells 0,4, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b28_FortreeCity_House5_00_hole_456_494.png"
+},
+{
+"shot": "RustboroCity_DevonCorp_1F_00",
+"kind": "hole",
+"box_1080": [
+565,
+428,
+566,
+429
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 11_0.models (model, cells 2,0 2,1 2,3, height 0.03/1.75).",
+"crop_1080": "/home/claude/qa/geom/crops/b28_RustboroCity_DevonCorp_1F_00_hole_565_428.png"
+},
+{
+"shot": "RustboroCity_DevonCorp_1F_00",
+"kind": "hole",
+"box_1080": [
+554,
+465,
+555,
+466
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 11_0.models (model, cells 2,1 2,2 2,3, height 0.03/1.75).",
+"crop_1080": "/home/claude/qa/geom/crops/b28_RustboroCity_DevonCorp_1F_00_hole_554_465.png"
+},
+{
+"shot": "RustboroCity_DevonCorp_1F_00",
+"kind": "hole",
+"box_1080": [
+550,
+478,
+551,
+479
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 11_0.models (model, cells 1,4 2,2 2,3, height 0.03/1.75).",
+"crop_1080": "/home/claude/qa/geom/crops/b28_RustboroCity_DevonCorp_1F_00_hole_550_478.png"
+},
+{
+"shot": "RustboroCity_Gym_00",
+"kind": "hole",
+"box_1080": [
+1316,
+412,
+1317,
+414
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 6 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 11_3.models (model, cells 11,6, height 1.04).",
+"crop_1080": "/home/claude/qa/geom/crops/b28_RustboroCity_Gym_00_hole_1316_412.png"
+},
+{
+"shot": "RustboroCity_Gym_00",
+"kind": "hole",
+"box_1080": [
+1294,
+331,
+1295,
+333
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 6 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 11_3.models (model, cells 11,4, height 0.52/1.04).",
+"crop_1080": "/home/claude/qa/geom/crops/b28_RustboroCity_Gym_00_hole_1294_331.png"
+},
+{
+"shot": "RustboroCity_Gym_00",
+"kind": "hole",
+"box_1080": [
+1363,
+586,
+1364,
+587
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 11_3.models (model, cells 11,10, height 1.04).",
+"crop_1080": "/home/claude/qa/geom/crops/b28_RustboroCity_Gym_00_hole_1363_586.png"
+},
+{
+"shot": "RustboroCity_Gym_00",
+"kind": "hole",
+"box_1080": [
+1309,
+387,
+1310,
+388
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 11_3.models (model, cells 11,5 11,6, height 0.52/1.04).",
+"crop_1080": "/home/claude/qa/geom/crops/b28_RustboroCity_Gym_00_hole_1309_387.png"
+},
+{
+"shot": "RustboroCity_Gym_00",
+"kind": "hole",
+"box_1080": [
+1296,
+339,
+1297,
+340
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 11_3.models (model, cells 11,4, height 1.04).",
+"crop_1080": "/home/claude/qa/geom/crops/b28_RustboroCity_Gym_00_hole_1296_339.png"
+},
+{
+"shot": "RustboroCity_Gym_00",
+"kind": "hole",
+"box_1080": [
+1288,
+310,
+1289,
+311
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 11_3.models (model, cells 11,3 11,4, height 1.04).",
+"crop_1080": "/home/claude/qa/geom/crops/b28_RustboroCity_Gym_00_hole_1288_310.png"
+},
+{
+"shot": "RustboroCity_Gym_00",
+"kind": "hole",
+"box_1080": [
+1284,
+295,
+1285,
+296
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 11_3.models (model, cells 10,3 11,3, height 0.48/0.52/1.04).",
+"crop_1080": "/home/claude/qa/geom/crops/b28_RustboroCity_Gym_00_hole_1284_295.png"
+},
+{
+"shot": "RustboroCity_Gym_01",
+"kind": "hole",
+"box_1080": [
+1316,
+412,
+1317,
+414
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 6 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 11_3.models (model, cells 11,10, height 1.04).",
+"crop_1080": "/home/claude/qa/geom/crops/b28_RustboroCity_Gym_01_hole_1316_412.png"
+},
+{
+"shot": "RustboroCity_Gym_01",
+"kind": "hole",
+"box_1080": [
+1363,
+586,
+1364,
+587
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 11_3.models (model, cells 11,14, height 1.04).",
+"crop_1080": "/home/claude/qa/geom/crops/b28_RustboroCity_Gym_01_hole_1363_586.png"
+},
+{
+"shot": "RustboroCity_Gym_01",
+"kind": "hole",
+"box_1080": [
+1360,
+575,
+1361,
+576
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 11_3.models (model, cells 11,14, height 1.04).",
+"crop_1080": "/home/claude/qa/geom/crops/b28_RustboroCity_Gym_01_hole_1360_575.png"
+},
+{
+"shot": "RustboroCity_Gym_01",
+"kind": "hole",
+"box_1080": [
+1325,
+446,
+1326,
+447
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 11_3.models (model, cells 11,11, height 1.04).",
+"crop_1080": "/home/claude/qa/geom/crops/b28_RustboroCity_Gym_01_hole_1325_446.png"
+},
+{
+"shot": "RustboroCity_Gym_01",
+"kind": "hole",
+"box_1080": [
+1319,
+424,
+1320,
+425
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 11_3.models (model, cells 11,10 11,11, height 0.52/1.04).",
+"crop_1080": "/home/claude/qa/geom/crops/b28_RustboroCity_Gym_01_hole_1319_424.png"
+},
+{
+"shot": "RustboroCity_Gym_01",
+"kind": "hole",
+"box_1080": [
+1296,
+339,
+1297,
+340
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 11_3.models (model, cells 11,8, height 1.04).",
+"crop_1080": "/home/claude/qa/geom/crops/b28_RustboroCity_Gym_01_hole_1296_339.png"
+},
+{
+"shot": "RustboroCity_Gym_01",
+"kind": "hole",
+"box_1080": [
+1288,
+310,
+1289,
+311
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 11_3.models (model, cells 11,7 11,8, height 1.04).",
+"crop_1080": "/home/claude/qa/geom/crops/b28_RustboroCity_Gym_01_hole_1288_310.png"
+},
+{
+"shot": "RustboroCity_Gym_01",
+"kind": "hole",
+"box_1080": [
+1284,
+295,
+1285,
+296
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 11_3.models (model, cells 11,6 11,7, height 0.52/1.04).",
+"crop_1080": "/home/claude/qa/geom/crops/b28_RustboroCity_Gym_01_hole_1284_295.png"
+}
+],
+"matched": [
+{
+"shot": "FortreeCity_DecorationShop_00",
+"kind": "hole",
+"box": [
+798,
+648,
+800,
+650
+],
+"px": 3,
+"px_1080": [
+4,
+3
+]
+},
+{
+"shot": "LilycoveCity_ContestHall_01",
+"kind": "hole",
+"box": [
+1738,
+406,
+1739,
+407
+],
+"px": 1,
+"px_1080": [
+1,
+1
+]
+},
+{
+"shot": "LilycoveCity_ContestHall_01",
+"kind": "hole",
+"box": [
+1734,
+392,
+1735,
+393
+],
+"px": 1,
+"px_1080": [
+1,
+1
+]
+},
+{
+"shot": "LilycoveCity_ContestHall_01",
+"kind": "hole",
+"box": [
+1730,
+378,
+1731,
+379
+],
+"px": 1,
+"px_1080": [
+1
+]
+},
+{
+"shot": "RustboroCity_DevonCorp_1F_00",
+"kind": "hole",
+"box": [
+1638,
+516,
+1639,
+517
+],
+"px": 1,
+"px_1080": [
+2
+]
+},
+{
+"shot": "RustboroCity_Gym_00",
+"kind": "hole",
+"box": [
+1708,
+379,
+1709,
+380
+],
+"px": 1,
+"px_1080": [
+1
+]
+},
+{
+"shot": "RustboroCity_Gym_01",
+"kind": "hole",
+"box": [
+1808,
+747,
+1809,
+748
+],
+"px": 1,
+"px_1080": [
+1
+]
+},
+{
+"shot": "RustboroCity_Gym_01",
+"kind": "hole",
+"box": [
+1790,
+681,
+1791,
+682
+],
+"px": 1,
+"px_1080": [
+1
+]
+}
+],
+"notes": [],
+"scale": 1.3333333333333333
+}

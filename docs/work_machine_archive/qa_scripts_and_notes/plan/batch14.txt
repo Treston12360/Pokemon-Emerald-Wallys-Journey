@@ -1,0 +1,480 @@
+warp 0 55 13 7
+waitfor free 1500
+wait 240
+winshot shots/Underwater_Route105_00.png
+objcount Underwater_Route105_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route105_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 55 14 9
+waitfor free 1500
+wait 240
+winshot shots/Underwater_Route105_01.png
+objcount Underwater_Route105_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route105_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 55 10 22
+waitfor free 1500
+wait 240
+winshot shots/Underwater_Route105_02.png
+objcount Underwater_Route105_02
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route105_02.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 55 14 26
+waitfor free 1500
+wait 240
+winshot shots/Underwater_Route105_03.png
+objcount Underwater_Route105_03
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route105_03.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 55 15 33
+waitfor free 1500
+wait 240
+winshot shots/Underwater_Route105_04.png
+objcount Underwater_Route105_04
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route105_04.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 55 18 33
+waitfor free 1500
+wait 240
+winshot shots/Underwater_Route105_05.png
+objcount Underwater_Route105_05
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route105_05.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 55 19 52
+waitfor free 1500
+wait 240
+winshot shots/Underwater_Route105_06.png
+objcount Underwater_Route105_06
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route105_06.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 55 23 52
+waitfor free 1500
+wait 240
+winshot shots/Underwater_Route105_07.png
+objcount Underwater_Route105_07
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route105_07.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 55 18 55
+waitfor free 1500
+wait 240
+winshot shots/Underwater_Route105_08.png
+objcount Underwater_Route105_08
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route105_08.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 55 23 59
+waitfor free 1500
+wait 240
+winshot shots/Underwater_Route105_09.png
+objcount Underwater_Route105_09
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route105_09.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 55 17 69
+waitfor free 1500
+wait 240
+winshot shots/Underwater_Route105_10.png
+objcount Underwater_Route105_10
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route105_10.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 55 21 70
+waitfor free 1500
+wait 240
+winshot shots/Underwater_Route105_11.png
+objcount Underwater_Route105_11
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route105_11.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 56 15 11
+waitfor free 1500
+wait 240
+winshot shots/Underwater_Route125_00.png
+objcount Underwater_Route125_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route125_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 56 24 11
+waitfor free 1500
+wait 240
+winshot shots/Underwater_Route125_01.png
+objcount Underwater_Route125_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route125_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 56 69 7
+waitfor free 1500
+wait 240
+winshot shots/Underwater_Route125_02.png
+objcount Underwater_Route125_02
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route125_02.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 56 15 18
+waitfor free 1500
+wait 240
+winshot shots/Underwater_Route125_03.png
+objcount Underwater_Route125_03
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route125_03.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 56 51 19
+waitfor free 1500
+wait 240
+winshot shots/Underwater_Route125_04.png
+objcount Underwater_Route125_04
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route125_04.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 56 69 19
+waitfor free 1500
+wait 240
+winshot shots/Underwater_Route125_05.png
+objcount Underwater_Route125_05
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route125_05.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 56 12 20
+waitfor free 1500
+wait 240
+winshot shots/Underwater_Route125_06.png
+objcount Underwater_Route125_06
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route125_06.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 56 43 32
+waitfor free 1500
+wait 240
+winshot shots/Underwater_Route125_07.png
+objcount Underwater_Route125_07
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route125_07.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 56 59 32
+waitfor free 1500
+wait 240
+winshot shots/Underwater_Route125_08.png
+objcount Underwater_Route125_08
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_Route125_08.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 0 15 7
+waitfor free 1500
+wait 240
+winshot shots/MeteorFalls_1F_1R_00.png
+objcount MeteorFalls_1F_1R_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/MeteorFalls_1F_1R_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 0 14 21
+waitfor free 1500
+wait 240
+winshot shots/MeteorFalls_1F_1R_01.png
+objcount MeteorFalls_1F_1R_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/MeteorFalls_1F_1R_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 0 15 34
+waitfor free 1500
+wait 240
+winshot shots/MeteorFalls_1F_1R_02.png
+objcount MeteorFalls_1F_1R_02
+wait 40
+fxkey 7
+wait 8
+winshot shots/MeteorFalls_1F_1R_02.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 1 15 6
+waitfor free 1500
+wait 240
+winshot shots/MeteorFalls_1F_2R_00.png
+objcount MeteorFalls_1F_2R_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/MeteorFalls_1F_2R_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 1 15 24
+waitfor free 1500
+wait 240
+winshot shots/MeteorFalls_1F_2R_01.png
+objcount MeteorFalls_1F_2R_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/MeteorFalls_1F_2R_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 2 14 7
+waitfor free 1500
+wait 240
+winshot shots/MeteorFalls_B1F_1R_00.png
+objcount MeteorFalls_B1F_1R_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/MeteorFalls_B1F_1R_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 2 14 19
+waitfor free 1500
+wait 240
+winshot shots/MeteorFalls_B1F_1R_01.png
+objcount MeteorFalls_B1F_1R_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/MeteorFalls_B1F_1R_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 2 16 30
+waitfor free 1500
+wait 240
+winshot shots/MeteorFalls_B1F_1R_02.png
+objcount MeteorFalls_B1F_1R_02
+wait 40
+fxkey 7
+wait 8
+winshot shots/MeteorFalls_B1F_1R_02.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 3 5 7
+waitfor free 1500
+wait 240
+winshot shots/MeteorFalls_B1F_2R_00.png
+objcount MeteorFalls_B1F_2R_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/MeteorFalls_B1F_2R_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 3 5 10
+waitfor free 1500
+wait 240
+winshot shots/MeteorFalls_B1F_2R_01.png
+objcount MeteorFalls_B1F_2R_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/MeteorFalls_B1F_2R_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 4 15 5
+waitfor free 1500
+wait 240
+winshot shots/RusturfTunnel_00.png
+objcount RusturfTunnel_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/RusturfTunnel_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 4 20 5
+waitfor free 1500
+wait 240
+winshot shots/RusturfTunnel_01.png
+objcount RusturfTunnel_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/RusturfTunnel_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 4 17 18
+waitfor free 1500
+wait 240
+winshot shots/RusturfTunnel_02.png
+objcount RusturfTunnel_02
+wait 40
+fxkey 7
+wait 8
+winshot shots/RusturfTunnel_02.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 4 20 16
+waitfor free 1500
+wait 240
+winshot shots/RusturfTunnel_03.png
+objcount RusturfTunnel_03
+wait 40
+fxkey 7
+wait 8
+winshot shots/RusturfTunnel_03.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 5 10 5
+waitfor free 1500
+wait 240
+winshot shots/Underwater_SootopolisCity_00.png
+objcount Underwater_SootopolisCity_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_SootopolisCity_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 6 8 7
+waitfor free 1500
+wait 240
+winshot shots/DesertRuins_00.png
+objcount DesertRuins_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/DesertRuins_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 6 8 25
+waitfor free 1500
+wait 240
+winshot shots/DesertRuins_01.png
+objcount DesertRuins_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/DesertRuins_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 7 15 5
+waitfor free 1500
+wait 240
+winshot shots/GraniteCave_1F_00.png
+objcount GraniteCave_1F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/GraniteCave_1F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 7 26 7
+waitfor free 1500
+wait 240
+winshot shots/GraniteCave_1F_01.png
+objcount GraniteCave_1F_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/GraniteCave_1F_01.gap.png
+wait 40
+fxkey 7
+wait 20

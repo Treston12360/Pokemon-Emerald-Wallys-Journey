@@ -1,0 +1,19 @@
+{
+"BattleFrontier_BattleFactoryPreBattleRoom_00": {
+"magenta": 898934,
+"edge_magenta": 898934,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+898934,
+0,
+0,
+2560,
+807
+]
+],
+"version": 3
+}
+}

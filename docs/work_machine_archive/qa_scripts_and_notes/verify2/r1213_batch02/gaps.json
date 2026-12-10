@@ -1,0 +1,498 @@
+{
+"CaveOfOrigin_1F_c": {
+"magenta": 800782,
+"edge_magenta": 800782,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+800782,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"CaveOfOrigin_B1F_c": {
+"magenta": 1015687,
+"edge_magenta": 1015687,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+1015687,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"CaveOfOrigin_Entrance_c": {
+"magenta": 1013033,
+"edge_magenta": 1013033,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+1013033,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"DesertRuins_c": {
+"magenta": 1387138,
+"edge_magenta": 1387136,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+1387136,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"FieryPath_c": {
+"magenta": 220684,
+"edge_magenta": 220683,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+127114,
+920,
+0,
+1920,
+551
+],
+[
+93569,
+0,
+0,
+739,
+398
+]
+],
+"version": 3
+},
+"GraniteCave_1F_c": {
+"magenta": 972031,
+"edge_magenta": 971970,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+596190,
+77,
+0,
+1882,
+672
+],
+[
+375780,
+109,
+849,
+1813,
+1080
+]
+],
+"version": 3
+},
+"GraniteCave_B1F_c": {
+"magenta": 594345,
+"edge_magenta": 594163,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+594163,
+36,
+0,
+1865,
+828
+]
+],
+"version": 3
+},
+"GraniteCave_B2F_c": {
+"magenta": 763732,
+"edge_magenta": 761849,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+386974,
+56,
+857,
+1865,
+1080
+],
+[
+374875,
+0,
+0,
+1920,
+679
+]
+],
+"version": 3
+},
+"GraniteCave_StevensRoom_c": {
+"magenta": 1402544,
+"edge_magenta": 1402544,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+1402544,
+7,
+0,
+1913,
+1080
+]
+],
+"version": 3
+},
+"JaggedPass_c": {
+"magenta": 0,
+"edge_magenta": 0,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [],
+"version": 3
+},
+"MeteorFalls_B1F_2R_c": {
+"magenta": 1427347,
+"edge_magenta": 1427347,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+1427347,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"MtChimney_c": {
+"magenta": 0,
+"edge_magenta": 0,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [],
+"version": 3
+},
+"MtPyre_Exterior_c": {
+"magenta": 0,
+"edge_magenta": 0,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [],
+"version": 3
+},
+"MtPyre_Summit_c": {
+"magenta": 0,
+"edge_magenta": 0,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [],
+"version": 3
+},
+"PetalburgWoods_c": {
+"magenta": 0,
+"edge_magenta": 0,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [],
+"version": 3
+},
+"RusturfTunnel_c": {
+"magenta": 388109,
+"edge_magenta": 388107,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+264951,
+0,
+0,
+1920,
+656
+],
+[
+123156,
+0,
+1003,
+1920,
+1080
+]
+],
+"version": 3
+},
+"SeafloorCavern_Entrance_c": {
+"magenta": 1136818,
+"edge_magenta": 1136818,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+1136818,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"SeafloorCavern_Room1_c": {
+"magenta": 1149387,
+"edge_magenta": 1149344,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+1149344,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"SeafloorCavern_Room2_c": {
+"magenta": 1480673,
+"edge_magenta": 1480458,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+1480458,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"SeafloorCavern_Room3_c": {
+"magenta": 1393323,
+"edge_magenta": 1393323,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+1393323,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"SeafloorCavern_Room4_c": {
+"magenta": 1352438,
+"edge_magenta": 1352436,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+1352436,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"SeafloorCavern_Room5_c": {
+"magenta": 952689,
+"edge_magenta": 952676,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+952676,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"SeafloorCavern_Room6_c": {
+"magenta": 1181323,
+"edge_magenta": 1181286,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+1181286,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"SeafloorCavern_Room7_c": {
+"magenta": 1191374,
+"edge_magenta": 1191210,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+1191210,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"SeafloorCavern_Room8_c": {
+"magenta": 1613957,
+"edge_magenta": 1613946,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+1613946,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"SeafloorCavern_Room9_c": {
+"magenta": 352452,
+"edge_magenta": 352452,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+176625,
+0,
+0,
+444,
+798
+],
+[
+175827,
+1475,
+0,
+1920,
+791
+]
+],
+"version": 3
+},
+"Underwater_SeafloorCavern_c": {
+"magenta": 0,
+"edge_magenta": 0,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [],
+"version": 3
+},
+"Underwater_SootopolisCity_c": {
+"magenta": 0,
+"edge_magenta": 0,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [],
+"version": 3
+},
+"VictoryRoad_1F_c": {
+"magenta": 132391,
+"edge_magenta": 132391,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+129420,
+1521,
+0,
+1920,
+652
+],
+[
+2971,
+6,
+0,
+1506,
+2
+]
+],
+"version": 3
+},
+"VictoryRoad_B1F_c": {
+"magenta": 571428,
+"edge_magenta": 571428,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+571428,
+0,
+0,
+1920,
+892
+]
+],
+"version": 3
+}
+}

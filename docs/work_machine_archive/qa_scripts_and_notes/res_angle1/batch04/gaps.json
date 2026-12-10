@@ -1,0 +1,608 @@
+{
+"AlteringCave_c": {
+"magenta": 766528,
+"edge_magenta": 766350,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+416564,
+0,
+0,
+1920,
+586
+],
+[
+349786,
+0,
+838,
+1920,
+1080
+]
+],
+"version": 3
+},
+"ArtisanCave_1F_c": {
+"magenta": 1203352,
+"edge_magenta": 1203232,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+1203232,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"ArtisanCave_B1F_c": {
+"magenta": 276816,
+"edge_magenta": 276816,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+276813,
+0,
+0,
+1920,
+803
+],
+[
+3,
+0,
+804,
+3,
+805
+]
+],
+"version": 3
+},
+"DesertUnderpass_c": {
+"magenta": 516362,
+"edge_magenta": 516360,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+516360,
+0,
+0,
+1920,
+368
+]
+],
+"version": 3
+},
+"MagmaHideout_1F_c": {
+"magenta": 226079,
+"edge_magenta": 226079,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+133129,
+1219,
+0,
+1920,
+452
+],
+[
+92950,
+0,
+0,
+778,
+284
+]
+],
+"version": 3
+},
+"MagmaHideout_2F_1R_c": {
+"magenta": 291465,
+"edge_magenta": 291465,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+161043,
+1126,
+0,
+1920,
+534
+],
+[
+130422,
+0,
+0,
+794,
+414
+]
+],
+"version": 3
+},
+"MagmaHideout_2F_2R_c": {
+"magenta": 455682,
+"edge_magenta": 455663,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+173527,
+995,
+0,
+1920,
+534
+],
+[
+97621,
+0,
+0,
+997,
+144
+],
+[
+93063,
+1068,
+940,
+1920,
+1080
+],
+[
+91452,
+0,
+950,
+852,
+1080
+]
+],
+"version": 3
+},
+"MagmaHideout_2F_3R_c": {
+"magenta": 670458,
+"edge_magenta": 669355,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+397270,
+0,
+0,
+1920,
+509
+],
+[
+272085,
+0,
+887,
+1920,
+1080
+]
+],
+"version": 3
+},
+"MagmaHideout_3F_1R_c": {
+"magenta": 592096,
+"edge_magenta": 591957,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+591957,
+0,
+0,
+1920,
+753
+]
+],
+"version": 3
+},
+"MagmaHideout_3F_2R_c": {
+"magenta": 960555,
+"edge_magenta": 960550,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+960550,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"MagmaHideout_3F_3R_c": {
+"magenta": 669539,
+"edge_magenta": 669336,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+377174,
+0,
+0,
+1920,
+578
+],
+[
+151640,
+946,
+850,
+1920,
+1080
+],
+[
+140522,
+0,
+859,
+935,
+1080
+]
+],
+"version": 3
+},
+"MagmaHideout_4F_c": {
+"magenta": 588646,
+"edge_magenta": 588520,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+284464,
+0,
+0,
+1920,
+587
+],
+[
+161139,
+1059,
+838,
+1920,
+1080
+],
+[
+142917,
+0,
+857,
+861,
+1080
+]
+],
+"version": 3
+},
+"MarineCave_End_c": {
+"magenta": 688827,
+"edge_magenta": 688827,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+688827,
+0,
+0,
+1920,
+841
+]
+],
+"version": 3
+},
+"MarineCave_Entrance_c": {
+"magenta": 1169157,
+"edge_magenta": 1169056,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+1169056,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"MeteorFalls_StevensCave_c": {
+"magenta": 617786,
+"edge_magenta": 617777,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+334581,
+0,
+0,
+1920,
+666
+],
+[
+283196,
+0,
+838,
+1920,
+1080
+]
+],
+"version": 3
+},
+"MirageTower_1F_c": {
+"magenta": 730689,
+"edge_magenta": 730689,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+730689,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"MirageTower_2F_c": {
+"magenta": 744409,
+"edge_magenta": 744409,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+744409,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"MirageTower_3F_c": {
+"magenta": 725982,
+"edge_magenta": 725982,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+725982,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"MirageTower_4F_c": {
+"magenta": 1181485,
+"edge_magenta": 1181485,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+1181485,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"ShoalCave_LowTideIceRoom_c": {
+"magenta": 606729,
+"edge_magenta": 606729,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+322473,
+0,
+0,
+544,
+1080
+],
+[
+284256,
+1402,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"SkyPillar_1F_c": {
+"magenta": 1010646,
+"edge_magenta": 1010513,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+1010513,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"SkyPillar_2F_c": {
+"magenta": 1013505,
+"edge_magenta": 1013380,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+1013380,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"SkyPillar_3F_c": {
+"magenta": 1014168,
+"edge_magenta": 1014120,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+1014120,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"SkyPillar_4F_c": {
+"magenta": 870715,
+"edge_magenta": 870667,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+870241,
+0,
+0,
+1920,
+1080
+],
+[
+312,
+0,
+143,
+6,
+195
+],
+[
+114,
+0,
+72,
+6,
+91
+]
+],
+"version": 3
+},
+"SkyPillar_5F_c": {
+"magenta": 947297,
+"edge_magenta": 947297,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+947297,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"SkyPillar_Outside_c": {
+"magenta": 901,
+"edge_magenta": 0,
+"holes": [
+[
+901,
+1811,
+799,
+1853,
+841
+]
+],
+"hole_count": 1,
+"hole_px": 901,
+"edge_areas": [],
+"version": 3
+},
+"SkyPillar_Top_c": {
+"magenta": 0,
+"edge_magenta": 0,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [],
+"version": 3
+},
+"TerraCave_End_c": {
+"magenta": 669667,
+"edge_magenta": 669665,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+669665,
+0,
+0,
+1920,
+837
+]
+],
+"version": 3
+},
+"TerraCave_Entrance_c": {
+"magenta": 1169862,
+"edge_magenta": 1169820,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+1169820,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"Underwater_MarineCave_c": {
+"magenta": 0,
+"edge_magenta": 0,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [],
+"version": 3
+}
+}

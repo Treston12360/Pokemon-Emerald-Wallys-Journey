@@ -1,0 +1,432 @@
+warp 0 43 14 6
+waitfor free 1500
+wait 240
+winshot shots/Route128_00.png
+objcount Route128_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route128_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 43 45 7
+waitfor free 1500
+wait 240
+winshot shots/Route128_01.png
+objcount Route128_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route128_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 43 74 7
+waitfor free 1500
+wait 240
+winshot shots/Route128_02.png
+objcount Route128_02
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route128_02.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 43 104 7
+waitfor free 1500
+wait 240
+winshot shots/Route128_03.png
+objcount Route128_03
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route128_03.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 43 15 19
+waitfor free 1500
+wait 240
+winshot shots/Route128_04.png
+objcount Route128_04
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route128_04.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 43 45 19
+waitfor free 1500
+wait 240
+winshot shots/Route128_05.png
+objcount Route128_05
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route128_05.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 43 74 19
+waitfor free 1500
+wait 240
+winshot shots/Route128_06.png
+objcount Route128_06
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route128_06.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 43 104 19
+waitfor free 1500
+wait 240
+winshot shots/Route128_07.png
+objcount Route128_07
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route128_07.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 43 15 32
+waitfor free 1500
+wait 240
+winshot shots/Route128_08.png
+objcount Route128_08
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route128_08.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 43 45 32
+waitfor free 1500
+wait 240
+winshot shots/Route128_09.png
+objcount Route128_09
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route128_09.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 43 75 33
+waitfor free 1500
+wait 240
+winshot shots/Route128_10.png
+objcount Route128_10
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route128_10.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 43 104 32
+waitfor free 1500
+wait 240
+winshot shots/Route128_11.png
+objcount Route128_11
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route128_11.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 44 14 7
+waitfor free 1500
+wait 240
+winshot shots/Route129_00.png
+objcount Route129_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route129_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 44 39 7
+waitfor free 1500
+wait 240
+winshot shots/Route129_01.png
+objcount Route129_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route129_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 44 64 7
+waitfor free 1500
+wait 240
+winshot shots/Route129_02.png
+objcount Route129_02
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route129_02.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 44 15 19
+waitfor free 1500
+wait 240
+winshot shots/Route129_03.png
+objcount Route129_03
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route129_03.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 44 39 19
+waitfor free 1500
+wait 240
+winshot shots/Route129_04.png
+objcount Route129_04
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route129_04.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 44 64 19
+waitfor free 1500
+wait 240
+winshot shots/Route129_05.png
+objcount Route129_05
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route129_05.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 44 15 31
+waitfor free 1500
+wait 240
+winshot shots/Route129_06.png
+objcount Route129_06
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route129_06.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 44 39 32
+waitfor free 1500
+wait 240
+winshot shots/Route129_07.png
+objcount Route129_07
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route129_07.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 44 64 32
+waitfor free 1500
+wait 240
+winshot shots/Route129_08.png
+objcount Route129_08
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route129_08.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 45 15 7
+waitfor free 1500
+wait 240
+winshot shots/Route130_00.png
+objcount Route130_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route130_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 45 39 7
+waitfor free 1500
+wait 240
+winshot shots/Route130_01.png
+objcount Route130_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route130_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 45 64 7
+waitfor free 1500
+wait 240
+winshot shots/Route130_02.png
+objcount Route130_02
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route130_02.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 45 15 18
+waitfor free 1500
+wait 240
+winshot shots/Route130_03.png
+objcount Route130_03
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route130_03.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 45 39 19
+waitfor free 1500
+wait 240
+winshot shots/Route130_04.png
+objcount Route130_04
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route130_04.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 45 64 19
+waitfor free 1500
+wait 240
+winshot shots/Route130_05.png
+objcount Route130_05
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route130_05.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 45 15 32
+waitfor free 1500
+wait 240
+winshot shots/Route130_06.png
+objcount Route130_06
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route130_06.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 45 39 32
+waitfor free 1500
+wait 240
+winshot shots/Route130_07.png
+objcount Route130_07
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route130_07.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 45 64 31
+waitfor free 1500
+wait 240
+winshot shots/Route130_08.png
+objcount Route130_08
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route130_08.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 46 15 7
+waitfor free 1500
+wait 240
+winshot shots/Route131_00.png
+objcount Route131_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route131_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 46 44 7
+waitfor free 1500
+wait 240
+winshot shots/Route131_01.png
+objcount Route131_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route131_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 46 15 19
+waitfor free 1500
+wait 240
+winshot shots/Route131_02.png
+objcount Route131_02
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route131_02.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 46 44 18
+waitfor free 1500
+wait 240
+winshot shots/Route131_03.png
+objcount Route131_03
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route131_03.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 46 15 31
+waitfor free 1500
+wait 240
+winshot shots/Route131_04.png
+objcount Route131_04
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route131_04.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 46 43 32
+waitfor free 1500
+wait 240
+winshot shots/Route131_05.png
+objcount Route131_05
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route131_05.gap.png
+wait 40
+fxkey 7
+wait 20

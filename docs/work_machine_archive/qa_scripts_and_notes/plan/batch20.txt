@@ -1,0 +1,480 @@
+warp 24 91 15 6
+waitfor free 1500
+wait 240
+winshot shots/MagmaHideout_4F_00.png
+objcount MagmaHideout_4F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/MagmaHideout_4F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 91 44 8
+waitfor free 1500
+wait 240
+winshot shots/MagmaHideout_4F_01.png
+objcount MagmaHideout_4F_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/MagmaHideout_4F_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 91 15 21
+waitfor free 1500
+wait 240
+winshot shots/MagmaHideout_4F_02.png
+objcount MagmaHideout_4F_02
+wait 40
+fxkey 7
+wait 8
+winshot shots/MagmaHideout_4F_02.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 91 43 20
+waitfor free 1500
+wait 240
+winshot shots/MagmaHideout_4F_03.png
+objcount MagmaHideout_4F_03
+wait 40
+fxkey 7
+wait 8
+winshot shots/MagmaHideout_4F_03.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 92 15 6
+waitfor free 1500
+wait 240
+winshot shots/MagmaHideout_3F_3R_00.png
+objcount MagmaHideout_3F_3R_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/MagmaHideout_3F_3R_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 92 17 6
+waitfor free 1500
+wait 240
+winshot shots/MagmaHideout_3F_3R_01.png
+objcount MagmaHideout_3F_3R_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/MagmaHideout_3F_3R_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 92 15 16
+waitfor free 1500
+wait 240
+winshot shots/MagmaHideout_3F_3R_02.png
+objcount MagmaHideout_3F_3R_02
+wait 40
+fxkey 7
+wait 8
+winshot shots/MagmaHideout_3F_3R_02.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 92 17 16
+waitfor free 1500
+wait 240
+winshot shots/MagmaHideout_3F_3R_03.png
+objcount MagmaHideout_3F_3R_03
+wait 40
+fxkey 7
+wait 8
+winshot shots/MagmaHideout_3F_3R_03.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 93 16 7
+waitfor free 1500
+wait 240
+winshot shots/MagmaHideout_2F_3R_00.png
+objcount MagmaHideout_2F_3R_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/MagmaHideout_2F_3R_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 93 43 10
+waitfor free 1500
+wait 240
+winshot shots/MagmaHideout_2F_3R_01.png
+objcount MagmaHideout_2F_3R_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/MagmaHideout_2F_3R_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 93 15 11
+waitfor free 1500
+wait 240
+winshot shots/MagmaHideout_2F_3R_02.png
+objcount MagmaHideout_2F_3R_02
+wait 40
+fxkey 7
+wait 8
+winshot shots/MagmaHideout_2F_3R_02.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 93 43 11
+waitfor free 1500
+wait 240
+winshot shots/MagmaHideout_2F_3R_03.png
+objcount MagmaHideout_2F_3R_03
+wait 40
+fxkey 7
+wait 8
+winshot shots/MagmaHideout_2F_3R_03.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 94 10 7
+waitfor free 1500
+wait 240
+winshot shots/MirageTower_1F_00.png
+objcount MirageTower_1F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/MirageTower_1F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 94 10 9
+waitfor free 1500
+wait 240
+winshot shots/MirageTower_1F_01.png
+objcount MirageTower_1F_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/MirageTower_1F_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 95 10 7
+waitfor free 1500
+wait 240
+winshot shots/MirageTower_2F_00.png
+objcount MirageTower_2F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/MirageTower_2F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 95 10 9
+waitfor free 1500
+wait 240
+winshot shots/MirageTower_2F_01.png
+objcount MirageTower_2F_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/MirageTower_2F_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 96 10 7
+waitfor free 1500
+wait 240
+winshot shots/MirageTower_3F_00.png
+objcount MirageTower_3F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/MirageTower_3F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 96 10 9
+waitfor free 1500
+wait 240
+winshot shots/MirageTower_3F_01.png
+objcount MirageTower_3F_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/MirageTower_3F_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 97 6 5
+waitfor free 1500
+wait 240
+winshot shots/MirageTower_4F_00.png
+objcount MirageTower_4F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/MirageTower_4F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 98 16 7
+waitfor free 1500
+wait 240
+winshot shots/DesertUnderpass_00.png
+objcount DesertUnderpass_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/DesertUnderpass_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 98 44 8
+waitfor free 1500
+wait 240
+winshot shots/DesertUnderpass_01.png
+objcount DesertUnderpass_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/DesertUnderpass_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 98 71 7
+waitfor free 1500
+wait 240
+winshot shots/DesertUnderpass_02.png
+objcount DesertUnderpass_02
+wait 40
+fxkey 7
+wait 8
+winshot shots/DesertUnderpass_02.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 98 96 10
+waitfor free 1500
+wait 240
+winshot shots/DesertUnderpass_03.png
+objcount DesertUnderpass_03
+wait 40
+fxkey 7
+wait 8
+winshot shots/DesertUnderpass_03.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 98 123 8
+waitfor free 1500
+wait 240
+winshot shots/DesertUnderpass_04.png
+objcount DesertUnderpass_04
+wait 40
+fxkey 7
+wait 8
+winshot shots/DesertUnderpass_04.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 98 15 10
+waitfor free 1500
+wait 240
+winshot shots/DesertUnderpass_05.png
+objcount DesertUnderpass_05
+wait 40
+fxkey 7
+wait 8
+winshot shots/DesertUnderpass_05.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 98 41 12
+waitfor free 1500
+wait 240
+winshot shots/DesertUnderpass_06.png
+objcount DesertUnderpass_06
+wait 40
+fxkey 7
+wait 8
+winshot shots/DesertUnderpass_06.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 98 68 16
+waitfor free 1500
+wait 240
+winshot shots/DesertUnderpass_07.png
+objcount DesertUnderpass_07
+wait 40
+fxkey 7
+wait 8
+winshot shots/DesertUnderpass_07.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 98 98 12
+waitfor free 1500
+wait 240
+winshot shots/DesertUnderpass_08.png
+objcount DesertUnderpass_08
+wait 40
+fxkey 7
+wait 8
+winshot shots/DesertUnderpass_08.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 98 120 15
+waitfor free 1500
+wait 240
+winshot shots/DesertUnderpass_09.png
+objcount DesertUnderpass_09
+wait 40
+fxkey 7
+wait 8
+winshot shots/DesertUnderpass_09.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 99 15 9
+waitfor free 1500
+wait 240
+winshot shots/ArtisanCave_B1F_00.png
+objcount ArtisanCave_B1F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/ArtisanCave_B1F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 99 30 7
+waitfor free 1500
+wait 240
+winshot shots/ArtisanCave_B1F_01.png
+objcount ArtisanCave_B1F_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/ArtisanCave_B1F_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 99 15 20
+waitfor free 1500
+wait 240
+winshot shots/ArtisanCave_B1F_02.png
+objcount ArtisanCave_B1F_02
+wait 40
+fxkey 7
+wait 8
+winshot shots/ArtisanCave_B1F_02.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 99 30 19
+waitfor free 1500
+wait 240
+winshot shots/ArtisanCave_B1F_03.png
+objcount ArtisanCave_B1F_03
+wait 40
+fxkey 7
+wait 8
+winshot shots/ArtisanCave_B1F_03.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 99 16 33
+waitfor free 1500
+wait 240
+winshot shots/ArtisanCave_B1F_04.png
+objcount ArtisanCave_B1F_04
+wait 40
+fxkey 7
+wait 8
+winshot shots/ArtisanCave_B1F_04.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 99 30 34
+waitfor free 1500
+wait 240
+winshot shots/ArtisanCave_B1F_05.png
+objcount ArtisanCave_B1F_05
+wait 40
+fxkey 7
+wait 8
+winshot shots/ArtisanCave_B1F_05.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 99 15 46
+waitfor free 1500
+wait 240
+winshot shots/ArtisanCave_B1F_06.png
+objcount ArtisanCave_B1F_06
+wait 40
+fxkey 7
+wait 8
+winshot shots/ArtisanCave_B1F_06.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 99 31 39
+waitfor free 1500
+wait 240
+winshot shots/ArtisanCave_B1F_07.png
+objcount ArtisanCave_B1F_07
+wait 40
+fxkey 7
+wait 8
+winshot shots/ArtisanCave_B1F_07.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 100 6 7
+waitfor free 1500
+wait 240
+winshot shots/ArtisanCave_1F_00.png
+objcount ArtisanCave_1F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/ArtisanCave_1F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 100 10 15
+waitfor free 1500
+wait 240
+winshot shots/ArtisanCave_1F_01.png
+objcount ArtisanCave_1F_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/ArtisanCave_1F_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 101 10 6
+waitfor free 1500
+wait 240
+winshot shots/Underwater_MarineCave_00.png
+objcount Underwater_MarineCave_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_MarineCave_00.gap.png
+wait 40
+fxkey 7
+wait 20

@@ -1,0 +1,480 @@
+warp 26 39 4 7
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_BattlePikeRoomWildMons_00.png
+objcount BattleFrontier_BattlePikeRoomWildMons_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_BattlePikeRoomWildMons_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 39 4 11
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_BattlePikeRoomWildMons_01.png
+objcount BattleFrontier_BattlePikeRoomWildMons_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_BattlePikeRoomWildMons_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 40 13 7
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_RankingHall_00.png
+objcount BattleFrontier_RankingHall_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_RankingHall_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 40 39 7
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_RankingHall_01.png
+objcount BattleFrontier_RankingHall_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_RankingHall_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 41 4 5
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_Lounge1_00.png
+objcount BattleFrontier_Lounge1_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_Lounge1_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 42 7 5
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_ExchangeServiceCorner_00.png
+objcount BattleFrontier_ExchangeServiceCorner_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_ExchangeServiceCorner_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 43 6 3
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_Lounge2_00.png
+objcount BattleFrontier_Lounge2_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_Lounge2_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 44 4 5
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_Lounge3_00.png
+objcount BattleFrontier_Lounge3_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_Lounge3_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 45 4 5
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_Lounge4_00.png
+objcount BattleFrontier_Lounge4_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_Lounge4_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 46 3 4
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_ScottsHouse_00.png
+objcount BattleFrontier_ScottsHouse_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_ScottsHouse_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 47 6 3
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_Lounge5_00.png
+objcount BattleFrontier_Lounge5_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_Lounge5_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 48 4 5
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_Lounge6_00.png
+objcount BattleFrontier_Lounge6_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_Lounge6_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 49 4 5
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_Lounge7_00.png
+objcount BattleFrontier_Lounge7_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_Lounge7_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 50 4 7
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_ReceptionGate_00.png
+objcount BattleFrontier_ReceptionGate_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_ReceptionGate_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 51 4 5
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_Lounge8_00.png
+objcount BattleFrontier_Lounge8_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_Lounge8_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 52 4 5
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_Lounge9_00.png
+objcount BattleFrontier_Lounge9_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_Lounge9_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 53 7 4
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_PokemonCenter_1F_00.png
+objcount BattleFrontier_PokemonCenter_1F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_PokemonCenter_1F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 54 7 5
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_PokemonCenter_2F_00.png
+objcount BattleFrontier_PokemonCenter_2F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_PokemonCenter_2F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 55 5 4
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_Mart_00.png
+objcount BattleFrontier_Mart_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_Mart_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 56 15 7
+waitfor free 1500
+wait 240
+winshot shots/FarawayIsland_Entrance_00.png
+objcount FarawayIsland_Entrance_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/FarawayIsland_Entrance_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 56 18 8
+waitfor free 1500
+wait 240
+winshot shots/FarawayIsland_Entrance_01.png
+objcount FarawayIsland_Entrance_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/FarawayIsland_Entrance_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 56 15 23
+waitfor free 1500
+wait 240
+winshot shots/FarawayIsland_Entrance_02.png
+objcount FarawayIsland_Entrance_02
+wait 40
+fxkey 7
+wait 8
+winshot shots/FarawayIsland_Entrance_02.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 56 17 23
+waitfor free 1500
+wait 240
+winshot shots/FarawayIsland_Entrance_03.png
+objcount FarawayIsland_Entrance_03
+wait 40
+fxkey 7
+wait 8
+winshot shots/FarawayIsland_Entrance_03.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 56 15 38
+waitfor free 1500
+wait 240
+winshot shots/FarawayIsland_Entrance_04.png
+objcount FarawayIsland_Entrance_04
+wait 40
+fxkey 7
+wait 8
+winshot shots/FarawayIsland_Entrance_04.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 56 18 38
+waitfor free 1500
+wait 240
+winshot shots/FarawayIsland_Entrance_05.png
+objcount FarawayIsland_Entrance_05
+wait 40
+fxkey 7
+wait 8
+winshot shots/FarawayIsland_Entrance_05.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 57 14 7
+waitfor free 1500
+wait 240
+winshot shots/FarawayIsland_Interior_00.png
+objcount FarawayIsland_Interior_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/FarawayIsland_Interior_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 57 14 18
+waitfor free 1500
+wait 240
+winshot shots/FarawayIsland_Interior_01.png
+objcount FarawayIsland_Interior_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/FarawayIsland_Interior_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 58 15 7
+waitfor free 1500
+wait 240
+winshot shots/BirthIsland_Exterior_00.png
+objcount BirthIsland_Exterior_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BirthIsland_Exterior_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 58 15 22
+waitfor free 1500
+wait 240
+winshot shots/BirthIsland_Exterior_01.png
+objcount BirthIsland_Exterior_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/BirthIsland_Exterior_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 59 8 4
+waitfor free 1500
+wait 240
+winshot shots/BirthIsland_Harbor_00.png
+objcount BirthIsland_Harbor_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BirthIsland_Harbor_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 60 9 7
+waitfor free 1500
+wait 240
+winshot shots/TrainerHill_Entrance_00.png
+objcount TrainerHill_Entrance_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/TrainerHill_Entrance_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 60 9 9
+waitfor free 1500
+wait 240
+winshot shots/TrainerHill_Entrance_01.png
+objcount TrainerHill_Entrance_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/TrainerHill_Entrance_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 61 8 7
+waitfor free 1500
+wait 240
+winshot shots/TrainerHill_1F_00.png
+objcount TrainerHill_1F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/TrainerHill_1F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 61 8 13
+waitfor free 1500
+wait 240
+winshot shots/TrainerHill_1F_01.png
+objcount TrainerHill_1F_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/TrainerHill_1F_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 62 8 7
+waitfor free 1500
+wait 240
+winshot shots/TrainerHill_2F_00.png
+objcount TrainerHill_2F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/TrainerHill_2F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 62 8 13
+waitfor free 1500
+wait 240
+winshot shots/TrainerHill_2F_01.png
+objcount TrainerHill_2F_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/TrainerHill_2F_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 63 8 7
+waitfor free 1500
+wait 240
+winshot shots/TrainerHill_3F_00.png
+objcount TrainerHill_3F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/TrainerHill_3F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 63 8 13
+waitfor free 1500
+wait 240
+winshot shots/TrainerHill_3F_01.png
+objcount TrainerHill_3F_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/TrainerHill_3F_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 64 8 7
+waitfor free 1500
+wait 240
+winshot shots/TrainerHill_4F_00.png
+objcount TrainerHill_4F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/TrainerHill_4F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 64 8 13
+waitfor free 1500
+wait 240
+winshot shots/TrainerHill_4F_01.png
+objcount TrainerHill_4F_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/TrainerHill_4F_01.gap.png
+wait 40
+fxkey 7
+wait 20

@@ -1,0 +1,16 @@
+warp 26 9 16 20
+waitfor free 1500
+wait 400
+qastill 1
+wait 4
+winshot shots/low.png
+wait 60
+qastill 0
+warp 26 9 24 14
+waitfor free 1500
+wait 300
+qastill 1
+wait 4
+winshot shots/high.png
+wait 60
+quit

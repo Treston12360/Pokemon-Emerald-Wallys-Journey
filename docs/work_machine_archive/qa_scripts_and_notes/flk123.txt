@@ -1,0 +1,54 @@
+warp 0 38 128 14
+waitfor free 1500
+wait 240
+winshot shots/r123_live.png
+qastill 1
+qacam 0 40 0 0 0 0
+wait 2
+winshot shots/r123_p40_f0.png
+wait 2
+qacam 0 40 0 0 0 0.004
+wait 2
+winshot shots/r123_p40_f1.png
+wait 2
+qacam 0 40 0 0 0 0
+wait 2
+winshot shots/r123_p40_f2.png
+wait 2
+qacam 0 40 0 0 0 0.004
+wait 2
+winshot shots/r123_p40_f3.png
+wait 2
+qacam 0 32 0 0 0 0
+wait 2
+winshot shots/r123_p32_f0.png
+wait 2
+qacam 0 32 0 0 0 0.004
+wait 2
+winshot shots/r123_p32_f1.png
+wait 2
+qacam 0 32 0 0 0 0
+wait 2
+winshot shots/r123_p32_f2.png
+wait 2
+qacam 0 32 0 0 0 0.004
+wait 2
+winshot shots/r123_p32_f3.png
+wait 2
+qacam 0 26 0 0 0 0
+wait 2
+winshot shots/r123_p26_f0.png
+wait 2
+qacam 0 26 0 0 0 0.004
+wait 2
+winshot shots/r123_p26_f1.png
+wait 2
+qacam 0 26 0 0 0 0
+wait 2
+winshot shots/r123_p26_f2.png
+wait 2
+qacam 0 26 0 0 0 0.004
+wait 2
+winshot shots/r123_p26_f3.png
+wait 2
+qacam off

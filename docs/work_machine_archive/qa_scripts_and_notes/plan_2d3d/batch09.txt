@@ -1,0 +1,495 @@
+warp 24 93 43 10
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/MagmaHideout_2F_3R_game.png
+mvp shots/MagmaHideout_2F_3R_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/MagmaHideout_2F_3R_east.png
+mvp shots/MagmaHideout_2F_3R_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/MagmaHideout_2F_3R_north.png
+mvp shots/MagmaHideout_2F_3R_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/MagmaHideout_2F_3R_west.png
+mvp shots/MagmaHideout_2F_3R_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/MagmaHideout_2F_3R_low.png
+mvp shots/MagmaHideout_2F_3R_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 24 94 10 9
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/MirageTower_1F_game.png
+mvp shots/MirageTower_1F_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/MirageTower_1F_east.png
+mvp shots/MirageTower_1F_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/MirageTower_1F_north.png
+mvp shots/MirageTower_1F_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/MirageTower_1F_west.png
+mvp shots/MirageTower_1F_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/MirageTower_1F_low.png
+mvp shots/MirageTower_1F_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 24 95 10 9
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/MirageTower_2F_game.png
+mvp shots/MirageTower_2F_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/MirageTower_2F_east.png
+mvp shots/MirageTower_2F_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/MirageTower_2F_north.png
+mvp shots/MirageTower_2F_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/MirageTower_2F_west.png
+mvp shots/MirageTower_2F_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/MirageTower_2F_low.png
+mvp shots/MirageTower_2F_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 24 96 10 9
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/MirageTower_3F_game.png
+mvp shots/MirageTower_3F_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/MirageTower_3F_east.png
+mvp shots/MirageTower_3F_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/MirageTower_3F_north.png
+mvp shots/MirageTower_3F_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/MirageTower_3F_west.png
+mvp shots/MirageTower_3F_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/MirageTower_3F_low.png
+mvp shots/MirageTower_3F_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 24 97 6 5
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/MirageTower_4F_game.png
+mvp shots/MirageTower_4F_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/MirageTower_4F_east.png
+mvp shots/MirageTower_4F_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/MirageTower_4F_north.png
+mvp shots/MirageTower_4F_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/MirageTower_4F_west.png
+mvp shots/MirageTower_4F_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/MirageTower_4F_low.png
+mvp shots/MirageTower_4F_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 24 98 71 7
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/DesertUnderpass_game.png
+mvp shots/DesertUnderpass_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/DesertUnderpass_east.png
+mvp shots/DesertUnderpass_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/DesertUnderpass_north.png
+mvp shots/DesertUnderpass_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/DesertUnderpass_west.png
+mvp shots/DesertUnderpass_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/DesertUnderpass_low.png
+mvp shots/DesertUnderpass_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 24 99 16 33
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/ArtisanCave_B1F_game.png
+mvp shots/ArtisanCave_B1F_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/ArtisanCave_B1F_east.png
+mvp shots/ArtisanCave_B1F_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/ArtisanCave_B1F_north.png
+mvp shots/ArtisanCave_B1F_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/ArtisanCave_B1F_west.png
+mvp shots/ArtisanCave_B1F_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/ArtisanCave_B1F_low.png
+mvp shots/ArtisanCave_B1F_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 24 100 10 15
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/ArtisanCave_1F_game.png
+mvp shots/ArtisanCave_1F_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/ArtisanCave_1F_east.png
+mvp shots/ArtisanCave_1F_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/ArtisanCave_1F_north.png
+mvp shots/ArtisanCave_1F_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/ArtisanCave_1F_west.png
+mvp shots/ArtisanCave_1F_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/ArtisanCave_1F_low.png
+mvp shots/ArtisanCave_1F_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 24 101 10 6
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/Underwater_MarineCave_game.png
+mvp shots/Underwater_MarineCave_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/Underwater_MarineCave_east.png
+mvp shots/Underwater_MarineCave_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/Underwater_MarineCave_north.png
+mvp shots/Underwater_MarineCave_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/Underwater_MarineCave_west.png
+mvp shots/Underwater_MarineCave_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/Underwater_MarineCave_low.png
+mvp shots/Underwater_MarineCave_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 24 102 10 12
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/MarineCave_Entrance_game.png
+mvp shots/MarineCave_Entrance_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/MarineCave_Entrance_east.png
+mvp shots/MarineCave_Entrance_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/MarineCave_Entrance_north.png
+mvp shots/MarineCave_Entrance_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/MarineCave_Entrance_west.png
+mvp shots/MarineCave_Entrance_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/MarineCave_Entrance_low.png
+mvp shots/MarineCave_Entrance_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 24 103 13 7
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/MarineCave_End_game.png
+mvp shots/MarineCave_End_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/MarineCave_End_east.png
+mvp shots/MarineCave_End_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/MarineCave_End_north.png
+mvp shots/MarineCave_End_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/MarineCave_End_west.png
+mvp shots/MarineCave_End_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/MarineCave_End_low.png
+mvp shots/MarineCave_End_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 24 104 10 12
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/TerraCave_Entrance_game.png
+mvp shots/TerraCave_Entrance_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/TerraCave_Entrance_east.png
+mvp shots/TerraCave_Entrance_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/TerraCave_Entrance_north.png
+mvp shots/TerraCave_Entrance_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/TerraCave_Entrance_west.png
+mvp shots/TerraCave_Entrance_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/TerraCave_Entrance_low.png
+mvp shots/TerraCave_Entrance_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 24 105 13 7
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/TerraCave_End_game.png
+mvp shots/TerraCave_End_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/TerraCave_End_east.png
+mvp shots/TerraCave_End_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/TerraCave_End_north.png
+mvp shots/TerraCave_End_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/TerraCave_End_west.png
+mvp shots/TerraCave_End_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/TerraCave_End_low.png
+mvp shots/TerraCave_End_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 24 106 16 16
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/AlteringCave_game.png
+mvp shots/AlteringCave_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/AlteringCave_east.png
+mvp shots/AlteringCave_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/AlteringCave_north.png
+mvp shots/AlteringCave_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/AlteringCave_west.png
+mvp shots/AlteringCave_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/AlteringCave_low.png
+mvp shots/AlteringCave_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 24 107 15 24
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/MeteorFalls_StevensCave_game.png
+mvp shots/MeteorFalls_StevensCave_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/MeteorFalls_StevensCave_east.png
+mvp shots/MeteorFalls_StevensCave_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/MeteorFalls_StevensCave_north.png
+mvp shots/MeteorFalls_StevensCave_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/MeteorFalls_StevensCave_west.png
+mvp shots/MeteorFalls_StevensCave_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/MeteorFalls_StevensCave_low.png
+mvp shots/MeteorFalls_StevensCave_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10

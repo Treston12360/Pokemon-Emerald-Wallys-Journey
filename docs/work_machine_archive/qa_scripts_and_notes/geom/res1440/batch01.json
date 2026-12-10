@@ -1,0 +1,100 @@
+{
+"batch": 1,
+"version_1080": [
+2
+],
+"pictures_1440": 39,
+"pictures_1080": 39,
+"only_1440": [],
+"only_1080": [],
+"new": [],
+"gone": [],
+"matched": [
+{
+"shot": "EverGrandeCity_10",
+"kind": "hole",
+"box": [
+2096,
+328,
+2121,
+342
+],
+"px": 276,
+"px_1080": [
+161
+]
+},
+{
+"shot": "EverGrandeCity_11",
+"kind": "hole",
+"box": [
+1444,
+328,
+1448,
+344
+],
+"px": 48,
+"px_1080": [
+30
+]
+},
+{
+"shot": "EverGrandeCity_11",
+"kind": "hole",
+"box": [
+1443,
+344,
+1444,
+345
+],
+"px": 1,
+"px_1080": [
+30
+]
+},
+{
+"shot": "MossdeepCity_06",
+"kind": "hole",
+"box": [
+203,
+1151,
+218,
+1155
+],
+"px": 39,
+"px_1080": [
+36
+]
+},
+{
+"shot": "MossdeepCity_06",
+"kind": "hole",
+"box": [
+218,
+1150,
+219,
+1151
+],
+"px": 1,
+"px_1080": [
+36
+]
+},
+{
+"shot": "MossdeepCity_06",
+"kind": "hole",
+"box": [
+193,
+1154,
+194,
+1155
+],
+"px": 1,
+"px_1080": [
+36
+]
+}
+],
+"notes": [],
+"scale": 1.3333333333333333
+}

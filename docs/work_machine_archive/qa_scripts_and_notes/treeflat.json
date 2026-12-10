@@ -1,0 +1,9444 @@
+[
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Rustboro"
+  ],
+  "metatile": "0x1D4",
+  "as_tree": 739,
+  "flat": 3,
+  "share_flat": 0.004,
+  "examples": [
+   [
+    "RustboroCity",
+    38,
+    59
+   ],
+   [
+    "SouthernIsland_Interior",
+    21,
+    23
+   ],
+   [
+    "SouthernIsland_Interior",
+    25,
+    23
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Fortree"
+  ],
+  "metatile": "0x208",
+  "as_tree": 271,
+  "flat": 1,
+  "share_flat": 0.004,
+  "examples": [
+   [
+    "Route120",
+    20,
+    10
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Rustboro"
+  ],
+  "metatile": "0x1D5",
+  "as_tree": 745,
+  "flat": 5,
+  "share_flat": 0.007,
+  "examples": [
+   [
+    "RustboroCity",
+    39,
+    59
+   ],
+   [
+    "SouthernIsland_Interior",
+    0,
+    23
+   ],
+   [
+    "SouthernIsland_Interior",
+    4,
+    23
+   ],
+   [
+    "SouthernIsland_Interior",
+    22,
+    23
+   ],
+   [
+    "SouthernIsland_Interior",
+    26,
+    23
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Fortree"
+  ],
+  "metatile": "0x00F",
+  "as_tree": 131,
+  "flat": 1,
+  "share_flat": 0.008,
+  "examples": [
+   [
+    "Route119",
+    20,
+    139
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Lilycove"
+  ],
+  "metatile": "0x1E4",
+  "as_tree": 151,
+  "flat": 2,
+  "share_flat": 0.013,
+  "examples": [
+   [
+    "LilycoveCity",
+    6,
+    0
+   ],
+   [
+    "LilycoveCity",
+    17,
+    0
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Lilycove"
+  ],
+  "metatile": "0x1E7",
+  "as_tree": 77,
+  "flat": 1,
+  "share_flat": 0.013,
+  "examples": [
+   [
+    "LilycoveCity",
+    7,
+    0
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Lilycove"
+  ],
+  "metatile": "0x1E6",
+  "as_tree": 64,
+  "flat": 1,
+  "share_flat": 0.015,
+  "examples": [
+   [
+    "LilycoveCity",
+    15,
+    0
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Rustboro"
+  ],
+  "metatile": "0x1D6",
+  "as_tree": 52,
+  "flat": 1,
+  "share_flat": 0.019,
+  "examples": [
+   [
+    "SouthernIsland_Interior",
+    3,
+    23
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Lilycove"
+  ],
+  "metatile": "0x1E5",
+  "as_tree": 132,
+  "flat": 3,
+  "share_flat": 0.022,
+  "examples": [
+   [
+    "LilycoveCity",
+    5,
+    0
+   ],
+   [
+    "LilycoveCity",
+    16,
+    0
+   ],
+   [
+    "LilycoveCity",
+    18,
+    0
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_BattleFrontierOutsideEast"
+  ],
+  "metatile": "0x00E",
+  "as_tree": 66,
+  "flat": 2,
+  "share_flat": 0.029,
+  "examples": [
+   [
+    "BattleFrontier_OutsideEast",
+    35,
+    39
+   ],
+   [
+    "BattleFrontier_OutsideEast",
+    43,
+    39
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_BattleFrontierOutsideEast"
+  ],
+  "metatile": "0x004",
+  "as_tree": 158,
+  "flat": 5,
+  "share_flat": 0.031,
+  "examples": [
+   [
+    "BattleFrontier_OutsideEast",
+    43,
+    49
+   ],
+   [
+    "BattleFrontier_OutsideEast",
+    44,
+    49
+   ],
+   [
+    "BattleFrontier_OutsideEast",
+    45,
+    49
+   ],
+   [
+    "BattleFrontier_OutsideEast",
+    46,
+    49
+   ],
+   [
+    "BattleFrontier_OutsideEast",
+    47,
+    49
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Rustboro"
+  ],
+  "metatile": "0x1CF",
+  "as_tree": 112,
+  "flat": 4,
+  "share_flat": 0.034,
+  "examples": [
+   [
+    "Route116",
+    13,
+    19
+   ],
+   [
+    "Route116",
+    15,
+    19
+   ],
+   [
+    "Route116",
+    17,
+    19
+   ],
+   [
+    "Route116",
+    19,
+    19
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Mossdeep"
+  ],
+  "metatile": "0x2F0",
+  "as_tree": 23,
+  "flat": 1,
+  "share_flat": 0.042,
+  "examples": [
+   [
+    "MossdeepCity",
+    38,
+    39
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Mossdeep"
+  ],
+  "metatile": "0x2F1",
+  "as_tree": 23,
+  "flat": 1,
+  "share_flat": 0.042,
+  "examples": [
+   [
+    "MossdeepCity",
+    43,
+    39
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Rustboro"
+  ],
+  "metatile": "0x1CE",
+  "as_tree": 102,
+  "flat": 5,
+  "share_flat": 0.047,
+  "examples": [
+   [
+    "Route116",
+    12,
+    19
+   ],
+   [
+    "Route116",
+    14,
+    19
+   ],
+   [
+    "Route116",
+    16,
+    19
+   ],
+   [
+    "Route116",
+    18,
+    19
+   ],
+   [
+    "Route116",
+    20,
+    19
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Lavaridge"
+  ],
+  "metatile": "0x2C4",
+  "as_tree": 40,
+  "flat": 2,
+  "share_flat": 0.048,
+  "examples": [
+   [
+    "MtChimney",
+    33,
+    46
+   ],
+   [
+    "MtChimney",
+    34,
+    46
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Fortree"
+  ],
+  "metatile": "0x00E",
+  "as_tree": 166,
+  "flat": 9,
+  "share_flat": 0.051,
+  "examples": [
+   [
+    "Route119",
+    10,
+    83
+   ],
+   [
+    "Route119",
+    11,
+    83
+   ],
+   [
+    "Route119",
+    12,
+    83
+   ],
+   [
+    "Route119",
+    14,
+    83
+   ],
+   [
+    "Route119",
+    15,
+    83
+   ],
+   [
+    "Route119",
+    16,
+    83
+   ],
+   [
+    "Route119",
+    17,
+    83
+   ],
+   [
+    "Route119",
+    25,
+    83
+   ],
+   [
+    "Route119",
+    16,
+    139
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Lilycove"
+  ],
+  "metatile": "0x1C7",
+  "as_tree": 32,
+  "flat": 2,
+  "share_flat": 0.059,
+  "examples": [
+   [
+    "SafariZone_North",
+    5,
+    39
+   ],
+   [
+    "SafariZone_North",
+    7,
+    39
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Fortree"
+  ],
+  "metatile": "0x0CE",
+  "as_tree": 46,
+  "flat": 3,
+  "share_flat": 0.061,
+  "examples": [
+   [
+    "Route119",
+    3,
+    87
+   ],
+   [
+    "Route119",
+    4,
+    87
+   ],
+   [
+    "Route119",
+    5,
+    87
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Lilycove"
+  ],
+  "metatile": "0x1C6",
+  "as_tree": 31,
+  "flat": 2,
+  "share_flat": 0.061,
+  "examples": [
+   [
+    "SafariZone_North",
+    4,
+    39
+   ],
+   [
+    "SafariZone_North",
+    6,
+    39
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Lilycove"
+  ],
+  "metatile": "0x1CF",
+  "as_tree": 126,
+  "flat": 9,
+  "share_flat": 0.067,
+  "examples": [
+   [
+    "SafariZone_Northwest",
+    18,
+    39
+   ],
+   [
+    "SafariZone_North",
+    14,
+    39
+   ],
+   [
+    "SafariZone_Southwest",
+    27,
+    39
+   ],
+   [
+    "SafariZone_Southwest",
+    29,
+    39
+   ],
+   [
+    "SafariZone_Southwest",
+    31,
+    39
+   ],
+   [
+    "SafariZone_South",
+    21,
+    39
+   ],
+   [
+    "SafariZone_South",
+    23,
+    39
+   ],
+   [
+    "SafariZone_South",
+    25,
+    39
+   ],
+   [
+    "SafariZone_South",
+    27,
+    39
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Lilycove"
+  ],
+  "metatile": "0x1CE",
+  "as_tree": 125,
+  "flat": 9,
+  "share_flat": 0.067,
+  "examples": [
+   [
+    "SafariZone_Northwest",
+    17,
+    39
+   ],
+   [
+    "SafariZone_North",
+    13,
+    39
+   ],
+   [
+    "SafariZone_Southwest",
+    26,
+    39
+   ],
+   [
+    "SafariZone_Southwest",
+    28,
+    39
+   ],
+   [
+    "SafariZone_Southwest",
+    30,
+    39
+   ],
+   [
+    "SafariZone_South",
+    20,
+    39
+   ],
+   [
+    "SafariZone_South",
+    22,
+    39
+   ],
+   [
+    "SafariZone_South",
+    24,
+    39
+   ],
+   [
+    "SafariZone_South",
+    26,
+    39
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Rustboro"
+  ],
+  "metatile": "0x1C6",
+  "as_tree": 38,
+  "flat": 3,
+  "share_flat": 0.073,
+  "examples": [
+   [
+    "Route116",
+    22,
+    19
+   ],
+   [
+    "Route116",
+    24,
+    19
+   ],
+   [
+    "Route116",
+    26,
+    19
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Lilycove"
+  ],
+  "metatile": "0x00E",
+  "as_tree": 109,
+  "flat": 9,
+  "share_flat": 0.076,
+  "examples": [
+   [
+    "Route123",
+    42,
+    19
+   ],
+   [
+    "Route123",
+    101,
+    19
+   ],
+   [
+    "Route123",
+    102,
+    19
+   ],
+   [
+    "Route123",
+    103,
+    19
+   ],
+   [
+    "Route123",
+    104,
+    19
+   ],
+   [
+    "Route123",
+    105,
+    19
+   ],
+   [
+    "Route123",
+    106,
+    19
+   ],
+   [
+    "Route123",
+    107,
+    19
+   ],
+   [
+    "Route123",
+    108,
+    19
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Mauville"
+  ],
+  "metatile": "0x00E",
+  "as_tree": 169,
+  "flat": 17,
+  "share_flat": 0.091,
+  "examples": [
+   [
+    "MauvilleCity",
+    6,
+    19
+   ],
+   [
+    "MauvilleCity",
+    7,
+    19
+   ],
+   [
+    "MauvilleCity",
+    8,
+    19
+   ],
+   [
+    "MauvilleCity",
+    10,
+    19
+   ],
+   [
+    "MauvilleCity",
+    20,
+    19
+   ],
+   [
+    "MauvilleCity",
+    21,
+    19
+   ],
+   [
+    "MauvilleCity",
+    22,
+    19
+   ],
+   [
+    "MauvilleCity",
+    23,
+    19
+   ],
+   [
+    "MauvilleCity",
+    24,
+    19
+   ],
+   [
+    "MauvilleCity",
+    27,
+    19
+   ],
+   [
+    "MauvilleCity",
+    29,
+    19
+   ],
+   [
+    "MauvilleCity",
+    30,
+    19
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Rustboro"
+  ],
+  "metatile": "0x1C7",
+  "as_tree": 40,
+  "flat": 4,
+  "share_flat": 0.091,
+  "examples": [
+   [
+    "Route116",
+    21,
+    19
+   ],
+   [
+    "Route116",
+    23,
+    19
+   ],
+   [
+    "Route116",
+    25,
+    19
+   ],
+   [
+    "Route116",
+    27,
+    19
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Fallarbor"
+  ],
+  "metatile": "0x1CE",
+  "as_tree": 9,
+  "flat": 1,
+  "share_flat": 0.1,
+  "examples": [
+   [
+    "Route115",
+    17,
+    79
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Mauville"
+  ],
+  "metatile": "0x00F",
+  "as_tree": 61,
+  "flat": 7,
+  "share_flat": 0.103,
+  "examples": [
+   [
+    "Route117",
+    4,
+    19
+   ],
+   [
+    "Route117",
+    10,
+    19
+   ],
+   [
+    "Route117",
+    16,
+    19
+   ],
+   [
+    "Route117",
+    35,
+    19
+   ],
+   [
+    "Route117",
+    36,
+    19
+   ],
+   [
+    "Route117",
+    48,
+    19
+   ],
+   [
+    "Route117",
+    49,
+    19
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Petalburg"
+  ],
+  "metatile": "0x1C6",
+  "as_tree": 17,
+  "flat": 2,
+  "share_flat": 0.105,
+  "examples": [
+   [
+    "Route102",
+    24,
+    19
+   ],
+   [
+    "Route102",
+    26,
+    19
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Petalburg"
+  ],
+  "metatile": "0x1C7",
+  "as_tree": 17,
+  "flat": 2,
+  "share_flat": 0.105,
+  "examples": [
+   [
+    "Route102",
+    25,
+    19
+   ],
+   [
+    "Route102",
+    27,
+    19
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Fortree"
+  ],
+  "metatile": "0x01D",
+  "as_tree": 33,
+  "flat": 4,
+  "share_flat": 0.108,
+  "examples": [
+   [
+    "Route119",
+    3,
+    13
+   ],
+   [
+    "Route119",
+    4,
+    13
+   ],
+   [
+    "Route119",
+    5,
+    13
+   ],
+   [
+    "Route119",
+    6,
+    13
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Fallarbor"
+  ],
+  "metatile": "0x1D4",
+  "as_tree": 67,
+  "flat": 9,
+  "share_flat": 0.118,
+  "examples": [
+   [
+    "Route115",
+    13,
+    79
+   ],
+   [
+    "Route115",
+    15,
+    79
+   ],
+   [
+    "Route115",
+    26,
+    79
+   ],
+   [
+    "Route115",
+    28,
+    79
+   ],
+   [
+    "Route115",
+    30,
+    79
+   ],
+   [
+    "Route115",
+    32,
+    79
+   ],
+   [
+    "Route115",
+    34,
+    79
+   ],
+   [
+    "Route115",
+    36,
+    79
+   ],
+   [
+    "Route115",
+    38,
+    79
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Fallarbor"
+  ],
+  "metatile": "0x1D6",
+  "as_tree": 7,
+  "flat": 1,
+  "share_flat": 0.125,
+  "examples": [
+   [
+    "Route115",
+    24,
+    79
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Fallarbor"
+  ],
+  "metatile": "0x206",
+  "as_tree": 34,
+  "flat": 5,
+  "share_flat": 0.128,
+  "examples": [
+   [
+    "FallarborTown",
+    5,
+    19
+   ],
+   [
+    "FallarborTown",
+    7,
+    19
+   ],
+   [
+    "FallarborTown",
+    9,
+    19
+   ],
+   [
+    "FallarborTown",
+    11,
+    19
+   ],
+   [
+    "FallarborTown",
+    13,
+    19
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Fallarbor"
+  ],
+  "metatile": "0x207",
+  "as_tree": 33,
+  "flat": 5,
+  "share_flat": 0.132,
+  "examples": [
+   [
+    "FallarborTown",
+    4,
+    19
+   ],
+   [
+    "FallarborTown",
+    6,
+    19
+   ],
+   [
+    "FallarborTown",
+    8,
+    19
+   ],
+   [
+    "FallarborTown",
+    10,
+    19
+   ],
+   [
+    "FallarborTown",
+    12,
+    19
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Fallarbor"
+  ],
+  "metatile": "0x1D5",
+  "as_tree": 61,
+  "flat": 10,
+  "share_flat": 0.141,
+  "examples": [
+   [
+    "Route115",
+    14,
+    79
+   ],
+   [
+    "Route115",
+    16,
+    79
+   ],
+   [
+    "Route115",
+    25,
+    79
+   ],
+   [
+    "Route115",
+    27,
+    79
+   ],
+   [
+    "Route115",
+    29,
+    79
+   ],
+   [
+    "Route115",
+    31,
+    79
+   ],
+   [
+    "Route115",
+    33,
+    79
+   ],
+   [
+    "Route115",
+    35,
+    79
+   ],
+   [
+    "Route115",
+    37,
+    79
+   ],
+   [
+    "Route115",
+    39,
+    79
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Lilycove"
+  ],
+  "metatile": "0x329",
+  "as_tree": 12,
+  "flat": 2,
+  "share_flat": 0.143,
+  "examples": [
+   [
+    "SafariZone_South",
+    31,
+    29
+   ],
+   [
+    "SafariZone_South",
+    32,
+    29
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Mauville"
+  ],
+  "metatile": "0x025",
+  "as_tree": 15,
+  "flat": 3,
+  "share_flat": 0.167,
+  "examples": [
+   [
+    "Route117",
+    32,
+    19
+   ],
+   [
+    "Route117",
+    33,
+    19
+   ],
+   [
+    "Route117",
+    34,
+    19
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Fortree"
+  ],
+  "metatile": "0x244",
+  "as_tree": 34,
+  "flat": 8,
+  "share_flat": 0.19,
+  "examples": [
+   [
+    "FortreeCity",
+    13,
+    5
+   ],
+   [
+    "FortreeCity",
+    14,
+    5
+   ],
+   [
+    "FortreeCity",
+    28,
+    5
+   ],
+   [
+    "FortreeCity",
+    29,
+    5
+   ],
+   [
+    "FortreeCity",
+    15,
+    15
+   ],
+   [
+    "FortreeCity",
+    16,
+    15
+   ],
+   [
+    "FortreeCity",
+    27,
+    19
+   ],
+   [
+    "FortreeCity",
+    29,
+    19
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Fallarbor"
+  ],
+  "metatile": "0x1CF",
+  "as_tree": 8,
+  "flat": 2,
+  "share_flat": 0.2,
+  "examples": [
+   [
+    "Route115",
+    12,
+    79
+   ],
+   [
+    "Route115",
+    18,
+    79
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Petalburg"
+  ],
+  "metatile": "0x1CF",
+  "as_tree": 51,
+  "flat": 14,
+  "share_flat": 0.215,
+  "examples": [
+   [
+    "PetalburgCity",
+    3,
+    29
+   ],
+   [
+    "PetalburgCity",
+    11,
+    29
+   ],
+   [
+    "LittlerootTown",
+    3,
+    19
+   ],
+   [
+    "LittlerootTown",
+    5,
+    19
+   ],
+   [
+    "LittlerootTown",
+    7,
+    19
+   ],
+   [
+    "LittlerootTown",
+    9,
+    19
+   ],
+   [
+    "LittlerootTown",
+    11,
+    19
+   ],
+   [
+    "LittlerootTown",
+    13,
+    19
+   ],
+   [
+    "LittlerootTown",
+    15,
+    19
+   ],
+   [
+    "OldaleTown",
+    5,
+    19
+   ],
+   [
+    "OldaleTown",
+    13,
+    19
+   ],
+   [
+    "OldaleTown",
+    15,
+    19
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Petalburg"
+  ],
+  "metatile": "0x1CE",
+  "as_tree": 49,
+  "flat": 15,
+  "share_flat": 0.234,
+  "examples": [
+   [
+    "PetalburgCity",
+    2,
+    29
+   ],
+   [
+    "PetalburgCity",
+    4,
+    29
+   ],
+   [
+    "LittlerootTown",
+    2,
+    19
+   ],
+   [
+    "LittlerootTown",
+    4,
+    19
+   ],
+   [
+    "LittlerootTown",
+    6,
+    19
+   ],
+   [
+    "LittlerootTown",
+    8,
+    19
+   ],
+   [
+    "LittlerootTown",
+    10,
+    19
+   ],
+   [
+    "LittlerootTown",
+    12,
+    19
+   ],
+   [
+    "LittlerootTown",
+    14,
+    19
+   ],
+   [
+    "OldaleTown",
+    4,
+    19
+   ],
+   [
+    "OldaleTown",
+    6,
+    19
+   ],
+   [
+    "OldaleTown",
+    12,
+    19
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Mauville"
+  ],
+  "metatile": "0x34D",
+  "as_tree": 3,
+  "flat": 1,
+  "share_flat": 0.25,
+  "examples": [
+   [
+    "VerdanturfTown",
+    5,
+    12
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Fallarbor"
+  ],
+  "metatile": "0x222",
+  "as_tree": 3,
+  "flat": 1,
+  "share_flat": 0.25,
+  "examples": [
+   [
+    "Route114",
+    0,
+    20
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Lilycove"
+  ],
+  "metatile": "0x00F",
+  "as_tree": 49,
+  "flat": 19,
+  "share_flat": 0.279,
+  "examples": [
+   [
+    "Route123",
+    27,
+    19
+   ],
+   [
+    "Route123",
+    46,
+    19
+   ],
+   [
+    "Route123",
+    47,
+    19
+   ],
+   [
+    "Route123",
+    48,
+    19
+   ],
+   [
+    "Route123",
+    49,
+    19
+   ],
+   [
+    "Route123",
+    50,
+    19
+   ],
+   [
+    "Route123",
+    51,
+    19
+   ],
+   [
+    "Route123",
+    63,
+    19
+   ],
+   [
+    "Route123",
+    64,
+    19
+   ],
+   [
+    "Route123",
+    65,
+    19
+   ],
+   [
+    "Route123",
+    66,
+    19
+   ],
+   [
+    "Route123",
+    67,
+    19
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Fortree"
+  ],
+  "metatile": "0x24B",
+  "as_tree": 18,
+  "flat": 7,
+  "share_flat": 0.28,
+  "examples": [
+   [
+    "FortreeCity",
+    9,
+    19
+   ],
+   [
+    "FortreeCity",
+    10,
+    19
+   ],
+   [
+    "FortreeCity",
+    11,
+    19
+   ],
+   [
+    "FortreeCity",
+    12,
+    19
+   ],
+   [
+    "FortreeCity",
+    34,
+    19
+   ],
+   [
+    "FortreeCity",
+    35,
+    19
+   ],
+   [
+    "FortreeCity",
+    36,
+    19
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Fallarbor"
+  ],
+  "metatile": "0x219",
+  "as_tree": 7,
+  "flat": 4,
+  "share_flat": 0.364,
+  "examples": [
+   [
+    "Route113",
+    80,
+    3
+   ],
+   [
+    "Route113",
+    70,
+    4
+   ],
+   [
+    "Route113",
+    76,
+    13
+   ],
+   [
+    "Route113",
+    35,
+    15
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Mauville"
+  ],
+  "metatile": "0x2C1",
+  "as_tree": 13,
+  "flat": 8,
+  "share_flat": 0.381,
+  "examples": [
+   [
+    "VerdanturfTown",
+    3,
+    19
+   ],
+   [
+    "VerdanturfTown",
+    4,
+    19
+   ],
+   [
+    "VerdanturfTown",
+    5,
+    19
+   ],
+   [
+    "VerdanturfTown",
+    13,
+    19
+   ],
+   [
+    "VerdanturfTown",
+    14,
+    19
+   ],
+   [
+    "VerdanturfTown",
+    15,
+    19
+   ],
+   [
+    "VerdanturfTown",
+    16,
+    19
+   ],
+   [
+    "VerdanturfTown",
+    17,
+    19
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_BattleFrontierOutsideWest"
+  ],
+  "metatile": "0x3FD",
+  "as_tree": 8,
+  "flat": 5,
+  "share_flat": 0.385,
+  "examples": [
+   [
+    "BattleFrontier_OutsideWest",
+    9,
+    51
+   ],
+   [
+    "BattleFrontier_OutsideWest",
+    12,
+    51
+   ],
+   [
+    "BattleFrontier_OutsideWest",
+    48,
+    55
+   ],
+   [
+    "BattleFrontier_OutsideWest",
+    51,
+    55
+   ],
+   [
+    "BattleFrontier_OutsideWest",
+    54,
+    55
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Rustboro"
+  ],
+  "metatile": "0x2FC",
+  "as_tree": 21,
+  "flat": 14,
+  "share_flat": 0.4,
+  "examples": [
+   [
+    "RustboroCity",
+    7,
+    23
+   ],
+   [
+    "RustboroCity",
+    8,
+    23
+   ],
+   [
+    "RustboroCity",
+    9,
+    23
+   ],
+   [
+    "RustboroCity",
+    10,
+    23
+   ],
+   [
+    "RustboroCity",
+    11,
+    23
+   ],
+   [
+    "RustboroCity",
+    12,
+    23
+   ],
+   [
+    "RustboroCity",
+    13,
+    23
+   ],
+   [
+    "RustboroCity",
+    14,
+    23
+   ],
+   [
+    "RustboroCity",
+    15,
+    23
+   ],
+   [
+    "RustboroCity",
+    16,
+    23
+   ],
+   [
+    "RustboroCity",
+    25,
+    25
+   ],
+   [
+    "RustboroCity",
+    32,
+    50
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Fallarbor"
+  ],
+  "metatile": "0x2A7",
+  "as_tree": 3,
+  "flat": 2,
+  "share_flat": 0.4,
+  "examples": [
+   [
+    "FallarborTown",
+    4,
+    18
+   ],
+   [
+    "Route114",
+    31,
+    6
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_BattleFrontierOutsideWest"
+  ],
+  "metatile": "0x066",
+  "as_tree": 16,
+  "flat": 14,
+  "share_flat": 0.467,
+  "examples": [
+   [
+    "BattleFrontier_OutsideWest",
+    5,
+    39
+   ],
+   [
+    "BattleFrontier_OutsideWest",
+    17,
+    39
+   ],
+   [
+    "BattleFrontier_OutsideWest",
+    7,
+    51
+   ],
+   [
+    "BattleFrontier_OutsideWest",
+    8,
+    51
+   ],
+   [
+    "BattleFrontier_OutsideWest",
+    10,
+    51
+   ],
+   [
+    "BattleFrontier_OutsideWest",
+    11,
+    51
+   ],
+   [
+    "BattleFrontier_OutsideWest",
+    13,
+    51
+   ],
+   [
+    "BattleFrontier_OutsideWest",
+    46,
+    55
+   ],
+   [
+    "BattleFrontier_OutsideWest",
+    47,
+    55
+   ],
+   [
+    "BattleFrontier_OutsideWest",
+    49,
+    55
+   ],
+   [
+    "BattleFrontier_OutsideWest",
+    50,
+    55
+   ],
+   [
+    "BattleFrontier_OutsideWest",
+    52,
+    55
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Rustboro"
+  ],
+  "metatile": "0x207",
+  "as_tree": 4,
+  "flat": 4,
+  "share_flat": 0.5,
+  "examples": [
+   [
+    "Route104",
+    2,
+    16
+   ],
+   [
+    "Route104",
+    2,
+    17
+   ],
+   [
+    "Route104",
+    2,
+    18
+   ],
+   [
+    "Route104",
+    7,
+    19
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Fallarbor"
+  ],
+  "metatile": "0x21A",
+  "as_tree": 5,
+  "flat": 6,
+  "share_flat": 0.545,
+  "examples": [
+   [
+    "Route113",
+    87,
+    0
+   ],
+   [
+    "Route113",
+    79,
+    4
+   ],
+   [
+    "Route113",
+    86,
+    6
+   ],
+   [
+    "Route113",
+    84,
+    11
+   ],
+   [
+    "Route113",
+    52,
+    13
+   ],
+   [
+    "Route113",
+    75,
+    13
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Fallarbor"
+  ],
+  "metatile": "0x299",
+  "as_tree": 6,
+  "flat": 8,
+  "share_flat": 0.571,
+  "examples": [
+   [
+    "Route113",
+    4,
+    9
+   ],
+   [
+    "Route113",
+    10,
+    9
+   ],
+   [
+    "Route114",
+    33,
+    8
+   ],
+   [
+    "Route114",
+    34,
+    8
+   ],
+   [
+    "Route114",
+    37,
+    8
+   ],
+   [
+    "Route114",
+    38,
+    8
+   ],
+   [
+    "Route114",
+    33,
+    14
+   ],
+   [
+    "Route114",
+    34,
+    14
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Dewford"
+  ],
+  "metatile": "0x239",
+  "as_tree": 39,
+  "flat": 55,
+  "share_flat": 0.585,
+  "examples": [
+   [
+    "DewfordTown",
+    17,
+    0
+   ],
+   [
+    "DewfordTown",
+    19,
+    0
+   ],
+   [
+    "DewfordTown",
+    9,
+    4
+   ],
+   [
+    "DewfordTown",
+    10,
+    4
+   ],
+   [
+    "DewfordTown",
+    0,
+    14
+   ],
+   [
+    "DewfordTown",
+    19,
+    15
+   ],
+   [
+    "DewfordTown",
+    1,
+    17
+   ],
+   [
+    "DewfordTown",
+    16,
+    17
+   ],
+   [
+    "DewfordTown",
+    17,
+    17
+   ],
+   [
+    "DewfordTown",
+    18,
+    17
+   ],
+   [
+    "DewfordTown",
+    2,
+    18
+   ],
+   [
+    "DewfordTown",
+    14,
+    18
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Mauville"
+  ],
+  "metatile": "0x20A",
+  "as_tree": 3,
+  "flat": 5,
+  "share_flat": 0.625,
+  "examples": [
+   [
+    "Route117",
+    51,
+    0
+   ],
+   [
+    "Route117",
+    11,
+    4
+   ],
+   [
+    "Route117",
+    21,
+    4
+   ],
+   [
+    "Route117",
+    25,
+    6
+   ],
+   [
+    "Route117",
+    15,
+    16
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Fortree"
+  ],
+  "metatile": "0x272",
+  "as_tree": 4,
+  "flat": 7,
+  "share_flat": 0.636,
+  "examples": [
+   [
+    "Route119",
+    7,
+    2
+   ],
+   [
+    "Route119",
+    6,
+    15
+   ],
+   [
+    "Route119",
+    32,
+    73
+   ],
+   [
+    "Route119",
+    8,
+    101
+   ],
+   [
+    "Route120",
+    27,
+    10
+   ],
+   [
+    "Route120",
+    32,
+    23
+   ],
+   [
+    "Route120",
+    6,
+    76
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_BattleFrontierOutsideWest"
+  ],
+  "metatile": "0x079",
+  "as_tree": 12,
+  "flat": 24,
+  "share_flat": 0.667,
+  "examples": [
+   [
+    "BattleFrontier_OutsideWest",
+    8,
+    24
+   ],
+   [
+    "BattleFrontier_OutsideWest",
+    9,
+    24
+   ],
+   [
+    "BattleFrontier_OutsideWest",
+    10,
+    24
+   ],
+   [
+    "BattleFrontier_OutsideWest",
+    11,
+    24
+   ],
+   [
+    "BattleFrontier_OutsideWest",
+    12,
+    24
+   ],
+   [
+    "BattleFrontier_OutsideWest",
+    13,
+    24
+   ],
+   [
+    "BattleFrontier_OutsideWest",
+    14,
+    24
+   ],
+   [
+    "BattleFrontier_OutsideWest",
+    15,
+    24
+   ],
+   [
+    "BattleFrontier_OutsideWest",
+    16,
+    24
+   ],
+   [
+    "BattleFrontier_OutsideWest",
+    14,
+    53
+   ],
+   [
+    "BattleFrontier_OutsideWest",
+    36,
+    54
+   ],
+   [
+    "BattleFrontier_OutsideWest",
+    15,
+    55
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Fortree"
+  ],
+  "metatile": "0x07A",
+  "as_tree": 4,
+  "flat": 8,
+  "share_flat": 0.667,
+  "examples": [
+   [
+    "Route119",
+    15,
+    22
+   ],
+   [
+    "Route119",
+    12,
+    24
+   ],
+   [
+    "Route119",
+    13,
+    27
+   ],
+   [
+    "Route119",
+    24,
+    52
+   ],
+   [
+    "Route119",
+    22,
+    53
+   ],
+   [
+    "Route119",
+    12,
+    82
+   ],
+   [
+    "Route119",
+    9,
+    87
+   ],
+   [
+    "Route119",
+    39,
+    89
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Mauville"
+  ],
+  "metatile": "0x20C",
+  "as_tree": 3,
+  "flat": 6,
+  "share_flat": 0.667,
+  "examples": [
+   [
+    "Route117",
+    46,
+    3
+   ],
+   [
+    "Route117",
+    9,
+    4
+   ],
+   [
+    "Route117",
+    48,
+    4
+   ],
+   [
+    "Route117",
+    12,
+    6
+   ],
+   [
+    "Route117",
+    23,
+    10
+   ],
+   [
+    "Route117",
+    13,
+    16
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Fortree"
+  ],
+  "metatile": "0x129",
+  "as_tree": 17,
+  "flat": 36,
+  "share_flat": 0.679,
+  "examples": [
+   [
+    "Route119",
+    34,
+    8
+   ],
+   [
+    "Route119",
+    35,
+    8
+   ],
+   [
+    "Route119",
+    36,
+    8
+   ],
+   [
+    "Route119",
+    26,
+    35
+   ],
+   [
+    "Route119",
+    28,
+    112
+   ],
+   [
+    "Route119",
+    23,
+    113
+   ],
+   [
+    "Route120",
+    18,
+    6
+   ],
+   [
+    "Route120",
+    19,
+    6
+   ],
+   [
+    "Route120",
+    20,
+    6
+   ],
+   [
+    "Route120",
+    7,
+    7
+   ],
+   [
+    "Route120",
+    8,
+    7
+   ],
+   [
+    "Route120",
+    9,
+    7
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Fortree"
+  ],
+  "metatile": "0x271",
+  "as_tree": 4,
+  "flat": 9,
+  "share_flat": 0.692,
+  "examples": [
+   [
+    "Route119",
+    5,
+    2
+   ],
+   [
+    "Route119",
+    6,
+    2
+   ],
+   [
+    "Route119",
+    4,
+    15
+   ],
+   [
+    "Route119",
+    5,
+    15
+   ],
+   [
+    "Route119",
+    31,
+    73
+   ],
+   [
+    "Route119",
+    7,
+    101
+   ],
+   [
+    "Route120",
+    26,
+    10
+   ],
+   [
+    "Route120",
+    31,
+    23
+   ],
+   [
+    "Route120",
+    5,
+    76
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Mossdeep"
+  ],
+  "metatile": "0x0F6",
+  "as_tree": 6,
+  "flat": 14,
+  "share_flat": 0.7,
+  "examples": [
+   [
+    "MossdeepCity",
+    35,
+    4
+   ],
+   [
+    "MossdeepCity",
+    36,
+    4
+   ],
+   [
+    "MossdeepCity",
+    37,
+    4
+   ],
+   [
+    "MossdeepCity",
+    38,
+    4
+   ],
+   [
+    "MossdeepCity",
+    39,
+    4
+   ],
+   [
+    "MossdeepCity",
+    40,
+    4
+   ],
+   [
+    "MossdeepCity",
+    41,
+    4
+   ],
+   [
+    "MossdeepCity",
+    26,
+    5
+   ],
+   [
+    "MossdeepCity",
+    27,
+    5
+   ],
+   [
+    "MossdeepCity",
+    28,
+    5
+   ],
+   [
+    "MossdeepCity",
+    29,
+    5
+   ],
+   [
+    "MossdeepCity",
+    30,
+    5
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Lavaridge"
+  ],
+  "metatile": "0x279",
+  "as_tree": 8,
+  "flat": 20,
+  "share_flat": 0.714,
+  "examples": [
+   [
+    "Route112",
+    14,
+    42
+   ],
+   [
+    "Route112",
+    15,
+    42
+   ],
+   [
+    "Route112",
+    16,
+    42
+   ],
+   [
+    "Route112",
+    26,
+    42
+   ],
+   [
+    "Route112",
+    27,
+    42
+   ],
+   [
+    "Route112",
+    18,
+    43
+   ],
+   [
+    "Route112",
+    19,
+    43
+   ],
+   [
+    "Route112",
+    22,
+    43
+   ],
+   [
+    "Route112",
+    23,
+    43
+   ],
+   [
+    "Route112",
+    24,
+    43
+   ],
+   [
+    "Route112",
+    24,
+    47
+   ],
+   [
+    "Route112",
+    26,
+    48
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Rustboro"
+  ],
+  "metatile": "0x114",
+  "as_tree": 3,
+  "flat": 8,
+  "share_flat": 0.727,
+  "examples": [
+   [
+    "Route104",
+    35,
+    7
+   ],
+   [
+    "Route104",
+    22,
+    42
+   ],
+   [
+    "Route104",
+    23,
+    42
+   ],
+   [
+    "Route104",
+    24,
+    42
+   ],
+   [
+    "Route116",
+    18,
+    3
+   ],
+   [
+    "Route116",
+    19,
+    3
+   ],
+   [
+    "Route116",
+    20,
+    3
+   ],
+   [
+    "Route116",
+    21,
+    3
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Fortree"
+  ],
+  "metatile": "0x270",
+  "as_tree": 3,
+  "flat": 8,
+  "share_flat": 0.727,
+  "examples": [
+   [
+    "Route119",
+    4,
+    2
+   ],
+   [
+    "Route119",
+    3,
+    15
+   ],
+   [
+    "Route119",
+    30,
+    73
+   ],
+   [
+    "Route119",
+    3,
+    89
+   ],
+   [
+    "Route119",
+    6,
+    101
+   ],
+   [
+    "Route120",
+    25,
+    10
+   ],
+   [
+    "Route120",
+    30,
+    23
+   ],
+   [
+    "Route120",
+    4,
+    76
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Dewford"
+  ],
+  "metatile": "0x079",
+  "as_tree": 8,
+  "flat": 22,
+  "share_flat": 0.733,
+  "examples": [
+   [
+    "Route105",
+    32,
+    4
+   ],
+   [
+    "Route105",
+    34,
+    6
+   ],
+   [
+    "Route105",
+    36,
+    8
+   ],
+   [
+    "Route105",
+    37,
+    8
+   ],
+   [
+    "Route105",
+    38,
+    8
+   ],
+   [
+    "Route105",
+    39,
+    8
+   ],
+   [
+    "Route105",
+    33,
+    18
+   ],
+   [
+    "Route105",
+    8,
+    20
+   ],
+   [
+    "Route105",
+    32,
+    55
+   ],
+   [
+    "Route106",
+    10,
+    4
+   ],
+   [
+    "Route106",
+    31,
+    4
+   ],
+   [
+    "Route106",
+    38,
+    5
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Fallarbor"
+  ],
+  "metatile": "0x289",
+  "as_tree": 4,
+  "flat": 11,
+  "share_flat": 0.733,
+  "examples": [
+   [
+    "Route113",
+    4,
+    7
+   ],
+   [
+    "Route113",
+    5,
+    7
+   ],
+   [
+    "Route113",
+    9,
+    7
+   ],
+   [
+    "Route113",
+    10,
+    7
+   ],
+   [
+    "Route113",
+    4,
+    11
+   ],
+   [
+    "Route113",
+    5,
+    11
+   ],
+   [
+    "Route113",
+    10,
+    11
+   ],
+   [
+    "Route114",
+    33,
+    11
+   ],
+   [
+    "Route114",
+    34,
+    11
+   ],
+   [
+    "Route114",
+    37,
+    11
+   ],
+   [
+    "Route114",
+    38,
+    11
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Fallarbor"
+  ],
+  "metatile": "0x21C",
+  "as_tree": 6,
+  "flat": 17,
+  "share_flat": 0.739,
+  "examples": [
+   [
+    "Route113",
+    76,
+    7
+   ],
+   [
+    "Route113",
+    77,
+    7
+   ],
+   [
+    "Route113",
+    78,
+    7
+   ],
+   [
+    "Route113",
+    79,
+    7
+   ],
+   [
+    "Route113",
+    27,
+    8
+   ],
+   [
+    "Route113",
+    28,
+    8
+   ],
+   [
+    "Route113",
+    53,
+    8
+   ],
+   [
+    "Route113",
+    54,
+    8
+   ],
+   [
+    "Route113",
+    16,
+    9
+   ],
+   [
+    "Route113",
+    30,
+    10
+   ],
+   [
+    "Route113",
+    31,
+    10
+   ],
+   [
+    "Route113",
+    32,
+    10
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Rustboro"
+  ],
+  "metatile": "0x149",
+  "as_tree": 8,
+  "flat": 23,
+  "share_flat": 0.742,
+  "examples": [
+   [
+    "Route104",
+    14,
+    27
+   ],
+   [
+    "Route104",
+    15,
+    27
+   ],
+   [
+    "Route104",
+    16,
+    27
+   ],
+   [
+    "Route104",
+    19,
+    27
+   ],
+   [
+    "Route104",
+    20,
+    27
+   ],
+   [
+    "Route104",
+    21,
+    27
+   ],
+   [
+    "Route104",
+    22,
+    27
+   ],
+   [
+    "Route104",
+    26,
+    27
+   ],
+   [
+    "Route104",
+    27,
+    27
+   ],
+   [
+    "Route104",
+    28,
+    27
+   ],
+   [
+    "Route104",
+    29,
+    27
+   ],
+   [
+    "Route104",
+    8,
+    28
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Fallarbor"
+  ],
+  "metatile": "0x2F4",
+  "as_tree": 3,
+  "flat": 9,
+  "share_flat": 0.75,
+  "examples": [
+   [
+    "Route114",
+    24,
+    10
+   ],
+   [
+    "Route114",
+    25,
+    10
+   ],
+   [
+    "Route114",
+    26,
+    10
+   ],
+   [
+    "Route114",
+    27,
+    10
+   ],
+   [
+    "Route114",
+    19,
+    16
+   ],
+   [
+    "Route114",
+    23,
+    19
+   ],
+   [
+    "Route114",
+    24,
+    19
+   ],
+   [
+    "Route114",
+    25,
+    19
+   ],
+   [
+    "Route114",
+    26,
+    19
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Fallarbor"
+  ],
+  "metatile": "0x218",
+  "as_tree": 58,
+  "flat": 197,
+  "share_flat": 0.773,
+  "examples": [
+   [
+    "Route113",
+    56,
+    3
+   ],
+   [
+    "Route113",
+    57,
+    3
+   ],
+   [
+    "Route113",
+    58,
+    3
+   ],
+   [
+    "Route113",
+    65,
+    3
+   ],
+   [
+    "Route113",
+    67,
+    3
+   ],
+   [
+    "Route113",
+    69,
+    3
+   ],
+   [
+    "Route113",
+    70,
+    3
+   ],
+   [
+    "Route113",
+    79,
+    3
+   ],
+   [
+    "Route113",
+    56,
+    4
+   ],
+   [
+    "Route113",
+    57,
+    4
+   ],
+   [
+    "Route113",
+    59,
+    4
+   ],
+   [
+    "Route113",
+    66,
+    4
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Mossdeep"
+  ],
+  "metatile": "0x002",
+  "as_tree": 5,
+  "flat": 17,
+  "share_flat": 0.773,
+  "examples": [
+   [
+    "MossdeepCity",
+    52,
+    4
+   ],
+   [
+    "MossdeepCity",
+    53,
+    4
+   ],
+   [
+    "MossdeepCity",
+    59,
+    5
+   ],
+   [
+    "MossdeepCity",
+    60,
+    6
+   ],
+   [
+    "MossdeepCity",
+    67,
+    6
+   ],
+   [
+    "MossdeepCity",
+    68,
+    6
+   ],
+   [
+    "MossdeepCity",
+    17,
+    7
+   ],
+   [
+    "MossdeepCity",
+    47,
+    7
+   ],
+   [
+    "MossdeepCity",
+    57,
+    7
+   ],
+   [
+    "MossdeepCity",
+    55,
+    8
+   ],
+   [
+    "MossdeepCity",
+    58,
+    8
+   ],
+   [
+    "MossdeepCity",
+    45,
+    9
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Fallarbor"
+  ],
+  "metatile": "0x31E",
+  "as_tree": 14,
+  "flat": 49,
+  "share_flat": 0.778,
+  "examples": [
+   [
+    "FallarborTown",
+    0,
+    0
+   ],
+   [
+    "FallarborTown",
+    1,
+    0
+   ],
+   [
+    "FallarborTown",
+    2,
+    0
+   ],
+   [
+    "FallarborTown",
+    3,
+    0
+   ],
+   [
+    "FallarborTown",
+    4,
+    0
+   ],
+   [
+    "FallarborTown",
+    5,
+    0
+   ],
+   [
+    "FallarborTown",
+    6,
+    0
+   ],
+   [
+    "FallarborTown",
+    7,
+    0
+   ],
+   [
+    "FallarborTown",
+    8,
+    0
+   ],
+   [
+    "FallarborTown",
+    9,
+    0
+   ],
+   [
+    "FallarborTown",
+    10,
+    0
+   ],
+   [
+    "FallarborTown",
+    11,
+    0
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_RusturfTunnel"
+  ],
+  "metatile": "0x202",
+  "as_tree": 6,
+  "flat": 21,
+  "share_flat": 0.778,
+  "examples": [
+   [
+    "RusturfTunnel",
+    4,
+    1
+   ],
+   [
+    "RusturfTunnel",
+    5,
+    1
+   ],
+   [
+    "RusturfTunnel",
+    6,
+    1
+   ],
+   [
+    "RusturfTunnel",
+    4,
+    2
+   ],
+   [
+    "RusturfTunnel",
+    28,
+    3
+   ],
+   [
+    "RusturfTunnel",
+    29,
+    3
+   ],
+   [
+    "RusturfTunnel",
+    29,
+    4
+   ],
+   [
+    "RusturfTunnel",
+    28,
+    8
+   ],
+   [
+    "RusturfTunnel",
+    33,
+    8
+   ],
+   [
+    "RusturfTunnel",
+    28,
+    9
+   ],
+   [
+    "RusturfTunnel",
+    33,
+    9
+   ],
+   [
+    "RusturfTunnel",
+    3,
+    10
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Lilycove"
+  ],
+  "metatile": "0x1E2",
+  "as_tree": 11,
+  "flat": 39,
+  "share_flat": 0.78,
+  "examples": [
+   [
+    "Route123",
+    39,
+    15
+   ],
+   [
+    "SafariZone_Southwest",
+    31,
+    18
+   ],
+   [
+    "SafariZone_South",
+    7,
+    6
+   ],
+   [
+    "SafariZone_South",
+    6,
+    7
+   ],
+   [
+    "SafariZone_South",
+    13,
+    11
+   ],
+   [
+    "SafariZone_South",
+    21,
+    17
+   ],
+   [
+    "SafariZone_South",
+    24,
+    26
+   ],
+   [
+    "SafariZone_South",
+    19,
+    27
+   ],
+   [
+    "SafariZone_South",
+    18,
+    28
+   ],
+   [
+    "SafariZone_South",
+    29,
+    28
+   ],
+   [
+    "SafariZone_South",
+    7,
+    35
+   ],
+   [
+    "SafariZone_South",
+    25,
+    37
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_BattleFrontierOutsideEast"
+  ],
+  "metatile": "0x111",
+  "as_tree": 10,
+  "flat": 37,
+  "share_flat": 0.787,
+  "examples": [
+   [
+    "BattleFrontier_OutsideEast",
+    5,
+    19
+   ],
+   [
+    "BattleFrontier_OutsideEast",
+    6,
+    19
+   ],
+   [
+    "BattleFrontier_OutsideEast",
+    9,
+    21
+   ],
+   [
+    "BattleFrontier_OutsideEast",
+    10,
+    21
+   ],
+   [
+    "BattleFrontier_OutsideEast",
+    11,
+    21
+   ],
+   [
+    "BattleFrontier_OutsideEast",
+    12,
+    21
+   ],
+   [
+    "BattleFrontier_OutsideEast",
+    13,
+    21
+   ],
+   [
+    "BattleFrontier_OutsideEast",
+    14,
+    21
+   ],
+   [
+    "BattleFrontier_OutsideEast",
+    15,
+    21
+   ],
+   [
+    "BattleFrontier_OutsideEast",
+    16,
+    21
+   ],
+   [
+    "BattleFrontier_OutsideEast",
+    17,
+    21
+   ],
+   [
+    "BattleFrontier_OutsideEast",
+    11,
+    42
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Fortree"
+  ],
+  "metatile": "0x12A",
+  "as_tree": 4,
+  "flat": 15,
+  "share_flat": 0.789,
+  "examples": [
+   [
+    "Route119",
+    37,
+    8
+   ],
+   [
+    "Route119",
+    33,
+    10
+   ],
+   [
+    "Route119",
+    32,
+    14
+   ],
+   [
+    "Route119",
+    31,
+    18
+   ],
+   [
+    "Route119",
+    30,
+    22
+   ],
+   [
+    "Route119",
+    29,
+    25
+   ],
+   [
+    "Route119",
+    28,
+    29
+   ],
+   [
+    "Route119",
+    27,
+    30
+   ],
+   [
+    "Route119",
+    27,
+    35
+   ],
+   [
+    "Route119",
+    8,
+    36
+   ],
+   [
+    "Route119",
+    7,
+    37
+   ],
+   [
+    "Route119",
+    31,
+    109
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Mossdeep"
+  ],
+  "metatile": "0x068",
+  "as_tree": 3,
+  "flat": 12,
+  "share_flat": 0.8,
+  "examples": [
+   [
+    "MossdeepCity",
+    58,
+    6
+   ],
+   [
+    "MossdeepCity",
+    45,
+    7
+   ],
+   [
+    "MossdeepCity",
+    56,
+    7
+   ],
+   [
+    "MossdeepCity",
+    54,
+    8
+   ],
+   [
+    "MossdeepCity",
+    57,
+    8
+   ],
+   [
+    "MossdeepCity",
+    53,
+    9
+   ],
+   [
+    "MossdeepCity",
+    55,
+    9
+   ],
+   [
+    "MossdeepCity",
+    52,
+    10
+   ],
+   [
+    "MossdeepCity",
+    51,
+    11
+   ],
+   [
+    "MossdeepCity",
+    54,
+    11
+   ],
+   [
+    "MossdeepCity",
+    41,
+    12
+   ],
+   [
+    "MossdeepCity",
+    40,
+    13
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Fallarbor"
+  ],
+  "metatile": "0x189",
+  "as_tree": 7,
+  "flat": 30,
+  "share_flat": 0.811,
+  "examples": [
+   [
+    "Route114",
+    10,
+    5
+   ],
+   [
+    "Route114",
+    11,
+    5
+   ],
+   [
+    "Route114",
+    12,
+    5
+   ],
+   [
+    "Route114",
+    13,
+    5
+   ],
+   [
+    "Route114",
+    14,
+    5
+   ],
+   [
+    "Route114",
+    15,
+    5
+   ],
+   [
+    "Route114",
+    16,
+    5
+   ],
+   [
+    "Route114",
+    17,
+    5
+   ],
+   [
+    "Route114",
+    25,
+    7
+   ],
+   [
+    "Route114",
+    26,
+    7
+   ],
+   [
+    "Route114",
+    24,
+    14
+   ],
+   [
+    "Route114",
+    25,
+    14
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Lilycove"
+  ],
+  "metatile": "0x1E1",
+  "as_tree": 14,
+  "flat": 61,
+  "share_flat": 0.813,
+  "examples": [
+   [
+    "Route123",
+    9,
+    15
+   ],
+   [
+    "Route123",
+    10,
+    15
+   ],
+   [
+    "Route123",
+    11,
+    15
+   ],
+   [
+    "Route123",
+    12,
+    15
+   ],
+   [
+    "Route123",
+    13,
+    15
+   ],
+   [
+    "Route123",
+    14,
+    15
+   ],
+   [
+    "Route123",
+    15,
+    15
+   ],
+   [
+    "Route123",
+    16,
+    15
+   ],
+   [
+    "Route123",
+    17,
+    15
+   ],
+   [
+    "Route123",
+    18,
+    15
+   ],
+   [
+    "Route123",
+    19,
+    15
+   ],
+   [
+    "Route123",
+    20,
+    15
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Fallarbor"
+  ],
+  "metatile": "0x002",
+  "as_tree": 5,
+  "flat": 23,
+  "share_flat": 0.821,
+  "examples": [
+   [
+    "Route114",
+    7,
+    30
+   ],
+   [
+    "Route114",
+    8,
+    33
+   ],
+   [
+    "Route114",
+    9,
+    33
+   ],
+   [
+    "Route114",
+    10,
+    33
+   ],
+   [
+    "Route114",
+    11,
+    33
+   ],
+   [
+    "Route114",
+    12,
+    33
+   ],
+   [
+    "Route114",
+    13,
+    33
+   ],
+   [
+    "Route114",
+    24,
+    33
+   ],
+   [
+    "Route114",
+    30,
+    33
+   ],
+   [
+    "Route114",
+    31,
+    33
+   ],
+   [
+    "Route114",
+    32,
+    33
+   ],
+   [
+    "Route114",
+    14,
+    34
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Petalburg"
+  ],
+  "metatile": "0x1E2",
+  "as_tree": 3,
+  "flat": 14,
+  "share_flat": 0.824,
+  "examples": [
+   [
+    "OldaleTown",
+    18,
+    9
+   ],
+   [
+    "OldaleTown",
+    17,
+    10
+   ],
+   [
+    "OldaleTown",
+    16,
+    11
+   ],
+   [
+    "OldaleTown",
+    12,
+    16
+   ],
+   [
+    "OldaleTown",
+    11,
+    19
+   ],
+   [
+    "Route101",
+    10,
+    1
+   ],
+   [
+    "Route101",
+    9,
+    11
+   ],
+   [
+    "Route101",
+    19,
+    11
+   ],
+   [
+    "Route101",
+    8,
+    12
+   ],
+   [
+    "Route102",
+    19,
+    5
+   ],
+   [
+    "Route102",
+    42,
+    13
+   ],
+   [
+    "Route102",
+    37,
+    15
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Fallarbor"
+  ],
+  "metatile": "0x29F",
+  "as_tree": 4,
+  "flat": 19,
+  "share_flat": 0.826,
+  "examples": [
+   [
+    "FallarborTown",
+    19,
+    7
+   ],
+   [
+    "FallarborTown",
+    0,
+    8
+   ],
+   [
+    "FallarborTown",
+    1,
+    11
+   ],
+   [
+    "FallarborTown",
+    2,
+    11
+   ],
+   [
+    "FallarborTown",
+    3,
+    11
+   ],
+   [
+    "FallarborTown",
+    4,
+    11
+   ],
+   [
+    "FallarborTown",
+    15,
+    11
+   ],
+   [
+    "FallarborTown",
+    16,
+    11
+   ],
+   [
+    "FallarborTown",
+    17,
+    11
+   ],
+   [
+    "FallarborTown",
+    18,
+    11
+   ],
+   [
+    "FallarborTown",
+    10,
+    15
+   ],
+   [
+    "Route113",
+    7,
+    8
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_RusturfTunnel"
+  ],
+  "metatile": "0x219",
+  "as_tree": 14,
+  "flat": 68,
+  "share_flat": 0.829,
+  "examples": [
+   [
+    "RusturfTunnel",
+    3,
+    0
+   ],
+   [
+    "RusturfTunnel",
+    4,
+    0
+   ],
+   [
+    "RusturfTunnel",
+    5,
+    0
+   ],
+   [
+    "RusturfTunnel",
+    6,
+    0
+   ],
+   [
+    "RusturfTunnel",
+    7,
+    0
+   ],
+   [
+    "RusturfTunnel",
+    8,
+    0
+   ],
+   [
+    "RusturfTunnel",
+    27,
+    0
+   ],
+   [
+    "RusturfTunnel",
+    30,
+    0
+   ],
+   [
+    "RusturfTunnel",
+    31,
+    0
+   ],
+   [
+    "RusturfTunnel",
+    30,
+    1
+   ],
+   [
+    "RusturfTunnel",
+    1,
+    2
+   ],
+   [
+    "RusturfTunnel",
+    10,
+    2
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Rustboro"
+  ],
+  "metatile": "0x00D",
+  "as_tree": 79,
+  "flat": 425,
+  "share_flat": 0.843,
+  "examples": [
+   [
+    "Route104",
+    6,
+    4
+   ],
+   [
+    "Route104",
+    7,
+    4
+   ],
+   [
+    "Route104",
+    7,
+    5
+   ],
+   [
+    "Route104",
+    2,
+    6
+   ],
+   [
+    "Route104",
+    4,
+    6
+   ],
+   [
+    "Route104",
+    5,
+    6
+   ],
+   [
+    "Route104",
+    6,
+    6
+   ],
+   [
+    "Route104",
+    8,
+    6
+   ],
+   [
+    "Route104",
+    9,
+    6
+   ],
+   [
+    "Route104",
+    2,
+    7
+   ],
+   [
+    "Route104",
+    3,
+    7
+   ],
+   [
+    "Route104",
+    4,
+    7
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Fortree"
+  ],
+  "metatile": "0x091",
+  "as_tree": 5,
+  "flat": 28,
+  "share_flat": 0.848,
+  "examples": [
+   [
+    "Route119",
+    1,
+    26
+   ],
+   [
+    "Route119",
+    12,
+    27
+   ],
+   [
+    "Route119",
+    25,
+    27
+   ],
+   [
+    "Route119",
+    26,
+    27
+   ],
+   [
+    "Route119",
+    29,
+    27
+   ],
+   [
+    "Route119",
+    30,
+    27
+   ],
+   [
+    "Route119",
+    20,
+    28
+   ],
+   [
+    "Route119",
+    4,
+    55
+   ],
+   [
+    "Route119",
+    8,
+    55
+   ],
+   [
+    "Route119",
+    9,
+    55
+   ],
+   [
+    "Route119",
+    13,
+    81
+   ],
+   [
+    "Route119",
+    14,
+    81
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Fallarbor"
+  ],
+  "metatile": "0x087",
+  "as_tree": 4,
+  "flat": 23,
+  "share_flat": 0.852,
+  "examples": [
+   [
+    "Route115",
+    30,
+    67
+   ],
+   [
+    "Route115",
+    31,
+    67
+   ],
+   [
+    "Route115",
+    23,
+    69
+   ],
+   [
+    "Route115",
+    24,
+    69
+   ],
+   [
+    "Route115",
+    25,
+    69
+   ],
+   [
+    "Route115",
+    26,
+    69
+   ],
+   [
+    "Route115",
+    27,
+    69
+   ],
+   [
+    "Route115",
+    28,
+    69
+   ],
+   [
+    "Route115",
+    29,
+    69
+   ],
+   [
+    "Route115",
+    30,
+    69
+   ],
+   [
+    "Route115",
+    17,
+    71
+   ],
+   [
+    "Route115",
+    18,
+    71
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Lilycove"
+  ],
+  "metatile": "0x1E0",
+  "as_tree": 7,
+  "flat": 44,
+  "share_flat": 0.863,
+  "examples": [
+   [
+    "Route123",
+    8,
+    15
+   ],
+   [
+    "SafariZone_Southwest",
+    21,
+    6
+   ],
+   [
+    "SafariZone_Southwest",
+    23,
+    7
+   ],
+   [
+    "SafariZone_Southwest",
+    27,
+    10
+   ],
+   [
+    "SafariZone_Southwest",
+    28,
+    11
+   ],
+   [
+    "SafariZone_Southwest",
+    29,
+    14
+   ],
+   [
+    "SafariZone_Southwest",
+    30,
+    18
+   ],
+   [
+    "SafariZone_South",
+    5,
+    7
+   ],
+   [
+    "SafariZone_South",
+    12,
+    11
+   ],
+   [
+    "SafariZone_South",
+    15,
+    15
+   ],
+   [
+    "SafariZone_South",
+    23,
+    15
+   ],
+   [
+    "SafariZone_South",
+    16,
+    17
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Mossdeep"
+  ],
+  "metatile": "0x001",
+  "as_tree": 56,
+  "flat": 384,
+  "share_flat": 0.873,
+  "examples": [
+   [
+    "MossdeepCity",
+    41,
+    5
+   ],
+   [
+    "MossdeepCity",
+    52,
+    5
+   ],
+   [
+    "MossdeepCity",
+    53,
+    5
+   ],
+   [
+    "MossdeepCity",
+    41,
+    6
+   ],
+   [
+    "MossdeepCity",
+    45,
+    6
+   ],
+   [
+    "MossdeepCity",
+    52,
+    6
+   ],
+   [
+    "MossdeepCity",
+    53,
+    6
+   ],
+   [
+    "MossdeepCity",
+    55,
+    6
+   ],
+   [
+    "MossdeepCity",
+    56,
+    6
+   ],
+   [
+    "MossdeepCity",
+    57,
+    6
+   ],
+   [
+    "MossdeepCity",
+    49,
+    7
+   ],
+   [
+    "MossdeepCity",
+    50,
+    7
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Fallarbor"
+  ],
+  "metatile": "0x279",
+  "as_tree": 30,
+  "flat": 208,
+  "share_flat": 0.874,
+  "examples": [
+   [
+    "FallarborTown",
+    15,
+    0
+   ],
+   [
+    "FallarborTown",
+    16,
+    0
+   ],
+   [
+    "FallarborTown",
+    17,
+    0
+   ],
+   [
+    "FallarborTown",
+    18,
+    0
+   ],
+   [
+    "FallarborTown",
+    19,
+    0
+   ],
+   [
+    "FallarborTown",
+    4,
+    6
+   ],
+   [
+    "FallarborTown",
+    12,
+    6
+   ],
+   [
+    "FallarborTown",
+    0,
+    7
+   ],
+   [
+    "FallarborTown",
+    1,
+    7
+   ],
+   [
+    "FallarborTown",
+    2,
+    7
+   ],
+   [
+    "FallarborTown",
+    4,
+    7
+   ],
+   [
+    "FallarborTown",
+    12,
+    7
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Petalburg"
+  ],
+  "metatile": "0x00D",
+  "as_tree": 35,
+  "flat": 253,
+  "share_flat": 0.878,
+  "examples": [
+   [
+    "Route101",
+    2,
+    2
+   ],
+   [
+    "Route101",
+    3,
+    2
+   ],
+   [
+    "Route101",
+    4,
+    2
+   ],
+   [
+    "Route101",
+    13,
+    2
+   ],
+   [
+    "Route101",
+    14,
+    2
+   ],
+   [
+    "Route101",
+    15,
+    2
+   ],
+   [
+    "Route101",
+    2,
+    3
+   ],
+   [
+    "Route101",
+    3,
+    3
+   ],
+   [
+    "Route101",
+    4,
+    3
+   ],
+   [
+    "Route101",
+    5,
+    3
+   ],
+   [
+    "Route101",
+    12,
+    3
+   ],
+   [
+    "Route101",
+    13,
+    3
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Fallarbor"
+  ],
+  "metatile": "0x20A",
+  "as_tree": 33,
+  "flat": 237,
+  "share_flat": 0.878,
+  "examples": [
+   [
+    "Route113",
+    42,
+    3
+   ],
+   [
+    "Route113",
+    43,
+    3
+   ],
+   [
+    "Route113",
+    44,
+    3
+   ],
+   [
+    "Route113",
+    45,
+    3
+   ],
+   [
+    "Route113",
+    46,
+    3
+   ],
+   [
+    "Route113",
+    47,
+    3
+   ],
+   [
+    "Route113",
+    48,
+    3
+   ],
+   [
+    "Route113",
+    49,
+    3
+   ],
+   [
+    "Route113",
+    50,
+    3
+   ],
+   [
+    "Route113",
+    51,
+    3
+   ],
+   [
+    "Route113",
+    52,
+    3
+   ],
+   [
+    "Route113",
+    53,
+    3
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Petalburg"
+  ],
+  "metatile": "0x129",
+  "as_tree": 6,
+  "flat": 43,
+  "share_flat": 0.878,
+  "examples": [
+   [
+    "PetalburgCity",
+    3,
+    13
+   ],
+   [
+    "PetalburgCity",
+    4,
+    13
+   ],
+   [
+    "PetalburgCity",
+    5,
+    13
+   ],
+   [
+    "PetalburgCity",
+    6,
+    13
+   ],
+   [
+    "PetalburgCity",
+    9,
+    13
+   ],
+   [
+    "PetalburgCity",
+    10,
+    13
+   ],
+   [
+    "PetalburgCity",
+    11,
+    13
+   ],
+   [
+    "PetalburgCity",
+    12,
+    13
+   ],
+   [
+    "PetalburgCity",
+    13,
+    13
+   ],
+   [
+    "PetalburgCity",
+    14,
+    13
+   ],
+   [
+    "PetalburgCity",
+    17,
+    18
+   ],
+   [
+    "PetalburgCity",
+    18,
+    18
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Lilycove"
+  ],
+  "metatile": "0x078",
+  "as_tree": 4,
+  "flat": 32,
+  "share_flat": 0.889,
+  "examples": [
+   [
+    "LilycoveCity",
+    0,
+    5
+   ],
+   [
+    "LilycoveCity",
+    5,
+    7
+   ],
+   [
+    "LilycoveCity",
+    3,
+    8
+   ],
+   [
+    "LilycoveCity",
+    44,
+    11
+   ],
+   [
+    "LilycoveCity",
+    42,
+    16
+   ],
+   [
+    "Route123",
+    46,
+    3
+   ],
+   [
+    "Route123",
+    53,
+    4
+   ],
+   [
+    "Route123",
+    54,
+    5
+   ],
+   [
+    "SafariZone_Northwest",
+    24,
+    5
+   ],
+   [
+    "SafariZone_Northwest",
+    33,
+    6
+   ],
+   [
+    "SafariZone_Northwest",
+    35,
+    7
+   ],
+   [
+    "SafariZone_North",
+    13,
+    5
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Rustboro"
+  ],
+  "metatile": "0x001",
+  "as_tree": 152,
+  "flat": 1230,
+  "share_flat": 0.89,
+  "examples": [
+   [
+    "RustboroCity",
+    19,
+    0
+   ],
+   [
+    "RustboroCity",
+    20,
+    0
+   ],
+   [
+    "RustboroCity",
+    21,
+    0
+   ],
+   [
+    "RustboroCity",
+    22,
+    0
+   ],
+   [
+    "RustboroCity",
+    23,
+    0
+   ],
+   [
+    "RustboroCity",
+    19,
+    1
+   ],
+   [
+    "RustboroCity",
+    20,
+    1
+   ],
+   [
+    "RustboroCity",
+    21,
+    1
+   ],
+   [
+    "RustboroCity",
+    22,
+    1
+   ],
+   [
+    "RustboroCity",
+    23,
+    1
+   ],
+   [
+    "RustboroCity",
+    19,
+    2
+   ],
+   [
+    "RustboroCity",
+    20,
+    2
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Petalburg"
+  ],
+  "metatile": "0x001",
+  "as_tree": 97,
+  "flat": 835,
+  "share_flat": 0.896,
+  "examples": [
+   [
+    "PetalburgCity",
+    19,
+    2
+   ],
+   [
+    "PetalburgCity",
+    20,
+    2
+   ],
+   [
+    "PetalburgCity",
+    21,
+    2
+   ],
+   [
+    "PetalburgCity",
+    4,
+    8
+   ],
+   [
+    "PetalburgCity",
+    5,
+    8
+   ],
+   [
+    "PetalburgCity",
+    8,
+    8
+   ],
+   [
+    "PetalburgCity",
+    4,
+    9
+   ],
+   [
+    "PetalburgCity",
+    5,
+    9
+   ],
+   [
+    "PetalburgCity",
+    12,
+    9
+   ],
+   [
+    "PetalburgCity",
+    13,
+    9
+   ],
+   [
+    "PetalburgCity",
+    2,
+    10
+   ],
+   [
+    "PetalburgCity",
+    3,
+    10
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Fortree"
+  ],
+  "metatile": "0x002",
+  "as_tree": 6,
+  "flat": 52,
+  "share_flat": 0.897,
+  "examples": [
+   [
+    "Route119",
+    7,
+    16
+   ],
+   [
+    "Route119",
+    8,
+    16
+   ],
+   [
+    "Route119",
+    9,
+    16
+   ],
+   [
+    "Route119",
+    10,
+    16
+   ],
+   [
+    "Route119",
+    35,
+    59
+   ],
+   [
+    "Route119",
+    34,
+    60
+   ],
+   [
+    "Route119",
+    30,
+    64
+   ],
+   [
+    "Route119",
+    29,
+    65
+   ],
+   [
+    "Route119",
+    27,
+    68
+   ],
+   [
+    "Route119",
+    28,
+    68
+   ],
+   [
+    "Route119",
+    26,
+    70
+   ],
+   [
+    "Route119",
+    24,
+    73
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_RusturfTunnel"
+  ],
+  "metatile": "0x209",
+  "as_tree": 10,
+  "flat": 89,
+  "share_flat": 0.899,
+  "examples": [
+   [
+    "RusturfTunnel",
+    10,
+    6
+   ],
+   [
+    "RusturfTunnel",
+    11,
+    6
+   ],
+   [
+    "RusturfTunnel",
+    12,
+    6
+   ],
+   [
+    "RusturfTunnel",
+    13,
+    6
+   ],
+   [
+    "RusturfTunnel",
+    15,
+    6
+   ],
+   [
+    "RusturfTunnel",
+    16,
+    6
+   ],
+   [
+    "RusturfTunnel",
+    17,
+    6
+   ],
+   [
+    "RusturfTunnel",
+    18,
+    6
+   ],
+   [
+    "RusturfTunnel",
+    20,
+    6
+   ],
+   [
+    "RusturfTunnel",
+    22,
+    6
+   ],
+   [
+    "RusturfTunnel",
+    23,
+    6
+   ],
+   [
+    "RusturfTunnel",
+    25,
+    6
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Lilycove"
+  ],
+  "metatile": "0x149",
+  "as_tree": 4,
+  "flat": 37,
+  "share_flat": 0.902,
+  "examples": [
+   [
+    "Route123",
+    11,
+    2
+   ],
+   [
+    "Route123",
+    12,
+    2
+   ],
+   [
+    "Route123",
+    13,
+    2
+   ],
+   [
+    "Route123",
+    14,
+    2
+   ],
+   [
+    "Route123",
+    15,
+    2
+   ],
+   [
+    "Route123",
+    16,
+    2
+   ],
+   [
+    "Route123",
+    17,
+    2
+   ],
+   [
+    "Route123",
+    18,
+    2
+   ],
+   [
+    "Route123",
+    11,
+    7
+   ],
+   [
+    "Route123",
+    12,
+    7
+   ],
+   [
+    "Route123",
+    17,
+    7
+   ],
+   [
+    "Route123",
+    18,
+    7
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Fallarbor"
+  ],
+  "metatile": "0x264",
+  "as_tree": 3,
+  "flat": 28,
+  "share_flat": 0.903,
+  "examples": [
+   [
+    "Route115",
+    31,
+    5
+   ],
+   [
+    "Route115",
+    32,
+    5
+   ],
+   [
+    "Route115",
+    33,
+    5
+   ],
+   [
+    "Route115",
+    29,
+    6
+   ],
+   [
+    "Route115",
+    30,
+    6
+   ],
+   [
+    "Route115",
+    31,
+    6
+   ],
+   [
+    "Route115",
+    26,
+    9
+   ],
+   [
+    "Route115",
+    35,
+    9
+   ],
+   [
+    "Route115",
+    36,
+    9
+   ],
+   [
+    "Route115",
+    37,
+    9
+   ],
+   [
+    "Route115",
+    35,
+    10
+   ],
+   [
+    "Route115",
+    36,
+    10
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Lilycove"
+  ],
+  "metatile": "0x079",
+  "as_tree": 14,
+  "flat": 132,
+  "share_flat": 0.904,
+  "examples": [
+   [
+    "LilycoveCity",
+    8,
+    7
+   ],
+   [
+    "LilycoveCity",
+    9,
+    7
+   ],
+   [
+    "LilycoveCity",
+    14,
+    7
+   ],
+   [
+    "LilycoveCity",
+    15,
+    7
+   ],
+   [
+    "LilycoveCity",
+    16,
+    7
+   ],
+   [
+    "LilycoveCity",
+    17,
+    7
+   ],
+   [
+    "LilycoveCity",
+    4,
+    8
+   ],
+   [
+    "LilycoveCity",
+    5,
+    8
+   ],
+   [
+    "LilycoveCity",
+    43,
+    10
+   ],
+   [
+    "LilycoveCity",
+    45,
+    11
+   ],
+   [
+    "LilycoveCity",
+    46,
+    11
+   ],
+   [
+    "LilycoveCity",
+    55,
+    11
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Fallarbor"
+  ],
+  "metatile": "0x271",
+  "as_tree": 3,
+  "flat": 29,
+  "share_flat": 0.906,
+  "examples": [
+   [
+    "FallarborTown",
+    12,
+    5
+   ],
+   [
+    "FallarborTown",
+    17,
+    6
+   ],
+   [
+    "FallarborTown",
+    18,
+    6
+   ],
+   [
+    "FallarborTown",
+    19,
+    6
+   ],
+   [
+    "Route113",
+    0,
+    6
+   ],
+   [
+    "Route113",
+    1,
+    6
+   ],
+   [
+    "Route113",
+    2,
+    6
+   ],
+   [
+    "Route113",
+    3,
+    6
+   ],
+   [
+    "Route113",
+    4,
+    6
+   ],
+   [
+    "Route113",
+    5,
+    6
+   ],
+   [
+    "Route113",
+    6,
+    6
+   ],
+   [
+    "Route113",
+    7,
+    6
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Mauville"
+  ],
+  "metatile": "0x149",
+  "as_tree": 5,
+  "flat": 49,
+  "share_flat": 0.907,
+  "examples": [
+   [
+    "Route110",
+    20,
+    14
+   ],
+   [
+    "Route110",
+    23,
+    14
+   ],
+   [
+    "Route110",
+    24,
+    14
+   ],
+   [
+    "Route110",
+    31,
+    14
+   ],
+   [
+    "Route110",
+    32,
+    14
+   ],
+   [
+    "Route110",
+    33,
+    14
+   ],
+   [
+    "Route110",
+    18,
+    19
+   ],
+   [
+    "Route110",
+    19,
+    19
+   ],
+   [
+    "Route110",
+    20,
+    19
+   ],
+   [
+    "Route110",
+    21,
+    19
+   ],
+   [
+    "Route110",
+    22,
+    19
+   ],
+   [
+    "Route110",
+    32,
+    92
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Fallarbor"
+  ],
+  "metatile": "0x269",
+  "as_tree": 16,
+  "flat": 168,
+  "share_flat": 0.913,
+  "examples": [
+   [
+    "FallarborTown",
+    0,
+    1
+   ],
+   [
+    "FallarborTown",
+    1,
+    1
+   ],
+   [
+    "FallarborTown",
+    2,
+    1
+   ],
+   [
+    "FallarborTown",
+    3,
+    1
+   ],
+   [
+    "FallarborTown",
+    4,
+    1
+   ],
+   [
+    "FallarborTown",
+    5,
+    1
+   ],
+   [
+    "FallarborTown",
+    6,
+    1
+   ],
+   [
+    "FallarborTown",
+    7,
+    1
+   ],
+   [
+    "FallarborTown",
+    8,
+    1
+   ],
+   [
+    "FallarborTown",
+    9,
+    1
+   ],
+   [
+    "FallarborTown",
+    10,
+    1
+   ],
+   [
+    "FallarborTown",
+    11,
+    1
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_BattleFrontierOutsideEast"
+  ],
+  "metatile": "0x001",
+  "as_tree": 22,
+  "flat": 247,
+  "share_flat": 0.918,
+  "examples": [
+   [
+    "BattleFrontier_OutsideEast",
+    36,
+    3
+   ],
+   [
+    "BattleFrontier_OutsideEast",
+    25,
+    4
+   ],
+   [
+    "BattleFrontier_OutsideEast",
+    0,
+    5
+   ],
+   [
+    "BattleFrontier_OutsideEast",
+    1,
+    5
+   ],
+   [
+    "BattleFrontier_OutsideEast",
+    2,
+    5
+   ],
+   [
+    "BattleFrontier_OutsideEast",
+    3,
+    5
+   ],
+   [
+    "BattleFrontier_OutsideEast",
+    25,
+    5
+   ],
+   [
+    "BattleFrontier_OutsideEast",
+    25,
+    6
+   ],
+   [
+    "BattleFrontier_OutsideEast",
+    41,
+    6
+   ],
+   [
+    "BattleFrontier_OutsideEast",
+    42,
+    6
+   ],
+   [
+    "BattleFrontier_OutsideEast",
+    43,
+    6
+   ],
+   [
+    "BattleFrontier_OutsideEast",
+    44,
+    6
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Mauville"
+  ],
+  "metatile": "0x07A",
+  "as_tree": 3,
+  "flat": 34,
+  "share_flat": 0.919,
+  "examples": [
+   [
+    "VerdanturfTown",
+    19,
+    1
+   ],
+   [
+    "Route110",
+    38,
+    24
+   ],
+   [
+    "Route111",
+    16,
+    5
+   ],
+   [
+    "Route111",
+    11,
+    6
+   ],
+   [
+    "Route111",
+    10,
+    7
+   ],
+   [
+    "Route111",
+    7,
+    17
+   ],
+   [
+    "Route111",
+    4,
+    18
+   ],
+   [
+    "Route111",
+    1,
+    19
+   ],
+   [
+    "Route111",
+    6,
+    83
+   ],
+   [
+    "Route111",
+    3,
+    112
+   ],
+   [
+    "Route111",
+    18,
+    124
+   ],
+   [
+    "Route111",
+    17,
+    126
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Mauville"
+  ],
+  "metatile": "0x119",
+  "as_tree": 8,
+  "flat": 96,
+  "share_flat": 0.923,
+  "examples": [
+   [
+    "Route110",
+    10,
+    13
+   ],
+   [
+    "Route110",
+    8,
+    14
+   ],
+   [
+    "Route110",
+    0,
+    69
+   ],
+   [
+    "Route110",
+    1,
+    69
+   ],
+   [
+    "Route110",
+    2,
+    69
+   ],
+   [
+    "Route110",
+    3,
+    69
+   ],
+   [
+    "Route110",
+    4,
+    69
+   ],
+   [
+    "Route110",
+    5,
+    69
+   ],
+   [
+    "Route110",
+    6,
+    69
+   ],
+   [
+    "Route110",
+    7,
+    69
+   ],
+   [
+    "Route110",
+    8,
+    69
+   ],
+   [
+    "Route110",
+    9,
+    69
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Lilycove"
+  ],
+  "metatile": "0x0E0",
+  "as_tree": 4,
+  "flat": 50,
+  "share_flat": 0.926,
+  "examples": [
+   [
+    "Route123",
+    79,
+    1
+   ],
+   [
+    "Route123",
+    44,
+    3
+   ],
+   [
+    "Route123",
+    30,
+    7
+   ],
+   [
+    "Route123",
+    73,
+    8
+   ],
+   [
+    "Route123",
+    45,
+    9
+   ],
+   [
+    "Route123",
+    115,
+    11
+   ],
+   [
+    "Route123",
+    123,
+    11
+   ],
+   [
+    "Route123",
+    84,
+    13
+   ],
+   [
+    "Route123",
+    91,
+    15
+   ],
+   [
+    "Route123",
+    121,
+    15
+   ],
+   [
+    "Route123",
+    79,
+    17
+   ],
+   [
+    "Route123",
+    108,
+    17
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_BattleFrontierOutsideWest"
+  ],
+  "metatile": "0x159",
+  "as_tree": 3,
+  "flat": 38,
+  "share_flat": 0.927,
+  "examples": [
+   [
+    "BattleFrontier_OutsideWest",
+    6,
+    1
+   ],
+   [
+    "BattleFrontier_OutsideWest",
+    1,
+    2
+   ],
+   [
+    "BattleFrontier_OutsideWest",
+    1,
+    5
+   ],
+   [
+    "BattleFrontier_OutsideWest",
+    1,
+    33
+   ],
+   [
+    "BattleFrontier_OutsideWest",
+    52,
+    34
+   ],
+   [
+    "BattleFrontier_OutsideWest",
+    34,
+    35
+   ],
+   [
+    "BattleFrontier_OutsideWest",
+    50,
+    36
+   ],
+   [
+    "BattleFrontier_OutsideWest",
+    32,
+    37
+   ],
+   [
+    "BattleFrontier_OutsideWest",
+    1,
+    47
+   ],
+   [
+    "BattleFrontier_OutsideWest",
+    1,
+    53
+   ],
+   [
+    "BattleFrontier_OutsideWest",
+    9,
+    57
+   ],
+   [
+    "BattleFrontier_OutsideWest",
+    2,
+    59
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_RusturfTunnel"
+  ],
+  "metatile": "0x211",
+  "as_tree": 16,
+  "flat": 213,
+  "share_flat": 0.93,
+  "examples": [
+   [
+    "RusturfTunnel",
+    10,
+    0
+   ],
+   [
+    "RusturfTunnel",
+    12,
+    0
+   ],
+   [
+    "RusturfTunnel",
+    24,
+    0
+   ],
+   [
+    "RusturfTunnel",
+    25,
+    0
+   ],
+   [
+    "RusturfTunnel",
+    34,
+    0
+   ],
+   [
+    "RusturfTunnel",
+    35,
+    0
+   ],
+   [
+    "RusturfTunnel",
+    0,
+    1
+   ],
+   [
+    "RusturfTunnel",
+    1,
+    1
+   ],
+   [
+    "RusturfTunnel",
+    10,
+    1
+   ],
+   [
+    "RusturfTunnel",
+    11,
+    1
+   ],
+   [
+    "RusturfTunnel",
+    12,
+    1
+   ],
+   [
+    "RusturfTunnel",
+    17,
+    1
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Lilycove"
+  ],
+  "metatile": "0x07C",
+  "as_tree": 27,
+  "flat": 363,
+  "share_flat": 0.931,
+  "examples": [
+   [
+    "LilycoveCity",
+    70,
+    3
+   ],
+   [
+    "LilycoveCity",
+    71,
+    3
+   ],
+   [
+    "LilycoveCity",
+    6,
+    7
+   ],
+   [
+    "LilycoveCity",
+    7,
+    7
+   ],
+   [
+    "LilycoveCity",
+    35,
+    10
+   ],
+   [
+    "LilycoveCity",
+    36,
+    10
+   ],
+   [
+    "LilycoveCity",
+    37,
+    10
+   ],
+   [
+    "LilycoveCity",
+    38,
+    10
+   ],
+   [
+    "LilycoveCity",
+    39,
+    10
+   ],
+   [
+    "LilycoveCity",
+    40,
+    10
+   ],
+   [
+    "LilycoveCity",
+    41,
+    10
+   ],
+   [
+    "LilycoveCity",
+    42,
+    10
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Fortree"
+  ],
+  "metatile": "0x001",
+  "as_tree": 87,
+  "flat": 1212,
+  "share_flat": 0.933,
+  "examples": [
+   [
+    "FortreeCity",
+    0,
+    6
+   ],
+   [
+    "FortreeCity",
+    0,
+    7
+   ],
+   [
+    "FortreeCity",
+    1,
+    7
+   ],
+   [
+    "FortreeCity",
+    2,
+    7
+   ],
+   [
+    "FortreeCity",
+    3,
+    7
+   ],
+   [
+    "FortreeCity",
+    4,
+    7
+   ],
+   [
+    "FortreeCity",
+    37,
+    7
+   ],
+   [
+    "FortreeCity",
+    38,
+    7
+   ],
+   [
+    "FortreeCity",
+    39,
+    7
+   ],
+   [
+    "FortreeCity",
+    0,
+    8
+   ],
+   [
+    "FortreeCity",
+    1,
+    8
+   ],
+   [
+    "FortreeCity",
+    2,
+    8
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Lilycove"
+  ],
+  "metatile": "0x251",
+  "as_tree": 8,
+  "flat": 115,
+  "share_flat": 0.935,
+  "examples": [
+   [
+    "LilycoveCity",
+    20,
+    5
+   ],
+   [
+    "LilycoveCity",
+    21,
+    5
+   ],
+   [
+    "LilycoveCity",
+    22,
+    5
+   ],
+   [
+    "LilycoveCity",
+    32,
+    5
+   ],
+   [
+    "LilycoveCity",
+    33,
+    5
+   ],
+   [
+    "LilycoveCity",
+    9,
+    14
+   ],
+   [
+    "LilycoveCity",
+    16,
+    14
+   ],
+   [
+    "LilycoveCity",
+    17,
+    14
+   ],
+   [
+    "LilycoveCity",
+    18,
+    14
+   ],
+   [
+    "LilycoveCity",
+    19,
+    14
+   ],
+   [
+    "LilycoveCity",
+    20,
+    14
+   ],
+   [
+    "LilycoveCity",
+    21,
+    14
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Petalburg"
+  ],
+  "metatile": "0x0A1",
+  "as_tree": 6,
+  "flat": 86,
+  "share_flat": 0.935,
+  "examples": [
+   [
+    "PetalburgCity",
+    23,
+    3
+   ],
+   [
+    "PetalburgCity",
+    24,
+    3
+   ],
+   [
+    "PetalburgCity",
+    20,
+    4
+   ],
+   [
+    "PetalburgCity",
+    21,
+    4
+   ],
+   [
+    "PetalburgCity",
+    22,
+    4
+   ],
+   [
+    "PetalburgCity",
+    23,
+    4
+   ],
+   [
+    "PetalburgCity",
+    24,
+    4
+   ],
+   [
+    "PetalburgCity",
+    20,
+    5
+   ],
+   [
+    "PetalburgCity",
+    21,
+    5
+   ],
+   [
+    "PetalburgCity",
+    22,
+    5
+   ],
+   [
+    "PetalburgCity",
+    23,
+    5
+   ],
+   [
+    "PetalburgCity",
+    24,
+    5
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Fortree"
+  ],
+  "metatile": "0x079",
+  "as_tree": 3,
+  "flat": 43,
+  "share_flat": 0.935,
+  "examples": [
+   [
+    "Route119",
+    13,
+    1
+   ],
+   [
+    "Route119",
+    14,
+    1
+   ],
+   [
+    "Route119",
+    9,
+    3
+   ],
+   [
+    "Route119",
+    10,
+    3
+   ],
+   [
+    "Route119",
+    11,
+    3
+   ],
+   [
+    "Route119",
+    6,
+    7
+   ],
+   [
+    "Route119",
+    7,
+    7
+   ],
+   [
+    "Route119",
+    2,
+    10
+   ],
+   [
+    "Route119",
+    24,
+    31
+   ],
+   [
+    "Route119",
+    27,
+    31
+   ],
+   [
+    "Route119",
+    28,
+    31
+   ],
+   [
+    "Route119",
+    29,
+    31
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Lilycove"
+  ],
+  "metatile": "0x001",
+  "as_tree": 232,
+  "flat": 3401,
+  "share_flat": 0.936,
+  "examples": [
+   [
+    "LilycoveCity",
+    8,
+    0
+   ],
+   [
+    "LilycoveCity",
+    2,
+    2
+   ],
+   [
+    "LilycoveCity",
+    6,
+    2
+   ],
+   [
+    "LilycoveCity",
+    17,
+    2
+   ],
+   [
+    "LilycoveCity",
+    2,
+    3
+   ],
+   [
+    "LilycoveCity",
+    34,
+    4
+   ],
+   [
+    "LilycoveCity",
+    53,
+    5
+   ],
+   [
+    "LilycoveCity",
+    54,
+    5
+   ],
+   [
+    "LilycoveCity",
+    55,
+    5
+   ],
+   [
+    "LilycoveCity",
+    0,
+    6
+   ],
+   [
+    "LilycoveCity",
+    4,
+    6
+   ],
+   [
+    "LilycoveCity",
+    19,
+    6
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Mauville"
+  ],
+  "metatile": "0x291",
+  "as_tree": 5,
+  "flat": 74,
+  "share_flat": 0.937,
+  "examples": [
+   [
+    "MauvilleCity",
+    26,
+    2
+   ],
+   [
+    "MauvilleCity",
+    27,
+    2
+   ],
+   [
+    "MauvilleCity",
+    28,
+    2
+   ],
+   [
+    "MauvilleCity",
+    29,
+    2
+   ],
+   [
+    "MauvilleCity",
+    30,
+    2
+   ],
+   [
+    "MauvilleCity",
+    31,
+    2
+   ],
+   [
+    "MauvilleCity",
+    32,
+    2
+   ],
+   [
+    "MauvilleCity",
+    1,
+    4
+   ],
+   [
+    "MauvilleCity",
+    2,
+    4
+   ],
+   [
+    "MauvilleCity",
+    3,
+    4
+   ],
+   [
+    "MauvilleCity",
+    4,
+    4
+   ],
+   [
+    "MauvilleCity",
+    11,
+    4
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Lilycove"
+  ],
+  "metatile": "0x189",
+  "as_tree": 9,
+  "flat": 135,
+  "share_flat": 0.938,
+  "examples": [
+   [
+    "LilycoveCity",
+    0,
+    23
+   ],
+   [
+    "LilycoveCity",
+    16,
+    29
+   ],
+   [
+    "LilycoveCity",
+    17,
+    29
+   ],
+   [
+    "LilycoveCity",
+    18,
+    29
+   ],
+   [
+    "LilycoveCity",
+    19,
+    29
+   ],
+   [
+    "LilycoveCity",
+    20,
+    29
+   ],
+   [
+    "LilycoveCity",
+    21,
+    29
+   ],
+   [
+    "LilycoveCity",
+    22,
+    29
+   ],
+   [
+    "LilycoveCity",
+    23,
+    29
+   ],
+   [
+    "LilycoveCity",
+    25,
+    30
+   ],
+   [
+    "LilycoveCity",
+    27,
+    34
+   ],
+   [
+    "LilycoveCity",
+    3,
+    36
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_BattleFrontierOutsideEast"
+  ],
+  "metatile": "0x101",
+  "as_tree": 4,
+  "flat": 61,
+  "share_flat": 0.938,
+  "examples": [
+   [
+    "BattleFrontier_OutsideEast",
+    0,
+    6
+   ],
+   [
+    "BattleFrontier_OutsideEast",
+    1,
+    6
+   ],
+   [
+    "BattleFrontier_OutsideEast",
+    3,
+    9
+   ],
+   [
+    "BattleFrontier_OutsideEast",
+    4,
+    9
+   ],
+   [
+    "BattleFrontier_OutsideEast",
+    5,
+    9
+   ],
+   [
+    "BattleFrontier_OutsideEast",
+    7,
+    17
+   ],
+   [
+    "BattleFrontier_OutsideEast",
+    8,
+    17
+   ],
+   [
+    "BattleFrontier_OutsideEast",
+    10,
+    18
+   ],
+   [
+    "BattleFrontier_OutsideEast",
+    12,
+    19
+   ],
+   [
+    "BattleFrontier_OutsideEast",
+    13,
+    19
+   ],
+   [
+    "BattleFrontier_OutsideEast",
+    14,
+    19
+   ],
+   [
+    "BattleFrontier_OutsideEast",
+    15,
+    19
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Lilycove"
+  ],
+  "metatile": "0x091",
+  "as_tree": 5,
+  "flat": 77,
+  "share_flat": 0.939,
+  "examples": [
+   [
+    "LilycoveCity",
+    68,
+    5
+   ],
+   [
+    "LilycoveCity",
+    72,
+    5
+   ],
+   [
+    "LilycoveCity",
+    73,
+    5
+   ],
+   [
+    "LilycoveCity",
+    64,
+    7
+   ],
+   [
+    "LilycoveCity",
+    65,
+    7
+   ],
+   [
+    "LilycoveCity",
+    6,
+    8
+   ],
+   [
+    "LilycoveCity",
+    75,
+    11
+   ],
+   [
+    "LilycoveCity",
+    76,
+    11
+   ],
+   [
+    "LilycoveCity",
+    15,
+    12
+   ],
+   [
+    "LilycoveCity",
+    16,
+    12
+   ],
+   [
+    "LilycoveCity",
+    17,
+    12
+   ],
+   [
+    "LilycoveCity",
+    18,
+    12
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Lilycove"
+  ],
+  "metatile": "0x233",
+  "as_tree": 5,
+  "flat": 79,
+  "share_flat": 0.94,
+  "examples": [
+   [
+    "LilycoveCity",
+    26,
+    7
+   ],
+   [
+    "LilycoveCity",
+    27,
+    7
+   ],
+   [
+    "LilycoveCity",
+    20,
+    8
+   ],
+   [
+    "LilycoveCity",
+    21,
+    8
+   ],
+   [
+    "LilycoveCity",
+    22,
+    8
+   ],
+   [
+    "LilycoveCity",
+    24,
+    8
+   ],
+   [
+    "LilycoveCity",
+    25,
+    8
+   ],
+   [
+    "LilycoveCity",
+    26,
+    8
+   ],
+   [
+    "LilycoveCity",
+    31,
+    9
+   ],
+   [
+    "LilycoveCity",
+    32,
+    9
+   ],
+   [
+    "LilycoveCity",
+    31,
+    15
+   ],
+   [
+    "LilycoveCity",
+    32,
+    15
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Lilycove"
+  ],
+  "metatile": "0x00D",
+  "as_tree": 63,
+  "flat": 1055,
+  "share_flat": 0.944,
+  "examples": [
+   [
+    "Route121",
+    14,
+    4
+   ],
+   [
+    "Route121",
+    15,
+    4
+   ],
+   [
+    "Route121",
+    16,
+    4
+   ],
+   [
+    "Route121",
+    14,
+    5
+   ],
+   [
+    "Route121",
+    15,
+    5
+   ],
+   [
+    "Route121",
+    16,
+    5
+   ],
+   [
+    "Route121",
+    17,
+    5
+   ],
+   [
+    "Route121",
+    23,
+    5
+   ],
+   [
+    "Route121",
+    24,
+    5
+   ],
+   [
+    "Route121",
+    25,
+    5
+   ],
+   [
+    "Route121",
+    54,
+    5
+   ],
+   [
+    "Route121",
+    55,
+    5
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_RusturfTunnel"
+  ],
+  "metatile": "0x201",
+  "as_tree": 8,
+  "flat": 136,
+  "share_flat": 0.944,
+  "examples": [
+   [
+    "RusturfTunnel",
+    3,
+    1
+   ],
+   [
+    "RusturfTunnel",
+    7,
+    1
+   ],
+   [
+    "RusturfTunnel",
+    8,
+    1
+   ],
+   [
+    "RusturfTunnel",
+    5,
+    2
+   ],
+   [
+    "RusturfTunnel",
+    6,
+    2
+   ],
+   [
+    "RusturfTunnel",
+    7,
+    2
+   ],
+   [
+    "RusturfTunnel",
+    8,
+    2
+   ],
+   [
+    "RusturfTunnel",
+    4,
+    4
+   ],
+   [
+    "RusturfTunnel",
+    5,
+    4
+   ],
+   [
+    "RusturfTunnel",
+    6,
+    4
+   ],
+   [
+    "RusturfTunnel",
+    7,
+    4
+   ],
+   [
+    "RusturfTunnel",
+    8,
+    4
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Mauville"
+  ],
+  "metatile": "0x204",
+  "as_tree": 6,
+  "flat": 103,
+  "share_flat": 0.945,
+  "examples": [
+   [
+    "VerdanturfTown",
+    7,
+    2
+   ],
+   [
+    "VerdanturfTown",
+    8,
+    2
+   ],
+   [
+    "VerdanturfTown",
+    9,
+    2
+   ],
+   [
+    "VerdanturfTown",
+    8,
+    3
+   ],
+   [
+    "VerdanturfTown",
+    9,
+    3
+   ],
+   [
+    "VerdanturfTown",
+    6,
+    4
+   ],
+   [
+    "VerdanturfTown",
+    7,
+    4
+   ],
+   [
+    "VerdanturfTown",
+    8,
+    4
+   ],
+   [
+    "VerdanturfTown",
+    9,
+    4
+   ],
+   [
+    "VerdanturfTown",
+    11,
+    4
+   ],
+   [
+    "VerdanturfTown",
+    15,
+    4
+   ],
+   [
+    "VerdanturfTown",
+    18,
+    4
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Facility"
+  ],
+  "metatile": "0x091",
+  "as_tree": 5,
+  "flat": 88,
+  "share_flat": 0.946,
+  "examples": [
+   [
+    "MtPyre_Exterior",
+    12,
+    16
+   ],
+   [
+    "MtPyre_Exterior",
+    13,
+    16
+   ],
+   [
+    "MtPyre_Exterior",
+    14,
+    16
+   ],
+   [
+    "MtPyre_Exterior",
+    15,
+    16
+   ],
+   [
+    "MtPyre_Exterior",
+    16,
+    16
+   ],
+   [
+    "MtPyre_Exterior",
+    17,
+    16
+   ],
+   [
+    "MtPyre_Exterior",
+    18,
+    16
+   ],
+   [
+    "MtPyre_Exterior",
+    31,
+    22
+   ],
+   [
+    "MtPyre_Exterior",
+    23,
+    23
+   ],
+   [
+    "MtPyre_Exterior",
+    27,
+    23
+   ],
+   [
+    "MtPyre_Exterior",
+    28,
+    23
+   ],
+   [
+    "MtPyre_Exterior",
+    29,
+    23
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Mossdeep"
+  ],
+  "metatile": "0x1AE",
+  "as_tree": 8,
+  "flat": 148,
+  "share_flat": 0.949,
+  "examples": [
+   [
+    "MossdeepCity",
+    20,
+    3
+   ],
+   [
+    "MossdeepCity",
+    21,
+    3
+   ],
+   [
+    "MossdeepCity",
+    22,
+    3
+   ],
+   [
+    "MossdeepCity",
+    13,
+    4
+   ],
+   [
+    "MossdeepCity",
+    14,
+    4
+   ],
+   [
+    "MossdeepCity",
+    15,
+    4
+   ],
+   [
+    "MossdeepCity",
+    16,
+    4
+   ],
+   [
+    "MossdeepCity",
+    17,
+    4
+   ],
+   [
+    "MossdeepCity",
+    18,
+    4
+   ],
+   [
+    "MossdeepCity",
+    24,
+    4
+   ],
+   [
+    "MossdeepCity",
+    25,
+    4
+   ],
+   [
+    "MossdeepCity",
+    0,
+    19
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Lilycove"
+  ],
+  "metatile": "0x0A9",
+  "as_tree": 9,
+  "flat": 184,
+  "share_flat": 0.953,
+  "examples": [
+   [
+    "LilycoveCity",
+    72,
+    4
+   ],
+   [
+    "Route121",
+    9,
+    15
+   ],
+   [
+    "Route121",
+    10,
+    15
+   ],
+   [
+    "Route121",
+    11,
+    15
+   ],
+   [
+    "Route121",
+    12,
+    15
+   ],
+   [
+    "Route121",
+    13,
+    15
+   ],
+   [
+    "Route121",
+    14,
+    15
+   ],
+   [
+    "Route121",
+    15,
+    15
+   ],
+   [
+    "Route121",
+    16,
+    15
+   ],
+   [
+    "Route121",
+    16,
+    16
+   ],
+   [
+    "Route121",
+    17,
+    16
+   ],
+   [
+    "Route121",
+    7,
+    17
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Mossdeep"
+  ],
+  "metatile": "0x19E",
+  "as_tree": 35,
+  "flat": 732,
+  "share_flat": 0.954,
+  "examples": [
+   [
+    "MossdeepCity",
+    20,
+    4
+   ],
+   [
+    "MossdeepCity",
+    21,
+    4
+   ],
+   [
+    "MossdeepCity",
+    22,
+    4
+   ],
+   [
+    "MossdeepCity",
+    13,
+    5
+   ],
+   [
+    "MossdeepCity",
+    14,
+    5
+   ],
+   [
+    "MossdeepCity",
+    15,
+    5
+   ],
+   [
+    "MossdeepCity",
+    16,
+    5
+   ],
+   [
+    "MossdeepCity",
+    17,
+    5
+   ],
+   [
+    "MossdeepCity",
+    18,
+    5
+   ],
+   [
+    "MossdeepCity",
+    19,
+    5
+   ],
+   [
+    "MossdeepCity",
+    20,
+    5
+   ],
+   [
+    "MossdeepCity",
+    22,
+    5
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Slateport"
+  ],
+  "metatile": "0x001",
+  "as_tree": 14,
+  "flat": 294,
+  "share_flat": 0.955,
+  "examples": [
+   [
+    "SlateportCity",
+    16,
+    0
+   ],
+   [
+    "SlateportCity",
+    17,
+    0
+   ],
+   [
+    "SlateportCity",
+    18,
+    0
+   ],
+   [
+    "SlateportCity",
+    19,
+    0
+   ],
+   [
+    "SlateportCity",
+    16,
+    1
+   ],
+   [
+    "SlateportCity",
+    17,
+    1
+   ],
+   [
+    "SlateportCity",
+    18,
+    1
+   ],
+   [
+    "SlateportCity",
+    19,
+    1
+   ],
+   [
+    "SlateportCity",
+    16,
+    2
+   ],
+   [
+    "SlateportCity",
+    17,
+    2
+   ],
+   [
+    "SlateportCity",
+    18,
+    2
+   ],
+   [
+    "SlateportCity",
+    19,
+    2
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Lilycove"
+  ],
+  "metatile": "0x0A1",
+  "as_tree": 6,
+  "flat": 147,
+  "share_flat": 0.961,
+  "examples": [
+   [
+    "Route123",
+    35,
+    5
+   ],
+   [
+    "Route123",
+    36,
+    5
+   ],
+   [
+    "Route123",
+    37,
+    5
+   ],
+   [
+    "Route123",
+    38,
+    5
+   ],
+   [
+    "Route123",
+    39,
+    5
+   ],
+   [
+    "Route123",
+    40,
+    5
+   ],
+   [
+    "Route123",
+    35,
+    6
+   ],
+   [
+    "Route123",
+    36,
+    6
+   ],
+   [
+    "Route123",
+    37,
+    6
+   ],
+   [
+    "Route123",
+    38,
+    6
+   ],
+   [
+    "Route123",
+    39,
+    6
+   ],
+   [
+    "Route123",
+    40,
+    6
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_MeteorFalls"
+  ],
+  "metatile": "0x244",
+  "as_tree": 6,
+  "flat": 156,
+  "share_flat": 0.963,
+  "examples": [
+   [
+    "MeteorFalls_1F_1R",
+    3,
+    0
+   ],
+   [
+    "MeteorFalls_1F_1R",
+    4,
+    0
+   ],
+   [
+    "MeteorFalls_1F_1R",
+    5,
+    0
+   ],
+   [
+    "MeteorFalls_1F_1R",
+    7,
+    0
+   ],
+   [
+    "MeteorFalls_1F_1R",
+    8,
+    0
+   ],
+   [
+    "MeteorFalls_1F_1R",
+    9,
+    0
+   ],
+   [
+    "MeteorFalls_1F_1R",
+    10,
+    0
+   ],
+   [
+    "MeteorFalls_1F_1R",
+    11,
+    0
+   ],
+   [
+    "MeteorFalls_1F_1R",
+    12,
+    0
+   ],
+   [
+    "MeteorFalls_1F_1R",
+    13,
+    0
+   ],
+   [
+    "MeteorFalls_1F_1R",
+    14,
+    0
+   ],
+   [
+    "MeteorFalls_1F_1R",
+    15,
+    0
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Fallarbor"
+  ],
+  "metatile": "0x265",
+  "as_tree": 3,
+  "flat": 78,
+  "share_flat": 0.963,
+  "examples": [
+   [
+    "Route114",
+    4,
+    44
+   ],
+   [
+    "Route114",
+    5,
+    44
+   ],
+   [
+    "Route114",
+    5,
+    45
+   ],
+   [
+    "Route114",
+    6,
+    45
+   ],
+   [
+    "Route114",
+    7,
+    45
+   ],
+   [
+    "Route114",
+    6,
+    46
+   ],
+   [
+    "Route114",
+    7,
+    46
+   ],
+   [
+    "Route114",
+    8,
+    46
+   ],
+   [
+    "Route114",
+    4,
+    60
+   ],
+   [
+    "Route114",
+    5,
+    61
+   ],
+   [
+    "Route114",
+    6,
+    61
+   ],
+   [
+    "Route114",
+    7,
+    61
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_BattleFrontierOutsideEast"
+  ],
+  "metatile": "0x159",
+  "as_tree": 3,
+  "flat": 77,
+  "share_flat": 0.963,
+  "examples": [
+   [
+    "BattleFrontier_OutsideEast",
+    37,
+    0
+   ],
+   [
+    "BattleFrontier_OutsideEast",
+    41,
+    0
+   ],
+   [
+    "BattleFrontier_OutsideEast",
+    45,
+    0
+   ],
+   [
+    "BattleFrontier_OutsideEast",
+    49,
+    0
+   ],
+   [
+    "BattleFrontier_OutsideEast",
+    53,
+    0
+   ],
+   [
+    "BattleFrontier_OutsideEast",
+    57,
+    0
+   ],
+   [
+    "BattleFrontier_OutsideEast",
+    61,
+    0
+   ],
+   [
+    "BattleFrontier_OutsideEast",
+    65,
+    0
+   ],
+   [
+    "BattleFrontier_OutsideEast",
+    39,
+    1
+   ],
+   [
+    "BattleFrontier_OutsideEast",
+    43,
+    1
+   ],
+   [
+    "BattleFrontier_OutsideEast",
+    47,
+    1
+   ],
+   [
+    "BattleFrontier_OutsideEast",
+    51,
+    1
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Dewford"
+  ],
+  "metatile": "0x124",
+  "as_tree": 12,
+  "flat": 322,
+  "share_flat": 0.964,
+  "examples": [
+   [
+    "DewfordTown",
+    6,
+    0
+   ],
+   [
+    "DewfordTown",
+    7,
+    0
+   ],
+   [
+    "DewfordTown",
+    8,
+    0
+   ],
+   [
+    "DewfordTown",
+    9,
+    0
+   ],
+   [
+    "DewfordTown",
+    10,
+    0
+   ],
+   [
+    "DewfordTown",
+    6,
+    1
+   ],
+   [
+    "DewfordTown",
+    7,
+    1
+   ],
+   [
+    "DewfordTown",
+    8,
+    1
+   ],
+   [
+    "DewfordTown",
+    9,
+    1
+   ],
+   [
+    "DewfordTown",
+    10,
+    1
+   ],
+   [
+    "DewfordTown",
+    6,
+    2
+   ],
+   [
+    "DewfordTown",
+    7,
+    2
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Fortree"
+  ],
+  "metatile": "0x071",
+  "as_tree": 7,
+  "flat": 187,
+  "share_flat": 0.964,
+  "examples": [
+   [
+    "Route119",
+    11,
+    25
+   ],
+   [
+    "Route119",
+    32,
+    30
+   ],
+   [
+    "Route119",
+    31,
+    32
+   ],
+   [
+    "Route119",
+    1,
+    36
+   ],
+   [
+    "Route119",
+    2,
+    36
+   ],
+   [
+    "Route119",
+    3,
+    36
+   ],
+   [
+    "Route119",
+    2,
+    37
+   ],
+   [
+    "Route119",
+    3,
+    37
+   ],
+   [
+    "Route119",
+    3,
+    38
+   ],
+   [
+    "Route119",
+    4,
+    38
+   ],
+   [
+    "Route119",
+    3,
+    39
+   ],
+   [
+    "Route119",
+    4,
+    39
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Lilycove"
+  ],
+  "metatile": "0x070",
+  "as_tree": 4,
+  "flat": 108,
+  "share_flat": 0.964,
+  "examples": [
+   [
+    "LilycoveCity",
+    0,
+    0
+   ],
+   [
+    "LilycoveCity",
+    0,
+    1
+   ],
+   [
+    "LilycoveCity",
+    0,
+    2
+   ],
+   [
+    "LilycoveCity",
+    5,
+    2
+   ],
+   [
+    "LilycoveCity",
+    0,
+    3
+   ],
+   [
+    "LilycoveCity",
+    5,
+    3
+   ],
+   [
+    "LilycoveCity",
+    0,
+    4
+   ],
+   [
+    "LilycoveCity",
+    5,
+    4
+   ],
+   [
+    "LilycoveCity",
+    5,
+    5
+   ],
+   [
+    "LilycoveCity",
+    1,
+    6
+   ],
+   [
+    "LilycoveCity",
+    5,
+    6
+   ],
+   [
+    "LilycoveCity",
+    2,
+    8
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_MeteorFalls"
+  ],
+  "metatile": "0x229",
+  "as_tree": 3,
+  "flat": 80,
+  "share_flat": 0.964,
+  "examples": [
+   [
+    "MeteorFalls_1F_1R",
+    4,
+    25
+   ],
+   [
+    "MeteorFalls_1F_1R",
+    5,
+    25
+   ],
+   [
+    "MeteorFalls_1F_1R",
+    6,
+    25
+   ],
+   [
+    "MeteorFalls_1F_1R",
+    7,
+    25
+   ],
+   [
+    "MeteorFalls_1F_1R",
+    3,
+    26
+   ],
+   [
+    "MeteorFalls_1F_1R",
+    4,
+    26
+   ],
+   [
+    "MeteorFalls_1F_1R",
+    5,
+    26
+   ],
+   [
+    "MeteorFalls_1F_1R",
+    6,
+    26
+   ],
+   [
+    "MeteorFalls_1F_1R",
+    7,
+    26
+   ],
+   [
+    "MeteorFalls_1F_1R",
+    8,
+    26
+   ],
+   [
+    "MeteorFalls_1F_1R",
+    9,
+    26
+   ],
+   [
+    "MeteorFalls_1F_1R",
+    1,
+    27
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Fallarbor"
+  ],
+  "metatile": "0x001",
+  "as_tree": 20,
+  "flat": 574,
+  "share_flat": 0.966,
+  "examples": [
+   [
+    "Route113",
+    89,
+    7
+   ],
+   [
+    "Route113",
+    90,
+    7
+   ],
+   [
+    "Route113",
+    91,
+    7
+   ],
+   [
+    "Route113",
+    99,
+    7
+   ],
+   [
+    "Route113",
+    88,
+    8
+   ],
+   [
+    "Route113",
+    89,
+    8
+   ],
+   [
+    "Route113",
+    90,
+    8
+   ],
+   [
+    "Route113",
+    91,
+    8
+   ],
+   [
+    "Route113",
+    92,
+    8
+   ],
+   [
+    "Route113",
+    93,
+    8
+   ],
+   [
+    "Route113",
+    94,
+    8
+   ],
+   [
+    "Route113",
+    95,
+    8
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Mossdeep"
+  ],
+  "metatile": "0x1BE",
+  "as_tree": 6,
+  "flat": 183,
+  "share_flat": 0.968,
+  "examples": [
+   [
+    "MossdeepCity",
+    11,
+    28
+   ],
+   [
+    "MossdeepCity",
+    12,
+    28
+   ],
+   [
+    "MossdeepCity",
+    14,
+    29
+   ],
+   [
+    "MossdeepCity",
+    15,
+    29
+   ],
+   [
+    "MossdeepCity",
+    17,
+    30
+   ],
+   [
+    "MossdeepCity",
+    18,
+    30
+   ],
+   [
+    "MossdeepCity",
+    19,
+    30
+   ],
+   [
+    "MossdeepCity",
+    20,
+    30
+   ],
+   [
+    "MossdeepCity",
+    21,
+    30
+   ],
+   [
+    "MossdeepCity",
+    23,
+    31
+   ],
+   [
+    "MossdeepCity",
+    24,
+    31
+   ],
+   [
+    "MossdeepCity",
+    25,
+    31
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Mossdeep"
+  ],
+  "metatile": "0x091",
+  "as_tree": 3,
+  "flat": 92,
+  "share_flat": 0.968,
+  "examples": [
+   [
+    "MossdeepCity",
+    55,
+    19
+   ],
+   [
+    "MossdeepCity",
+    57,
+    20
+   ],
+   [
+    "MossdeepCity",
+    17,
+    21
+   ],
+   [
+    "MossdeepCity",
+    18,
+    21
+   ],
+   [
+    "MossdeepCity",
+    59,
+    21
+   ],
+   [
+    "MossdeepCity",
+    45,
+    22
+   ],
+   [
+    "MossdeepCity",
+    61,
+    22
+   ],
+   [
+    "MossdeepCity",
+    62,
+    22
+   ],
+   [
+    "MossdeepCity",
+    70,
+    22
+   ],
+   [
+    "MossdeepCity",
+    20,
+    23
+   ],
+   [
+    "MossdeepCity",
+    21,
+    23
+   ],
+   [
+    "MossdeepCity",
+    47,
+    23
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_BattleFrontierOutsideWest"
+  ],
+  "metatile": "0x07C",
+  "as_tree": 4,
+  "flat": 126,
+  "share_flat": 0.969,
+  "examples": [
+   [
+    "BattleFrontier_OutsideWest",
+    33,
+    10
+   ],
+   [
+    "BattleFrontier_OutsideWest",
+    34,
+    10
+   ],
+   [
+    "BattleFrontier_OutsideWest",
+    35,
+    10
+   ],
+   [
+    "BattleFrontier_OutsideWest",
+    36,
+    10
+   ],
+   [
+    "BattleFrontier_OutsideWest",
+    37,
+    10
+   ],
+   [
+    "BattleFrontier_OutsideWest",
+    38,
+    10
+   ],
+   [
+    "BattleFrontier_OutsideWest",
+    39,
+    10
+   ],
+   [
+    "BattleFrontier_OutsideWest",
+    40,
+    10
+   ],
+   [
+    "BattleFrontier_OutsideWest",
+    41,
+    10
+   ],
+   [
+    "BattleFrontier_OutsideWest",
+    42,
+    10
+   ],
+   [
+    "BattleFrontier_OutsideWest",
+    43,
+    10
+   ],
+   [
+    "BattleFrontier_OutsideWest",
+    44,
+    10
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Petalburg"
+  ],
+  "metatile": "0x1D9",
+  "as_tree": 3,
+  "flat": 100,
+  "share_flat": 0.971,
+  "examples": [
+   [
+    "OldaleTown",
+    9,
+    1
+   ],
+   [
+    "OldaleTown",
+    9,
+    2
+   ],
+   [
+    "OldaleTown",
+    10,
+    2
+   ],
+   [
+    "OldaleTown",
+    9,
+    3
+   ],
+   [
+    "OldaleTown",
+    10,
+    3
+   ],
+   [
+    "OldaleTown",
+    9,
+    4
+   ],
+   [
+    "OldaleTown",
+    10,
+    4
+   ],
+   [
+    "OldaleTown",
+    9,
+    5
+   ],
+   [
+    "OldaleTown",
+    10,
+    5
+   ],
+   [
+    "OldaleTown",
+    11,
+    5
+   ],
+   [
+    "OldaleTown",
+    9,
+    6
+   ],
+   [
+    "OldaleTown",
+    10,
+    6
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Sootopolis"
+  ],
+  "metatile": "0x001",
+  "as_tree": 4,
+  "flat": 140,
+  "share_flat": 0.972,
+  "examples": [
+   [
+    "SootopolisCity",
+    27,
+    33
+   ],
+   [
+    "SootopolisCity",
+    28,
+    33
+   ],
+   [
+    "SootopolisCity",
+    29,
+    33
+   ],
+   [
+    "SootopolisCity",
+    30,
+    33
+   ],
+   [
+    "SootopolisCity",
+    31,
+    33
+   ],
+   [
+    "SootopolisCity",
+    32,
+    33
+   ],
+   [
+    "SootopolisCity",
+    34,
+    33
+   ],
+   [
+    "SootopolisCity",
+    27,
+    34
+   ],
+   [
+    "SootopolisCity",
+    28,
+    34
+   ],
+   [
+    "SootopolisCity",
+    29,
+    34
+   ],
+   [
+    "SootopolisCity",
+    30,
+    34
+   ],
+   [
+    "SootopolisCity",
+    31,
+    34
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Lilycove"
+  ],
+  "metatile": "0x07B",
+  "as_tree": 3,
+  "flat": 108,
+  "share_flat": 0.973,
+  "examples": [
+   [
+    "LilycoveCity",
+    68,
+    0
+   ],
+   [
+    "LilycoveCity",
+    67,
+    1
+   ],
+   [
+    "LilycoveCity",
+    69,
+    3
+   ],
+   [
+    "LilycoveCity",
+    1,
+    4
+   ],
+   [
+    "LilycoveCity",
+    68,
+    4
+   ],
+   [
+    "LilycoveCity",
+    2,
+    6
+   ],
+   [
+    "LilycoveCity",
+    64,
+    6
+   ],
+   [
+    "LilycoveCity",
+    75,
+    10
+   ],
+   [
+    "LilycoveCity",
+    25,
+    29
+   ],
+   [
+    "LilycoveCity",
+    2,
+    30
+   ],
+   [
+    "LilycoveCity",
+    27,
+    33
+   ],
+   [
+    "LilycoveCity",
+    3,
+    35
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_BattleFrontierOutsideEast"
+  ],
+  "metatile": "0x170",
+  "as_tree": 14,
+  "flat": 526,
+  "share_flat": 0.974,
+  "examples": [
+   [
+    "BattleFrontier_OutsideEast",
+    0,
+    0
+   ],
+   [
+    "BattleFrontier_OutsideEast",
+    1,
+    0
+   ],
+   [
+    "BattleFrontier_OutsideEast",
+    2,
+    0
+   ],
+   [
+    "BattleFrontier_OutsideEast",
+    3,
+    0
+   ],
+   [
+    "BattleFrontier_OutsideEast",
+    4,
+    0
+   ],
+   [
+    "BattleFrontier_OutsideEast",
+    5,
+    0
+   ],
+   [
+    "BattleFrontier_OutsideEast",
+    6,
+    0
+   ],
+   [
+    "BattleFrontier_OutsideEast",
+    7,
+    0
+   ],
+   [
+    "BattleFrontier_OutsideEast",
+    68,
+    0
+   ],
+   [
+    "BattleFrontier_OutsideEast",
+    69,
+    0
+   ],
+   [
+    "BattleFrontier_OutsideEast",
+    36,
+    1
+   ],
+   [
+    "BattleFrontier_OutsideEast",
+    37,
+    1
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Sootopolis"
+  ],
+  "metatile": "0x071",
+  "as_tree": 4,
+  "flat": 157,
+  "share_flat": 0.975,
+  "examples": [
+   [
+    "SootopolisCity",
+    30,
+    18
+   ],
+   [
+    "SootopolisCity",
+    31,
+    18
+   ],
+   [
+    "SootopolisCity",
+    32,
+    18
+   ],
+   [
+    "SootopolisCity",
+    29,
+    19
+   ],
+   [
+    "SootopolisCity",
+    31,
+    19
+   ],
+   [
+    "SootopolisCity",
+    33,
+    19
+   ],
+   [
+    "SootopolisCity",
+    24,
+    20
+   ],
+   [
+    "SootopolisCity",
+    25,
+    20
+   ],
+   [
+    "SootopolisCity",
+    26,
+    20
+   ],
+   [
+    "SootopolisCity",
+    27,
+    20
+   ],
+   [
+    "SootopolisCity",
+    28,
+    20
+   ],
+   [
+    "SootopolisCity",
+    29,
+    20
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Lavaridge"
+  ],
+  "metatile": "0x269",
+  "as_tree": 4,
+  "flat": 153,
+  "share_flat": 0.975,
+  "examples": [
+   [
+    "Route112",
+    0,
+    6
+   ],
+   [
+    "Route112",
+    1,
+    6
+   ],
+   [
+    "Route112",
+    2,
+    6
+   ],
+   [
+    "Route112",
+    3,
+    6
+   ],
+   [
+    "Route112",
+    0,
+    7
+   ],
+   [
+    "Route112",
+    1,
+    7
+   ],
+   [
+    "Route112",
+    2,
+    7
+   ],
+   [
+    "Route112",
+    5,
+    7
+   ],
+   [
+    "Route112",
+    6,
+    7
+   ],
+   [
+    "Route112",
+    7,
+    7
+   ],
+   [
+    "Route112",
+    8,
+    7
+   ],
+   [
+    "Route112",
+    0,
+    8
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Mossdeep"
+  ],
+  "metatile": "0x079",
+  "as_tree": 6,
+  "flat": 241,
+  "share_flat": 0.976,
+  "examples": [
+   [
+    "MossdeepCity",
+    18,
+    0
+   ],
+   [
+    "MossdeepCity",
+    5,
+    1
+   ],
+   [
+    "MossdeepCity",
+    13,
+    1
+   ],
+   [
+    "MossdeepCity",
+    7,
+    2
+   ],
+   [
+    "MossdeepCity",
+    8,
+    2
+   ],
+   [
+    "MossdeepCity",
+    9,
+    2
+   ],
+   [
+    "MossdeepCity",
+    10,
+    2
+   ],
+   [
+    "MossdeepCity",
+    11,
+    2
+   ],
+   [
+    "MossdeepCity",
+    40,
+    27
+   ],
+   [
+    "MossdeepCity",
+    30,
+    28
+   ],
+   [
+    "MossdeepCity",
+    45,
+    31
+   ],
+   [
+    "MossdeepCity",
+    48,
+    31
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Mossdeep"
+  ],
+  "metatile": "0x07C",
+  "as_tree": 5,
+  "flat": 206,
+  "share_flat": 0.976,
+  "examples": [
+   [
+    "MossdeepCity",
+    8,
+    0
+   ],
+   [
+    "MossdeepCity",
+    9,
+    0
+   ],
+   [
+    "MossdeepCity",
+    57,
+    17
+   ],
+   [
+    "MossdeepCity",
+    60,
+    17
+   ],
+   [
+    "MossdeepCity",
+    56,
+    18
+   ],
+   [
+    "MossdeepCity",
+    62,
+    18
+   ],
+   [
+    "MossdeepCity",
+    66,
+    18
+   ],
+   [
+    "MossdeepCity",
+    67,
+    18
+   ],
+   [
+    "MossdeepCity",
+    68,
+    18
+   ],
+   [
+    "MossdeepCity",
+    69,
+    18
+   ],
+   [
+    "MossdeepCity",
+    58,
+    19
+   ],
+   [
+    "MossdeepCity",
+    61,
+    19
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Mauville"
+  ],
+  "metatile": "0x001",
+  "as_tree": 35,
+  "flat": 1803,
+  "share_flat": 0.981,
+  "examples": [
+   [
+    "MauvilleCity",
+    1,
+    0
+   ],
+   [
+    "MauvilleCity",
+    3,
+    0
+   ],
+   [
+    "MauvilleCity",
+    5,
+    0
+   ],
+   [
+    "MauvilleCity",
+    8,
+    0
+   ],
+   [
+    "MauvilleCity",
+    10,
+    0
+   ],
+   [
+    "MauvilleCity",
+    11,
+    0
+   ],
+   [
+    "MauvilleCity",
+    13,
+    0
+   ],
+   [
+    "MauvilleCity",
+    14,
+    0
+   ],
+   [
+    "MauvilleCity",
+    18,
+    0
+   ],
+   [
+    "MauvilleCity",
+    19,
+    0
+   ],
+   [
+    "MauvilleCity",
+    21,
+    0
+   ],
+   [
+    "MauvilleCity",
+    13,
+    1
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_MeteorFalls"
+  ],
+  "metatile": "0x201",
+  "as_tree": 19,
+  "flat": 984,
+  "share_flat": 0.981,
+  "examples": [
+   [
+    "MeteorFalls_1F_1R",
+    1,
+    3
+   ],
+   [
+    "MeteorFalls_1F_1R",
+    2,
+    3
+   ],
+   [
+    "MeteorFalls_1F_1R",
+    3,
+    3
+   ],
+   [
+    "MeteorFalls_1F_1R",
+    4,
+    3
+   ],
+   [
+    "MeteorFalls_1F_1R",
+    5,
+    3
+   ],
+   [
+    "MeteorFalls_1F_1R",
+    20,
+    3
+   ],
+   [
+    "MeteorFalls_1F_1R",
+    21,
+    3
+   ],
+   [
+    "MeteorFalls_1F_1R",
+    22,
+    3
+   ],
+   [
+    "MeteorFalls_1F_1R",
+    23,
+    3
+   ],
+   [
+    "MeteorFalls_1F_1R",
+    24,
+    3
+   ],
+   [
+    "MeteorFalls_1F_1R",
+    1,
+    4
+   ],
+   [
+    "MeteorFalls_1F_1R",
+    2,
+    4
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Lilycove"
+  ],
+  "metatile": "0x071",
+  "as_tree": 10,
+  "flat": 598,
+  "share_flat": 0.984,
+  "examples": [
+   [
+    "LilycoveCity",
+    70,
+    0
+   ],
+   [
+    "LilycoveCity",
+    71,
+    0
+   ],
+   [
+    "LilycoveCity",
+    70,
+    1
+   ],
+   [
+    "LilycoveCity",
+    71,
+    1
+   ],
+   [
+    "LilycoveCity",
+    70,
+    2
+   ],
+   [
+    "LilycoveCity",
+    71,
+    2
+   ],
+   [
+    "LilycoveCity",
+    74,
+    30
+   ],
+   [
+    "LilycoveCity",
+    74,
+    31
+   ],
+   [
+    "Route121",
+    9,
+    16
+   ],
+   [
+    "Route121",
+    10,
+    16
+   ],
+   [
+    "Route121",
+    11,
+    16
+   ],
+   [
+    "Route121",
+    12,
+    16
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Sootopolis"
+  ],
+  "metatile": "0x2E1",
+  "as_tree": 4,
+  "flat": 295,
+  "share_flat": 0.987,
+  "examples": [
+   [
+    "SootopolisCity",
+    11,
+    0
+   ],
+   [
+    "SootopolisCity",
+    12,
+    0
+   ],
+   [
+    "SootopolisCity",
+    13,
+    0
+   ],
+   [
+    "SootopolisCity",
+    26,
+    0
+   ],
+   [
+    "SootopolisCity",
+    27,
+    0
+   ],
+   [
+    "SootopolisCity",
+    29,
+    0
+   ],
+   [
+    "SootopolisCity",
+    30,
+    0
+   ],
+   [
+    "SootopolisCity",
+    31,
+    0
+   ],
+   [
+    "SootopolisCity",
+    32,
+    0
+   ],
+   [
+    "SootopolisCity",
+    33,
+    0
+   ],
+   [
+    "SootopolisCity",
+    45,
+    0
+   ],
+   [
+    "SootopolisCity",
+    46,
+    0
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Lavaridge"
+  ],
+  "metatile": "0x001",
+  "as_tree": 4,
+  "flat": 293,
+  "share_flat": 0.987,
+  "examples": [
+   [
+    "LavaridgeTown",
+    17,
+    6
+   ],
+   [
+    "LavaridgeTown",
+    8,
+    7
+   ],
+   [
+    "LavaridgeTown",
+    11,
+    7
+   ],
+   [
+    "LavaridgeTown",
+    14,
+    7
+   ],
+   [
+    "LavaridgeTown",
+    17,
+    7
+   ],
+   [
+    "LavaridgeTown",
+    18,
+    7
+   ],
+   [
+    "LavaridgeTown",
+    19,
+    7
+   ],
+   [
+    "LavaridgeTown",
+    8,
+    8
+   ],
+   [
+    "LavaridgeTown",
+    11,
+    8
+   ],
+   [
+    "LavaridgeTown",
+    12,
+    8
+   ],
+   [
+    "LavaridgeTown",
+    14,
+    8
+   ],
+   [
+    "LavaridgeTown",
+    17,
+    8
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_BattleFrontierOutsideWest"
+  ],
+  "metatile": "0x170",
+  "as_tree": 6,
+  "flat": 630,
+  "share_flat": 0.991,
+  "examples": [
+   [
+    "BattleFrontier_OutsideWest",
+    0,
+    0
+   ],
+   [
+    "BattleFrontier_OutsideWest",
+    1,
+    0
+   ],
+   [
+    "BattleFrontier_OutsideWest",
+    2,
+    0
+   ],
+   [
+    "BattleFrontier_OutsideWest",
+    3,
+    0
+   ],
+   [
+    "BattleFrontier_OutsideWest",
+    4,
+    0
+   ],
+   [
+    "BattleFrontier_OutsideWest",
+    7,
+    0
+   ],
+   [
+    "BattleFrontier_OutsideWest",
+    8,
+    0
+   ],
+   [
+    "BattleFrontier_OutsideWest",
+    9,
+    0
+   ],
+   [
+    "BattleFrontier_OutsideWest",
+    10,
+    0
+   ],
+   [
+    "BattleFrontier_OutsideWest",
+    11,
+    0
+   ],
+   [
+    "BattleFrontier_OutsideWest",
+    12,
+    0
+   ],
+   [
+    "BattleFrontier_OutsideWest",
+    13,
+    0
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Lilycove"
+  ],
+  "metatile": "0x170",
+  "as_tree": 14,
+  "flat": 1749,
+  "share_flat": 0.992,
+  "examples": [
+   [
+    "LilycoveCity",
+    40,
+    0
+   ],
+   [
+    "LilycoveCity",
+    41,
+    0
+   ],
+   [
+    "LilycoveCity",
+    42,
+    0
+   ],
+   [
+    "LilycoveCity",
+    43,
+    0
+   ],
+   [
+    "LilycoveCity",
+    44,
+    0
+   ],
+   [
+    "LilycoveCity",
+    45,
+    0
+   ],
+   [
+    "LilycoveCity",
+    46,
+    0
+   ],
+   [
+    "LilycoveCity",
+    47,
+    0
+   ],
+   [
+    "LilycoveCity",
+    48,
+    0
+   ],
+   [
+    "LilycoveCity",
+    49,
+    0
+   ],
+   [
+    "LilycoveCity",
+    50,
+    0
+   ],
+   [
+    "LilycoveCity",
+    51,
+    0
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Rustboro"
+  ],
+  "metatile": "0x071",
+  "as_tree": 4,
+  "flat": 480,
+  "share_flat": 0.992,
+  "examples": [
+   [
+    "Route104",
+    5,
+    55
+   ],
+   [
+    "Route104",
+    5,
+    69
+   ],
+   [
+    "Route116",
+    43,
+    0
+   ],
+   [
+    "Route116",
+    45,
+    0
+   ],
+   [
+    "Route116",
+    46,
+    0
+   ],
+   [
+    "Route116",
+    48,
+    0
+   ],
+   [
+    "Route116",
+    49,
+    0
+   ],
+   [
+    "Route116",
+    50,
+    0
+   ],
+   [
+    "Route116",
+    51,
+    0
+   ],
+   [
+    "Route116",
+    52,
+    0
+   ],
+   [
+    "Route116",
+    53,
+    0
+   ],
+   [
+    "Route116",
+    54,
+    0
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Lavaridge"
+  ],
+  "metatile": "0x274",
+  "as_tree": 5,
+  "flat": 1487,
+  "share_flat": 0.997,
+  "examples": [
+   [
+    "LavaridgeTown",
+    5,
+    0
+   ],
+   [
+    "LavaridgeTown",
+    6,
+    0
+   ],
+   [
+    "LavaridgeTown",
+    7,
+    0
+   ],
+   [
+    "LavaridgeTown",
+    8,
+    0
+   ],
+   [
+    "LavaridgeTown",
+    9,
+    0
+   ],
+   [
+    "LavaridgeTown",
+    1,
+    1
+   ],
+   [
+    "LavaridgeTown",
+    2,
+    1
+   ],
+   [
+    "LavaridgeTown",
+    3,
+    1
+   ],
+   [
+    "LavaridgeTown",
+    11,
+    1
+   ],
+   [
+    "LavaridgeTown",
+    12,
+    1
+   ],
+   [
+    "LavaridgeTown",
+    13,
+    1
+   ],
+   [
+    "LavaridgeTown",
+    14,
+    1
+   ]
+  ]
+ },
+ {
+  "tilesets": [
+   "gTileset_General",
+   "gTileset_Lavaridge"
+  ],
+  "metatile": "0x271",
+  "as_tree": 6,
+  "flat": 3835,
+  "share_flat": 0.998,
+  "examples": [
+   [
+    "LavaridgeTown",
+    0,
+    0
+   ],
+   [
+    "LavaridgeTown",
+    1,
+    0
+   ],
+   [
+    "LavaridgeTown",
+    2,
+    0
+   ],
+   [
+    "LavaridgeTown",
+    3,
+    0
+   ],
+   [
+    "LavaridgeTown",
+    11,
+    0
+   ],
+   [
+    "LavaridgeTown",
+    12,
+    0
+   ],
+   [
+    "LavaridgeTown",
+    13,
+    0
+   ],
+   [
+    "LavaridgeTown",
+    14,
+    0
+   ],
+   [
+    "LavaridgeTown",
+    15,
+    0
+   ],
+   [
+    "LavaridgeTown",
+    16,
+    0
+   ],
+   [
+    "LavaridgeTown",
+    17,
+    0
+   ],
+   [
+    "LavaridgeTown",
+    5,
+    1
+   ]
+  ]
+ }
+]

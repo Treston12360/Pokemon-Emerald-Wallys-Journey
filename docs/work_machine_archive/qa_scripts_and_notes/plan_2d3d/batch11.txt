@@ -1,0 +1,495 @@
+warp 26 73 4 4
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/NavelRock_Up3_game.png
+mvp shots/NavelRock_Up3_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/NavelRock_Up3_east.png
+mvp shots/NavelRock_Up3_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/NavelRock_Up3_north.png
+mvp shots/NavelRock_Up3_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/NavelRock_Up3_west.png
+mvp shots/NavelRock_Up3_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/NavelRock_Up3_low.png
+mvp shots/NavelRock_Up3_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 26 74 4 4
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/NavelRock_Up4_game.png
+mvp shots/NavelRock_Up4_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/NavelRock_Up4_east.png
+mvp shots/NavelRock_Up4_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/NavelRock_Up4_north.png
+mvp shots/NavelRock_Up4_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/NavelRock_Up4_west.png
+mvp shots/NavelRock_Up4_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/NavelRock_Up4_low.png
+mvp shots/NavelRock_Up4_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 26 75 12 9
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/NavelRock_Top_game.png
+mvp shots/NavelRock_Top_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/NavelRock_Top_east.png
+mvp shots/NavelRock_Top_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/NavelRock_Top_north.png
+mvp shots/NavelRock_Top_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/NavelRock_Top_west.png
+mvp shots/NavelRock_Top_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/NavelRock_Top_low.png
+mvp shots/NavelRock_Top_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 26 76 4 4
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/NavelRock_Down01_game.png
+mvp shots/NavelRock_Down01_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/NavelRock_Down01_east.png
+mvp shots/NavelRock_Down01_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/NavelRock_Down01_north.png
+mvp shots/NavelRock_Down01_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/NavelRock_Down01_west.png
+mvp shots/NavelRock_Down01_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/NavelRock_Down01_low.png
+mvp shots/NavelRock_Down01_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 26 77 4 4
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/NavelRock_Down02_game.png
+mvp shots/NavelRock_Down02_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/NavelRock_Down02_east.png
+mvp shots/NavelRock_Down02_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/NavelRock_Down02_north.png
+mvp shots/NavelRock_Down02_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/NavelRock_Down02_west.png
+mvp shots/NavelRock_Down02_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/NavelRock_Down02_low.png
+mvp shots/NavelRock_Down02_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 26 78 4 4
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/NavelRock_Down03_game.png
+mvp shots/NavelRock_Down03_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/NavelRock_Down03_east.png
+mvp shots/NavelRock_Down03_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/NavelRock_Down03_north.png
+mvp shots/NavelRock_Down03_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/NavelRock_Down03_west.png
+mvp shots/NavelRock_Down03_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/NavelRock_Down03_low.png
+mvp shots/NavelRock_Down03_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 26 79 4 4
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/NavelRock_Down04_game.png
+mvp shots/NavelRock_Down04_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/NavelRock_Down04_east.png
+mvp shots/NavelRock_Down04_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/NavelRock_Down04_north.png
+mvp shots/NavelRock_Down04_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/NavelRock_Down04_west.png
+mvp shots/NavelRock_Down04_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/NavelRock_Down04_low.png
+mvp shots/NavelRock_Down04_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 26 80 4 4
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/NavelRock_Down05_game.png
+mvp shots/NavelRock_Down05_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/NavelRock_Down05_east.png
+mvp shots/NavelRock_Down05_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/NavelRock_Down05_north.png
+mvp shots/NavelRock_Down05_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/NavelRock_Down05_west.png
+mvp shots/NavelRock_Down05_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/NavelRock_Down05_low.png
+mvp shots/NavelRock_Down05_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 26 81 4 4
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/NavelRock_Down06_game.png
+mvp shots/NavelRock_Down06_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/NavelRock_Down06_east.png
+mvp shots/NavelRock_Down06_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/NavelRock_Down06_north.png
+mvp shots/NavelRock_Down06_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/NavelRock_Down06_west.png
+mvp shots/NavelRock_Down06_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/NavelRock_Down06_low.png
+mvp shots/NavelRock_Down06_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 26 82 4 4
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/NavelRock_Down07_game.png
+mvp shots/NavelRock_Down07_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/NavelRock_Down07_east.png
+mvp shots/NavelRock_Down07_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/NavelRock_Down07_north.png
+mvp shots/NavelRock_Down07_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/NavelRock_Down07_west.png
+mvp shots/NavelRock_Down07_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/NavelRock_Down07_low.png
+mvp shots/NavelRock_Down07_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 26 83 4 4
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/NavelRock_Down08_game.png
+mvp shots/NavelRock_Down08_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/NavelRock_Down08_east.png
+mvp shots/NavelRock_Down08_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/NavelRock_Down08_north.png
+mvp shots/NavelRock_Down08_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/NavelRock_Down08_west.png
+mvp shots/NavelRock_Down08_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/NavelRock_Down08_low.png
+mvp shots/NavelRock_Down08_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 26 84 4 4
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/NavelRock_Down09_game.png
+mvp shots/NavelRock_Down09_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/NavelRock_Down09_east.png
+mvp shots/NavelRock_Down09_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/NavelRock_Down09_north.png
+mvp shots/NavelRock_Down09_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/NavelRock_Down09_west.png
+mvp shots/NavelRock_Down09_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/NavelRock_Down09_low.png
+mvp shots/NavelRock_Down09_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 26 85 4 4
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/NavelRock_Down10_game.png
+mvp shots/NavelRock_Down10_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/NavelRock_Down10_east.png
+mvp shots/NavelRock_Down10_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/NavelRock_Down10_north.png
+mvp shots/NavelRock_Down10_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/NavelRock_Down10_west.png
+mvp shots/NavelRock_Down10_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/NavelRock_Down10_low.png
+mvp shots/NavelRock_Down10_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 26 86 4 4
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/NavelRock_Down11_game.png
+mvp shots/NavelRock_Down11_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/NavelRock_Down11_east.png
+mvp shots/NavelRock_Down11_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/NavelRock_Down11_north.png
+mvp shots/NavelRock_Down11_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/NavelRock_Down11_west.png
+mvp shots/NavelRock_Down11_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/NavelRock_Down11_low.png
+mvp shots/NavelRock_Down11_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 26 87 11 12
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/NavelRock_Bottom_game.png
+mvp shots/NavelRock_Bottom_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/NavelRock_Bottom_east.png
+mvp shots/NavelRock_Bottom_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/NavelRock_Bottom_north.png
+mvp shots/NavelRock_Bottom_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/NavelRock_Bottom_west.png
+mvp shots/NavelRock_Bottom_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/NavelRock_Bottom_low.png
+mvp shots/NavelRock_Bottom_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10

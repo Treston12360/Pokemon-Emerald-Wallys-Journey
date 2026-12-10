@@ -1,0 +1,31 @@
+m24_45_30: belt trees 1313, floor cells 1400, buried 7
+  7 buried trees x -48--40 rows -5--5 worst 0.50 tiles
+m24_46_31: belt trees 1313, floor cells 1400, buried 7
+  7 buried trees x -48--40 rows -5--5 worst 0.50 tiles
+m24_47_32: belt trees 1313, floor cells 1400, buried 7
+  7 buried trees x -48--40 rows -5--5 worst 0.50 tiles
+m24_48_33: belt trees 1313, floor cells 1400, buried 7
+  7 buried trees x -48--40 rows -5--5 worst 0.50 tiles
+m24_49_34: belt trees 1313, floor cells 1400, buried 7
+  7 buried trees x -48--40 rows -5--5 worst 0.50 tiles
+m24_50_35: belt trees 1313, floor cells 1400, buried 7
+  7 buried trees x -48--40 rows -5--5 worst 0.50 tiles
+m24_51_36: belt trees 1313, floor cells 1400, buried 7
+  7 buried trees x -48--40 rows -5--5 worst 0.50 tiles
+m24_52_37: belt trees 1313, floor cells 1400, buried 7
+  7 buried trees x -48--40 rows -5--5 worst 0.50 tiles
+m24_53_38: belt trees 1313, floor cells 1400, buried 7
+  7 buried trees x -48--40 rows -5--5 worst 0.50 tiles
+m24_54_39: belt trees 1313, floor cells 1400, buried 7
+  7 buried trees x -48--40 rows -5--5 worst 0.50 tiles
+m24_55_40: belt trees 1313, floor cells 1400, buried 7
+  7 buried trees x -48--40 rows -5--5 worst 0.50 tiles
+m24_56_41: belt trees 1313, floor cells 1400, buried 7
+  7 buried trees x -48--40 rows -5--5 worst 0.50 tiles
+m24_57_42: belt trees 1313, floor cells 1400, buried 7
+  7 buried trees x -48--40 rows -5--5 worst 0.50 tiles
+m24_58_43: belt trees 1313, floor cells 1400, buried 7
+  7 buried trees x -48--40 rows -5--5 worst 0.50 tiles
+m24_59_44: belt trees 1313, floor cells 1400, buried 7
+  7 buried trees x -48--40 rows -5--5 worst 0.50 tiles
+total buried: 105

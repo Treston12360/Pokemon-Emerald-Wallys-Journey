@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project QA - Hoenn 3D review: status and what is left</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a short work note - plain and direct.
+   IDEA: the same review sheet as the Prism pages, for Project QA.
+   COLOUR and TYPE: white, ink, one warm yellow band for what is needed from him; Manrope.
+   LAYOUT: needed from you first, then status, then what is left. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#5a6470,#9aa4ae);
+--line:light-dark(#e3e6ea,#28303a);--hi:light-dark(#ffd84a,#5a4a10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1000px;margin:0 auto}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.08;margin:0 0 10px;text-wrap:balance;font-weight:800}
+h2{font-size:26px;line-height:1.1;margin:0 0 14px;font-weight:800}
+p,li{max-width:72ch}
+.qs{background:var(--hi)}
+.qs ol{margin:0;padding-left:22px}.qs li{margin:0 0 12px}
+.mute{color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:800}
+a{color:inherit;font-weight:700}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:800}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="band"><div class="wrap">
+<h1>Project QA - the Hoenn 3D review: status and what is left</h1>
+<p>Your rule is written down in Project QA: when you say to work on Project QA, the Hoenn 3D review comes first, fixed
+with before/after pictures like the Prism reviews.</p>
+</div></div>
+
+<div class="band qs"><div class="wrap">
+<h2>Needed from you</h2>
+<ol>
+<li><b>Open the Hoenn 3D review page once</b> (in the same browser where you wrote your notes). Your marks and notes
+were saved only in your browser, so I couldn't see any of them tonight: the page had no comments, and the notes
+never left your computer. I changed the page so it now saves your notes with the page itself. The first time you open
+it, the notes from your browser are copied over on their own, and the bar at the top then says <i>"Saved with the
+page - Claude can read your notes"</i>. After that I can read them and start the fixes. (If it still says "Saved in
+this browser", press <b>Copy my notes</b> and paste them in the chat.)</li>
+<li><b>Route 115's east edge (E4)</b> is still open: you turned down both tries ("all wrong ... blocky", then "Scratch
+it"). Tell me how you'd like it to look, or mark it in the review with a note.</li>
+</ol>
+</div></div>
+
+<div class="band"><div class="wrap">
+<h2>Status</h2>
+<ul>
+<li>No fixes from the Hoenn 3D review yet: I couldn't see your notes (above).</li>
+<li>Everything from the earlier QA list is fixed and released (v0.12.9 - v0.12.13), except the items below.</li>
+</ul>
+<h2 style="margin-top:28px">What is left</h2>
+<table class="stack">
+<thead><tr><th>Item</th><th>What</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Your Hoenn 3D review notes</td><td>Every map you marked, fixed with before/after pictures</td><td>Waiting for your notes (open the page once)</td></tr>
+<tr><td>E4 Route 115 east edge</td><td>The land past the map's east edge, south of Route 114: one sheer wall down to the sea, flat trees on top, the forest cut at the edge</td><td>Open - two tries turned down; your direction</td></tr>
+<tr><td>Safari Zone Northwest</td><td>A notch of sky at the north cliff's top edge (160-278 px), only with camera angle 1 or 2</td><td>Your call</td></tr>
+<tr><td>Route 113</td><td>A 1-2 px line of sky under a ledge (264 px), camera angle 2 only</td><td>Your call</td></tr>
+<tr><td>Meteor Falls 1F</td><td>A sliver of the cave's dark between slope pieces (236 px), camera angle 2 only</td><td>Your call</td></tr>
+<tr><td>Victory Road 1F</td><td>Two black slits along ledge tops (78-133 px), camera angle 1 or 2</td><td>Your call</td></tr>
+<tr><td>A few others</td><td>Slivers of 1-77 px on Route 118, Verdanturf, Route 101, Ever Grande, Safari Zone and a cave, camera angle 1 or 2</td><td>Your call</td></tr>
+</tbody></table>
+<p class="mute" style="margin-top:14px">All the slivers are under 0.02% of the screen and none show at the default camera angle. Full list:
+docs/qa/REGION_AUDIT_2D3D.md on the qa branch.</p>
+</div></div>
+</body>
+</html>

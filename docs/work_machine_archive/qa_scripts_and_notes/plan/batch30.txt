@@ -1,0 +1,480 @@
+warp 15 8 4 2
+waitfor free 1500
+wait 240
+winshot shots/SootopolisCity_House4_00.png
+objcount SootopolisCity_House4_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SootopolisCity_House4_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 15 9 4 2
+waitfor free 1500
+wait 240
+winshot shots/SootopolisCity_House5_00.png
+objcount SootopolisCity_House5_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SootopolisCity_House5_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 15 10 4 3
+waitfor free 1500
+wait 240
+winshot shots/SootopolisCity_House6_00.png
+objcount SootopolisCity_House6_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SootopolisCity_House6_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 15 11 4 2
+waitfor free 1500
+wait 240
+winshot shots/SootopolisCity_House7_00.png
+objcount SootopolisCity_House7_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SootopolisCity_House7_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 15 12 4 2
+waitfor free 1500
+wait 240
+winshot shots/SootopolisCity_LotadAndSeedotHouse_00.png
+objcount SootopolisCity_LotadAndSeedotHouse_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SootopolisCity_LotadAndSeedotHouse_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 15 13 5 4
+waitfor free 1500
+wait 240
+winshot shots/SootopolisCity_MysteryEventsHouse_1F_00.png
+objcount SootopolisCity_MysteryEventsHouse_1F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SootopolisCity_MysteryEventsHouse_1F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 15 14 6 4
+waitfor free 1500
+wait 240
+winshot shots/SootopolisCity_MysteryEventsHouse_B1F_00.png
+objcount SootopolisCity_MysteryEventsHouse_B1F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SootopolisCity_MysteryEventsHouse_B1F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 16 0 6 7
+waitfor free 1500
+wait 240
+winshot shots/EverGrandeCity_SidneysRoom_00.png
+objcount EverGrandeCity_SidneysRoom_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/EverGrandeCity_SidneysRoom_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 16 1 6 7
+waitfor free 1500
+wait 240
+winshot shots/EverGrandeCity_PhoebesRoom_00.png
+objcount EverGrandeCity_PhoebesRoom_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/EverGrandeCity_PhoebesRoom_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 16 2 6 7
+waitfor free 1500
+wait 240
+winshot shots/EverGrandeCity_GlaciasRoom_00.png
+objcount EverGrandeCity_GlaciasRoom_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/EverGrandeCity_GlaciasRoom_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 16 3 6 7
+waitfor free 1500
+wait 240
+winshot shots/EverGrandeCity_DrakesRoom_00.png
+objcount EverGrandeCity_DrakesRoom_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/EverGrandeCity_DrakesRoom_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 16 4 6 6
+waitfor free 1500
+wait 240
+winshot shots/EverGrandeCity_ChampionsRoom_00.png
+objcount EverGrandeCity_ChampionsRoom_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/EverGrandeCity_ChampionsRoom_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 16 5 5 6
+waitfor free 1500
+wait 240
+winshot shots/EverGrandeCity_Hall1_00.png
+objcount EverGrandeCity_Hall1_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/EverGrandeCity_Hall1_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 16 6 5 6
+waitfor free 1500
+wait 240
+winshot shots/EverGrandeCity_Hall2_00.png
+objcount EverGrandeCity_Hall2_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/EverGrandeCity_Hall2_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 16 7 5 6
+waitfor free 1500
+wait 240
+winshot shots/EverGrandeCity_Hall3_00.png
+objcount EverGrandeCity_Hall3_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/EverGrandeCity_Hall3_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 16 8 5 7
+waitfor free 1500
+wait 240
+winshot shots/EverGrandeCity_Hall4_00.png
+objcount EverGrandeCity_Hall4_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/EverGrandeCity_Hall4_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 16 8 5 26
+waitfor free 1500
+wait 240
+winshot shots/EverGrandeCity_Hall4_01.png
+objcount EverGrandeCity_Hall4_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/EverGrandeCity_Hall4_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 16 9 5 6
+waitfor free 1500
+wait 240
+winshot shots/EverGrandeCity_Hall5_00.png
+objcount EverGrandeCity_Hall5_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/EverGrandeCity_Hall5_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 16 10 9 6
+waitfor free 1500
+wait 240
+winshot shots/EverGrandeCity_PokemonLeague_1F_00.png
+objcount EverGrandeCity_PokemonLeague_1F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/EverGrandeCity_PokemonLeague_1F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 16 11 7 7
+waitfor free 1500
+wait 240
+winshot shots/EverGrandeCity_HallOfFame_00.png
+objcount EverGrandeCity_HallOfFame_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/EverGrandeCity_HallOfFame_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 16 11 7 9
+waitfor free 1500
+wait 240
+winshot shots/EverGrandeCity_HallOfFame_01.png
+objcount EverGrandeCity_HallOfFame_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/EverGrandeCity_HallOfFame_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 16 12 7 4
+waitfor free 1500
+wait 240
+winshot shots/EverGrandeCity_PokemonCenter_1F_00.png
+objcount EverGrandeCity_PokemonCenter_1F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/EverGrandeCity_PokemonCenter_1F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 16 13 7 5
+waitfor free 1500
+wait 240
+winshot shots/EverGrandeCity_PokemonCenter_2F_00.png
+objcount EverGrandeCity_PokemonCenter_2F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/EverGrandeCity_PokemonCenter_2F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 16 14 7 5
+waitfor free 1500
+wait 240
+winshot shots/EverGrandeCity_PokemonLeague_2F_00.png
+objcount EverGrandeCity_PokemonLeague_2F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/EverGrandeCity_PokemonLeague_2F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 17 0 6 4
+waitfor free 1500
+wait 240
+winshot shots/Route104_MrBrineysHouse_00.png
+objcount Route104_MrBrineysHouse_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route104_MrBrineysHouse_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 17 1 7 4
+waitfor free 1500
+wait 240
+winshot shots/Route104_PrettyPetalFlowerShop_00.png
+objcount Route104_PrettyPetalFlowerShop_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route104_PrettyPetalFlowerShop_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 18 0 5 3
+waitfor free 1500
+wait 240
+winshot shots/Route111_WinstrateFamilysHouse_00.png
+objcount Route111_WinstrateFamilysHouse_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route111_WinstrateFamilysHouse_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 18 1 6 4
+waitfor free 1500
+wait 240
+winshot shots/Route111_OldLadysRestStop_00.png
+objcount Route111_OldLadysRestStop_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route111_OldLadysRestStop_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 19 0 6 6
+waitfor free 1500
+wait 240
+winshot shots/Route112_CableCarStation_00.png
+objcount Route112_CableCarStation_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route112_CableCarStation_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 19 1 6 6
+waitfor free 1500
+wait 240
+winshot shots/MtChimney_CableCarStation_00.png
+objcount MtChimney_CableCarStation_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/MtChimney_CableCarStation_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 20 0 5 4
+waitfor free 1500
+wait 240
+winshot shots/Route114_FossilManiacsHouse_00.png
+objcount Route114_FossilManiacsHouse_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route114_FossilManiacsHouse_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 20 1 6 7
+waitfor free 1500
+wait 240
+winshot shots/Route114_FossilManiacsTunnel_00.png
+objcount Route114_FossilManiacsTunnel_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route114_FossilManiacsTunnel_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 20 1 6 18
+waitfor free 1500
+wait 240
+winshot shots/Route114_FossilManiacsTunnel_01.png
+objcount Route114_FossilManiacsTunnel_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route114_FossilManiacsTunnel_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 20 2 5 4
+waitfor free 1500
+wait 240
+winshot shots/Route114_LanettesHouse_00.png
+objcount Route114_LanettesHouse_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route114_LanettesHouse_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 21 0 5 4
+waitfor free 1500
+wait 240
+winshot shots/Route116_TunnelersRestHouse_00.png
+objcount Route116_TunnelersRestHouse_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route116_TunnelersRestHouse_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 22 0 6 4
+waitfor free 1500
+wait 240
+winshot shots/Route117_PokemonDayCare_00.png
+objcount Route117_PokemonDayCare_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route117_PokemonDayCare_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 23 0 11 5
+waitfor free 1500
+wait 240
+winshot shots/Route121_SafariZoneEntrance_00.png
+objcount Route121_SafariZoneEntrance_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route121_SafariZoneEntrance_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 28 0 7 5
+waitfor free 1500
+wait 240
+winshot shots/Route109_SeashoreHouse_00.png
+objcount Route109_SeashoreHouse_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route109_SeashoreHouse_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 29 0 7 4
+waitfor free 1500
+wait 240
+winshot shots/Route110_TrickHouseEntrance_00.png
+objcount Route110_TrickHouseEntrance_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route110_TrickHouseEntrance_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 29 1 6 3
+waitfor free 1500
+wait 240
+winshot shots/Route110_TrickHouseEnd_00.png
+objcount Route110_TrickHouseEnd_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route110_TrickHouseEnd_00.gap.png
+wait 40
+fxkey 7
+wait 20

@@ -1,0 +1,13 @@
+[vist#0:0/ppm @ 0x558727191640] Error submitting packet to decoder: Invalid data found when processing input
+[vist#0:0/ppm @ 0x558727191640] Decode error rate 1 exceeds maximum 0.666667
+10
+5 pictures, 0 with holes
+Traceback (most recent call last):
+  File "<stdin>", line 11, in <module>
+  File "/usr/local/lib/python3.13/site-packages/PIL/Image.py", line 1100, in convert
+    self.load()
+    ~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/site-packages/PIL/ImageFile.py", line 409, in load
+    raise OSError(msg)
+OSError: image file is truncated (2688 bytes not processed)
+0 pictures; blown in 0, enclosed black in 0, flat areas in 0

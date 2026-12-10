@@ -1,0 +1,495 @@
+warp 24 27 10 12
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/SeafloorCavern_Entrance_game.png
+mvp shots/SeafloorCavern_Entrance_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/SeafloorCavern_Entrance_east.png
+mvp shots/SeafloorCavern_Entrance_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/SeafloorCavern_Entrance_north.png
+mvp shots/SeafloorCavern_Entrance_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/SeafloorCavern_Entrance_west.png
+mvp shots/SeafloorCavern_Entrance_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/SeafloorCavern_Entrance_low.png
+mvp shots/SeafloorCavern_Entrance_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 24 28 10 11
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/SeafloorCavern_Room1_game.png
+mvp shots/SeafloorCavern_Room1_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/SeafloorCavern_Room1_east.png
+mvp shots/SeafloorCavern_Room1_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/SeafloorCavern_Room1_north.png
+mvp shots/SeafloorCavern_Room1_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/SeafloorCavern_Room1_west.png
+mvp shots/SeafloorCavern_Room1_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/SeafloorCavern_Room1_low.png
+mvp shots/SeafloorCavern_Room1_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 24 29 10 6
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/SeafloorCavern_Room2_game.png
+mvp shots/SeafloorCavern_Room2_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/SeafloorCavern_Room2_east.png
+mvp shots/SeafloorCavern_Room2_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/SeafloorCavern_Room2_north.png
+mvp shots/SeafloorCavern_Room2_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/SeafloorCavern_Room2_west.png
+mvp shots/SeafloorCavern_Room2_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/SeafloorCavern_Room2_low.png
+mvp shots/SeafloorCavern_Room2_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 24 30 7 9
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/SeafloorCavern_Room3_game.png
+mvp shots/SeafloorCavern_Room3_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/SeafloorCavern_Room3_east.png
+mvp shots/SeafloorCavern_Room3_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/SeafloorCavern_Room3_north.png
+mvp shots/SeafloorCavern_Room3_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/SeafloorCavern_Room3_west.png
+mvp shots/SeafloorCavern_Room3_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/SeafloorCavern_Room3_low.png
+mvp shots/SeafloorCavern_Room3_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 24 31 9 11
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/SeafloorCavern_Room4_game.png
+mvp shots/SeafloorCavern_Room4_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/SeafloorCavern_Room4_east.png
+mvp shots/SeafloorCavern_Room4_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/SeafloorCavern_Room4_north.png
+mvp shots/SeafloorCavern_Room4_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/SeafloorCavern_Room4_west.png
+mvp shots/SeafloorCavern_Room4_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/SeafloorCavern_Room4_low.png
+mvp shots/SeafloorCavern_Room4_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 24 32 10 7
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/SeafloorCavern_Room5_game.png
+mvp shots/SeafloorCavern_Room5_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/SeafloorCavern_Room5_east.png
+mvp shots/SeafloorCavern_Room5_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/SeafloorCavern_Room5_north.png
+mvp shots/SeafloorCavern_Room5_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/SeafloorCavern_Room5_west.png
+mvp shots/SeafloorCavern_Room5_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/SeafloorCavern_Room5_low.png
+mvp shots/SeafloorCavern_Room5_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 24 33 12 15
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/SeafloorCavern_Room6_game.png
+mvp shots/SeafloorCavern_Room6_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/SeafloorCavern_Room6_east.png
+mvp shots/SeafloorCavern_Room6_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/SeafloorCavern_Room6_north.png
+mvp shots/SeafloorCavern_Room6_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/SeafloorCavern_Room6_west.png
+mvp shots/SeafloorCavern_Room6_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/SeafloorCavern_Room6_low.png
+mvp shots/SeafloorCavern_Room6_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 24 34 11 17
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/SeafloorCavern_Room7_game.png
+mvp shots/SeafloorCavern_Room7_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/SeafloorCavern_Room7_east.png
+mvp shots/SeafloorCavern_Room7_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/SeafloorCavern_Room7_north.png
+mvp shots/SeafloorCavern_Room7_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/SeafloorCavern_Room7_west.png
+mvp shots/SeafloorCavern_Room7_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/SeafloorCavern_Room7_low.png
+mvp shots/SeafloorCavern_Room7_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 24 35 5 7
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/SeafloorCavern_Room8_game.png
+mvp shots/SeafloorCavern_Room8_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/SeafloorCavern_Room8_east.png
+mvp shots/SeafloorCavern_Room8_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/SeafloorCavern_Room8_north.png
+mvp shots/SeafloorCavern_Room8_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/SeafloorCavern_Room8_west.png
+mvp shots/SeafloorCavern_Room8_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/SeafloorCavern_Room8_low.png
+mvp shots/SeafloorCavern_Room8_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 24 36 13 23
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/SeafloorCavern_Room9_game.png
+mvp shots/SeafloorCavern_Room9_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/SeafloorCavern_Room9_east.png
+mvp shots/SeafloorCavern_Room9_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/SeafloorCavern_Room9_north.png
+mvp shots/SeafloorCavern_Room9_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/SeafloorCavern_Room9_west.png
+mvp shots/SeafloorCavern_Room9_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/SeafloorCavern_Room9_low.png
+mvp shots/SeafloorCavern_Room9_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 24 37 9 18
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/CaveOfOrigin_Entrance_game.png
+mvp shots/CaveOfOrigin_Entrance_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/CaveOfOrigin_Entrance_east.png
+mvp shots/CaveOfOrigin_Entrance_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/CaveOfOrigin_Entrance_north.png
+mvp shots/CaveOfOrigin_Entrance_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/CaveOfOrigin_Entrance_west.png
+mvp shots/CaveOfOrigin_Entrance_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/CaveOfOrigin_Entrance_low.png
+mvp shots/CaveOfOrigin_Entrance_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 24 38 11 15
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/CaveOfOrigin_1F_game.png
+mvp shots/CaveOfOrigin_1F_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/CaveOfOrigin_1F_east.png
+mvp shots/CaveOfOrigin_1F_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/CaveOfOrigin_1F_north.png
+mvp shots/CaveOfOrigin_1F_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/CaveOfOrigin_1F_west.png
+mvp shots/CaveOfOrigin_1F_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/CaveOfOrigin_1F_low.png
+mvp shots/CaveOfOrigin_1F_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 24 42 9 11
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/CaveOfOrigin_B1F_game.png
+mvp shots/CaveOfOrigin_B1F_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/CaveOfOrigin_B1F_east.png
+mvp shots/CaveOfOrigin_B1F_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/CaveOfOrigin_B1F_north.png
+mvp shots/CaveOfOrigin_B1F_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/CaveOfOrigin_B1F_west.png
+mvp shots/CaveOfOrigin_B1F_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/CaveOfOrigin_B1F_low.png
+mvp shots/CaveOfOrigin_B1F_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 24 43 30 22
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/VictoryRoad_1F_game.png
+mvp shots/VictoryRoad_1F_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/VictoryRoad_1F_east.png
+mvp shots/VictoryRoad_1F_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/VictoryRoad_1F_north.png
+mvp shots/VictoryRoad_1F_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/VictoryRoad_1F_west.png
+mvp shots/VictoryRoad_1F_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/VictoryRoad_1F_low.png
+mvp shots/VictoryRoad_1F_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 24 44 30 8
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/VictoryRoad_B1F_game.png
+mvp shots/VictoryRoad_B1F_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/VictoryRoad_B1F_east.png
+mvp shots/VictoryRoad_B1F_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/VictoryRoad_B1F_north.png
+mvp shots/VictoryRoad_B1F_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/VictoryRoad_B1F_west.png
+mvp shots/VictoryRoad_B1F_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/VictoryRoad_B1F_low.png
+mvp shots/VictoryRoad_B1F_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10

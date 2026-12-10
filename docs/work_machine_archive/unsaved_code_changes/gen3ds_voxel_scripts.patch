@@ -1,0 +1,129 @@
+diff --git a/3ds_port/scripts/gen_voxel_buildings.py b/3ds_port/scripts/gen_voxel_buildings.py
+index 9792c8a..4b1c863 100644
+--- a/3ds_port/scripts/gen_voxel_buildings.py
++++ b/3ds_port/scripts/gen_voxel_buildings.py
+@@ -741,7 +741,10 @@ def cell_keys(layout):
+         for x in range(layout.w):
+             key = (layout.primary, layout.secondary, layout.metatile(x, y))
+             if key not in _CELL_KEYS:
+-                _CELL_KEYS[key] = layout.cell_image(key[2]).tobytes()
++                try:
++                    _CELL_KEYS[key] = layout.cell_image(key[2]).tobytes()
++                except IndexError:   # (WJ: a metatile id past its tileset - a cell no piece can match)
++                    _CELL_KEYS[key] = repr(key).encode()
+             row.append(_CELL_KEYS[key])
+         out.append(row)
+     return out
+@@ -2916,7 +2919,7 @@ def build_models(only=None):
+             expanded.append(spec)
+     reuse_everywhere()
+     for spec in expanded:
+-        if only and not spec["name"].startswith(only):
++        if only and not spec["name"].startswith(tuple(only.split(","))):
+             continue
+         lid = spec["layout"]
+         if lid not in layouts:
+diff --git a/3ds_port/scripts/gen_voxel_relief.py b/3ds_port/scripts/gen_voxel_relief.py
+index 782e49f..4dd0c4c 100644
+--- a/3ds_port/scripts/gen_voxel_relief.py
++++ b/3ds_port/scripts/gen_voxel_relief.py
+@@ -842,8 +842,12 @@ DRAWN_EXCLUDED = {
+ }
+ 
+ 
++def _drawn_forced():
++    return set(filter(None, os.environ.get("VOXEL_DRAWN_OK", "").split(",")))
++
++
+ def drawn_ok(name):
+-    if name in DRAWN_EXCLUDED:
++    if name in DRAWN_EXCLUDED and name not in _drawn_forced():
+         return False
+     return name in world_levels()["regions"]
+ 
+@@ -1079,7 +1083,7 @@ def world_levels():
+             for e in json.load(open(os.path.join(vb.ROOT, "data", "layouts", "layouts.json"),
+                                     encoding="utf-8"))["layouts"] if e.get("id")}
+     links = map_links()
+-    candidates = [g for g in DRAWN if g not in DRAWN_EXCLUDED]
++    candidates = [g for g in DRAWN if g not in DRAWN_EXCLUDED or g in _drawn_forced()]
+     # the groups placed by voxel_terraces.py's count of their levels
+     import voxel_terraces
+     terraced = {g for g in candidates if g in COUNTED_GROUPS
+@@ -1185,7 +1189,8 @@ def world_levels():
+         regions, base, broken = solve(groups)
+         for g in groups:
+             _QUALITY[g] = spread(g, regions)
+-        bad = [g for g in groups if _QUALITY[g] > GROUND_SPREAD]
++        keep = set(filter(None, os.environ.get("VOXEL_SPREAD_OK", "").split(",")))
++        bad = [g for g in groups if _QUALITY[g] > GROUND_SPREAD and g not in keep]
+         if not bad:
+             break
+         groups = [g for g in groups if g not in bad]
+diff --git a/3ds_port/scripts/voxel_building_specs.py b/3ds_port/scripts/voxel_building_specs.py
+index d4f1e16..7dbe098 100644
+--- a/3ds_port/scripts/voxel_building_specs.py
++++ b/3ds_port/scripts/voxel_building_specs.py
+@@ -7457,6 +7457,49 @@ SPECS = [
+         "rise": 1.0,
+         "step": 2,
+     },
++    {
++        # Wally's Journey, Project QA 2026-12-03 (Brennan's Hoenn 3D review, Mt Pyre outside: "gravestones are still
++        # 2D, need to be 3D"): the outside graves (Facility 0x324 orange, 0x325 blue) drawn on the upper layer over
++        # the grass, a stone 9 px tall as the inside graves (mt_pyre_grave), one model per cell.
++        "name": "mt_pyre_grave_outside",
++        "components": {
++            "secondary": "gTileset_Facility",
++            "tiles": {0x324, 0x325},
++            "height": 9, "block": 1, "upper": True,
++        },
++        "ground": [0x001],
++    },
++    {
++        # Wally's Journey, Project QA 2026-12-03 (Brennan's review, Mt Pyre summit: "the podium is 2D laying on
++        # the ground, needs to be 3D"): the three pointed stones round the orbs' stand, the front 7 rows of each
++        # (its darker lower half), and the two round posts at the top of the steps, 6 rows.
++        "name": "mt_pyre_summit_stone",
++        "components": {
++            "secondary": "gTileset_Facility",
++            "tiles": {0x32A},
++            "height": 7, "block": 1, "upper": True,
++        },
++        "ground": [0x001],
++    },
++    {
++        "name": "mt_pyre_summit_post",
++        "components": {
++            "secondary": "gTileset_Facility",
++            "tiles": {0x32B},
++            "height": 6, "block": 1, "upper": True,
++        },
++        "ground": [0x001],
++    },
++    {
++        # the orbs' stand: a bar on two legs, 3 cells as one piece
++        "name": "mt_pyre_summit_stand",
++        "components": {
++            "secondary": "gTileset_Facility",
++            "tiles": {0x32C, 0x32D, 0x32E},
++            "height": 5, "upper": True,
++        },
++        "ground": [0x001],
++    },
+     {
+         # Slateport market's crates, slatted or labelled: a lid and a front
+         # of 8 rows, drawn whole on the upper layer over the paving. One
+diff --git a/3ds_port/scripts/voxel_terraces.py b/3ds_port/scripts/voxel_terraces.py
+index 630a234..7f48f70 100644
+--- a/3ds_port/scripts/voxel_terraces.py
++++ b/3ds_port/scripts/voxel_terraces.py
+@@ -2929,6 +2929,8 @@ def _lay_rough(c, field, pieces, kept):
+                    | {("D", x + i, y + 1) for (x, y) in field for i in (0, 1)})
+     index = {p: k for k, p in enumerate(verts)}
+     tops = [max(map(max, fixed(n))) for cell in field for n in c._four(cell) if fixed(n) is not None]
++    if not tops:
++        tops = [0]   # Wally's Journey: a field ringed only by sea (Route 122's island) stands on sea level
+     lo = int(math.floor(min(tops) / LEVEL + 1e-6))      # never under the ground round it
+     K = int(math.ceil(max(tops) / LEVEL - 1e-6)) + BACK_MAX - lo + 1
+     unary = [[0.0] * K for _ in verts]

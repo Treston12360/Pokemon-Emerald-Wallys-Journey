@@ -1,0 +1,480 @@
+warp 7 3 5 3
+waitfor free 1500
+wait 240
+winshot shots/PacifidlogTown_House2_00.png
+objcount PacifidlogTown_House2_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/PacifidlogTown_House2_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 7 4 5 3
+waitfor free 1500
+wait 240
+winshot shots/PacifidlogTown_House3_00.png
+objcount PacifidlogTown_House3_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/PacifidlogTown_House3_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 7 5 5 3
+waitfor free 1500
+wait 240
+winshot shots/PacifidlogTown_House4_00.png
+objcount PacifidlogTown_House4_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/PacifidlogTown_House4_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 7 6 5 3
+waitfor free 1500
+wait 240
+winshot shots/PacifidlogTown_House5_00.png
+objcount PacifidlogTown_House5_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/PacifidlogTown_House5_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 8 0 5 3
+waitfor free 1500
+wait 240
+winshot shots/PetalburgCity_WallysHouse_00.png
+objcount PetalburgCity_WallysHouse_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/PetalburgCity_WallysHouse_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 8 1 4 7
+waitfor free 1500
+wait 240
+winshot shots/PetalburgCity_Gym_00.png
+objcount PetalburgCity_Gym_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/PetalburgCity_Gym_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 8 1 4 20
+waitfor free 1500
+wait 240
+winshot shots/PetalburgCity_Gym_01.png
+objcount PetalburgCity_Gym_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/PetalburgCity_Gym_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 8 1 4 33
+waitfor free 1500
+wait 240
+winshot shots/PetalburgCity_Gym_02.png
+objcount PetalburgCity_Gym_02
+wait 40
+fxkey 7
+wait 8
+winshot shots/PetalburgCity_Gym_02.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 8 1 4 46
+waitfor free 1500
+wait 240
+winshot shots/PetalburgCity_Gym_03.png
+objcount PetalburgCity_Gym_03
+wait 40
+fxkey 7
+wait 8
+winshot shots/PetalburgCity_Gym_03.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 8 1 4 59
+waitfor free 1500
+wait 240
+winshot shots/PetalburgCity_Gym_04.png
+objcount PetalburgCity_Gym_04
+wait 40
+fxkey 7
+wait 8
+winshot shots/PetalburgCity_Gym_04.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 8 1 4 72
+waitfor free 1500
+wait 240
+winshot shots/PetalburgCity_Gym_05.png
+objcount PetalburgCity_Gym_05
+wait 40
+fxkey 7
+wait 8
+winshot shots/PetalburgCity_Gym_05.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 8 1 4 93
+waitfor free 1500
+wait 240
+winshot shots/PetalburgCity_Gym_06.png
+objcount PetalburgCity_Gym_06
+wait 40
+fxkey 7
+wait 8
+winshot shots/PetalburgCity_Gym_06.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 8 1 4 106
+waitfor free 1500
+wait 240
+winshot shots/PetalburgCity_Gym_07.png
+objcount PetalburgCity_Gym_07
+wait 40
+fxkey 7
+wait 8
+winshot shots/PetalburgCity_Gym_07.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 8 2 5 4
+waitfor free 1500
+wait 240
+winshot shots/PetalburgCity_House1_00.png
+objcount PetalburgCity_House1_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/PetalburgCity_House1_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 8 3 5 4
+waitfor free 1500
+wait 240
+winshot shots/PetalburgCity_House2_00.png
+objcount PetalburgCity_House2_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/PetalburgCity_House2_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 8 4 7 4
+waitfor free 1500
+wait 240
+winshot shots/PetalburgCity_PokemonCenter_1F_00.png
+objcount PetalburgCity_PokemonCenter_1F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/PetalburgCity_PokemonCenter_1F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 8 5 7 5
+waitfor free 1500
+wait 240
+winshot shots/PetalburgCity_PokemonCenter_2F_00.png
+objcount PetalburgCity_PokemonCenter_2F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/PetalburgCity_PokemonCenter_2F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 8 6 5 4
+waitfor free 1500
+wait 240
+winshot shots/PetalburgCity_Mart_00.png
+objcount PetalburgCity_Mart_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/PetalburgCity_Mart_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 9 0 10 7
+waitfor free 1500
+wait 240
+winshot shots/SlateportCity_SternsShipyard_1F_00.png
+objcount SlateportCity_SternsShipyard_1F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SlateportCity_SternsShipyard_1F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 9 1 7 7
+waitfor free 1500
+wait 240
+winshot shots/SlateportCity_SternsShipyard_2F_00.png
+objcount SlateportCity_SternsShipyard_2F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SlateportCity_SternsShipyard_2F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 9 2 6 5
+waitfor free 1500
+wait 240
+winshot shots/SlateportCity_BattleTentLobby_00.png
+objcount SlateportCity_BattleTentLobby_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SlateportCity_BattleTentLobby_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 9 3 2 4
+waitfor free 1500
+wait 240
+winshot shots/SlateportCity_BattleTentCorridor_00.png
+objcount SlateportCity_BattleTentCorridor_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SlateportCity_BattleTentCorridor_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 9 4 5 4
+waitfor free 1500
+wait 240
+winshot shots/SlateportCity_BattleTentBattleRoom_00.png
+objcount SlateportCity_BattleTentBattleRoom_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SlateportCity_BattleTentBattleRoom_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 9 5 5 4
+waitfor free 1500
+wait 240
+winshot shots/SlateportCity_NameRatersHouse_00.png
+objcount SlateportCity_NameRatersHouse_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SlateportCity_NameRatersHouse_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 9 6 7 5
+waitfor free 1500
+wait 240
+winshot shots/SlateportCity_PokemonFanClub_00.png
+objcount SlateportCity_PokemonFanClub_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SlateportCity_PokemonFanClub_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 9 7 10 4
+waitfor free 1500
+wait 240
+winshot shots/SlateportCity_OceanicMuseum_1F_00.png
+objcount SlateportCity_OceanicMuseum_1F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SlateportCity_OceanicMuseum_1F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 9 8 10 4
+waitfor free 1500
+wait 240
+winshot shots/SlateportCity_OceanicMuseum_2F_00.png
+objcount SlateportCity_OceanicMuseum_2F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SlateportCity_OceanicMuseum_2F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 9 9 12 11
+waitfor free 1500
+wait 240
+winshot shots/SlateportCity_Harbor_00.png
+objcount SlateportCity_Harbor_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SlateportCity_Harbor_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 9 10 5 3
+waitfor free 1500
+wait 240
+winshot shots/SlateportCity_House_00.png
+objcount SlateportCity_House_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SlateportCity_House_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 9 11 7 4
+waitfor free 1500
+wait 240
+winshot shots/SlateportCity_PokemonCenter_1F_00.png
+objcount SlateportCity_PokemonCenter_1F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SlateportCity_PokemonCenter_1F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 9 12 7 5
+waitfor free 1500
+wait 240
+winshot shots/SlateportCity_PokemonCenter_2F_00.png
+objcount SlateportCity_PokemonCenter_2F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SlateportCity_PokemonCenter_2F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 9 13 5 4
+waitfor free 1500
+wait 240
+winshot shots/SlateportCity_Mart_00.png
+objcount SlateportCity_Mart_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SlateportCity_Mart_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 10 0 5 6
+waitfor free 1500
+wait 240
+winshot shots/MauvilleCity_Gym_00.png
+objcount MauvilleCity_Gym_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/MauvilleCity_Gym_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 10 0 5 13
+waitfor free 1500
+wait 240
+winshot shots/MauvilleCity_Gym_01.png
+objcount MauvilleCity_Gym_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/MauvilleCity_Gym_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 10 1 5 4
+waitfor free 1500
+wait 240
+winshot shots/MauvilleCity_BikeShop_00.png
+objcount MauvilleCity_BikeShop_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/MauvilleCity_BikeShop_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 10 2 5 3
+waitfor free 1500
+wait 240
+winshot shots/MauvilleCity_House1_00.png
+objcount MauvilleCity_House1_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/MauvilleCity_House1_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 10 3 11 5
+waitfor free 1500
+wait 240
+winshot shots/MauvilleCity_GameCorner_00.png
+objcount MauvilleCity_GameCorner_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/MauvilleCity_GameCorner_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 10 4 5 4
+waitfor free 1500
+wait 240
+winshot shots/MauvilleCity_House2_00.png
+objcount MauvilleCity_House2_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/MauvilleCity_House2_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 10 5 7 4
+waitfor free 1500
+wait 240
+winshot shots/MauvilleCity_PokemonCenter_1F_00.png
+objcount MauvilleCity_PokemonCenter_1F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/MauvilleCity_PokemonCenter_1F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 10 6 7 5
+waitfor free 1500
+wait 240
+winshot shots/MauvilleCity_PokemonCenter_2F_00.png
+objcount MauvilleCity_PokemonCenter_2F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/MauvilleCity_PokemonCenter_2F_00.gap.png
+wait 40
+fxkey 7
+wait 20

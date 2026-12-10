@@ -1,0 +1,27 @@
+wait 200
+press A 3
+wait 120
+press A 3
+wait 120
+press A 3
+wait 200
+press A 3
+wait 300
+press A 3
+wait 560
+warp 0 37 3 20
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/w1.png
+qacam 0 30 0 -6 0 4
+wait 4
+winshot shots/w2.png
+qacam off
+warp 0 37 3 36
+waitfor free 1500
+wait 120
+winshot shots/w3.png
+wait 60
+quit

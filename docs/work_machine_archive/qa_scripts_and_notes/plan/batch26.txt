@@ -1,0 +1,480 @@
+warp 2 1 5 3
+waitfor free 1500
+wait 240
+winshot shots/OldaleTown_House2_00.png
+objcount OldaleTown_House2_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/OldaleTown_House2_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 2 2 7 4
+waitfor free 1500
+wait 240
+winshot shots/OldaleTown_PokemonCenter_1F_00.png
+objcount OldaleTown_PokemonCenter_1F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/OldaleTown_PokemonCenter_1F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 2 3 7 5
+waitfor free 1500
+wait 240
+winshot shots/OldaleTown_PokemonCenter_2F_00.png
+objcount OldaleTown_PokemonCenter_2F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/OldaleTown_PokemonCenter_2F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 2 4 5 4
+waitfor free 1500
+wait 240
+winshot shots/OldaleTown_Mart_00.png
+objcount OldaleTown_Mart_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/OldaleTown_Mart_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 3 0 6 4
+waitfor free 1500
+wait 240
+winshot shots/DewfordTown_House1_00.png
+objcount DewfordTown_House1_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/DewfordTown_House1_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 3 1 7 4
+waitfor free 1500
+wait 240
+winshot shots/DewfordTown_PokemonCenter_1F_00.png
+objcount DewfordTown_PokemonCenter_1F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/DewfordTown_PokemonCenter_1F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 3 2 7 5
+waitfor free 1500
+wait 240
+winshot shots/DewfordTown_PokemonCenter_2F_00.png
+objcount DewfordTown_PokemonCenter_2F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/DewfordTown_PokemonCenter_2F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 3 3 9 8
+waitfor free 1500
+wait 240
+winshot shots/DewfordTown_Gym_00.png
+objcount DewfordTown_Gym_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/DewfordTown_Gym_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 3 3 8 20
+waitfor free 1500
+wait 240
+winshot shots/DewfordTown_Gym_01.png
+objcount DewfordTown_Gym_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/DewfordTown_Gym_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 3 4 8 4
+waitfor free 1500
+wait 240
+winshot shots/DewfordTown_Hall_00.png
+objcount DewfordTown_Hall_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/DewfordTown_Hall_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 3 5 5 4
+waitfor free 1500
+wait 240
+winshot shots/DewfordTown_House2_00.png
+objcount DewfordTown_House2_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/DewfordTown_House2_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 4 0 5 4
+waitfor free 1500
+wait 240
+winshot shots/LavaridgeTown_HerbShop_00.png
+objcount LavaridgeTown_HerbShop_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/LavaridgeTown_HerbShop_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 4 1 8 6
+waitfor free 1500
+wait 240
+winshot shots/LavaridgeTown_Gym_1F_00.png
+objcount LavaridgeTown_Gym_1F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/LavaridgeTown_Gym_1F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 4 1 8 11
+waitfor free 1500
+wait 240
+winshot shots/LavaridgeTown_Gym_1F_01.png
+objcount LavaridgeTown_Gym_1F_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/LavaridgeTown_Gym_1F_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 4 2 8 7
+waitfor free 1500
+wait 240
+winshot shots/LavaridgeTown_Gym_B1F_00.png
+objcount LavaridgeTown_Gym_B1F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/LavaridgeTown_Gym_B1F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 4 2 8 11
+waitfor free 1500
+wait 240
+winshot shots/LavaridgeTown_Gym_B1F_01.png
+objcount LavaridgeTown_Gym_B1F_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/LavaridgeTown_Gym_B1F_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 4 3 6 4
+waitfor free 1500
+wait 240
+winshot shots/LavaridgeTown_House_00.png
+objcount LavaridgeTown_House_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/LavaridgeTown_House_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 4 4 5 4
+waitfor free 1500
+wait 240
+winshot shots/LavaridgeTown_Mart_00.png
+objcount LavaridgeTown_Mart_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/LavaridgeTown_Mart_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 4 5 7 4
+waitfor free 1500
+wait 240
+winshot shots/LavaridgeTown_PokemonCenter_1F_00.png
+objcount LavaridgeTown_PokemonCenter_1F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/LavaridgeTown_PokemonCenter_1F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 4 6 7 5
+waitfor free 1500
+wait 240
+winshot shots/LavaridgeTown_PokemonCenter_2F_00.png
+objcount LavaridgeTown_PokemonCenter_2F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/LavaridgeTown_PokemonCenter_2F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 5 0 5 4
+waitfor free 1500
+wait 240
+winshot shots/FallarborTown_Mart_00.png
+objcount FallarborTown_Mart_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/FallarborTown_Mart_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 5 1 6 5
+waitfor free 1500
+wait 240
+winshot shots/FallarborTown_BattleTentLobby_00.png
+objcount FallarborTown_BattleTentLobby_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/FallarborTown_BattleTentLobby_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 5 2 2 4
+waitfor free 1500
+wait 240
+winshot shots/FallarborTown_BattleTentCorridor_00.png
+objcount FallarborTown_BattleTentCorridor_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/FallarborTown_BattleTentCorridor_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 5 3 5 4
+waitfor free 1500
+wait 240
+winshot shots/FallarborTown_BattleTentBattleRoom_00.png
+objcount FallarborTown_BattleTentBattleRoom_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/FallarborTown_BattleTentBattleRoom_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 5 4 7 4
+waitfor free 1500
+wait 240
+winshot shots/FallarborTown_PokemonCenter_1F_00.png
+objcount FallarborTown_PokemonCenter_1F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/FallarborTown_PokemonCenter_1F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 5 5 7 5
+waitfor free 1500
+wait 240
+winshot shots/FallarborTown_PokemonCenter_2F_00.png
+objcount FallarborTown_PokemonCenter_2F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/FallarborTown_PokemonCenter_2F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 5 6 5 4
+waitfor free 1500
+wait 240
+winshot shots/FallarborTown_CozmosHouse_00.png
+objcount FallarborTown_CozmosHouse_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/FallarborTown_CozmosHouse_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 5 7 5 3
+waitfor free 1500
+wait 240
+winshot shots/FallarborTown_MoveRelearnersHouse_00.png
+objcount FallarborTown_MoveRelearnersHouse_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/FallarborTown_MoveRelearnersHouse_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 6 0 6 5
+waitfor free 1500
+wait 240
+winshot shots/VerdanturfTown_BattleTentLobby_00.png
+objcount VerdanturfTown_BattleTentLobby_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/VerdanturfTown_BattleTentLobby_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 6 1 2 4
+waitfor free 1500
+wait 240
+winshot shots/VerdanturfTown_BattleTentCorridor_00.png
+objcount VerdanturfTown_BattleTentCorridor_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/VerdanturfTown_BattleTentCorridor_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 6 2 6 4
+waitfor free 1500
+wait 240
+winshot shots/VerdanturfTown_BattleTentBattleRoom_00.png
+objcount VerdanturfTown_BattleTentBattleRoom_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/VerdanturfTown_BattleTentBattleRoom_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 6 3 5 4
+waitfor free 1500
+wait 240
+winshot shots/VerdanturfTown_Mart_00.png
+objcount VerdanturfTown_Mart_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/VerdanturfTown_Mart_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 6 4 7 4
+waitfor free 1500
+wait 240
+winshot shots/VerdanturfTown_PokemonCenter_1F_00.png
+objcount VerdanturfTown_PokemonCenter_1F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/VerdanturfTown_PokemonCenter_1F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 6 5 7 5
+waitfor free 1500
+wait 240
+winshot shots/VerdanturfTown_PokemonCenter_2F_00.png
+objcount VerdanturfTown_PokemonCenter_2F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/VerdanturfTown_PokemonCenter_2F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 6 6 8 4
+waitfor free 1500
+wait 240
+winshot shots/VerdanturfTown_WandasHouse_00.png
+objcount VerdanturfTown_WandasHouse_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/VerdanturfTown_WandasHouse_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 6 7 5 3
+waitfor free 1500
+wait 240
+winshot shots/VerdanturfTown_FriendshipRatersHouse_00.png
+objcount VerdanturfTown_FriendshipRatersHouse_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/VerdanturfTown_FriendshipRatersHouse_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 6 8 5 4
+waitfor free 1500
+wait 240
+winshot shots/VerdanturfTown_House_00.png
+objcount VerdanturfTown_House_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/VerdanturfTown_House_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 7 0 7 4
+waitfor free 1500
+wait 240
+winshot shots/PacifidlogTown_PokemonCenter_1F_00.png
+objcount PacifidlogTown_PokemonCenter_1F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/PacifidlogTown_PokemonCenter_1F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 7 1 7 5
+waitfor free 1500
+wait 240
+winshot shots/PacifidlogTown_PokemonCenter_2F_00.png
+objcount PacifidlogTown_PokemonCenter_2F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/PacifidlogTown_PokemonCenter_2F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 7 2 5 3
+waitfor free 1500
+wait 240
+winshot shots/PacifidlogTown_House1_00.png
+objcount PacifidlogTown_House1_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/PacifidlogTown_House1_00.gap.png
+wait 40
+fxkey 7
+wait 20

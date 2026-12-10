@@ -1,0 +1,6 @@
+warp 26 13 33 30
+waitfor free 1500
+wait 240
+winshot shots/e30.png
+wait 60
+quit

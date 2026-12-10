@@ -1,0 +1,182 @@
+warp 0 9 10 12
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/LittlerootTown.png
+fxkey 7
+wait 8
+winshot shots/LittlerootTown.gap.png
+fxkey 7
+wait 4
+qastill 0
+wait 10
+warp 0 17 33 7
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/Route102.png
+fxkey 7
+wait 8
+winshot shots/Route102.gap.png
+fxkey 7
+wait 4
+qastill 0
+wait 10
+warp 0 3 24 37
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/RustboroCity.png
+fxkey 7
+wait 8
+winshot shots/RustboroCity.gap.png
+fxkey 7
+wait 4
+qastill 0
+wait 10
+warp 0 31 49 9
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/Route116.png
+fxkey 7
+wait 8
+winshot shots/Route116.gap.png
+fxkey 7
+wait 4
+qastill 0
+wait 10
+warp 0 36 39 12
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/Route121.png
+fxkey 7
+wait 8
+winshot shots/Route121.gap.png
+fxkey 7
+wait 4
+qastill 0
+wait 10
+warp 0 18 40 14
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/Route103.png
+fxkey 7
+wait 8
+winshot shots/Route103.gap.png
+fxkey 7
+wait 4
+qastill 0
+wait 10
+warp 0 35 24 49
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/Route120.png
+fxkey 7
+wait 8
+winshot shots/Route120.gap.png
+fxkey 7
+wait 4
+qastill 0
+wait 10
+warp 26 1 24 19
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/SafariZone_North.png
+fxkey 7
+wait 8
+winshot shots/SafariZone_North.gap.png
+fxkey 7
+wait 4
+qastill 0
+wait 10
+warp 26 12 24 19
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/SafariZone_Northeast.png
+fxkey 7
+wait 8
+winshot shots/SafariZone_Northeast.gap.png
+fxkey 7
+wait 4
+qastill 0
+wait 10
+warp 26 0 23 19
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/SafariZone_Northwest.png
+fxkey 7
+wait 8
+winshot shots/SafariZone_Northwest.gap.png
+fxkey 7
+wait 4
+qastill 0
+wait 10
+warp 26 13 17 19
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/SafariZone_Southeast.png
+fxkey 7
+wait 8
+winshot shots/SafariZone_Southeast.gap.png
+fxkey 7
+wait 4
+qastill 0
+wait 10
+warp 26 10 13 16
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/SouthernIsland_Interior.png
+fxkey 7
+wait 8
+winshot shots/SouthernIsland_Interior.gap.png
+fxkey 7
+wait 4
+qastill 0
+wait 10
+warp 24 11 32 22
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/PetalburgWoods.png
+fxkey 7
+wait 8
+winshot shots/PetalburgWoods.gap.png
+fxkey 7
+wait 4
+qastill 0
+wait 10
+warp 26 2 24 19
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/SafariZone_Southwest.png
+fxkey 7
+wait 8
+winshot shots/SafariZone_Southwest.gap.png
+fxkey 7
+wait 4
+qastill 0
+wait 10

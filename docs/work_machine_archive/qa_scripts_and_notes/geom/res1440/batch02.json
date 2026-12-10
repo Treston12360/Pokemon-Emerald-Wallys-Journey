@@ -1,0 +1,1025 @@
+{
+"batch": 2,
+"version_1080": [
+2
+],
+"pictures_1440": 29,
+"pictures_1080": 29,
+"only_1440": [],
+"only_1080": [],
+"new": [
+{
+"shot": "Route104_08",
+"kind": "hole",
+"box": [
+405,
+131,
+463,
+132
+],
+"gap_px": 58,
+"home": "0_19",
+"samples": [
+{
+"box": [
+405,
+131,
+463,
+132
+],
+"samples_per_px": 1,
+"empty_samples": 118,
+"empty_pixels": 118,
+"box_pixels": 118,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 639,
+"centre_px": [
+399.5,
+138.5
+],
+"border": [
+{
+"source": "belt",
+"kind": "belt ground",
+"samples": 142,
+"cells": [
+"-2,39",
+"-3,39"
+],
+"heights": [
+0.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+-2.939,
+-0.148,
+40.071
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 118 of the 118 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by belt (belt ground, cells -2,39 -3,39, height 0).",
+"crop": "/home/claude/qa/geom/crops/res1440/b02_Route104_08_hole_405_131.png",
+"batch": 2,
+"at_1080": {
+"px": 299.6,
+"py": 103.9,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+302,
+97,
+349,
+100
+],
+"game": {
+"sub": 2,
+"empty_samples": 768,
+"samples": 768,
+"pixels_half_empty": 192
+},
+"fine": {
+"sub": 6,
+"empty_samples": 6912,
+"samples": 6912,
+"pixels_half_empty": 192
+}
+}
+},
+{
+"shot": "Route104_08",
+"kind": "hole",
+"box": [
+314,
+131,
+369,
+132
+],
+"gap_px": 55,
+"home": "0_19",
+"samples": [
+{
+"box": [
+314,
+131,
+369,
+132
+],
+"samples_per_px": 1,
+"empty_samples": 112,
+"empty_pixels": 112,
+"box_pixels": 112,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 612,
+"centre_px": [
+308.5,
+138.5
+],
+"border": [
+{
+"source": "belt",
+"kind": "belt ground",
+"samples": 136,
+"cells": [
+"-4,39",
+"-5,39"
+],
+"heights": [
+0.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+-4.844,
+-0.148,
+40.071
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 112 of the 112 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by belt (belt ground, cells -4,39 -5,39, height 0).",
+"crop": "/home/claude/qa/geom/crops/res1440/b02_Route104_08_hole_314_131.png",
+"batch": 2,
+"at_1080": {
+"px": 231.4,
+"py": 103.9,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+234,
+97,
+278,
+100
+],
+"game": {
+"sub": 2,
+"empty_samples": 720,
+"samples": 720,
+"pixels_half_empty": 180
+},
+"fine": {
+"sub": 6,
+"empty_samples": 6480,
+"samples": 6480,
+"pixels_half_empty": 180
+}
+}
+},
+{
+"shot": "Route104_08",
+"kind": "hole",
+"box": [
+39,
+131,
+87,
+132
+],
+"gap_px": 48,
+"home": "0_19",
+"samples": [
+{
+"box": [
+39,
+131,
+87,
+132
+],
+"samples_per_px": 1,
+"empty_samples": 98,
+"empty_pixels": 98,
+"box_pixels": 98,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 549,
+"centre_px": [
+33.5,
+138.5
+],
+"border": [
+{
+"source": "belt",
+"kind": "belt ground",
+"samples": 122,
+"cells": [
+"-10,39",
+"-11,39"
+],
+"heights": [
+0.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+-10.603,
+-0.148,
+40.071
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 98 of the 98 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by belt (belt ground, cells -10,39 -11,39, height 0).",
+"crop": "/home/claude/qa/geom/crops/res1440/b02_Route104_08_hole_39_131.png",
+"batch": 2,
+"at_1080": {
+"px": 25.1,
+"py": 103.9,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+28,
+97,
+67,
+100
+],
+"game": {
+"sub": 2,
+"empty_samples": 640,
+"samples": 640,
+"pixels_half_empty": 160
+},
+"fine": {
+"sub": 6,
+"empty_samples": 5760,
+"samples": 5760,
+"pixels_half_empty": 160
+}
+}
+},
+{
+"shot": "Route104_08",
+"kind": "hole",
+"box": [
+497,
+131,
+540,
+132
+],
+"gap_px": 43,
+"home": "0_19",
+"samples": [
+{
+"box": [
+497,
+131,
+540,
+132
+],
+"samples_per_px": 1,
+"empty_samples": 87,
+"empty_pixels": 87,
+"box_pixels": 88,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 468,
+"centre_px": [
+534.5,
+138.5
+],
+"border": [
+{
+"source": "belt",
+"kind": "belt ground",
+"samples": 127,
+"cells": [
+"-1,39",
+"-2,39",
+"0,39"
+],
+"heights": [
+-0.67,
+-0.33,
+0.0
+]
+}
+],
+"gap": {
+"width": 1.4142,
+"width_512": 724.1,
+"a": {
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 5343,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell -1,39",
+"cell": [
+-0.67,
+39.67
+],
+"height": 0.0
+},
+"b": {
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 5351,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell 0,39",
+"cell": [
+0.0,
+39.17
+],
+"height": -0.667
+},
+"a_open": true,
+"b_open": true,
+"a_point": [
+0.0,
+0.0,
+40.0
+],
+"b_point": [
+0.0,
+-1.0,
+39.0
+],
+"across_line_of_sight": 1.4186,
+"dy": -1.0,
+"a_point_home": [
+0.0,
+0.0,
+40.0
+],
+"b_point_home": [
+0.0,
+-1.0,
+39.0
+]
+},
+"los_point_home": [
+-0.112,
+-0.148,
+40.071
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 87 of the 88 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by belt (belt ground, cells -1,39 -2,39 0,39, height -0.67/-0.33/0). The gap is inside the belt (far ground ring) itself, between two of its pieces: belt (far ground ring) at home-map cell -1,39 (belt ground, triangle 5343) and belt (far ground ring) at home-map cell 0,39 (belt ground, triangle 5351). Their nearest open edges are 1.414 tiles apart (724/512 tile; height difference -1.000), at [0.0, 0.0, 40.0] and [0.0, -1.0, 39.0] (home-map cells x, height, z); across the line of sight through the hole the opening is 1.419 tiles (22.7 texture pixels).",
+"crop": "/home/claude/qa/geom/crops/res1440/b02_Route104_08_hole_497_131.png",
+"batch": 2,
+"at_1080": {
+"px": 400.9,
+"py": 103.9,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+371,
+97,
+406,
+100
+],
+"game": {
+"sub": 2,
+"empty_samples": 576,
+"samples": 576,
+"pixels_half_empty": 144
+},
+"fine": {
+"sub": 6,
+"empty_samples": 5184,
+"samples": 5184,
+"pixels_half_empty": 144
+}
+}
+},
+{
+"shot": "Route104_08",
+"kind": "hole",
+"box": [
+240,
+131,
+280,
+132
+],
+"gap_px": 40,
+"home": "0_19",
+"samples": [
+{
+"box": [
+240,
+131,
+280,
+132
+],
+"samples_per_px": 1,
+"empty_samples": 82,
+"empty_pixels": 82,
+"box_pixels": 82,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 477,
+"centre_px": [
+234.5,
+138.5
+],
+"border": [
+{
+"source": "belt",
+"kind": "belt ground",
+"samples": 106,
+"cells": [
+"-6,39",
+"-7,39"
+],
+"heights": [
+0.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+-6.394,
+-0.148,
+40.071
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 82 of the 82 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by belt (belt ground, cells -6,39 -7,39, height 0).",
+"crop": "/home/claude/qa/geom/crops/res1440/b02_Route104_08_hole_240_131.png",
+"batch": 2,
+"at_1080": {
+"px": 175.9,
+"py": 103.9,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+179,
+97,
+211,
+100
+],
+"game": {
+"sub": 2,
+"empty_samples": 528,
+"samples": 528,
+"pixels_half_empty": 132
+},
+"fine": {
+"sub": 6,
+"empty_samples": 4752,
+"samples": 4752,
+"pixels_half_empty": 132
+}
+}
+},
+{
+"shot": "Route104_08",
+"kind": "hole",
+"box": [
+222,
+131,
+238,
+132
+],
+"gap_px": 16,
+"home": "0_19",
+"samples": [
+{
+"box": [
+222,
+131,
+238,
+132
+],
+"samples_per_px": 1,
+"empty_samples": 34,
+"empty_pixels": 34,
+"box_pixels": 34,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 261,
+"centre_px": [
+216.5,
+138.5
+],
+"border": [
+{
+"source": "belt",
+"kind": "belt ground",
+"samples": 58,
+"cells": [
+"-7,39"
+],
+"heights": [
+0.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+-6.771,
+-0.148,
+40.071
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 34 of the 34 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by belt (belt ground, cells -7,39, height 0).",
+"crop": "/home/claude/qa/geom/crops/res1440/b02_Route104_08_hole_222_131.png",
+"batch": 2,
+"at_1080": {
+"px": 162.4,
+"py": 103.9,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+165,
+97,
+180,
+100
+],
+"game": {
+"sub": 2,
+"empty_samples": 256,
+"samples": 256,
+"pixels_half_empty": 64
+},
+"fine": {
+"sub": 6,
+"empty_samples": 2304,
+"samples": 2304,
+"pixels_half_empty": 64
+}
+}
+},
+{
+"shot": "Route104_08",
+"kind": "hole",
+"box": [
+172,
+131,
+180,
+132
+],
+"gap_px": 8,
+"home": "0_19",
+"samples": [
+{
+"box": [
+172,
+131,
+180,
+132
+],
+"samples_per_px": 1,
+"empty_samples": 18,
+"empty_pixels": 18,
+"box_pixels": 18,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 189,
+"centre_px": [
+166.5,
+138.5
+],
+"border": [
+{
+"source": "belt",
+"kind": "belt ground",
+"samples": 42,
+"cells": [
+"-8,39"
+],
+"heights": [
+0.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+-7.818,
+-0.148,
+40.071
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 18 of the 18 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by belt (belt ground, cells -8,39, height 0).",
+"crop": "/home/claude/qa/geom/crops/res1440/b02_Route104_08_hole_172_131.png",
+"batch": 2,
+"at_1080": {
+"px": 124.9,
+"py": 103.9,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+128,
+97,
+136,
+100
+],
+"game": {
+"sub": 2,
+"empty_samples": 144,
+"samples": 144,
+"pixels_half_empty": 36
+},
+"fine": {
+"sub": 6,
+"empty_samples": 1296,
+"samples": 1296,
+"pixels_half_empty": 36
+}
+}
+},
+{
+"shot": "Route104_08",
+"kind": "hole",
+"box": [
+90,
+131,
+97,
+132
+],
+"gap_px": 7,
+"home": "0_19",
+"samples": [
+{
+"box": [
+90,
+131,
+97,
+132
+],
+"samples_per_px": 1,
+"empty_samples": 16,
+"empty_pixels": 16,
+"box_pixels": 16,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 180,
+"centre_px": [
+84.5,
+138.5
+],
+"border": [
+{
+"source": "belt",
+"kind": "belt ground",
+"samples": 40,
+"cells": [
+"-10,39"
+],
+"heights": [
+0.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+-9.535,
+-0.148,
+40.071
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 16 of the 16 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by belt (belt ground, cells -10,39, height 0).",
+"crop": "/home/claude/qa/geom/crops/res1440/b02_Route104_08_hole_90_131.png",
+"batch": 2,
+"at_1080": {
+"px": 63.4,
+"py": 103.9,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+66,
+97,
+74,
+100
+],
+"game": {
+"sub": 2,
+"empty_samples": 144,
+"samples": 144,
+"pixels_half_empty": 36
+},
+"fine": {
+"sub": 6,
+"empty_samples": 1296,
+"samples": 1296,
+"pixels_half_empty": 36
+}
+}
+},
+{
+"shot": "Route104_08",
+"kind": "hole",
+"box": [
+185,
+131,
+187,
+132
+],
+"gap_px": 2,
+"home": "0_19",
+"samples": [
+{
+"box": [
+185,
+131,
+187,
+132
+],
+"samples_per_px": 1,
+"empty_samples": 6,
+"empty_pixels": 6,
+"box_pixels": 6,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 135,
+"centre_px": [
+179.5,
+138.5
+],
+"border": [
+{
+"source": "belt",
+"kind": "belt ground",
+"samples": 30,
+"cells": [
+"-8,39"
+],
+"heights": [
+0.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+-7.546,
+-0.148,
+40.071
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 6 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by belt (belt ground, cells -8,39, height 0).",
+"crop": "/home/claude/qa/geom/crops/res1440/b02_Route104_08_hole_185_131.png",
+"batch": 2,
+"at_1080": {
+"px": 134.6,
+"py": 103.9,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+137,
+97,
+142,
+100
+],
+"game": {
+"sub": 2,
+"empty_samples": 96,
+"samples": 96,
+"pixels_half_empty": 24
+},
+"fine": {
+"sub": 6,
+"empty_samples": 864,
+"samples": 864,
+"pixels_half_empty": 24
+}
+}
+},
+{
+"shot": "Route104_08",
+"kind": "hole",
+"box": [
+370,
+131,
+371,
+132
+],
+"gap_px": 1,
+"home": "0_19",
+"samples": [
+{
+"box": [
+370,
+131,
+371,
+132
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 126,
+"centre_px": [
+364.5,
+138.5
+],
+"border": [
+{
+"source": "belt",
+"kind": "belt ground",
+"samples": 28,
+"cells": [
+"-4,39"
+],
+"heights": [
+0.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+-3.671,
+-0.148,
+40.071
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by belt (belt ground, cells -4,39, height 0).",
+"crop": "/home/claude/qa/geom/crops/res1440/b02_Route104_08_hole_370_131.png",
+"batch": 2,
+"at_1080": {
+"px": 273.4,
+"py": 103.9,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+276,
+97,
+280,
+100
+],
+"game": {
+"sub": 2,
+"empty_samples": 80,
+"samples": 80,
+"pixels_half_empty": 20
+},
+"fine": {
+"sub": 6,
+"empty_samples": 720,
+"samples": 720,
+"pixels_half_empty": 20
+}
+}
+},
+{
+"shot": "Route104_08",
+"kind": "hole",
+"box": [
+5,
+131,
+6,
+132
+],
+"gap_px": 1,
+"home": "0_19",
+"samples": [
+{
+"box": [
+5,
+131,
+6,
+132
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 117,
+"centre_px": [
+0.5,
+138.5
+],
+"border": [
+{
+"source": "belt",
+"kind": "belt ground",
+"samples": 26,
+"cells": [
+"-12,39"
+],
+"heights": [
+0.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+-11.294,
+-0.148,
+40.071
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by belt (belt ground, cells -12,39, height 0).",
+"crop": "/home/claude/qa/geom/crops/res1440/b02_Route104_08_hole_5_131.png",
+"batch": 2,
+"at_1080": {
+"px": 0.4,
+"py": 103.9,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+2,
+97,
+6,
+100
+],
+"game": {
+"sub": 2,
+"empty_samples": 80,
+"samples": 80,
+"pixels_half_empty": 20
+},
+"fine": {
+"sub": 6,
+"empty_samples": 720,
+"samples": 720,
+"pixels_half_empty": 20
+}
+}
+}
+],
+"gone": [
+{
+"shot": "Route104_05",
+"kind": "hole",
+"box_1080": [
+1455,
+1,
+1456,
+2
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 1 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 0_19.trees (tree card, cells 37,4 38,1, height 0.47/1.34); 0_19.trees (tree-cell ground, cells 38,1, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b02_Route104_05_hole_1455_1.png"
+},
+{
+"shot": "VerdanturfTown_01",
+"kind": "hole",
+"box_1080": [
+981,
+230,
+983,
+235
+],
+"px_1080": 6,
+"mesh_1080": "covered",
+"text_1080": "The mesh dump covers this spot, even at 64 samples a pixel (ground, 0_31.page0 cell 91,22): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop_1080": "/home/claude/qa/geom/crops/b02_VerdanturfTown_01_hole_981_230.png",
+"at_1440": {
+"empty_samples": 0,
+"samples": 55,
+"belt": true,
+"belt_from": "1080 (same camera and places)",
+"picture_kept": false
+}
+},
+{
+"shot": "VerdanturfTown_01",
+"kind": "hole",
+"box_1080": [
+1148,
+230,
+1150,
+232
+],
+"px_1080": 4,
+"mesh_1080": "covered",
+"text_1080": "The mesh dump covers this spot, even at 64 samples a pixel (ground, 0_31.page0 cell 94,22): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop_1080": "/home/claude/qa/geom/crops/b02_VerdanturfTown_01_hole_1148_230.png"
+}
+],
+"matched": [
+{
+"shot": "Route104_01",
+"kind": "hole",
+"box": [
+2075,
+464,
+2093,
+479
+],
+"px": 125,
+"px_1080": [
+91
+]
+},
+{
+"shot": "Route104_03",
+"kind": "hole",
+"box": [
+1924,
+149,
+1931,
+153
+],
+"px": 17,
+"px_1080": [
+16
+]
+}
+],
+"notes": [],
+"scale": 1.3333333333333333
+}

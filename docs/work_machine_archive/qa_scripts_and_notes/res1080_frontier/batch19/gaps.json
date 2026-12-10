@@ -1,0 +1,19 @@
+{
+"BattleFrontier_BattlePikeLobby_00": {
+"magenta": 1151352,
+"edge_magenta": 1151294,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+1151294,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+}
+}

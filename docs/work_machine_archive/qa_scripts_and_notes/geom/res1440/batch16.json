@@ -1,0 +1,917 @@
+{
+"batch": 16,
+"version_1080": [
+3
+],
+"pictures_1440": 40,
+"pictures_1080": 40,
+"only_1440": [],
+"only_1080": [],
+"new": [
+{
+"shot": "AquaHideout_B1F_00",
+"kind": "hole",
+"box": [
+1021,
+493,
+1022,
+494
+],
+"gap_px": 1,
+"home": "24_24",
+"samples": [
+{
+"box": [
+1021,
+493,
+1022,
+494
+],
+"samples_per_px": 1,
+"empty_samples": 0,
+"empty_pixels": 0,
+"box_pixels": 4,
+"verdict": "covered",
+"covering": [
+{
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 8935,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell 11,-6",
+"cell": [
+11.33,
+-5.33
+],
+"height": -4.0
+}
+]
+},
+{
+"box": [
+1021,
+493,
+1022,
+494
+],
+"samples_per_px": 64,
+"empty_samples": 0,
+"empty_pixels": 0,
+"box_pixels": 4,
+"verdict": "covered",
+"covering": [
+{
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 8935,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell 11,-6",
+"cell": [
+11.33,
+-5.33
+],
+"height": -4.0
+},
+{
+"source": "24_24.models",
+"map": "24_24",
+"layer": "models",
+"tri": 372,
+"kind": "model",
+"where": "24_24.models cell 11,0",
+"cell": [
+11.67,
+0.35
+],
+"height": 0.016
+},
+{
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 8932,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell 10,-6",
+"cell": [
+10.67,
+-5.67
+],
+"height": -4.0
+}
+],
+"fine_sampling": true
+}
+],
+"text": "The mesh dump covers this spot, even at 64 samples a pixel (belt ground, belt (far ground ring) at home-map cell 11,-6): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop": "/home/claude/qa/geom/crops/res1440/b16_AquaHideout_B1F_00_hole_1021_493.png",
+"batch": 16
+},
+{
+"shot": "AquaHideout_B1F_01",
+"kind": "hole",
+"box": [
+1021,
+489,
+1022,
+494
+],
+"gap_px": 5,
+"home": "24_24",
+"samples": [
+{
+"box": [
+1021,
+489,
+1022,
+494
+],
+"samples_per_px": 1,
+"empty_samples": 0,
+"empty_pixels": 0,
+"box_pixels": 12,
+"verdict": "covered",
+"covering": [
+{
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 9193,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell 28,-6",
+"cell": [
+28.33,
+-5.33
+],
+"height": -4.0
+},
+{
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 9174,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell 27,-7",
+"cell": [
+27.67,
+-6.67
+],
+"height": -4.0
+},
+{
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 9177,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell 28,-7",
+"cell": [
+28.33,
+-6.33
+],
+"height": -4.0
+}
+]
+},
+{
+"box": [
+1021,
+489,
+1022,
+494
+],
+"samples_per_px": 64,
+"empty_samples": 0,
+"empty_pixels": 0,
+"box_pixels": 12,
+"verdict": "covered",
+"covering": [
+{
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 9193,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell 28,-6",
+"cell": [
+28.33,
+-5.33
+],
+"height": -4.0
+},
+{
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 9177,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell 28,-7",
+"cell": [
+28.33,
+-6.33
+],
+"height": -4.0
+},
+{
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 9190,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell 27,-6",
+"cell": [
+27.67,
+-5.67
+],
+"height": -4.0
+},
+{
+"source": "24_24.models",
+"map": "24_24",
+"layer": "models",
+"tri": 892,
+"kind": "model",
+"where": "24_24.models cell 28,0",
+"cell": [
+28.67,
+0.35
+],
+"height": 0.016
+}
+],
+"fine_sampling": true
+}
+],
+"text": "The mesh dump covers this spot, even at 64 samples a pixel (belt ground, belt (far ground ring) at home-map cell 28,-6): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop": "/home/claude/qa/geom/crops/res1440/b16_AquaHideout_B1F_01_hole_1021_489.png",
+"batch": 16
+},
+{
+"shot": "AquaHideout_B2F_00",
+"kind": "hole",
+"box": [
+1526,
+410,
+1527,
+411
+],
+"gap_px": 1,
+"home": "24_25",
+"samples": [
+{
+"box": [
+1526,
+410,
+1527,
+411
+],
+"samples_per_px": 1,
+"empty_samples": 0,
+"empty_pixels": 0,
+"box_pixels": 4,
+"verdict": "covered",
+"covering": [
+{
+"source": "24_25.models",
+"map": "24_25",
+"layer": "models",
+"tri": 417,
+"kind": "model",
+"where": "24_25.models cell 19,1",
+"cell": [
+19.0,
+1.62
+],
+"height": 0.938
+},
+{
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 9049,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell 20,-7",
+"cell": [
+20.33,
+-6.33
+],
+"height": -4.0
+}
+]
+},
+{
+"box": [
+1526,
+410,
+1527,
+411
+],
+"samples_per_px": 64,
+"empty_samples": 0,
+"empty_pixels": 0,
+"box_pixels": 4,
+"verdict": "covered",
+"covering": [
+{
+"source": "24_25.models",
+"map": "24_25",
+"layer": "models",
+"tri": 417,
+"kind": "model",
+"where": "24_25.models cell 19,1",
+"cell": [
+19.0,
+1.62
+],
+"height": 0.938
+},
+{
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 9049,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell 20,-7",
+"cell": [
+20.33,
+-6.33
+],
+"height": -4.0
+},
+{
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 9046,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell 19,-7",
+"cell": [
+19.67,
+-6.67
+],
+"height": -4.0
+}
+],
+"fine_sampling": true
+}
+],
+"text": "The mesh dump covers this spot, even at 64 samples a pixel (model, 24_25.models cell 19,1): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop": "/home/claude/qa/geom/crops/res1440/b16_AquaHideout_B2F_00_hole_1526_410.png",
+"batch": 16
+},
+{
+"shot": "MtPyre_Summit_04",
+"kind": "hole",
+"box": [
+1507,
+268,
+1517,
+269
+],
+"gap_px": 10,
+"home": "24_22",
+"samples": [
+{
+"box": [
+1507,
+268,
+1517,
+269
+],
+"samples_per_px": 1,
+"empty_samples": 0,
+"empty_pixels": 0,
+"box_pixels": 22,
+"verdict": "covered",
+"covering": [
+{
+"source": "24_22.page0",
+"map": "24_22",
+"layer": "page0",
+"tri": 11048,
+"kind": "ground",
+"where": "24_22.page0 cell 20,14",
+"cell": [
+20.67,
+14.26
+],
+"height": -1.072
+},
+{
+"source": "24_22.page0",
+"map": "24_22",
+"layer": "page0",
+"tri": 11049,
+"kind": "ground",
+"where": "24_22.page0 cell 20,14",
+"cell": [
+20.33,
+14.59
+],
+"height": -1.072
+},
+{
+"source": "24_22.page0",
+"map": "24_22",
+"layer": "page0",
+"tri": 11117,
+"kind": "ground",
+"where": "24_22.page0 cell 20,15",
+"cell": [
+20.17,
+15.83
+],
+"height": 0.0
+}
+]
+},
+{
+"box": [
+1507,
+268,
+1517,
+269
+],
+"samples_per_px": 64,
+"empty_samples": 249,
+"empty_pixels": 0,
+"box_pixels": 22,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 2367,
+"centre_px": [
+1509.3,
+265.1
+],
+"border": [
+{
+"source": "24_22.page0",
+"kind": "ground",
+"samples": 248,
+"cells": [
+"19,13",
+"19,14",
+"20,14",
+"20,15"
+],
+"heights": [
+-1.07,
+-0.83,
+0.0
+]
+}
+],
+"gap": {
+"width": 1.1456,
+"width_512": 586.6,
+"a": {
+"source": "24_22.page0",
+"map": "24_22",
+"layer": "page0",
+"tri": 11086,
+"kind": "ground",
+"where": "24_22.page0 cell 19,14",
+"cell": [
+19.92,
+14.25
+],
+"height": -0.833
+},
+"b": {
+"source": "24_22.page0",
+"map": "24_22",
+"layer": "page0",
+"tri": 11117,
+"kind": "ground",
+"where": "24_22.page0 cell 20,15",
+"cell": [
+20.17,
+15.83
+],
+"height": 0.0
+},
+"a_open": true,
+"b_open": true,
+"a_point": [
+19.75,
+-0.5,
+14.5
+],
+"b_point": [
+20.0,
+0.0,
+15.5
+],
+"across_line_of_sight": 1.969,
+"dy": 0.5,
+"a_point_home": [
+19.75,
+-0.5,
+14.5
+],
+"b_point_home": [
+20.0,
+0.0,
+15.5
+]
+},
+"los_point_home": [
+20.054,
+-0.965,
+13.987
+],
+"fine_sampling": true
+}
+],
+"text": "At the picture's own sampling the mesh covers this spot, but at 64 samples a pixel 249 of them are empty: a sub-pixel opening (thinner than a pixel), so it shows as single pixels that come and go. It is bordered by 24_22.page0 (ground, cells 19,13 19,14 20,14 20,15, height -1.07/-0.83/0). The gap is inside map 24_22, between its ground and its ground: 24_22.page0 cell 19,14 (ground, triangle 11086) and 24_22.page0 cell 20,15 (ground, triangle 11117). Their nearest open edges are 1.146 tiles apart (587/512 tile; height difference 0.500), at [19.75, -0.5, 14.5] and [20.0, 0.0, 15.5] (home-map cells x, height, z); across the line of sight through the hole the opening is 1.969 tiles (31.5 texture pixels). Checked at 2 points along the area: nearest edges 1.146 (opening 1.969) at [19.75, -0.5, 14.5] tiles.",
+"crop": "/home/claude/qa/geom/crops/res1440/b16_MtPyre_Summit_04_hole_1507_268.png",
+"batch": 16,
+"at_1080": {
+"px": 1132.0,
+"py": 198.8,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1129,
+200,
+1139,
+203
+],
+"game": {
+"sub": 2,
+"empty_samples": 48,
+"samples": 176,
+"pixels_half_empty": 16
+},
+"fine": {
+"sub": 6,
+"empty_samples": 383,
+"samples": 1584,
+"pixels_half_empty": 8
+}
+}
+}
+],
+"gone": [
+{
+"shot": "MtPyre_Summit_02",
+"kind": "hole",
+"box_1080": [
+1526,
+411,
+1527,
+412
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 24_22.page0 (ground, cells 26,15 27,14 27,15, height -0.07/0.79/0.92/1.04). The gap is inside map 24_22, between its ground and its ground: 24_22.page0 cell 27,15 (ground, triangle 11765) and 24_22.page0 cell 26,15 (ground, triangle 11744). Their open edges touch at one corner ([27.0, 1.0, 15.25], home-map cells x, height, z) and open out from it: a wedge-shaped opening; across the line of sight through the hole the opening is 0.162 tiles (2.6 texture pixels).",
+"crop_1080": "/home/claude/qa/geom/crops/b16_MtPyre_Summit_02_hole_1526_411.png"
+}
+],
+"matched": [
+{
+"shot": "AquaHideout_1F_01",
+"kind": "edge_area",
+"box": [
+566,
+0,
+756,
+11
+],
+"px": 2056,
+"px_1080": [
+1124
+]
+},
+{
+"shot": "AquaHideout_1F_01",
+"kind": "edge_area",
+"box": [
+1718,
+0,
+1720,
+10
+],
+"px": 13,
+"px_1080": [
+1,
+7
+]
+},
+{
+"shot": "AquaHideout_B1F_00",
+"kind": "hole",
+"box": [
+1538,
+493,
+1539,
+494
+],
+"px": 1,
+"px_1080": [
+2
+]
+},
+{
+"shot": "AquaHideout_B2F_02",
+"kind": "hole",
+"box": [
+1912,
+163,
+1929,
+172
+],
+"px": 135,
+"px_1080": [
+77
+]
+},
+{
+"shot": "MtPyre_Exterior_01",
+"kind": "edge_area",
+"box": [
+2359,
+0,
+2560,
+223
+],
+"px": 22608,
+"px_1080": [
+12715
+]
+},
+{
+"shot": "MtPyre_Exterior_03",
+"kind": "edge_area",
+"box": [
+2468,
+0,
+2560,
+94
+],
+"px": 4381,
+"px_1080": [
+2480
+]
+},
+{
+"shot": "MtPyre_Summit_02",
+"kind": "hole",
+"box": [
+1556,
+585,
+1571,
+601
+],
+"px": 192,
+"px_1080": [
+106
+]
+},
+{
+"shot": "MtPyre_Summit_02",
+"kind": "hole",
+"box": [
+2078,
+578,
+2079,
+579
+],
+"px": 1,
+"px_1080": [
+2,
+1,
+1
+]
+},
+{
+"shot": "MtPyre_Summit_03",
+"kind": "hole",
+"box": [
+290,
+582,
+332,
+590
+],
+"px": 147,
+"px_1080": [
+84
+]
+},
+{
+"shot": "MtPyre_Summit_03",
+"kind": "hole",
+"box": [
+289,
+583,
+290,
+584
+],
+"px": 1,
+"px_1080": [
+84
+]
+},
+{
+"shot": "MtPyre_Summit_04",
+"kind": "hole",
+"box": [
+200,
+1054,
+465,
+1105
+],
+"px": 2654,
+"px_1080": [
+1461
+]
+},
+{
+"shot": "MtPyre_Summit_04",
+"kind": "hole",
+"box": [
+2357,
+323,
+2380,
+343
+],
+"px": 286,
+"px_1080": [
+158
+]
+},
+{
+"shot": "MtPyre_Summit_04",
+"kind": "hole",
+"box": [
+1918,
+225,
+1925,
+231
+],
+"px": 21,
+"px_1080": [
+13,
+1
+]
+},
+{
+"shot": "MtPyre_Summit_04",
+"kind": "hole",
+"box": [
+1884,
+220,
+1896,
+223
+],
+"px": 17,
+"px_1080": [
+12
+]
+},
+{
+"shot": "MtPyre_Summit_04",
+"kind": "hole",
+"box": [
+1887,
+207,
+1891,
+213
+],
+"px": 12,
+"px_1080": [
+12,
+6
+]
+},
+{
+"shot": "MtPyre_Summit_04",
+"kind": "hole",
+"box": [
+694,
+227,
+696,
+230
+],
+"px": 6,
+"px_1080": [
+8
+]
+},
+{
+"shot": "MtPyre_Summit_04",
+"kind": "hole",
+"box": [
+696,
+224,
+699,
+226
+],
+"px": 5,
+"px_1080": [
+8
+]
+},
+{
+"shot": "MtPyre_Summit_04",
+"kind": "hole",
+"box": [
+582,
+1103,
+585,
+1105
+],
+"px": 4,
+"px_1080": [
+2
+]
+},
+{
+"shot": "MtPyre_Summit_04",
+"kind": "hole",
+"box": [
+1919,
+230,
+1920,
+231
+],
+"px": 1,
+"px_1080": [
+13
+]
+},
+{
+"shot": "MtPyre_Summit_04",
+"kind": "hole",
+"box": [
+571,
+1097,
+572,
+1098
+],
+"px": 1,
+"px_1080": [
+1
+]
+},
+{
+"shot": "MtPyre_Summit_05",
+"kind": "hole",
+"box": [
+2312,
+1054,
+2360,
+1104
+],
+"px": 1210,
+"px_1080": [
+674
+]
+},
+{
+"shot": "MtPyre_Summit_05",
+"kind": "hole",
+"box": [
+482,
+235,
+514,
+250
+],
+"px": 222,
+"px_1080": [
+124
+]
+},
+{
+"shot": "MtPyre_Summit_05",
+"kind": "hole",
+"box": [
+794,
+176,
+795,
+177
+],
+"px": 1,
+"px_1080": [
+4
+]
+},
+{
+"shot": "MtPyre_Summit_05",
+"kind": "hole",
+"box": [
+788,
+175,
+789,
+176
+],
+"px": 1,
+"px_1080": [
+4
+]
+}
+],
+"notes": [],
+"scale": 1.3333333333333333
+}
