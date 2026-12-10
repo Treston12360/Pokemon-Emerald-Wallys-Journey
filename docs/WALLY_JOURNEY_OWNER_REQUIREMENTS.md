@@ -2632,3 +2632,14 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
 - 2026-12-10 07:57 (Project Prism) Brennan: "Do the full check. Go with day 39 change colors on every outfit" - the
   Outfit Case Color 1 / Color 2 recolouring stays on EVERY Black-White outfit (replaces his 12-03 "only Calem's to the
   grey" rule). Full check = every species in battle, menus/summary/Pokedex, 1080p/1440p/4K; merge only on his OK.
+- 2026-12-10 09:42 (Project Prism) Brennan: "Overlook the review, main thing to check on is some bigger pokemon are
+  shrunk down and brought to forward making them look like they're in the middle of the screen. This needs to be a
+  focus to fix as it doesn't look right and very wrong." Day-45 review: merge question "B" (not yet); f1 Unown F "Looks
+  good now."; f2 "Check each pokemon as some bigger pokemon are shrunk and brought too forward in the battle making
+  them in the middle of the screen. Bring them closer to the front and where they should be located at the bottom left
+  side. Try looking into where sprites were located and how they are supposed to look. A lot of them are wrong";
+  boxes: "Ghastly is too low", "Mankey is too low.", Onix "too small and needs to be brought backward as he is too far
+  forward.", Weezing "Looks too small", Rhydon "Needs to be brought backward as he is too forward", Aerodactyl/
+  Dragonair/Moltres "Needs to be brought backwards too forward. Make bigger.", Crobat (front) "Something wrong with
+  the sprite."; f3 "Are all species (all pokemon) shiny ? Do they all have shiny backs and fronts?"; f4, f5 "These look
+  good."

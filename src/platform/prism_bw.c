@@ -55,6 +55,9 @@
 extern bool8 PcBattle_OwnScreen(void);
 
 u8 gPrismOamBattler[128];
+u8 gPrismOamGrow[128];
+#define PRISM_GROW 56           // texture pixels a battle Pokemon's mask reaches past its 64x64 box
+#define PRISM_BACK_SCALE 0.94   // game pixels per Black-White pixel, every battle Pokemon's back picture
 u8 gPrismBgOwner[4], gPrismBgPal[4];
 struct PrismFrame gPrismFrame;
 static u8 sBgCopyBattler[4], sBgCopyPal[4]; // a move's copy of a battler on BG1/BG2: battler + 1, its palette
@@ -725,6 +728,7 @@ void Prism_WideBox(u8 owner, s16 x, s16 y, u8 w, u8 h, u8 affine, u8 dbl, u8 fli
 void Prism_BeginPicture(void)
 {
     memset(gPrismOamBattler, 0, sizeof(gPrismOamBattler));
+    memset(gPrismOamGrow, 0, sizeof(gPrismOamGrow));
     memset(gPrismBgOwner, 0, sizeof(gPrismBgOwner));
     gPrismFrame.any = FALSE;
     for (int o = 0; o < PRISM_OWNERS; o++)
@@ -788,7 +792,12 @@ void Prism_BeginPicture(void)
         const struct OamData *oam = (const struct OamData *)OAM;
         for (int slot = 0; slot < 128; slot++)
             if (oam[slot].tileNum == tn && oam[slot].affineMode != ST_OAM_AFFINE_ERASE)
+            {
                 gPrismOamBattler[slot] = b + 1;
+                // a Pokemon's picture may reach past the game's 64x64 box (one size for every back picture: Lugia's is
+                // twice the box wide; a front as tall as the game's can be wider: Crobat's wings) - day-45 review
+                gPrismOamGrow[slot] = tr ? 0 : PRISM_GROW;
+            }
         if (sLog)
         {
             // test aid: a sprite showing part of this battler's picture that is not replaced (the old sprite on screen)
@@ -1224,6 +1233,20 @@ void Prism_DrawOverlay(SDL_Renderer *rd, const struct PrismFrame *f, SDL_Rect vp
         int ancX = rec.back ? a->tx : a->fx, ancY = rec.back ? a->ty : a->fy;
         double k = rec.back ? (double)(rec.r + 1 - rec.l) / a->wid  // game pixels per Black/White pixel
                             : (double)(rec.b + 1 - rec.t) / a->hgt;
+        if (rec.back && !rec.trainer && b < PRISM_BATTLERS)
+        {
+            // A battle Pokemon's back (Brennan 2026-12-10, day-45 review: "some bigger pokemon are shrunk and brought
+            // too forward in the battle making them in the middle of the screen. Bring them closer to the front and
+            // where they should be located at the bottom left side." - Onix, Rhydon, Aerodactyl, Moltres, Dragonair
+            // "too small"/"too forward", Gastly and Mankey "too low"). Before: as wide as the game's own sprite, top on
+            // its top - a big Pokemon shrunk (Onix 0.63, Moltres 0.50) and a small one blown up (Bulbasaur 1.6), and a
+            // tall one pushed down. Now, as in Black-White: every back picture at one size (PRISM_BACK_SCALE, the
+            // middle of the old sizes, so a Zangoose-sized one stays as it was), standing on the game's sprite's
+            // bottom, centred on it - a big one reaches up and out from the bottom left, a small one stays small.
+            k = PRISM_BACK_SCALE;
+            gy = rec.b + 1;
+            ancX = a->fx, ancY = a->fy;
+        }
         if (rec.trainer && rec.back)
         {
             k = 64.0 / 80.0; // the one trainer scale (Brennan's "B": the DS's 80 pixels fill the game's 64), top on top

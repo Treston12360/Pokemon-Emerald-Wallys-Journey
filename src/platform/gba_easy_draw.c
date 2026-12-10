@@ -591,8 +591,13 @@ static void DrawSprites(struct scanlineData* scanline, uint16_t vcount, bool win
         x += half_width;
         y += half_height;
 
+        // Project Prism (Brennan 2026-12-10, day-45 review: big Pokemon "shrunk and brought too forward"): a battle
+        // Pokemon's Black-White picture may be bigger than the game's 64x64 box, so its mask reaches `prismGrow`
+        // texture pixels past the box on every side (screen margin twice that, for a shrunk affine sprite)
+        int prismGrow = prismB != 0 ? gPrismOamGrow[i] : 0, prismM = prismGrow * 2;
+
         // Does this sprite actually draw on this scanline?
-        if (vcount >= (y - half_height) && vcount < (y + half_height))
+        if (vcount >= (y - half_height - prismM) && vcount < (y + half_height + prismM))
         {
             int local_y = (oam->mosaic == 1) ? applySpriteVerticalMosaicEffect(vcount) - y : vcount - y;
             int number  = oam->tileNum;
@@ -601,7 +606,7 @@ static void DrawSprites(struct scanlineData* scanline, uint16_t vcount, bool win
             bool flipY  = !isAffine && ((oam->matrixNum >> 4) & 1);
             bool is8BPP  = oam->bpp & 1;
 
-            for (int local_x = -half_width; local_x <= half_width; local_x++)
+            for (int local_x = -half_width - prismM; local_x <= half_width + prismM; local_x++)
             {
                 uint8_t *tiledata = (uint8_t *)objtiles;
                 uint16_t *palette = (uint16_t *)(PLTT + 0x200);
@@ -627,7 +632,7 @@ static void DrawSprites(struct scanlineData* scanline, uint16_t vcount, bool win
 
                 /* Check if transformed coordinates are inside bounds. */
 
-                if (tex_x >= width || tex_y >= height || tex_x < 0 || tex_y < 0)
+                if (tex_x >= (int)width + prismGrow || tex_y >= (int)height + prismGrow || tex_x < -prismGrow || tex_y < -prismGrow)
                     continue;
 
                 if (prismB != 0)

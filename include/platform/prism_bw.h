@@ -46,6 +46,7 @@ struct PrismFrame
 };
 
 extern u8 gPrismOamBattler[128];      // per OAM slot, this picture: subject + 1 (left out of the GBA picture), or 0
+extern u8 gPrismOamGrow[128];          // per OAM slot: how far (texture pixels) its mask reaches past its box (big Pokemon)
 extern u8 gPrismBgOwner[4];           // per BG, this picture: the owner whose copy is on it (129..132), or 0
 extern u8 gPrismBgPal[4];             //   and the palette its tiles use
 extern struct PrismFrame gPrismFrame; // the renderer's output for the picture it drew last

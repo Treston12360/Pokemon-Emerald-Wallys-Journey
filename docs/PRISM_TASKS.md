@@ -814,3 +814,15 @@ test plans and notes, unsaved code changes. Start with its README.md.
   move, E4 VS (Sidney/Drake), double, 3D/2D wild. 2560x1440 and 3840x2160: wild 3D/2D, double, summary, dex, field
   move OK. Test notes: quick run (L) is a real Run and can fail - foe Lv2; tools/prism/tests/t_e4_vs.txt needs TID
   filled in (trainer 261-264). Next: Brennan's OK, then the merge (only when he says).
+- 2026-12-10 09:42 round (day-45 review, merge "B" = not yet): **battle Pokemon size/place.** Cause: a back picture was
+  made as wide as the game's own sprite (k = game width / BW width: Onix 0.63, Moltres 0.50, Lugia 0.42 ... Bulbasaur
+  1.6, Aipom 1.97) with its top on the game's top, and every picture was cut at the game's 64x64 box (Crobat's wings).
+  Now prism_bw.c: every battle Pokemon's back at one size PRISM_BACK_SCALE 0.94 (the middle of the old sizes, so a
+  Zangoose-sized back is unchanged), feet (bottom centre) on the game's sprite's bottom centre (always screen y 113,
+  the text box); gba_easy_draw.c: a battle Pokemon's mask reaches gPrismOamGrow (PRISM_GROW 56 texture px) past its box
+  on every side, so a big picture is not cut (fix along the way: tex_x/tex_y compared with the unsigned width, so the
+  left/top growth was lost - now (int)width). Fronts keep their size (as tall as the game's), only no longer cut.
+  Not grown: a move's copy of a battler on BG1/BG2 (still the 64x64 map area).
+  f3 (shiny): every species has shiny front and back files; 38 are the same as the normal one - Minior meteor and
+  Ogerpon (the games have it so), and Showdown's Castform rainy/snowy/sunny, Impidimp back, Butterfree Gmax back,
+  Mega Clefable back (asked him whether to make those). Review day 46: c97ec352-e8cf-4dec-bb08-b01ab62d0cfe.
