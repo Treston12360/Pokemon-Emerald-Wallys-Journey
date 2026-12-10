@@ -22,6 +22,9 @@ cp pc_data/prism/trainers/t~*.png "$OUT"/
 # and the Pokemon pictures Showdown has none for (in git: pc_data/prism/pokemon, made by tools/prism/missing_fill.py
 # from PokeAPI's files, Brennan's Gen 9 Pack and his Shadow Lugia sheet)
 cp pc_data/prism/pokemon/sx~*.png "$OUT"/
+# and the shiny pictures Showdown has the same as the normal one, in their shiny colours (in git: pc_data/prism/shiny,
+# made by tools/prism/shiny_fill.py - Brennan 2026-12-10, day-46 answer 2 "A"); same names and frames, so no index lines
+cp pc_data/prism/shiny/*.png "$OUT"/
 # and the player outfits' battle back pictures (in git: pc_data/prism/backs, made by tools/prism/outfit_backs.py)
 cp pc_data/prism/backs/p~*.png "$OUT"/
 cat "$OUT/index.txt" pc_data/prism/trainers/index.txt pc_data/prism/pokemon/index.txt pc_data/prism/backs/index.txt \

@@ -2643,3 +2643,10 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   Dragonair/Moltres "Needs to be brought backwards too forward. Make bigger.", Crobat (front) "Something wrong with
   the sprite."; f3 "Are all species (all pokemon) shiny ? Do they all have shiny backs and fronts?"; f4, f5 "These look
   good."
+- 2026-12-10 10:41 (Project Prism) Brennan: "Overlook review." Day-46 review: question 1 (small Pokemon) "B" (make the
+  small ones bigger, sizes to pick from); question 2 (shiny pictures the same as the normal ones) "A" (recolour them);
+  f1 "These look good, make sure to put in notes incase we want them to bring closer like the original sprites with
+  the black/white option off. But it reflect the same zoomed in sprite on black/white."; f2 "These look good."; f3 "All
+  of them look good. But one thing I don't like is the bigger pokemon sprites go up and into the enemy HP bar and cuts
+  off their heads, maybe if the pokemon is very big we pull them down a bit like the original games sprites so that the
+  tops don't get cut off."

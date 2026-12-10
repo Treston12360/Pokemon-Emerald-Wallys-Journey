@@ -826,3 +826,14 @@ test plans and notes, unsaved code changes. Start with its README.md.
   f3 (shiny): every species has shiny front and back files; 38 are the same as the normal one - Minior meteor and
   Ogerpon (the games have it so), and Showdown's Castform rainy/snowy/sunny, Impidimp back, Butterfree Gmax back,
   Mega Clefable back (asked him whether to make those). Review day 46: c97ec352-e8cf-4dec-bb08-b01ab62d0cfe.
+- 2026-12-10 10:41 round (day-46 answers): (1) "B" small ones bigger - test aid WJPC_PRISM_BACKMIN=N (a back at least
+  N game pixels on its longer side); sizes 44/52/60 shown on day 47 for him to pick, default still 0 (one size).
+  (2) "A" shiny: tools/prism/shiny_fill.py -> pc_data/prism/shiny (copied over build/prism/gen5 by bw_fetch.sh):
+  Impidimp back, Gigantamax Butterfree back, Mega Clefable back from their shiny fronts' colour change; Castform
+  rainy/snowy/sunny front+back from the game's own palettes of that form (Showdown's are the same or nearly).
+  (3) f3: a back picture's highest point (any animation frame) no higher than the foe's HP box bottom: screen line 42
+  single, 56 double (PRISM_BACK_TOP_*), pulled down under the text box when it would be. f1 NOTE (his words): if we ever
+  want them "closer like the original sprites with the black/white option off" (today's backs are bigger), it is
+  PRISM_BACK_SCALE in prism_bw.c - one number scales every Black-White back the same way ("reflect the same zoomed in
+  sprite on black/white").
+  Review day 47: ed1577b5-6401-4926-958c-b15e3576f72f (size choice A 44 / B 52 / C 60 / D keep; full battle check again: 0 missing).
