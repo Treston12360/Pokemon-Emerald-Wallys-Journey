@@ -65,6 +65,93 @@ def decorating(stand_w, stand_s):
     return PB.stamp(f, x, y, ['oooooo', 'ollllo', 'orryro', 'orryro', 'oddddo', 'oooooo'], PB.BOX)
 
 
+# the raised hand with the Poke Ball in Ethan's and Lyra's field-move frames 3 and 4 (x0, y0, x1, y1), and colours
+# that are not the hand or ball there (Lyra's pigtails)
+BALL = {'ethan': {3: (22, 13, 28, 18), 4: (19, 8, 25, 13)}, 'lyra': {3: (2, 13, 9, 17), 4: (4, 13, 9, 17)}}
+NOT_BALL = {'ethan': set(), 'lyra': {PB.hexc('582020')}}
+
+
+def throw(f, i, b, put_head):
+    g = put_head(f)
+    x0, y0, x1, y1 = BALL[b][i]
+    op, gp = f.load(), g.load()
+    back = set()
+    for y in range(y0, y1):
+        for x in range(x0, x1):
+            if op[x, y][3] and op[x, y][:3] not in NOT_BALL[b] and op[x, y][:3] != (0, 0, 0):
+                gp[x, y] = op[x, y]
+                back.add((x, y))
+    for (x, y) in list(back):                         # their outline: black pixels touching them
+        for q in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+            if 0 <= q[0] < 32 and 0 <= q[1] < 32 and q not in back and op[q][3] and op[q][:3] == (0, 0, 0) \
+                    and not gp[q][3]:
+                gp[q] = op[q]
+    return PB.drop_floating(g, keep=6)
+
+
+# day 40: the field-move throw frames on the outfit that looks most like them (see build)
+REF = {'calem': 'hilbert', 'serena': 'hilda'}
+PB.HEADCOL.setdefault('hilbert', {PB.hexc(h) for h in ('d85840', 'c03820', 'a8a0c8', 'e8e8f8')})
+PB.HEADCOL.setdefault('hilda', {PB.hexc(h) for h in ('e8e8f8', 'a8a0c8', '685040', '403028')})
+# the body's colours from the neck down, by rows below the neck: (first row, table) - the last matching row wins
+REF_CLOTHES = {
+    'calem': [(0, T({'5880e0': '4f69ae', '386088': '354775', '70b8c8': '66847b', 'e8e8f8': 'b8b0d0', '484850': '424149',
+                     '303038': '28272c', 'a8a0c8': 'b8b0d0', '606068': '424149', 'c03820': '384040', 'd85840': '384040'})),
+              (4, T({'484850': '406888', '303038': '384040', 'a8a0c8': '406888', 'c03820': '384040', 'd85840': '384040',
+                     '606068': '406888'}))],
+    'serena': [(0, T({'e8e8f8': '3c3c3c', 'a8a0c8': '402838', '484850': '28272c', '303038': '28272c', '606068': '3c3c3c',
+                      '784040': '28272c', 'c84870': 'b92e2e', 'f08098': 'e87578', '485088': '3c3c3c'})),
+               (3, T({'485088': 'b92e2e', '407898': 'de383d', 'a8a0c8': '9d1a1d', '606068': '9d1a1d', 'e8e8f8': 'ee5d3d',
+                      '784040': '9d1a1d', 'c84870': 'b92e2e', 'f08098': 'e87578', '484850': '9d1a1d'})),
+               (5, T({'d8a078': '3c3c3c', 'f8d0b8': '3c3c3c', 'a8a0c8': '3c3c3c', '484850': '3c3c3c', '303038': '28272c'}))],
+}
+# what comes back in front of the new head: (x0, y0, x1, y1, only these colours or None); never their hair
+REF_KEEP = {
+    'hilbert': {3: [(22, 14, 27, 21, None), (19, 20, 24, 22, ('5880e0', '386088', '70b8c8'))],
+                4: [(20, 9, 26, 15, None), (18, 15, 23, 22, ('5880e0', '386088', '70b8c8')),
+                    (4, 19, 11, 22, ('784040', 'f8d0b8', 'd8a078', '484850', '5880e0', '386088'))]},   # (his left fist)
+    'hilda': {3: [(5, 14, 11, 22, None), (11, 19, 12, 22, None)],
+              4: [(2, 15, 9, 20, None), (2, 14, 7, 15, None), (2, 20, 11, 22, None)]},
+}
+REF_HAIR = {'hilbert': ('685040',), 'hilda': ('685040', '403028')}
+# the raised arm's sleeve in their colours (the ball keeps its own)
+REF_SLEEVE = {'calem': T({'5880e0': '4f69ae', '386088': '354775', '70b8c8': '66847b'}), 'serena': {}}
+
+
+def throw_ref(repo, who, i, head):
+    b = REF[who]
+    f = strip(repo, b, 'field_move')[i]
+    neck = f.getbbox()[1] + PB.head_height(f)
+    body = f.copy()
+    px = body.load()
+    for y in range(neck, 32):
+        t = {}
+        for y0, tab in REF_CLOTHES[who]:
+            if y - neck >= y0:
+                t = tab
+        for x in range(32):
+            if px[x, y][3] and px[x, y][:3] in t:
+                px[x, y] = t[px[x, y][:3]] + (255,)
+    g = PB.swap(body, b, PB.head_height(f), head, 'S', margin=3)
+    op, gp = f.load(), g.load()
+    hair = {PB.hexc(h) for h in REF_HAIR[b]}
+    back = set()
+    for x0, y0, x1, y1, only in REF_KEEP[b][i]:
+        only = {PB.hexc(h) for h in only} if only else None
+        for y in range(y0, y1):
+            for x in range(x0, x1):
+                c = op[x, y]
+                if not c[3] or c[:3] == (0, 0, 0) or c[:3] in hair or (only and c[:3] not in only):
+                    continue
+                gp[x, y] = REF_SLEEVE[who].get(c[:3], c[:3]) + (255,)
+                back.add((x, y))
+    for (x, y) in list(back):                         # their outline: black pixels touching them
+        for q in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+            if 0 <= q[0] < 32 and 0 <= q[1] < 32 and q not in back and op[q][3] and op[q][:3] == (0, 0, 0):
+                gp[q] = op[q]
+    return PB.drop_floating(g, keep=6)
+
+
 def strip(repo, who, k):
     p = os.path.join(repo, 'graphics/prism/ow', who, k + '.png')
     return PB.strip_frames(p, 64 if k == 'fishing' else 32)
@@ -97,8 +184,15 @@ def build(repo):
             if 'mach_bike' in NEW[who]:
                 m['mach_bike'] = [S(f, PB.DIRS9[i]) for i, f in enumerate(B['mach_bike'])]
             m['surfing'] = [S(f, d) for f, d in zip(B['surfing'], 'SSNNWW')]
-            fm = [S(f, 'S' if i < 3 else 'W') for i, f in enumerate(B['field_move'])]
-            m['field_move'] = [PB.ball_frame(st['S'], k) for k in range(3)] + [PB.drop_floating(f) for f in fm[3:]]
+            # day 39 (both side frames boxed again: "reference other sprites with this motion these are still wrong or
+            # cut off."): every other outfit's field-move frames 3-4 face you, the Poke Ball raised beside the head.
+            # Day 40: on Ethan's and Lyra's bodies the arm was still lost under Calem's and Serena's wider heads (Calem's
+            # other arm, Serena's raised arm under her hair) - so these two now use the outfits that look most like
+            # them doing this motion: Calem on Hilbert's (jacket, trousers, the ball by the right of his cap), Serena on
+            # Hilda's (long hair, the ball by the left of her face). Their facing-you head goes on, the body takes
+            # their clothes' colours, and the raised hand with the ball comes back in front of the hair.
+            fm = [throw_ref(repo, who, i, H['S']) for i in (3, 4)]
+            m['field_move'] = [PB.ball_frame(st['S'], k) for k in range(3)] + fm
         bike = m.get('mach_bike') or strip(repo, who, 'mach_bike')
         base = {'S': bike[0], 'N': bike[1], 'W': bike[2]}
         acro = list(bike[:9])

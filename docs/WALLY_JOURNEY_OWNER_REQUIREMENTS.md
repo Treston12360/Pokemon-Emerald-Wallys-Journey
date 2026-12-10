@@ -2597,3 +2597,7 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   whenever you go into the Outfit case a popup comes up showing each sprite of what the outfits look like so you can
   see them before you chose the outfit, show me pictures of this." - two mock-ups on the day-39 review (every outfit
   at once / the picked outfit in every motion); asked which before building it.
+- 2026-12-09 20:52 (Project Prism) Brennan, day-39 review: question 1 "A" (the Outfit Case popup shows every outfit at
+  once), with the note "make sure you can change the colors for color 1 and color 2 make sure they change, look into
+  this". Box over both "now" panels of Calem's and Serena's side field-move frames: "reference other sprites with this
+  motion these are still wrong or cut off."

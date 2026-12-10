@@ -217,3 +217,6 @@ pixels untouched except where a sheet came saved as JPEG (cleaned: background of
 - **2026-12-09 (P6b, made from sprites already credited):** the other outfits' acro bike, watering and decorating from
   their own Black-White frames (credits above per outfit); Calem's surfing and field move and Serena's bike, surfing
   and field move use **Dazz**'s HeartGold/SoulSilver Ethan and Lyra rips as the body, with their own heads (tebited15).
+- **2026-12-09 (day-39 box):** Calem's and Serena's field-move throw frames (3-4) are now built on **DiegoWT**'s
+  "BW Protagonists" Hilbert and Hilda field-move frames (credited above), recoloured to their clothes, with their own
+  heads (tebited15).

@@ -731,3 +731,15 @@ own Gen 4/5-style art), asked whether the back pictures stay Showdown's (picture
   (the chest above the old chin kept Ethan's/Lyra's colours); Ethan's head cleared with a 5-pixel margin (a black line of
   his cap brim was left in front of Calem's cap); Serena's top black, her shoes dark (as her walking frames).
   players_bw.swap takes margin=. Next: the Outfit Case preview popup (mock-ups on day 39, waiting for his pick).
+- 2026-12-09 round (day-39 "A" + box): **Outfit Case popup** (src/wj_outfit.c OpenOutfitPopup/DrawOutfitPopup/
+  RecolourOutfitPopup/CloseOutfitPopup): a window left of the menu (bg 0, tiles 1,1 14x17, baseBlock 0x230) with the 15
+  shown outfits' facing-you walking sprite (Black-White with the option on, else the outfit's own), in the colours
+  picked, a red box on the one being worn; follows Left/Right and START, gone on A/B. Each sprite its own palette (tag
+  0x5A40+outfit; the PC has 64 OBJ palettes), coordOffsetEnabled FALSE (screen space in 3D), priority 0. No names
+  under the sprites: 4 rows of 34 pixels fill the space left of the menu (asked on day 40). **Color 1 / Color 2**:
+  ow_layers.py and back_layers.py recolour every Black-White outfit now (RECOLOUR = all; before only Calem's
+  were - the others kept the artist's colours whatever was picked); prism_ow_layers.h and pc_data/prism/backs/p~*-l.png
+  regenerated. "Default" keeps the artist's colours (and the full-colour drawing). **Calem's and Serena's field move
+  frames 3-4** (outfits_extra.throw_ref): on Hilbert's and Hilda's own throw frames (REF), clothes recoloured by rows
+  below the neck (REF_CLOTHES), their facing-you head on, the raised hand with the ball (and Calem's left fist) put back
+  in front (REF_KEEP). Test tools/prism/tests/t_d40.txt (popup, colours, Default), t_d40fm.txt (field move).

@@ -34,6 +34,10 @@ NAMES = {'red': 'RED', 'nate': 'NATE', 'rosa': 'ROSA', 'hilbert': 'HILBERT', 'hi
 # stays whatever color they were before." - only these get a layer file (the others keep the artist's colours); the
 # check sheet still shows every outfit
 RECOLOUR = {'calem'}
+# Brennan 2026-12-09 20:52 (day-39 answer): "make sure you can change the colors for color 1 and color 2 make sure they
+# change, look into this" - every outfit's back picture takes the colours picked too, as its overworld sprites now do; a
+# colour left on "Default" keeps the artist's colours
+RECOLOUR = set(NAMES)
 SKIN, PRIMARY, SECONDARY = 1, 2, 3
 # outfit -> [(colour in the new back, 'rrggbb'), layer] chosen by hand (0 keeps the artist's colour), each checked on
 # the check sheet against the game's own picture:

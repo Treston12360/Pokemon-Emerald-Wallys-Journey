@@ -36,6 +36,10 @@ STRIPS = [('normal', 'Normal'), ('mach_bike', 'MachBike'), ('surfing', 'Surfing'
 # stays whatever color they were before." - only these take the Outfit Case's colours; the others' tables are all 0
 # (no layer: the artist's palette, and the full colours drawn); the check sheet still shows every outfit
 RECOLOUR = {'calem'}
+# Brennan 2026-12-09 20:52 (day-39 answer, on the Outfit Case): "make sure you can change the colors for color 1 and
+# color 2 make sure they change, look into this" - every outfit's Black-White sprites take the colours picked now; a
+# colour left on "Default" still keeps the artist's colours (ApplyLayers: 0xFFFF), as the day-5 answer wanted
+RECOLOUR = set(OUTFITS)
 # outfit -> {'rrggbb': layer} in any of its strips, by hand (checked on the sheet): the dark reds of Hilbert's cap
 # (Black/White's own sheet) are the cap's colour, not skin; Dawn's mid-blue hair stays (the game's Dawn's dark hair is
 # on no layer)
