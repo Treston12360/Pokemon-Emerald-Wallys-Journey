@@ -496,7 +496,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/dump_re
          return b"", []
 diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_voxel_buildings.py b/3ds_port/scripts/gen_voxel_buildings.py
 --- a/3ds_port/scripts/gen_voxel_buildings.py	2026-12-09 23:40:44.992149158 -0600
-+++ b/3ds_port/scripts/gen_voxel_buildings.py	2026-12-10 10:42:58.693944599 -0600
++++ b/3ds_port/scripts/gen_voxel_buildings.py	2026-12-10 11:16:51.974190542 -0600
 @@ -48,7 +48,7 @@
  # layer the model stands for, a variant of the metatile the atlas composes
  # in a slot of its own (`ground_variants`).
@@ -902,6 +902,32 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_vox
      report_grounds(models, found)
      if GROUND_REPORT:
          # what to fix, and with which spec key: README, the ground chosen
+@@ -4561,7 +4766,8 @@
+     variants = ground_variants(models, layouts_json)
+     index_of = {e.get("id"): k + 1 for k, e in enumerate(layouts_json)}
+     decks = sorted((index_of[lid], y, x, top, bottom, gate)
+-                   for (lid, x, y, top, bottom, gate) in voxel_bridge.deck_table() + voxel_fortree.deck_table())
++                   for (lid, x, y, top, bottom, gate) in voxel_bridge.deck_table() + voxel_fortree.deck_table()
++                   + kanto_deck_table())
+     head = MAGIC + struct.pack("<HHHHHHIHHHH", len(pages), len(models), len(page_models),
+                                len(placements), len(heights), len(masks), nverts,
+                                len(variants), len(decks), len(conditions), 0)
+@@ -4645,6 +4851,15 @@
+     return variants
+ 
+ 
++def kanto_deck_table():
++    """(WJ, Project ARIA K7) Kanto's raised decks (Nugget Bridge: kanto_specs.deck_table), when the Kanto exteriors
++    are built (kanto_specs.make: KANTO_EXTERIORS)."""
++    if os.environ.get("KANTO_EXTERIORS", "1") != "1":
++        return []
++    import kanto_specs
++    return kanto_specs.deck_table()
++
++
+ def town_preview(models, layout_id, out_dir):
+     """A whole layout with every model placed in it, by the console's rules."""
+     layouts_json = json.load(open(os.path.join(vb.ROOT, "data", "layouts", "layouts.json"),
 diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_voxel_relief.py b/3ds_port/scripts/gen_voxel_relief.py
 --- a/3ds_port/scripts/gen_voxel_relief.py	2026-12-09 23:40:44.992523288 -0600
 +++ b/3ds_port/scripts/gen_voxel_relief.py	2026-12-09 23:40:44.957024367 -0600
@@ -1140,8 +1166,8 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_vox
                  k = variants[key][0]
 diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/kanto_specs.py b/3ds_port/scripts/kanto_specs.py
 --- a/3ds_port/scripts/kanto_specs.py	1969-12-31 18:00:00.000000000 -0600
-+++ b/3ds_port/scripts/kanto_specs.py	2026-12-10 10:42:58.693570793 -0600
-@@ -0,0 +1,2261 @@
++++ b/3ds_port/scripts/kanto_specs.py	2026-12-10 11:16:51.973649534 -0600
+@@ -0,0 +1,2391 @@
 +"""Project ARIA K7: Kanto (FireRed layouts) in 3D. Specs added to voxel_building_specs.SPECS.
 +
 +Interiors: every FireRed indoor layout gets its room's shell (back wall + side walls, voxel_building_specs.room_shell),
@@ -2488,6 +2514,17 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/kanto_s
 +         [(0, 0, 80, STAIR_SEAM - STAIR_WALL_H), (16, STAIR_SEAM - STAIR_WALL_H, 64, STAIR_SEAM)]),
 +        ("kanto_indigo_stairs_end", "LAYOUT_ROUTE23", (9, 0, 5, 2), None, lambda art: indigo_stairs_end(ns, art),
 +         [(0, 0, 80, 32)]),
++        # Nugget Bridge's deck raised (nugget_block above): a block of two cells, and the block on Cerulean drawn
++        # with the ledge's end against its east beam (row 1: 2DF), the north end (the ramp), the south end (the
++        # steps)
++        ("kanto_nugget_bridge", "LAYOUT_ROUTE24", (9, 18, 5, 2), None,
++         lambda art: nugget_block(ns, art, "LAYOUT_ROUTE24", (9, 18, 5, 2)), [(0, 0, 80, 32)]),
++        ("kanto_nugget_bridge_ledge", "LAYOUT_CERULEAN_CITY", (21, 0, 5, 2), None,
++         lambda art: nugget_block(ns, art, "LAYOUT_CERULEAN_CITY", (21, 0, 5, 2)), [(0, 0, 80, 32)]),
++        ("kanto_nugget_bridge_north", "LAYOUT_ROUTE24", (9, 17, 5, 1), None, lambda art: nugget_north(ns, art),
++         [(0, 0, 80, 16)]),
++        ("kanto_nugget_bridge_south", "LAYOUT_CERULEAN_CITY", (21, 4, 5, 1), None, lambda art: nugget_south(ns, art),
++         [(0, 0, 80, 16)]),
 +        # Celadon's fountain, as Rustboro's (celadon_fountain above)
 +        ("kanto_celadon_fountain", "LAYOUT_CELADON_CITY", CF_RECT, None, lambda art: celadon_fountain(ns, art),
 +         [(0, 0, 48, 64)]),
@@ -2532,7 +2569,15 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/kanto_s
 +         "kanto_indigo_stairs": {"at": [("LAYOUT_INDIGO_PLATEAU_EXTERIOR", 9, 13)],
 +                                 "quads": lambda: upper_drawn("LAYOUT_INDIGO_PLATEAU_EXTERIOR", (9, 13, 5, 7))[1]},
 +         "kanto_indigo_stairs_end": {"at": [("LAYOUT_ROUTE23", 9, 0)],
-+                                     "quads": lambda: upper_drawn("LAYOUT_ROUTE23", (9, 0, 5, 2))[1]}}
++                                     "quads": lambda: upper_drawn("LAYOUT_ROUTE23", (9, 0, 5, 2))[1]},
++         # Nugget Bridge: drawn on the upper layer over the grass - each cell its own ground less those quarters
++         "kanto_nugget_bridge": {"at": lambda: NB_BLOCKS, "quads": lambda: upper_drawn("LAYOUT_ROUTE24", (9, 18, 5, 2))[1]},
++         "kanto_nugget_bridge_ledge": {"at": [("LAYOUT_CERULEAN_CITY", 21, 0)],
++                                       "quads": lambda: upper_drawn("LAYOUT_CERULEAN_CITY", (21, 0, 5, 2))[1]},
++         "kanto_nugget_bridge_north": {"at": [("LAYOUT_ROUTE24", 9, 17)],
++                                       "quads": lambda: upper_drawn("LAYOUT_ROUTE24", (9, 17, 5, 1))[1]},
++         "kanto_nugget_bridge_south": {"at": [("LAYOUT_CERULEAN_CITY", 21, 4)],
++                                       "quads": lambda: upper_drawn("LAYOUT_CERULEAN_CITY", (21, 4, 5, 1))[1]}}
 +# kinds that stand only where they were read (spec "owned": every cell): Seven Island's Center cut by the map's
 +# top edge is every Center's rows 1-4, and would stand again a row under each whole Center
 +ONLY_HERE = {"kanto_pokemon_center_cut", "kanto_sevii_house_cut_w", "kanto_sevii_house_cut_e"}
@@ -2541,7 +2586,8 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/kanto_s
 +# kinds whose parts are made from their drawing with a texture of their own (a course the drawing never shows laid
 +# under it): spec "parts_art", returning (parts, texture)
 +ART_OWN = {"kanto_bill_cottage", "kanto_lavender_tower", "kanto_power_plant", "kanto_celadon_fountain",
-+           "kanto_dock_light_w", "kanto_dock_light_e", "kanto_indigo_stairs", "kanto_indigo_stairs_end"}
++           "kanto_dock_light_w", "kanto_dock_light_e", "kanto_indigo_stairs", "kanto_indigo_stairs_end",
++           "kanto_nugget_bridge", "kanto_nugget_bridge_ledge", "kanto_nugget_bridge_north", "kanto_nugget_bridge_south"}
 +# kinds standing over cells of their rectangle that are something else's - the cliff behind the Power Plant, its
 +# turbines' tops drawn over the cliff's last row; Route 10's cells the Pokemon Tower's top is drawn in: the relief
 +# (or the ground) goes on there, drawn less the quarters of the upper layer the kind is drawn on (spec
@@ -2937,6 +2983,115 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/kanto_s
 +    return model.art.crop((0, T, model.art.size[0], T + H))
 +
 +
++# Nugget Bridge (owner 2026-12-10: "Raise the whole deck" - as Route 110's cycling road, voxel_bridge: the deck up,
++# whoever is on it lifted onto it (the deck table), the steps real). Drawn on the upper layer over the grass, Route
++# 24's columns 9-13 from row 17 down to Cerulean's 21-25 row 4: the deck 64 px wide (columns 8-71: its edge beams
++# 8-15 and 64-71 with their posts, the planks between), its north end on Route 24 row 17 (the path's edge, then a
++# grey threshold, rows 2-7), its south end on Cerulean row 4 down four steps (rows 0-13: each a riser of 2 rows, dark,
++# and a tread of 2, light; the foot rows 14-15) between the beams going down as stringers. The steps measure it:
++# four of 2 px - the deck stands NB_DECK over the grass, its drawing laid on it 8 rows south of where it is drawn
++# (v = z - y). A block of the deck is two cells (the posts every other row: 2EE/2CD), placed at each.
++NB_DECK = 8
++NB_X = (8, 72)                       # the deck, beams and all
++NB_STEPS = (16, 64)                  # the steps between the stringers
++NB_BLOCKS = [("LAYOUT_ROUTE24", 9, y) for y in range(18, 40, 2)] + [("LAYOUT_CERULEAN_CITY", 21, 2)]
++
++
++def nb_side(ns):
++    """The deck's sides (never drawn, edge on at 45 degrees): the planks across, as its edge beam is boarded."""
++    return ns['Tile'](19, 1, 63, 4, top=NB_DECK)
++
++
++def upper_texture(art, lid, rect):
++    """A drawing's upper layer alone (the grass under it is the ground's: each cell keeps its own, less those
++    quarters, as a prop's does - spec "at" + "quads")."""
++    from PIL import Image
++    W, H = art.size
++    drawn, _ = upper_drawn(lid, rect)
++    out = Image.new("RGBA", (W, H), (0, 0, 0, 0))
++    apx, opx = art.load(), out.load()
++    for (u, v) in drawn:
++        if u < W and v < H and apx[u, v][3] >= 128:
++            opx[u, v] = apx[u, v]
++    return out
++
++
++def nugget_block(ns, art, lid, rect):
++    """Two cells of the deck: a box NB_X wide, its top NB_DECK up over the drawing's rows 0-31 (8 south of where they
++    are drawn), its ends the blocks either side of it (none drawn), its sides boarded. The first cell's row (the
++    posts' row, 2EE) is drawn a pixel wider each side (its beams' outline in columns 7 and 72): that half is."""
++    Prism, Proj, Band = ns['Prism'], ns['Proj'], ns['Band']
++    tex = upper_texture(art, lid, rect)
++    d, side = NB_DECK, nb_side(ns)
++    return [Prism("deck_posts", NB_X[0] - 1, NB_X[1] + 1, [(16 + d, -1), (16 + d, d), (d, d), (d, -1)],
++                  edges={1: Proj(0, 16)}, skip=(0, 2, 3), caps=[Band(-1, d + 1, side, 16 + d)]),
++            Prism("deck", NB_X[0], NB_X[1], [(32 + d, -1), (32 + d, d), (16 + d, d), (16 + d, -1)],
++                  edges={1: Proj(16, 32)}, skip=(0, 2, 3), caps=[Band(-1, d + 1, side, 32 + d)])], tex
++
++
++class ProjRamp:
++    """(WJ, Project ARIA K7) A ramp up across x0-x1 from (z0, 0) to (z1, y1) - its top and its two sides - laid with
++    its drawing projected (v = z - y: exact at 45 degrees, as ProjDome is), as voxel_bridge lays the cycling road's
++    ramps at 45 degrees."""
++
++    def __init__(self, name, x0, x1, z0, z1, y1):
++        self.name, self.x0, self.x1, self.z0, self.z1, self.y1 = name, x0, x1, z0, z1, y1
++
++    def emit(self, mesh):
++        x0, x1, z0, z1, y1 = self.x0, self.x1, self.z0, self.z1, self.y1
++        tag = self.name + "~proj"
++        mesh.poly([(x, y, z, x, z - y) for (x, y, z) in ((x0, 0, z0), (x1, 0, z0), (x1, y1, z1), (x0, y1, z1))],
++                  1.0, tag)
++        for x in (x0, x1):
++            mesh.tri(*[(x, y, z, x, z - y) for (y, z) in ((0, z0), (0, z1), (y1, z1))], 1.0, tag)
++
++
++def nugget_north(ns, art):
++    """Route 24 row 17: the path's edge (rows 0-1) and the grey threshold (rows 2-7) a ramp up from the path at the
++    cell's north edge to the deck at its middle (16 back, as drawn: v = z - y runs 0-8 up it), the deck on to the
++    next block (rows 8-15)."""
++    Prism, Proj, Band = ns['Prism'], ns['Proj'], ns['Band']
++    tex = upper_texture(art, "LAYOUT_ROUTE24", (9, 17, 5, 1))
++    d = NB_DECK
++    return [ProjRamp("ramp", NB_X[0], NB_X[1], 0, 16, d),
++            Prism("deck", NB_X[0], NB_X[1], [(16 + d, -1), (16 + d, d), (16, d), (16, -1)],
++                  edges={1: Proj(d, 16)}, skip=(0, 2, 3), caps=[Band(-1, d + 1, nb_side(ns), 16 + d)])], tex
++
++
++def nugget_south(ns, art):
++    """Cerulean row 4: the four steps down from the deck (its last 8 px the block north's), each a riser of 2 and a
++    tread of 2 as drawn (rows 0-13; the foot, rows 14-15, a tread at the grass), between the stringers - the edge
++    beams going down along the steps, their tops the slope (rows 0-15 of columns 8-15 and 64-71)."""
++    Prism, Band = ns['Prism'], ns['Band']
++    tex = upper_texture(art, "LAYOUT_CERULEAN_CITY", (21, 4, 5, 1))
++    d, side = NB_DECK, nb_side(ns)
++    # the foot's tread (16-14 at the grass), then from the foot up a riser of 2 and a tread of 2, four times: the
++    # top riser's edge (8, 8) meets the deck
++    stairs = [(16, -1), (16, 0), (14, 0), (14, 2), (12, 2), (12, 4), (10, 4), (10, 6), (8, 6), (8, d), (8, -1)]
++    n = len(stairs)
++    parts = [Prism("steps", NB_STEPS[0], NB_STEPS[1], stairs, skip=(0, n - 2, n - 1),
++                   caps=[Band(-1, d + 1, side, 16)])]
++    for k, (a, b) in enumerate(((NB_X[0], NB_STEPS[0]), (NB_STEPS[1], NB_X[1]))):
++        parts.append(Prism("stringer_%d" % k, a, b, [(16, -1), (16, 0), (d, d), (d, -1)], skip=(0, 2, 3),
++                           caps=[Band(-1, d + 1, side, 16)]))
++    return parts, tex
++
++
++def deck_table():
++    """(WJ, Project ARIA K7) [(layout id, x, y, top, bottom, elevation)]: where Nugget Bridge's walkers stand, as
++    voxel_bridge.deck_table gives the cycling road's - the deck NB_DECK up (top and bottom: the lift at the cell's
++    north and south edges, px), up the ramp on Route 24 row 17, down the steps on Cerulean row 4; elevation 0:
++    every walker of those cells is on the deck (nothing passes under it)."""
++    out = []
++    for y in range(17, 40):
++        for x in (10, 11, 12):
++            out.append(("LAYOUT_ROUTE24", x, y, 0 if y == 17 else NB_DECK, NB_DECK, 0))
++    for y in range(0, 5):
++        for x in (22, 23, 24):
++            out.append(("LAYOUT_CERULEAN_CITY", x, y, NB_DECK, 0 if y == 4 else NB_DECK, 0))
++    return out
++
++
 +def statue_bare():
 +    """The pixels of the statue's 16 x 32 that its own drawing (kanto_statue's tiles) leaves empty."""
 +    import voxel_building as vb
@@ -3189,8 +3344,9 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/kanto_s
 +            if name in RELIEF_BARE:
 +                spec["relief_bare"] = True
 +            spec.update(EXTRA.get(name, {}))
-+            if callable(spec.get("quads")):
-+                spec["quads"] = spec["quads"]()       # read off the map when the spec is made
++            for key in ("quads", "at"):
++                if callable(spec.get(key)):
++                    spec[key] = spec[key]()           # read off the map (or defined further on) when made
 +            if name in DRAWING:
 +                spec["drawing"] = DRAWING[name]
 +            if match:

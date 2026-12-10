@@ -239,10 +239,27 @@ Owner's handoff list for the Kanto expansion. To hand work to any AI, say:
           ends turned as the big ones. The walls' tops under the pillars and statues laid from a band of their own.
         Asked the owner: Route 23's gate walls (grey, orange pillars, by the water) are flat in 3D (the relief
         reads them as level ground) - stand them too? Hoenn has nothing like them.
-        Left: Nugget Bridge's walkway (Cerulean 21-25 x 0-4, Route 24 9-13 x 17-39): drawn raised a level with steps
-        at the Cerulean end, walked at the ground's level (elevation 3, its side beams blocked) - **owner
-        2026-12-10: "Raise the whole deck"**, as Route 110's cycling road (`voxel_bridge`, the deck table lifting
-        walkers). The fountain jets - **owner: "Make them move"** (the PC renderer to redraw live texels, Rustboro's
+        **Nugget Bridge (2026-12-10, owner: "Raise the whole deck" - as Route 110's cycling road):** drawn on the
+        upper layer over the grass (Route 24 9-13 x 17-39, Cerulean 21-25 x 0-4), walked at elevation 3. Its south
+        steps measure it - four of 2 px - so the deck stands 8 px up, its drawing laid on it 8 rows south of where
+        drawn (v = z - y), as the cycling road's: blocks of two cells placed at each (`kanto_nugget_bridge`, 11 on
+        Route 24 and one on Cerulean; Cerulean's rows 0-1 drawn with the ledge's end, `_ledge`), the posts' row a
+        pixel wider each side as drawn; the north end a ramp up from the path (`ProjRamp`, projected), the south end
+        the four steps between the stringers. Every cell on its own ground (spec "at" + "quads"). Walkers are lifted
+        by deck cells as on the cycling road (`kanto_specs.deck_table`: 84 cells, elevation 0 - nothing passes
+        under; the generator writes them, `kanto_deck_table`, WJ; splice_kanto.py takes FireRed layouts' deck cells
+        from the donor and keeps the table sorted). All four kinds exact.
+        **Relief fix (2026-12-10):** the walker on the bridge stood sunk in its deck: the K7 mountains relief
+        (6304e02343) had read the walkway's planks as falling ground - every cell 0 at its north edge, -12 at its
+        south (Route 24 10-12 x 17-39, Cerulean 22-24 x 0-3) - so a walker dipped 6 px each cell even on the flat
+        bridge before; the same on Indigo's stairs (10-12 x 15 and 19). The models own those cells (the relief is not
+        drawn there), so they are set level (`tools/voxel3ds/patch_relief_cells.py`, as POL-5 did for Trainer Hill's
+        door): 86 cells. Other Kanto maps have cells under 0 too (mountain maps, Four Island, Sevault Canyon...) - not
+        looked at. **Whoever regenerates relief.bin must patch these again** (README).
+        Tested in Wine 3D: the player and the bridge's trainers stand on the deck (Route 24, the ramp, Cerulean by
+        the steps); Route 110's cycling road lifts its walkers on the PC the same way; Indigo's stairs without the
+        dip. 2D: Route 24, Indigo, Vermilion as before.
+        Left: the fountain jets - **owner: "Make them move"** (the PC renderer to redraw live texels, Rustboro's
         too). (Cerulean's "lamp post" at 41,11, first on the no-reference list, is the top post of a fence down a
         column - 0x0EF over 0x0F4 - which kanto_fence_column stands already.)
         **Signs (2026-12-09, fixed):** `pc_data/voxel/signposts.bin` (the signs the game stands as cards; Nov 13)

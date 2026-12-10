@@ -82,6 +82,13 @@ Splice into BASE, never into the pc_data file a splice made: `splice_layout` dro
 the models and pages they used, so a second splice leaves the first one's in the file, unused (2026-12-10).
 splice_kanto.py stops if the ground variants (a metatile less what a model stands for) pass the game's
 `VOXEL_VARIANTS` (voxel_atlas.h; raised 160 -> 320 for Kanto, as the generator's `MAX_VARIANTS`: Hoenn has 132).
+It also takes the donor's deck cells of FireRed layouts (2026-12-10: Nugget Bridge's raised deck lifts whoever
+walks on it, `kanto_specs.deck_table`, as Route 110's cycling road does) and keeps the deck table sorted.
+Kanto's relief cells under Nugget Bridge's walkway and Indigo's stairs are set level by hand (the mountains reader
+reads the planks as falling ground; the models own those cells). After making relief.bin again:
+    python3 tools/voxel3ds/patch_relief_cells.py RELIEF.bin 515 0 X,Y ...   (Route 24: x 10-12, y 17-39)
+    python3 tools/voxel3ds/patch_relief_cells.py RELIEF.bin 484 0 X,Y ...   (Cerulean: x 22-24, y 0-3)
+    python3 tools/voxel3ds/patch_relief_cells.py RELIEF.bin 490 0 10,15 11,15 12,15 10,19 11,19 12,19  (Indigo)
 Check one kind: `KANTO_ONLY=1 KANTO_INTERIORS=0 gen_voxel_buildings.py --only kanto_gym --verify --preview DIR`
 (every kind must print `exact: wrong=0 missing=0 extra=0  texel density: 0 bad`; with no `--only` the run also
 fails on Hoenn's room allowances it did not build and on the box fallbacks, which are never exact - `--preview`
