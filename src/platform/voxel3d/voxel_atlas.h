@@ -62,8 +62,12 @@ void VoxelAtlas_SolidUV(VoxelSolidColor color, float *u0, float *v0, float *u1, 
  * the quarters of its upper layer a model stands for - the water round a rock
  * in the sea, without the rock. Id VOXEL_METATILE_REAL + i is variant i of
  * buildings.bin; it is composed, extended and animated like any other id.
+ * WJ (Project ARIA K7, 2026-12-10): 160 (Emerald 3DS's) -> 320. Hoenn uses 132; Kanto's Power Plant (the cliff
+ * its turbines are drawn over) and the Pokemon Tower's top drawn in Route 10 (its cells less the tower) add 51.
+ * A variant past this count is never found: its cell shows its whole drawing (the generator and
+ * tools/voxel3ds/splice_kanto.py check against it).
  */
-#define VOXEL_VARIANTS 160u
+#define VOXEL_VARIANTS 320u
 /*
  * Then the cut tiles (voxel_relief.h): a rock's tile with the ground drawn
  * behind it clear, for its relief to stand over the ground drawn flat. Id

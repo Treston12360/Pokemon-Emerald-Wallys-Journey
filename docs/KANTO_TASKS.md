@@ -161,7 +161,54 @@ Owner's handoff list for the Kanto expansion. To hand work to any AI, say:
         but also fails on the Hoenn rooms' lint allowances, which KANTO_ONLY does not build, and on the box
         fallbacks, which are never exact), then `splice_kanto.py pc_data/voxel/buildings.bin DONOR OUT`: 59 outdoor
         layouts, 1287 placements. Not modelled yet (no building, no fence): statues, bollards, small bushes
-        and cut trees, Two Island's market stalls, Cerulean's bridge sides, Celadon's fountain.
+        and cut trees, Two Island's market stalls, Cerulean's bridge sides, Celadon's fountain. (2026-12-10: the
+        bushes, the bollard-like posts and the market are done - "Town props" below.)
+        **Route buildings (2026-12-10, owner: "Route buildings, Town props, Mountains"):** the last three boxes are
+        built with Emerald 3DS's builders: Route 10's Power Plant (`power_plant`: PlanPrism walls on its plan, the
+        roof a PlanTop strip, its four turbines with their cradles and the four pylons flat_block units; the cliff
+        behind it and the cells its turbines' tops are drawn over keep the relief: `relief_bare`, as Verdanturf's
+        battle tent), the Pokemon Tower (`lavender_tower`: an octagonal plan, StoreyWalls dressed with the drawn
+        wall, a ProjLathe dome and spire; its texture holds Route 10's drawing of its top over Lavender's; on
+        Route 10 the top's cells stand over nothing (`kanto_tower_seam`), the model standing in Lavender draws them
+        across the seam; judged on Route 10's drawing by `tools/voxel3ds/tower_top_check.py`), Bill's cottage
+        (`bill_cottage`, a VaultCourse roof). All exact; no Kanto building is a box any more (coverage: 1374
+        placements modelled, 0 boxes, no cell stood on twice). The game's ground variants are raised 160 -> 320
+        (voxel_atlas.h `VOXEL_VARIANTS`, the generator's `MAX_VARIANTS`; NO LIMITS): Hoenn uses 132, Kanto 57;
+        splice_kanto.py stops if they pass it. Generator (WJ-marked, Hoenn's output unchanged):
+        `find_placements`/`same_building_pixels` skip texels past a model's texture (export compacts it; a model
+        of bare cells only has none).
+        **Town props (2026-12-10):** each as Emerald 3DS builds the same thing in Hoenn - the round bush (Viridian's,
+        and the same bush in other towns' tiles: 203 placements in 18 maps) as Slateport's bush (ProjDome, cut to its
+        drawing); the Indigo Plateau's white posts (12, and 65 on Route 23) as Slateport's bollard (ProjLathe);
+        FireRed's low hedges (`kanto_hedge`, General_Frlg 0x13D-0x13F: Cerulean, Vermilion, Routes 13/24/25 draw them)
+        read column by column as Petalburg's hedges; Two Island's market as Slateport's: the stall an Awning lifted 12
+        (people walk under it), its crates, crate stack and TV as the market's crates (components, `upper`), its jars
+        and flower baskets as the urn and the baskets (voxel_props objects `kanto_jar`, `kanto_basket`: the upper
+        layer alone, found by their tiles, each on its cell's own ground - so both jars stand, each drawn on a
+        different floor); Cerulean's parked bicycles as Rydel's (a card at the wheels' foot; a prop,
+        `kanto_bike_cerulean`, so that each of its two cells keeps its own ground - the path's edge and the grass;
+        generator fix, WJ-marked: `prop_specs`' card - no Emerald prop is one - is read off the drawing, not off the
+        prop texture's three bands, which stood it three cells tall); FireRed's rocks in the sea as the General's
+        `sea_rock` (a Mound, its foam laid on the water, the water round it the map's own: `kanto_sea_rock` tiles
+        420-423 and `kanto_sea_rock_round` 173/174 over 189/190: 2021 of them in 33 maps, 6 of those FireRed's unused
+        prototype maps); Celadon's fountain as Rustboro's (`celadon_fountain`: a round basin of PlanPrism/PlanRing,
+        its jet the reference's card on a band of its own - FireRed's five frames are none of them the tileset's own
+        drawing, which the texture holds; the PC renderer does not redraw live texels, so the jet stands still in 3D,
+        as Rustboro's does). Every one exact. Donor: 909 models; spliced: 76 outdoor layouts, 3634 placements, 217
+        ground variants (of 320).
+        **Renderer fixes (2026-12-10, voxel_world.c, WJ-marked):** the PC build never registered `VariantFits`
+        (3DS-only), so a cell on a ground variant took the first variant of its metatile number and quarters in any
+        map's tileset: Two Island's baskets (0x2BB) took Route 10's variant and a jar (0x2BC) Sky Pillar's, which
+        their atlas never composes - a hole under them. Now registered on the PC too, FireRed's 640 primary metatiles
+        counted. And a map whose FireRed trees lie on the General's grass 001 without painting any 001 itself (Two
+        Island) grew its atlas every frame (the log's "atlas lacks metatile 1 of 37:13: grown", 547 times in one short
+        visit): `AtlasCovers` asks for a tree cell's ground, `VoxelWorld_MarkUsedMetatiles` never marked it; it does
+        now.
+        Left: Nugget Bridge's walkway (Cerulean 21-25 x 0-4, Route 24 9-13 x 17-39): drawn raised a level with
+        steps at the Cerulean end, walked at the ground's level (elevation 3, its side beams blocked) - the owner
+        to say: its beams stood up as railings (Rustboro's/Lilycove's), or the deck raised like Route 110's
+        cycling road. And what Emerald 3DS has no model for - Indigo's and Route 23's statues, Cerulean's lamp
+        post, Vermilion's dock lights and gate, Indigo's stair pillars: the owner to say.
         **Signs (2026-12-09, fixed):** `pc_data/voxel/signposts.bin` (the signs the game stands as cards; Nov 13)
         was made when layouts.json numbered Kanto's layouts otherwise: its 250 Kanto records stood other maps' signs
         on wrong maps (27 on Route 23, which has one sign; 8 in Seafoam B3F; cells in Cinnabar Lab's rooms, Silph

@@ -631,21 +631,23 @@ static void AddConnections(const VoxelMapInstance *from, bool near, bool keep)
     }
 }
 
-#ifdef PLATFORM_3DS
 /* Ground variant (layout, metatile) is drawn from `inst`'s own tileset of
  * that metatile, the one the atlas composes it from (voxel_atlas.c
- * AtlasSourceOf). */
+ * AtlasSourceOf). WJ (Project ARIA K7, 2026-12-10): on the PC too, as Emerald
+ * 3DS has it. Without it a cell took the first variant of its metatile number
+ * and quarters in any tileset: Two Island's baskets (0x2BB) took Route 10's
+ * and a jar (0x2BC) Sky Pillar's, which the atlas of their own tilesets never
+ * composes - a hole under them. FireRed's primary holds 640 metatiles. */
 static bool VariantFits(const VoxelMapInstance *inst, unsigned layoutId, unsigned metatile)
 {
     const struct MapLayout *layout = Port_GetMapLayoutById((u16)layoutId);
 
     if (layout == NULL)
         return false;
-    return metatile < NUM_METATILES_IN_PRIMARY
+    return metatile < (layout->isFrlg ? NUM_METATILES_IN_PRIMARY_FRLG : NUM_METATILES_IN_PRIMARY)
          ? layout->primaryTileset == inst->primaryTileset
          : layout->secondaryTileset == inst->secondaryTileset;
 }
-#endif
 
 /*
  * The current map, its connections, theirs, and any map further along that
@@ -760,8 +762,8 @@ void VoxelWorld_BuildInstances(void)
         }
     int lift = CurrentLift(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum);
 
+    VoxelBuildings_SetVariantFits(VariantFits);   /* WJ (ARIA K7): the PC's too */
 #ifdef PLATFORM_3DS
-    VoxelBuildings_SetVariantFits(VariantFits);
     VoxelBuildings_SetDrawings(VoxelWorld_LayoutDrawing);
 #endif
     sInstanceCount = 0;
@@ -1560,6 +1562,19 @@ void VoxelWorld_MarkUsedMetatiles(const void *primaryTileset, const void *second
                         (x + inst->originX >= sMaterialView[0] && x + inst->originX < sMaterialView[2]
                       && y + inst->originY >= sMaterialView[1] && y + inst->originY < sMaterialView[3]) ? 2u : 1u;
                     if (used[m] < priority) used[m] = priority;
+                    /* WJ (Project ARIA K7, 2026-12-10): a tree's cell is drawn
+                     * on its ground (VoxelTree_GroundMetatile), which the
+                     * atlas must hold too: FireRed's trees lie on the General's
+                     * grass 001, and a map that paints no 001 of its own (Two
+                     * Island) asked for it (AtlasCovers) and grew its atlas
+                     * every frame without getting it */
+                    if (VoxelWorld_UsesTreeSprites(inst))
+                    {
+                        int g = VoxelTree_GroundMetatile(inst->secondaryTileset, (int)m);
+
+                        if (g >= 0 && g < (int)VOXEL_METATILE_REAL && (unsigned)g != m && used[g] < priority)
+                            used[g] = priority;
+                    }
                 }
         /* What the mesh draws from the relief's records besides the cells'
          * own metatiles: the ground a cut tile runs on, its cliff's face.

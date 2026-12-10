@@ -496,8 +496,36 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/dump_re
          return b"", []
 diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_voxel_buildings.py b/3ds_port/scripts/gen_voxel_buildings.py
 --- a/3ds_port/scripts/gen_voxel_buildings.py	2026-12-09 23:40:44.992149158 -0600
-+++ b/3ds_port/scripts/gen_voxel_buildings.py	2026-12-09 23:40:44.955708763 -0600
-@@ -252,6 +252,20 @@
++++ b/3ds_port/scripts/gen_voxel_buildings.py	2026-12-10 01:34:16.340285397 -0600
+@@ -48,7 +48,7 @@
+ # layer the model stands for, a variant of the metatile the atlas composes
+ # in a slot of its own (`ground_variants`).
+ OWN_GROUND = 0xFFFF
+-MAX_VARIANTS = 160      # voxel_atlas.h VOXEL_VARIANTS
++MAX_VARIANTS = 320      # voxel_atlas.h VOXEL_VARIANTS (WJ, Project ARIA K7: 160 -> 320, as the game's)
+ 
+ 
+ def component_specs(spec, layouts):
+@@ -166,10 +166,15 @@
+         shape = spec.get("shape", "mound")
+         if shape == "card":
+             # a thing of leaves or fruit: it stands at its foot, facing the
+-            # camera, like a potted plant
++            # camera, like a potted plant. (WJ, Project ARIA K7: read off the
++            # drawing - the texture's first band. Read off the whole texture,
++            # with_ring's three bands, the card stood three cells tall at the
++            # third band's foot, the grown band drawn under the thing; no
++            # Emerald prop is a card, Cerulean's parked bikes are.)
+             parts = (lambda a, f: (lambda: [vb.Card("card", a, f)]))(
+-                art, max(y for (x, y) in [(u, v) for v in range(art.size[1]) for u in range(art.size[0])
+-                                           if art.getpixel((u, v))[3] >= 128]) + 1)
++                drawing, max(y for (x, y) in [(u, v) for v in range(drawing.size[1])
++                                               for u in range(drawing.size[0])
++                                               if drawing.getpixel((u, v))[3] >= 128]) + 1)
+         elif shape == "flag":
+             # a flag on its pole: a card standing at the pole's foot, over
+             # the whole grid (a frame of the cloth's animation reaches where
+@@ -252,6 +257,20 @@
             "south": south, "north": north, "east": east, "west": west,
             "patch_own": spec.get("patch_own", False),
             **{k: spec[k] for k in ("ground_rgb", "ground_fixed") if k in spec}}
@@ -518,7 +546,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_vox
      if out.get("ground_fixed") is True and any(m >= vb.NUM_PRIMARY for (_, _, m) in pattern[:len(owned)]):
          # a piece with a secondary tileset's metatiles (`also`) stands on
          # that tileset's own ground, not on the one the spec fixes
-@@ -259,6 +273,19 @@
+@@ -259,6 +278,19 @@
      return out
  
  
@@ -538,7 +566,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_vox
  def kept_by_others(layout_id):
      """The map's pixels (X, Y) a building of its own keeps (its cells, or
      with `keep` only those rectangles of them): a fence sharing a cell with
-@@ -324,6 +351,26 @@
+@@ -324,6 +356,26 @@
                  apx[u, v] = (0, 0, 0, 0)
  
  
@@ -565,7 +593,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_vox
  def seam_art(layout, spec, art, height, ground, ground_px):
      """A block's drawing with the run it goes on into: `height` rows of the
      cell south of each seam below it, so its top runs on to where the next
-@@ -359,8 +406,9 @@
+@@ -359,8 +411,9 @@
          out.paste(art, (0, 0))
          opx = out.load()
          for (i, j) in south:
@@ -577,7 +605,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_vox
              cpx = cell.load()
              for k in range(16):
                  u = i * 16 + k
-@@ -371,8 +419,9 @@
+@@ -371,8 +424,9 @@
                  if carries(cell, k, height + 1):
                      open_s.add(u)
      for (i, j) in north:
@@ -589,7 +617,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_vox
          cpx = cell.load()
          for k in range(16):
              u = i * 16 + k
-@@ -2966,8 +3015,9 @@
+@@ -2966,8 +3020,9 @@
              # a fence of posts or logs: each one stands where its top is
              # drawn (voxel_fence.py), judged against the block's own drawing
              art, parts, spec["drawing"] = voxel_fence.build(layout, spec, spec["relief"]["posts"],
@@ -601,7 +629,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_vox
          elif "relief" in spec:
              height = spec["relief"]["height"]
              relief = spec["relief"]
-@@ -2983,6 +3033,22 @@
+@@ -2983,6 +3038,22 @@
                                 seam=(h * 16, open_s, open_n), flank_tile=flank,
                                 seam_x=(spec.get("west", ()), spec.get("east", ())))]
              spec["exact"] = [(0, 0, w * 16, h * 16)]
@@ -624,7 +652,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_vox
          elif "parts_art" in spec:
              # parts read off the drawing itself (a battle tent's dome), at
              # the spec's level of detail ("lod": HeightSolid step, cell, tol)
-@@ -2999,6 +3065,10 @@
+@@ -2999,6 +3070,10 @@
          else:
              parts = spec["parts"]()
          model = vb.Model(spec["name"], art, parts, (w, h), spec["ground"][0])
@@ -635,7 +663,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_vox
          if spec.get("clip_art"):
              model.spec = spec
              clip_to_art(model)
-@@ -3458,6 +3528,70 @@
+@@ -3458,6 +3533,70 @@
              GROUND_REPORT.append((models[index].name, name, px, py, ground, cells))
  
  
@@ -706,7 +734,22 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_vox
  def find_placements(model, layouts_json):
      """Every place in Hoenn the building stands, with the ground around it.
  
-@@ -3525,6 +3659,10 @@
+@@ -3485,8 +3624,13 @@
+     # a cell the drawing gives none of the model's pixels (under a stall)
+     # may be anything
+     apx = model.art.load()
++    # (WJ, Project ARIA K7: export asks again for a relief_bare model's placements after its texture has lost the
++    # rows no face reads - all of them for a model of bare cells only (kanto_specs kanto_tower_seam): a texel
++    # past the texture is none of the model's)
++    AW, AH = model.art.size
+     core = [(i, j) for j in range(r0, r1) for i in range(w) if (i, j) in model.owned
+-            and any(apx[i * 16 + x, j * 16 + y][3] >= 128 for y in range(16) for x in range(16))]
++            and any(i * 16 + x < AW and j * 16 + y < AH and apx[i * 16 + x, j * 16 + y][3] >= 128
++                    for y in range(16) for x in range(16))]
+     if not core:
+         core = [(i, j) for j in range(r0, r1) for i in range(w) if (i, j) in model.owned]
+     core.sort(key=lambda c: (c[1], c[0]))
+@@ -3525,6 +3669,10 @@
              continue
          blocks = vb.read_u16(path)
          lw, lh = entry["width"], entry["height"]
@@ -717,7 +760,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_vox
          i0, j0 = core[0]
          # the first cell may be another metatile drawing the same building
          # (Dewford paints the gym with its own tiles, sand where Petalburg
-@@ -3534,15 +3672,17 @@
+@@ -3534,15 +3682,17 @@
              for px in range(lw - w + 1):
                  first = blocks[(py + j0) * lw + px + i0] & 0x3FF
                  if first not in starts:
@@ -738,7 +781,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_vox
                             or same_building_pixels(model, entry["id"],
                                                     blocks[(py + j) * lw + px + i] & 0x3FF, i, j)
                             for i, j in core):
-@@ -3643,9 +3783,11 @@
+@@ -3643,9 +3793,11 @@
  
  
  def _canonical_at(model):
@@ -752,7 +795,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_vox
  
  
  def _layout_art(layout_id):
-@@ -3684,6 +3826,14 @@
+@@ -3684,6 +3836,14 @@
      return _SIGN_METATILES[layout_id]
  
  
@@ -767,7 +810,20 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_vox
  def same_building_pixels(model, layout_id, metatile, i, j):
      """Does `metatile` draw every pixel the model owns in its cell (i, j)?
  
-@@ -3783,7 +3933,10 @@
+@@ -3695,9 +3855,12 @@
+     layers = (0,) if metatile in _sign_metatiles(layout_id) else (0, 1)
+     ipx = _LAYOUT_ART[layout_id].cell_image(metatile, layers).load()
+     apx = model.art.load()
++    AW, AH = model.art.size
+     owned = 0
+     for y in range(16):
+         for x in range(16):
++            if i * 16 + x >= AW or j * 16 + y >= AH:
++                continue    # (WJ, Project ARIA K7: past a compacted texture, as find_placements' core)
+             a = apx[i * 16 + x, j * 16 + y]
+             if a[3] < 128:
+                 continue
+@@ -3783,7 +3946,10 @@
      return spots
  
  
@@ -779,7 +835,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_vox
  MAX_TEXTURE_SIDE = 1024    # the GPU's largest texture
  
  
-@@ -4395,6 +4548,7 @@
+@@ -4395,6 +4561,7 @@
              if odd:
                  print("  %s: %s at %d,%d differs in %d cell(s), %d patched from the map"
                        % (m.name, name, px, py, len(odd), len(cells)))
@@ -1025,8 +1081,8 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_vox
                  k = variants[key][0]
 diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/kanto_specs.py b/3ds_port/scripts/kanto_specs.py
 --- a/3ds_port/scripts/kanto_specs.py	1969-12-31 18:00:00.000000000 -0600
-+++ b/3ds_port/scripts/kanto_specs.py	2026-12-09 23:40:44.957511412 -0600
-@@ -0,0 +1,1305 @@
++++ b/3ds_port/scripts/kanto_specs.py	2026-12-10 01:34:16.331928890 -0600
+@@ -0,0 +1,1827 @@
 +"""Project ARIA K7: Kanto (FireRed layouts) in 3D. Specs added to voxel_building_specs.SPECS.
 +
 +Interiors: every FireRed indoor layout gets its room's shell (back wall + side walls, voxel_building_specs.room_shell),
@@ -1460,20 +1516,324 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/kanto_s
 +    return parts + [ns['Vault']("vault", SILPH_ARCH, zf=zf, zb=zf - 64, y0=y0)]
 +
 +
-+def lavender_tower(ns):
-+    """Lavender's Pokemon Tower, its lower half (its upper half and its dome are Route 10's, over the seam): the
-+    ground floor's block across the whole front (rows 81-112: its grey wall and the door, 31 high), its flat roof
-+    drawn rows 71-80, and standing on it 10 back from its front (z 102) the tower - its storeys of windows drawn
-+    rows 0-70 (the ledge over the ground floor's roof rows 58-70), up to the map's edge, open at the seam (Z 0),
-+    as Emerald 3DS leaves the Safari Zone's building open where the map ends (voxel_building_specs.safari_wing).
-+    Built of voxel_building_specs.flat_part; dressed with the window columns at x 16-32. (The ledge's foot is
-+    drawn round the octagon - rows 68-70 - where the tower's straight front meets the ground floor's roof: not
-+    proved.)"""
-+    flat_part = ns['flat_part']
-+    base = flat_part("base", 0, 112, 112, 0, ((71, 80), (71, 79), None), (80, 81), 81,
++class TexRows:
++    """(WJ, Project ARIA K7) A part whose texels are `dv` rows further down its texture: the texture holds another
++    map's drawing over this one's (the Pokemon Tower's top, drawn in Route 10 over Lavender), so the drawing
++    projected (v = Z - Y) and every rectangle of it a part names are read that much lower."""
++
++    def __init__(self, part, dv):
++        self.part, self.dv = part, float(dv)
++        self.name = getattr(part, "name", "part")
++
++    def emit(self, mesh):
++        import voxel_building as vb
++        inner = vb.Mesh()
++        if isinstance(self.part, vb.Prism):
++            vb.emit_prism(inner, self.part)
++        else:
++            self.part.emit(inner)
++        for (tri, shade, tag) in inner.tris:
++            mesh.tri(*[(x, y, z, u, v + self.dv) for (x, y, z, u, v) in tri], shade=shade, tag=tag)
++
++
++class StoreyWalls:
++    """(WJ, Project ARIA K7) PlanPrism's walls (voxel_building.PlanPrism: upright faces on a plan polygon; one the
++    45-degree view sees is laid with the drawing projected onto it, the rest dressed with a stretch of the facade)
++    for a tower taller than any stretch of its facade: a side or back face takes `side` (a Tile: columns of the
++    facade, its rows a whole number of storeys) at the height the front at `front_z` has each row, so its storeys
++    run round the corners - as flat_block lays a block's sides with its facade at the facade's own heights. With
++    `top`, the flat top at y1, the drawing projected (PlanPrism's)."""
++
++    def __init__(self, name, plan, y0, y1, side, front_z, top=False):
++        self.name, self.plan = name, [tuple(map(float, p)) for p in plan]
++        self.y0, self.y1, self.side, self.front_z, self.top = float(y0), float(y1), side, float(front_z), top
++
++    def emit(self, mesh):
++        import voxel_building as vb
++        pl, y0, y1, n = self.plan, self.y0, self.y1, len(self.plan)
++        area = sum(pl[i][0] * pl[(i + 1) % n][1] - pl[(i + 1) % n][0] * pl[i][1] for i in range(n))
++        u0, v0, u1, v1 = self.side.rect
++        F = self.front_z - v0
++        for i in range(n):
++            (xa, za), (xb, zb) = pl[i], pl[(i + 1) % n]
++            L = math.hypot(xb - xa, zb - za)
++            nx, nz = (zb - za) / L, -(xb - xa) / L
++            if area < 0:
++                nx, nz = -nx, -nz
++            if nz > 0.02 and abs(nx) < 0.995:
++                q = [p + (p[0], p[2] - p[1]) for p in
++                     [(xa, y0, za), (xb, y0, zb), (xb, y1, zb), (xa, y1, za)]]
++                for tri in ((q[0], q[1], q[2]), (q[0], q[2], q[3])):
++                    vb.PlanPrism._tri(mesh, tri, (nx, 0.0, nz), vb.SHADE_ART, self.name + "~proj")
++                continue
++            # t = F - y: tile_pieces reads row v0 + (t mod the tile's rows), the front's row at that height
++            face = [(0.0, F - y1), (L, F - y1), (L, F - y0), (0.0, F - y0)]
++            shade = vb.SHADE_EAST if nx > 0.3 else vb.SHADE_WEST if nx < -0.3 else vb.SHADE_BACK
++            for piece in vb.tile_pieces(face, self.side, None, None):
++                pts = [(xa + (xb - xa) * s / L, F - t, za + (zb - za) * s / L, u, v) for s, t, u, v in piece]
++                for k in range(1, len(pts) - 1):
++                    vb.PlanPrism._tri(mesh, (pts[0], pts[k], pts[k + 1]), (nx, 0.0, nz), shade,
++                                      self.name + ".side~behind")
++        if self.top:
++            top = [(x, y1, z, x, z - y1) for (x, z) in pl]
++            for k in range(1, n - 1):
++                vb.PlanPrism._tri(mesh, (top[0], top[k], top[k + 1]), (0.0, 1.0, 0.0), vb.SHADE_ART,
++                                  self.name + ".top~proj")
++
++
++# Lavender's Pokemon Tower: the ground floor in Lavender (rows 81-112: its grey wall and the door, 31 high; its flat
++# roof drawn rows 71-80), and on it the tower, whose storeys of windows run on over the seam into Route 10, where
++# its roof and dome are drawn (Route 10's cells x 15-21, y 72-79). The whole tower stands in Lavender - drawn so,
++# every face of it is where its drawing puts it: its roof's front edge (Route 10 row 86 of the rectangle from row 72,
++# its back row 16) and its front over the ground floor (Lavender row 70, z 102) make it 144 high and 70 deep, the
++# drawn octagon (12 px chamfers, x 8-104). Its texture is the two drawings, Route 10's over Lavender's (TexRows);
++# Route 10's cells keep what is under its drawing there (kanto_tower_seam).
++TOWER_PLAN = [(20, 32), (92, 32), (104, 44), (104, 90), (92, 102), (20, 102), (8, 90), (8, 44)]
++TOWER_DRAWN = (15, 72, 7, 8)        # Route 10's cells the tower's top is drawn in
++TOWER_DV = 128                      # Lavender's row 0 is the texture's row 128
++# what of Route 10's rectangle the tower draws (judged by tools/voxel3ds/tower_top_check.py; the grass and rock
++# round it are Route 10's)
++TOWER_TOP_EXACT = [(8, 28, 104, 128), (14, 22, 98, 28), (20, 16, 92, 22), (30, 8, 82, 16), (53, 0, 59, 8)]
++
++
++def lavender_tower(ns, art):
++    """The tower (see TOWER_PLAN): the ground floor - flat_part, as before; the tower's walls on the octagon from
++    the ground floor's roof up to its own (StoreyWalls: its front and front chamfers the drawing projected, its
++    sides and back dressed with a bay of its windows and the pilaster beside it, x 38-54, three storeys, rows
++    5-53); its flat roof, the drawing projected (its white rim, the dome's foot); the dome on it - an ellipsoid
++    (ProjLathe, as Emerald 3DS turns a bollard: the drawing projected onto it) as wide as the drawn dome (x 17-95),
++    fitted to its drawn outline (its top row 10 of Route 10's rectangle, its front foot row 81, its width row by
++    row; its edge a pixel past it - the drawing's clear texels cut it, as ProjDome's): 29 deep for 39 wide, 34
++    high, its foot's middle 34 behind the roof's front edge - and the lantern and spire on its crown (ProjLathe:
++    the lantern 16 wide, rows 16-30; the spire 6 wide to row 0). Its whole drawing is reproduced at 45 degrees:
++    Lavender's part by --verify, Route 10's by tools/voxel3ds/tower_top_check.py (TOWER_TOP_EXACT)."""
++    from PIL import Image
++    L, _ = _layouts()
++    lid = 'LAYOUT_ROUTE10'
++    la = ns['LayoutArt'](lid)
++    x0, y0, w, h = TOWER_DRAWN
++    ground = ring_ground(L[lid], TOWER_DRAWN)
++    top_art = la.building_art(x0, y0, w, h, la.ground_tiles(ground))
++    tex = Image.new("RGBA", (112, TOWER_DV + art.size[1]), (0, 0, 0, 0))
++    tex.paste(top_art, (0, 0))
++    tex.paste(art, (0, TOWER_DV))
++    flat_part, Tile = ns['flat_part'], ns['Tile']
++    # (its roof laid with its drawn rows from row 10 - the rock of the cliffs' edges over it before - so the tower's
++    # plinth drawn on it, the outline along its sides, lie where they are drawn; behind them its plain course)
++    base = flat_part("base", 0, 112, 112, 0, ((10, 80), (71, 79), None), (80, 81), 81,
 +                     (16, 81, 32, 112), (16, 80, 32, 81))
-+    tower = flat_part("tower", 0, 112, 102, 0, ((0, 1), None, None), (0, 1), 1, (16, 1, 32, 57), (16, 0, 32, 1))
-+    return base + tower
++    walls = StoreyWalls("tower", TOWER_PLAN, 31, 144, Tile(38, 5, 54, 53), 102, top=True)
++    # (turned, ProjLathe: its rings circumscribe the ellipsoid, so the drawn outline stays covered)
++    dome = ns['ProjLathe']("dome", 56, 68, [(144 + 34 * math.sin(math.radians(a)), 39 * math.cos(math.radians(a)))
++                                            for a in range(0, 90, 9)] + [(178, 0)], squash=29 / 39, seg=32)
++    spire = ns['ProjLathe']("spire", 56, 68, [(170, 8), (175, 8), (178, 5), (179, 3), (196, 3), (197, 0)],
++                            squash=0.5, seg=12)
++    return [TexRows(p, TOWER_DV) for p in base + [walls, dome, spire]], tex
++
++
++# Route 10's Power Plant: rect (2, 34, 11, 8) - the cliff's last row behind it (its turbines' tops drawn over it:
++# the cliff's there, drawn less them, relief_bare, as Emerald 3DS's Verdanturf battle tent), the plant's own rows
++# 35-40 and row 41 (the bay's foot). Read off its drawing (rows of the rectangle):
++#   plan     walls on an octagon with a bay out of the middle of its front (PP_PLAN): the wings' foot z 111 (x 28-47,
++#            129-148), the bay's z 119 (x 55-121), 45-degree diagonals between them, the corners cut on the slant
++#            the drawing gives them (12 across, 6 deep: its plinth falls a row every 2 columns); x 16-160
++#   height   43: the face from the parapet's yellow (row 68 on the wings, 76 on the bay) to the foot; the parapet's
++#            white top (rows 65-67, 73-75) and the pink roof inside it are the flat top
++#   roof     laid from the bay's front edge back as Frustum lays the Center's top (PlanTop): the drawn rows (27-76),
++#            then a course of its ribs (they run front to back: rows 60-67 of the bay, phase kept), the back rim
++#            (rows 16-27) at the real depth, the collision's first row 35 (z 16) against the cliff (texture rows of
++#            its own: the course and the rim behind the turbines, which the drawing hides)
++#   turbines (x 32, 64, 96, 128; 16 wide): each a tower in a cradle, flat_block's unit stacked twice - the cradle
++#            x -5..+21 (its top rows 33-48, its front 48-55, 7 high), the tower on it (its top, the opening, rows
++#            12-27; its front, the red bands, 27-48: 21 high), their fronts flush at z 98
++#   pylons   the four lattice towers by its sides: a leg (x 1-11 west, 165-175 east; its front 11 high) under a head
++#            (its top 7 deep, its front 7 high) whose arm reaches over to the plant's side (x 11-16, 160-165) - boxes
++#            as the Space Center's lattice towers, the lattice's gaps the drawing's clear texels
++PP_PLAN = [(16, 22), (28, 16), (148, 16), (160, 22), (160, 105), (148, 111), (129, 111), (121, 119), (55, 119),
++           (47, 111), (28, 111), (16, 105)]
++PP_TOP = [[(16, 22), (28, 16), (148, 16), (160, 22), (160, 105), (148, 111), (28, 111), (16, 105)],
++          [(47, 111), (129, 111), (121, 119), (55, 119)]]
++PP_H = 43
++PP_TURBINES = (32, 64, 96, 128)
++# (row of its top's outline, leg x0-x1, arm x0-x1)
++PP_PYLONS = ((26, (1, 11), (11, 16)), (66, (1, 11), (11, 16)), (26, (165, 175), (160, 165)),
++             (74, (165, 175), (160, 165)))
++PP_RECT = (2, 34, 11, 8)
++
++
++class PlanTop:
++    """(WJ, Project ARIA K7) Frustum's flat top (voxel_building.Frustum: laid by a Strip from its front edge back,
++    so the drawn rows lie at their own depth and the courses grow it to the real one) over a plan Frustum cannot
++    take - a bay out of its front: each convex piece laid from the same front edge."""
++
++    def __init__(self, name, pieces, y, zfront, strip):
++        self.name, self.pieces, self.y, self.zfront, self.strip = name, pieces, float(y), float(zfront), strip
++
++    def emit(self, mesh):
++        import voxel_building as vb
++        for piece in self.pieces:
++            vb.strip_face(mesh, [(x, self.y, z) for (x, z) in reversed(piece)], (0.0, self.y, self.zfront),
++                          (1.0, 0.0, 0.0), (0.0, 0.0, -1.0), self.strip, vb.SHADE_ART, self.name + ".top")
++
++
++def unit_box(ns, name, x0, x1, t0, t1, t2, base, side_x):
++    """flat_block's unit (voxel_building_specs.flat_block): a box standing at height `base`, its top drawn rows
++    t0-t1 and its front rows t1-t2 down to its foot; its sides and back a stretch of its front (columns side_x)."""
++    Prism, Proj, Band, Tile = ns['Prism'], ns['Proj'], ns['Band'], ns['Tile']
++    zu, h = t2 + base, t2 - t1
++    side = Tile(side_x[0], t1, side_x[1], t2, top=base + h)
++    return Prism(name, x0, x1, [(zu, base - 1), (zu, base + h), (zu - (t1 - t0), base + h), (zu - (t1 - t0), base - 1)],
++                 edges={0: Proj(t1, t2), 1: Proj(t0, t1), 2: side}, skip=(3,),
++                 caps=[Band(base - 1, base + h + 1, side, zu)])
++
++
++def power_plant(ns, art):
++    from PIL import Image
++    L, _ = _layouts()
++    lid = 'LAYOUT_ROUTE10'
++    la = ns['LayoutArt'](lid)
++    x0, y0, w, h = PP_RECT
++    ground = ring_ground(L[lid], PP_RECT)
++    # the whole drawing, the cliff's row too (relief_bare: the turbines' tops are drawn there)
++    full = la.building_art(x0, y0, w, h, la.ground_tiles(ground), ground_px=la.ground_pixels(ground))
++    W, H = full.size
++    C, T = H, H + 8                              # the course's rows, the back rim's
++    tex = Image.new("RGBA", (W, H + 8 + 11), (0, 0, 0, 0))
++    tex.paste(full, (0, 0))
++    fpx, tpx = full.load(), tex.load()
++    turbine = lambda u: any(X <= u < X + 16 for X in PP_TURBINES)
++    for u in range(W):
++        for k in range(8):
++            if 16 <= u < 22 or 154 <= u < 160:
++                tpx[u, C + k] = fpx[u, 40 + k]                       # the side parapets, straight down
++            elif 22 <= u < 154:
++                tpx[u, C + k] = fpx[56 + (u - 56) % 64, 60 + k]      # the ribs, from the bay (period 4)
++        for k in range(11):
++            tpx[u, T + k] = fpx[56 if turbine(u) else u, 16 + k]      # the back rim, behind a turbine its own
++    Strip, Tile = ns['Strip'], ns['Tile']
++    # (2 px under the ground: its plinth's outline is drawn up to 2 px outside the footprint at the cut corners)
++    walls = ns['PlanPrism']("walls", PP_PLAN, -2, PP_H, (30, 34, 111), open_top=True)
++    top = PlanTop("roof", PP_TOP, PP_H, 119, Strip((27, 76), repeat=(C, C + 8), start=C + 6, tail=(T, T + 11)))
++    parts = [walls, top]
++    for X in PP_TURBINES:
++        parts.append(unit_box(ns, "cradle_%d" % X, X - 5, X + 21, 33, 48, 55, PP_H, (X + 2, X + 10)))
++        parts.append(unit_box(ns, "turbine_%d" % X, X, X + 16, 12, 27, 48, PP_H + 7, (X + 4, X + 12)))
++    for (r, (l0, l1), (a0, a1)) in PP_PYLONS:
++        parts.append(unit_box(ns, "pylon_%d_%d" % (l0, r), l0, l1, r, r + 7, r + 25, 0, (l0 + 1, l1 - 1)))
++        parts.append(unit_box(ns, "arm_%d_%d" % (a0, r), a0, a1, r, r + 7, r + 14, 11, (a0, a1)))
++    return parts, tex
++
++
++# (the rows over the roof's drawn back rim - row 27 - lie at the real depth, as flat_block's exact leaves its
++# back parapet's rows out; the turbines' tops over it are theirs)
++PP_EXACT = ([(16, 27, 160, 111), (47, 111, 129, 119)] + [(X, 12, X + 16, 27) for X in PP_TURBINES]
++            + [(l0, r, l1, r + 25, True) for (r, (l0, l1), _) in PP_PYLONS]
++            + [(a0, r, a1, r + 14, True) for (r, _, (a0, a1)) in PP_PYLONS])
++# (the pylons' lattice: through its gaps their far side shows, as through any lattice tower - `behind`)
++
++
++# Celadon's fountain (owner 2026-12-09: "Town props"), as Emerald 3DS builds Rustboro's (voxel_building_specs
++# fountain): cells 12-14 x 18-21 (48 x 64), drawn whole on the upper layer over the grass, as its drawing tells it -
++#   the basin's outer wall, 6 px: round - 40 across (x 4-43) and as deep (its top's far edge row 13, its foot's
++#       front row 57) - on the front rows 52-57 under the rim
++#   the rim's top at 6 px, 3 px wide (2 at the front: rows 50-51), in to the pool's edge
++#   the water 2 px lower (the back's inner wall: rows 16-17)
++#   the jet: x 16-31 of rows 16-39 - the only thing that moves: tiles 744-751, which FireRed redraws every 12
++#       frames from five frames (tileset_anims.c QueueAnimTiles_CeladonCity_Fountain). None of the five is the
++#       tileset's own drawing of them, which the map shows: the texture holds that one (live_texels proves it).
++# The basin and the pool are polygons of CF_SIDES round the drawn circles (PlanPrism, PlanRing, as the reference's
++# octagon): the drawing is round. The jet is the reference's card (Jet) on a band of its own below the drawing,
++# its foot where the drawing's last jet row meets the water (the reference's rule: z 44, 5 px in front of the
++# middle, where the jet's splash is drawn), what lies behind it the water as the frames draw it there.
++CF_RECT = (12, 18, 3, 4)
++CF_MID, CF_OUT, CF_POOL = (24.0, 39.2), (19.9, 20.2), (17.0, 16.5)
++CF_RIM, CF_WATER, CF_SIDES = 6, 4, 32
++CF_JET_COLUMNS, CF_JET_ROWS = (16, 32), (16, 40)
++CF_BAND = 64
++CF_ANIM = ["build/assets/data/tilesets/secondary/celadon_city_frlg/anim/fountain/%d.png.4bpp" % f
++           for f in range(5)]
++CF_ANIM_TILE = 744
++CF_JET_RGB = {(123, 164, 222), (148, 189, 238), (172, 213, 255), (197, 238, 255), (255, 255, 255)}
++
++
++def _cf_ring(r):
++    """A polygon of CF_SIDES round the ellipse of radii r about CF_MID (circumscribed: no drawn pixel left out)."""
++    k = 1.0 / math.cos(math.pi / CF_SIDES)
++    return [(CF_MID[0] + r[0] * k * math.cos(2 * math.pi * i / CF_SIDES),
++             CF_MID[1] + r[1] * k * math.sin(2 * math.pi * i / CF_SIDES)) for i in range(CF_SIDES)]
++
++
++def celadon_fountain(ns, art):
++    """The fountain in 3D and its texture: the drawing with the jet taken out of it - the water as it lies behind
++    it - and the jet alone on a band below, read by the card (Jet). Its texels are `live`: the console redraws
++    them from the jet's tiles whenever the game does (gen_voxel_buildings.live_texels)."""
++    Image = ns['Image']
++    la = ns['LayoutArt']('LAYOUT_CELADON_CITY')
++    ox, oy = CF_RECT[0] * 16, CF_RECT[1] * 16
++    block = [(x, y) for y in range(*CF_JET_ROWS) for x in range(*CF_JET_COLUMNS)]
++    src = {at: la.upper_source(ox + at[0], oy + at[1]) for at in block}
++    # every image of the jet: the tileset's own tiles (what the map draws) and the five frames
++    images = []
++    for tiles in [None] + [ns['anim_frame'](p, CF_ANIM_TILE) for p in CF_ANIM]:
++        img = {}
++        for at, (tile, pixel, pal) in src.items():
++            index = la.tile_pixel(tile, pixel, tiles)
++            img[at] = la.palette(pal)[index] if index else None
++        images.append(img)
++    apx = art.load()
++    for at in block:
++        if images[0][at] is None or apx[at][:3] != images[0][at]:
++            raise SystemExit("kanto_celadon_fountain: the drawing is not the tileset's jet at %d,%d" % at)
++    # the jet's pixels: a jet colour in any image, or not the same in all of them
++    jet = {at for at in block if any(img[at] in CF_JET_RGB for img in images)
++           or len({img[at] for img in images}) > 1}
++    behind = {}
++    for (x, y) in sorted(jet):
++        water = [img[(x, y)] for img in images if img[(x, y)] not in CF_JET_RGB and img[(x, y)] is not None]
++        if water:
++            # what the frames draw there when the jet is not there (the water under a falling drop)
++            behind[(x, y)] = max(set(water), key=water.count)
++            continue
++        # the jet in every image: the water beside it in its row
++        u = x - 1
++        while (u, y) in jet:
++            u -= 1
++        behind[(x, y)] = apx[u, y][:3]
++    rows = CF_JET_ROWS[1] - CF_JET_ROWS[0]
++    tex = Image.new("RGBA", (art.size[0], CF_BAND + rows), (0, 0, 0, 0))
++    tex.paste(art, (0, 0))
++    tpx = tex.load()
++    live = {}
++    for (x, y) in block:
++        bg = behind.get((x, y), images[0][(x, y)])
++        if (x, y) in behind:
++            tpx[x, y] = bg + (255,)
++        rgb = images[0][(x, y)]
++        at = (x, CF_BAND + y - CF_JET_ROWS[0])
++        tpx[at] = rgb + (255,) if rgb is not None and rgb != bg else (0, 0, 0, 0)
++        if bg is not None:
++            live[at] = (x, y, bg)
++    out_, pool = _cf_ring(CF_OUT), _cf_ring(CF_POOL)
++    PlanPrism, PlanRing, Jet = ns['PlanPrism'], ns['PlanRing'], ns['Jet']
++    parts = [
++        # the outer wall dressed, where the drawing does not show it, with its front (x 20-28, rows 52-57)
++        PlanPrism("basin", out_, 0, CF_RIM, (20, 28, 58), open_top=True),
++        PlanRing("rim", out_, pool, CF_RIM),
++        # the pool's sides with the back's inner wall (x 21-27, rows 16-17)
++        PlanPrism("pool", pool, CF_WATER, CF_RIM, (21, 27, 18), open_top=True, inward=True),
++        PlanRing("water", pool, None, CF_WATER),
++        Jet("jet", CF_JET_COLUMNS, CF_JET_ROWS[1] + CF_WATER, CF_WATER, CF_BAND - CF_JET_ROWS[0],
++            rows=CF_JET_ROWS),
++    ]
++    return parts, tex, live
++
++
++def celadon_fountain_drawing(model):
++    """What the fountain is judged against: its drawing with the jet as the map draws it (the band laid back)."""
++    art = model.art.crop((0, 0, 48, CF_BAND))
++    band = model.art.crop((0, CF_BAND, 48, CF_BAND + CF_JET_ROWS[1] - CF_JET_ROWS[0]))
++    art.paste(band, (0, CF_JET_ROWS[0]), band)
++    return art
 +
 +
 +def cinnabar_lab(ns, zc=37.0, rz=24.0, ry=36.0, steps=12):
@@ -1506,6 +1866,77 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/kanto_s
 +                           edges={0: Proj(39 + o, 40 + o), 1: Proj(26 + o, 39 + o), 2: rim}, skip=(3,),
 +                           caps=[Band(10, 12, rim, 50 + o)]))
 +    return parts
++
++
++class VaultCourse:
++    """(WJ, Project ARIA K7) The part of a Vault (voxel_building: a roof whose cross-section, `profile` (x, height)
++    points, runs front to back) that the drawing never shows - its run back from where the drawn top ends, `zf`, to
++    the house's real depth, `zb` - laid with a course of the roof's own texels, the texture's rows [band, band +
++    length) under u = x, as flat_block lays its roof's repeat course to the real depth. Its back end takes the
++    front's texels (the projection at `front_z`), as Vault's back does."""
++
++    def __init__(self, name, profile, zf, zb, y0, band, length, front_z, shade_art, shade_back):
++        self.name, self.profile, self.zf, self.zb, self.y0 = name, profile, zf, zb, y0
++        self.band, self.length, self.front_z = band, length, front_z
++        self.shade_art, self.shade_back = shade_art, shade_back
++
++    def emit(self, mesh):
++        y0, zb, n = self.y0, self.zb, self.name
++        for (xa, ha), (xb, hb) in zip(self.profile, self.profile[1:]):
++            z = self.zf
++            while z > zb + 1e-6:
++                z1 = max(zb, z - self.length)
++                v0 = self.band + self.length
++                v1 = v0 - (z - z1)
++                top = [(xa, y0 + ha, z, xa, v0), (xb, y0 + hb, z, xb, v0),
++                       (xb, y0 + hb, z1, xb, v1), (xa, y0 + ha, z1, xa, v1)]
++                mesh.poly(top, self.shade_art, n + ".top~proj")
++                z = z1
++            if ha > 0 or hb > 0:
++                back = [(xb, y0, zb), (xa, y0, zb), (xa, y0 + ha, zb), (xb, y0 + hb, zb)]
++                mesh.poly([(x, y, z, x, self.front_z - y) for (x, y, z) in back], self.shade_back, n + ".back")
++
++
++# Bill's Sea Cottage (Route 25, 80 x 80; the cliff behind it drawn in its top rows): read off its drawing, its roof
++# runs front to back with a flat middle (x 24-56) and its sides sloping to the eaves (x 0 and 80) - drawn as such
++# at 45 degrees: the sides' top edges fall 1 row in 2 columns (row 16 at x 24 to row 28 at x 0), their eaves rise
++# from row 62 to row 50, the gable's front between them (rows 50-62, the yellow beam and the dark plate) - so a Vault
++# (as Emerald 3DS builds the Battle Frontier halls' vault): its profile 12 high over walls 18 high, from the drawn
++# top's z 46 to the front at 80 (the facade rows 62-80), and on back to the real depth (the collision's z 16) laid
++# with the roof's own course (VaultCourse). The vent on the east slope (x 57-72): its top rows 17-30, its front
++# 30 down to where the slope meets it (rows 41-44: its front at z 69; its top from its outline, row 16), as
++# Fallarbor's antenna stands on its roof.
++BILL_PROFILE = [(0, 0), (24, 12), (56, 12), (80, 0)]
++
++
++def bill_cottage(ns, art):
++    Prism, Proj, Band, Tile, Vault = ns['Prism'], ns['Proj'], ns['Band'], ns['Tile'], ns['Vault']
++    from PIL import Image
++    W, H, L = 80, 80, 4
++    tex = Image.new("RGBA", (W, H + L), (0, 0, 0, 0))
++    tex.paste(art, (0, 0))
++    apx, tpx = art.load(), tex.load()
++    for u in range(W):
++        # a course from inside each slope (their flutes run down the slope: any of its rows is the course)
++        r0 = (28 - u // 2 + 6) if u < 24 else (22 if u < 56 else 45)
++        for k in range(L):
++            tpx[u, H + k] = apx[u, r0 + k]
++    side = Tile(4, 62, 8, 80, top=18)
++    body = Prism("body", 1, 80, [(80, -1), (80, 18), (16, 18), (16, -1)],
++                 edges={0: Proj(62, 80), 2: side}, skip=(1, 3),
++                 caps=[Band(-1, 18, side, 80, z1=16)])
++    roof = Vault("roof", BILL_PROFILE, 80, 46, 18)
++    back = VaultCourse("roof_back", BILL_PROFILE, 46, 14, 18, H, L, 80, ns['SHADE_ART'], ns['SHADE_BACK'])
++    vside = Tile(61, 35, 64, 41, top=39)
++    vent = Prism("vent", 57, 72, [(69, 21), (69, 39), (55, 39), (55, 21)],
++                 edges={0: Proj(30, 48), 1: Proj(16, 30), 2: vside}, skip=(3,),
++                 caps=[Band(21, 40, vside, 69)])
++    return [body, roof, back, vent], tex
++
++
++def bill_cottage_exact():
++    tops = [28 - x // 2 if x < 24 else (16 if x < 72 else 25 + (x - 72) // 2) for x in range(80)]
++    return [(x, tops[x], x + 1, 62) for x in range(80)] + [(1, 62, 80, 80)]
 +
 +
 +def pewter_museum(ns, low_pitch=15.0):
@@ -1837,6 +2268,9 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/kanto_s
 +         lambda: boarding_bridges(ns, 0, 11), [(1, 40, 11, 50), (1, 72, 11, 82)]),
 +        ("kanto_sevii_harbour_bridges_e", "LAYOUT_FOUR_ISLAND", (13, 28, 1, 6), (1, 6),
 +         lambda: boarding_bridges(ns, 5, 16), [(5, 40, 15, 50), (5, 72, 15, 82)]),
++        # Bill's Sea Cottage (bill_cottage)
++        ("kanto_bill_cottage", "LAYOUT_ROUTE25", (49, 0, 5, 5), (1, 5), lambda art: bill_cottage(ns, art),
++         bill_cottage_exact()),
 +        # the same bridges at Five Island's harbour, their trusses painted dark (its own palette)
 +        ("kanto_sevii_harbour_bridges_w_dark", "LAYOUT_FIVE_ISLAND", (9, 14, 1, 6), (1, 6),
 +         lambda: boarding_bridges(ns, 0, 11), [(1, 40, 11, 50), (1, 72, 11, 82)]),
@@ -1881,9 +2315,14 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/kanto_s
 +        # Silph Co. (silph)
 +        ("kanto_silph", "LAYOUT_SAFFRON_CITY", (29, 16, 9, 15), (1, 15), lambda: silph(ns),
 +         [(0, 86, 144, 240), (0, 79, 144, 86), (0, 11, 48, 79), (96, 11, 144, 79)]),
-+        # Lavender's Pokemon Tower (lavender_tower)
-+        ("kanto_lavender_tower", "LAYOUT_LAVENDER_TOWN", (15, 0, 7, 7), None, lambda: lavender_tower(ns),
-+         [(0, 81, 112, 112), (0, 72, 112, 81), (0, 0, 112, 66)]),
++        # Lavender's Pokemon Tower (lavender_tower), all of it: Route 10's cells its top is drawn in keep what is
++        # under the drawing (kanto_tower_seam: no model of its own there, relief_bare - the grass, the cliffs'
++        # edges)
++        ("kanto_lavender_tower", "LAYOUT_LAVENDER_TOWN", (15, 0, 7, 7), None, lambda art: lavender_tower(ns, art),
++         [(0, 80, 112, 112), (0, 10, 112, 80), (8, 0, 104, 10)]),
++        ("kanto_tower_seam", "LAYOUT_ROUTE10", TOWER_DRAWN, None, lambda: [], []),
++        # Route 10's Power Plant (power_plant)
++        ("kanto_power_plant", "LAYOUT_ROUTE10", PP_RECT, None, lambda art: power_plant(ns, art), PP_EXACT),
 +        # The gate of the Pokemon League on Route 22 (144 x 96) and the Indigo Plateau's League (176 x 96), both
 +        # at their map's top edge (their collision from the top row: back to Z 0): a flat roof of pale corrugated
 +        # sheets (their flutes run front to back; rows 0-50, or 0-58), the eave (rows 50-56, or 58-64), the brown
@@ -1923,6 +2362,30 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/kanto_s
 +         lambda: gable_house(ns, 64, (8, 9), (9, 11), ns['Strip']((11, 41), repeat=(16, 24)), (41, 43), 64,
 +                             (6, 14), ns['Tile'](6, 44, 14, 57)),
 +         [(2, 43, 62, 64), (0, 11, 64, 41)]),
++        # Town props (owner 2026-12-09: "Town props"), each as Emerald 3DS builds the same thing in Hoenn:
++        # the round bush (Viridian's, and drawn alike in other towns' tiles: found by its pixels) as Slateport's
++        # round bush (voxel_building_specs "slateport_bush": a low dome under its drawing, ProjDome, cut to it) -
++        # its body x 1-15, rows 1-15, the shadow drawn at its east and south edges the ground's (KEEP)
++        ("kanto_bush", "LAYOUT_VIRIDIAN_CITY", (23, 9, 1, 1), None,
++         lambda: [ns['ProjDome']("bush", 8.0, 8.5, 7.9, 7.1, 7.5)], [(0, 0, 16, 16)]),
++        # the Indigo Plateau's round white posts (twelve, round its square) as Slateport's harbour bollard
++        # ("slateport_bollard": turned, ProjLathe, its plan squashed as the drawing's rings are, cut to the
++        # drawing): a drum 15 across and 7 high, its top's ellipse rows 0-8 (0.6 as deep as wide), its foot row 15
++        ("kanto_post_indigo", "LAYOUT_INDIGO_PLATEAU_EXTERIOR", (7, 7, 1, 1), None,
++         lambda: [ns['ProjLathe']("post", 8, 11.0, [(-1, 7.5), (6.5, 7.5), (7, 6.9), (7.3, 0)], squash=0.6, seg=12)],
++         [(0, 0, 16, 16)]),
++        # Two Island's market stall: Slateport's awning ("slateport_awning", Awning: a flat top on four posts,
++        # its valance round it, lifted 12 so that people walk under it) - the same drawing to the row: its top
++        # rows 0-25 (laid back to the cliff's foot, z 16, with its plain course rows 16-21), the valance 25-32,
++        # the posts (x 2-6 and 58-62) their shaft rows 32-41, their feet 41-47
++        ("kanto_stall_two_island", "LAYOUT_TWO_ISLAND", (27, 1, 4, 3), None,
++         lambda: [ns['Awning']("awning", 1, 63, top_v=0, valance_v=25, post_v=32, foot_v=47, back=16, lift=12,
++                               repeat=(16, 21), posts=[(2, 6), (58, 62)], shaft=(32, 41), foot=(41, 47))],
++         [(1, 2, 63, 32)]),
++        # (its goods, the jars and the flower baskets: props, _props below; Cerulean's parked bicycles too)
++        # Celadon's fountain, as Rustboro's (celadon_fountain above)
++        ("kanto_celadon_fountain", "LAYOUT_CELADON_CITY", CF_RECT, None, lambda art: celadon_fountain(ns, art),
++         [(0, 0, 48, 64)]),
 +    ]
 +
 +
@@ -1930,20 +2393,46 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/kanto_s
 +# secondary tileset, as Emerald 3DS finds its battle tents (gen_voxel_buildings.find_placements, `anywhere`)
 +ANYWHERE = {"kanto_sevii_house", "kanto_sevii_harbour", "kanto_sevii_harbour_bridges_w",
 +            "kanto_sevii_harbour_bridges_e", "kanto_sevii_harbour_bridges_w_dark", "kanto_sevii_harbour_bridges_e_dark",
-+            "kanto_mailbox_pallet"}
++            "kanto_mailbox_pallet", "kanto_bush"}
 +# kinds whose drawing takes in a column of the ground beside them (the Sevii house's x 0: grass on Seven Island,
 +# sand or a path on the others): their ground's pixels are not theirs (spec "ground_px", as the reference's
 +# Mossdeep house), so another ground there is still the same building
-+GROUND_PX = {"kanto_sevii_house", "kanto_sevii_house_cut_w", "kanto_mailbox_pallet"}
++GROUND_PX = {"kanto_sevii_house", "kanto_sevii_house_cut_w", "kanto_mailbox_pallet", "kanto_bush",
++             "kanto_post_indigo", "kanto_stall_two_island"}
 +# the rectangles of a kind's drawing that are its own (spec "keep", as the reference's kit house): the Sevii house's
 +# column 0 beside its wall (rows 45-64) is the island's ground
 +KEEP = {"kanto_sevii_house": [(0, 0, 80, 45), (1, 45, 80, 64)],
-+        "kanto_sevii_house_cut_w": [(0, 0, 48, 45), (1, 45, 48, 64)]}
++        "kanto_sevii_house_cut_w": [(0, 0, 48, 45), (1, 45, 48, 64)],
++        "kanto_bush": [(6, 1, 10, 2), (4, 2, 12, 3), (3, 3, 13, 4), (2, 4, 14, 6), (1, 6, 15, 12), (2, 12, 14, 13),
++                       (3, 13, 13, 14), (6, 14, 10, 15)]}
++# a kind's other spec options, as the reference's props carry them: cut to their drawing ("clip_art": their
++# projected shapes stand past it), on their own ground whatever is round them, the bush's cell as the map paints
++# it round the bush ("patch_own": the shadow, the grass dots its outline leaves out)
++EXTRA = {"kanto_bush": {"clip_art": True, "ground_fixed": True, "patch_own": True},
++         "kanto_post_indigo": {"clip_art": True, "ground_fixed": True},
++         # the grass its cells are drawn on (the pavement north of it is the commonest cell round it), as the
++         # reference names Rustboro's fountain's grounds
++         "kanto_celadon_fountain": {"ground": [0x004, 0x009, 0x010, 0x011]}}
 +# kinds that stand only where they were read (spec "owned": every cell): Seven Island's Center cut by the map's
 +# top edge is every Center's rows 1-4, and would stand again a row under each whole Center
 +ONLY_HERE = {"kanto_pokemon_center_cut", "kanto_sevii_house_cut_w", "kanto_sevii_house_cut_e"}
 +# kinds built of SectionPrism (their hidden faces read the drawing's grown band: voxel_building_specs.flat)
 +PARTS_ART = {"kanto_cinnabar_lab"}
++# kinds whose parts are made from their drawing with a texture of their own (a course the drawing never shows laid
++# under it): spec "parts_art", returning (parts, texture)
++ART_OWN = {"kanto_bill_cottage", "kanto_lavender_tower", "kanto_power_plant", "kanto_celadon_fountain"}
++# kinds standing over cells of their rectangle that are something else's - the cliff behind the Power Plant, its
++# turbines' tops drawn over the cliff's last row; Route 10's cells the Pokemon Tower's top is drawn in: the relief
++# (or the ground) goes on there, drawn less the quarters of the upper layer the kind is drawn on (spec
++# "relief_bare", as Emerald 3DS's Verdanturf battle tent)
++RELIEF_BARE = {"kanto_power_plant", "kanto_tower_seam", "kanto_stall_two_island"}
++# kinds judged against a drawing other than their texture (spec "drawing"): the tower's texture holds Route 10's
++# drawing over Lavender's, and its model is judged on Lavender's (Route 10's part: its own check, see KANTO_TASKS)
++DRAWING = {"kanto_lavender_tower": lambda model: model.art.crop((0, TOWER_DV, 112, TOWER_DV + 112)),
++           # the fountain's jet on its band laid back over the drawing (as the reference's fountain_drawing)
++           "kanto_celadon_fountain": celadon_fountain_drawing}
++# ground pixels drawn in the kind's own tiles (the grass round the Power Plant's pylons) are ground
++GROUND_PX |= {"kanto_power_plant"}
 +
 +
 +# FireRed's picket fences, post by post as Emerald 3DS builds the General's grey one (voxel_fence.py): each post
@@ -1989,6 +2478,57 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/kanto_s
 +    "gTileset_SeviiIslands123": {0x329: [L_TOP], 0x32A: [R_TOP], 0x32B: [L_TOP], 0x32E: [L_END], 0x32C: [R_END]},
 +    "gTileset_FuchsiaCity": {0x337: [R_TOP]},
 +}
++
++
++# Two Island's market goods (owner 2026-12-09: "Town props") as Emerald 3DS stands Slateport market's (voxel_props
++# OBJECTS "urn", "basket_*"; voxel_building_specs "urn", the baskets): each a cell of the island tileset's upper
++# layer over whatever floor it stands on - the market's path, its edges and the grass as the map draws them round
++# each one - found by its tiles wherever it is drawn (voxel_props.find), and standing on each cell's own ground
++# (gen_voxel_buildings.prop_specs). Drawn only on Two Island: the jars at (26,4) and (27,4) (on two floors), the
++# flower baskets at (31,3) and (31,4) (props/scan in KANTO_TASKS).
++KANTO_PROPS = {
++    "kanto_jar": {"tileset": "gTileset_General_Frlg", "secondary": "gTileset_SeviiIslands123",
++                  "land": True, "palette": 1, "grid": ((738, 739), (754, 755))},
++    "kanto_basket": {"tileset": "gTileset_General_Frlg", "secondary": "gTileset_SeviiIslands123",
++                     "land": True, "palette": 9, "grid": ((740, 741), (756, 757))},
++    # FireRed's rocks in the sea, as Emerald 3DS's grey rock in the sea ("sea_rock": the General's four tiles on
++    # the upper layer over the water, found by their tiles wherever they are drawn - FireRed always draws them
++    # across four cells, half a cell in): a pile of stones (tiles 420-423, palette 4) and a round rock with a crack
++    # down it (173, 174 over 189, 190, palette 2), each in a ring of white foam
++    "kanto_sea_rock": {"tileset": "gTileset_General_Frlg", "palette": 4, "grid": ((420, 421), (422, 423))},
++    "kanto_sea_rock_round": {"tileset": "gTileset_General_Frlg", "palette": 2, "grid": ((173, 174), (189, 190))},
++    # Cerulean's bicycles parked by the Bike Shop (10-11, 25-27), each drawn side on, on the upper layer, across
++    # two cells - the sand path's edge under its back wheel, the grass under the rest
++    "kanto_bike_cerulean": {"tileset": "gTileset_General_Frlg", "secondary": "gTileset_CeruleanCity",
++                            "land": True, "palette": 3, "grid": ((679, 680, 718), (695, 696, 734))},
++}
++
++
++def _props():
++    import voxel_props
++    voxel_props.OBJECTS.update(KANTO_PROPS)
++    return [
++        # a jar, turned smooth (ProjLathe) as the urn: on its saucer (the grey ring, rows 11-15: 15 across), its
++        # belly, the shoulder under the lip round its dark mouth (rows 0-4)
++        {"name": "kanto_jar", "props": "kanto_jar", "clip_art": True, "ground": [0x010], "shape": "lathe",
++         "static": True,
++         "lathe": {"cx": 8, "cz": 11.0, "squash": 0.7, "seg": 16,
++                   "profile": [(0, 7.6), (1.0, 7.6), (1.2, 6.8), (2.9, 7.8), (5.7, 6.9), (7.4, 4.8), (8.6, 5.2)]}},
++        # a flower basket: its rim and the flowers on top, the wicker in front - a smooth drum under its drawing
++        # (ProjLathe), cut to it, as the baskets
++        {"name": "kanto_basket", "props": "kanto_basket", "ground": [0x008], "shape": "lathe", "clip_art": True,
++         "lathe": {"cx": 8, "cz": 10.0, "squash": 0.7, "seg": 16, "profile": [(0, 8.6), (4.5, 8.6)]}},
++        # the rocks in the sea: a low dome as deep as it is drawn tall below its crest (Mound), its foam laid on
++        # the water (ring), the water round it the map's own, animated - as "sea_rock" (FireRed's open sea 0x12B)
++        {"name": "kanto_sea_rock", "props": "kanto_sea_rock", "ground": [0x12B], "rise": 1.0, "step": 2,
++         "ring": [(230, 246, 255)]},
++        {"name": "kanto_sea_rock_round", "props": "kanto_sea_rock_round", "ground": [0x12B], "rise": 1.0,
++         "step": 2, "ring": [(246, 246, 255)]},
++        # a parked bicycle: as Rydel's (voxel_building_specs "parked_bikes": a card standing at the wheels' foot,
++        # like a potted plant - the wheels keep their holes), each cell on its own ground (the bike spans the
++        # path's edge and the grass: one ground for both laid sand under the grass)
++        {"name": "kanto_bike_cerulean", "props": "kanto_bike_cerulean", "ground": [0x011], "shape": "card"},
++    ]
 +
 +
 +def _fences():
@@ -2058,6 +2598,36 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/kanto_s
 +        "ground": [0x001],
 +        "kanto_family": True,
 +    }, {
++        # (town props, owner 2026-12-09) the General's long hedge (13d its west end, 13e its run, 13f its east end;
++        # Cerulean, Vermilion and the routes), drawn whole on the bottom layer - its top rows 1-8, its front 8-15 -
++        # read column by column as Emerald 3DS reads Petalburg's hedges ("hedge"): its front 8 high
++        "name": "kanto_hedge",
++        "components": {"primary": "gTileset_General_Frlg", "tiles": {0x13D, 0x13E, 0x13F}, "height": 8,
++                       "block": 4, "skip": RS_LAYOUTS},
++        "ground": [0x001],
++        "kanto_family": True,
++    }, {
++        # (town props) Two Island market's crates, as Slateport market's ("crate": a lid and a front of 8 rows,
++        # drawn whole on the upper layer, a model per cell), the two stacked (as "crate_stack": the lid, then the
++        # two fronts, 16 rows) and the television on its cabinet (its front the cell under, 16 rows)
++        "name": "kanto_crate_sevii",
++        "components": {"secondary": "gTileset_SeviiIslands123", "tiles": {0x2B3}, "height": 8, "block": 1,
++                       "upper": True},
++        "ground": [0x001],
++        "kanto_family": True,
++    }, {
++        "name": "kanto_crate_stack_sevii",
++        "components": {"secondary": "gTileset_SeviiIslands123", "tiles": {0x2A3, 0x2AB}, "height": 16,
++                       "upper": True},
++        "ground": [0x001],
++        "kanto_family": True,
++    }, {
++        "name": "kanto_television_sevii",
++        "components": {"secondary": "gTileset_SeviiIslands123", "tiles": {0x2A0, 0x2A1}, "height": 16,
++                       "upper": True},
++        "ground": [0x001],
++        "kanto_family": True,
++    }, {
 +        # Saffron's blue iron railings (round its blocks, Silph Co.'s yard, the gates' walks), read column by
 +        # column as Emerald 3DS reads Lilycove's and Rustboro's blue railings ("railing_lilycove", "railing": the
 +        # same drawing - a light top rail over its bars, a line down a column - and the same numbers): its row
@@ -2113,6 +2683,8 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/kanto_s
 +                    "exact": exact, "kanto_family": True}
 +            if name in PARTS_ART:
 +                spec["parts_art"] = ns['flat'](parts)     # SectionPrism and kin, on the drawing's grown band
++            elif name in ART_OWN:
++                spec["parts_art"] = parts                 # (parts, texture) made from the drawing itself
 +            else:
 +                spec["parts"] = parts
 +            if name in ANYWHERE:
@@ -2123,10 +2695,16 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/kanto_s
 +                spec["owned"] = {(i, j) for i in range(rw) for j in range(rh)}
 +            if name in KEEP:
 +                spec["keep"] = KEEP[name]
++            if name in RELIEF_BARE:
++                spec["relief_bare"] = True
++            spec.update(EXTRA.get(name, {}))
++            if name in DRAWING:
++                spec["drawing"] = DRAWING[name]
 +            if match:
 +                spec["match_rows"] = match
 +            out.append(spec)
 +        out += _fences()
++        out += _props()
 +        own = {}        # each map's own buildings, as read here (gen_voxel_buildings.kanto_one_box_each)
 +        for lid in sorted(types):
 +            if 'MAP_TYPE_TOWN' not in types[lid] and lid not in ROUTE_BUILDINGS:

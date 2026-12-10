@@ -76,10 +76,19 @@ k7_kanto.patch); FireRed's fences post by post (voxel_fence.py), its log fences 
 as a railing band, Saffron's railings and Fuchsia's walls read column by column (as Lilycove's railings, Petalburg's
 hedges). Details and the generator changes: docs/KANTO_TASKS.md K7. Made and spliced with:
     KANTO_ONLY=1 KANTO_INTERIORS=0 python3 scripts/gen_voxel_buildings.py --output DONOR     (35 s)
-    python3 tools/voxel3ds/splice_kanto.py pc_data/voxel/buildings.bin DONOR OUT             (59 layouts)
+    git show 8736fbd8b5:pc_data/voxel/buildings.bin > BASE      (buildings.bin from before Kanto's towns)
+    python3 tools/voxel3ds/splice_kanto.py BASE DONOR OUT                                    (76 layouts)
+Splice into BASE, never into the pc_data file a splice made: `splice_layout` drops a layout's placements but keeps
+the models and pages they used, so a second splice leaves the first one's in the file, unused (2026-12-10).
+splice_kanto.py stops if the ground variants (a metatile less what a model stands for) pass the game's
+`VOXEL_VARIANTS` (voxel_atlas.h; raised 160 -> 320 for Kanto, as the generator's `MAX_VARIANTS`: Hoenn has 132).
 Check one kind: `KANTO_ONLY=1 KANTO_INTERIORS=0 gen_voxel_buildings.py --only kanto_gym --verify --preview DIR`
 (every kind must print `exact: wrong=0 missing=0 extra=0  texel density: 0 bad`; with no `--only` the run also
-fails on Hoenn's room allowances it did not build and on the box fallbacks, which are never exact).
+fails on Hoenn's room allowances it did not build and on the box fallbacks, which are never exact - `--preview`
+with no `--only` draws previews of every one of the ~900 models: leave it off for the whole run).
+The Pokemon Tower is drawn on two maps: its foot on Lavender, its top rows on Route 10. Its model is judged on
+Lavender's drawing by `--verify`, and on Route 10's by
+    python3 tools/voxel3ds/tower_top_check.py PATH/TO/3ds_port/scripts [OUT.png]   (exit 0: wrong=0 missing=0 extra=0)
 
 ## Kanto's signs (Project ARIA K7, 2026-12-09, session 019khs4X)
 signposts.bin's Kanto records were made when layouts.json numbered Kanto's layouts otherwise (signs on the wrong

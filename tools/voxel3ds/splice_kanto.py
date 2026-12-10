@@ -22,4 +22,12 @@ for lid in lids:
     a, g = splice_layout(ours, donor, lid)
     tot += a
 print('%d Kanto layouts, %d placements' % (len(lids), tot))
+# the game finds a ground variant only below VOXEL_VARIANTS (a cell past it shows its whole drawing)
+import re
+limit = int(re.search(r'#define VOXEL_VARIANTS (\d+)u', open(os.path.join(
+    ROOT, 'src/platform/voxel3d/voxel_atlas.h')).read()).group(1))
+if len(ours['variants']) > limit:
+    raise SystemExit('%d ground variants: the game finds %d (voxel_atlas.h VOXEL_VARIANTS)'
+                     % (len(ours['variants']), limit))
+print('%d ground variants (the game finds %d)' % (len(ours['variants']), limit))
 print(write(ours, sys.argv[3]), 'bytes')
