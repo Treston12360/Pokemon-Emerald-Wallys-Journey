@@ -847,3 +847,8 @@ test plans and notes, unsaved code changes. Start with its README.md.
   counted. Double battles: a too-tall back is made smaller to fit between the foe HP boxes (line 56) and the text
   box instead of pulled down, and moved in from the left screen edge.
   Review day 48: fa62ceba-db40-4939-8111-8cbe597a0312 (full battle check again: 0 missing).
+- 2026-12-10 12:42 round (day-48 notes): medium backs - size on screen of the longer side grows evenly from
+  PRISM_BACK_MIN 52 (BW side <= PRISM_BACK_SMALL 40) to the one-size scale at PRISM_BACK_BIG (90 = choice A; B 110,
+  C 130 shown; test aid WJPC_PRISM_BACKBIG). Doubles: a too-tall back made no smaller than PRISM_BACK_DOUBLE_MIN
+  (0.75 = choice A; B 0.875 shown; test aid WJPC_PRISM_DMIN), the rest pulled down. Review day 49 (two questions):
+  779d5072-b1ad-4b2c-80a6-1d78ed15d763.

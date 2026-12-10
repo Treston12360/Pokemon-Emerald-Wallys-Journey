@@ -59,6 +59,9 @@ u8 gPrismOamGrow[128];
 #define PRISM_GROW 56           // texture pixels a battle Pokemon's mask reaches past its 64x64 box
 #define PRISM_BACK_SCALE 0.94   // game pixels per Black-White pixel, every battle Pokemon's back picture
 #define PRISM_BACK_MIN 52       // game pixels: a back picture's longer side at least this (day-47 answer B)
+#define PRISM_BACK_SMALL 40      // Black-White pixels: a back this long or shorter is made PRISM_BACK_MIN
+#define PRISM_BACK_BIG 90        // ... and from there up to this it grows evenly to the one-size scale (medium ones)
+#define PRISM_BACK_DOUBLE_MIN 0.75 // a double battle's too-tall back made no smaller than this, the rest pulled down
 #define PRISM_BACK_FEET_Y 113   // screen line a battle Pokemon's back sprite stands on (its picture's bottom, every species)
 #define PRISM_BACK_TOP_SINGLE 46 // a back picture's top no higher than this: below the foe's HP box (single battle)
 #define PRISM_BACK_TOP_DOUBLE 56 //   (double battle: two foe HP boxes)
@@ -1248,15 +1251,27 @@ void Prism_DrawOverlay(SDL_Renderer *rd, const struct PrismFrame *f, SDL_Rect vp
             // middle of the old sizes, so a Zangoose-sized one stays as it was), standing on the game's sprite's
             // bottom, centred on it - a big one reaches up and out from the bottom left, a small one stays small.
             k = PRISM_BACK_SCALE;
-            // A small one made bigger (Brennan 2026-12-10, day-46 answer 1 "B", day-47 answer "B"): a back picture at
-            // least PRISM_BACK_MIN game pixels on its longer side (test aid: WJPC_PRISM_BACKMIN=N for another size)
+            // A small one made bigger (Brennan 2026-12-10, day-46 answer 1 "B", day-47 answer "B": at least 52 game
+            // pixels on its longer side) and a medium one kept medium (day-48 review: "Medium pokemon need to stay
+            // medium not be small like the small pokemon", box on Butterfree): the size on screen of its longer side
+            // grows evenly from PRISM_BACK_MIN (a Black-White side of PRISM_BACK_SMALL or less) to the one-size
+            // scale's own size at PRISM_BACK_BIG, so a medium one stays between the small ones and the big ones
+            // (test aids: WJPC_PRISM_BACKMIN=N, WJPC_PRISM_BACKBIG=N)
             {
-                static int minSide = -1;
+                static int minSide = -1, bigSide = -1;
                 if (minSide < 0)
+                {
                     minSide = getenv("WJPC_PRISM_BACKMIN") != NULL ? atoi(getenv("WJPC_PRISM_BACKMIN")) : PRISM_BACK_MIN;
+                    bigSide = getenv("WJPC_PRISM_BACKBIG") != NULL ? atoi(getenv("WJPC_PRISM_BACKBIG")) : PRISM_BACK_BIG;
+                }
                 int side = a->wid > a->hgt ? a->wid : a->hgt;
-                if (minSide > 0 && side > 0 && k * side < minSide)
-                    k = (double)minSide / side;
+                double want = k * side;
+                if (side > 0 && side <= PRISM_BACK_SMALL)
+                    want = minSide;
+                else if (side > 0 && side < bigSide)
+                    want = minSide + (side - PRISM_BACK_SMALL) * (k * bigSide - minSide) / (bigSide - PRISM_BACK_SMALL);
+                if (side > 0 && want > k * side)
+                    k = want / side;
             }
             gy = rec.b + 1;
             ancX = a->fx, ancY = a->fy;
@@ -1274,8 +1289,19 @@ void Prism_DrawOverlay(SDL_Renderer *rd, const struct PrismFrame *f, SDL_Rect vp
                     // a double battle (day-47 box on Lugia: "Handle this. Too low in double battles."): pulled down
                     // below both foe HP boxes a big one was mostly gone, so instead it is made smaller until it fits
                     // between them and the text box, feet where they were, and moved in from the screen's left edge
+                    // ... (day-48 review: "They're too small."): made smaller only down to PRISM_BACK_DOUBLE_MIN of
+                    // its size; if that still does not fit, the rest is pulled down (test aid: WJPC_PRISM_DMIN=f)
+                    static double dmin = -1;
+                    if (dmin < 0)
+                        dmin = getenv("WJPC_PRISM_DMIN") != NULL ? atof(getenv("WJPC_PRISM_DMIN")) : PRISM_BACK_DOUBLE_MIN;
                     if (top < PRISM_BACK_TOP_DOUBLE)
-                        k = (PRISM_BACK_FEET_Y - PRISM_BACK_TOP_DOUBLE) / (double)reach;
+                    {
+                        double fit = (PRISM_BACK_FEET_Y - PRISM_BACK_TOP_DOUBLE) / (double)reach;
+                        k = fit > k * dmin ? fit : k * dmin;
+                        top = PRISM_BACK_FEET_Y - reach * k;
+                        if (top < PRISM_BACK_TOP_DOUBLE)
+                            gy += PRISM_BACK_TOP_DOUBLE - top;
+                    }
                     // (its picture's left edge on the screen, while the game's sprite is not turned or scaled)
                     double left = bx->x + gx - ancX * k;
                     bool plain = !bx->affine || (bx->m[0] == 256 && bx->m[1] == 0 && bx->m[2] == 0 && bx->m[3] == 256);

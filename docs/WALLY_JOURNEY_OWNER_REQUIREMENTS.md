@@ -2655,3 +2655,7 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   away. Them facing the screen is incorrect if they are on our team we should be seeing the back of the pokemon check
   this on all"; boxes: Eternatus Eternamax, Urshifu Rapid Strike, Calyrex Shadow "Still inside the hp box"; double
   battle Lugia "Handle this. Too low in double battles."
+- 2026-12-10 12:42 (Project Prism) Brennan: "Overlook review." Day-48 review: f1 (backs facing away) "All look good.";
+  f2 (HP box gap) "These look good"; f3 (double battles) "They're too small."; f4 (small at 52) "They look good."; f5
+  "Medium pokemon need to stay medium not be small like the small pokemon" (box on Butterfree: "Medium sized pokemon
+  need to stay medium not be small.").
