@@ -2613,3 +2613,6 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   pictures that I had provide you should have them on your machine or in the GitHub. Don't tell me you don't. The arms
   don't look like calems. They are either a black line separating or off of the body that doesn't look right. Use
   calems for reference but find the originals first. The hair problem looks fixed."
+- 2026-12-09 22:36 (Project Prism) Brennan: "Provide me the trainer back pictures for all the outfit case characters.
+  You didn't provide them to me in GitHub when I gave them too you." - the original back sheets he sent 2026-12-02 are
+  now in graphics/prism/sources/back_sheets/, and sent to him as a zip.

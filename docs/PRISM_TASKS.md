@@ -768,3 +768,7 @@ own Gen 4/5-style art), asked whether the back pictures stay Showdown's (picture
   machine from this one), this machine's files (/home/claude, /tmp, the chat's uploads: 82 files and two zips, none
   is a back sheet), past chats (nothing). His computer (bridge) and Chrome were not reachable. Asked him to attach
   them; the arms (back_arms.py) are left as they are until then. Day-42 review: what "pose 1" is (poses42.png).
+  **Found and committed (2026-12-09 22:36, "You didn't provide them to me in GitHub when I gave them too you"):** the
+  14 sheets were still on the 12-02 work machine; now in graphics/prism/sources/back_sheets/ (README there says which
+  sheet makes which outfit). outfit_backs.py run on that folder rebuilds every pc_data/prism/backs picture byte for
+  byte (Calem, Hilbert, Hilda, Nate, Rosa match backs_before_arms/, i.e. before back_arms.py).
