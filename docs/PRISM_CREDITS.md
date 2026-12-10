@@ -220,3 +220,6 @@ pixels untouched except where a sheet came saved as JPEG (cleaned: background of
 - **2026-12-09 (day-39 box):** Calem's and Serena's field-move throw frames (3-4) are now built on **DiegoWT**'s
   "BW Protagonists" Hilbert and Hilda field-move frames (credited above), recoloured to their clothes, with their own
   heads (tebited15).
+- **2026-12-09 (day-40 boxes):** the arm on Hilbert's, Hilda's, Nate's and Rosa's standing back picture is cut from
+  **Tebited15**'s Calem back (credited above), sized and recoloured to each (tools/prism/back_arms.py), on the
+  Black/White (**Barubary**) and Black 2/White 2 (**redblueyellow**) back pictures.

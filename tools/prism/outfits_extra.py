@@ -132,6 +132,14 @@ def throw_ref(repo, who, i, head):
         for x in range(32):
             if px[x, y][3] and px[x, y][:3] in t:
                 px[x, y] = t[px[x, y][:3]] + (255,)
+    # day 40 ("Head is still off of body", frame 4 of both): the ball beside the cap has the cap's colours, so the old
+    # head's clearing took it in and the new head was centred on head and ball together - too far over. The pieces that
+    # come back (ball, hand, fist) are left out of the clearing now, so the new head sits over the old head alone.
+    bp = body.load()
+    for x0, y0, x1, y1, only in REF_KEEP[b][i]:
+        for y in range(y0, y1):
+            for x in range(x0, x1):
+                bp[x, y] = (0, 0, 0, 0)
     g = PB.swap(body, b, PB.head_height(f), head, 'S', margin=3)
     op, gp = f.load(), g.load()
     hair = {PB.hexc(h) for h in REF_HAIR[b]}

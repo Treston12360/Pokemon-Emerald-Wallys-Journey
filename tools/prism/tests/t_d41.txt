@@ -1,0 +1,84 @@
+ff 6
+warp 0 32 30 16
+waitfor free 1500
+ff 6
+state outfit 0 5
+warp 0 2 20 15
+waitfor free 1500
+ff 0
+wait 150
+winshot shots/_w_0.png
+wait 3
+winshot shots/_w_1.png
+wait 3
+winshot shots/_w_2.png
+wait 3
+winshot shots/_w_3.png
+wait 3
+winshot shots/_w_4.png
+wait 3
+winshot shots/_w_5.png
+wait 3
+winshot shots/_w_6.png
+wait 3
+winshot shots/_w_7.png
+wait 3
+winshot shots/_w_8.png
+wait 3
+winshot shots/_w_9.png
+wait 3
+winshot shots/_w_10.png
+wait 3
+winshot shots/_w_11.png
+wait 3
+winshot shots/_w_12.png
+wait 3
+winshot shots/_w_13.png
+wait 3
+winshot shots/_w_14.png
+wait 3
+winshot shots/_w_15.png
+wait 3
+winshot shots/_w_16.png
+wait 3
+winshot shots/_w_17.png
+wait 3
+winshot shots/_w_18.png
+wait 3
+winshot shots/_w_19.png
+wait 3
+winshot shots/_w_20.png
+wait 3
+winshot shots/_w_21.png
+wait 3
+winshot shots/_w_22.png
+wait 3
+winshot shots/_w_23.png
+wait 3
+winshot shots/_w_24.png
+wait 3
+winshot shots/_w_25.png
+wait 3
+winshot shots/_w_26.png
+wait 3
+winshot shots/_w_27.png
+wait 3
+winshot shots/_w_28.png
+wait 3
+winshot shots/_w_29.png
+wait 3
+outfitcase
+wait 60
+winshot shots/names_open.png
+press R 1
+wait 30
+winshot shots/names_next.png
+press D 1
+wait 10
+press D 1
+wait 10
+press R 1
+wait 30
+winshot shots/names_red.png
+press B 1
+wait 40

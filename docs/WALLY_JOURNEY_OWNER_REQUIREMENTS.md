@@ -2601,3 +2601,8 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   once), with the note "make sure you can change the colors for color 1 and color 2 make sure they change, look into
   this". Box over both "now" panels of Calem's and Serena's side field-move frames: "reference other sprites with this
   motion these are still wrong or cut off."
+- 2026-12-09 21:42 (Project Prism) Brennan, day-40 review: Outfit Case popup "All these are good. Good job."; question 1
+  (names under the outfits) "B", with "Show me the before and after of this. If I don't like it I will let you know."
+  Boxes on the battle back pictures' first frame: Calem "White showing in between characters arms"; Hilbert, Hilda,
+  Nate, Rosa "There is no arms. They need arms"; Serena's back "Yes fix this color change problem in her hair". Box on
+  Calem's and Serena's field move frame 4: "Head is still off of body".

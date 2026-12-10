@@ -743,3 +743,18 @@ own Gen 4/5-style art), asked whether the back pictures stay Showdown's (picture
   frames 3-4** (outfits_extra.throw_ref): on Hilbert's and Hilda's own throw frames (REF), clothes recoloured by rows
   below the neck (REF_CLOTHES), their facing-you head on, the raised hand with the ball (and Calem's left fist) put back
   in front (REF_KEEP). Test tools/prism/tests/t_d40.txt (popup, colours, Default), t_d40fm.txt (field move).
+- 2026-12-09 round (day-40 answers/boxes): **popup names** ("B"): FONT_SMALL_NARROWER under each sprite, rows of 34
+  (POPUP_TOP 4, POPUP_FEET 26), window 14x18 tiles (baseBlock 0x230-0x32B) - fills what 3D shows of the screen's height
+  (its top and bottom ~12 pixels are cut off at 16:9); the tallest hair (Hilda, Selene, Lyra) reaches 2-4 pixels into
+  the name above. **Field move frame 4** ("Head is still off of body"): the ball beside the cap has the cap's colours,
+  so the head clearing took it in and centred the new head on head+ball - throw_ref now blanks REF_KEEP before
+  PB.swap. **Back pictures**: new tools/prism/back_arms.py (run after outfit_backs.py, before back_layers.py; keeps
+  the pictures as outfit_backs.py made them in graphics/prism/sources/backs_before_arms/): Calem's closed-in white gap
+  see-through; an arm for Hilbert, Hilda, Nate, Rosa's standing frame cut from Tebited15's Calem (Hilbert's exact
+  pose), sized to each body, own sleeve/skin/wristband colours, behind the body (in front of Rosa's twin tails). The
+  BW/B2W2 back sheets (with the artists' own arm pieces) are not on this machine - asked for them on day 41.
+  back_layers.serena_hair: small skin pieces with no dark outline, ringed by her hair's light browns -> no layer.
+  **Found:** build/prism/gen5 (what the game reads) still had the 12-03 back pictures and masks - the colour layers
+  of day 39 were not in the game's folder; copied in (tools/prism/bw_fetch.sh's cp lines). After any change to
+  pc_data/prism/backs run those lines. Note: Hilbert, Hilda, Nate, Rosa start a battle at the second pose (Brennan
+  12-03 "Start them at the second pose", prism_bw.c PlayerBack) so their standing frame is not shown - asked on day 41.

@@ -63,6 +63,23 @@ def serena_hair(a, opaque, layer):
     """Serena: her hair keeps its colour (the game's Serena's hair is on no layer); DestvoL's hair browns came out as
     skin - the darker of the skin-layer colours (red below 0xc8) are hair"""
     layer[(layer == SKIN) & (a[..., 0] < 0xc8)] = 0
+    # Brennan 2026-12-09 21:42 (day-40 box on her back): "Yes fix this color change problem in her hair" - light streaks
+    # in her hair have her skin's colours, so they took Skin too. A small skin piece (under 40 pixels) with no dark
+    # outline round it and her hair's light browns round most of it is hair (her face and arms have dark outlines)
+    from scipy import ndimage
+    lab, n = ndimage.label(layer == SKIN)
+    for i in range(1, n + 1):
+        m = lab == i
+        if m.sum() >= 40:
+            continue
+        ring = ndimage.binary_dilation(m) & ~m & opaque
+        nb = a[ring][:, :3].astype(int)
+        if not len(nb):
+            continue
+        dark = int((nb.max(1) < 70).sum())
+        hair = int(((nb[:, 0] >= 0xa8) & (nb[:, 0] <= 0xc4) & (nb[:, 1] >= 0x70) & (nb[:, 1] <= 0x90)).sum())
+        if dark <= 1 and hair * 2 >= len(nb):
+            layer[m] = 0
 
 
 def gloria_hat(a, opaque, layer):

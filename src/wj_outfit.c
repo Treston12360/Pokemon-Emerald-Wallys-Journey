@@ -481,6 +481,8 @@ static const struct WindowTemplate sOutfitWindowTemplate =
 #define POPUP_COLUMNS 4
 #define POPUP_CELL_W 28
 #define POPUP_CELL_H 34
+#define POPUP_TOP 4  // (the first row's top inside the window: in 3D the screen's top few pixels are cut off)
+#define POPUP_FEET 26 // (the sprite's feet, and the name just under them, from the row's top - day-40 "B": names)
 #define POPUP_PAL_TAG 0x5A40 // + outfit
 
 static const struct WindowTemplate sOutfitPopupTemplate =
@@ -489,9 +491,9 @@ static const struct WindowTemplate sOutfitPopupTemplate =
     .tilemapLeft = 1,
     .tilemapTop = 1,
     .width = 14,
-    .height = 17,
+    .height = 18,
     .paletteNum = 15,
-    .baseBlock = 0x230, // (after the menu window, 0x100-0x18F, and the frame tiles at 0x21A)
+    .baseBlock = 0x230, // (after the menu window, 0x100-0x18F, and the frame tiles at 0x21A; to 0x32B)
 };
 
 static EWRAM_DATA u8 sPopupWindowId = WINDOW_NONE;
@@ -532,19 +534,33 @@ static void PopupCell(u32 outfit, u32 *col, u32 *row)
     *row = n / POPUP_COLUMNS;
 }
 
+// Brennan 2026-12-09 21:42 (day-40 question 1, "B"): each outfit's name under its picture ("Show me the before and
+// after of this. If I don't like it I will let you know.") - 4 rows of 34 pixels (sprite and name) fill what 3D shows of
+// the screen's height (its top and bottom 12 pixels are off the screen there); the tallest hair reaches the name above
 static void DrawOutfitPopup(void)
 {
-    u32 col, row, x, y;
+    u32 outfit, col, row, x, y;
     if (sPopupWindowId == WINDOW_NONE)
         return;
     FillWindowPixelBuffer(sPopupWindowId, PIXEL_FILL(1));
+    for (outfit = 0; outfit < WJ_OUTFIT_COUNT; outfit++)
+    {
+        s32 w;
+        if (WJ_OutfitHidden(outfit))
+            continue;
+        PopupCell(outfit, &col, &row);
+        w = GetStringWidth(FONT_SMALL_NARROWER, sWJOutfits[outfit].name, 0);
+        AddTextPrinterParameterized(sPopupWindowId, FONT_SMALL_NARROWER, sWJOutfits[outfit].name,
+                                    max(0, (s32)(col * POPUP_CELL_W + POPUP_CELL_W / 2) - w / 2),
+                                    POPUP_TOP + row * POPUP_CELL_H + POPUP_FEET - 3, TEXT_SKIP_DRAW, NULL); // (ink 4 below)
+    }
     PopupCell(gSaveBlock3Ptr->wjOutfit, &col, &row);
     x = col * POPUP_CELL_W;
-    y = row * POPUP_CELL_H;
+    y = POPUP_TOP + row * POPUP_CELL_H;
     FillWindowPixelRect(sPopupWindowId, PIXEL_FILL(TEXT_COLOR_RED), x, y, POPUP_CELL_W, 1);
-    FillWindowPixelRect(sPopupWindowId, PIXEL_FILL(TEXT_COLOR_RED), x, y + POPUP_CELL_H - 1, POPUP_CELL_W, 1);
-    FillWindowPixelRect(sPopupWindowId, PIXEL_FILL(TEXT_COLOR_RED), x, y, 1, POPUP_CELL_H);
-    FillWindowPixelRect(sPopupWindowId, PIXEL_FILL(TEXT_COLOR_RED), x + POPUP_CELL_W - 1, y, 1, POPUP_CELL_H);
+    FillWindowPixelRect(sPopupWindowId, PIXEL_FILL(TEXT_COLOR_RED), x, y + POPUP_CELL_H + 1, POPUP_CELL_W, 1);
+    FillWindowPixelRect(sPopupWindowId, PIXEL_FILL(TEXT_COLOR_RED), x, y, 1, POPUP_CELL_H + 2);
+    FillWindowPixelRect(sPopupWindowId, PIXEL_FILL(TEXT_COLOR_RED), x + POPUP_CELL_W - 1, y, 1, POPUP_CELL_H + 2);
     CopyWindowToVram(sPopupWindowId, COPYWIN_FULL);
 }
 
@@ -591,9 +607,9 @@ static void OpenOutfitPopup(void)
         template.affineAnims = gDummySpriteAffineAnimTable;
         template.callback = SpriteCallbackDummy;
         PopupCell(outfit, &col, &row);
-        // (centre of the cell; the window starts 8 pixels in and down. The frame's top edge 1 pixel under the cell's.)
+        // (centre of the cell; the window starts 8 pixels in and down. The frame's bottom 2 rows under the feet.)
         spriteId = CreateSprite(&template, 8 + col * POPUP_CELL_W + POPUP_CELL_W / 2,
-                                8 + row * POPUP_CELL_H + 1 + info->height / 2, 0);
+                                8 + POPUP_TOP + row * POPUP_CELL_H + POPUP_FEET + 2 - info->height / 2, 0);
         if (spriteId == MAX_SPRITES)
         {
             FreeSpritePaletteByTag(POPUP_PAL_TAG + outfit);
