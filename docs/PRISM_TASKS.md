@@ -758,3 +758,13 @@ own Gen 4/5-style art), asked whether the back pictures stay Showdown's (picture
   of day 39 were not in the game's folder; copied in (tools/prism/bw_fetch.sh's cp lines). After any change to
   pc_data/prism/backs run those lines. Note: Hilbert, Hilda, Nate, Rosa start a battle at the second pose (Brennan
   12-03 "Start them at the second pose", prism_bw.c PlayerBack) so their standing frame is not shown - asked on day 41.
+- 2026-12-09 22:28 (day-41 review): **Popup names kept** ("Let's try the names under"). **To go back to no names**
+  (his "Keep in notes how they look without the names incase I want to revert"): the day-40 version is commit
+  394af7f5 (src/wj_outfit.c: POPUP_CELL_H 34, window 14x17 tiles, sprite frame top 1 below the cell's top, no name
+  loop in DrawOutfitPopup, red box the cell's 28x34) - picture docs/prism_reports/2026-12-09_popup_without_names.png.
+  **Original back sheets searched for** ("search for the original back pictures ... on your machine or in the
+  GitHub"): every branch and every commit of the repo (no Black/White or Black 2/White 2 "Trainers (Back)" sheet was
+  ever committed - outfit_backs.py read them from /home/claude/prism_src/backs on the 12-02 work machine, a different
+  machine from this one), this machine's files (/home/claude, /tmp, the chat's uploads: 82 files and two zips, none
+  is a back sheet), past chats (nothing). His computer (bridge) and Chrome were not reachable. Asked him to attach
+  them; the arms (back_arms.py) are left as they are until then. Day-42 review: what "pose 1" is (poses42.png).

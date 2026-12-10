@@ -2606,3 +2606,10 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   Boxes on the battle back pictures' first frame: Calem "White showing in between characters arms"; Hilbert, Hilda,
   Nate, Rosa "There is no arms. They need arms"; Serena's back "Yes fix this color change problem in her hair". Box on
   Calem's and Serena's field move frame 4: "Head is still off of body".
+- 2026-12-09 22:28 (Project Prism) Brennan, day-41 review: names under the popup outfits - "Let's try the names under.
+  Keep in notes how they look without the names incase I want to revert the change." Field move heads: "Much better."
+  Question 1 (start the four battles standing?) "C": "What's the first pose? Also the arms don't look right. Look at
+  the others to compare to fix them correctly." Back pictures: "On the back pictures, search for the original back
+  pictures that I had provide you should have them on your machine or in the GitHub. Don't tell me you don't. The arms
+  don't look like calems. They are either a black line separating or off of the body that doesn't look right. Use
+  calems for reference but find the originals first. The hair problem looks fixed."
