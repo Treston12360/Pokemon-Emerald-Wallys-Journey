@@ -204,6 +204,9 @@ Owner's handoff list for the Kanto expansion. To hand work to any AI, say:
         Island) grew its atlas every frame (the log's "atlas lacks metatile 1 of 37:13: grown", 547 times in one short
         visit): `AtlasCovers` asks for a tree cell's ground, `VoxelWorld_MarkUsedMetatiles` never marked it; it does
         now.
+        Seen in the Wine shots: the flat tops of small models (Indigo's posts, the crates' lids, the fountain's rim)
+        come out dark - Hoenn's Slateport market does the same (its crates, urns and baskets), so it is the renderer's
+        lighting, not these models.
         Left: Nugget Bridge's walkway (Cerulean 21-25 x 0-4, Route 24 9-13 x 17-39): drawn raised a level with
         steps at the Cerulean end, walked at the ground's level (elevation 3, its side beams blocked) - the owner
         to say: its beams stood up as railings (Rustboro's/Lilycove's), or the deck raised like Route 110's
