@@ -50,3 +50,19 @@ whole room: every piece, a page of its own). relief.bin: `patch_relief_cells.py 
 Spec change in `tools/voxel3ds/game_corner_spec.py` (the three "plant" cards and the purple machine painted on
 the wall become one box, as the arcade cabinets beside them). Spliced: `splice_buildings.py --layout
 pc_data/voxel/buildings.bin DONOR OUT 91` (DONOR = a full gen_voxel_buildings.py --output with the spec).
+
+## Kanto's mountains (Project ARIA K7, 2026-12-09, session 019khs4X)
+Owner: "let's get those 3D". Emerald 3DS's mountain solver (gen_voxel_relief.py) reads the General tileset's rock
+by its colours and its tile numbers. FireRed draws the same pieces again in its own hand, so k7_kanto.patch adds a
+FireRed reading (search `WJ (Project ARIA K7): Kanto's mountains` in gen_voxel_relief.py): with env `KANTO_DRAWN`
+naming FireRed layouts, each FireRed rock tile is read as its General twin (`frlg_twins`: the General rock tile
+drawn most like it, pixel class by pixel class, FireRed's rock colours as the General's - `FRLG_ROCK`; the same
+metatile number wins while it is within 10% of the best; hand fixes in `FRLG_TWIN_FIX`), every other tile as its
+own (never rock); the solver stands them as it stands Route 116, and the export writes FireRed's own tiles back.
+Without `KANTO_DRAWN` nothing changes. Made with (5 min with a warm cache, all of Hoenn is solved too):
+    KANTO_DRAWN=$(python3 tools/voxel3ds/kanto_relief_changed.py --drawn) \
+    VOXEL_RELIEF_CACHE=DIR python3 scripts/gen_voxel_relief.py --output DONOR
+then only Kanto's records are taken (pc_data's Hoenn records come from other runs, see above):
+    splice_relief.py pc_data/voxel/relief.bin DONOR OUT $(kanto_relief_changed.py pc_data/voxel/relief.bin DONOR)
+Checked with voxel_relief_check.py (Route 116 is the reference: 34 flagged cells of 488 rock).
+
