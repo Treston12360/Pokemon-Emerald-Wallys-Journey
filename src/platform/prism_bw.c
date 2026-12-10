@@ -275,12 +275,22 @@ static void FillMonRec(struct PrismRec *r, u32 species, bool32 shiny, bool32 fem
             break;
         }
     if (name == NULL || palette == NULL || rr < 0)
+    {
+        if (getenv("WJPC_PRISM_LOG") != NULL) // test aid (P7): a species with no Black-White name, or no picture
+            fprintf(stderr, "[prism] MON species %u back %d -> %s\n", species, back != FALSE,
+                    name == NULL ? "NONAME" : "EMPTY");
         return;
+    }
     r->entry = -1;
     if (!(flags & 1) && female && (flags & 2))
         r->entry = FindFile(name, back, "-f", shiny);
     if (r->entry < 0)
         r->entry = FindFile(name, back, (flags & 1) ? "-g" : "", shiny);
+    if (sLog < 0)
+        sLog = getenv("WJPC_PRISM_LOG") != NULL;
+    if (sLog) // test aid (P7 full check, 2026-12-10): which picture each battler gets
+        fprintf(stderr, "[prism] MON species %u back %d shiny %d female %d -> %s\n", species, back != FALSE,
+                shiny != FALSE, female != FALSE, r->entry >= 0 ? sPics[r->entry].stem : "NONE");
     if (r->entry < 0)
         return;
     r->back = back != FALSE;
@@ -954,7 +964,11 @@ static bool LoadAnim(SDL_Renderer *rd, int b)
     snprintf(path, sizeof(path), "%s%s.png", PrismDir(), pic->stem);
     loaded = IMG_Load(path);
     if (loaded == NULL)
+    {
+        if (sLog > 0)
+            fprintf(stderr, "[prism] LOADFAIL %s\n", path);
         return false;
+    }
     sheet = SDL_ConvertSurfaceFormat(loaded, SDL_PIXELFORMAT_ARGB8888, 0);
     SDL_FreeSurface(loaded);
     if (sheet == NULL)

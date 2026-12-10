@@ -1029,7 +1029,7 @@ static const struct { u16 species; u8 flags; const char *name; } sPrismBwNames[]
     {SPECIES_UNOWN_C, 0, "unown-oc"},
     {SPECIES_UNOWN_D, 0, "unown-od"},
     {SPECIES_UNOWN_E, 0, "unown-oe"},
-    {SPECIES_UNOWN_F, 0, "unown-of"},
+    {SPECIES_UNOWN_F, 0, "x~unown_f"},
     {SPECIES_UNOWN_G, 0, "unown-og"},
     {SPECIES_UNOWN_H, 0, "unown-oh"},
     {SPECIES_UNOWN_I, 0, "unown-oi"},

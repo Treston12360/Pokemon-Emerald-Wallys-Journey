@@ -2628,3 +2628,7 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   supposed to be placed." Boxes on pose 1: Hilbert and Hilda "The arm is behind the shirt. Needs to be in the pocket
   where the shoulder would be."; Rosa "Arm is off of body needs to be in the arm socket to look normal".
 - 2026-12-10 07:32 (Project Prism) Brennan, day-44 review (back-picture arms in the shoulder): "These look good now."
+- 2026-12-10 07:54 (Project Prism) Brennan: "Anything else left on project prism?"
+- 2026-12-10 07:57 (Project Prism) Brennan: "Do the full check. Go with day 39 change colors on every outfit" - the
+  Outfit Case Color 1 / Color 2 recolouring stays on EVERY Black-White outfit (replaces his 12-03 "only Calem's to the
+  grey" rule). Full check = every species in battle, menus/summary/Pokedex, 1080p/1440p/4K; merge only on his OK.

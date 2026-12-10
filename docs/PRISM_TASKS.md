@@ -800,3 +800,5 @@ test plans and notes, unsaved code changes. Start with its README.md.
   his 12-03 "The only one that needed to be changed was Calems to the grey. Everyone else's stays whatever color they
   were before." - newest kept, asked to confirm. Packaging note: build/prism/gen5 must be refreshed from pc_data/prism
   (tools/prism/bw_fetch.sh) before any package - on 12-09 it still had the 12-03 back pictures.
+- 2026-12-10 07:57 Brennan: "Do the full check. Go with day 39 change colors on every outfit" -> DECIDED: Color 1/2
+  recolouring on every Black-White outfit stays (ow_layers.py/back_layers.py RECOLOUR = all). P7 started.
