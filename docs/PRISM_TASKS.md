@@ -802,3 +802,15 @@ test plans and notes, unsaved code changes. Start with its README.md.
   (tools/prism/bw_fetch.sh) before any package - on 12-09 it still had the 12-03 back pictures.
 - 2026-12-10 07:57 Brennan: "Do the full check. Go with day 39 change colors on every outfit" -> DECIDED: Color 1/2
   recolouring on every Black-White outfit stays (ow_layers.py/back_layers.py RECOLOUR = all). P7 started.
+- 2026-12-10 P7 FULL CHECK done (review day 45, artifact 6293dc6f-d6dd-43a2-b159-11f24038f816):
+  data: 1572 species, 1571 named (SPECIES_LUGIA_SHADOW has no species data - accepted), 6676 files, 0 missing,
+  0 unreadable after the Unown F fix (prism_bw_names.h x~unown_f - its back/back-shiny were looked up as unown-of);
+  cries 1159 mapped (build/prism/cries made from docs/work_machine_archive/prism_source_packs/cries_dl).
+  Battle: every species as wild foe (Lv2) and player lead, bren_2d.cfg, 1920x1080; WJPC_PRISM_LOG=1 "[prism] MON
+  species N back B ... -> stem" / "LOADFAIL path" lines: 0 NONE/NONAME/EMPTY/LOADFAIL. Trap abilities (Diglett,
+  Wobbuffet, Magnemite...) foe vs Gastly + lead vs Wurmple; Zorua/Zoroark backs with every party slot the same species
+  (Illusion); Minior cores show as meteor and Xerneas turns Active in battle (game rules; their files checked).
+  Shiny backs 24 sampled OK. Menus/scenes OK: Pokedex, summary, evolution, hatch, HoF, trade, PC, starter, field
+  move, E4 VS (Sidney/Drake), double, 3D/2D wild. 2560x1440 and 3840x2160: wild 3D/2D, double, summary, dex, field
+  move OK. Test notes: quick run (L) is a real Run and can fail - foe Lv2; tools/prism/tests/t_e4_vs.txt needs TID
+  filled in (trainer 261-264). Next: Brennan's OK, then the merge (only when he says).
