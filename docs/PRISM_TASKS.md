@@ -727,3 +727,7 @@ own Gen 4/5-style art), asked whether the back pictures stay Showdown's (picture
   tools/prism/tests/t_d37.txt (Calem, Serena surfing at Mauville 38,17; "fieldmove" shows the black cut-in at those
   frames). Rebuild: rebuild.sh's outfit loop now covers all 16 outfits. Acro bike, watering and decorating could not be
   staged in the test harness (no command) - checked on the sheets.
+- 2026-12-09 round (day-38 boxes): outfits_extra.py - the Ethan/Lyra body recoloured whole before the head goes on
+  (the chest above the old chin kept Ethan's/Lyra's colours); Ethan's head cleared with a 5-pixel margin (a black line of
+  his cap brim was left in front of Calem's cap); Serena's top black, her shoes dark (as her walking frames).
+  players_bw.swap takes margin=. Next: the Outfit Case preview popup (mock-ups on day 39, waiting for his pick).

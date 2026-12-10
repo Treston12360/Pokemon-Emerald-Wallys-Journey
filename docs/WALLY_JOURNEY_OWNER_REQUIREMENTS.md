@@ -2592,3 +2592,8 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   surfing and field move for Serena. Asked: build them all from each outfit's Black-White frames / only boxed / leave.
 - 2026-12-09 19:57 (Project Prism) Brennan, day-37 review: question 1 "A" - build all the missing outfit pictures from
   each outfit's Black-White frames. Box on Red's watering (side view): "to far from sprite".
+- 2026-12-09 20:24 (Project Prism) Brennan, day-38 review: "these look good", "these are all good", "just need the 2
+  fixes, rest are good" - boxes on Calem's and Serena's side field-move frames: "this needs fixed". And: "also add
+  whenever you go into the Outfit case a popup comes up showing each sprite of what the outfits look like so you can
+  see them before you chose the outfit, show me pictures of this." - two mock-ups on the day-39 review (every outfit
+  at once / the picked outfit in every motion); asked which before building it.

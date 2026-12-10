@@ -93,7 +93,7 @@ def body_top(f, who):
     return min(ys) if ys else f.getbbox()[1]
 
 
-def swap(body, who, hb, head, d, rod=False, align=False, center=False, median=False):
+def swap(body, who, hb, head, d, rod=False, align=False, center=False, median=False, margin=None):
     """put head (a 32x32 stand frame: (image, top, height)) on body (any size) facing d, chin on the old chin"""
     img, ht, hh = head
     w, hgt = body.size
@@ -106,7 +106,8 @@ def swap(body, who, hb, head, d, rod=False, align=False, center=False, median=Fa
     seen = set(seeds)
     stack = list(seeds)
     # only as wide as the old head (a rod or a raised arm reaching past it stays)
-    margin = 8 if who == 'lyra' else 3                # (Lyra's pigtails stand out past her hat)
+    if margin is None:
+        margin = 8 if who == 'lyra' else 3            # (Lyra's pigtails stand out past her hat)
     c0 = min(x for x, y in seeds) - margin if seeds else 0
     c1 = max(x for x, y in seeds) + margin if seeds else w - 1
     if d == 'W':                                      # facing left: the back of his hair reaches further back

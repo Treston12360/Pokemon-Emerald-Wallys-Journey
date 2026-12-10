@@ -43,9 +43,11 @@ CLOTHES = {
     'calem': (T({'486060': '4f69ae', '384040': '354775', '282838': '1f2945', 'c03838': '424149', 'f06848': '66847b',
                  'b8b0d0': '424149', 'e8e8f8': '66847b', '9890b0': '406888', '9088a8': '406888'}),
               T({'486060': '406888', '384040': '354775', '282838': '1f2945', 'b8b0d0': '28272c', 'e8e8f8': '424149'})),
-    'serena': (T({'c83838': '3c3c3c', 'f86860': '5a5a5e', '386088': 'de383d', '384050': '9d1a1d', 'c89838': 'b92e2e',
+    # (day 38: Serena's top is black - Lyra's red top and overalls black above, the red skirt only in the bottom rows)
+    'serena': (T({'c83838': '3c3c3c', 'f86860': '5a5a5e', '386088': '3c3c3c', '384050': '28272c', 'c89838': 'b92e2e',
                   'f8d858': 'e87578', '582020': '402838'}),
-               T({'e8e8f8': '3c3c3c', 'c8c8d8': '402838', 'a8a0c8': '28272c', '386088': 'de383d', '384050': '9d1a1d'})),
+               T({'e8e8f8': '3c3c3c', 'c8c8d8': '402838', 'a8a0c8': '28272c', '386088': 'de383d', '384050': '9d1a1d',
+                  'c83838': '28272c', 'f86860': '3c3c3c'})),          # (her shoes dark, as in her walking frames)
 }
 BODY = {'calem': 'ethan', 'serena': 'lyra'}
 
@@ -82,12 +84,16 @@ def build(repo):
             H = PB.heads(walk)
             table, low = CLOTHES[who]
 
-            def S(f, d):
-                g = PB.swap(f, b, hb, H[d], d)
-                top = PB.body_top(f, b) + hb
-                bb = g.getbbox()
+            def S(f, d, hd=None):
+                # day 38 ("this needs fixed" on Calem's and Serena's side field-move frames): the body is recoloured
+                # first, all of it - recolouring after the swap from the old chin down left the chest in Ethan's and
+                # Lyra's colours (the shoulders sit above the old chin) - then the head goes on (its own colours stay)
+                bb = f.getbbox()
                 lo = bb[1] + (bb[3] - bb[1]) * 72 // 100
-                return PB.recolour(g, table, below=top, low_table=low, low_from=lo)
+                body = PB.recolour(f.copy(), table, below=0, low_table=low, low_from=lo)
+                # (day 38: Ethan's cap brim reached past the 3-pixel margin in the side throw frames - a black line
+                # was left in front of Calem's cap; 5 takes it, his hand stays)
+                return PB.swap(body, b, hb, H[hd or d], d, margin=5 if b == 'ethan' else None)
             if 'mach_bike' in NEW[who]:
                 m['mach_bike'] = [S(f, PB.DIRS9[i]) for i, f in enumerate(B['mach_bike'])]
             m['surfing'] = [S(f, d) for f, d in zip(B['surfing'], 'SSNNWW')]
