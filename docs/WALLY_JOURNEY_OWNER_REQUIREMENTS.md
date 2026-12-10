@@ -714,3 +714,9 @@ These are **wishlist items, not claims of implementation**. Adapt the design pri
   standing. Asked how Kanto's mountain edges should meet the map's edge: **"Check how we did that shizzle in the
   hoenizzle"** - do it the way Emerald 3DS does it in Hoenn (pictures of that shown; his pick between the Hoenn way
   and flush still open).
+- 2026-12-09 (owner, from in-game pictures of every Kanto town in 3D - buildings modelled with Emerald 3DS's
+  builders, fences/railings/walls and mailboxes standing): **"Push it"**. Next, all three he was offered:
+  **the route buildings** still boxed (Route 10's Power Plant, the Pokemon Tower's top drawn on Route 10, Bill's
+  cottage), **the town props** (signs, statues, bollards, small bushes, Two Island's stalls, Cerulean's bridge
+  sides, Celadon's fountain) and **the mountains**, with the Hoenn-style edges (offered as "I'll use the
+  Hoenn-style edges unless you pick flush": he did not pick flush).
