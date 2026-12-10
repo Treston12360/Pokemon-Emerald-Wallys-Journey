@@ -57,7 +57,7 @@ anything until we have a finished product"
 ## Plan (phases; Brennan approves each direction with pictures before the next)
 - [x] **P0 Audit** (2026-11-29, battle part; trainers/people next): how the PC game draws Pokémon sprites today -
   findings below ("P0 findings").
-- [ ] **P1 Options with mock-ups** (2026-11-29 15:4x: battle Pokémon options A/B/C/D/A+C sent to Brennan, waiting
+- [x] **P1 Options with mock-ups** (done: Black-White toggle chosen) (2026-11-29 15:4x: battle Pokémon options A/B/C/D/A+C sent to Brennan, waiting
   for his choice): battle sprites (A: Gen 5 BW-style 96x96 animated, every species; B: 3D-model
   renders; C: sharper scaling/upscale of the current art), trainers, overworld people, followers, cries - before/after
   pictures/videos for Brennan to choose from.
@@ -68,7 +68,7 @@ anything until we have a finished product"
   `docs/prism_reports/2026-11-29_coverage.md` (BW: every Pokemon still, 157 fronts not animated; SV: 733/1025, 843 with
   Legends Z-A + Champions renders). Mock-ups: tools/prism/mockup_bw_sv.py. Size measured on 10 SV files: ~1.2 MB each
   as they come, ~0.47 MB at 256x256.
-- [ ] **P2 Engine:** the PC build shows bigger, full-colour, many-frame animated sprites (NO LIMITS rule: no 64x64 /
+- [x] **P2 Engine:** (done, see below) the PC build shows bigger, full-colour, many-frame animated sprites (NO LIMITS rule: no 64x64 /
   16-colour limit), in 2D and 3D battles.
   **Design (2026-11-29 20:2x, Brennan 20:08 "continue"):** the game still loads and animates its own 64x64 battle
   sprite (positions, slides, shakes, faint, affine grow/shrink, palette tints all stay the game's own). With
@@ -132,9 +132,9 @@ anything until we have a finished product"
     sent - nothing leaves prism.)
   - Videos: tools/prism/before_after_video.py (Roxanne's and Gabby & Ty's send-out, Now / Black-White, real and half
     speed). Test scripts in tools/prism/tests. Morning package (on the work machine): /home/claude/qa/prism/morning.
-- [ ] **P3 Import pipeline** (`tools/prism/`): source -> game format for every species and form; a coverage report
+- [x] **P3 Import pipeline** (done: every species and form has a Black-White picture since ecab4d38; Shadow Lugia left out, "not available") (`tools/prism/`): source -> game format for every species and form; a coverage report
   (what has new art, what is missing).
-- [ ] **P4 Cries.** Brennan 2026-11-29 18:3x: "Showdown's for all" (Black-White option = Showdown's cries for every
+- [x] **P4 Cries.** (done: Showdown's cries with the Black-White option) Brennan 2026-11-29 18:3x: "Showdown's for all" (Black-White option = Showdown's cries for every
   Pokemon; Now = today's). **Built 2026-12-01 night** (commits 4dcb566d, f5b439bb): sound.c PlayCryInternal plays the
   recording through a copy of the cry's own tone (the game's pitch/length/echo/reverse per cry mode and its wait stay);
   src/platform/prism_cries.c decodes prism/cries/<PokeAPI id>.ogg (stb_vorbis; dr_mp3 for 63 MP3 files) to 16-bit;
@@ -142,15 +142,15 @@ anything until we have a finished product"
   Checked (Wine, WJPC_AUDIO_DUMP): Prism off = the same sound bit for bit as before; on = the new recordings (wild
   encounter cry, summary cry; the played cry matches its source, correlation 0.96). Before/after audio: morning
   package A1-A3. Every cry mode plays (tests/t_crymodes.txt: Zangoose in all 14 modes, test aid `cry SPECIES MODE`; A4). Left: Brennan listens.
-- [ ] **P5 Trainers, player, NPC overworld sprites.** Battle pictures built (above). Overworld (2026-12-01 night audit,
+- [x] **P5 Trainers, player, NPC overworld sprites.** (done through the day-44 review, 2026-12-10) Battle pictures built (above). Overworld (2026-12-01 night audit,
   no code yet - question 7): the 3D overworld draws people from the sprite tiles in VRAM (voxel_entities.c
   GatherSource), as the 2D one does, so a person's graphics swapped at load time (event_object_movement.c
   GetObjectEventGraphicsInfo with the option on) reach both. DiegoWT's sheets (OW_PACK_v2 "B2W2 Protagonists":
   4x4 cells of 64x64 = 2x-drawn 32x32 frames; rows down/left/right/up; 4 steps) need: halving, the game's frame order
   (face S/N/W, walk S/N/W x2, run ...), and 16+1 colours for some (Walk: 16 opaque) -> full-colour sprites
   (hicolor.c, Project ARIA's ENG-SPRITES) or 8bpp.
-- [ ] **P6 Follower / overworld Pokémon.**
-- [ ] **P6b Missing ones again** (Brennan 20:05: "we can reattack the missing ones after we get everything completed and
+- [x] **P6 Follower / overworld Pokémon.** (Brennan 2026-12-08, day-30 "C": overworld Pokemon, decorations and world objects stay the originals)
+- [x] **P6b Missing ones again** (done 2026-12-09, day 37-40) (Brennan 20:05: "we can reattack the missing ones after we get everything completed and
   ready for the main build"): swimming female triathlete, cool couple, copycat, acro bike, watering, Ethan/Lyra field
   move, Red/Leaf/Florian/Juliana full sets, Archie/Steven side-frame credits.
 - [ ] **P7 Full check** (every species in battle, menus, summary, Pokédex, followers; 1080p/1440p/4K), Brennan's OK,
@@ -794,3 +794,9 @@ test plans and notes, unsaved code changes. Start with its README.md.
 - 2026-12-10 07:32: day-44 review - the back-picture arms are approved ("These look good now."). No boxes left open
   from days 39-44 (popup with names, Color 1/2 on every outfit, Calem/Serena field move, Serena's back hair, arms on
   Hilbert/Hilda/Nate/Rosa's pose 1, those four start battles standing).
+- 2026-12-10 07:54 status (Brennan: "Anything else left on project prism?"): P0-P6b done; left: **P7 full check**
+  (every species in battle, menus, summary, Pokedex; 1080p/1440p/4K) -> Brennan's OK -> merge into polish and
+  publish (only when he says). Raised with him: the Outfit Case colours on every Black-White outfit (day 39) reverse
+  his 12-03 "The only one that needed to be changed was Calems to the grey. Everyone else's stays whatever color they
+  were before." - newest kept, asked to confirm. Packaging note: build/prism/gen5 must be refreshed from pc_data/prism
+  (tools/prism/bw_fetch.sh) before any package - on 12-09 it still had the 12-03 back pictures.
