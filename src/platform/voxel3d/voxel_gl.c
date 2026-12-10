@@ -838,6 +838,8 @@ static uint8_t sAnimDirty[128];
 static bool sAnimHaveVram, sAnimAnyDirty;
 static const void *sAnimPrimary, *sAnimSecondary;
 
+static void AnimateBuildingTexels(const VoxelMapInstance *inst, const uint8_t dirty[128], const uint8_t *vram);
+
 static void AnimateAtlasTiles(const VoxelMapInstance *inst)
 {
     const uint8_t *vram = VRAM_; // BG char block 0: the overworld's two tile sets (3DS: CtrVideo_GetBgVram)
@@ -915,6 +917,7 @@ static void AnimateAtlasTiles(const VoxelMapInstance *inst)
             }
         }
     }
+    AnimateBuildingTexels(inst, sAnimDirty, vram); // K7: the building pages' animated texels (fountains' jets)
     memset(sAnimDirty, 0, sizeof(sAnimDirty));
     sAnimAnyDirty = false;
 }
@@ -1004,6 +1007,72 @@ static GLuint LoadBuildingPage(int page, bool reload)
         gVoxel3DPages++; // (stall log)
     sPageTex[page] = UploadTiled(sPageTex[page], sPageScratch, w, th);
     return sPageTex[page];
+}
+
+/*
+ * K7 (ARIA, owner 2026-12-10: "Make them move" - Celadon's fountain, and Rustboro's): the building pages' texels
+ * drawn from tiles the game animates (VoxelBuildings_AnimRun: a fountain's jet), redrawn as Emerald 3DS does
+ * (ctr_voxel.c AnimateBuildings): on the frame the atlases' animated tiles are redrawn (AnimateAtlasTiles: the BG
+ * tiles written since its last pass, `dirty`), every run of the current map's layout that reads one of them is
+ * composed from the tiles as the game now holds them, seasoned and graded as its page was read (LoadBuildingPage),
+ * and laid over its 8x8 blocks of the page's texture. Only the current map's: VRAM holds its tile sets, not those
+ * of the maps beside it, whose runs keep the frame they were drawn with until it is the current map again. A page
+ * not loaded yet is read whole when it is - the drawing's own frame - and redrawn at the next write.
+ */
+static void AnimateBuildingTexels(const VoxelMapInstance *inst, const uint8_t dirty[128], const uint8_t *vram)
+{
+    static uint16_t *sRun, sBlock[64];
+    static unsigned sRunCap;
+    int layout;
+
+    if (inst == NULL || vram == NULL || VoxelBuildings_AnimRunCount() == 0)
+        return;
+    layout = VoxelBuildings_LayoutOf(inst);
+    for (unsigned run = 0; run < VoxelBuildings_AnimRunCount(); ++run)
+    {
+        unsigned page, offset, bytes, w, h, th, blocks;
+        int runLayout;
+
+        if (!VoxelBuildings_AnimRun(run, &page, &runLayout, &offset, &bytes) || runLayout != layout
+         || !VoxelBuildings_AnimRunDirty(run, dirty) || page >= MAX_PAGES || sPageTex[page] == 0
+         || !VoxelBuildings_PageSize(page, &w, &h, &th) || w < 8 || bytes % 128u != 0 || offset % 128u != 0)
+            continue;
+        blocks = bytes / 128u;
+        if (blocks * 64u > sRunCap)
+        {
+            uint16_t *grown = realloc(sRun, (size_t)blocks * 64u * sizeof(uint16_t));
+            if (grown == NULL)
+                continue;
+            sRun = grown;
+            sRunCap = blocks * 64u;
+        }
+        VoxelBuildings_ComposeAnimRunRaw(run, vram, sRun);
+        VoxelWorld_SeasonTexels(sRun, (size_t)blocks * 64u);
+        VoxelGrade_Texels(sRun, blocks * 64u);
+        wj_glBindTexture(GL_TEXTURE_2D, sPageTex[page]);
+        wj_glPixelStorei(GL_UNPACK_ALIGNMENT, 2);
+        wj_glPixelStorei(0x0CF2 /* GL_UNPACK_ROW_LENGTH */, 0);
+        for (unsigned b = 0; b < blocks; b++)
+        {
+            unsigned index = offset / 128u + b; // the block's number in the page: rows of w / 8 blocks
+            unsigned bx = index % (w / 8u), by = index / (w / 8u);
+
+            for (unsigned y = 0; y < 8; y++)
+                for (unsigned x = 0; x < 8; x++)
+                    sBlock[y * 8 + x] = sRun[b * 64u + CtrVideo_Texel(x, y, 8)];
+            wj_glTexSubImage2D(GL_TEXTURE_2D, 0, (GLint)(bx * 8u), (GLint)(by * 8u), 8, 8, GL_RGBA,
+                               GL_UNSIGNED_SHORT_5_5_5_1, sBlock);
+        }
+        {
+            static uint8_t sLogged[256 / 8]; // each run's first redraw
+            if (run < 256 && !(sLogged[run >> 3] & (1u << (run & 7))))
+            {
+                sLogged[run >> 3] |= (uint8_t)(1u << (run & 7));
+                Voxel3D_Log("[3D] animated building texels: run %u (layout %d, page %u, %u blocks) redrawn (frame %u)",
+                            run, runLayout, page, blocks, sFrame);
+            }
+        }
+    }
 }
 
 typedef struct

@@ -83,7 +83,9 @@ the models and pages they used, so a second splice leaves the first one's in the
 splice_kanto.py stops if the ground variants (a metatile less what a model stands for) pass the game's
 `VOXEL_VARIANTS` (voxel_atlas.h; raised 160 -> 320 for Kanto, as the generator's `MAX_VARIANTS`: Hoenn has 132).
 It also takes the donor's deck cells of FireRed layouts (2026-12-10: Nugget Bridge's raised deck lifts whoever
-walks on it, `kanto_specs.deck_table`, as Route 110's cycling road does) and keeps the deck table sorted.
+walks on it, `kanto_specs.deck_table`, as Route 110's cycling road does) and keeps the deck table sorted, and the
+donor's animated texels of FireRed layouts (2026-12-10: Celadon's fountain jets - the ANIM table's runs, each put
+on the page its layout has in OUT and checked against that page's texels; Hoenn's runs kept as they were, checked).
 Kanto's relief cells under Nugget Bridge's walkway and Indigo's stairs are set level by hand (the mountains reader
 reads the planks as falling ground; the models own those cells). After making relief.bin again:
     python3 tools/voxel3ds/patch_relief_cells.py RELIEF.bin 515 0 X,Y ...   (Route 24: x 10-12, y 17-39)

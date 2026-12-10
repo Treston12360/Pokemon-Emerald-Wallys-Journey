@@ -654,6 +654,17 @@ bool VoxelBuildings_AnimRunDirty(unsigned run, const uint8_t dirty[128])
 
 void VoxelBuildings_ComposeAnimRun(unsigned run, const uint8_t *liveTiles, uint16_t *dest)
 {
+    if (run >= sAnimRunCount)
+        return;
+    VoxelBuildings_ComposeAnimRunRaw(run, liveTiles, dest);
+    /* graded as the page's own texels were when they were read */
+    VoxelGrade_Texels(dest, sAnimRuns[run].blocks * 64u);
+}
+
+/* K7 (ARIA, 2026-12-10): the run's texels as the page holds them, not graded - the PC seasons a page's colours
+ * before grading them (POL-34: voxel_gl.c LoadBuildingPage), so it composes, seasons and grades a run the same. */
+void VoxelBuildings_ComposeAnimRunRaw(unsigned run, const uint8_t *liveTiles, uint16_t *dest)
+{
     const AnimRun *r;
     unsigned count;
 
@@ -672,8 +683,6 @@ void VoxelBuildings_ComposeAnimRun(unsigned run, const uint8_t *liveTiles, uint1
 
         dest[l->texel] = c == l->bg ? 0 : c;
     }
-    /* graded as the page's own texels were when they were read */
-    VoxelGrade_Texels(dest, count);
 }
 
 bool VoxelBuildings_PageHasGlow(unsigned page)

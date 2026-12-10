@@ -194,7 +194,7 @@ Owner's handoff list for the Kanto expansion. To hand work to any AI, say:
         prototype maps); Celadon's fountain as Rustboro's (`celadon_fountain`: a round basin of PlanPrism/PlanRing,
         its jet the reference's card on a band of its own - FireRed's five frames are none of them the tileset's own
         drawing, which the texture holds; the PC renderer does not redraw live texels, so the jet stands still in 3D,
-        as Rustboro's does). Every one exact. Donor: 909 models; spliced: 76 outdoor layouts, 3634 placements, 217
+        as Rustboro's does - 2026-12-10: both move now, see "Fountain jets" below). Every one exact. Donor: 909 models; spliced: 76 outdoor layouts, 3634 placements, 217
         ground variants (of 320).
         **Renderer fixes (2026-12-10, voxel_world.c, WJ-marked):** the PC build never registered `VariantFits`
         (3DS-only), so a cell on a ground variant took the first variant of its metatile number and quarters in any
@@ -259,9 +259,19 @@ Owner's handoff list for the Kanto expansion. To hand work to any AI, say:
         Tested in Wine 3D: the player and the bridge's trainers stand on the deck (Route 24, the ramp, Cerulean by
         the steps); Route 110's cycling road lifts its walkers on the PC the same way; Indigo's stairs without the
         dip. 2D: Route 24, Indigo, Vermilion as before.
-        Left: the fountain jets - **owner: "Make them move"** (the PC renderer to redraw live texels, Rustboro's
-        too). (Cerulean's "lamp post" at 41,11, first on the no-reference list, is the top post of a fence down a
-        column - 0x0EF over 0x0F4 - which kanto_fence_column stands already.)
+        **Fountain jets (2026-12-10, owner: "Make them move"):** a model's texels drawn from tiles the game animates
+        (the generator's ANIM table: Rustboro's jet, Celadon's) were redrawn only on the 3DS (ctr_voxel.c
+        `AnimateBuildings`); the PC renderer never did, so both jets stood still in 3D. Now it does as the 3DS does
+        (`voxel_gl.c` `AnimateBuildingTexels`, from `AnimateAtlasTiles` on the quiet frame after the game writes its
+        animated tiles): each run of the current map's layout that reads a tile just written is composed again
+        (`VoxelBuildings_ComposeAnimRunRaw`, new: not graded - the PC seasons a page's colours before grading them),
+        seasoned, graded and laid over its 8x8 blocks of the page's texture. The maps beside it keep the frame they
+        were drawn with (VRAM holds the current map's tiles only), as on the 3DS. Celadon's four runs came with the
+        donor but the splice dropped them: `splice_kanto.py` carries FireRed layouts' runs now (README). Tested in
+        Wine 3D: both jets change from frame to frame (Celadon's band runs down the column, Rustboro's spray
+        flickers), the colours right; 2D as before.
+        (Cerulean's "lamp post" at 41,11, first on the no-reference list, is the top post of a fence down a column -
+        0x0EF over 0x0F4 - which kanto_fence_column stands already.)
         **Signs (2026-12-09, fixed):** `pc_data/voxel/signposts.bin` (the signs the game stands as cards; Nov 13)
         was made when layouts.json numbered Kanto's layouts otherwise: its 250 Kanto records stood other maps' signs
         on wrong maps (27 on Route 23, which has one sign; 8 in Seafoam B3F; cells in Cinnabar Lab's rooms, Silph

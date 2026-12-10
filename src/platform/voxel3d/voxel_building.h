@@ -77,6 +77,8 @@ bool VoxelBuildings_AnimRun(unsigned run, unsigned *page, int *layout, unsigned 
 /* Whether a tile set in `dirty` (bit t: BG tile t) is one the run reads. */
 bool VoxelBuildings_AnimRunDirty(unsigned run, const uint8_t dirty[128]);
 void VoxelBuildings_ComposeAnimRun(unsigned run, const uint8_t *liveTiles, uint16_t *dest);
+/* The same, not graded (the PC seasons a page's colours before grading them). */
+void VoxelBuildings_ComposeAnimRunRaw(unsigned run, const uint8_t *liveTiles, uint16_t *dest);
 
 /* Tallest cell of any model, in tiles: a bound for shadow rays. */
 float VoxelBuildings_MaxTop(void);
