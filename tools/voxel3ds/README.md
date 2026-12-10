@@ -89,6 +89,10 @@ with no `--only` draws previews of every one of the ~900 models: leave it off fo
 The Pokemon Tower is drawn on two maps: its foot on Lavender, its top rows on Route 10. Its model is judged on
 Lavender's drawing by `--verify`, and on Route 10's by
     python3 tools/voxel3ds/tower_top_check.py PATH/TO/3ds_port/scripts [OUT.png]   (exit 0: wrong=0 missing=0 extra=0)
+Indigo Plateau's stairs cross the seam into Route 23 (two models, one a map): Route 23's walls reach back over the
+seam, drawn in Indigo's last 11 rows; `--verify` judges each part on its own map, and Route 23's part over the
+seam is judged on Indigo's drawing by
+    python3 tools/voxel3ds/stairs_seam_check.py PATH/TO/3ds_port/scripts [OUT.png]   (exit 0: wrong=0 missing=0 extra=0)
 
 ## Kanto's signs (Project ARIA K7, 2026-12-09, session 019khs4X)
 signposts.bin's Kanto records were made when layouts.json numbered Kanto's layouts otherwise (signs on the wrong

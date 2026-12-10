@@ -206,13 +206,45 @@ Owner's handoff list for the Kanto expansion. To hand work to any AI, say:
         now.
         Seen in the Wine shots: the flat tops of small models (Indigo's posts, the crates' lids, the fountain's rim)
         come out dark - Hoenn's Slateport market does the same (its crates, urns and baskets), so it is the renderer's
-        lighting, not these models.
+        lighting, not these models. (2026-12-10, looked into: a model copied into its map's chunks is shaded by
+        `VoxelLighting_ModelShade` as the 3DS shades every model - the sun north-west, a face turned to the camera in
+        its shade, which Gamma's lighting draws in the shadow's cool tint: the dark green of the round posts and the
+        dock lights' towers. A model drawn from its own mesh (static: the statues, the sea rocks, Slateport's urns)
+        is not shaded on the PC - `voxel_gl.c` `StaticModel` keeps its baked shade, where the 3DS's
+        `StaticBuildSlice` applies the same `VoxelLighting_ModelShade` - so on the PC those look brighter than the
+        3DS draws them. That upload is in Brennan's claim (POL-8/39): told the owner, nothing changed.)
+        **No-reference pieces (2026-12-10, owner: "Stand them up, pictures first" - each as the nearest Emerald 3DS
+        piece; pictures sent, the owner to look):** every model exact against its drawing.
+        - The statues: 39 (`voxel_props` objects `kanto_statue` - 6 at Indigo, 6 on Route 23 - and
+          `kanto_statue_pillar` - Route 23's 27 in front of a gate wall's pillar, whose orange foot is drawn in the
+          head's own tiles): the museum statue's build (`voxel_building_specs` museum_1f `statue_h` on
+          `statue_h_base`): a box pedestal 16 x 13 x 12 (its top runs back to row 7, where the figure is first drawn
+          the pedestal's whole width; deeper, it showed behind the head where the drawing has the ground), the figure
+          turned on it (`lathe_fit`). The pillar's pixels in the head's tiles are laid flat on the head cell's ground
+          as a patch (generator, WJ: `prop_specs` `not_own`), the wall being flat; a new prop shape "parts" (WJ: parts
+          made from the drawing by the spec's own function).
+        - Vermilion's gate (3: the south pier, the east pier - walked under there - and the S.S. Anne's dock):
+          Slateport's awning's front without its roof, none being drawn (`GateFront`: the board lifted 12 along the
+          line of sight as the awning is, its back the board seen from behind, its posts flat cards with their
+          brackets, standing 12 south of where drawn as the awning's do; judged down to the posts' shafts).
+        - Vermilion's two dock lights: a turned tower (`lathe_fit`, 10 rings) on a box plinth, as Slateport's stone
+          lantern is turned; the plinth's top laid from a band of the texture under the tower (no tower colour on
+          it). Each cell on its own ground as a prop stands (spec "at" + "quads": the sea animates round it in its
+          own lighter shades, the pier's edge stays) - a ground patch would have been a still picture of the sea.
+        - Indigo's stairs: the walls down both sides 11 high (their fronts at Route 23's rows 21-31), across the
+          Indigo/Route 23 seam (`kanto_indigo_stairs` on Indigo, `kanto_indigo_stairs_end` on Route 23, whose
+          texture holds Indigo's last 11 rows of the walls' tops: its walls reach back over the seam - checked
+          against Indigo's drawing, 352 of 352 pixels); the four pillars 22 high on the walls; the two arches on the
+          pillars' caps 33 up, walked under, their openings the drawing's own; the small statues on the walls' south
+          ends turned as the big ones. The walls' tops under the pillars and statues laid from a band of their own.
+        Asked the owner: Route 23's gate walls (grey, orange pillars, by the water) are flat in 3D (the relief
+        reads them as level ground) - stand them too? Hoenn has nothing like them.
         Left: Nugget Bridge's walkway (Cerulean 21-25 x 0-4, Route 24 9-13 x 17-39): drawn raised a level with steps
-        at the Cerulean end, walked at the ground's level (elevation 3, its side beams blocked) - the owner to say:
-        its beams stood up as railings (Rustboro's/Lilycove's), or the deck raised like Route 110's cycling road. And
-        what Emerald 3DS has no model for - Indigo's and Route 23's statues, Vermilion's dock lights and gate,
-        Indigo's stair pillars: the owner to say. (Cerulean's "lamp post" at 41,11, listed here first, is the top post
-        of a fence down a column - 0x0EF over 0x0F4 - which kanto_fence_column stands already.)
+        at the Cerulean end, walked at the ground's level (elevation 3, its side beams blocked) - **owner
+        2026-12-10: "Raise the whole deck"**, as Route 110's cycling road (`voxel_bridge`, the deck table lifting
+        walkers). The fountain jets - **owner: "Make them move"** (the PC renderer to redraw live texels, Rustboro's
+        too). (Cerulean's "lamp post" at 41,11, first on the no-reference list, is the top post of a fence down a
+        column - 0x0EF over 0x0F4 - which kanto_fence_column stands already.)
         **Signs (2026-12-09, fixed):** `pc_data/voxel/signposts.bin` (the signs the game stands as cards; Nov 13)
         was made when layouts.json numbered Kanto's layouts otherwise: its 250 Kanto records stood other maps' signs
         on wrong maps (27 on Route 23, which has one sign; 8 in Seafoam B3F; cells in Cinnabar Lab's rooms, Silph
