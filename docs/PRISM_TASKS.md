@@ -791,3 +791,6 @@ test plans and notes, unsaved code changes. Start with its README.md.
 - 2026-12-10 07:23 (day-43 boxes): back_arms.py draws the arm pieces in front of the body (their tops in the
   shoulder, as Calem's arm comes out of his), not behind; the body's side for placing them now skips hair and the
   outlines next to it (Rosa's arm was placed on her twin tail, now at her shoulder: X 6 -> 16).
+- 2026-12-10 07:32: day-44 review - the back-picture arms are approved ("These look good now."). No boxes left open
+  from days 39-44 (popup with names, Color 1/2 on every outfit, Calem/Serena field move, Serena's back hair, arms on
+  Hilbert/Hilda/Nate/Rosa's pose 1, those four start battles standing).

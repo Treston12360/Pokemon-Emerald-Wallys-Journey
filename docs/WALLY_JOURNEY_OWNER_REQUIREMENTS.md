@@ -2627,3 +2627,4 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
 - 2026-12-10 07:23 (Project Prism) Brennan, day-43 review: "Look at the other outfits to match how the arms are
   supposed to be placed." Boxes on pose 1: Hilbert and Hilda "The arm is behind the shirt. Needs to be in the pocket
   where the shoulder would be."; Rosa "Arm is off of body needs to be in the arm socket to look normal".
+- 2026-12-10 07:32 (Project Prism) Brennan, day-44 review (back-picture arms in the shoulder): "These look good now."
