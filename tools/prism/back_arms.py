@@ -18,11 +18,14 @@ graphics/prism/sources/back_sheets/.
   an upper-arm piece and a forearm-with-fist piece; Nate and Rosa: one whole hanging arm.
 - Where they go: Tebited15's Calem is Hilbert's standing pose with that arm put together, so Hilbert's pieces were
   fitted to Calem's arm (shape and outline): the upper arm's top row 3 rows under the shoulder (the first body row
-  below the hair: row 48 on all four), its top right corner on the body's side, under it (the pieces' open, unoutlined ends go under the
-  body); the forearm's top row on the upper arm's bottom row, its top right corner one pixel left of the upper arm's
-  bottom right. The same rules put the other three's pieces on.
-- Behind the body (only on empty pixels); Rosa's in front of her twin tails (her arm hangs at her side, the tails
-  hang behind it), all but its open top end.
+  below the hair: row 48 on all four), its top right corner on the body's side; the forearm's top row on the upper
+  arm's bottom row, its top right corner one pixel left of the upper arm's bottom right. The same rules put the
+  other three's pieces on.
+- In front of the body, so the upper arm's top sits in the shoulder (Brennan 2026-12-10 07:23, day-43 boxes on
+  Hilbert's and Hilda's shoulders: "The arm is behind the shirt. Needs to be in the pocket where the shoulder would
+  be."; on Rosa's: "Arm is off of body needs to be in the arm socket to look normal"; "Look at the other outfits to
+  match how the arms are supposed to be placed" - Calem's arm comes out of his shoulder, in front). Rosa's is in
+  front of her twin tails too.
 - Calem: the white closed in between his arm and his body was the sheet's background - see-through.
 - A piece's pixels left of the frame's left edge are cut off, as the sheets' own poses are (Hilbert's forearm by 2
   columns, Nate's arm by 1).
@@ -61,7 +64,6 @@ ARMS = {
     'nate': ('b2w2_trainers_back_redblueyellow.png', 0, 0, 2, [2], ()),
     'rosa': ('b2w2_trainers_back_redblueyellow.png', 1, 0, 2, [2], ('403030', '282020', '584040', '302020')),
 }
-OPEN_END = 6         # a piece's open top rows (no outline - they go under the shoulder): never in front
 ARM_TOP = 51         # the upper arm's top row: 3 below the shoulder, the first body row under the hair - row 48 on all
                      # four pictures (Hilbert's pieces fitted to Calem's arm: top at 51)
 
@@ -106,9 +108,14 @@ def bottom_right(a):
             return y, int(xs.max())
 
 
-def side(f, y, front):
+def side(f, y, hair):
+    """the body's left side on row y: its first pixel that is neither hair nor dark (an outline), and the outline
+    just left of it (Rosa: past her twin tail, which hangs apart from her body)"""
     for x in range(f.shape[1]):
-        if f[y, x, 3] and tuple(f[y, x, :3]) not in front:
+        c = tuple(int(v) for v in f[y, x, :3])
+        if f[y, x, 3] and c not in hair and max(c) >= 64:
+            while x > 0 and f[y, x - 1, 3] and max(f[y, x - 1, :3]) < 64:
+                x -= 1
             return x
 
 
@@ -119,9 +126,7 @@ def put(out, a, X, Y, front):
     for (y, x) in zip(*np.nonzero(m)):
         yy, xx = y + Y, x + X
         if 0 <= yy < H and 0 <= xx < W:
-            if out[yy, xx, 3] and (y < OPEN_END or tuple(out[yy, xx, :3]) not in front):
-                continue                    # behind the body (its open top end behind everything)
-            out[yy, xx] = a[y, x]
+            out[yy, xx] = a[y, x]           # in front of the body: its top in the shoulder (day-43 boxes)
             n += 1
     return n
 

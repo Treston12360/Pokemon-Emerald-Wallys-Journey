@@ -2624,3 +2624,6 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   now, so overlook the GitHub for new info that you didn't have before And overlook the review." Day-42 review:
   question 1 (start Hilbert/Hilda/Nate/Rosa standing once the arms are right) "A", "The arms are still wrong.";
   question 2 (the sheets) "C" - "Re look through the GitHub"; done items "These are good."
+- 2026-12-10 07:23 (Project Prism) Brennan, day-43 review: "Look at the other outfits to match how the arms are
+  supposed to be placed." Boxes on pose 1: Hilbert and Hilda "The arm is behind the shirt. Needs to be in the pocket
+  where the shoulder would be."; Rosa "Arm is off of body needs to be in the arm socket to look normal".

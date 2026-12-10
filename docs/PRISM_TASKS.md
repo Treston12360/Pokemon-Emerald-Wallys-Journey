@@ -788,3 +788,6 @@ test plans and notes, unsaved code changes. Start with its README.md.
   top. Calem keeps his see-through gap (his artist's arm). **Start standing** (day-42 "A"): prism_bw.c PlayerBack no
   longer moves Hilbert/Hilda/Nate/Rosa to pose 2. Tests tools/prism/tests/t_d43_back_<outfit>.txt (slide-in every 4
   frames).
+- 2026-12-10 07:23 (day-43 boxes): back_arms.py draws the arm pieces in front of the body (their tops in the
+  shoulder, as Calem's arm comes out of his), not behind; the body's side for placing them now skips hair and the
+  outlines next to it (Rosa's arm was placed on her twin tail, now at her shoulder: X 6 -> 16).
