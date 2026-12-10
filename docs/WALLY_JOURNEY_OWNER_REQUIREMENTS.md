@@ -703,3 +703,14 @@ These are **wishlist items, not claims of implementation**. Adapt the design pri
   half; shown with the catch that you walk on the stool squares, so a stool shows at your feet): **"All three as
   shown"**. Kanto's cave walls: **"Like Meteor Falls"** - the cave's rock read as a mountain, with the reader
   used for Kanto's outdoor mountains (as Emerald 3DS reads Meteor Falls' first room), after the outdoor mountains.
+  **Correction (Claude, told the owner 2026-12-09):** the part in brackets was wrong - Emerald 3DS did not read
+  Meteor Falls 1F_1R or Rusturf Tunnel with the mountain reader; their heights were typed in by hand
+  (`assets/voxel/relief_fixes.json`: "cells" for every lifted cell, "drawn", edge fills / a belt). The owner
+  picked on the wrong facts, so ask him again (hand heights like the reference, or the reader) before caves.
+- 2026-12-09 (owner, from a picture of Route 4 in 3D): "the pc is flat" - Kanto's buildings outside must stand in
+  3D (they never had: see KANTO_TASKS K7). Then **"Get all towns done"**, and from a picture of Pallet with box
+  buildings: **"the roofs messed up, the fences and mailbox are flat when they should be 3d"** - every town's
+  buildings modelled as Emerald 3DS models Hoenn's (its own builders, roofs as drawn), fences and mailboxes
+  standing. Asked how Kanto's mountain edges should meet the map's edge: **"Check how we did that shizzle in the
+  hoenizzle"** - do it the way Emerald 3DS does it in Hoenn (pictures of that shown; his pick between the Hoenn way
+  and flush still open).
