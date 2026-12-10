@@ -3034,6 +3034,28 @@ def _stamp(px, tpl, x0, y0):
                 put(px, x0 + i, y0 + j, CAM_COL[ch])
 
 
+# day 34 box "his arm needs to be up like hes holding it." (from the side): his hand under the camera's front, the
+# arm (magenta sleeve) going back and down to his shoulder; the hand that hung at his side is gone
+ARM_W = [".KOOK.....",
+         ".KFOLK....",
+         "..KLLMK...",
+         "...KLLMMK.",
+         "....KKLMMK"]
+ARM_COL = {'K': '#000000', 'O': '#F8D0B8', 'F': '#D89870', 'L': '#D573A4', 'M': '#A44173'}
+
+
+def raise_arm_w(px, fx, y0, split):
+    skin = {hexc('#F8D0B8'), hexc('#D89870'), hexc('#784040')}
+    for y in range(y0 + 4, 31):                              # the old hand at his side: shirt now
+        for x in range(32):
+            if px[x, y][3] and px[x, y][:3] in skin:
+                put(px, x, y, '#A44173')
+    for j, row in enumerate(ARM_W):
+        for i, ch in enumerate(row):
+            if ch != '.':
+                put(px, fx + i, y0 + j, ARM_COL[ch])
+
+
 def camera_like_original(frames):
     for i, f in enumerate(frames):
         d = DIRS[i]
@@ -3053,14 +3075,17 @@ def camera_like_original(frames):
                 put(px, cx + 10, y, '#000000')
         elif d == 1:
             ty = capb + 1
-            _stamp(px, CAM_N, cx - 5, ty)
-            for x in list(range(x0 - 2, cx - 5)) + list(range(cx + 5, x1 + 3)):    # the rod across, past his head
+            # day 34 box "camera is too in the middle of his head": from behind it sits on his left shoulder - the left
+            # of the picture, as it is on the right of the picture from the front - not in the middle of his head
+            for x in range(x0 - 2, x1 + 3):                  # the rod across, past his head
                 put(px, x, ty, '#000000')
+            _stamp(px, CAM_N, x0 - 2, ty + 1)
         else:
             y = capb + 2
             xs = [x for x in range(32) if px[x, y][3]]
             front = xs[0] if xs else x0
             _stamp(px, CAM_W, front - 3, capb - 1)        # over his eyes, his mouth and chin showing under it
+            raise_arm_w(px, front - 3, capb - 1 + len(CAM_W), split)
     return frames
 
 

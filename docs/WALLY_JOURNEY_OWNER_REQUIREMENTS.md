@@ -2578,3 +2578,6 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   PurpleZaffre sets he picked on day 10).
 - 2026-12-09 17:14 (Project Prism) Brennan, day-33 review: "Overlook". Question 1 "C" (redo only the ones he boxes; the
   other 10 of the audit list stay). Boxed Cameraman: "Try fixing this and making the camera like the original sprite."
+- 2026-12-09 19:09 (Project Prism) Brennan, day-34 review: "overlook". Cameraman boxes: from behind "camera is too in
+  the middle of his head"; from the side "his arm needs to be up like hes holding it."; note "i like the size of the
+  camera but needs fixed."

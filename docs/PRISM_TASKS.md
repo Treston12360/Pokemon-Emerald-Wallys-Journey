@@ -700,3 +700,7 @@ own Gen 4/5-style art), asked whether the back pictures stay Showdown's (picture
   brim, rod stubs; CAM_N grey/white back on his neck, rod across; CAM_W over his eyes, viewfinder at the back), and
   today's colours (slate cap, dark grey hair, magenta shirt with white, slate trousers). Test tools/prism/tests/t_d33.txt
   (Slateport, flag 835 cleared so Gabby and Ty show).
+- 2026-12-09 round (day-34 boxes): Cameraman from behind - CAM_N moved onto his left shoulder (left of the picture,
+  same shoulder as the right of the picture from the front), rod still across; from the side - raise_arm_w: hand under
+  the camera's front, magenta sleeve back down to his shoulder (ARM_W), the hanging hand painted out. Camera size kept.
+  Test t_d33.txt.
