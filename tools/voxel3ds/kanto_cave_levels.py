@@ -652,6 +652,22 @@ class Room:
                     votes = collections.Counter(dist.get(c, top) for c in self.cells[r])
                     self.level[r] = votes.most_common(1)[0][0]
                     spread(r)
+        # a side strip lower than both its sides (the rock round it rose from a face's foot under it - Ruby Path
+        # B5F's walls stepping in, the Ember Spa's terraces): a step over its lower side, as a strip between the two
+        # is (it falls from there to that side), never over its higher one
+        for r in range(n):
+            cells = self.cells[r]
+            if self.level[r] is None or any(self.roles[y][x] != "s" for (x, y) in cells):
+                continue
+            lows, highs = [], []
+            for (x, y) in cells:
+                w, e = self.side_level(x - 1, y), self.side_level(x + 1, y)
+                if w is not None and e is not None and self.level[r] < min(w, e):
+                    lows.append(min(w, e))
+                    highs.append(max(w, e))
+            # (most of its cells so: its end beside a face's corner does not count against it)
+            if lows and 2 * len(lows) > len(cells):
+                self.level[r] = min(min(lows) + 16, min(highs))
 
     def sample(self, r):
         cells = sorted(self.cells[r], key=lambda c: (c[1], c[0]))
