@@ -154,8 +154,9 @@ anything until we have a finished product"
   ready for the main build"): swimming female triathlete, cool couple, copycat, acro bike, watering, Ethan/Lyra field
   move, Red/Leaf/Florian/Juliana full sets, Archie/Steven side-frame credits.
 - [x] **P7 Full check** (every species in battle, menus, summary, Pokédex, followers; 1080p/1440p/4K), Brennan's OK,
-  then merge into `polish` and publish. Merged into `polish` 2026-12-11 (his day-56 answer "A"); publishing (a
-  release) not done yet - waits for him.
+  then merge into `polish` and publish. Merged into `polish` 2026-12-11 (his day-56 answer "A"); **published
+  2026-12-11** as GitHub release v0.12.14 (build 7256ac9743c4; Brennan 10:05: "If everything is good publish to the
+  main game").
 
 ## P0 findings (2026-11-29, measured in the Windows game under Wine, 1920x1080, Brennan's settings)
 - **Battles (2D and 3D):** the Pokémon are the game's own 2D battle picture (GBA 240x160), drawn over the 3D scenery

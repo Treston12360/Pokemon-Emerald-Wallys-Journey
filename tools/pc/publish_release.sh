@@ -15,10 +15,21 @@ printf '{"tag": "%s", "title": "Wally'"'"'s Journey %s", "target": "%s"}\n' "$TA
 WF=$(git hash-object -w tools/pc/release/publish-release.yml)
 WFT=$(printf '100644 blob %s\tpublish-release.yml\n' "$WF" | git mktree)
 GHT=$(printf '040000 tree %s\tworkflows\n' "$WFT" | git mktree)
+# A zip over 95 MB goes in parts (GitHub takes no file over 100 MB in a push; the run joins them again) - the
+# Project Prism pictures made the game's zip about 190 MB (2026-12-11)
+PARTS=""
+if [ "$(stat -c %s "$ZIP")" -gt 99614720 ]; then
+    split -b 95m -d -a 3 "$ZIP" "$TMP/$(basename "$ZIP")."
+    for p in "$TMP/$(basename "$ZIP")".[0-9][0-9][0-9]; do
+        PARTS="$PARTS$(printf '100644 blob %s\t%s\n' "$(git hash-object -w "$p")" "$(basename "$p")")
+"
+    done
+fi
 ROOT=$( { printf '040000 tree %s\t.github\n' "$GHT"
-          printf '100644 blob %s\t%s\n' "$(git hash-object -w "$ZIP")" "$(basename "$ZIP")"
+          if [ -n "$PARTS" ]; then printf '%s' "$PARTS"; else
+          printf '100644 blob %s\t%s\n' "$(git hash-object -w "$ZIP")" "$(basename "$ZIP")"; fi
           printf '100644 blob %s\tnotes.md\n' "$(git hash-object -w "$NOTES")"
           printf '100644 blob %s\trelease.json\n' "$(git hash-object -w "$TMP/release.json")"; } | git mktree)
-C=$(printf 'Release %s (build %s) - published by GitHub Actions, then this branch is deleted\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_014PwRDjXGcLJqqHGfgN6Bdc\n' "$TAG" "$BUILD" | git commit-tree "$ROOT")
+C=$(printf 'Release %s (build %s) - published by GitHub Actions, then this branch is deleted\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_014PwRDkMZE3zsBqqP3kj6nL\n' "$TAG" "$BUILD" | git commit-tree "$ROOT")
 git push origin "$C:refs/heads/release/$TAG"
 echo "pushed release/$TAG ($C) - the release appears in a minute: gh api repos/OWNER/REPO/releases/tags/$TAG"

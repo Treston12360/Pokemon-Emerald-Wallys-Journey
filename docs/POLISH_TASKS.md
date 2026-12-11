@@ -1348,3 +1348,12 @@ make it to where if you go all the way to the top and hit up one more time itll 
   WJPC_BELT_PLACEMENTS_OFF), voxel_mesh_builder.c FlatCellCorner / flat fills by the belt's sea (WJPC_FLAT_SEA_SIDE_OLD),
   EmitFeeder (WJPC_FEEDER_FLAT); re-run tools/voxel3ds/skypillar_sea_relief.py and skypillar_rocks.py after
   regenerating relief.bin / buildings.bin.
+- [x] **v0.12.14: Project Prism** (Brennan 2026-12-11 09:14 day-56 answer "A": merge Prism into polish; 10:05: "If
+  everything is good publish to the main game") - origin/prism merged into polish (7256ac97, no conflicts; the work
+  machine archive stays on prism). Options > Pokemon Sprites > Black-White: animated Black-White style battle sprites
+  for every Pokemon and form, their cries, trainer/player/outfit sprites. Checked: battles with it on and off, a double
+  battle, the 3D overworld on and off, the release exe. The zip is 194 MB (build/prism/gen5 171 MB + cries), over
+  GitHub's 100 MB push limit: tools/pc/publish_release.sh now pushes a zip over 95 MB in parts and the workflow
+  (tools/pc/release/publish-release.yml) joins them. **Published 2026-12-11** as GitHub release v0.12.14 (build
+  7256ac9743c4). Affects / don't revert: the Prism files (docs/TASKS.md PRISM entry); a package needs build/prism/gen5
+  and build/prism/cries (tools/prism/bw_fetch.sh, cries_fetch.sh) or the option shows the game's own sprites.

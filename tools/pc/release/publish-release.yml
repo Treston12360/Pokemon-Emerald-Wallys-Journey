@@ -23,6 +23,8 @@ jobs:
           TAG=$(python3 -c "import json; print(json.load(open('release.json'))['tag'])")
           TITLE=$(python3 -c "import json; print(json.load(open('release.json'))['title'])")
           TARGET=$(python3 -c "import json; print(json.load(open('release.json'))['target'])")
+          # a big zip comes in parts NAME.zip.000, .001 ... (tools/pc/publish_release.sh): join them
+          for first in *.zip.000; do [ -e "$first" ] && cat "${first%.000}".[0-9][0-9][0-9] > "${first%.000}"; done
           ZIP=$(ls *.zip | head -1)
           test -n "$ZIP"
           gh release create "$TAG" "$ZIP" --repo "$GITHUB_REPOSITORY" --target "$TARGET" --title "$TITLE" --notes-file notes.md --latest
