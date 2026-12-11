@@ -908,3 +908,6 @@ test plans and notes, unsaved code changes. Start with its README.md.
   the back's size is now also times (real height / 1.4 m) ^ PRISM_BACK_HPOW 0.25, kept between 0.75 and 1.25
   (gSpeciesInfo height; Tauros, 1.4 m, keeps the size he liked; test aid WJPC_PRISM_HPOW in hundredths; 0 / 25 / 60
   in the day-55 review). Double battles: only made smaller by it (the day-49 layout stays).
+- 2026-12-11 09:11 (day-55 answer "B", "All These look good", no boxes): PRISM_BACK_HPOW 0.25 stays. Nothing left
+  open on the battle backs. Next: his OK to merge prism into polish (asked again in the day-56 review; the day-50
+  question was never answered). prism is 115 commits ahead of polish, polish 3 ahead of prism.

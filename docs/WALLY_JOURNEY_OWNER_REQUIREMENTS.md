@@ -2691,3 +2691,5 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   down up to 20; question 2 "B" - every back 8 lower. Fixes: "These are good". Battle check: "Some of the first
   evolution pokemon are a little big. Like trapinch and Aron they just need to be a little smaller but still lowered
   so they aren't so high up". Boxes: Trapinch and Aron backs "Too big. Needs to be smaller"; Electivire back "Too small".
+- 2026-12-11 09:11 (Project Prism) Brennan: "Overlook review" Day-55 review: question 1 "B" - the back's size counts
+  the real height some ((height / 1.4 m) ^ 0.25). Battle check: "All These look good". No red boxes.
