@@ -502,6 +502,36 @@ const u8 gInitialMovementTypeFacingDirections[NUM_MOVEMENT_TYPES] = {
 #ifdef PORTABLE
 #include "data/object_events/prism_ow_gfx.h" // Project Prism P5: Black-White overworld outfits (Prism_OwGfxInfo)
 #include "data/object_events/prism_people_gfx.h" // Project Prism P5: other people as B2W2 look-alikes (Prism_PeopleGfxInfo)
+#include "platform/prism_bw.h"
+#include "battle_setup.h"
+#include "constants/script_commands.h"
+STATIC_ASSERT(PRISM_GFX_BUG_MANIAC > OBJ_EVENT_GFX_VAR_F && PRISM_GFX_COLLECTOR < 0xE00, PrismGfxIdsFree);
+
+// Project Prism (Change 2 answer 2 "C"): a Bug Maniac's or Collector's own graphics info - the Maniac's, copied once, so
+// prism_people_gfx.h can give them their own Black-White sprite
+static const struct ObjectEventGraphicsInfo *PrismOwnCopy(u16 graphicsId)
+{
+    struct ObjectEventGraphicsInfo *copy = graphicsId == PRISM_GFX_BUG_MANIAC ? &sPrismOwn_BugManiac : &sPrismOwn_Collector;
+    if (copy->images == NULL)
+        *copy = *gObjectEventGraphicsInfoPointers[OBJ_EVENT_GFX_MANIAC];
+    return copy;
+}
+
+// ... and which trainers they are: one standing as the Maniac whose script starts their battle, by trainer class
+u16 Prism_TrainerGfx(u16 graphicsId, const u8 *script)
+{
+    if (graphicsId != OBJ_EVENT_GFX_MANIAC || script == NULL || script[0] != SCR_OP_TRAINERBATTLE)
+        return graphicsId;
+    switch (GetTrainerClassFromId(((const TrainerBattleParameter *)(script + TRAINERBATTLE_OPCODE_OFFSET))->params.opponentA))
+    {
+    case TRAINER_CLASS_BUG_MANIAC:
+        return PRISM_GFX_BUG_MANIAC;
+    case TRAINER_CLASS_COLLECTOR:
+        return PRISM_GFX_COLLECTOR;
+    default:
+        return graphicsId;
+    }
+}
 #endif
 
 const struct ObjectEventGraphicsInfo *WJ_GetOutfitGfxInfo(u32 outfit, u32 slot)
@@ -1633,6 +1663,9 @@ static u8 InitObjectEventStateFromTemplate(const struct ObjectEventTemplate *tem
     objectEvent->active = TRUE;
     objectEvent->triggerGroundEffectsOnMove = TRUE;
     objectEvent->graphicsId = template->graphicsId;
+#ifdef PORTABLE
+    objectEvent->graphicsId = Prism_TrainerGfx(objectEvent->graphicsId, template->script); // Project Prism
+#endif
     SetObjectEventDynamicGraphicsId(objectEvent);
     if (IS_OW_MON_OBJ(objectEvent))
     {
@@ -1919,6 +1952,9 @@ u8 TrySpawnObjectEventTemplate(const struct ObjectEventTemplate *objectEventTemp
     const struct SubspriteTable *subspriteTables = NULL;
     const struct ObjectEventTemplate objectEventTemplateLocal = TryGetObjectEventTemplateForOWE(objectEventTemplate);
     u16 graphicsId = objectEventTemplateLocal.graphicsId;
+#ifdef PORTABLE
+    graphicsId = Prism_TrainerGfx(graphicsId, objectEventTemplateLocal.script); // Project Prism: the sprite as the object
+#endif
 
     if (WallyJourney_IsNpcAway(objectEventTemplate))
         return OBJECT_EVENTS_COUNT; // Wally's Journey: gone home / sheltering
@@ -3236,6 +3272,15 @@ const struct ObjectEventGraphicsInfo *GetObjectEventGraphicsInfo(u16 graphicsId)
 {
     if (graphicsId >= OBJ_EVENT_GFX_VARS && graphicsId <= OBJ_EVENT_GFX_VAR_F)
         graphicsId = VarGetObjectEventGraphicsId(graphicsId - OBJ_EVENT_GFX_VARS);
+
+#ifdef PORTABLE
+    // Project Prism: a Bug Maniac or Collector - their own Black-White sprite, else Emerald's Maniac
+    if (graphicsId == PRISM_GFX_BUG_MANIAC || graphicsId == PRISM_GFX_COLLECTOR)
+    {
+        const struct ObjectEventGraphicsInfo *bw = Prism_PeopleGfxInfo(PrismOwnCopy(graphicsId));
+        return bw != NULL ? bw : gObjectEventGraphicsInfoPointers[OBJ_EVENT_GFX_MANIAC];
+    }
+#endif
 
     if (graphicsId == OBJ_EVENT_GFX_BARD)
     {

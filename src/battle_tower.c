@@ -40,6 +40,9 @@
 #include "constants/frontier_util.h"
 #include "constants/items.h"
 #include "constants/trainers.h"
+#ifdef PORTABLE
+#include "platform/prism_bw.h" // Project Prism: PRISM_GFX_BUG_MANIAC, PRISM_GFX_COLLECTOR
+#endif
 #include "constants/event_objects.h"
 #include "constants/moves.h"
 #include "test/battle.h"
@@ -84,7 +87,11 @@ const struct FacilityClass gTowerMaleFacilityClasses[FACILITY_CLASSES_MALE] =
     {FACILITY_CLASS_GUITARIST, OBJ_EVENT_GFX_MAN_5},
     {FACILITY_CLASS_KINDLER, OBJ_EVENT_GFX_MAN_5},
     {FACILITY_CLASS_CAMPER, OBJ_EVENT_GFX_CAMPER},
+#ifdef PORTABLE
+    {FACILITY_CLASS_BUG_MANIAC, PRISM_GFX_BUG_MANIAC}, // Project Prism: their own Black-White sprite (Emerald's Maniac with it off)
+#else
     {FACILITY_CLASS_BUG_MANIAC, OBJ_EVENT_GFX_MANIAC},
+#endif
     {FACILITY_CLASS_PSYCHIC_M, OBJ_EVENT_GFX_PSYCHIC_M},
     {FACILITY_CLASS_GENTLEMAN, OBJ_EVENT_GFX_GENTLEMAN},
     {FACILITY_CLASS_SCHOOL_KID_M, OBJ_EVENT_GFX_SCHOOL_KID_M},
@@ -99,7 +106,11 @@ const struct FacilityClass gTowerMaleFacilityClasses[FACILITY_CLASSES_MALE] =
     {FACILITY_CLASS_BIRD_KEEPER, OBJ_EVENT_GFX_MAN_5},
     {FACILITY_CLASS_NINJA_BOY, OBJ_EVENT_GFX_NINJA_BOY},
     {FACILITY_CLASS_SAILOR, OBJ_EVENT_GFX_SAILOR},
+#ifdef PORTABLE
+    {FACILITY_CLASS_COLLECTOR, PRISM_GFX_COLLECTOR}, // Project Prism: their own Black-White sprite (Emerald's Maniac with it off)
+#else
     {FACILITY_CLASS_COLLECTOR, OBJ_EVENT_GFX_MANIAC},
+#endif
     {FACILITY_CLASS_PKMN_BREEDER_M, OBJ_EVENT_GFX_MAN_4},
     {FACILITY_CLASS_PKMN_RANGER_M, OBJ_EVENT_GFX_CAMPER},
     {FACILITY_CLASS_BUG_CATCHER, OBJ_EVENT_GFX_BUG_CATCHER},

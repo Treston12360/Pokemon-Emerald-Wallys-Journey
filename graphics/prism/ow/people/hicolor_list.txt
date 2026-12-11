@@ -179,6 +179,8 @@ graphics/prism/ow/people/Koga.png graphics/prism/ow/game/people/Koga.png graphic
 graphics/prism/ow/people/Bruno.png graphics/prism/ow/game/people/Bruno.png graphics/object_events/palettes/npc_white.pal
 graphics/prism/ow/people/Daisy.png graphics/prism/ow/game/people/Daisy.png graphics/object_events/palettes/npc_green.pal
 graphics/prism/ow/people/GBAKid.png graphics/prism/ow/game/people/GBAKid.png graphics/object_events/palettes/npc_pink.pal
+graphics/prism/ow/people/BugManiac.png graphics/prism/ow/game/people/BugManiac.png graphics/object_events/palettes/npc_4.pal
+graphics/prism/ow/people/Collector.png graphics/prism/ow/game/people/Collector.png graphics/object_events/palettes/npc_4.pal
 graphics/prism/ow/people/Tucker.png graphics/prism/ow/game/people/Tucker.png graphics/object_events/palettes/npc_1.pal
 graphics/prism/ow/people/Greta.png graphics/prism/ow/game/people/Greta.png graphics/object_events/palettes/npc_1.pal
 graphics/prism/ow/people/Spenser.png graphics/prism/ow/game/people/Spenser.png graphics/object_events/palettes/npc_1.pal

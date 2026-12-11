@@ -24,6 +24,7 @@
 #include "constants/berry.h"
 #include "palette.h"
 #include "constants/event_object_movement.h"
+#include "platform/prism_bw.h" /* Project Prism: Prism_TrainerGfx */
 #include "gba/io_reg.h"
 #include "port_platform.h"
 #include "3ds_log.h"
@@ -2614,7 +2615,8 @@ static unsigned GatherStandIns(const VoxelCamera *camera, uint16_t *atlas, bool 
                 continue;
             info = WideView_DisguiseInfo(t); /* POL-4: a hidden ninja is its disguise */
             if (info == NULL)
-                info = GetObjectEventGraphicsInfo(t->graphicsId);
+                info = GetObjectEventGraphicsInfo(Prism_TrainerGfx(t->graphicsId, t->script)); /* Project Prism: a
+                Bug Maniac's or Collector's own sprite, as when the map is loaded */
             if (info == NULL || info->images == NULL || info->compressed)
                 continue;
             pal = WideView_GhostPalette(info->paletteTag);

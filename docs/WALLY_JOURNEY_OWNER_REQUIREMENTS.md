@@ -2710,3 +2710,10 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   "Emerald" so we know that the basic is that." + box on Speed: "All these and other toggle settings that doesn't have
   to do with speed can go into the looks category."; f3 "The before/after didn't change what nurse job looked like on
   her height. She still looks the same height wise." (Review page "Project Prism - Change 2".)
+- 2026-12-11 16:39 (Project Prism - Change 2 review): q1 "A" (Nurse Joy 24 px); q2 "C" ("i will attach the ones for
+  which") with two sheets: "first picture, the Colectors / second picture, Bug Maniacs" (brawlzilla's, DeviantArt
+  525697540 and 525681624); f1 "good for now, may change something if i see something else in game."; f2 "this is
+  good"; f3 "all good"; f4 "looks good". 16:56: "ive noticed on all your pictures you look at around the region doesnt
+  show the full backgrounds, make sure youre loading the full map so that all pictures are accurate on how the area
+  looks with the background and all." 17:02: "the whole map needs to be shown whenever going to each area, this helps me
+  see whats wrong with the backgrounds or surrounding areas" (see tools/qa/README.md, "Pictures for Brennan").

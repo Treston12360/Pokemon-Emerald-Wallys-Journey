@@ -358,6 +358,10 @@ static const u32 sPrismPeoplePic_Daisy[] = INCGFX_U32("graphics/prism/ow/game/pe
 static const struct SpriteFrameImage sPrismPeopleTable_Daisy[] = {overworld_ascending_frames(sPrismPeoplePic_Daisy, 4, 4)};
 static const u32 sPrismPeoplePic_GBAKid[] = INCGFX_U32("graphics/prism/ow/game/people/GBAKid.png", ".4bpp", "-mwidth 4 -mheight 4");
 static const struct SpriteFrameImage sPrismPeopleTable_GBAKid[] = {overworld_ascending_frames(sPrismPeoplePic_GBAKid, 4, 4)};
+static const u32 sPrismPeoplePic_BugManiac[] = INCGFX_U32("graphics/prism/ow/game/people/BugManiac.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_BugManiac[] = {overworld_ascending_frames(sPrismPeoplePic_BugManiac, 4, 4)};
+static const u32 sPrismPeoplePic_Collector[] = INCGFX_U32("graphics/prism/ow/game/people/Collector.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_Collector[] = {overworld_ascending_frames(sPrismPeoplePic_Collector, 4, 4)};
 static const u32 sPrismPeoplePic_Tucker[] = INCGFX_U32("graphics/prism/ow/game/people/Tucker.png", ".4bpp", "-mwidth 4 -mheight 4");
 static const struct SpriteFrameImage sPrismPeopleTable_Tucker[] = {overworld_ascending_frames(sPrismPeoplePic_Tucker, 4, 4)};
 static const u32 sPrismPeoplePic_Greta[] = INCGFX_U32("graphics/prism/ow/game/people/Greta.png", ".4bpp", "-mwidth 4 -mheight 4");
@@ -483,6 +487,11 @@ struct PrismPeopleSet
     bool8 big; // 64x64 frames (taller sheets drawn at their own size)
     u16 map0, map1; // only on these maps (0xFFFF: everywhere)
 };
+
+// people Emerald has no sprite of their own for (OWN_COPY): a copy of the person whose sprite they share, filled
+// by src/event_object_movement.c (PrismOwnCopy) before it is looked up
+static struct ObjectEventGraphicsInfo sPrismOwn_BugManiac;
+static struct ObjectEventGraphicsInfo sPrismOwn_Collector;
 
 static const struct PrismPeopleSet sPrismPeople[] = {
     {&gObjectEventGraphicsInfo_Woman4, sPrismPeopleTable_RivalMom, NULL, FALSE, MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_1F, MAP_LITTLEROOT_TOWN_MAYS_HOUSE_1F},
@@ -662,6 +671,8 @@ static const struct PrismPeopleSet sPrismPeople[] = {
     {&gObjectEventGraphicsInfo_Bruno, sPrismPeopleTable_Bruno, NULL, FALSE, 0xFFFF, 0xFFFF},
     {&gObjectEventGraphicsInfo_Daisy, sPrismPeopleTable_Daisy, NULL, FALSE, 0xFFFF, 0xFFFF},
     {&gObjectEventGraphicsInfo_GBAKid, sPrismPeopleTable_GBAKid, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&sPrismOwn_BugManiac, sPrismPeopleTable_BugManiac, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&sPrismOwn_Collector, sPrismPeopleTable_Collector, NULL, FALSE, 0xFFFF, 0xFFFF},
     {&gObjectEventGraphicsInfo_Tucker, sPrismPeopleTable_Tucker, NULL, FALSE, 0xFFFF, 0xFFFF},
     {&gObjectEventGraphicsInfo_Greta, sPrismPeopleTable_Greta, NULL, FALSE, 0xFFFF, 0xFFFF},
     {&gObjectEventGraphicsInfo_Spenser, sPrismPeopleTable_Spenser, NULL, FALSE, 0xFFFF, 0xFFFF},

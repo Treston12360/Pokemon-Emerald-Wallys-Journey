@@ -941,3 +941,17 @@ test plans and notes, unsaved code changes. Start with its README.md.
 - [x] Nurse Joy: Change 1's picture never reached the game - build/assets/... converted copies are not remade by
   Makefile.pc (docs/KANTO_TASKS.md). people_ow.py now remakes them with gbagfx; every Prism asset checked by content:
   only Nurse, NurseFrlg, Maniac, PokeManiacFrlg were stale. Nurse now 24 px (NurseFrlg 23); question: 24 / 22 / 20.
+
+## Project Prism - Change 3 (2026-12-11 16:39 answers; review page 0ad367fb-5640-431c-8402-04248d02dbc9)
+- [x] Bug Maniacs and Collectors get their own Black-White sprites (brawlzilla's, his sheets in
+  graphics/prism/sources/sheets/18_From_Brennan_day58); Poke Maniacs keep his costume. Emerald shares one Maniac sprite,
+  so Prism gives those trainers its own graphics ids PRISM_GFX_BUG_MANIAC 0xD00 / PRISM_GFX_COLLECTOR 0xD01 (above the
+  OBJ_EVENT_GFX_VAR ids, below Tandem's 0xE00; include/constants/event_objects.h untouched - ARIA's claim):
+  event_object_movement.c Prism_TrainerGfx (by trainer class, at spawn and when the sprite is made), the 3D stand-ins
+  (voxel_entities.c), battle_tower.c facility classes (Frontier, Trainer Hill, apprentices; apprentice.c and
+  frontier_util.c gfx locals u8 -> u16). With Black-White off they are Emerald's Maniac.
+- [x] tools/prism/people_assets.py: remakes build/assets' converted people pictures - run AFTER hicolor.py (made before
+  it, every Black-White person was see-through: caught in testing, never shipped).
+- [ ] Question: the 24 townspeople with the Maniac sprite (costume / Backpacker / Emerald / other).
+- [ ] Open: the Poke Maniac costume looked grey in a few spots (Wyatt on Route 113; Derek and Edwin before Change 3);
+  its palette (npc_4, tag 0x1106) and tiles are right in the game; green on Route 114, Mt. Pyre, Oldale. Not found yet.

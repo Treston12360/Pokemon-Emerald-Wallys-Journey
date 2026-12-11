@@ -5,6 +5,15 @@
 // battle sprites drawn over the game's own (see prism_bw.c for how).
 
 #define PRISM_BATTLERS 4
+
+// Project Prism (Brennan 2026-12-11 16:39, Project Prism - Change 2 answer 2 "C"): the Bug Maniacs and Collectors share
+// Emerald's Maniac sprite with the Poke Maniacs, who wear his Poke Maniac picture - so with Black-White on they get their
+// own (brawlzilla's). These graphics ids are Prism's own, above the 16 OBJ_EVENT_GFX_VAR ids and below Project Tandem's
+// friends (0xE00): src/event_object_movement.c gives them to those trainers and draws the Maniac for them with
+// Black-White off; src/battle_tower.c's facility classes (Battle Frontier, Trainer Hill, apprentices) use them too.
+#define PRISM_GFX_BUG_MANIAC 0xD00
+#define PRISM_GFX_COLLECTOR  0xD01
+u16 Prism_TrainerGfx(u16 graphicsId, const u8 *script); // a map object's graphics id, from its template's and script
 // What the overlay draws: 0..3 a battler's Pokemon, 4..7 the trainer picture standing in that battler's place (P5),
 // 8..15 a Pokemon picture on any other screen (P2b: summary, Pokedex, PC, evolution...; found by the picture's tiles)
 // 16..17 the foe trainers' pictures on the VS screen before a battle (the Elite Four's "mugshots": Brennan 2026-12-03,

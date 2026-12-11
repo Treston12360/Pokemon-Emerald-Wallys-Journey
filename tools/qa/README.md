@@ -13,6 +13,14 @@ These programs only read the game's own test output (test scripts, `winshot`, `W
 - `gapcheck.py SHOTS OUT.json` - holes (magenta enclosed by the scene) in the F7 gap pictures, full size, close-ups.
 - `geometry/` - exact mesh checks (see its README).
 
+## Pictures for Brennan: the whole area loaded (Brennan 2026-12-11 16:56 / 17:02)
+"make sure youre loading the full map so that all pictures are accurate on how the area looks with the background and
+all" - on this machine (software drawing under Wine) the 3D surroundings take far longer to build than on his PC, so
+a picture 2 seconds after a warp shows sky where the next routes, forest and sea belong. Every picture for him:
+`WJPC_BELT_FULL_ON_WARP=1 WJPC_BUILD_THREAD_OFF=1 WJPC_3D_BUILD_MS=100000` (the belt and the neighbouring maps built
+at once) and `wait 3000` after each warp (Oldale's Route 102 took about 50 s even so), at 1920x1080, the game's own
+zoom. Check the picture for sky before sending it.
+
 ## Test-only script commands added to the game (Brennan OK 2026-11-30, off in normal play)
 - `qacam YAW PITCH DIST [DX DY DZ]` / `qacam off` - turn the 3D camera round the point the game looks at (yaw 0 =
   the game's view from the south, 90 from the east, 180 from the north, 270 from the west; pitch in degrees;

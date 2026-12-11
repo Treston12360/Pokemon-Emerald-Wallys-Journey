@@ -723,6 +723,8 @@ def frames_base(name):
 
 
 def frames_base2(name):
+    if name in BRAWL3X4:
+        return brawl3x4_frames(BRAWL3X4[name])
     if name in PLAYERS:
         return [f.copy() for f in PLAYERS[name]]
     if name in HGSS_AT:
@@ -814,6 +816,27 @@ rebase('MGDeliveryman', 'M', (320, 864, 'look-alike', 'B2W2 man in a green cap a
 TUBER_ALSO['GBAKid'] = 'GameboyKid'
 DROP = {'QuintyPlump', 'Tucker', 'Greta', 'Spenser', 'Noland', 'Lucy', 'Brandon'}
 PEOPLE = [n for n in PEOPLE if n not in DROP] + ['GBAKid']
+
+# Brennan 2026-12-11 16:39 (Project Prism - Change 2, answer 2 "C"): only the Poke Maniacs wear his Poke Maniac picture;
+# the Bug Maniacs and Collectors, who share Emerald's Maniac sprite, get their own - brawlzilla's "Bug Maniac Overworld
+# Sprites Revamped" and "DPPt Collector Overworld Sprites Revamped" (DeviantArt), the sheets he attached. They are not
+# people of their own in Emerald: src/event_object_movement.c gives those trainers Prism's own graphics ids
+# (PRISM_GFX_BUG_MANIAC / PRISM_GFX_COLLECTOR), keyed here on sPrismOwn_<name> (a copy of the Maniac's info), with the
+# Maniac's palette and animations.
+BRAWL3X4 = {'BugManiac': 'graphics/prism/sources/sheets/18_From_Brennan_day58/bug_maniac_brawlzilla.png',
+            'Collector': 'graphics/prism/sources/sheets/18_From_Brennan_day58/collector_brawlzilla.png'}
+OWN_COPY = set(BRAWL3X4)
+OWNER.update({n: 'Maniac' for n in BRAWL3X4})
+PEOPLE += list(BRAWL3X4)
+
+
+def brawl3x4_frames(path):
+    """brawlzilla's sheets: 3x4 cells of 32x32 at 1x, see-through, frames mixed - facing down: stand (row 1, col 2),
+    steps (2,2) (3,2); up: stand (0,0), steps (0,2) (3,1); left: stand (2,0), steps (1,0) (3,0) (the right-facing cells
+    (0,1) (1,1) (2,1) are these mirrored; the game mirrors left for right)"""
+    sh = Image.open(P(path)).convert('RGBA')
+    g = lambda r, c: sh.crop((c * 32, r * 32, c * 32 + 32, r * 32 + 32))
+    return [g(1, 2), g(0, 0), g(2, 0), g(2, 2), g(3, 2), g(0, 2), g(3, 1), g(1, 0), g(3, 0)]
 
 
 # Brennan 2026-12-07 19:36 (day-22 review, his red boxes on the gallery again). New bases where a note asks for another
@@ -966,14 +989,8 @@ def main():
         g = Image.new('P', strip.size, 0)
         g.putpalette(flat + [0] * (768 - len(flat)))
         g.save(P('graphics/prism/ow/game/people', name + '.png'))
-        # the build's converted copy (build/assets/...png_mwidth_..4bpp) is never remade by Makefile.pc when the PNG
-        # changes (docs/KANTO_TASKS.md), so it is made again here from this picture (2026-12-11: Nurse Joy's Change 1
-        # picture never reached the game because of it); the .c file that includes it still needs a touch
-        import glob as _glob, subprocess as _sp
-        for _c in _glob.glob(P('build/assets/graphics/prism/ow/game/people', name + '.png_*.4bpp')):
-            _a = re.findall(r'_(mwidth|mheight)_(\d+)', os.path.basename(_c))
-            _sp.run([P('tools/gbagfx/gbagfx'), P('graphics/prism/ow/game/people', name + '.png'), _c]
-                    + [x for k, v in _a for x in ('-' + k, v)], check=True)
+        # (the build's converted copy, build/assets/...png_mwidth_..4bpp, is not remade by Makefile.pc: after
+        # tools/pc/hicolor.py has written this picture's pixels, run tools/prism/people_assets.py - see its notes)
         lst.append('graphics/prism/ow/people/%s.png graphics/prism/ow/game/people/%s.png %s' % (name, name, pal_path))
         hdr.append('static const u32 sPrismPeoplePic_%s[] = INCGFX_U32("graphics/prism/ow/game/people/%s.png", ".4bpp", '
                    '"-mwidth %d -mheight %d");' % (name, name, fs // 8, fs // 8))
@@ -984,10 +1001,14 @@ def main():
     hdr += ['', 'struct PrismPeopleSet', '{', '    const struct ObjectEventGraphicsInfo *own;',
             '    const struct SpriteFrameImage *images;', '    const union AnimCmd *const *anims; // NULL: the person\'s own',
             '    bool8 big; // 64x64 frames (taller sheets drawn at their own size)',
-            '    u16 map0, map1; // only on these maps (0xFFFF: everywhere)', '};', '', 'static const struct PrismPeopleSet sPrismPeople[] = {']
+            '    u16 map0, map1; // only on these maps (0xFFFF: everywhere)', '};', '',
+            '// people Emerald has no sprite of their own for (OWN_COPY): a copy of the person whose sprite they share, filled',
+            '// by src/event_object_movement.c (PrismOwnCopy) before it is looked up',
+            ] + ['static struct ObjectEventGraphicsInfo sPrismOwn_%s;' % n for n in sorted(OWN_COPY)] + [
+            '', 'static const struct PrismPeopleSet sPrismPeople[] = {']
     rows.sort(key=lambda n: n not in ONLY_IN)   # map-only rows first: they win over the same sprite's everywhere row
-    hdr += ['    {&gObjectEventGraphicsInfo_%s, sPrismPeopleTable_%s, %s, %s, %s, %s},' % (
-        OWNER.get(n, n), n, 'sAnimTable_Standard' if n in ANIMS_STANDARD else 'NULL', 'TRUE' if n in BIG else 'FALSE',
+    hdr += ['    {&%s, sPrismPeopleTable_%s, %s, %s, %s, %s},' % (
+        ('sPrismOwn_' + n) if n in OWN_COPY else ('gObjectEventGraphicsInfo_' + OWNER.get(n, n)), n, 'sAnimTable_Standard' if n in ANIMS_STANDARD else 'NULL', 'TRUE' if n in BIG else 'FALSE',
         ONLY_IN[n][0] if n in ONLY_IN else '0xFFFF', ONLY_IN[n][1] if n in ONLY_IN else '0xFFFF') for n in rows]
     hdr += ['};', '', '// the person\'s own graphics info with the Black 2/White 2 frames (32x32), made once',
             'static struct ObjectEventGraphicsInfo sPrismPeopleInfo[ARRAY_COUNT(sPrismPeople)];',
@@ -1013,6 +1034,9 @@ def main():
     open(P('graphics/prism/ow/people/hicolor_list.txt'), 'w').write('\n'.join(lst) + '\n')
     open(P('src/data/object_events/prism_people_gfx.h'), 'w').write('\n'.join(hdr))
     print(len(rows), 'people')
+    print('next: python3 tools/pc/hicolor.py graphics/hicolor/list.txt graphics/prism/ow/hicolor_list.txt '
+          'graphics/prism/ow/people/hicolor_list.txt, then python3 -I tools/prism/people_assets.py ., then touch '
+          'src/event_object_movement.c')
 
 
 if __name__ == '__main__':
