@@ -2678,3 +2678,12 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   into these". Red boxes: Tauros back "too small of a sprite"; Smoochum back "too high up, some small sprites are too
   in the middle they need to be brought down."; Trapinch (Gastly lead) "why ghastly if its supposed to be trapinch?
   check for this on other pokemon, do they have backs or no?"; Chingling, Timburr, Chandelure backs "way too low".
+- 2026-12-10 21:38 (Project Prism) Brennan: "over look review" Day-53 review (back placement): question 1 "C" -
+  a too-tall back pulled down up to 20, then made smaller. Question 2 "C" - smallest back 72, note: "these just need to
+  be lowered a bit so they dont sit up so high." Box on Tauros (C): "i like this size but needs to be lowered so that
+  its not so high up." Fixes note: "the now just needs to be lowered a bit more, but chandelure needs to be a bigger
+  sprite and brought down a little"; box on Chandelure (now): "chandelure needs to be a big sprite it looks to small,
+  its okay to move it lower and bring it bigger if it cuts off some of the bottom". Trapinch/Gastly: "gotcha this
+  makes sense thank you."
+- 2026-12-10 21:46 (Project Prism) Brennan, on a picture of the full-size Chandelure back pulled down 32 (its lamp
+  under the text box): "this is too low for reference, needs to be brought up a little higher."

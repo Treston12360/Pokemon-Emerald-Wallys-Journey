@@ -894,3 +894,12 @@ test plans and notes, unsaved code changes. Start with its README.md.
   second shot of their back against Wurmple; now one shot with their own back, then the foe is knocked out
   (battlerhp 1 1 after the first move) instead of running (/home/claude/scratch/p7/mkscripts.py). Tauros "too small":
   asked (day 53, back minimum size 52 / 62 / 72).
+- 2026-12-10 21:38 (day-53 answers 1 "C", 2 "C"): PRISM_BACK_PULL 20, PRISM_BACK_MIN 72, and every single-battle
+  back at least PRISM_BACK_DROP 8 game pixels under the text box's top ("lowered a bit more"; test aid
+  WJPC_PRISM_DROP=N; 4 / 8 / 12 shown in the day-54 review). Doubles unchanged (the day-49 layout he OK'd).
+  Chandelure (day-53 box "needs to be a big sprite ... okay to move it lower"): its own pull-down
+  PRISM_BACK_PULL_CHANDELURE - full size took 32 and he said at 21:46 "too low ... a little higher", so 12 (test aid
+  WJPC_PRISM_CPULL=N; 20 / 12 / 8 in the day-54 review).
+  Battle check found Timburr, Tympole, Gurdurr sunk again (their animation lifts a log or hops high, and the
+  pull-down for big ones took their resting body with it): the pull-down is now at most what the first frame is
+  taller than the room under the HP box (at least the drop).

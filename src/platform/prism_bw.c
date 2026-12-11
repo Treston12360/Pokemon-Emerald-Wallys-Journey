@@ -58,14 +58,16 @@ u8 gPrismOamBattler[128];
 u8 gPrismOamGrow[128];
 #define PRISM_GROW 56           // texture pixels a battle Pokemon's mask reaches past its 64x64 box
 #define PRISM_BACK_SCALE 0.94   // game pixels per Black-White pixel, every battle Pokemon's back picture
-#define PRISM_BACK_MIN 52       // game pixels: a back picture's longer side at least this (day-47 answer B)
+#define PRISM_BACK_MIN 72       // game pixels: a back picture's longer side at least this (day-47 answer B: 52; day-53 answer 2 C: 72)
 #define PRISM_BACK_SMALL 40      // Black-White pixels: a back this long or shorter is made PRISM_BACK_MIN
 #define PRISM_BACK_BIG 130       // ... and from there up to this it grows evenly to the one-size scale (medium ones; day-49 answer C)
 #define PRISM_BACK_DOUBLE_MIN 0.75 // a double battle's too-tall back made no smaller than this, the rest pulled down
 #define PRISM_BACK_FEET_Y 113   // screen line a battle Pokemon's back sprite stands on (its picture's bottom, every species)
 #define PRISM_BACK_TOP_SINGLE 46 // a back picture's top no higher than this: below the foe's HP box (single battle)
 #define PRISM_BACK_TOP_DOUBLE 56 //   (double battle: two foe HP boxes)
-#define PRISM_BACK_PULL 0       // a single battle's too-tall back pulled down at most this, then made smaller (day-52 review)
+#define PRISM_BACK_PULL 20      // a single battle's too-tall back pulled down at most this, then made smaller (day-53 answer 1 C)
+#define PRISM_BACK_PULL_CHANDELURE 12 // Chandelure: its own pull-down (day-53 box "bigger"; 21:46 "too low ... a little higher")
+#define PRISM_BACK_DROP 8       // every single battle back at least this far under the text box's top (day-53 review)
 u8 gPrismBgOwner[4], gPrismBgPal[4];
 struct PrismFrame gPrismFrame;
 static u8 sBgCopyBattler[4], sBgCopyPal[4]; // a move's copy of a battler on BG1/BG2: battler + 1, its palette
@@ -1342,23 +1344,53 @@ void Prism_DrawOverlay(SDL_Renderer *rd, const struct PrismFrame *f, SDL_Rect vp
                     if (left < 0 && plain && !bx->dbl)
                         gx -= left;
                 }
-                else if (top < PRISM_BACK_TOP_SINGLE)
+                else
                 {
                     // ... pulled down only a bit (Brennan 2026-12-10, day-52 review: "some pokemon sit lower than the
                     // screen and is hard to see" - Timburr, Chandelure, Chingling "way too low": their animation
                     // reaches high, so they were pulled down until most of them was under the text box): at most
-                    // PRISM_BACK_PULL game pixels; if it still reaches into the HP box it is made smaller until it fits
-                    // (test aid: WJPC_PRISM_PULL=N)
-                    static int pullMax = -1;
+                    // PRISM_BACK_PULL game pixels (day-53 answer 1 "C": 20); if it still reaches into the HP box it is
+                    // made smaller until it fits (test aid: WJPC_PRISM_PULL=N). And every back stands a little lower
+                    // (day-53 review: "the now just needs to be lowered a bit more", Tauros "i like this size but needs
+                    // to be lowered so that its not so high up"): at least PRISM_BACK_DROP under the text box's top
+                    // (test aid: WJPC_PRISM_DROP=N)
+                    static int pullMax = -1, drop = -1;
                     if (pullMax < 0)
-                        pullMax = getenv("WJPC_PRISM_PULL") != NULL ? atoi(getenv("WJPC_PRISM_PULL")) : PRISM_BACK_PULL;
-                    double need = PRISM_BACK_TOP_SINGLE - top;
-                    if (need > pullMax && reach > 0)
                     {
-                        k = (PRISM_BACK_FEET_Y + pullMax - PRISM_BACK_TOP_SINGLE) / (double)reach;
-                        need = pullMax;
+                        pullMax = getenv("WJPC_PRISM_PULL") != NULL ? atoi(getenv("WJPC_PRISM_PULL")) : PRISM_BACK_PULL;
+                        drop = getenv("WJPC_PRISM_DROP") != NULL ? atoi(getenv("WJPC_PRISM_DROP")) : PRISM_BACK_DROP;
+                        if (pullMax < drop)
+                            pullMax = drop;
                     }
-                    gy += need;
+                    double need = PRISM_BACK_TOP_SINGLE - top;
+                    int maxHere = pullMax;
+                    // ... only as far as its resting body needs (day-54 battle check: Timburr, Tympole, Gurdurr sank
+                    // under the text box again - not big themselves, their animation lifts a log or hops high, and the
+                    // pull-down for big ones took their resting body down with it): the pull-down is at most what
+                    // its first frame is taller than the room under the HP box
+                    {
+                        double rest = (a->fy - a->ty) * k - (PRISM_BACK_FEET_Y - PRISM_BACK_TOP_SINGLE);
+                        int restPull = rest > drop ? (int)ceil(rest) : drop;
+                        if (restPull < maxHere)
+                            maxHere = restPull;
+                    }
+                    // Chandelure at its full size, pulled down as far as that takes (day-53 box: "chandelure needs to be
+                    // a big sprite it looks to small, its okay to move it lower and bring it bigger if it cuts off some
+                    // of the bottom") ... but not so far that its lamp goes under the text box (Brennan 2026-12-10 21:46,
+                    // on the full-size one pulled down 32: "this is too low for reference, needs to be brought up a little
+                    // higher."): pulled down at most PRISM_BACK_PULL_CHANDELURE, the rest made smaller (test aid:
+                    // WJPC_PRISM_CPULL=N)
+                    static int cPull = -1;
+                    if (cPull < 0)
+                        cPull = getenv("WJPC_PRISM_CPULL") != NULL ? atoi(getenv("WJPC_PRISM_CPULL")) : PRISM_BACK_PULL_CHANDELURE;
+                    if (SanitizeSpeciesId(rec.species) == SPECIES_CHANDELURE)
+                        maxHere = cPull > drop ? cPull : drop;
+                    if (need > maxHere && reach > 0)
+                    {
+                        k = (PRISM_BACK_FEET_Y + maxHere - PRISM_BACK_TOP_SINGLE) / (double)reach;
+                        need = maxHere;
+                    }
+                    gy += need > drop ? need : drop;
                 }
             }
         }
