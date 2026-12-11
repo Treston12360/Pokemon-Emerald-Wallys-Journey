@@ -53,7 +53,10 @@ typedef int USock;
 enum { MSG_SAVE_BEGIN = 14, MSG_SAVE_PART = 15, MSG_SAVE_END = 16,
        MSG_UPD_HELLO = 200, MSG_UPD_INFO = 201, MSG_UPD_FILE = 202, MSG_UPD_GET = 203 };
 #define UPD_PROTOCOL 1
-#define MAX_FILES 4096
+/* (games up to v0.12.14 took at most 4,096 files and refuse a longer list - they are still out there, so a game
+   folder stays under that (tools/pc/make_package.sh checks it; the Black-White pictures go in packs). This game takes
+   any number - Brennan/Treston: no limits.) */
+#define MAX_FILES (1u << 20)
 #define CONNECT_MS 3000
 #define LIST_MS 8000
 #define FILE_IDLE_MS 20000   /* (no word from the server for this long while a file comes: given up) */
@@ -243,16 +246,22 @@ static void ReadCache(void)
     FILE *f = fopen(CACHE_FILE, "r");
     char line[400];
 
+    unsigned cap = 0;
+
     sCacheCount = 0;
-    if (f == NULL || (sCache = malloc(sizeof(CacheLine) * MAX_FILES)) == NULL)
-    {
-        if (f != NULL)
-            fclose(f);
+    if (f == NULL)
         return;
-    }
     while (fgets(line, sizeof(line), f) != NULL && sCacheCount < MAX_FILES)
     {
-        CacheLine *c = &sCache[sCacheCount];
+        CacheLine *c;
+        if (sCacheCount == cap)
+        {
+            CacheLine *grown = realloc(sCache, sizeof(CacheLine) * (cap = cap ? cap * 2 : 1024));
+            if (grown == NULL)
+                break;
+            sCache = grown;
+        }
+        c = &sCache[sCacheCount];
         unsigned long long h;
         unsigned long size;
         long long mt;

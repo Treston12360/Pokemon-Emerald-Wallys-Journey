@@ -31,7 +31,11 @@ cp -r pc_data/music "$D/music"        # ENG-MP3: MP3 songs (music/MUS_NAME.mp3) 
 cp -r pc_data/sounds "$D/sounds"      # POL-64: recorded rain and thunder (sounds/rain.mp3 ...) + README
 # Project Prism: Pokemon Showdown's Black/White battle sprites (Options > Pokemon Sprites: Black-White), made by
 # tools/prism/bw_fetch.sh; without them that option shows the game's own sprites
-if [ -f build/prism/gen5/index.txt ]; then mkdir -p "$D/prism" && cp -rL build/prism/gen5 "$D/prism/gen5"; fi
+# (its 7,200 PNGs go into a few pack files, tools/prism/gen5_pack.py: the updater of games already out takes 4,096 files)
+if [ -f build/prism/gen5/index.txt ]; then
+    mkdir -p "$D/prism" && cp -rL build/prism/gen5 "$D/prism/gen5"
+    python3 -I tools/prism/gen5_pack.py "$D/prism/gen5"
+fi
 # Project Prism P4: Pokemon Showdown's cries for the same option, made by tools/prism/cries_fetch.sh
 if [ -d build/prism/cries ]; then mkdir -p "$D/prism" && cp -rL build/prism/cries "$D/prism/cries"; fi
 printf '@echo off\r\ncd /d "%%~dp0"\r\nset WJPC_3D=1\r\nstart "" WallysJourney.exe\r\n' > "$D/Play in 3D.bat"
@@ -48,6 +52,10 @@ Old GBA .sav files import: name it WallysJourney.sav and put it next to the exe.
 R
 # Project Tandem S3: which build this is (the server gives this folder out; games compare files, this names it)
 sed -n 's/^#define TANDEM_BUILD "\(.*\)"/\1/p' build/pc-win32/gen/tandem_build.h > "$D/build.txt"
+# Games up to v0.12.14 update only from a list of at most 4,096 files (src/platform/tandem_update.c then; they can't be
+# changed now) - a bigger folder would leave every player on their old version (v0.12.14, 2026-12-11)
+NFILES=$(find "$D" -type f | wc -l)
+[ "$NFILES" -lt 4096 ] || { echo "the game folder has $NFILES files - games up to v0.12.14 can't update past 4,095"; exit 1; }
 (cd "$OUT" && zip -qr "$NAME.zip" "$NAME")
 for f in WallysJourney.exe $DLLS voxel/buildings.bin voxel/relief.bin voxel/regions.bin \
          voxel/signposts.bin voxel/trees.rgba5551 voxel/gamma_clouds.bin README.txt music/README.txt sounds/README.txt; do

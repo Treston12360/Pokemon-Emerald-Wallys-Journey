@@ -105,7 +105,8 @@ enum { MSG_HELLO = 1, MSG_WELCOME, MSG_REFUSE, MSG_PEER, MSG_TEXT, MSG_PING, MSG
        MSG_ACCOUNT, MSG_ACCOUNT_REPLY, MSG_ROOM, MSG_ROOM_REPLY, MSG_CLOCK,
        MSG_UPD_HELLO = 200, MSG_UPD_INFO, MSG_UPD_FILE, MSG_UPD_GET };
 #define UPD_PROTOCOL 1
-#define UPD_MAX_FILES 4096
+#define UPD_MAX_FILES (1u << 20)
+#define UPD_OLD_GAMES_MAX 4096   /* games up to v0.12.14 refuse a list longer than this (they can't be changed now) */
 #define UPD_FILE_MAX (512u * 1024 * 1024)
 #define UPD_PARTS_PER_TURN 64
 #define CODE_LEN 8
@@ -2205,7 +2206,7 @@ const char *TandemNet_ServerAddress(void)
 
 typedef struct { char path[200]; uint32_t size; uint64_t hash; } UpdFile;
 static UpdFile *sUpdFiles;
-static unsigned sUpdCount;
+static unsigned sUpdCount, sUpdCap;
 static char sUpdBuild[BUILD_LEN];
 static long long sUpdStamp = -1;   /* (build.txt's time: the list is made again when it changes) */
 
@@ -2250,6 +2251,13 @@ static void UpdAdd(const char *dir, const char *rel)
 
     if (sUpdCount >= UPD_MAX_FILES || strlen(rel) >= sizeof(f->path) || strcmp(rel, "build.txt") == 0)
         return;
+    if (sUpdCount == sUpdCap)
+    {
+        UpdFile *grown = realloc(sUpdFiles, sizeof(UpdFile) * (sUpdCap = sUpdCap ? sUpdCap * 2 : 1024));
+        if (grown == NULL)
+            return;
+        sUpdFiles = grown;
+    }
     snprintf(full, sizeof(full), "%s/%s", dir, rel);
     f = &sUpdFiles[sUpdCount];
     snprintf(f->path, sizeof(f->path), "%s", rel);
@@ -2340,12 +2348,11 @@ static void UpdRefresh(void)
         }
         fclose(f);
     }
-    if (sUpdFiles == NULL)
-        sUpdFiles = malloc(sizeof(UpdFile) * UPD_MAX_FILES);
-    if (sUpdFiles == NULL)
-        return;
     UpdScan(sGameDir, "", 0);
     Log("the newest game to give out: build %s, %u files", sUpdBuild, sUpdCount);
+    if (sUpdCount > UPD_OLD_GAMES_MAX)
+        Log("WARNING: over %u files - games up to v0.12.14 won't take this list (keep the game folder under it)",
+            UPD_OLD_GAMES_MAX);
 }
 
 void TandemNet_SetServerGame(const char *dir)

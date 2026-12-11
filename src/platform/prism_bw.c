@@ -144,6 +144,103 @@ static const char *PrismDir(void)
     return sDir;
 }
 
+// The game folder carries the pictures packed: prism/gen5/gen5_00.pak, gen5_01.pak ... (tools/prism/gen5_pack.py,
+// made by tools/pc/make_package.sh) - 7,200 PNGs were more files than the game's updater can list (4,096, and games
+// already out can't be changed: 2026-12-11, v0.12.15). A pack: "WJPAK1\n", u32 count, then count entries (u16 name
+// length, the name, u32 offset from the file's start, u32 size), then the PNGs. A picture is read from the packs
+// first, else as a file in the folder (a test folder, WJPC_PRISM_DIR, has only files).
+struct PrismPakEntry
+{
+    char name[56];
+    u8 pak;
+    u32 off, size;
+};
+static struct PrismPakEntry *sPak;
+static int sPakCount = -1;
+static char sPakPath[16][520];
+
+static int PakCompare(const void *a, const void *b)
+{
+    return strcmp(((const struct PrismPakEntry *)a)->name, ((const struct PrismPakEntry *)b)->name);
+}
+
+static u32 PakU32(const u8 *b)
+{
+    return b[0] | (b[1] << 8) | (b[2] << 16) | ((u32)b[3] << 24);
+}
+
+static void LoadPaks(void)
+{
+    int cap = 0;
+    sPakCount = 0;
+    for (int k = 0; k < 16; k++)
+    {
+        u8 head[11], e[2 + 64 + 8];
+        FILE *f;
+        snprintf(sPakPath[k], sizeof(sPakPath[k]), "%sgen5_%02d.pak", PrismDir(), k);
+        if ((f = fopen(sPakPath[k], "rb")) == NULL)
+            break;
+        if (fread(head, 1, 11, f) != 11 || memcmp(head, "WJPAK1\n", 7) != 0)
+        {
+            fclose(f);
+            break;
+        }
+        for (u32 i = 0, count = PakU32(head + 7); i < count; i++)
+        {
+            u16 len;
+            if (fread(e, 1, 2, f) != 2 || (len = e[0] | (e[1] << 8)) == 0 || len >= sizeof(sPak[0].name)
+             || fread(e + 2, 1, len + 8, f) != (size_t)len + 8)
+                break;
+            if (sPakCount == cap)
+            {
+                struct PrismPakEntry *grown = realloc(sPak, sizeof(*sPak) * (cap = cap ? cap * 2 : 1024));
+                if (grown == NULL)
+                    break;
+                sPak = grown;
+            }
+            memcpy(sPak[sPakCount].name, e + 2, len);
+            sPak[sPakCount].name[len] = '\0';
+            sPak[sPakCount].pak = k;
+            sPak[sPakCount].off = PakU32(e + 2 + len);
+            sPak[sPakCount].size = PakU32(e + 6 + len);
+            sPakCount++;
+        }
+        fclose(f);
+    }
+    if (sPakCount > 0)
+        qsort(sPak, sPakCount, sizeof(*sPak), PakCompare);
+}
+
+// a picture of the gen5 folder by its file name (e.g. "spikachu.png"): from the packs, else the file
+static SDL_Surface *PrismLoadPng(const char *name)
+{
+    char path[600];
+    if (sPakCount < 0)
+        LoadPaks();
+    if (sPakCount > 0)
+    {
+        struct PrismPakEntry key, *hit;
+        snprintf(key.name, sizeof(key.name), "%s", name);
+        hit = bsearch(&key, sPak, sPakCount, sizeof(*sPak), PakCompare);
+        if (hit != NULL)
+        {
+            SDL_Surface *s = NULL;
+            u8 *data = malloc(hit->size ? hit->size : 1);
+            FILE *f = fopen(sPakPath[hit->pak], "rb");
+            if (data != NULL && f != NULL && fseek(f, (long)hit->off, SEEK_SET) == 0
+             && fread(data, 1, hit->size, f) == hit->size)
+                s = IMG_Load_RW(SDL_RWFromConstMem(data, (int)hit->size), 1);
+            if (f != NULL)
+                fclose(f);
+            free(data);
+            if (s != NULL)
+                return s;
+        }
+    }
+    snprintf(path, sizeof(path), "%s%s", PrismDir(), name);
+    return IMG_Load(path);
+}
+
 // index.txt: <stem> <w> <h> <frames> <ms...>, sorted by stem
 struct PrismPic
 {
@@ -929,8 +1026,8 @@ static void RecolourBack(SDL_Surface *sheet, const char *stem, const u16 *lay)
         any |= lay[i] != 0xFFFF;
     if (!any)
         return;
-    snprintf(path, sizeof(path), "%s%s-l.png", PrismDir(), stem);
-    loaded = IMG_Load(path);
+    snprintf(path, sizeof(path), "%s-l.png", stem);
+    loaded = PrismLoadPng(path);
     if (loaded == NULL)
         return;
     mask = SDL_ConvertSurfaceFormat(loaded, SDL_PIXELFORMAT_ARGB8888, 0);
@@ -986,12 +1083,12 @@ static bool LoadAnim(SDL_Renderer *rd, int b)
     if (!rec.valid || rec.entry < 0 || rec.entry >= sPicCount)
         return false;
     pic = &sPics[rec.entry];
-    snprintf(path, sizeof(path), "%s%s.png", PrismDir(), pic->stem);
-    loaded = IMG_Load(path);
+    snprintf(path, sizeof(path), "%s.png", pic->stem);
+    loaded = PrismLoadPng(path);
     if (loaded == NULL)
     {
         if (sLog > 0)
-            fprintf(stderr, "[prism] LOADFAIL %s\n", path);
+            fprintf(stderr, "[prism] LOADFAIL %s%s\n", PrismDir(), path);
         return false;
     }
     sheet = SDL_ConvertSurfaceFormat(loaded, SDL_PIXELFORMAT_ARGB8888, 0);

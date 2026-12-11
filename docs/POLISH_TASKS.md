@@ -1357,3 +1357,12 @@ make it to where if you go all the way to the top and hit up one more time itll 
   (tools/pc/release/publish-release.yml) joins them. **Published 2026-12-11** as GitHub release v0.12.14 (build
   7256ac9743c4). Affects / don't revert: the Prism files (docs/TASKS.md PRISM entry); a package needs build/prism/gen5
   and build/prism/cries (tools/prism/bw_fetch.sh, cries_fetch.sh) or the option shows the game's own sprites.
+- [x] **v0.12.15: the update to v0.12.14 didn't all come** (found 2026-12-11 while finishing Project Tandem, Brennan 10:23
+  "Work on project tandem to finish that work"): v0.12.14's folder had 8,371 files and the updater's list takes 4,096
+  (server and games) - a player's game got the new exe and 4,082 of the 7,196 Black-White pictures, none of the cries, and
+  then counted itself up to date. Fix: the pictures in 10 pack files (tools/prism/gen5_pack.py; prism_bw.c reads packs,
+  then files), 1,193 files; make_package.sh refuses 4,096 or more (the games already out can't take more); the new game and
+  server take any number. Tested with a game capped at 4,096 (docs/TANDEM_TASKS.md S3). Players who got the partial
+  v0.12.14 get the packs and cries with v0.12.15; the stray PNGs they got stay unused (packs first).
+  Affects / don't revert: tools/pc/make_package.sh (gen5_pack.py, the 4,096 check), src/platform/prism_bw.c
+  PrismLoadPng, src/platform/tandem_update.c ReadCache / MAX_FILES, src/platform/tandem_net.c UpdAdd (growing list).
