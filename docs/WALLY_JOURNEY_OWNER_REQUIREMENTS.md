@@ -2687,3 +2687,7 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   makes sense thank you."
 - 2026-12-10 21:46 (Project Prism) Brennan, on a picture of the full-size Chandelure back pulled down 32 (its lamp
   under the text box): "this is too low for reference, needs to be brought up a little higher."
+- 2026-12-10 22:51 (Project Prism) Brennan: "Overlook review" Day-54 review: question 1 (Chandelure) "A" - pulled
+  down up to 20; question 2 "B" - every back 8 lower. Fixes: "These are good". Battle check: "Some of the first
+  evolution pokemon are a little big. Like trapinch and Aron they just need to be a little smaller but still lowered
+  so they aren't so high up". Boxes: Trapinch and Aron backs "Too big. Needs to be smaller"; Electivire back "Too small".

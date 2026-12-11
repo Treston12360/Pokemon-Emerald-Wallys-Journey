@@ -60,13 +60,17 @@ u8 gPrismOamGrow[128];
 #define PRISM_BACK_SCALE 0.94   // game pixels per Black-White pixel, every battle Pokemon's back picture
 #define PRISM_BACK_MIN 72       // game pixels: a back picture's longer side at least this (day-47 answer B: 52; day-53 answer 2 C: 72)
 #define PRISM_BACK_SMALL 40      // Black-White pixels: a back this long or shorter is made PRISM_BACK_MIN
+#define PRISM_BACK_HREF 14.0    // decimetres: a back this tall in real life keeps its picture size (Tauros, 1.4 m)
+#define PRISM_BACK_HPOW 0.25    // how much the real height counts (day-54 review)
+#define PRISM_BACK_HMIN 0.75    // ... at most this much smaller
+#define PRISM_BACK_HMAX 1.25    // ... and at most this much bigger
 #define PRISM_BACK_BIG 130       // ... and from there up to this it grows evenly to the one-size scale (medium ones; day-49 answer C)
 #define PRISM_BACK_DOUBLE_MIN 0.75 // a double battle's too-tall back made no smaller than this, the rest pulled down
 #define PRISM_BACK_FEET_Y 113   // screen line a battle Pokemon's back sprite stands on (its picture's bottom, every species)
 #define PRISM_BACK_TOP_SINGLE 46 // a back picture's top no higher than this: below the foe's HP box (single battle)
 #define PRISM_BACK_TOP_DOUBLE 56 //   (double battle: two foe HP boxes)
 #define PRISM_BACK_PULL 20      // a single battle's too-tall back pulled down at most this, then made smaller (day-53 answer 1 C)
-#define PRISM_BACK_PULL_CHANDELURE 12 // Chandelure: its own pull-down (day-53 box "bigger"; 21:46 "too low ... a little higher")
+#define PRISM_BACK_PULL_CHANDELURE 20 // Chandelure: its own pull-down (day-53 box "bigger"; 21:46 "too low"; day-54 answer 1 "A": 20)
 #define PRISM_BACK_DROP 8       // every single battle back at least this far under the text box's top (day-53 review)
 u8 gPrismBgOwner[4], gPrismBgPal[4];
 struct PrismFrame gPrismFrame;
@@ -1299,6 +1303,25 @@ void Prism_DrawOverlay(SDL_Renderer *rd, const struct PrismFrame *f, SDL_Rect vp
                     want = minSide + (side - PRISM_BACK_SMALL) * (k * bigSide - minSide) / (bigSide - PRISM_BACK_SMALL);
                 if (side > 0 && want > k * side)
                     k = want / side;
+                // ... and the Pokemon's real height counts too (Brennan 2026-12-10, day-54 review: "Some of the first
+                // evolution pokemon are a little big. Like trapinch and Aron they just need to be a little smaller",
+                // boxes on Trapinch and Aron "Too big", on Electivire "Too small" - by picture size alone a 0.4 m Aron
+                // came out 72 and a 1.8 m Electivire about the same): times (height / PRISM_BACK_HREF) to the power
+                // PRISM_BACK_HPOW, kept between PRISM_BACK_HMIN and PRISM_BACK_HMAX (test aid: WJPC_PRISM_HPOW=N, in
+                // hundredths)
+                {
+                    static double hpow = -1;
+                    if (hpow < 0)
+                        hpow = getenv("WJPC_PRISM_HPOW") != NULL ? atoi(getenv("WJPC_PRISM_HPOW")) / 100.0 : PRISM_BACK_HPOW;
+                    int dm = gSpeciesInfo[SanitizeSpeciesId(rec.species)].height; // decimetres
+                    if (dm > 0 && hpow > 0)
+                    {
+                        double f = pow(dm / PRISM_BACK_HREF, hpow);
+                        // (a double battle: only smaller - the day-49 layout he OK'd stays as it was for the big ones)
+                        double fmax = (gBattleTypeFlags & BATTLE_TYPE_DOUBLE) ? 1.0 : PRISM_BACK_HMAX;
+                        k *= f < PRISM_BACK_HMIN ? PRISM_BACK_HMIN : f > fmax ? fmax : f;
+                    }
+                }
             }
             // Its feet on one line for every species (Brennan 2026-12-10, day-52 review: "some pokemon sit lower than
             // the screen and is hard to see. some small sprites sit too high, they look to be more in the middle they

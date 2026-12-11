@@ -903,3 +903,8 @@ test plans and notes, unsaved code changes. Start with its README.md.
   Battle check found Timburr, Tympole, Gurdurr sunk again (their animation lifts a log or hops high, and the
   pull-down for big ones took their resting body with it): the pull-down is now at most what the first frame is
   taller than the room under the HP box (at least the drop).
+- 2026-12-10 22:51 (day-54 answers 1 "A", 2 "B"): PRISM_BACK_PULL_CHANDELURE 20, PRISM_BACK_DROP 8 kept. Trapinch/
+  Aron "too big", Electivire "too small" (by picture size alone a 0.4 m Aron came out as big as a 1.8 m Electivire):
+  the back's size is now also times (real height / 1.4 m) ^ PRISM_BACK_HPOW 0.25, kept between 0.75 and 1.25
+  (gSpeciesInfo height; Tauros, 1.4 m, keeps the size he liked; test aid WJPC_PRISM_HPOW in hundredths; 0 / 25 / 60
+  in the day-55 review). Double battles: only made smaller by it (the day-49 layout stays).
