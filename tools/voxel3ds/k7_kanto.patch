@@ -496,7 +496,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/dump_re
          return b"", []
 diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_voxel_buildings.py b/3ds_port/scripts/gen_voxel_buildings.py
 --- a/3ds_port/scripts/gen_voxel_buildings.py	2026-12-09 23:40:44.992149158 -0600
-+++ b/3ds_port/scripts/gen_voxel_buildings.py	2026-12-10 17:43:13.319979810 -0600
++++ b/3ds_port/scripts/gen_voxel_buildings.py	2026-12-10 18:19:11.715598045 -0600
 @@ -48,7 +48,7 @@
  # layer the model stands for, a variant of the metatile the atlas composes
  # in a slot of its own (`ground_variants`).
@@ -1174,8 +1174,8 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_vox
                  k = variants[key][0]
 diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/kanto_specs.py b/3ds_port/scripts/kanto_specs.py
 --- a/3ds_port/scripts/kanto_specs.py	1969-12-31 18:00:00.000000000 -0600
-+++ b/3ds_port/scripts/kanto_specs.py	2026-12-10 17:43:13.315986105 -0600
-@@ -0,0 +1,2633 @@
++++ b/3ds_port/scripts/kanto_specs.py	2026-12-10 18:19:11.715067790 -0600
+@@ -0,0 +1,2654 @@
 +"""Project ARIA K7: Kanto (FireRed layouts) in 3D. Specs added to voxel_building_specs.SPECS.
 +
 +Interiors: every FireRed indoor layout gets its room's shell (back wall + side walls, voxel_building_specs.room_shell),
@@ -3118,6 +3118,11 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/kanto_s
 +R23_PILLAR_H = 75                # a pillar's 79 less its round cap's 4: 7 px over the wall (and the rails on the
 +                                 # walls down the route's sides, the same tiles, as high: a coping)
 +R23_TOP_SLACK = 4                # a pillar's round top and foot: its columns' first rows and feet 4 apart
++# the walls' sides lit more (owner 2026-12-10, from pictures of the long walls' sides dark green in Gamma's shade:
++# "Make them lighter" - only these walls' sides): their faces' shade over 1, which the PC renderer reads as a fill
++# light of that much more (voxel_gl.c: shade - 1, as the sun on a face turned to it by that cosine); the walls are
++# drawn from their own meshes (spec "static"), whose shades the renderer keeps as written
++R23_SIDE_SHADE = 1.5
 +R23_PILLAR_TILES = {0x285, 0x286, 0x291, 0x292}   # a pillar's cap and shaft (a run starting with one: a pillar's)
 +R23_STATUE_TILES = {654, 655, 670, 671, 686, 687, 702, 703, 718, 719}
 +R23_PILLAR_HEAD = {718: 0, 719: 8}   # kanto_statue_pillar's head tiles (the pillar round them): their u in the statue
@@ -3235,6 +3240,21 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/kanto_s
 +                 caps=[Band(0, h + 1, side, v1)])
 +
 +
++class R23Sides:
++    """(WJ, Project ARIA K7) A box whose two sides (its caps: the west and east faces) are written with shade
++    R23_SIDE_SHADE (a fill light, see there), the rest as the box writes them."""
++
++    def __init__(self, part):
++        self.part, self.name = part, part.name
++
++    def emit(self, mesh):
++        import voxel_building as vb
++        tmp = vb.Mesh()
++        vb.emit_prism(tmp, self.part)
++        for (tri, shade, tag) in tmp.tris:
++            mesh.tri(*tri, R23_SIDE_SHADE if ".cap" in tag else shade, tag)
++
++
 +class R23Arch:
 +    """An arch over a gateway: its columns x0-x1, drawn rows v0-v1, one card standing at `zf` (the line of the
 +    pillars' fronts beside it) facing south, its back a quarter of a pixel behind (GateFront's board)."""
@@ -3304,9 +3324,9 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/kanto_s
 +    # its own shaft's middle (round it, as it is drawn)
 +    clean = next(((g["x0"] + 2, g["x0"] + 14, g["foot"]) for g in walls
 +                  if not g["pillar"] and g["x1"] - g["x0"] >= 24 and g["foot"] - g["top"] >= R23_WALL_H + 4), None)
-+    parts = [r23_box(ns, "%s_%d_%d" % ("pillar" if g["pillar"] else "wall", g["x0"], g["foot"]), g["x0"], g["x1"],
-+                     g["top"], g["foot"], R23_PILLAR_H if g["pillar"] else R23_WALL_H,
-+                     None if g["pillar"] or g["foot"] - g["top"] < R23_WALL_H + 4 else clean)
++    parts = [R23Sides(r23_box(ns, "%s_%d_%d" % ("pillar" if g["pillar"] else "wall", g["x0"], g["foot"]), g["x0"],
++                              g["x1"], g["top"], g["foot"], R23_PILLAR_H if g["pillar"] else R23_WALL_H,
++                              None if g["pillar"] or g["foot"] - g["top"] < R23_WALL_H + 4 else clean))
 +             for g in walls]
 +    # each arch (a stretch of columns with an arch's runs) one card over all its rows, standing in the line of the
 +    # fronts of the wall's columns either side of it - the gateway's pillars, drawn on past its rows
@@ -3598,7 +3618,8 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/kanto_s
 +                (rx, ry, _, _), _, quads, owned = r23_walls()[int(name[len("kanto_r23_wall_"):])]
 +                spec.pop("parts", None)
 +                spec.update({"parts_art": parts, "at": [(R23, rx, ry)], "quads": quads, "owned": owned,
-+                             "drawing": lambda model: model.art, "not_canonical": True})
++                             "drawing": lambda model: model.art, "not_canonical": True,
++                             "static": True})     # (their sides' shades kept: R23_SIDE_SHADE)
 +            if match:
 +                spec["match_rows"] = match
 +            out.append(spec)

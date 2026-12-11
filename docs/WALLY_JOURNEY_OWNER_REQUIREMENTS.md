@@ -748,3 +748,7 @@ These are **wishlist items, not claims of implementation**. Adapt the design pri
   **"Stand them up"** (built like the nearest Emerald 3DS wall, pictures first); Kanto's caves (Mt. Moon, Rock
   Tunnel, Victory Road...): **"By hand"** - heights typed in as Emerald 3DS typed Meteor Falls' (relief_fixes.json
   "cells"), not the mountain reader. This settles the 2026-12-09 cave question above.
+- 2026-12-10, ~18:20 (owner, from in-game pictures of Route 23's walls standing - the gates with their arches
+  walked under, the walls round the water and down the route's sides, 2D beside them): **"Push as shown"**; the
+  long walls' sides (never drawn in 2D, dressed with a gate's stone courses, dark green in Gamma's shade as every
+  model's sides): **"Make them lighter"** - only these walls' sides.

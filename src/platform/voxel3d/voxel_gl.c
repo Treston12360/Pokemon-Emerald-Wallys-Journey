@@ -315,7 +315,11 @@ static const char *sFragmentSrc =
     "    vec3 n = normalize(cross(dFdx(vWorld), dFdy(vWorld)));\n"
     "    if (dot(n, cam - vWorld) < 0.0) n = -n;\n"
     "    vec3 albedo = toLinear(c.rgb);\n"
-    "    vec3 light = sunLight * max(dot(n, sunDir), 0.0) * vShade * clouds(vWorld) + skyTint * max(skyIrr(n), 0.0);\n"
+    /* K7 (owner 2026-12-10, Route 23's long walls' sides dark green in this shade: "Make them lighter"): a shade
+     * over 1 - written only by the data, for those sides (kanto_specs R23_SIDE_SHADE) - lights the face that much
+     * more, as the sun would one turned to it by that cosine; 1 and under as before. */
+    "    vec3 light = sunLight * (max(dot(n, sunDir), 0.0) * min(vShade, 1.0) + max(vShade - 1.0, 0.0)) * clouds(vWorld)\n"
+    "               + skyTint * max(skyIrr(n), 0.0);\n"
     "    rgb = albedo * light;\n"
     "    if (glowStrength > 0.0) rgb = mix(rgb, glowLin, texture2D(glowTex, vUv).r * glowStrength);\n"
     "    if (gammaLight > 1.5 && gammaLight < 2.5) { gl_FragColor = vec4(vec3(vShade) * 0.1, 1.0); return; }\n"
@@ -334,7 +338,7 @@ static const char *sFragmentSrc =
     "    gl_FragColor = vec4(rgb, 1.0);\n"
     "    return;\n"
     "  } else {\n"
-    "    rgb = c.rgb * vShade;\n"
+    "    rgb = c.rgb * min(vShade, 1.0);\n" // (a fill shade over 1: as lit as a face can be here)
     "    if (glowStrength > 0.0) rgb = mix(rgb, vec3(1.0, 0.847, 0.627), texture2D(glowTex, vUv).r * glowStrength);\n"
     "    float f = clamp((vDist - fog.x) / max(fog.y - fog.x, 0.001), 0.0, 1.0);\n"
     "    rgb = mix(rgb, fogColor, f * f);\n"

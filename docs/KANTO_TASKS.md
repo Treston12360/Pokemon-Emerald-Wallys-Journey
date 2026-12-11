@@ -269,9 +269,14 @@ Owner's handoff list for the Kanto expansion. To hand work to any AI, say:
         Tested in Wine 3D (rows 0-127: the test script's warp takes a row under 128, the game's warp numbers being
         signed bytes - the gates at rows 135-149 were seen in the generator's previews only): the gates stand with
         their arches, the player walks north under one past its guard, the statues stand in front of the pillars,
-        the walls round the water and down the sides stand; their long sides, never drawn, come out dark green in
-        Gamma's shade as every model's sides do. 2D as before. **Pictures sent: the owner to look before
-        buildings.bin takes them.**
+        the walls round the water and down the sides stand; their long sides, never drawn, came out dark green in
+        Gamma's shade as every model's sides do. 2D as before. From the pictures, owner: **"Push as shown"**, the
+        long walls' sides **"Make them lighter"** (only these walls'): their sides are written with shade 1.5
+        (`R23_SIDE_SHADE`, the walls drawn from their own meshes - spec "static" - so the PC keeps it) and the PC's
+        Gamma light reads a shade over 1 as a fill light of that much more (`voxel_gl.c`: the sun term
+        `max(dot(n, sunDir), 0) * min(shade, 1) + max(shade - 1, 0)`; the plain light `min(shade, 1)`; every other
+        face's shade is 1 or under, unchanged). Seen in Wine 3D: the long sides light grey, an orange band at
+        their foot (the pillars' bases). In pc_data/voxel/buildings.bin.
         **Nugget Bridge (2026-12-10, owner: "Raise the whole deck" - as Route 110's cycling road):** drawn on the
         upper layer over the grass (Route 24 9-13 x 17-39, Cerulean 21-25 x 0-4), walked at elevation 3. Its south
         steps measure it - four of 2 px - so the deck stands 8 px up, its drawing laid on it 8 rows south of where
