@@ -8,6 +8,10 @@ set -e
 TAG=${1:?tag, e.g. v0.12.1}; ZIP=${2:?the zip}; NOTES=${3:?a notes file}
 BUILD=$(unzip -p "$ZIP" '*/build.txt' | head -1 | tr -d '\r\n')
 case "$BUILD" in *-dirty|"") echo "the zip's build is '$BUILD' - build from a clean, pushed commit"; exit 1;; esac
+# the cloud computer builds its server from the zip's cloud-server folder and stops without it (v0.12.14 had none, so the
+# server kept giving out v0.12.13): build WallysJourneyServer-linux before make_package.sh
+unzip -l "$ZIP" | grep -q 'cloud-server/src/server/tandem_server.c' \
+    || { echo "the zip has no cloud-server folder: make -f Makefile.pc WallysJourneyServer-linux, then package again"; exit 1; }
 TARGET=$(git rev-parse --verify "$BUILD^{commit}")
 git branch -r --contains "$TARGET" | grep -q . || { echo "commit $TARGET isn't pushed yet"; exit 1; }
 TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
