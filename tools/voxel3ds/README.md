@@ -92,6 +92,18 @@ reads the planks as falling ground; the models own those cells). After making re
     python3 tools/voxel3ds/patch_relief_cells.py RELIEF.bin 515 0 X,Y ...   (Route 24: x 10-12, y 17-39)
     python3 tools/voxel3ds/patch_relief_cells.py RELIEF.bin 484 0 X,Y ...   (Cerulean: x 22-24, y 0-3)
     python3 tools/voxel3ds/patch_relief_cells.py RELIEF.bin 490 0 10,15 11,15 12,15 10,19 11,19 12,19  (Indigo)
+
+### Kanto's caves (by hand, `kanto_cave_levels.py`)
+Owner 2026-12-10: caves "By hand" - heights typed into the reference's `assets/voxel/relief_fixes.json` as Emerald
+3DS typed Meteor Falls' and Rusturf Tunnel's, not read by the mountain reader. `kanto_cave_levels.py` reads a room
+(roles per tileset, typed by hand in its `ROLES`; corrections per room in its `HAND`) and writes its entry:
+    cd 3ds_port && PYTHONPATH=scripts python3 ../../pokemon-emerald-wallys-journey/tools/voxel3ds/kanto_cave_levels.py LAYOUT_ID
+        (prints the room's roles, levels, faces that disagree, the heights along its edges)
+        ... LAYOUT_ID --overlay OUT.png        (the drawing tinted by height, to check by eye)
+        ... LAYOUT_ID --write assets/voxel/relief_fixes.json
+Then `gen_voxel_relief.py --layouts A,B,... --output DONOR` and `splice_relief.py pc_data/voxel/relief.bin DONOR OUT
+<their layout indices>` (voxel_relief_fixes.layout_index), the patch_relief_cells lines above again, and the
+fixes file into k7_kanto.patch. The model, the roles and every fill rule are in the script's docstring.
 Check one kind: `KANTO_ONLY=1 KANTO_INTERIORS=0 gen_voxel_buildings.py --only kanto_gym --verify --preview DIR`
 (every kind must print `exact: wrong=0 missing=0 extra=0  texel density: 0 bad`; with no `--only` the run also
 fails on Hoenn's room allowances it did not build and on the box fallbacks, which are never exact - `--preview`

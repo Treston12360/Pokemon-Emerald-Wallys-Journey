@@ -384,23 +384,29 @@ Owner's handoff list for the Kanto expansion. To hand work to any AI, say:
         ladders, holes, sand), write its cells into relief_fixes.json (generator patch), make relief.bin
         (gen_voxel_relief.py, as the README's Kanto relief), splice only Kanto's changed records into
         pc_data/voxel/relief.bin, patch Nugget Bridge's and Indigo's cells again (README), Wine 3D + 2D.
-        **Mt. Moon 1F (2026-12-10, pictures sent):** `tools/voxel3ds/kanto_cave_levels.py` drafts a room's levels
-        for reading against its drawing (`--overlay`): FireRed draws the ridges on the upper layer over the floor,
-        their faces a dark band one cell tall (a cell is rock when its upper layer covers half of it in the rock's
-        colours; a face when its lower half is three quarters the face's dark colours); in the GBA's projection a
-        ridge 16 high stands a row south of its drawn top, so each stretch of rock down a column, cut after each
-        face, stands raised from its second row to its face. The hand corrections per room are in the script's
-        `HAND` (Mt. Moon 1F: the stone piles stay down; the south wall's row and the west and east walls raised;
-        two ridges whose faces drip). Its 538 cells (level 16), "drawn", "belt" 16 are in relief_fixes.json
-        (k7_kanto.patch), not yet in pc_data/voxel/relief.bin. Seen in Wine 3D: the ridges and the room's walls
-        stand, their faces down to the floor. Owner, from the pictures: **"Yes, do them all"**.
-        **Mt. Moon B1F:** chambers in black: the black (2f2) raised as the rock they are cut in (HAND "level_of",
-        as Rusturf Tunnel's belt), the walls' tops raised too ("whole": the rock goes on north of them; some tops
-        are on the lower layer, set by hand), the ladders drawn on the faces and the dripping faces raised with
-        them (their warps are the cells under: none of the raised cells is walkable - checked for every room).
-        **Mt. Moon B2F (next):** every walkable cell is elevation 3: the light strips are the tops of thick walls
-        between the rooms, not walkways; tall faces (three rows at the top), steps drawn through walls (walkable
-        gaps). To read by hand before typing in.
+        **How (2026-12-10, second pass - the first was wrong):** `tools/voxel3ds/kanto_cave_levels.py` reads a
+        room and writes its cells; its docstring has the model and every rule. The reference's model
+        (gen_voxel_relief.py's docstring): a drawn point lifted h px stands at (u, h, v + h), so the GBA view is the
+        drawing whatever h is, and a face row whose height falls 16 px over the row stands straight up - Emerald
+        3DS typed Rusturf Tunnel's faces and stairs as such grids (column 12: 48 -> 32 -> 16). So: floors and rock
+        tops flat at their level, every face row (stairs, ladders on it) a grid falling 16, the first row of a raised
+        surface rising in its first quarter from the ground north of it (its back). Levels from the faces (N rows tall
+        = 16 N px); roles typed per tileset (`ROLES`: floor, prop, rimmed floor, rock top, rimmed top, side strip,
+        face, black, water) from sheets of each tileset's metatiles in their rooms; per-room corrections in `HAND`
+        (rock height round the room, a region's level, a cell's role). **The first pass (Mt. Moon 1F/B1F, pictures
+        the owner OK'd) raised each ridge's face row flat - every ridge stood a row too far south, over the row
+        walked in front of it (the player's body hidden under it in Wine). Redone; the owner was told and shown
+        before/after.** Tested in Wine 3D: Mt. Moon 1F (the spots of the fault: the player in front of the ridges),
+        B1F, B2F (raised rooms up their stairs, the sunken room, the thick walls, the terraces); pictures sent.
+        **Rooms read (in relief_fixes.json via k7_kanto.patch, not yet in pc_data/voxel/relief.bin):** Mt. Moon
+        1F/B1F/B2F, Rock Tunnel 1F/B1F, the Altering Cave (gTileset_RockTunnel: the cave tileset's ids), Victory Road
+        1F-3F (platforms agree with the cartridge's elevation 4), Dunsparce Tunnel (both), the Lost Cave (15 rooms),
+        Diglett's Cave B1F (a tunnel through a flat plateau: the bands drawn across it not faces) and its entrances,
+        Sevault Canyon's Tanoby Key room, Cerulean Cave 1F/2F/B1F (water at the lowest land it touches; the
+        cartridge's elevations split floors walked at 3 and 4 - its stairs are drawn where elevations do not change,
+        so the drawing stands the floors). **Next:** Seafoam (water, currents, waterfalls), the Icefall Cave, Mt.
+        Ember, the Tanoby chambers, Navel Rock, the Dotted Hole; then splice into pc_data/voxel/relief.bin
+        (`splice_relief.py`; Nugget Bridge's and Indigo's cells again), Wine 3D + 2D, pictures, ask to push.
 
 ## Also open on the 3D side (branch `deluxe-3d`, see docs/DELUXE_WORK_QUEUE.md)
 - **DLX-28 furniture in every house 3D** — mostly done 2026-11-13 (session 019khs4X), checked in game: Dewford hall
