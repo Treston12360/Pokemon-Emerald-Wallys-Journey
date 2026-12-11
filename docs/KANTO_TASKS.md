@@ -384,6 +384,16 @@ Owner's handoff list for the Kanto expansion. To hand work to any AI, say:
         ladders, holes, sand), write its cells into relief_fixes.json (generator patch), make relief.bin
         (gen_voxel_relief.py, as the README's Kanto relief), splice only Kanto's changed records into
         pc_data/voxel/relief.bin, patch Nugget Bridge's and Indigo's cells again (README), Wine 3D + 2D.
+        **Mt. Moon 1F (2026-12-10, pictures sent):** `tools/voxel3ds/kanto_cave_levels.py` drafts a room's levels
+        for reading against its drawing (`--overlay`): FireRed draws the ridges on the upper layer over the floor,
+        their faces a dark band one cell tall (a cell is rock when its upper layer covers half of it in the rock's
+        colours; a face when its lower half is three quarters the face's dark colours); in the GBA's projection a
+        ridge 16 high stands a row south of its drawn top, so each stretch of rock down a column, cut after each
+        face, stands raised from its second row to its face. The hand corrections per room are in the script's
+        `HAND` (Mt. Moon 1F: the stone piles stay down; the south wall's row and the west and east walls raised;
+        two ridges whose faces drip). Its 538 cells (level 16), "drawn", "belt" 16 are in relief_fixes.json
+        (k7_kanto.patch), not yet in pc_data/voxel/relief.bin. Seen in Wine 3D: the ridges and the room's walls
+        stand, their faces down to the floor.
 
 ## Also open on the 3D side (branch `deluxe-3d`, see docs/DELUXE_WORK_QUEUE.md)
 - **DLX-28 furniture in every house 3D** — mostly done 2026-11-13 (session 019khs4X), checked in game: Dewford hall
