@@ -1366,5 +1366,7 @@ make it to where if you go all the way to the top and hit up one more time itll 
   then files), 1,193 files; make_package.sh refuses 4,096 or more (the games already out can't take more); the new game and
   server take any number. Tested with a game capped at 4,096 and the server built from the zip's cloud-server folder as the
   cloud computer builds it (docs/TANDEM_TASKS.md S3): every file, the same packs, up to date on the second start.
+  **Published 2026-12-11** as GitHub release v0.12.15 (build c702afb27ed5; Brennan 10:56 "publish v0.12.15 as a GitHub
+  release. Do this anytime I say to publish something."; his friend had found v0.12.14 wasn't in the game).
   Affects / don't revert: tools/pc/make_package.sh (gen5_pack.py, the 4,096 check), src/platform/prism_bw.c
   PrismLoadPng, src/platform/tandem_update.c ReadCache / MAX_FILES, src/platform/tandem_net.c UpdAdd (growing list).

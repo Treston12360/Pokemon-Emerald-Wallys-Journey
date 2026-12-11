@@ -2693,3 +2693,9 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   so they aren't so high up". Boxes: Trapinch and Aron backs "Too big. Needs to be smaller"; Electivire back "Too small".
 - 2026-12-11 09:11 (Project Prism) Brennan: "Overlook review" Day-55 review: question 1 "B" - the back's size counts
   the real height some ((height / 1.4 m) ^ 0.25). Battle check: "All These look good". No red boxes.
+- 2026-12-11 09:14 Brennan: day-56 answer "A" - "Yes, merge Prism into polish now". 10:05: "Everything went into polish
+  good? If everything is good publish to the main game" (v0.12.14). 10:23: "Work on project tandem to finish that work
+  then work on project QA anything you find or want a fix or questions make a review page named whatever it is and
+  Change 1 etc." (review pages are named "Project Tandem - Change 1", "Project QA - Change 1", ...). 10:51: "My friend
+  checked the game and the publish you had said wasn't in the game. Can you check on this?" 10:56: "publish v0.12.15 as
+  a GitHub release. Do this anytime I say to publish something." (when he says to publish, publish.)
