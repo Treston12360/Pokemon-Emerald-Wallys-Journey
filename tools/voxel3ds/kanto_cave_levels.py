@@ -19,6 +19,14 @@ quarter (its back, Rusturf's row 6). A first draft (2026-12-10) raised each ridg
 ridge stood a row too far south, over the walkable row in front of it (the player's body hidden under it in
 Wine) - this replaces it.
 
+A side strip (a rock's side drawn down its west or east edge) falls 16 px across the cell from its high side to
+its low side, as the reference types them (Rusturf's x 0-2: 48 -> 32 -> 16 -> 0; Meteor Falls' 68 such cells),
+its high edge the face's or strip's beside it; where a face meets a strip the corner falls both ways - each
+lattice point the highest a seed falls to at it, 4 px a lattice step (Rusturf's (2, 6) 16 - 4 min(i, j) at a
+room's inner corner, (2, 5) 32 - 4 max(i, j) where a strip falls round a face's end: the tool gives those
+cells exactly). The second draft had typed strips flat at the top's level, a drop beside them the reference does
+not have (little triangles at the rooms' inner corners in Wine) - this replaces it.
+
 How high a surface is, the faces say: a face drawn N rows tall with one surface over it and another under it
 says the one over it stands 16 * N px higher (the reference: "one level is one tile - the rock band is drawn one
 cell tall"). The surfaces: a floor's (f, p, l) or the black's (x) 4-neighbour regions, an "l" floor (a rim along
@@ -101,6 +109,51 @@ ROLES["gTileset_CeruleanCave"] = _like(
     l=_ids(0x2f4, 0x2f5, 0x2fa),
     t=_ids(0x2cf))
 
+# Mt. Ember (its Ruby and Summit paths, and the Ember Spa on Kindle Road): the cave tileset's layout for its plain
+# pieces; its own past them - the low rock lines across the floors (2a8, 2b9, 2bc, 2c1) lying on them, the dark
+# terraces of the Summit Path's second floor (faces 306-31d, 340-34d), the Spa's water, the Ruby Path's stones
+ROLES["gTileset_MtEmber"] = _like(
+    "gTileset_Cave_Frlg",
+    f=_ids(0x2b7, 0x2f3, 0x2f4, 0x2f5, 0x2f8, 0x2f9, (0x2fb, 0x2fd), (0x300, 0x305), 0x320, 0x321, 0x322, 0x323,
+           0x32c, 0x32d, 0x33d, 0x346, 0x347, 0x34e, 0x34f, 0x358, 0x359, 0x35a, 0x35b),
+    p=_ids(0x2a8, 0x2b9, 0x2bc, 0x2c1, 0x350, 0x351, 0x352, 0x353, 0x354),
+    t=_ids(0x2a2, 0x2e8, 0x2e9, 0x2f0, 0x2f1, 0x311, 0x314, 0x318, 0x329, 0x32b),
+    r=_ids(0x2d7, 0x328, 0x32a, 0x32e, 0x32f, 0x334),
+    s=_ids(0x2c6, 0x2c7, 0x336, 0x337, 0x33f),
+    v=_ids(0x28e, 0x2c3, 0x2c4, 0x2c5, 0x306, 0x307, 0x310, 0x312, 0x313, (0x315, 0x317), 0x319, 0x31a, 0x31b,
+           0x31c, 0x31d, 0x333, 0x335, 0x33e, 0x340, 0x342, 0x343, 0x345, 0x348, 0x349, 0x34a, 0x34b, 0x34c, 0x34d,
+           0x35c, 0x293),
+    w=_ids(0x127, 0x12f, 0x137, 0x326, 0x327, 0x330, 0x331, 0x332, 0x338, 0x339, 0x33a, 0x360, 0x361))
+
+# The Tanoby chambers: a ruin's room, its own layout - the sand floor (288), the brick north wall two rows of face
+# with its pillars' doors, stone slabs across the floor a row of top (walked on) over a row of face, their
+# upright arms tops ending in a face, the light sand round the room the rock
+ROLES["gTileset_TanobyRuins"] = {
+    "f": _ids(0x288, 0x28e, 0x290, 0x29e, 0x29f, (0x2bb, 0x2bf), 0x2c1, 0x2dc, 0x2dd),
+    "r": _ids(0x298, 0x2a0, 0x2a1, 0x2a2, 0x2a3, 0x2a5, 0x2a6, 0x2a9, 0x2b5, 0x2b6, 0x2b7, 0x2c3, 0x2c8, 0x2c9,
+              0x2ca, 0x2d0, 0x2d1),
+    "t": _ids(0x28f, 0x2a8, 0x2ab, 0x2ac, 0x2af, 0x2b0, 0x2b2, 0x2b4, 0x2c0, 0x2c2, 0x2d7, 0x2d8, 0x2d9, 0x2da,
+              0x2db),
+    "v": _ids((0x281, 0x287), (0x289, 0x28d), (0x291, 0x297), (0x299, 0x29d), 0x2ad, 0x2ae, 0x2b3, 0x2b8, 0x2b9,
+              0x2ba, (0x2c4, 0x2c7), 0x2cc, 0x2cd, 0x2ce, 0x2cf, (0x2d2, 0x2d6)),
+}
+
+# The Dotted Hole (Navel Rock's tileset): the cave tileset's layout - a ladder drawn on a face (28e), the low white
+# rock lines across its first floor lying on it, the Sapphire room's patterned floor and its pedestal
+ROLES["gTileset_NavelRock_Frlg"] = _like(
+    "gTileset_Cave_Frlg",
+    v=_ids(0x28e, 0x353, 0x32f, 0x333, 0x334, 0x335),
+    p=_ids(0x2a8, 0x2b0, 0x2bd, 0x2c1, 0x347, 0x317),
+    f=_ids((0x341, 0x346), (0x348, 0x34f), 0x35b, 0x306, 0x307, 0x32c, 0x33b, 0x337, 0x354),
+    # Navel Rock (2026-12-10): its base's wall drawn as bands down both sides (side strips to the top edge), its
+    # water from the primary tileset, the white edge along the base's foot (rimmed rows), the summit's sky round
+    # the mountain's top (the black) and the edges of its plateau and its tower (strips)
+    s=_ids(0x30f, 0x323, 0x325, 0x326, 0x327, 0x328, 0x32a, 0x32b, 0x32d, 0x32e, 0x336, 0x339, 0x33a, 0x340,
+           0x356, 0x357),
+    w=_ids(0x276, 0x338),
+    r=_ids(0x33c, 0x33d, 0x33e, 0x33f),
+    x=_ids(0x2b7))
+
 # Diglett's Cave (and Sevault Canyon's Tanoby Key room): its own layout past the floor and the plain pieces - the
 # rimmed rock and the side strips where the cave tileset has floors
 ROLES["gTileset_DiglettsCave"] = {
@@ -114,6 +167,30 @@ ROLES["gTileset_DiglettsCave"] = {
               0x316),
 }
 
+# The Seafoam Islands and the Icefall Cave: the ice cave's own layout - its floors (the white rims round raised
+# floors drawn on them), the boulders and icicles on them, the ice spires (a rimmed top over a face), its water from
+# the primary tileset and its own (the currents, the waterfalls' foot), read off the sheet of its metatiles each in
+# a room that uses it
+ROLES["gTileset_SeafoamIslands"] = {
+    "f": _ids(0x281, 0x285, 0x286, 0x287, 0x296, 0x2af, 0x2b7, (0x2d3, 0x2d6), (0x2d8, 0x2de), (0x2e0, 0x2e5),
+              (0x2f3, 0x2fd), (0x300, 0x305), (0x308, 0x30a), 0x32c, 0x32d, 0x343, 0x34a, 0x34b, 0x34c, 0x353,
+              (0x357, 0x359), 0x360, 0x361, 0x364, 0x366, 0x368, 0x369, 0x36a, 0x36b, 0x36c),
+    "p": _ids(0x282, 0x283, 0x28e, 0x29f, 0x2a7, 0x2a8, 0x2cd, 0x327, 0x33f, 0x342, 0x344, 0x347, 0x34f, 0x352, 0x354,
+              0x35c, 0x35e, 0x35f, 0x362, 0x363, 0x370, 0x371, 0x372, 0x373, 0x377),
+    "l": _ids(0x2b5, 0x2b6, 0x2d0, 0x2d1, 0x2d2),
+    "r": _ids(0x288, 0x289, 0x28a, 0x29d, 0x29e, 0x2a0, 0x2a1, 0x2c8, 0x2c9, 0x2ca, 0x2d7, 0x2df, 0x348, 0x349),
+    "t": _ids(0x291, 0x2a2, 0x2a3, 0x2cf, 0x30b, 0x355, 0x356),
+    "s": _ids(0x290, 0x292, 0x2c6, 0x2c7, 0x2fe, 0x2ff, 0x306, 0x307, 0x31d, 0x31e, 0x31f, 0x332, 0x333, 0x334,
+              0x335, 0x336, 0x337, 0x33d, 0x33e, 0x340, 0x35d, 0x365, 0x367, 0x36d, 0x36e, 0x36f),
+    "v": _ids(0x284, 0x28b, 0x28c, 0x28d, 0x28f, 0x293, 0x294, 0x295, (0x298, 0x29c), 0x2a5, 0x2a6, 0x2bc, 0x2bd,
+              0x2c1, 0x2c3, 0x2c4, 0x2c5, 0x2ee, 0x2ef, 0x32e, 0x32f, 0x341, 0x374,
+              # the waterfalls (the primary tileset's: their top, their fall, their foam): a face of water
+              0x127, 0x12f, 0x137),
+    "w": _ids((0x110, 0x126), (0x128, 0x12e), (0x130, 0x131), (0x1a3, 0x1b4), 0x222, 0x223, 0x2cb, (0x30c, 0x31c),
+              (0x320, 0x326), (0x328, 0x32b),
+              0x330, 0x331, (0x338, 0x33c), 0x350, 0x351),
+}
+
 # The pieces that end a face's band at its west or east end (its corners and its ends): two of them one over the
 # other are two bands, each a row - a platform's face stepping back at its corner (the Altering Cave's at
 # (24, 13-14)), not one face two rows tall
@@ -121,6 +198,10 @@ ENDS = {"gTileset_Cave_Frlg": _ids(0x298, 0x29a, 0x29b, 0x29c)}
 ENDS["gTileset_RockTunnel"] = ENDS["gTileset_Cave_Frlg"]
 ENDS["gTileset_DiglettsCave"] = ENDS["gTileset_Cave_Frlg"]
 ENDS["gTileset_CeruleanCave"] = ENDS["gTileset_Cave_Frlg"]
+ENDS["gTileset_MtEmber"] = ENDS["gTileset_Cave_Frlg"]
+ENDS["gTileset_NavelRock_Frlg"] = ENDS["gTileset_Cave_Frlg"]
+# (the ice caves' also the corners where a band turns up into the band over it - the Icefall entrance's arch)
+ENDS["gTileset_SeafoamIslands"] = ENDS["gTileset_Cave_Frlg"] | _ids(0x2c3, 0x2c5)
 
 # the hand corrections, room by room, read against the drawing (--overlay): "roles" cells or rectangles given
 # another role ("x,y" or "x0,y0,x1,y1" inclusive: role), "levels" a surface's level by a cell in it ("x,y": px),
@@ -185,8 +266,56 @@ HAND["LAYOUT_DIGLETTS_CAVE_B1F"] = {"plateau": True, "rock": 16, "belt": 16}
 HAND["LAYOUT_DIGLETTS_CAVE_NORTH_ENTRANCE"] = {"rock": 16, "belt": 16}
 HAND["LAYOUT_DIGLETTS_CAVE_SOUTH_ENTRANCE"] = {"rock": 16, "belt": 16}
 # Sevault Canyon's Tanoby Key room: a chamber cut three steps deep (its back wall's three rows of face), its sides
-# and its south stepping up to the rock round it
-HAND["LAYOUT_SEVEN_ISLAND_SEVAULT_CANYON_TANOBY_KEY"] = {"rock": 48, "belt": 48}
+# and its south stepping up to the rock round it; its back wall drawn round in two bands over the alcove, two to
+# four rows a column - every face from the map's top edge down from one rim (48), not jagged
+HAND["LAYOUT_SEVEN_ISLAND_SEVAULT_CANYON_TANOBY_KEY"] = {"rock": 48, "belt": 48, "rim": 48}
+# Mt. Ember's Ruby Path and Summit Path rooms (not the Summit Path's second floor - a whole mountain of terrace
+# bands round a winding path, read band by band it stands hundreds of pixels; nor the Ember Spa's waterfalls -
+# both by hand later), the Tanoby chambers (their brick north wall two rows of face), the Dotted Hole
+for _l in ("RUBY_PATH_1F", "RUBY_PATH_B1F", "RUBY_PATH_B2F", "RUBY_PATH_B3F", "RUBY_PATH_B4F", "RUBY_PATH_B5F",
+           "RUBY_PATH_B1F_STAIRS", "RUBY_PATH_B2F_STAIRS", "SUMMIT_PATH_1F", "SUMMIT_PATH_3F"):
+    HAND["LAYOUT_MT_EMBER_" + _l] = {"rock": 16, "belt": 16}
+# Kindle Road's Ember Spa: its pools on terraces under the north wall's two waterfalls (faces of water, as the ice
+# caves'), the path south down a canyon between the mountain's terraces - read face by face as the Icefall Cave's
+# entrance, the rock round it up to 112 (the mountain's two shoulders south of the pools)
+HAND["LAYOUT_ONE_ISLAND_KINDLE_ROAD_EMBER_SPA"] = {"rock": 112, "belt": 0,
+                                                   "roles": {"6,2,7,4": "v", "13,2,14,6": "v"}}
+for _l in ("MONEAN", "LIPTOO", "WEEPTH", "DILFORD", "SCUFIB", "RIXY", "VIAPOIS"):
+    HAND["LAYOUT_SEVEN_ISLAND_TANOBY_RUINS_%s_CHAMBER" % _l] = {"rock": 32, "belt": 32}
+for _l in ("1F", "B1F", "B2F", "B3F", "B4F", "SAPPHIRE_ROOM"):
+    HAND["LAYOUT_SIX_ISLAND_DOTTED_HOLE_" + _l] = {"rock": 16, "belt": 16}
+# Navel Rock: its rooms the Lost Cave's frame (a face along the top, two steps up each side)
+for _l in (["1F", "B1F_FRLG", "FORK_FRLG"] + ["BASE_PATH_B%dF" % i for i in range(1, 12)]
+           + ["SUMMIT_PATH_%dF" % i for i in range(2, 6)]):
+    HAND["LAYOUT_NAVEL_ROCK_" + _l] = {"rock": 32, "belt": 32}
+# Navel Rock's base: a deep round chamber drawn as nine bands down each side, white at the top to dark at the
+# water - each band a strip a level over the one inside it (144 px at the map's sides, the water and the floor at
+# its foot 0; its stairs drawn on one floor, the cartridge's elevation 3 all over: flat)
+HAND["LAYOUT_NAVEL_ROCK_BASE_FRLG"] = {
+    "rock": 144, "belt": 144,
+    "set": [(_x, 0, _x, 21, 16 * (9 - _x)) for _x in range(0, 9)] + [(_x, 0, _x, 21, 16 * (_x - 11))
+                                                                      for _x in range(12, 21)]}
+# The Seafoam Islands: the rock round the rooms (the snow outside their walls) a level over their floors
+for _l in ("1F", "B1F", "B2F", "B3F", "B4F", "B3F_CURRENT_STOPPED", "B4F_CURRENT_STOPPED"):
+    HAND["LAYOUT_SEAFOAM_ISLANDS_" + _l] = {"rock": 16, "belt": 16}
+# B3F: the waterfall from the room's top edge to the pool (its faces from one rim), the snow ledges either side of
+# it between the wall's two bands a level under the rock, the platform in the north-east (its ladder; its face
+# drawn over the rim of the floor south of it) at the floor's level
+for _l in ("B3F", "B3F_CURRENT_STOPPED"):
+    HAND["LAYOUT_SEAFOAM_ISLANDS_" + _l].update({"rim": 16, "set": [(15, 1, 16, 1, 0), (22, 1, 23, 1, 0)],
+                                                 "levels": {"28,4": 0}})
+# B4F: its floors' faces drop to the snow round the room south of them (its south floor's front face, row 21) - the
+# snow outside at the water's level, the belt round the map at the floors' (not a wall 32 px over that snow)
+for _l in ("B4F", "B4F_CURRENT_STOPPED"):
+    HAND["LAYOUT_SEAFOAM_ISLANDS_" + _l]["belt"] = 0
+# The Icefall Cave's rooms: their walls two bands round them (two steps up to the snow outside)
+for _l in ("1F", "B1F", "BACK"):
+    HAND["LAYOUT_FOUR_ISLAND_ICEFALL_CAVE_" + _l] = {"rock": 32, "belt": 32}
+# The Icefall Cave's entrance: the waterfall's seven rows of face from the lower pool up to the upper one, the
+# bands round the lower pool its terraces climbing face by face to the snow round the room (as Meteor Falls' rise
+# -96..144 in the reference); the arch's two corner columns over the upper floor's north wall at the snow's level,
+# the belt round the map at the room's south edge's (a taller one would stand in front of the room)
+HAND["LAYOUT_FOUR_ISLAND_ICEFALL_CAVE_ENTRANCE"] = {"rock": 160, "belt": 96}
 for _i in [None] + list(range(1, 15)):
     HAND["LAYOUT_FIVE_ISLAND_LOST_CAVE_" + ("ENTRANCE" if _i is None else "ROOM%d" % _i)] = {"rock": 32, "belt": 32}
 
@@ -234,6 +363,7 @@ class Room:
                     if self.roles[y][x] == "v" and (y + 1 >= self.h or self.roles[y + 1][x] not in ("f", "p", "l")):
                         self.roles[y][x] = "t"
         self.walk = [[not ((la.blocks[y * self.w + x] >> 10) & 3) for x in range(self.w)] for y in range(self.h)]
+        self._grids = {}
         self._regions()
         self._faces()
         self._solve()
@@ -515,8 +645,16 @@ class Room:
 
     def face_top(self, run, near=True):
         x, r0, r1, a, b = run
+        if a is not None and a == b and self.level[a] is not None:
+            # one floor over it and under it (a ledge across a floor, a low wall round a little room with a gap
+            # in it - Icefall 1F's, Cerulean Cave 1F's): it stands up from the floor south of it, a lip, not a dip
+            return self.level[a] + 16 * (r1 - r0 + 1)
         if a is not None and self.level[a] is not None:
             return self.level[a]
+        if r0 == 0 and "rim" in self.hand:
+            # a back wall drawn round in bands (the Tanoby Key room's): every face down from the map's top edge
+            # from the one rim, not its rows' count each (64, 48, 32 side by side - a jagged top)
+            return int(self.hand["rim"])
         if b is not None and self.level[b] is not None:
             return self.level[b] + 16 * (r1 - r0 + 1)
         if near:
@@ -536,27 +674,117 @@ class Room:
         if self.roles[y][x] == "v":
             run = self.run_at[(x, y)]
             top = self.face_top(run)
-            return None if top is None else top - 16 * (y - run[1] + 1)
+            return None if top is None else top - self.face_step(run) * (y - run[1] + 1)
         return self.level[self.region[y][x]]
+
+    def face_north(self, x, y):
+        """A face cell's north edge (px): its run's top less 16 a row above it (None: not known)."""
+        run = self.run_at[(x, y)]
+        top = self.face_top(run)
+        return None if top is None else top - self.face_step(run) * (y - run[1])
+
+    def face_step(self, run):
+        """How far a face falls a row (px): 16, a level a row (the reference) - a rim's face (HAND "rim") an even
+        share of the rim's height over its foot, however many rows the band is drawn (Tanoby Key: 12, 16, 24)."""
+        x, r0, r1, a, b = run
+        if r0 == 0 and a is None and "rim" in self.hand and b is not None and self.level[b] is not None:
+            return (int(self.hand["rim"]) - self.level[b]) / (r1 - r0 + 1)
+        return 16
+
+    def side_level(self, x, y):
+        """How high what is at (x, y) stands, as a side strip beside it sees it (past the map's edge: the rock
+        round the room)."""
+        if not (0 <= x < self.w and 0 <= y < self.h):
+            return int(self.hand["rock"]) if "rock" in self.hand else None
+        if self.roles[y][x] == "v":
+            return self.face_north(x, y)
+        return self.level[self.region[y][x]]
+
+    def strip_fall(self, x, y):
+        """A side strip's way down: 1 east (its high side west), -1 west, 0 neither (a strip between two sides
+        as high as it, or both lower - a thin wall: flat)."""
+        lv = self.level[self.region[y][x]]
+        if lv is None:
+            return 0
+        lw, le = self.side_level(x - 1, y), self.side_level(x + 1, y)
+        lw = lv if lw is None else lw
+        le = lv if le is None else le
+        if lw >= lv > le:
+            return 1
+        if le >= lv > lw:
+            return -1
+        return 0
 
     def grid(self, x, y):
         """The cell's 25 heights (px), north row first, or None (not known)."""
-        if self.roles[y][x] == "v":
-            run = self.run_at[(x, y)]
-            top = self.face_top(run)
-            if top is None:
+        if (x, y) not in self._grids:
+            self._grids[(x, y)] = None          # (a loop of cells each waiting on the next: not known)
+            self._grids[(x, y)] = self._grid_of(x, y)
+        return self._grids[(x, y)]
+
+    @staticmethod
+    def _fall(seeds, rate=4):
+        """Each lattice point the highest a seed (i, j, px) falls to at it, 4 px a lattice step any way - the
+        reference's slopes, 16 px a cell (its corners: Rusturf's (2, 6) 16 - 4 min(i, j) where the north wall's
+        face meets the side strip under it, (2, 5) 32 - 4 max(i, j) where a strip falls round a face's end)."""
+        return [int(round(max(v - rate * max(abs(i - si), abs(j - sj)) for (si, sj, v) in seeds)))
+                for i in range(5) for j in range(5)]
+
+    def _grid_of(self, x, y):
+        roles = self.roles
+        if roles[y][x] == "v":
+            # a face: falling 16 px from its north edge to its south edge (stands straight up)
+            n = self.face_north(x, y)
+            if n is None:
                 return None
-            north = top - 16 * (y - run[1])
-            return [north - 4 * i for i in range(5) for _ in range(5)]
+            north = [n] * 5
+            if y > 0 and (roles[y - 1][x] == "s" or (roles[y - 1][x] == "v"
+                                                      and self.run_at[(x, y - 1)] is self.run_at[(x, y)])):
+                # under a strip (or the row of its own face over it): its north edge is that one's south edge -
+                # a strip's falls across it (the face's end the strip falls round)
+                g = self.grid(x, y - 1)
+                # (only one reaching the face's top: a strip that is itself a corner, down to its foot all along
+                # its south edge - Ruby Path B5F's walls stepping in round the room - does not pull the face
+                # under it a level down)
+                if g is not None and max(g[20:25]) >= n:
+                    north = [min(n, v) for v in g[20:25]]
+            seeds = [(0, j, north[j]) for j in range(5)]
+            for dx in (-1, 1):
+                # the room's corner: a strip falling towards the face beside it, or from the face's end down the
+                # strip under it - the face's edge there as high as the strip's top (no gap at the corner)
+                nx, jj, toward = x + dx, (0 if dx < 0 else 4), (1 if dx < 0 else -1)
+                if 0 <= nx < self.w and roles[y][nx] == "s" and self.strip_fall(nx, y) == toward:
+                    g = self.grid(nx, y)
+                    if g is not None:
+                        seeds += [(i, jj, min(n, g[i * 5 + (4 - jj)])) for i in range(5)]
+                        continue
+                if y + 1 < self.h and roles[y + 1][x] == "s" and self.strip_fall(x, y + 1) == toward:
+                    ls = self.level[self.region[y + 1][x]]
+                    if ls is not None:
+                        seeds += [(i, jj, min(n, ls)) for i in range(5)]
+            return self._fall(seeds, self.face_step(self.run_at[(x, y)]) / 4)
         lv = self.level[self.region[y][x]]
         if lv is None:
             return None
+        g = [lv] * 25
+        if roles[y][x] == "s":
+            # a side strip: the rock's side, falling 16 px across the cell from its high side to its low side
+            # (the reference's Rusturf Tunnel, Meteor Falls), its high edge the face's or strip's beside it
+            f = self.strip_fall(x, y)
+            if f:
+                hx, jj = x - f, (0 if f == 1 else 4)
+                edge = [lv] * 5
+                if 0 <= hx < self.w and roles[y][hx] in ("v", "s"):
+                    gh = self.grid(hx, y)
+                    if gh is not None:
+                        edge = [min(lv, gh[i * 5 + (4 - jj)]) for i in range(5)]
+                g = self._fall([(i, jj, edge[i]) for i in range(5)])
         if y > 0:
-            under = self.south_edge(x, y - 1)
-            if under is not None and under < lv:
+            above = self.grid(x, y - 1)
+            if above is not None and min(above[20:25]) < max(g[0:5]):
                 # its back: up from the ground north of it in its first quarter
-                return [under] * 5 + [lv] * 20
-        return [lv] * 25
+                g = [min(v, a) for v, a in zip(g[0:5], above[20:25])] + g[5:]
+        return g
 
     def cells_json(self):
         out = {}
@@ -662,10 +890,12 @@ class Room:
                     d.rectangle((x * 16, y * 16, x * 16 + 15, y * 16 + 15), outline=(255, 0, 0, 255))
                     continue
                 for i in range(4):
-                    lv = (g[i * 5] + g[i * 5 + 5]) / 2
-                    c = ramp[max(0, min(len(ramp) - 1, int(lv // 16) + 1))]
-                    d.rectangle((x * 16, y * 16 + i * 4, x * 16 + 15, y * 16 + i * 4 + 3),
-                                fill=c + (70 if self.roles[y][x] != "v" else 120,))
+                    for j in range(4):
+                        # each quarter-cell by the mean of its four lattice points: slopes either way show
+                        lv = (g[i * 5 + j] + g[i * 5 + j + 1] + g[i * 5 + j + 5] + g[i * 5 + j + 6]) / 4
+                        c = ramp[max(0, min(len(ramp) - 1, int(lv // 16) + 1))]
+                        d.rectangle((x * 16 + j * 4, y * 16 + i * 4, x * 16 + j * 4 + 3, y * 16 + i * 4 + 3),
+                                    fill=c + (70 if self.roles[y][x] not in ("v", "s") else 120,))
         im = Image.alpha_composite(im.convert("RGBA"), ov).convert("RGB")
         im = im.resize((im.width * 2, im.height * 2), Image.NEAREST)
         dd = ImageDraw.Draw(im)
