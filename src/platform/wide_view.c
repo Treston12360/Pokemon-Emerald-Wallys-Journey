@@ -39,6 +39,7 @@ extern int atoi(const char *);
 #include "constants/event_objects.h"
 #include "wally_journey.h"
 #include "palette.h"
+#include "platform/prism_bw.h" // Project Prism: Black-White pictures over the field (field move pop-up)
 
 extern void DrawFrame(uint16_t *pixels);
 extern bool32 WallyJourney_IsBattleTransitionRunning(void);
@@ -581,6 +582,7 @@ struct WideSprite
     bool marginOnly;    // a repeated weather sprite: only drawn outside the GBA screen
     bool withCamera;    // smooth motion: stays put on screen while the camera moves (player, follower)
     bool ui;            // screen-space sprite (start menu, HM picture...): drawn on the UI layer
+    u8 prism;           // Project Prism: drawn by prism_bw.c instead (its OAM owner 1..128), 0 = drawn here
 };
 
 static struct WideSprite sWideSprites[1024];
@@ -601,6 +603,7 @@ static void AddWideSprite(const struct OamData *oam, s32 x, s32 y, bool marginOn
     ws->marginOnly = marginOnly;
     ws->withCamera = sAddingWithCamera;
     ws->ui = sAddingUi;
+    ws->prism = marginOnly ? 0 : Prism_WideOwner(oam->tileNum, oam->paletteNum);
     if (oam->affineMode & ST_OAM_AFFINE_ON_MASK)
     {
         ws->matrix[0] = gOamMatrices[oam->matrixNum].a;
@@ -1042,6 +1045,7 @@ struct WideLine
     uint16_t mapSpriteLayers[4][LINE_W]; // smooth motion: sprites that slide with the map only
     uint16_t worldSpriteLayers[4][LINE_W]; // UI layer on: every sprite except the UI ones
     uint16_t winMask[LINE_W];
+    uint8_t prismLayers[4][LINE_W]; // Project Prism: per priority, a replaced sprite's box (its owner), GBA pixels only
     char prioritySortedBgs[4][4];
     char prioritySortedBgsCount[4];
 };
@@ -1266,6 +1270,25 @@ static void DrawWideSprites(struct WideLine *line, int vy, bool windowsEnabled)
         int localY = vy - cy;
         bool flipX = !isAffine && ((oam->matrixNum >> 3) & 1);
         bool flipY = !isAffine && ((oam->matrixNum >> 4) & 1);
+        if (ws->prism != 0)
+        {
+            // Project Prism: not drawn here; its box marks where the Black-White picture may show (as gba_easy_draw.c)
+            s16 m[4] = {m00, m01, m10, m11};
+            Prism_WideBox(ws->prism, (s16)ws->x, (s16)ws->y, (u8)width, (u8)height, isAffine, doubleSize, flipX, flipY,
+                          oam->objMode == 1, oam->priority, oam->paletteNum, m);
+            for (int localX = -halfW; localX < halfW; localX++)
+            {
+                int gx = localX + cx;
+                if (gx < 0 || gx >= sW || !InGbaRect(gx, vy - sOY))
+                    continue;
+                int texX = ((m00 * localX + m01 * localY) >> 8) + width / 2;
+                int texY = ((m10 * localX + m11 * localY) >> 8) + height / 2;
+                if (texX < 0 || texY < 0 || texX >= width || texY >= height)
+                    continue;
+                line->prismLayers[oam->priority][gx] = ws->prism;
+            }
+            continue;
+        }
         bool is8bpp = oam->bpp & 1;
         bool semiTransparent = oam->objMode == 1, objWin = oam->objMode == 2;
         uint16_t *pixels = line->spriteLayers[oam->priority];
@@ -1328,6 +1351,7 @@ static void DrawWideSprites(struct WideLine *line, int vy, bool windowsEnabled)
                     color = BrightnessDown(color);
             }
             pixels[gx] = color | (1 << 15);
+            line->prismLayers[oam->priority][gx] = 0; // (a sprite in front of a replaced one)
             if (mapPixels != NULL)
                 mapPixels[gx] = color | (1 << 15);
             if (worldPixels != NULL)
@@ -1354,6 +1378,52 @@ static bool WinHorz(uint16_t reg, int gx)
 
 static void CompositeLine(struct WideLine *linePtr, uint16_t *pixels, bool windowsEnabled, unsigned int blendMode, bool withBg0, uint16_t (*spriteSrc)[LINE_W]);
 
+// Project Prism: this GBA line's mask (gPrismFrame.mask, as gba_easy_draw.c makes it): per GBA pixel, the replaced
+// sprite whose box is the front-most thing there (backgrounds and sprites by priority, windows as the GBA has them).
+static void PrismMaskLine(struct WideLine *linePtr, int gl, bool windowsEnabled)
+{
+#define line (*linePtr)
+    u8 *row = gPrismFrame.mask[gl];
+    for (int gx = 0; gx < DISPLAY_WIDTH; gx++)
+    {
+        int x = gx + sOX;
+        u8 owner = 0;
+        if (x < 0 || x >= sW)
+        {
+            row[gx] = 0;
+            continue;
+        }
+        for (int prnum = 3; prnum >= 0; prnum--)
+        {
+            for (int prsub = line.prioritySortedBgsCount[prnum] - 1; prsub >= 0; prsub--)
+            {
+                int bg = line.prioritySortedBgs[prnum][prsub];
+                if (!isbgEnabled(bg) || !getAlphaBit(line.layers[bg][x]))
+                    continue;
+                if (windowsEnabled && !(line.winMask[x] & (1 << bg)))
+                    continue;
+                owner = 0;
+            }
+            if (windowsEnabled && !(line.winMask[x] & WINMASK_OBJ))
+                continue;
+            if (line.prismLayers[prnum][x] != 0)
+                owner = line.prismLayers[prnum][x];
+            else if (getAlphaBit(line.spriteLayers[prnum][x]))
+                owner = 0;
+        }
+        row[gx] = owner;
+        if (owner != 0)
+        {
+            gPrismFrame.any = TRUE;
+            if (windowsEnabled && !(line.winMask[x] & WINMASK_CLR))
+                gPrismFrame.fxOff[owner - 1]++;
+            else
+                gPrismFrame.fxOn[owner - 1]++;
+        }
+    }
+#undef line
+}
+
 static void DrawWideScanline(uint16_t *pixels, int vy)
 {
     static struct WideLine line;
@@ -1368,6 +1438,7 @@ static void DrawWideScanline(uint16_t *pixels, int vy)
     if (sUiLine != NULL)
         memset(line.worldSpriteLayers, 0, sizeof(line.worldSpriteLayers));
     memset(line.winMask, 0, sizeof(line.winMask));
+    memset(line.prismLayers, 0, sizeof(line.prismLayers));
     memset(line.prioritySortedBgsCount, 0, sizeof(line.prioritySortedBgsCount));
 
     for (bgnum = 0; bgnum < 4; bgnum++)
@@ -1418,6 +1489,8 @@ static void DrawWideScanline(uint16_t *pixels, int vy)
 
     if (REG_DISPCNT & DISPCNT_OBJ_ON)
         DrawWideSprites(&line, vy, windowsEnabled);
+    if (gl >= 0 && gl < DISPLAY_HEIGHT)
+        PrismMaskLine(&line, gl, windowsEnabled);
 
     if (sUiLine != NULL)
     {
@@ -1703,6 +1776,7 @@ void WideView_DrawFrame(uint16_t *out, struct WideViewFrame *frame)
     }
     frame->gbaX = sOX;
     frame->gbaY = sOY;
+    Prism_BeginPicture(); // Project Prism: which sprites are drawn as Black-White pictures (the field move pop-up)
     BuildWideSprites();
     DrawFieldFrame(out);
 }

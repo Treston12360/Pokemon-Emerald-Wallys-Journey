@@ -1,4 +1,7 @@
 #include "global.h"
+#ifdef PORTABLE
+#include "platform/prism_bw.h" // Project Prism: a battler's copy on BG1/BG2
+#endif
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_anim_scripts.h"
@@ -1295,6 +1298,10 @@ void MoveBattlerSpriteToBG(enum BattlerId battler, bool8 toBG_2, bool8 setSprite
             battlerPosition = GetBattlerPosition(battler);
 
         DrawBattlerOnBg(1, 0, 0, battlerPosition, animBg.paletteId, animBg.bgTiles, animBg.bgTilemap, animBg.tilesOffset);
+#ifdef PORTABLE
+        if (!IsContest())
+            Prism_BattlerOnBg(battler, 1, animBg.paletteId); // Project Prism: drawn as its Black/White sprite
+#endif
 
         if (IsContest())
             FlipBattlerBgTiles();
@@ -1325,6 +1332,10 @@ void MoveBattlerSpriteToBG(enum BattlerId battler, bool8 toBG_2, bool8 setSprite
         CpuCopy32(&gPlttBufferUnfaded[OBJ_PLTT_ID(battler)], (void *)(BG_PLTT + PLTT_OFFSET_4BPP(9)), PLTT_SIZE_4BPP);
 
         DrawBattlerOnBg(2, 0, 0, GetBattlerPosition(battler), animBg.paletteId, animBg.bgTiles + 0x1000, animBg.bgTilemap + 0x400, animBg.tilesOffset);
+#ifdef PORTABLE
+        if (!IsContest())
+            Prism_BattlerOnBg(battler, 2, animBg.paletteId); // Project Prism: drawn as its Black/White sprite
+#endif
     }
 }
 

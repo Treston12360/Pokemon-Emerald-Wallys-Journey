@@ -35,6 +35,9 @@
 #include "voxel_relief.h"
 #include "voxel_sprite_slots.h"
 #include "voxel_tree.h"
+#ifdef PORTABLE
+#include "../hicolor.h" /* ENG-SPRITES full-colour sprite tiles (Project Prism P5) */
+#endif
 #include "voxel_world.h"
 #include "voxel_lighting.h"
 #include "voxel_sign.h"
@@ -346,6 +349,11 @@ static uint16_t *AtlasBlock(uint16_t *atlas, unsigned bx, unsigned by)
  * pixel out of the 64 KiB grading table (a cache miss a pixel on an ARM11).
  * The same texels as a pixel at a time through CtrVideo_Texel.
  */
+#ifdef PORTABLE
+/* Test aid WJPC_HICOLOR_DEBUG=1: how many 3D sprite pixels were drawn in a full colour their 16-colour sprite does
+ * not have (Project Prism P5 check that nothing is dropped in 3D), printed every 120 decodes that drew any. */
+static unsigned sHiColorDiffer;
+#endif
 static void DecodeSlot(VoxelSpriteSlot *slot, unsigned index, uint16_t *atlas)
 {
     static uint8_t morton[64];
@@ -424,8 +432,44 @@ static void DecodeSlot(VoxelSpriteSlot *slot, unsigned index, uint16_t *atlas)
                         block[row[px ^ flipX]] = graded[colorIdx];
                 }
             }
+#ifdef PORTABLE
+            /* ENG-SPRITES (Project Prism P5, Brennan 2026-12-02 "don't drop a color"): a tile listed as a
+             * full-colour sprite tile is drawn with its full-colour pixels, as the 2D view does (hicolor.c). */
+            if (gHiColorActive && !slot->color256)
+            {
+                unsigned vtile = CtrVideo_ObjTile(slot->tileNum, (unsigned)tx, (unsigned)ty, (unsigned)slot->width,
+                                                  false, (REG_DISPCNT & DISPCNT_OBJ_1D_MAP) != 0);
+                for (unsigned py = 0; py < 8; ++py)
+                {
+                    const uint8_t *row = morton + ((py ^ flipY) * 8);
+                    for (unsigned px = 0; px < 8; ++px)
+                    {
+                        unsigned colorIdx = (tile[(py * 8 + px) / 2] >> ((px & 1) * 4)) & 0xF;
+                        u16 c;
+                        if (colorIdx != 0 && HiColor_ObjPixel(vtile, px, py, slot->paletteNum, colorIdx, &c))
+                        {
+                            block[row[px ^ flipX]] = VoxelGrade_RGBA5551(c);
+                            if (c != slot->palette[colorIdx])
+                                sHiColorDiffer++; /* (test aid count: a pixel the 16-colour sprite could not show) */
+                        }
+                    }
+                }
+            }
+#endif
         }
     }
+#ifdef PORTABLE
+    {
+        static int sDebug = -1;
+        if (sDebug < 0)
+            sDebug = getenv("WJPC_HICOLOR_DEBUG") != NULL;
+        if (sDebug && sHiColorDiffer > 0)
+        {
+            fprintf(stderr, "voxel hicolor: %u pixels in a colour their 16-colour sprite does not have\n", sHiColorDiffer);
+            sHiColorDiffer = 0;
+        }
+    }
+#endif
 }
 
 /*

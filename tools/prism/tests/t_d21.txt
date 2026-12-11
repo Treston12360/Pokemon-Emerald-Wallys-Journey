@@ -1,0 +1,31 @@
+ff 6
+warp 0 32 30 16
+waitfor free 1500
+ff 6
+warp 44 16 5 7
+waitfor free 1500
+ff 0
+wait 60
+winshot shots/celadon.png
+wait 10
+ff 6
+warp 41 5 6 11
+waitfor free 1500
+ff 0
+wait 60
+winshot shots/cerulean.png
+wait 10
+ff 6
+warp 38 2 8 7
+waitfor free 1500
+ff 0
+wait 60
+winshot shots/daisy.png
+wait 10
+ff 6
+warp 24 11 4 16
+waitfor free 1500
+ff 0
+wait 60
+winshot shots/bug.png
+wait 20

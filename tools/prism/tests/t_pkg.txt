@@ -1,0 +1,9 @@
+ff 6
+warp 0 32 30 16
+waitfor free 1500
+wait 30
+ff 0
+wildbattle 25 10
+wait 300
+winshot shots/pkg.png
+wait 20

@@ -1,6 +1,7 @@
 #ifdef RENDERER_EASY_DRAW
 #include "global.h"
 #include "hicolor.h" // ENG-SPRITES
+#include "platform/prism_bw.h" // Project Prism: Black/White battle sprites
 #include "platform/null_guard.h"
 #include <stdbool.h>
 #include "platform/dma.h"
@@ -33,6 +34,8 @@ extern void (*const gIntrTable[])(void);
 struct scanlineData {
     uint16_t layers[4][DISPLAY_WIDTH];
     uint16_t spriteLayers[4][DISPLAY_WIDTH];
+    uint8_t prismLayers[4][DISPLAY_WIDTH]; // Project Prism: a battler's sprite box left out of the picture (owner)
+    uint8_t prismBg[4][DISPLAY_WIDTH];     // Project Prism: a battler's copy on this BG left out of the picture (owner)
     uint16_t bgcnts[4];
     uint16_t winMask[DISPLAY_WIDTH];
     //priority bookkeeping
@@ -54,8 +57,11 @@ static const uint16_t bgMapSizes[][2] =
     {64, 64},
 };
 
-static void RenderBGScanline(int bgNum, uint16_t control, uint16_t hoffs, uint16_t voffs, int lineNum, uint16_t *line)
+static void RenderBGScanline(int bgNum, uint16_t control, uint16_t hoffs, uint16_t voffs, int lineNum, uint16_t *line,
+                             uint8_t *prismLine)
 {
+    // Project Prism: a battler's 64x64 copy a move drew at this BG's map (0,0) is left out and marked instead
+    uint8_t prismOwner = bgNum < 4 ? gPrismBgOwner[bgNum] : 0, prismPal = bgNum < 4 ? gPrismBgPal[bgNum] : 0;
     unsigned int charBaseBlock = (control >> 2) & 3;
     unsigned int screenBaseBlock = (control >> 8) & 0x1F;
     unsigned int bitsPerPixel = ((control >> 7) & 1) ? 8 : 4;
@@ -84,6 +90,15 @@ static void RenderBGScanline(int bgNum, uint16_t control, uint16_t hoffs, uint16
             xx = (x + hoffs) & 0x1FF;
         
         unsigned int yy = (lineNum + voffs) & 0x1FF;
+        if (prismOwner != 0 && xx < 64 && yy < 64)
+        {
+            uint16_t *m0 = (uint16_t *)BG_SCREEN_ADDR(screenBaseBlock);
+            if (((m0[(yy / 8) * 32 + xx / 8] >> 12) & 0xF) == prismPal)
+            {
+                prismLine[x] = prismOwner;
+                continue;
+            }
+        }
         
         //if x or y go above 255 pixels it goes to the next screen base which are 0x400 WORDs long
         if (xx > 255 && mapWidthInPixels > 256) {
@@ -517,6 +532,7 @@ static void DrawSprites(struct scanlineData* scanline, uint16_t vcount, bool win
         int half_height = height / 2;
 
         pixels = scanline->spriteLayers[oam->priority];
+        uint8_t prismB = gPrismOamBattler[i]; // Project Prism: this sprite is a battler drawn by prism_bw.c
 
         int32_t x = oam->x;
         int32_t y = oam->y;
@@ -558,11 +574,30 @@ static void DrawSprites(struct scanlineData* scanline, uint16_t vcount, bool win
             matrix[1][1] = 0x100;
         }
 
+        if (prismB != 0 && !gPrismFrame.box[i].seen)
+        {
+            struct PrismBox *pb = &gPrismFrame.box[i];
+            gPrismFrame.ownerBattler[i] = prismB - 1;
+            pb->seen = TRUE;
+            pb->onBg = 0;
+            pb->x = (s16)x, pb->y = (s16)y, pb->w = (u8)width, pb->h = (u8)height;
+            pb->affine = isAffine, pb->dbl = isAffine && doubleSizeOrDisabled;
+            pb->flipX = !isAffine && ((oam->matrixNum >> 3) & 1);
+            pb->flipY = !isAffine && ((oam->matrixNum >> 4) & 1);
+            pb->semi = isSemiTransparent, pb->prio = oam->priority, pb->pal = oam->paletteNum;
+            pb->m[0] = matrix[0][0], pb->m[1] = matrix[0][1], pb->m[2] = matrix[1][0], pb->m[3] = matrix[1][1];
+        }
+
         x += half_width;
         y += half_height;
 
+        // Project Prism (Brennan 2026-12-10, day-45 review: big Pokemon "shrunk and brought too forward"): a battle
+        // Pokemon's Black-White picture may be bigger than the game's 64x64 box, so its mask reaches `prismGrow`
+        // texture pixels past the box on every side (screen margin twice that, for a shrunk affine sprite)
+        int prismGrow = prismB != 0 ? gPrismOamGrow[i] : 0, prismM = prismGrow * 2;
+
         // Does this sprite actually draw on this scanline?
-        if (vcount >= (y - half_height) && vcount < (y + half_height))
+        if (vcount >= (y - half_height - prismM) && vcount < (y + half_height + prismM))
         {
             int local_y = (oam->mosaic == 1) ? applySpriteVerticalMosaicEffect(vcount) - y : vcount - y;
             int number  = oam->tileNum;
@@ -571,7 +606,7 @@ static void DrawSprites(struct scanlineData* scanline, uint16_t vcount, bool win
             bool flipY  = !isAffine && ((oam->matrixNum >> 4) & 1);
             bool is8BPP  = oam->bpp & 1;
 
-            for (int local_x = -half_width; local_x <= half_width; local_x++)
+            for (int local_x = -half_width - prismM; local_x <= half_width + prismM; local_x++)
             {
                 uint8_t *tiledata = (uint8_t *)objtiles;
                 uint16_t *palette = (uint16_t *)(PLTT + 0x200);
@@ -597,8 +632,16 @@ static void DrawSprites(struct scanlineData* scanline, uint16_t vcount, bool win
 
                 /* Check if transformed coordinates are inside bounds. */
 
-                if (tex_x >= width || tex_y >= height || tex_x < 0 || tex_y < 0)
+                if (tex_x >= (int)width + prismGrow || tex_y >= (int)height + prismGrow || tex_x < -prismGrow || tex_y < -prismGrow)
                     continue;
+
+                if (prismB != 0)
+                {
+                    // Project Prism: not drawn; its box marks where the Black/White sprite may show
+                    if (!isObjWin)
+                        scanline->prismLayers[oam->priority][global_x] = (uint8_t)(i + 1);
+                    continue;
+                }
 
                 if (flipX)
                     tex_x = width  - tex_x - 1;
@@ -675,6 +718,7 @@ static void DrawSprites(struct scanlineData* scanline, uint16_t vcount, bool win
                         
                         //write pixel to pixel framebuffer
                         pixels[global_x] = color | (1 << 15);
+                        scanline->prismLayers[oam->priority][global_x] = 0; // (in front of a battler drawn before it)
                     }
                 }
             }
@@ -698,12 +742,24 @@ static void DrawScanline(uint16_t *pixels, uint16_t vcount)
     unsigned int blendMode = (REG_BLDCNT >> 6) & 3;
     unsigned int xpos;
 
+    if (vcount < DISPLAY_HEIGHT)
+    {
+        // Project Prism: this line's colour effect, for the Black-White pictures (a transition fades line by line)
+        gPrismFrame.lineBldcnt[vcount] = REG_BLDCNT;
+        gPrismFrame.lineBldy[vcount] = REG_BLDY;
+        gPrismFrame.lineSet = TRUE;
+    }
 
     //initialize all priority bookkeeping data
     memset(scanline.layers, 0, sizeof(scanline.layers));
     memset(scanline.winMask, 0, sizeof(scanline.winMask));
     memset(scanline.spriteLayers, 0, sizeof(scanline.spriteLayers));
+    memset(scanline.prismLayers, 0, sizeof(scanline.prismLayers));
+    memset(scanline.prismBg, 0, sizeof(scanline.prismBg));
     memset(scanline.prioritySortedBgsCount, 0, sizeof(scanline.prioritySortedBgsCount));
+    uint8_t *prismRow = vcount < DISPLAY_HEIGHT ? gPrismFrame.mask[vcount] : NULL; // Project Prism
+    if (prismRow != NULL)
+        memset(prismRow, 0, DISPLAY_WIDTH);
 
     for (bgnum = 0; bgnum < numOfBgs; bgnum++)
     {
@@ -728,7 +784,8 @@ static void DrawScanline(uint16_t *pixels, uint16_t vcount)
                 uint16_t bghoffs = *(uint16_t *)(REG_ADDR_BG0HOFS + bgnum * 4);
                 uint16_t bgvoffs = *(uint16_t *)(REG_ADDR_BG0VOFS + bgnum * 4);
                 
-                RenderBGScanline(bgnum, scanline.bgcnts[bgnum], bghoffs, bgvoffs, vcount, scanline.layers[bgnum]);
+                RenderBGScanline(bgnum, scanline.bgcnts[bgnum], bghoffs, bgvoffs, vcount, scanline.layers[bgnum],
+                                 scanline.prismBg[bgnum]);
             }
         }
         
@@ -748,7 +805,8 @@ static void DrawScanline(uint16_t *pixels, uint16_t vcount)
                 uint16_t bghoffs = *(uint16_t *)(REG_ADDR_BG0HOFS + bgnum * 4);
                 uint16_t bgvoffs = *(uint16_t *)(REG_ADDR_BG0VOFS + bgnum * 4);
                 
-                RenderBGScanline(bgnum, scanline.bgcnts[bgnum], bghoffs, bgvoffs, vcount, scanline.layers[bgnum]);
+                RenderBGScanline(bgnum, scanline.bgcnts[bgnum], bghoffs, bgvoffs, vcount, scanline.layers[bgnum],
+                                 scanline.prismBg[bgnum]);
             }
         }
         break;
@@ -837,12 +895,40 @@ static void DrawScanline(uint16_t *pixels, uint16_t vcount)
             if (isbgEnabled(bgnum))
             {
                 uint16_t *src = scanline.layers[bgnum];
+                const uint8_t *prismBgRow = scanline.prismBg[bgnum];
                 //copy all pixels to framebuffer 
                 for (xpos = 0; xpos < DISPLAY_WIDTH; xpos++)
                 {
                     uint16_t color = src[xpos];
                     bool winEffectEnable = true;
                     
+                    // Project Prism: a battler's copy on this BG: the front-most thing here so far, drawn by prism_bw.c
+                    if (prismBgRow[xpos] != 0 && prismRow != NULL && !(windowsEnabled && !(scanline.winMask[xpos] & (1 << bgnum))))
+                    {
+                        uint8_t o = prismBgRow[xpos];
+                        prismRow[xpos] = o;
+                        gPrismFrame.any = TRUE;
+                        if (windowsEnabled && !(scanline.winMask[xpos] & WINMASK_CLR))
+                            gPrismFrame.fxOff[o - 1]++;
+                        else
+                            gPrismFrame.fxOn[o - 1]++;
+                        if (!gPrismFrame.box[o - 1].seen)
+                        {
+                            struct PrismBox *pb = &gPrismFrame.box[o - 1];
+                            int hofs = *(uint16_t *)(REG_ADDR_BG0HOFS + bgnum * 4) & 0x1FF;
+                            int vofs = *(uint16_t *)(REG_ADDR_BG0VOFS + bgnum * 4) & 0x1FF;
+                            int tx = (-hofs) & 0x1FF, ty = (-vofs) & 0x1FF;
+                            pb->seen = TRUE;
+                            pb->onBg = bgnum;
+                            pb->x = (s16)(tx >= 256 ? tx - 512 : tx), pb->y = (s16)(ty >= 256 ? ty - 512 : ty);
+                            pb->w = pb->h = 64;
+                            pb->affine = pb->dbl = pb->flipX = pb->flipY = 0;
+                            pb->semi = (((REG_BLDCNT >> 6) & 3) == 1 && (REG_BLDCNT & (1 << bgnum))) ? 1 : 0;
+                            pb->prio = prnum, pb->pal = gPrismBgPal[bgnum];
+                            pb->m[0] = pb->m[3] = 0x100, pb->m[1] = pb->m[2] = 0;
+                        }
+                        continue;
+                    }
                     if (!getAlphaBit(color))
                         continue; //do nothing if alpha bit is not set
                     
@@ -890,11 +976,14 @@ static void DrawScanline(uint16_t *pixels, uint16_t vcount)
                     }
                     //write the pixel to scanline buffer output
                     pixels[xpos] = color;
+                    if (prismRow != NULL)
+                        prismRow[xpos] = 0;
                 }
             }
         }
         //draw sprites on current priority
         uint16_t *src = scanline.spriteLayers[prnum];
+        uint8_t *prismSrc = scanline.prismLayers[prnum];
         for (xpos = 0; xpos < DISPLAY_WIDTH; xpos++)
         {
             if (getAlphaBit(src[xpos]))
@@ -906,6 +995,18 @@ static void DrawScanline(uint16_t *pixels, uint16_t vcount)
                 pixels[xpos] = src[xpos];
                 sSourceRow[xpos] = prnum == 0 ? 6 : 5; // 6: a sprite over everything (a transition's)
                 sFadeRow[xpos] = 0;
+                if (prismRow != NULL)
+                    prismRow[xpos] = 0;
+            }
+            // Project Prism: a battler's box in front of what is here (a sprite behind it stays in the picture)
+            if (prismSrc[xpos] != 0 && prismRow != NULL && !(windowsEnabled && !(scanline.winMask[xpos] & WINMASK_OBJ)))
+            {
+                prismRow[xpos] = prismSrc[xpos];
+                gPrismFrame.any = TRUE;
+                if (windowsEnabled && !(scanline.winMask[xpos] & WINMASK_CLR))
+                    gPrismFrame.fxOff[prismSrc[xpos] - 1]++; // (a window keeps fades/blends off here: the starter's circle)
+                else
+                    gPrismFrame.fxOn[prismSrc[xpos] - 1]++;
             }
         }
     }
@@ -956,6 +1057,7 @@ void DrawFramePlain(uint16_t *pixels)
 {
     u16 vcount = REG_VCOUNT;
     HiColor_PrepareFrame();
+    Prism_BeginPicture();
     for (int i = 0; i < DISPLAY_HEIGHT; i++)
     {
         REG_VCOUNT = i;
@@ -982,6 +1084,7 @@ void DrawFrame(uint16_t *pixels)
     int j;
     SnapRegs(sLine0Regs);
     HiColor_PrepareFrame(); // ENG-SPRITES
+    Prism_BeginPicture(); // Project Prism
     gPcFrameHadLineEffects = LineEffectsOn();
     for (i = 0; i < DISPLAY_HEIGHT; i++)
     {

@@ -1,0 +1,129 @@
+wait 200
+press A 3
+wait 120
+press A 3
+wait 120
+press A 3
+wait 200
+press A 3
+wait 300
+press A 3
+wait 500
+wait 60
+warp 0 32 30 16
+waitfor free 20000
+wait 120
+winshot f/ow_zoom7.png
+press L 16
+press R 16
+press L 16
+press R 16
+press L 16
+press R 16
+press L 16
+press R 16
+press L 16
+press R 16
+press L 16
+press R 16
+press L 16
+press R 16
+press L 16
+press R 16
+press L 16
+press R 16
+press L 16
+press R 16
+press L 16
+press R 16
+press L 16
+press R 16
+press L 16
+press R 16
+press L 16
+press R 16
+press L 16
+press R 16
+press L 16
+press R 16
+press L 16
+press R 16
+press L 16
+press R 16
+press L 16
+press R 16
+press L 16
+press R 16
+press L 16
+press R 16
+press L 16
+press R 16
+press L 16
+press R 16
+press L 16
+press R 16
+press L 16
+press R 16
+press L 16
+press R 16
+press L 16
+press R 16
+press L 16
+press R 16
+press L 16
+press R 16
+press L 16
+press R 16
+press L 16
+press R 16
+press L 16
+press R 16
+press L 16
+press R 16
+press L 16
+press R 16
+press L 16
+press R 16
+press L 16
+press R 16
+press L 16
+press R 16
+press L 16
+press R 16
+press L 16
+press R 16
+press L 16
+press R 16
+press B 2
+wait 60
+press B 2
+wait 60
+press B 2
+wait 60
+press B 2
+wait 60
+press B 2
+wait 60
+press B 2
+wait 60
+press B 2
+wait 60
+press B 2
+wait 60
+press B 2
+wait 60
+press B 2
+wait 60
+press B 2
+wait 60
+press B 2
+wait 60
+waitfor action 4000
+wait 30
+winshot f/battle_now.png
+battlerhide 1
+battlerhide 0
+wait 2
+winshot f/battle_clean.png
+wait 10
+quit

@@ -2012,6 +2012,122 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   sky), POL-41 (Route 119 belt trees, black box west of the Weather Institute).
 - 2026-11-29 15:02 Brennan: "close all four" - POL-2, POL-8, POL-28, POL-41 closed (none reproduced on v0.12.4).
 - 2026-11-29 15:03 Brennan: POL-37 (Emerald 3DS study) closed - "close it to". Polish list clear.
+- 2026-11-29 15:18-15:2x Brennan opened a new project, named **Project Prism** (his pick of Prism / Vivid / Crisp /
+  Spectrum): newer, cleaner, less blurry sprites for all 9 generations of Pokémon, animations, cries, and the
+  trainer/player/NPC sprites; research online, any tools; before/after pictures or videos; ask questions. 15:20: "so
+  that we dont update or publish anything until we have a finished product" - branch `prism`, nothing merged or
+  published until finished and OK'd. Plan and rules: `docs/PRISM_TASKS.md`.
+- 2026-11-29 15:24 Brennan (Prism): "if we come across not finding a sprite for a Pokemon or Character art, ask me what
+  to do before making a choice. i want to decide if we can try creating one or what other options."
+- 2026-11-29 15:5x Brennan (Prism P1, after the battle mock-ups A/C/D/A+C): battle Pokémon look = **"A: Black/White
+  animated"** (Gen 5 Black/White-style 96x96 animated sprites, fronts/backs/shiny; told before choosing: not sharper
+  than today, Gen 6+ community sprites can be less detailed, Gen 8-9 mostly not animated). The 18.5% sideways stretch
+  of the battle picture (widescreen, lockAspect=0): **"Show me both"** - stretched vs true shape, pictures first.
+- 2026-11-29 16:0x Brennan (Prism P1, after 11/12/13 stretched vs true-shape pictures): new battle sprites keep their
+  **"True shape"** (not the battle picture's 18.5% sideways stretch; HP boxes and text unchanged).
+- 2026-11-29 16:05 Brennan (Prism): "is it possible to have an option for scarlet/violet sprites and black/white and
+  what we have now sprites as a toggle. show me what scarlet/violet sprites look like front/back/animated, and you can
+  remove consideration for everything thats not already in the game sprite wise black/white style sprites and
+  scarlet/violet sprites." So: a toggle with three sprite styles - **Now (the game's current sprites) / Black-White /
+  Scarlet-Violet**; options B (Showdown 3D GIFs), C (smoothing), D (HOME renders) and A+C are dropped.
+- 2026-11-29 16:1x Brennan (Prism, answers on the toggle): "lets just stick to black/white and what it is now." and,
+  on shipping the Scarlet/Violet set, "we are not doing this anymore." So the toggle is **Now / Black-White** only;
+  Scarlet/Violet is dropped. On the 157 Black/White sprites that don't move he asked "how does pokemon showdown handle
+  this?" - answered from the Showdown client (battle-dex.ts getSpriteData): with Black/White sprites on, it uses the
+  animated gen5ani GIF when one exists, otherwise the still gen5 PNG - no added movement.
+- 2026-11-29 16:2x Brennan (Prism): Black/White sprites with no animation (157 fronts / 207 backs, mostly Gen 9) get
+  **"Script-made breathing"** when the Black/White style is on (the still picture rises and settles from its feet,
+  rows of the body repeated 0-2 times on a ~1.6 s loop; nothing drawn or recoloured - tools/prism/mockup_breathing.py,
+  video 22_breathing_animated.mp4). He asked first "how hard would it be to turn those pokemon into animated
+  versions?" - told: hand animation needs an artist (Claude does not draw Pokemon art); script movement is easy.
+- 2026-11-29 16:2x Brennan (Prism scope, asked twice): "Trainer battle pictures, Cries" stay in Prism (Black/White
+  style; pictures/sound samples first), and "show me examples of black/white player + NPC sprites and follower
+  pokemon" before deciding those. Sprite styles: only "what it is now and black/white"; Scarlet/Violet dropped.
+- 2026-11-29 16:46 Brennan (Prism): "i thought we were using the pokemon sprites from Pokemon Showdown and how they use
+  them?" - yes: battle Pokémon = **Pokémon Showdown's Black/White sprites, used the way Showdown uses them** (its
+  gen5ani animated GIF where there is one, else its still gen5 PNG - plus the breathing Brennan chose for the still
+  ones). Import them from Showdown's own repository (smogon/sprites src/sprites/gen5), not PokeAPI's copy: checked
+  2026-11-29, same pictures (Ralts/Gardevoir frames match within a fraction of a colour step) but Showdown's own
+  frame timing differs (Ralts loop 1.6 s on Showdown, 8.6 s in PokeAPI's copy). Overworld people/followers come from
+  elsewhere because Showdown has none (it is battles only).
+- 2026-11-29 16:5x Brennan (Prism, after 25/26): overworld people - **"Yes, list matches first"**: check every one of
+  the game's overworld people for a Black 2/White 2 match, list them, and Brennan decides the ones with no match.
+  Followers stay as they are (already the same art as B2W2).
+- 2026-11-29 17:0x Brennan (Prism, overworld people, after pictures 27/28): people with no Black 2/White 2 match ->
+  **"Find fan-made DS sprites"** (community DS-style versions; he may download packs for Claude). B2W2 matches: **"Only
+  real matches"** - only the same named characters (Hoenn gym leaders, Steven, Wallace, Kanto leaders, Red, Blue,
+  Lance) take B2W2 sprites; the "look-alike" jobs (hiker, sailor, nurse, ...) do not, so they join the fan-made search.
+- 2026-11-29 17:2x Brennan (Prism, overworld people, after pictures 30): when several fan-made versions exist,
+  **"DIEGO first (BW style)"** - then COMMUNITY, TAIGA, ZAFFRE. The 15 with none (Brendan, May, both rivals, Red/Green/
+  Leaf as players, Quinty Plump, 6 Mauville characters, the R/S little boy): **"Search more packs"** (he may download
+  for Claude).
+- 2026-11-29 17:12 Brennan (Prism): the 19 DS-style Hoenn sheets came from the PokeMMO forum thread "Hoenn Overworld
+  Main Story NDS Style Characters MOD" (https://forums.pokemmo.com/index.php?/topic/157591-hoenn-overworld-main-story-nds-style-characters-mod/).
+  "for the remaining characters look in black 2/white 2, they may have sprites somewhere".
+- 2026-11-29 17:3x Brennan (Prism, player outfits, after pictures 34/35): **Nate and Rosa: "Yes, use B2W2 frames"** -
+  walking, running, biking, Poke Ball throw and fishing come from his Black 2/White 2 Nate/Rosa sheets in the
+  Black-White option. Actions B2W2 has no frames for (acro bike, watering, decorating, underwater; the arms-out pose is
+  not confirmed as surfing): **"Look for fan-made ones"**. The other 18 outfits: **"Yes, all of them"** - find DS-style
+  sheets for every outfit.
+- 2026-11-29 17:3x Brennan (Prism, credits for the 19 Hoenn sheets, after picture 36): **"I'll log in and download"** -
+  he signs in to DeviantArt himself in the built-in browser and downloads izzyvicious' "Pokemon Sprite Pack
+  Generation 4" (and Kyle-Dove's 2009 sheet), then attaches them so Claude can match pixel by pixel. Claude never
+  handles the sign-in.
+- 2026-11-29 18:0x Brennan (Prism, player outfits, after picture 38): **Lucas and Dawn: Platinum look** (from the
+  Zygoat "ALL Lucas and Dawn Sprites" pack; overworlds by PurpleZaffre). **Hilbert and Hilda: official Black/White
+  sheets** - Brennan downloads them from The Spriters Resource ("Hero (M/F) Overworld", Pokemon Black/White, asset
+  34024). **Nate and Rosa surfing: DiegoWT's surf frames** (his B2W2 sheet has none; the arms-out rows are DiegoWT's
+  "Wobble"). Acro bike / watering / field move gaps: **"Keep searching first"** before deciding.
+- 2026-11-29 18:13 Brennan (Prism, Hilbert/Hilda surfing, after pictures 39/40): "whatever you think is best we can
+  choose." Claude's pick: **DiegoWT's surfing frames for Hilbert and Hilda**, the same as Nate and Rosa (Black/White's
+  own sheet has no surfing frames), so all four Unova outfits surf the same way. Still open: DiegoWT's terms.
+- 2026-11-29 18:19 Brennan: CyberStryke7's "Florian (Scarlet)" sheet is the same art as today's Florian outfit (picture
+  41). Asked whether to name CyberStryke7 in the game's outfit credits for Florian: **"no"** - leave the credits as
+  they are.
+- 2026-11-29 18:2x Brennan (Prism, player outfits batch 2, after picture 42): **Brendan and May: "Keep today's
+  Emerald look"** (DiegoWT's DS-style sets are the ORAS clothes, so they are not used). **Partial sets: "Mix new +
+  today's"** - Victor and Gloria (walking only), Calem and Serena (walk, run, throw; no surf/fishing; Serena's bike
+  unfinished) use the new frames where they exist and today's frames for the rest. **Victor and Gloria: "Classic
+  clothes"** (not the gym uniform). Elio and Selene: DiegoWT's full sets.
+- 2026-11-29 18:3x Brennan (Prism P4, cries, after video 43): **"Showdown's for all"** - the Black-White option plays
+  Pokemon Showdown's cries (PokeAPI/cries "latest", DS quality) for every Pokemon, including the ones that are a
+  different recording (e.g. Pikachu from a newer game, Sprigatito's shorter cry). The Now option keeps today's cries.
+- 2026-11-29 18:4x Brennan (Prism P5, trainer battle pictures, after pictures 44-46): named characters **"Official +
+  fan-made"** (11 official B2W2 + 7 fan-made BW-style, later outfits included); same trainer job **"Use BW drawings"**
+  (54 pictures); for the 44 not in Showdown's Black/White set (Kanto leaders, Janine, Bruno, Lance, ...): **"they have
+  them in black 2/ white 2"** - check Black 2/White 2's own trainer pictures first (B2W2's Pokemon World Tournament
+  has the other regions' leaders); Brennan downloads the B2W2 trainer sheet from The Spriters Resource.
+- 2026-11-29 18:5x Brennan (Prism P5, after picture 47): Black 2/White 2's own trainer sheet gives Brock, Misty,
+  Lt. Surge, Erika, Sabrina, Blaine, Giovanni, Janine, Blue, Lance and Red (official; they replace fan-made Red/Blue).
+  For trainers not in Black/White or B2W2 (Koga, Bruno, ~30 older jobs): **"Use the older DS ones"** - Diamond/Pearl or
+  HeartGold/SoulSilver pictures where they exist (picture 46).
+- 2026-11-29 19:0x Brennan (Prism, mismatch check after pictures 48/49): **Nate, Rosa, Hilbert, Hilda: "DiegoWT's
+  (match the rest)"** - his Gen 4-style sets for all actions (replaces the official BW/B2W2 sheets chosen earlier,
+  which are drawn bigger than every other new sprite). Outfits that would stay small (GBA) or be part GBA: **"show me
+  example of this then i can choose"**.
+- 2026-11-29 19:1x Brennan (Prism, outfit sizes, after pictures 50-52): **Brendan and May: DiegoWT's ORAS DS sets
+  "shrunk to 24 px"** (by script, nearest pixel: Brendan 27 -> 24 px tall, May 24 -> 22 px, the middle row of picture
+  52), replacing the earlier "keep today's Emerald look". DiegoWT's terms allow using parts with credit; nothing is
+  redrawn. Still open: Red, Leaf, Florian, Juliana (no DS sets) and Victor, Gloria, Calem, Serena (part DS).
+- 2026-11-29 19:1x Brennan (Prism, the other 8 outfits): **"Keep as decided"** - Red, Leaf, Florian, Juliana keep
+  today's look (no DS sets); Victor, Gloria, Calem, Serena mix DS frames where they exist with today's for the rest.
+- 2026-11-29 19:2x Brennan (Prism P5, after pictures 53/54): Kyledove's "ORAS Trainer Class Sprites" - **"Yes, use all
+  11"** that had nothing (Aqua grunts F/M, Expert F/M, Kindler, Bug Maniac, Interviewers, Sr. and Jr., swimming /
+  running / cycling triathlete M), and **"Kyledove's Hoenn ones"** for the 34 jobs he also drew (replacing the official
+  Black/White and DS Gen 4 picks for those jobs). Credit Kyledove (Male Ace Trainer: Hyo); used as drawn (his terms:
+  no edits/recolours/splicing without asking).
+- 2026-11-29 ~20:0x Brennan (Project Prism, after the final search, pictures 55-57):
+  (1) duncapham's DS-size pictures for the trainers that had nothing - "Use all of them": Drake, female triathletes
+  (bike, running), old couple, Kanto crush girl, crush kin, cue ball, engineer, gamer, painter, rocker, tamer (credit
+  duncapham; Drake and Phoebe bases: IceJkai). (2) Other leftover Hoenn trainers (grunts, admins, Archie, Maxie,
+  Brendan/May, Phoebe, Glacia, Frontier Brains, Hex Maniac): "Showdown's" - mostly Kyledove's RSE-look ones, each
+  artist credited, used without edits (Showdown: "DO NOT EDIT without permission"). Where Showdown has two versions
+  (Archie gen6/usum, Brendan/May hyo-oppa/kyledove) show both before import. (3) Nothing found (swimming female
+  triathlete, cool couple, copycat, acro bike, most watering, Ethan/Lyra field move, full Red/Leaf/Florian/Juliana
+  sets): "Keep today's".
+- 2026-11-29 20:05 Brennan (Project Prism): "thats fine, if anything we can reattack the missing ones after we get
+  everything completed and ready for the main build" - the trainers/frames with no source found are revisited at the
+  end, before the main build; until then they keep today's.
 - 2026-11-29 19:38 Brennan (Project Polish): "add this fix into project polish, when naming a pokemon the first letter
   always makes itself lowercase even when you try uppercase. prioritize this and publish once fixed." - POL-68: the
   capital keyboard page types capitals again (ec06267d had lowered it); v0.12.5 published 19:4x (build 19e9eb63fff0,
@@ -2114,3 +2230,466 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
 - 2026-12-01 18:11 Brennan (marked pictures): Safari NW grey boxes "these should be 3D"; Sky Pillar: "west side Rocks scatter more of those rocks around the island to make it look more natural", "continue the pathway off the screen so it looks more natural occurring", "make this rock bigger towards the south so it looks natural"; Route 114 east edge (flat trees, cut-off cliff and water): "was this fixed?"; asks that the imperfections in every picture Claude looked at be fixed. 18:13: "where is the final report ... i believe there is alot of fixes out there that was missed."
 - 2026-12-01 18:50 Brennan (Sky Pillar, marked picture with arrows from the island's west rocks out to its north-west, north, north-east, east and east-south-east): "spread out more of the rocks where the arrows point, the bottom right Rock needs to keep its curved on the edges and straighten out to look like one big rock naturally forming" (research how such rocks form if needed); close-up of a pinhole in the north-west rim. Asked about the path's two marked sides: "continue the dirt edged as it is above it, continue it down to the end of the walkway". Done: sea rocks as 3D placements (map.bin unchanged, so surfing is unchanged), out past the map's east edge too; the rock keeps its curved north corners and runs south one level with straight sides and a rounded end (a wave-cut platform: flat top, cliffs, worn corners); the path's dirt edges run on; the rim's seams evened. Note: the 18:11 "Route 114" picture was Route 115 (warp 0 30) - its east edge, south of Route 114.
 - 2026-12-01 19:35-19:57 Brennan: Sky Pillar rock "needs to be curved around the whole sides like it is in the front"; Route 115 east (flat steps) "all wrong, the trees are cut off, the mountain is over the trees below and it is blocky" - research how others solve it. 19:51: fix Route 115 and Sky Pillar as best known, research better methods. 19:54: report research before changing anything; before/after pictures; give him the whole-region QA picture batch to mark; log every finding and fix so it can be reused (Kanto too) -> docs/qa/FIX_PATTERNS.md. 19:57: "before changing anything give me before and after of your idea so i can see if we should continue on that path or scratch". Answers: Route 115 forest-continuation idea - "Scratch it" (the rejected steps were taken out too); Sky Pillar rounding - "show me first, only do sky pillar on the one rock for reference since this may not be the right way to do further things".
+- 2026-12-01 20:25 Brennan: "while i review the Hoeen 3D Review, continue onto Project Prism putting a pause to project QA. any fixes that are pending push to the main build before starting Project Prism again." - v0.12.13 published (build c0a5a7cfb745), Project QA paused, Prism resumed (polish merged into prism). 21:04: "im going to bed, continue working on Project Prism until i say "i am awake", try leaving all questions until i respond with that saying." - overnight Prism work; questions held in a numbered list (docs/PRISM_TASKS.md "Questions held for the morning") until "i am awake".
+- 2026-12-02 (comments on the Prism overnight review page, 08:18-13:07) Brennan, Project Prism:
+  - Q1 trainer pictures: "All picture options - B is fine" (Archie = kyledove USUM, Brendan = brendan-e (hyo-oppa),
+    May = may-e (kyledove)); "Ruby/Sapphire - use Emerald outfit for the Hoenn region" (the R/S-outfit Brendan and
+    May pictures get the same Emerald-outfit pictures); "Kanto - use the showdown ones" (Lorelei, Agatha, Oak,
+    Channeler, Leaf).
+  - Q2: "Can you animate the trainer pictures from Kyledove and Showdown, I got the okay from them to have them
+    animated. If not show me a video of the trainer pictures breathing and I will give the yes/no".
+  - Q3: "Use pokemon showdown pictures where they fit with the pokemon that they should be with. Try using something
+    else on the rest of the ones you don't have. Try and find them online if able. Let me know what you find. If
+    there's a link send it and I will download and provide you them."
+  - Q4 trainer size: "Let's try (B) one scale and see how that looks."
+  - Q5 other screens: "Keep it. Should be a black/white option for all these places."
+  - Q6: "Let's try and find back pictures for the player outfits."
+  - Q7 overworld: "Yes use the DiegoWT, start on those don't drop a color, and okay to start the rest."
+  - Trainer picks: crush girl (FRLG) "Make sure there is no background for whenever you run into her. It needs to be
+    only her player sprite."; cue ball (FRLG) "Make sure there is no background only player sprite."; the trainers
+    still without a picture: "Try and research to find these sprites that are left without one. If you cannot find
+    one. Continue with what is there and move on."
+  - Cries: "Make sure that all pokemon cries are the showdowns cries." / "All cries should only be showdowns cries for
+    all pokemon." (asked: also with the option on Now?)
+  - "In this video it looks like zangooses sprites are swapped. Black/white had the gba, GBA has the black/white.
+    Verify this." (also pictures 01, 19, 20, 21) and "Check all sprites for pokemon to ensure the black/white sprites
+    reflect they are actually black/white." -> checked: not swapped - "Now" is the game's own Gen 4/5-style picture
+    (the engine's default, P_GBA_STYLE_SPECIES_GFX FALSE), not the GBA original (back_gba.png, unused); shown to him
+    with the files (S1_not_swapped_which_file.png), asked what he wants for the back pictures.
+- 2026-12-02 (comments on the Prism day-2 review page, and his message at 19:31 with the files he downloaded) Brennan,
+  Project Prism:
+  - Trainer breathing: "no breathing animations for trainers, they dont look good." (Trainer pictures stay still;
+    still Pokemon pictures keep their breathing.)
+  - Trainer size: "Keep B, one scale."
+  - The 112 PokeAPI pictures: "Use them."
+  - Furfrou: "it shows the game doesnt have any pixel art of these, if thats the case use the 3D ones if you cant find
+    any pixel art." (His Gen 9 Pack v3.3.8 has pixel art for all 9 trims -> those are used.)
+  - Shadow Lugia: "i will provide this in a message after the review." (JoeTEStrikesBack's sheet, attached 19:31.)
+  - Mega Zygarde: "it will be in a message from me after the review." (Gen 9 Pack v3.3.8, ZYGARDE_4.)
+  - Back pictures: "i attached a bunch of things, check and see which ones i provided and what else is left let me
+    know" / "i will respond with all the attachments."
+  - Nate and Rosa (hidden in the Outfit Case since 2026-11-02): "show them again."
+  - Trainers kept as they are: "thats fine." / "sure thats fine." - use Young Couple for the cool couple and
+    swimmerf-gen6 for the swimming female triathlete; "i attached a photo of the trainer Kris, use the battle scene
+    picture for copycat."
+  - Cries: "showdowns cries only with Black/White toggle."
+  - Pokemon back pictures: "keep showdowns black/white ones"
+  - The option's name: "rename to Sprites"
+  - Asked (19:31/19:39): are the move animations (Quick Attack etc.) Black/White? Answered: no - the ~940 move
+    animations are still the game's own; Prism only swaps the pictures.
+- 2026-12-02 19:43-20:26 Brennan, Project Prism (move animations): "yes search online for a Black/White move animation
+  pack for all moves of all pokemon. so then i can download and provide them to you." Then he sent EBDX.zip, EBS4.zip,
+  PE19.zip: "from the attachments, look through them for better battle animations for the moves, if you create a
+  review over the attachments to show me your idea from them that's okay too"; "for PE19 attachment, overlook the info
+  and see if there's maybe things that could help or good ideas to use"; and the Team Aqua's Asset Repo feature-branch
+  page ("give me a small review over what you find"). "i need the above of what you provided me from Day 2 review, i
+  need this in a review like you have before." / "make a review like you did before for your findings and ideas for
+  what i provided you." Done: day-3 review page and a move-animation pack review page (questions there: EBDX's ~54
+  move animations A / only ball bursts and status effects B / leave as is C; EBDX's Red and Leaf back pictures; VS
+  screens).
+- 2026-12-02 (comments on the Prism day-3 review page, and his message at 21:01) Brennan, Project Prism:
+  - Copycat: "use the far left trainer sprite for the Foe for Copycat, dont use the others." (The small full-body Kris -
+    already the one used.)
+  - Credits: Kris sheet = kimba616 "HGSS Kris Sprites"; Calem sheet = "Pokemon Trainer Calem By Tedbited15 Updated"
+    (mohammadataya). Originals: Kris (kimba616), Shadow Lugia (shadowgate31 "Shadow Lugia sprites for fangames").
+  - Nate and Rosa (and Elio) with their Black/White back picture also when Sprites is on Now: "thats fine".
+  - Back pictures still missing: "get rid of Leaf, Juliana, Florian" (out of the Outfit Case).
+  - 21:01: "use this for Sis and Bro in prism review - day 3" (a 64x64 Sis and Bro picture) and links for the pictures he
+    sent: Red (Tebited15), May back (luckygirl88), Serena (DestvoL), Moon/Selene (Mid117), Victor (Zatozhi); "i
+    commented on the Prism review day 3, overlook it and ask any questions you have by putting it into a review for me
+    to look at as we have been this is much easier to get fixes done."
+- 2026-12-02 (comments on the Prism move-animation pack review) Brennan: move animations - "leave them how they are.";
+  EBDX's Red and Leaf back pictures - "whatever you think is best" (Red: EBDX's; Leaf is out of the Outfit Case); VS
+  screens - "nah dont do them". 21:33: "let me know what else is left after it all, put it in a review of whats left and
+  ill review that." (Day-4 review page has a "What is left" table.)
+- 2026-12-02 22:38 Brennan, Project Prism: "for gloria, use one that hasnt been used." (paradigmi's female trainer back,
+  sent with the message - Gloria shown in the Outfit Case again); "remove shadow lugia as he is not available."; links
+  for the pictures he sent: female Oinkologne back (FishyTheMedic), female trainer back (paradigmi), BackSprites
+  (seiyouh); and the Kris (Kimba616) and Calem (MohammadAtaya / tedbited15) pages.
+- 2026-12-02 22:42 Brennan: "for sis and bro credit https://bulbapedia.bulbagarden.net/wiki/Sis_%26_Bro_(Trainer_class)"
+  (his picture is pixel for pixel the game's own Ruby/Sapphire/Emerald Sis and Bro sprite - credited to Nintendo/Game
+  Freak).
+- 2026-12-02 22:3x-22:47 (comments on the Prism day-4 review page) Brennan, Project Prism:
+  - Serena (DestvoL's GBA back): "use it only for Black/White".
+  - May (luckygirl88, one pose): "keep the games May back".
+  - Elio (Ultra Moon outfit on the back): "fine". Selene and Victor in the Outfit Case: "okay thats fine". Leaf out
+    (a save wearing Leaf loads as May): "thats fine."
+  - Female swimmer = Showdown's swimmerf-gen6 (kyledove): "yes, and will send in a message." Originals: "sent in
+    messages."
+  - Lucas (Black/White back): "lucas sprite is way too forward."
+  - Ethan: "prefer the today ethan back sprite." Brendan: "keep today sprite not now sprite."
+  - Calem: "keep todays color, the grey." (the Outfit Case colours on the new back)
+  - The sheet of all back pictures: "dont use this she has no arms." (May, sheet 2) and four notes on sheet 1 "has no
+    arms starting out" / "has no arms" (the only four there with no arms in the first pose: Nate, Rosa, Hilbert,
+    Hilda - asked to confirm and what to do instead).
+- 2026-12-02 22:49 Brennan: "i have also updated the Hoenn 3D review, annotate this within Project QA, then whenever i
+  tell you to work on Project QA you will overlook the Hoenn 3D Review and make those changes, with before/after just
+  like you provided in the reviews." (Written in docs/qa/HOENN_3D_REVIEW.md on the qa branch.)
+- 2026-12-02 22:54 Brennan: "i am going to bed, continue on what you are working on rest of Project Prism, providing me
+  a review of whatever else is needed. if you finish to the point of needing questions answered with Project Prism,
+  move over to Project QA and overlook the Hoenn 3D review i put comments and answers into and fix them providing me a
+  new review with the fixes and whats left."
+- 2026-12-03 09:03 (comments on the Prism day-5 review page) Brennan, Project Prism:
+  - The four back pictures with no arms in the first pose (Nate, Rosa, Hilbert, Hilda): "Start them at the second pose".
+  - Colours on the new backs and overworld sets: "The only one that needed to be changed was Calems to the grey.
+    Everyone else's stays whatever color they were before." (Only Calem takes the Outfit Case colours.)
+  - Lucas's back (moved down): "He's good now".
+  - Female swimmer's credit / originals: "I provided this already".
+  - Victor and Gloria running (overworld): "Try searching for running sprites."
+  - Ethan and Lyra overworld: "Just leave it on today's".
+- 2026-12-03 09:05-09:07 (comments on the Project QA "two picks" page, the floor under the woods) Brennan: "Ground is
+  good. But all trees need trunks." (Littleroot, Rustboro, Route 116, Route 121 - pick B, the ground under the trees.)
+  No pick yet on the cave/underwater glow (A-D).
+- 2026-12-03 09:08 Brennan: "I have commented on project QA hoenn review. What about all the other fixes that was in the
+  review. I need a review showing the before and after of them."
+- 2026-12-03 19:28 (Project Prism) Brennan, day-6 review, on Victor and Gloria running: "just get rid of victor and
+  gloria since we cant find certain frames for them." - out of the Outfit Case (src/wj_outfit.c WJ_OutfitHidden); a
+  save wearing one goes back to Brendan/May on load. (The sheets he sent 19:23 - Zender1752's Victor, a Gloria sheet -
+  were walk cycles only, no running frames.)
+- 2026-12-03 19:4x (Project Prism) Brennan, day-7 review: fishing "B" (do the engine work so the new outfits fish with
+  their DS frames); other people "B" (Black 2/White 2 look-alikes where one exists, the rest stay); field move pop-up and
+  Elite Four VS picture "B" (do them); missing pictures "B" - sources: play.pokemonshowdown.com/sprites,
+  github.com/PokeAPI/sprites, github.com/smogon/sprites, the Smogon Sprite Project thread, and Bulbagarden's "Black and
+  White Shiny sprites" category; "tell me which links to get for you if you cant access yourself". He also sent
+  Generation_9_Pack_v3_3_8_1.rar (no tool here opens .rar).
+- 2026-12-03 20:01-20:13 (Project Prism) Brennan, day-8 review: Elite Four VS screen "C" - he found and sent vur3's
+  Black/White-style Phoebe, Sidney, Glacia and Drake ("is this the answer to question one?"); use them, credit vur3.
+  The four missing pictures he sent at 19:51 (female Oinkologne shiny front, Unown F back / back shiny / front
+  shiny): "A" - from Pokemon Showdown.
+- 2026-12-03 22:1x (Project Prism) Brennan, day-9 review (answers on the page): field move pop-up, Elite Four VS screen,
+  fishing - "all good". Leaders with World Tournament sprites: "B" with the note "only change Kanto's applicable
+  sprites."; asked in chat which he meant (22:3x) -> "Both". Steven: "B" - sent kleinstudio's "Kymotonian Steven
+  complete" (DeviantArt, https://www.deviantart.com/kleinstudio/art/Kymotonian-Steven-complete-209226203). Swimmers,
+  cyclists, biker, twins: "B" (look for other sheets). Calem/Serena fishing: "B" (he sends sheets). Credit for the B2W2
+  people sheet: "B" (just credit The Spriters Resource); he also sent the Black/White hero sheet image (Barubary, the
+  same file already used) and https://www.spriters-resource.com/ds_dsi/pokemonblackwhite/asset/34024/. People: "the ones
+  who do not change with the black/white toggle need a sprite so that all npcs show as black/white." (red boxes on the
+  people left as today's in the Pokemon Center, Contest Hall, Route 116 and Slateport pictures).
+- 2026-12-03 23:12 (Project Prism) Brennan: sent Roxanne (PurpleZaffre "Hoenn Gym Leader Roxanne"), Giovanni (pizzasun
+  "Redesigned Giovanni Gen IV Sprite Sheet"), Gary for Blue (zender1752), Lance (x-5-4-5-2) and two more previews; "it wont
+  let me download anything else this week on devianart, this is the best i can provide"; "use the pasted script for calem
+  and serena's fishing" (make_calem_fishing.py, now tools/prism/make_calem_fishing.py). 22:47: Wallace (PurpleZaffre),
+  Brock (zeekeer), Giovanni (joojishibuki), Red (jikaroriginal), Gary (oceanslugiaspirit) - "gary used for Blue", Lance.
+- 2026-12-03 23:21 (Project Prism) Brennan: sent Brawly (brawlzilla), Segesi "Hoenn Overworlds v3" (preview), Flannery
+  and Juan (PurpleZaffre), bws2cool "Pokemon Overworld Sprites", Winona and Tate (aveontrainer) and The Spriters
+  Resource's Black/White Friendly Characters sheet - links and images, no text.
+- 2026-12-04 09:31 (Project Prism) Brennan, day-10 review answers: 1 A (PurpleZaffre's Winona/Tate/Liza), 2 A (sends the
+  links' sheets), 3 A (fix Calem's fishing cap), 4 B (Serena's fishing from Leaf's frames with her colours), 5 C (he looks
+  for another Brock), 6 A (he sends Blue/Daisy originals), 7 A (use the two big sheets for best look-alikes). Red boxes
+  on Tate and Liza: "Way too big" / "They are way too big, also they look like they're behind the podium. They need to be
+  on top of it in the pink area." Then 24 images (PurpleZaffre's Norman, Wattson, Archie, Maxie, Lorelei, Brawly,
+  Winona, two Tate/Liza sheets; Birch; others). 09:32: "Overlook the review. These should be the missing sprites
+  needed" and "You said He , is me Brennan." - talk to him directly, never about him in the third person.
+- 2026-12-04 11:46 (Project Prism) Brennan, day-11 review: 1 B (IMG_6240 is Tate, IMG_6241 Liza); 2: "Birch -
+  https://www.deviantart.com/wolfang62/art/Birch---Sprite-Overworld-885933292", "6254 - ninja boy and channeler(girl)
+  (https://www.deviantart.com/akizakura16/art/Ninja-Trainers-518448488)", "6256 - should coincide with the actual NPCs of
+  who they are."; 3 B (Treston OK'd the podium decks - add them on prism); 4: "you convert them into PNGs so they can be
+  useable." Red boxes on both fishing close-ups: "sprite is too big compared to the fishing, fix this or make the
+  fishing sprite bigger to the same size."; on the day-10 Tate: "way to big".
+- 2026-12-04 12:44 (Project Prism) Brennan, day-12 review: 1 C (not the big sheet) - then "for brendan and wally":
+  kleinstudio "Kymotonian Wally Complete" and "Brendan Running"; 2 C (he finds PNGs) - then two Team Magma sheets and a
+  Team Aqua one ("team magma, team aqua") and his deblur_sprites.py ("try using the below code if it helps with the
+  jpeg/pngs for the problem ones"); 3: "6259, 6258, 6257, 6252, 6249 disregard them."; 4 B, "give me a list of what else
+  is left in order for these."; notes: fishing "good now"; Tate/Liza "try making them just a bit smaller."; "gotcha".
+- 2026-12-04 13:12 (Project Prism) Brennan: make_land_swimmers.py "for brendan walking" (sic - the attachment is his
+  land-swimmer script), kleinstudio "Kymotonian Brendan Complete", "Pokemon Center upstairs receptionists (Teala and the
+  Cable Club receptionist) (second photo)" = The Spriters Resource B2W2 "Overworld Entities" sheet (asset 48049), "try
+  using that code (if it helps) and the 4th picture to build the missing swimmers by using the original palette and
+  outfit." Day-13 review: 1 B (walking sheet - sent), 2 A (his Aqua sheet is the grunt, PurpleZaffre's is Archie);
+  notes: Tate/Liza "their eyes look off, unless you can fix that. try fixing them if it doesnt work change them back to
+  before."; "use your sprite for magma and aqua its better disregard the code since its not better".
+- 2026-12-04 13:30 (Project Prism) Brennan, with the Black/White Friendly Characters sheet and two more pictures: "look
+  at the second picture finding this old man, use his sprite with the changed colors as stated below." Mauville's Bard
+  (red/orange), Hipster (teal/purple), Trader (tan/brown), Storyteller (blue/indigo), Giddy (yellow/green), Quinty Plump
+  (green/grey): the bald old man, outfit tinted. "The Sitting Boy - use the youngster sprite" + his make_bw_sitting_boy.py.
+  "The Old Man Lying Down - Old Man (Bald rotate his body 90 horizontally (keeping his head upright on the pillow tile)".
+  "The Teachy TV Host - TV Reporter / Announcer from 2nd picture". "The Two Deliverymen - Mystery Gift Deliveryman (plus
+  the Clerk / Postman variant for the second courier)". "The Union Room Attendant - Pokemon Center Upstairs Union Room /
+  Wi-Fi Club Receptionist". "Leaf - 3rd picture." 13:32: "give me a review after those things i had with my last message."
+- 2026-12-04 14:02 (Project Prism) Brennan: a sheet signed "ecto" - "Teachy TV Host"; "overlook the review, let me know
+  what else is left".
+- 2026-12-04 14:34 (Project Prism) Brennan, day-16 review: 1 C (Kanto deliveryman = the Clerk's look), 2 A (counter lady
+  for the Union Room attendant, Teala, Cable Club and Union Room receptionists); notes: lying man "head is not turned and
+  body is facing wrong way just take his whole sprite and turn it 90 degrees to the right"; sitting boy "use your before
+  sprite for this." / "sprite looks bad use your sprite you had." (box on the youngster: "use this one"); deliveryman,
+  attendant, Leaf "all good". Then: "Teachy tv Host" (picture), "third photo is Rival May" (luckygirl88), "Scott - Male
+  Sightseer (darken/curl hair #202028, widen torso 1-2 px)", "4th picture - team aqua female" (aveontrainer), "link
+  receptionist - Take the heavy-set Hiker, Collector, or Fisherman ..." (curly black hair, sunglasses, light blue/teal
+  floral shirt, khaki shorts), "Trainer tower man - PWT / Black Tower Receptionist (Male) from the B2W2 Overworld
+  Entities sheet". Links: aveontrainer Aqua Grunt F, luckygirl88 BW May, TSR HGSS Trainers Overworld (asset 26955).
+- 2026-12-04 15:04 (Project Prism) Brennan, day-17 review: 1 A (Scott from the recipe; the Link receptionist gets the
+  counter lady); marks: Aqua woman "bad sprite." / "this looks bad try making this better"; May "find a way to make this
+  look better so shes not coming through the top of the screen". Then YBW_Pack_Bases_1.8.rar and recipes: Game Boy Kid
+  ("use a School Kid or Youngster base sprite and edit a small handheld console onto the frame" - eyes 1 px down on the
+  facing-down idle frame; 4x3 console y=18..22, #303038 border, #7858C8 or #C8D0D8 shell, 1-2 #98E078 screen pixels;
+  2 #F0B888 hand pixels); Tubers ("Preschooler (Male) and Preschooler (Female) then recolor their outfits to swimwear and
+  wrap a 3-pixel-tall rounded inner tube (#F8D030 yellow or #F878A8 pink) around their waist"); contest judge
+  ("Gentleman / Businessman sprite (recolor the suit to deep navy #283868 with a crimson bow tie #D83030"); "Mom - use 1st
+  picture / rival mom - 2nd picture / sidney - 3rd picture / phoebe - 4th picture"; "overlook the 5th picture see if
+  theres anything in there that is usable. and overlook the day 17 review."
+- 2026-12-04 15:42 (Project Prism) Brennan, day-18 review: 1 B (Kanto's mom keeps today's); notes "all good"
+  (recipes), "disregard it then." (5th picture); marks: May "dont like" / "she looks to scrunched down", Aqua woman
+  remade "looks worse". Then a new Aqua sheet: "use for team aqua overworld sprite if this one is better." Drake: "Crop
+  Clay or Veteran (Male) (or Harbor Captain / Sailor)", coat white #F0F0F8 / #B8C0D0, pants navy #243050, white
+  hair/mustache. Glacia: "Socialite or Veteran (Female)", gown #3058B8 / #1E3880, trim #E8F0F8, hair #E8C858. 15:43 the
+  Frontier Brains: Noland (Worker / Depot Agent / Mechanic; headband/vest #3060B8, shirt #E87828), Greta (Battle Girl or
+  Ace Trainer F; #D83838 / #F8F8F8, dark hair), Tucker (Harlequin or Socialite / Dancer; #E85898 / #7838A8, twin-bun
+  hair), Lucy (Veteran F or Ace Trainer F, long black hair; #282830 with #D83030 sash), Spenser (Veteran M or Old Man +
+  wooden staff; #785030 / #308878), Brandon (Hiker or Veteran M; #584030 / #B89868, spiky brown hair), Anabel (Lass or
+  Ace Trainer F; hair #8868B8, #A888D8 / #F8F8F8).
+- 2026-12-04 18:54 (Project Prism) Brennan, day-19 review: 1 A (May full height); notes "team aqua girl looks much
+  better", "all good", "all good, show me all pictures of each person in the frontier brains so i can see them. also i
+  dont think the battle frontier pyramid is 3D? - add this in Project QA for a fix needing to be looked at."; mark on
+  Spenser "try shortening his cane and putting his hand on top of it on each way he looks." Then the bug catcher recipe
+  (BW Youngster; straw cap #E8C858 / #B89030, brim 1 px wider each side; shirt #488840; shorts #C8A870; 1px handle
+  #885830, 3x3 net #E8F4F8 "held at his side") and "use the pictures above for Blue trainer or anyone for kanto" (the HGSS
+  trainers sheet, a Blue picture, Lyra's and Ethan's HGSS sheets by Dazz).
+- 2026-12-06 18:08 (Project Prism) Brennan, day-20 review ("overlook the review"): 1 C "only daisy is in this list,
+  ill send the other 3" (a red box "this is daisy" on the HGSS sheet: row 6, column 9; Oak, Bill, Agatha to come);
+  2 A "Lyra and Ethan are the protagonist for Heartgold/soulsilver for costumes in outfit case."; Spenser "leave as
+  before sprite."; marks: Celadon beauties "wrong sprite needs different girl sprite.", Cerulean picnicker "wrong
+  sprite, needs to be girl with green clothing", gym guide "wrong sprite, needs to be guy with blue and white shirt with
+  glasses black hair", bug catchers "remove the wooden paddle, everything else is good".
+- 2026-12-06 18:12 (Project Prism) Brennan: "provide me in the review of all characters of the before and after for all
+  the sprites (hoenn & kanto) so i can see them all and see if they are correct or what needs fixing or added/searched
+  for." (day-21 review: every person sprite, today vs Black-White, the missing ones marked; Kanto story people left out).
+- 2026-12-06 19:28 (Project Prism) Brennan, day-21 review ("overlook the review"): 1 B (player sprites: "Yes: look for
+  sheets yourself and show me"), 2 B (Hoenn beauty stays), 3 A (Kanto Game Boy kid = the Hoenn one), 4 A (he will send
+  Mr. Fuji and Celio too). About 65 red boxes on the gallery, each a note (all quoted in tools/prism/people_edits.py),
+  e.g. "blue shirt", "wrong sprite", "this should be a man not a woman.", "add him holding up a camera", "needs bald
+  down middle of hair", "needs white hair around the back and sides of  head.", "no pigtail needs to be buns on left
+  and right of head, brown hair", "dont like these, need new ones try making a male/female sprite black slate into a
+  swimmer", "it looks to much like ash, try changing hair color to light brown and black sleeves on his arms", "leave
+  as emerald sprite" (Tucker, Greta, Spenser, Noland, Lucy, Brandon), "get rid of this sprite" (Quinty Plump); on the
+  day-20 fixes: beauty "take the band off her head, pink/blue dress", gym guide "blue clothes with red tie in middle",
+  bug catchers "blue shirt" (Hoenn) / "purple shirt" (Kanto).
+- 2026-12-07 19:36 (Project Prism) Brennan, day-22 review ("overlook the review."): f1 "all good"; on every gallery page
+  "all sprites have one line of miscolored hair, this needs fixed."; "i need the original sprites to have their names
+  instead of like Kanto 19 or Hoenn 136 so i can know who the person is."; question 1 (player sprites): "is it possible to
+  use the current sprites walking, bike, running etc and just make the characters that dont have them by moving over
+  their sprites to have them move just like the ones we do have?"; about 100 red boxes (each quoted in
+  tools/prism/people_edits.py / people_ow.py), among them "make sprite referencing old sprite" for Tucker, Greta, Spenser,
+  Noland, Lucy, Brandon, Ruby/Sapphire Brendan and May, Prof. Oak, Mr. Fuji, Celio, Agatha, Brock, Rocket M, Bill and the
+  Kanto mom (so the earlier "leave as emerald sprite" for the Brains and "Kanto mom B (keep)" are superseded); and on the
+  S.S. Anne kitchen picture: "we need to make sure the S.S. Anne is 3D, add this to QA to check for this" (QA E6 on
+  polish). His box on Man 2 says "hair is still some of the old color, fix it to all black" (day 21 asked "dark red/brown
+  hair"): kept dark red-brown and asked on day 23.
+- 2026-12-07 20:58 (Project Prism) Brennan, day-23 review: "overlook review thoroughly and fix what needs to be fixed
+  before sending me a new one." Answers: y1 (player head swap) "brendans head is not correct or off his body in certain
+  parts of moving, needs fixed."; y2 A (Man 2 keeps dark red-brown hair); Kanto page 5 "these are good". Red boxes over
+  every pink player tile (Brendan, May, the rivals, link players, Red and Green): "create all these based on other
+  sprites, with these motions". On the mark sheets and gallery (each quoted in tools/prism/people_edits.py /
+  people_ow.py): "dirty blonde" / "dirty blonde hair" (Sitting boy, Crush girl, Kanto women 2 and 3, Worker, Kanto
+  black belt, Scientist "get rid of circle in middle of hair", Man, Bruno, Cable Club receptionist, Prof. Oak "use old
+  sprite for reference"); Mauville old men "raise back of hair higher than top of head" / "hair needs to be higher up ion
+  the back of head going upright."; Boy 1 "needs to be guy"; Girl 1 "yellow dress"; Woman 1 "needs to be old lady"; Man 1
+  "make bald spot bigger"; Woman 2 "brown hair"; Man 3 "blonde hair"; Scientist 1 "remove circle on top of head";
+  running triathlete "yellow shorts"; Hiker "top of shirt is pink, needs to be blue"; cyclists "middle is too tall, and
+  head is squished down" / "not correct"; Nurse "hat needs to be 3D"; Teala "wrong bottom of hair color" / "all of hair
+  needs to be blue"; Game Boy kid "green hair, brown shorts"; Contest judge "grey hair with slick to right side hair";
+  Scott "fix glasses still wrong needs to be black squares on left and right with small line connecting them"; tuber in
+  the water "needs yellow tube around body"; Spenser "use old sprite for reference still wrong" / "right hand needs to be
+  on cane in each frame, and only left hand behind his back"; Noland "dark brown, no hair on back of head, needs hair,
+  dark brown pants"; Brandon "dark brown hair"; Ruby/Sapphire Brendan "black head band"; Kanto swimmer in the water "green
+  hair"; Fisher "bigger circle on top of head"; Biker "remove this part of hair should only be Mohawk" / "needs to be only
+  mohawk not back hair"; lying old man "facial hair needs to be white"; Brock "needs new sprite, get rid of the sprite and
+  create a new one"; Swimmer (land) "fix cap, use old sprite for reference."; Kanto black belt "fix back of hair";
+  PokeManiac "fix glasses use original sprite for reference"; Rocker "needs to be a guy"; Rocket grunt "make sprite
+  taller like al other black/white sprites"; Blaine "3 seperate heights need to be all same"; rooftop sale woman "fix
+  this" (her long hair). And on the game pictures: "when taking pictures the whole map needs to be loaded so no blue sky
+  shows and its the actually area." (game screenshots: wait for the whole map, camera inside the map).
+- 2026-12-08 17:01 (Project Prism) Brennan, day-24 review: "overlook the review". Answers: z1 A (Woman 1 keeps her
+  white hair) - but his later red box on the gallery says "dirty blonde hair" for her, so she is dirty blonde and the
+  day-25 review asks which; z2 (Spenser): "their only needs to be one hand behind his back being his right hand, the
+  left hand needs to be on top of the cane in each frame". Notes: "all good, just one fix" (Mauville hat NPC), "much
+  better hat on the nurse good job on this, fix the 4 fixes", the others "all good other than" the boxes. Players:
+  Brendan's field move frames 0-2 "needs fixed" (the crouched body made the head cover him); the fishing rod "disappears
+  in some frames" (Brendan, May, Leaf), in the game "fishing pole is bent" / "no rod out"; Red Fish "fishing rod when back
+  is not straight"; Green Fish "sprites chopped off here" (gallery tile); May "sprites need to be the same size" (walk vs
+  run); May Decorating "bring box closer to sprite". People (each quoted in tools/prism/people_edits.py /
+  people_ow.py): Ninja Boy "pink hair"; Man 1 "change hair color to brown" / "brown hair"; Pokefan M "yellow pants";
+  Woman 4 "should have no hat, only her hair, remove headset as well."; Woman 5 the same "should be yellow pants, red
+  shirt"; Bug catchers "needs to be a straw hat that circles around the head"; Hex Maniac "black hair, black shirt,
+  purple pants"; Black Belt "bottom of hair is black needs to be brown like rest of hair"; Fisherman "needs medium white
+  circle on top of hat middle of it"; Running triathlete F "brown hair"; Nurse "bright pink hair"; Reporter F "remove
+  headband"; Mart employee, Kanto Woman 1, Bill "dirty blonde hair"; Rooftop sale woman "dirty blonde hair, fix 3rd frame
+  sprite" / "3 frame body looks off"; Artist "should be grey hair flowing from the back of head"; Sidney "yellow pants.";
+  Scott "hair needs to be buzzcut, reference original sprite for this"; Anabel "bottom of hair is not same color as other
+  hair"; Noland "artist hat needs to be red"; Swimmer (land) "body is cut off and too short" / "needs to be taller as his
+  body is cut off."; Captain "needs white beard."; Mr. Fuji "needs to be old man"; Trainer Tower man "long hair down
+  back"; Blaine "hands need to be down by side." / "hands need to be down at his sides like the other frames"; GBA kid
+  "make GBA cube wider as if hes playing it, reference original sprite."; Boy 1 "needs to be guy"; Contest judge "needs
+  red bowtie."; Prof. Oak "fix hair, fix sprite doesnt look right, use old for reference.".
+- 2026-12-08 18:57 (Project Prism) Brennan, day-25 review: "overlook review, remove any sprites that dont have red
+  boxes as they are all complete and good to go. if they have a red box or needs a fix keep those in the review." So
+  every sprite without a red box is finished, and reviews from day 26 show only the sprites still being fixed. Answer
+  z1 B: Woman 1 stays dirty blonde. Notes: "when doing these, have to make sure the background and everything is shown
+  and no blue sky showing" (game pictures); "all good here, just remove quinty plump for good." and on his tile "remove
+  this one completely." (taken out of the review; day 26 asks whether out of the game too); the rest "all good" apart
+  from the boxes. Boxes: Brendan field move frames 3-4 "these 2 need fixed", fishing frames 0-1 "need fixed" (Brendan,
+  May, Leaf), decorating "to far into face"; Green Fish "this sprite is not even"; Woman 4 "dirty blonde" and Woman 4/5
+  "eyes need to be fixed, you made them brown, they need to be black up and down slits, reference old sprite with this,
+  the headphone is still on the front of her face needs removed"; Link receptionist "bottom hair is brown needs to be
+  green"; Black Belt "bottom of hair needs to be brown like the top"; cyclists "try making this more round"; bug catchers
+  "try and fix this differently"; Scott "glasses look to be falling off, put in the middle of his face."; Spenser "remove
+  this arm" (from behind); Noland "make the hat wider."; Contest judge "move bowtie to the right a little to make it
+  more in the middle.".
+- 2026-12-08 19:37 (Project Prism) Brennan, day-26 review: "overlook the review". Answer z1 B: Quinty Plump out of the
+  game too (he is placed by no map or script on any branch, so players never see him; his data entry stays so other
+  sprite numbers and old saves don't shift; out of Prism's lists for good). Boxes: Brendan fishing "top and bottom of
+  body dont line up" and in the game "body off centered"; May and Leaf fishing (facing you) "body is off centered";
+  Green Fish "body looks off"; Woman 4 "not all hair is same collor, fix it." and "this needs to be fixed." (by her
+  cheek); Woman 5 "this needs to be filled in" (side view); Cycling triathlete M "dont like this" / "dont like this the
+  black line" (from behind); Scott "glasses are still to far to the left needs to be more centered on face."; Contest
+  judge "the tie is too bulky i like the before tie"; Noland "reference the original sprite, this just doesnt look like
+  him and needs fixing.".
+- 2026-12-08 20:31 (Project Prism) Brennan, day-27 review: "overlook review". Boxes: Brendan fishing (rod-up frame and
+  facing-you frames) and Leaf facing-you "head is still off body"; May "all good"; Quinty note "good."; Woman 4 and 5
+  "there is a gap on the right of her head."; Noland "face looks too scrunched, hat doesnt look like a artist hat
+  anymore". 20:46: "try researching into how to better your sprite making/fixing skills so you can become proficient in
+  fixing what needs to be fixed. search the internet for this. let me now what you find out and how it helps."
+- 2026-12-08 20:54 (Project Prism) Brennan, day-28 review: "overlook." Boxes: Woman 4 "bottom color of hair is stil
+  wrong"; Noland "still doesnt look like Noland research into how his sprite is supposed to be,". Notes: "also still need
+  the original sprite to the left so i can compare and contrast them" (review boxes: today's sprite, the last review's,
+  now); "are there any sprites left that needs fixing other than these?" (answered: no); Brendan and Leaf fishing "all
+  good".
+- 2026-12-08 21:10 (Project Prism) Brennan, day-29 review: "overlook reviewe". Boxes: Woman 4 side view "one black spot
+  needs fixed." and "clothes are wrong color"; Noland "research into this sprite, it still looks wrong and not good.".
+  Notes: "was the brain team fixed or no? are there any sprites that still have original and not black/white toggle?"
+  (answered on day 30: all seven Frontier Brains have Black-White sprites; still original: overworld Pokemon,
+  decorations, world objects - asked which next).
+- 2026-12-08 21:37 (Project Prism) Brennan, day-30 review: "overlook". Answer to "which original sprites next": "C"
+  (leave the overworld Pokemon, decorations and world objects as the originals). Note: "noland is good". Boxes: Woman 4
+  "try finding a better sprite for this woman to better fit the original sprite"; Anabel, Tucker, Greta, Lucy, Brandon
+  (Spenser and Noland not boxed) "show me a better sprite that looks more like what the character looks like, research
+  the internet for the best comparison". 21:44: sent the Emerald art of all seven Frontier Brains
+  (graphics/prism/sources/sheets/16_From_Brennan_day30/frontier_brains_art.png): "use for reference when creating the
+  sprites for all the frontier brains except for spencer and roland." (Roland = Noland). Asked on day 31: the art's
+  colours (lilac Anabel, purple Tucker) or the earlier "pink hair" notes; Brandon's hair dark brown (his day-22 note,
+  Bulbapedia) or the art's grey-green.
+- 2026-12-08 22:39 (Project Prism) Brennan, day-31 review: "Overlook review". Answers: 1 "A" (keep the art's colours:
+  lilac Anabel, purple Tucker - not the earlier pink); 2 "B" (Brandon's hair grey-green like the art). Boxes: Greta
+  "Bottom of hair is not the same color. Needs fixed."; Brandon "Hair color needs fixed, look at the picture and match
+  his hair color to it."
+- 2026-12-09 14:59 (Project Prism) Brennan, day-32 review: notes "All good", "All good now.", "Looks fine." (Greta,
+  Brandon done). "Overlook and let me know if there are any other sprites that don't match up." Audit of all 235 (today
+  vs Black-White): 11 don't match today's colours/shape - Cameraman, Channeler, Celio, Picnicker (FRLG), Pokefan F,
+  Teachy TV host, Winona, Tate, Psychic M, Boy 2, Worker F; asked on day 33 which to redo (Winona/Tate follow the
+  PurpleZaffre sets he picked on day 10).
+- 2026-12-09 17:14 (Project Prism) Brennan, day-33 review: "Overlook". Question 1 "C" (redo only the ones he boxes; the
+  other 10 of the audit list stay). Boxed Cameraman: "Try fixing this and making the camera like the original sprite."
+- 2026-12-09 19:09 (Project Prism) Brennan, day-34 review: "overlook". Cameraman boxes: from behind "camera is too in
+  the middle of his head"; from the side "his arm needs to be up like hes holding it."; note "i like the size of the
+  camera but needs fixed."
+- 2026-12-09 19:19 (Project Prism) Brennan, day-35 review: "overlook". Cameraman boxes (from behind): the rod across his
+  head to the right "this needs fixed"; "hand not holding camera in this frame"; note on the side view "i like the second
+  photo of how he holds the camera up".
+- 2026-12-09 19:27 (Project Prism) Brennan, day-36 review: "overlook" - note on the Cameraman close-up "this looks fine",
+  no red boxes. The Cameraman is done; every people/player overworld sprite he has boxed is finished.
+- 2026-12-09 19:29 (Project Prism) Brennan: "show me them in a review so i can see the missing sprites" (the P6b missing
+  ones). Day-37 review: still missing a Black-White version (today's shows) - Acro Bike, watering, decorating for Ethan,
+  Lyra, Lucas, Dawn, Hilbert, Hilda, Nate, Rosa, Elio, Selene; plus surfing and field move for Calem; plus Mach Bike,
+  surfing and field move for Serena. Asked: build them all from each outfit's Black-White frames / only boxed / leave.
+- 2026-12-09 19:57 (Project Prism) Brennan, day-37 review: question 1 "A" - build all the missing outfit pictures from
+  each outfit's Black-White frames. Box on Red's watering (side view): "to far from sprite".
+- 2026-12-09 20:24 (Project Prism) Brennan, day-38 review: "these look good", "these are all good", "just need the 2
+  fixes, rest are good" - boxes on Calem's and Serena's side field-move frames: "this needs fixed". And: "also add
+  whenever you go into the Outfit case a popup comes up showing each sprite of what the outfits look like so you can
+  see them before you chose the outfit, show me pictures of this." - two mock-ups on the day-39 review (every outfit
+  at once / the picked outfit in every motion); asked which before building it.
+- 2026-12-09 20:52 (Project Prism) Brennan, day-39 review: question 1 "A" (the Outfit Case popup shows every outfit at
+  once), with the note "make sure you can change the colors for color 1 and color 2 make sure they change, look into
+  this". Box over both "now" panels of Calem's and Serena's side field-move frames: "reference other sprites with this
+  motion these are still wrong or cut off."
+- 2026-12-09 21:42 (Project Prism) Brennan, day-40 review: Outfit Case popup "All these are good. Good job."; question 1
+  (names under the outfits) "B", with "Show me the before and after of this. If I don't like it I will let you know."
+  Boxes on the battle back pictures' first frame: Calem "White showing in between characters arms"; Hilbert, Hilda,
+  Nate, Rosa "There is no arms. They need arms"; Serena's back "Yes fix this color change problem in her hair". Box on
+  Calem's and Serena's field move frame 4: "Head is still off of body".
+- 2026-12-09 22:28 (Project Prism) Brennan, day-41 review: names under the popup outfits - "Let's try the names under.
+  Keep in notes how they look without the names incase I want to revert the change." Field move heads: "Much better."
+  Question 1 (start the four battles standing?) "C": "What's the first pose? Also the arms don't look right. Look at
+  the others to compare to fix them correctly." Back pictures: "On the back pictures, search for the original back
+  pictures that I had provide you should have them on your machine or in the GitHub. Don't tell me you don't. The arms
+  don't look like calems. They are either a black line separating or off of the body that doesn't look right. Use
+  calems for reference but find the originals first. The hair problem looks fixed."
+- 2026-12-09 22:36 (Project Prism) Brennan: "Provide me the trainer back pictures for all the outfit case characters.
+  You didn't provide them to me in GitHub when I gave them too you." - the original back sheets he sent 2026-12-02 are
+  now in graphics/prism/sources/back_sheets/, and sent to him as a zip.
+- 2026-12-09 22:42 Brennan: "Everything that you have on only your machine put into a GitHub folder so that the new
+  chat can read through or have all photos/videos of everything we have completed/talked about." - done:
+  docs/work_machine_archive/ on the prism and qa branches (README.md there says what is in it and what was left out).
+- 2026-12-10 06:06 (Project Prism) Brennan: "Relook through the GitHub for help on the arm problem for the back
+  pictures of the characters. There should be new stuff in the GitHub that was on the other machine that you can see
+  now, so overlook the GitHub for new info that you didn't have before And overlook the review." Day-42 review:
+  question 1 (start Hilbert/Hilda/Nate/Rosa standing once the arms are right) "A", "The arms are still wrong.";
+  question 2 (the sheets) "C" - "Re look through the GitHub"; done items "These are good."
+- 2026-12-10 07:23 (Project Prism) Brennan, day-43 review: "Look at the other outfits to match how the arms are
+  supposed to be placed." Boxes on pose 1: Hilbert and Hilda "The arm is behind the shirt. Needs to be in the pocket
+  where the shoulder would be."; Rosa "Arm is off of body needs to be in the arm socket to look normal".
+- 2026-12-10 07:32 (Project Prism) Brennan, day-44 review (back-picture arms in the shoulder): "These look good now."
+- 2026-12-10 07:54 (Project Prism) Brennan: "Anything else left on project prism?"
+- 2026-12-10 07:57 (Project Prism) Brennan: "Do the full check. Go with day 39 change colors on every outfit" - the
+  Outfit Case Color 1 / Color 2 recolouring stays on EVERY Black-White outfit (replaces his 12-03 "only Calem's to the
+  grey" rule). Full check = every species in battle, menus/summary/Pokedex, 1080p/1440p/4K; merge only on his OK.
+- 2026-12-10 09:42 (Project Prism) Brennan: "Overlook the review, main thing to check on is some bigger pokemon are
+  shrunk down and brought to forward making them look like they're in the middle of the screen. This needs to be a
+  focus to fix as it doesn't look right and very wrong." Day-45 review: merge question "B" (not yet); f1 Unown F "Looks
+  good now."; f2 "Check each pokemon as some bigger pokemon are shrunk and brought too forward in the battle making
+  them in the middle of the screen. Bring them closer to the front and where they should be located at the bottom left
+  side. Try looking into where sprites were located and how they are supposed to look. A lot of them are wrong";
+  boxes: "Ghastly is too low", "Mankey is too low.", Onix "too small and needs to be brought backward as he is too far
+  forward.", Weezing "Looks too small", Rhydon "Needs to be brought backward as he is too forward", Aerodactyl/
+  Dragonair/Moltres "Needs to be brought backwards too forward. Make bigger.", Crobat (front) "Something wrong with
+  the sprite."; f3 "Are all species (all pokemon) shiny ? Do they all have shiny backs and fronts?"; f4, f5 "These look
+  good."
+- 2026-12-10 10:41 (Project Prism) Brennan: "Overlook review." Day-46 review: question 1 (small Pokemon) "B" (make the
+  small ones bigger, sizes to pick from); question 2 (shiny pictures the same as the normal ones) "A" (recolour them);
+  f1 "These look good, make sure to put in notes incase we want them to bring closer like the original sprites with
+  the black/white option off. But it reflect the same zoomed in sprite on black/white."; f2 "These look good."; f3 "All
+  of them look good. But one thing I don't like is the bigger pokemon sprites go up and into the enemy HP bar and cuts
+  off their heads, maybe if the pokemon is very big we pull them down a bit like the original games sprites so that the
+  tops don't get cut off."
+- 2026-12-10 11:49 (Project Prism) Brennan: "Overlook review" Day-47 review: small Pokemon size "B" (52); f2 (shiny)
+  "Looks good"; f4 "Check some of the backs of pokemon. They look to be facing the camera when they should be facing
+  away. Them facing the screen is incorrect if they are on our team we should be seeing the back of the pokemon check
+  this on all"; boxes: Eternatus Eternamax, Urshifu Rapid Strike, Calyrex Shadow "Still inside the hp box"; double
+  battle Lugia "Handle this. Too low in double battles."
+- 2026-12-10 12:42 (Project Prism) Brennan: "Overlook review." Day-48 review: f1 (backs facing away) "All look good.";
+  f2 (HP box gap) "These look good"; f3 (double battles) "They're too small."; f4 (small at 52) "They look good."; f5
+  "Medium pokemon need to stay medium not be small like the small pokemon" (box on Butterfree: "Medium sized pokemon
+  need to stay medium not be small.").
+- 2026-12-10 12:51 (Project Prism) Brennan: "Overlook review" Day-49 review: medium size "C" - "All 3 choices look
+  exactly the same to me lol"; double battles "A" (at least 3/4 of its size).
+- 2026-12-10 13:30 (Project Prism) Brennan: "Do all pokemon have animations like in the games?" 13:33: "I want to see
+  how we could get animations from all other games for all other pokemon, this will be a test just to see what they look
+  like. I think you can search to find the packs for all animations for all pokemon find them for me and show me what
+  they look like in small videos." 13:38: "Look into how pokemon showdown does all generations. I believe they do
+  animations for all pokemon"
+- 2026-12-10 16:22 (Project Prism) Brennan: "overlook the review" Day-51 review (animation test video): question 1
+  "A" - "Black-White style for all Gen 6-9 (matches Gen 1-5)": every Pokemon and form that is a still picture today
+  gets the Black-White style animation (PokeAPI/sprites black-white/animated = Showdown "gen5ani": front, back, shiny,
+  back shiny, female). No notes or red boxes.
+- 2026-12-10 20:28 (Project Prism) Brennan: "overlook review" Day-52 review (animations for every Pokemon): question 1
+  "A" - keep Honedge (front/back), Malamar (front/back) and Kubfu's back as their still Black-White shiny pictures.
+  Video "all good"; shiny pictures "all good". Battle check note: "check as some pokemon sit lower than the screen and
+  is hard to see. some small sprites sit too high, they look to be more in the middle they need to be lowered. also
+  some pokemon pictures showed ghastly if it was like a trapinch, do these have backs but just want used or what? look
+  into these". Red boxes: Tauros back "too small of a sprite"; Smoochum back "too high up, some small sprites are too
+  in the middle they need to be brought down."; Trapinch (Gastly lead) "why ghastly if its supposed to be trapinch?
+  check for this on other pokemon, do they have backs or no?"; Chingling, Timburr, Chandelure backs "way too low".
+- 2026-12-10 21:38 (Project Prism) Brennan: "over look review" Day-53 review (back placement): question 1 "C" -
+  a too-tall back pulled down up to 20, then made smaller. Question 2 "C" - smallest back 72, note: "these just need to
+  be lowered a bit so they dont sit up so high." Box on Tauros (C): "i like this size but needs to be lowered so that
+  its not so high up." Fixes note: "the now just needs to be lowered a bit more, but chandelure needs to be a bigger
+  sprite and brought down a little"; box on Chandelure (now): "chandelure needs to be a big sprite it looks to small,
+  its okay to move it lower and bring it bigger if it cuts off some of the bottom". Trapinch/Gastly: "gotcha this
+  makes sense thank you."
+- 2026-12-10 21:46 (Project Prism) Brennan, on a picture of the full-size Chandelure back pulled down 32 (its lamp
+  under the text box): "this is too low for reference, needs to be brought up a little higher."
+- 2026-12-10 22:51 (Project Prism) Brennan: "Overlook review" Day-54 review: question 1 (Chandelure) "A" - pulled
+  down up to 20; question 2 "B" - every back 8 lower. Fixes: "These are good". Battle check: "Some of the first
+  evolution pokemon are a little big. Like trapinch and Aron they just need to be a little smaller but still lowered
+  so they aren't so high up". Boxes: Trapinch and Aron backs "Too big. Needs to be smaller"; Electivire back "Too small".
+- 2026-12-11 09:11 (Project Prism) Brennan: "Overlook review" Day-55 review: question 1 "B" - the back's size counts
+  the real height some ((height / 1.4 m) ^ 0.25). Battle check: "All These look good". No red boxes.

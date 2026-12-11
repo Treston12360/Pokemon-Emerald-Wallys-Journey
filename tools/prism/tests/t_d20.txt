@@ -1,0 +1,46 @@
+ff 6
+warp 0 32 30 16
+waitfor free 1500
+ff 6
+warp 24 11 4 16
+waitfor free 1500
+ff 0
+wait 60
+winshot shots/bug.png
+wait 10
+ff 6
+warp 44 16 6 7
+waitfor free 1500
+ff 0
+wait 60
+winshot shots/erika.png
+wait 10
+ff 6
+warp 41 5 8 9
+waitfor free 1500
+ff 0
+wait 60
+winshot shots/misty.png
+wait 10
+ff 6
+warp 43 6 5 5
+waitfor free 1500
+ff 0
+wait 60
+winshot shots/surge.png
+wait 10
+ff 6
+warp 46 0 5 7
+waitfor free 1500
+ff 0
+wait 60
+winshot shots/blaine.png
+wait 10
+ff 6
+warp 35 76 6 8
+waitfor free 1500
+ff 0
+wait 60
+winshot shots/bruno.png
+wait 10
+wait 20

@@ -157,3 +157,13 @@ This project follows the [all-contributors](https://github.com/all-contributors/
 - 3D battle backdrops: captured from Emerald 3DS by Zallax and contributors ([ZallaxDev/pokeemerald-3Ds-dualscreen](https://github.com/ZallaxDev/pokeemerald-3Ds-dualscreen), port code MIT; its 3D world is generated from the player's own Emerald ROM), running in Azahar ([azahar-emu/azahar](https://github.com/azahar-emu/azahar)). Converted to GBA by Wally's Journey.
 - Gacha / Lottery Machines in the Mauville Game Corner (code, screens and machine art): agsmgmaster64 ([agsmgmaster64/worldlinkdeluxe-ame](https://github.com/agsmgmaster64/worldlinkdeluxe-ame), branch `gacha-expansion`).
 - New main menu with mugshot: code by Archie, graphics by Mudskip, UI shell by ghoulslash, knowledge from Grunt Lucas ([TeamAquasHideout/pokeemerald](https://github.com/TeamAquasHideout/pokeemerald), branch `main_menu`); recoloured Emerald green by Wally's Journey.
+
+## Project Prism - added 2026-12-03
+- Elite Four Phoebe, Sidney, Glacia and Drake, Black/White-style trainer sprites: **vur3** (DeviantArt:
+  "Elite Four Phoebe Sprite (BW) Revamp", "Elite Four Sidney Sprite (BW) Revamp", "Elite Four Glacia Sprite (BW)",
+  "Elite Four Drake Sprite (BW) Remake"). Found and chosen by Brennan; vur3's pages state no terms - credited here.
+  Files: graphics/prism/sources/elite_four/.
+- Female Oinkologne shiny front, Unown F back / back shiny / front shiny: **Pokemon Showdown** sprite library
+  (play.pokemonshowdown.com/sprites, Smogon's Black/White-style sprites). Files: graphics/prism/sources/missing/.
+- Unown F front (normal): Black/White sprite by **veekun**, from the Generation 9 Pack v3.3.8 (Pokemon Essentials),
+  shown at its own 96x96 size.

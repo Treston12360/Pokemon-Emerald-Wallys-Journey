@@ -1,0 +1,171 @@
+ff 6
+warp 0 32 30 16
+waitfor free 1500
+ff 6
+state outfit 0 12
+warp 0 2 38 17
+waitfor free 1500
+ff 0
+wait 150
+winshot shots/_w_calem0.png
+wait 3
+winshot shots/_w_calem1.png
+wait 3
+winshot shots/_w_calem2.png
+wait 3
+winshot shots/_w_calem3.png
+wait 3
+winshot shots/_w_calem4.png
+wait 3
+winshot shots/_w_calem5.png
+wait 3
+winshot shots/_w_calem6.png
+wait 3
+winshot shots/_w_calem7.png
+wait 3
+winshot shots/_w_calem8.png
+wait 3
+winshot shots/_w_calem9.png
+wait 3
+winshot shots/_w_calem10.png
+wait 3
+winshot shots/_w_calem11.png
+wait 3
+winshot shots/_w_calem12.png
+wait 3
+winshot shots/_w_calem13.png
+wait 3
+winshot shots/_w_calem14.png
+wait 3
+winshot shots/_w_calem15.png
+wait 3
+winshot shots/_w_calem16.png
+wait 3
+winshot shots/_w_calem17.png
+wait 3
+winshot shots/_w_calem18.png
+wait 3
+winshot shots/_w_calem19.png
+wait 3
+winshot shots/_w_calem20.png
+wait 3
+winshot shots/_w_calem21.png
+wait 3
+winshot shots/_w_calem22.png
+wait 3
+winshot shots/_w_calem23.png
+wait 3
+winshot shots/_w_calem24.png
+wait 3
+winshot shots/_w_calem25.png
+wait 3
+winshot shots/_w_calem26.png
+wait 3
+winshot shots/_w_calem27.png
+wait 3
+winshot shots/_w_calem28.png
+wait 3
+winshot shots/_w_calem29.png
+wait 3
+press D 1
+wait 20
+fieldmove
+wait 12
+winshot shots/calem_fm1.png
+wait 14
+winshot shots/calem_fm2.png
+wait 90
+press D 1
+wait 20
+surfon
+wait 160
+winshot shots/calem_surf.png
+wait 20
+press L 1
+wait 40
+winshot shots/calem_surfw.png
+wait 20
+ff 6
+state outfit 0 13
+warp 0 2 38 17
+waitfor free 1500
+ff 0
+wait 150
+winshot shots/_w_serena0.png
+wait 3
+winshot shots/_w_serena1.png
+wait 3
+winshot shots/_w_serena2.png
+wait 3
+winshot shots/_w_serena3.png
+wait 3
+winshot shots/_w_serena4.png
+wait 3
+winshot shots/_w_serena5.png
+wait 3
+winshot shots/_w_serena6.png
+wait 3
+winshot shots/_w_serena7.png
+wait 3
+winshot shots/_w_serena8.png
+wait 3
+winshot shots/_w_serena9.png
+wait 3
+winshot shots/_w_serena10.png
+wait 3
+winshot shots/_w_serena11.png
+wait 3
+winshot shots/_w_serena12.png
+wait 3
+winshot shots/_w_serena13.png
+wait 3
+winshot shots/_w_serena14.png
+wait 3
+winshot shots/_w_serena15.png
+wait 3
+winshot shots/_w_serena16.png
+wait 3
+winshot shots/_w_serena17.png
+wait 3
+winshot shots/_w_serena18.png
+wait 3
+winshot shots/_w_serena19.png
+wait 3
+winshot shots/_w_serena20.png
+wait 3
+winshot shots/_w_serena21.png
+wait 3
+winshot shots/_w_serena22.png
+wait 3
+winshot shots/_w_serena23.png
+wait 3
+winshot shots/_w_serena24.png
+wait 3
+winshot shots/_w_serena25.png
+wait 3
+winshot shots/_w_serena26.png
+wait 3
+winshot shots/_w_serena27.png
+wait 3
+winshot shots/_w_serena28.png
+wait 3
+winshot shots/_w_serena29.png
+wait 3
+press D 1
+wait 20
+fieldmove
+wait 12
+winshot shots/serena_fm1.png
+wait 14
+winshot shots/serena_fm2.png
+wait 90
+press D 1
+wait 20
+surfon
+wait 160
+winshot shots/serena_surf.png
+wait 20
+press L 1
+wait 40
+winshot shots/serena_surfw.png
+wait 20

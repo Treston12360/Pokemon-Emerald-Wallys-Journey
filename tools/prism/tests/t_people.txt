@@ -1,0 +1,27 @@
+ff 6
+warp 0 32 30 16
+waitfor free 1500
+warp 2 2 7 6
+waitfor free 1500
+ff 0
+wait 60
+winshot shots/pc.png
+ff 6
+warp 13 4 20 9
+waitfor free 1500
+ff 0
+wait 60
+winshot shots/lobby.png
+ff 6
+warp 0 31 30 10
+waitfor free 1500
+ff 0
+wait 60
+winshot shots/route116.png
+ff 6
+warp 0 1 30 42
+waitfor free 1500
+ff 0
+wait 60
+winshot shots/slateport.png
+wait 30

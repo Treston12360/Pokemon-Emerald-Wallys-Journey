@@ -1,0 +1,146 @@
+# Project Prism P5 (Brennan 2026-12-02 question 7: "Yes use the DiegoWT, start on those don't drop a color"):
+# the Black-White overworld outfits, full colour -> 16-colour stand-ins with one palette per strip
+# (tools/prism/ow_diegowt.py makes all three): DiegoWT's Black 2/White 2 Nate and Rosa; Hilbert and Hilda (Black/White's
+# own sheet, DiegoWT's surfing and field move); DiegoWT's Sun/Moon Elio and Selene;
+# Platinum Lucas and Dawn (PurpleZaffre, Zygoat's pack); Victor and Gloria walking (DiegoWT) with today's running frames;
+# Calem and Serena walking and running, Calem's bike (tebited15).
+# Format as graphics/hicolor/list.txt.
+# Run:
+#     python3 tools/pc/hicolor.py graphics/hicolor/list.txt graphics/prism/ow/hicolor_list.txt
+# (both lists: src/platform/hicolor_tiles.h holds the tiles of both).
+graphics/prism/ow/nate/normal.png        graphics/prism/ow/game/nate/normal.png        graphics/prism/ow/nate/normal.pal
+graphics/prism/ow/nate/mach_bike.png     graphics/prism/ow/game/nate/mach_bike.png     graphics/prism/ow/nate/mach_bike.pal
+graphics/prism/ow/nate/surfing.png       graphics/prism/ow/game/nate/surfing.png       graphics/prism/ow/nate/surfing.pal
+graphics/prism/ow/nate/field_move.png    graphics/prism/ow/game/nate/field_move.png    graphics/prism/ow/nate/field_move.pal
+graphics/prism/ow/rosa/normal.png        graphics/prism/ow/game/rosa/normal.png        graphics/prism/ow/rosa/normal.pal
+graphics/prism/ow/rosa/mach_bike.png     graphics/prism/ow/game/rosa/mach_bike.png     graphics/prism/ow/rosa/mach_bike.pal
+graphics/prism/ow/rosa/surfing.png       graphics/prism/ow/game/rosa/surfing.png       graphics/prism/ow/rosa/surfing.pal
+graphics/prism/ow/rosa/field_move.png    graphics/prism/ow/game/rosa/field_move.png    graphics/prism/ow/rosa/field_move.pal
+graphics/prism/ow/hilbert/normal.png     graphics/prism/ow/game/hilbert/normal.png     graphics/prism/ow/hilbert/normal.pal
+graphics/prism/ow/hilbert/mach_bike.png  graphics/prism/ow/game/hilbert/mach_bike.png  graphics/prism/ow/hilbert/mach_bike.pal
+graphics/prism/ow/hilbert/surfing.png    graphics/prism/ow/game/hilbert/surfing.png    graphics/prism/ow/hilbert/surfing.pal
+graphics/prism/ow/hilbert/field_move.png graphics/prism/ow/game/hilbert/field_move.png graphics/prism/ow/hilbert/field_move.pal
+graphics/prism/ow/hilda/normal.png       graphics/prism/ow/game/hilda/normal.png       graphics/prism/ow/hilda/normal.pal
+graphics/prism/ow/hilda/mach_bike.png    graphics/prism/ow/game/hilda/mach_bike.png    graphics/prism/ow/hilda/mach_bike.pal
+graphics/prism/ow/hilda/surfing.png      graphics/prism/ow/game/hilda/surfing.png      graphics/prism/ow/hilda/surfing.pal
+graphics/prism/ow/hilda/field_move.png   graphics/prism/ow/game/hilda/field_move.png   graphics/prism/ow/hilda/field_move.pal
+graphics/prism/ow/elio/normal.png        graphics/prism/ow/game/elio/normal.png        graphics/prism/ow/elio/normal.pal
+graphics/prism/ow/elio/mach_bike.png     graphics/prism/ow/game/elio/mach_bike.png     graphics/prism/ow/elio/mach_bike.pal
+graphics/prism/ow/elio/surfing.png       graphics/prism/ow/game/elio/surfing.png       graphics/prism/ow/elio/surfing.pal
+graphics/prism/ow/elio/field_move.png    graphics/prism/ow/game/elio/field_move.png    graphics/prism/ow/elio/field_move.pal
+graphics/prism/ow/selene/normal.png      graphics/prism/ow/game/selene/normal.png      graphics/prism/ow/selene/normal.pal
+graphics/prism/ow/selene/mach_bike.png   graphics/prism/ow/game/selene/mach_bike.png   graphics/prism/ow/selene/mach_bike.pal
+graphics/prism/ow/selene/surfing.png     graphics/prism/ow/game/selene/surfing.png     graphics/prism/ow/selene/surfing.pal
+graphics/prism/ow/selene/field_move.png  graphics/prism/ow/game/selene/field_move.png  graphics/prism/ow/selene/field_move.pal
+graphics/prism/ow/lucas/normal.png       graphics/prism/ow/game/lucas/normal.png       graphics/prism/ow/lucas/normal.pal
+graphics/prism/ow/lucas/mach_bike.png    graphics/prism/ow/game/lucas/mach_bike.png    graphics/prism/ow/lucas/mach_bike.pal
+graphics/prism/ow/lucas/surfing.png      graphics/prism/ow/game/lucas/surfing.png      graphics/prism/ow/lucas/surfing.pal
+graphics/prism/ow/lucas/field_move.png   graphics/prism/ow/game/lucas/field_move.png   graphics/prism/ow/lucas/field_move.pal
+graphics/prism/ow/dawn/normal.png        graphics/prism/ow/game/dawn/normal.png        graphics/prism/ow/dawn/normal.pal
+graphics/prism/ow/dawn/mach_bike.png     graphics/prism/ow/game/dawn/mach_bike.png     graphics/prism/ow/dawn/mach_bike.pal
+graphics/prism/ow/dawn/surfing.png       graphics/prism/ow/game/dawn/surfing.png       graphics/prism/ow/dawn/surfing.pal
+graphics/prism/ow/dawn/field_move.png    graphics/prism/ow/game/dawn/field_move.png    graphics/prism/ow/dawn/field_move.pal
+graphics/prism/ow/victor/normal.png      graphics/prism/ow/game/victor/normal.png      graphics/prism/ow/victor/normal.pal
+graphics/prism/ow/gloria/normal.png      graphics/prism/ow/game/gloria/normal.png      graphics/prism/ow/gloria/normal.pal
+graphics/prism/ow/calem/normal.png       graphics/prism/ow/game/calem/normal.png       graphics/prism/ow/calem/normal.pal
+graphics/prism/ow/calem/mach_bike.png    graphics/prism/ow/game/calem/mach_bike.png    graphics/prism/ow/calem/mach_bike.pal
+graphics/prism/ow/serena/normal.png      graphics/prism/ow/game/serena/normal.png      graphics/prism/ow/serena/normal.pal
+graphics/prism/ow/nate/fishing.png        graphics/prism/ow/game/nate/fishing.png        graphics/prism/ow/nate/fishing.pal
+graphics/prism/ow/rosa/fishing.png        graphics/prism/ow/game/rosa/fishing.png        graphics/prism/ow/rosa/fishing.pal
+graphics/prism/ow/hilbert/fishing.png     graphics/prism/ow/game/hilbert/fishing.png     graphics/prism/ow/hilbert/fishing.pal
+graphics/prism/ow/hilda/fishing.png       graphics/prism/ow/game/hilda/fishing.png       graphics/prism/ow/hilda/fishing.pal
+graphics/prism/ow/elio/fishing.png        graphics/prism/ow/game/elio/fishing.png        graphics/prism/ow/elio/fishing.pal
+graphics/prism/ow/selene/fishing.png      graphics/prism/ow/game/selene/fishing.png      graphics/prism/ow/selene/fishing.pal
+graphics/prism/ow/lucas/fishing.png       graphics/prism/ow/game/lucas/fishing.png       graphics/prism/ow/lucas/fishing.pal
+graphics/prism/ow/dawn/fishing.png        graphics/prism/ow/game/dawn/fishing.png        graphics/prism/ow/dawn/fishing.pal
+graphics/prism/ow/calem/fishing.png       graphics/prism/ow/game/calem/fishing.png       graphics/prism/ow/calem/fishing.pal
+graphics/prism/ow/serena/fishing.png      graphics/prism/ow/game/serena/fishing.png      graphics/prism/ow/serena/fishing.pal
+# Ethan and Lyra (Brennan 2026-12-06): Dazz HGSS rips, tools/prism/ow_hgss.py
+graphics/prism/ow/ethan/normal.png  graphics/prism/ow/game/ethan/normal.png  graphics/prism/ow/ethan/normal.pal
+graphics/prism/ow/ethan/mach_bike.png  graphics/prism/ow/game/ethan/mach_bike.png  graphics/prism/ow/ethan/mach_bike.pal
+graphics/prism/ow/ethan/surfing.png  graphics/prism/ow/game/ethan/surfing.png  graphics/prism/ow/ethan/surfing.pal
+graphics/prism/ow/ethan/field_move.png  graphics/prism/ow/game/ethan/field_move.png  graphics/prism/ow/ethan/field_move.pal
+graphics/prism/ow/ethan/fishing.png  graphics/prism/ow/game/ethan/fishing.png  graphics/prism/ow/ethan/fishing.pal
+graphics/prism/ow/lyra/normal.png  graphics/prism/ow/game/lyra/normal.png  graphics/prism/ow/lyra/normal.pal
+graphics/prism/ow/lyra/mach_bike.png  graphics/prism/ow/game/lyra/mach_bike.png  graphics/prism/ow/lyra/mach_bike.pal
+graphics/prism/ow/lyra/surfing.png  graphics/prism/ow/game/lyra/surfing.png  graphics/prism/ow/lyra/surfing.pal
+graphics/prism/ow/lyra/field_move.png  graphics/prism/ow/game/lyra/field_move.png  graphics/prism/ow/lyra/field_move.pal
+graphics/prism/ow/lyra/fishing.png  graphics/prism/ow/game/lyra/fishing.png  graphics/prism/ow/lyra/fishing.pal
+# The player characters (Brennan 2026-12-07 20:58, day 23: "create all these based on other sprites, with these
+# motions"): Brendan, May, Red, Leaf in every motion, tools/prism/players_bw.py --write
+graphics/prism/ow/brendan/normal.png  graphics/prism/ow/game/brendan/normal.png  graphics/prism/ow/brendan/normal.pal
+graphics/prism/ow/brendan/mach_bike.png  graphics/prism/ow/game/brendan/mach_bike.png  graphics/prism/ow/brendan/mach_bike.pal
+graphics/prism/ow/brendan/acro_bike.png  graphics/prism/ow/game/brendan/acro_bike.png  graphics/prism/ow/brendan/acro_bike.pal
+graphics/prism/ow/brendan/surfing.png  graphics/prism/ow/game/brendan/surfing.png  graphics/prism/ow/brendan/surfing.pal
+graphics/prism/ow/brendan/field_move.png  graphics/prism/ow/game/brendan/field_move.png  graphics/prism/ow/brendan/field_move.pal
+graphics/prism/ow/brendan/fishing.png  graphics/prism/ow/game/brendan/fishing.png  graphics/prism/ow/brendan/fishing.pal
+graphics/prism/ow/brendan/watering.png  graphics/prism/ow/game/brendan/watering.png  graphics/prism/ow/brendan/watering.pal
+graphics/prism/ow/brendan/decorating.png  graphics/prism/ow/game/brendan/decorating.png  graphics/prism/ow/brendan/decorating.pal
+graphics/prism/ow/may/normal.png  graphics/prism/ow/game/may/normal.png  graphics/prism/ow/may/normal.pal
+graphics/prism/ow/may/mach_bike.png  graphics/prism/ow/game/may/mach_bike.png  graphics/prism/ow/may/mach_bike.pal
+graphics/prism/ow/may/acro_bike.png  graphics/prism/ow/game/may/acro_bike.png  graphics/prism/ow/may/acro_bike.pal
+graphics/prism/ow/may/surfing.png  graphics/prism/ow/game/may/surfing.png  graphics/prism/ow/may/surfing.pal
+graphics/prism/ow/may/field_move.png  graphics/prism/ow/game/may/field_move.png  graphics/prism/ow/may/field_move.pal
+graphics/prism/ow/may/fishing.png  graphics/prism/ow/game/may/fishing.png  graphics/prism/ow/may/fishing.pal
+graphics/prism/ow/may/watering.png  graphics/prism/ow/game/may/watering.png  graphics/prism/ow/may/watering.pal
+graphics/prism/ow/may/decorating.png  graphics/prism/ow/game/may/decorating.png  graphics/prism/ow/may/decorating.pal
+graphics/prism/ow/red/normal.png  graphics/prism/ow/game/red/normal.png  graphics/prism/ow/red/normal.pal
+graphics/prism/ow/red/mach_bike.png  graphics/prism/ow/game/red/mach_bike.png  graphics/prism/ow/red/mach_bike.pal
+graphics/prism/ow/red/acro_bike.png  graphics/prism/ow/game/red/acro_bike.png  graphics/prism/ow/red/acro_bike.pal
+graphics/prism/ow/red/surfing.png  graphics/prism/ow/game/red/surfing.png  graphics/prism/ow/red/surfing.pal
+graphics/prism/ow/red/field_move.png  graphics/prism/ow/game/red/field_move.png  graphics/prism/ow/red/field_move.pal
+graphics/prism/ow/red/fishing.png  graphics/prism/ow/game/red/fishing.png  graphics/prism/ow/red/fishing.pal
+graphics/prism/ow/red/watering.png  graphics/prism/ow/game/red/watering.png  graphics/prism/ow/red/watering.pal
+graphics/prism/ow/red/decorating.png  graphics/prism/ow/game/red/decorating.png  graphics/prism/ow/red/decorating.pal
+graphics/prism/ow/leaf/normal.png  graphics/prism/ow/game/leaf/normal.png  graphics/prism/ow/leaf/normal.pal
+graphics/prism/ow/leaf/mach_bike.png  graphics/prism/ow/game/leaf/mach_bike.png  graphics/prism/ow/leaf/mach_bike.pal
+graphics/prism/ow/leaf/acro_bike.png  graphics/prism/ow/game/leaf/acro_bike.png  graphics/prism/ow/leaf/acro_bike.pal
+graphics/prism/ow/leaf/surfing.png  graphics/prism/ow/game/leaf/surfing.png  graphics/prism/ow/leaf/surfing.pal
+graphics/prism/ow/leaf/field_move.png  graphics/prism/ow/game/leaf/field_move.png  graphics/prism/ow/leaf/field_move.pal
+graphics/prism/ow/leaf/fishing.png  graphics/prism/ow/game/leaf/fishing.png  graphics/prism/ow/leaf/fishing.pal
+graphics/prism/ow/leaf/watering.png  graphics/prism/ow/game/leaf/watering.png  graphics/prism/ow/leaf/watering.pal
+graphics/prism/ow/leaf/decorating.png  graphics/prism/ow/game/leaf/decorating.png  graphics/prism/ow/leaf/decorating.pal
+
+# P6b (Brennan 2026-12-09 19:57, day-37 question 1 "A"): the motions the other outfits had none of, made by
+# tools/prism/outfits_extra.py from their own Black-White frames
+graphics/prism/ow/ethan/acro_bike.png  graphics/prism/ow/game/ethan/acro_bike.png  graphics/prism/ow/ethan/acro_bike.pal
+graphics/prism/ow/ethan/watering.png  graphics/prism/ow/game/ethan/watering.png  graphics/prism/ow/ethan/watering.pal
+graphics/prism/ow/ethan/decorating.png  graphics/prism/ow/game/ethan/decorating.png  graphics/prism/ow/ethan/decorating.pal
+graphics/prism/ow/lyra/acro_bike.png  graphics/prism/ow/game/lyra/acro_bike.png  graphics/prism/ow/lyra/acro_bike.pal
+graphics/prism/ow/lyra/watering.png  graphics/prism/ow/game/lyra/watering.png  graphics/prism/ow/lyra/watering.pal
+graphics/prism/ow/lyra/decorating.png  graphics/prism/ow/game/lyra/decorating.png  graphics/prism/ow/lyra/decorating.pal
+graphics/prism/ow/lucas/acro_bike.png  graphics/prism/ow/game/lucas/acro_bike.png  graphics/prism/ow/lucas/acro_bike.pal
+graphics/prism/ow/lucas/watering.png  graphics/prism/ow/game/lucas/watering.png  graphics/prism/ow/lucas/watering.pal
+graphics/prism/ow/lucas/decorating.png  graphics/prism/ow/game/lucas/decorating.png  graphics/prism/ow/lucas/decorating.pal
+graphics/prism/ow/dawn/acro_bike.png  graphics/prism/ow/game/dawn/acro_bike.png  graphics/prism/ow/dawn/acro_bike.pal
+graphics/prism/ow/dawn/watering.png  graphics/prism/ow/game/dawn/watering.png  graphics/prism/ow/dawn/watering.pal
+graphics/prism/ow/dawn/decorating.png  graphics/prism/ow/game/dawn/decorating.png  graphics/prism/ow/dawn/decorating.pal
+graphics/prism/ow/hilbert/acro_bike.png  graphics/prism/ow/game/hilbert/acro_bike.png  graphics/prism/ow/hilbert/acro_bike.pal
+graphics/prism/ow/hilbert/watering.png  graphics/prism/ow/game/hilbert/watering.png  graphics/prism/ow/hilbert/watering.pal
+graphics/prism/ow/hilbert/decorating.png  graphics/prism/ow/game/hilbert/decorating.png  graphics/prism/ow/hilbert/decorating.pal
+graphics/prism/ow/hilda/acro_bike.png  graphics/prism/ow/game/hilda/acro_bike.png  graphics/prism/ow/hilda/acro_bike.pal
+graphics/prism/ow/hilda/watering.png  graphics/prism/ow/game/hilda/watering.png  graphics/prism/ow/hilda/watering.pal
+graphics/prism/ow/hilda/decorating.png  graphics/prism/ow/game/hilda/decorating.png  graphics/prism/ow/hilda/decorating.pal
+graphics/prism/ow/nate/acro_bike.png  graphics/prism/ow/game/nate/acro_bike.png  graphics/prism/ow/nate/acro_bike.pal
+graphics/prism/ow/nate/watering.png  graphics/prism/ow/game/nate/watering.png  graphics/prism/ow/nate/watering.pal
+graphics/prism/ow/nate/decorating.png  graphics/prism/ow/game/nate/decorating.png  graphics/prism/ow/nate/decorating.pal
+graphics/prism/ow/rosa/acro_bike.png  graphics/prism/ow/game/rosa/acro_bike.png  graphics/prism/ow/rosa/acro_bike.pal
+graphics/prism/ow/rosa/watering.png  graphics/prism/ow/game/rosa/watering.png  graphics/prism/ow/rosa/watering.pal
+graphics/prism/ow/rosa/decorating.png  graphics/prism/ow/game/rosa/decorating.png  graphics/prism/ow/rosa/decorating.pal
+graphics/prism/ow/elio/acro_bike.png  graphics/prism/ow/game/elio/acro_bike.png  graphics/prism/ow/elio/acro_bike.pal
+graphics/prism/ow/elio/watering.png  graphics/prism/ow/game/elio/watering.png  graphics/prism/ow/elio/watering.pal
+graphics/prism/ow/elio/decorating.png  graphics/prism/ow/game/elio/decorating.png  graphics/prism/ow/elio/decorating.pal
+graphics/prism/ow/selene/acro_bike.png  graphics/prism/ow/game/selene/acro_bike.png  graphics/prism/ow/selene/acro_bike.pal
+graphics/prism/ow/selene/watering.png  graphics/prism/ow/game/selene/watering.png  graphics/prism/ow/selene/watering.pal
+graphics/prism/ow/selene/decorating.png  graphics/prism/ow/game/selene/decorating.png  graphics/prism/ow/selene/decorating.pal
+graphics/prism/ow/calem/surfing.png  graphics/prism/ow/game/calem/surfing.png  graphics/prism/ow/calem/surfing.pal
+graphics/prism/ow/calem/field_move.png  graphics/prism/ow/game/calem/field_move.png  graphics/prism/ow/calem/field_move.pal
+graphics/prism/ow/calem/acro_bike.png  graphics/prism/ow/game/calem/acro_bike.png  graphics/prism/ow/calem/acro_bike.pal
+graphics/prism/ow/calem/watering.png  graphics/prism/ow/game/calem/watering.png  graphics/prism/ow/calem/watering.pal
+graphics/prism/ow/calem/decorating.png  graphics/prism/ow/game/calem/decorating.png  graphics/prism/ow/calem/decorating.pal
+graphics/prism/ow/serena/mach_bike.png  graphics/prism/ow/game/serena/mach_bike.png  graphics/prism/ow/serena/mach_bike.pal
+graphics/prism/ow/serena/surfing.png  graphics/prism/ow/game/serena/surfing.png  graphics/prism/ow/serena/surfing.pal
+graphics/prism/ow/serena/field_move.png  graphics/prism/ow/game/serena/field_move.png  graphics/prism/ow/serena/field_move.pal
+graphics/prism/ow/serena/acro_bike.png  graphics/prism/ow/game/serena/acro_bike.png  graphics/prism/ow/serena/acro_bike.pal
+graphics/prism/ow/serena/watering.png  graphics/prism/ow/game/serena/watering.png  graphics/prism/ow/serena/watering.pal
+graphics/prism/ow/serena/decorating.png  graphics/prism/ow/game/serena/decorating.png  graphics/prism/ow/serena/decorating.pal

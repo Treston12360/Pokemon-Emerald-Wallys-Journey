@@ -74,3 +74,10 @@ How to use:
 Open items handed to Polish (Hoenn): DLX-22 Granite Cave black lines; Hoenn trainers' repetitive lines
 (owner: every trainer needs believable, unique dialogue — `WALLY_JOURNEY_OWNER_REQUIREMENTS.md` 2026-11-13);
 Fortree tree-trunk furniture and the Fortree decoration shop benches (DLX-28 leftovers).
+
+- [x] **PRISM (Brennan, 2026-11-29): Project Prism** - sharper Pokémon/trainer/NPC sprites, animations, cries for all 9
+  generations. Branch `prism`; nothing merged or published until finished. Plan: `docs/PRISM_TASKS.md`.
+  Merged into `polish` 2026-12-11 with Brennan's OK (not published yet). Affects / don't revert: Options > Pokemon
+  Sprites (Black-White), src/platform/prism_bw.c, prism_cries.c, gba_easy_draw.c (sprite mask growth), sdl2.c,
+  sound_mixer.c, wide_view.c, voxel3d/voxel_entities.c, hicolor, decompress.c, option_menu.c, wj_outfit.c, the
+  Black-White outfits and overworld sprites (graphics/prism, pc_data/prism).

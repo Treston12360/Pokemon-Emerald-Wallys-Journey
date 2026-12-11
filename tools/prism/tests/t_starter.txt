@@ -1,0 +1,22 @@
+ff 6
+warp 0 32 30 16
+waitfor free 1500
+wait 30
+ff 0
+scene starter
+wait 120
+winshot shots/s01.png
+press A 2
+wait 50
+winshot shots/s02.png
+wait 50
+winshot shots/s03.png
+press B 2
+wait 30
+press RIGHT 2
+wait 20
+press A 2
+wait 50
+winshot shots/s04.png
+wait 50
+winshot shots/s05.png

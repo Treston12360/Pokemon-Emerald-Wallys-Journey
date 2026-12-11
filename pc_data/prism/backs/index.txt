@@ -1,0 +1,14 @@
+p~calem 86 117 3 0 0 0
+p~dawn 80 80 5 0 0 0 0 0
+p~elio 90 67 5 0 0 0 0 0
+p~gloria 80 117 4 0 0 0 0
+p~hilbert 85 117 3 0 0 0
+p~hilda 86 117 3 0 0 0
+p~lucas 80 80 5 0 0 0 0 0
+p~lyra 80 80 5 0 0 0 0 0
+p~nate 89 117 3 0 0 0
+p~red 80 117 5 0 0 0 0 0
+p~rosa 93 114 3 0 0 0
+p~selene 80 80 5 0 0 0 0 0
+p~serena 64 64 4 0 0 0 0
+p~victor 64 64 2 0 0

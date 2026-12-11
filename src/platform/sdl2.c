@@ -41,6 +41,7 @@
 #include "platform/null_guard.h"
 #include "platform/wide_view.h"
 #include "platform/gamma2d.h"
+#include "platform/prism_bw.h" // Project Prism: Black/White battle sprites
 #include "platform.h"
 #include "random.h"
 #include "rtc.h"
@@ -58,6 +59,7 @@
 #include "constants/event_objects.h"
 #include "script.h"
 #include "pokemon_storage_system.h"
+#include "event_data.h" // (Project Prism test aid "scene": gSpecialVar_0x8004)
 #include "tandem_link.h"   /* (Project Tandem T5: no fast forward while linked with a friend) */
 #include "link.h"
 
@@ -110,6 +112,10 @@ static bool sHaveLastField;
 // DLX-3: in-between pictures of the GBA screen (battles, menus) and the frame they lead up to
 #define INTERP_MAX 3
 static uint32_t sInterpImage[INTERP_MAX][DISPLAY_WIDTH * DISPLAY_HEIGHT];
+// Project Prism: each picture's Black/White sprite mask (prism_bw.c), the frame's own and the in-between ones
+static struct PrismFrame sPrismCur, sPrismInterp[INTERP_MAX];
+extern void Prism_DrawOverlay(SDL_Renderer *rd, const struct PrismFrame *f, SDL_Rect vp, int srcX, int srcY, int srcW,
+                              int srcH, float fx, float fy);
 static uint32_t sInterpCurrent[DISPLAY_WIDTH * DISPLAY_HEIGHT], sLastUploaded[DISPLAY_WIDTH * DISPLAY_HEIGHT];
 static int sInterpCount, sInterpSteps, sInterpShown = -1;
 static bool sInterpBattle; // the in-between pictures are 3D-battle overlays (DLX-5), not the GBA screen
@@ -629,6 +635,17 @@ static bool TestStep(void)
             }
             continue;
         }
+        if (!strcmp(cmd, "battlerhide"))
+        {
+            // battlerhide B (test aid, Project Prism P0/P1): battler B's Pokemon picture hidden (1 = the wild or
+            // the trainer's Pokemon), so a "winshot" shows the battle scene without it - the picture a mock-up
+            // of other sprite art is drawn over. Changes nothing else.
+            extern u8 gBattlerSpriteIds[];
+            int b = atoi(arg1);
+            if (b >= 0 && b < 4 && gBattlerSpriteIds[b] < MAX_SPRITES)
+                gSprites[gBattlerSpriteIds[b]].invisible = TRUE;
+            continue;
+        }
         if (!strcmp(cmd, "ff"))
         {
             // ff N (test aid): fast forward N times, as the real loop does it: only every Nth
@@ -896,6 +913,88 @@ static bool TestStep(void)
             // The Fly map, straight from the field (test aid, Project ARIA K6).
             extern void WJPC_TestOpenFlyMap(void);
             WJPC_TestOpenFlyMap();
+            continue;
+        }
+        if (!strcmp(cmd, "cry"))
+        {
+            // cry SPECIES MODE (test aid, Project Prism P4): play that Pokemon's cry in that cry mode (CRY_MODE_*)
+            extern void PlayCry_ByMode(enum Species species, s8 pan, u8 mode);
+            int sp = 0, mode = 0;
+            sscanf(line, "%*s %d %d", &sp, &mode);
+            if (sp > 0)
+                PlayCry_ByMode(sp, 0, (u8)mode);
+            continue;
+        }
+        if (!strcmp(cmd, "pcbox"))
+        {
+            // The PC's Pokemon storage menu, straight from the field, as the PC's script opens it (test aid, Project
+            // Prism P2b: the Black-White pictures on the PC screen)
+            extern void ShowPokemonStorageSystemPC(void);
+            ShowPokemonStorageSystemPC();
+            continue;
+        }
+        if (!strcmp(cmd, "evolve"))
+        {
+            // evolve SLOT SPECIES (test aid, Project Prism P2b): the evolution scene for that party Pokemon, back to the
+            // field after it
+            extern void BeginEvolutionScene(struct Pokemon *mon, enum Species postEvoSpecies, bool32 canStopEvo, u8 partyId);
+            extern void (*gCB2_AfterEvolution)(void);
+            int slot = 0, sp = 0;
+            sscanf(line, "%*s %d %d", &slot, &sp);
+            if (slot >= 0 && slot < PARTY_SIZE && sp > 0)
+            {
+                gCB2_AfterEvolution = CB2_ReturnToField;
+                BeginEvolutionScene(&gPlayerParty[slot], sp, TRUE, slot);
+            }
+            continue;
+        }
+        if (!strcmp(cmd, "outfitcase"))
+        {
+            // outfitcase (test aid, Project Prism - Brennan 2026-12-02 day-3 review: which outfits the Outfit Case
+            // offers): opens the outfit menu as using the Outfit Case does (WallyJourney_EventScript_OutfitCase)
+            extern const u8 WallyJourney_EventScript_OutfitCase[];
+            ScriptContext_SetupScript(WallyJourney_EventScript_OutfitCase);
+            continue;
+        }
+        if (!strcmp(cmd, "scene"))
+        {
+            // scene hatch SLOT | trade SLOT | hof | starter (test aids, Project Prism P2b - Brennan 2026-12-02 "Should be
+            // a black/white option for all these places"): the egg hatching scene for that party Pokemon (made an egg
+            // first), the in-game trade scene (trade 0, giving that party Pokemon), the Hall of Fame (no save), the
+            // starter choice. Only for test pictures: what happens after a scene is not checked.
+            char what[16] = "";
+            int slot = 0;
+            sscanf(line, "%*s %15s %d", what, &slot);
+            if (slot < 0 || slot >= PARTY_SIZE)
+                slot = 0;
+            if (!strcmp(what, "hatch"))
+            {
+                extern void EggHatch(void);
+                bool8 egg = TRUE;
+                SetMonData(&gPlayerParty[slot], MON_DATA_IS_EGG, &egg);
+                gSpecialVar_0x8004 = slot;
+                EggHatch();
+            }
+            else if (!strcmp(what, "trade"))
+            {
+                extern void CreateInGameTradePokemon(void);
+                extern void DoInGameTradeScene(void);
+                gSpecialVar_0x8004 = 0;
+                gSpecialVar_0x8005 = slot;
+                CreateInGameTradePokemon();
+                DoInGameTradeScene();
+            }
+            else if (!strcmp(what, "hof"))
+            {
+                extern void CB2_DoHallOfFameScreenDontSaveData(void);
+                SetMainCallback2(CB2_DoHallOfFameScreenDontSaveData);
+            }
+            else if (!strcmp(what, "starter"))
+            {
+                extern void CB2_ChooseStarter(void);
+                SetMainCallback2(CB2_ChooseStarter); // (take pictures only: choosing one returns to whatever callback
+                                                     // was saved last)
+            }
             continue;
         }
         if (!strcmp(cmd, "fieldmove"))
@@ -1471,6 +1570,11 @@ static void DrawFieldScene(double t, int outW, int outH)
             SDL_Rect cd = {ux, 0, (int)(DISPLAY_WIDTH * s), uy};
             SDL_RenderCopy(sdlRenderer, sdlUiTexture, &cs, &cd);
         }
+        // Project Prism: Black-White pictures over the field's UI (the field move pop-up's Pokemon)
+        {
+            SDL_Rect gbaRect = {ux, uy, (int)(DISPLAY_WIDTH * s), (int)(DISPLAY_HEIGHT * s)};
+            Prism_DrawOverlay(sdlRenderer, &sPrismCur, gbaRect, 0, 0, DISPLAY_WIDTH, DISPLAY_HEIGHT, s, s);
+        }
         sUiPlaceX = ux;
         sUiPlaceY = uy;
         sUiPlaceS = s3DFrame ? s : 0;
@@ -1549,6 +1653,9 @@ static void DrawScene(double t, int outputWidth, int outputHeight)
             SDL_SetTextureScaleMode(sdl3DTransTexture, SDL_ScaleModeNearest);
             SDL_RenderCopy(sdlRenderer, sdl3DTransTexture, NULL, &cover);
         }
+        // Project Prism: the VS screen's foe pictures (Elite Four) over the transition picture
+        Prism_DrawOverlay(sdlRenderer, &sPrismCur, cover, 0, 0, DISPLAY_WIDTH, DISPLAY_HEIGHT,
+                          (float)cover.w / DISPLAY_WIDTH, (float)cover.h / DISPLAY_HEIGHT);
         return;
     }
     if (s2DTransition)
@@ -1571,6 +1678,9 @@ static void DrawScene(double t, int outputWidth, int outputHeight)
             SDL_SetTextureScaleMode(sdl3DTransTexture, SDL_ScaleModeNearest);
             SDL_RenderCopy(sdlRenderer, sdl3DTransTexture, NULL, &cover);
         }
+        // Project Prism: the VS screen's foe pictures (Elite Four) over the transition picture
+        Prism_DrawOverlay(sdlRenderer, &sPrismCur, cover, 0, 0, DISPLAY_WIDTH, DISPLAY_HEIGHT,
+                          (float)cover.w / DISPLAY_WIDTH, (float)cover.h / DISPLAY_HEIGHT);
         return;
     }
     if (sFrameInfo.mode == WIDE_VIEW_FIELD)
@@ -1670,6 +1780,18 @@ static void DrawScene(double t, int outputWidth, int outputHeight)
         SDL_SetTextureScaleMode(sdlTexture, SDL_ScaleModeNearest);
         SDL_RenderCopy(sdlRenderer, sdlTexture, &gameSource, &gameViewport);
         }
+        // Project Prism: the Black/White battle sprites over the picture shown (the frame's own or an in-between);
+        // a transition's GBA picture in the middle of the canvas (the VS screen) too, in GBA coordinates
+        if (sFrameInfo.mode == WIDE_VIEW_GBA)
+        {
+            const struct PrismFrame *pf = (sInterpCount > 0 && sInterpShown >= 0 && sInterpShown < sInterpCount)
+                                        ? &sPrismInterp[sInterpShown] : &sPrismCur;
+            Prism_DrawOverlay(sdlRenderer, pf, gameViewport, srcX, srcY, srcW, srcH,
+                              (float)finalViewport.w / srcW, (float)finalViewport.h / srcH);
+        }
+        else if (sFrameInfo.mode == WIDE_VIEW_CENTER)
+            Prism_DrawOverlay(sdlRenderer, &sPrismCur, gameViewport, 0, 0, DISPLAY_WIDTH, DISPLAY_HEIGHT,
+                              (float)finalViewport.w / srcW, (float)finalViewport.h / srcH);
     }
     if (useTarget)
     {
@@ -3836,6 +3958,8 @@ void VDraw(SDL_Texture *texture)
     }
     vdMark = SDL_GetPerformanceCounter();
     sStall2D += vdMark - stall2D;
+    if (gPrismFrame.any || sPrismCur.any)
+        sPrismCur = gPrismFrame; // Project Prism: this picture's mask
     sStallFieldW = sFrameInfo.width;
     sStallFieldH = sFrameInfo.height;
     if (getenv("WJPC_VDRAW_TIME") != NULL) // test aid: the CPU picture's cost, every 60 frames
@@ -4442,6 +4566,8 @@ void VDraw(SDL_Texture *texture)
                     if (!moved && !changed)
                         break;
                 }
+                if (gPrismFrame.any || sPrismInterp[k - 1].any)
+                    sPrismInterp[k - 1] = gPrismFrame; // Project Prism: this in-between picture's mask
                 if (s3DBattleFrame)
                 {
                     BuildBattleOverlay(pic, sInterpImage[k - 1]);

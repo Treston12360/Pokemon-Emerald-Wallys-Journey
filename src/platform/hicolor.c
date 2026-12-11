@@ -30,11 +30,15 @@ struct HiColorTile
 #include "hicolor_tiles.h" // sHiColorTiles[], HICOLOR_TILE_COUNT
 
 #define OBJ_TILE_COUNT (OBJ_VRAM0_SIZE / 32) // the PC build has 128 KiB of sprite tiles (4096), not the GBA's 32 KiB
-#define TABLE_SIZE 8192 // power of two, > 2 * listed tiles
+// power of two, > 2 * listed tiles. Project Prism (2026-12-03): was 8192 - with the Black-White overworld people the list
+// passed 8192 tiles, the table filled up and BuildTable never finished (the game hung at its first picture). NO LIMITS:
+// raised, indices widened to s32, and the build stops if the list ever outgrows it again.
+#define TABLE_SIZE 65536
+_Static_assert(2 * HICOLOR_TILE_COUNT < TABLE_SIZE, "hicolor: TABLE_SIZE must be more than twice HICOLOR_TILE_COUNT");
 
-static s16 sTable[TABLE_SIZE];      // hash -> first tile index with those bytes (-1 empty)
+static s32 sTable[TABLE_SIZE];      // hash -> first tile index with those bytes (-1 empty)
 static bool8 sTableReady;
-static s16 sVramMatch[OBJ_TILE_COUNT]; // per sprite VRAM tile: first candidate, or -1
+static s32 sVramMatch[OBJ_TILE_COUNT]; // per sprite VRAM tile: first candidate, or -1
 static u32 sPalHash[16];
 bool8 gHiColorActive;                 // any match this frame (renderer skips all work when FALSE)
 

@@ -499,6 +499,10 @@ const u8 gInitialMovementTypeFacingDirections[NUM_MOVEMENT_TYPES] = {
 #include "data/object_events/object_event_graphics_info.h"
 #include "data/object_events/object_event_graphics_info_followers.h"
 #include "data/object_events/wj_outfit_gfx.h"
+#ifdef PORTABLE
+#include "data/object_events/prism_ow_gfx.h" // Project Prism P5: Black-White overworld outfits (Prism_OwGfxInfo)
+#include "data/object_events/prism_people_gfx.h" // Project Prism P5: other people as B2W2 look-alikes (Prism_PeopleGfxInfo)
+#endif
 
 const struct ObjectEventGraphicsInfo *WJ_GetOutfitGfxInfo(u32 outfit, u32 slot)
 {
@@ -3234,7 +3238,15 @@ const struct ObjectEventGraphicsInfo *GetObjectEventGraphicsInfo(u16 graphicsId)
         graphicsId = VarGetObjectEventGraphicsId(graphicsId - OBJ_EVENT_GFX_VARS);
 
     if (graphicsId == OBJ_EVENT_GFX_BARD)
+    {
+#ifdef PORTABLE
+        // Project Prism (Brennan 2026-12-04 13:30): Mauville's old men as the Black/White bald old man, each tinted
+        const struct ObjectEventGraphicsInfo *bwMan = Prism_PeopleGfxInfo(gMauvilleOldManGraphicsInfoPointers[GetCurrentMauvilleOldMan()]);
+        if (bwMan != NULL)
+            return bwMan;
+#endif
         return gMauvilleOldManGraphicsInfoPointers[GetCurrentMauvilleOldMan()];
+    }
 
     if (graphicsId & OBJ_EVENT_MON)
         return SpeciesToGraphicsInfo(graphicsId & OBJ_EVENT_MON_SPECIES_MASK, graphicsId & OBJ_EVENT_MON_SHINY, graphicsId & OBJ_EVENT_MON_FEMALE);
@@ -3259,6 +3271,14 @@ const struct ObjectEventGraphicsInfo *GetObjectEventGraphicsInfo(u16 graphicsId)
             return outfit;
     }
 
+#ifdef PORTABLE
+    {
+        // Project Prism P5 (Brennan 2026-12-03, day-7 "B"): other people as their Black 2/White 2 look-alikes
+        const struct ObjectEventGraphicsInfo *bw = Prism_PeopleGfxInfo(gObjectEventGraphicsInfoPointers[graphicsId]);
+        if (bw != NULL)
+            return bw;
+    }
+#endif
     return gObjectEventGraphicsInfoPointers[graphicsId];
 }
 

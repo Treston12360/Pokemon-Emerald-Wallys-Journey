@@ -1,0 +1,24 @@
+ff 6
+warp 0 32 30 16
+waitfor free 1500
+warp 10 5 4 4
+waitfor free 1500
+ff 0
+wait 60
+winshot shots/mauville.png
+wait 10
+ff 6
+state flag 702 0
+warp 2 3 3 4
+waitfor free 1500
+ff 0
+wait 60
+winshot shots/pc2f.png
+wait 10
+ff 6
+warp 25 60 5 4
+waitfor free 1500
+ff 0
+wait 60
+winshot shots/union.png
+wait 30

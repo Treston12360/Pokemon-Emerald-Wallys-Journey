@@ -176,6 +176,7 @@ static void ZMoves_DrawChoices(u8 selection);
 static void WildMons_DrawChoices(u8 selection);
 static void OnOff_DrawChoices(u8 selection, u8 y);
 static void Gfx_DrawChoices(u8 classic, u8 y);
+static void Gfx_DrawChoicesFor(u32 bit, u8 classic, u8 y);
 static void RedrawVisibleOptions(u8 taskId);
 static u8 Cycle_ProcessInput(u8 selection, u8 count);
 static void Speed_DrawChoices(u8 selection, u8 y, bool32 battle);
@@ -220,6 +221,8 @@ static const u8 gText_Speed3x[]            = _("{COLOR GREEN}{SHADOW LIGHT_GREEN
 static const u8 gText_Speed4x[]            = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}4x");
 static const u8 gText_GfxNew[]             = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}New");
 static const u8 gText_GfxClassic[]         = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}Classic");
+static const u8 gText_GfxNow[]             = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}Now");         // Project Prism
+static const u8 gText_GfxBlackWhite[]      = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}Black-White"); // Project Prism
 
 static const u16 sOptionMenuText_Pal[] = INCGFX_U16("graphics/interface/option_menu_text.pal", ".gbapal");
 // note: this is only used in the Japanese release
@@ -252,6 +255,7 @@ static const u8 *const sOptionMenuItemsNames[MENUITEM_COUNT] =
     [MENUITEM_GFX_FIRST + WJGFX_MAIN_MENU]      = COMPOUND_STRING("Main Menu"),
     [MENUITEM_GFX_FIRST + WJGFX_POKEDEX]        = COMPOUND_STRING("Pokédex"),
     [MENUITEM_GFX_FIRST + WJGFX_DITTO]          = COMPOUND_STRING("Ditto Faces"),
+    [MENUITEM_GFX_FIRST + WJGFX_POKEMON_SPRITES] = COMPOUND_STRING("Sprites"), // Project Prism (Brennan 2026-12-02: "rename to Sprites")
 #ifdef PORTABLE
     [MENUITEM_PC_WINDOWSIZE] = COMPOUND_STRING("Window size"),
     [MENUITEM_PC_FULLSCREEN] = COMPOUND_STRING("Fullscreen"),
@@ -666,7 +670,7 @@ static void Task_OptionMenuProcessInput(u8 taskId)
                 {
                     gTasks[taskId].tClassicGfx ^= (1 << bit);
                     sArrowPressed = TRUE;
-                    Gfx_DrawChoices((gTasks[taskId].tClassicGfx >> bit) & 1, ITEM_Y(SEL_ITEM(taskId)));
+                    Gfx_DrawChoicesFor(bit, (gTasks[taskId].tClassicGfx >> bit) & 1, ITEM_Y(SEL_ITEM(taskId)));
                 }
                 break;
             }
@@ -742,7 +746,7 @@ static void HighlightOptionMenuItem(u8 index)
 
 static void DrawOptionMenuChoice(const u8 *text, u8 x, u8 y, u8 style)
 {
-    u8 dst[16];
+    u8 dst[32]; // Project Prism: was 16 - "Black-White" and its colour codes (17 bytes) were cut to "Black-Whi"
     u16 i;
 
     for (i = 0; *text != EOS && i < ARRAY_COUNT(dst) - 1; i++)
@@ -1065,6 +1069,18 @@ static void Gfx_DrawChoices(u8 classic, u8 y)
     DrawOptionMenuChoice(gText_GfxClassic, GetStringRightAlignXOffset(FONT_NORMAL, gText_GfxClassic, 198), y, classic == 1);
 }
 
+// Project Prism (Brennan 2026-11-29): "Pokemon Sprites: Now / Black-White"; every other row New / Classic
+static void Gfx_DrawChoicesFor(u32 bit, u8 classic, u8 y)
+{
+    if (bit != WJGFX_POKEMON_SPRITES)
+    {
+        Gfx_DrawChoices(classic, y);
+        return;
+    }
+    DrawOptionMenuChoice(gText_GfxNow, 104, y, classic == 0);
+    DrawOptionMenuChoice(gText_GfxBlackWhite, GetStringRightAlignXOffset(FONT_NORMAL, gText_GfxBlackWhite, 198), y, classic == 1);
+}
+
 static void OnOff_DrawChoices(u8 selection, u8 y)
 {
     DrawOptionMenuChoice(gText_BattleSceneOn, 104, y, selection == 1);
@@ -1101,7 +1117,7 @@ static void RedrawVisibleOptions(u8 taskId)
         u32 i;
         for (i = MENUITEM_GFX_FIRST; i <= MENUITEM_GFX_LAST; i++)
             if (ITEM_VISIBLE(i))
-                Gfx_DrawChoices(((u16)tClassicGfx >> (i - MENUITEM_GFX_FIRST)) & 1, ITEM_Y(i));
+                Gfx_DrawChoicesFor(i - MENUITEM_GFX_FIRST, ((u16)tClassicGfx >> (i - MENUITEM_GFX_FIRST)) & 1, ITEM_Y(i));
     }
 #ifdef PORTABLE
     {

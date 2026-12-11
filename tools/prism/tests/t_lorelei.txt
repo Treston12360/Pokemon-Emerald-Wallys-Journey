@@ -1,0 +1,14 @@
+ff 6
+warp 0 32 30 16
+waitfor free 1500
+wait 30
+trainerbattle 2358
+wait 60
+ff 0
+wait 40
+winshot shots/lorelei_a.png
+wait 40
+winshot shots/lorelei_b.png
+wait 60
+winshot shots/lorelei_c.png
+wait 20

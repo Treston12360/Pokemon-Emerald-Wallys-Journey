@@ -8,6 +8,9 @@
 #include "pokemon_sprite_visualizer.h"
 #include "text.h"
 #include "menu.h"
+#ifdef PORTABLE
+#include "platform/prism_bw.h" // Project Prism: Black-White pictures in menus too
+#endif
 
 //  === WARNING === WARNING === WARNING ===
 //  === No user serviceable code before ===
@@ -1144,6 +1147,8 @@ EWRAM_DATA bool8 gLoadDittoFacePic = FALSE;
 
 void LoadSpecialPokePicIsEgg(void *dest, enum Species species, u32 personality, bool8 isFrontPic, bool32 isEgg)
 {
+    const u32 *src;
+
     species = SanitizeSpeciesId(species);
     if (species == SPECIES_UNOWN)
         species = GetUnownSpeciesId(personality);
@@ -1151,49 +1156,54 @@ void LoadSpecialPokePicIsEgg(void *dest, enum Species species, u32 personality, 
     if (isEgg)
     {
         if (gSpeciesInfo[species].eggId != EGG_ID_NONE)
-            DecompressDataWithHeaderWram(gEggDatas[gSpeciesInfo[species].eggId].eggSprite, dest);
+            DecompressDataWithHeaderWram((src = gEggDatas[gSpeciesInfo[species].eggId].eggSprite), dest);
         else
-            DecompressDataWithHeaderWram(gSpeciesInfo[SPECIES_EGG].frontPic, dest);
+            DecompressDataWithHeaderWram((src = gSpeciesInfo[SPECIES_EGG].frontPic), dest);
     }
     else if (isFrontPic)
     {
     #if P_DITTO_SPRITES
         if (gLoadDittoFacePic && gSpeciesInfo[species].frontPicDitto != NULL)
-            DecompressDataWithHeaderWram(gSpeciesInfo[species].frontPicDitto, dest);
+            DecompressDataWithHeaderWram((src = gSpeciesInfo[species].frontPicDitto), dest);
         else
     #endif
     #if P_GENDER_DIFFERENCES
         if (gSpeciesInfo[species].frontPicFemale != NULL && IsPersonalityFemale(species, personality))
-            DecompressDataWithHeaderWram(gSpeciesInfo[species].frontPicFemale, dest);
+            DecompressDataWithHeaderWram((src = gSpeciesInfo[species].frontPicFemale), dest);
         else
     #endif
         if (gSpeciesInfo[species].frontPic != NULL)
-            DecompressDataWithHeaderWram(gSpeciesInfo[species].frontPic, dest);
+            DecompressDataWithHeaderWram((src = gSpeciesInfo[species].frontPic), dest);
         else
-            DecompressDataWithHeaderWram(gSpeciesInfo[SPECIES_NONE].frontPic, dest);
+            DecompressDataWithHeaderWram((src = gSpeciesInfo[SPECIES_NONE].frontPic), dest);
     }
     else
     {
     #if P_DITTO_SPRITES
         if (gLoadDittoFacePic && gSpeciesInfo[species].backPicDitto != NULL)
-            DecompressDataWithHeaderWram(gSpeciesInfo[species].backPicDitto, dest);
+            DecompressDataWithHeaderWram((src = gSpeciesInfo[species].backPicDitto), dest);
         else
     #endif
     #if P_GENDER_DIFFERENCES
         if (gSpeciesInfo[species].backPicFemale != NULL && IsPersonalityFemale(species, personality))
-            DecompressDataWithHeaderWram(gSpeciesInfo[species].backPicFemale, dest);
+            DecompressDataWithHeaderWram((src = gSpeciesInfo[species].backPicFemale), dest);
         else
     #endif
         if (gSpeciesInfo[species].backPic != NULL)
-            DecompressDataWithHeaderWram(gSpeciesInfo[species].backPic, dest);
+            DecompressDataWithHeaderWram((src = gSpeciesInfo[species].backPic), dest);
         else
-            DecompressDataWithHeaderWram(gSpeciesInfo[SPECIES_NONE].backPic, dest);
+            DecompressDataWithHeaderWram((src = gSpeciesInfo[SPECIES_NONE].backPic), dest);
     }
 
     if (ShouldDrawSpotsOnSpecies(species) && isFrontPic && !isEgg)
     {
         DrawPokemonSpotsBothFrames(personality, species, dest);
     }
+#ifdef PORTABLE
+    // Project Prism: which picture this is, so a screen showing it can get the Black-White one (Ditto's face: no)
+    if (!isEgg && !gLoadDittoFacePic)
+        Prism_PicLoaded(dest, GetDecompressedDataSize(src), species, personality, isFrontPic);
+#endif
 }
 
 void Unused_DecompressDataWithHeaderWramIndirect(const void **src, void *dest)

@@ -1,0 +1,23 @@
+ff 6
+warp 0 32 30 16
+waitfor free 1500
+state outfit 0 OUTFIT
+warp 0 32 28 14
+waitfor free 1500
+ff 0
+wait 30
+press L 1
+wait 20
+winshot shots/a1.png
+state fish 2
+wait 4
+winshot shots/b1.png
+wait 4
+winshot shots/b2.png
+wait 4
+winshot shots/b3.png
+wait 4
+winshot shots/b4.png
+wait 40
+winshot shots/b5.png
+wait 30

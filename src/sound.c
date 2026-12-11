@@ -478,6 +478,22 @@ void PlayCryInternal(enum Species species, s8 pan, s8 volume, u8 priority, u8 mo
     enum PokemonCry cryId = GetCryIdBySpecies(species);
     if (cryId != CRY_NONE)
     {
+#ifdef PORTABLE
+        // Project Prism P4 (Brennan 2026-11-29: "Showdown's for all"): with the Black-White option, the same cry tone
+        // (pitch, length, echo, reverse as set above) plays Pokemon Showdown's recording (src/platform/prism_cries.c)
+        extern const struct WaveData *Prism_CryWave(u32 cry);
+        const struct WaveData *prismWave = Prism_CryWave(cryId);
+        if (prismWave != NULL)
+        {
+            static struct ToneData sPrismTones[4]; // (the cry players keep a pointer to their tone while they play)
+            static u8 sPrismToneNext;
+            struct ToneData *tone = &sPrismTones[sPrismToneNext++ % ARRAY_COUNT(sPrismTones)];
+            *tone = reverse ? gCryTable_Reverse[cryId - 1] : gCryTable[cryId - 1];
+            tone->wav = (struct WaveData *)prismWave;
+            gMPlay_PokemonCry = SetPokemonCryTone(tone);
+            return;
+        }
+#endif
         cryId--;
         gMPlay_PokemonCry = SetPokemonCryTone(reverse ? &gCryTable_Reverse[cryId] : &gCryTable[cryId]);
     }

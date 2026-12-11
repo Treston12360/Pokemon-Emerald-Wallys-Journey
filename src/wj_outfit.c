@@ -105,21 +105,25 @@ EWRAM_DATA u32 gWJFriendBackPicBuf[(sizeof(struct TrainerBackPicInfo) + 3) / 4] 
 extern const struct TrainerFrontPicInfo gWJOutfitFrontPics[WJ_OUTFIT_COUNT];
 extern const struct TrainerBackPicInfo gWJOutfitBackPics[WJ_OUTFIT_COUNT];
 
-// Owner decision 2026-11-02: these eight have no battle back sprite of their own yet, so they
-// stay out of the Outfit Case until real backs exist. A save wearing one goes back to
-// Brendan/May on load.
+// Owner decision 2026-11-02: outfits with no battle back sprite stay out of the Outfit Case until real
+// backs exist. A save wearing a hidden one goes back to Brendan/May on load.
+// Project Prism (Brennan 2026-12-02, day-3 review): Nate, Rosa and Elio come back - their back pictures
+// from the sheets he sent are drawn by prism_bw.c with both Sprites settings ("thats fine"); Selene and
+// Victor too, from the back pictures he sent the same evening. "get rid of Leaf, Juliana, Florian": out of
+// the Outfit Case. Gloria (22:38): "for gloria, use one that hasnt been used." - paradigmi's female
+// trainer back, drawn by prism_bw.c with both settings - so she is shown again too.
 static bool32 WJ_OutfitHidden(u32 outfit)
 {
     switch (outfit)
     {
-    case WJ_OUTFIT_NATE:
-    case WJ_OUTFIT_ROSA:
-    case WJ_OUTFIT_ELIO:
-    case WJ_OUTFIT_SELENE:
-    case WJ_OUTFIT_VICTOR:
-    case WJ_OUTFIT_GLORIA:
+    case WJ_OUTFIT_LEAF:
     case WJ_OUTFIT_FLORIAN:
     case WJ_OUTFIT_JULIANA:
+    // (Brennan 2026-12-03 19:28, Prism day-6 review: "just get rid of victor and gloria since we cant find certain
+    // frames for them." - no running frames to be found for them; out of the Outfit Case, a save wearing one goes
+    // back to Brendan/May on load)
+    case WJ_OUTFIT_VICTOR:
+    case WJ_OUTFIT_GLORIA:
         return TRUE;
     default:
         return FALSE;
@@ -148,6 +152,14 @@ static void LayerColoursFrom(u32 skin, u32 c1, u32 c2, u16 *out)
 static void GetLayerColours(u16 *out)
 {
     LayerColoursFrom(gSaveBlock3Ptr->wjOutfitSkin, gSaveBlock3Ptr->wjOutfitColour[0], gSaveBlock3Ptr->wjOutfitColour[1], out);
+}
+
+// Project Prism P5 (src/platform/prism_bw.c): the colours picked in the Outfit Case for each layer (0xFFFF: Default),
+// so the Black-White back pictures are recoloured like the game's own (Brennan 2026-12-02, Calem: "keep todays
+// color, the grey.")
+void WJ_OutfitLayerColours(u16 *out)
+{
+    GetLayerColours(out);
 }
 
 static u32 Grey(u16 c)
@@ -184,6 +196,10 @@ static void ApplyLayers(const u16 *base, const u8 *layers, const u16 *colours, u
     }
 }
 
+#ifdef PORTABLE
+static bool8 sPrismOwPal; // Project Prism P5: gWJPlayerOwPal holds a Black-White palette (PrismPlayerGfx)
+#endif
+
 void WJ_OutfitRefresh(void)
 {
     u16 colours[4];
@@ -193,6 +209,9 @@ void WJ_OutfitRefresh(void)
     info = &sWJOutfits[gSaveBlock3Ptr->wjOutfit];
     GetLayerColours(colours);
     ApplyLayers(info->owPal, info->owLayers, colours, gWJPlayerOwPal);
+#ifdef PORTABLE
+    sPrismOwPal = FALSE; // (Project Prism P5: the outfit's own colours again; PrismPlayerGfx puts the Black-White ones back)
+#endif
     ApplyLayers(info->frontPal, info->frontLayers, colours, gWJPlayerFrontPal);
     if (info->hasBack)
         ApplyLayers(info->backPal, info->backLayers, colours, gWJPlayerBackPal);
@@ -291,6 +310,55 @@ void WJ_OutfitOnLoad(void)
     WJ_OutfitRefresh();
 }
 
+#ifdef PORTABLE
+// Project Prism P5 (Brennan 2026-12-02: "Yes use the DiegoWT, start on those don't drop a color"): with the
+// Black-White option, the outfits that have DiegoWT's DS sprites (Nate, Rosa, Hilbert, Hilda: walking, running, bike,
+// surfing, field move - src/data/object_events/prism_ow_gfx.h) show those. They have their own palette, recoloured with
+// the colours picked in the Outfit Case like the outfit's own (Brennan 2026-12-02, day-4 review: "keep todays color,
+// the grey."; each slot's layer from tools/prism/ow_layers.py); it goes in the player's outfit palette while they are
+// shown, and the outfit's own colours come back for the actions without a Black-White sprite (acro bike, fishing,
+// watering, decorating).
+static const struct ObjectEventGraphicsInfo *PrismPlayerGfx(u32 slot)
+{
+    extern const struct ObjectEventGraphicsInfo *Prism_OwGfxInfo(u32 outfit, u32 slot, const u16 **pal, const u8 **layers);
+    extern bool32 Prism_OwOn(void);
+    const u16 *pal = NULL;
+    const u8 *layers = NULL;
+    u16 recoloured[16];
+    const struct ObjectEventGraphicsInfo *bw = Prism_OwOn() ? Prism_OwGfxInfo(gSaveBlock3Ptr->wjOutfit, slot, &pal, &layers) : NULL;
+    bool8 want = bw != NULL;
+    if (want)
+    {
+        u16 colours[4];
+        GetLayerColours(colours);
+        ApplyLayers(pal, layers, colours, recoloured);
+    }
+    if (want != sPrismOwPal || (want && memcmp(gWJPlayerOwPal, recoloured, sizeof(gWJPlayerOwPal)) != 0))
+    {
+        u8 index;
+        if (want)
+        {
+            memcpy(gWJPlayerOwPal, recoloured, sizeof(gWJPlayerOwPal));
+        }
+        else
+        {
+            u16 colours[4];
+            GetLayerColours(colours);
+            ApplyLayers(sWJOutfits[gSaveBlock3Ptr->wjOutfit].owPal, sWJOutfits[gSaveBlock3Ptr->wjOutfit].owLayers, colours,
+                        gWJPlayerOwPal);
+        }
+        sPrismOwPal = want;
+        index = IndexOfSpritePaletteTag(OBJ_EVENT_PAL_TAG_WJ_PLAYER);
+        if (index != 0xFF) // (already on screen: put the new colours in its palette now)
+        {
+            LoadPalette(gWJPlayerOwPal, OBJ_PLTT_ID(index), PLTT_SIZE_4BPP);
+            UpdateSpritePaletteWithWeather(index, FALSE);
+        }
+    }
+    return bw;
+}
+#endif
+
 // The player's own sprite ids (only for the player's gender, so the rival keeps their look).
 const struct ObjectEventGraphicsInfo *WJ_OutfitGraphicsInfo(u16 graphicsId)
 {
@@ -325,6 +393,13 @@ const struct ObjectEventGraphicsInfo *WJ_OutfitGraphicsInfo(u16 graphicsId)
         default: return NULL;
         }
     }
+#ifdef PORTABLE
+    {
+        const struct ObjectEventGraphicsInfo *bw = PrismPlayerGfx(slot);
+        if (bw != NULL)
+            return bw;
+    }
+#endif
     return WJ_GetOutfitGfxInfo(gSaveBlock3Ptr->wjOutfit, slot);
 }
 
@@ -398,6 +473,175 @@ static const struct WindowTemplate sOutfitWindowTemplate =
     .paletteNum = 15,
     .baseBlock = 0x100,
 };
+
+// Brennan 2026-12-09 20:24: "whenever you go into the Outfit case a popup comes up showing each sprite of what the
+// outfits look like so you can see them before you chose the outfit"; day-39 answer "A" (every outfit at once): a
+// window left of the menu with each outfit's walking sprite (facing you), in the colours picked below, and a red box
+// on the one being worn. It changes with the menu; A or B closes it with the menu.
+#define POPUP_COLUMNS 4
+#define POPUP_CELL_W 28
+#define POPUP_CELL_H 34
+#define POPUP_TOP 4  // (the first row's top inside the window: in 3D the screen's top few pixels are cut off)
+#define POPUP_FEET 26 // (the sprite's feet, and the name just under them, from the row's top - day-40 "B": names)
+#define POPUP_PAL_TAG 0x5A40 // + outfit
+
+static const struct WindowTemplate sOutfitPopupTemplate =
+{
+    .bg = 0,
+    .tilemapLeft = 1,
+    .tilemapTop = 1,
+    .width = 14,
+    .height = 18,
+    .paletteNum = 15,
+    .baseBlock = 0x230, // (after the menu window, 0x100-0x18F, and the frame tiles at 0x21A; to 0x32B)
+};
+
+static EWRAM_DATA u8 sPopupWindowId = WINDOW_NONE;
+static EWRAM_DATA u8 sPopupSprites[WJ_OUTFIT_COUNT] = {0};
+
+static const struct ObjectEventGraphicsInfo *PopupGfx(u32 outfit, u16 *pal)
+{
+    const struct ObjectEventGraphicsInfo *info = NULL;
+    u16 colours[4];
+    GetLayerColours(colours);
+#ifdef PORTABLE
+    {
+        extern const struct ObjectEventGraphicsInfo *Prism_OwGfxInfo(u32 outfit, u32 slot, const u16 **pal, const u8 **layers);
+        extern bool32 Prism_OwOn(void);
+        const u16 *bwPal = NULL;
+        const u8 *bwLayers = NULL;
+        if (Prism_OwOn())
+            info = Prism_OwGfxInfo(outfit, WJ_OUTFIT_GFX_NORMAL, &bwPal, &bwLayers);
+        if (info != NULL)
+        {
+            ApplyLayers(bwPal, bwLayers, colours, pal);
+            return info;
+        }
+    }
+#endif
+    info = WJ_GetOutfitGfxInfo(outfit, WJ_OUTFIT_GFX_NORMAL);
+    ApplyLayers(sWJOutfits[outfit].owPal, sWJOutfits[outfit].owLayers, colours, pal);
+    return info;
+}
+
+static void PopupCell(u32 outfit, u32 *col, u32 *row)
+{
+    u32 i, n = 0;
+    for (i = 0; i < outfit; i++)
+        if (!WJ_OutfitHidden(i))
+            n++;
+    *col = n % POPUP_COLUMNS;
+    *row = n / POPUP_COLUMNS;
+}
+
+// Brennan 2026-12-09 21:42 (day-40 question 1, "B"): each outfit's name under its picture ("Show me the before and
+// after of this. If I don't like it I will let you know.") - 4 rows of 34 pixels (sprite and name) fill what 3D shows of
+// the screen's height (its top and bottom 12 pixels are off the screen there); the tallest hair reaches the name above
+static void DrawOutfitPopup(void)
+{
+    u32 outfit, col, row, x, y;
+    if (sPopupWindowId == WINDOW_NONE)
+        return;
+    FillWindowPixelBuffer(sPopupWindowId, PIXEL_FILL(1));
+    for (outfit = 0; outfit < WJ_OUTFIT_COUNT; outfit++)
+    {
+        s32 w;
+        if (WJ_OutfitHidden(outfit))
+            continue;
+        PopupCell(outfit, &col, &row);
+        w = GetStringWidth(FONT_SMALL_NARROWER, sWJOutfits[outfit].name, 0);
+        AddTextPrinterParameterized(sPopupWindowId, FONT_SMALL_NARROWER, sWJOutfits[outfit].name,
+                                    max(0, (s32)(col * POPUP_CELL_W + POPUP_CELL_W / 2) - w / 2),
+                                    POPUP_TOP + row * POPUP_CELL_H + POPUP_FEET - 3, TEXT_SKIP_DRAW, NULL); // (ink 4 below)
+    }
+    PopupCell(gSaveBlock3Ptr->wjOutfit, &col, &row);
+    x = col * POPUP_CELL_W;
+    y = POPUP_TOP + row * POPUP_CELL_H;
+    FillWindowPixelRect(sPopupWindowId, PIXEL_FILL(TEXT_COLOR_RED), x, y, POPUP_CELL_W, 1);
+    FillWindowPixelRect(sPopupWindowId, PIXEL_FILL(TEXT_COLOR_RED), x, y + POPUP_CELL_H + 1, POPUP_CELL_W, 1);
+    FillWindowPixelRect(sPopupWindowId, PIXEL_FILL(TEXT_COLOR_RED), x, y, 1, POPUP_CELL_H + 2);
+    FillWindowPixelRect(sPopupWindowId, PIXEL_FILL(TEXT_COLOR_RED), x + POPUP_CELL_W - 1, y, 1, POPUP_CELL_H + 2);
+    CopyWindowToVram(sPopupWindowId, COPYWIN_FULL);
+}
+
+// The picked colours on every outfit in the popup (Brennan 2026-12-09 20:52: "make sure you can change the colors
+// for color 1 and color 2 make sure they change").
+static void RecolourOutfitPopup(void)
+{
+    u32 outfit;
+    for (outfit = 0; outfit < WJ_OUTFIT_COUNT; outfit++)
+    {
+        u16 pal[16];
+        u8 index = IndexOfSpritePaletteTag(POPUP_PAL_TAG + outfit);
+        if (sPopupSprites[outfit] == MAX_SPRITES || index == 0xFF)
+            continue;
+        PopupGfx(outfit, pal);
+        LoadPalette(pal, OBJ_PLTT_ID(index), PLTT_SIZE_4BPP);
+    }
+}
+
+static void OpenOutfitPopup(void)
+{
+    u32 outfit;
+    sPopupWindowId = AddWindow(&sOutfitPopupTemplate);
+    DrawStdWindowFrame(sPopupWindowId, FALSE);
+    for (outfit = 0; outfit < WJ_OUTFIT_COUNT; outfit++)
+    {
+        u16 pal[16];
+        struct SpritePalette spritePal = {pal, POPUP_PAL_TAG + outfit};
+        struct SpriteTemplate template;
+        const struct ObjectEventGraphicsInfo *info;
+        u32 col, row;
+        u8 spriteId;
+        sPopupSprites[outfit] = MAX_SPRITES;
+        if (WJ_OutfitHidden(outfit))
+            continue;
+        info = PopupGfx(outfit, pal);
+        if (info == NULL || info->images == NULL || LoadSpritePalette(&spritePal) == 0xFF)
+            continue;
+        template.tileTag = TAG_NONE;
+        template.paletteTag = POPUP_PAL_TAG + outfit;
+        template.oam = info->oam;
+        template.anims = info->anims;
+        template.images = info->images;
+        template.affineAnims = gDummySpriteAffineAnimTable;
+        template.callback = SpriteCallbackDummy;
+        PopupCell(outfit, &col, &row);
+        // (centre of the cell; the window starts 8 pixels in and down. The frame's bottom 2 rows under the feet.)
+        spriteId = CreateSprite(&template, 8 + col * POPUP_CELL_W + POPUP_CELL_W / 2,
+                                8 + POPUP_TOP + row * POPUP_CELL_H + POPUP_FEET + 2 - info->height / 2, 0);
+        if (spriteId == MAX_SPRITES)
+        {
+            FreeSpritePaletteByTag(POPUP_PAL_TAG + outfit);
+            continue;
+        }
+        gSprites[spriteId].oam.priority = 0;
+        gSprites[spriteId].coordOffsetEnabled = FALSE; // (a menu picture: in 3D, drawn over the view)
+        StartSpriteAnim(&gSprites[spriteId], 0); // (ANIM_STD_FACE_SOUTH)
+        sPopupSprites[outfit] = spriteId;
+    }
+    DrawOutfitPopup();
+}
+
+static void CloseOutfitPopup(void)
+{
+    u32 outfit;
+    for (outfit = 0; outfit < WJ_OUTFIT_COUNT; outfit++)
+    {
+        if (sPopupSprites[outfit] != MAX_SPRITES)
+        {
+            DestroySprite(&gSprites[sPopupSprites[outfit]]);
+            FreeSpritePaletteByTag(POPUP_PAL_TAG + outfit);
+            sPopupSprites[outfit] = MAX_SPRITES;
+        }
+    }
+    if (sPopupWindowId != WINDOW_NONE)
+    {
+        ClearStdWindowAndFrameToTransparent(sPopupWindowId, TRUE);
+        RemoveWindow(sPopupWindowId);
+        sPopupWindowId = WINDOW_NONE;
+    }
+}
 
 static const u8 *const sRowNames[ROW_COUNT] =
 {
@@ -503,10 +747,13 @@ static void ChangeRow(u8 taskId, s32 delta)
     PlaySE(SE_SELECT);
     PreviewOutfit();
     DrawOutfitMenu(taskId);
+    RecolourOutfitPopup();
+    DrawOutfitPopup();
 }
 
 static void CloseOutfitMenu(u8 taskId)
 {
+    CloseOutfitPopup();
     ClearStdWindowAndFrameToTransparent(gTasks[taskId].tWindowId, TRUE);
     RemoveWindow(gTasks[taskId].tWindowId);
     DestroyTask(taskId);
@@ -544,6 +791,7 @@ static void Task_OutfitMenu(u8 taskId)
         gSaveBlock3Ptr->wjOutfitColour[1] = Random() % ARRAY_COUNT(sColours);
         PreviewOutfit();
         DrawOutfitMenu(taskId);
+        RecolourOutfitPopup();
     }
     else if (JOY_NEW(A_BUTTON))
     {
@@ -587,4 +835,5 @@ void WJ_OutfitMenu(void)
     DrawStdWindowFrame(tWindowId, FALSE);
     PreviewOutfit();
     DrawOutfitMenu(taskId);
+    OpenOutfitPopup();
 }

@@ -1,0 +1,91 @@
+ff 6
+warp 0 32 30 16
+waitfor free 1500
+state outfit 0 12
+warp 0 32 28 14
+waitfor free 1500
+ff 0
+wait 30
+press L 1
+wait 20
+winshot shots/calem_a1.png
+state fish 2
+wait 4
+winshot shots/calem_b1.png
+wait 4
+winshot shots/calem_b2.png
+wait 4
+winshot shots/calem_b3.png
+wait 4
+winshot shots/calem_b4.png
+wait 40
+winshot shots/calem_b5.png
+wait 30
+ff 6
+warp 0 32 30 16
+waitfor free 1500
+state outfit 0 13
+warp 0 32 28 14
+waitfor free 1500
+ff 0
+wait 30
+press L 1
+wait 20
+winshot shots/serena_a1.png
+state fish 2
+wait 4
+winshot shots/serena_b1.png
+wait 4
+winshot shots/serena_b2.png
+wait 4
+winshot shots/serena_b3.png
+wait 4
+winshot shots/serena_b4.png
+wait 40
+winshot shots/serena_b5.png
+wait 30
+ff 6
+warp 0 32 30 16
+waitfor free 1500
+warp 3 3 4 6
+waitfor free 1500
+ff 0
+wait 60
+winshot shots/brawly.png
+wait 30
+ff 6
+warp 0 32 30 16
+waitfor free 1500
+warp 12 1 15 5
+waitfor free 1500
+ff 0
+wait 60
+winshot shots/winona.png
+wait 30
+ff 6
+warp 0 32 30 16
+waitfor free 1500
+warp 10 0 5 5
+waitfor free 1500
+ff 0
+wait 60
+winshot shots/wattson.png
+wait 30
+ff 6
+warp 0 32 30 16
+waitfor free 1500
+warp 8 1 4 5
+waitfor free 1500
+ff 0
+wait 60
+winshot shots/norman.png
+wait 30
+ff 6
+warp 0 32 30 16
+waitfor free 1500
+warp 1 4 6 7
+waitfor free 1500
+ff 0
+wait 60
+winshot shots/birch.png
+wait 30

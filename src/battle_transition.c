@@ -27,6 +27,9 @@
 #include "constants/songs.h"
 #include "constants/trainers.h"
 #include "constants/rgb.h"
+#ifdef PORTABLE
+#include "platform/prism_bw.h" // Project Prism: the VS screen's foe pictures in Black-White
+#endif
 
 #define PALTAG_UNUSED_MUGSHOT 0x100A
 
@@ -2561,6 +2564,9 @@ static bool8 Mugshot_End(struct Task *task)
 {
     DmaStop(0);
     FadeScreenBlack();
+#ifdef PORTABLE
+    Prism_MugshotEnd(); // Project Prism: the VS screen is over
+#endif
     DestroyTask(FindTaskIdByFunc(task->func));
     return FALSE;
 }
@@ -2655,6 +2661,12 @@ static void Mugshots_CreateTrainerPics(struct Task *task)
 
     opponentSpriteA = &gSprites[task->tOpponentSpriteAId];
     playerSprite = &gSprites[task->tPlayerSpriteId];
+#ifdef PORTABLE
+    // Project Prism (Brennan 2026-12-03, day-7 "B", day-8 "C"): the foes' Black-White pictures over these sprites
+    Prism_MugshotLoaded(0, task->tOpponentSpriteAId, trainerAPicId);
+    if (opponentSpriteB != NULL)
+        Prism_MugshotLoaded(1, task->tOpponentSpriteBId, trainerBPicId);
+#endif
 
     opponentSpriteA->callback = SpriteCB_MugshotTrainerPic;
     playerSprite->callback = SpriteCB_MugshotTrainerPic;
