@@ -881,3 +881,16 @@ test plans and notes, unsaved code changes. Start with its README.md.
   forms, Neutral Xerneas, Eternamax Eternatus's back, Dada Zarude's back, Spiky-eared Pichu's back.
   gen5 folder 88 MB -> 171 MB. Full battle check with the animations (1,571 species/forms at 1920x1080, p16): all
   loaded, 0 missing; review day 52.
+- 2026-12-10 20:28 (day-52 review): q1 "A" - the five still shinies stay (done). Backs fixed in
+  src/platform/prism_bw.c DrawOverlay: (1) feet on one line for every species - the bottom of the 64x64 frame of a
+  sprite with no backPicYOffset (single battle: screen line 113, the top of the text box), not the game's own sprite's
+  bottom, which the per-species offset moved under the text box (Chingling 13, Timburr 15) or left high (Smoochum);
+  (2) an animated back's size and reach come from every frame together (new PrismAnim uty/uwid/uhgt) - sized by its
+  first frame, Chingling (36 rows, arms swing to 61) was made too big and then pulled down - and it stands on the
+  lowest point of any frame (new ufy; Milcery's bounce took it 7 rows under its first frame, under the text box); (3) a single battle's
+  too-tall back is no longer pulled down under the text box: PRISM_BACK_PULL 0 game pixels, it is made smaller until it
+  fits under the foe's HP box (test aid WJPC_PRISM_PULL=N; 10 and 20 shown in the day-53 review as a question).
+  Battle check: the 20 trap species (Arena Trap / Magnet Pull / Shadow Tag) were shown against a Gastly lead with a
+  second shot of their back against Wurmple; now one shot with their own back, then the foe is knocked out
+  (battlerhp 1 1 after the first move) instead of running (/home/claude/scratch/p7/mkscripts.py). Tauros "too small":
+  asked (day 53, back minimum size 52 / 62 / 72).

@@ -65,6 +65,7 @@ u8 gPrismOamGrow[128];
 #define PRISM_BACK_FEET_Y 113   // screen line a battle Pokemon's back sprite stands on (its picture's bottom, every species)
 #define PRISM_BACK_TOP_SINGLE 46 // a back picture's top no higher than this: below the foe's HP box (single battle)
 #define PRISM_BACK_TOP_DOUBLE 56 //   (double battle: two foe HP boxes)
+#define PRISM_BACK_PULL 0       // a single battle's too-tall back pulled down at most this, then made smaller (day-52 review)
 u8 gPrismBgOwner[4], gPrismBgPal[4];
 struct PrismFrame gPrismFrame;
 static u8 sBgCopyBattler[4], sBgCopyPal[4]; // a move's copy of a battler on BG1/BG2: battler + 1, its palette
@@ -622,6 +623,8 @@ struct PrismAnim
     int cw, ch;          // canvas size (stills: 2 rows taller, for the breathing)
     int fx, fy, hgt;     // feet (bottom centre of the first frame, canvas pixels) and its height: front sprites
     int tx, ty, wid;     // top centre of the first frame and its width: back sprites
+    int uty, uwid, uhgt; // every frame together: top row, width, height (a battle Pokemon's back: size and reach)
+    int ufy;             // every frame together: the row under its lowest point (a battle Pokemon's back stands there)
     int scale;           // trainer pictures (one scale, Brennan 2026-12-02 "Let's try (B) one scale"): the
                          // picture's pixels that fill the game's 64-pixel frame (80; Kyledove's 2x drawings 160)
     SDL_Texture **tex, **white;
@@ -1048,6 +1051,28 @@ static bool LoadAnim(SDL_Renderer *rd, int b)
     a->ch = pic->h + lift;
     a->fx = (l + r + 1) / 2, a->fy = bt + 1 + lift, a->hgt = bt + 1 - t;
     a->tx = (l + r + 1) / 2, a->ty = t + lift, a->wid = r + 1 - l;
+    {
+        // the box of every frame together (Brennan 2026-12-10, day-52 review: Chingling's back "way too low" - its
+        // first frame is 36 rows tall but its arms swing up to 61: sized by the first frame it was made too big
+        // and then pulled down under the text box)
+        int ul = l, ur = r, ut = t, ub = bt;
+        for (int i = 1; i < n; i++)
+        {
+            for (int y = 0; y < pic->h; y++)
+            {
+                const u32 *row = (const u32 *)((const u8 *)sheet->pixels + y * sheet->pitch) + i * pic->w;
+                for (int x = 0; x < pic->w; x++)
+                    if ((row[x] >> 24) >= 128)
+                    {
+                        if (x < ul) ul = x;
+                        if (x > ur) ur = x;
+                        if (y < ut) ut = y;
+                        if (y > ub) ub = y;
+                    }
+            }
+        }
+        a->uty = ut + lift, a->uwid = ur + 1 - ul, a->uhgt = ub + 1 - ut, a->ufy = ub + 1 + lift;
+    }
     a->scale = 0;
     if (rec.trainer && !rec.back) // (a back picture: as wide as the game's own, like a Pokemon's back - DrawOverlay)
     {
@@ -1264,7 +1289,7 @@ void Prism_DrawOverlay(SDL_Renderer *rd, const struct PrismFrame *f, SDL_Rect vp
                     minSide = getenv("WJPC_PRISM_BACKMIN") != NULL ? atoi(getenv("WJPC_PRISM_BACKMIN")) : PRISM_BACK_MIN;
                     bigSide = getenv("WJPC_PRISM_BACKBIG") != NULL ? atoi(getenv("WJPC_PRISM_BACKBIG")) : PRISM_BACK_BIG;
                 }
-                int side = a->wid > a->hgt ? a->wid : a->hgt;
+                int side = a->uwid > a->uhgt ? a->uwid : a->uhgt; // (every frame together)
                 double want = k * side;
                 if (side > 0 && side <= PRISM_BACK_SMALL)
                     want = minSide;
@@ -1273,8 +1298,17 @@ void Prism_DrawOverlay(SDL_Renderer *rd, const struct PrismFrame *f, SDL_Rect vp
                 if (side > 0 && want > k * side)
                     k = want / side;
             }
-            gy = rec.b + 1;
-            ancX = a->fx, ancY = a->fy;
+            // Its feet on one line for every species (Brennan 2026-12-10, day-52 review: "some pokemon sit lower than
+            // the screen and is hard to see. some small sprites sit too high, they look to be more in the middle they
+            // need to be lowered" - Chingling, Timburr, Chandelure under the text box, Smoochum up in the middle).
+            // Before, it stood on the game's own sprite's bottom, which the game moves down per species
+            // (backPicYOffset: its sprite's bottom then runs under the text box, or for a short sprite stays high).
+            // Now the game's place without that move: the bottom of the 64x64 frame of a sprite with no offset - in a
+            // single battle screen line PRISM_BACK_FEET_Y, the top of the text box.
+            gy = 64 + 1 - gSpeciesInfo[SanitizeSpeciesId(rec.species)].backPicYOffset;
+            // (standing on the lowest point of any frame: Milcery's bounce takes it 7 rows below its first frame,
+            // which went under the text box)
+            ancX = a->fx, ancY = a->still ? a->fy : a->ufy;
             // A very big one is pulled down (Brennan 2026-12-10, day-46 review: "the bigger pokemon sprites go up and
             // into the enemy HP bar and cuts off their heads, maybe if the pokemon is very big we pull them down a bit
             // like the original games sprites so that the tops don't get cut off"): its highest point (any frame of
@@ -1282,7 +1316,7 @@ void Prism_DrawOverlay(SDL_Renderer *rd, const struct PrismFrame *f, SDL_Rect vp
             // box. The game's sprite stands at screen line PRISM_BACK_FEET_Y, so the top is that minus its reach.
             {
                 // (a still's breathing stretches it up to 2 rows taller)
-                int reach = a->fy - (a->still ? a->ty - 2 : 0);
+                int reach = a->still ? a->fy - (a->ty - 2) : a->uhgt;
                 double top = PRISM_BACK_FEET_Y - reach * k;
                 if (gBattleTypeFlags & BATTLE_TYPE_DOUBLE)
                 {
@@ -1309,7 +1343,23 @@ void Prism_DrawOverlay(SDL_Renderer *rd, const struct PrismFrame *f, SDL_Rect vp
                         gx -= left;
                 }
                 else if (top < PRISM_BACK_TOP_SINGLE)
-                    gy += PRISM_BACK_TOP_SINGLE - top;
+                {
+                    // ... pulled down only a bit (Brennan 2026-12-10, day-52 review: "some pokemon sit lower than the
+                    // screen and is hard to see" - Timburr, Chandelure, Chingling "way too low": their animation
+                    // reaches high, so they were pulled down until most of them was under the text box): at most
+                    // PRISM_BACK_PULL game pixels; if it still reaches into the HP box it is made smaller until it fits
+                    // (test aid: WJPC_PRISM_PULL=N)
+                    static int pullMax = -1;
+                    if (pullMax < 0)
+                        pullMax = getenv("WJPC_PRISM_PULL") != NULL ? atoi(getenv("WJPC_PRISM_PULL")) : PRISM_BACK_PULL;
+                    double need = PRISM_BACK_TOP_SINGLE - top;
+                    if (need > pullMax && reach > 0)
+                    {
+                        k = (PRISM_BACK_FEET_Y + pullMax - PRISM_BACK_TOP_SINGLE) / (double)reach;
+                        need = pullMax;
+                    }
+                    gy += need;
+                }
             }
         }
         if (rec.trainer && rec.back)

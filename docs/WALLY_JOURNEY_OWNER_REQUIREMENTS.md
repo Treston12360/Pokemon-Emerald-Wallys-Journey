@@ -2670,3 +2670,11 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   "A" - "Black-White style for all Gen 6-9 (matches Gen 1-5)": every Pokemon and form that is a still picture today
   gets the Black-White style animation (PokeAPI/sprites black-white/animated = Showdown "gen5ani": front, back, shiny,
   back shiny, female). No notes or red boxes.
+- 2026-12-10 20:28 (Project Prism) Brennan: "overlook review" Day-52 review (animations for every Pokemon): question 1
+  "A" - keep Honedge (front/back), Malamar (front/back) and Kubfu's back as their still Black-White shiny pictures.
+  Video "all good"; shiny pictures "all good". Battle check note: "check as some pokemon sit lower than the screen and
+  is hard to see. some small sprites sit too high, they look to be more in the middle they need to be lowered. also
+  some pokemon pictures showed ghastly if it was like a trapinch, do these have backs but just want used or what? look
+  into these". Red boxes: Tauros back "too small of a sprite"; Smoochum back "too high up, some small sprites are too
+  in the middle they need to be brought down."; Trapinch (Gastly lead) "why ghastly if its supposed to be trapinch?
+  check for this on other pokemon, do they have backs or no?"; Chingling, Timburr, Chandelure backs "way too low".
