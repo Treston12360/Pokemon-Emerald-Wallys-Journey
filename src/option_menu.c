@@ -1330,7 +1330,10 @@ static const u8 sPcSectionAudio[] = {MENUITEM_SOUND, MENUITEM_PC_VOLUME, MENUITE
  * off - sdl2.c ignores them in the cfg) and "move 3D battles, 3D World, Gamma lighting into a folder named Looks" */
 static const u8 sPcSectionVideo[] = {MENUITEM_PC_WINDOWSIZE, MENUITEM_PC_FULLSCREEN, MENUITEM_PC_RESOLUTION, MENUITEM_PC_ZOOM,
     MENUITEM_PC_LOCKASPECT, MENUITEM_PC_LOCKFRAME, MENUITEM_PC_WIDESCREEN, MENUITEM_PC_SMOOTH, MENUITEM_PC_FILTER};
-static const u8 sPcSectionLooks[] = {MENUITEM_PC_WORLD3D, MENUITEM_PC_BATTLE3D, MENUITEM_PC_GAMMALIGHT, MENUITEM_PC_CAMERA};
+// Project Prism (Brennan 2026-12-11: "the toggle for black/white is in the wrong place in settings needs to be in the
+// 3D section of the settings"): the Sprites row (Now / Black-White) moved here from Speed
+static const u8 sPcSectionLooks[] = {MENUITEM_PC_WORLD3D, MENUITEM_PC_BATTLE3D, MENUITEM_GFX_FIRST + WJGFX_POKEMON_SPRITES,
+    MENUITEM_PC_GAMMALIGHT, MENUITEM_PC_CAMERA};
 
 static void PcMenu_AddRow(u8 item)
 {
@@ -1369,7 +1372,8 @@ static void PcMenu_SetPage(u8 page)
         PcMenu_AddRow(MENUITEM_PC_FFTOGGLE);
         PcMenu_AddRow(MENUITEM_FRAMETYPE);
         for (i = MENUITEM_GFX_FIRST; i <= MENUITEM_GFX_LAST; i++)
-            PcMenu_AddRow(i);
+            if (i != MENUITEM_GFX_FIRST + WJGFX_POKEMON_SPRITES) // in Looks (3D, lighting) now
+                PcMenu_AddRow(i);
         break;
     case MENUITEM_PC_SECTION_CONTROLS:
         PcMenu_AddRows(sPcSectionControls, ARRAY_COUNT(sPcSectionControls));

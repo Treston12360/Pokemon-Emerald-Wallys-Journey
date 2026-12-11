@@ -685,7 +685,14 @@ def swimmer_cap(body):
     return out
 
 
+# Brennan 2026-12-11 12:25: "nurse joy is too tall" - B2W2's nurse (31 rows with her hair loops; most people 25, the Lass
+# 26) has rows taken out (top, lower body) to stand 26 tall like the other women
+NURSE_CUT = {'Nurse': (3, 2), 'NurseFrlg': (2, 1)}
+
+
 def frames(name):
+    if name in NURSE_CUT:
+        return [rowcut_n(f, *NURSE_CUT[name]) if f.getbbox() else f for f in frames_base(name)]
     if name == 'SwimmerMLand':
         return swimmer_cap(frames_base(name))
     if name in HEAD_SWAP:

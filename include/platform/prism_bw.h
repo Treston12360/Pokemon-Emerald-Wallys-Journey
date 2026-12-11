@@ -63,6 +63,7 @@ void Prism_BattlerNone(u32 battler); // the game's own picture (Substitute doll,
 // gfx = the 64x64 4bpp picture it loaded, palette = its 16 colours
 void Prism_TrainerLoaded(u32 battler, u32 trainerPic, const u16 *palette, const u8 *gfx);
 void Prism_ResetAll(void);          // a battle starts or ends
+void Prism_BattleFreeing(void);     // the battle's data is freed (at its end the pictures stay while it fades out)
 // decompress.c LoadSpecialPokePicIsEgg (P2b): a Pokemon picture was just unpacked into gfx (size bytes: 1 or 2 frames
 // of 64x64 4bpp). Any 64x64 sprite showing those tiles, outside the battle screen, gets the Black-White picture.
 void Prism_PicLoaded(const void *gfx, u32 size, u32 species, u32 personality, bool32 front);

@@ -919,3 +919,14 @@ test plans and notes, unsaved code changes. Start with its README.md.
   merged polish build: battles with Black-White on and off, a double battle, the 3D overworld with it on and off.
   Black-White stays an option (Options > Pokemon Sprites); its pictures and cries come from tools/prism/bw_fetch.sh and
   cries_fetch.sh (not in git) and tools/pc/make_package.sh puts them in the game folder when they are there.
+
+## Project Prism - Change 1 (2026-12-11, Brennan's 12:25 message; review page a366e1be-e893-4519-ac9e-a378930b211b)
+- [x] Battle end: Pokémon and trainer went back to the original sprites in the fade to black. FreeResetData_ReturnToOvOrDoEvolutions
+  frees gBattleStruct and calls FreeBattleSpritesData (Prism_ResetAll) on the fade's first frame. Now FreeBattleSpritesData
+  calls Prism_BattleFreeing: during a battle's fade the records stay (sLinger) and the trainer slide-in sprite ids are kept
+  (TrainerSid) until the battle's screen is gone. Checked: pictures stay to black; overworld and the next battle fine.
+- [x] The Sprites (Now / Black-White) row moved from Settings > Speed to Settings > Looks ("3D, lighting"), under 3D Battles.
+- [x] Nurse Joy shorter: tools/prism/people_ow.py NURSE_CUT (Nurse 31 -> 27 rows, NurseFrlg 29 -> 26), hicolor tiles rebuilt.
+- [ ] Our Pokémon too high (3D battle, his cfg): question 1 on the review - today / 8 px lower / 16 px lower (WJPC_PRISM_DROP 8/16/24).
+- [ ] Important sprites on ordinary trainers: only Poké Maniac (Maniac, PokeManiacFrlg) uses Cheren (DiegoWT trRival01).
+  Battle pictures and map trainers checked: none. Question 2: Backpacker / Breeder / Emerald sprite.

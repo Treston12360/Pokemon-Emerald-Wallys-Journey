@@ -317,8 +317,34 @@ static int FindFile(const char *name, bool32 back, const char *fg, bool32 shiny)
     return FindPic(stem);
 }
 
+// The battle's end (Brennan 2026-12-11: "after the battle ends your pokemon go back to the original sprite ... Also
+// trainers go back to the original sprite when battle ends"): battle_main.c FreeResetData_ReturnToOvOrDoEvolutions
+// frees the battle's data (FreeBattleResources, FreeBattleSpritesData) on the first frame of the fade to black, while
+// the game's sprites still fade out on screen - the pictures stay (sLinger) until the battle's own screen has gone.
+// The trainer's slide-in sprite is found through gBattleStruct, freed then: its ids are kept each picture.
+static bool8 sLinger;
+static u8 sTrainerSid[MAX_BATTLERS_COUNT];
+
+static u8 TrainerSid(u32 battler)
+{
+    if (battler >= MAX_BATTLERS_COUNT)
+        return MAX_SPRITES;
+    if (gBattleStruct != NULL)
+        return sTrainerSid[battler] = gBattleStruct->trainerSlideSpriteIds[battler];
+    return sLinger ? sTrainerSid[battler] : MAX_SPRITES;
+}
+
+void Prism_BattleFreeing(void)
+{
+    if (gMain.inBattle && gPaletteFade.active)
+        sLinger = TRUE;
+    else
+        Prism_ResetAll();
+}
+
 void Prism_ResetAll(void)
 {
+    sLinger = FALSE;
     for (int b = 0; b < PRISM_BATTLE_SUBJECTS; b++)
     {
         sRec[b].valid = FALSE;
@@ -654,7 +680,7 @@ static void PlayerBack(u32 battler)
 {
     int b = PRISM_BATTLERS + battler;
     struct PrismRec *r = &sRec[b];
-    u8 sid = gBattleStruct != NULL ? gBattleStruct->trainerSlideSpriteIds[battler] : MAX_SPRITES;
+    u8 sid = TrainerSid(battler);
     const struct SpriteFrameImage *img = GetTrainerBackPicImage(TRAINER_PIC_WJ_PLAYER);
     u32 outfit = gSaveBlock3Ptr->wjOutfit;
     u16 lay[4];
@@ -864,6 +890,8 @@ void Prism_BeginPicture(void)
     // P2b: any screen but the battle itself (the summary or the bag opened from a battle too)
     if (!gMain.inBattle || !PcBattle_OwnScreen())
     {
+        if (sLinger)
+            Prism_ResetAll();
         MenuSubjects();
         MugshotSubjects();
         return;
@@ -890,7 +918,7 @@ void Prism_BeginPicture(void)
         bool32 tr = b >= PRISM_BATTLERS;
         if (backOnly && !(tr && sRec[b].back))
             continue;
-        u8 sid = tr ? (gBattleStruct != NULL ? gBattleStruct->trainerSlideSpriteIds[b - PRISM_BATTLERS] : MAX_SPRITES)
+        u8 sid = tr ? TrainerSid(b - PRISM_BATTLERS)
                     : gBattlerSpriteIds[b];
         if (!sRec[b].valid || sFailedGen[b] == sRec[b].gen || sid >= MAX_SPRITES || !gSprites[sid].inUse)
             continue;

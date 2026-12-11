@@ -2699,3 +2699,8 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   Change 1 etc." (review pages are named "Project Tandem - Change 1", "Project QA - Change 1", ...). 10:51: "My friend
   checked the game and the publish you had said wasn't in the game. Can you check on this?" 10:56: "publish v0.12.15 as
   a GitHub release. Do this anytime I say to publish something." (when he says to publish, publish.)
+- 2026-12-11 12:25 (Project Prism, after the merge): "Found something wrong from project prism, after the battle ends
+  your pokemon go back to the original sprite and the toggle for black/white is in the wrong place in settings needs to
+  be in the 3D section of the settings. Also trainers go back to the original sprite when battle ends." "Our pokemon are
+  too far up need to be brought back, nurse joy is too tall. Some trainers have used the important trainer sprites we
+  need to check for this." (Review page "Project Prism - Change 1".)

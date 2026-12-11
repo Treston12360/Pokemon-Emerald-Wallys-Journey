@@ -147,7 +147,7 @@ void AllocateBattleSpritesData(void)
 void FreeBattleSpritesData(void)
 {
 #ifdef PORTABLE
-    Prism_ResetAll(); // Project Prism: no battler shows anything yet
+    Prism_BattleFreeing(); // Project Prism: at the battle's end its pictures stay while the screen fades out
 #endif
     if (gBattleSpritesDataPtr == NULL)
         return;
