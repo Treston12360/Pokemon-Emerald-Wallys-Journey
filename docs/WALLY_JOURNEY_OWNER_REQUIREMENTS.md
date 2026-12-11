@@ -755,3 +755,7 @@ These are **wishlist items, not claims of implementation**. Adapt the design pri
 - 2026-12-10, evening (owner, from in-game pictures of Mt. Moon 1F flat before and with its rock ridges and walls
   standing one level up, heights set cell by cell): **"Yes, do them all"** - the same style for every Kanto cave
   (the rest of Mt. Moon, Rock Tunnel, Victory Road, Seafoam, Cerulean Cave, Diglett's Cave, the Sevii caves).
+- 2026-12-10, late (owner, from in-game pictures of all 88 cave rooms in 3D - the side strips sloped as the
+  reference's, told that Summit Path 2F's mountain is a reading of mine and not the drawing's and that the Ember
+  Spa's canyon shows tall dark terrace strips, that Navel Rock's summit stays flat): **"Push all 88"** - every cave
+  room as shown, Summit Path 2F and the Ember Spa included.

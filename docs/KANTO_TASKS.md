@@ -437,7 +437,8 @@ Owner's handoff list for the Kanto expansion. To hand work to any AI, say:
         Diglett's (both), the Lost Cave, Dunsparce, the Tanoby Key room and a chamber, the Dotted Hole and its
         Sapphire room, Mt. Ember (Ruby Path 1F/B3F/B5F, Summit Path 1F/2F), the Ember Spa, Seafoam (every floor),
         the Icefall Cave (every room), Navel Rock (1F, the fork, the base); 2D: Seafoam B3F and Mt. Moon as
-        FireRed (relief.bin loads: 213 layouts). Pictures to the owner; push on the owner's OK.
+        FireRed (relief.bin loads: 213 layouts). Owner, from the pictures: **"Push all 88"** (Summit Path 2F and the
+        Ember Spa as shown) - pushed.
 
 ## Also open on the 3D side (branch `deluxe-3d`, see docs/DELUXE_WORK_QUEUE.md)
 - **DLX-28 furniture in every house 3D** — mostly done 2026-11-13 (session 019khs4X), checked in game: Dewford hall
