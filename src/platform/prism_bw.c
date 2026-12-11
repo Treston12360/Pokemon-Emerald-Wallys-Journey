@@ -72,6 +72,7 @@ u8 gPrismOamGrow[128];
 #define PRISM_BACK_PULL 20      // a single battle's too-tall back pulled down at most this, then made smaller (day-53 answer 1 C)
 #define PRISM_BACK_PULL_CHANDELURE 20 // Chandelure: its own pull-down (day-53 box "bigger"; 21:46 "too low"; day-54 answer 1 "A": 20)
 #define PRISM_BACK_DROP 8       // every single battle back at least this far under the text box's top (day-53 review)
+#define PRISM_BACK_LOWER 8      // ... and then every single battle back this much lower (Change 1 answer 1 "B": "lower all 8 pixels")
 u8 gPrismBgOwner[4], gPrismBgPal[4];
 struct PrismFrame gPrismFrame;
 static u8 sBgCopyBattler[4], sBgCopyPal[4]; // a move's copy of a battler on BG1/BG2: battler + 1, its palette
@@ -1539,6 +1540,13 @@ void Prism_DrawOverlay(SDL_Renderer *rd, const struct PrismFrame *f, SDL_Rect vp
                         need = maxHere;
                     }
                     gy += need > drop ? need : drop;
+                    // (Brennan 2026-12-11, Project Prism - Change 1 answer 1 "B": "Specifically noticed breeloom standing
+                    // above the text box which is way to high. But lower all 8 pixels" - every single battle back, the
+                    // pulled-down big ones too; test aid: WJPC_PRISM_LOWER=N)
+                    static int lower = -1;
+                    if (lower < 0)
+                        lower = getenv("WJPC_PRISM_LOWER") != NULL ? atoi(getenv("WJPC_PRISM_LOWER")) : PRISM_BACK_LOWER;
+                    gy += lower;
                 }
             }
         }

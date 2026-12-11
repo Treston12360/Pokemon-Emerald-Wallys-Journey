@@ -686,8 +686,9 @@ def swimmer_cap(body):
 
 
 # Brennan 2026-12-11 12:25: "nurse joy is too tall" - B2W2's nurse (31 rows with her hair loops; most people 25, the Lass
-# 26) has rows taken out (top, lower body) to stand 26 tall like the other women
-NURSE_CUT = {'Nurse': (3, 2), 'NurseFrlg': (2, 1)}
+# 26) has rows taken out (top, lower body). 13:45, on 31 -> 27: "She still looks the same height wise." - now 24
+# (Kanto's nurse the same way)
+NURSE_CUT = {'Nurse': (4, 4), 'NurseFrlg': (3, 3)}
 
 
 def frames(name):
@@ -800,11 +801,15 @@ def rebase(name, kind, value):
     globals()[kind][name] = value
 
 
-for _n, _f in {'Maniac': 'trRival01', 'PokeManiacFrlg': 'trRival01', 'Man5': 'NPC41_2', 'ReporterM': 'NPC37',
+for _n, _f in {'Man5': 'NPC41_2', 'ReporterM': 'NPC37',
                'ReporterF': 'NPC45', 'MartEmployee': 'trDepotAgent', 'RooftopSaleWoman': 'trWaitress', 'Teala': 'NPC43',
                'TrainerTowerDude': 'trJanitor', 'WorkerM': 'NPC07', 'WorkerF': 'NPC44', 'Woman1Frlg': 'trSchoolKid_F',
                'SwimmerMLand': 'NPC05', 'SwimmerFLand': 'NPC45', 'Sidney': 'trBenga', 'Chef': 'trWaiter'}.items():
     rebase(_n, 'RMXP', DW + _f + '.png')
+# Brennan 2026-12-11 (Project Prism - Change 1): the Poke Maniac used Cheren's sprite (DiegoWT trRival01) - "Use this
+# picture for poke maniac": his sheet, made see-through by tools/prism/maniac_sheet.py (drawn 2x, cells 16x24 at 1x)
+for _n in ('Maniac', 'PokeManiacFrlg'):
+    rebase(_n, 'RMXP', 'graphics/prism/sources/sheets/18_From_Brennan_day58/poke_maniac_ow.png')
 rebase('MGDeliveryman', 'M', (320, 864, 'look-alike', 'B2W2 man in a green cap and uniform'))
 TUBER_ALSO['GBAKid'] = 'GameboyKid'
 DROP = {'QuintyPlump', 'Tucker', 'Greta', 'Spenser', 'Noland', 'Lucy', 'Brandon'}
@@ -961,6 +966,14 @@ def main():
         g = Image.new('P', strip.size, 0)
         g.putpalette(flat + [0] * (768 - len(flat)))
         g.save(P('graphics/prism/ow/game/people', name + '.png'))
+        # the build's converted copy (build/assets/...png_mwidth_..4bpp) is never remade by Makefile.pc when the PNG
+        # changes (docs/KANTO_TASKS.md), so it is made again here from this picture (2026-12-11: Nurse Joy's Change 1
+        # picture never reached the game because of it); the .c file that includes it still needs a touch
+        import glob as _glob, subprocess as _sp
+        for _c in _glob.glob(P('build/assets/graphics/prism/ow/game/people', name + '.png_*.4bpp')):
+            _a = re.findall(r'_(mwidth|mheight)_(\d+)', os.path.basename(_c))
+            _sp.run([P('tools/gbagfx/gbagfx'), P('graphics/prism/ow/game/people', name + '.png'), _c]
+                    + [x for k, v in _a for x in ('-' + k, v)], check=True)
         lst.append('graphics/prism/ow/people/%s.png graphics/prism/ow/game/people/%s.png %s' % (name, name, pal_path))
         hdr.append('static const u32 sPrismPeoplePic_%s[] = INCGFX_U32("graphics/prism/ow/game/people/%s.png", ".4bpp", '
                    '"-mwidth %d -mheight %d");' % (name, name, fs // 8, fs // 8))

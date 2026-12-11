@@ -2704,3 +2704,9 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   be in the 3D section of the settings. Also trainers go back to the original sprite when battle ends." "Our pokemon are
   too far up need to be brought back, nurse joy is too tall. Some trainers have used the important trainer sprites we
   need to check for this." (Review page "Project Prism - Change 1".)
+- 2026-12-11 13:45 (Project Prism - Change 1 review): q1 "B" ("Specifically noticed breeloom standing above the text
+  box which is way to high. But lower all 8 pixels"); q2 "D" ("I will provide a sprite for the poke maniac") and in
+  chat, with his sheet: "Use this picture for poke maniac."; f1 "Good here then"; f2 "Change the words "Now" into
+  "Emerald" so we know that the basic is that." + box on Speed: "All these and other toggle settings that doesn't have
+  to do with speed can go into the looks category."; f3 "The before/after didn't change what nurse job looked like on
+  her height. She still looks the same height wise." (Review page "Project Prism - Change 2".)

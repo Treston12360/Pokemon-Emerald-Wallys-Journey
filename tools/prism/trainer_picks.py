@@ -265,6 +265,8 @@ def load(kind, src):
         return Image.open(os.path.join(SD, src + '.png')).convert('RGBA'), 'copied'
     if kind == 'file':
         return Image.open(os.path.join(PSRC, src)).convert('RGBA'), 'copied'
+    if kind == 'repo':
+        return Image.open(os.path.join(REPO, src)).convert('RGBA'), 'copied'
     if kind == 'kris':
         import importlib.util
         spec = importlib.util.spec_from_file_location('missing_fill', os.path.join(REPO, 'tools/prism/missing_fill.py'))
@@ -273,6 +275,11 @@ def load(kind, src):
         im = mf.clean_jpeg(os.path.join(PSRC, 'kris/kris_sheet.png'), src, 16)
         return im.crop(im.getbbox()), 'cut out of the Kris sheet and cleaned (it was JPEG-damaged); nothing redrawn'
     raise ValueError(kind)
+
+# 9. Brennan 2026-12-11 13:45 (Project Prism - Change 1): "Use this picture for poke maniac" - his sheet's battle
+#    picture (tools/prism/maniac_sheet.py makes the 80x80 file from it; artist not named)
+for _n in ('pokemaniac', 'pokemaniac_frlg'):
+    pick(_n, 'repo', 'pc_data/prism/trainers/t~pokemaniac.png', 'Brennan (2026-12-11; artist not named)', 'Brennan\'s own picture')
 
 names = re.findall(r'\{TRAINER_PIC_\w+, "(\w+)"\}', open(os.path.join(REPO, 'src/platform/prism_trainer_names.h')).read())
 FIGS = sheet_figs()
@@ -298,7 +305,7 @@ for n in names:
         if how == 'copied' or how.startswith('copied'):
             path = {'smog': lambda s: os.path.join(U, s), 'kyle': lambda s: os.path.join(KD, s + '.png'),
                     'dunc': lambda s: os.path.join(DC, s + '.png'), 'sd': lambda s: os.path.join(SD, s + '.png'),
-                    'file': lambda s: os.path.join(PSRC, s)}[kind](src)
+                    'file': lambda s: os.path.join(PSRC, s), 'repo': lambda s: os.path.join(REPO, s)}[kind](src)
             im.save(out)   # (as RGBA PNG: palette PNGs with a transparent index read the same everywhere)
         else:
             im.save(out)

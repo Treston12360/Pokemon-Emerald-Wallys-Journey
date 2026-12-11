@@ -221,7 +221,7 @@ static const u8 gText_Speed3x[]            = _("{COLOR GREEN}{SHADOW LIGHT_GREEN
 static const u8 gText_Speed4x[]            = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}4x");
 static const u8 gText_GfxNew[]             = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}New");
 static const u8 gText_GfxClassic[]         = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}Classic");
-static const u8 gText_GfxNow[]             = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}Now");         // Project Prism
+static const u8 gText_GfxNow[]             = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}Emerald");     // Project Prism (Brennan 2026-12-11: "Change the words \"Now\" into \"Emerald\"")
 static const u8 gText_GfxBlackWhite[]      = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}Black-White"); // Project Prism
 
 static const u16 sOptionMenuText_Pal[] = INCGFX_U16("graphics/interface/option_menu_text.pal", ".gbapal");
@@ -744,7 +744,14 @@ static void HighlightOptionMenuItem(u8 index)
     SetGpuReg(REG_OFFSET_WIN0V, WIN_RANGE(index * 16 + 40, index * 16 + 56));
 }
 
+static void DrawOptionMenuChoiceFont(const u8 *text, u8 x, u8 y, u8 style, u8 font);
+
 static void DrawOptionMenuChoice(const u8 *text, u8 x, u8 y, u8 style)
+{
+    DrawOptionMenuChoiceFont(text, x, y, style, FONT_NORMAL);
+}
+
+static void DrawOptionMenuChoiceFont(const u8 *text, u8 x, u8 y, u8 style, u8 font)
 {
     u8 dst[32]; // Project Prism: was 16 - "Black-White" and its colour codes (17 bytes) were cut to "Black-Whi"
     u16 i;
@@ -759,7 +766,7 @@ static void DrawOptionMenuChoice(const u8 *text, u8 x, u8 y, u8 style)
     }
 
     dst[i] = EOS;
-    AddTextPrinterParameterized(WIN_OPTIONS, FONT_NORMAL, dst, x, y + 1, TEXT_SKIP_DRAW, NULL);
+    AddTextPrinterParameterized(WIN_OPTIONS, font, dst, x, y + 1, TEXT_SKIP_DRAW, NULL);
 }
 
 static u8 TextSpeed_ProcessInput(u8 selection)
@@ -1077,8 +1084,9 @@ static void Gfx_DrawChoicesFor(u32 bit, u8 classic, u8 y)
         Gfx_DrawChoices(classic, y);
         return;
     }
-    DrawOptionMenuChoice(gText_GfxNow, 104, y, classic == 0);
-    DrawOptionMenuChoice(gText_GfxBlackWhite, GetStringRightAlignXOffset(FONT_NORMAL, gText_GfxBlackWhite, 198), y, classic == 1);
+    // ("Emerald / Black-White" in the normal font runs together: both in the narrow font)
+    DrawOptionMenuChoiceFont(gText_GfxNow, 104, y, classic == 0, FONT_NARROW);
+    DrawOptionMenuChoiceFont(gText_GfxBlackWhite, GetStringRightAlignXOffset(FONT_NARROW, gText_GfxBlackWhite, 198), y, classic == 1, FONT_NARROW);
 }
 
 static void OnOff_DrawChoices(u8 selection, u8 y)
@@ -1370,10 +1378,6 @@ static void PcMenu_SetPage(u8 page)
         PcMenu_AddRow(MENUITEM_BATTLESPEED);
         PcMenu_AddRow(MENUITEM_PC_FFSPEED);
         PcMenu_AddRow(MENUITEM_PC_FFTOGGLE);
-        PcMenu_AddRow(MENUITEM_FRAMETYPE);
-        for (i = MENUITEM_GFX_FIRST; i <= MENUITEM_GFX_LAST; i++)
-            if (i != MENUITEM_GFX_FIRST + WJGFX_POKEMON_SPRITES) // in Looks (3D, lighting) now
-                PcMenu_AddRow(i);
         break;
     case MENUITEM_PC_SECTION_CONTROLS:
         PcMenu_AddRows(sPcSectionControls, ARRAY_COUNT(sPcSectionControls));
@@ -1390,6 +1394,12 @@ static void PcMenu_SetPage(u8 page)
         break;
     case MENUITEM_PC_SECTION_LOOKS:
         PcMenu_AddRows(sPcSectionLooks, ARRAY_COUNT(sPcSectionLooks));
+        // (Brennan 2026-12-11, Project Prism - Change 1 box on Speed: "All these and other toggle settings that doesn't
+        // have to do with speed can go into the looks category."): the frame and every New / Classic row, from Speed
+        PcMenu_AddRow(MENUITEM_FRAMETYPE);
+        for (i = MENUITEM_GFX_FIRST; i <= MENUITEM_GFX_LAST; i++)
+            if (i != MENUITEM_GFX_FIRST + WJGFX_POKEMON_SPRITES) // (in sPcSectionLooks, under 3D Battles)
+                PcMenu_AddRow(i);
         break;
     }
     PcMenu_AddRow(MENUITEM_CANCEL);
@@ -1509,12 +1519,12 @@ static void PcSection_Draw(u8 item)
 {
     static const u8 *const sNotes[] = {
         COMPOUND_STRING("{COLOR GREEN}{SHADOW LIGHT_GREEN}Battle, rules"),
-        COMPOUND_STRING("{COLOR GREEN}{SHADOW LIGHT_GREEN}Fast fwd, art"),
+        COMPOUND_STRING("{COLOR GREEN}{SHADOW LIGHT_GREEN}Game, fast fwd"),
         COMPOUND_STRING("{COLOR GREEN}{SHADOW LIGHT_GREEN}Pad buttons"),
         COMPOUND_STRING("{COLOR GREEN}{SHADOW LIGHT_GREEN}Keys"),
         COMPOUND_STRING("{COLOR GREEN}{SHADOW LIGHT_GREEN}Sound, volume"),
         COMPOUND_STRING("{COLOR GREEN}{SHADOW LIGHT_GREEN}Window, size"),
-        COMPOUND_STRING("{COLOR GREEN}{SHADOW LIGHT_GREEN}3D, lighting"),
+        COMPOUND_STRING("{COLOR GREEN}{SHADOW LIGHT_GREEN}3D, art"),
     };
     u8 y = ITEM_Y(item);
     FillWindowPixelRect(WIN_OPTIONS, PIXEL_FILL(1), 104, y, 96, 16);

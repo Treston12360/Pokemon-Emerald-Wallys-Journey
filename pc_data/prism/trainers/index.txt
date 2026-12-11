@@ -101,8 +101,8 @@ t~picnicker_frlg 36 78 1 0
 t~pike_queen_lucy 80 80 1 0
 t~pokefan_f 160 160 1 0
 t~pokefan_m 160 160 1 0
-t~pokemaniac 160 160 1 0
-t~pokemaniac_frlg 66 76 1 0
+t~pokemaniac 80 80 1 0
+t~pokemaniac_frlg 80 80 1 0
 t~pokemon_breeder_f 160 160 1 0
 t~pokemon_breeder_frlg 38 80 1 0
 t~pokemon_breeder_m 160 160 1 0

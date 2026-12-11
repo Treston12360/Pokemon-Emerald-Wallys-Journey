@@ -930,3 +930,14 @@ test plans and notes, unsaved code changes. Start with its README.md.
 - [ ] Our Pokémon too high (3D battle, his cfg): question 1 on the review - today / 8 px lower / 16 px lower (WJPC_PRISM_DROP 8/16/24).
 - [ ] Important sprites on ordinary trainers: only Poké Maniac (Maniac, PokeManiacFrlg) uses Cheren (DiegoWT trRival01).
   Battle pictures and map trainers checked: none. Question 2: Backpacker / Breeder / Emerald sprite.
+
+## Project Prism - Change 2 (2026-12-11 13:45 answers; review page 7b2f0a83-e4d3-44fb-8e4c-607816f61cce)
+- [x] Our Pokémon 8 px lower: PRISM_BACK_LOWER 8 on every single-battle back after the drop/pull-down (doubles unchanged).
+- [x] Settings: Sprites row "Emerald / Black-White" (narrow font: in the normal font the words ran together); Speed keeps
+  Game Speed, Battle Speed, Fast forward, Fast fwd button; Frame and every New / Classic row moved to Looks.
+- [x] Poké Maniac: his sheet (graphics/prism/sources/sheets/18_From_Brennan_day58, tools/prism/maniac_sheet.py): overworld
+  Maniac + PokeManiacFrlg at 1x (22 px), battle t~pokemaniac(_frlg) 80x80. Question: the Emerald Maniac sprite is shared
+  by 7 Bug Maniacs and 3 Collectors - all wear it now.
+- [x] Nurse Joy: Change 1's picture never reached the game - build/assets/... converted copies are not remade by
+  Makefile.pc (docs/KANTO_TASKS.md). people_ow.py now remakes them with gbagfx; every Prism asset checked by content:
+  only Nurse, NurseFrlg, Maniac, PokeManiacFrlg were stale. Nurse now 24 px (NurseFrlg 23); question: 24 / 22 / 20.
