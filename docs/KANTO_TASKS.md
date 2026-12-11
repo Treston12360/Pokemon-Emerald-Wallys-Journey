@@ -410,7 +410,7 @@ Owner's handoff list for the Kanto expansion. To hand work to any AI, say:
         written again. Also: a face with one floor over and under it (a ledge across a floor, a low wall with a
         gap - Icefall 1F, Cerulean Cave 1F) stands up from the floor as a lip, not a dip; a back wall drawn round
         in bands (the Tanoby Key room) from one rim ("rim"), not jagged.
-        **Rooms read (87, in relief_fixes.json via k7_kanto.patch, not yet in pc_data/voxel/relief.bin):** Mt. Moon
+        **Rooms read (88, in relief_fixes.json via k7_kanto.patch, not yet in pc_data/voxel/relief.bin):** Mt. Moon
         1F/B1F/B2F, Rock Tunnel 1F/B1F, the Altering Cave (gTileset_RockTunnel: the cave tileset's ids), Victory Road
         1F-3F (platforms agree with the cartridge's elevation 4), Dunsparce Tunnel (both), the Lost Cave (15 rooms),
         Diglett's Cave B1F (a tunnel through a flat plateau: the bands drawn across it not faces) and its entrances,
@@ -422,10 +422,12 @@ Owner's handoff list for the Kanto expansion. To hand work to any AI, say:
         entrance's waterfall seven rows of face, its bands its terraces climbing face by face as Meteor Falls' do,
         -96..144 in the reference), Kindle Road's Ember Spa (the same, its two waterfalls faces), Navel Rock (19 of
         its 20 rooms: 1F, B1F, the fork, the base's eleven paths and the summit's four - the Lost Cave's frame - and
-        the base, a deep round chamber drawn as nine bands down each side, each a level over the one inside it).
-        **Left:** Mt. Ember's Summit Path 2F (a path up a mountain drawn in bands every way - read band by band it
-        stands hundreds of px; needs its own reading) and Navel Rock's summit (a tower on a peak in the sky, its
-        bands the same pieces as the base's walls): both stay flat for now. Then splice into
+        the base, a deep round chamber drawn as nine bands down each side, each a level over the one inside it),
+        Mt. Ember's Summit Path 2F (a path up a mountain drawn in bands every way - read band by band it stands
+        hundreds of px: only the faces on the path stand, its four stairs two rows each - 0, 32, 64, 96, 128 - and
+        the mountain rises a level a cell from the path, up to 160: HAND "plateau" + "keep" + "cellwise").
+        **Left:** Navel Rock's summit (a tower on a peak in the sky, its front drawn in the same pieces as the
+        base's walls; read either way its tower's face does not stand): flat for now. Then splice into
         pc_data/voxel/relief.bin (`splice_relief.py`; Nugget Bridge's and Indigo's cells again), Wine 3D + 2D,
         pictures, ask to push.
 

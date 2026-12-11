@@ -209,7 +209,10 @@ ENDS["gTileset_SeafoamIslands"] = ENDS["gTileset_Cave_Frlg"] | _ids(0x2c3, 0x2c5
 # the height of what rock is left (the rock round the room, rimmed rows rising from the floor),
 # "elevations" each floor region at its cartridge elevation (3: 0, 4: 16), "floor" the cell whose region stands
 # at "floor_level" (default 0), "loose" face cells whose run does not stand
-# on what is under it (a face drawn down over two drops), "belt" (px) or "edges" as relief_fixes.json takes them
+# on what is under it (a face drawn down over two drops), "belt" (px) or "edges" as relief_fixes.json takes them;
+# "plateau" (only the face rows standing on a floor stand, the rest rock top; "keep" cells stay faces), "cellwise"
+# (each cell of rock its own: no tops running on, no strips from their sides - the rock rises from the ground
+# cell by cell), "rim" (every face from the map's top edge down from one height, an even share a row)
 HAND = {
     "LAYOUT_MT_MOON_1F": {
         # the rock round the room, no face saying how high: two steps up to the belt on every side - the walls'
@@ -280,6 +283,15 @@ for _l in ("RUBY_PATH_1F", "RUBY_PATH_B1F", "RUBY_PATH_B2F", "RUBY_PATH_B3F", "R
 # entrance, the rock round it up to 112 (the mountain's two shoulders south of the pools)
 HAND["LAYOUT_ONE_ISLAND_KINDLE_ROAD_EMBER_SPA"] = {"rock": 112, "belt": 0,
                                                    "roles": {"6,2,7,4": "v", "13,2,14,6": "v"}}
+# Mt. Ember's Summit Path, its second floor: a path climbing the mountain's face by four stairs two rows tall, the
+# mountain round it drawn in bands every way (read band by band it stands hundreds of px, its faces disagreeing):
+# only the faces standing on the path stand (and the stairs' upper rows - "keep"), the path's floors a level a row
+# of stairs apart (0, 32, 64, 96, 128); the mountain cell by cell ("cellwise") a level over the path for each cell
+# away from it, up to 160; the ground at its foot (its rimmed rows, walked on) floor
+HAND["LAYOUT_MT_EMBER_SUMMIT_PATH_2F"] = {
+    "plateau": True, "cellwise": True, "rock": 160, "belt": 0, "keep": ["14,24", "16,17", "23,12", "29,7"],
+    "roles": {"6,40,47,40": "f", "5,41,47,41": "f", "4,42,47,42": "f", "3,43,47,43": "f", "2,44,47,44": "f",
+              "1,45,47,45": "f"}}
 for _l in ("MONEAN", "LIPTOO", "WEEPTH", "DILFORD", "SCUFIB", "RIXY", "VIAPOIS"):
     HAND["LAYOUT_SEVEN_ISLAND_TANOBY_RUINS_%s_CHAMBER" % _l] = {"rock": 32, "belt": 32}
 for _l in ("1F", "B1F", "B2F", "B3F", "B4F", "SAPPHIRE_ROOM"):
@@ -358,9 +370,12 @@ class Room:
             # the rock round the tunnel one flat plateau a level up: the bands drawn across it (its terraces' lines,
             # Diglett's Cave's) and the face rows stacked where the tunnel's wall steps read as its top; only the
             # row of face over the floor stands
+            # (HAND "keep": face cells that stand still - a path's stairs two rows tall)
+            keep = set(self.hand.get("keep", ()))
             for y in range(self.h):
                 for x in range(self.w):
-                    if self.roles[y][x] == "v" and (y + 1 >= self.h or self.roles[y + 1][x] not in ("f", "p", "l")):
+                    if self.roles[y][x] == "v" and "%d,%d" % (x, y) not in keep and (
+                            y + 1 >= self.h or self.roles[y + 1][x] not in ("f", "p", "l")):
                         self.roles[y][x] = "t"
         self.walk = [[not ((la.blocks[y * self.w + x] >> 10) & 3) for x in range(self.w)] for y in range(self.h)]
         self._grids = {}
@@ -421,7 +436,8 @@ class Room:
                     continue
                 rid = len(self.cells)
                 cells = []
-                while y < h and roles[y][x] in ("t", "r", "s") and not (cells and roles[y][x] == "r"):
+                while y < h and roles[y][x] in ("t", "r", "s") and not (cells and roles[y][x] == "r") \
+                        and not (cells and self.hand.get("cellwise")):
                     self.node[y][x] = rid
                     cells.append((x, y))
                     y += 1
@@ -552,7 +568,7 @@ class Room:
         # a rock's top no face stands on (a wall's top running on from a ridge): its neighbours' level across
         # the rows they share, the most of them - all the tops one step from a known one at once, then the faces
         # from them, until none is left that touches a known one
-        while True:
+        while not self.hand.get("cellwise"):
             found = {}
             for r in range(n):
                 # (a side strip is not a top running on: it is the edge of what is beside it - below)
@@ -580,7 +596,7 @@ class Room:
         # a side strip still not known (a room's flank between its floor and the rock or the black beside it):
         # the higher of the two sides - the strip is the rock's edge
         known = list(self.level)
-        for r in range(n):
+        for r in range(n if not self.hand.get("cellwise") else 0):
             if self.level[r] is not None or any(self.roles[y][x] != "s" for (x, y) in self.cells[r]):
                 continue
             sides = []
