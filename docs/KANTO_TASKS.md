@@ -410,7 +410,7 @@ Owner's handoff list for the Kanto expansion. To hand work to any AI, say:
         written again. Also: a face with one floor over and under it (a ledge across a floor, a low wall with a
         gap - Icefall 1F, Cerulean Cave 1F) stands up from the floor as a lip, not a dip; a back wall drawn round
         in bands (the Tanoby Key room) from one rim ("rim"), not jagged.
-        **Rooms read (88, in relief_fixes.json via k7_kanto.patch, not yet in pc_data/voxel/relief.bin):** Mt. Moon
+        **Rooms read (88, in relief_fixes.json via k7_kanto.patch, and in pc_data/voxel/relief.bin):** Mt. Moon
         1F/B1F/B2F, Rock Tunnel 1F/B1F, the Altering Cave (gTileset_RockTunnel: the cave tileset's ids), Victory Road
         1F-3F (platforms agree with the cartridge's elevation 4), Dunsparce Tunnel (both), the Lost Cave (15 rooms),
         Diglett's Cave B1F (a tunnel through a flat plateau: the bands drawn across it not faces) and its entrances,
@@ -427,9 +427,17 @@ Owner's handoff list for the Kanto expansion. To hand work to any AI, say:
         hundreds of px: only the faces on the path stand, its four stairs two rows each - 0, 32, 64, 96, 128 - and
         the mountain rises a level a cell from the path, up to 160: HAND "plateau" + "keep" + "cellwise").
         **Left:** Navel Rock's summit (a tower on a peak in the sky, its front drawn in the same pieces as the
-        base's walls; read either way its tower's face does not stand): flat for now. Then splice into
-        pc_data/voxel/relief.bin (`splice_relief.py`; Nugget Bridge's and Indigo's cells again), Wine 3D + 2D,
-        pictures, ask to push.
+        base's walls; read either way its tower's face does not stand): flat for now.
+        **In the game (2026-12-10):** the 88 rooms made by gen_voxel_relief.py --layouts (one run) and spliced into
+        pc_data/voxel/relief.bin by splice_relief.py with their 88 layout indices; kanto_relief_changed.py: exactly
+        those 88 records differ, every other record byte for byte (Nugget Bridge's and Indigo's cells kept: not
+        spliced, no need to patch them again); 404 cut variants as before. A side strip lower than both its sides
+        (Ruby Path B5F and the Sapphire room: black slots down both sides in Wine) now stands a step over its
+        lower side. Tested in Wine 3D, 40 spots: Mt. Moon 1F/B2F, Rock Tunnel, Victory Road, Cerulean Cave,
+        Diglett's (both), the Lost Cave, Dunsparce, the Tanoby Key room and a chamber, the Dotted Hole and its
+        Sapphire room, Mt. Ember (Ruby Path 1F/B3F/B5F, Summit Path 1F/2F), the Ember Spa, Seafoam (every floor),
+        the Icefall Cave (every room), Navel Rock (1F, the fork, the base); 2D: Seafoam B3F and Mt. Moon as
+        FireRed (relief.bin loads: 213 layouts). Pictures to the owner; push on the owner's OK.
 
 ## Also open on the 3D side (branch `deluxe-3d`, see docs/DELUXE_WORK_QUEUE.md)
 - **DLX-28 furniture in every house 3D** — mostly done 2026-11-13 (session 019khs4X), checked in game: Dewford hall

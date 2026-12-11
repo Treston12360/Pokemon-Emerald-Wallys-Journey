@@ -104,7 +104,9 @@ Owner 2026-12-10: caves "By hand" - heights typed into the reference's `assets/v
 Then `gen_voxel_relief.py --layouts A,B,... --output DONOR` and `splice_relief.py pc_data/voxel/relief.bin DONOR OUT
 <their layout indices>` (voxel_relief_fixes.layout_index), the patch_relief_cells lines above again, and the
 fixes file into k7_kanto.patch. The model, the roles and every fill rule are in the script's docstring (side
-strips slope 16 px across the cell with the reference's corners, 2026-12-10).
+strips slope 16 px across the cell with the reference's corners, 2026-12-10). In pc_data since 2026-12-10: 88 rooms
+in one gen_voxel_relief.py --layouts run, spliced with their 88 indices (only cave layouts: Nugget Bridge's and
+Indigo's patched cells are not touched); check with `kanto_relief_changed.py pc_data/voxel/relief.bin OUT`.
 Check one kind: `KANTO_ONLY=1 KANTO_INTERIORS=0 gen_voxel_buildings.py --only kanto_gym --verify --preview DIR`
 (every kind must print `exact: wrong=0 missing=0 extra=0  texel density: 0 bad`; with no `--only` the run also
 fails on Hoenn's room allowances it did not build and on the box fallbacks, which are never exact - `--preview`
