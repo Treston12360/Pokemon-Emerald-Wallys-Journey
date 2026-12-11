@@ -752,3 +752,6 @@ These are **wishlist items, not claims of implementation**. Adapt the design pri
   walked under, the walls round the water and down the route's sides, 2D beside them): **"Push as shown"**; the
   long walls' sides (never drawn in 2D, dressed with a gate's stone courses, dark green in Gamma's shade as every
   model's sides): **"Make them lighter"** - only these walls' sides.
+- 2026-12-10, evening (owner, from in-game pictures of Mt. Moon 1F flat before and with its rock ridges and walls
+  standing one level up, heights set cell by cell): **"Yes, do them all"** - the same style for every Kanto cave
+  (the rest of Mt. Moon, Rock Tunnel, Victory Road, Seafoam, Cerulean Cave, Diglett's Cave, the Sevii caves).
