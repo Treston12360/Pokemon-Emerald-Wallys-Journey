@@ -393,7 +393,14 @@ Owner's handoff list for the Kanto expansion. To hand work to any AI, say:
         `HAND` (Mt. Moon 1F: the stone piles stay down; the south wall's row and the west and east walls raised;
         two ridges whose faces drip). Its 538 cells (level 16), "drawn", "belt" 16 are in relief_fixes.json
         (k7_kanto.patch), not yet in pc_data/voxel/relief.bin. Seen in Wine 3D: the ridges and the room's walls
-        stand, their faces down to the floor.
+        stand, their faces down to the floor. Owner, from the pictures: **"Yes, do them all"**.
+        **Mt. Moon B1F:** chambers in black: the black (2f2) raised as the rock they are cut in (HAND "level_of",
+        as Rusturf Tunnel's belt), the walls' tops raised too ("whole": the rock goes on north of them; some tops
+        are on the lower layer, set by hand), the ladders drawn on the faces and the dripping faces raised with
+        them (their warps are the cells under: none of the raised cells is walkable - checked for every room).
+        **Mt. Moon B2F (next):** every walkable cell is elevation 3: the light strips are the tops of thick walls
+        between the rooms, not walkways; tall faces (three rows at the top), steps drawn through walls (walkable
+        gaps). To read by hand before typing in.
 
 ## Also open on the 3D side (branch `deluxe-3d`, see docs/DELUXE_WORK_QUEUE.md)
 - **DLX-28 furniture in every house 3D** — mostly done 2026-11-13 (session 019khs4X), checked in game: Dewford hall

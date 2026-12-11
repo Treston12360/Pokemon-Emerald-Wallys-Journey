@@ -20,8 +20,20 @@ import sys
 
 LEVEL = 16
 # the hand corrections, room by room, read against the drawing (--overlay): metatiles that are not ridges (piles of
-# stones on the floor), rectangles raised (x0, y0, x1, y1 inclusive, level) or set down (level 0)
+# stones on the floor), metatiles set to a level wherever they are ("level_of": the black outside the chambers, as
+# high as the room's belt - a cave carved out of the rock, as Rusturf Tunnel's belt), rectangles raised (x0, y0, x1,
+# y1 inclusive, level) or set down (level 0)
 HAND = {
+    "LAYOUT_MT_MOON_B1F": {
+        "not_rock": {0x282, 0x283, 0x29f, 0x2a7},   # the stone piles
+        "level_of": {0x2f2: LEVEL},                 # the black round the chambers: the rock they are cut in
+        "whole": True,                              # the walls' first rows too: the rock goes on north of them
+        "set": [(3, 2, 3, 2, LEVEL), (43, 20, 43, 20, LEVEL),     # ladders drawn on the walls' faces (their warps
+                (13, 15, 14, 15, LEVEL), (21, 1, 22, 1, LEVEL),   # the cell under), faces that drip
+                # the walls' tops drawn on the lower layer (the rock the drafter reads is the upper's)
+                (2, 1, 6, 1, LEVEL), (16, 0, 26, 0, LEVEL), (36, 0, 46, 0, LEVEL), (7, 14, 23, 14, LEVEL),
+                (41, 19, 44, 19, LEVEL), (24, 32, 40, 32, LEVEL)],
+    },
     "LAYOUT_MT_MOON_1F": {
         "not_rock": {0x282, 0x283, 0x29f, 0x2a7},   # the stone piles
         "set": [(0, 39, 47, 39, LEVEL),             # the room's south wall: its top drawn on row 38
@@ -80,8 +92,12 @@ def draft(lid):
             if kinds[r1][x] == 'face' or r1 == la.h - 1:
                 # raised from the row after its first (its top drawn a row north of where it stands) to its face;
                 # a face alone (its top past the room's edge, or one cell of rock) is its own cell
-                for r in range(min(r0 + 1, r1), r1 + 1):
+                for r in range(r0 if hand.get("whole") else min(r0 + 1, r1), r1 + 1):
                     levels[r][x] = LEVEL
+    for y in range(la.h):
+        for x in range(la.w):
+            if la.metatile(x, y) in hand.get("level_of", {}):
+                levels[y][x] = hand["level_of"][la.metatile(x, y)]
     for (x0, y0, x1, y1, level) in hand.get("set", ()):
         for y in range(y0, y1 + 1):
             for x in range(x0, x1 + 1):
