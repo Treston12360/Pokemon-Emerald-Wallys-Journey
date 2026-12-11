@@ -233,3 +233,6 @@ pixels untouched except where a sheet came saved as JPEG (cleaned: background of
 - **2026-12-09 (day-40 boxes):** the arm on Hilbert's, Hilda's, Nate's and Rosa's standing back picture is cut from
   **Tebited15**'s Calem back (credited above), sized and recoloured to each (tools/prism/back_arms.py), on the
   Black/White (**Barubary**) and Black 2/White 2 (**redblueyellow**) back pictures.
+- **2026-12-11:** Poké Maniac overworld and battle picture: Brennan's own sheet (artist not named). Bug Maniac and
+  Collector overworld sprites: brawlzilla (DeviantArt), "Bug Maniac Overworld Sprites Revamped" (525681624) and
+  "DPPt Collector Overworld Sprites Revamped" (525697540), the sheets Brennan attached.
