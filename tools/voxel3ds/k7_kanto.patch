@@ -496,17 +496,17 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/dump_re
          return b"", []
 diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_voxel_buildings.py b/3ds_port/scripts/gen_voxel_buildings.py
 --- a/3ds_port/scripts/gen_voxel_buildings.py	2026-12-09 23:40:44.992149158 -0600
-+++ b/3ds_port/scripts/gen_voxel_buildings.py	2026-12-10 11:16:51.974190542 -0600
++++ b/3ds_port/scripts/gen_voxel_buildings.py	2026-12-10 17:43:13.319979810 -0600
 @@ -48,7 +48,7 @@
  # layer the model stands for, a variant of the metatile the atlas composes
  # in a slot of its own (`ground_variants`).
  OWN_GROUND = 0xFFFF
 -MAX_VARIANTS = 160      # voxel_atlas.h VOXEL_VARIANTS
-+MAX_VARIANTS = 320      # voxel_atlas.h VOXEL_VARIANTS (WJ, Project ARIA K7: 160 -> 320, as the game's)
++MAX_VARIANTS = 480      # voxel_atlas.h VOXEL_VARIANTS (WJ, Project ARIA K7: 160 -> 320 -> 480, as the game's)
  
  
  def component_specs(spec, layouts):
-@@ -157,6 +157,36 @@
+@@ -157,6 +157,41 @@
                      apx[X + k % 8, Y + k // 8] = rgb + (255,)
              ci, cj = X // 16, Y // 16
              quads[(ci, cj)] = quads.get((ci, cj), 0) | 1 << ((Y % 16) // 8 * 2 + (X % 16) // 8)
@@ -525,6 +525,11 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_vox
 +                if 0 <= X < w * 16 and 0 <= Y < h * 16 and apx[X, Y][3] >= 128:
 +                    by_cell.setdefault((X // 16, Y // 16), []).append((X, Y, apx[X, Y]))
 +                    apx[X, Y] = (0, 0, 0, 0)
++            # (WJ, Project ARIA K7) `not_own_ground` False: another model
++            # draws them (Route 23's walls stand the pillars round the
++            # statues' heads) - out of the drawing, not on the ground
++            if spec.get("not_own_ground", True) is False:
++                by_cell = {}
 +            for (ci, cj), pixels in sorted(by_cell.items()):
 +                lower = {}
 +                for (l2, x2, y2) in where:
@@ -543,7 +548,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_vox
          drawing = art
          art = vb.Mound.with_ring(art, spec.get("ring", ()))
          # the commonest copy is the object's plain name, its variants numbered
-@@ -166,10 +196,15 @@
+@@ -166,10 +201,15 @@
          shape = spec.get("shape", "mound")
          if shape == "card":
              # a thing of leaves or fruit: it stands at its foot, facing the
@@ -562,7 +567,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_vox
          elif shape == "flag":
              # a flag on its pole: a card standing at the pole's foot, over
              # the whole grid (a frame of the cloth's animation reaches where
-@@ -188,6 +223,12 @@
+@@ -188,6 +228,12 @@
                      for k in range(64):
                          px_ = (ox * 8 + i * 8 + k % 8, oy * 8 + j * 8 + k // 8)
                          live[px_] = px_ + (FLAG_BG,)
@@ -575,7 +580,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_vox
          elif shape == "cylinder":
              # a round basket: its drawn top ellipse and a short side
              c = spec["cylinder"]
-@@ -220,6 +261,8 @@
+@@ -220,6 +266,8 @@
                      "clip_art": spec.get("clip_art", False)})
          if shape == "flag":
              out[-1]["live_map"] = live
@@ -584,7 +589,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_vox
      return out
  
  
-@@ -252,6 +295,20 @@
+@@ -252,6 +300,20 @@
             "south": south, "north": north, "east": east, "west": west,
             "patch_own": spec.get("patch_own", False),
             **{k: spec[k] for k in ("ground_rgb", "ground_fixed") if k in spec}}
@@ -605,7 +610,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_vox
      if out.get("ground_fixed") is True and any(m >= vb.NUM_PRIMARY for (_, _, m) in pattern[:len(owned)]):
          # a piece with a secondary tileset's metatiles (`also`) stands on
          # that tileset's own ground, not on the one the spec fixes
-@@ -259,6 +316,19 @@
+@@ -259,6 +321,19 @@
      return out
  
  
@@ -625,7 +630,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_vox
  def kept_by_others(layout_id):
      """The map's pixels (X, Y) a building of its own keeps (its cells, or
      with `keep` only those rectangles of them): a fence sharing a cell with
-@@ -324,6 +394,26 @@
+@@ -324,6 +399,26 @@
                  apx[u, v] = (0, 0, 0, 0)
  
  
@@ -652,7 +657,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_vox
  def seam_art(layout, spec, art, height, ground, ground_px):
      """A block's drawing with the run it goes on into: `height` rows of the
      cell south of each seam below it, so its top runs on to where the next
-@@ -359,8 +449,9 @@
+@@ -359,8 +454,9 @@
          out.paste(art, (0, 0))
          opx = out.load()
          for (i, j) in south:
@@ -664,7 +669,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_vox
              cpx = cell.load()
              for k in range(16):
                  u = i * 16 + k
-@@ -371,8 +462,9 @@
+@@ -371,8 +467,9 @@
                  if carries(cell, k, height + 1):
                      open_s.add(u)
      for (i, j) in north:
@@ -676,7 +681,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_vox
          cpx = cell.load()
          for k in range(16):
              u = i * 16 + k
-@@ -2966,8 +3058,9 @@
+@@ -2966,8 +3063,9 @@
              # a fence of posts or logs: each one stands where its top is
              # drawn (voxel_fence.py), judged against the block's own drawing
              art, parts, spec["drawing"] = voxel_fence.build(layout, spec, spec["relief"]["posts"],
@@ -688,7 +693,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_vox
          elif "relief" in spec:
              height = spec["relief"]["height"]
              relief = spec["relief"]
-@@ -2983,6 +3076,22 @@
+@@ -2983,6 +3081,22 @@
                                 seam=(h * 16, open_s, open_n), flank_tile=flank,
                                 seam_x=(spec.get("west", ()), spec.get("east", ())))]
              spec["exact"] = [(0, 0, w * 16, h * 16)]
@@ -711,7 +716,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_vox
          elif "parts_art" in spec:
              # parts read off the drawing itself (a battle tent's dome), at
              # the spec's level of detail ("lod": HeightSolid step, cell, tol)
-@@ -2999,6 +3108,10 @@
+@@ -2999,6 +3113,10 @@
          else:
              parts = spec["parts"]()
          model = vb.Model(spec["name"], art, parts, (w, h), spec["ground"][0])
@@ -722,7 +727,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_vox
          if spec.get("clip_art"):
              model.spec = spec
              clip_to_art(model)
-@@ -3458,6 +3571,70 @@
+@@ -3458,6 +3576,70 @@
              GROUND_REPORT.append((models[index].name, name, px, py, ground, cells))
  
  
@@ -793,7 +798,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_vox
  def find_placements(model, layouts_json):
      """Every place in Hoenn the building stands, with the ground around it.
  
-@@ -3485,8 +3662,13 @@
+@@ -3485,8 +3667,13 @@
      # a cell the drawing gives none of the model's pixels (under a stall)
      # may be anything
      apx = model.art.load()
@@ -808,7 +813,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_vox
      if not core:
          core = [(i, j) for j in range(r0, r1) for i in range(w) if (i, j) in model.owned]
      core.sort(key=lambda c: (c[1], c[0]))
-@@ -3525,6 +3707,10 @@
+@@ -3525,6 +3712,10 @@
              continue
          blocks = vb.read_u16(path)
          lw, lh = entry["width"], entry["height"]
@@ -819,7 +824,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_vox
          i0, j0 = core[0]
          # the first cell may be another metatile drawing the same building
          # (Dewford paints the gym with its own tiles, sand where Petalburg
-@@ -3534,15 +3720,17 @@
+@@ -3534,15 +3725,17 @@
              for px in range(lw - w + 1):
                  first = blocks[(py + j0) * lw + px + i0] & 0x3FF
                  if first not in starts:
@@ -840,7 +845,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_vox
                             or same_building_pixels(model, entry["id"],
                                                     blocks[(py + j) * lw + px + i] & 0x3FF, i, j)
                             for i, j in core):
-@@ -3643,9 +3831,11 @@
+@@ -3643,9 +3836,14 @@
  
  
  def _canonical_at(model):
@@ -850,11 +855,14 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_vox
 +    is still found where a box was read.)"""
      return {(s["layout"], s["rect"][0], s["rect"][1]) for s in specs.SPECS
 -            if "rect" in s and "layout" in s and s["name"] != model.spec["name"]}
-+            if "rect" in s and "layout" in s and s["name"] != model.spec["name"] and not s.get("kanto_box")}
++            if "rect" in s and "layout" in s and s["name"] != model.spec["name"] and not s.get("kanto_box")
++            # (WJ, Project ARIA K7) nor one standing only where it says (`not_canonical`: Route 23's walls,
++            # whose rectangle's corner cell is a rock's - the rock is still found there)
++            and not s.get("not_canonical")}
  
  
  def _layout_art(layout_id):
-@@ -3684,6 +3874,14 @@
+@@ -3684,6 +3882,14 @@
      return _SIGN_METATILES[layout_id]
  
  
@@ -869,7 +877,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_vox
  def same_building_pixels(model, layout_id, metatile, i, j):
      """Does `metatile` draw every pixel the model owns in its cell (i, j)?
  
-@@ -3695,9 +3893,12 @@
+@@ -3695,9 +3901,12 @@
      layers = (0,) if metatile in _sign_metatiles(layout_id) else (0, 1)
      ipx = _LAYOUT_ART[layout_id].cell_image(metatile, layers).load()
      apx = model.art.load()
@@ -882,7 +890,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_vox
              a = apx[i * 16 + x, j * 16 + y]
              if a[3] < 128:
                  continue
-@@ -3783,7 +3984,10 @@
+@@ -3783,7 +3992,10 @@
      return spots
  
  
@@ -894,7 +902,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_vox
  MAX_TEXTURE_SIDE = 1024    # the GPU's largest texture
  
  
-@@ -4395,6 +4599,7 @@
+@@ -4395,6 +4607,7 @@
              if odd:
                  print("  %s: %s at %d,%d differs in %d cell(s), %d patched from the map"
                        % (m.name, name, px, py, len(odd), len(cells)))
@@ -902,7 +910,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_vox
      report_grounds(models, found)
      if GROUND_REPORT:
          # what to fix, and with which spec key: README, the ground chosen
-@@ -4561,7 +4766,8 @@
+@@ -4561,7 +4774,8 @@
      variants = ground_variants(models, layouts_json)
      index_of = {e.get("id"): k + 1 for k, e in enumerate(layouts_json)}
      decks = sorted((index_of[lid], y, x, top, bottom, gate)
@@ -912,7 +920,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_vox
      head = MAGIC + struct.pack("<HHHHHHIHHHH", len(pages), len(models), len(page_models),
                                 len(placements), len(heights), len(masks), nverts,
                                 len(variants), len(decks), len(conditions), 0)
-@@ -4645,6 +4851,15 @@
+@@ -4645,6 +4859,15 @@
      return variants
  
  
@@ -1166,8 +1174,8 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/gen_vox
                  k = variants[key][0]
 diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/kanto_specs.py b/3ds_port/scripts/kanto_specs.py
 --- a/3ds_port/scripts/kanto_specs.py	1969-12-31 18:00:00.000000000 -0600
-+++ b/3ds_port/scripts/kanto_specs.py	2026-12-10 11:16:51.973649534 -0600
-@@ -0,0 +1,2391 @@
++++ b/3ds_port/scripts/kanto_specs.py	2026-12-10 17:43:13.315986105 -0600
+@@ -0,0 +1,2633 @@
 +"""Project ARIA K7: Kanto (FireRed layouts) in 3D. Specs added to voxel_building_specs.SPECS.
 +
 +Interiors: every FireRed indoor layout gets its room's shell (back wall + side walls, voxel_building_specs.room_shell),
@@ -2528,7 +2536,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/kanto_s
 +        # Celadon's fountain, as Rustboro's (celadon_fountain above)
 +        ("kanto_celadon_fountain", "LAYOUT_CELADON_CITY", CF_RECT, None, lambda art: celadon_fountain(ns, art),
 +         [(0, 0, 48, 64)]),
-+    ]
++    ] + r23_wall_families(ns)     # Route 23's walls (r23_walls), one family each
 +
 +
 +# kinds drawn alike in other towns' own tiles (each Sevii Island its own tileset): found by their pixels in every
@@ -3092,6 +3100,240 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/kanto_s
 +    return out
 +
 +
++# Route 23's walls (owner 2026-12-10: "Stand them up", pictures first - Hoenn has nothing like them): the gates the
++# road to the League passes through and the walls down its sides and round its water, drawn on the upper layer over
++# the ground in Indigo Plateau's tiles - stone courses between round pillars, a band at their foot (the pillars'
++# orange bases, a tan band with doors), an arch over each gateway; the walls down the route seen from above, their
++# tops long (courses and rails), their fronts at their south ends. Built from the drawing, each piece as the nearest
++# Emerald 3DS one: every column of a wall or a pillar stands R23_WALL_H high at the foot of its drawn run - a gate's
++# front, its courses and its band, is 72 rows (1432-1504 on the gate at rows 89-94) - its top the rest of the run,
++# back to its first row; columns alike (one foot, their first rows within R23_TOP_SLACK) are one box, as
++# flat_block's unit (front and top projected; its back too, seen only through its top's cut corners); an arch's
++# columns, drawn over the gateway with the road under them, one card standing in the line of the pillars' fronts
++# beside it, as Vermilion's gate board (GateFront), its back a quarter of a pixel behind - walked under. The statues
++# in front of the pillars are kanto_statue_pillar's; the pillar's pixels in their head tiles (its orange base round
++# the figure) are the pillar's here, not laid on the ground (`not_own_ground`).
++R23 = "LAYOUT_ROUTE23"
++R23_WALL_H = 68                  # the gates' 72 rows less their tops' 4: the walls 4 px thick
++R23_PILLAR_H = 75                # a pillar's 79 less its round cap's 4: 7 px over the wall (and the rails on the
++                                 # walls down the route's sides, the same tiles, as high: a coping)
++R23_TOP_SLACK = 4                # a pillar's round top and foot: its columns' first rows and feet 4 apart
++R23_PILLAR_TILES = {0x285, 0x286, 0x291, 0x292}   # a pillar's cap and shaft (a run starting with one: a pillar's)
++R23_STATUE_TILES = {654, 655, 670, 671, 686, 687, 702, 703, 718, 719}
++R23_PILLAR_HEAD = {718: 0, 719: 8}   # kanto_statue_pillar's head tiles (the pillar round them): their u in the statue
++R23_ARCH_TILES = {0x28b, 0x28c, 0x28d, 0x29a, 0x29b, 0x29c, 0x29d, 0x2aa, 0x2ab, 0x2ac, 0x2ad, 0x2ba, 0x2bc, 0x2bd,
++                  0x2ca, 0x2cb, 0x2cc, 0x2cd, 0x2da, 0x2db, 0x2dc, 0x2dd}
++_R23_CACHE = {}
++
++
++def r23_walls():
++    """Route 23's walls, each a connected stretch of their tiles' pixels: [(rect in cells, {(X, Y): (rgba, tile)},
++    {(i, j): quarters}, owned cells)] - X, Y the route's pixels; quarters (bit 2 * row + column, spec "quads") and
++    owned cells the wall's own tiles' (a statue's cell is the statue's, its pillar pixels drawn here all the same)."""
++    if "walls" in _R23_CACHE:
++        return _R23_CACHE["walls"]
++    import voxel_building as vb
++    from collections import deque
++    la = vb.LayoutArt(R23)
++    bare = statue_bare()
++    pix = {}
++    for y in range(la.h):
++        for x in range(la.w):
++            m = la.metatile(x, y)
++            if m < la.num_primary:
++                continue
++            e, hi = la.entries(m), la.subtiles(m, 1)
++            for q in range(4):
++                t = e[4 + q] & 0x3FF
++                if not t or (t in R23_STATUE_TILES and t not in R23_PILLAR_HEAD):
++                    continue
++                for k in range(64):
++                    rgb, index = hi[q][k]
++                    if not index:
++                        continue
++                    if t in R23_PILLAR_HEAD and (R23_PILLAR_HEAD[t] + k % 8, k // 8) not in bare:
++                        continue          # the statue's own pixel
++                    pix[(x * 16 + (q & 1) * 8 + k % 8, y * 16 + (q >> 1) * 8 + k // 8)] = (tuple(rgb) + (255,), t)
++    # its stretches; the statues' heads seen through (pixels apart across a figure: one wall)
++    seen, walls = set(), []
++    for p in sorted(pix, key=lambda p: (p[1], p[0])):
++        if p in seen:
++            continue
++        comp, queue = [], deque([p])
++        seen.add(p)
++        while queue:
++            a = queue.popleft()
++            comp.append(a)
++            for b in ((a[0] + 1, a[1]), (a[0] - 1, a[1]), (a[0], a[1] + 1), (a[0], a[1] - 1)):
++                if b in pix and b not in seen:
++                    seen.add(b)
++                    queue.append(b)
++        if not any(pix[a][1] == 0x291 for a in comp):
++            continue          # no pillar: Indigo's stairs' end, the rocks north of the gates, the gatehouse's roof
++        x0, y0 = min(X for X, _ in comp) // 16, min(Y for _, Y in comp) // 16
++        x1, y1 = max(X for X, _ in comp) // 16 + 1, max(Y for _, Y in comp) // 16 + 1
++        quads, owned = {}, set()
++        for (X, Y) in comp:
++            if pix[(X, Y)][1] in R23_PILLAR_HEAD:
++                continue
++            c = (X // 16 - x0, Y // 16 - y0)
++            quads[c] = quads.get(c, 0) | 1 << ((Y % 16) // 8 * 2 + (X % 16) // 8)
++            owned.add(c)
++        walls.append(((x0, y0, x1 - x0, y1 - y0), {p: pix[p] for p in comp}, quads, owned))
++    _R23_CACHE["walls"] = walls
++    return walls
++
++
++def r23_statue_pixels():
++    """The route's pixels the statues draw (their own tiles' pixels, the pillar pixels in their heads apart)."""
++    if "statue" in _R23_CACHE:
++        return _R23_CACHE["statue"]
++    import voxel_building as vb
++    la, bare, out = vb.LayoutArt(R23), statue_bare(), set()
++    for y in range(la.h):
++        for x in range(la.w):
++            m = la.metatile(x, y)
++            if m < la.num_primary:
++                continue
++            e, hi = la.entries(m), la.subtiles(m, 1)
++            for q in range(4):
++                t = e[4 + q] & 0x3FF
++                if t not in R23_STATUE_TILES:
++                    continue
++                for k in range(64):
++                    if hi[q][k][1] and not (t in R23_PILLAR_HEAD and (R23_PILLAR_HEAD[t] + k % 8, k // 8) in bare):
++                        out.add((x * 16 + (q & 1) * 8 + k % 8, y * 16 + (q >> 1) * 8 + k // 8))
++    _R23_CACHE["statue"] = out
++    return out
++
++
++def r23_texture(k):
++    """Wall `k`'s drawing: its own pixels alone, over its rectangle."""
++    from PIL import Image
++    (x0, y0, w, h), pix, _, _ = r23_walls()[k]
++    tex = Image.new("RGBA", (w * 16, h * 16), (0, 0, 0, 0))
++    tpx = tex.load()
++    for (X, Y), (rgba, _) in pix.items():
++        tpx[X - x0 * 16, Y - y0 * 16] = rgba
++    return tex
++
++
++def r23_box(ns, name, x0, x1, v0, v1, high, side_cols=None):
++    """A stretch of wall or a pillar over columns x0-x1, drawn rows v0-v1: `high` at its foot (v1), its front the
++    run's last `high` rows, its top the rest - at least 4 rows (a run shorter: its top 4, its front the rest); its
++    back projected as its top is. Its sides (never drawn: the walls down the route are seen from above) dressed
++    with `side_cols` = (u0, u1, foot): those columns of a front standing at `foot`, the rows the box's own height
++    up from it - by default its own front's middle. It stands on the ground (no skirt under it: the drawing has
++    nothing under a wall's foot)."""
++    Prism, Proj, Band, Tile = ns['Prism'], ns['Proj'], ns['Band'], ns['Tile']
++    t1 = max(min(v0 + 4, v1 - 1), v1 - high)
++    h, d = v1 - t1, t1 - v0
++    u0, u1, foot = side_cols or ((x0 + x1) // 2 - 2, (x0 + x1) // 2 + 2, v1)
++    side = Tile(max(u0, 0), foot - h, max(u1, u0 + 1), foot, top=h)
++    return Prism(name, x0, x1, [(v1, 0), (v1, h), (v1 - d, h), (v1 - d, 0)],
++                 edges={0: Proj(t1, v1), 1: Proj(v0, t1), 2: Proj(v0, v1)}, skip=(3,),
++                 caps=[Band(0, h + 1, side, v1)])
++
++
++class R23Arch:
++    """An arch over a gateway: its columns x0-x1, drawn rows v0-v1, one card standing at `zf` (the line of the
++    pillars' fronts beside it) facing south, its back a quarter of a pixel behind (GateFront's board)."""
++
++    def __init__(self, name, x0, x1, v0, v1, zf):
++        self.name, self.x0, self.x1, self.v0, self.v1, self.zf = name, x0, x1, v0, v1, zf
++
++    def emit(self, mesh):
++        import voxel_building as vb
++        n, x0, x1, zf = self.name, self.x0, self.x1, self.zf
++        yt, yb = zf - self.v0, zf - self.v1
++        up, card = (0.0, 1.0, 0.0), vb.Strip((self.v0, self.v1))
++        vb.strip_face(mesh, [(x0, yb, zf), (x1, yb, zf), (x1, yt, zf), (x0, yt, zf)], (0.0, yb, zf),
++                      (1.0, 0.0, 0.0), up, card, vb.SHADE_ART, n + ".front")
++        zb = zf - 0.25
++        vb.strip_face(mesh, [(x1, yb, zb), (x0, yb, zb), (x0, yt, zb), (x1, yt, zb)], (0.0, yb, zb),
++                      (1.0, 0.0, 0.0), up, card, vb.SHADE_BACK, n + ".back")
++
++
++def r23_wall_parts(ns, k):
++    """Wall `k`'s boxes and arches, read off its drawing (r23_walls); returns (parts, texture)."""
++    (x0, y0, w, h), pix, _, _ = r23_walls()[k]
++    W, H = w * 16, h * 16
++    tile = {(X - x0 * 16, Y - y0 * 16): t for (X, Y), (_, t) in pix.items()}
++    # each column's runs: (first row, foot, an arch's - nothing under it)
++    runs = []
++    for u in range(W):
++        col, v = [], 0
++        while v < H:
++            if (u, v) not in tile:
++                v += 1
++                continue
++            a = v
++            while v < H and (u, v) in tile:
++                v += 1
++            col.append((a, v, tile[(u, v - 1)] in R23_ARCH_TILES, tile[(u, a)] in R23_PILLAR_TILES))
++        runs.append(col)
++    # a wall's columns alike joined: a run goes on the open group of the column before with its foot and its first
++    # row within R23_TOP_SLACK
++    statue = {(X - x0 * 16, Y - y0 * 16) for (X, Y) in r23_statue_pixels()}
++    walls, open_ = [], []
++    for u in range(W):
++        nxt = []
++        for (a, b, arch, pillar) in runs[u]:
++            if arch:
++                continue
++            g = next((g for g in open_ if g["x1"] == u and g["pillar"] == pillar
++                      and abs(g["first"] - a) <= R23_TOP_SLACK and abs(g["last"] - b) <= R23_TOP_SLACK), None)
++            if g is None:
++                g = {"x0": u, "x1": u, "first": a, "top": a, "last": b, "foot": b, "pillar": pillar,
++                     "statue": False}
++                walls.append(g)
++            g["x1"] = u + 1
++            g["top"], g["foot"] = min(g["top"], a), max(g["foot"], b)
++            g["statue"] |= (u, b) in statue
++            nxt.append(g)
++        open_ = nxt
++    # a pillar a statue stands in front of is drawn down to the statue's head: its foot is in line with the other
++    # pillars of its gate (the nearest foot a little below), so the statue stands before it, not in it
++    for g in walls:
++        if g["pillar"] and g["statue"]:
++            below = [c["foot"] for c in walls if c["pillar"] and not c["statue"] and g["foot"] < c["foot"] <= g["foot"] + 32
++                     and c["top"] < g["foot"]]
++            g["foot"] = max(below) if below else g["foot"] + 19
++    # the walls' sides: a stretch of a gate's front without its door - the first section of wall 24 wide or more
++    # with its front whole, its columns 2-14 (the tan band beside the door, the courses over it); a pillar's sides
++    # its own shaft's middle (round it, as it is drawn)
++    clean = next(((g["x0"] + 2, g["x0"] + 14, g["foot"]) for g in walls
++                  if not g["pillar"] and g["x1"] - g["x0"] >= 24 and g["foot"] - g["top"] >= R23_WALL_H + 4), None)
++    parts = [r23_box(ns, "%s_%d_%d" % ("pillar" if g["pillar"] else "wall", g["x0"], g["foot"]), g["x0"], g["x1"],
++                     g["top"], g["foot"], R23_PILLAR_H if g["pillar"] else R23_WALL_H,
++                     None if g["pillar"] or g["foot"] - g["top"] < R23_WALL_H + 4 else clean)
++             for g in walls]
++    # each arch (a stretch of columns with an arch's runs) one card over all its rows, standing in the line of the
++    # fronts of the wall's columns either side of it - the gateway's pillars, drawn on past its rows
++    regions = []
++    for u in range(W):
++        if any(arch for (_, _, arch, _) in runs[u]):
++            if regions and regions[-1][1] == u:
++                regions[-1][1] = u + 1
++            else:
++                regions.append([u, u + 1])
++    for (a0, a1) in regions:
++        rows = [(a, b) for u in range(a0, a1) for (a, b, arch, _) in runs[u] if arch]
++        v0, v1 = min(a for a, _ in rows), max(b for _, b in rows)
++        side = [g for g in walls if (g["x1"] == a0 or g["x0"] == a1) and g["top"] < v1 < g["foot"]]
++        if len(side) < 2:
++            raise SystemExit("kanto_r23_wall_%d: the arch over columns %d-%d has %d pillars beside it"
++                             % (k, a0, a1, len(side)))
++        parts.append(R23Arch("arch_%d_%d" % (a0, v0), a0, a1, v0, v1, max(g["foot"] for g in side)))
++    return parts, r23_texture(k)
++
++
++def r23_wall_families(ns):
++    """The families of Route 23's walls: one per wall, where it is drawn."""
++    return [("kanto_r23_wall_%d" % k, R23, rect, None, (lambda art, k=k: r23_wall_parts(ns, k)),
++             [(0, 0, rect[2] * 16, rect[3] * 16)]) for k, (rect, _, _, _) in enumerate(r23_walls())]
++
++
 +def statue_bare():
 +    """The pixels of the statue's 16 x 32 that its own drawing (kanto_statue's tiles) leaves empty."""
 +    import voxel_building as vb
@@ -3158,10 +3400,10 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/kanto_s
 +        {"name": "kanto_statue", "props": "kanto_statue", "ground": [0x009], "shape": "parts", "clip_art": True,
 +         "parts_of": statue_parts},
 +        # in front of a wall's pillar: the same statue, the pillar's pixels in its tiles (wherever kanto_statue's
-+        # drawing has none) laid flat on its head cell's ground, as the wall is drawn (gen_voxel_buildings
-+        # prop_specs `not_own`)
++        # drawing has none) not its own (gen_voxel_buildings prop_specs `not_own`) - the pillar's, which Route 23's
++        # walls stand (r23_walls), so not laid on the ground (`not_own_ground`: owner 2026-12-10, "Stand them up")
 +        {"name": "kanto_statue_pillar", "props": "kanto_statue_pillar", "ground": [0x009], "shape": "parts",
-+         "clip_art": True, "parts_of": statue_parts, "not_own": statue_bare()},
++         "clip_art": True, "parts_of": statue_parts, "not_own": statue_bare(), "not_own_ground": False},
 +        # the gate (owner 2026-12-10: "Stand them up, pictures first" - Emerald 3DS has no such gate): no roof is
 +        # drawn over it, the pier's paving shows above the board, so it is the front of Slateport's awning alone
 +        # (voxel_building_specs Awning: its valance and its posts, each a flat card facing south) - one card at the
@@ -3349,6 +3591,14 @@ diff -ruN -x __pycache__ -x '*.pyc' -x build -x romfs a/3ds_port/scripts/kanto_s
 +                    spec[key] = spec[key]()           # read off the map (or defined further on) when made
 +            if name in DRAWING:
 +                spec["drawing"] = DRAWING[name]
++            if name.startswith("kanto_r23_wall_"):
++                # Route 23's walls (r23_walls): where each was read, every cell of it on its own ground less the
++                # wall's quarters; its cells the wall's own tiles' (a statue's cell in its rectangle the statue's);
++                # judged against its own pixels (the texture)
++                (rx, ry, _, _), _, quads, owned = r23_walls()[int(name[len("kanto_r23_wall_"):])]
++                spec.pop("parts", None)
++                spec.update({"parts_art": parts, "at": [(R23, rx, ry)], "quads": quads, "owned": owned,
++                             "drawing": lambda model: model.art, "not_canonical": True})
 +            if match:
 +                spec["match_rows"] = match
 +            out.append(spec)

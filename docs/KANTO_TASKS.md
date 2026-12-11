@@ -227,9 +227,10 @@ Owner's handoff list for the Kanto expansion. To hand work to any AI, say:
           head's own tiles): the museum statue's build (`voxel_building_specs` museum_1f `statue_h` on
           `statue_h_base`): a box pedestal 16 x 13 x 12 (its top runs back to row 7, where the figure is first drawn
           the pedestal's whole width; deeper, it showed behind the head where the drawing has the ground), the figure
-          turned on it (`lathe_fit`). The pillar's pixels in the head's tiles are laid flat on the head cell's ground
-          as a patch (generator, WJ: `prop_specs` `not_own`), the wall being flat; a new prop shape "parts" (WJ: parts
-          made from the drawing by the spec's own function).
+          turned on it (`lathe_fit`). The pillar's pixels in the head's tiles are not the statue's (generator, WJ:
+          `prop_specs` `not_own`): laid flat on the head cell's ground as a patch while the wall was flat; since
+          Route 23's walls stand (below) the pillar draws them (`not_own_ground` False). A new prop shape "parts"
+          (WJ: parts made from the drawing by the spec's own function).
         - Vermilion's gate (3: the south pier, the east pier - walked under there - and the S.S. Anne's dock):
           Slateport's awning's front without its roof, none being drawn (`GateFront`: the board lifted 12 along the
           line of sight as the awning is, its back the board seen from behind, its posts flat cards with their
@@ -244,9 +245,33 @@ Owner's handoff list for the Kanto expansion. To hand work to any AI, say:
           against Indigo's drawing, 352 of 352 pixels); the four pillars 22 high on the walls; the two arches on the
           pillars' caps 33 up, walked under, their openings the drawing's own; the small statues on the walls' south
           ends turned as the big ones. The walls' tops under the pillars and statues laid from a band of their own.
-        Route 23's gate walls (grey, orange pillars, by the water) are flat in 3D (the relief reads them as level
-        ground); Hoenn has nothing like them. **Owner 2026-12-10: "Stand them up"** - next, built like the nearest
-        Emerald 3DS wall, pictures first.
+        **Route 23's walls (2026-12-10, owner: "Stand them up" - Hoenn has nothing like them, so pictures first):**
+        the gates the road to the League passes through (stone courses between round pillars, a band at their foot -
+        the pillars' orange bases, a tan band with doors - an arch over each gateway) and the walls down the route's
+        sides and round its water, seen from above: 11 walls, flat in 3D before (the relief reads them as ground).
+        Read from the drawing by `kanto_specs.r23_walls` (the Indigo tileset's pixels on the upper layer, the
+        statues' apart but the pillar pixels in their heads; one wall per connected stretch with a pillar in it) and
+        built by `r23_wall_parts`, each piece as the nearest Emerald 3DS one: every column of a wall stands 68 high
+        at the foot of its drawn run, a pillar's 75 (7 over the wall, the drawing's round cap), the rest of the run
+        its top back to its first row - so the gates, 72 rows drawn, are 68 high and 4 thick, the thicker gates
+        (88-168 rows) 68 high with tops 16-96 deep, the long walls down the sides 68 high with their tops the
+        length of the wall, the pillar strips on them ridges 7 over it. Columns alike (one foot, first rows within
+        4) are one box as flat_block's unit (front and top projected, the back too, seen only through the top's cut
+        corners); a pillar a statue stands in front of is drawn down to the statue's head - it stands in line with
+        its gate's other pillars. Each arch is one card over the gateway (its rows, its columns) standing in the
+        line of the pillars' fronts beside it, as Vermilion's gate board, its back a quarter pixel behind - walked
+        under. The sides, never drawn, are dressed with a stretch of a gate's front without its door (a wall's)
+        or the pillar's own shaft (a pillar's). Placed where read (spec "at"), every cell on its own ground less the
+        wall's quarters, its cells the wall's own tiles' ("owned": a statue's cell in its rectangle is the statue's;
+        "not_canonical", generator WJ: the corner cell of wall 0's rectangle is a rock's, still found there). All
+        11 exact (0/0/0, density 0); 17k triangles in all. Ground variants: 355 with Kanto's (`VOXEL_VARIANTS` 320 ->
+        480 in voxel_atlas.h and the generator's `MAX_VARIANTS`, NO LIMITS; 480 keeps the atlas at 4 pages).
+        Tested in Wine 3D (rows 0-127: the test script's warp takes a row under 128, the game's warp numbers being
+        signed bytes - the gates at rows 135-149 were seen in the generator's previews only): the gates stand with
+        their arches, the player walks north under one past its guard, the statues stand in front of the pillars,
+        the walls round the water and down the sides stand; their long sides, never drawn, come out dark green in
+        Gamma's shade as every model's sides do. 2D as before. **Pictures sent: the owner to look before
+        buildings.bin takes them.**
         **Nugget Bridge (2026-12-10, owner: "Raise the whole deck" - as Route 110's cycling road):** drawn on the
         upper layer over the grass (Route 24 9-13 x 17-39, Cerulean 21-25 x 0-4), walked at elevation 3. Its south
         steps measure it - four of 2 px - so the deck stands 8 px up, its drawing laid on it 8 rows south of where

@@ -64,10 +64,13 @@ void VoxelAtlas_SolidUV(VoxelSolidColor color, float *u0, float *v0, float *u1, 
  * buildings.bin; it is composed, extended and animated like any other id.
  * WJ (Project ARIA K7, 2026-12-10): 160 (Emerald 3DS's) -> 320. Hoenn uses 132; Kanto's Power Plant (the cliff
  * its turbines are drawn over) and the Pokemon Tower's top drawn in Route 10 (its cells less the tower) add 51.
+ * Then 320 -> 480 (NO LIMITS): Route 23's walls (owner: "Stand them up") stand on 67 more - each wall's cells
+ * the ground under it, less the wall (355 in all). 480 keeps VOXEL_ATLAS_PAGES at 4 (ids 1024 + 480 + 512 =
+ * 2016 = 4 x VOXEL_SOLID_BASE).
  * A variant past this count is never found: its cell shows its whole drawing (the generator and
  * tools/voxel3ds/splice_kanto.py check against it).
  */
-#define VOXEL_VARIANTS 320u
+#define VOXEL_VARIANTS 480u
 /*
  * Then the cut tiles (voxel_relief.h): a rock's tile with the ground drawn
  * behind it clear, for its relief to stand over the ground drawn flat. Id

@@ -81,7 +81,8 @@ hedges). Details and the generator changes: docs/KANTO_TASKS.md K7. Made and spl
 Splice into BASE, never into the pc_data file a splice made: `splice_layout` drops a layout's placements but keeps
 the models and pages they used, so a second splice leaves the first one's in the file, unused (2026-12-10).
 splice_kanto.py stops if the ground variants (a metatile less what a model stands for) pass the game's
-`VOXEL_VARIANTS` (voxel_atlas.h; raised 160 -> 320 for Kanto, as the generator's `MAX_VARIANTS`: Hoenn has 132).
+`VOXEL_VARIANTS` (voxel_atlas.h; raised 160 -> 320 -> 480 for Kanto, as the generator's `MAX_VARIANTS`: Hoenn has
+132, with Kanto's 355 since Route 23's walls stand).
 It also takes the donor's deck cells of FireRed layouts (2026-12-10: Nugget Bridge's raised deck lifts whoever
 walks on it, `kanto_specs.deck_table`, as Route 110's cycling road does) and keeps the deck table sorted, and the
 donor's animated texels of FireRed layouts (2026-12-10: Celadon's fountain jets - the ANIM table's runs, each put
