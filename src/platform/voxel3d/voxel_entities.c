@@ -101,6 +101,8 @@ typedef struct
     /* Measured on the standing pose itself; else, until that picture is in
      * memory, on the frame the object first showed (StandingFootPad). */
     bool footPadExact;
+    /* Project Prism: how many of its tiles had full-colour pixels when it was decoded (HiColorTiles) */
+    u16 hiMatched;
 } VoxelSpriteSlot;
 
 static VoxelSpriteSlot sSlots[VOXEL_SPRITE_SLOTS];
@@ -355,6 +357,37 @@ static uint16_t *AtlasBlock(uint16_t *atlas, unsigned bx, unsigned by)
  * not have (Project Prism P5 check that nothing is dropped in 3D), printed every 120 decodes that drew any. */
 static unsigned sHiColorDiffer;
 #endif
+/* Project Prism (2026-12-11: a Poke Maniac standing still stayed in his 16-colour stand-in colours on some visits): a
+ * picture is decoded again only when it changes, so one first decoded on a frame before its full-colour tiles matched
+ * (hicolor.c, the frame it came in) kept the 16-colour look for as long as it stood still. How many of its tiles show
+ * full-colour pixels now is part of "changed". */
+static u16 HiColorTiles(u16 tileNum, int w, int h, u8 paletteNum, const u8 *source, bool color256)
+{
+    u16 n = 0;
+#ifdef PORTABLE
+    if (!gHiColorActive || color256)
+        return 0;
+    for (int ty = 0; ty < h / 8; ++ty)
+        for (int tx = 0; tx < w / 8; ++tx)
+        {
+            const u8 *tile = source + (unsigned)(ty * (w / 8) + tx) * 32;
+            unsigned vtile = CtrVideo_ObjTile(tileNum, (unsigned)tx, (unsigned)ty, (unsigned)w, false,
+                                              (REG_DISPCNT & DISPCNT_OBJ_1D_MAP) != 0);
+            for (unsigned i = 0; i < 64; ++i)
+            {
+                unsigned colorIdx = (tile[i / 2] >> ((i & 1) * 4)) & 0xF;
+                u16 c;
+                if (colorIdx != 0)
+                {
+                    n += HiColor_ObjPixel(vtile, i % 8, i / 8, paletteNum, colorIdx, &c) ? 1 : 0;
+                    break;
+                }
+            }
+        }
+#endif
+    return n;
+}
+
 static void DecodeSlot(VoxelSpriteSlot *slot, unsigned index, uint16_t *atlas)
 {
     static uint8_t morton[64];
@@ -612,6 +645,7 @@ static bool RefreshSlot(unsigned index, const struct Sprite *sprite, const struc
     u32 sourceBytes, paletteBytes;
     u8 extPalette = color256 ? 0xFF : GetSpriteExtPalette(sprite);
     bool changed;
+    u16 hiMatched;
 
     PictureSize(sprite, obj, &w, &h);
     if (!VoxelSlots_Fits((unsigned)w, (unsigned)h, color256, VOXEL_SPRITE_SLOT_DIM,
@@ -627,7 +661,9 @@ static bool RefreshSlot(unsigned index, const struct Sprite *sprite, const struc
     else
         memcpy(palette, PLTT + 0x200 + (color256 ? 0 : sprite->oam.paletteNum * 32), paletteBytes);
 
+    hiMatched = HiColorTiles(sprite->oam.tileNum, w, h, sprite->oam.paletteNum, source, color256);
     changed = !slot->valid
+           || slot->hiMatched != hiMatched
            || slot->width != w || slot->height != h
            || slot->color256 != color256
            || slot->flipX != flipX || slot->flipY != flipY
@@ -641,6 +677,7 @@ static bool RefreshSlot(unsigned index, const struct Sprite *sprite, const struc
         return false;
 
     slot->valid = true;
+    slot->hiMatched = hiMatched;
     slot->width = w;
     slot->height = h;
     slot->atlasWidth = (int)VoxelSlots_AtlasWidth((unsigned)w, VOXEL_SPRITE_SLOT_DIM);

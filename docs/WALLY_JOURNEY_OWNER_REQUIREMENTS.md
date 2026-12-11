@@ -2717,3 +2717,7 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   show the full backgrounds, make sure youre loading the full map so that all pictures are accurate on how the area
   looks with the background and all." 17:02: "the whole map needs to be shown whenever going to each area, this helps me
   see whats wrong with the backgrounds or surrounding areas" (see tools/qa/README.md, "Pictures for Brennan").
+- 2026-12-11 17:27 (Project Prism - Change 3 review): f1-f4 good; q1 "D": "all these people should of had their own
+  sprites with black/white, this sprite was only meant for Pokemaniac do not change anyone else other than the
+  pokemaniacs to this sprite. if there is a sprite you have a question on ask so i can verify its the right sprite on all
+  of these." (Review page "Project Prism - Change 4": a proposal for each, docs/qa/prism_change4_proposals.txt.)

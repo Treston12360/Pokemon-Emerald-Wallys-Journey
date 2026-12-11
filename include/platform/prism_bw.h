@@ -13,6 +13,12 @@
 // Black-White off; src/battle_tower.c's facility classes (Battle Frontier, Trainer Hill, apprentices) use them too.
 #define PRISM_GFX_BUG_MANIAC 0xD00
 #define PRISM_GFX_COLLECTOR  0xD01
+// (Brennan 2026-12-11 17:27: "this sprite was only meant for Pokemaniac": his costume only on Poke Maniac trainers,
+// Hoenn's (Emerald's Maniac sprite) and Kanto's (FireRed's Poke Maniac sprite))
+#define PRISM_GFX_POKEMANIAC       0xD02
+#define PRISM_GFX_POKEMANIAC_KANTO 0xD03
+#define PRISM_GFX_FIRST PRISM_GFX_BUG_MANIAC
+#define PRISM_GFX_LAST  PRISM_GFX_POKEMANIAC_KANTO
 u16 Prism_TrainerGfx(u16 graphicsId, const u8 *script); // a map object's graphics id, from its template's and script
 // What the overlay draws: 0..3 a battler's Pokemon, 4..7 the trainer picture standing in that battler's place (P5),
 // 8..15 a Pokemon picture on any other screen (P2b: summary, Pokedex, PC, evolution...; found by the picture's tiles)

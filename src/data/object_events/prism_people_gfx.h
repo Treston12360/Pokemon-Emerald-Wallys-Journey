@@ -176,10 +176,6 @@ static const u32 sPrismPeoplePic_HexManiac[] = INCGFX_U32("graphics/prism/ow/gam
 static const struct SpriteFrameImage sPrismPeopleTable_HexManiac[] = {overworld_ascending_frames(sPrismPeoplePic_HexManiac, 4, 4)};
 static const u32 sPrismPeoplePic_SchoolKidM[] = INCGFX_U32("graphics/prism/ow/game/people/SchoolKidM.png", ".4bpp", "-mwidth 4 -mheight 4");
 static const struct SpriteFrameImage sPrismPeopleTable_SchoolKidM[] = {overworld_ascending_frames(sPrismPeoplePic_SchoolKidM, 4, 4)};
-static const u32 sPrismPeoplePic_Maniac[] = INCGFX_U32("graphics/prism/ow/game/people/Maniac.png", ".4bpp", "-mwidth 4 -mheight 4");
-static const struct SpriteFrameImage sPrismPeopleTable_Maniac[] = {overworld_ascending_frames(sPrismPeoplePic_Maniac, 4, 4)};
-static const u32 sPrismPeoplePic_PokeManiacFrlg[] = INCGFX_U32("graphics/prism/ow/game/people/PokeManiacFrlg.png", ".4bpp", "-mwidth 4 -mheight 4");
-static const struct SpriteFrameImage sPrismPeopleTable_PokeManiacFrlg[] = {overworld_ascending_frames(sPrismPeoplePic_PokeManiacFrlg, 4, 4)};
 static const u32 sPrismPeoplePic_Fisherman[] = INCGFX_U32("graphics/prism/ow/game/people/Fisherman.png", ".4bpp", "-mwidth 4 -mheight 4");
 static const struct SpriteFrameImage sPrismPeopleTable_Fisherman[] = {overworld_ascending_frames(sPrismPeoplePic_Fisherman, 4, 4)};
 static const u32 sPrismPeoplePic_Fisher[] = INCGFX_U32("graphics/prism/ow/game/people/Fisher.png", ".4bpp", "-mwidth 4 -mheight 4");
@@ -362,6 +358,10 @@ static const u32 sPrismPeoplePic_BugManiac[] = INCGFX_U32("graphics/prism/ow/gam
 static const struct SpriteFrameImage sPrismPeopleTable_BugManiac[] = {overworld_ascending_frames(sPrismPeoplePic_BugManiac, 4, 4)};
 static const u32 sPrismPeoplePic_Collector[] = INCGFX_U32("graphics/prism/ow/game/people/Collector.png", ".4bpp", "-mwidth 4 -mheight 4");
 static const struct SpriteFrameImage sPrismPeopleTable_Collector[] = {overworld_ascending_frames(sPrismPeoplePic_Collector, 4, 4)};
+static const u32 sPrismPeoplePic_PokeManiac[] = INCGFX_U32("graphics/prism/ow/game/people/PokeManiac.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_PokeManiac[] = {overworld_ascending_frames(sPrismPeoplePic_PokeManiac, 4, 4)};
+static const u32 sPrismPeoplePic_PokeManiacKanto[] = INCGFX_U32("graphics/prism/ow/game/people/PokeManiacKanto.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_PokeManiacKanto[] = {overworld_ascending_frames(sPrismPeoplePic_PokeManiacKanto, 4, 4)};
 static const u32 sPrismPeoplePic_Tucker[] = INCGFX_U32("graphics/prism/ow/game/people/Tucker.png", ".4bpp", "-mwidth 4 -mheight 4");
 static const struct SpriteFrameImage sPrismPeopleTable_Tucker[] = {overworld_ascending_frames(sPrismPeoplePic_Tucker, 4, 4)};
 static const u32 sPrismPeoplePic_Greta[] = INCGFX_U32("graphics/prism/ow/game/people/Greta.png", ".4bpp", "-mwidth 4 -mheight 4");
@@ -492,6 +492,8 @@ struct PrismPeopleSet
 // by src/event_object_movement.c (PrismOwnCopy) before it is looked up
 static struct ObjectEventGraphicsInfo sPrismOwn_BugManiac;
 static struct ObjectEventGraphicsInfo sPrismOwn_Collector;
+static struct ObjectEventGraphicsInfo sPrismOwn_PokeManiac;
+static struct ObjectEventGraphicsInfo sPrismOwn_PokeManiacKanto;
 
 static const struct PrismPeopleSet sPrismPeople[] = {
     {&gObjectEventGraphicsInfo_Woman4, sPrismPeopleTable_RivalMom, NULL, FALSE, MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_1F, MAP_LITTLEROOT_TOWN_MAYS_HOUSE_1F},
@@ -581,8 +583,6 @@ static const struct PrismPeopleSet sPrismPeople[] = {
     {&gObjectEventGraphicsInfo_PsychicM, sPrismPeopleTable_PsychicM, NULL, FALSE, 0xFFFF, 0xFFFF},
     {&gObjectEventGraphicsInfo_HexManiac, sPrismPeopleTable_HexManiac, NULL, FALSE, 0xFFFF, 0xFFFF},
     {&gObjectEventGraphicsInfo_SchoolKidM, sPrismPeopleTable_SchoolKidM, NULL, FALSE, 0xFFFF, 0xFFFF},
-    {&gObjectEventGraphicsInfo_Maniac, sPrismPeopleTable_Maniac, NULL, FALSE, 0xFFFF, 0xFFFF},
-    {&gObjectEventGraphicsInfo_PokeManiacFrlg, sPrismPeopleTable_PokeManiacFrlg, NULL, FALSE, 0xFFFF, 0xFFFF},
     {&gObjectEventGraphicsInfo_Fisherman, sPrismPeopleTable_Fisherman, NULL, FALSE, 0xFFFF, 0xFFFF},
     {&gObjectEventGraphicsInfo_Fisher, sPrismPeopleTable_Fisher, NULL, FALSE, 0xFFFF, 0xFFFF},
     {&gObjectEventGraphicsInfo_RunningTriathleteM, sPrismPeopleTable_RunningTriathleteM, NULL, FALSE, 0xFFFF, 0xFFFF},
@@ -673,6 +673,8 @@ static const struct PrismPeopleSet sPrismPeople[] = {
     {&gObjectEventGraphicsInfo_GBAKid, sPrismPeopleTable_GBAKid, NULL, FALSE, 0xFFFF, 0xFFFF},
     {&sPrismOwn_BugManiac, sPrismPeopleTable_BugManiac, NULL, FALSE, 0xFFFF, 0xFFFF},
     {&sPrismOwn_Collector, sPrismPeopleTable_Collector, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&sPrismOwn_PokeManiac, sPrismPeopleTable_PokeManiac, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&sPrismOwn_PokeManiacKanto, sPrismPeopleTable_PokeManiacKanto, NULL, FALSE, 0xFFFF, 0xFFFF},
     {&gObjectEventGraphicsInfo_Tucker, sPrismPeopleTable_Tucker, NULL, FALSE, 0xFFFF, 0xFFFF},
     {&gObjectEventGraphicsInfo_Greta, sPrismPeopleTable_Greta, NULL, FALSE, 0xFFFF, 0xFFFF},
     {&gObjectEventGraphicsInfo_Spenser, sPrismPeopleTable_Spenser, NULL, FALSE, 0xFFFF, 0xFFFF},

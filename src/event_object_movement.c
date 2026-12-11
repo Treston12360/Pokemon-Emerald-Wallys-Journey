@@ -505,24 +505,51 @@ const u8 gInitialMovementTypeFacingDirections[NUM_MOVEMENT_TYPES] = {
 #include "platform/prism_bw.h"
 #include "battle_setup.h"
 #include "constants/script_commands.h"
-STATIC_ASSERT(PRISM_GFX_BUG_MANIAC > OBJ_EVENT_GFX_VAR_F && PRISM_GFX_COLLECTOR < 0xE00, PrismGfxIdsFree);
+STATIC_ASSERT(PRISM_GFX_FIRST > OBJ_EVENT_GFX_VAR_F && PRISM_GFX_LAST < 0xE00, PrismGfxIdsFree);
 
-// Project Prism (Change 2 answer 2 "C"): a Bug Maniac's or Collector's own graphics info - the Maniac's, copied once, so
-// prism_people_gfx.h can give them their own Black-White sprite
-static const struct ObjectEventGraphicsInfo *PrismOwnCopy(u16 graphicsId)
+// Project Prism: the people Emerald gives no sprite of their own (Change 2 answer 2 "C", Change 3 answer 1 "D") -
+// each Prism graphics id, the Emerald sprite it shares, and that sprite's info copied once for prism_people_gfx.h
+static const struct { u16 id, shares; struct ObjectEventGraphicsInfo *copy; } sPrismOwn[] = {
+    {PRISM_GFX_BUG_MANIAC, OBJ_EVENT_GFX_MANIAC, &sPrismOwn_BugManiac},
+    {PRISM_GFX_COLLECTOR, OBJ_EVENT_GFX_MANIAC, &sPrismOwn_Collector},
+    {PRISM_GFX_POKEMANIAC, OBJ_EVENT_GFX_MANIAC, &sPrismOwn_PokeManiac},
+    {PRISM_GFX_POKEMANIAC_KANTO, OBJ_EVENT_GFX_POKE_MANIAC_FRLG, &sPrismOwn_PokeManiacKanto},
+};
+
+static u16 PrismShared(u16 graphicsId)
 {
-    struct ObjectEventGraphicsInfo *copy = graphicsId == PRISM_GFX_BUG_MANIAC ? &sPrismOwn_BugManiac : &sPrismOwn_Collector;
-    if (copy->images == NULL)
-        *copy = *gObjectEventGraphicsInfoPointers[OBJ_EVENT_GFX_MANIAC];
-    return copy;
+    for (u32 i = 0; i < ARRAY_COUNT(sPrismOwn); i++)
+        if (sPrismOwn[i].id == graphicsId)
+            return sPrismOwn[i].shares;
+    return OBJ_EVENT_GFX_MANIAC;
 }
 
-// ... and which trainers they are: one standing as the Maniac whose script starts their battle, by trainer class
+static const struct ObjectEventGraphicsInfo *PrismOwnCopy(u16 graphicsId)
+{
+    for (u32 i = 0; i < ARRAY_COUNT(sPrismOwn); i++)
+    {
+        if (sPrismOwn[i].id != graphicsId)
+            continue;
+        if (sPrismOwn[i].copy->images == NULL)
+            *sPrismOwn[i].copy = *gObjectEventGraphicsInfoPointers[sPrismOwn[i].shares];
+        return sPrismOwn[i].copy;
+    }
+    return NULL;
+}
+
+// ... and which trainers they are: one standing as a shared sprite whose script starts their battle, by trainer class
 u16 Prism_TrainerGfx(u16 graphicsId, const u8 *script)
 {
-    if (graphicsId != OBJ_EVENT_GFX_MANIAC || script == NULL || script[0] != SCR_OP_TRAINERBATTLE)
+    u32 trainerClass;
+    if ((graphicsId != OBJ_EVENT_GFX_MANIAC && graphicsId != OBJ_EVENT_GFX_POKE_MANIAC_FRLG)
+     || script == NULL || script[0] != SCR_OP_TRAINERBATTLE)
         return graphicsId;
-    switch (GetTrainerClassFromId(((const TrainerBattleParameter *)(script + TRAINERBATTLE_OPCODE_OFFSET))->params.opponentA))
+    trainerClass = GetTrainerClassFromId(((const TrainerBattleParameter *)(script + TRAINERBATTLE_OPCODE_OFFSET))->params.opponentA);
+    if (trainerClass == TRAINER_CLASS_POKEMANIAC || trainerClass == TRAINER_CLASS_POKEMANIAC_FRLG)
+        return graphicsId == OBJ_EVENT_GFX_MANIAC ? PRISM_GFX_POKEMANIAC : PRISM_GFX_POKEMANIAC_KANTO;
+    if (graphicsId != OBJ_EVENT_GFX_MANIAC)
+        return graphicsId;
+    switch (trainerClass)
     {
     case TRAINER_CLASS_BUG_MANIAC:
         return PRISM_GFX_BUG_MANIAC;
@@ -3274,11 +3301,11 @@ const struct ObjectEventGraphicsInfo *GetObjectEventGraphicsInfo(u16 graphicsId)
         graphicsId = VarGetObjectEventGraphicsId(graphicsId - OBJ_EVENT_GFX_VARS);
 
 #ifdef PORTABLE
-    // Project Prism: a Bug Maniac or Collector - their own Black-White sprite, else Emerald's Maniac
-    if (graphicsId == PRISM_GFX_BUG_MANIAC || graphicsId == PRISM_GFX_COLLECTOR)
+    // Project Prism: a Bug Maniac, Collector or Poke Maniac - their own Black-White sprite, else the Emerald one they share
+    if (graphicsId >= PRISM_GFX_FIRST && graphicsId <= PRISM_GFX_LAST)
     {
         const struct ObjectEventGraphicsInfo *bw = Prism_PeopleGfxInfo(PrismOwnCopy(graphicsId));
-        return bw != NULL ? bw : gObjectEventGraphicsInfoPointers[OBJ_EVENT_GFX_MANIAC];
+        return bw != NULL ? bw : gObjectEventGraphicsInfoPointers[PrismShared(graphicsId)];
     }
 #endif
 

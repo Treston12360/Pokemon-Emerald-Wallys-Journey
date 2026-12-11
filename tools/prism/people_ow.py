@@ -810,7 +810,12 @@ for _n, _f in {'Man5': 'NPC41_2', 'ReporterM': 'NPC37',
     rebase(_n, 'RMXP', DW + _f + '.png')
 # Brennan 2026-12-11 (Project Prism - Change 1): the Poke Maniac used Cheren's sprite (DiegoWT trRival01) - "Use this
 # picture for poke maniac": his sheet, made see-through by tools/prism/maniac_sheet.py (drawn 2x, cells 16x24 at 1x)
-for _n in ('Maniac', 'PokeManiacFrlg'):
+# ... 2026-12-11 17:27 (Change 3 answer 1 "D"): "this sprite was only meant for Pokemaniac do not change anyone else
+# other than the pokemaniacs to this sprite" - Emerald's Maniac and FireRed's Poke Maniac sprites are shared with Bug
+# Maniacs, Collectors, Burglars and townspeople, so the costume is a person of its own (PokeManiac, PokeManiacKanto,
+# OWN_COPY below) that only Poke Maniac trainers get (src/event_object_movement.c Prism_TrainerGfx); the shared sprites
+# themselves stay Emerald's/FireRed's until each person has a sprite he has checked.
+for _n in ('PokeManiac', 'PokeManiacKanto'):
     rebase(_n, 'RMXP', 'graphics/prism/sources/sheets/18_From_Brennan_day58/poke_maniac_ow.png')
 rebase('MGDeliveryman', 'M', (320, 864, 'look-alike', 'B2W2 man in a green cap and uniform'))
 TUBER_ALSO['GBAKid'] = 'GameboyKid'
@@ -825,9 +830,10 @@ PEOPLE = [n for n in PEOPLE if n not in DROP] + ['GBAKid']
 # Maniac's palette and animations.
 BRAWL3X4 = {'BugManiac': 'graphics/prism/sources/sheets/18_From_Brennan_day58/bug_maniac_brawlzilla.png',
             'Collector': 'graphics/prism/sources/sheets/18_From_Brennan_day58/collector_brawlzilla.png'}
-OWN_COPY = set(BRAWL3X4)
+OWN_COPY = set(BRAWL3X4) | {'PokeManiac', 'PokeManiacKanto'}
 OWNER.update({n: 'Maniac' for n in BRAWL3X4})
-PEOPLE += list(BRAWL3X4)
+OWNER.update({'PokeManiac': 'Maniac', 'PokeManiacKanto': 'PokeManiacFrlg'})
+PEOPLE = [n for n in PEOPLE if n not in ('Maniac', 'PokeManiacFrlg')] + list(BRAWL3X4) + ['PokeManiac', 'PokeManiacKanto']
 
 
 def brawl3x4_frames(path):

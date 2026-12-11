@@ -955,3 +955,14 @@ test plans and notes, unsaved code changes. Start with its README.md.
 - [ ] Question: the 24 townspeople with the Maniac sprite (costume / Backpacker / Emerald / other).
 - [ ] Open: the Poke Maniac costume looked grey in a few spots (Wyatt on Route 113; Derek and Edwin before Change 3);
   its palette (npc_4, tag 0x1106) and tiles are right in the game; green on Route 114, Mt. Pyre, Oldale. Not found yet.
+
+## Project Prism - Change 4 (2026-12-11 17:27 answer; review page 907624cb-4e14-433d-b548-7806a121440c)
+- [x] His costume only on Poke Maniac trainers (Hoenn: Emerald Maniac sprite, PRISM_GFX_POKEMANIAC 0xD02; Kanto: FireRed
+  Poke Maniac sprite, PRISM_GFX_POKEMANIAC_KANTO 0xD03; Frontier facility class too). The shared sprites themselves are
+  Emerald's/FireRed's again: 24 Hoenn townspeople, 2 contest rivals, 6 Burglars, Graphic Artist, Metronome tutor, Super Nerd.
+- [ ] Their own Black-White sprites: proposals in docs/qa/prism_change4_proposals.txt (number|place|role|DiegoWT sheet),
+  waiting for his check. Then: per-person Prism graphics ids by map + local id (and contest rivals with number 13's).
+- [x] voxel_entities.c: a sprite's 3D picture is decoded again when how many of its tiles have full-colour pixels changes
+  (HiColorTiles; a still person kept a 16-colour first frame). Wyatt green 4/4.
+- [ ] Open: Steve (Route 114) still grey in some runs, green in others.
+- [x] tools/qa/skycheck.py + README: pictures every 1500 frames after a warp, the first at 0% sky.

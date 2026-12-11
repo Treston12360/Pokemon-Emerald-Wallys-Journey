@@ -1,0 +1,28 @@
+1|Battle Dome lobby|tournament fan|trBackers_M
+2|Battle Palace lobby|talks about natures|trPokeFan_M_2
+3|Frontier lounge|the Frontier fan|trBackpacker_M
+4|Frontier lounge|fan 1|NPC13
+5|Frontier lounge|fan 2|NPC23
+6|Frontier lounge|fan 3|trBackers_M_2
+7|Frontier, east|came to see the Arena girl|NPC31
+8|Frontier, east|"With you by my side"|NPC18
+9|Frontier, west|visitor 1|trInfielder
+10|Frontier, west|visitor 2|NPC15
+11|Dewford Hall|Sludge Bomb fan|trDancer
+12|Fortree house|met Steven in a cave|trHiker
+13|Lilycove Contest Hall|smart contestant|trBreeder_M
+14|Lilycove Pokémon Center|traveller talk|trPilot
+15|Mauville|the crossroads man|NPC11
+16|Mauville Game Corner|slots player|trVeteran_M
+17|Oldale Town|sketching footprints for Prof. Birch|trRanger_M
+18|Route 114 tunnel|Fossil Maniac|trWorker
+19|Route 116|lost his glasses|NPC28
+20|S.S. Tidal|gives you Snatch|trHarlequin
+21|Slateport|Name Rater tip|trHoopster
+22|Oceanic Museum|sea fan, Capt. Stern|NPC38
+23|Sootopolis|tells the legend|trGentleman
+24|Sootopolis house|studied at the lab|trDoctor
+25|Kanto: Cinnabar Gym, Pokémon Mansion|Burglars (6 trainers)|NPC01
+26|Kanto: Celadon Condominiums|Graphic Artist|trArtist
+27|Kanto: Cinnabar Lab|Metronome tutor|trDoctor
+28|Kanto: Two Island|Super Nerd|NPC28

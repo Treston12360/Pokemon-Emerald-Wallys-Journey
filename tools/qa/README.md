@@ -18,8 +18,9 @@ These programs only read the game's own test output (test scripts, `winshot`, `W
 all" - on this machine (software drawing under Wine) the 3D surroundings take far longer to build than on his PC, so
 a picture 2 seconds after a warp shows sky where the next routes, forest and sea belong. Every picture for him:
 `WJPC_BELT_FULL_ON_WARP=1 WJPC_BUILD_THREAD_OFF=1 WJPC_3D_BUILD_MS=100000` (the belt and the neighbouring maps built
-at once) and `wait 3000` after each warp (Oldale's Route 102 took about 50 s even so), at 1920x1080, the game's own
-zoom. Check the picture for sky before sending it.
+at once), at 1920x1080, the game's own zoom. The order the neighbouring maps are built in varies from run to run
+(Oldale's Route 102: 50 s in one run, 100 s in the next), so take a picture every `wait 1500` after the warp and use
+the first one `skycheck.py` puts at 0% sky.
 
 ## Test-only script commands added to the game (Brennan OK 2026-11-30, off in normal play)
 - `qacam YAW PITCH DIST [DX DY DZ]` / `qacam off` - turn the 3D camera round the point the game looks at (yaw 0 =

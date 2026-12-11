@@ -88,8 +88,6 @@ graphics/prism/ow/people/PicnickerFrlg.png graphics/prism/ow/game/people/Picnick
 graphics/prism/ow/people/PsychicM.png graphics/prism/ow/game/people/PsychicM.png graphics/object_events/palettes/npc_4.pal
 graphics/prism/ow/people/HexManiac.png graphics/prism/ow/game/people/HexManiac.png graphics/object_events/palettes/npc_4.pal
 graphics/prism/ow/people/SchoolKidM.png graphics/prism/ow/game/people/SchoolKidM.png graphics/object_events/palettes/npc_1.pal
-graphics/prism/ow/people/Maniac.png graphics/prism/ow/game/people/Maniac.png graphics/object_events/palettes/npc_4.pal
-graphics/prism/ow/people/PokeManiacFrlg.png graphics/prism/ow/game/people/PokeManiacFrlg.png graphics/object_events/palettes/npc_pink.pal
 graphics/prism/ow/people/Fisherman.png graphics/prism/ow/game/people/Fisherman.png graphics/object_events/palettes/npc_2.pal
 graphics/prism/ow/people/Fisher.png graphics/prism/ow/game/people/Fisher.png graphics/object_events/palettes/npc_white.pal
 graphics/prism/ow/people/RunningTriathleteM.png graphics/prism/ow/game/people/RunningTriathleteM.png graphics/object_events/palettes/npc_4.pal
@@ -181,6 +179,8 @@ graphics/prism/ow/people/Daisy.png graphics/prism/ow/game/people/Daisy.png graph
 graphics/prism/ow/people/GBAKid.png graphics/prism/ow/game/people/GBAKid.png graphics/object_events/palettes/npc_pink.pal
 graphics/prism/ow/people/BugManiac.png graphics/prism/ow/game/people/BugManiac.png graphics/object_events/palettes/npc_4.pal
 graphics/prism/ow/people/Collector.png graphics/prism/ow/game/people/Collector.png graphics/object_events/palettes/npc_4.pal
+graphics/prism/ow/people/PokeManiac.png graphics/prism/ow/game/people/PokeManiac.png graphics/object_events/palettes/npc_4.pal
+graphics/prism/ow/people/PokeManiacKanto.png graphics/prism/ow/game/people/PokeManiacKanto.png graphics/object_events/palettes/npc_pink.pal
 graphics/prism/ow/people/Tucker.png graphics/prism/ow/game/people/Tucker.png graphics/object_events/palettes/npc_1.pal
 graphics/prism/ow/people/Greta.png graphics/prism/ow/game/people/Greta.png graphics/object_events/palettes/npc_1.pal
 graphics/prism/ow/people/Spenser.png graphics/prism/ow/game/people/Spenser.png graphics/object_events/palettes/npc_1.pal
