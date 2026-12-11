@@ -373,6 +373,17 @@ Owner's handoff list for the Kanto expansion. To hand work to any AI, say:
         Canyon, Indigo Plateau; Route 111 as before) and 2D. Seen in the pictures, there before the fills too:
         thin light slivers at a few maps' top edges (Cerulean, Route 4, Ruin Valley). Caves: **owner 2026-12-10 "By
         hand"** - their heights typed in as Emerald 3DS typed Meteor Falls' (relief_fixes.json "cells"), not read.
+        **Caves by hand - plan (2026-12-10, started):** the reference's hand caves, in
+        `3ds_port/assets/voxel/relief_fixes.json` "layouts" (format: `scripts/voxel_relief_fixes.py`'s docstring):
+        LAYOUT_METEOR_FALLS_1F_1R - "drawn", "edges", 1260 cells each with its 5x5 "grid" (px, 111 distinct; -96
+        to 144) and 217 "cut" records; LAYOUT_RUSTURF_TUNNEL - "drawn", "belt" 48, 771 cells: 349 "level" (16/32/48:
+        flat terraces) and 422 "grid" (the slopes between). Kanto: ~60 cave rooms (Mt. Moon 1F/B1F/B2F 48x40 on
+        gTileset_General_Frlg + gTileset_Cave_Frlg, Rock Tunnel on gTileset_RockTunnel, Victory Road, Seafoam,
+        Cerulean Cave, Diglett's Cave, the Sevii caves). Order: Mt. Moon first, pictures to the owner, then the
+        rest. Each room: read the drawing (rock ridges raised a level or more, their drawn south bands their faces;
+        ladders, holes, sand), write its cells into relief_fixes.json (generator patch), make relief.bin
+        (gen_voxel_relief.py, as the README's Kanto relief), splice only Kanto's changed records into
+        pc_data/voxel/relief.bin, patch Nugget Bridge's and Indigo's cells again (README), Wine 3D + 2D.
 
 ## Also open on the 3D side (branch `deluxe-3d`, see docs/DELUXE_WORK_QUEUE.md)
 - **DLX-28 furniture in every house 3D** — mostly done 2026-11-13 (session 019khs4X), checked in game: Dewford hall
