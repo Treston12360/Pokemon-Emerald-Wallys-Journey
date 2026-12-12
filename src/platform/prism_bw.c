@@ -1340,6 +1340,16 @@ void Prism_DrawOverlay(SDL_Renderer *rd, const struct PrismFrame *f, SDL_Rect vp
     // the boxes of replaced sprites in front of it (they are drawn after it, over it where they are not see-through):
     // two Pokemon whose boxes overlap in a double battle (before, the one behind was cut along the front one's box
     // edge), a picture and its shadow on the summary screen.
+    // Project Prism - Change 10 (Brennan 2026-12-11 22:31: "whenever battling pokemon, using moves whenever the pokemon
+    // moves forward cuts off the sprites ... my idea is the moveset has a box around it or the pokemon sprites when
+    // moving forward that box shows over the other pokemon"): when a move draws a Pokemon on a background (its copy
+    // on BG1/BG2 - Struggle, Tackle, Fury Cutter: monbg) its picture showed only where no other Pokemon's box was in
+    // front, and the other Pokemon's box reaches far past its 64x64 (PRISM_GROW, for the big pictures): the Pokemon
+    // was cut off along that box's edge. Its picture may show inside those boxes too, as the sprites' pictures do.
+    // WJPC_PRISM_BG_UNDER_BOXES_OLD=1: as before.
+    static int sBgUnderBoxesOld = -1;
+    if (sBgUnderBoxesOld < 0)
+        sBgUnderBoxesOld = getenv("WJPC_PRISM_BG_UNDER_BOXES_OLD") != NULL;
     int order[PRISM_OWNERS], rank[PRISM_OWNERS + 1], nOrder = 0, firstOam;
     for (int o = 129; o <= PRISM_OWNERS; o++)
         if (f->box[o - 1].seen)
@@ -1661,11 +1671,13 @@ void Prism_DrawOverlay(SDL_Renderer *rd, const struct PrismFrame *f, SDL_Rect vp
             int runs[2 * DISPLAY_WIDTH], n = 0;
             if (y < srcY + srcH && y < DISPLAY_HEIGHT)
                 for (int x = srcX; x < srcX + srcW && x < DISPLAY_WIDTH; x++)
-                    if (f->mask[y][x] == o || (o <= 128 && f->mask[y][x] <= 128 && rank[f->mask[y][x]] > oi))
+                    if (f->mask[y][x] == o || ((o <= 128 || !sBgUnderBoxesOld) && f->mask[y][x] != 0 && f->mask[y][x] <= 128
+                                               && rank[f->mask[y][x]] > oi))
                     {
                         int s = x;
                         while (x + 1 < srcX + srcW && x + 1 < DISPLAY_WIDTH
-                            && (f->mask[y][x + 1] == o || (o <= 128 && f->mask[y][x + 1] <= 128 && rank[f->mask[y][x + 1]] > oi)))
+                            && (f->mask[y][x + 1] == o || ((o <= 128 || !sBgUnderBoxesOld) && f->mask[y][x + 1] != 0
+                                                            && f->mask[y][x + 1] <= 128 && rank[f->mask[y][x + 1]] > oi)))
                             x++;
                         runs[n++] = s;
                         runs[n++] = x + 1;

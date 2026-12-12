@@ -2760,5 +2760,10 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   Route 115 (36,42) the forest's trees "these trees need tobe like the ithers they dont have trunks"; (36,72) "the trees
   are doubled there needs to be only one trees along this diagonal". Sky Pillar's rock (note): "make it stepped like the
   mountain in front of it". (Review page "Project QA - Change 4".)
+- 2026-12-11 23:29 "overlook the review" (Project QA - Change 4): f1 (pyramid) "good"; q1 (Sky Pillar steps) not
+  answered, f3 note: "make all around the rock jagged like the mountain above". Red boxes: Route 115 (36,72) top right
+  "these are too high", along the forest's foot "this gap needs filled better"; the trunks close-up "fix this corner" (the
+  clearing by the mountain's east end), "some trees are sitting higher and also on top or meshed together".
+  (Review page "Project QA - Change 5".)
 - 2026-12-11 22:31: battle move animations cut off the Pokemon's sprites when one moves forward ("my idea is the moveset
   has a box around it ... but i could be wrong"): look into it and put a review - part of Project Prism.

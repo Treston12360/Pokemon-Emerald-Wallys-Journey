@@ -2,6 +2,7 @@
 #include "global.h"
 #include "hicolor.h" // ENG-SPRITES
 #include "platform/prism_bw.h" // Project Prism: Black/White battle sprites
+extern char *getenv(const char *name); // Project Prism
 #include "platform/null_guard.h"
 #include <stdbool.h>
 #include "platform/dma.h"
@@ -36,6 +37,7 @@ struct scanlineData {
     uint16_t spriteLayers[4][DISPLAY_WIDTH];
     uint8_t prismLayers[4][DISPLAY_WIDTH]; // Project Prism: a battler's sprite box left out of the picture (owner)
     uint8_t prismBg[4][DISPLAY_WIDTH];     // Project Prism: a battler's copy on this BG left out of the picture (owner)
+    uint8_t prismBgNear[4][DISPLAY_WIDTH]; // Project Prism: round that copy, where its picture may show if this BG shows nothing
     uint16_t bgcnts[4];
     uint16_t winMask[DISPLAY_WIDTH];
     //priority bookkeeping
@@ -57,10 +59,17 @@ static const uint16_t bgMapSizes[][2] =
     {64, 64},
 };
 
+// Project Prism: how far round a battler's 64x64 copy on a BG its Black-White picture may show (the same reach as its
+// sprite's mask, PRISM_GROW in prism_bw.c)
+#define PRISM_BG_GROW 56
+static int sPrismBgBox = -1;
+
 static void RenderBGScanline(int bgNum, uint16_t control, uint16_t hoffs, uint16_t voffs, int lineNum, uint16_t *line,
-                             uint8_t *prismLine)
+                             uint8_t *prismLine, uint8_t *prismNear)
 {
     // Project Prism: a battler's 64x64 copy a move drew at this BG's map (0,0) is left out and marked instead
+    if (sPrismBgBox < 0)
+        sPrismBgBox = getenv("WJPC_PRISM_BG_BOX") != NULL;
     uint8_t prismOwner = bgNum < 4 ? gPrismBgOwner[bgNum] : 0, prismPal = bgNum < 4 ? gPrismBgPal[bgNum] : 0;
     unsigned int charBaseBlock = (control >> 2) & 3;
     unsigned int screenBaseBlock = (control >> 8) & 0x1F;
@@ -90,6 +99,23 @@ static void RenderBGScanline(int bgNum, uint16_t control, uint16_t hoffs, uint16
             xx = (x + hoffs) & 0x1FF;
         
         unsigned int yy = (lineNum + voffs) & 0x1FF;
+        // Project Prism (Brennan 2026-12-11 22:31, battles: "using moves whenever the pokemon moves forward cuts off
+        // the sprites ... the moveset has a box around it"): a move that moves a Pokemon draws its copy on this BG,
+        // and its Black-White picture showed only inside the copy's 64x64 box - cut off along the box's sides where
+        // the picture is bigger (its sprite's mask reaches PRISM_GROW past the box, gPrismOamGrow). Round the box, as
+        // far, where this BG shows nothing, the picture may show too. WJPC_PRISM_BG_BOX=1: the box only, as before.
+        bool prismMargin = false;
+        if (prismOwner != 0 && !sPrismBgBox)
+        {
+            int sx = (int)(xx % mapWidthInPixels), sy = (int)(yy % mapHeightInPixels);
+            if (sx >= (int)mapWidthInPixels - PRISM_BG_GROW)
+                sx -= (int)mapWidthInPixels;
+            if (sy >= (int)mapHeightInPixels - PRISM_BG_GROW)
+                sy -= (int)mapHeightInPixels;
+            prismMargin = sx >= -PRISM_BG_GROW && sx < 64 + PRISM_BG_GROW && sy >= -PRISM_BG_GROW && sy < 64 + PRISM_BG_GROW;
+        }
+        if (prismMargin)
+            prismNear[x] = prismOwner;
         if (prismOwner != 0 && xx < 64 && yy < 64)
         {
             uint16_t *m0 = (uint16_t *)BG_SCREEN_ADDR(screenBaseBlock);
@@ -756,6 +782,7 @@ static void DrawScanline(uint16_t *pixels, uint16_t vcount)
     memset(scanline.spriteLayers, 0, sizeof(scanline.spriteLayers));
     memset(scanline.prismLayers, 0, sizeof(scanline.prismLayers));
     memset(scanline.prismBg, 0, sizeof(scanline.prismBg));
+    memset(scanline.prismBgNear, 0, sizeof(scanline.prismBgNear));
     memset(scanline.prioritySortedBgsCount, 0, sizeof(scanline.prioritySortedBgsCount));
     uint8_t *prismRow = vcount < DISPLAY_HEIGHT ? gPrismFrame.mask[vcount] : NULL; // Project Prism
     if (prismRow != NULL)
@@ -785,7 +812,7 @@ static void DrawScanline(uint16_t *pixels, uint16_t vcount)
                 uint16_t bgvoffs = *(uint16_t *)(REG_ADDR_BG0VOFS + bgnum * 4);
                 
                 RenderBGScanline(bgnum, scanline.bgcnts[bgnum], bghoffs, bgvoffs, vcount, scanline.layers[bgnum],
-                                 scanline.prismBg[bgnum]);
+                                 scanline.prismBg[bgnum], scanline.prismBgNear[bgnum]);
             }
         }
         
@@ -806,7 +833,7 @@ static void DrawScanline(uint16_t *pixels, uint16_t vcount)
                 uint16_t bgvoffs = *(uint16_t *)(REG_ADDR_BG0VOFS + bgnum * 4);
                 
                 RenderBGScanline(bgnum, scanline.bgcnts[bgnum], bghoffs, bgvoffs, vcount, scanline.layers[bgnum],
-                                 scanline.prismBg[bgnum]);
+                                 scanline.prismBg[bgnum], scanline.prismBgNear[bgnum]);
             }
         }
         break;
@@ -896,6 +923,7 @@ static void DrawScanline(uint16_t *pixels, uint16_t vcount)
             {
                 uint16_t *src = scanline.layers[bgnum];
                 const uint8_t *prismBgRow = scanline.prismBg[bgnum];
+                const uint8_t *prismBgNearRow = scanline.prismBgNear[bgnum];
                 //copy all pixels to framebuffer 
                 for (xpos = 0; xpos < DISPLAY_WIDTH; xpos++)
                 {
@@ -927,6 +955,16 @@ static void DrawScanline(uint16_t *pixels, uint16_t vcount)
                             pb->prio = prnum, pb->pal = gPrismBgPal[bgnum];
                             pb->m[0] = pb->m[3] = 0x100, pb->m[1] = pb->m[2] = 0;
                         }
+                        continue;
+                    }
+                    // (round the copy: where this BG shows nothing here - see-through, or hidden by a window - the
+                    // picture may show, in front of what is behind; the game's own copy was no bigger than its box)
+                    if (prismBgNearRow[xpos] != 0 && prismRow != NULL
+                     && (!getAlphaBit(color) || (windowsEnabled && !(scanline.winMask[xpos] & (1 << bgnum)))))
+                    {
+                        prismRow[xpos] = prismBgNearRow[xpos];
+                        gPrismFrame.any = TRUE;
+                        gPrismFrame.fxOn[prismBgNearRow[xpos] - 1]++;
                         continue;
                     }
                     if (!getAlphaBit(color))

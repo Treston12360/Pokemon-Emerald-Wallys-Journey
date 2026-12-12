@@ -1004,3 +1004,15 @@ test plans and notes, unsaved code changes. Start with its README.md.
   object, no map script) - Prism on: brawlzilla's sprites; off: Emerald's Maniac. Trainer Hill has one: Coleman (Collector,
   Variety 2F); no Bug Maniacs.
 - 2026-12-11 20:28 he OK'd both ("good", "looks fine"). Prism Changes 1-9 all done.
+
+## Project Prism - Change 10 (2026-12-11 22:31: battle sprites cut off when a Pokemon moves during a move)
+- Brennan: "whenever battling pokemon, using moves whenever the pokemon moves forward cuts off the sprites ... my idea is
+  the moveset has a box around it or the pokemon sprites when moving forward that box shows over the other pokemon".
+- Found (wild Bulbasaur's Struggle on Zangoose, frames every 2): a move that moves a Pokemon (monbg: Struggle, Tackle,
+  Fury Cutter ...) draws it as a copy on BG1/BG2; its Black-White picture showed only where no other Pokemon's box was in
+  front - and every Pokemon's box reaches PRISM_GROW (56) past its 64x64 for the big pictures, so the foe's box covered
+  Zangoose's right side: cut along that box's edge (Brennan's guess was right). Also the copy's own mask was its 64x64.
+- Fixed: prism_bw.c Prism_DrawOverlay - a BG copy's picture may show inside the boxes of replaced sprites in front, as
+  the sprites' pictures do (WJPC_PRISM_BG_UNDER_BOXES_OLD=1: as before); gba_easy_draw.c - round the copy, as far as a
+  sprite's mask reaches, where its BG shows nothing (see-through or hidden by a window) the picture may show
+  (WJPC_PRISM_BG_BOX=1: the box only). Frames without a copy unchanged pixel for pixel. Review "Project Prism - Change 10".

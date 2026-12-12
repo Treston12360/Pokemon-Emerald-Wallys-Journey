@@ -1291,9 +1291,10 @@ void VoxelTree_EmitBorder(VoxelBuilder *builder, int x0, int y0, int x1, int y1)
                     {
                         bool ok = part == 0;
                         for (int k = 1; k < 4 && ok; k++)
-                            ok = VoxelTree_Part(art->secondaryTileset, metatileId + (k & 1) + (k >> 1) * 8) == k
-                              && VoxelWorld_GetInstanceAt(x + (k & 1), y + (k >> 1)) == NULL; /* (never over a map's
-                                 * cells: the map draws its own trees there - Change 3, "the trees are doubled") */
+                            ok = VoxelTree_Part(art->secondaryTileset, metatileId + (k & 1) + (k >> 1) * 8) == k;
+                        /* (its last row's trees, over Route 116's first row, too: the map's trees there are a row
+                         * further on, as Route 115's own over Rustboro's - left out, a lane of bare ground ran along
+                         * the forest's foot: Change 4, "this gap needs filled better") */
                         if (!ok)
                             continue;
                         cutWhole = true;
@@ -1482,6 +1483,16 @@ void VoxelTree_EmitBorder(VoxelBuilder *builder, int x0, int y0, int x1, int y1)
                 if (sBeltNoGround && part >= 0 && part <= 3 && VoxelMesh_R115EastWood(x, y)
                  && getenv("WJPC_R115_TREES_NO_TRUNKS") == NULL)
                     sBeltNoGround = false;
+                /* Project QA (Change 4, red boxes: "these are too high", "some trees are sitting higher and also on
+                 * top or meshed together"): the forest past Route 115's east edge stands on its one flat floor (0) -
+                 * its trees were raised with the floor round them where it climbs to Route 114 (its first rows) and
+                 * along the old woods' edge. WJPC_R115_EAST_RAMP=1: as before. */
+                if (VoxelMesh_R115EastWood(x, y) && !ledge && getenv("WJPC_R115_EAST_RAMP") == NULL
+                 && getenv("WJPC_R115_YELLOW_WOODS") == NULL)
+                {
+                    builder->lift = -builder->base;
+                    builder->shift = -builder->base;
+                }
                 if (getenv("WJPC_TREE_DUMP") != NULL)
                     fprintf(stderr, "BELTLEVEL %d %d part %d lift %.3f shift %.3f base %.3f%s\n", x, y, part,
                             builder->lift, builder->shift, builder->base, mapHalf ? " maphalf" : "");

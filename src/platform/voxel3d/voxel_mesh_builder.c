@@ -2208,11 +2208,14 @@ static bool R115EastFlatPoint(int vx, int vy)
             continue;
         if (!(vx > m->originX + m->width && vy - m->originY >= 45 && vy - m->originY <= 80))
             return false;
-        /* (not a corner of the mountain's cells: its own sea and face stand there) */
-        for (int k = 0; k < 4; ++k)
-            if (R115EastMountainAt(vx - 1 + (k & 1), vy - 1 + (k >> 1)))
-                return false;
-        return true;
+        /* (not inside the mountain: its own sea and face stand there; at its foot, the forest's floor - Change 4,
+         * "fix this corner": by its east end the ground sloped up from the sea in a slanted plate) */
+        {
+            int under = 0;
+            for (int k = 0; k < 4; ++k)
+                under += R115EastMountainAt(vx - 1 + (k & 1), vy - 1 + (k >> 1));
+            return under < 4;
+        }
     }
     return false;
 }
@@ -2456,6 +2459,38 @@ static int SPClip(const float in[][2], int n, int axis, float v, float sign, flo
     return m;
 }
 
+/* (px, pz) inside the outline pts[0..n) */
+static bool SPInside(const float (*pts)[2], int n, float px, float pz)
+{
+    bool in = false;
+
+    for (int i = 0, j = n - 1; i < n; j = i++)
+        if ((pts[i][1] > pz) != (pts[j][1] > pz)
+         && px < (pts[j][0] - pts[i][0]) * (pz - pts[i][1]) / (pts[j][1] - pts[i][1]) + pts[i][0])
+            in = !in;
+    return in;
+}
+
+/* a cell of the rock's step t (jagged: each cell's edge a little in or out, as the island's rock steps unevenly - its
+ * own hash, the same every build), only on the step under it */
+static bool SPRockStep(const VoxelMapInstance *inst, int t, int cx, int cz, int cx0, int cx1, int cz0, int cz1)
+{
+    float pts[4 * SP_ARC + 8][2];
+
+    if (cx < cx0 || cx >= cx1 || cz < cz0 || cz >= cz1)
+        return false;
+    for (int k = 0; k <= t; ++k)
+    {
+        unsigned hsh = (unsigned)(cx * 73856093) ^ (unsigned)(cz * 19349663) ^ (unsigned)(k * 83492791);
+        float jit = ((float)((hsh >> 8) % 1000u) / 1000.0f - 0.5f) * 1.3f;
+        int n = SPRockOutline(inst, (float)k + jit, pts);
+
+        if (!SPInside((const float (*)[2])pts, n, (float)cx + 0.5f, (float)cz + 0.5f))
+            return false;
+    }
+    return true;
+}
+
 static void EmitSkyPillarRock(VoxelBuilder *b, const VoxelMapInstance *inst, int x, int y)
 {
     float top[4 * SP_ARC + 8][2], rim[4 * SP_ARC + 8][2], cell[64][2], tmp[64][2];
@@ -2481,6 +2516,55 @@ static void EmitSkyPillarRock(VoxelBuilder *b, const VoxelMapInstance *inst, int
         return;
     lighting = b->lighting;
     b->lighting = false;
+    /* (Change 4: "make all around the rock jagged like the mountain above" - the island's rock is whole cells, its
+     * edges stepping cell by cell: each step of the rock is the cells whose middles its rounded outline holds, a block
+     * each, a wall of the face tile where its neighbour on that step is not rock. WJPC_SP_ROCK_ROUND=1: rounded) */
+    if (getenv("WJPC_SP_ROCK_ROUND") == NULL)
+    {
+        const int cx0 = inst->originX + SP_ROCK_X0, cx1 = inst->originX + SP_ROCK_X1;
+        const int cz0 = inst->originY + inst->height - 1, cz1 = inst->originY + inst->height + (int)SP_ROCK_LEN;
+
+        for (int t = 0; t < tiers; ++t)
+        {
+            const float h = (float)t, foot = t == 0 ? SP_ROCK_FOOT : h - 1.0f;
+#define SP_IN(cx, cz) SPRockStep(inst, t, cx, cz, cx0, cx1, cz0, cz1)
+            for (int cz = cz0; cz < cz1; ++cz)
+                for (int cx = cx0; cx < cx1; ++cx)
+                {
+                    float x0 = (float)cx, x1 = x0 + 1.0f, z0 = (float)cz + h, z1 = z0 + 1.0f;
+
+                    if (!SP_IN(cx, cz))
+                        continue;
+                    VoxelBuilder_Quad(b, &(VoxelVertex){ x0, h, z0, tu0, tv0, SHADE_TOP },
+                                      &(VoxelVertex){ x1, h, z0, tu1, tv0, SHADE_TOP },
+                                      &(VoxelVertex){ x1, h, z1, tu1, tv1, SHADE_TOP },
+                                      &(VoxelVertex){ x0, h, z1, tu0, tv1, SHADE_TOP });
+                    if (!SP_IN(cx, cz + 1))   /* south */
+                        VoxelBuilder_Quad(b, &(VoxelVertex){ x0, h, z1, fu0, fv0, SHADE_SOUTH },
+                                          &(VoxelVertex){ x1, h, z1, fu1, fv0, SHADE_SOUTH },
+                                          &(VoxelVertex){ x1, foot, z1, fu1, fv1, SHADE_SOUTH },
+                                          &(VoxelVertex){ x0, foot, z1, fu0, fv1, SHADE_SOUTH });
+                    if (!SP_IN(cx, cz - 1))   /* north */
+                        VoxelBuilder_Quad(b, &(VoxelVertex){ x1, h, z0, fu0, fv0, SHADE_NORTH },
+                                          &(VoxelVertex){ x0, h, z0, fu1, fv0, SHADE_NORTH },
+                                          &(VoxelVertex){ x0, foot, z0, fu1, fv1, SHADE_NORTH },
+                                          &(VoxelVertex){ x1, foot, z0, fu0, fv1, SHADE_NORTH });
+                    if (!SP_IN(cx - 1, cz))   /* west */
+                        VoxelBuilder_Quad(b, &(VoxelVertex){ x0, h, z0, fu0, fv0, SHADE_WEST },
+                                          &(VoxelVertex){ x0, h, z1, fu1, fv0, SHADE_WEST },
+                                          &(VoxelVertex){ x0, foot, z1, fu1, fv1, SHADE_WEST },
+                                          &(VoxelVertex){ x0, foot, z0, fu0, fv1, SHADE_WEST });
+                    if (!SP_IN(cx + 1, cz))   /* east */
+                        VoxelBuilder_Quad(b, &(VoxelVertex){ x1, h, z1, fu0, fv0, SHADE_EAST },
+                                          &(VoxelVertex){ x1, h, z0, fu1, fv0, SHADE_EAST },
+                                          &(VoxelVertex){ x1, foot, z0, fu1, fv1, SHADE_EAST },
+                                          &(VoxelVertex){ x1, foot, z1, fu0, fv1, SHADE_EAST });
+                }
+#undef SP_IN
+        }
+        b->lighting = lighting;
+        return;
+    }
     for (int t = 0; t < tiers; ++t)
     {
         const float h = (float)t, in = (float)t, foot = t == 0 ? SP_ROCK_FOOT : h - 1.0f;
