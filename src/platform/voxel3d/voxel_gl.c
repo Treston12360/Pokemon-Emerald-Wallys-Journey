@@ -3555,6 +3555,9 @@ static void BattleZoomBlur(int w, int h);
 // For sdl2.c's stall log (WallysJourney_stalls.txt, POL-11/14/15): where the last 3D frame's time went, and how
 // much is loaded.
 double gVoxel3DMapMs, gVoxel3DBeltMs, gVoxel3DDrawMs;
+/* test aid (QA batches, Brennan 2026-12-12 13:36 "ensure the backgrounds are loaded"): maps still to be built or
+ * laid again, and the belt still being built, on the last drawn frame - sdl2.c's winshot draws until both are 0 */
+int gVoxel3DUnsettled;
 unsigned gVoxel3DMeshes, gVoxel3DPages, gVoxel3DBeltLayers, gVoxel3DBeltFlushes;
 static Uint64 sStallDrawStart;
 
@@ -5101,6 +5104,7 @@ bool Voxel3D_Render(unsigned colorTexture, int w, int h)
                 order[j] = i;
             }
         }
+        int unsettled = 0;
         for (unsigned oi = 0; oi < count; oi++)
         {
             unsigned i = order[oi];
@@ -5112,6 +5116,8 @@ bool Voxel3D_Render(unsigned colorTexture, int w, int h)
             bool stale = m == NULL || m->signature != sig || m->lift != inst->lift || atlas == NULL
                       || m->atlas != atlas || !MeshAtlasOk(m)
                       || m->atlasGen != atlas->gen || atlas->grow; // (POL-15: laid again once it has grown)
+            if (stale && !(i > 0 && inst->indoor))
+                unsettled++;
 
             if (BuildIsFor(&sBackBuild, inst))
             {
@@ -5211,6 +5217,7 @@ bool Voxel3D_Render(unsigned colorTexture, int w, int h)
             if (i > 0 && !inst->indoor)
                 MapLateNote(inst, m);
         }
+        gVoxel3DUnsettled = unsettled;
         if (backInst == NULL)
             sBackBuild.active = false; // its map left the view or moved: dropped (the worker's, when it is done)
         else if (threaded ? !workerBusy : BuildSteps(&sBackBuild, backInst, deadline))
@@ -5594,6 +5601,8 @@ bool Voxel3D_Render(unsigned colorTexture, int w, int h)
                     }
                 }
             }
+            if (sBeltWarpPending || sBeltWantX != 0x7FFFFFFF || sBeltRedo || full)
+                gVoxel3DUnsettled++;
             double ms = (SDL_GetPerformanceCounter() - t0) * 1000.0 / SDL_GetPerformanceFrequency();
             if (ms > 0.5)
                 Voxel3D_Log("[3D] belt %s %.1f ms, %u pieces (map layout %d)", full ? "full" : "step", ms, sBeltBuilt,

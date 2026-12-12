@@ -2338,6 +2338,24 @@ int main(int argc, char **argv)
                         vacc = v3d = 0.0;
                     }
                 }
+                /* (test aid WJPC_WINSHOT_SETTLE=N, QA batches - Brennan 2026-12-12 13:36: "ensure the backgrounds are
+                 * loaded so there are no blue sky in backgrounds just because it wasnt loaded in on your end"): a test
+                 * run draws only the frames it pictures, and the maps next door are built one a drawn frame, so a
+                 * picture right after a warp could show sky where one belongs. Before the picture, the frame is drawn
+                 * again (the game held) until no map and no part of the belt is left to build - at most N times. */
+                if (sTestWinShot[0] != '\0' && getenv("WJPC_WINSHOT_SETTLE") != NULL)
+                {
+                    extern int gVoxel3DUnsettled;
+                    int left = atoi(getenv("WJPC_WINSHOT_SETTLE")), drawn = 0;
+                    while (gVoxel3DUnsettled > 0 && drawn < left)
+                    {
+                        VDraw(sdlTexture);
+                        drawn++;
+                    }
+                    if (drawn > 0)
+                        fprintf(stderr, "winshot %s: drawn %d more frames to settle (%d left)\n", sTestWinShot, drawn,
+                                gVoxel3DUnsettled);
+                }
                 if (sTestWinShot[0] != '\0')
                 {
                     int ww, wh;
