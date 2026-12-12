@@ -2033,6 +2033,149 @@ static bool EmitPyramidSky(VoxelBuilder *b, const VoxelMapInstance *inst, int x,
     return true;
 }
 
+/*
+ * Project QA E4 (Brennan 2026-12-11, Project QA - Change 1 question 3 "A": "The mountain carried on past the edge, as
+ * high as it is, with the same full trees, ending at the sea"). Route 115 (layout 31): past its east edge, south of
+ * Route 114, its border is the sea - the mountain at the edge (rows 40-50) ended in a wall down to the water. Each of
+ * those rows now goes on east, as high as the edge's east side stands: a cell as the edge cell, its heights those of
+ * the edge cell's east side all across (the plateau at 96 px, its faces down to 80 and 64 and the long face to the
+ * forest floor - each a face as the map draws them, one level a row), drawn with the map's own plateau, cliff-top and
+ * face tiles; out as far as the sea goes (Route 114's woods further east are left as they are), at most
+ * R115_EAST_REACH cells, then the cells' east side stands down to the sea. The forest's rows (51-79) go on as edge
+ * fills (tools/voxel3ds/route115_east_relief.py: the map's own trees, in line). WJPC_R115_EAST_OLD=1: as before.
+ */
+#define R115_LAYOUT 31
+#define R115_EAST_REACH 8
+#define R115_EAST_FIRST 40
+#define R115_EAST_LAST 50
+
+static bool BorderWaterLevel(int x, int y, float *level, float *shift);
+
+/* a belt cell under the carried-on mountain (its rows past the east edge, as far as it can reach): no ledge tree is
+ * scattered there (VoxelMesh_LedgeTree) - the fill's ground under its face is the forest's floor only */
+static bool R115EastCovers(int x, int y)
+{
+    static int sOld = -1;
+
+    if (sOld < 0)
+        sOld = getenv("WJPC_R115_EAST_OLD") != NULL;
+    if (sOld)
+        return false;
+    for (unsigned i = 0; i < VoxelWorld_InstanceCount(); ++i)
+    {
+        const VoxelMapInstance *m = VoxelWorld_Instance(i);
+        int lx, ly;
+
+        if (m == NULL || m->layout == NULL || m->layoutId != R115_LAYOUT)
+            continue;
+        lx = x - m->originX - m->width;
+        ly = y - m->originY;
+        return lx >= 0 && lx < R115_EAST_REACH && ly >= R115_EAST_FIRST && ly <= R115_EAST_LAST;
+    }
+    return false;
+}
+
+static int R115EastMetatile(int ly, int wx)
+{
+    switch (ly)
+    {
+    case 40: case 41: return 0x241;                 /* the plateau */
+    case 42: case 44: case 46: return 0x23C;        /* a level row over a face: the cliff's top */
+    case 50: return (wx & 1) ? 0x2D6 : 0x2D7;       /* the face's foot (2D7 on even columns, as the map) */
+    default: return 0x264;                          /* a face */
+    }
+}
+
+static void EmitR115East(VoxelBuilder *b, const VoxelMapInstance *inst, int x, int y)
+{
+    static int sOld = -1;
+    int ly = y - inst->originY, reach = 0, m;
+    const int16_t *g, *s;
+    int16_t g2[VOXEL_RELIEF_SIDE * VOXEL_RELIEF_SIDE], s2[VOXEL_RELIEF_SIDE * VOXEL_RELIEF_SIDE];
+    float u0, v0, u1, v1, wl, ws, fu0, fv0, fu1, fv1;
+    bool lighting;
+
+    if (sOld < 0)
+        sOld = getenv("WJPC_R115_EAST_OLD") != NULL;
+    if (sOld || inst->layoutId != R115_LAYOUT || x != inst->originX + inst->width - 1
+     || ly < R115_EAST_FIRST || ly > R115_EAST_LAST)
+        return;
+    g = VoxelRelief_Cell(inst, x, y);
+    s = VoxelRelief_Depth(inst, x, y);
+    if (g == NULL || s == NULL)
+        return;
+    for (int c = 0; c < VOXEL_RELIEF_SIDE; ++c)
+        for (int a = 0; a < VOXEL_RELIEF_SIDE; ++a)
+        {
+            g2[c * VOXEL_RELIEF_SIDE + a] = g[c * VOXEL_RELIEF_SIDE + VOXEL_RELIEF_SIDE - 1];
+            s2[c * VOXEL_RELIEF_SIDE + a] = s[c * VOXEL_RELIEF_SIDE + VOXEL_RELIEF_SIDE - 1];
+        }
+    /* out over the sea only (the foot's row, 50, is land - its fill, route115_east_relief.py: as far as the row
+     * over it) */
+    {
+        int wy = ly == R115_EAST_LAST ? y - 1 : y;
+
+        while (reach < R115_EAST_REACH && VoxelWorld_GetInstanceAt(x + reach + 1, wy) == NULL
+            && BorderWaterLevel(x + reach + 1, wy, &wl, &ws))
+            ++reach;
+    }
+    if (reach == 0)
+        return;
+    lighting = b->lighting;
+    b->lighting = false;   /* (its neighbours are no map's cells: lit by the shader alone) */
+    for (int k = 1; k <= reach; ++k)
+    {
+        m = R115EastMetatile(ly, x + k - inst->originX);
+        if (MetatileUV(b, m, &u0, &v0, &u1, &v1))
+            EmitReliefUV(b, x + k, y, g2, s2, u0, v0, u1, v1, false, 0, NULL);
+    }
+    /* the face's foot (row 50): a strip of its foot tiles in front of it, a hair over the ground - the sea under the
+     * mountain is laid as far south as the edge is high, and showed there between the forest's first trees */
+    if (ly == R115_EAST_LAST)
+        for (int k = 1; k <= reach; ++k)
+        {
+            float zf = (float)y + 1.0f + s2[VOXEL_RELIEF_SIDE * VOXEL_RELIEF_SIDE - 1] / 16.0f, hf = 1.0f / 32.0f;
+
+            m = R115EastMetatile(ly, x + k - inst->originX);
+            if (MetatileUV(b, m, &u0, &v0, &u1, &v1))
+                VoxelBuilder_Quad(b, &(VoxelVertex){ (float)(x + k), hf, zf, u0, v0 + (v1 - v0) * 0.5f, SHADE_TOP },
+                                  &(VoxelVertex){ (float)(x + k + 1), hf, zf, u1, v0 + (v1 - v0) * 0.5f, SHADE_TOP },
+                                  &(VoxelVertex){ (float)(x + k + 1), hf, zf + 0.75f, u1, v1, SHADE_TOP },
+                                  &(VoxelVertex){ (float)(x + k), hf, zf + 0.75f, u0, v1, SHADE_TOP });
+        }
+    /* the east side, down a level under the ground (the sea's surface is under it), each point as far south as the
+     * cell's are drawn there; the face tile, one tile a level */
+    if (MetatileUV(b, 0x243, &fu0, &fv0, &fu1, &fv1))
+    {
+        const float ex = (float)(x + reach + 1), bot = -1.0f;
+
+        for (int c = 0; c < VOXEL_RELIEF_SIDE - 1; ++c)
+        {
+            int i0 = c * VOXEL_RELIEF_SIDE, i1 = (c + 1) * VOXEL_RELIEF_SIDE;
+            float h0 = g2[i0] / 16.0f, h1 = g2[i1] / 16.0f;
+            float z0 = (float)y + c / 4.0f + s2[i0] / 16.0f, z1 = (float)y + (c + 1) / 4.0f + s2[i1] / 16.0f;
+            float ua = fu0 + (fu1 - fu0) * c / 4.0f, ub = fu0 + (fu1 - fu0) * (c + 1) / 4.0f;
+
+            /* in slices a level tall, from the top down (the tile's rows from its top, as the map's faces) */
+            for (int j = 0; j < 16; ++j)
+            {
+                float t0a = h0 - (float)j, t1a = h1 - (float)j;       /* the slice's top at each end */
+                float b0 = fmaxf(t0a - 1.0f, bot), b1 = fmaxf(t1a - 1.0f, bot);
+
+                if (t0a <= bot && t1a <= bot)
+                    break;
+                t0a = fmaxf(t0a, bot);
+                t1a = fmaxf(t1a, bot);
+                VoxelBuilder_Quad(b, &(VoxelVertex){ ex, t0a, z0, ua, fv0, SHADE_EAST },
+                                  &(VoxelVertex){ ex, t1a, z1, ub, fv0, SHADE_EAST },
+                                  &(VoxelVertex){ ex, b1, z1, ub, fv0 + (fv1 - fv0) * (t1a - b1), SHADE_EAST },
+                                  &(VoxelVertex){ ex, b0, z0, ua, fv0 + (fv1 - fv0) * (t0a - b0), SHADE_EAST });
+            }
+        }
+    }
+    b->lighting = lighting;
+}
+
 static void EmitMuseumProps(VoxelBuilder *b, const VoxelMapInstance *inst, int x, int y)
 {
     const KeyedBox *list = sMuseum2F;
@@ -5087,6 +5230,8 @@ void VoxelMesh_EmitGroundRow(VoxelBuilder *builder, const VoxelMapInstance *inst
         EmitWalkwayRail(builder, inst, x, y);
     for (int x = x0; x < x1; ++x)
         EmitFeeder(builder, inst, x, y);
+    for (int x = x0; x < x1; ++x)
+        EmitR115East(builder, inst, x, y);
     for (int x = x0; x < x1; ++x)
     {
         VoxelVisualShape shape = VoxelMesh_Classify(x, y);
@@ -9330,7 +9475,8 @@ bool VoxelMesh_LedgeTree(int x, int y, float *level, float *shift)
     bool wood = false;
 
     if (!FieldOn() || getenv("WJPC_NO_LEDGE_TREES") != NULL || !BorderAt(x, y)
-     || VoxelWorld_GetInstanceAt(x, y) != NULL || BeltIsTree(x, y) || BorderWaterLevel(x, y, &wl, &ws))
+     || VoxelWorld_GetInstanceAt(x, y) != NULL || BeltIsTree(x, y) || BorderWaterLevel(x, y, &wl, &ws)
+     || R115EastCovers(x, y))
         return false;
     /* (south of Mt. Chimney its scattered ash trees, VoxelWorld_ChimneySouthTree - no General tree among them) */
     const bool chimney = VoxelWorld_ChimneySouth(x, y);

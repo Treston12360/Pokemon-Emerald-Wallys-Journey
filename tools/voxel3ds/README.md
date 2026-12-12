@@ -176,6 +176,9 @@ The standing method (first used on Safari Zone Southeast's east edge):
    =1 old) and the woods past the maps cast light and shade like the map's (voxel_lighting.c, WJPC_BELT_CAST_REACH=0 old).
 5. Check: `--scan` again (0 fixable), pictures before/after at the game's camera of each map changed.
 **Edge fills live in relief.bin: whoever regenerates it must re-run safari_se_relief.py and route123_north_relief.py
-(QA D6: the woods north of Route 123 level with it), skypillar_sea_relief.py (QA E1: one sea level round Sky Pillar), then belt_align.py --fix-all.**
+(QA D6: the woods north of Route 123 level with it), skypillar_sea_relief.py (QA E1: one sea level round Sky Pillar),
+route115_east_relief.py (QA E4, 2026-12-11: Route 115's forest carried on past its east edge, its trees in line, and the
+land under its carried-on mountain - the mountain itself is drawn by voxel_mesh_builder.c EmitR115East), then
+belt_align.py --fix-all.**
 Run 2026-12-01 (--fix-all): Petalburg Woods N, Safari Zone Northeast E, Southern Island (inside) E and N - pictures
 checked. Left by the rule (a row off along the edge): Southern Island W 21-23, E 0-2, S 0,3-4,21-22,25-26.
