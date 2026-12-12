@@ -205,6 +205,7 @@ bool VoxelMesh_LedgeTree(int x, int y, float *level, float *shift); /* POL-46: a
 /* Project QA (Brennan 2026-12-11): no belt tree here - past Route 115's east edge, by Route 114's south side */
 bool VoxelMesh_R115EastBare(int x, int y);
 bool VoxelMesh_R115EastWood(int x, int y);
+bool VoxelMesh_R115EastMountain(int x, int y);
 bool VoxelMesh_WoodFloorMean(int x, int y, int span, float *height, float *south); /* QA: the wood floor under a tree */
 bool VoxelMesh_PlateauTree(int x, int y); /* the left cell of a tree scattered on a flat fill (Route 114's west plateau) */
 bool VoxelMesh_BeltWater(int x, int y); /* a belt cell of water (BorderWaterLevel) */

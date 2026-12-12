@@ -2206,7 +2206,9 @@ static bool R115EastFlatPoint(int vx, int vy)
 
         if (m == NULL || m->layout == NULL || m->layoutId != R115_LAYOUT)
             continue;
-        if (!(vx > m->originX + m->width && vy - m->originY >= 45 && vy - m->originY <= 80))
+        /* (row 80 is Route 116's edge: the floor meets the map there at the map's own height - forced to 0, a step
+         * showed its ground in a light line along the forest's foot: Change 5, "some left over ground") */
+        if (!(vx > m->originX + m->width && vy - m->originY >= 45 && vy - m->originY <= 79))
             return false;
         /* (not inside the mountain: its own sea and face stand there; at its foot, the forest's floor - Change 4,
          * "fix this corner": by its east end the ground sloped up from the sea in a slanted plate) */
@@ -2222,6 +2224,29 @@ static bool R115EastFlatPoint(int vx, int vy)
 
 /* the belt's trees by Route 114's south side, past Route 115's east edge (rows 36-44: the top row of the woods there,
  * on the mountain's shelf - Brennan's red boxes, "remove these trees"): none (voxel_tree.c VoxelTree_EmitBorder) */
+/* how far the carried-on mountain's row `ly` reaches past the edge cell (ex, its world column): out over the sea; the
+ * last two rows one further (the corner showed the sky); and (Change 5, red box by its east end: "this needs to be
+ * mountain texture" - the forest's floor and a pocket of sea showed in the steps between its rows) all its rows as far as its foot
+ * row, one straight east side. WJPC_R115_CORNER_STEPS=1: its rows stepped, as before. */
+static int R115EastReach(int ex, int y, int ly)
+{
+    float wl, ws;
+    int reach = 0, wy = ly == R115_EAST_LAST ? y - 1 : y;
+
+    while (reach < R115_EAST_REACH && VoxelWorld_GetInstanceAt(ex + reach + 1, wy) == NULL
+        && BorderWaterLevel(ex + reach + 1, wy, &wl, &ws))
+        ++reach;
+    if (reach > 0 && ly >= R115_EAST_LAST - 1 && getenv("WJPC_R115_CORNER_OPEN") == NULL)
+        ++reach;
+    if (ly >= R115_EAST_FIRST && ly < R115_EAST_LAST - 1 && getenv("WJPC_R115_CORNER_STEPS") == NULL)
+    {
+        int foot = R115EastReach(ex, y + (R115_EAST_LAST - 1 - ly), R115_EAST_LAST - 1);
+        if (foot > reach)
+            reach = foot;
+    }
+    return reach;
+}
+
 /* (x, y) under the carried-on mountain as EmitR115East reaches it (its rows 40-50, out over the sea) */
 static bool R115EastMountainAt(int x, int y)
 {
@@ -2237,15 +2262,30 @@ static bool R115EastMountainAt(int x, int y)
         ex = m->originX + m->width - 1;
         if (ly < R115_EAST_FIRST || ly > R115_EAST_LAST || x <= ex)
             return false;
-        wy = ly == R115_EAST_LAST ? y - 1 : y;
-        while (reach < R115_EAST_REACH && VoxelWorld_GetInstanceAt(ex + reach + 1, wy) == NULL
-            && BorderWaterLevel(ex + reach + 1, wy, &wl, &ws))
-            ++reach;
-        if (reach > 0 && ly >= R115_EAST_LAST - 1 && getenv("WJPC_R115_CORNER_OPEN") == NULL)
-            ++reach;
+        (void)wy, (void)wl, (void)ws;
+        reach = R115EastReach(ex, y, ly);
         return x <= ex + reach;
     }
     return false;
+}
+
+/* (Change 5, red box by the mountain's east end: "this needs to be mountain texture") the ground right by the
+ * mountain's east side, where no tree stands (the trees there leant over it), drawn with the mountain's own body tile
+ * (264), so it reads as the mountain's foot. WJPC_R115_FOOT_GROUND=1: the ground, as before. */
+static bool R115EastNearMountain(int x, int y)
+{
+    if (getenv("WJPC_R115_FOOT_GROUND") != NULL || !R115EastArea(x, y, 36, 50) || R115EastMountainAt(x, y))
+        return false;
+    for (int dy = 0; dy <= 4; ++dy)
+        for (int dx = -2; dx <= 0; ++dx)
+            if (R115EastMountainAt(x + dx, y + dy))
+                return true;
+    return false;
+}
+
+bool VoxelMesh_R115EastMountain(int x, int y)
+{
+    return R115EastMountainAt(x, y);
 }
 
 bool VoxelMesh_R115EastBare(int x, int y)
@@ -2258,8 +2298,10 @@ bool VoxelMesh_R115EastBare(int x, int y)
     {
         int ox = x - ((x & 1) == 0), oy = y - ((y & 1) == 0);   /* (its tree's top-left: odd x, odd y) */
 
+        /* (Change 5, red box: "check this back spot seems to be either tree or leaves under the mountain?" - a tree
+         * right beside its east side leant its crown over the mountain: none there either) */
         for (int dy = 0; dy <= 4; ++dy)
-            for (int dx = 0; dx <= 1; ++dx)
+            for (int dx = -1; dx <= 1; ++dx)
                 if (R115EastMountainAt(ox + dx, oy + dy))
                     return true;
     }
@@ -2312,18 +2354,11 @@ static void EmitR115East(VoxelBuilder *b, const VoxelMapInstance *inst, int x, i
         }
     /* out over the sea only (the foot's row, 50, is land - its fill, route115_east_relief.py: as far as the row
      * over it) */
-    {
-        int wy = ly == R115_EAST_LAST ? y - 1 : y;
-
-        while (reach < R115_EAST_REACH && VoxelWorld_GetInstanceAt(x + reach + 1, wy) == NULL
-            && BorderWaterLevel(x + reach + 1, wy, &wl, &ws))
-            ++reach;
-        /* (Project QA - Change 2, the bay filled with forest: the last two rows one cell further, over the belt's
-         * wood beside the sea - the corner where the mountain, the forest and that wood meet showed the sky) */
-        if (reach > 0 && ly >= R115_EAST_LAST - 1 && VoxelWorld_GetInstanceAt(x + reach + 1, wy) == NULL
-         && getenv("WJPC_R115_CORNER_OPEN") == NULL)
-            ++reach;
-    }
+    /* (Project QA - Change 2, the bay filled with forest: the last two rows one cell further, over the belt's wood
+     * beside the sea - the corner where the mountain, the forest and that wood meet showed the sky; Change 5: its
+     * rows from 45 as far as its foot - R115EastReach) */
+    reach = R115EastReach(x, y, ly);
+    (void)wl, (void)ws;
     if (reach == 0)
         return;
     lighting = b->lighting;
@@ -2350,7 +2385,9 @@ static void EmitR115East(VoxelBuilder *b, const VoxelMapInstance *inst, int x, i
         }
     /* the east side, down a level under the ground (the sea's surface is under it), each point as far south as the
      * cell's are drawn there; the face tile, one tile a level */
-    if (MetatileUV(b, 0x243, &fu0, &fv0, &fu1, &fv1))
+    /* (Change 5, red box by its east end: "this needs to be mountain texture" - the east side was the cliff-top
+     * tile 243, a light ground face: now the mountain's own face tile, as its faces south; WJPC_R115_EAST_SIDE_243=1) */
+    if (MetatileUV(b, getenv("WJPC_R115_EAST_SIDE_243") ? 0x243 : 0x23C, &fu0, &fv0, &fu1, &fv1))
     {
         const float ex = (float)(x + reach + 1), bot = -1.0f;
 
@@ -2514,6 +2551,73 @@ static void EmitSkyPillarRock(VoxelBuilder *b, const VoxelMapInstance *inst, int
     if (!MetatileUV(b, 0x071, &tu0, &tv0, &tu1, &tv1)
      || face < 0 || !MetatileUV(b, face, &fu0, &fv0, &fu1, &fv1))
         return;
+    /* (Change 5, red boxes: "look into how the game code codes rocks for mountains, so you can make the rock the same
+     * way the base game has its own mountains" / "use these edges for reference") the island's rock is its relief:
+     * each cell a 5x5 height grid laid with its own drawing - flat tops (071) a level up, and every drop of a level a
+     * one-cell slope down to the next (the sea one under the rim): its west sides 073, east 075, south faces a9,
+     * the corners 07b/07d/089/074. The rock is laid the same way: its steps (SPRockStep, jagged) give each cell a level,
+     * each corner the lowest of the cells round it, each cell's grid the slope between its corners and the drawing that
+     * slope has on the island; every point stands as far south as it is high, as the island's. WJPC_SP_ROCK_BLOCKS=1:
+     * blocks with upright sides, as Change 4. */
+    if (getenv("WJPC_SP_ROCK_BLOCKS") == NULL && getenv("WJPC_SP_ROCK_ROUND") == NULL)
+    {
+        const int cx0 = inst->originX + SP_ROCK_X0, cx1 = inst->originX + SP_ROCK_X1;
+        const int cz0 = inst->originY + inst->height - 1, cz1 = inst->originY + inst->height + (int)SP_ROCK_LEN;
+        enum { GW = SP_ROCK_X1 - SP_ROCK_X0 + 2, GH = (int)SP_ROCK_LEN + 3 };
+        int lev[GH][GW];   /* (cells cx0-1 .. cx1, cz0-1 .. cz1; -16 the sea) */
+
+        for (int j = 0; j < GH; ++j)
+            for (int i = 0; i < GW; ++i)
+            {
+                int cx = cx0 - 1 + i, cz = cz0 - 1 + j, l = -16;
+
+                for (int t = 0; t < tiers; ++t)
+                    if (SPRockStep(inst, t, cx, cz, cx0, cx1, cz0, cz1))
+                        l = t * 16;
+                lev[j][i] = l;
+            }
+        for (int j = 1; j < GH - 1; ++j)
+            for (int i = 1; i < GW - 1; ++i)
+            {
+                int16_t g[VOXEL_RELIEF_SIDE * VOXEL_RELIEF_SIDE];
+                int c[4];   /* corners NW, NE, SW, SE: the lowest of the four cells round each */
+                float dxs, dzs, u0, v0, u1, v1;
+                int m;
+
+                if (lev[j][i] < 0)
+                    continue;
+                for (int k = 0; k < 4; ++k)
+                {
+                    int ci = i + (k & 1), cj = j + (k >> 1), lo = 1 << 20;
+                    for (int q = 0; q < 4; ++q)
+                    {
+                        int v = lev[cj - 1 + (q >> 1)][ci - 1 + (q & 1)];
+                        lo = v < lo ? v : lo;
+                    }
+                    c[k] = lo;
+                }
+                for (int r = 0; r < VOXEL_RELIEF_SIDE; ++r)
+                    for (int a = 0; a < VOXEL_RELIEF_SIDE; ++a)
+                    {
+                        float fx = a / (float)(VOXEL_RELIEF_SIDE - 1), fz = r / (float)(VOXEL_RELIEF_SIDE - 1);
+                        float top = c[0] + (c[1] - c[0]) * fx, bot = c[2] + (c[3] - c[2]) * fx;
+                        g[r * VOXEL_RELIEF_SIDE + a] = (int16_t)lroundf(top + (bot - top) * fz);
+                    }
+                dxs = (float)(c[1] + c[3] - c[0] - c[2]);
+                dzs = (float)(c[2] + c[3] - c[0] - c[1]);
+                m = dxs == 0 && dzs == 0 ? 0x071
+                  : dzs < 0 && dxs > 0 ? 0x07B
+                  : dzs < 0 && dxs < 0 ? 0x07D
+                  : dzs < 0 ? 0x0A9
+                  : dxs > 0 && dzs > 0 ? 0x089
+                  : dxs < 0 && dzs > 0 ? 0x074
+                  : dxs > 0 ? 0x073
+                  : dxs < 0 ? 0x075 : 0x071;
+                if (MetatileUV(b, m, &u0, &v0, &u1, &v1))
+                    EmitReliefUV(b, cx0 - 1 + i, cz0 - 1 + j, g, g, u0, v0, u1, v1, false, 0, NULL);
+            }
+        return;
+    }
     lighting = b->lighting;
     b->lighting = false;
     /* (Change 4: "make all around the rock jagged like the mountain above" - the island's rock is whole cells, its
@@ -2523,6 +2627,20 @@ static void EmitSkyPillarRock(VoxelBuilder *b, const VoxelMapInstance *inst, int
     {
         const int cx0 = inst->originX + SP_ROCK_X0, cx1 = inst->originX + SP_ROCK_X1;
         const int cz0 = inst->originY + inst->height - 1, cz1 = inst->originY + inst->height + (int)SP_ROCK_LEN;
+        /* (Change 5: "look into how the game code codes rocks for mountains ... use these edges for reference" - the
+         * island's own rock: a step's west side its slope tile 073, its east side 075, its south side the dark face
+         * a9, each a level of the tile; the tops its rock 071. WJPC_SP_ROCK_ONE_FACE=1: the one face tile all round) */
+        float wu0 = fu0, wv0 = fv0, wu1 = fu1, wv1 = fv1, eu0 = fu0, ev0 = fv0, eu1 = fu1, ev1 = fv1;
+        float su0 = fu0, sv0 = fv0, su1 = fu1, sv1 = fv1;
+        if (getenv("WJPC_SP_ROCK_ONE_FACE") == NULL)
+        {
+            if (!MetatileUV(b, 0x073, &wu0, &wv0, &wu1, &wv1))
+                wu0 = fu0, wv0 = fv0, wu1 = fu1, wv1 = fv1;
+            if (!MetatileUV(b, 0x075, &eu0, &ev0, &eu1, &ev1))
+                eu0 = fu0, ev0 = fv0, eu1 = fu1, ev1 = fv1;
+            if (!MetatileUV(b, 0x0A9, &su0, &sv0, &su1, &sv1))
+                su0 = fu0, sv0 = fv0, su1 = fu1, sv1 = fv1;
+        }
 
         for (int t = 0; t < tiers; ++t)
         {
@@ -2540,25 +2658,25 @@ static void EmitSkyPillarRock(VoxelBuilder *b, const VoxelMapInstance *inst, int
                                       &(VoxelVertex){ x1, h, z1, tu1, tv1, SHADE_TOP },
                                       &(VoxelVertex){ x0, h, z1, tu0, tv1, SHADE_TOP });
                     if (!SP_IN(cx, cz + 1))   /* south */
-                        VoxelBuilder_Quad(b, &(VoxelVertex){ x0, h, z1, fu0, fv0, SHADE_SOUTH },
-                                          &(VoxelVertex){ x1, h, z1, fu1, fv0, SHADE_SOUTH },
-                                          &(VoxelVertex){ x1, foot, z1, fu1, fv1, SHADE_SOUTH },
-                                          &(VoxelVertex){ x0, foot, z1, fu0, fv1, SHADE_SOUTH });
+                        VoxelBuilder_Quad(b, &(VoxelVertex){ x0, h, z1, su0, sv0, SHADE_SOUTH },
+                                          &(VoxelVertex){ x1, h, z1, su1, sv0, SHADE_SOUTH },
+                                          &(VoxelVertex){ x1, foot, z1, su1, sv1, SHADE_SOUTH },
+                                          &(VoxelVertex){ x0, foot, z1, su0, sv1, SHADE_SOUTH });
                     if (!SP_IN(cx, cz - 1))   /* north */
                         VoxelBuilder_Quad(b, &(VoxelVertex){ x1, h, z0, fu0, fv0, SHADE_NORTH },
                                           &(VoxelVertex){ x0, h, z0, fu1, fv0, SHADE_NORTH },
                                           &(VoxelVertex){ x0, foot, z0, fu1, fv1, SHADE_NORTH },
                                           &(VoxelVertex){ x1, foot, z0, fu0, fv1, SHADE_NORTH });
                     if (!SP_IN(cx - 1, cz))   /* west */
-                        VoxelBuilder_Quad(b, &(VoxelVertex){ x0, h, z0, fu0, fv0, SHADE_WEST },
-                                          &(VoxelVertex){ x0, h, z1, fu1, fv0, SHADE_WEST },
-                                          &(VoxelVertex){ x0, foot, z1, fu1, fv1, SHADE_WEST },
-                                          &(VoxelVertex){ x0, foot, z0, fu0, fv1, SHADE_WEST });
+                        VoxelBuilder_Quad(b, &(VoxelVertex){ x0, h, z0, wu0, wv0, SHADE_WEST },
+                                          &(VoxelVertex){ x0, h, z1, wu1, wv0, SHADE_WEST },
+                                          &(VoxelVertex){ x0, foot, z1, wu1, wv1, SHADE_WEST },
+                                          &(VoxelVertex){ x0, foot, z0, wu0, wv1, SHADE_WEST });
                     if (!SP_IN(cx + 1, cz))   /* east */
-                        VoxelBuilder_Quad(b, &(VoxelVertex){ x1, h, z1, fu0, fv0, SHADE_EAST },
-                                          &(VoxelVertex){ x1, h, z0, fu1, fv0, SHADE_EAST },
-                                          &(VoxelVertex){ x1, foot, z0, fu1, fv1, SHADE_EAST },
-                                          &(VoxelVertex){ x1, foot, z1, fu0, fv1, SHADE_EAST });
+                        VoxelBuilder_Quad(b, &(VoxelVertex){ x1, h, z1, eu0, ev0, SHADE_EAST },
+                                          &(VoxelVertex){ x1, h, z0, eu1, ev0, SHADE_EAST },
+                                          &(VoxelVertex){ x1, foot, z0, eu1, ev1, SHADE_EAST },
+                                          &(VoxelVertex){ x1, foot, z1, eu0, ev1, SHADE_EAST });
                 }
 #undef SP_IN
         }
@@ -9185,6 +9303,8 @@ static int WoodFloorTile(int x, int y)
     static int sGrass = -1;
     if (sGrass < 0)
         sGrass = getenv("WJPC_WOOD_FLOOR_GRASS") != NULL;
+    if (R115EastNearMountain(x, y))
+        return 0x264;
     return sGrass || VoxelMesh_R115EastBare(x, y) || R115EastArea(x, y, 45, 79) ? BeltTreeGround(x, y)
                                                                          : VoxelWorld_BorderMetatile(x, y);
 }
@@ -9247,7 +9367,7 @@ static void EmitFieldCell(VoxelBuilder *b, int x, int y)
     bool wall;
     const float keepBase = b->base, keepLift = b->lift, keepShift = b->shift, keepStretch = b->stretchAdd;
 
-    int top = BeltIsTree(x, y) ? WoodFloorTile(x, y) : BeltMetatileFor(x, y, y);
+    int top = R115EastNearMountain(x, y) ? 0x264 : BeltIsTree(x, y) ? WoodFloorTile(x, y) : BeltMetatileFor(x, y, y);
 
     /* POL-46 (Brennan 2026-11-19 00:12: "use the exact same rocky mountain block/voxel texture and relief as the
      * north-east mountain peak right next to it"): north of a map whose belt is its drawing (Lavaridge), the field

@@ -1016,3 +1016,4 @@ test plans and notes, unsaved code changes. Start with its README.md.
   the sprites' pictures do (WJPC_PRISM_BG_UNDER_BOXES_OLD=1: as before); gba_easy_draw.c - round the copy, as far as a
   sprite's mask reaches, where its BG shows nothing (see-through or hidden by a window) the picture may show
   (WJPC_PRISM_BG_BOX=1: the box only). Frames without a copy unchanged pixel for pixel. Review "Project Prism - Change 10".
+- 2026-12-12 00:35 Brennan on the review: "good job". Prism Changes 1-10 all done.

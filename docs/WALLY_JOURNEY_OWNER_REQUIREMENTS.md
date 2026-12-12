@@ -2765,5 +2765,11 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   "these are too high", along the forest's foot "this gap needs filled better"; the trunks close-up "fix this corner" (the
   clearing by the mountain's east end), "some trees are sitting higher and also on top or meshed together".
   (Review page "Project QA - Change 5".)
+- 2026-12-12 00:35 "overlook the Project Prism and Project QA reviews": Project Prism - Change 10 f1 "good job"
+  (battle cut-off fix approved; nothing open on Prism). Project QA - Change 5 red boxes: Route 115 (36,72) along the
+  forest's foot "some left over ground"; the corner by the mountain "this needs to be mountain texture", "check this back
+  spot seems to be either tree or leaves under the mountain?"; Sky Pillar "look into how the game code codes rocks for
+  mountains, so you can make the rock the same way the base game has its own mountains", "use these edges for reference
+  when trying to fix the rock in the water." (Review page "Project QA - Change 6".)
 - 2026-12-11 22:31: battle move animations cut off the Pokemon's sprites when one moves forward ("my idea is the moveset
   has a box around it ... but i could be wrong"): look into it and put a review - part of Project Prism.

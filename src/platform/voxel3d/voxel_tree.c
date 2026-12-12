@@ -1310,6 +1310,20 @@ void VoxelTree_EmitBorder(VoxelBuilder *builder, int x0, int y0, int x1, int y1)
                     }
                 }
             }
+            /* Project QA (Change 5, red box: "check this back spot seems to be either tree or leaves under the
+             * mountain?"): a tree of the belt behind or beside the mountain carried on past Route 115's east edge -
+             * under it, or a row or four north of it, or right beside its east side - leant its crown over the
+             * mountain: none there. WJPC_R115_EAST_RAMP=1: as before. */
+            if (part >= 0 && getenv("WJPC_R115_EAST_RAMP") == NULL)
+            {
+                bool near = false;
+                int span = (part <= 3 && !ledge) ? 2 : 1;
+                for (int dy = 0; dy <= 4 && !near; ++dy)
+                    for (int dx = -1; dx <= span && !near; ++dx)
+                        near = VoxelMesh_R115EastMountain(ox + dx, oy + dy);
+                if (near)
+                    continue;
+            }
             if (part >= 0)
             {
                 float callerBase = builder->base;
@@ -1500,6 +1514,11 @@ void VoxelTree_EmitBorder(VoxelBuilder *builder, int x0, int y0, int x1, int y1)
                 EmitMissingRow(builder, NULL, art->secondaryTileset, x, y, part, metatileId, false);
                 for (int k = 1; k < 4 && cutWhole; k++)   /* (a cut tree stood whole: its other three parts) */
                 {
+                    /* (no squares over a map's cells - Route 116's first row: its own ground under its own trees; the
+                     * squares lay a lighter ground there in triangles between the crowns: Change 5, "some left over
+                     * ground") */
+                    if (VoxelWorld_GetInstanceAt(x + (k & 1), y + (k >> 1)) != NULL)
+                        sBeltNoGround = true;
                     EmitCell(builder, NULL, art->secondaryTileset, x + (k & 1), y + (k >> 1), k,
                              metatileId + (k & 1) + (k >> 1) * 8, false);
                     EmitMissingRow(builder, NULL, art->secondaryTileset, x + (k & 1), y + (k >> 1), k,
