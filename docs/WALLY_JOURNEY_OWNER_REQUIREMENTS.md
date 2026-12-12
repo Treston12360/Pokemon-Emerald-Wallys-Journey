@@ -2730,3 +2730,6 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   up for a sprite for him."; q2 (#28) "A" (trScientist_M); q3 (contest rivals Milo, Corbin) "B" - leave them with the
   Emerald sprite; f1 "these all look good, other than number 19, 28 which i think i answered". No red boxes.
   (Review page "Project Prism - Change 6".)
+- 2026-12-11 20:09 "overlook review" (Project Prism - Change 6): q1 (#19) "A" - the Black/White man in the blue shirt;
+  f1 "this is good, is this map kanto? i noticed its not 3D at all?" (Answered on "Project Prism - Change 7": yes, Two
+  Island is Kanto; Kanto in 3D is Project ARIA's K7 (Treston), not built yet.)

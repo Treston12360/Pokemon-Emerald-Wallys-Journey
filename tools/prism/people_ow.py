@@ -853,6 +853,9 @@ TOWNSFOLK = {
     'TownDoctorKanto': ('trDoctor', 'PokeManiacFrlg'),
     # Brennan 2026-12-11 19:54 (Project Prism - Change 5, question 2 "A"): number 28, Two Island's Super Nerd
     'TownScientistM': ('trScientist_M', 'PokeManiacFrlg'),
+    # Brennan 2026-12-11 20:09 (Project Prism - Change 6, question 1 "A"): number 19, Route 116's glasses man - the
+    # Black/White man in a blue shirt from Barubary's Black/White sheet (BWF block 288,160; set after the loop below)
+    'TownBlueShirtMan': (None, 'Maniac'),
 }
 TOWNSFOLK_AT = [   # (number on the Change 4 page, map folder, event script, Prism person)
     (1, 'BattleFrontier_BattleDomeLobby', 'BattleFrontier_BattleDomeLobby_EventScript_Maniac', 'TownBackersM'),
@@ -873,6 +876,7 @@ TOWNSFOLK_AT = [   # (number on the Change 4 page, map folder, event script, Pri
     (16, 'MauvilleCity_GameCorner', 'MauvilleCity_GameCorner_EventScript_Maniac', 'TownVeteranM'),
     (17, 'OldaleTown', 'OldaleTown_EventScript_FootprintsMan', 'TownRangerM'),
     (18, 'Route114_FossilManiacsTunnel', 'Route114_FossilManiacsTunnel_EventScript_FossilManiac', 'TownWorker'),
+    (19, 'Route116', 'Route116_EventScript_GlassesMan', 'TownBlueShirtMan'),
     (20, 'SSTidalRooms', 'SSTidalRooms_EventScript_SnatchGiver', 'TownHarlequin'),
     (21, 'SlateportCity', 'SlateportCity_EventScript_Maniac', 'TownHoopster'),
     (22, 'SlateportCity_OceanicMuseum_1F', 'SlateportCity_OceanicMuseum_1F_EventScript_MuseumPatron2', 'TownNpc38'),
@@ -884,8 +888,10 @@ TOWNSFOLK_AT = [   # (number on the Change 4 page, map folder, event script, Pri
 ]
 DW_PACK = 'graphics/prism/sources/sheets/1_DiegoWT_OW_PACK_v2/OW PACK/'
 for _n, (_sheet, _shares) in TOWNSFOLK.items():
-    rebase(_n, 'RMXP', DW_PACK + _sheet + '.png')
+    if _sheet:
+        rebase(_n, 'RMXP', DW_PACK + _sheet + '.png')
     OWNER[_n] = _shares
+rebase('TownBlueShirtMan', 'BWF2', (288, 160))
 OWN_COPY |= set(TOWNSFOLK)
 PEOPLE += list(TOWNSFOLK)
 PRISM_GFX_TOWN_FIRST = 0xD10   # (include/platform/prism_bw.h: 0xD00..0xDFF are Prism's)

@@ -416,6 +416,8 @@ static const u32 sPrismPeoplePic_TownDoctorKanto[] = INCGFX_U32("graphics/prism/
 static const struct SpriteFrameImage sPrismPeopleTable_TownDoctorKanto[] = {overworld_ascending_frames(sPrismPeoplePic_TownDoctorKanto, 4, 4)};
 static const u32 sPrismPeoplePic_TownScientistM[] = INCGFX_U32("graphics/prism/ow/game/people/TownScientistM.png", ".4bpp", "-mwidth 4 -mheight 4");
 static const struct SpriteFrameImage sPrismPeopleTable_TownScientistM[] = {overworld_ascending_frames(sPrismPeoplePic_TownScientistM, 4, 4)};
+static const u32 sPrismPeoplePic_TownBlueShirtMan[] = INCGFX_U32("graphics/prism/ow/game/people/TownBlueShirtMan.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_TownBlueShirtMan[] = {overworld_ascending_frames(sPrismPeoplePic_TownBlueShirtMan, 4, 4)};
 static const u32 sPrismPeoplePic_Tucker[] = INCGFX_U32("graphics/prism/ow/game/people/Tucker.png", ".4bpp", "-mwidth 4 -mheight 4");
 static const struct SpriteFrameImage sPrismPeopleTable_Tucker[] = {overworld_ascending_frames(sPrismPeoplePic_Tucker, 4, 4)};
 static const u32 sPrismPeoplePic_Greta[] = INCGFX_U32("graphics/prism/ow/game/people/Greta.png", ".4bpp", "-mwidth 4 -mheight 4");
@@ -552,6 +554,7 @@ static struct ObjectEventGraphicsInfo sPrismOwn_TownArtist;
 static struct ObjectEventGraphicsInfo sPrismOwn_TownBackersM;
 static struct ObjectEventGraphicsInfo sPrismOwn_TownBackersM2;
 static struct ObjectEventGraphicsInfo sPrismOwn_TownBackpackerM;
+static struct ObjectEventGraphicsInfo sPrismOwn_TownBlueShirtMan;
 static struct ObjectEventGraphicsInfo sPrismOwn_TownBreederM;
 static struct ObjectEventGraphicsInfo sPrismOwn_TownBurglar;
 static struct ObjectEventGraphicsInfo sPrismOwn_TownDancer;
@@ -783,6 +786,7 @@ static const struct PrismPeopleSet sPrismPeople[] = {
     {&sPrismOwn_TownArtist, sPrismPeopleTable_TownArtist, NULL, FALSE, 0xFFFF, 0xFFFF},
     {&sPrismOwn_TownDoctorKanto, sPrismPeopleTable_TownDoctorKanto, NULL, FALSE, 0xFFFF, 0xFFFF},
     {&sPrismOwn_TownScientistM, sPrismPeopleTable_TownScientistM, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&sPrismOwn_TownBlueShirtMan, sPrismPeopleTable_TownBlueShirtMan, NULL, FALSE, 0xFFFF, 0xFFFF},
     {&gObjectEventGraphicsInfo_Tucker, sPrismPeopleTable_Tucker, NULL, FALSE, 0xFFFF, 0xFFFF},
     {&gObjectEventGraphicsInfo_Greta, sPrismPeopleTable_Greta, NULL, FALSE, 0xFFFF, 0xFFFF},
     {&gObjectEventGraphicsInfo_Spenser, sPrismPeopleTable_Spenser, NULL, FALSE, 0xFFFF, 0xFFFF},

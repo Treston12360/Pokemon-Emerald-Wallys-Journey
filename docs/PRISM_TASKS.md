@@ -982,5 +982,10 @@ test plans and notes, unsaved code changes. Start with its README.md.
 
 ## Project Prism - Change 6 (2026-12-11 19:54 answer; review page cba9b5f7-d0e7-4c41-84b9-0d765ef8933f)
 - [x] #28 Two Island Super Nerd -> trScientist_M, checked in game (fully loaded).
-- [ ] #19 waits for his pick from the five new options.
+- [x] #19: his pick "A" (Change 7): TownBlueShirtMan, BWF2 block (288,160), checked on Route 116.
+- [ ] Open: Steve (Route 114) grey costume in some runs.
+
+## Project Prism - Change 7 (2026-12-11 20:09 answer; review page 90b41e4d-0d31-41bb-8c77-ba44d02faf6a)
+- [x] #19 Route 116 glasses man -> Black/White man in a blue shirt (Barubary's Black/White sheet). All 28 done.
+- [x] His question "is this map kanto? ... not 3D at all?": answered (Kanto 3D is ARIA's K7, not built yet).
 - [ ] Open: Steve (Route 114) grey costume in some runs.
