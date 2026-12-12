@@ -5433,6 +5433,21 @@ bool Voxel3D_Render(unsigned colorTexture, int w, int h)
             }
             sBeltCacheAtlas = atlas0;
             sBeltCacheGen = atlas0->gen;
+            /* (test aid, Brennan 2026-12-12 13:36: "ensure the backgrounds are loaded ... if they are not loading quick
+             * enough for you research into why and fix that issue": a test run draws the 3D world only on the frames
+             * it pictures (sdl2.c: no WJPC_TEST_WINDOW), so after a jump to another spot of the same map - a QA
+             * batch's next stop - the belt was built a few pieces a drawn frame and the pictures showed it half built:
+             * flat light-blue boxes and sky where the woods and sea round the map belong. With
+             * WJPC_BELT_FULL_ON_WARP=1 a jump of two pieces or more, or new layers, builds it whole at once, as a warp
+             * to another map does. Normal play (every frame drawn, the belt caught up within frames) is unchanged.) */
+            {
+                static int sJumpAll = -1;
+                if (sJumpAll < 0)
+                    sJumpAll = getenv("WJPC_BELT_FULL_ON_WARP") != NULL;
+                if (sJumpAll && !full && sBeltX != 0x7FFFFFFF
+                 && (sBeltRedo || abs(cx - sBeltX) >= CHUNK * 2 || abs(cy - sBeltY) >= CHUNK * 2))
+                    full = true;
+            }
             if (sBeltRedo && !full)
             {
                 sBeltWantX = cx;
