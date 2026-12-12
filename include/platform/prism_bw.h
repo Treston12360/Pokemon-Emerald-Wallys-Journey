@@ -18,8 +18,11 @@
 #define PRISM_GFX_POKEMANIAC       0xD02
 #define PRISM_GFX_POKEMANIAC_KANTO 0xD03
 #define PRISM_GFX_FIRST PRISM_GFX_BUG_MANIAC
-#define PRISM_GFX_LAST  PRISM_GFX_POKEMANIAC_KANTO
-u16 Prism_TrainerGfx(u16 graphicsId, const u8 *script); // a map object's graphics id, from its template's and script
+#define PRISM_GFX_LAST  0xDFF // (Prism's range; 0xD10 on: the townspeople, src/data/object_events/prism_townsfolk.h)
+struct ObjectEventTemplate;
+// a map object's graphics id: its template's, or Prism's own for a Bug Maniac, Collector, Poke Maniac, Burglar or one of
+// the townspeople who share their sprite (by trainer class, or by map and place)
+u16 Prism_TemplateGfx(const struct ObjectEventTemplate *template, u8 mapGroup, u8 mapNum);
 // What the overlay draws: 0..3 a battler's Pokemon, 4..7 the trainer picture standing in that battler's place (P5),
 // 8..15 a Pokemon picture on any other screen (P2b: summary, Pokedex, PC, evolution...; found by the picture's tiles)
 // 16..17 the foe trainers' pictures on the VS screen before a battle (the Elite Four's "mugshots": Brennan 2026-12-03,

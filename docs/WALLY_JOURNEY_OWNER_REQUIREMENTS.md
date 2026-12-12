@@ -2721,3 +2721,8 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   sprites with black/white, this sprite was only meant for Pokemaniac do not change anyone else other than the
   pokemaniacs to this sprite. if there is a sprite you have a question on ask so i can verify its the right sprite on all
   of these." (Review page "Project Prism - Change 4": a proposal for each, docs/qa/prism_change4_proposals.txt.)
+- 2026-12-11 18:45: "is the sprite thats in emerald used the same for all of these townspeople in the original game or
+  was it changed somehow one day?" (Answer from git history: the same in original Emerald/FireRed; only code names changed.)
+- 2026-12-11 19:29 "overlook prism review" (Project Prism - Change 4): q1 (1-12) "A"; q2 "B" - "19, needs to be different
+  sprite."; q3 "B" - "28, needs to be different sprite."; red boxes on rows 19 and 28: "use different sprite for this
+  one". f1 no note/box (done). (Review page "Project Prism - Change 5".)

@@ -362,6 +362,58 @@ static const u32 sPrismPeoplePic_PokeManiac[] = INCGFX_U32("graphics/prism/ow/ga
 static const struct SpriteFrameImage sPrismPeopleTable_PokeManiac[] = {overworld_ascending_frames(sPrismPeoplePic_PokeManiac, 4, 4)};
 static const u32 sPrismPeoplePic_PokeManiacKanto[] = INCGFX_U32("graphics/prism/ow/game/people/PokeManiacKanto.png", ".4bpp", "-mwidth 4 -mheight 4");
 static const struct SpriteFrameImage sPrismPeopleTable_PokeManiacKanto[] = {overworld_ascending_frames(sPrismPeoplePic_PokeManiacKanto, 4, 4)};
+static const u32 sPrismPeoplePic_TownBackersM[] = INCGFX_U32("graphics/prism/ow/game/people/TownBackersM.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_TownBackersM[] = {overworld_ascending_frames(sPrismPeoplePic_TownBackersM, 4, 4)};
+static const u32 sPrismPeoplePic_TownPokeFanM2[] = INCGFX_U32("graphics/prism/ow/game/people/TownPokeFanM2.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_TownPokeFanM2[] = {overworld_ascending_frames(sPrismPeoplePic_TownPokeFanM2, 4, 4)};
+static const u32 sPrismPeoplePic_TownBackpackerM[] = INCGFX_U32("graphics/prism/ow/game/people/TownBackpackerM.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_TownBackpackerM[] = {overworld_ascending_frames(sPrismPeoplePic_TownBackpackerM, 4, 4)};
+static const u32 sPrismPeoplePic_TownNpc13[] = INCGFX_U32("graphics/prism/ow/game/people/TownNpc13.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_TownNpc13[] = {overworld_ascending_frames(sPrismPeoplePic_TownNpc13, 4, 4)};
+static const u32 sPrismPeoplePic_TownNpc23[] = INCGFX_U32("graphics/prism/ow/game/people/TownNpc23.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_TownNpc23[] = {overworld_ascending_frames(sPrismPeoplePic_TownNpc23, 4, 4)};
+static const u32 sPrismPeoplePic_TownBackersM2[] = INCGFX_U32("graphics/prism/ow/game/people/TownBackersM2.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_TownBackersM2[] = {overworld_ascending_frames(sPrismPeoplePic_TownBackersM2, 4, 4)};
+static const u32 sPrismPeoplePic_TownNpc31[] = INCGFX_U32("graphics/prism/ow/game/people/TownNpc31.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_TownNpc31[] = {overworld_ascending_frames(sPrismPeoplePic_TownNpc31, 4, 4)};
+static const u32 sPrismPeoplePic_TownNpc18[] = INCGFX_U32("graphics/prism/ow/game/people/TownNpc18.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_TownNpc18[] = {overworld_ascending_frames(sPrismPeoplePic_TownNpc18, 4, 4)};
+static const u32 sPrismPeoplePic_TownInfielder[] = INCGFX_U32("graphics/prism/ow/game/people/TownInfielder.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_TownInfielder[] = {overworld_ascending_frames(sPrismPeoplePic_TownInfielder, 4, 4)};
+static const u32 sPrismPeoplePic_TownNpc15[] = INCGFX_U32("graphics/prism/ow/game/people/TownNpc15.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_TownNpc15[] = {overworld_ascending_frames(sPrismPeoplePic_TownNpc15, 4, 4)};
+static const u32 sPrismPeoplePic_TownDancer[] = INCGFX_U32("graphics/prism/ow/game/people/TownDancer.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_TownDancer[] = {overworld_ascending_frames(sPrismPeoplePic_TownDancer, 4, 4)};
+static const u32 sPrismPeoplePic_TownHiker[] = INCGFX_U32("graphics/prism/ow/game/people/TownHiker.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_TownHiker[] = {overworld_ascending_frames(sPrismPeoplePic_TownHiker, 4, 4)};
+static const u32 sPrismPeoplePic_TownBreederM[] = INCGFX_U32("graphics/prism/ow/game/people/TownBreederM.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_TownBreederM[] = {overworld_ascending_frames(sPrismPeoplePic_TownBreederM, 4, 4)};
+static const u32 sPrismPeoplePic_TownPilot[] = INCGFX_U32("graphics/prism/ow/game/people/TownPilot.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_TownPilot[] = {overworld_ascending_frames(sPrismPeoplePic_TownPilot, 4, 4)};
+static const u32 sPrismPeoplePic_TownNpc11[] = INCGFX_U32("graphics/prism/ow/game/people/TownNpc11.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_TownNpc11[] = {overworld_ascending_frames(sPrismPeoplePic_TownNpc11, 4, 4)};
+static const u32 sPrismPeoplePic_TownVeteranM[] = INCGFX_U32("graphics/prism/ow/game/people/TownVeteranM.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_TownVeteranM[] = {overworld_ascending_frames(sPrismPeoplePic_TownVeteranM, 4, 4)};
+static const u32 sPrismPeoplePic_TownRangerM[] = INCGFX_U32("graphics/prism/ow/game/people/TownRangerM.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_TownRangerM[] = {overworld_ascending_frames(sPrismPeoplePic_TownRangerM, 4, 4)};
+static const u32 sPrismPeoplePic_TownWorker[] = INCGFX_U32("graphics/prism/ow/game/people/TownWorker.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_TownWorker[] = {overworld_ascending_frames(sPrismPeoplePic_TownWorker, 4, 4)};
+static const u32 sPrismPeoplePic_TownHarlequin[] = INCGFX_U32("graphics/prism/ow/game/people/TownHarlequin.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_TownHarlequin[] = {overworld_ascending_frames(sPrismPeoplePic_TownHarlequin, 4, 4)};
+static const u32 sPrismPeoplePic_TownHoopster[] = INCGFX_U32("graphics/prism/ow/game/people/TownHoopster.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_TownHoopster[] = {overworld_ascending_frames(sPrismPeoplePic_TownHoopster, 4, 4)};
+static const u32 sPrismPeoplePic_TownNpc38[] = INCGFX_U32("graphics/prism/ow/game/people/TownNpc38.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_TownNpc38[] = {overworld_ascending_frames(sPrismPeoplePic_TownNpc38, 4, 4)};
+static const u32 sPrismPeoplePic_TownGentleman[] = INCGFX_U32("graphics/prism/ow/game/people/TownGentleman.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_TownGentleman[] = {overworld_ascending_frames(sPrismPeoplePic_TownGentleman, 4, 4)};
+static const u32 sPrismPeoplePic_TownDoctor[] = INCGFX_U32("graphics/prism/ow/game/people/TownDoctor.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_TownDoctor[] = {overworld_ascending_frames(sPrismPeoplePic_TownDoctor, 4, 4)};
+static const u32 sPrismPeoplePic_TownBurglar[] = INCGFX_U32("graphics/prism/ow/game/people/TownBurglar.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_TownBurglar[] = {overworld_ascending_frames(sPrismPeoplePic_TownBurglar, 4, 4)};
+static const u32 sPrismPeoplePic_TownArtist[] = INCGFX_U32("graphics/prism/ow/game/people/TownArtist.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_TownArtist[] = {overworld_ascending_frames(sPrismPeoplePic_TownArtist, 4, 4)};
+static const u32 sPrismPeoplePic_TownDoctorKanto[] = INCGFX_U32("graphics/prism/ow/game/people/TownDoctorKanto.png", ".4bpp", "-mwidth 4 -mheight 4");
+static const struct SpriteFrameImage sPrismPeopleTable_TownDoctorKanto[] = {overworld_ascending_frames(sPrismPeoplePic_TownDoctorKanto, 4, 4)};
 static const u32 sPrismPeoplePic_Tucker[] = INCGFX_U32("graphics/prism/ow/game/people/Tucker.png", ".4bpp", "-mwidth 4 -mheight 4");
 static const struct SpriteFrameImage sPrismPeopleTable_Tucker[] = {overworld_ascending_frames(sPrismPeoplePic_Tucker, 4, 4)};
 static const u32 sPrismPeoplePic_Greta[] = INCGFX_U32("graphics/prism/ow/game/people/Greta.png", ".4bpp", "-mwidth 4 -mheight 4");
@@ -494,6 +546,32 @@ static struct ObjectEventGraphicsInfo sPrismOwn_BugManiac;
 static struct ObjectEventGraphicsInfo sPrismOwn_Collector;
 static struct ObjectEventGraphicsInfo sPrismOwn_PokeManiac;
 static struct ObjectEventGraphicsInfo sPrismOwn_PokeManiacKanto;
+static struct ObjectEventGraphicsInfo sPrismOwn_TownArtist;
+static struct ObjectEventGraphicsInfo sPrismOwn_TownBackersM;
+static struct ObjectEventGraphicsInfo sPrismOwn_TownBackersM2;
+static struct ObjectEventGraphicsInfo sPrismOwn_TownBackpackerM;
+static struct ObjectEventGraphicsInfo sPrismOwn_TownBreederM;
+static struct ObjectEventGraphicsInfo sPrismOwn_TownBurglar;
+static struct ObjectEventGraphicsInfo sPrismOwn_TownDancer;
+static struct ObjectEventGraphicsInfo sPrismOwn_TownDoctor;
+static struct ObjectEventGraphicsInfo sPrismOwn_TownDoctorKanto;
+static struct ObjectEventGraphicsInfo sPrismOwn_TownGentleman;
+static struct ObjectEventGraphicsInfo sPrismOwn_TownHarlequin;
+static struct ObjectEventGraphicsInfo sPrismOwn_TownHiker;
+static struct ObjectEventGraphicsInfo sPrismOwn_TownHoopster;
+static struct ObjectEventGraphicsInfo sPrismOwn_TownInfielder;
+static struct ObjectEventGraphicsInfo sPrismOwn_TownNpc11;
+static struct ObjectEventGraphicsInfo sPrismOwn_TownNpc13;
+static struct ObjectEventGraphicsInfo sPrismOwn_TownNpc15;
+static struct ObjectEventGraphicsInfo sPrismOwn_TownNpc18;
+static struct ObjectEventGraphicsInfo sPrismOwn_TownNpc23;
+static struct ObjectEventGraphicsInfo sPrismOwn_TownNpc31;
+static struct ObjectEventGraphicsInfo sPrismOwn_TownNpc38;
+static struct ObjectEventGraphicsInfo sPrismOwn_TownPilot;
+static struct ObjectEventGraphicsInfo sPrismOwn_TownPokeFanM2;
+static struct ObjectEventGraphicsInfo sPrismOwn_TownRangerM;
+static struct ObjectEventGraphicsInfo sPrismOwn_TownVeteranM;
+static struct ObjectEventGraphicsInfo sPrismOwn_TownWorker;
 
 static const struct PrismPeopleSet sPrismPeople[] = {
     {&gObjectEventGraphicsInfo_Woman4, sPrismPeopleTable_RivalMom, NULL, FALSE, MAP_LITTLEROOT_TOWN_BRENDANS_HOUSE_1F, MAP_LITTLEROOT_TOWN_MAYS_HOUSE_1F},
@@ -675,6 +753,32 @@ static const struct PrismPeopleSet sPrismPeople[] = {
     {&sPrismOwn_Collector, sPrismPeopleTable_Collector, NULL, FALSE, 0xFFFF, 0xFFFF},
     {&sPrismOwn_PokeManiac, sPrismPeopleTable_PokeManiac, NULL, FALSE, 0xFFFF, 0xFFFF},
     {&sPrismOwn_PokeManiacKanto, sPrismPeopleTable_PokeManiacKanto, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&sPrismOwn_TownBackersM, sPrismPeopleTable_TownBackersM, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&sPrismOwn_TownPokeFanM2, sPrismPeopleTable_TownPokeFanM2, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&sPrismOwn_TownBackpackerM, sPrismPeopleTable_TownBackpackerM, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&sPrismOwn_TownNpc13, sPrismPeopleTable_TownNpc13, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&sPrismOwn_TownNpc23, sPrismPeopleTable_TownNpc23, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&sPrismOwn_TownBackersM2, sPrismPeopleTable_TownBackersM2, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&sPrismOwn_TownNpc31, sPrismPeopleTable_TownNpc31, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&sPrismOwn_TownNpc18, sPrismPeopleTable_TownNpc18, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&sPrismOwn_TownInfielder, sPrismPeopleTable_TownInfielder, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&sPrismOwn_TownNpc15, sPrismPeopleTable_TownNpc15, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&sPrismOwn_TownDancer, sPrismPeopleTable_TownDancer, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&sPrismOwn_TownHiker, sPrismPeopleTable_TownHiker, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&sPrismOwn_TownBreederM, sPrismPeopleTable_TownBreederM, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&sPrismOwn_TownPilot, sPrismPeopleTable_TownPilot, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&sPrismOwn_TownNpc11, sPrismPeopleTable_TownNpc11, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&sPrismOwn_TownVeteranM, sPrismPeopleTable_TownVeteranM, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&sPrismOwn_TownRangerM, sPrismPeopleTable_TownRangerM, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&sPrismOwn_TownWorker, sPrismPeopleTable_TownWorker, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&sPrismOwn_TownHarlequin, sPrismPeopleTable_TownHarlequin, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&sPrismOwn_TownHoopster, sPrismPeopleTable_TownHoopster, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&sPrismOwn_TownNpc38, sPrismPeopleTable_TownNpc38, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&sPrismOwn_TownGentleman, sPrismPeopleTable_TownGentleman, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&sPrismOwn_TownDoctor, sPrismPeopleTable_TownDoctor, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&sPrismOwn_TownBurglar, sPrismPeopleTable_TownBurglar, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&sPrismOwn_TownArtist, sPrismPeopleTable_TownArtist, NULL, FALSE, 0xFFFF, 0xFFFF},
+    {&sPrismOwn_TownDoctorKanto, sPrismPeopleTable_TownDoctorKanto, NULL, FALSE, 0xFFFF, 0xFFFF},
     {&gObjectEventGraphicsInfo_Tucker, sPrismPeopleTable_Tucker, NULL, FALSE, 0xFFFF, 0xFFFF},
     {&gObjectEventGraphicsInfo_Greta, sPrismPeopleTable_Greta, NULL, FALSE, 0xFFFF, 0xFFFF},
     {&gObjectEventGraphicsInfo_Spenser, sPrismPeopleTable_Spenser, NULL, FALSE, 0xFFFF, 0xFFFF},

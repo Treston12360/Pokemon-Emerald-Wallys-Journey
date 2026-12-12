@@ -966,3 +966,14 @@ test plans and notes, unsaved code changes. Start with its README.md.
   (HiColorTiles; a still person kept a 16-colour first frame). Wyatt green 4/4.
 - [ ] Open: Steve (Route 114) still grey in some runs, green in others.
 - [x] tools/qa/skycheck.py + README: pictures every 1500 frames after a warp, the first at 0% sky.
+
+## Project Prism - Change 5 (2026-12-11 19:29 answer; review page ba67adaa-6508-42db-be69-fbe6ba99770c)
+- [x] 26 townspeople get their own Black-White sprites (numbers 1-18, 20-27 of docs/qa/prism_change4_proposals.txt;
+  #25 NPC01 and #26 trArtist replace single-direction performers, #11 trDancer). Ids PRISM_GFX_TOWN_* 0xD10+ in
+  src/data/object_events/prism_townsfolk.h (written by tools/prism/people_ow.py), placed by map + template x,y;
+  Burglars by trainer class BURGLAR_FRLG. Checked in game, fully loaded: Oldale, Mauville, Slateport, Fossil, Frontier,
+  Cinnabar Burglar, Celadon.
+- [ ] #19 and #28: different sprite - options on the review (19: trYoungster / trBlackBelt / trDepotAgent;
+  28: trScientist_M / trSchoolKid_M / trWorker_2).
+- [ ] Contest rivals Milo and Corbin: ask (needs ContestPokemon.trainerGfxId widened from u8).
+- [ ] Open: Steve (Route 114) grey costume in some runs.

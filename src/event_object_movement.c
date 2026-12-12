@@ -502,6 +502,7 @@ const u8 gInitialMovementTypeFacingDirections[NUM_MOVEMENT_TYPES] = {
 #ifdef PORTABLE
 #include "data/object_events/prism_ow_gfx.h" // Project Prism P5: Black-White overworld outfits (Prism_OwGfxInfo)
 #include "data/object_events/prism_people_gfx.h" // Project Prism P5: other people as B2W2 look-alikes (Prism_PeopleGfxInfo)
+#include "data/object_events/prism_townsfolk.h" // Project Prism: the townspeople (Change 4)
 #include "platform/prism_bw.h"
 #include "battle_setup.h"
 #include "constants/script_commands.h"
@@ -521,6 +522,9 @@ static u16 PrismShared(u16 graphicsId)
     for (u32 i = 0; i < ARRAY_COUNT(sPrismOwn); i++)
         if (sPrismOwn[i].id == graphicsId)
             return sPrismOwn[i].shares;
+    for (u32 i = 0; i < ARRAY_COUNT(sPrismOwnTown); i++)
+        if (sPrismOwnTown[i].id == graphicsId)
+            return sPrismOwnTown[i].shares;
     return OBJ_EVENT_GFX_MANIAC;
 }
 
@@ -534,19 +538,39 @@ static const struct ObjectEventGraphicsInfo *PrismOwnCopy(u16 graphicsId)
             *sPrismOwn[i].copy = *gObjectEventGraphicsInfoPointers[sPrismOwn[i].shares];
         return sPrismOwn[i].copy;
     }
+    for (u32 i = 0; i < ARRAY_COUNT(sPrismOwnTown); i++)
+    {
+        if (sPrismOwnTown[i].id != graphicsId)
+            continue;
+        if (sPrismOwnTown[i].copy->images == NULL)
+            *sPrismOwnTown[i].copy = *gObjectEventGraphicsInfoPointers[sPrismOwnTown[i].shares];
+        return sPrismOwnTown[i].copy;
+    }
     return NULL;
 }
 
-// ... and which trainers they are: one standing as a shared sprite whose script starts their battle, by trainer class
-u16 Prism_TrainerGfx(u16 graphicsId, const u8 *script)
+// ... and which people they are: a trainer standing as a shared sprite whose script starts their battle, by trainer
+// class; a townsperson by map and place (template x, y)
+u16 Prism_TemplateGfx(const struct ObjectEventTemplate *template, u8 mapGroup, u8 mapNum)
 {
+    u16 graphicsId = template->graphicsId;
+    const u8 *script = template->script;
     u32 trainerClass;
-    if ((graphicsId != OBJ_EVENT_GFX_MANIAC && graphicsId != OBJ_EVENT_GFX_POKE_MANIAC_FRLG)
-     || script == NULL || script[0] != SCR_OP_TRAINERBATTLE)
+    if (graphicsId != OBJ_EVENT_GFX_MANIAC && graphicsId != OBJ_EVENT_GFX_POKE_MANIAC_FRLG)
         return graphicsId;
+    if (script == NULL || script[0] != SCR_OP_TRAINERBATTLE)
+    {
+        u16 map = mapNum | (mapGroup << 8);
+        for (u32 i = 0; i < ARRAY_COUNT(sPrismTownsfolkAt); i++)
+            if (sPrismTownsfolkAt[i].map == map && sPrismTownsfolkAt[i].x == template->x && sPrismTownsfolkAt[i].y == template->y)
+                return sPrismTownsfolkAt[i].id;
+        return graphicsId;
+    }
     trainerClass = GetTrainerClassFromId(((const TrainerBattleParameter *)(script + TRAINERBATTLE_OPCODE_OFFSET))->params.opponentA);
     if (trainerClass == TRAINER_CLASS_POKEMANIAC || trainerClass == TRAINER_CLASS_POKEMANIAC_FRLG)
         return graphicsId == OBJ_EVENT_GFX_MANIAC ? PRISM_GFX_POKEMANIAC : PRISM_GFX_POKEMANIAC_KANTO;
+    if (trainerClass == TRAINER_CLASS_BURGLAR_FRLG)
+        return PRISM_GFX_TOWN_BURGLAR;
     if (graphicsId != OBJ_EVENT_GFX_MANIAC)
         return graphicsId;
     switch (trainerClass)
@@ -1691,7 +1715,7 @@ static u8 InitObjectEventStateFromTemplate(const struct ObjectEventTemplate *tem
     objectEvent->triggerGroundEffectsOnMove = TRUE;
     objectEvent->graphicsId = template->graphicsId;
 #ifdef PORTABLE
-    objectEvent->graphicsId = Prism_TrainerGfx(objectEvent->graphicsId, template->script); // Project Prism
+    objectEvent->graphicsId = Prism_TemplateGfx(template, mapGroup, mapNum); // Project Prism
 #endif
     SetObjectEventDynamicGraphicsId(objectEvent);
     if (IS_OW_MON_OBJ(objectEvent))
@@ -1980,7 +2004,8 @@ u8 TrySpawnObjectEventTemplate(const struct ObjectEventTemplate *objectEventTemp
     const struct ObjectEventTemplate objectEventTemplateLocal = TryGetObjectEventTemplateForOWE(objectEventTemplate);
     u16 graphicsId = objectEventTemplateLocal.graphicsId;
 #ifdef PORTABLE
-    graphicsId = Prism_TrainerGfx(graphicsId, objectEventTemplateLocal.script); // Project Prism: the sprite as the object
+    if (graphicsId == objectEventTemplate->graphicsId)
+        graphicsId = Prism_TemplateGfx(objectEventTemplate, mapGroup, mapNum); // Project Prism: the sprite as the object
 #endif
 
     if (WallyJourney_IsNpcAway(objectEventTemplate))

@@ -835,6 +835,82 @@ OWNER.update({n: 'Maniac' for n in BRAWL3X4})
 OWNER.update({'PokeManiac': 'Maniac', 'PokeManiacKanto': 'PokeManiacFrlg'})
 PEOPLE = [n for n in PEOPLE if n not in ('Maniac', 'PokeManiacFrlg')] + list(BRAWL3X4) + ['PokeManiac', 'PokeManiacKanto']
 
+# Brennan 2026-12-11 19:29 (Project Prism - Change 4: 1-12 "A", 13-24 and 25-28 "B": "19, needs to be different sprite",
+# "28, needs to be different sprite"): the townspeople who share the Maniac / FireRed Poke Maniac sprite each get the
+# Black-White sprite he checked (docs/qa/prism_change4_proposals.txt), DiegoWT OW PACK sheets. TOWNSFOLK: Prism person ->
+# (sheet, the shared sprite it stands in for); TOWNSFOLK_AT: who, by map and event script (their place in map.json);
+# the Burglars by trainer class (src/event_object_movement.c). 19 and 28 wait for his pick (today's sprite meanwhile).
+TOWNSFOLK = {
+    'TownBackersM': ('trBackers_M', 'Maniac'), 'TownPokeFanM2': ('trPokeFan_M_2', 'Maniac'),
+    'TownBackpackerM': ('trBackpacker_M', 'Maniac'), 'TownNpc13': ('NPC13', 'Maniac'), 'TownNpc23': ('NPC23', 'Maniac'),
+    'TownBackersM2': ('trBackers_M_2', 'Maniac'), 'TownNpc31': ('NPC31', 'Maniac'), 'TownNpc18': ('NPC18', 'Maniac'),
+    'TownInfielder': ('trInfielder', 'Maniac'), 'TownNpc15': ('NPC15', 'Maniac'), 'TownDancer': ('trDancer', 'Maniac'),
+    'TownHiker': ('trHiker', 'Maniac'), 'TownBreederM': ('trBreeder_M', 'Maniac'), 'TownPilot': ('trPilot', 'Maniac'),
+    'TownNpc11': ('NPC11', 'Maniac'), 'TownVeteranM': ('trVeteran_M', 'Maniac'), 'TownRangerM': ('trRanger_M', 'Maniac'),
+    'TownWorker': ('trWorker', 'Maniac'), 'TownHarlequin': ('trHarlequin', 'Maniac'), 'TownHoopster': ('trHoopster', 'Maniac'),
+    'TownNpc38': ('NPC38', 'Maniac'), 'TownGentleman': ('trGentleman', 'Maniac'), 'TownDoctor': ('trDoctor', 'Maniac'),
+    'TownBurglar': ('NPC01', 'PokeManiacFrlg'), 'TownArtist': ('trArtist', 'PokeManiacFrlg'),
+    'TownDoctorKanto': ('trDoctor', 'PokeManiacFrlg'),
+}
+TOWNSFOLK_AT = [   # (number on the Change 4 page, map folder, event script, Prism person)
+    (1, 'BattleFrontier_BattleDomeLobby', 'BattleFrontier_BattleDomeLobby_EventScript_Maniac', 'TownBackersM'),
+    (2, 'BattleFrontier_BattlePalaceLobby', 'BattleFrontier_BattlePalaceLobby_EventScript_Maniac', 'TownPokeFanM2'),
+    (3, 'BattleFrontier_Lounge2', 'BattleFrontier_Lounge2_EventScript_FrontierManiac', 'TownBackpackerM'),
+    (4, 'BattleFrontier_Lounge2', 'BattleFrontier_Lounge2_EventScript_Maniac1', 'TownNpc13'),
+    (5, 'BattleFrontier_Lounge2', 'BattleFrontier_Lounge2_EventScript_Maniac2', 'TownNpc23'),
+    (6, 'BattleFrontier_Lounge2', 'BattleFrontier_Lounge2_EventScript_Maniac3', 'TownBackersM2'),
+    (7, 'BattleFrontier_OutsideEast', 'BattleFrontier_OutsideEast_EventScript_Maniac1', 'TownNpc31'),
+    (8, 'BattleFrontier_OutsideEast', 'BattleFrontier_OutsideEast_EventScript_Maniac2', 'TownNpc18'),
+    (9, 'BattleFrontier_OutsideWest', 'BattleFrontier_OutsideWest_EventScript_Maniac1', 'TownInfielder'),
+    (10, 'BattleFrontier_OutsideWest', 'BattleFrontier_OutsideWest_EventScript_Maniac2', 'TownNpc15'),
+    (11, 'DewfordTown_Hall', 'DewfordTown_Hall_EventScript_SludgeBombMan', 'TownDancer'),
+    (12, 'FortreeCity_House3', 'FortreeCity_House3_EventScript_Maniac', 'TownHiker'),
+    (13, 'LilycoveCity_ContestHall', 'LilycoveCity_ContestHall_EventScript_SmartContestant3', 'TownBreederM'),
+    (14, 'LilycoveCity_PokemonCenter_1F', 'LilycoveCity_PokemonCenter_1F_EventScript_Maniac', 'TownPilot'),
+    (15, 'MauvilleCity', 'MauvilleCity_EventScript_Maniac', 'TownNpc11'),
+    (16, 'MauvilleCity_GameCorner', 'MauvilleCity_GameCorner_EventScript_Maniac', 'TownVeteranM'),
+    (17, 'OldaleTown', 'OldaleTown_EventScript_FootprintsMan', 'TownRangerM'),
+    (18, 'Route114_FossilManiacsTunnel', 'Route114_FossilManiacsTunnel_EventScript_FossilManiac', 'TownWorker'),
+    (20, 'SSTidalRooms', 'SSTidalRooms_EventScript_SnatchGiver', 'TownHarlequin'),
+    (21, 'SlateportCity', 'SlateportCity_EventScript_Maniac', 'TownHoopster'),
+    (22, 'SlateportCity_OceanicMuseum_1F', 'SlateportCity_OceanicMuseum_1F_EventScript_MuseumPatron2', 'TownNpc38'),
+    (23, 'SootopolisCity', 'SootopolisCity_EventScript_Maniac', 'TownGentleman'),
+    (24, 'SootopolisCity_House5', 'SootopolisCity_House5_EventScript_Maniac', 'TownDoctor'),
+    (26, 'CeladonCity_Condominiums_3F_Frlg', 'CeladonCity_Condominiums_3F_EventScript_GraphicArtist', 'TownArtist'),
+    (27, 'CinnabarIsland_PokemonLab_ResearchRoom_Frlg', 'CinnabarIsland_PokemonLab_ResearchRoom_EventScript_MetronomeTutor', 'TownDoctorKanto'),
+]
+DW_PACK = 'graphics/prism/sources/sheets/1_DiegoWT_OW_PACK_v2/OW PACK/'
+for _n, (_sheet, _shares) in TOWNSFOLK.items():
+    rebase(_n, 'RMXP', DW_PACK + _sheet + '.png')
+    OWNER[_n] = _shares
+OWN_COPY |= set(TOWNSFOLK)
+PEOPLE += list(TOWNSFOLK)
+PRISM_GFX_TOWN_FIRST = 0xD10   # (include/platform/prism_bw.h: 0xD00..0xDFF are Prism's)
+
+
+def townsfolk_header():
+    """src/data/object_events/prism_townsfolk.h: each Prism person's graphics id and the Emerald/FireRed sprite it
+    stands in for, and who gets it (map, place in map.json)"""
+    names = sorted(TOWNSFOLK)
+    ids = {n: PRISM_GFX_TOWN_FIRST + i for i, n in enumerate(names)}
+    h = ['// Project Prism (Brennan 2026-12-11 19:29, Project Prism - Change 4): townspeople who share the Maniac / FireRed',
+         '// Poke Maniac sprite, each with the Black-White sprite he checked. Made by tools/prism/people_ow.py - do not edit.',
+         '// Included by src/event_object_movement.c after prism_people_gfx.h. PC build only.', '']
+    h += ['#define PRISM_GFX_%s 0x%X' % (re.sub(r'(?<!^)(?=[A-Z0-9][a-z])', '_', n).upper(), ids[n]) for n in names]
+    h += ['', 'static const struct { u16 id, shares; struct ObjectEventGraphicsInfo *copy; } sPrismOwnTown[] = {']
+    h += ['    {0x%X, OBJ_EVENT_GFX_%s, &sPrismOwn_%s},' % (ids[n], 'MANIAC' if TOWNSFOLK[n][1] == 'Maniac' else 'POKE_MANIAC_FRLG', n)
+          for n in names]
+    h += ['};', '', 'static const struct { u16 map; s16 x, y; u16 id; } sPrismTownsfolkAt[] = {']
+    for num, folder, script, who in TOWNSFOLK_AT:
+        m = json.load(open(P('data/maps', folder, 'map.json')))
+        objs = [o for o in m['object_events'] if o.get('script') == script]
+        assert len(objs) == 1, (folder, script)
+        h.append('    {%s, %d, %d, 0x%X}, // %d %s' % (m['id'], objs[0]['x'], objs[0]['y'], ids[who], num, who))
+    h += ['};', '']
+    open(P('src/data/object_events/prism_townsfolk.h'), 'w').write('\n'.join(h))
+    return ids
+
+
 
 def brawl3x4_frames(path):
     """brawlzilla's sheets: 3x4 cells of 32x32 at 1x, see-through, frames mixed - facing down: stand (row 1, col 2),
@@ -1040,6 +1116,7 @@ def main():
     open(P('graphics/prism/ow/people/hicolor_list.txt'), 'w').write('\n'.join(lst) + '\n')
     open(P('src/data/object_events/prism_people_gfx.h'), 'w').write('\n'.join(hdr))
     print(len(rows), 'people')
+    print(len(townsfolk_header()), 'townsfolk sprites')
     print('next: python3 tools/pc/hicolor.py graphics/hicolor/list.txt graphics/prism/ow/hicolor_list.txt '
           'graphics/prism/ow/people/hicolor_list.txt, then python3 -I tools/prism/people_assets.py ., then touch '
           'src/event_object_movement.c')
