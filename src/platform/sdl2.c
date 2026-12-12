@@ -2343,20 +2343,31 @@ int main(int argc, char **argv)
                  * run draws only the frames it pictures, and the maps next door are built one a drawn frame, so a
                  * picture right after a warp could show sky where one belongs. Before the picture, the frame is drawn
                  * again (the game held) until no map and no part of the belt is left to build - at most N times. */
+                /* (test aid WJPC_WINSHOT_SETTLE=N, QA batches - Brennan 2026-12-12 13:36: "ensure the backgrounds are
+                 * loaded so there are no blue sky in backgrounds just because it wasnt loaded in on your end"): a test
+                 * run draws only the frames it pictures, and the maps next door are built one a drawn frame, so a
+                 * picture right after a warp could show sky where one belongs. The picture waits for a later frame -
+                 * the game runs on, the player standing still - until no map and no part of the belt is left to
+                 * build, at most N frames. (Drawing the frame again in place left the Battle Frontier's maps black.) */
+                static int sSettleTries;
+                bool settleWait = false;
                 if (sTestWinShot[0] != '\0' && getenv("WJPC_WINSHOT_SETTLE") != NULL)
                 {
                     extern int gVoxel3DUnsettled;
-                    int left = atoi(getenv("WJPC_WINSHOT_SETTLE")), drawn = 0;
-                    while (gVoxel3DUnsettled > 0 && drawn < left)
+                    if (gVoxel3DUnsettled > 0 && sSettleTries < atoi(getenv("WJPC_WINSHOT_SETTLE")))
                     {
-                        VDraw(sdlTexture);
-                        drawn++;
+                        sSettleTries++;
+                        settleWait = true;
                     }
-                    if (drawn > 0)
-                        fprintf(stderr, "winshot %s: drawn %d more frames to settle (%d left)\n", sTestWinShot, drawn,
-                                gVoxel3DUnsettled);
+                    else
+                    {
+                        if (sSettleTries > 0)
+                            fprintf(stderr, "winshot %s: waited %d frames to settle (%d left)\n", sTestWinShot,
+                                    sSettleTries, gVoxel3DUnsettled);
+                        sSettleTries = 0;
+                    }
                 }
-                if (sTestWinShot[0] != '\0')
+                if (sTestWinShot[0] != '\0' && !settleWait)
                 {
                     int ww, wh;
                     DrawScreen(sTestWinShotT >= 0.0 ? sTestWinShotT : getenv("WJPC_WINSHOT_T") ? atof(getenv("WJPC_WINSHOT_T")) : 1.0);
