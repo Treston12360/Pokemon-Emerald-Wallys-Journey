@@ -2743,3 +2743,8 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
 - 2026-12-11 20:30: "publish it then overlook the tandem review" - published v0.12.16 (build f6aa12bb0421). Project
   Tandem - Change 1 answers (given 16:45): q1 "A" - your friend's game updated to v0.12.15 and Black-White is in Options;
   f1 "good". Project Tandem closed.
+- 2026-12-11 20:33: "no questions, overlook project QA". Project QA - Change 1 answers (given 16:47-16:54): q1 (Battle
+  Pyramid top) "A" - stand the sunset up behind the pyramid as a sky; q2 (S.S. Anne) "C" - "if anything is kanto 3D, let
+  treston work on kanto 3D"; q3 (Route 115 east edge) "A" - "The mountain carried on past the edge, as high as it is, with
+  the same full trees, ending at the sea"; q4 (Sky Pillar rounded rocks) "A" - "Yes, make it again and show me".
+  (Review page "Project QA - Change 2".)
