@@ -2735,3 +2735,4 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   Island is Kanto; Kanto in 3D is Project ARIA's K7 (Treston), not built yet.)
 - 2026-12-11 20:14 "overlook" (Project Prism - Change 7): f1 "make him a little shorter then hes good" (#19).
   (Review page "Project Prism - Change 8": 29 -> 25 px.)
+- 2026-12-11 20:17 "overlook" (Project Prism - Change 8): f1 "yes thats good". All 28 townspeople done.
