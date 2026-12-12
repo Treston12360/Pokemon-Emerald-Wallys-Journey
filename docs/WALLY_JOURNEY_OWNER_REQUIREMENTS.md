@@ -2738,3 +2738,5 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
 - 2026-12-11 20:17 "overlook" (Project Prism - Change 8): f1 "yes thats good". All 28 townspeople done.
 - 2026-12-11 20:18: "check those 2 thigns that are open" (Steve's grey costume; Frontier/Trainer Hill Bug Maniacs and
   Collectors). (Review page "Project Prism - Change 9".)
+- 2026-12-11 20:28 "overlook" (Project Prism - Change 9): f1 (Steve) "good"; f2 (Frontier/Trainer Hill) "looks fine".
+  Nothing open on Prism Changes 1-9.

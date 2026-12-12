@@ -1003,3 +1003,4 @@ test plans and notes, unsaved code changes. Start with its README.md.
   Checked in game: test script "state var 0x4010 0xD00|0xD01" + warp to Mossdeep Game Corner B1F (an OBJ_EVENT_GFX_VAR_0
   object, no map script) - Prism on: brawlzilla's sprites; off: Emerald's Maniac. Trainer Hill has one: Coleman (Collector,
   Variety 2F); no Bug Maniacs.
+- 2026-12-11 20:28 he OK'd both ("good", "looks fine"). Prism Changes 1-9 all done.
