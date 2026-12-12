@@ -207,6 +207,7 @@ graphics/prism/ow/people/TownDoctor.png graphics/prism/ow/game/people/TownDoctor
 graphics/prism/ow/people/TownBurglar.png graphics/prism/ow/game/people/TownBurglar.png graphics/object_events/palettes/npc_pink.pal
 graphics/prism/ow/people/TownArtist.png graphics/prism/ow/game/people/TownArtist.png graphics/object_events/palettes/npc_pink.pal
 graphics/prism/ow/people/TownDoctorKanto.png graphics/prism/ow/game/people/TownDoctorKanto.png graphics/object_events/palettes/npc_pink.pal
+graphics/prism/ow/people/TownScientistM.png graphics/prism/ow/game/people/TownScientistM.png graphics/object_events/palettes/npc_pink.pal
 graphics/prism/ow/people/Tucker.png graphics/prism/ow/game/people/Tucker.png graphics/object_events/palettes/npc_1.pal
 graphics/prism/ow/people/Greta.png graphics/prism/ow/game/people/Greta.png graphics/object_events/palettes/npc_1.pal
 graphics/prism/ow/people/Spenser.png graphics/prism/ow/game/people/Spenser.png graphics/object_events/palettes/npc_1.pal

@@ -26,8 +26,9 @@
 #define PRISM_GFX_TOWN_PILOT 0xD25
 #define PRISM_GFX_TOWN_POKE_FANM2 0xD26
 #define PRISM_GFX_TOWN_RANGERM 0xD27
-#define PRISM_GFX_TOWN_VETERANM 0xD28
-#define PRISM_GFX_TOWN_WORKER 0xD29
+#define PRISM_GFX_TOWN_SCIENTISTM 0xD28
+#define PRISM_GFX_TOWN_VETERANM 0xD29
+#define PRISM_GFX_TOWN_WORKER 0xD2A
 
 static const struct { u16 id, shares; struct ObjectEventGraphicsInfo *copy; } sPrismOwnTown[] = {
     {0xD10, OBJ_EVENT_GFX_POKE_MANIAC_FRLG, &sPrismOwn_TownArtist},
@@ -54,8 +55,9 @@ static const struct { u16 id, shares; struct ObjectEventGraphicsInfo *copy; } sP
     {0xD25, OBJ_EVENT_GFX_MANIAC, &sPrismOwn_TownPilot},
     {0xD26, OBJ_EVENT_GFX_MANIAC, &sPrismOwn_TownPokeFanM2},
     {0xD27, OBJ_EVENT_GFX_MANIAC, &sPrismOwn_TownRangerM},
-    {0xD28, OBJ_EVENT_GFX_MANIAC, &sPrismOwn_TownVeteranM},
-    {0xD29, OBJ_EVENT_GFX_MANIAC, &sPrismOwn_TownWorker},
+    {0xD28, OBJ_EVENT_GFX_POKE_MANIAC_FRLG, &sPrismOwn_TownScientistM},
+    {0xD29, OBJ_EVENT_GFX_MANIAC, &sPrismOwn_TownVeteranM},
+    {0xD2A, OBJ_EVENT_GFX_MANIAC, &sPrismOwn_TownWorker},
 };
 
 static const struct { u16 map; s16 x, y; u16 id; } sPrismTownsfolkAt[] = {
@@ -74,9 +76,9 @@ static const struct { u16 map; s16 x, y; u16 id; } sPrismTownsfolkAt[] = {
     {MAP_LILYCOVE_CITY_CONTEST_HALL, 14, 25, 0xD14}, // 13 TownBreederM
     {MAP_LILYCOVE_CITY_POKEMON_CENTER_1F, 11, 8, 0xD25}, // 14 TownPilot
     {MAP_MAUVILLE_CITY, 14, 11, 0xD1E}, // 15 TownNpc11
-    {MAP_MAUVILLE_CITY_GAME_CORNER, 9, 8, 0xD28}, // 16 TownVeteranM
+    {MAP_MAUVILLE_CITY_GAME_CORNER, 9, 8, 0xD29}, // 16 TownVeteranM
     {MAP_OLDALE_TOWN, 8, 9, 0xD27}, // 17 TownRangerM
-    {MAP_ROUTE114_FOSSIL_MANIACS_TUNNEL, 5, 3, 0xD29}, // 18 TownWorker
+    {MAP_ROUTE114_FOSSIL_MANIACS_TUNNEL, 5, 3, 0xD2A}, // 18 TownWorker
     {MAP_SS_TIDAL_ROOMS, 28, 5, 0xD1A}, // 20 TownHarlequin
     {MAP_SLATEPORT_CITY, 8, 24, 0xD1C}, // 21 TownHoopster
     {MAP_SLATEPORT_CITY_OCEANIC_MUSEUM_1F, 10, 2, 0xD24}, // 22 TownNpc38
@@ -84,4 +86,5 @@ static const struct { u16 map; s16 x, y; u16 id; } sPrismTownsfolkAt[] = {
     {MAP_SOOTOPOLIS_CITY_HOUSE5, 3, 3, 0xD17}, // 24 TownDoctor
     {MAP_CELADON_CITY_CONDOMINIUMS_3F, 4, 10, 0xD10}, // 26 TownArtist
     {MAP_CINNABAR_ISLAND_POKEMON_LAB_RESEARCH_ROOM, 5, 4, 0xD18}, // 27 TownDoctorKanto
+    {MAP_TWO_ISLAND, 27, 6, 0xD28}, // 28 TownScientistM
 };

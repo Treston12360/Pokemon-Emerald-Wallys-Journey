@@ -973,7 +973,14 @@ test plans and notes, unsaved code changes. Start with its README.md.
   src/data/object_events/prism_townsfolk.h (written by tools/prism/people_ow.py), placed by map + template x,y;
   Burglars by trainer class BURGLAR_FRLG. Checked in game, fully loaded: Oldale, Mauville, Slateport, Fossil, Frontier,
   Cinnabar Burglar, Celadon.
-- [ ] #19 and #28: different sprite - options on the review (19: trYoungster / trBlackBelt / trDepotAgent;
-  28: trScientist_M / trSchoolKid_M / trWorker_2).
-- [ ] Contest rivals Milo and Corbin: ask (needs ContestPokemon.trainerGfxId widened from u8).
+- [x] #28: his pick "A", trScientist_M (TownScientistM; Change 6).
+- [ ] #19: "D" - other suggestions: Change 6 shows five unused Black/White NPCs from Barubary's Black/White sheet
+  (BWF blocks A (288,160) B (512,288) C (224,416, 3-col) D (832,544) E (864,160)). A web search found nothing in style;
+  he can attach one.
+- [x] Contest rivals Milo and Corbin: "B" - keep the Emerald sprite (no change).
+- [ ] Open: Steve (Route 114) grey costume in some runs.
+
+## Project Prism - Change 6 (2026-12-11 19:54 answer; review page cba9b5f7-d0e7-4c41-84b9-0d765ef8933f)
+- [x] #28 Two Island Super Nerd -> trScientist_M, checked in game (fully loaded).
+- [ ] #19 waits for his pick from the five new options.
 - [ ] Open: Steve (Route 114) grey costume in some runs.

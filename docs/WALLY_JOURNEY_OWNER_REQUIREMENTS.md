@@ -2726,3 +2726,7 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
 - 2026-12-11 19:29 "overlook prism review" (Project Prism - Change 4): q1 (1-12) "A"; q2 "B" - "19, needs to be different
   sprite."; q3 "B" - "28, needs to be different sprite."; red boxes on rows 19 and 28: "use different sprite for this
   one". f1 no note/box (done). (Review page "Project Prism - Change 5".)
+- 2026-12-11 19:54 "overlook review" (Project Prism - Change 5): q1 (#19) "D" - "give other suggestions, maybe look
+  up for a sprite for him."; q2 (#28) "A" (trScientist_M); q3 (contest rivals Milo, Corbin) "B" - leave them with the
+  Emerald sprite; f1 "these all look good, other than number 19, 28 which i think i answered". No red boxes.
+  (Review page "Project Prism - Change 6".)

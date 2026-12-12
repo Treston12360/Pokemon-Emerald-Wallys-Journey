@@ -851,6 +851,8 @@ TOWNSFOLK = {
     'TownNpc38': ('NPC38', 'Maniac'), 'TownGentleman': ('trGentleman', 'Maniac'), 'TownDoctor': ('trDoctor', 'Maniac'),
     'TownBurglar': ('NPC01', 'PokeManiacFrlg'), 'TownArtist': ('trArtist', 'PokeManiacFrlg'),
     'TownDoctorKanto': ('trDoctor', 'PokeManiacFrlg'),
+    # Brennan 2026-12-11 19:54 (Project Prism - Change 5, question 2 "A"): number 28, Two Island's Super Nerd
+    'TownScientistM': ('trScientist_M', 'PokeManiacFrlg'),
 }
 TOWNSFOLK_AT = [   # (number on the Change 4 page, map folder, event script, Prism person)
     (1, 'BattleFrontier_BattleDomeLobby', 'BattleFrontier_BattleDomeLobby_EventScript_Maniac', 'TownBackersM'),
@@ -878,6 +880,7 @@ TOWNSFOLK_AT = [   # (number on the Change 4 page, map folder, event script, Pri
     (24, 'SootopolisCity_House5', 'SootopolisCity_House5_EventScript_Maniac', 'TownDoctor'),
     (26, 'CeladonCity_Condominiums_3F_Frlg', 'CeladonCity_Condominiums_3F_EventScript_GraphicArtist', 'TownArtist'),
     (27, 'CinnabarIsland_PokemonLab_ResearchRoom_Frlg', 'CinnabarIsland_PokemonLab_ResearchRoom_EventScript_MetronomeTutor', 'TownDoctorKanto'),
+    (28, 'TwoIsland_Frlg', 'TwoIsland_EventScript_SuperNerd', 'TownScientistM'),
 ]
 DW_PACK = 'graphics/prism/sources/sheets/1_DiegoWT_OW_PACK_v2/OW PACK/'
 for _n, (_sheet, _shares) in TOWNSFOLK.items():
