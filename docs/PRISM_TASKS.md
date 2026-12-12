@@ -994,3 +994,12 @@ test plans and notes, unsaved code changes. Start with its README.md.
 - [x] #19 "a little shorter": 29 -> 25 px (NURSE_CUT (2, 2): 2 rows from the head, 2 from the legs), checked on Route 116.
   2026-12-11 20:17 he said "yes thats good".
 - [ ] Open: Steve (Route 114) grey costume in some runs.
+
+## Project Prism - Change 9 (2026-12-11 20:18 "check those 2 thigns that are open"; review page 03d6db3e-3fd8-4241-b717-03a6529419cd)
+- [x] Steve (Route 114) grey costume: 6 runs / 18 pictures with the current build (3 run.sh, 3 run_plain.sh = his settings,
+  build thread on; 2 s to 75 s after arriving) all in colour. The Change 4 HiColorTiles re-decode covers him; gr1-gr4 were older.
+- [x] Frontier / Trainer Hill Bug Maniacs and Collectors: gTowerMaleFacilityClasses gives PRISM_GFX_BUG_MANIAC/COLLECTOR to
+  GetBattleFacilityTrainerGfxId (Tower/Pyramid/battle rooms, VAR_OBJ_GFX_ID_*) and FacilityClassToGraphicsId (Trainer Hill).
+  Checked in game: test script "state var 0x4010 0xD00|0xD01" + warp to Mossdeep Game Corner B1F (an OBJ_EVENT_GFX_VAR_0
+  object, no map script) - Prism on: brawlzilla's sprites; off: Emerald's Maniac. Trainer Hill has one: Coleman (Collector,
+  Variety 2F); no Bug Maniacs.
