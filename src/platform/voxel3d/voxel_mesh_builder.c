@@ -1943,6 +1943,96 @@ static const KeyedBox sHillDoorways[] = {
     { 209, 211, 1.5f, 2.0f, 0.0f, 19.0f / 16.0f, 2.0f, 4 },
 };
 
+/*
+ * Project QA E5 (Brennan 2026-12-11, Project QA - Change 1 question 1 "A": "Stand the sunset up behind the pyramid, as
+ * a sky"). The Battle Pyramid top (layout 378) draws its sunset - the orange sky, its bands and the red sun - into the
+ * map's own tiles, round the pyramid's peak; in 3D those cells lay flat like ground behind it, black above. Each sky
+ * cell now stands upright on one plane just behind the peak (z = 7, the north edge of the peak's row), its rows rising
+ * as the drawing's rise (the drawing seen at 45 degrees, as every lifted point is: a cell's row r at height 7 - r),
+ * so from the game's camera the sun sits where the drawing has it and the sky stands as a backdrop. The plane goes on
+ * past the map's sides and above its top row with the edge cells' colours, so no black shows round it (below the map's
+ * bottom row, black as the 2D game's border there).
+ * WJPC_PYRAMID_SKY_FLAT=1: flat, as before.
+ */
+#define PYRAMID_TOP_LAYOUT 378
+#define PYRAMID_SKY_FOOT 7          /* the plane's z: the north edge of the peak's row 7, so whoever stands on the peak is in front of it */
+#define PYRAMID_SKY_UP 14           /* rows of the top band carried on above row 0 */
+#define PYRAMID_SKY_SIDE 24         /* columns carried on past each side */
+
+static bool PyramidSkyMetatile(int m)
+{
+    /* the plain sky's bands (rows 0-15) and the sun's cells round the peak (rows 3-7, but not the peak's own
+     * three: 0x299-0x29B, walked on) */
+    static const uint16_t sSky[] = { 0x27D, 0x285, 0x23B, 0x243, 0x24B, 0x253, 0x25B };
+
+    if (InList(sSky, sizeof(sSky) / sizeof(sSky[0]), m))
+        return true;
+    if ((m >= 0x278 && m <= 0x27C) || (m >= 0x280 && m <= 0x284) || (m >= 0x288 && m <= 0x28C)
+     || (m >= 0x290 && m <= 0x294) || m == 0x298 || m == 0x29C)
+        return true;
+    return false;
+}
+
+static bool PyramidSkyOn(const VoxelMapInstance *inst)
+{
+    static int sOff = -1;
+
+    if (sOff < 0)
+        sOff = getenv("WJPC_PYRAMID_SKY_FLAT") != NULL;
+    return !sOff && inst != NULL && inst->layoutId == PYRAMID_TOP_LAYOUT;
+}
+
+static void PyramidSkyQuad(VoxelBuilder *b, float x0, float x1, float top, float bot, float z,
+                           float u0, float v0, float u1, float v1)
+{
+    /* (shade 1 + 4: the shader lights it as level ground - vFlat - so it keeps the colours the sky had lying flat,
+     * the same as the sky drawn into the pyramid's edge cells; lit by its facing it came out lighter than they) */
+    VoxelBuilder_Quad(b, &(VoxelVertex){ x0, top, z, u0, v0, 5.0f },
+                      &(VoxelVertex){ x1, top, z, u1, v0, 5.0f },
+                      &(VoxelVertex){ x1, bot, z, u1, v1, 5.0f },
+                      &(VoxelVertex){ x0, bot, z, u0, v1, 5.0f });
+}
+
+/* true when (x, y) is a sky cell of the pyramid top: it is drawn standing (and nothing else is drawn there) */
+static bool EmitPyramidSky(VoxelBuilder *b, const VoxelMapInstance *inst, int x, int y)
+{
+    int lx = x - inst->originX, ly = y - inst->originY, m;
+    float z = (float)(inst->originY + PYRAMID_SKY_FOOT), u0, v0, u1, v1;
+    bool lighting;
+
+    if (!PyramidSkyOn(inst))
+        return false;
+    m = VoxelWorld_GetMetatileId(x, y);
+    if (!PyramidSkyMetatile(m) || !MetatileUV(b, m, &u0, &v0, &u1, &v1))
+        return false;
+    lighting = b->lighting;
+    b->lighting = false;
+    {
+        float top = (float)(PYRAMID_SKY_FOOT - ly), bot = top - 1.0f;
+
+        PyramidSkyQuad(b, (float)x, (float)x + 1, top, bot, z, u0, v0, u1, v1);
+        /* the sides: an edge column's cell carried on outwards (each row of the sky is one colour across) */
+        if (lx == 0)
+            for (int k = 1; k <= PYRAMID_SKY_SIDE; ++k)
+                PyramidSkyQuad(b, (float)(x - k), (float)(x - k + 1), top, bot, z, u0, v0, u1, v1);
+        if (lx == inst->width - 1)
+            for (int k = 1; k <= PYRAMID_SKY_SIDE; ++k)
+                PyramidSkyQuad(b, (float)(x + k), (float)(x + k + 1), top, bot, z, u0, v0, u1, v1);
+        /* above the top row: its band carried on upwards, across the sides too */
+        if (ly == 0)
+        {
+            int from = lx == 0 ? -PYRAMID_SKY_SIDE : 0, to = lx == inst->width - 1 ? PYRAMID_SKY_SIDE : 0;
+
+            for (int r = 1; r <= PYRAMID_SKY_UP; ++r)
+                for (int k = from; k <= to; ++k)
+                    PyramidSkyQuad(b, (float)(x + k), (float)(x + k + 1), top + (float)r, top + (float)r - 1.0f, z,
+                                   u0, v0, u1, v1);
+        }
+    }
+    b->lighting = lighting;
+    return true;
+}
+
 static void EmitMuseumProps(VoxelBuilder *b, const VoxelMapInstance *inst, int x, int y)
 {
     const KeyedBox *list = sMuseum2F;
@@ -4256,6 +4346,10 @@ static void EmitSafetyFloor(VoxelBuilder *b, const VoxelMapInstance *inst, int x
             goto haveUV;
         }
     }
+    /* (Project QA E5: the Battle Pyramid top's sky stands upright behind the peak - laid flat here as well, it was a
+     * floor over the standing sky's lower rows) */
+    if (PyramidSkyOn(inst) && PyramidSkyMetatile(VoxelWorld_GetMetatileId(x, y)))
+        return;
     if (!VoxelMesh_TileUV(b, x, y, &u0, &v0, &u1, &v1))
         return;
 haveUV:
@@ -5010,6 +5104,8 @@ void VoxelMesh_EmitGroundRow(VoxelBuilder *builder, const VoxelMapInstance *inst
         EmitMuseumProps(builder, inst, x, y);
         EmitBirthTrees(builder, inst, x, y);
         EmitCaveLadder(builder, inst, x, y);
+        if (EmitPyramidSky(builder, inst, x, y))
+            continue;
         if (shape == VOXEL_SHAPE_VOID)
         {
             /* (Trainer Hill's middle block: its black well is the void's metatile - drawn nothing, it left a hole
