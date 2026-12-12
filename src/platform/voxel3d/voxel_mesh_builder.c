@@ -2116,7 +2116,7 @@ static bool EmitPyramidSky(VoxelBuilder *b, const VoxelMapInstance *inst, int x,
  * fills (tools/voxel3ds/route115_east_relief.py: the map's own trees, in line). WJPC_R115_EAST_OLD=1: as before.
  */
 #define R115_LAYOUT 31
-#define R115_EAST_REACH 8
+#define R115_EAST_REACH 40       /* (Change 2 question 1 "B": on across the bay, to the woods - it stops at land) */
 #define R115_EAST_FIRST 40
 #define R115_EAST_LAST 50
 
@@ -2144,6 +2144,43 @@ static bool R115EastCovers(int x, int y)
         return lx >= 0 && lx < R115_EAST_REACH && ly >= R115_EAST_FIRST && ly <= R115_EAST_LAST;
     }
     return false;
+}
+
+/* (Brennan 2026-12-11, Project QA - Change 2) past Route 115's east edge, by Route 114's south side: rows 30-56 east
+ * of the edge, where his red boxes said "remove these trees" (the lone trees scattered on the mountain's ledges,
+ * VoxelMesh_LedgeTree) - and the forest carried on there (rows 51-79, its fills: route115_east_relief.py), whose floor
+ * is the ground, not the trees' leaves ("the ground floor should be showing not leaves", "trees need to be the same":
+ * the map's own woods show their ground between the trees) */
+static bool R115EastArea(int x, int y, int ly0, int ly1)
+{
+    static int sOld = -1;
+
+    if (sOld < 0)
+        sOld = getenv("WJPC_R115_EAST_OLD") != NULL;
+    if (sOld)
+        return false;
+    for (unsigned i = 0; i < VoxelWorld_InstanceCount(); ++i)
+    {
+        const VoxelMapInstance *m = VoxelWorld_Instance(i);
+
+        if (m == NULL || m->layout == NULL || m->layoutId != R115_LAYOUT)
+            continue;
+        return x >= m->originX + m->width && y - m->originY >= ly0 && y - m->originY <= ly1;
+    }
+    return false;
+}
+
+/* the belt's trees by Route 114's south side, past Route 115's east edge (rows 36-44: the top row of the woods there,
+ * on the mountain's shelf - Brennan's red boxes, "remove these trees"): none (voxel_tree.c VoxelTree_EmitBorder) */
+bool VoxelMesh_R115EastBare(int x, int y)
+{
+    return R115EastArea(x, y, 36, 44);
+}
+
+/* the wood past Route 115's east edge, rows 51-79 (the bay's forest and the belt's woods beside it) */
+bool VoxelMesh_R115EastWood(int x, int y)
+{
+    return R115EastArea(x, y, 51, 79);
 }
 
 static int R115EastMetatile(int ly, int wx)
@@ -2188,6 +2225,11 @@ static void EmitR115East(VoxelBuilder *b, const VoxelMapInstance *inst, int x, i
 
         while (reach < R115_EAST_REACH && VoxelWorld_GetInstanceAt(x + reach + 1, wy) == NULL
             && BorderWaterLevel(x + reach + 1, wy, &wl, &ws))
+            ++reach;
+        /* (Project QA - Change 2, the bay filled with forest: the last two rows one cell further, over the belt's
+         * wood beside the sea - the corner where the mountain, the forest and that wood meet showed the sky) */
+        if (reach > 0 && ly >= R115_EAST_LAST - 1 && VoxelWorld_GetInstanceAt(x + reach + 1, wy) == NULL
+         && getenv("WJPC_R115_CORNER_OPEN") == NULL)
             ++reach;
     }
     if (reach == 0)
@@ -8943,7 +8985,8 @@ static int WoodFloorTile(int x, int y)
     static int sGrass = -1;
     if (sGrass < 0)
         sGrass = getenv("WJPC_WOOD_FLOOR_GRASS") != NULL;
-    return sGrass ? BeltTreeGround(x, y) : VoxelWorld_BorderMetatile(x, y);
+    return sGrass || R115EastArea(x, y, 36, 44) || R115EastArea(x, y, 51, 79) ? BeltTreeGround(x, y)
+                                                                         : VoxelWorld_BorderMetatile(x, y);
 }
 
 /* Brennan 2026-11-26 19:29 (#26 of the 11-23 audit, "work on this": thin lanes of snow between the tree rows of the
@@ -9717,7 +9760,7 @@ bool VoxelMesh_LedgeTree(int x, int y, float *level, float *shift)
 
     if (!FieldOn() || getenv("WJPC_NO_LEDGE_TREES") != NULL || !BorderAt(x, y)
      || VoxelWorld_GetInstanceAt(x, y) != NULL || BeltIsTree(x, y) || BorderWaterLevel(x, y, &wl, &ws)
-     || R115EastCovers(x, y))
+     || R115EastCovers(x, y) || R115EastArea(x, y, 30, 56))
         return false;
     /* (south of Mt. Chimney its scattered ash trees, VoxelWorld_ChimneySouthTree - no General tree among them) */
     const bool chimney = VoxelWorld_ChimneySouth(x, y);

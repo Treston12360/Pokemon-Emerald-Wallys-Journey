@@ -2748,3 +2748,12 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   treston work on kanto 3D"; q3 (Route 115 east edge) "A" - "The mountain carried on past the edge, as high as it is, with
   the same full trees, ending at the sea"; q4 (Sky Pillar rounded rocks) "A" - "Yes, make it again and show me".
   (Review page "Project QA - Change 2".)
+- 2026-12-11 22:19 "overlook review" (Project QA - Change 2): q1 (Route 115 bay) "B" - fill the bay with the same
+  forest up to the other woods; q2 (Sky Pillar rock) "A" "but fix the corners" (red boxes "fix this edge" on both north
+  corners); q3 (pyramid stripe) "B" - smooth the steps; f4 (S.S. Anne left to Treston) "good". Red boxes: pyramid low view
+  right edge "move some of the background here"; Route 115 (25,46) top right "remove these trees"; (36,42) "remove trees"
+  over the yellow trees along Route 114's south side, and over the forest past the edge "look back into the notes, the
+  ground floor should be showing not leaves."; (36,72) "2D trees on the ground floor, trees need to be the same".
+  (Review page "Project QA - Change 3".)
+- 2026-12-11 22:31: battle move animations cut off the Pokemon's sprites when one moves forward ("my idea is the moveset
+  has a box around it ... but i could be wrong"): look into it and put a review - part of Project Prism.

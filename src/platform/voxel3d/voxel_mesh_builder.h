@@ -202,6 +202,9 @@ void VoxelMesh_EmitBorder(VoxelBuilder *builder, int x0, int y0, int x1, int y1)
  * base, and its depth: its map edge's (false, both 0: at the base). */
 bool VoxelMesh_BorderLevel(int x, int y, float *level, float *shift);
 bool VoxelMesh_LedgeTree(int x, int y, float *level, float *shift); /* POL-46: a tree on a ledge near a wood */
+/* Project QA (Brennan 2026-12-11): no belt tree here - past Route 115's east edge, by Route 114's south side */
+bool VoxelMesh_R115EastBare(int x, int y);
+bool VoxelMesh_R115EastWood(int x, int y);
 bool VoxelMesh_WoodFloorMean(int x, int y, int span, float *height, float *south); /* QA: the wood floor under a tree */
 bool VoxelMesh_PlateauTree(int x, int y); /* the left cell of a tree scattered on a flat fill (Route 114's west plateau) */
 bool VoxelMesh_BeltWater(int x, int y); /* a belt cell of water (BorderWaterLevel) */

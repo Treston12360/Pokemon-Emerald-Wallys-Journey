@@ -27,7 +27,8 @@ import sys
 LAYOUT = 31                 # LAYOUT_ROUTE115
 EAST = 2
 HAS_TOP, FLAT = 2, 8
-REACH = 8                   # cells past the edge
+REACH = 0                   # cells past the edge: 0 = all the way (Brennan 2026-12-11, Change 2 question 1 "B":
+                            # fill the bay with the same forest, up to the other woods)
 COURSES = 32                # px: the belt's floor under the map's base
 
 

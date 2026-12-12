@@ -1165,7 +1165,7 @@ void VoxelTree_EmitBorder(VoxelBuilder *builder, int x0, int y0, int x1, int y1)
              * map's border with its own atlas (VoxelWorld_BorderArtMap); it was always the current map's */
             const VoxelMapInstance *art;
 
-            if (VoxelWorld_GetInstanceAt(x, y) != NULL)
+            if (VoxelWorld_GetInstanceAt(x, y) != NULL || VoxelMesh_R115EastBare(x, y))
                 continue;
             art = VoxelWorld_BorderArtMap(x, y);
             if (art == NULL || !VoxelWorld_UsesTreeSprites(art))
@@ -1233,7 +1233,7 @@ void VoxelTree_EmitBorder(VoxelBuilder *builder, int x0, int y0, int x1, int y1)
              * cell's level, completing the map's (a fill puts the belt's half there, tools/voxel3ds/safari_se_relief.py).
              * It was a small tree. WJPC_BELT_MAP_HALF_SMALL=1: as before. */
             static int sMapHalfSmall = -1;
-            bool mapHalf = false;
+            bool mapHalf = false, cutWhole = false;
             int mapCells = 0;
             if (sMapHalfSmall < 0)
                 sMapHalfSmall = getenv("WJPC_BELT_MAP_HALF_SMALL") != NULL;
@@ -1278,10 +1278,33 @@ void VoxelTree_EmitBorder(VoxelBuilder *builder, int x0, int y0, int x1, int y1)
                         sBare = getenv("WJPC_CUT_TREES_BARE") != NULL;
                     if (sBare)
                         continue;
+                    /* Project QA (Brennan 2026-12-11 22:19, the wood past Route 115's east edge, red box: "2D trees on
+                     * the ground floor, trees need to be the same"): where the bay's forest (Route 115's own trees,
+                     * tools/voxel3ds/route115_east_relief.py) meets the belt's woods on a diagonal, their trees are a
+                     * row apart, so the trees the seam cuts stood as small flat trees. There a cut tree's top-left
+                     * cell stands the whole large tree (as the others), its other cells the wood's ground floor.
+                     * WJPC_R115_CUT_SMALL=1: small trees, as before. */
+                    static int sR115Small = -1;
+                    if (sR115Small < 0)
+                        sR115Small = getenv("WJPC_R115_CUT_SMALL") != NULL;
+                    if (!sR115Small && VoxelMesh_R115EastWood(x, y))
+                    {
+                        bool ok = part == 0;
+                        for (int k = 1; k < 4 && ok; k++)
+                            ok = VoxelTree_Part(art->secondaryTileset, metatileId + (k & 1) + (k >> 1) * 8) == k;
+                        if (!ok)
+                            continue;
+                        cutWhole = true;
+                        ox = x;
+                        oy = y;
+                    }
+                    else
+                    {
                     part = VOXEL_TREE_SMALL;
                     metatileId = 0x0C7;
                     ox = x;
                     oy = y;
+                    }
                 }
             }
             if (part >= 0)
@@ -1456,6 +1479,13 @@ void VoxelTree_EmitBorder(VoxelBuilder *builder, int x0, int y0, int x1, int y1)
                             builder->lift, builder->shift, builder->base, mapHalf ? " maphalf" : "");
                 EmitCell(builder, NULL, art->secondaryTileset, x, y, part, metatileId, false);
                 EmitMissingRow(builder, NULL, art->secondaryTileset, x, y, part, metatileId, false);
+                for (int k = 1; k < 4 && cutWhole; k++)   /* (a cut tree stood whole: its other three parts) */
+                {
+                    EmitCell(builder, NULL, art->secondaryTileset, x + (k & 1), y + (k >> 1), k,
+                             metatileId + (k & 1) + (k >> 1) * 8, false);
+                    EmitMissingRow(builder, NULL, art->secondaryTileset, x + (k & 1), y + (k >> 1), k,
+                                   metatileId + (k & 1) + (k >> 1) * 8, false);
+                }
                 if (plateauOwn)
                 {
                     /* (its right half, on the next cell) */
