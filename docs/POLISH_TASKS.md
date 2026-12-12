@@ -1370,3 +1370,7 @@ make it to where if you go all the way to the top and hit up one more time itll 
   release. Do this anytime I say to publish something."; his friend had found v0.12.14 wasn't in the game).
   Affects / don't revert: tools/pc/make_package.sh (gen5_pack.py, the 4,096 check), src/platform/prism_bw.c
   PrismLoadPng, src/platform/tandem_update.c ReadCache / MAX_FILES, src/platform/tandem_net.c UpdAdd (growing list).
+
+- [x] **v0.12.16 published 2026-12-11 20:3x** (Brennan 20:30 "publish it"): build f6aa12bb0421, Project Prism Changes 1-9
+  (battle-end pictures, settings moved to Looks, Nurse Joy, Poke Maniac costume, Bug Maniacs/Collectors, 28 townspeople,
+  3D re-decode). Zip 190,907,208 bytes, latest = v0.12.16.

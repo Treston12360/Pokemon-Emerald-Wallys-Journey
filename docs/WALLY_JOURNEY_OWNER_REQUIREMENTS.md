@@ -2740,3 +2740,6 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   Collectors). (Review page "Project Prism - Change 9".)
 - 2026-12-11 20:28 "overlook" (Project Prism - Change 9): f1 (Steve) "good"; f2 (Frontier/Trainer Hill) "looks fine".
   Nothing open on Prism Changes 1-9.
+- 2026-12-11 20:30: "publish it then overlook the tandem review" - published v0.12.16 (build f6aa12bb0421). Project
+  Tandem - Change 1 answers (given 16:45): q1 "A" - your friend's game updated to v0.12.15 and Black-White is in Options;
+  f1 "good". Project Tandem closed.
