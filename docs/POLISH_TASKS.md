@@ -1374,3 +1374,8 @@ make it to where if you go all the way to the top and hit up one more time itll 
 - [x] **v0.12.16 published 2026-12-11 20:3x** (Brennan 20:30 "publish it"): build f6aa12bb0421, Project Prism Changes 1-9
   (battle-end pictures, settings moved to Looks, Nurse Joy, Poke Maniac costume, Bug Maniacs/Collectors, 28 townspeople,
   3D re-decode). Zip 190,907,208 bytes, latest = v0.12.16.
+
+- [x] **v0.12.17 published 2026-12-12 12:2x** (Brennan 12:24 "publish"): build 4be26036942c, Project QA Changes 1-8
+  (pyramid sky/stripes/line, Route 115 mountain + forest, Sky Pillar rock as the island's relief) and Project Prism
+  Change 10 (battle pictures of a Pokemon a move draws on a background no longer cut by the other's box).
+  Zip 190,918,552 bytes, latest = v0.12.17.
