@@ -1973,6 +1973,17 @@ static bool PyramidSkyMetatile(int m)
     return false;
 }
 
+/* (Brennan 2026-12-11, Project QA - Change 2 question 3 "B": smooth out the small steps in the horizon stripes) the
+ * pyramid's edge cells: the sky on their bottom layer, the stone tip only on the top layer's lower half (tiles
+ * 0x310-0x313) - their upper half is sky alone, drawn on the block's top it sat a little off the standing sky */
+static bool PyramidEdgeMetatile(int m)
+{
+    static const uint16_t sEdge[] = { 0x238, 0x239, 0x23A, 0x246, 0x24C, 0x24D, 0x24E, 0x254, 0x255, 0x256,
+                                      0x25C, 0x25D, 0x25E };
+
+    return InList(sEdge, sizeof(sEdge) / sizeof(sEdge[0]), m);
+}
+
 static bool PyramidSkyOn(const VoxelMapInstance *inst)
 {
     static int sOff = -1;
@@ -2003,6 +2014,55 @@ static bool EmitPyramidSky(VoxelBuilder *b, const VoxelMapInstance *inst, int x,
     if (!PyramidSkyOn(inst))
         return false;
     m = VoxelWorld_GetMetatileId(x, y);
+    /* an edge cell: its block (as the ground pass stands it, EmitTile) only under the stone, its lower half - the
+     * standing sky shows over its upper half. WJPC_PYRAMID_EDGE_WHOLE=1: the whole block, as before. */
+    if (PyramidEdgeMetatile(m) && getenv("WJPC_PYRAMID_EDGE_WHOLE") == NULL && MetatileUV(b, m, &u0, &v0, &u1, &v1))
+    {
+        VoxelVisualShape shape = VoxelMesh_Classify(x, y);
+        float h = ShapeHeight(shape), vm = v0 + (v1 - v0) * 0.5f, wx = (float)x, z0 = (float)y + 0.5f, z1 = (float)y + 1.0f;
+
+        VoxelBuilder_Quad(b, &(VoxelVertex){ wx, h, z0, u0, vm, SHADE_TOP },
+                          &(VoxelVertex){ wx + 1.0f, h, z0, u1, vm, SHADE_TOP },
+                          &(VoxelVertex){ wx + 1.0f, h, z1, u1, v1, SHADE_TOP },
+                          &(VoxelVertex){ wx, h, z1, u0, v1, SHADE_TOP });
+        if (h > 0.0f)
+        {
+            VoxelVisualShape south = VoxelMesh_Classify(x, y + 1), west = VoxelMesh_Classify(x - 1, y),
+                             east = VoxelMesh_Classify(x + 1, y);
+
+            VoxelBuilder_Quad(b, &(VoxelVertex){ wx + 1.0f, 0.0f, z0, u0, v1, SHADE_NORTH },
+                              &(VoxelVertex){ wx, 0.0f, z0, u1, v1, SHADE_NORTH },
+                              &(VoxelVertex){ wx, h, z0, u1, vm, SHADE_NORTH },
+                              &(VoxelVertex){ wx + 1.0f, h, z0, u0, vm, SHADE_NORTH });
+            if (south != VOXEL_SHAPE_VOID && south != shape)
+                VoxelMesh_South(b, wx, (float)y, 0.0f, h, 0.0f, u0, v0, u1, v1);
+            if (west != VOXEL_SHAPE_VOID && west != shape)
+                VoxelBuilder_Quad(b, &(VoxelVertex){ wx, 0.0f, z0, u0, v1, SHADE_WEST },
+                                  &(VoxelVertex){ wx, 0.0f, z1, u1, v1, SHADE_WEST },
+                                  &(VoxelVertex){ wx, h, z1, u1, vm, SHADE_WEST },
+                                  &(VoxelVertex){ wx, h, z0, u0, vm, SHADE_WEST });
+            if (east != VOXEL_SHAPE_VOID && east != shape)
+                VoxelBuilder_Quad(b, &(VoxelVertex){ wx + 1.0f, 0.0f, z1, u0, v1, SHADE_EAST },
+                                  &(VoxelVertex){ wx + 1.0f, 0.0f, z0, u1, v1, SHADE_EAST },
+                                  &(VoxelVertex){ wx + 1.0f, h, z0, u1, vm, SHADE_EAST },
+                                  &(VoxelVertex){ wx + 1.0f, h, z1, u0, vm, SHADE_EAST });
+        }
+        /* and its sky (its bottom layer: the band of its row) stands with the rest - the plane had a hole there */
+        {
+            int band = m <= 0x23A ? 0x23B : m == 0x246 ? 0x243 : m <= 0x24E ? 0x24B : m <= 0x256 ? 0x253 : 0x25B;
+            float su0, sv0, su1, sv1, top = (float)(PYRAMID_SKY_FOOT - (y - inst->originY));
+            bool lit = b->lighting;
+
+            if (MetatileUV(b, band, &su0, &sv0, &su1, &sv1))
+            {
+                b->lighting = false;
+                PyramidSkyQuad(b, wx, wx + 1.0f, top, top - 1.0f, (float)(inst->originY + PYRAMID_SKY_FOOT),
+                               su0, sv0, su1, sv1);
+                b->lighting = lit;
+            }
+        }
+        return true;
+    }
     if (!PyramidSkyMetatile(m) || !MetatileUV(b, m, &u0, &v0, &u1, &v1))
         return false;
     lighting = b->lighting;
@@ -2018,6 +2078,17 @@ static bool EmitPyramidSky(VoxelBuilder *b, const VoxelMapInstance *inst, int x,
         if (lx == inst->width - 1)
             for (int k = 1; k <= PYRAMID_SKY_SIDE; ++k)
                 PyramidSkyQuad(b, (float)(x + k), (float)(x + k + 1), top, bot, z, u0, v0, u1, v1);
+        /* (Brennan 2026-12-11, Change 2: "move some of the background here" - beside the pyramid's lower blocks,
+         * past the map's side, black showed under the lowest band) past the sides the lowest band goes on down to the
+         * map's bottom row (no further: below the map the 2D game's border is black too) */
+        if ((lx == 0 || lx == inst->width - 1) && !PyramidSkyMetatile(VoxelWorld_GetMetatileId(x, y + 1)))
+            for (int r = 1; ly + r < inst->height - 1; ++r)
+                for (int k = 1; k <= PYRAMID_SKY_SIDE; ++k)
+                {
+                    float xs = lx == 0 ? (float)(x - k) : (float)(x + k);
+
+                    PyramidSkyQuad(b, xs, xs + 1.0f, bot - (float)(r - 1), bot - (float)r, z, u0, v0, u1, v1);
+                }
         /* above the top row: its band carried on upwards, across the sides too */
         if (ly == 0)
         {
@@ -4635,7 +4706,9 @@ static void EmitSafetyFloor(VoxelBuilder *b, const VoxelMapInstance *inst, int x
     }
     /* (Project QA E5: the Battle Pyramid top's sky stands upright behind the peak - laid flat here as well, it was a
      * floor over the standing sky's lower rows) */
-    if (PyramidSkyOn(inst) && PyramidSkyMetatile(VoxelWorld_GetMetatileId(x, y)))
+    if (PyramidSkyOn(inst) && (PyramidSkyMetatile(VoxelWorld_GetMetatileId(x, y))
+                               || (PyramidEdgeMetatile(VoxelWorld_GetMetatileId(x, y))
+                                   && getenv("WJPC_PYRAMID_EDGE_WHOLE") == NULL)))
         return;
     if (!VoxelMesh_TileUV(b, x, y, &u0, &v0, &u1, &v1))
         return;
