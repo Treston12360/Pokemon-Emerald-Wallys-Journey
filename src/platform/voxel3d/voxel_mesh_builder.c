@@ -2252,8 +2252,8 @@ static void EmitR115East(VoxelBuilder *b, const VoxelMapInstance *inst, int x, i
  * again and show me" - the prototype of 2026-12-01 was lost with the old work machine; this is it made again). The rock
  * at the island's south-east (the map's bottom row, x 22-26, running on south past the map as edge fills, QA E3:
  * skypillar_sea_relief.py) stood as flat fills with upright walls - square corners whatever their heights. It is one
- * model now: a rounded-rectangle outline (the map's row 22 its north side, flush with it; its south corners rounded
- * as the fills' reach was, 7/9/10/9/7 rows), its top level with the map's rock (0 px), a bevel round its rim, and its
+ * model now: a rounded-rectangle outline (from the map's row 22, which it takes over - north corners rounded 1.25; its
+ * south corners rounded as the fills' reach was, 7/9/10/9/7 rows), its top level with the map's rock (0 px), a bevel round its rim, and its
  * sides the map's cliff face down under the sea (-16 px). The five fills are left to the sea under it
  * (voxel_relief.c VoxelRelief_EdgeFillAt). WJPC_SP_ROCK_OLD=1: the fills, as before.
  */
@@ -2262,6 +2262,7 @@ static void EmitR115East(VoxelBuilder *b, const VoxelMapInstance *inst, int x, i
 #define SP_ROCK_X1 27            /* its east side (columns 22-26) */
 #define SP_ROCK_LEN 10.0f        /* rows past the map's bottom edge (column 24's reach) */
 #define SP_ROCK_RADIUS 3.0f      /* its south corners (columns 22 and 26 reach 7) */
+#define SP_ROCK_RADIUS_N 1.25f   /* its north corners: the map's row 22 (its own curved corners) is the model's too */
 #define SP_ROCK_BEVEL 0.2f
 #define SP_ROCK_FOOT (-1.25f)    /* under the sea's surface (-1) */
 #define SP_ARC 8
@@ -2275,26 +2276,31 @@ static bool SPRockOn(const VoxelMapInstance *inst)
     return !sOld && inst != NULL && inst->layoutId == SP_LAYOUT;
 }
 
-/* its outline, west side down, round the south, east side up; `in` tiles in from the sides and the south end */
+/* its outline, clockwise seen from above (x east, z south): north side, round the north-east corner, east side, the
+ * south-east and south-west corners, west side, the north-west corner; `in` tiles in all round */
 static int SPRockOutline(const VoxelMapInstance *inst, float in, float pts[][2])
 {
     const float x0 = (float)(inst->originX + SP_ROCK_X0) + in, x1 = (float)(inst->originX + SP_ROCK_X1) - in;
-    const float zN = (float)(inst->originY + inst->height), zS = zN + SP_ROCK_LEN - in, r = SP_ROCK_RADIUS - in;
+    const float zN = (float)(inst->originY + inst->height - 1) + in, zS = (float)(inst->originY + inst->height) + SP_ROCK_LEN - in;
+    const float rs = SP_ROCK_RADIUS - in, rn = SP_ROCK_RADIUS_N - in;
+    const float cx[4] = { x1 - rn, x1 - rs, x0 + rs, x0 + rn }, cz[4] = { zN + rn, zS - rs, zS - rs, zN + rn };
+    const float r[4] = { rn, rs, rs, rn };
     int n = 0;
 
-    pts[n][0] = x0, pts[n][1] = zN, ++n;
-    for (int k = 0; k <= SP_ARC; ++k)
-    {
-        float t = 3.14159265f - 1.57079633f * (float)k / SP_ARC;   /* west -> south */
-        pts[n][0] = x0 + r + r * cosf(t), pts[n][1] = zS - r + r * sinf(t), ++n;
-    }
-    for (int k = 0; k <= SP_ARC; ++k)
-    {
-        float t = 1.57079633f - 1.57079633f * (float)k / SP_ARC;   /* south -> east */
-        pts[n][0] = x1 - r + r * cosf(t), pts[n][1] = zS - r + r * sinf(t), ++n;
-    }
-    pts[n][0] = x1, pts[n][1] = zN, ++n;
+    for (int c = 0; c < 4; ++c)          /* corners NE, SE, SW, NW: from -90 degrees round by 90 each */
+        for (int k = 0; k <= SP_ARC; ++k)
+        {
+            float t = -1.57079633f + 1.57079633f * (float)c + 1.57079633f * (float)k / SP_ARC;
+            pts[n][0] = cx[c] + r[c] * cosf(t), pts[n][1] = cz[c] + r[c] * sinf(t), ++n;
+        }
     return n;
+}
+
+/* the map's own cells the model takes over: its bottom row's rock (x 22-26) */
+static bool SPRockCell(const VoxelMapInstance *inst, int x, int y)
+{
+    return SPRockOn(inst) && y == inst->originY + inst->height - 1
+        && x >= inst->originX + SP_ROCK_X0 && x < inst->originX + SP_ROCK_X1;
 }
 
 /* a convex polygon clipped to one side of a line (Sutherland-Hodgman); axis 0 x, 1 z; keep >= v (sign 1) or <= */
@@ -2320,13 +2326,16 @@ static int SPClip(const float in[][2], int n, int axis, float v, float sign, flo
 
 static void EmitSkyPillarRock(VoxelBuilder *b, const VoxelMapInstance *inst, int x, int y)
 {
-    float top[2 * SP_ARC + 6][2], rim[2 * SP_ARC + 6][2], cell[64][2], tmp[64][2];
+    float top[4 * SP_ARC + 8][2], rim[4 * SP_ARC + 8][2], cell[64][2], tmp[64][2];
     float tu0, tv0, tu1, tv1, fu0, fv0, fu1, fv1;
     int n, face;
     bool lighting;
 
     if (!SPRockOn(inst) || x != inst->originX + SP_ROCK_X0 || y != inst->originY + inst->height - 1)
         return;
+    /* (Brennan 2026-12-11, Change 2 question 2 "A", "but fix the corners" - red boxes on its two north corners, where
+     * the map's own row 22, its curved corners cut pixel by pixel, met the model's straight sides: the model takes
+     * that row over, rounded all round) */
     face = VoxelRelief_FaceTile(inst);
     if (!MetatileUV(b, 0x071, &tu0, &tv0, &tu1, &tv1)
      || face < 0 || !MetatileUV(b, face, &fu0, &fv0, &fu1, &fv1))
@@ -2336,7 +2345,7 @@ static void EmitSkyPillarRock(VoxelBuilder *b, const VoxelMapInstance *inst, int
     n = SPRockOutline(inst, SP_ROCK_BEVEL, top);
     SPRockOutline(inst, 0.0f, rim);
     /* the top, cell by cell (one tile each, as the map's rock) */
-    for (int cz = inst->originY + inst->height; cz < inst->originY + inst->height + (int)SP_ROCK_LEN; ++cz)
+    for (int cz = inst->originY + inst->height - 1; cz < inst->originY + inst->height + (int)SP_ROCK_LEN; ++cz)
         for (int cx = inst->originX + SP_ROCK_X0; cx < inst->originX + SP_ROCK_X1; ++cx)
         {
             int m = SPClip((const float (*)[2])top, n, 0, (float)cx, 1.0f, tmp);
@@ -2355,13 +2364,14 @@ static void EmitSkyPillarRock(VoxelBuilder *b, const VoxelMapInstance *inst, int
                 VoxelBuilder_Tri(b, &v[0], &v[2], &v[1]);
             }
         }
-    /* the bevel and the sides, round the outline but its north side (the map's rock goes on there): pieces at most
-     * a tile long, the face tile on each, a level of it down the side */
-    for (int i = 0; i + 1 < n; ++i)
+    /* the bevel and the sides, all round: pieces at most a tile long, the face tile on each, a level of it down the
+     * side */
+    for (int i0 = 0; i0 < n; ++i0)
     {
-        float len = hypotf(rim[i + 1][0] - rim[i][0], rim[i + 1][1] - rim[i][1]);
+        int i = i0, j = (i0 + 1) % n;
+        float len = hypotf(rim[j][0] - rim[i][0], rim[j][1] - rim[i][1]);
         int pieces = (int)ceilf(len - 1e-3f);
-        float nx = rim[i + 1][1] - rim[i][1], nz = -(rim[i + 1][0] - rim[i][0]);   /* outwards (the outline runs
+        float nx = rim[j][1] - rim[i][1], nz = -(rim[j][0] - rim[i][0]);   /* outwards (the outline runs
                                                                                      * clockwise seen from above) */
         float sh = fabsf(nz) >= fabsf(nx) ? (nz > 0.0f ? SHADE_SOUTH : SHADE_NORTH) : (nx > 0.0f ? SHADE_EAST : SHADE_WEST);
 
@@ -2370,10 +2380,10 @@ static void EmitSkyPillarRock(VoxelBuilder *b, const VoxelMapInstance *inst, int
         for (int p = 0; p < pieces; ++p)
         {
             float a = (float)p / pieces, e = (float)(p + 1) / pieces, w = len / pieces;
-            float ox0 = rim[i][0] + (rim[i + 1][0] - rim[i][0]) * a, oz0 = rim[i][1] + (rim[i + 1][1] - rim[i][1]) * a;
-            float ox1 = rim[i][0] + (rim[i + 1][0] - rim[i][0]) * e, oz1 = rim[i][1] + (rim[i + 1][1] - rim[i][1]) * e;
-            float ix0 = top[i][0] + (top[i + 1][0] - top[i][0]) * a, iz0 = top[i][1] + (top[i + 1][1] - top[i][1]) * a;
-            float ix1 = top[i][0] + (top[i + 1][0] - top[i][0]) * e, iz1 = top[i][1] + (top[i + 1][1] - top[i][1]) * e;
+            float ox0 = rim[i][0] + (rim[j][0] - rim[i][0]) * a, oz0 = rim[i][1] + (rim[j][1] - rim[i][1]) * a;
+            float ox1 = rim[i][0] + (rim[j][0] - rim[i][0]) * e, oz1 = rim[i][1] + (rim[j][1] - rim[i][1]) * e;
+            float ix0 = top[i][0] + (top[j][0] - top[i][0]) * a, iz0 = top[i][1] + (top[j][1] - top[i][1]) * a;
+            float ix1 = top[i][0] + (top[j][0] - top[i][0]) * e, iz1 = top[i][1] + (top[j][1] - top[i][1]) * e;
             float ub = fu0 + (fu1 - fu0) * fminf(w, 1.0f);
 
             /* the bevel: the face tile's top rows */
@@ -4706,6 +4716,8 @@ static void EmitSafetyFloor(VoxelBuilder *b, const VoxelMapInstance *inst, int x
     }
     /* (Project QA E5: the Battle Pyramid top's sky stands upright behind the peak - laid flat here as well, it was a
      * floor over the standing sky's lower rows) */
+    if (SPRockCell(inst, x, y))
+        return;
     if (PyramidSkyOn(inst) && (PyramidSkyMetatile(VoxelWorld_GetMetatileId(x, y))
                                || (PyramidEdgeMetatile(VoxelWorld_GetMetatileId(x, y))
                                    && getenv("WJPC_PYRAMID_EDGE_WHOLE") == NULL)))
@@ -5438,8 +5450,8 @@ void VoxelMesh_EmitGroundRow(VoxelBuilder *builder, const VoxelMapInstance *inst
     for (int x = x0; x < x1; ++x)
         EmitSafetyFloor(builder, inst, x, y);
     for (int x = x0; x < x1; ++x)
-        if (x == inst->originX || x == inst->originX + inst->width - 1
-         || y == inst->originY || y == inst->originY + inst->height - 1)
+        if ((x == inst->originX || x == inst->originX + inst->width - 1
+          || y == inst->originY || y == inst->originY + inst->height - 1) && !SPRockCell(inst, x, y))
             EmitSeamSkirt(builder, inst, x, y);
     for (int x = x0; x < x1; ++x)
         EmitFlightSides(builder, inst, x, y);
@@ -5470,6 +5482,16 @@ void VoxelMesh_EmitGroundRow(VoxelBuilder *builder, const VoxelMapInstance *inst
         EmitCaveLadder(builder, inst, x, y);
         if (EmitPyramidSky(builder, inst, x, y))
             continue;
+        if (SPRockCell(inst, x, y))
+        {
+            /* (the sea round the model's rounded corners: the open sea (0x170), at the map's sea level - one level
+             * under the rock, skypillar_sea_relief.py) */
+            float su0, sv0, su1, sv1, sh = -1.0f;
+
+            if (MetatileUV(builder, 0x170, &su0, &sv0, &su1, &sv1))
+                VoxelMesh_Top(builder, (float)x, (float)y + sh, sh, 0.0f, su0, sv0, su1, sv1, SHADE_TOP);
+            continue;
+        }
         if (shape == VOXEL_SHAPE_VOID)
         {
             /* (Trainer Hill's middle block: its black well is the void's metatile - drawn nothing, it left a hole
