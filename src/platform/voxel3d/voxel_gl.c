@@ -5271,6 +5271,21 @@ bool Voxel3D_Render(unsigned colorTexture, int w, int h)
         sBattle.on = false;
         sCamera = sBattle.field;
     }
+    /* (test aid, with WJPC_BELT_FULL_ON_WARP=1 - QA batches, Brennan 2026-12-12 13:36 "ensure the backgrounds are
+     * loaded"): a test run draws only the frames it pictures, and the camera eases toward the player a step a drawn
+     * frame, so the first picture after a warp still looked at the last stop (half its view off the map, unbuilt).
+     * A player who moved 6 tiles or more since the last drawn frame has the camera put on them at once, as the
+     * fade of a warp does in normal play. */
+    {
+        static int sTestSnap = -1;
+        static float sLastX = 1e9f, sLastZ = 1e9f;
+        if (sTestSnap < 0)
+            sTestSnap = getenv("WJPC_BELT_FULL_ON_WARP") != NULL;
+        if (sTestSnap && !sBattleMode && (fabsf(playerX - sLastX) >= 6.0f || fabsf(playerZ - sLastZ) >= 6.0f))
+            sCameraValid = false;
+        sLastX = playerX;
+        sLastZ = playerZ;
+    }
     if (sBattleMode)
         ;
     else if (!sCameraValid)
