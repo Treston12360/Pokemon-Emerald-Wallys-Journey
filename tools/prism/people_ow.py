@@ -892,6 +892,9 @@ for _n, (_sheet, _shares) in TOWNSFOLK.items():
         rebase(_n, 'RMXP', DW_PACK + _sheet + '.png')
     OWNER[_n] = _shares
 rebase('TownBlueShirtMan', 'BWF2', (288, 160))
+# ... 2026-12-11 20:14 (Project Prism - Change 7): "make him a little shorter then hes good" - 29 px tall, the other
+# townsmen 24-26: 2 rows out of his head and 2 out of his legs (25 px, as Mauville's and Oldale's men)
+NURSE_CUT['TownBlueShirtMan'] = (2, 2)
 OWN_COPY |= set(TOWNSFOLK)
 PEOPLE += list(TOWNSFOLK)
 PRISM_GFX_TOWN_FIRST = 0xD10   # (include/platform/prism_bw.h: 0xD00..0xDFF are Prism's)

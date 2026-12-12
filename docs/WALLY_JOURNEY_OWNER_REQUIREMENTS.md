@@ -2733,3 +2733,5 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
 - 2026-12-11 20:09 "overlook review" (Project Prism - Change 6): q1 (#19) "A" - the Black/White man in the blue shirt;
   f1 "this is good, is this map kanto? i noticed its not 3D at all?" (Answered on "Project Prism - Change 7": yes, Two
   Island is Kanto; Kanto in 3D is Project ARIA's K7 (Treston), not built yet.)
+- 2026-12-11 20:14 "overlook" (Project Prism - Change 7): f1 "make him a little shorter then hes good" (#19).
+  (Review page "Project Prism - Change 8": 29 -> 25 px.)

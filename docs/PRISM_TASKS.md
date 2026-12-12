@@ -989,3 +989,7 @@ test plans and notes, unsaved code changes. Start with its README.md.
 - [x] #19 Route 116 glasses man -> Black/White man in a blue shirt (Barubary's Black/White sheet). All 28 done.
 - [x] His question "is this map kanto? ... not 3D at all?": answered (Kanto 3D is ARIA's K7, not built yet).
 - [ ] Open: Steve (Route 114) grey costume in some runs.
+
+## Project Prism - Change 8 (2026-12-11 20:14 answer; review page a05ae308-14c4-4ec9-888e-d125e172a461)
+- [x] #19 "a little shorter": 29 -> 25 px (NURSE_CUT (2, 2): 2 rows from the head, 2 from the legs), checked on Route 116.
+- [ ] Open: Steve (Route 114) grey costume in some runs.
