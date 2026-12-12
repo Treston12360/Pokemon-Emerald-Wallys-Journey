@@ -1173,7 +1173,18 @@ bool VoxelRelief_EdgeFillAt(const VoxelMapInstance *ring, int worldX, int worldY
     if (ly < 0 && EdgeFillOut((unsigned)ring->layoutId, 4, cx, -ly, index, fill))
         return true;
     if (ly >= ring->height && EdgeFillOut((unsigned)ring->layoutId, 8, cx, ly - ring->height + 1, index, fill))
+    {
+        /* Project QA pattern 7 (Brennan 2026-12-11): Sky Pillar's south-east rock is one rounded model now
+         * (voxel_mesh_builder.c EmitSkyPillarRock) - its five fills (rock 0x071, x 22-26) are the sea under it.
+         * WJPC_SP_ROCK_OLD=1: the fills, as before. */
+        static int sRockOld = -1;
+
+        if (sRockOld < 0)
+            sRockOld = getenv("WJPC_SP_ROCK_OLD") != NULL;
+        if (!sRockOld && ring->layoutId == 321 && fill->metatile == 0x071)
+            return false;
         return true;
+    }
     return false;
 }
 

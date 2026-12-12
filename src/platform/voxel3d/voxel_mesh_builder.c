@@ -2176,6 +2176,150 @@ static void EmitR115East(VoxelBuilder *b, const VoxelMapInstance *inst, int x, i
     b->lighting = lighting;
 }
 
+/*
+ * Project QA pattern 7, Sky Pillar's rock (Brennan 2026-12-11, Project QA - Change 1 question 4 "A": "Yes, make it
+ * again and show me" - the prototype of 2026-12-01 was lost with the old work machine; this is it made again). The rock
+ * at the island's south-east (the map's bottom row, x 22-26, running on south past the map as edge fills, QA E3:
+ * skypillar_sea_relief.py) stood as flat fills with upright walls - square corners whatever their heights. It is one
+ * model now: a rounded-rectangle outline (the map's row 22 its north side, flush with it; its south corners rounded
+ * as the fills' reach was, 7/9/10/9/7 rows), its top level with the map's rock (0 px), a bevel round its rim, and its
+ * sides the map's cliff face down under the sea (-16 px). The five fills are left to the sea under it
+ * (voxel_relief.c VoxelRelief_EdgeFillAt). WJPC_SP_ROCK_OLD=1: the fills, as before.
+ */
+#define SP_LAYOUT 321
+#define SP_ROCK_X0 22
+#define SP_ROCK_X1 27            /* its east side (columns 22-26) */
+#define SP_ROCK_LEN 10.0f        /* rows past the map's bottom edge (column 24's reach) */
+#define SP_ROCK_RADIUS 3.0f      /* its south corners (columns 22 and 26 reach 7) */
+#define SP_ROCK_BEVEL 0.2f
+#define SP_ROCK_FOOT (-1.25f)    /* under the sea's surface (-1) */
+#define SP_ARC 8
+
+static bool SPRockOn(const VoxelMapInstance *inst)
+{
+    static int sOld = -1;
+
+    if (sOld < 0)
+        sOld = getenv("WJPC_SP_ROCK_OLD") != NULL;
+    return !sOld && inst != NULL && inst->layoutId == SP_LAYOUT;
+}
+
+/* its outline, west side down, round the south, east side up; `in` tiles in from the sides and the south end */
+static int SPRockOutline(const VoxelMapInstance *inst, float in, float pts[][2])
+{
+    const float x0 = (float)(inst->originX + SP_ROCK_X0) + in, x1 = (float)(inst->originX + SP_ROCK_X1) - in;
+    const float zN = (float)(inst->originY + inst->height), zS = zN + SP_ROCK_LEN - in, r = SP_ROCK_RADIUS - in;
+    int n = 0;
+
+    pts[n][0] = x0, pts[n][1] = zN, ++n;
+    for (int k = 0; k <= SP_ARC; ++k)
+    {
+        float t = 3.14159265f - 1.57079633f * (float)k / SP_ARC;   /* west -> south */
+        pts[n][0] = x0 + r + r * cosf(t), pts[n][1] = zS - r + r * sinf(t), ++n;
+    }
+    for (int k = 0; k <= SP_ARC; ++k)
+    {
+        float t = 1.57079633f - 1.57079633f * (float)k / SP_ARC;   /* south -> east */
+        pts[n][0] = x1 - r + r * cosf(t), pts[n][1] = zS - r + r * sinf(t), ++n;
+    }
+    pts[n][0] = x1, pts[n][1] = zN, ++n;
+    return n;
+}
+
+/* a convex polygon clipped to one side of a line (Sutherland-Hodgman); axis 0 x, 1 z; keep >= v (sign 1) or <= */
+static int SPClip(const float in[][2], int n, int axis, float v, float sign, float out[][2])
+{
+    int m = 0;
+
+    for (int i = 0; i < n; ++i)
+    {
+        const float *p = in[i], *q = in[(i + 1) % n];
+        bool pin = (p[axis] - v) * sign >= 0.0f, qin = (q[axis] - v) * sign >= 0.0f;
+
+        if (pin)
+            out[m][0] = p[0], out[m][1] = p[1], ++m;
+        if (pin != qin)
+        {
+            float t = (v - p[axis]) / (q[axis] - p[axis]);
+            out[m][0] = p[0] + (q[0] - p[0]) * t, out[m][1] = p[1] + (q[1] - p[1]) * t, ++m;
+        }
+    }
+    return m;
+}
+
+static void EmitSkyPillarRock(VoxelBuilder *b, const VoxelMapInstance *inst, int x, int y)
+{
+    float top[2 * SP_ARC + 6][2], rim[2 * SP_ARC + 6][2], cell[64][2], tmp[64][2];
+    float tu0, tv0, tu1, tv1, fu0, fv0, fu1, fv1;
+    int n, face;
+    bool lighting;
+
+    if (!SPRockOn(inst) || x != inst->originX + SP_ROCK_X0 || y != inst->originY + inst->height - 1)
+        return;
+    face = VoxelRelief_FaceTile(inst);
+    if (!MetatileUV(b, 0x071, &tu0, &tv0, &tu1, &tv1)
+     || face < 0 || !MetatileUV(b, face, &fu0, &fv0, &fu1, &fv1))
+        return;
+    lighting = b->lighting;
+    b->lighting = false;
+    n = SPRockOutline(inst, SP_ROCK_BEVEL, top);
+    SPRockOutline(inst, 0.0f, rim);
+    /* the top, cell by cell (one tile each, as the map's rock) */
+    for (int cz = inst->originY + inst->height; cz < inst->originY + inst->height + (int)SP_ROCK_LEN; ++cz)
+        for (int cx = inst->originX + SP_ROCK_X0; cx < inst->originX + SP_ROCK_X1; ++cx)
+        {
+            int m = SPClip((const float (*)[2])top, n, 0, (float)cx, 1.0f, tmp);
+            m = SPClip((const float (*)[2])tmp, m, 0, (float)cx + 1.0f, -1.0f, cell);
+            m = SPClip((const float (*)[2])cell, m, 1, (float)cz, 1.0f, tmp);
+            m = SPClip((const float (*)[2])tmp, m, 1, (float)cz + 1.0f, -1.0f, cell);
+            for (int i = 1; i + 1 < m; ++i)
+            {
+                VoxelVertex v[3];
+                const int k[3] = { 0, i, i + 1 };
+
+                for (int j = 0; j < 3; ++j)
+                    v[j] = (VoxelVertex){ cell[k[j]][0], 0.0f, cell[k[j]][1],
+                                          tu0 + (tu1 - tu0) * (cell[k[j]][0] - (float)cx),
+                                          tv0 + (tv1 - tv0) * (cell[k[j]][1] - (float)cz), SHADE_TOP };
+                VoxelBuilder_Tri(b, &v[0], &v[2], &v[1]);
+            }
+        }
+    /* the bevel and the sides, round the outline but its north side (the map's rock goes on there): pieces at most
+     * a tile long, the face tile on each, a level of it down the side */
+    for (int i = 0; i + 1 < n; ++i)
+    {
+        float len = hypotf(rim[i + 1][0] - rim[i][0], rim[i + 1][1] - rim[i][1]);
+        int pieces = (int)ceilf(len - 1e-3f);
+        float nx = rim[i + 1][1] - rim[i][1], nz = -(rim[i + 1][0] - rim[i][0]);   /* outwards (the outline runs
+                                                                                     * clockwise seen from above) */
+        float sh = fabsf(nz) >= fabsf(nx) ? (nz > 0.0f ? SHADE_SOUTH : SHADE_NORTH) : (nx > 0.0f ? SHADE_EAST : SHADE_WEST);
+
+        if (pieces < 1)
+            pieces = 1;
+        for (int p = 0; p < pieces; ++p)
+        {
+            float a = (float)p / pieces, e = (float)(p + 1) / pieces, w = len / pieces;
+            float ox0 = rim[i][0] + (rim[i + 1][0] - rim[i][0]) * a, oz0 = rim[i][1] + (rim[i + 1][1] - rim[i][1]) * a;
+            float ox1 = rim[i][0] + (rim[i + 1][0] - rim[i][0]) * e, oz1 = rim[i][1] + (rim[i + 1][1] - rim[i][1]) * e;
+            float ix0 = top[i][0] + (top[i + 1][0] - top[i][0]) * a, iz0 = top[i][1] + (top[i + 1][1] - top[i][1]) * a;
+            float ix1 = top[i][0] + (top[i + 1][0] - top[i][0]) * e, iz1 = top[i][1] + (top[i + 1][1] - top[i][1]) * e;
+            float ub = fu0 + (fu1 - fu0) * fminf(w, 1.0f);
+
+            /* the bevel: the face tile's top rows */
+            VoxelBuilder_Quad(b, &(VoxelVertex){ ix0, 0.0f, iz0, fu0, fv0, SHADE_TOP },
+                              &(VoxelVertex){ ix1, 0.0f, iz1, ub, fv0, SHADE_TOP },
+                              &(VoxelVertex){ ox1, -SP_ROCK_BEVEL, oz1, ub, fv0 + (fv1 - fv0) * 0.2f, sh },
+                              &(VoxelVertex){ ox0, -SP_ROCK_BEVEL, oz0, fu0, fv0 + (fv1 - fv0) * 0.2f, sh });
+            /* the side, down under the sea */
+            VoxelBuilder_Quad(b, &(VoxelVertex){ ox0, -SP_ROCK_BEVEL, oz0, fu0, fv0 + (fv1 - fv0) * 0.2f, sh },
+                              &(VoxelVertex){ ox1, -SP_ROCK_BEVEL, oz1, ub, fv0 + (fv1 - fv0) * 0.2f, sh },
+                              &(VoxelVertex){ ox1, SP_ROCK_FOOT, oz1, ub, fv1, sh },
+                              &(VoxelVertex){ ox0, SP_ROCK_FOOT, oz0, fu0, fv1, sh });
+        }
+    }
+    b->lighting = lighting;
+}
+
 static void EmitMuseumProps(VoxelBuilder *b, const VoxelMapInstance *inst, int x, int y)
 {
     const KeyedBox *list = sMuseum2F;
@@ -5232,6 +5376,8 @@ void VoxelMesh_EmitGroundRow(VoxelBuilder *builder, const VoxelMapInstance *inst
         EmitFeeder(builder, inst, x, y);
     for (int x = x0; x < x1; ++x)
         EmitR115East(builder, inst, x, y);
+    for (int x = x0; x < x1; ++x)
+        EmitSkyPillarRock(builder, inst, x, y);
     for (int x = x0; x < x1; ++x)
     {
         VoxelVisualShape shape = VoxelMesh_Classify(x, y);
