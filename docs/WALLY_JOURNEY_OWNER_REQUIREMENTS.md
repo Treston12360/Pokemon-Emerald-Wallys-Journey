@@ -2755,5 +2755,10 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   over the yellow trees along Route 114's south side, and over the forest past the edge "look back into the notes, the
   ground floor should be showing not leaves."; (36,72) "2D trees on the ground floor, trees need to be the same".
   (Review page "Project QA - Change 3".)
+- 2026-12-11 22:54 "overlook the review" (Project QA - Change 3): q1 (the yellow woods past Route 115's new forest) "B" -
+  carry the same red forest on over them. Red boxes: pyramid low view, under the pyramid's bottom row "black line here";
+  Route 115 (36,42) the forest's trees "these trees need tobe like the ithers they dont have trunks"; (36,72) "the trees
+  are doubled there needs to be only one trees along this diagonal". Sky Pillar's rock (note): "make it stepped like the
+  mountain in front of it". (Review page "Project QA - Change 4".)
 - 2026-12-11 22:31: battle move animations cut off the Pokemon's sprites when one moves forward ("my idea is the moveset
   has a box around it ... but i could be wrong"): look into it and put a review - part of Project Prism.

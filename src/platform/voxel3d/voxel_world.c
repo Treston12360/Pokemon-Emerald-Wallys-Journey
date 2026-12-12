@@ -2506,11 +2506,54 @@ static int ChimneySouthTree(int worldX, int worldY)
     return (float)(h & 0xFFFF) / 65536.0f < p ? 0x2CD : -1;
 }
 
+/* Project QA (Brennan 2026-12-11, Change 3 question 1 "B": "carry the same red forest on over" the yellow woods past
+ * Route 115's east edge): past its east edge, rows 45-79, every tree of the belt is Route 115's own forest tree, in line
+ * with the map's (the same pattern as tools/voxel3ds/route115_east_relief.py's fills: rows to 67 a tree's top on an odd
+ * row, x odd its left; row 68 the bottoms of the map's; rows 69-79 a top on an odd row, x even its left) - the yellow
+ * border woods and the woods south of it (a row out of line: the trees the diagonal cut stood doubled) alike. Only where
+ * the cell is drawn with Route 115's tiles. WJPC_R115_YELLOW_WOODS=1: as before. */
+static int R115EastForest(int worldX, int worldY, int mt)
+{
+    static int sOld = -1;
+    const VoxelMapInstance *r = NULL, *art;
+    int ly;
+
+    if (sOld < 0)
+        sOld = getenv("WJPC_R115_YELLOW_WOODS") != NULL;
+    if (sOld || !(mt == 0x26B || mt == 0x26C || mt == 0x273 || mt == 0x274 || mt == 0x1D4 || mt == 0x1D5
+                  || mt == 0x1DC || mt == 0x1DD || mt == 0x1F2 || mt == 0x1F3))
+        return -1;
+    for (unsigned i = 0; i < sInstanceCount && r == NULL; ++i)
+        if (sInstances[i].layout != NULL && sInstances[i].layoutId == 31 /* LAYOUT_ROUTE115 */)
+            r = &sInstances[i];
+    if (r == NULL || worldX < r->originX + r->width)
+        return -1;
+    ly = worldY - r->originY;
+    if (ly < 45 || ly > 79)
+        return -1;
+    art = VoxelWorld_BorderArtMap(worldX, worldY);
+    if (art == NULL || art->secondaryTileset != r->secondaryTileset)
+        return -1;
+    {
+        static const int kA[4] = { 0x1DD, 0x1DC, 0x1D5, 0x1D4 }, k68[2] = { 0x1F2, 0x1F3 },
+                         kB[4] = { 0x1DC, 0x1DD, 0x1D4, 0x1D5 };
+        int ph = (worldX & 1) | ((worldY & 1) << 1);
+
+        return ly <= 67 ? kA[ph] : ly == 68 ? k68[worldX & 1] : kB[ph];
+    }
+}
+
 static int BorderMetatileUncached(int worldX, int worldY)
 {
     static const int kDir[4][2] = { {0, -1}, {1, 0}, {-1, 0}, {0, 1} };
     static int sOld = -1;
     int mt = BorderMetatileRaw(worldX, worldY), part, ox, oy, w;
+
+    {
+        int f = R115EastForest(worldX, worldY, mt);
+        if (f >= 0)
+            return f;
+    }
 
     if (sOld < 0)
         sOld = getenv("WJPC_BELT_HALF_TREE_GROUND") != NULL;

@@ -1291,7 +1291,9 @@ void VoxelTree_EmitBorder(VoxelBuilder *builder, int x0, int y0, int x1, int y1)
                     {
                         bool ok = part == 0;
                         for (int k = 1; k < 4 && ok; k++)
-                            ok = VoxelTree_Part(art->secondaryTileset, metatileId + (k & 1) + (k >> 1) * 8) == k;
+                            ok = VoxelTree_Part(art->secondaryTileset, metatileId + (k & 1) + (k >> 1) * 8) == k
+                              && VoxelWorld_GetInstanceAt(x + (k & 1), y + (k >> 1)) == NULL; /* (never over a map's
+                                 * cells: the map draws its own trees there - Change 3, "the trees are doubled") */
                         if (!ok)
                             continue;
                         cutWhole = true;
@@ -1474,6 +1476,12 @@ void VoxelTree_EmitBorder(VoxelBuilder *builder, int x0, int y0, int x1, int y1)
                 }
                 if (plateauOwn)
                     sBeltNoGround = true;
+                /* Project QA (Brennan 2026-12-11, Change 3 red box: "these trees need to be like the others they dont
+                 * have trunks"): the forest past Route 115's east edge lays each tree's squares - its trunk and
+                 * shadow on the ground - as the map's own trees beside it. WJPC_R115_TREES_NO_TRUNKS=1: none. */
+                if (sBeltNoGround && part >= 0 && part <= 3 && VoxelMesh_R115EastWood(x, y)
+                 && getenv("WJPC_R115_TREES_NO_TRUNKS") == NULL)
+                    sBeltNoGround = false;
                 if (getenv("WJPC_TREE_DUMP") != NULL)
                     fprintf(stderr, "BELTLEVEL %d %d part %d lift %.3f shift %.3f base %.3f%s\n", x, y, part,
                             builder->lift, builder->shift, builder->base, mapHalf ? " maphalf" : "");

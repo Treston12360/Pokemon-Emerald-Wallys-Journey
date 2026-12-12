@@ -2081,14 +2081,32 @@ static bool EmitPyramidSky(VoxelBuilder *b, const VoxelMapInstance *inst, int x,
         /* (Brennan 2026-12-11, Change 2: "move some of the background here" - beside the pyramid's lower blocks,
          * past the map's side, black showed under the lowest band) past the sides the lowest band goes on down to the
          * map's bottom row (no further: below the map the 2D game's border is black too) */
-        if ((lx == 0 || lx == inst->width - 1) && !PyramidSkyMetatile(VoxelWorld_GetMetatileId(x, y + 1)))
+        /* (Change 3, red box "black line here": under the pyramid's bottom row, between it and the map's end, a line
+         * of black showed - every column's lowest band goes on down as far, behind the pyramid too.
+         * WJPC_PYRAMID_SKY_MIDDLE_SHORT=1: the sides only, as before) */
+        if (!PyramidSkyMetatile(VoxelWorld_GetMetatileId(x, y + 1)))
+        {
+            static int sShort = -1;
+            if (sShort < 0)
+                sShort = getenv("WJPC_PYRAMID_SKY_MIDDLE_SHORT") != NULL;
             for (int r = 1; ly + r < inst->height - 1; ++r)
-                for (int k = 1; k <= PYRAMID_SKY_SIDE; ++k)
+            {
+                float eu0, ev0, eu1, ev1;   /* (the band the map's side ends with, as the sides go on down: no sun under the sun) */
+
+                int sideM = 0;
+                for (int sy = inst->height - 1; sy >= 0 && sideM == 0; --sy)
+                    if (PyramidSkyMetatile(VoxelWorld_GetMetatileId(inst->originX, inst->originY + sy)))
+                        sideM = VoxelWorld_GetMetatileId(inst->originX, inst->originY + sy);
+                if (!sShort && sideM != 0 && MetatileUV(b, sideM, &eu0, &ev0, &eu1, &ev1))
+                    PyramidSkyQuad(b, (float)x, (float)x + 1.0f, bot - (float)(r - 1), bot - (float)r, z, eu0, ev0, eu1, ev1);
+                for (int k = 1; k <= PYRAMID_SKY_SIDE && (lx == 0 || lx == inst->width - 1); ++k)
                 {
                     float xs = lx == 0 ? (float)(x - k) : (float)(x + k);
 
                     PyramidSkyQuad(b, xs, xs + 1.0f, bot - (float)(r - 1), bot - (float)r, z, u0, v0, u1, v1);
                 }
+            }
+        }
         /* above the top row: its band carried on upwards, across the sides too */
         if (ly == 0)
         {
@@ -2170,17 +2188,88 @@ static bool R115EastArea(int x, int y, int ly0, int ly1)
     return false;
 }
 
+/* Project QA (Change 3 question 1 "B"): the forest past Route 115's east edge, rows 45-79, is one flat floor at the
+ * map's forest level (0) - the yellow woods there stood on a ramp of the belt, up and down beside the fills' flat
+ * forest (raised blocks of trees, a slope under them). A vertex of that floor. WJPC_R115_EAST_RAMP=1: as before. */
+static bool R115EastMountainAt(int x, int y);
+static bool R115EastFlatPoint(int vx, int vy)
+{
+    static int sOld = -1;
+
+    if (sOld < 0)
+        sOld = getenv("WJPC_R115_EAST_RAMP") != NULL || getenv("WJPC_R115_YELLOW_WOODS") != NULL;
+    if (sOld)
+        return false;
+    for (unsigned i = 0; i < VoxelWorld_InstanceCount(); ++i)
+    {
+        const VoxelMapInstance *m = VoxelWorld_Instance(i);
+
+        if (m == NULL || m->layout == NULL || m->layoutId != R115_LAYOUT)
+            continue;
+        if (!(vx > m->originX + m->width && vy - m->originY >= 45 && vy - m->originY <= 80))
+            return false;
+        /* (not a corner of the mountain's cells: its own sea and face stand there) */
+        for (int k = 0; k < 4; ++k)
+            if (R115EastMountainAt(vx - 1 + (k & 1), vy - 1 + (k >> 1)))
+                return false;
+        return true;
+    }
+    return false;
+}
+
 /* the belt's trees by Route 114's south side, past Route 115's east edge (rows 36-44: the top row of the woods there,
  * on the mountain's shelf - Brennan's red boxes, "remove these trees"): none (voxel_tree.c VoxelTree_EmitBorder) */
+/* (x, y) under the carried-on mountain as EmitR115East reaches it (its rows 40-50, out over the sea) */
+static bool R115EastMountainAt(int x, int y)
+{
+    for (unsigned i = 0; i < VoxelWorld_InstanceCount(); ++i)
+    {
+        const VoxelMapInstance *m = VoxelWorld_Instance(i);
+        int ly, ex, wy, reach = 0;
+        float wl, ws;
+
+        if (m == NULL || m->layout == NULL || m->layoutId != R115_LAYOUT)
+            continue;
+        ly = y - m->originY;
+        ex = m->originX + m->width - 1;
+        if (ly < R115_EAST_FIRST || ly > R115_EAST_LAST || x <= ex)
+            return false;
+        wy = ly == R115_EAST_LAST ? y - 1 : y;
+        while (reach < R115_EAST_REACH && VoxelWorld_GetInstanceAt(ex + reach + 1, wy) == NULL
+            && BorderWaterLevel(ex + reach + 1, wy, &wl, &ws))
+            ++reach;
+        if (reach > 0 && ly >= R115_EAST_LAST - 1 && getenv("WJPC_R115_CORNER_OPEN") == NULL)
+            ++reach;
+        return x <= ex + reach;
+    }
+    return false;
+}
+
 bool VoxelMesh_R115EastBare(int x, int y)
 {
-    return R115EastArea(x, y, 36, 44);
+    int m;
+
+    /* (Change 3: the forest carried on over the yellow woods - a tree by the mountain's east end, under it or behind
+     * its lower rows, stood half inside its face: none there, the whole tree) */
+    if (R115EastArea(x, y, 45, 50) && getenv("WJPC_R115_YELLOW_WOODS") == NULL)
+    {
+        int ox = x - ((x & 1) == 0), oy = y - ((y & 1) == 0);   /* (its tree's top-left: odd x, odd y) */
+
+        for (int dy = 0; dy <= 4; ++dy)
+            for (int dx = 0; dx <= 1; ++dx)
+                if (R115EastMountainAt(ox + dx, oy + dy))
+                    return true;
+    }
+    if (!R115EastArea(x, y, 36, 44))
+        return false;
+    m = VoxelWorld_BorderMetatile(x, y);   /* (its yellow trees only: Route 114's own woods further east stay) */
+    return m == 0x26B || m == 0x26C || m == 0x273 || m == 0x274;
 }
 
 /* the wood past Route 115's east edge, rows 51-79 (the bay's forest and the belt's woods beside it) */
 bool VoxelMesh_R115EastWood(int x, int y)
 {
-    return R115EastArea(x, y, 51, 79);
+    return R115EastArea(x, y, 45, 79);
 }
 
 static int R115EastMetatile(int ly, int wx)
@@ -2308,6 +2397,7 @@ static void EmitR115East(VoxelBuilder *b, const VoxelMapInstance *inst, int x, i
 #define SP_ROCK_BEVEL 0.2f
 #define SP_ROCK_FOOT (-1.25f)    /* under the sea's surface (-1) */
 #define SP_ARC 8
+#define SP_ROCK_TIERS 3          /* its steps (Change 3: "stepped like the mountain in front of it") */
 
 static bool SPRockOn(const VoxelMapInstance *inst)
 {
@@ -2324,7 +2414,7 @@ static int SPRockOutline(const VoxelMapInstance *inst, float in, float pts[][2])
 {
     const float x0 = (float)(inst->originX + SP_ROCK_X0) + in, x1 = (float)(inst->originX + SP_ROCK_X1) - in;
     const float zN = (float)(inst->originY + inst->height - 1) + in, zS = (float)(inst->originY + inst->height) + SP_ROCK_LEN - in;
-    const float rs = SP_ROCK_RADIUS - in, rn = SP_ROCK_RADIUS_N - in;
+    const float rs = fmaxf(SP_ROCK_RADIUS - in, 0.5f), rn = fmaxf(SP_ROCK_RADIUS_N - in, 0.35f);
     const float cx[4] = { x1 - rn, x1 - rs, x0 + rs, x0 + rn }, cz[4] = { zN + rn, zS - rs, zS - rs, zN + rn };
     const float r[4] = { rn, rs, rs, rn };
     int n = 0;
@@ -2370,74 +2460,88 @@ static void EmitSkyPillarRock(VoxelBuilder *b, const VoxelMapInstance *inst, int
 {
     float top[4 * SP_ARC + 8][2], rim[4 * SP_ARC + 8][2], cell[64][2], tmp[64][2];
     float tu0, tv0, tu1, tv1, fu0, fv0, fu1, fv1;
-    int n, face;
+    int n, face, tiers;
     bool lighting;
+    static int sTiers = -1;
 
     if (!SPRockOn(inst) || x != inst->originX + SP_ROCK_X0 || y != inst->originY + inst->height - 1)
         return;
     /* (Brennan 2026-12-11, Change 2 question 2 "A", "but fix the corners" - red boxes on its two north corners, where
      * the map's own row 22, its curved corners cut pixel by pixel, met the model's straight sides: the model takes
      * that row over, rounded all round) */
+    /* (Change 3: "make it stepped like the mountain in front of it" - the island's rock rises in steps, a level each,
+     * each one a tile in from the one under it and as far south as it is high, as the map draws its terraces: the
+     * rock is SP_ROCK_TIERS such steps now, each rounded as the first. WJPC_SP_ROCK_TIERS=1: one, flat, as before) */
+    if (sTiers < 0)
+        sTiers = getenv("WJPC_SP_ROCK_TIERS") ? atoi(getenv("WJPC_SP_ROCK_TIERS")) : SP_ROCK_TIERS;
+    tiers = sTiers < 1 ? 1 : sTiers;
     face = VoxelRelief_FaceTile(inst);
     if (!MetatileUV(b, 0x071, &tu0, &tv0, &tu1, &tv1)
      || face < 0 || !MetatileUV(b, face, &fu0, &fv0, &fu1, &fv1))
         return;
     lighting = b->lighting;
     b->lighting = false;
-    n = SPRockOutline(inst, SP_ROCK_BEVEL, top);
-    SPRockOutline(inst, 0.0f, rim);
-    /* the top, cell by cell (one tile each, as the map's rock) */
-    for (int cz = inst->originY + inst->height - 1; cz < inst->originY + inst->height + (int)SP_ROCK_LEN; ++cz)
-        for (int cx = inst->originX + SP_ROCK_X0; cx < inst->originX + SP_ROCK_X1; ++cx)
-        {
-            int m = SPClip((const float (*)[2])top, n, 0, (float)cx, 1.0f, tmp);
-            m = SPClip((const float (*)[2])tmp, m, 0, (float)cx + 1.0f, -1.0f, cell);
-            m = SPClip((const float (*)[2])cell, m, 1, (float)cz, 1.0f, tmp);
-            m = SPClip((const float (*)[2])tmp, m, 1, (float)cz + 1.0f, -1.0f, cell);
-            for (int i = 1; i + 1 < m; ++i)
-            {
-                VoxelVertex v[3];
-                const int k[3] = { 0, i, i + 1 };
-
-                for (int j = 0; j < 3; ++j)
-                    v[j] = (VoxelVertex){ cell[k[j]][0], 0.0f, cell[k[j]][1],
-                                          tu0 + (tu1 - tu0) * (cell[k[j]][0] - (float)cx),
-                                          tv0 + (tv1 - tv0) * (cell[k[j]][1] - (float)cz), SHADE_TOP };
-                VoxelBuilder_Tri(b, &v[0], &v[2], &v[1]);
-            }
-        }
-    /* the bevel and the sides, all round: pieces at most a tile long, the face tile on each, a level of it down the
-     * side */
-    for (int i0 = 0; i0 < n; ++i0)
+    for (int t = 0; t < tiers; ++t)
     {
-        int i = i0, j = (i0 + 1) % n;
-        float len = hypotf(rim[j][0] - rim[i][0], rim[j][1] - rim[i][1]);
-        int pieces = (int)ceilf(len - 1e-3f);
-        float nx = rim[j][1] - rim[i][1], nz = -(rim[j][0] - rim[i][0]);   /* outwards (the outline runs
-                                                                                     * clockwise seen from above) */
-        float sh = fabsf(nz) >= fabsf(nx) ? (nz > 0.0f ? SHADE_SOUTH : SHADE_NORTH) : (nx > 0.0f ? SHADE_EAST : SHADE_WEST);
+        const float h = (float)t, in = (float)t, foot = t == 0 ? SP_ROCK_FOOT : h - 1.0f;
 
-        if (pieces < 1)
-            pieces = 1;
-        for (int p = 0; p < pieces; ++p)
+        n = SPRockOutline(inst, in + SP_ROCK_BEVEL, top);
+        SPRockOutline(inst, in, rim);
+        for (int i = 0; i < n; ++i)   /* (as far south as it is high) */
+            top[i][1] += h, rim[i][1] += h;
+        /* the top, cell by cell (one tile each, as the map's rock) */
+        for (int cz = inst->originY + inst->height - 1; cz < inst->originY + inst->height + (int)SP_ROCK_LEN + tiers; ++cz)
+            for (int cx = inst->originX + SP_ROCK_X0; cx < inst->originX + SP_ROCK_X1; ++cx)
+            {
+                int m = SPClip((const float (*)[2])top, n, 0, (float)cx, 1.0f, tmp);
+                m = SPClip((const float (*)[2])tmp, m, 0, (float)cx + 1.0f, -1.0f, cell);
+                m = SPClip((const float (*)[2])cell, m, 1, (float)cz, 1.0f, tmp);
+                m = SPClip((const float (*)[2])tmp, m, 1, (float)cz + 1.0f, -1.0f, cell);
+                for (int i = 1; i + 1 < m; ++i)
+                {
+                    VoxelVertex v[3];
+                    const int k[3] = { 0, i, i + 1 };
+
+                    for (int j = 0; j < 3; ++j)
+                        v[j] = (VoxelVertex){ cell[k[j]][0], h, cell[k[j]][1],
+                                              tu0 + (tu1 - tu0) * (cell[k[j]][0] - (float)cx),
+                                              tv0 + (tv1 - tv0) * (cell[k[j]][1] - (float)cz), SHADE_TOP };
+                    VoxelBuilder_Tri(b, &v[0], &v[2], &v[1]);
+                }
+            }
+        /* the bevel and the sides, all round: pieces at most a tile long, the face tile on each, a level of it down
+         * the side (to the step under it; the first under the sea) */
+        for (int i0 = 0; i0 < n; ++i0)
         {
-            float a = (float)p / pieces, e = (float)(p + 1) / pieces, w = len / pieces;
-            float ox0 = rim[i][0] + (rim[j][0] - rim[i][0]) * a, oz0 = rim[i][1] + (rim[j][1] - rim[i][1]) * a;
-            float ox1 = rim[i][0] + (rim[j][0] - rim[i][0]) * e, oz1 = rim[i][1] + (rim[j][1] - rim[i][1]) * e;
-            float ix0 = top[i][0] + (top[j][0] - top[i][0]) * a, iz0 = top[i][1] + (top[j][1] - top[i][1]) * a;
-            float ix1 = top[i][0] + (top[j][0] - top[i][0]) * e, iz1 = top[i][1] + (top[j][1] - top[i][1]) * e;
-            float ub = fu0 + (fu1 - fu0) * fminf(w, 1.0f);
+            int i = i0, j = (i0 + 1) % n;
+            float len = hypotf(rim[j][0] - rim[i][0], rim[j][1] - rim[i][1]);
+            int pieces = (int)ceilf(len - 1e-3f);
+            float nx = rim[j][1] - rim[i][1], nz = -(rim[j][0] - rim[i][0]);   /* outwards (the outline runs
+                                                                                         * clockwise seen from above) */
+            float sh = fabsf(nz) >= fabsf(nx) ? (nz > 0.0f ? SHADE_SOUTH : SHADE_NORTH) : (nx > 0.0f ? SHADE_EAST : SHADE_WEST);
 
-            /* the bevel: the face tile's top rows */
-            VoxelBuilder_Quad(b, &(VoxelVertex){ ix0, 0.0f, iz0, fu0, fv0, SHADE_TOP },
-                              &(VoxelVertex){ ix1, 0.0f, iz1, ub, fv0, SHADE_TOP },
-                              &(VoxelVertex){ ox1, -SP_ROCK_BEVEL, oz1, ub, fv0 + (fv1 - fv0) * 0.2f, sh },
-                              &(VoxelVertex){ ox0, -SP_ROCK_BEVEL, oz0, fu0, fv0 + (fv1 - fv0) * 0.2f, sh });
-            /* the side, down under the sea */
-            VoxelBuilder_Quad(b, &(VoxelVertex){ ox0, -SP_ROCK_BEVEL, oz0, fu0, fv0 + (fv1 - fv0) * 0.2f, sh },
-                              &(VoxelVertex){ ox1, -SP_ROCK_BEVEL, oz1, ub, fv0 + (fv1 - fv0) * 0.2f, sh },
-                              &(VoxelVertex){ ox1, SP_ROCK_FOOT, oz1, ub, fv1, sh },
-                              &(VoxelVertex){ ox0, SP_ROCK_FOOT, oz0, fu0, fv1, sh });
+            if (pieces < 1)
+                pieces = 1;
+            for (int p = 0; p < pieces; ++p)
+            {
+                float a = (float)p / pieces, e = (float)(p + 1) / pieces, w = len / pieces;
+                float ox0 = rim[i][0] + (rim[j][0] - rim[i][0]) * a, oz0 = rim[i][1] + (rim[j][1] - rim[i][1]) * a;
+                float ox1 = rim[i][0] + (rim[j][0] - rim[i][0]) * e, oz1 = rim[i][1] + (rim[j][1] - rim[i][1]) * e;
+                float ix0 = top[i][0] + (top[j][0] - top[i][0]) * a, iz0 = top[i][1] + (top[j][1] - top[i][1]) * a;
+                float ix1 = top[i][0] + (top[j][0] - top[i][0]) * e, iz1 = top[i][1] + (top[j][1] - top[i][1]) * e;
+                float ub = fu0 + (fu1 - fu0) * fminf(w, 1.0f);
+
+                /* the bevel: the face tile's top rows */
+                VoxelBuilder_Quad(b, &(VoxelVertex){ ix0, h, iz0, fu0, fv0, SHADE_TOP },
+                                  &(VoxelVertex){ ix1, h, iz1, ub, fv0, SHADE_TOP },
+                                  &(VoxelVertex){ ox1, h - SP_ROCK_BEVEL, oz1, ub, fv0 + (fv1 - fv0) * 0.2f, sh },
+                                  &(VoxelVertex){ ox0, h - SP_ROCK_BEVEL, oz0, fu0, fv0 + (fv1 - fv0) * 0.2f, sh });
+                /* the side, down to the step under it (the first: under the sea) */
+                VoxelBuilder_Quad(b, &(VoxelVertex){ ox0, h - SP_ROCK_BEVEL, oz0, fu0, fv0 + (fv1 - fv0) * 0.2f, sh },
+                                  &(VoxelVertex){ ox1, h - SP_ROCK_BEVEL, oz1, ub, fv0 + (fv1 - fv0) * 0.2f, sh },
+                                  &(VoxelVertex){ ox1, foot, oz1, ub, fv1, sh },
+                                  &(VoxelVertex){ ox0, foot, oz0, fu0, fv1, sh });
+            }
         }
     }
     b->lighting = lighting;
@@ -6584,6 +6688,11 @@ bool VoxelMesh_BorderLevel(int x, int y, float *level, float *shift)
     if (ring == NULL || ring->indoor || VoxelRelief_Belt(ring) != 0
      || VoxelWorld_GetInstanceAt(x, y) != NULL)
         return false;
+    if (R115EastFlatPoint(x + 1, y + 1) && R115EastFlatPoint(x, y))   /* (the forest past Route 115's east edge) */
+    {
+        *level = *shift = -VoxelRelief_Base(ring);
+        return true;
+    }
     ex = x < ring->originX ? ring->originX
        : x >= ring->originX + ring->width ? ring->originX + ring->width - 1 : x;
     ey = y < ring->originY ? ring->originY
@@ -7062,7 +7171,9 @@ static int BeltTreeGround(int x, int y)
         return mt;
     {
         int wx, wy;
-        if (ShoreTree(x, y, &wx, &wy))
+        /* (not in the forest past Route 115's east edge: its floor is the forest's ground beside the sea under the
+         * mountain too - Change 3) */
+        if (!R115EastArea(x, y, 45, 79) && ShoreTree(x, y, &wx, &wy))
             return VoxelWorld_BorderMetatile(wx, wy);   /* the sea under a shore tree */
     }
     g = VoxelTree_GroundMetatile(art->secondaryTileset, mt);
@@ -8334,6 +8445,11 @@ static bool FlatStepsOn(void)
 
 static void BeltFieldUncached(int vx, int vy, float *height, float *south)
 {
+    if (R115EastFlatPoint(vx, vy))
+    {
+        *height = *south = 0.0f;
+        return;
+    }
     if (FlatFillPoint(vx, vy, height))
     {
         *south = *height;
@@ -8985,7 +9101,7 @@ static int WoodFloorTile(int x, int y)
     static int sGrass = -1;
     if (sGrass < 0)
         sGrass = getenv("WJPC_WOOD_FLOOR_GRASS") != NULL;
-    return sGrass || R115EastArea(x, y, 36, 44) || R115EastArea(x, y, 51, 79) ? BeltTreeGround(x, y)
+    return sGrass || VoxelMesh_R115EastBare(x, y) || R115EastArea(x, y, 45, 79) ? BeltTreeGround(x, y)
                                                                          : VoxelWorld_BorderMetatile(x, y);
 }
 
