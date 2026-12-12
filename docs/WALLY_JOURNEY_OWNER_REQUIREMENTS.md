@@ -2776,5 +2776,7 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   "Project QA - Change 7".)
 - 2026-12-12 12:20 "overlook review" (Project QA - Change 7): red box on the rock's close-up: "this needs to be same
   height from  the top and fill in the water spot". (Review page "Project QA - Change 8".)
+- 2026-12-12 12:22 "overlook review" (Project QA - Change 8): f1 (Sky Pillar's rock) "that looks good" - approved, no
+  red boxes. Project QA's own items all closed (the S.S. Anne in Kanto 3D stays with Treston / ARIA).
 - 2026-12-11 22:31: battle move animations cut off the Pokemon's sprites when one moves forward ("my idea is the moveset
   has a box around it ... but i could be wrong"): look into it and put a review - part of Project Prism.
