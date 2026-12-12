@@ -2774,5 +2774,7 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
 - 2026-12-12 12:01 "overlook review" (Project QA - Change 6): f1 (Route 115) "looks much better" (approved); Sky
   Pillar's rock, red box at the game's camera on the rock's south part: "just fix this portion". (Review page
   "Project QA - Change 7".)
+- 2026-12-12 12:20 "overlook review" (Project QA - Change 7): red box on the rock's close-up: "this needs to be same
+  height from  the top and fill in the water spot". (Review page "Project QA - Change 8".)
 - 2026-12-11 22:31: battle move animations cut off the Pokemon's sprites when one moves forward ("my idea is the moveset
   has a box around it ... but i could be wrong"): look into it and put a review - part of Project Prism.

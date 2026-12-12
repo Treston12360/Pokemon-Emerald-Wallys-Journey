@@ -2583,6 +2583,43 @@ static void EmitSkyPillarRock(VoxelBuilder *b, const VoxelMapInstance *inst, int
          * ones too. WJPC_SP_ROCK_RAW=1: as Change 6.) */
         if (getenv("WJPC_SP_ROCK_RAW") == NULL)
         {
+            /* (Change 7, red box: "this needs to be same height from the top and fill in the water spot" - a stretch
+             * of a column lower than the rock north and south of it (a step down, a notch of sea in its side) rises
+             * to the lower of the two: the rock keeps its height down its length, its sides whole. Rows likewise,
+             * a cell or more lower than the rock west and east of it. WJPC_SP_ROCK_DIPS=1: as Change 7.) */
+            for (int pass = 0; pass < 4 && getenv("WJPC_SP_ROCK_DIPS") == NULL; ++pass)
+            {
+                for (int i = 1; i < GW - 1; ++i)
+                    for (int j = 1; j < GH - 1; ++j)
+                    {
+                        int e = j, lo;
+                        if (lev[j][i] >= lev[j - 1][i] || lev[j - 1][i] < 0)
+                            continue;
+                        while (e < GH - 1 && lev[e][i] < lev[j - 1][i])
+                            ++e;
+                        if (e >= GH - 1 || lev[e][i] < 0 || e - j > 4)
+                            continue;
+                        lo = lev[j - 1][i] < lev[e][i] ? lev[j - 1][i] : lev[e][i];
+                        for (int k = j; k < e; ++k)
+                            if (lev[k][i] < lo)
+                                lev[k][i] = lo;
+                    }
+                for (int j = 1; j < GH - 1; ++j)
+                    for (int i = 1; i < GW - 1; ++i)
+                    {
+                        int e = i, lo;
+                        if (lev[j][i] >= lev[j][i - 1] || lev[j][i - 1] < 0)
+                            continue;
+                        while (e < GW - 1 && lev[j][e] < lev[j][i - 1])
+                            ++e;
+                        if (e >= GW - 1 || lev[j][e] < 0)
+                            continue;
+                        lo = lev[j][i - 1] < lev[j][e] ? lev[j][i - 1] : lev[j][e];
+                        for (int k = i; k < e; ++k)
+                            if (lev[j][k] < lo)
+                                lev[j][k] = lo;
+                    }
+            }
             for (int j = 1; j < GH - 1; ++j)
                 for (int i = 1; i < GW - 1; ++i)
                 {
