@@ -2576,6 +2576,56 @@ static void EmitSkyPillarRock(VoxelBuilder *b, const VoxelMapInstance *inst, int
                         l = t * 16;
                 lev[j][i] = l;
             }
+        /* (Change 6, red box: "just fix this portion" - the jagged steps had a step's cell beside one two levels under
+         * it and a cell sunk among higher ones, so a cell's slope fell two levels in one or folded in a pit. The
+         * island's rock never does: each drop is one level a cell. So a cell lower than three of its four neighbours
+         * rises to the next lowest of them, and no cell stands more than a level over any neighbour, the diagonal
+         * ones too. WJPC_SP_ROCK_RAW=1: as Change 6.) */
+        if (getenv("WJPC_SP_ROCK_RAW") == NULL)
+        {
+            for (int j = 1; j < GH - 1; ++j)
+                for (int i = 1; i < GW - 1; ++i)
+                {
+                    int nb[4] = { lev[j - 1][i], lev[j + 1][i], lev[j][i - 1], lev[j][i + 1] }, higher = 0;
+
+                    if (lev[j][i] < 0)
+                        continue;
+                    for (int k = 0; k < 4; ++k)
+                        higher += nb[k] > lev[j][i];
+                    if (higher >= 3)
+                    {
+                        for (int a = 0; a < 4; ++a)   /* (sorted: the second lowest) */
+                            for (int c = a + 1; c < 4; ++c)
+                                if (nb[c] < nb[a])
+                                {
+                                    int tmp = nb[a];
+                                    nb[a] = nb[c], nb[c] = tmp;
+                                }
+                        lev[j][i] = nb[1];
+                    }
+                }
+            for (bool changed = true; changed;)
+            {
+                changed = false;
+                for (int j = 1; j < GH - 1; ++j)
+                    for (int i = 1; i < GW - 1; ++i)
+                        for (int q = 0; q < 9; ++q)
+                        {
+                            int v = lev[j - 1 + q / 3][i - 1 + q % 3];
+
+                            if (lev[j][i] > v + 16)
+                                lev[j][i] = v + 16, changed = true;
+                        }
+            }
+        }
+        if (getenv("WJPC_SP_ROCK_DUMP") != NULL)
+            for (int j = 0; j < GH; ++j)
+            {
+                fprintf(stderr, "SPLEV %2d:", cz0 - 1 + j - inst->originY);
+                for (int i = 0; i < GW; ++i)
+                    fprintf(stderr, " %3d", lev[j][i]);
+                fprintf(stderr, "\n");
+            }
         for (int j = 1; j < GH - 1; ++j)
             for (int i = 1; i < GW - 1; ++i)
             {
