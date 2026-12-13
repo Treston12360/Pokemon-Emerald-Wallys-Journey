@@ -212,3 +212,5 @@ Whoever regenerates relief.bin must make these again (set_relief_cell.py, or kee
   (Slateport's harbour curbs 3x as tall, and the same shared models on Route 110 / Route 123).
 - relief.bin: the qa branch's layouts (9, 49, 133, 186, 331, 336-341, 379, 380, 400) spliced into polish's with
   `splice_relief.py` (it now counts layouts added from the donor in the header).
+- relief.bin: Route 106's north edge (layout 22) is open sea - `add_relief_edge.py pc_data/voxel/relief.bin 22 N 0x170`
+  (Brennan 2026-12-12, Route106_01/02: "all of this should be Sea"; its east edge was made sea on 2026-11-22).
