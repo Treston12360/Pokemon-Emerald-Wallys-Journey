@@ -23,6 +23,7 @@ extern const struct Tileset gTileset_Fallarbor;
 extern const struct Tileset gTileset_MeteorFalls;
 extern const struct Tileset gTileset_RusturfTunnel;
 extern const struct Tileset gTileset_Underwater;
+extern const struct Tileset gTileset_Slateport;
 
 /* Where gen_voxel_trees.py packs each tree, in texels. */
 #define TEX_U(px) ((float)(px) / VOXEL_TREE_TEXTURE_DIM)
@@ -371,6 +372,13 @@ int VoxelTree_GroundMetatile(const void *secondaryTileset, int metatileId)
         if (secondaryTileset == &gTileset_MeteorFalls && (metatileId == 0x20E || metatileId == 0x20F || metatileId == 0x21F)
          && getenv("WJPC_FLAT_FLOOR_ROCKS") == NULL)
             return metatileId == 0x21F ? 0x229 : 0x201;
+        /* (Change 9: under Slateport's bushes the grass, under Lilycove's urn its sand: add_prop_cards.py) */
+        if (getenv("WJPC_FLAT_PROPS") == NULL && secondaryTileset == &gTileset_Slateport && metatileId == 0x243)
+            return 0x001;
+        if (getenv("WJPC_FLAT_PROPS") == NULL && secondaryTileset == &gTileset_Lilycove && metatileId == 0x2A2)
+            return 0x002;
+        if (getenv("WJPC_FLAT_PROPS") == NULL && secondaryTileset == &gTileset_Lilycove && metatileId == 0x240)
+            return 0x19E;
         /* Brennan 2026-11-22 (C7): under the rocks by Fallarbor's Contest Hall (0x223), the soil. */
         if (secondaryTileset == &gTileset_Fallarbor && metatileId == 0x223 && getenv("WJPC_FLAT_FLOOR_ROCKS") == NULL)
             return 0x279;
@@ -969,6 +977,7 @@ static bool CardPixel(unsigned x, unsigned y)
     return (sCardAlpha[i / 8] >> (i % 8)) & 1;
 }
 
+static VOXEL_TLS float sMoundCapPx;   /* (> 0: this mound's own height, px - kPropMounds) */
 static void EmitRockMound(VoxelBuilder *builder, int x, int y, unsigned tx, unsigned ty)
 {
     /* a height field over the drawn pixels, the outline on the ground and neighbouring columns sharing their corners
@@ -1012,7 +1021,7 @@ static void EmitRockMound(VoxelBuilder *builder, int x, int y, unsigned tx, unsi
                 {
                     /* a rounded dome: up steeply at the outline, flattening to sCap sRound px inside */
                     float t = best < 0.0f ? 0.0f : best / sRound;
-                    best = sCap * sinf((t > 1.0f ? 1.0f : t) * 1.5707963f);
+                    best = (sMoundCapPx > 0.0f ? sMoundCapPx : sCap) * sinf((t > 1.0f ? 1.0f : t) * 1.5707963f);
                     h[j][i] = best * p;
                 }
                 else
@@ -1192,6 +1201,27 @@ void VoxelTree_EmitInstance(VoxelBuilder *builder, const VoxelMapInstance *inst,
                 builder->lift = VoxelRelief_CellLift(inst, x, y);
                 builder->shift = VoxelRelief_CellShift(inst, x, y);
                 EmitRockMound(builder, x, y, metatileId == 0x20E ? 64u : 0u, 48u);
+                builder->lift = 0.0f;
+                builder->shift = 0.0f;
+            }
+            /* Project QA Change 9 (Brennan 2026-12-12: Slateport's round bushes "these need to be 3D", Lilycove's
+             * white urn on the beach "needs to be 3D"): mounds of their own drawing, as the floor rocks, taller
+             * (tools/voxel3ds/add_prop_cards.py). WJPC_FLAT_PROPS=1: flat. */
+            else if (((inst->secondaryTileset == &gTileset_Slateport && metatileId == 0x243)
+                      || (inst->secondaryTileset == &gTileset_Lilycove && (metatileId == 0x2A2 || metatileId == 0x240)))
+                  && getenv("WJPC_FLAT_PROPS") == NULL)
+            {
+                builder->lift = VoxelRelief_CellLift(inst, x, y);
+                builder->shift = VoxelRelief_CellShift(inst, x, y);
+                {
+                    /* (Lilycove's beach is a model - a terrace - over its cells: the urn stands on its top) */
+                    float top;
+                    if (VoxelBuildings_CellAt(inst, x, y, NULL, &top) && top > builder->lift)
+                        builder->lift = top;
+                }
+                sMoundCapPx = metatileId == 0x243 ? 11.0f : metatileId == 0x2A2 ? 9.0f : 7.0f;
+                EmitRockMound(builder, x, y, metatileId == 0x243 ? 0u : metatileId == 0x2A2 ? 16u : 32u, 192u);
+                sMoundCapPx = 0.0f;
                 builder->lift = 0.0f;
                 builder->shift = 0.0f;
             }

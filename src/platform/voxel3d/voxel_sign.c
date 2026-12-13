@@ -91,6 +91,11 @@ static const SignRecord *FindMask(unsigned layout, int x, int y)
     }
     if (lo == sCount || sIndex[lo].layout != layout
         || sIndex[lo].x != x || sIndex[lo].y != y) return NULL;
+    /* Project QA Change 9 (Brennan 2026-12-12, Lilycove's white urn on the beach: "needs to be 3D"): the urn was a
+     * sign here - a card 2 px deep at the back of its cell, flat from the game's camera. It stands as a round mound of
+     * its own drawing now (voxel_tree.c, kPropMounds), so not a sign as well. WJPC_FLAT_PROPS=1: the sign again. */
+    if (layout == 6 && x == 61 && y == 34 && getenv("WJPC_FLAT_PROPS") == NULL)
+        return NULL;
     return &sIndex[lo];
 }
 

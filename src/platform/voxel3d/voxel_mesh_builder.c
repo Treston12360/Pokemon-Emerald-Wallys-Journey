@@ -170,7 +170,7 @@ void VoxelBuilder_Quad(VoxelBuilder *builder, const VoxelVertex *a, const VoxelV
         static int sOn = -1;
         static float tx, tz, ty;
         if (sOn < 0)
-            sOn = getenv("WJPC_QUAD_TRACE") != NULL && sscanf(getenv("WJPC_QUAD_TRACE"), "%f %f %f", &tx, &tz, &ty) == 3;
+            sOn = getenv("WJPC_QUAD_TRACE") != NULL && sscanf(getenv("WJPC_QUAD_TRACE"), "%f%*[ _]%f%*[ _]%f", &tx, &tz, &ty) == 3; /* (spaces or _) */
         if (sOn)
         {
             float x0 = fminf(fminf(a->x, b->x), fminf(c->x, d->x)), x1 = fmaxf(fmaxf(a->x, b->x), fmaxf(c->x, d->x));

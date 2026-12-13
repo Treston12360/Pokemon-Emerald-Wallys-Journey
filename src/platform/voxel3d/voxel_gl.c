@@ -2691,6 +2691,12 @@ static GLuint sFbo, sDepth;
 static int sDepthW, sDepthH;
 static char sDataDir[512];
 
+static unsigned TreeTiledIndex(unsigned x, unsigned y)
+{
+    unsigned m = (x & 1) | ((y & 1) << 1) | ((x & 2) << 1) | ((y & 2) << 2) | ((x & 4) << 2) | ((y & 4) << 3);
+    return ((y / 8) * (VOXEL_TREE_TEXTURE_DIM / 8) + x / 8) * 64 + m;
+}
+
 static bool LoadTrees(void)
 {
     char path[600];
@@ -2707,7 +2713,20 @@ static bool LoadTrees(void)
     }
     n = fread(texels, 1, VOXEL_TREE_TEXTURE_DIM * VOXEL_TREE_TEXTURE_DIM * sizeof(uint16_t), f);
     fclose(f);
-    VoxelWorld_SeasonTexels(texels, VOXEL_TREE_TEXTURE_DIM * VOXEL_TREE_TEXTURE_DIM); // DLX-17
+    {
+        /* Project QA Change 9 (kPropKeepColour): Lilycove's urn and float cards (16..47, 192..207;
+         * tools/voxel3ds/add_prop_cards.py) are not foliage - the season's formula turned their white orange. Kept. */
+        enum { KX = 16, KY = 192, KW = 32, KH = 16 };
+        static uint16_t keep[KW * KH];
+        bool k = getenv("WJPC_PROP_SEASON") == NULL;
+        for (unsigned y = 0; k && y < KH; y++)
+            for (unsigned x = 0; x < KW; x++)
+                keep[y * KW + x] = texels[TreeTiledIndex(KX + x, KY + y)];
+        VoxelWorld_SeasonTexels(texels, VOXEL_TREE_TEXTURE_DIM * VOXEL_TREE_TEXTURE_DIM); // DLX-17
+        for (unsigned y = 0; k && y < KH; y++)
+            for (unsigned x = 0; x < KW; x++)
+                texels[TreeTiledIndex(KX + x, KY + y)] = keep[y * KW + x];
+    }
     VoxelGrade_Texels(texels, VOXEL_TREE_TEXTURE_DIM * VOXEL_TREE_TEXTURE_DIM);
     sTreeTex = UploadTiled(sTreeTex, texels, VOXEL_TREE_TEXTURE_DIM, VOXEL_TREE_TEXTURE_DIM);
     VoxelTree_KeepAlpha(texels);
