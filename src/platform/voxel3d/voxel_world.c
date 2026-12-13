@@ -1699,6 +1699,34 @@ static void MarkCut(int x, int y, int ground, int wall, void *ctx)
         mark->used[wall] = (uint8_t)priority;
 }
 
+/* Project QA Change 9 (Brennan 2026-12-12, Sootopolis red box: "water needs fixed to be like the sea water color"):
+ * a map's lake drawn in the colour of its own calm water (General tile 286, palette 1: a flat light blue) shows in
+ * 3D in the sea's art instead - General 0x170, the sea every route uses. Only the 3D drawing; the map (2D, walking,
+ * surfing) is unchanged. VoxelWorld_SeaArtFor: the metatile to draw, or -1. WJPC_LAKE_OWN_COLOUR=1: as before. */
+static const struct { uint16_t layout, mt; } kSeaArt[] = {
+    { 8, 0x279 },     /* LAYOUT_SOOTOPOLIS_CITY: the crater's lake */
+};
+
+bool VoxelWorld_SeaArtLayout(int layoutId)
+{
+    if (getenv("WJPC_LAKE_OWN_COLOUR") != NULL)
+        return false;
+    for (unsigned i = 0; i < sizeof(kSeaArt) / sizeof(kSeaArt[0]); i++)
+        if (kSeaArt[i].layout == layoutId)
+            return true;
+    return false;
+}
+
+int VoxelWorld_SeaArtFor(int layoutId, int metatileId)
+{
+    if (getenv("WJPC_LAKE_OWN_COLOUR") != NULL)
+        return -1;
+    for (unsigned i = 0; i < sizeof(kSeaArt) / sizeof(kSeaArt[0]); i++)
+        if (kSeaArt[i].layout == layoutId && kSeaArt[i].mt == metatileId)
+            return 0x170;
+    return -1;
+}
+
 void VoxelWorld_MarkUsedMetatiles(const void *primaryTileset, const void *secondaryTileset,
                                   uint8_t *used)
 {
@@ -1724,6 +1752,9 @@ void VoxelWorld_MarkUsedMetatiles(const void *primaryTileset, const void *second
                 y1 = sMaterialView[3] + sMaterialMargin - inst->originY;
         }
         MarkEdgeFills(inst, used); /* POL-30: every map's on these tile sets (was the current map's only) */
+        /* (Project QA Change 9: the sea's art for a lake drawn as the sea, VoxelWorld_SeaArtFor) */
+        if (VoxelWorld_SeaArtLayout(inst->layoutId) && used[0x170] < 2)
+            used[0x170] = 2;
         const uint16_t *map = i == 0 ? gBackupMapLayout.map : Voxel_ResolveMap(layout);
         if (map != NULL)
             for (int y = y0; y < y1; ++y)

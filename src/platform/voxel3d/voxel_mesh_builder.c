@@ -302,6 +302,13 @@ bool VoxelMesh_TileUV(VoxelBuilder *builder, int x, int y,
              && builder->atlas->slotOf[plain] != VOXEL_SLOT_ABSENT)
                 metatile = plain;
         }
+        if (inst != NULL && !sNoSwap)
+        {
+            int sea = VoxelWorld_SeaArtFor(inst->layoutId, metatile);
+            if (sea >= 0 && builder->atlas->slotOf[sea] != 0 && builder->atlas->slotOf[sea] != VOXEL_SLOT_PENDING
+             && builder->atlas->slotOf[sea] != VOXEL_SLOT_ABSENT)
+                metatile = sea;
+        }
         for (unsigned i = 0; inst != NULL && !sNoSwap && i < sizeof(kArtSwap) / sizeof(kArtSwap[0]); ++i)
             if (inst->layoutId == kArtSwap[i].layout && x - inst->originX == kArtSwap[i].x
              && y - inst->originY == kArtSwap[i].y)

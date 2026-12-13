@@ -179,7 +179,45 @@ static void InitMorton(void)
 
 /* The metatile's entry table, or NULL if this id has no composable data. */
 extern const struct Tileset gTileset_Lavaridge;
+/* Project QA Change 9 (Brennan 2026-12-12, Sootopolis: "water needs fixed to be like the sea water color"): the
+ * crater lake's calm water (General tile 286, palette 1 - a flat light blue) composed as the sea's water (General
+ * tile 454, palette 4, animated as the sea is) in every metatile of the Sootopolis pair: the lake itself (whose
+ * metatile is also drawn as the sea's 0x170, VoxelWorld_SeaArtFor) and its shore pieces. 3D only. Kept per metatile,
+ * so a pointer handed out stays good. WJPC_LAKE_OWN_COLOUR=1: as before. */
+extern const struct Tileset gTileset_Sootopolis;
+static const uint16_t *SeaLakeEntries(const struct AtlasSource *src, unsigned m, const uint16_t *e)
+{
+    static uint16_t sCopy[VOXEL_METATILE_IDS][NUM_TILES_PER_METATILE];
+    static uint8_t sMade[VOXEL_METATILE_IDS];
+    static int sOff = -1;
+    bool any = false;
+
+    if (sOff < 0)
+        sOff = getenv("WJPC_LAKE_OWN_COLOUR") != NULL;
+    if (sOff || e == NULL || m >= VOXEL_METATILE_IDS || src->secondaryMetatiles == NULL
+     || src->secondaryMetatiles != Voxel_ResolveMetatiles(&gTileset_Sootopolis))
+        return e;
+    for (unsigned k = 0; k < NUM_TILES_PER_METATILE; k++)
+        any = any || ((e[k] & 0x3FF) == 286 && (e[k] >> 12) == 1);
+    if (!any)
+        return e;
+    if (!sMade[m])
+    {
+        for (unsigned k = 0; k < NUM_TILES_PER_METATILE; k++)
+            sCopy[m][k] = ((e[k] & 0x3FF) == 286 && (e[k] >> 12) == 1) ? (uint16_t)((4u << 12) | 454u | (e[k] & 0x0C00))
+                                                                        : e[k];
+        sMade[m] = 1;
+    }
+    return sCopy[m];
+}
+
+static const uint16_t *MetatileEntriesRaw(const struct AtlasSource *src, unsigned m);
 static const uint16_t *MetatileEntries(const struct AtlasSource *src, unsigned m)
+{
+    return SeaLakeEntries(src, m, MetatileEntriesRaw(src, m));
+}
+
+static const uint16_t *MetatileEntriesRaw(const struct AtlasSource *src, unsigned m)
 {
     /* the cable car's drawn line and posts: the plain rock (VoxelMesh_CableArtPlain - the 3D pylons and cable stand
      * there instead) */
