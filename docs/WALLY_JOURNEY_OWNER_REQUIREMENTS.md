@@ -2913,3 +2913,9 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   not?").
 - Found 2026-12-12 answering the Cycling Road question: the qa branch's 2026-12-02/03 Hoenn 3D review fixes (28 commits)
   had never been merged into polish, so no release had them. Merged into polish (da1233ed85).
+- 2026-12-13 13:54 Brennan: "work on the 3D model tool to make the new 3D models that are needed" (Ever Grande archway and
+  League roof, Rustboro's roof statue, Route 104's bridges, the Route 108 ship); 14:00 "research into how to better your
+  3D modelling tool to get the best 3D models and best results" - done with Emerald 3DS's newer generator (dev branch).
+- 2026-12-13 14:57 Brennan: "we need to put in something that keeps a checkup on whenever Emerald 3DS makes updates and
+  those updates gets pushed to our game anytime they do update it, further going" - tools/voxel3ds/e3ds_sync.py, run
+  daily by a scheduled task, pushes updated models to polish (log: docs/qa/E3DS_SYNC_LOG.md).

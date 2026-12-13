@@ -27,6 +27,19 @@ read that). Used for the models made 2026-12-13:
 - relief.bin: Route 104's plank bridge raised 8 px with a ramp at each end, its sides the planks' wood:
   `route104_bridge_relief.py pc_data/voxel/relief.bin 8`.
 
+## Keeping up with Emerald 3DS (2026-12-13)
+Brennan 2026-12-13: "we need to put in something that keeps a checkup on whenever Emerald 3DS makes updates and those
+updates gets pushed to our game anytime they do update it". `tools/voxel3ds/e3ds_sync.py` does it, and a daily
+scheduled task runs it (`--commit --previews DIR`). It fetches Emerald 3DS's dev branch; when the head moved, it builds
+the whole buildings.bin from our maps with their new generator plus `wj_dev_2026-12-13.patch`, every model checked
+against its drawing, and splices into pc_data/voxel/buildings.bin each map whose models changed (fingerprints in
+`e3ds_sync.json`). Maps we edited by hand (its PROTECTED list: Slateport/Route 110/Route 123 curbs, the Weather
+Institute, Route 121's railing, the Game Corner, Tate & Liza's decks, Trainer Hill) are held and listed for a look;
+Rustboro's fountain is raised again after a splice (POST). Every run is logged in `docs/qa/E3DS_SYNC_LOG.md`.
+It stops and changes nothing when our patch no longer applies (exit 2) or a model fails its check (exit 3).
+Not covered yet: relief.bin and the other voxel files (too many hand splices to take blind).
+First run 2026-12-13: their 24 new commits (9157075..8667c92) changed no model.
+
 ## Setup (what session 019khs4X used)
 1. Clone emerald-3ds; copy this repo's `data/ graphics/ include/ src/ tools/` next to its
    `3ds_port/` (so the scripts read OUR maps).
