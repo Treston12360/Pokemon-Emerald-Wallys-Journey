@@ -861,6 +861,16 @@ static bool CaveStairCell(int x, int y, const VoxelMapInstance **out)
     if (inst->secondaryTileset == (const void *)&gTileset_Dewford
      && (inst->layoutId == 404 || inst->layoutId == 421))  /* LAYOUT_BIRTH_ISLAND_EXTERIOR, LAYOUT_NAVEL_ROCK_EXTERIOR */
         return m == 0x0AF || m == 0x0CF;
+    /* Project QA Change 9 (Brennan 2026-12-12: Mossdeep "stairs are not 3D", Sootopolis "no stairs are 3D here"):
+     * Mossdeep's stone flights (General 0xAF / 0xCF) and Sootopolis's (its 0x244 / 0x245) on their towns' relief,
+     * laid as a slope with the steps drawn on it, are real steps too. WJPC_TOWN_STAIRS_FLAT=1: as before. */
+    if (getenv("WJPC_TOWN_STAIRS_FLAT") == NULL)
+    {
+        if (inst->layoutId == 7)   /* LAYOUT_MOSSDEEP_CITY */
+            return m == 0x0AF || m == 0x0CF;
+        if (inst->layoutId == 8)   /* LAYOUT_SOOTOPOLIS_CITY */
+            return m == 0x244 || m == 0x245;
+    }
     if (!inst->underground)
         return false;
     /* (and Meteor Falls' flights, Navel Rock's: the same in their own tiles - cave_relief.py STAIRS_BY_SET) */
