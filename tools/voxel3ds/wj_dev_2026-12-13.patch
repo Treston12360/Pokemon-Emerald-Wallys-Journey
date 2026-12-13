@@ -1,0 +1,368 @@
+diff --git a/3ds_port/scripts/dump_region_art.py b/3ds_port/scripts/dump_region_art.py
+index 8a56a66..8ae047f 100644
+--- a/3ds_port/scripts/dump_region_art.py
++++ b/3ds_port/scripts/dump_region_art.py
+@@ -57,11 +57,13 @@ def read_u16(path):
+ 
+ def tileset_dir(name):
+     """data/tilesets/<primary|secondary>/<snake_name>/ from the C symbol."""
+-    snake = re.sub(r"(?<!^)(?=[A-Z])", "_", name[len("gTileset_"):]).lower()
+-    for kind in ("primary", "secondary"):
+-        path = os.path.join(ROOT, "data", "tilesets", kind, snake)
+-        if os.path.isdir(path):
+-            return path
++    snake = re.sub(r"(?<!^)(?=[A-Z])", "_", name[len("gTileset_"):]).lower().replace("__", "_")
++    # WJ (Project ARIA K7): FireRed's tilesets are in "<name>_frlg" folders
++    for cand in (snake, snake + "_frlg"):
++        for kind in ("primary", "secondary"):
++            path = os.path.join(ROOT, "data", "tilesets", kind, cand)
++            if os.path.isdir(path):
++                return path
+     return None
+ 
+ 
+@@ -94,16 +96,19 @@ def _load_graphics(name):
+ 
+ 
+ class Tilesets:
+-    def __init__(self, primary, secondary):
++    def __init__(self, primary, secondary, frlg=False):
+         self.pt, self.pp = load_graphics(primary)
+         self.st, self.sp = load_graphics(secondary)
++        # WJ (Project ARIA K7): FireRed's primary tilesets are 640 tiles and 7 palettes, Emerald's 512 and 6
++        self.split = 640 if frlg else TILES_PER_TILESET
++        self.pal_split = 7 if frlg else 6
+ 
+     def subtile(self, tile_id, palette_id):
+         """One 8x8 block as a list of (rgb, index) pairs, row major."""
+-        if tile_id < TILES_PER_TILESET:
++        if tile_id < self.split:
+             tiles, palettes, local = self.pt, self.pp, tile_id
+         else:
+-            tiles, palettes, local = self.st, self.sp, tile_id - TILES_PER_TILESET
++            tiles, palettes, local = self.st, self.sp, tile_id - self.split
+         out = []
+         base = local * 32
+         if base + 32 > len(tiles):
+@@ -112,7 +117,7 @@ class Tilesets:
+         # tileset the subtile came from - as the GBA and voxel_atlas.c
+         # LookupColor do. Jagged Pass draws General tiles in Lavaridge's
+         # palettes; read by the tile's own tileset they came out black.
+-        palettes = self.pp if palette_id < 6 else self.sp
++        palettes = self.pp if palette_id < self.pal_split else self.sp
+         pal = palettes[palette_id] if palette_id < len(palettes) else [(255, 0, 255)] * 16
+         for y in range(8):
+             for x in range(8):
+diff --git a/3ds_port/scripts/gen_voxel_buildings.py b/3ds_port/scripts/gen_voxel_buildings.py
+index 418ca27..d267568 100644
+--- a/3ds_port/scripts/gen_voxel_buildings.py
++++ b/3ds_port/scripts/gen_voxel_buildings.py
+@@ -948,7 +948,10 @@ def reuse_everywhere():
+                 or {"0", "NULL"} & {entry.get("primary_tileset"), entry.get("secondary_tileset")}
+                 or not os.path.exists(os.path.join(vb.ROOT, entry["blockdata_filepath"]))):
+             continue
+-        place_reused(vb.LayoutArt(lid), None)
++        try:
++            place_reused(vb.LayoutArt(lid), None)
++        except Exception as e:   # WJ test: a layout their reader cannot compose
++            print("WJTEST skipped layout %s: %s" % (lid, type(e).__name__))
+ 
+ 
+ # Where the diagnostic images go (a room's claims): main sets it when it
+@@ -3096,11 +3099,15 @@ def build_models(only=None, *, jobs=1):
+         if "art" in spec:
+             art = spec["art"]  # composed by its expander (a room's piece)
+         else:
+-            art = layout.building_art(x, y, w, h, layout.ground_tiles(spec["ground"]), cells=owned,
+-                                      ground_px=layout.ground_pixels(spec["ground"])
+-                                      if owned or spec.get("ground_px") else None,
+-                                      upper=spec.get("relief", {}).get("upper", False),
+-                                      swap=spec.get("relief", {}).get("clean"))
++            try:
++                art = layout.building_art(x, y, w, h, layout.ground_tiles(spec["ground"]), cells=owned,
++                                          ground_px=layout.ground_pixels(spec["ground"])
++                                          if owned or spec.get("ground_px") else None,
++                                          upper=spec.get("relief", {}).get("upper", False),
++                                          swap=spec.get("relief", {}).get("clean"))
++            except IndexError as e:   # WJ: a layout their reader cannot compose (a FireRed/RS map)
++                print("WJTEST skipped spec %s: %s" % (spec["name"], type(e).__name__))
++                continue
+             relief = spec.get("relief", {})
+             if relief.get("close") or relief.get("under"):
+                 drawn = layout.building_art(x, y, w, h, layout.ground_tiles(spec["ground"]),
+@@ -3411,9 +3418,9 @@ def water_metatiles(primary, secondary):
+         out = set()
+         for which, ts in enumerate((primary, secondary)):
+             if ts in vc.ATTRIBUTES:
+-                for k, a in enumerate(vc.read_u16(vc.ATTRIBUTES[ts])):
++                for k, a in enumerate(vc.read_attr16(ts)):     # WJ (ARIA K7): FireRed's too
+                     if (a & 0xFF) in vc.WATER:
+-                        out.add(k + which * vb.NUM_PRIMARY)
++                        out.add(k + which * vc.split_for(primary))
+         _WATER[(primary, secondary)] = out
+     return _WATER[(primary, secondary)]
+ 
+@@ -4897,7 +4904,7 @@ def ground_variants(models, layouts_json):
+                 if not (0 <= x < e["width"] and 0 <= y < e["height"]):
+                     continue    # across a seam: the map next door draws it
+                 mt = blocks_of[lid][y * e["width"] + x] & 0x3FF
+-                ts = e["primary_tileset"] if mt < vb.NUM_PRIMARY else e["secondary_tileset"]
++                ts = e["primary_tileset"] if mt < vc.split_for(e["primary_tileset"]) else e["secondary_tileset"]
+                 out.setdefault((ts, mt, q), index_of[lid])
+     variants = sorted((lid, mt, q) for (ts, mt, q), lid in out.items())
+     if len(variants) > MAX_VARIANTS:
+diff --git a/3ds_port/scripts/voxel_building.py b/3ds_port/scripts/voxel_building.py
+index 384fb2f..de114ca 100644
+--- a/3ds_port/scripts/voxel_building.py
++++ b/3ds_port/scripts/voxel_building.py
+@@ -112,7 +112,10 @@ class LayoutArt:
+         # the builder's layouts.json writes "NULL". Such a layout has nothing to
+         # compose and the callers skip it; keep it constructible all the same.
+         self.has_secondary = self.secondary not in ("0", "NULL")
+-        self.ts = Tilesets(self.primary, self.secondary if self.has_secondary else self.primary)
++        # WJ (Project ARIA K7): a FireRed layout splits its metatiles and tiles at 640, not 512
++        self.frlg = entry.get("layout_version") == "frlg"
++        self.num_primary = 640 if self.frlg else NUM_PRIMARY
++        self.ts = Tilesets(self.primary, self.secondary if self.has_secondary else self.primary, self.frlg)
+         self.pm = read_u16(self.mts[self.primary])
+         self.sm = read_u16(self.mts[self.secondary]) if self.has_secondary else []
+ 
+@@ -120,9 +123,9 @@ class LayoutArt:
+         return self.blocks[y * self.w + x] & 0x3FF
+ 
+     def entries(self, m):
+-        if m < NUM_PRIMARY:
++        if m < self.num_primary:
+             return self.pm[m * 8:m * 8 + 8]
+-        return self.sm[(m - NUM_PRIMARY) * 8:(m - NUM_PRIMARY) * 8 + 8]
++        return self.sm[(m - self.num_primary) * 8:(m - self.num_primary) * 8 + 8]
+ 
+     def subtiles(self, m, layer):
+         """Four 8x8 blocks of (rgb, colour index), flips applied, row major.
+@@ -256,8 +259,8 @@ class LayoutArt:
+         `frame` holds ({tile: its 32 bytes}) an animation frame's."""
+         data = (frame or {}).get(tile)
+         if data is None:
+-            tiles, local = ((self.ts.pt, tile) if tile < NUM_PRIMARY
+-                            else (self.ts.st, tile - NUM_PRIMARY))
++            tiles, local = ((self.ts.pt, tile) if tile < self.ts.split
++                            else (self.ts.st, tile - self.ts.split))
+             data = tiles[local * 32:local * 32 + 32]
+         if len(data) < 32:
+             return 0
+diff --git a/3ds_port/scripts/voxel_building_specs.py b/3ds_port/scripts/voxel_building_specs.py
+index 1c02d88..644a15f 100644
+--- a/3ds_port/scripts/voxel_building_specs.py
++++ b/3ds_port/scripts/voxel_building_specs.py
+@@ -671,6 +671,37 @@ def devon():
+ DEVON_EXACT = [(0, 8, 160, 128), (48, 128, 112, 144)]
+ 
+ 
++# Wally's Journey (Project QA, Brennan 2026-12-12: Rustboro's roof statue "try making this 3D"): the company's
++# emblem on the tower's front rim, x 72-89 rows 32-47, stood up as a statue. Its pixels are the ones the roof's
++# and cornice's 16-px pattern does not explain (unlike both the drawing 16 px west and 16 px east). Its foot is
++# fixed to the cornice's face (row 47 at Y 97, Z 144), it rises 8 px over the roof (row 32 at Y 112), and it is
++# 6 px deep, its sides and back dressed with its own darkest column.
++DEVON_STATUE = (72, 90, 32, 48)
++
++
++from voxel_building import Relief as vb_Relief, Lifted as vb_Lifted  # noqa: E402
++
++
++def devon_statue(art):
++    px = art.load()
++    u0, u1, v0, v1 = DEVON_STATUE
++    mask = Image.new("RGBA", art.size, (0, 0, 0, 0))
++    mpx = mask.load()
++    for v in range(v0, v1):
++        for u in range(u0, u1):
++            c = px[u, v]
++            if c[3] >= 128 and c[:3] != px[u - 16, v][:3] and c[:3] != px[u + 16, v][:3]:
++                mpx[u, v] = c
++    foot = v1 - 1
++    statue = vb_Relief("devon_statue", mask, v1 - v0 - 1, Tile(80, 42, 82, 46), solid=True,
++                    back=foot + 1 - 6, foot=foot, top_tile=Tile(79, 37, 82, 39))
++    return vb_Lifted(statue, 97.0)
++
++
++def devon_with_statue(art):
++    return devon() + [devon_statue(art)]
++
++
+ # Rustboro's fountain (48 x 48), as its drawing tells it:
+ #
+ #   the basin's outer wall, 5 px: on the front rows 41-45 (its top edge,
+@@ -2382,6 +2413,35 @@ def beach_mat(art):
+     return [ProjSection("mat", sec, 0, 16, grown=2 * H, graze=0.6)], Mound.with_ring(art, ())
+ 
+ 
++def ship_plan(cx, cz, rx, rz, p, n=48):
++    """A superellipse plan (|x/rx|^p + |z/rz|^p = 1) round (cx, cz), n points, counter-clockwise from east."""
++    out = []
++    for k in range(n):
++        a = 2.0 * math.pi * k / n
++        c, s_ = math.cos(a), math.sin(a)
++        out.append((round(cx + rx * math.copysign(abs(c) ** (2.0 / p), c), 3),
++                    round(cz - rz * math.copysign(abs(s_) ** (2.0 / p), s_), 3)))
++    return out
++
++
++def abandoned_ship_clean(art):
++    """Wally's Journey (Project QA, Brennan 2026-12-12, Route 108: "ferry needs a better 3D model this is jagged and
++    looks nto right"): the wreck as the height field below has it (the same hull, cabin, slatted house and landing
++    stage, at the same sizes), but built of flat faces - a hull on a smooth rounded plan, boxes for the rest - with
++    the drawing projected on every face the view sees, instead of a height field read pixel by pixel (which stood its
++    rounded hull and every edge as a staircase)."""
++    tex = Mound.with_ring(art, ())
++    parts = [
++        PlanPrism("hull", ship_plan(44.0, 34.0, 43.5, 10.0, 6.0, 64), 0, 8, (40, 48, 44), art=tex),
++        PlanPrism("cabin", [(22, 25), (61, 25), (61, 44), (22, 44)], 0, 15, (30, 38, 44), art=tex),
++        PlanPrism("house", [(61, 23), (75, 23), (75, 44), (61, 44)], 0, 11, (64, 72, 44), art=tex),
++        PlanPrism("stage", [(29, 47), (51, 47), (51, 56), (29, 56)], 0, 2, (32, 40, 56), art=tex),
++        # the dark water round the hull's foot (rows 44-47), a plate on the sea
++        PlanPrism("wake", ship_plan(44.0, 35.5, 45.5, 13.0, 4.0, 64), 0, 0.3, (40, 48, 47), art=tex),
++    ]
++    return parts, tex
++
++
+ def abandoned_ship(art):
+     """Route 108's wreck, stranded on its shoal (art 96x64): a hull 8 high
+     on a long plan (its deck v 16-36 = z 24-44; the side, then the green
+@@ -6940,7 +7000,10 @@ SPECS = [
+         # it: the shallows' edge on the deep sea
+         "patch_cells": [(i, 3) for i in range(6)],
+         "keep": [(0, 0, 80, 64), (80, 19, 96, 64)],
+-        "parts_art": abandoned_ship,
++        "parts_art": abandoned_ship_clean,
++        # (the clean hull's plan misses the deck outline's 1-px corners at its bow and stern, and a few of the
++        # dithered shallows round its foot: 22 px)
++        "tolerance": 24,
+         "exact": [(0, 0, 96, 64)],
+     },
+     {
+@@ -8498,7 +8561,7 @@ SPECS = [
+         "layout": "LAYOUT_RUSTBORO_CITY",
+         "rect": (7, 7, 10, 9),
+         "ground": [0x2BB, 0x2C3, GRASS],
+-        "parts": devon,
++        "parts_art": devon_with_statue,
+         "exact": DEVON_EXACT,
+     },
+     {
+diff --git a/3ds_port/scripts/voxel_cells.py b/3ds_port/scripts/voxel_cells.py
+index ddbcdb1..9920b40 100644
+--- a/3ds_port/scripts/voxel_cells.py
++++ b/3ds_port/scripts/voxel_cells.py
+@@ -123,6 +123,35 @@ def _incbin(pattern):
+ ATTRIBUTES = _incbin(r"gMetatileAttributes_(\w+)\[\]\s*=\s*INCBIN_U16\(\"([^\"]+)\"\)")
+ 
+ 
++# WJ (Project ARIA K7): the tilesets FireRed's layouts use - 640-metatile primaries, 32-bit attributes
++def _frlg_tilesets():
++    with open(os.path.join(ROOT, "data", "layouts", "layouts.json"), encoding="utf-8") as f:
++        out = set()
++        for e in json.load(f)["layouts"]:
++            if e.get("layout_version") == "frlg":
++                out.add(e.get("primary_tileset"))
++                out.add(e.get("secondary_tileset"))
++    return out
++
++
++FRLG_TILESETS = _frlg_tilesets()
++
++
++def split_for(primary):
++    """Where a layout's metatiles go over from its primary tileset to its secondary."""
++    return 640 if primary in FRLG_TILESETS else NUM_PRIMARY
++
++
++def read_attr16(tileset):
++    """A tileset's metatile attributes in Emerald's 16-bit form (FireRed's are 32-bit: behaviour bits 0-8,
++    layer type bits 29-30)."""
++    if tileset not in FRLG_TILESETS:
++        return read_u16(ATTRIBUTES[tileset])
++    raw = open(ATTRIBUTES[tileset], "rb").read()
++    vals = struct.unpack("<%dI" % (len(raw) // 4), raw[:len(raw) // 4 * 4])
++    return [(v & 0xFF) | (((v >> 29) & 3) << 12) for v in vals]
++
++
+ def read_u16(path):
+     raw = open(path, "rb").read()
+     return list(struct.unpack("<%dH" % (len(raw) // 2), raw[:len(raw) // 2 * 2]))
+@@ -184,8 +213,13 @@ class Layout:
+         self.blocks = read_u16(os.path.join(ROOT, entry["blockdata_filepath"]))
+         self.primary = entry["primary_tileset"]
+         self.secondary = entry["secondary_tileset"]
+-        self.attr = (read_u16(ATTRIBUTES[self.primary]) if self.primary in ATTRIBUTES else [],
+-                     read_u16(ATTRIBUTES[self.secondary]) if self.secondary in ATTRIBUTES else [])
++        # WJ (Project ARIA K7): a FireRed layout splits at 640 and its attributes are 32-bit (behaviour bits
++        # 0-8, layer type bits 29-30); handed on in Emerald's 16-bit form, as voxel_world.c does
++        self.frlg = entry.get("layout_version") == "frlg"
++        self.num_primary = 640 if self.frlg else NUM_PRIMARY
++        read_attr = read_attr16
++        self.attr = (read_attr(self.primary) if self.primary in ATTRIBUTES else [],
++                     read_attr(self.secondary) if self.secondary in ATTRIBUTES else [])
+         self.outdoor = self.layout_id in events.outdoor
+         self.warps = sorted(events.warps.get(self.layout_id, ()))
+         self.signs = events.signs.get(self.layout_id, set())
+@@ -215,9 +249,9 @@ class Layout:
+     def attributes(self, metatile):
+         if metatile is None:
+             return 0
+-        which = 0 if metatile < NUM_PRIMARY else 1
++        which = 0 if metatile < self.num_primary else 1
+         table = self.attr[which]
+-        index = metatile - which * NUM_PRIMARY
++        index = metatile - which * self.num_primary
+         return table[index] if index < len(table) else 0
+ 
+     def behaviour(self, x, y):
+@@ -359,16 +393,16 @@ class Layout:
+         if (x, y) in self.signs:
+             return True
+         m = self.metatile(x, y)
+-        if m >= NUM_PRIMARY and m in NOT_POSTS.get(self.secondary, ()):
++        if m >= self.num_primary and m in NOT_POSTS.get(self.secondary, ()):
+             return False
+-        if m < NUM_PRIMARY and self.primary == "gTileset_General" and m in MOUNTAIN_ROCK:
++        if m < self.num_primary and self.primary == "gTileset_General" and m in MOUNTAIN_ROCK:
+             return False
+-        if m >= NUM_PRIMARY and self.mountain_drawn(m):
++        if m >= self.num_primary and self.mountain_drawn(m):
+             return False
+         # a corner of a mountain's outline: a little of its rock, the
+         # mountain drawn on beside it (Route 114's corners over its grass,
+         # mostly grass themselves, stood as signs on the plateau's edge)
+-        if m >= NUM_PRIMARY and self.rock_pixels(m) and any(
++        if m >= self.num_primary and self.rock_pixels(m) and any(
+                 not self.off_map(x + dx, y + dy) and self.mountain_drawn(self.metatile(x + dx, y + dy))
+                 for dx, dy in ((1, 0), (-1, 0), (0, 1))):
+             return False
+@@ -465,7 +499,7 @@ class Layout:
+ 
+ def post_key(layout, metatile):
+     """A metatile as the tileset it is drawn from names it."""
+-    return (layout.primary if metatile < NUM_PRIMARY else layout.secondary, metatile)
++    return (layout.primary if metatile < getattr(layout, "num_primary", NUM_PRIMARY) else layout.secondary, metatile)
+ 
+ 
+ def post_metatiles(events):
+diff --git a/3ds_port/scripts/voxel_props.py b/3ds_port/scripts/voxel_props.py
+index 8a4c367..c01c2c5 100644
+--- a/3ds_port/scripts/voxel_props.py
++++ b/3ds_port/scripts/voxel_props.py
+@@ -45,10 +45,13 @@ OBJECTS = {
+         "grid": ((88, 89),
+                  (104, 105)),
+     },
++    # Wally's Journey (Brennan 2026-11-22 13:37, B7 Route 104: "sharp spikes / dark jagged slivers sticking off
++    # their north/side edges into the water"): the optional corner (tile 69 in palette 0, the water's outline drawn
++    # over a shallow) stood as a thin grey sliver off the stack's north-east; WJ_SEA_STACK_CORNER=1 keeps it.
+     "sea_stack": {
+         "tileset": "gTileset_General",
+         "palette": 3,
+-        "grid": ((None, 65, 68, (69, True, 0)),
++        "grid": ((None, 65, 68, (69, True, 0) if os.environ.get("WJ_SEA_STACK_CORNER") else None),
+                  (80, 81, 84, 85),
+                  (128, 129, 132, 133),
+                  (144, 145, 148, 149)),

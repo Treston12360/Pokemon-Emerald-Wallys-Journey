@@ -6,6 +6,27 @@ The output folder `voxel/` (buildings.bin, relief.bin, regions.bin, signposts.bi
 trees.rgba5551, gamma_clouds.bin) is NOT in git (≈45 MB). Every release zip must ship the
 current one — on 2026-11-13 a zip went out with an old copy and broke the lighting and furniture.
 
+## The newer generator (2026-12-13, Project QA - better models)
+Emerald 3DS's `dev` branch is 1,089 commits past the copy the old setup used (main bcae4b7, 2026-10-30): a rewritten
+Pokemon League, Ever Grande's gates (archways), faster checks, a Blender mesh pipeline (meshes.bin - our game does not
+read that). Used for the models made 2026-12-13:
+1. `git worktree add ../e3ds-dev 9157075c370e0d7e09e868bbb8e3206ac279b46b` (origin/dev), and in it symlink this repo's
+   `data graphics include src tools` in place of its own (move theirs aside).
+2. `patch -p1 < tools/voxel3ds/wj_dev_2026-12-13.patch` (from e3ds-dev): our layout-reader fixes (FireRed split at
+   640, skip what their reader cannot compose), the Devon roof statue, the clean Abandoned Ship.
+3. Make the `.4bpp` of the tilesets' animation frames (gitignored): `tools/gbagfx/gbagfx X.png X.4bpp` for every
+   `data/tilesets/**/anim/**/*.png`.
+4. `cd 3ds_port && python3 scripts/gen_voxel_buildings.py --output DONOR.bin` (~25 min, both cores);
+   `--only NAME --preview DIR` shows one model from 5 angles plus its exactness diff (NAME is a prefix).
+5. Spliced into pc_data/voxel/buildings.bin (splice_buildings.py now reads the newer span table and carries a page's
+   animated texels - Rustboro's fountain jet):
+   - `--layout OURS DONOR OUT 9` (Ever Grande whole: the League, the gates, the bushes)
+   - `--layout OURS DONOR OUT 4` (Rustboro whole: the Devon building with its roof statue), then again
+     `scale_model_height.py OUT 4 27 38 1.8` (the fountain, as on 2026-12-03)
+   - `OURS DONOR OUT 24 27 3 --replace` (Route 108's ship)
+- relief.bin: Route 104's plank bridge raised 8 px with a ramp at each end, its sides the planks' wood:
+  `route104_bridge_relief.py pc_data/voxel/relief.bin 8`.
+
 ## Setup (what session 019khs4X used)
 1. Clone emerald-3ds; copy this repo's `data/ graphics/ include/ src/ tools/` next to its
    `3ds_port/` (so the scripts read OUR maps).

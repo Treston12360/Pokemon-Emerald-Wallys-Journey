@@ -47,6 +47,9 @@ def parse(path):
     f['variants'] = rows(variants, 6)
     f['decks'] = rows(decks, 8)
     f['conds'] = rows(conds, 6)
+    # (Emerald 3DS's newer generator writes a span table here - a cable car's cable, x 12 - counted in the header's
+    # last u16, which older files leave 0; our game reads none, so a donor's are skipped)
+    f['spans'] = rows(u16(b, 26), 12)
     o += (4 - (o & 3)) & 3
     f['verts'] = rows(verts, 24)
     f['vert_end'] = o
@@ -87,6 +90,64 @@ def check_same(a, pa, pma, b, pb, pmb):
             if texel(a, pa, ax + u, ay + v) != texel(b, pb, bx + u, by + v):
                 bad += 1
     assert bad == 0, 'a drawing differs between the pages (%d texels)' % bad
+
+
+def read_anim(t):
+    """An ANIM table: (runs [(page, layout, first, blocks, [lives], [statics])], palettes)."""
+    if t is None:
+        return [], []
+    nruns, npal, nlive, nstatic = struct.unpack_from('<HHII', t, 0)
+    o = 12
+    raw = [struct.unpack_from('<HHIHHII', t, o + 20 * r) for r in range(nruns)]
+    o += 20 * nruns
+    pals = [t[o + 32 * k:o + 32 * (k + 1)] for k in range(npal)]
+    o += 32 * npal
+    lives = [t[o + 8 * k:o + 8 * (k + 1)] for k in range(nlive)]
+    o += 8 * nlive
+    statics = t[o:o + 2 * nstatic]
+    runs = []
+    for (page, layout, first, blocks, nl, fl, fs) in raw:
+        ns = blocks * 64
+        runs.append([page, layout, first, blocks, [bytearray(lives[fl + k]) for k in range(nl)],
+                     statics[2 * fs:2 * (fs + ns)], pals])
+    return runs, pals
+
+
+def write_anim(runs):
+    pals, pal_of = [], {}
+    head, lives, statics = bytearray(), bytearray(), bytearray()
+    nlive = nstatic = 0
+    for (page, layout, first, blocks, lv, st, src_pals) in runs:
+        head += struct.pack('<HHIHHII', page, layout, first, blocks, len(lv), nlive, nstatic)
+        for l in lv:
+            key = bytes(src_pals[l[5]])
+            if key not in pal_of:
+                pal_of[key] = len(pals)
+                pals.append(key)
+            l = bytearray(l)
+            l[5] = pal_of[key]
+            lives += l
+        statics += st
+        nlive += len(lv)
+        nstatic += len(st) // 2
+    assert len(pals) <= 256
+    t = struct.pack('<HHII', len(runs), len(pals), nlive, nstatic) + head + b''.join(pals) + lives + statics
+    return bytes(t)
+
+
+def swap_anim_runs(ours_t, donor_t, page, dpage):
+    """OURS's animated runs with those on `page` dropped and the donor's on `dpage` put in (renamed `page`)."""
+    o_runs, _ = read_anim(ours_t)
+    d_runs, _ = read_anim(donor_t)
+    runs = [r for r in o_runs if r[0] != page]
+    for r in d_runs:
+        if r[0] == dpage:
+            r = list(r)
+            r[0] = page
+            runs.append(r)
+    if not runs:
+        return None
+    return write_anim(runs)
 
 
 def write(f, path):
@@ -161,9 +222,10 @@ def main():
     opages = {u16(ours['pms'][u16(p, 2)], 2) for p in ours_on}
     assert len(opages) == 1, 'OURS layout pages: %r' % opages
     new_page = opages.pop()
-    if ours['anim'] is not None:
-        runs = u16(ours['anim'], 0)
-        assert all(u16(ours['anim'], 12 + 20 * r) != new_page for r in range(runs)), 'page has animated runs'
+    if ours['anim'] is not None or donor['anim'] is not None:
+        # (2026-12-13: a page with animated texels - Rustboro's, its fountain's jet - takes the donor page's runs
+        # with it, since the whole page is the donor's)
+        ours['anim'] = swap_anim_runs(ours['anim'], donor['anim'], new_page, dpage)
     dmoved = {}
     for p in donor['places']:
         if u16(p, 0) == lid and u16(p, 2) != u16(dp, 2):
@@ -247,9 +309,18 @@ def splice_layout(ours, donor, lid):
     keep = [i for i, p in enumerate(ours['places']) if u16(p, 0) != lid]
     gone = [i for i, p in enumerate(ours['places']) if u16(p, 0) == lid]
     assert not [c for c in ours['conds'] if u16(c, 0) in gone], 'conditions on removed placements'
+    old_pages = {u16(ours['pms'][u16(p, 2)], 2) for p in ours['places'] if u16(p, 0) == lid}
     new_page = len(ours['pages'])
     ours['pages'].append(bytearray(donor['pages'][dpage]))
     ours['texels'].append(donor['texels'][dpage])
+    # (2026-12-13) animated texels: the layout's old page's runs go (no placement reads it now), the donor
+    # page's come, as the new page's - Rustboro's fountain jet
+    if ours['anim'] is not None or donor['anim'] is not None:
+        runs, _ = read_anim(ours['anim'])
+        runs = [r for r in runs if r[0] not in old_pages or any(
+            u16(ours['pms'][u16(q, 2)], 2) == r[0] for q in ours['places'] if u16(q, 0) != lid)]
+        ours['anim'] = write_anim(runs) if runs else None
+        ours['anim'] = swap_anim_runs(ours['anim'], donor['anim'], new_page, dpage)
     model_map, pm_map = {}, {}
     added = []
     for p in dpl:
