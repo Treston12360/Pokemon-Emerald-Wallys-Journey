@@ -550,7 +550,10 @@ static void EmitGround(VoxelBuilder *builder, const VoxelMapInstance *inst, int 
             /* (on a steep climb - over half a level across the cell: woods up a mountain's side, south of Route
              * 113 - the squares stood as tilted patches of the tree's grass on the rock: none there, the trunk is
              * out of sight behind the crown anyway) */
-            if (hi - lo > 0.6f && getenv("WJPC_STEEP_SQUARES") == NULL)
+            /* (but not where the floor comes down to the shore - its low side at the ground's own level: nothing
+             * stands under it there, and without its square the sky showed through - Petalburg's west woods by the
+             * sea, Change 9 Part 1 "blue sky here") */
+            if (hi - lo > 0.6f && lo > 0.5f && getenv("WJPC_STEEP_SQUARES") == NULL)
                 return;
             if (hi - lo > 1.0f / 64.0f && hi - lo < 2.0f)
             {
@@ -560,6 +563,30 @@ static void EmitGround(VoxelBuilder *builder, const VoxelMapInstance *inst, int 
                     &(VoxelVertex){x1, hc[1] - rel + sGroundRaise, z0, u1, v0, 1.0f},
                     &(VoxelVertex){x1, hc[3] - rel + sGroundRaise, z1, u1, v1, 1.0f},
                     &(VoxelVertex){x0, hc[2] - rel + sGroundRaise, z1, u0, v1, 1.0f});
+                /* (Change 9 Part 1, Petalburg's west woods by the sea, "blue sky here": at the wood's edge the floor
+                 * stood over the lower cell beside it - the sea's shore - with nothing under its side, and the sky
+                 * showed through between. A skirt of the same ground hangs from each such side, 1.5 levels down.
+                 * WJPC_WOOD_EDGE_OPEN=1: none, as before.) */
+                if (getenv("WJPC_WOOD_EDGE_OPEN") == NULL)
+                {
+                    static const int kSide[4][4] = { {0, 2, -1, 0}, {1, 3, 1, 0}, {0, 1, 0, -1}, {2, 3, 0, 1} };
+                    const float depth = 1.5f;
+                    for (int k = 0; k < 4; k++)
+                    {
+                        int nx = x + kSide[k][2], ny = y + kSide[k][3];
+                        if (VoxelTree_PartAt(nx, ny) >= 0 || VoxelWorld_GetInstanceAt(nx, ny) != NULL)
+                            continue;
+                        int a = kSide[k][0], b = kSide[k][1];
+                        float ax = (float)x + (float)(a & 1), az = (float)y + (float)(a >> 1);
+                        float bx = (float)x + (float)(b & 1), bz = (float)y + (float)(b >> 1);
+                        float ha = hc[a] - rel + sGroundRaise, hb = hc[b] - rel + sGroundRaise;
+                        VoxelBuilder_Quad(builder,
+                            &(VoxelVertex){ax, ha, az, u0, v0, 0.8f},
+                            &(VoxelVertex){bx, hb, bz, u1, v0, 0.8f},
+                            &(VoxelVertex){bx, hb - depth, bz, u1, v1, 0.8f},
+                            &(VoxelVertex){ax, ha - depth, az, u0, v1, 0.8f});
+                    }
+                }
                 return;
             }
         }
