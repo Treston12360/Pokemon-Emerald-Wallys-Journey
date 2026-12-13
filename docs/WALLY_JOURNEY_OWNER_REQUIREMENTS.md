@@ -2776,6 +2776,11 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   "Project QA - Change 7".)
 - 2026-12-12 12:20 "overlook review" (Project QA - Change 7): red box on the rock's close-up: "this needs to be same
   height from  the top and fill in the water spot". (Review page "Project QA - Change 8".)
+- 2026-12-12 12:37: full batch test for Project QA - every town, route, cave and place - finding wrong textures, trees
+  where they should not be, unfinished mountains, things not in 3D, trees or rocks too tall ("shoot into the sky");
+  put it all in a review for him to look over.
+- 2026-12-12 13:36: batch pictures must have the backgrounds loaded (no blue sky just because it had not loaded on the
+  test's end); the batch must be 100% so he knows where the game stands; if maps load too slowly, research why and fix it.
 - 2026-12-12 12:22 "overlook review" (Project QA - Change 8): f1 (Sky Pillar's rock) "that looks good" - approved, no
   red boxes. Project QA's own items all closed (the S.S. Anne in Kanto 3D stays with Treston / ARIA).
 - 2026-12-11 22:31: battle move animations cut off the Pokemon's sprites when one moves forward ("my idea is the moveset

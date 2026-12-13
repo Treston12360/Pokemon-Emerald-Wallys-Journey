@@ -125,3 +125,23 @@ seam, no sky through it (game camera, 2026-12-01).
 stairs3d.py, treefloor.py (--shots for sweeps), beltline.py, seacheck.py, flicker.py, bgcheck.py, foldcheck.py; fixes
 kept as scripts (tools/voxel3ds/README.md - re-run after regenerating relief.bin).
 
+
+## Project QA - Change 9: full region batch test (2026-12-12)
+
+All 503 Hoenn maps, 1227 stops, pictured at 1920x1080 at the game's widest zoom, each with a gap-test picture
+(magenta = nothing drawn). Test aids so every picture is fully loaded (pictured-frame-only, off by default):
+WJPC_BELT_FULL_ON_WARP (belt built whole and camera snapped after a warp) and WJPC_WINSHOT_SETTLE=N (the picture
+waits up to N frames until every neighbour map and the belt are built; at most ~11 frames were needed, 0 left
+unbuilt). Remaining sky or gaps in the pictures are real. Tools: /home/claude/qa/full/tools (blobs, analyze,
+fc mesh float/sink, treeflat, pages).
+
+Review pages "Project QA - Change 9 - Part 1..10" (towns, routes 101-112, 113-123, outdoor areas, sea, underwater,
+caves A-M / N-Z, buildings A-M / N-Z + secret bases). Top finds: Fallarbor raised yellow forest and rock spikes;
+Pacifidlog flat rock slab; Route 104 red patch and magenta strips; Route 106 forest blocks past the north edge;
+Route 112 dark rock spikes; Route 114 tall flat green wall; Routes 125/128 flat sand slab and Ever Grande wall;
+Routes 131/133/134 wedge rock, black triangles, diagonal cut; underwater dark rods; Jagged Pass yellow slab;
+Abandoned Ship glowing wall blocks / neon strip; cave corner spikes; Seafloor Cavern Room 9; Mirage Tower over-bright;
+Altering Cave / Desert Underpass pale patches; Navel Rock Top cyan sky floor; tree card float/sink on ~12 maps;
+flat cliff cells (Ever Grande 22, Mt Pyre Exterior 23 / Summit 43, Sky Pillar 33); Sky Pillar south sea shore tiles.
+Not testable by warp: Battle Tower Elevator (black), MultiPartnerRoom (hangs the run), Pyramid floor (dark by design);
+dark caves (Granite B1F, Victory Road B1F/B2F) can't be judged. Waiting on his red boxes.
