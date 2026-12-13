@@ -202,3 +202,13 @@ Whoever regenerates relief.bin must make these again (set_relief_cell.py, or kee
   the right side."): `python3 tools/voxel3ds/cave_relief.py pc_data/voxel/relief.bin 336 337 338 339 340 341 379 380
   --edge-floor` (doorways now part of the rock face, the side edges at the terraces' height), then the
   flatten_model_floors.py line above.
+
+## Project QA Change 9 hand edits (2026-12-12) - whoever regenerates these files must make them again
+- trees.rgba5551: `add_mossdeep_tree_cards.py` (Mossdeep's 3x3 crown at 48,192 - was 0,128, where the qa branch's plain
+  ground and bark cards are - its 2x2 crown at 96,128, their trunk rows at 48,160 / 128,160) and `add_prop_cards.py`
+  (props stood as mounds: Slateport 0x243, Lilycove 0x2A2/0x240, Ever Grande 0x23B/0x233/0x234, Mossdeep 0x300 - slots
+  listed in the script).
+- buildings.bin: `raise_models.py pc_data/voxel/buildings.bin 2 3 0x245,0x24D,0x255,0x25D,0x2FF,0x2FE,0x23C,0x234,0x2CF`
+  (Slateport's harbour curbs 3x as tall, and the same shared models on Route 110 / Route 123).
+- relief.bin: the qa branch's layouts (9, 49, 133, 186, 331, 336-341, 379, 380, 400) spliced into polish's with
+  `splice_relief.py` (it now counts layouts added from the donor in the header).

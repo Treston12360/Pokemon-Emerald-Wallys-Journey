@@ -2891,3 +2891,25 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
 - 2026-12-03 19:25 (Project QA) Brennan, picture of the Abandoned Ship deck with the middle stairs and the corner
   pillars (7,4 and 14,6) boxed: "suggestion maybe slide the top part back a few tiles to maybe try and make the second
   set of stairs fit in 3D. the pillars look messed up" - "add to QA Hoenn 3D Review". (To do before the next review.)
+- 2026-12-12 19:24 (Project QA) Brennan: "overlook Project QA change 9 part 1 of 10" - his red boxes on 33 pictures
+  (58 boxes: Ever Grande cliffs/bushes/hedges/archway/roof, Fallarbor doubled trees and spikes, Fortree heights,
+  Lavaridge "redo to look like mountains stepped like the mountain to the right, add trees along the way", Lilycove stair
+  side "squared not angled" and PC corners, the beach urn, every town's forest floor "ground and trunks on trees not
+  leaves, check this for all forests", Mauville black triangle/edge/fence shadows, Mossdeep trees/stairs/rock, Oldale sign
+  shadows, Pacifidlog "redo the 3D on these buildings", Petalburg hedge shadows and blue sky, Rustboro's roof statue "try
+  making this 3D", Slateport planters/fences/market plants/building corners and the Cycling Road: "shadow on cycling road
+  need fixed, this shouldve been fix by the old claude chat, why is this now not completed?", Sootopolis mountains'
+  palette, stairs, water "like the sea water color", corner, fence; Verdanturf doubled trees, "rock/dirt trim here, we've
+  done it before on one of the route", Battle Tent "show me a different 3D model that looks better for this give me ideas
+  to choose from").
+- 2026-12-12 19:26 Brennan: "further review pictures you make for the reviews, need to have the black/white toggle on so
+  i can see the world with that on." (Standing rule: review pictures with WJPC_PRISM=1 / Black-White on.)
+- 2026-12-12 19:58 Brennan: "overlook Project QA change 9 part 2 of 10, after you completer the first review." (48 boxes on
+  Routes 101-112: forest floors, 2D trees lying behind 3D trees "check all over the regfion ... this seems to be a common
+  problem", rock trims and sea edges, water to sea colour (Route 105, Route 111), Route 104's bridges ("raise it and makle
+  both the entrance/exit leaned upwards so you can walk up it like a ramp"), Route 106 "all of this should be Sea i changed
+  this once before?", Route 107 rocks, Route 108 "ferry needs a better 3D model", Route 110 under the Cycling Road "need to
+  be 3D", Route 111/112 mountains and trees; Route 103 "this edge shouldve been completed in the old claude chat, why is it
+  not?").
+- Found 2026-12-12 answering the Cycling Road question: the qa branch's 2026-12-02/03 Hoenn 3D review fixes (28 commits)
+  had never been merged into polish, so no release had them. Merged into polish (da1233ed85).
