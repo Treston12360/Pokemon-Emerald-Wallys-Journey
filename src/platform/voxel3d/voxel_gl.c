@@ -5288,10 +5288,16 @@ bool Voxel3D_Render(unsigned colorTexture, int w, int h)
         static float sLastX = 1e9f, sLastZ = 1e9f;
         if (sTestSnap < 0)
             sTestSnap = getenv("WJPC_BELT_FULL_ON_WARP") != NULL;
-        if (sTestSnap && !sBattleMode && (fabsf(playerX - sLastX) >= 6.0f || fabsf(playerZ - sLastZ) >= 6.0f))
+        static int sSnapG = -1, sSnapN = -1;
+        /* (a warp between two connected maps - Lavaridge to Fallarbor - lands on map coordinates within 6 tiles of
+         * the last ones, but the camera kept its place in the old map's frame: the map underfoot changing snaps too) */
+        if (sTestSnap && !sBattleMode && (fabsf(playerX - sLastX) >= 6.0f || fabsf(playerZ - sLastZ) >= 6.0f
+                                          || group != sSnapG || num != sSnapN))
             sCameraValid = false;
         sLastX = playerX;
         sLastZ = playerZ;
+        sSnapG = group;
+        sSnapN = num;
     }
     if (sBattleMode)
         ;

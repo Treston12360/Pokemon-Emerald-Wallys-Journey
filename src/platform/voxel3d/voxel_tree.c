@@ -483,6 +483,11 @@ static void EmitGround(VoxelBuilder *builder, const VoxelMapInstance *inst, int 
             float lo = hc[0], hi = hc[0];
             for (int q = 1; q < 4; q++)
                 lo = hc[q] < lo ? hc[q] : lo, hi = hc[q] > hi ? hc[q] : hi;
+            /* (on a steep climb - over half a level across the cell: woods up a mountain's side, south of Route
+             * 113 - the squares stood as tilted patches of the tree's grass on the rock: none there, the trunk is
+             * out of sight behind the crown anyway) */
+            if (hi - lo > 0.6f && getenv("WJPC_STEEP_SQUARES") == NULL)
+                return;
             if (hi - lo > 1.0f / 64.0f && hi - lo < 2.0f)
             {
                 const float x0 = (float)x, x1 = (float)x + 1.0f, z0 = (float)y, z1 = (float)y + 1.0f;

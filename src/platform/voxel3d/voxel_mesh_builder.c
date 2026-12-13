@@ -8642,7 +8642,41 @@ static bool FieldPointEdgeWood(int vx, int vy)
 }
 
 static void BeltFieldUncached(int vx, int vy, float *height, float *south);
+static void BeltFieldMemo(int vx, int vy, float *height, float *south);
+/* Project QA Change 9 (Brennan 2026-12-12, the land south of Route 113 above Lavaridge, red box: "whole area needs
+ * fixed, doubled trees, spikes mountains, not 3D trees"; the batch's ask "rock formations ... shoot into the sky"):
+ * the belt's mountain there ended on the low ground in walls up to 17 levels high in one row (the blend of the maps'
+ * peaks beside a flat fill at 0), and each ridge's end stood as a thin dark spike. No point of the field stands
+ * more than BELT_MAX_RISE levels a cell over any point within BELT_RISE_REACH cells of it now: the mountain slopes
+ * down to the plain instead. WJPC_BELT_SPIKES=1: as before. */
+enum { BELT_RISE_REACH = 6 };
+#define BELT_MAX_RISE 2.5f
 static void BeltField(int vx, int vy, float *height, float *south)
+{
+    static int sOld = -1;
+    float nh, ns, cap = 1e9f;
+    if (sOld < 0)
+        sOld = getenv("WJPC_BELT_SPIKES") != NULL;
+    BeltFieldMemo(vx, vy, height, south);
+    if (sOld || *height < 3.0f)
+        return;
+    for (int dy = -BELT_RISE_REACH; dy <= BELT_RISE_REACH; dy++)
+        for (int dx = -BELT_RISE_REACH; dx <= BELT_RISE_REACH; dx++)
+        {
+            if (dx == 0 && dy == 0)
+                continue;
+            BeltFieldMemo(vx + dx, vy + dy, &nh, &ns);
+            const float c = nh + BELT_MAX_RISE * sqrtf((float)(dx * dx + dy * dy));
+            cap = c < cap ? c : cap;
+        }
+    if (*height > cap)
+    {
+        const float d = *height - cap;
+        *height -= d;
+        *south -= d;
+    }
+}
+static void BeltFieldMemo(int vx, int vy, float *height, float *south)
 {
     enum { N = 32768 };
     typedef struct { int x, y; unsigned gen; float h, s; } FieldMemo;
