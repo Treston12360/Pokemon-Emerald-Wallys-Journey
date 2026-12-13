@@ -505,8 +505,8 @@ static void EmitGround(VoxelBuilder *builder, const VoxelMapInstance *inst, int 
      * at each tree's level stood as terraced panels with edges between the rows (Route 103's north woods). A belt
      * tree's square follows the wood's floor instead: each corner at the floor's height there (+ the raise).
      * WJPC_BELT_SQUARE_FLAT=1: flat at the tree's level, as before. */
-    if (inst == NULL && getenv("WJPC_BELT_SQUARE_FLAT") == NULL)
-    {
+    if (inst == NULL && getenv("WJPC_BELT_SQUARE_FLAT") == NULL && VoxelTree_PartAt(x, y) >= 0)
+    {   /* (a wood's tree; not a lone ledge tree, whose ground is not the wood's floor - Lavaridge's terraces) */
         float hc[4], hs;
         bool ok = true;
         for (int q = 0; q < 4 && ok; q++)
@@ -1617,6 +1617,16 @@ void VoxelTree_EmitBorder(VoxelBuilder *builder, int x0, int y0, int x1, int y1)
                         sFull = getenv("WJPC_STEEP_WOOD_FULL") != NULL;
                     steepSkip = !sFull && part == 4 && !ledge && ((x + y) & 1)
                              && VoxelMesh_WoodFloorSpread(x, y, 1, &spread) && spread > 0.35f;
+                    /* (and no tree at all where the wood's floor climbs over a level and a half across the tree:
+                     * a mountain's side - south of Route 113 the border's woods ran up onto the rock below Mt.
+                     * Chimney, crowns hanging off the cliffs; the rock stands bare there) */
+                    if (!sFull && !steepSkip && !ledge && part >= 0 && part <= 4)
+                    {
+                        const int span = part == 4 ? 1 : 2;
+                        if (VoxelMesh_WoodFloorSpread(part == 4 ? x : ox, part == 4 ? y : oy, span, &spread)
+                         && spread > 1.5f)
+                            steepSkip = true;
+                    }
                 }
                 /* Project QA Change 9 (Brennan 2026-12-12, the woods south of Fallarbor and Route 113: "doubled trees",
                  * "extra trees here that look not right"): where two maps' woods meet in the belt at different levels

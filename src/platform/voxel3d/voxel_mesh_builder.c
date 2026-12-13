@@ -8666,9 +8666,35 @@ static void BeltFieldMemo(int vx, int vy, float *height, float *south);
  * peaks beside a flat fill at 0), and each ridge's end stood as a thin dark spike. No point of the field stands
  * more than BELT_MAX_RISE levels a cell over any point within BELT_RISE_REACH cells of it now: the mountain slopes
  * down to the plain instead. WJPC_BELT_SPIKES=1: as before. */
-enum { BELT_RISE_REACH = 6 };
-#define BELT_MAX_RISE 2.5f
+enum { BELT_RISE_REACH = 10 };
+#define BELT_MAX_RISE 2.0f
+static void BeltFieldCapped(int vx, int vy, float *height, float *south);
 static void BeltField(int vx, int vy, float *height, float *south)
+{
+    /* (its own memo: the cap reads up to 441 points) */
+    enum { N = 32768 };
+    typedef struct { int x, y; unsigned gen; float h, s; } CapMemo;
+    VOXEL_TLS_TABLE(CapMemo, sCap, N);
+    unsigned gen = VoxelWorld_CellGen(), k = ((unsigned)vx * 83492791u) ^ ((unsigned)vy * 2654435761u);
+
+    if (sCap == NULL)
+    {
+        BeltFieldCapped(vx, vy, height, south);
+        return;
+    }
+    k = (k ^ (k >> 15)) & (N - 1);
+    if (gen == 0 || sCap[k].gen != gen || sCap[k].x != vx || sCap[k].y != vy)
+    {
+        BeltFieldCapped(vx, vy, &sCap[k].h, &sCap[k].s);
+        sCap[k].x = vx;
+        sCap[k].y = vy;
+        sCap[k].gen = gen;
+    }
+    *height = sCap[k].h;
+    *south = sCap[k].s;
+}
+
+static void BeltFieldCapped(int vx, int vy, float *height, float *south)
 {
     static int sOld = -1;
     float nh, ns, cap = 1e9f;
@@ -8677,6 +8703,12 @@ static void BeltField(int vx, int vy, float *height, float *south)
     BeltFieldMemo(vx, vy, height, south);
     if (sOld || *height < 3.0f)
         return;
+    /* (not within 4 cells of a map: there the field meets the map's own edge exactly - Lavaridge's terraces - and a
+     * lowered point stood off it, a smeared face between them) */
+    for (int dy = -4; dy <= 4; dy++)
+        for (int dx = -4; dx <= 4; dx++)
+            if (VoxelWorld_GetInstanceAt(vx - 1 + dx, vy - 1 + dy) != NULL)
+                return;
     for (int dy = -BELT_RISE_REACH; dy <= BELT_RISE_REACH; dy++)
         for (int dx = -BELT_RISE_REACH; dx <= BELT_RISE_REACH; dx++)
         {
