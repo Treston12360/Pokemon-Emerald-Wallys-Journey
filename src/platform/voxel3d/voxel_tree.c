@@ -385,6 +385,13 @@ int VoxelTree_GroundMetatile(const void *secondaryTileset, int metatileId)
             return 0x002;
         if (getenv("WJPC_FLAT_PROPS") == NULL && secondaryTileset == &gTileset_Lilycove && metatileId == 0x240)
             return 0x19E;
+        if (getenv("WJPC_FLAT_PROPS") == NULL && secondaryTileset == &gTileset_EverGrande)
+        {
+            if (metatileId == 0x23B || metatileId == 0x233 || metatileId == 0x234)
+                return 0x001;
+            if (metatileId == 0x220 || metatileId == 0x23F)
+                return metatileId == 0x220 ? 0x221 : 0x222;
+        }
         /* Brennan 2026-11-22 (C7): under the rocks by Fallarbor's Contest Hall (0x223), the soil. */
         if (secondaryTileset == &gTileset_Fallarbor && metatileId == 0x223 && getenv("WJPC_FLAT_FLOOR_ROCKS") == NULL)
             return 0x279;
@@ -1578,7 +1585,10 @@ void VoxelTree_EmitInstance(VoxelBuilder *builder, const VoxelMapInstance *inst,
              * white urn on the beach "needs to be 3D"): mounds of their own drawing, as the floor rocks, taller
              * (tools/voxel3ds/add_prop_cards.py). WJPC_FLAT_PROPS=1: flat. */
             else if (((inst->secondaryTileset == &gTileset_Slateport && metatileId == 0x243)
-                      || (inst->secondaryTileset == &gTileset_Lilycove && (metatileId == 0x2A2 || metatileId == 0x240)))
+                      || (inst->secondaryTileset == &gTileset_Lilycove && (metatileId == 0x2A2 || metatileId == 0x240))
+                      || (inst->secondaryTileset == &gTileset_EverGrande
+                          && (metatileId == 0x23B || metatileId == 0x220 || metatileId == 0x23F
+                              || metatileId == 0x233 || metatileId == 0x234)))
                   && getenv("WJPC_FLAT_PROPS") == NULL)
             {
                 builder->lift = VoxelRelief_CellLift(inst, x, y);
@@ -1589,8 +1599,18 @@ void VoxelTree_EmitInstance(VoxelBuilder *builder, const VoxelMapInstance *inst,
                     if (VoxelBuildings_CellAt(inst, x, y, NULL, &top) && top > builder->lift)
                         builder->lift = top;
                 }
+                if (inst->secondaryTileset == &gTileset_EverGrande)
+                {
+                    /* (Ever Grande, Brennan 2026-12-12: "these bushes are not 3D", "these hedge bushes are not 3D") */
+                    bool hedge = metatileId == 0x233 || metatileId == 0x234;
+                    sMoundCapPx = hedge ? 8.0f : 11.0f;
+                    EmitRockMound(builder, x, y, metatileId == 0x233 ? 112u : metatileId == 0x234 ? 128u : 96u, 240u);
+                }
+                else
+                {
                 sMoundCapPx = metatileId == 0x243 ? 11.0f : metatileId == 0x2A2 ? 9.0f : 7.0f;
                 EmitRockMound(builder, x, y, metatileId == 0x243 ? 0u : metatileId == 0x2A2 ? 16u : 32u, 192u);
+                }
                 sMoundCapPx = 0.0f;
                 builder->lift = 0.0f;
                 builder->shift = 0.0f;
