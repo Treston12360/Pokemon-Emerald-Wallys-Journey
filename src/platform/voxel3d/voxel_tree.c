@@ -163,8 +163,39 @@ static int SmallTrunkGround(const void *secondaryTileset, int metatileId)
  */
 enum { OWN_GRASS, OWN_SHALLOWS, OWN_SOIL, OWN_ASH };
 
+/* Project QA Change 9 (Brennan 2026-12-12, Mossdeep red boxes: "tree needs to be 3D", "trees need to be fixed, and
+ * not 3D", "tree not 3D"): two more of Mossdeep's own trees, drawn flat till now - its big round tree, 3x3
+ * (302-304 / 30A-30C, trunk row 312-314), and the beach tree on its sand, 2x2 (308-309, trunk row 310-311). Their
+ * trunk row's cells lay the trunk row's ground (roots and shadow) and stand the crown as two cards, the whole tree
+ * (tools/voxel3ds/add_mossdeep_tree_cards.py: crowns at 0,128 and 96,128, grounds at 48,160 and 128,160).
+ * Returns the trunk row column (0..2) and sets *wide (3 or 2); -1 for any other cell. WJPC_MOSSDEEP_TREES_FLAT=1:
+ * flat, as before. */
+static int MossSandTree(const void *secondaryTileset, int metatileId, int *wide)
+{
+    static int sFlat = -1;
+    extern const struct Tileset gTileset_Mossdeep;
+    if (sFlat < 0)
+        sFlat = getenv("WJPC_MOSSDEEP_TREES_FLAT") != NULL;
+    if (sFlat || secondaryTileset != &gTileset_Mossdeep)
+        return -1;
+    switch (metatileId)
+    {
+    case 0x312: case 0x313: case 0x314: *wide = 3; return metatileId - 0x312;
+    case 0x310: case 0x311: *wide = 2; return metatileId - 0x310;
+    }
+    return -1;
+}
+
 static int OwnLargePart(const void *secondaryTileset, int metatileId, int *ground)
 {
+    int mossWide, mossCol = MossSandTree(secondaryTileset, metatileId, &mossWide);
+    if (mossCol >= 0)
+    {
+        if (ground != NULL)
+            *ground = 0; /* (OWN_GRASS: LargeArtOf is not used for these, EmitCell draws them itself) */
+        return mossCol == 0 ? 2 : 3;
+    }
+
     int part = -1, kind = -1;
 
     if (secondaryTileset == &gTileset_Mossdeep)
@@ -216,6 +247,9 @@ static int OwnLargeGround(const void *secondaryTileset, int metatileId)
     if (secondaryTileset == &gTileset_Mossdeep)
         switch (metatileId)
         {
+        /* (Change 9: the crown rows of its big round tree on grass and its beach tree on sand, MossSandTree) */
+        case 0x302: case 0x303: case 0x304: case 0x30A: case 0x30B: case 0x30C: return 0x001;
+        case 0x308: case 0x309: return 0x124;
         case 0x2F0: case 0x2F1: case 0x2F8: case 0x2F9: case 0x324: case 0x325:
             return 0x19E; /* the shallows, animated */
         case 0x31A: case 0x31B: return 0x001; /* grass */
@@ -680,6 +714,21 @@ static void EmitCell(VoxelBuilder *builder, const VoxelMapInstance *inst, const 
         EmitSmallCell(builder, inst, x, y, secondaryTileset, metatileId, part, rock);
         return;
     }
+    {
+        int wide, mcol = MossSandTree(secondaryTileset, metatileId, &wide);
+        if (mcol >= 0)
+        {
+            /* (Change 9, MossSandTree: its own crown, rows of half its height) */
+            const LargeArt moss = wide == 3 ? (LargeArt){ 0, 128, 24, 48, 176, 0.95f, false }
+                                            : (LargeArt){ 96, 128, 16, 128, 176, 0.95f, false };
+            float gu0 = (moss.groundX + mcol * 16.0f) / VOXEL_TREE_TEXTURE_DIM, gu1 = gu0 + 16.0f / VOXEL_TREE_TEXTURE_DIM;
+            float gv0 = 1.0f - (moss.groundY - 16.0f) / VOXEL_TREE_TEXTURE_DIM, gv1 = gv0 - 16.0f / VOXEL_TREE_TEXTURE_DIM;
+            EmitGround(builder, inst, x, y, gu0, gv0, gu1, gv1);
+            EmitCrownCard(builder, &moss, x, y - 1, mcol, 0, false);
+            EmitCrownCard(builder, &moss, x, y, mcol, 1, false);
+            return;
+        }
+    }
     /* over the water: its roots and shadow just off the surface, where the
      * water shows through and keeps its animation */
     if (art->decal)
@@ -775,6 +824,11 @@ static void EmitMissingRow(VoxelBuilder *builder, const VoxelMapInstance *inst, 
 
     if (part == VOXEL_TREE_SMALL || part == VOXEL_TREE_GRASS)
         return;
+    {
+        int wide;
+        if (MossSandTree(secondaryTileset, metatileId, &wide) >= 0)
+            return;   /* (its whole crown is stood by EmitCell) */
+    }
     if (own)
     {
         if (VoxelTree_PartAt(x, other) == (part ^ 2))
