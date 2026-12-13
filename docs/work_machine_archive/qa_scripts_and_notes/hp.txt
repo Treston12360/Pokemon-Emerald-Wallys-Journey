@@ -1,5 +1,0 @@
-warp 0 38 69 12
-waitfor free 1500
-wait 200
-winshot shots/a.png
-wait 20

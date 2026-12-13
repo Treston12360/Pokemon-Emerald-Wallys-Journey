@@ -1,5 +1,0 @@
-wait 30
-winshot shots/field.png
-press START 4
-wait 30
-winshot shots/menu.png

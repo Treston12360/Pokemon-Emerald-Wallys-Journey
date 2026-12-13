@@ -1,7 +1,0 @@
-wait 30
-winshot shots/a.png
-press A 4
-wait 30
-press START 4
-wait 30
-winshot shots/b_menu.png
