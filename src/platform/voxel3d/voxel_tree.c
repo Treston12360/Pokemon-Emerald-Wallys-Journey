@@ -466,6 +466,35 @@ static void EmitGround(VoxelBuilder *builder, const VoxelMapInstance *inst, int 
      * the ground now; the belt's trees lay none (sBeltNoGround). WJPC_BELT_TREE_SQUARES=1: as before. */
     if (inst == NULL && sBeltNoGround)
         return;
+    /* Project QA Change 9 (Brennan 2026-12-12: "the tree floor needs to be ground and trunks on trees not leaves, check
+     * this for all forests"): a wood's trees past the maps lay their squares now; where the wood climbs, a flat square
+     * at each tree's level stood as terraced panels with edges between the rows (Route 103's north woods). A belt
+     * tree's square follows the wood's floor instead: each corner at the floor's height there (+ the raise).
+     * WJPC_BELT_SQUARE_FLAT=1: flat at the tree's level, as before. */
+    if (inst == NULL && getenv("WJPC_BELT_SQUARE_FLAT") == NULL)
+    {
+        float hc[4], hs;
+        bool ok = true;
+        for (int q = 0; q < 4 && ok; q++)
+            ok = VoxelMesh_WoodFloorMean(x + (q & 1), y + (q >> 1), 0, &hc[q], &hs);
+        if (ok)
+        {
+            const float rel = builder->base + builder->lift;
+            float lo = hc[0], hi = hc[0];
+            for (int q = 1; q < 4; q++)
+                lo = hc[q] < lo ? hc[q] : lo, hi = hc[q] > hi ? hc[q] : hi;
+            if (hi - lo > 1.0f / 64.0f && hi - lo < 2.0f)
+            {
+                const float x0 = (float)x, x1 = (float)x + 1.0f, z0 = (float)y, z1 = (float)y + 1.0f;
+                VoxelBuilder_Quad(builder,
+                    &(VoxelVertex){x0, hc[0] - rel + sGroundRaise, z0, u0, v0, 1.0f},
+                    &(VoxelVertex){x1, hc[1] - rel + sGroundRaise, z0, u1, v0, 1.0f},
+                    &(VoxelVertex){x1, hc[3] - rel + sGroundRaise, z1, u1, v1, 1.0f},
+                    &(VoxelVertex){x0, hc[2] - rel + sGroundRaise, z1, u0, v1, 1.0f});
+                return;
+            }
+        }
+    }
     if (inst == NULL || !OneLevelSlope(VoxelRelief_Cell(inst, x, y)))
     {
         VoxelMesh_Top(builder, (float)x, (float)y, inst == NULL ? sGroundRaise : 0.0f, 0.0f, u0, v0, u1, v1, 1.0f);
@@ -1428,7 +1457,13 @@ void VoxelTree_EmitBorder(VoxelBuilder *builder, int x0, int y0, int x1, int y1)
                 {
                     static int sSquares = -1;
                     if (sSquares < 0)
-                        sSquares = getenv("WJPC_BELT_TREE_SQUARES") != NULL || getenv("WJPC_WOOD_BLOCKS") != NULL;
+                        sSquares = getenv("WJPC_BELT_TREE_SQUARES") != NULL || getenv("WJPC_WOOD_BLOCKS") != NULL
+                                /* Project QA Change 9 (Brennan 2026-12-12, Littleroot/Petalburg/Rustboro red boxes: "the
+                                 * tree floor needs to be ground and trunks on trees not leaves, check this for all
+                                 * forests"): every wood past a map lays each tree's own squares - its trunk and shadow
+                                 * on the ground - as Route 115's east forest does (Change 3), over a floor of ground
+                                 * (voxel_mesh_builder.c WoodFloorTile). WJPC_WOOD_FLOOR_CROWNS=1: as before. */
+                                || getenv("WJPC_WOOD_FLOOR_CROWNS") == NULL;
                     const VoxelMapInstance *ring = VoxelWorld_BeltRing(x, y);
                     sBeltNoGround = !sSquares && !ledge && ring != NULL && VoxelRelief_Belt(ring) == 0;
                     /* (at the wood's edge - the sea, a field, a map beside it - the square stays: it closed the seam
@@ -1510,9 +1545,53 @@ void VoxelTree_EmitBorder(VoxelBuilder *builder, int x0, int y0, int x1, int y1)
                 if (getenv("WJPC_TREE_DUMP") != NULL)
                     fprintf(stderr, "BELTLEVEL %d %d part %d lift %.3f shift %.3f base %.3f%s\n", x, y, part,
                             builder->lift, builder->shift, builder->base, mapHalf ? " maphalf" : "");
-                EmitCell(builder, NULL, art->secondaryTileset, x, y, part, metatileId, false);
-                EmitMissingRow(builder, NULL, art->secondaryTileset, x, y, part, metatileId, false);
-                for (int k = 1; k < 4 && cutWhole; k++)   /* (a cut tree stood whole: its other three parts) */
+                /* Project QA Change 9 (Brennan 2026-12-12, Verdanturf red box: "doubles trees here"): where a wood of
+                 * small trees climbs steeply (west of Verdanturf, up to Route 117's raised woods) each row stood a
+                 * level or so over the one in front, and every crown sat right on top of the next one down - two
+                 * trees stacked in one place. There every other small tree is left out (a checkerboard), the floor
+                 * of ground showing between. WJPC_STEEP_WOOD_FULL=1: every tree, as before. */
+                bool steepSkip = false;
+                {
+                    float spread;
+                    static int sFull = -1;
+                    if (sFull < 0)
+                        sFull = getenv("WJPC_STEEP_WOOD_FULL") != NULL;
+                    steepSkip = !sFull && part == 4 && !ledge && ((x + y) & 1)
+                             && VoxelMesh_WoodFloorSpread(x, y, 1, &spread) && spread > 0.35f;
+                }
+                /* Project QA Change 9 (Brennan 2026-12-12, the woods south of Fallarbor and Route 113: "doubled trees",
+                 * "extra trees here that look not right"): where two maps' woods meet in the belt at different levels
+                 * (Fallarbor's at its level, Route 113's two levels lower), a large tree on the seam had its left half
+                 * drawn by one and its right half by the other, each at its own level - a crown split and stacked on
+                 * itself, all the way down the seam. Such a tree stands whole at its left half's level now: the left
+                 * cell draws the right half too, the right cell nothing. WJPC_SEAM_TREES_SPLIT=1: as before. */
+                bool seamRight = false;
+                if (part >= 0 && part <= 3 && !mapHalf && !cutWhole && !ledge && getenv("WJPC_SEAM_TREES_SPLIT") == NULL)
+                {
+                    const VoxelMapInstance *myRing = VoxelWorld_BeltRing(x, y);
+                    const int nx = (part & 1) ? x - 1 : x + 1;
+                    if (VoxelWorld_GetInstanceAt(nx, y) == NULL && myRing != NULL && VoxelWorld_BeltRing(nx, y) != NULL
+                     && VoxelWorld_BeltRing(nx, y) != myRing)
+                    {
+                        const VoxelMapInstance *na = VoxelWorld_BorderArtMap(nx, y);
+                        const int np = na != NULL ? VoxelTree_Part(na->secondaryTileset, VoxelWorld_BorderMetatile(nx, y)) : -1;
+                        if ((part & 1) && np == part - 1)
+                            steepSkip = true;                      /* (drawn by its left half) */
+                        else if (!(part & 1) && np == part + 1)
+                            seamRight = true;
+                    }
+                }
+                if (!steepSkip)
+                {
+                    EmitCell(builder, NULL, art->secondaryTileset, x, y, part, metatileId, false);
+                    EmitMissingRow(builder, NULL, art->secondaryTileset, x, y, part, metatileId, false);
+                    if (seamRight)
+                    {
+                        EmitCell(builder, NULL, art->secondaryTileset, x + 1, y, part + 1, metatileId + 1, false);
+                        EmitMissingRow(builder, NULL, art->secondaryTileset, x + 1, y, part + 1, metatileId + 1, false);
+                    }
+                }
+                for (int k = 1; k < 4 && cutWhole && !steepSkip; k++)   /* (a cut tree stood whole: its other three parts) */
                 {
                     /* (no squares over a map's cells - Route 116's first row: its own ground under its own trees; the
                      * squares lay a lighter ground there in triangles between the crowns: Change 5, "some left over

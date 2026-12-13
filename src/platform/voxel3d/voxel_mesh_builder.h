@@ -207,6 +207,7 @@ bool VoxelMesh_R115EastBare(int x, int y);
 bool VoxelMesh_R115EastWood(int x, int y);
 bool VoxelMesh_R115EastMountain(int x, int y);
 bool VoxelMesh_WoodFloorMean(int x, int y, int span, float *height, float *south); /* QA: the wood floor under a tree */
+bool VoxelMesh_WoodFloorSpread(int x, int y, int span, float *spread); /* QA Change 9: how far that floor climbs */
 bool VoxelMesh_PlateauTree(int x, int y); /* the left cell of a tree scattered on a flat fill (Route 114's west plateau) */
 bool VoxelMesh_BeltWater(int x, int y); /* a belt cell of water (BorderWaterLevel) */
 bool VoxelMesh_WoodGap(int tx, int ty); /* a thinned wood's tree left out (Fallarbor's north woods) */

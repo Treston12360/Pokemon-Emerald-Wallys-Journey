@@ -9389,7 +9389,7 @@ static int WoodFloorTile(int x, int y)
 {
     static int sGrass = -1;
     if (sGrass < 0)
-        sGrass = getenv("WJPC_WOOD_FLOOR_GRASS") != NULL;
+        sGrass = getenv("WJPC_WOOD_FLOOR_GRASS") != NULL || getenv("WJPC_WOOD_FLOOR_CROWNS") == NULL; /* (Change 9: ground) */
     if (R115EastNearMountain(x, y))
         return 0x264;
     return sGrass || VoxelMesh_R115EastBare(x, y) || R115EastArea(x, y, 45, 79) ? BeltTreeGround(x, y)
@@ -10121,10 +10121,24 @@ bool VoxelMesh_PlateauTree(int x, int y)
  * slope painted with the crowns' drawing, the trees' tops poking through it. The floor under a cell here, as
  * EmitFieldCell lays it (the mean of its corners: the trees' levels round each inside the wood, the field's at its
  * edge), over everything's base. False where there is no field. */
+static VOXEL_TLS float sWoodFloorLow; /* the lowest corner of the last VoxelMesh_WoodFloorMean */
+
+/* Project QA Change 9: how far the wood floor under a tree's span climbs (highest corner minus lowest), so a tree's
+ * own ground squares are laid only where its floor is level (voxel_tree.c). */
+bool VoxelMesh_WoodFloorSpread(int x, int y, int span, float *spread)
+{
+    float hs, ss;
+    if (!VoxelMesh_WoodFloorMean(x, y, span, &hs, &ss))
+        return false;
+    *spread = hs - sWoodFloorLow;
+    return true;
+}
+
 bool VoxelMesh_WoodFloorMean(int x, int y, int span, float *height, float *south)
 {
     float hs = -1e9f, ss = 0.0f;
     int corners = 0;
+    sWoodFloorLow = 1e9f;
 
     if (!FieldOn())
         return false;
@@ -10152,6 +10166,8 @@ bool VoxelMesh_WoodFloorMean(int x, int y, int span, float *height, float *south
              * treefloor.py found 141 trees on Route 123's north hillside buried up to 0.8 tile) */
             if (corners == 0 || fh > hs)
                 hs = fh, ss = fs;
+            if (fh < sWoodFloorLow)
+                sWoodFloorLow = fh;
             ++corners;
         }
     *height = hs;
