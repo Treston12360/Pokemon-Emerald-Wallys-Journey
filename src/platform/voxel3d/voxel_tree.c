@@ -385,6 +385,8 @@ int VoxelTree_GroundMetatile(const void *secondaryTileset, int metatileId)
             return 0x002;
         if (getenv("WJPC_FLAT_PROPS") == NULL && secondaryTileset == &gTileset_Lilycove && metatileId == 0x240)
             return 0x19E;
+        if (getenv("WJPC_FLAT_PROPS") == NULL && secondaryTileset == &gTileset_Mossdeep && metatileId == 0x300)
+            return 0x001;
         if (getenv("WJPC_FLAT_PROPS") == NULL && secondaryTileset == &gTileset_EverGrande)
         {
             if (metatileId == 0x23B || metatileId == 0x233 || metatileId == 0x234)
@@ -1615,7 +1617,8 @@ void VoxelTree_EmitInstance(VoxelBuilder *builder, const VoxelMapInstance *inst,
                       || (inst->secondaryTileset == &gTileset_Lilycove && (metatileId == 0x2A2 || metatileId == 0x240))
                       || (inst->secondaryTileset == &gTileset_EverGrande
                           && (metatileId == 0x23B || metatileId == 0x220 || metatileId == 0x23F
-                              || metatileId == 0x233 || metatileId == 0x234)))
+                              || metatileId == 0x233 || metatileId == 0x234))
+                      || (inst->secondaryTileset == &gTileset_Mossdeep && metatileId == 0x300))
                   && getenv("WJPC_FLAT_PROPS") == NULL)
             {
                 builder->lift = VoxelRelief_CellLift(inst, x, y);
@@ -1626,7 +1629,13 @@ void VoxelTree_EmitInstance(VoxelBuilder *builder, const VoxelMapInstance *inst,
                     if (VoxelBuildings_CellAt(inst, x, y, NULL, &top) && top > builder->lift)
                         builder->lift = top;
                 }
-                if (inst->secondaryTileset == &gTileset_EverGrande)
+                if (inst->secondaryTileset == &gTileset_Mossdeep)
+                {
+                    /* (Mossdeep's white rock by the cliff, Brennan 2026-12-12: "rock not 3D") */
+                    sMoundCapPx = 8.0f;
+                    EmitRockMound(builder, x, y, 144u, 240u);
+                }
+                else if (inst->secondaryTileset == &gTileset_EverGrande)
                 {
                     /* (Ever Grande, Brennan 2026-12-12: "these bushes are not 3D", "these hedge bushes are not 3D") */
                     bool hedge = metatileId == 0x233 || metatileId == 0x234;
