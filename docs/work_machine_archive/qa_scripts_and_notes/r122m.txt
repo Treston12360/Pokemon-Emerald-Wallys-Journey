@@ -1,0 +1,51 @@
+warp 0 37 22 31
+waitfor free 1500
+wait 240
+qacam 0 32 0 0 0 0.0
+wait 3
+winshot shots/m00.png
+wait 6
+qacam 0 32 0 0 0 0.07
+wait 3
+winshot shots/m01.png
+wait 6
+qacam 0 32 0 0 0 0.14
+wait 3
+winshot shots/m02.png
+wait 6
+qacam 0 32 0 0 0 0.21
+wait 3
+winshot shots/m03.png
+wait 6
+qacam 0 32 0 0 0 0.28
+wait 3
+winshot shots/m04.png
+wait 6
+qacam 0 32 0 0 0 0.35
+wait 3
+winshot shots/m05.png
+wait 6
+qacam 0 32 0 0 0 0.42
+wait 3
+winshot shots/m06.png
+wait 6
+qacam 0 32 0 0 0 0.49
+wait 3
+winshot shots/m07.png
+wait 6
+qacam 0 32 0 0 0 0.56
+wait 3
+winshot shots/m08.png
+wait 6
+qacam 0 32 0 0 0 0.63
+wait 3
+winshot shots/m09.png
+wait 6
+qacam 0 32 0 0 0 0.7
+wait 3
+winshot shots/m10.png
+wait 6
+qacam 0 32 0 0 0 0.77
+wait 3
+winshot shots/m11.png
+wait 6

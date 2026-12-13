@@ -1,0 +1,320 @@
+{
+"batch": 19,
+"version_1080": [
+3
+],
+"pictures_1440": 37,
+"pictures_1080": 37,
+"only_1440": [],
+"only_1080": [],
+"new": [
+{
+"shot": "SkyPillar_Outside_00",
+"kind": "hole",
+"box": [
+725,
+577,
+738,
+580
+],
+"gap_px": 37,
+"home": "24_78",
+"samples": [
+{
+"box": [
+725,
+577,
+738,
+580
+],
+"samples_per_px": 1,
+"empty_samples": 0,
+"empty_pixels": 0,
+"box_pixels": 56,
+"verdict": "covered",
+"covering": [
+{
+"source": "24_78.page0",
+"map": "24_78",
+"layer": "page0",
+"tri": 310,
+"kind": "ground",
+"where": "24_78.page0 cell 5,2",
+"cell": [
+5.17,
+2.0
+],
+"height": -1.083
+},
+{
+"source": "24_78.page0",
+"map": "24_78",
+"layer": "page0",
+"tri": 311,
+"kind": "ground",
+"where": "24_78.page0 cell 5,2",
+"cell": [
+5.08,
+2.08
+],
+"height": -1.083
+}
+]
+},
+{
+"box": [
+725,
+577,
+738,
+580
+],
+"samples_per_px": 64,
+"empty_samples": 0,
+"empty_pixels": 0,
+"box_pixels": 56,
+"verdict": "covered",
+"covering": [
+{
+"source": "24_78.page0",
+"map": "24_78",
+"layer": "page0",
+"tri": 310,
+"kind": "ground",
+"where": "24_78.page0 cell 5,2",
+"cell": [
+5.17,
+2.0
+],
+"height": -1.083
+},
+{
+"source": "24_78.page0",
+"map": "24_78",
+"layer": "page0",
+"tri": 311,
+"kind": "ground",
+"where": "24_78.page0 cell 5,2",
+"cell": [
+5.08,
+2.08
+],
+"height": -1.083
+},
+{
+"source": "24_78.page0",
+"map": "24_78",
+"layer": "page0",
+"tri": 262,
+"kind": "ground",
+"where": "24_78.page0 cell 4,2",
+"cell": [
+4.67,
+2.33
+],
+"height": -1.0
+}
+],
+"fine_sampling": true
+}
+],
+"text": "The mesh dump covers this spot, even at 64 samples a pixel (ground, 24_78.page0 cell 5,2): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop": "/home/claude/qa/geom/crops/res1440/b19_SkyPillar_Outside_00_hole_725_577.png",
+"batch": 19
+}
+],
+"gone": [
+{
+"shot": "MagmaHideout_1F_02",
+"kind": "edge_area",
+"box_1080": [
+1347,
+0,
+1348,
+1
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 52 of the 52 pixels in the box are empty (sky/clear colour), as the gap test found.",
+"crop_1080": "/home/claude/qa/geom/crops/b19_MagmaHideout_1F_02_edge_area_1347_0.png"
+},
+{
+"shot": "MagmaHideout_2F_1R_03",
+"kind": "edge_area",
+"box_1080": [
+1001,
+0,
+1052,
+4
+],
+"px_1080": 135,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 78 of the 78 pixels in the box are empty (sky/clear colour), as the gap test found.",
+"crop_1080": "/home/claude/qa/geom/crops/b19_MagmaHideout_2F_1R_03_edge_area_1001_0.png",
+"at_1440": {
+"empty_samples": 0,
+"samples": 927,
+"belt": true,
+"belt_from": "1440",
+"picture_kept": true
+}
+},
+{
+"shot": "SkyPillar_Outside_01",
+"kind": "hole",
+"box_1080": [
+1484,
+283,
+1485,
+284
+],
+"px_1080": 1,
+"mesh_1080": "covered",
+"text_1080": "The mesh dump covers this spot, even at 64 samples a pixel (belt ground, belt (far ground ring) at home-map cell 28,3): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop_1080": "/home/claude/qa/geom/crops/b19_SkyPillar_Outside_01_hole_1484_283.png"
+}
+],
+"matched": [
+{
+"shot": "MagmaHideout_1F_04",
+"kind": "edge_area",
+"box": [
+2419,
+0,
+2560,
+153
+],
+"px": 12814,
+"px_1080": [
+7152
+]
+},
+{
+"shot": "MagmaHideout_1F_05",
+"kind": "edge_area",
+"box": [
+0,
+0,
+211,
+241
+],
+"px": 27597,
+"px_1080": [
+15436
+]
+},
+{
+"shot": "MagmaHideout_2F_1R_04",
+"kind": "edge_area",
+"box": [
+1043,
+1431,
+1065,
+1440
+],
+"px": 133,
+"px_1080": [
+72
+]
+},
+{
+"shot": "MagmaHideout_2F_1R_04",
+"kind": "edge_area",
+"box": [
+1487,
+1433,
+1507,
+1440
+],
+"px": 70,
+"px_1080": [
+37
+]
+},
+{
+"shot": "MagmaHideout_2F_1R_05",
+"kind": "edge_area",
+"box": [
+1055,
+1434,
+1073,
+1440
+],
+"px": 57,
+"px_1080": [
+28
+]
+},
+{
+"shot": "MagmaHideout_2F_2R_02",
+"kind": "edge_area",
+"box": [
+1367,
+0,
+1392,
+8
+],
+"px": 172,
+"px_1080": [
+92
+]
+},
+{
+"shot": "MagmaHideout_3F_2R_00",
+"kind": "edge_area",
+"box": [
+2355,
+1439,
+2356,
+1440
+],
+"px": 1,
+"px_1080": [
+1
+]
+},
+{
+"shot": "SkyPillar_4F_00",
+"kind": "edge_area",
+"box": [
+0,
+234,
+8,
+260
+],
+"px": 208,
+"px_1080": [
+120
+]
+},
+{
+"shot": "SkyPillar_4F_00",
+"kind": "edge_area",
+"box": [
+0,
+191,
+8,
+208
+],
+"px": 136,
+"px_1080": [
+78
+]
+},
+{
+"shot": "SkyPillar_Outside_01",
+"kind": "hole",
+"box": [
+799,
+337,
+811,
+344
+],
+"px": 72,
+"px_1080": [
+38
+]
+}
+],
+"notes": [],
+"scale": 1.3333333333333333
+}

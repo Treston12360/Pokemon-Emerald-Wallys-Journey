@@ -1,0 +1,30 @@
+{
+"batch": 18,
+"version_1080": [
+3
+],
+"pictures_1440": 39,
+"pictures_1080": 39,
+"only_1440": [],
+"only_1080": [],
+"new": [],
+"gone": [],
+"matched": [
+{
+"shot": "NewMauville_Inside_04",
+"kind": "edge_area",
+"box": [
+2365,
+0,
+2560,
+257
+],
+"px": 29127,
+"px_1080": [
+16387
+]
+}
+],
+"notes": [],
+"scale": 1.3333333333333333
+}

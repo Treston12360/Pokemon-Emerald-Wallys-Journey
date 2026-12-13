@@ -1,0 +1,114 @@
+ff 6
+warp 0 32 30 16
+waitfor free 1500
+wait 30
+ff 0
+press START 2
+wait 40
+press A 2
+wait 120
+winshot shots/d1_dex.png
+press DOWN 2
+wait 20
+press DOWN 2
+wait 20
+press DOWN 2
+wait 20
+wait 30
+winshot shots/d2_dex_moved.png
+press A 2
+wait 120
+winshot shots/d3_dexentry.png
+wait 60
+winshot shots/d3b_dexentry.png
+press B 2
+wait 60
+press B 2
+wait 120
+winshot shots/d4_state.png
+press DOWN 2
+wait 12
+press DOWN 2
+wait 12
+press DOWN 2
+wait 12
+press DOWN 2
+wait 12
+press DOWN 2
+wait 12
+press DOWN 2
+wait 12
+winshot shots/d4b_menu.png
+press A 2
+wait 100
+press DOWN 2
+wait 12
+press A 2
+wait 40
+press DOWN 2
+wait 8
+press DOWN 2
+wait 8
+press DOWN 2
+wait 8
+press DOWN 2
+wait 8
+press DOWN 2
+wait 8
+press DOWN 2
+wait 8
+press DOWN 2
+wait 8
+press DOWN 2
+wait 8
+press DOWN 2
+wait 8
+press DOWN 2
+wait 8
+press DOWN 2
+wait 8
+press DOWN 2
+wait 8
+press DOWN 2
+wait 8
+press DOWN 2
+wait 8
+press DOWN 2
+wait 8
+press DOWN 2
+wait 8
+wait 20
+winshot shots/d5_row_now.png
+press RIGHT 2
+wait 20
+winshot shots/d6_row_bw.png
+press LEFT 2
+wait 20
+press B 2
+wait 30
+press B 2
+wait 120
+press UP 2
+wait 12
+press UP 2
+wait 12
+press UP 2
+wait 12
+press UP 2
+wait 12
+press UP 2
+wait 12
+winshot shots/d6b_menu.png
+press A 2
+wait 100
+press A 2
+wait 30
+press A 2
+wait 100
+winshot shots/d7_summary.png
+wait 50
+winshot shots/d7b_summary.png
+press RIGHT 2
+wait 40
+winshot shots/d8_summary2.png
+wait 20

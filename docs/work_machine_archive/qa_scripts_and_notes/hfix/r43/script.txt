@@ -1,0 +1,79 @@
+wait 200
+press A 3
+wait 120
+press A 3
+wait 120
+press A 3
+wait 200
+press A 3
+wait 300
+press A 3
+wait 560
+warp 24 85 13 16
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/SkyPillar_Top_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 24 54 11 11
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/AbandonedShip_Deck_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 24 90 10 9
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/MagmaHideout_3F_2R_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 0 31 49 9
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/Route116_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 0 6 39 19
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/MossdeepCity_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 0 36 39 12
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/Route121_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+wait 60
+quit

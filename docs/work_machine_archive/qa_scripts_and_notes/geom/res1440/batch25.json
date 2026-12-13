@@ -1,0 +1,410 @@
+{
+"batch": 25,
+"version_1080": [
+3
+],
+"pictures_1440": 40,
+"pictures_1080": 40,
+"only_1440": [],
+"only_1080": [],
+"new": [
+{
+"shot": "LittlerootTown_ProfessorBirchsLab_00",
+"kind": "hole",
+"box": [
+1876,
+369,
+1877,
+370
+],
+"gap_px": 1,
+"home": "1_4",
+"samples": [
+{
+"box": [
+1876,
+369,
+1877,
+370
+],
+"samples_per_px": 1,
+"empty_samples": 0,
+"empty_pixels": 0,
+"box_pixels": 4,
+"verdict": "covered",
+"covering": [
+{
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 8189,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell 14,-1",
+"cell": [
+14.33,
+-0.33
+],
+"height": 0.0
+},
+{
+"source": "1_4.models",
+"map": "1_4",
+"layer": "models",
+"tri": 1740,
+"kind": "model",
+"where": "1_4.models cell 13,2",
+"cell": [
+13.0,
+2.67
+],
+"height": 1.333
+},
+{
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 8186,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell 13,-1",
+"cell": [
+13.67,
+-0.67
+],
+"height": 0.0
+}
+]
+},
+{
+"box": [
+1876,
+369,
+1877,
+370
+],
+"samples_per_px": 64,
+"empty_samples": 0,
+"empty_pixels": 0,
+"box_pixels": 4,
+"verdict": "covered",
+"covering": [
+{
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 8189,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell 14,-1",
+"cell": [
+14.33,
+-0.33
+],
+"height": 0.0
+},
+{
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 8186,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell 13,-1",
+"cell": [
+13.67,
+-0.67
+],
+"height": 0.0
+},
+{
+"source": "1_4.models",
+"map": "1_4",
+"layer": "models",
+"tri": 1740,
+"kind": "model",
+"where": "1_4.models cell 13,2",
+"cell": [
+13.0,
+2.67
+],
+"height": 1.333
+}
+],
+"fine_sampling": true
+}
+],
+"text": "The mesh dump covers this spot, even at 64 samples a pixel (belt ground, belt (far ground ring) at home-map cell 14,-1): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop": "/home/claude/qa/geom/crops/res1440/b25_LittlerootTown_ProfessorBirchsLab_00_hole_1876_369.png",
+"batch": 25
+},
+{
+"shot": "TrainerHill_Elevator_00",
+"kind": "hole",
+"box": [
+1737,
+1017,
+1738,
+1018
+],
+"gap_px": 1,
+"home": "26_88",
+"samples": [
+{
+"box": [
+1737,
+1017,
+1738,
+1018
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 113,
+"centre_px": [
+1744.5,
+1024.5
+],
+"border": [
+{
+"source": "26_88.models",
+"kind": "model",
+"samples": 32,
+"cells": [
+"5,6"
+],
+"heights": [
+1.0,
+2.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+5.062,
+0.324,
+7.019
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_88.models (model, cells 5,6, height 1/2).",
+"crop": "/home/claude/qa/geom/crops/res1440/b25_TrainerHill_Elevator_00_hole_1737_1017.png",
+"batch": 25,
+"at_1080": {
+"px": 1308.4,
+"py": 768.4,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1301,
+761,
+1305,
+765
+],
+"game": {
+"sub": 2,
+"empty_samples": 66,
+"samples": 100,
+"pixels_half_empty": 18
+},
+"fine": {
+"sub": 6,
+"empty_samples": 594,
+"samples": 900,
+"pixels_half_empty": 16
+}
+}
+}
+],
+"gone": [
+{
+"shot": "OldaleTown_House1_00",
+"kind": "hole",
+"box_1080": [
+470,
+521,
+471,
+522
+],
+"px_1080": 1,
+"mesh_1080": "covered",
+"text_1080": "The mesh dump covers this spot, even at 64 samples a pixel (model, 2_0.models cell 0,6): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop_1080": "/home/claude/qa/geom/crops/b25_OldaleTown_House1_00_hole_470_521.png"
+},
+{
+"shot": "OldaleTown_House1_00",
+"kind": "hole",
+"box_1080": [
+469,
+524,
+470,
+525
+],
+"px_1080": 1,
+"mesh_1080": "covered",
+"text_1080": "The mesh dump covers this spot, even at 64 samples a pixel (model, 2_0.models cell 0,6): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop_1080": "/home/claude/qa/geom/crops/b25_OldaleTown_House1_00_hole_469_524.png"
+},
+{
+"shot": "OldaleTown_House1_00",
+"kind": "hole",
+"box_1080": [
+468,
+527,
+469,
+528
+],
+"px_1080": 1,
+"mesh_1080": "covered",
+"text_1080": "The mesh dump covers this spot, even at 64 samples a pixel (model, 2_0.models cell 0,6): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop_1080": "/home/claude/qa/geom/crops/b25_OldaleTown_House1_00_hole_468_527.png"
+},
+{
+"shot": "OldaleTown_House1_00",
+"kind": "hole",
+"box_1080": [
+467,
+530,
+468,
+531
+],
+"px_1080": 1,
+"mesh_1080": "covered",
+"text_1080": "The mesh dump covers this spot, even at 64 samples a pixel (model, 2_0.models cell 0,6): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop_1080": "/home/claude/qa/geom/crops/b25_OldaleTown_House1_00_hole_467_530.png"
+},
+{
+"shot": "OldaleTown_House1_00",
+"kind": "hole",
+"box_1080": [
+466,
+533,
+467,
+534
+],
+"px_1080": 1,
+"mesh_1080": "covered",
+"text_1080": "The mesh dump covers this spot, even at 64 samples a pixel (model, 2_0.models cell 0,6): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop_1080": "/home/claude/qa/geom/crops/b25_OldaleTown_House1_00_hole_466_533.png"
+},
+{
+"shot": "OldaleTown_House1_00",
+"kind": "hole",
+"box_1080": [
+459,
+553,
+460,
+554
+],
+"px_1080": 1,
+"mesh_1080": "covered",
+"text_1080": "The mesh dump covers this spot, even at 64 samples a pixel (model, 2_0.models cell 0,6): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop_1080": "/home/claude/qa/geom/crops/b25_OldaleTown_House1_00_hole_459_553.png"
+},
+{
+"shot": "OldaleTown_House1_00",
+"kind": "hole",
+"box_1080": [
+458,
+556,
+459,
+557
+],
+"px_1080": 1,
+"mesh_1080": "covered",
+"text_1080": "The mesh dump covers this spot, even at 64 samples a pixel (model, 2_0.models cell 0,6): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop_1080": "/home/claude/qa/geom/crops/b25_OldaleTown_House1_00_hole_458_556.png"
+},
+{
+"shot": "OldaleTown_House1_00",
+"kind": "hole",
+"box_1080": [
+457,
+559,
+458,
+560
+],
+"px_1080": 1,
+"mesh_1080": "covered",
+"text_1080": "The mesh dump covers this spot, even at 64 samples a pixel (model, 2_0.models cell 0,6): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop_1080": "/home/claude/qa/geom/crops/b25_OldaleTown_House1_00_hole_457_559.png"
+},
+{
+"shot": "OldaleTown_House1_00",
+"kind": "hole",
+"box_1080": [
+456,
+562,
+457,
+563
+],
+"px_1080": 1,
+"mesh_1080": "covered",
+"text_1080": "The mesh dump covers this spot, even at 64 samples a pixel (model, 2_0.models cell 0,6): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop_1080": "/home/claude/qa/geom/crops/b25_OldaleTown_House1_00_hole_456_562.png"
+},
+{
+"shot": "TrainerHill_Elevator_00",
+"kind": "hole",
+"box_1080": [
+1311,
+461,
+1312,
+462
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_88.models (model, cells 5,5, height 2).",
+"crop_1080": "/home/claude/qa/geom/crops/b25_TrainerHill_Elevator_00_hole_1311_461.png"
+}
+],
+"matched": [
+{
+"shot": "NavelRock_Top_01",
+"kind": "edge_area",
+"box": [
+686,
+0,
+1874,
+12
+],
+"px": 8407,
+"px_1080": [
+4402,
+74,
+71
+]
+},
+{
+"shot": "NavelRock_Top_01",
+"kind": "edge_area",
+"box": [
+1879,
+0,
+1900,
+9
+],
+"px": 143,
+"px_1080": [
+4402,
+74
+]
+},
+{
+"shot": "NavelRock_Top_01",
+"kind": "edge_area",
+"box": [
+660,
+0,
+681,
+9
+],
+"px": 143,
+"px_1080": [
+4402,
+71
+]
+}
+],
+"notes": [],
+"scale": 1.3333333333333333
+}

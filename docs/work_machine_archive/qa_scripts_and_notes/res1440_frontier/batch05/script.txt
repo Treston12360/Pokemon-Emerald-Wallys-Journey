@@ -1,0 +1,25 @@
+wait 200
+press A 3
+wait 120
+press A 3
+wait 120
+press A 3
+wait 200
+press A 3
+wait 300
+press A 3
+wait 560
+warp 26 20 4 4
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_BattleDomePreBattleRoom_00.png
+objcount BattleFrontier_BattleDomePreBattleRoom_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_BattleDomePreBattleRoom_00.gap.png
+wait 40
+fxkey 7
+wait 20
+wait 60
+quit

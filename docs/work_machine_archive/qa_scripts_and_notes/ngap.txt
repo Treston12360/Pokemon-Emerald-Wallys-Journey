@@ -1,0 +1,123 @@
+warp 0 36 39 12
+waitfor free 1500
+wait 500
+warp 0 38 69 12
+waitfor free 1500
+wait 400
+qastill 1
+qacam off
+wait 30
+fxkey 7
+wait 8
+winshot shots/p0_y0.gap.png
+wait 40
+fxkey 7
+wait 4
+qacam 90 40 0
+wait 30
+fxkey 7
+wait 8
+winshot shots/p0_y90.gap.png
+wait 40
+fxkey 7
+wait 4
+qacam 270 40 0
+wait 30
+fxkey 7
+wait 8
+winshot shots/p0_y270.gap.png
+wait 40
+fxkey 7
+wait 4
+qacam off
+qastill 0
+warp 0 38 85 4
+waitfor free 1500
+wait 400
+qastill 1
+qacam off
+wait 30
+fxkey 7
+wait 8
+winshot shots/p1_y0.gap.png
+wait 40
+fxkey 7
+wait 4
+qacam 90 40 0
+wait 30
+fxkey 7
+wait 8
+winshot shots/p1_y90.gap.png
+wait 40
+fxkey 7
+wait 4
+qacam 270 40 0
+wait 30
+fxkey 7
+wait 8
+winshot shots/p1_y270.gap.png
+wait 40
+fxkey 7
+wait 4
+qacam off
+qastill 0
+warp 0 38 75 4
+waitfor free 1500
+wait 400
+qastill 1
+qacam off
+wait 30
+fxkey 7
+wait 8
+winshot shots/p2_y0.gap.png
+wait 40
+fxkey 7
+wait 4
+qacam 90 40 0
+wait 30
+fxkey 7
+wait 8
+winshot shots/p2_y90.gap.png
+wait 40
+fxkey 7
+wait 4
+qacam 270 40 0
+wait 30
+fxkey 7
+wait 8
+winshot shots/p2_y270.gap.png
+wait 40
+fxkey 7
+wait 4
+qacam off
+qastill 0
+warp 0 38 95 6
+waitfor free 1500
+wait 400
+qastill 1
+qacam off
+wait 30
+fxkey 7
+wait 8
+winshot shots/p3_y0.gap.png
+wait 40
+fxkey 7
+wait 4
+qacam 90 40 0
+wait 30
+fxkey 7
+wait 8
+winshot shots/p3_y90.gap.png
+wait 40
+fxkey 7
+wait 4
+qacam 270 40 0
+wait 30
+fxkey 7
+wait 8
+winshot shots/p3_y270.gap.png
+wait 40
+fxkey 7
+wait 4
+qacam off
+qastill 0

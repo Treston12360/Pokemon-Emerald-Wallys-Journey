@@ -1,0 +1,22 @@
+warp 24 99 16 33
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/ArtisanCave_B1F_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 0 2 24 11
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/MauvilleCity_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10

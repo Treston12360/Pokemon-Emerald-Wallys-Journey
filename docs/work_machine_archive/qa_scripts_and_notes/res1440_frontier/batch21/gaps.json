@@ -1,0 +1,19 @@
+{
+"BattleFrontier_BattlePikeThreePathRoom_00": {
+"magenta": 1934263,
+"edge_magenta": 1934148,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+1934148,
+0,
+0,
+2560,
+1440
+]
+],
+"version": 3
+}
+}

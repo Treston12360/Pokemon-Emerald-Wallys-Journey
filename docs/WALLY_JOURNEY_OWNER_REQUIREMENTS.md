@@ -2785,3 +2785,109 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   red boxes. Project QA's own items all closed (the S.S. Anne in Kanto 3D stays with Treston / ARIA).
 - 2026-12-11 22:31: battle move animations cut off the Pokemon's sprites when one moves forward ("my idea is the moveset
   has a box around it ... but i could be wrong"): look into it and put a review - part of Project Prism.
+
+## Project QA - the Hoenn 3D review comes first (2026-12-02 22:49, session 014PwRDj)
+
+- "i have also updated the Hoenn 3D review, annotate this within Project QA, then whenever i tell you to work on
+  Project QA you will overlook the Hoenn 3D Review and make those changes, with before/after just like you provided
+  in the reviews." Details and where his notes are: `docs/qa/HOENN_3D_REVIEW.md`.
+- 2026-12-03 09:05-09:07 (the QA "two picks" page, the floor under the woods, on Littleroot, Rustboro, Routes 116 and
+  121) Brennan: "Ground is good. But all trees need trunks." So: the floor under every wood past the maps is the ground
+  under its trees (snowy in winter; voxel_mesh_builder.c WoodFloorTile, WJPC_WOOD_FLOOR_CROWNS=1 for the 11-22 crowns),
+  and every belt tree lays its trunk and roots on it (voxel_tree.c EmitCell, the card at 224,0 from
+  tools/voxel3ds/add_trunk_decal_card.py; WJPC_BELT_TRUNKS_OFF=1 for none).
+- 2026-12-03 09:08 Brennan: "I have commented on project QA hoenn review. What about all the other fixes that was in the
+  review. I need a review showing the before and after of them."
+- 2026-12-03 09:24 (the picks page, the glow in caves and under water, options A-D) Brennan: "C, no glow and a bit
+  darker". Done on every underground map (but Navel Rock, which has its own) and every underwater map: no bloom, 0.8
+  exposure (voxel_gl.c sCaveExposure / sCaveBloom; WJPC_CAVE_EXPOSURE=1 WJPC_CAVE_BLOOM=1 for as before). He didn't
+  say whether every cave or only the ones he marked - all of them for now, asked on the fixes review page.
+- 2026-12-03 (Project QA, his Hoenn 3D review's "stairs not 3D"): Mt Chimney's and Sootopolis's flights laid as the
+  Jagged Pass stairs he OK'd on 11-27 (voxel3d_pc.c Port_LayoutJaggedStairs - his review asks for these maps; the 11-27
+  "only on jagged pass for now" note is how they're made); Magma Hideout's as the caves' real steps (CaveStairCell),
+  its floors now at the heights its stairs climb (cave_relief.py, Lavaridge flights, --edge-floor); Rusturf Tunnel's
+  one-wide rock stairs out in front of their face as Meteor Falls'. Shown on the fixes review page for his OK.
+- 2026-12-03 (Project QA, his review's "pebble ricks are 2D" Safari Zone North, "the small rocks/boulders are 2D"
+  Route 113): rock mounds as his 11-22 pick D for Rusturf - the General's small rock on the sand 0x0E2 (everywhere it
+  is used), Route 113's ash boulder 0x219 and rock pile 0x21A (voxel_tree.c, cards from add_rock_cards.py). Pine trees
+  (the Secret Base tree, Routes 118/119/121) and Mossdeep's trees: asked on the fixes page (A solid shapes / B the big
+  tree's look / C leave) - standing their cutouts up straighter tried, no visible change from the game's camera.
+- 2026-12-03 10:43 (Project QA) Brennan: "Put any of your questions in the Hoenn 3D review I will answer them there.
+  Provide all details and before/after". So the questions (with their details and pictures, an answer box each, saved
+  in the page's `answers` collection), every fix's before/after with his note, and what is left now live on the
+  "Hoenn 3D review" page itself (artifact 422c532e-d6c6-4baa-96ec-fb8f1485c36f); the separate fixes page is no longer
+  updated.
+- 2026-12-03 (Project QA, his comments on the fixes page "QA - Hoenn 3D review fixes", read 11:07): glow question
+  "Only ones I marked."; Mt Chimney/Sootopolis stairs "Yes go ahead."; pine and Mossdeep trees "Option A , yes show me
+  one first."; Magma Hideout "Look at comments and fix what is needed fixed." - Magma Hideout 1F "Buildings need fixed" /
+  "Buildings are still messed up", 2F room 1 "Fix door it's scrunched down", 2F room 3 "Fix the right side." and
+  "Entrance is scrunched down.", 3F room 3 "Entrance is scrunched down needs fixed."; the woods: Littleroot "Trees have
+  weird shadows on them, they also need trunks.", Rustboro "Trees need trunks, weird shadows on them.", Route 116 "Looks
+  like there is doubles ground midway up them north and south." and "Stairs here need fixed.", Route 121 "Weird doubled
+  ground again midway up the trees north side.", Route 103 "Try adding a ridge dirt like it is on the left side for
+  example." and "Ground looks doubled north side top right", Safari Zone North "Ground is doubled midway up the trees
+  north side.", Northeast "Ground doubled", Northwest "Ground doubled.", Southeast "Weird water texture under box.",
+  Southern Island inside "All trees need trunks"; glow: captain's office "Glow is much better", Shoal Cave ice room
+  "Rocks need to be 3D".
+- 2026-12-03 (Project QA, Mt Pyre's new 3D gravestones came out with black tops): VoxelLighting_ModelShade read which
+  side of a model's face is its outside off VOXEL_FACE_SHADE(...) numbers, all 1 under Gamma's lighting, so a drawn face
+  went by its winding and the sides by the drawn rule - roofs and tops wound downwards took no sun (the Marts' and
+  Pokemon Centers' roofs, Route 110's cycling road, Rustboro's fountain, hedge tops, Ever Grande's mountain). Read off
+  the raw numbers now (WJPC_MODEL_SIDES_OLD=1: as before); in winter those tops now show their snow (his 11-22 rule).
+  Asked on the review page whether to keep it everywhere.
+- 2026-12-03 13:36 (Project QA) Brennan: "Overlook the Hoenn 3D review, read my comments and make a new Hoenn 3D Review
+  with the new fixes and any questions you have so I can answer them. Things to make sure to fix: Doubles ground in woods
+  and trees need trunks. Stairs that aren't 3D Magma cave building needs fixed. Fountain rustboro fix. Each question
+  should have their own before/after so I can differentiate them to get a proper fix."
+  His answers and comments on the review page (19:15-19:27 UTC): Route 103 ridge "B" - "Along the north water side." /
+  "Add ridge on this north water line"; the woods' floor "C" (keep the ground everywhere) - "This is wrong. It needs to be
+  ground underneath with the trees having trunks removing the weird shadows.", "Keep the before ground remove the weird
+  shadow and add trunks to the trees.", "There is double ground this needs to be removed and only be the ground and the
+  trees having trunks.", "Remove second ground layer. Should only be the ground then trees with trunks.", Route 116 "The
+  ground is doubled half way up the trees. This needs to be removed and the trees should have trunks." and "One stair is
+  still not 3D"; the solid Secret Base tree "A" (every Secret Base tree like it, Mossdeep's next); the lighting fix "A"
+  (keep it everywhere) - Route 110 "This is good lighting", Petalburg and Ever Grande "Good fix"; Rustboro's fountain
+  "A" (taller: a higher rim and a raised middle with the spout); Magma Hideout 2F room 1's door "Good now", 3F room 2
+  "Building still needs fixed on left side."; Victor/Gloria running "C" - "This needs to be in project Prism review not
+  project QA review."
+
+- 2026-12-03 17:19 (Project QA) Brennan: "in the newest review after you overlook my comments, add a feature to where i
+  can put a red box on any photo within the review so i can point out what needs fixing." and "all trees trunks needs
+  to revert back to the original, the second ground layer in the forest is the main fix here." 17:20: "also add in a
+  check in Project QA, the shadows for all the signs around the region look way to dark like overly shadowed."
+  His Hoenn 3D review part 2 answers: woods crowns "C" - "all the trunks need to revert back to the original thats not
+  what i had asked. the trees that did not have trunks need the games original trunks with them."; on the pictures:
+  "all that is needed for change is to remove the second ground layer. revert all trees back to original trunks. this
+  applies to all the ones you changed.", Route 116 "second ground layer needs removed, keep old tree trunks"; Magma
+  Hideout 3F room 2 "O" - "the building on the right, left side of that building needs fixed."; Sky Pillar's top "A"
+  (back floor a level up, real wall and steps - show first); Granite Cave "A" (the sandy slope 3D, ladders left);
+  fountain "good, fountain looks much better"; Secret Base tree "looks good other than the trunk of the secret base
+  tree doesnt look like its there at all, use the original secret base tree for reference."; stairs "abandoned ship
+  deck is still 2D needs to be 3D."
+- 2026-12-03 18:18 (Project QA) Brennan: "overlook the review with my comments and things ive pointed out, before giving
+  me another review finish all things that needs fixed so you can give me a final product review without anything
+  lingering that hasnt been addressed so we dont keep duplicating wrong things and so they are fixed the first time.
+  the not done yet category needs to be finished before the next review you provide me."
+  His review part 3: woods "lots of fixes, all trees need to be same size, check for bad shadows, doubled ground (could
+  be the behind tree having a ground layer that makes it look like its raised ground)"; "i do prefer the bigger set of
+  trees in the after"; signs "all good here."; Secret Base tree "looks fine here, unless you have another tree trunk idea
+  for it that has a wider lower base to look more natural"; q15 B, q16 A; red boxes (marks collection) on the woods,
+  stairs ("fix shadow on all stairs in the area"), Magma ("looks like everything is leaning towards the middle this
+  needs fixed, check the heights in here"), the ship deck ("everything is angled, its not 3D."), Route 103 ("needs
+  ridgeline, see box 3 for example"), Southern Island ("wrong trees", "half done tree").
+  Asked 18:2x: tree size - "All original size"; Petalburg Woods' gap - "Ground, not leaves"; the ship deck - "Straight
+  upright walls".
+- 2026-12-03 19:17 (Project QA) Brennan: "overlook the QA - Hoenn 3D review". His part 4 answers: trees "make the trees
+  bigger like you had before, i think those made the forest look more full", "i think you were right, the bigger trees
+  made the forests look much better change these trees to the bigger ones you showed earlier.", "the doubled ground is
+  good now", "the ridge on route 103 looks good"; stairs "stairs need to be like before not the after" / "stairs dont
+  need to change they need to revert back to what they were before."; Mossdeep (q17) "they need to go back to what they
+  were before." and red boxes on flat round trees "this needs to be 3D."; Secret Base tree "looks alot better, make
+  this change to the secret tree bases"; deck "stairs are too far out you cant walk past them and would fall
+  everytime", "make these same height" (the east stacks); Magma "these are cut off or doubled" (top row), "these lean in
+  into the middle" (right drills); Sky Pillar "this is still not 3D, the whole sky pillar area needs to be 3D. and the
+  background needs to be black background with stars if you can"; Granite "looks fine"; Route 121 pier "the corners need
+  to be 3D"; Safari Zone north slab "the black line needs fixed", "this needs fixed".
+- 2026-12-03 19:25 (Project QA) Brennan, picture of the Abandoned Ship deck with the middle stairs and the corner
+  pillars (7,4 and 14,6) boxed: "suggestion maybe slide the top part back a few tiles to maybe try and make the second
+  set of stairs fit in 3D. the pillars look messed up" - "add to QA Hoenn 3D Review". (To do before the next review.)

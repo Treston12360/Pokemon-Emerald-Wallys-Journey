@@ -1,0 +1,19 @@
+{
+"BattleFrontier_BattlePalaceCorridor_00": {
+"magenta": 1112914,
+"edge_magenta": 1112914,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+1112914,
+0,
+0,
+2560,
+1200
+]
+],
+"version": 3
+}
+}

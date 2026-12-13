@@ -1,0 +1,27 @@
+wait 200
+press A 3
+wait 120
+press A 3
+wait 120
+press A 3
+wait 200
+press A 3
+wait 300
+press A 3
+wait 560
+ff 6
+warp 0 32 30 16
+waitfor free 1500
+wait 30
+trainerbattle 265
+wait 60
+ff 0
+wait 40
+winshot shots/roxanne_a.png
+wait 40
+winshot shots/roxanne_b.png
+wait 60
+winshot shots/roxanne_c.png
+wait 20
+wait 60
+quit

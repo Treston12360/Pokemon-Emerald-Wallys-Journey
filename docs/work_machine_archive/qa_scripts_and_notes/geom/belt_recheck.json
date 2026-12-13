@@ -1,0 +1,2622 @@
+[
+{
+"batch": 0,
+"shot": "MauvilleCity_02",
+"kind": "hole",
+"box": [
+18,
+49,
+20,
+51
+],
+"px": 3,
+"sample_box": [
+18,
+49,
+20,
+51
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 14,
+"new_empty": 13,
+"old_width": 0.0,
+"new_width": 0.0,
+"new_a": "belt (far ground ring) at home-map cell -13,-11",
+"new_b": "belt (far ground ring) at home-map cell -13,-11",
+"new_a_point": [
+-12.0,
+1.171,
+-10.102
+],
+"new_b_point": [
+-12.0,
+1.171,
+-10.102
+]
+},
+{
+"batch": 0,
+"shot": "PetalburgCity_01",
+"kind": "hole",
+"box": [
+179,
+991,
+228,
+1002
+],
+"px": 210,
+"sample_box": [
+179,
+991,
+228,
+1002
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 2073,
+"new_empty": 2073,
+"old_width": 0.6124,
+"new_width": 0.6124,
+"new_a": "belt (far ground ring) at home-map cell 3,33",
+"new_b": "belt (far ground ring) at home-map cell 4,33",
+"new_a_point": [
+4.0,
+0.0,
+33.0
+],
+"new_b_point": [
+4.25,
+-0.5,
+32.75
+]
+},
+{
+"batch": 0,
+"shot": "PetalburgCity_01",
+"kind": "hole",
+"box": [
+126,
+890,
+147,
+897
+],
+"px": 123,
+"sample_box": [
+126,
+890,
+147,
+897
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 603,
+"new_empty": 603,
+"old_width": 0.7071,
+"new_width": 0.7071,
+"new_a": "belt (far ground ring) at home-map cell 2,31",
+"new_b": "belt (far ground ring) at home-map cell 1,31",
+"new_a_point": [
+2.0,
+-0.5,
+30.5
+],
+"new_b_point": [
+2.0,
+0.0,
+31.0
+]
+},
+{
+"batch": 0,
+"shot": "PetalburgCity_01",
+"kind": "hole",
+"box": [
+219,
+1058,
+220,
+1060
+],
+"px": 2,
+"sample_box": [
+219,
+1058,
+220,
+1060
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 10,
+"new_empty": 10,
+"old_width": 0.5774,
+"new_width": 0.5774,
+"new_a": "belt (far ground ring) at home-map cell 4,34",
+"new_b": "belt (far ground ring) at home-map cell 4,34",
+"new_a_point": [
+4.333,
+0.0,
+34.333
+],
+"new_b_point": [
+4.0,
+-0.333,
+34.667
+]
+},
+{
+"batch": 5,
+"shot": "Route113_04",
+"kind": "hole",
+"box": [
+1507,
+897,
+1521,
+898
+],
+"px": 14,
+"sample_box": [
+1507,
+897,
+1521,
+898
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 29,
+"new_empty": 29,
+"old_width": 0.0013,
+"new_width": 0.002,
+"new_a": "belt (far ground ring) at home-map cell 58,23",
+"new_b": "belt (far ground ring) at home-map cell 58,22",
+"new_a_point": [
+58.0,
+2.0,
+23.002
+],
+"new_b_point": [
+58.0,
+2.002,
+23.002
+]
+},
+{
+"batch": 5,
+"shot": "Route114_02",
+"kind": "hole",
+"box": [
+268,
+258,
+270,
+261
+],
+"px": 5,
+"sample_box": [
+268,
+258,
+270,
+261
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 37,
+"new_empty": 37,
+"old_width": null,
+"new_width": null,
+"new_a": null,
+"new_b": null,
+"new_a_point": null,
+"new_b_point": null
+},
+{
+"batch": 5,
+"shot": "Route114_02",
+"kind": "hole",
+"box": [
+187,
+548,
+189,
+549
+],
+"px": 2,
+"sample_box": [
+187,
+548,
+189,
+549
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 11,
+"new_empty": 11,
+"old_width": 0.2928,
+"new_width": 0.2927,
+"new_a": "0_29.page0 cell 0,23",
+"new_b": "belt (far ground ring) at home-map cell 0,22",
+"new_a_point": [
+0.25,
+2.75,
+23.25
+],
+"new_b_point": [
+0.0,
+2.617,
+23.324
+]
+},
+{
+"batch": 5,
+"shot": "Route114_03",
+"kind": "hole",
+"box": [
+1823,
+720,
+1865,
+764
+],
+"px": 771,
+"sample_box": [
+1823,
+720,
+1865,
+764
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 2988,
+"new_empty": 2988,
+"old_width": 0.0,
+"new_width": 0.0,
+"new_a": "belt (far ground ring) at home-map cell 40,28",
+"new_b": "0_29.page0 cell 39,29",
+"new_a_point": [
+40.0,
+3.0,
+29.0
+],
+"new_b_point": [
+40.0,
+3.0,
+29.0
+]
+},
+{
+"batch": 5,
+"shot": "Route114_04",
+"kind": "hole",
+"box": [
+388,
+43,
+393,
+45
+],
+"px": 9,
+"sample_box": [
+388,
+43,
+393,
+45
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 48,
+"new_empty": 48,
+"old_width": 0.5,
+"new_width": 0.5,
+"new_a": "belt (far ground ring) at home-map cell -2,14",
+"new_b": "belt (far ground ring) at home-map cell -2,13",
+"new_a_point": [
+-1.0,
+3.5,
+14.5
+],
+"new_b_point": [
+-1.0,
+3.0,
+14.5
+]
+},
+{
+"batch": 5,
+"shot": "Route114_05",
+"kind": "hole",
+"box": [
+1611,
+324,
+1634,
+335
+],
+"px": 117,
+"sample_box": [
+1611,
+324,
+1634,
+335
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 443,
+"new_empty": 443,
+"old_width": 0.0,
+"new_width": 0.0,
+"new_a": "0_29.trees cell 39,27",
+"new_b": "belt (far ground ring) at home-map cell 40,28",
+"new_a_point": [
+40.0,
+2.0,
+27.0
+],
+"new_b_point": [
+40.0,
+2.0,
+27.0
+]
+},
+{
+"batch": 5,
+"shot": "Route114_05",
+"kind": "hole",
+"box": [
+74,
+43,
+76,
+45
+],
+"px": 3,
+"sample_box": [
+74,
+43,
+76,
+45
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 18,
+"new_empty": 18,
+"old_width": 0.5,
+"new_width": 0.5,
+"new_a": "belt (far ground ring) at home-map cell -2,14",
+"new_b": "belt (far ground ring) at home-map cell -2,13",
+"new_a_point": [
+-1.0,
+3.5,
+14.5
+],
+"new_b_point": [
+-1.0,
+3.0,
+14.5
+]
+},
+{
+"batch": 5,
+"shot": "Route115_00",
+"kind": "hole",
+"box": [
+981,
+256,
+984,
+264
+],
+"px": 14,
+"sample_box": [
+981,
+256,
+984,
+264
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 66,
+"new_empty": 66,
+"old_width": 0.0,
+"new_width": 0.0,
+"new_a": "belt (far ground ring) at home-map cell 16,-4",
+"new_b": "belt (far ground ring) at home-map cell 16,-4",
+"new_a_point": [
+16.0,
+1.0,
+-4.0
+],
+"new_b_point": [
+16.0,
+1.0,
+-4.0
+]
+},
+{
+"batch": 5,
+"shot": "Route115_00",
+"kind": "hole",
+"box": [
+991,
+274,
+992,
+276
+],
+"px": 2,
+"sample_box": [
+991,
+274,
+992,
+276
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 12,
+"new_empty": 12,
+"old_width": 0.0236,
+"new_width": 0.0232,
+"new_a": "belt (far ground ring) at home-map cell 16,-2",
+"new_b": "belt (far ground ring) at home-map cell 16,-2",
+"new_a_point": [
+16.166,
+2.0,
+-2.0
+],
+"new_b_point": [
+16.143,
+2.0,
+-1.997
+]
+},
+{
+"batch": 5,
+"shot": "Route115_00",
+"kind": "hole",
+"box": [
+990,
+272,
+991,
+274
+],
+"px": 2,
+"sample_box": [
+990,
+272,
+991,
+274
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 18,
+"new_empty": 18,
+"old_width": 0.0236,
+"new_width": 0.0232,
+"new_a": "belt (far ground ring) at home-map cell 16,-2",
+"new_b": "belt (far ground ring) at home-map cell 16,-2",
+"new_a_point": [
+16.166,
+2.0,
+-2.0
+],
+"new_b_point": [
+16.143,
+2.0,
+-1.997
+]
+},
+{
+"batch": 5,
+"shot": "Route115_00",
+"kind": "hole",
+"box": [
+984,
+266,
+985,
+268
+],
+"px": 2,
+"sample_box": [
+984,
+266,
+985,
+268
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 16,
+"new_empty": 17,
+"old_width": 0.9765,
+"new_width": 0.9768,
+"new_a": "belt (far ground ring) at home-map cell 16,-2",
+"new_b": "belt (far ground ring) at home-map cell 16,-4",
+"new_a_point": [
+16.143,
+1.0,
+-1.857
+],
+"new_b_point": [
+16.166,
+1.0,
+-2.834
+]
+},
+{
+"batch": 5,
+"shot": "Route115_00",
+"kind": "hole",
+"box": [
+988,
+267,
+989,
+268
+],
+"px": 1,
+"sample_box": [
+988,
+267,
+989,
+268
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 12,
+"new_empty": 12,
+"old_width": 0.0236,
+"new_width": 0.0232,
+"new_a": "belt (far ground ring) at home-map cell 16,-2",
+"new_b": "belt (far ground ring) at home-map cell 16,-2",
+"new_a_point": [
+16.166,
+2.0,
+-2.0
+],
+"new_b_point": [
+16.143,
+2.0,
+-1.997
+]
+},
+{
+"batch": 5,
+"shot": "Route115_02",
+"kind": "hole",
+"box": [
+947,
+49,
+949,
+53
+],
+"px": 6,
+"sample_box": [
+947,
+49,
+949,
+53
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 26,
+"new_empty": 26,
+"old_width": 0.0218,
+"new_width": 0.0221,
+"new_a": "belt (far ground ring) at home-map cell 16,-1",
+"new_b": "belt (far ground ring) at home-map cell 16,1",
+"new_a_point": [
+16.144,
+2.0,
+-1.834
+],
+"new_b_point": [
+16.166,
+1.998,
+-1.835
+]
+},
+{
+"batch": 5,
+"shot": "Route115_02",
+"kind": "hole",
+"box": [
+947,
+67,
+948,
+68
+],
+"px": 1,
+"sample_box": [
+947,
+67,
+948,
+68
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 4,
+"new_empty": 4,
+"old_width": 0.0,
+"new_width": 0.0,
+"new_a": "belt (far ground ring) at home-map cell 16,-3",
+"new_b": "belt (far ground ring) at home-map cell 16,-3",
+"new_a_point": [
+16.0,
+1.0,
+-3.0
+],
+"new_b_point": [
+16.0,
+1.0,
+-3.0
+]
+},
+{
+"batch": 6,
+"shot": "Route116_00",
+"kind": "hole",
+"box": [
+583,
+264,
+586,
+267
+],
+"px": 7,
+"sample_box": [
+583,
+264,
+586,
+267
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 35,
+"new_empty": 35,
+"old_width": 0.2294,
+"new_width": 0.2294,
+"new_a": "belt (far ground ring) at home-map cell 5,-4",
+"new_b": "belt (far ground ring) at home-map cell 5,-5",
+"new_a_point": [
+5.474,
+-0.526,
+-4.0
+],
+"new_b_point": [
+5.632,
+-0.684,
+-4.053
+]
+},
+{
+"batch": 6,
+"shot": "Route116_00",
+"kind": "hole",
+"box": [
+756,
+188,
+759,
+190
+],
+"px": 6,
+"sample_box": [
+756,
+188,
+759,
+190
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 16,
+"new_empty": 16,
+"old_width": 0.0,
+"new_width": 0.0,
+"new_a": "belt (far ground ring) at home-map cell 9,-8",
+"new_b": "belt (far ground ring) at home-map cell 10,-9",
+"new_a_point": [
+10.0,
+0.0,
+-8.0
+],
+"new_b_point": [
+10.0,
+0.0,
+-8.0
+]
+},
+{
+"batch": 6,
+"shot": "Route116_00",
+"kind": "hole",
+"box": [
+673,
+225,
+676,
+227
+],
+"px": 6,
+"sample_box": [
+673,
+225,
+676,
+227
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 21,
+"new_empty": 21,
+"old_width": 0.0,
+"new_width": 0.0,
+"new_a": "belt (far ground ring) at home-map cell 7,-6",
+"new_b": "belt (far ground ring) at home-map cell 8,-7",
+"new_a_point": [
+8.0,
+0.0,
+-6.0
+],
+"new_b_point": [
+8.0,
+0.0,
+-6.0
+]
+},
+{
+"batch": 6,
+"shot": "Route116_00",
+"kind": "hole",
+"box": [
+834,
+153,
+836,
+156
+],
+"px": 5,
+"sample_box": [
+834,
+153,
+836,
+156
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 13,
+"new_empty": 13,
+"old_width": 0.2294,
+"new_width": 0.2294,
+"new_a": "belt (far ground ring) at home-map cell 11,-11",
+"new_b": "belt (far ground ring) at home-map cell 11,-10",
+"new_a_point": [
+11.632,
+-0.684,
+-10.053
+],
+"new_b_point": [
+11.474,
+-0.526,
+-10.0
+]
+},
+{
+"batch": 6,
+"shot": "Route116_00",
+"kind": "edge_area",
+"box": [
+329,
+0,
+502,
+301
+],
+"px": 7282,
+"sample_box": [
+"456",
+"46",
+"468",
+"52"
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 360,
+"new_empty": 360,
+"old_width": 1.118,
+"new_width": 1.118,
+"new_a": "belt (far ground ring) at home-map cell 0,-19",
+"new_b": "0_30.trees cell 39,62",
+"new_a_point": [
+0.0,
+-1.0,
+-18.0
+],
+"new_b_point": [
+0.0,
+0.0,
+-17.5
+]
+},
+{
+"batch": 6,
+"shot": "Route116_00",
+"kind": "edge_area",
+"box": [
+329,
+0,
+502,
+301
+],
+"px": 7282,
+"sample_box": [
+"405",
+"152",
+"417",
+"158"
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 364,
+"new_empty": 364,
+"old_width": 1.0,
+"new_width": 1.0,
+"new_a": "0_30.trees cell 39,70",
+"new_b": "belt (far ground ring) at home-map cell 0,-11",
+"new_a_point": [
+0.0,
+0.0,
+-10.0
+],
+"new_b_point": [
+0.0,
+-1.0,
+-10.0
+]
+},
+{
+"batch": 6,
+"shot": "Route116_00",
+"kind": "edge_area",
+"box": [
+329,
+0,
+502,
+301
+],
+"px": 7282,
+"sample_box": [
+"366",
+"248",
+"378",
+"254"
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 217,
+"new_empty": 217,
+"old_width": null,
+"new_width": null,
+"new_a": null,
+"new_b": null,
+"new_a_point": null,
+"new_b_point": null
+},
+{
+"batch": 6,
+"shot": "Route116_03",
+"kind": "hole",
+"box": [
+608,
+187,
+613,
+191
+],
+"px": 13,
+"sample_box": [
+608,
+187,
+613,
+191
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 46,
+"new_empty": 46,
+"old_width": 0.0,
+"new_width": 0.0,
+"new_a": "belt (far ground ring) at home-map cell 6,-5",
+"new_b": "belt (far ground ring) at home-map cell 5,-4",
+"new_a_point": [
+6.0,
+0.0,
+-4.0
+],
+"new_b_point": [
+6.0,
+0.0,
+-4.0
+]
+},
+{
+"batch": 6,
+"shot": "Route116_03",
+"kind": "hole",
+"box": [
+691,
+153,
+694,
+156
+],
+"px": 9,
+"sample_box": [
+691,
+153,
+694,
+156
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 27,
+"new_empty": 27,
+"old_width": 0.0,
+"new_width": 0.0,
+"new_a": "belt (far ground ring) at home-map cell 7,-6",
+"new_b": "belt (far ground ring) at home-map cell 8,-7",
+"new_a_point": [
+8.0,
+0.0,
+-6.0
+],
+"new_b_point": [
+8.0,
+0.0,
+-6.0
+]
+},
+{
+"batch": 6,
+"shot": "Route116_03",
+"kind": "hole",
+"box": [
+769,
+121,
+771,
+123
+],
+"px": 4,
+"sample_box": [
+769,
+121,
+771,
+123
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 16,
+"new_empty": 16,
+"old_width": 0.0,
+"new_width": 0.0,
+"new_a": "belt (far ground ring) at home-map cell 10,-9",
+"new_b": "belt (far ground ring) at home-map cell 9,-8",
+"new_a_point": [
+10.0,
+0.0,
+-8.0
+],
+"new_b_point": [
+10.0,
+0.0,
+-8.0
+]
+},
+{
+"batch": 6,
+"shot": "Route116_03",
+"kind": "hole",
+"box": [
+842,
+90,
+843,
+93
+],
+"px": 3,
+"sample_box": [
+842,
+90,
+843,
+93
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 13,
+"new_empty": 13,
+"old_width": 0.0,
+"new_width": 0.0,
+"new_a": "belt (far ground ring) at home-map cell 12,-11",
+"new_b": "belt (far ground ring) at home-map cell 11,-10",
+"new_a_point": [
+12.0,
+0.0,
+-10.0
+],
+"new_b_point": [
+12.0,
+0.0,
+-10.0
+]
+},
+{
+"batch": 6,
+"shot": "Route116_03",
+"kind": "edge_area",
+"box": [
+376,
+0,
+502,
+213
+],
+"px": 4869,
+"sample_box": [
+"469",
+"30",
+"481",
+"36"
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 364,
+"new_empty": 364,
+"old_width": 1.4142,
+"new_width": 1.4142,
+"new_a": "belt (far ground ring) at home-map cell 0,-16",
+"new_b": "0_30.trees cell 39,66",
+"new_a_point": [
+0.0,
+-1.0,
+-15.0
+],
+"new_b_point": [
+0.0,
+0.0,
+-14.0
+]
+},
+{
+"batch": 6,
+"shot": "Route116_03",
+"kind": "edge_area",
+"box": [
+376,
+0,
+502,
+213
+],
+"px": 4869,
+"sample_box": [
+"425",
+"104",
+"437",
+"110"
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 360,
+"new_empty": 360,
+"old_width": 1.118,
+"new_width": 1.118,
+"new_a": "belt (far ground ring) at home-map cell 0,-11",
+"new_b": "0_30.trees cell 39,70",
+"new_a_point": [
+0.0,
+-1.0,
+-10.0
+],
+"new_b_point": [
+0.0,
+0.0,
+-9.5
+]
+},
+{
+"batch": 6,
+"shot": "Route116_03",
+"kind": "edge_area",
+"box": [
+376,
+0,
+502,
+213
+],
+"px": 4869,
+"sample_box": [
+"382",
+"173",
+"394",
+"179"
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 214,
+"new_empty": 214,
+"old_width": null,
+"new_width": null,
+"new_a": null,
+"new_b": null,
+"new_a_point": null,
+"new_b_point": null
+},
+{
+"batch": 6,
+"shot": "Route117_02",
+"kind": "hole",
+"box": [
+1644,
+238,
+1676,
+240
+],
+"px": 63,
+"sample_box": [
+1644,
+238,
+1676,
+240
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 128,
+"new_empty": 128,
+"old_width": 0.0,
+"new_width": 0.0,
+"new_a": "belt (far ground ring) at home-map cell 33,-1",
+"new_b": "0_32.trees cell 32,0",
+"new_a_point": [
+33.0,
+0.0,
+0.0
+],
+"new_b_point": [
+33.0,
+0.0,
+0.0
+]
+},
+{
+"batch": 6,
+"shot": "Route117_03",
+"kind": "hole",
+"box": [
+618,
+219,
+619,
+220
+],
+"px": 1,
+"sample_box": [
+618,
+219,
+619,
+220
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 8,
+"new_empty": 8,
+"old_width": 1.3142,
+"new_width": 1.3142,
+"new_a": "0_32.page0 cell 35,1",
+"new_b": "0_32.page0 cell 35,0",
+"new_a_point": [
+36.0,
+1.0,
+1.0
+],
+"new_b_point": [
+35.5,
+-0.072,
+0.428
+]
+},
+{
+"batch": 7,
+"shot": "Route120_04",
+"kind": "hole",
+"box": [
+112,
+650,
+117,
+655
+],
+"px": 14,
+"sample_box": [
+112,
+650,
+117,
+655
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 115,
+"new_empty": 115,
+"old_width": null,
+"new_width": null,
+"new_a": null,
+"new_b": null,
+"new_a_point": null,
+"new_b_point": null
+},
+{
+"batch": 7,
+"shot": "Route120_05",
+"kind": "hole",
+"box": [
+1880,
+196,
+1885,
+198
+],
+"px": 10,
+"sample_box": [
+1880,
+196,
+1885,
+198
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 36,
+"new_empty": 36,
+"old_width": null,
+"new_width": null,
+"new_a": null,
+"new_b": null,
+"new_a_point": null,
+"new_b_point": null
+},
+{
+"batch": 7,
+"shot": "Route120_11",
+"kind": "hole",
+"box": [
+1748,
+482,
+1760,
+494
+],
+"px": 96,
+"sample_box": [
+1748,
+482,
+1760,
+494
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 359,
+"new_empty": 359,
+"old_width": 3.7103,
+"new_width": 3.7103,
+"new_a": "0_35.trees cell 37,89",
+"new_b": "0_35.page0 cell 39,87",
+"new_a_point": [
+38.0,
+12.009,
+89.894
+],
+"new_b_point": [
+40.0,
+10.0,
+87.5
+]
+},
+{
+"batch": 11,
+"shot": "Route132_08",
+"kind": "hole",
+"box": [
+1109,
+841,
+1227,
+849
+],
+"px": 825,
+"sample_box": [
+1109,
+841,
+1227,
+849
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 3174,
+"new_empty": 3174,
+"old_width": 1.4142,
+"new_width": 1.4142,
+"new_a": "belt (far ground ring) at home-map cell 67,40",
+"new_b": "0_47.page0 cell 67,38",
+"new_a_point": [
+67.0,
+0.0,
+40.0
+],
+"new_b_point": [
+67.0,
+-1.0,
+39.0
+]
+},
+{
+"batch": 14,
+"shot": "MeteorFalls_1F_1R_01",
+"kind": "edge_area",
+"box": [
+1810,
+0,
+1920,
+117
+],
+"px": 7123,
+"sample_box": [
+"1901",
+"84",
+"1913",
+"90"
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 364,
+"new_empty": 364,
+"old_width": null,
+"new_width": null,
+"new_a": null,
+"new_b": null,
+"new_a_point": null,
+"new_b_point": null
+},
+{
+"batch": 14,
+"shot": "MeteorFalls_1F_1R_01",
+"kind": "edge_area",
+"box": [
+1810,
+0,
+1920,
+117
+],
+"px": 7123,
+"sample_box": [
+"1851",
+"99",
+"1863",
+"105"
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 253,
+"new_empty": 253,
+"old_width": null,
+"new_width": null,
+"new_a": null,
+"new_b": null,
+"new_a_point": null,
+"new_b_point": null
+},
+{
+"batch": 14,
+"shot": "MeteorFalls_1F_1R_01",
+"kind": "edge_area",
+"box": [
+1810,
+0,
+1920,
+117
+],
+"px": 7123,
+"sample_box": [
+"1891",
+"109",
+"1903",
+"115"
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 364,
+"new_empty": 364,
+"old_width": null,
+"new_width": null,
+"new_a": null,
+"new_b": null,
+"new_a_point": null,
+"new_b_point": null
+},
+{
+"batch": 15,
+"shot": "MtChimney_05",
+"kind": "hole",
+"box": [
+1648,
+844,
+1664,
+858
+],
+"px": 105,
+"sample_box": [
+1648,
+844,
+1664,
+858
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 442,
+"new_empty": 442,
+"old_width": 3.5,
+"new_width": 3.5,
+"new_a": "belt (far ground ring) at home-map cell 39,45",
+"new_b": "24_12.trees cell 37,47",
+"new_a_point": [
+39.0,
+-2.0,
+46.0
+],
+"new_b_point": [
+38.0,
+1.0,
+47.5
+]
+},
+{
+"batch": 15,
+"shot": "PetalburgWoods_00",
+"kind": "hole",
+"box": [
+888,
+348,
+895,
+371
+],
+"px": 103,
+"sample_box": [
+888,
+348,
+895,
+371
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 470,
+"new_empty": 470,
+"old_width": 1.736,
+"new_width": 1.736,
+"new_a": "24_11.trees cell 13,1",
+"new_b": "belt (far ground ring) at home-map cell 13,-1",
+"new_a_point": [
+14.0,
+1.116,
+1.33
+],
+"new_b_point": [
+14.0,
+0.0,
+0.0
+]
+},
+{
+"batch": 15,
+"shot": "PetalburgWoods_00",
+"kind": "hole",
+"box": [
+982,
+348,
+988,
+359
+],
+"px": 39,
+"sample_box": [
+982,
+348,
+988,
+359
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 175,
+"new_empty": 175,
+"old_width": 0.0,
+"new_width": 0.0,
+"new_a": "24_11.trees cell 16,1",
+"new_b": "24_11.trees cell 16,1",
+"new_a_point": [
+16.0,
+0.762,
+1.627
+],
+"new_b_point": [
+16.0,
+0.762,
+1.627
+]
+},
+{
+"batch": 15,
+"shot": "PetalburgWoods_01",
+"kind": "hole",
+"box": [
+127,
+348,
+167,
+371
+],
+"px": 697,
+"sample_box": [
+127,
+348,
+167,
+371
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 2895,
+"new_empty": 2895,
+"old_width": 0.0,
+"new_width": 0.0,
+"new_a": "24_11.page0 cell 14,0",
+"new_b": "belt (far ground ring) at home-map cell 13,-1",
+"new_a_point": [
+14.0,
+0.0,
+0.0
+],
+"new_b_point": [
+14.0,
+0.0,
+0.0
+]
+},
+{
+"batch": 15,
+"shot": "PetalburgWoods_01",
+"kind": "hole",
+"box": [
+306,
+347,
+317,
+357
+],
+"px": 57,
+"sample_box": [
+306,
+347,
+317,
+357
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 263,
+"new_empty": 263,
+"old_width": 0.8771,
+"new_width": 0.8771,
+"new_a": "24_11.trees cell 17,1",
+"new_b": "24_11.trees cell 18,2",
+"new_a_point": [
+18.0,
+0.762,
+1.627
+],
+"new_b_point": [
+18.319,
+1.037,
+2.396
+]
+},
+{
+"batch": 15,
+"shot": "PetalburgWoods_02",
+"kind": "hole",
+"box": [
+977,
+89,
+984,
+99
+],
+"px": 49,
+"sample_box": [
+977,
+89,
+984,
+99
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 218,
+"new_empty": 218,
+"old_width": 3.327,
+"new_width": 3.327,
+"new_a": "24_11.trees cell 16,3",
+"new_b": "belt (far ground ring) at home-map cell 16,-1",
+"new_a_point": [
+16.0,
+1.623,
+2.904
+],
+"new_b_point": [
+16.0,
+0.0,
+0.0
+]
+},
+{
+"batch": 15,
+"shot": "PetalburgWoods_03",
+"kind": "hole",
+"box": [
+316,
+70,
+343,
+84
+],
+"px": 271,
+"sample_box": [
+316,
+70,
+343,
+84
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 1680,
+"new_empty": 1680,
+"old_width": null,
+"new_width": null,
+"new_a": null,
+"new_b": null,
+"new_a_point": null,
+"new_b_point": null
+},
+{
+"batch": 16,
+"shot": "MtPyre_Exterior_01",
+"kind": "edge_area",
+"box": [
+1769,
+0,
+1920,
+167
+],
+"px": 12715,
+"sample_box": [
+"1899",
+"7",
+"1911",
+"13"
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 364,
+"new_empty": 364,
+"old_width": null,
+"new_width": null,
+"new_a": null,
+"new_b": null,
+"new_a_point": null,
+"new_b_point": null
+},
+{
+"batch": 16,
+"shot": "MtPyre_Exterior_01",
+"kind": "edge_area",
+"box": [
+1769,
+0,
+1920,
+167
+],
+"px": 12715,
+"sample_box": [
+"1836",
+"49",
+"1848",
+"55"
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 364,
+"new_empty": 364,
+"old_width": null,
+"new_width": null,
+"new_a": null,
+"new_b": null,
+"new_a_point": null,
+"new_b_point": null
+},
+{
+"batch": 16,
+"shot": "MtPyre_Exterior_01",
+"kind": "edge_area",
+"box": [
+1769,
+0,
+1920,
+167
+],
+"px": 12715,
+"sample_box": [
+"1864",
+"105",
+"1876",
+"111"
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 317,
+"new_empty": 317,
+"old_width": null,
+"new_width": null,
+"new_a": null,
+"new_b": null,
+"new_a_point": null,
+"new_b_point": null
+},
+{
+"batch": 16,
+"shot": "MtPyre_Exterior_03",
+"kind": "edge_area",
+"box": [
+1851,
+0,
+1920,
+70
+],
+"px": 2480,
+"sample_box": [
+"1871",
+"3",
+"1883",
+"9"
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 364,
+"new_empty": 364,
+"old_width": null,
+"new_width": null,
+"new_a": null,
+"new_b": null,
+"new_a_point": null,
+"new_b_point": null
+},
+{
+"batch": 16,
+"shot": "MtPyre_Exterior_03",
+"kind": "edge_area",
+"box": [
+1851,
+0,
+1920,
+70
+],
+"px": 2480,
+"sample_box": [
+"1871",
+"19",
+"1883",
+"25"
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 336,
+"new_empty": 336,
+"old_width": null,
+"new_width": null,
+"new_a": null,
+"new_b": null,
+"new_a_point": null,
+"new_b_point": null
+},
+{
+"batch": 16,
+"shot": "MtPyre_Exterior_03",
+"kind": "edge_area",
+"box": [
+1851,
+0,
+1920,
+70
+],
+"px": 2480,
+"sample_box": [
+"1903",
+"39",
+"1915",
+"45"
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 364,
+"new_empty": 364,
+"old_width": null,
+"new_width": null,
+"new_a": null,
+"new_b": null,
+"new_a_point": null,
+"new_b_point": null
+},
+{
+"batch": 16,
+"shot": "MtPyre_Summit_04",
+"kind": "hole",
+"box": [
+150,
+791,
+348,
+828
+],
+"px": 1461,
+"sample_box": [
+"162",
+"806",
+"174",
+"812"
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 364,
+"new_empty": 364,
+"old_width": 0.0,
+"new_width": 0.0,
+"new_a": "belt (far ground ring) at home-map cell -1,32",
+"new_b": "24_22.page0 cell 0,31",
+"new_a_point": [
+0.0,
+-4.0,
+32.0
+],
+"new_b_point": [
+0.0,
+-4.0,
+32.0
+]
+},
+{
+"batch": 16,
+"shot": "MtPyre_Summit_04",
+"kind": "hole",
+"box": [
+150,
+791,
+348,
+828
+],
+"px": 1461,
+"sample_box": [
+"174",
+"822",
+"186",
+"828"
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 328,
+"new_empty": 328,
+"old_width": 1.0,
+"new_width": 1.0,
+"new_a": "24_22.page0 cell 0,31",
+"new_b": "belt (far ground ring) at home-map cell 0,33",
+"new_a_point": [
+0.0,
+-4.0,
+32.0
+],
+"new_b_point": [
+0.0,
+-4.0,
+33.0
+]
+},
+{
+"batch": 16,
+"shot": "MtPyre_Summit_04",
+"kind": "hole",
+"box": [
+150,
+791,
+348,
+828
+],
+"px": 1461,
+"sample_box": [
+"290",
+"822",
+"302",
+"828"
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 312,
+"new_empty": 312,
+"old_width": 1.4142,
+"new_width": 1.4142,
+"new_a": "24_22.page0 cell 2,31",
+"new_b": "belt (far ground ring) at home-map cell 3,33",
+"new_a_point": [
+3.0,
+-5.0,
+32.0
+],
+"new_b_point": [
+3.0,
+-4.0,
+33.0
+]
+},
+{
+"batch": 16,
+"shot": "MtPyre_Summit_04",
+"kind": "hole",
+"box": [
+436,
+827,
+438,
+828
+],
+"px": 2,
+"sample_box": [
+436,
+827,
+438,
+828
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 15,
+"new_empty": 15,
+"old_width": 1.0607,
+"new_width": 1.0607,
+"new_a": "belt (far ground ring) at home-map cell 5,33",
+"new_b": "24_22.page0 cell 5,32",
+"new_a_point": [
+5.25,
+-4.0,
+33.0
+],
+"new_b_point": [
+5.25,
+-4.75,
+32.25
+]
+},
+{
+"batch": 16,
+"shot": "MtPyre_Summit_04",
+"kind": "hole",
+"box": [
+428,
+824,
+429,
+825
+],
+"px": 1,
+"sample_box": [
+428,
+824,
+429,
+825
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 7,
+"new_empty": 7,
+"old_width": 1.4142,
+"new_width": 1.4142,
+"new_a": "belt (far ground ring) at home-map cell 5,33",
+"new_b": "24_22.page0 cell 4,31",
+"new_a_point": [
+5.0,
+-4.0,
+33.0
+],
+"new_b_point": [
+5.0,
+-5.0,
+32.0
+]
+},
+{
+"batch": 16,
+"shot": "MtPyre_Summit_05",
+"kind": "hole",
+"box": [
+1734,
+790,
+1770,
+828
+],
+"px": 674,
+"sample_box": [
+1734,
+790,
+1770,
+828
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 2873,
+"new_empty": 2873,
+"old_width": 0.0,
+"new_width": 0.0,
+"new_a": "belt (far ground ring) at home-map cell 50,32",
+"new_b": "belt (far ground ring) at home-map cell 49,33",
+"new_a_point": [
+50.0,
+-4.0,
+33.0
+],
+"new_b_point": [
+50.0,
+-4.0,
+33.0
+]
+},
+{
+"batch": 17,
+"shot": "VictoryRoad_B2F_03",
+"kind": "edge_area",
+"box": [
+1094,
+0,
+1181,
+36
+],
+"px": 2065,
+"sample_box": [
+"1122",
+"19",
+"1134",
+"25"
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 338,
+"new_empty": 338,
+"old_width": null,
+"new_width": null,
+"new_a": null,
+"new_b": null,
+"new_a_point": null,
+"new_b_point": null
+},
+{
+"batch": 17,
+"shot": "VictoryRoad_B2F_03",
+"kind": "edge_area",
+"box": [
+1094,
+0,
+1181,
+36
+],
+"px": 2065,
+"sample_box": [
+"1134",
+"23",
+"1146",
+"29"
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 364,
+"new_empty": 364,
+"old_width": 0.6068,
+"new_width": 0.6068,
+"new_a": "belt (far ground ring) at home-map cell 37,4",
+"new_b": "24_45.page0 cell 38,4",
+"new_a_point": [
+38.0,
+5.0,
+5.0
+],
+"new_b_point": [
+38.25,
+4.625,
+4.594
+]
+},
+{
+"batch": 17,
+"shot": "VictoryRoad_B2F_03",
+"kind": "edge_area",
+"box": [
+1094,
+0,
+1181,
+36
+],
+"px": 2065,
+"sample_box": [
+"1110",
+"31",
+"1122",
+"37"
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 329,
+"new_empty": 329,
+"old_width": 1.7301,
+"new_width": 1.7301,
+"new_a": "24_45.page0 cell 37,3",
+"new_b": "24_45.page0 cell 36,5",
+"new_a_point": [
+37.0,
+4.0,
+3.969
+],
+"new_b_point": [
+36.5,
+4.875,
+5.375
+]
+},
+{
+"batch": 21,
+"shot": "SafariZone_Northwest_02",
+"kind": "hole",
+"box": [
+1106,
+14,
+1180,
+29
+],
+"px": 463,
+"sample_box": [
+1106,
+14,
+1180,
+29
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 2041,
+"new_empty": 2041,
+"old_width": 0.75,
+"new_width": 0.75,
+"new_a": "26_0.page0 cell 20,4",
+"new_b": "belt (far ground ring) at home-map cell 20,4",
+"new_a_point": [
+20.25,
+4.5,
+4.25
+],
+"new_b_point": [
+20.25,
+4.5,
+3.5
+]
+},
+{
+"batch": 21,
+"shot": "SafariZone_Northwest_03",
+"kind": "hole",
+"box": [
+782,
+14,
+856,
+29
+],
+"px": 471,
+"sample_box": [
+782,
+14,
+856,
+29
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 2099,
+"new_empty": 2099,
+"old_width": 0.5916,
+"new_width": 0.5916,
+"new_a": "26_0.page0 cell 20,4",
+"new_b": "belt (far ground ring) at home-map cell 20,4",
+"new_a_point": [
+20.5,
+4.5,
+4.5
+],
+"new_b_point": [
+21.0,
+4.8,
+4.4
+]
+},
+{
+"batch": 22,
+"shot": "SafariZone_Southeast_03",
+"kind": "hole",
+"box": [
+1801,
+194,
+1807,
+200
+],
+"px": 19,
+"sample_box": [
+1801,
+194,
+1807,
+200
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 154,
+"new_empty": 154,
+"old_width": 0.3809,
+"new_width": 0.3806,
+"new_a": "belt (far ground ring) at home-map cell 46,4",
+"new_b": "belt (far ground ring) at home-map cell 47,5",
+"new_a_point": [
+46.778,
+0.299,
+5.077
+],
+"new_b_point": [
+47.0,
+0.0,
+5.0
+]
+},
+{
+"batch": 22,
+"shot": "SafariZone_Southeast_03",
+"kind": "hole",
+"box": [
+1723,
+196,
+1728,
+200
+],
+"px": 16,
+"sample_box": [
+1723,
+196,
+1728,
+200
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 96,
+"new_empty": 96,
+"old_width": 0.2117,
+"new_width": 0.2122,
+"new_a": "belt (far ground ring) at home-map cell 44,4",
+"new_b": "belt (far ground ring) at home-map cell 44,5",
+"new_a_point": [
+44.0,
+0.207,
+4.955
+],
+"new_b_point": [
+44.0,
+0.0,
+5.0
+]
+},
+{
+"batch": 22,
+"shot": "SafariZone_Southeast_03",
+"kind": "hole",
+"box": [
+1880,
+196,
+1885,
+199
+],
+"px": 15,
+"sample_box": [
+1880,
+196,
+1885,
+199
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 96,
+"new_empty": 96,
+"old_width": 0.4017,
+"new_width": 0.4013,
+"new_a": "belt (far ground ring) at home-map cell 48,4",
+"new_b": "belt (far ground ring) at home-map cell 49,5",
+"new_a_point": [
+48.762,
+0.314,
+5.077
+],
+"new_b_point": [
+49.0,
+0.0,
+5.0
+]
+},
+{
+"batch": 22,
+"shot": "SafariZone_Southeast_03",
+"kind": "hole",
+"box": [
+1644,
+198,
+1650,
+200
+],
+"px": 9,
+"sample_box": [
+1644,
+198,
+1650,
+200
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 56,
+"new_empty": 56,
+"old_width": 0.107,
+"new_width": 0.1074,
+"new_a": "belt (far ground ring) at home-map cell 42,5",
+"new_b": "belt (far ground ring) at home-map cell 42,4",
+"new_a_point": [
+42.0,
+0.0,
+5.0
+],
+"new_b_point": [
+42.0,
+0.107,
+4.988
+]
+},
+{
+"batch": 22,
+"shot": "SouthernIsland_Interior_00",
+"kind": "hole",
+"box": [
+619,
+348,
+637,
+362
+],
+"px": 131,
+"sample_box": [
+619,
+348,
+637,
+362
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 588,
+"new_empty": 588,
+"old_width": 0.7661,
+"new_width": 0.7661,
+"new_a": "26_10.trees cell 5,1",
+"new_b": "26_10.trees cell 6,0",
+"new_a_point": [
+6.0,
+1.254,
+1.214
+],
+"new_b_point": [
+6.0,
+0.762,
+0.627
+]
+},
+{
+"batch": 22,
+"shot": "SouthernIsland_Interior_00",
+"kind": "hole",
+"box": [
+1329,
+348,
+1346,
+362
+],
+"px": 124,
+"sample_box": [
+1329,
+348,
+1346,
+362
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 540,
+"new_empty": 540,
+"old_width": null,
+"new_width": null,
+"new_a": null,
+"new_b": null,
+"new_a_point": null,
+"new_b_point": null
+},
+{
+"batch": 22,
+"shot": "SouthernIsland_Interior_00",
+"kind": "hole",
+"box": [
+440,
+348,
+454,
+359
+],
+"px": 80,
+"sample_box": [
+440,
+348,
+454,
+359
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 369,
+"new_empty": 369,
+"old_width": null,
+"new_width": null,
+"new_a": null,
+"new_b": null,
+"new_a_point": null,
+"new_b_point": null
+},
+{
+"batch": 22,
+"shot": "SouthernIsland_Interior_00",
+"kind": "hole",
+"box": [
+1512,
+348,
+1524,
+358
+],
+"px": 60,
+"sample_box": [
+1512,
+348,
+1524,
+358
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 324,
+"new_empty": 324,
+"old_width": null,
+"new_width": null,
+"new_a": null,
+"new_b": null,
+"new_a_point": null,
+"new_b_point": null
+},
+{
+"batch": 22,
+"shot": "SouthernIsland_Interior_01",
+"kind": "hole",
+"box": [
+673,
+165,
+680,
+168
+],
+"px": 15,
+"sample_box": [
+673,
+165,
+680,
+168
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 75,
+"new_empty": 75,
+"old_width": 1.736,
+"new_width": 1.736,
+"new_a": "26_10.trees cell 5,1",
+"new_b": "belt (far ground ring) at home-map cell 5,-1",
+"new_a_point": [
+5.589,
+1.116,
+1.33
+],
+"new_b_point": [
+5.589,
+0.0,
+0.0
+]
+},
+{
+"batch": 22,
+"shot": "SouthernIsland_Interior_01",
+"kind": "hole",
+"box": [
+1279,
+165,
+1285,
+168
+],
+"px": 12,
+"sample_box": [
+1279,
+165,
+1285,
+168
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 62,
+"new_empty": 62,
+"old_width": 1.736,
+"new_width": 1.736,
+"new_a": "26_10.trees cell 22,1",
+"new_b": "belt (far ground ring) at home-map cell 22,-1",
+"new_a_point": [
+22.411,
+1.116,
+1.33
+],
+"new_b_point": [
+22.411,
+0.0,
+0.0
+]
+},
+{
+"batch": 22,
+"shot": "SouthernIsland_Interior_01",
+"kind": "hole",
+"box": [
+1433,
+165,
+1436,
+167
+],
+"px": 4,
+"sample_box": [
+1433,
+165,
+1436,
+167
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 27,
+"new_empty": 27,
+"old_width": 1.736,
+"new_width": 1.736,
+"new_a": "26_10.trees cell 26,1",
+"new_b": "belt (far ground ring) at home-map cell 26,-1",
+"new_a_point": [
+26.0,
+1.116,
+1.33
+],
+"new_b_point": [
+26.0,
+0.0,
+0.0
+]
+},
+{
+"batch": 22,
+"shot": "SouthernIsland_Interior_01",
+"kind": "hole",
+"box": [
+522,
+165,
+525,
+167
+],
+"px": 4,
+"sample_box": [
+522,
+165,
+525,
+167
+],
+"old_verdict": "empty",
+"new_verdict": "empty",
+"old_empty": 30,
+"new_empty": 30,
+"old_width": 1.736,
+"new_width": 1.736,
+"new_a": "26_10.trees cell 1,1",
+"new_b": "belt (far ground ring) at home-map cell 1,-1",
+"new_a_point": [
+1.589,
+1.116,
+1.33
+],
+"new_b_point": [
+1.589,
+0.0,
+0.0
+]
+}
+]

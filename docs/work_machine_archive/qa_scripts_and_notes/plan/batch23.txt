@@ -1,0 +1,480 @@
+warp 26 14 13 14
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_OutsideEast_00.png
+objcount BattleFrontier_OutsideEast_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_OutsideEast_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 14 55 6
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_OutsideEast_01.png
+objcount BattleFrontier_OutsideEast_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_OutsideEast_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 14 15 21
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_OutsideEast_02.png
+objcount BattleFrontier_OutsideEast_02
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_OutsideEast_02.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 14 55 21
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_OutsideEast_03.png
+objcount BattleFrontier_OutsideEast_03
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_OutsideEast_03.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 14 14 35
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_OutsideEast_04.png
+objcount BattleFrontier_OutsideEast_04
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_OutsideEast_04.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 14 56 35
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_OutsideEast_05.png
+objcount BattleFrontier_OutsideEast_05
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_OutsideEast_05.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 14 16 50
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_OutsideEast_06.png
+objcount BattleFrontier_OutsideEast_06
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_OutsideEast_06.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 14 56 50
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_OutsideEast_07.png
+objcount BattleFrontier_OutsideEast_07
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_OutsideEast_07.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 14 15 65
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_OutsideEast_08.png
+objcount BattleFrontier_OutsideEast_08
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_OutsideEast_08.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 14 56 62
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_OutsideEast_09.png
+objcount BattleFrontier_OutsideEast_09
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_OutsideEast_09.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 15 10 7
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_BattleTowerMultiPartnerRoom_00.png
+objcount BattleFrontier_BattleTowerMultiPartnerRoom_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_BattleTowerMultiPartnerRoom_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 16 8 2
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_BattleTowerMultiCorridor_00.png
+objcount BattleFrontier_BattleTowerMultiCorridor_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_BattleTowerMultiCorridor_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 17 5 4
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_BattleTowerMultiBattleRoom_00.png
+objcount BattleFrontier_BattleTowerMultiBattleRoom_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_BattleTowerMultiBattleRoom_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 18 11 7
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_BattleDomeLobby_00.png
+objcount BattleFrontier_BattleDomeLobby_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_BattleDomeLobby_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 18 10 9
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_BattleDomeLobby_01.png
+objcount BattleFrontier_BattleDomeLobby_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_BattleDomeLobby_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 19 15 3
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_BattleDomeCorridor_00.png
+objcount BattleFrontier_BattleDomeCorridor_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_BattleDomeCorridor_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 19 32 3
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_BattleDomeCorridor_01.png
+objcount BattleFrontier_BattleDomeCorridor_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_BattleDomeCorridor_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 20 4 4
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_BattleDomePreBattleRoom_00.png
+objcount BattleFrontier_BattleDomePreBattleRoom_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_BattleDomePreBattleRoom_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 21 10 5
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_BattleDomeBattleRoom_00.png
+objcount BattleFrontier_BattleDomeBattleRoom_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_BattleDomeBattleRoom_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 22 12 6
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_BattlePalaceLobby_00.png
+objcount BattleFrontier_BattlePalaceLobby_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_BattlePalaceLobby_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 23 8 7
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_BattlePalaceCorridor_00.png
+objcount BattleFrontier_BattlePalaceCorridor_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_BattlePalaceCorridor_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 24 7 7
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_BattlePalaceBattleRoom_00.png
+objcount BattleFrontier_BattlePalaceBattleRoom_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_BattlePalaceBattleRoom_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 25 7 7
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_BattlePyramidLobby_00.png
+objcount BattleFrontier_BattlePyramidLobby_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_BattlePyramidLobby_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 25 7 10
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_BattlePyramidLobby_01.png
+objcount BattleFrontier_BattlePyramidLobby_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_BattlePyramidLobby_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 26 4 4
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_BattlePyramidFloor_00.png
+objcount BattleFrontier_BattlePyramidFloor_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_BattlePyramidFloor_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 27 16 7
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_BattlePyramidTop_00.png
+objcount BattleFrontier_BattlePyramidTop_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_BattlePyramidTop_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 27 18 7
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_BattlePyramidTop_01.png
+objcount BattleFrontier_BattlePyramidTop_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_BattlePyramidTop_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 27 15 15
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_BattlePyramidTop_02.png
+objcount BattleFrontier_BattlePyramidTop_02
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_BattlePyramidTop_02.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 27 18 15
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_BattlePyramidTop_03.png
+objcount BattleFrontier_BattlePyramidTop_03
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_BattlePyramidTop_03.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 28 8 8
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_BattleArenaLobby_00.png
+objcount BattleFrontier_BattleArenaLobby_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_BattleArenaLobby_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 29 12 4
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_BattleArenaCorridor_00.png
+objcount BattleFrontier_BattleArenaCorridor_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_BattleArenaCorridor_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 30 8 5
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_BattleArenaBattleRoom_00.png
+objcount BattleFrontier_BattleArenaBattleRoom_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_BattleArenaBattleRoom_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 31 9 6
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_BattleFactoryLobby_00.png
+objcount BattleFrontier_BattleFactoryLobby_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_BattleFactoryLobby_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 32 8 7
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_BattleFactoryPreBattleRoom_00.png
+objcount BattleFrontier_BattleFactoryPreBattleRoom_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_BattleFactoryPreBattleRoom_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 33 6 6
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_BattleFactoryBattleRoom_00.png
+objcount BattleFrontier_BattleFactoryBattleRoom_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_BattleFactoryBattleRoom_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 34 5 6
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_BattlePikeLobby_00.png
+objcount BattleFrontier_BattlePikeLobby_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_BattlePikeLobby_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 35 7 4
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_BattlePikeCorridor_00.png
+objcount BattleFrontier_BattlePikeCorridor_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_BattlePikeCorridor_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 36 6 5
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_BattlePikeThreePathRoom_00.png
+objcount BattleFrontier_BattlePikeThreePathRoom_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_BattlePikeThreePathRoom_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 37 4 4
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_BattlePikeRoomNormal_00.png
+objcount BattleFrontier_BattlePikeRoomNormal_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_BattlePikeRoomNormal_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 38 2 4
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_BattlePikeRoomFinal_00.png
+objcount BattleFrontier_BattlePikeRoomFinal_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_BattlePikeRoomFinal_00.gap.png
+wait 40
+fxkey 7
+wait 20

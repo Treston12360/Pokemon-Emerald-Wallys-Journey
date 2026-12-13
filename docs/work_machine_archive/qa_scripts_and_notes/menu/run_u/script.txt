@@ -1,0 +1,34 @@
+wait 200
+press A 3
+wait 120
+press A 3
+wait 120
+press A 3
+wait 200
+press A 3
+wait 300
+press A 3
+wait 560
+wait 30
+press A 4
+wait 30
+press START 4
+wait 30
+winshot shots/b_menu_ws1.png
+press B 4
+wait 40
+set widescreen 0
+wait 60
+winshot shots/c_ws0.png
+press START 4
+wait 5
+winshot shots/d1.png
+wait 20
+winshot shots/d2.png
+wait 40
+winshot shots/d3.png
+press B 4
+wait 40
+winshot shots/e_closed.png
+wait 60
+quit

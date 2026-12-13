@@ -1,0 +1,44 @@
+{
+"Route116_00": {
+"magenta": 6338,
+"edge_magenta": 6335,
+"holes": [
+[
+1,
+835,
+154,
+836,
+155
+]
+],
+"hole_count": 1,
+"hole_px": 1,
+"edge_areas": [
+[
+6335,
+339,
+0,
+501,
+293
+]
+],
+"version": 3
+},
+"Route116_03": {
+"magenta": 4148,
+"edge_magenta": 4145,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+4145,
+387,
+0,
+501,
+205
+]
+],
+"version": 3
+}
+}

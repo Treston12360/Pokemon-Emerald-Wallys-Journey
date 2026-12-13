@@ -1,0 +1,101 @@
+wait 200
+press A 3
+wait 120
+press A 3
+wait 120
+press A 3
+wait 200
+press A 3
+wait 300
+press A 3
+wait 560
+warp 0 8 14 72
+waitfor free 1500
+wait 240
+winshot shots/EverGrandeCity_10.png
+wait 40
+fxkey 7
+wait 8
+winshot shots/EverGrandeCity_10.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 29 24 20
+waitfor free 1500
+wait 240
+winshot shots/Route114_03.png
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route114_03.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 33 39 7
+waitfor free 1500
+wait 240
+winshot shots/Route118_01.png
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route118_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 8 13 9
+waitfor free 1500
+wait 240
+winshot shots/GraniteCave_B1F_00.png
+wait 40
+fxkey 7
+wait 8
+winshot shots/GraniteCave_B1F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 10 7 7
+waitfor free 1500
+wait 240
+winshot shots/GraniteCave_StevensRoom_00.png
+wait 40
+fxkey 7
+wait 8
+winshot shots/GraniteCave_StevensRoom_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 11 32 7
+waitfor free 1500
+wait 240
+winshot shots/PetalburgWoods_01.png
+wait 40
+fxkey 7
+wait 8
+winshot shots/PetalburgWoods_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 14 18 7
+waitfor free 1500
+wait 240
+winshot shots/FieryPath_00.png
+wait 40
+fxkey 7
+wait 8
+winshot shots/FieryPath_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 15 11 11
+waitfor free 1500
+wait 240
+winshot shots/MtPyre_1F_01.png
+wait 40
+fxkey 7
+wait 8
+winshot shots/MtPyre_1F_01.gap.png
+wait 40
+fxkey 7
+wait 20
+wait 60
+quit

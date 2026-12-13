@@ -1,0 +1,68 @@
+wait 200
+press A 3
+wait 120
+press A 3
+wait 120
+press A 3
+wait 200
+press A 3
+wait 300
+press A 3
+wait 560
+warp 24 63 4 3
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/AbandonedShip_CaptainsOffice_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 24 0 14 21
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/MeteorFalls_1F_1R_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 0 55 18 33
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/Underwater_Route105_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 24 86 20 21
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/MagmaHideout_1F_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 24 43 30 22
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/VictoryRoad_1F_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+wait 60
+quit

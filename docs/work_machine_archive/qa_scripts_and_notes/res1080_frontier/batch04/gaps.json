@@ -1,0 +1,43 @@
+{
+"BattleFrontier_BattleDomeCorridor_00": {
+"magenta": 1437902,
+"edge_magenta": 1437695,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+1437695,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"BattleFrontier_BattleDomeCorridor_01": {
+"magenta": 1215250,
+"edge_magenta": 1215105,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+811774,
+0,
+0,
+1920,
+454
+],
+[
+403331,
+0,
+869,
+1920,
+1080
+]
+],
+"version": 3
+}
+}

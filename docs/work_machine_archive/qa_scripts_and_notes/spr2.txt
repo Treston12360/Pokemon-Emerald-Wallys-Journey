@@ -1,0 +1,15 @@
+warp 24 78 24 20
+waitfor free 1500
+wait 300
+qastill 1
+wait 4
+winshot shots/near.png
+wait 20
+qacam 150 40 0
+wait 30
+winshot shots/far.png
+wait 20
+qacam 210 40 0
+wait 30
+winshot shots/far2.png
+wait 20

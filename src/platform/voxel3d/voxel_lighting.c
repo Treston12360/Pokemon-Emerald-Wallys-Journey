@@ -996,6 +996,29 @@ bool VoxelLighting_Warm(int x0, int z0, int x1, int z1, unsigned *cursor, unsign
     return true;
 }
 
+/* Project QA (Brennan 2026-12-03, review part 3, red boxes on Route 121's, Safari Zone's stairs: "fix shadow on all
+ * stairs in the area"): a flight cut back into its ledge (POL-51) lies in a slot, its sides the ledge's rock - at most
+ * hours the slot's walls cast the sun's shadow down it and, its risers turned from the sun, the steps came out a dark
+ * pit. A point on the steps or the ground cut back for them (VoxelRelief_InNotch) is lit as the open ground round
+ * them: in the sun, no contact shade, its upright faces as bright as its treads. WJPC_STAIRS_SHADOWED=1: as before. */
+static bool NotchAt(float x, float z)
+{
+    static int sOff = -1;
+    if (sOff < 0)
+        sOff = getenv("WJPC_STAIRS_SHADOWED") != NULL;
+    if (sOff)
+        return false;
+    const int tx = Tile(x);
+    const float zs = Standing(x, z);
+    for (int k = 0; k < 3; ++k)
+    {
+        const VoxelMapInstance *inst = VoxelWorld_GetInstanceAt(tx, Tile(zs) - k);
+        if (inst != NULL && VoxelRelief_InNotch(inst, tx, Tile(zs) - k))
+            return true;
+    }
+    return false;
+}
+
 /* Small contact AO at the bases of solid neighbours; leave roof/crown art
  * alone. Ambient light keeps the original pixel art legible in shadow. */
 static float Contact(float x, float y, float z)
@@ -1050,6 +1073,12 @@ static LightSample *FindSample(float x, float y, float z)
     }
     sample->contact = Contact(x, y, z);
     sample->rayCast = false;
+    if (NotchAt(x, z))
+    {
+        sample->contact = 1.0f;
+        sample->lit = true;
+        sample->rayCast = true;
+    }
     sample->x = x;
     sample->y = y;
     sample->z = z;
@@ -1406,7 +1435,9 @@ void VoxelLighting_LatticeShades(VoxelBuilder *builder, const VoxelVertex *latti
         float face = lattice[k].shade, px, py, pz;
 
         WorldPoint(builder, &lattice[k], &px, &py, &pz);
-        if (face <= sAmbient + 0.001f)
+        if (NotchAt(px, pz))
+            shade[k] = 1.0f;
+        else if (face <= sAmbient + 0.001f)
             shade[k] = sAmbient * CachedContact(px, py, pz);
         else
         {
@@ -1572,14 +1603,33 @@ float VoxelLighting_ModelShade(const VoxelVertex *a, const VoxelVertex *b,
     float vx = c->x - a->x, vy = c->y - a->y, vz = c->z - a->z;
     float nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
     bool flip;
+    /*
+     * Project QA (Brennan's Hoenn 3D review 2026-12-03, Mt Pyre's new 3D gravestones: their tops came out black):
+     * the side a face's shade names is read off the shade the model was made with (0.80 west, 0.72 east, 0.66 back,
+     * 0.90 wound, anything else drawn), which buildings.bin keeps whatever the lighting. Under Gamma's lighting
+     * VOXEL_FACE_SHADE turns every one of those numbers into 1, so a drawn face (1) was read as wound (its winding
+     * decides) and the sides as drawn: a drawn top wound downwards took no sun and stood black. The raw numbers now.
+     * WJPC_MODEL_SIDES_OLD=1: as before.
+     */
+    static int sSidesOld = -1;
+    float west = 0.80f, east = 0.72f, back = 0.66f, wound = 0.90f;
 
-    if (fabsf(drawnShade - MODEL_SHADE_WOUND) < 0.02f)
+    if (sSidesOld < 0)
+        sSidesOld = getenv("WJPC_MODEL_SIDES_OLD") != NULL;
+    if (sSidesOld)
+    {
+        west = MODEL_SHADE_WEST;
+        east = MODEL_SHADE_EAST;
+        back = MODEL_SHADE_BACK;
+        wound = MODEL_SHADE_WOUND;
+    }
+    if (fabsf(drawnShade - wound) < 0.02f)
         flip = false;
-    else if (fabsf(drawnShade - MODEL_SHADE_WEST) < 0.02f)
+    else if (fabsf(drawnShade - west) < 0.02f)
         flip = nx > 0.0f;
-    else if (fabsf(drawnShade - MODEL_SHADE_EAST) < 0.02f)
+    else if (fabsf(drawnShade - east) < 0.02f)
         flip = nx < 0.0f;
-    else if (fabsf(drawnShade - MODEL_SHADE_BACK) < 0.02f)
+    else if (fabsf(drawnShade - back) < 0.02f)
         flip = ny + nz > 0.0f;
     else
         flip = ny + nz < 0.0f; /* drawn: it faces the GBA's view */

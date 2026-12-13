@@ -1,0 +1,25 @@
+warp 0 28 6 9
+waitfor free 20000
+wait 300
+winshot shots/r113_x06.png
+wait 400
+warp 0 28 21 9
+waitfor free 20000
+wait 300
+winshot shots/r113_x21.png
+wait 400
+warp 0 28 50 9
+waitfor free 20000
+wait 300
+winshot shots/r113_x50.png
+wait 400
+warp 0 28 75 9
+waitfor free 20000
+wait 300
+winshot shots/r113_x75.png
+wait 400
+warp 0 28 92 9
+waitfor free 20000
+wait 300
+winshot shots/r113_x92.png
+wait 400

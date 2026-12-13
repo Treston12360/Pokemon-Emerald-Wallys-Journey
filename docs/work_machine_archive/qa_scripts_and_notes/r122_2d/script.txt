@@ -1,0 +1,21 @@
+wait 200
+press A 3
+wait 120
+press A 3
+wait 120
+press A 3
+wait 200
+press A 3
+wait 300
+press A 3
+wait 560
+warp 0 37 22 31
+waitfor free 1500
+wait 240
+winshot shots/a_r122.png
+warp 24 21 10 44
+waitfor free 1500
+wait 120
+winshot shots/a_pyreent.png
+wait 60
+quit

@@ -1,0 +1,1511 @@
+{
+"batch": 22,
+"version_1080": [
+3
+],
+"pictures_1440": 33,
+"pictures_1080": 33,
+"only_1440": [],
+"only_1080": [],
+"new": [
+{
+"shot": "BattleFrontier_OutsideWest_08",
+"kind": "hole",
+"box": [
+1641,
+22,
+1648,
+38
+],
+"gap_px": 53,
+"home": "26_4",
+"samples": [
+{
+"box": [
+1641,
+22,
+1648,
+38
+],
+"samples_per_px": 1,
+"empty_samples": 63,
+"empty_pixels": 63,
+"box_pixels": 136,
+"verdict": "empty",
+"touches_window_edge": false,
+"comp_samples": 69,
+"centre_px": [
+1642.5,
+25.5
+],
+"border": [
+{
+"source": "26_4.page0",
+"kind": "ground",
+"samples": 58,
+"cells": [
+"22,43",
+"23,35",
+"23,36",
+"23,41",
+"23,42"
+],
+"heights": [
+-3.13,
+-3.12,
+-0.33,
+0.0,
+0.04,
+0.33,
+0.67
+]
+},
+{
+"source": "26_4.page1",
+"kind": "ground",
+"samples": 2,
+"cells": [
+"23,41"
+],
+"heights": [
+0.0
+]
+}
+],
+"gap": {
+"width": 6.8683,
+"width_512": 3516.6,
+"a": {
+"source": "26_4.page0",
+"map": "26_4",
+"layer": "page0",
+"tri": 25487,
+"kind": "ground",
+"where": "26_4.page0 cell 23,42",
+"cell": [
+23.17,
+42.33
+],
+"height": 0.0
+},
+"b": {
+"source": "26_4.page0",
+"map": "26_4",
+"layer": "page0",
+"tri": 21404,
+"kind": "ground",
+"where": "26_4.page0 cell 23,35",
+"cell": [
+23.71,
+35.16
+],
+"height": -3.133
+},
+"a_open": true,
+"b_open": true,
+"a_point": [
+23.0,
+0.0,
+42.0
+],
+"b_point": [
+24.125,
+-3.133,
+35.992
+],
+"across_line_of_sight": 8.0054,
+"dy": -3.1328,
+"a_point_home": [
+23.0,
+0.0,
+42.0
+],
+"b_point_home": [
+24.125,
+-3.133,
+35.992
+]
+},
+"los_point_home": [
+22.966,
+-0.013,
+42.306
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 63 of the 136 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_4.page0 (ground, cells 22,43 23,35 23,36 23,41 23,42, height -3.13/-3.12/-0.33/0); 26_4.page1 (ground, cells 23,41, height 0). The gap is inside map 26_4, between its ground and its ground: 26_4.page0 cell 23,42 (ground, triangle 25487) and 26_4.page0 cell 23,35 (ground, triangle 21404). Their nearest open edges are 6.868 tiles apart (3517/512 tile; height difference -3.133), at [23.0, 0.0, 42.0] and [24.125, -3.133, 35.992] (home-map cells x, height, z); across the line of sight through the hole the opening is 8.005 tiles (128.1 texture pixels).",
+"crop": "/home/claude/qa/geom/crops/res1440/b22_BattleFrontier_OutsideWest_08_hole_1641_22.png",
+"batch": 22,
+"at_1080": {
+"px": 1231.9,
+"py": 19.1,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1229,
+15,
+1237,
+30
+],
+"game": {
+"sub": 2,
+"empty_samples": 151,
+"samples": 576,
+"pixels_half_empty": 42
+},
+"fine": {
+"sub": 6,
+"empty_samples": 1376,
+"samples": 5184,
+"pixels_half_empty": 39
+}
+}
+},
+{
+"shot": "SouthernIsland_Exterior_03",
+"kind": "hole",
+"box": [
+636,
+266,
+637,
+270
+],
+"gap_px": 4,
+"home": "26_9",
+"samples": [
+{
+"box": [
+636,
+266,
+637,
+270
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 10,
+"verdict": "empty",
+"touches_window_edge": false,
+"comp_samples": 17,
+"centre_px": [
+639.5,
+268.5
+],
+"border": [
+{
+"source": "26_9.trees",
+"kind": "tree card",
+"samples": 17,
+"cells": [
+"5,14",
+"6,15"
+],
+"heights": [
+3.41,
+3.92
+]
+},
+{
+"source": "26_9.page0",
+"kind": "ground",
+"samples": 5,
+"cells": [
+"6,14"
+],
+"heights": [
+3.58
+]
+}
+],
+"gap": null,
+"los_point_home": [
+5.983,
+3.839,
+15.042
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 10 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_9.trees (tree card, cells 5,14 6,15, height 3.41/3.92); 26_9.page0 (ground, cells 6,14, height 3.58).",
+"crop": "/home/claude/qa/geom/crops/res1440/b22_SouthernIsland_Exterior_03_hole_636_266.png",
+"batch": 22,
+"at_1080": {
+"px": 479.6,
+"py": 201.4,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+476,
+198,
+479,
+204
+],
+"game": {
+"sub": 2,
+"empty_samples": 30,
+"samples": 112,
+"pixels_half_empty": 10
+},
+"fine": {
+"sub": 6,
+"empty_samples": 252,
+"samples": 1008,
+"pixels_half_empty": 6
+}
+}
+},
+{
+"shot": "SouthernIsland_Exterior_03",
+"kind": "hole",
+"box": [
+640,
+269,
+642,
+270
+],
+"gap_px": 2,
+"home": "26_9",
+"samples": [
+{
+"box": [
+640,
+269,
+642,
+270
+],
+"samples_per_px": 1,
+"empty_samples": 2,
+"empty_pixels": 2,
+"box_pixels": 6,
+"verdict": "empty",
+"touches_window_edge": false,
+"comp_samples": 17,
+"centre_px": [
+639.5,
+268.5
+],
+"border": [
+{
+"source": "26_9.trees",
+"kind": "tree card",
+"samples": 17,
+"cells": [
+"5,14",
+"6,15"
+],
+"heights": [
+3.41,
+3.92
+]
+},
+{
+"source": "26_9.page0",
+"kind": "ground",
+"samples": 5,
+"cells": [
+"6,14"
+],
+"heights": [
+3.58
+]
+}
+],
+"gap": null,
+"los_point_home": [
+5.983,
+3.839,
+15.042
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 2 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_9.trees (tree card, cells 5,14 6,15, height 3.41/3.92); 26_9.page0 (ground, cells 6,14, height 3.58).",
+"crop": "/home/claude/qa/geom/crops/res1440/b22_SouthernIsland_Exterior_03_hole_640_269.png",
+"batch": 22,
+"at_1080": {
+"px": 479.6,
+"py": 201.4,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+479,
+200,
+483,
+204
+],
+"game": {
+"sub": 2,
+"empty_samples": 20,
+"samples": 100,
+"pixels_half_empty": 6
+},
+"fine": {
+"sub": 6,
+"empty_samples": 190,
+"samples": 900,
+"pixels_half_empty": 6
+}
+}
+},
+{
+"shot": "SouthernIsland_Exterior_03",
+"kind": "hole",
+"box": [
+1625,
+300,
+1626,
+301
+],
+"gap_px": 1,
+"home": "26_9",
+"samples": [
+{
+"box": [
+1625,
+300,
+1626,
+301
+],
+"samples_per_px": 1,
+"empty_samples": 1,
+"empty_pixels": 1,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": false,
+"comp_samples": 8,
+"centre_px": [
+1624.5,
+297.5
+],
+"border": [
+{
+"source": "26_9.trees",
+"kind": "tree card",
+"samples": 12,
+"cells": [
+"22,16"
+],
+"heights": [
+3.41
+]
+},
+{
+"source": "26_9.page0",
+"kind": "ground",
+"samples": 4,
+"cells": [
+"22,15"
+],
+"heights": [
+3.58
+]
+}
+],
+"gap": null,
+"los_point_home": [
+22.081,
+3.727,
+15.794
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 1 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_9.trees (tree card, cells 22,16, height 3.41); 26_9.page0 (ground, cells 22,15, height 3.58).",
+"crop": "/home/claude/qa/geom/crops/res1440/b22_SouthernIsland_Exterior_03_hole_1625_300.png",
+"batch": 22,
+"at_1080": {
+"px": 1218.4,
+"py": 223.1,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1217,
+224,
+1221,
+227
+],
+"game": {
+"sub": 2,
+"empty_samples": 9,
+"samples": 80,
+"pixels_half_empty": 3
+},
+"fine": {
+"sub": 6,
+"empty_samples": 70,
+"samples": 720,
+"pixels_half_empty": 1
+}
+}
+},
+{
+"shot": "SouthernIsland_Exterior_03",
+"kind": "hole",
+"box": [
+1624,
+296,
+1625,
+297
+],
+"gap_px": 1,
+"home": "26_9",
+"samples": [
+{
+"box": [
+1624,
+296,
+1625,
+297
+],
+"samples_per_px": 1,
+"empty_samples": 2,
+"empty_pixels": 2,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": false,
+"comp_samples": 8,
+"centre_px": [
+1624.5,
+297.5
+],
+"border": [
+{
+"source": "26_9.trees",
+"kind": "tree card",
+"samples": 12,
+"cells": [
+"22,16"
+],
+"heights": [
+3.41
+]
+},
+{
+"source": "26_9.page0",
+"kind": "ground",
+"samples": 4,
+"cells": [
+"22,15"
+],
+"heights": [
+3.58
+]
+}
+],
+"gap": null,
+"los_point_home": [
+22.081,
+3.727,
+15.794
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_9.trees (tree card, cells 22,16, height 3.41); 26_9.page0 (ground, cells 22,15, height 3.58).",
+"crop": "/home/claude/qa/geom/crops/res1440/b22_SouthernIsland_Exterior_03_hole_1624_296.png",
+"batch": 22,
+"at_1080": {
+"px": 1218.4,
+"py": 223.1,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1217,
+221,
+1220,
+224
+],
+"game": {
+"sub": 2,
+"empty_samples": 15,
+"samples": 64,
+"pixels_half_empty": 5
+},
+"fine": {
+"sub": 6,
+"empty_samples": 120,
+"samples": 576,
+"pixels_half_empty": 2
+}
+}
+},
+{
+"shot": "SouthernIsland_Exterior_03",
+"kind": "hole",
+"box": [
+698,
+266,
+699,
+267
+],
+"gap_px": 1,
+"home": "26_9",
+"samples": [
+{
+"box": [
+698,
+266,
+699,
+267
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": false,
+"comp_samples": 16,
+"centre_px": [
+700.5,
+268.5
+],
+"border": [
+{
+"source": "26_9.trees",
+"kind": "tree card",
+"samples": 14,
+"cells": [
+"6,14"
+],
+"heights": [
+3.92
+]
+},
+{
+"source": "26_9.page0",
+"kind": "ground",
+"samples": 5,
+"cells": [
+"7,15"
+],
+"heights": [
+3.67
+]
+}
+],
+"gap": null,
+"los_point_home": [
+6.985,
+3.839,
+15.042
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_9.trees (tree card, cells 6,14, height 3.92); 26_9.page0 (ground, cells 7,15, height 3.67).",
+"crop": "/home/claude/qa/geom/crops/res1440/b22_SouthernIsland_Exterior_03_hole_698_266.png",
+"batch": 22,
+"at_1080": {
+"px": 525.4,
+"py": 201.4,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+522,
+198,
+526,
+202
+],
+"game": {
+"sub": 2,
+"empty_samples": 39,
+"samples": 100,
+"pixels_half_empty": 13
+},
+"fine": {
+"sub": 6,
+"empty_samples": 360,
+"samples": 900,
+"pixels_half_empty": 10
+}
+}
+},
+{
+"shot": "SouthernIsland_Exterior_03",
+"kind": "hole",
+"box": [
+640,
+266,
+641,
+267
+],
+"gap_px": 1,
+"home": "26_9",
+"samples": [
+{
+"box": [
+640,
+266,
+641,
+267
+],
+"samples_per_px": 1,
+"empty_samples": 2,
+"empty_pixels": 2,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": false,
+"comp_samples": 17,
+"centre_px": [
+639.5,
+268.5
+],
+"border": [
+{
+"source": "26_9.trees",
+"kind": "tree card",
+"samples": 17,
+"cells": [
+"5,14",
+"6,15"
+],
+"heights": [
+3.41,
+3.92
+]
+},
+{
+"source": "26_9.page0",
+"kind": "ground",
+"samples": 5,
+"cells": [
+"6,14"
+],
+"heights": [
+3.58
+]
+}
+],
+"gap": null,
+"los_point_home": [
+5.983,
+3.839,
+15.042
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_9.trees (tree card, cells 5,14 6,15, height 3.41/3.92); 26_9.page0 (ground, cells 6,14, height 3.58).",
+"crop": "/home/claude/qa/geom/crops/res1440/b22_SouthernIsland_Exterior_03_hole_640_266.png",
+"batch": 22,
+"at_1080": {
+"px": 479.6,
+"py": 201.4,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+479,
+198,
+482,
+202
+],
+"game": {
+"sub": 2,
+"empty_samples": 23,
+"samples": 80,
+"pixels_half_empty": 7
+},
+"fine": {
+"sub": 6,
+"empty_samples": 210,
+"samples": 720,
+"pixels_half_empty": 6
+}
+}
+}
+],
+"gone": [
+{
+"shot": "BattleFrontier_OutsideWest_06",
+"kind": "hole",
+"box_1080": [
+1673,
+42,
+1675,
+43
+],
+"px_1080": 2,
+"mesh_1080": "covered",
+"text_1080": "The mesh dump covers this spot, even at 64 samples a pixel (tree card, 26_4.trees cell 37,26): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop_1080": "/home/claude/qa/geom/crops/b22_BattleFrontier_OutsideWest_06_hole_1673_42.png"
+},
+{
+"shot": "BattleFrontier_OutsideWest_06",
+"kind": "hole",
+"box_1080": [
+1663,
+42,
+1664,
+43
+],
+"px_1080": 1,
+"mesh_1080": "covered",
+"text_1080": "The mesh dump covers this spot, even at 64 samples a pixel (ground, 26_4.page1 cell 37,26): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop_1080": "/home/claude/qa/geom/crops/b22_BattleFrontier_OutsideWest_06_hole_1663_42.png"
+},
+{
+"shot": "SafariZone_RestHouse_00",
+"kind": "hole",
+"box_1080": [
+470,
+521,
+471,
+522
+],
+"px_1080": 1,
+"mesh_1080": "covered",
+"text_1080": "The mesh dump covers this spot, even at 64 samples a pixel (model, 26_11.models cell 0,6): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop_1080": "/home/claude/qa/geom/crops/b22_SafariZone_RestHouse_00_hole_470_521.png"
+},
+{
+"shot": "SafariZone_RestHouse_00",
+"kind": "hole",
+"box_1080": [
+469,
+524,
+470,
+525
+],
+"px_1080": 1,
+"mesh_1080": "covered",
+"text_1080": "The mesh dump covers this spot, even at 64 samples a pixel (model, 26_11.models cell 0,6): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop_1080": "/home/claude/qa/geom/crops/b22_SafariZone_RestHouse_00_hole_469_524.png"
+},
+{
+"shot": "SafariZone_RestHouse_00",
+"kind": "hole",
+"box_1080": [
+468,
+527,
+469,
+528
+],
+"px_1080": 1,
+"mesh_1080": "covered",
+"text_1080": "The mesh dump covers this spot, even at 64 samples a pixel (model, 26_11.models cell 0,6): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop_1080": "/home/claude/qa/geom/crops/b22_SafariZone_RestHouse_00_hole_468_527.png"
+},
+{
+"shot": "SafariZone_RestHouse_00",
+"kind": "hole",
+"box_1080": [
+467,
+530,
+468,
+531
+],
+"px_1080": 1,
+"mesh_1080": "covered",
+"text_1080": "The mesh dump covers this spot, even at 64 samples a pixel (model, 26_11.models cell 0,6): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop_1080": "/home/claude/qa/geom/crops/b22_SafariZone_RestHouse_00_hole_467_530.png"
+},
+{
+"shot": "SafariZone_RestHouse_00",
+"kind": "hole",
+"box_1080": [
+466,
+533,
+467,
+534
+],
+"px_1080": 1,
+"mesh_1080": "covered",
+"text_1080": "The mesh dump covers this spot, even at 64 samples a pixel (model, 26_11.models cell 0,6): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop_1080": "/home/claude/qa/geom/crops/b22_SafariZone_RestHouse_00_hole_466_533.png"
+},
+{
+"shot": "SafariZone_RestHouse_00",
+"kind": "hole",
+"box_1080": [
+459,
+553,
+460,
+554
+],
+"px_1080": 1,
+"mesh_1080": "covered",
+"text_1080": "The mesh dump covers this spot, even at 64 samples a pixel (model, 26_11.models cell 0,6): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop_1080": "/home/claude/qa/geom/crops/b22_SafariZone_RestHouse_00_hole_459_553.png"
+},
+{
+"shot": "SafariZone_RestHouse_00",
+"kind": "hole",
+"box_1080": [
+458,
+556,
+459,
+557
+],
+"px_1080": 1,
+"mesh_1080": "covered",
+"text_1080": "The mesh dump covers this spot, even at 64 samples a pixel (model, 26_11.models cell 0,6): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop_1080": "/home/claude/qa/geom/crops/b22_SafariZone_RestHouse_00_hole_458_556.png"
+},
+{
+"shot": "SafariZone_RestHouse_00",
+"kind": "hole",
+"box_1080": [
+457,
+559,
+458,
+560
+],
+"px_1080": 1,
+"mesh_1080": "covered",
+"text_1080": "The mesh dump covers this spot, even at 64 samples a pixel (model, 26_11.models cell 0,6): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop_1080": "/home/claude/qa/geom/crops/b22_SafariZone_RestHouse_00_hole_457_559.png"
+},
+{
+"shot": "SafariZone_RestHouse_00",
+"kind": "hole",
+"box_1080": [
+456,
+562,
+457,
+563
+],
+"px_1080": 1,
+"mesh_1080": "covered",
+"text_1080": "The mesh dump covers this spot, even at 64 samples a pixel (model, 26_11.models cell 0,6): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop_1080": "/home/claude/qa/geom/crops/b22_SafariZone_RestHouse_00_hole_456_562.png"
+}
+],
+"matched": [
+{
+"shot": "BattleFrontier_OutsideWest_04",
+"kind": "hole",
+"box": [
+1823,
+913,
+1832,
+947
+],
+"px": 61,
+"px_1080": [
+38
+]
+},
+{
+"shot": "BattleFrontier_OutsideWest_05",
+"kind": "hole",
+"box": [
+541,
+955,
+562,
+958
+],
+"px": 47,
+"px_1080": [
+37
+]
+},
+{
+"shot": "SafariZone_Southeast_03",
+"kind": "hole",
+"box": [
+2401,
+259,
+2409,
+267
+],
+"px": 39,
+"px_1080": [
+19
+]
+},
+{
+"shot": "SafariZone_Southeast_03",
+"kind": "hole",
+"box": [
+2297,
+261,
+2304,
+267
+],
+"px": 33,
+"px_1080": [
+16
+]
+},
+{
+"shot": "SafariZone_Southeast_03",
+"kind": "hole",
+"box": [
+2507,
+262,
+2513,
+265
+],
+"px": 18,
+"px_1080": [
+15
+]
+},
+{
+"shot": "SafariZone_Southeast_03",
+"kind": "hole",
+"box": [
+2193,
+264,
+2199,
+267
+],
+"px": 15,
+"px_1080": [
+9
+]
+},
+{
+"shot": "SouthernIsland_Exterior_02",
+"kind": "hole",
+"box": [
+762,
+273,
+764,
+279
+],
+"px": 10,
+"px_1080": [
+5,
+2,
+1
+]
+},
+{
+"shot": "SouthernIsland_Exterior_02",
+"kind": "hole",
+"box": [
+1622,
+309,
+1625,
+311
+],
+"px": 6,
+"px_1080": [
+2
+]
+},
+{
+"shot": "SouthernIsland_Exterior_02",
+"kind": "hole",
+"box": [
+1560,
+309,
+1563,
+311
+],
+"px": 6,
+"px_1080": [
+3
+]
+},
+{
+"shot": "SouthernIsland_Exterior_02",
+"kind": "hole",
+"box": [
+699,
+278,
+703,
+280
+],
+"px": 5,
+"px_1080": [
+3,
+1
+]
+},
+{
+"shot": "SouthernIsland_Exterior_02",
+"kind": "hole",
+"box": [
+1686,
+309,
+1688,
+311
+],
+"px": 4,
+"px_1080": [
+2
+]
+},
+{
+"shot": "SouthernIsland_Exterior_02",
+"kind": "hole",
+"box": [
+1499,
+309,
+1501,
+311
+],
+"px": 4,
+"px_1080": [
+2
+]
+},
+{
+"shot": "SouthernIsland_Exterior_02",
+"kind": "hole",
+"box": [
+758,
+280,
+760,
+282
+],
+"px": 3,
+"px_1080": [
+5,
+2,
+1
+]
+},
+{
+"shot": "SouthernIsland_Exterior_02",
+"kind": "hole",
+"box": [
+762,
+271,
+763,
+273
+],
+"px": 2,
+"px_1080": [
+5,
+1
+]
+},
+{
+"shot": "SouthernIsland_Exterior_02",
+"kind": "hole",
+"box": [
+758,
+267,
+759,
+269
+],
+"px": 2,
+"px_1080": [
+5
+]
+},
+{
+"shot": "SouthernIsland_Exterior_02",
+"kind": "hole",
+"box": [
+698,
+279,
+699,
+281
+],
+"px": 2,
+"px_1080": [
+3,
+1
+]
+},
+{
+"shot": "SouthernIsland_Exterior_02",
+"kind": "hole",
+"box": [
+1684,
+309,
+1685,
+310
+],
+"px": 1,
+"px_1080": [
+2
+]
+},
+{
+"shot": "SouthernIsland_Exterior_02",
+"kind": "hole",
+"box": [
+764,
+280,
+765,
+281
+],
+"px": 1,
+"px_1080": [
+5,
+2,
+1
+]
+},
+{
+"shot": "SouthernIsland_Exterior_02",
+"kind": "hole",
+"box": [
+763,
+281,
+764,
+282
+],
+"px": 1,
+"px_1080": [
+5,
+2,
+1
+]
+},
+{
+"shot": "SouthernIsland_Exterior_02",
+"kind": "hole",
+"box": [
+703,
+280,
+704,
+281
+],
+"px": 1,
+"px_1080": [
+3,
+1
+]
+},
+{
+"shot": "SouthernIsland_Exterior_02",
+"kind": "hole",
+"box": [
+703,
+278,
+704,
+279
+],
+"px": 1,
+"px_1080": [
+3,
+1
+]
+},
+{
+"shot": "SouthernIsland_Exterior_03",
+"kind": "hole",
+"box": [
+699,
+275,
+702,
+279
+],
+"px": 6,
+"px_1080": [
+2,
+2
+]
+},
+{
+"shot": "SouthernIsland_Exterior_03",
+"kind": "hole",
+"box": [
+1560,
+308,
+1564,
+310
+],
+"px": 5,
+"px_1080": [
+3
+]
+},
+{
+"shot": "SouthernIsland_Exterior_03",
+"kind": "hole",
+"box": [
+1498,
+309,
+1502,
+311
+],
+"px": 5,
+"px_1080": [
+2
+]
+},
+{
+"shot": "SouthernIsland_Exterior_03",
+"kind": "hole",
+"box": [
+641,
+278,
+644,
+280
+],
+"px": 5,
+"px_1080": [
+1,
+1
+]
+},
+{
+"shot": "SouthernIsland_Exterior_03",
+"kind": "hole",
+"box": [
+702,
+277,
+704,
+280
+],
+"px": 4,
+"px_1080": [
+2,
+2
+]
+},
+{
+"shot": "SouthernIsland_Exterior_03",
+"kind": "hole",
+"box": [
+698,
+280,
+701,
+282
+],
+"px": 4,
+"px_1080": [
+2,
+2
+]
+},
+{
+"shot": "SouthernIsland_Exterior_03",
+"kind": "hole",
+"box": [
+1622,
+308,
+1624,
+310
+],
+"px": 3,
+"px_1080": [
+2
+]
+},
+{
+"shot": "SouthernIsland_Exterior_03",
+"kind": "hole",
+"box": [
+1437,
+309,
+1440,
+310
+],
+"px": 3,
+"px_1080": [
+2
+]
+},
+{
+"shot": "SouthernIsland_Exterior_03",
+"kind": "hole",
+"box": [
+636,
+278,
+637,
+279
+],
+"px": 1,
+"px_1080": [
+1,
+1
+]
+},
+{
+"shot": "SouthernIsland_Interior_00",
+"kind": "hole",
+"box": [
+825,
+463,
+850,
+482
+],
+"px": 255,
+"px_1080": [
+131
+]
+},
+{
+"shot": "SouthernIsland_Interior_00",
+"kind": "hole",
+"box": [
+1771,
+464,
+1794,
+482
+],
+"px": 223,
+"px_1080": [
+124
+]
+},
+{
+"shot": "SouthernIsland_Interior_00",
+"kind": "hole",
+"box": [
+587,
+464,
+606,
+479
+],
+"px": 133,
+"px_1080": [
+80
+]
+},
+{
+"shot": "SouthernIsland_Interior_00",
+"kind": "hole",
+"box": [
+2016,
+464,
+2032,
+477
+],
+"px": 99,
+"px_1080": [
+60
+]
+},
+{
+"shot": "SouthernIsland_Interior_00",
+"kind": "hole",
+"box": [
+825,
+490,
+831,
+495
+],
+"px": 26,
+"px_1080": [
+12
+]
+},
+{
+"shot": "SouthernIsland_Interior_00",
+"kind": "hole",
+"box": [
+1790,
+490,
+1794,
+495
+],
+"px": 20,
+"px_1080": [
+9
+]
+},
+{
+"shot": "SouthernIsland_Interior_01",
+"kind": "hole",
+"box": [
+1711,
+230,
+1719,
+243
+],
+"px": 43,
+"px_1080": [
+20,
+12
+]
+},
+{
+"shot": "SouthernIsland_Interior_01",
+"kind": "hole",
+"box": [
+891,
+229,
+900,
+243
+],
+"px": 42,
+"px_1080": [
+27,
+15,
+1
+]
+},
+{
+"shot": "SouthernIsland_Interior_01",
+"kind": "hole",
+"box": [
+1705,
+219,
+1713,
+224
+],
+"px": 29,
+"px_1080": [
+20,
+12
+]
+},
+{
+"shot": "SouthernIsland_Interior_01",
+"kind": "hole",
+"box": [
+897,
+219,
+907,
+225
+],
+"px": 28,
+"px_1080": [
+27,
+15
+]
+},
+{
+"shot": "SouthernIsland_Interior_01",
+"kind": "hole",
+"box": [
+696,
+219,
+701,
+223
+],
+"px": 15,
+"px_1080": [
+4
+]
+},
+{
+"shot": "SouthernIsland_Interior_01",
+"kind": "hole",
+"box": [
+1910,
+220,
+1915,
+223
+],
+"px": 10,
+"px_1080": [
+4
+]
+},
+{
+"shot": "SouthernIsland_Interior_01",
+"kind": "hole",
+"box": [
+689,
+240,
+691,
+242
+],
+"px": 4,
+"px_1080": [
+2,
+2
+]
+},
+{
+"shot": "SouthernIsland_Interior_01",
+"kind": "hole",
+"box": [
+1920,
+241,
+1921,
+242
+],
+"px": 1,
+"px_1080": [
+2
+]
+}
+],
+"notes": [],
+"scale": 1.3333333333333333
+}

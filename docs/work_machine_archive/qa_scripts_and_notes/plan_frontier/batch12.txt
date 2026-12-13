@@ -1,0 +1,48 @@
+warp 26 27 16 7
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_BattlePyramidTop_00.png
+objcount BattleFrontier_BattlePyramidTop_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_BattlePyramidTop_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 27 18 7
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_BattlePyramidTop_01.png
+objcount BattleFrontier_BattlePyramidTop_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_BattlePyramidTop_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 27 15 15
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_BattlePyramidTop_02.png
+objcount BattleFrontier_BattlePyramidTop_02
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_BattlePyramidTop_02.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 27 18 15
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_BattlePyramidTop_03.png
+objcount BattleFrontier_BattlePyramidTop_03
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_BattlePyramidTop_03.gap.png
+wait 40
+fxkey 7
+wait 20

@@ -1,0 +1,50 @@
+wait 200
+press A 3
+wait 120
+press A 3
+wait 120
+press A 3
+wait 200
+press A 3
+wait 300
+press A 3
+wait 560
+warp 24 78 14 15
+waitfor free 1500
+wait 300
+qastill 1
+wait 4
+winshot shots/c.png
+wait 20
+fxkey 7
+wait 8
+winshot shots/c.gap.png
+wait 30
+fxkey 7
+wait 4
+qacam 90 40 0
+wait 30
+fxkey 7
+wait 8
+winshot shots/y90.gap.png
+wait 30
+fxkey 7
+wait 4
+qacam 270 40 0
+wait 30
+fxkey 7
+wait 8
+winshot shots/y270.gap.png
+wait 30
+fxkey 7
+wait 4
+qacam 180 40 0
+wait 30
+fxkey 7
+wait 8
+winshot shots/y180.gap.png
+wait 30
+fxkey 7
+wait 4
+wait 60
+quit

@@ -1,0 +1,515 @@
+{
+ "maps": [
+  {
+   "name": "BattleFrontier_BattleTowerMultiPartnerRoom",
+   "group": 26,
+   "num": 15,
+   "w": 21,
+   "h": 15,
+   "type": "MAP_TYPE_INDOOR",
+   "stops": [
+    {
+     "x": 10,
+     "y": 7,
+     "grid": [
+      10,
+      7
+     ],
+     "passable": true
+    }
+   ]
+  },
+  {
+   "name": "BattleFrontier_BattleTowerMultiCorridor",
+   "group": 26,
+   "num": 16,
+   "w": 17,
+   "h": 5,
+   "type": "MAP_TYPE_INDOOR",
+   "stops": [
+    {
+     "x": 8,
+     "y": 2,
+     "grid": [
+      8,
+      2
+     ],
+     "passable": true
+    }
+   ]
+  },
+  {
+   "name": "BattleFrontier_BattleTowerMultiBattleRoom",
+   "group": 26,
+   "num": 17,
+   "w": 10,
+   "h": 9,
+   "type": "MAP_TYPE_INDOOR",
+   "stops": [
+    {
+     "x": 5,
+     "y": 4,
+     "grid": [
+      5,
+      4
+     ],
+     "passable": true
+    }
+   ]
+  },
+  {
+   "name": "BattleFrontier_BattleDomeLobby",
+   "group": 26,
+   "num": 18,
+   "w": 23,
+   "h": 17,
+   "type": "MAP_TYPE_INDOOR",
+   "stops": [
+    {
+     "x": 11,
+     "y": 7,
+     "grid": [
+      11,
+      7
+     ],
+     "passable": true
+    },
+    {
+     "x": 10,
+     "y": 9,
+     "grid": [
+      11,
+      9
+     ],
+     "passable": true
+    }
+   ]
+  },
+  {
+   "name": "BattleFrontier_BattleDomeCorridor",
+   "group": 26,
+   "num": 19,
+   "w": 48,
+   "h": 7,
+   "type": "MAP_TYPE_INDOOR",
+   "stops": [
+    {
+     "x": 15,
+     "y": 3,
+     "grid": [
+      15,
+      3
+     ],
+     "passable": true
+    },
+    {
+     "x": 32,
+     "y": 3,
+     "grid": [
+      32,
+      3
+     ],
+     "passable": true
+    }
+   ]
+  },
+  {
+   "name": "BattleFrontier_BattleDomePreBattleRoom",
+   "group": 26,
+   "num": 20,
+   "w": 9,
+   "h": 8,
+   "type": "MAP_TYPE_INDOOR",
+   "stops": [
+    {
+     "x": 4,
+     "y": 4,
+     "grid": [
+      4,
+      4
+     ],
+     "passable": true
+    }
+   ]
+  },
+  {
+   "name": "BattleFrontier_BattleDomeBattleRoom",
+   "group": 26,
+   "num": 21,
+   "w": 20,
+   "h": 10,
+   "type": "MAP_TYPE_INDOOR",
+   "stops": [
+    {
+     "x": 10,
+     "y": 5,
+     "grid": [
+      10,
+      5
+     ],
+     "passable": true
+    }
+   ]
+  },
+  {
+   "name": "BattleFrontier_BattlePalaceLobby",
+   "group": 26,
+   "num": 22,
+   "w": 25,
+   "h": 12,
+   "type": "MAP_TYPE_INDOOR",
+   "stops": [
+    {
+     "x": 12,
+     "y": 6,
+     "grid": [
+      12,
+      6
+     ],
+     "passable": true
+    }
+   ]
+  },
+  {
+   "name": "BattleFrontier_BattlePalaceCorridor",
+   "group": 26,
+   "num": 23,
+   "w": 17,
+   "h": 14,
+   "type": "MAP_TYPE_INDOOR",
+   "stops": [
+    {
+     "x": 8,
+     "y": 7,
+     "grid": [
+      8,
+      7
+     ],
+     "passable": true
+    }
+   ]
+  },
+  {
+   "name": "BattleFrontier_BattlePalaceBattleRoom",
+   "group": 26,
+   "num": 24,
+   "w": 15,
+   "h": 10,
+   "type": "MAP_TYPE_INDOOR",
+   "stops": [
+    {
+     "x": 7,
+     "y": 7,
+     "grid": [
+      7,
+      5
+     ],
+     "passable": true
+    }
+   ]
+  },
+  {
+   "name": "BattleFrontier_BattlePyramidLobby",
+   "group": 26,
+   "num": 25,
+   "w": 15,
+   "h": 18,
+   "type": "MAP_TYPE_INDOOR",
+   "stops": [
+    {
+     "x": 7,
+     "y": 7,
+     "grid": [
+      7,
+      7
+     ],
+     "passable": true
+    },
+    {
+     "x": 7,
+     "y": 10,
+     "grid": [
+      7,
+      10
+     ],
+     "passable": true
+    }
+   ]
+  },
+  {
+   "name": "BattleFrontier_BattlePyramidFloor",
+   "group": 26,
+   "num": 26,
+   "w": 8,
+   "h": 8,
+   "type": "MAP_TYPE_INDOOR",
+   "stops": [
+    {
+     "x": 4,
+     "y": 4,
+     "grid": [
+      4,
+      4
+     ],
+     "passable": true
+    }
+   ]
+  },
+  {
+   "name": "BattleFrontier_BattlePyramidTop",
+   "group": 26,
+   "num": 27,
+   "w": 34,
+   "h": 23,
+   "type": "MAP_TYPE_INDOOR",
+   "stops": [
+    {
+     "x": 16,
+     "y": 7,
+     "grid": [
+      15,
+      7
+     ],
+     "passable": true
+    },
+    {
+     "x": 18,
+     "y": 7,
+     "grid": [
+      18,
+      7
+     ],
+     "passable": true
+    },
+    {
+     "x": 15,
+     "y": 15,
+     "grid": [
+      15,
+      15
+     ],
+     "passable": true
+    },
+    {
+     "x": 18,
+     "y": 15,
+     "grid": [
+      18,
+      15
+     ],
+     "passable": true
+    }
+   ]
+  },
+  {
+   "name": "BattleFrontier_BattleArenaLobby",
+   "group": 26,
+   "num": 28,
+   "w": 16,
+   "h": 13,
+   "type": "MAP_TYPE_INDOOR",
+   "stops": [
+    {
+     "x": 8,
+     "y": 8,
+     "grid": [
+      8,
+      6
+     ],
+     "passable": true
+    }
+   ]
+  },
+  {
+   "name": "BattleFrontier_BattleArenaCorridor",
+   "group": 26,
+   "num": 29,
+   "w": 18,
+   "h": 14,
+   "type": "MAP_TYPE_INDOOR",
+   "stops": [
+    {
+     "x": 12,
+     "y": 4,
+     "grid": [
+      9,
+      7
+     ],
+     "passable": true
+    }
+   ]
+  },
+  {
+   "name": "BattleFrontier_BattleArenaBattleRoom",
+   "group": 26,
+   "num": 30,
+   "w": 16,
+   "h": 11,
+   "type": "MAP_TYPE_INDOOR",
+   "stops": [
+    {
+     "x": 8,
+     "y": 5,
+     "grid": [
+      8,
+      5
+     ],
+     "passable": true
+    }
+   ]
+  },
+  {
+   "name": "BattleFrontier_BattleFactoryLobby",
+   "group": 26,
+   "num": 31,
+   "w": 19,
+   "h": 12,
+   "type": "MAP_TYPE_INDOOR",
+   "stops": [
+    {
+     "x": 9,
+     "y": 6,
+     "grid": [
+      9,
+      6
+     ],
+     "passable": true
+    }
+   ]
+  },
+  {
+   "name": "BattleFrontier_BattleFactoryPreBattleRoom",
+   "group": 26,
+   "num": 32,
+   "w": 17,
+   "h": 14,
+   "type": "MAP_TYPE_INDOOR",
+   "stops": [
+    {
+     "x": 8,
+     "y": 7,
+     "grid": [
+      8,
+      7
+     ],
+     "passable": true
+    }
+   ]
+  },
+  {
+   "name": "BattleFrontier_BattleFactoryBattleRoom",
+   "group": 26,
+   "num": 33,
+   "w": 13,
+   "h": 12,
+   "type": "MAP_TYPE_INDOOR",
+   "stops": [
+    {
+     "x": 6,
+     "y": 6,
+     "grid": [
+      6,
+      6
+     ],
+     "passable": true
+    }
+   ]
+  },
+  {
+   "name": "BattleFrontier_BattlePikeLobby",
+   "group": 26,
+   "num": 34,
+   "w": 11,
+   "h": 13,
+   "type": "MAP_TYPE_INDOOR",
+   "stops": [
+    {
+     "x": 5,
+     "y": 6,
+     "grid": [
+      5,
+      6
+     ],
+     "passable": true
+    }
+   ]
+  },
+  {
+   "name": "BattleFrontier_BattlePikeCorridor",
+   "group": 26,
+   "num": 35,
+   "w": 14,
+   "h": 8,
+   "type": "MAP_TYPE_INDOOR",
+   "stops": [
+    {
+     "x": 7,
+     "y": 4,
+     "grid": [
+      7,
+      4
+     ],
+     "passable": true
+    }
+   ]
+  },
+  {
+   "name": "BattleFrontier_BattlePikeThreePathRoom",
+   "group": 26,
+   "num": 36,
+   "w": 13,
+   "h": 11,
+   "type": "MAP_TYPE_INDOOR",
+   "stops": [
+    {
+     "x": 6,
+     "y": 5,
+     "grid": [
+      6,
+      5
+     ],
+     "passable": true
+    }
+   ]
+  },
+  {
+   "name": "BattleFrontier_BattlePikeRoomNormal",
+   "group": 26,
+   "num": 37,
+   "w": 9,
+   "h": 8,
+   "type": "MAP_TYPE_INDOOR",
+   "stops": [
+    {
+     "x": 4,
+     "y": 4,
+     "grid": [
+      4,
+      4
+     ],
+     "passable": true
+    }
+   ]
+  },
+  {
+   "name": "BattleFrontier_BattlePikeRoomFinal",
+   "group": 26,
+   "num": 38,
+   "w": 5,
+   "h": 8,
+   "type": "MAP_TYPE_INDOOR",
+   "stops": [
+    {
+     "x": 2,
+     "y": 4,
+     "grid": [
+      2,
+      4
+     ],
+     "passable": true
+    }
+   ]
+  }
+ ],
+ "skipped": []
+}

@@ -1,0 +1,198 @@
+{
+ "W1": {
+  "1920x1080_angle0": {
+   "pictures": 15,
+   "with_pixels": 15,
+   "best": [
+    "Route113_04",
+    1022,
+    [
+     537,
+     772,
+     657,
+     862
+    ],
+    "/home/claude/qa/deep_route113/1920x1080_angle0/batch00/shots/Route113_04.jpg",
+    "/home/claude/qa/geom/crops/route113/fill/fill_W1_1920x1080_angle0_Route113_04.png"
+   ]
+  },
+  "1920x1080_angle1": {
+   "pictures": 12,
+   "with_pixels": 11,
+   "best": [
+    "Route113_04",
+    840,
+    [
+     477,
+     746,
+     597,
+     836
+    ],
+    "/home/claude/qa/deep_route113/1920x1080_angle1/batch00/shots/Route113_04.jpg",
+    "/home/claude/qa/geom/crops/route113/fill/fill_W1_1920x1080_angle1_Route113_04.png"
+   ]
+  },
+  "1920x1080_angle2": {
+   "pictures": 11,
+   "with_pixels": 10,
+   "best": [
+    "Route113_03",
+    602,
+    [
+     1299,
+     709,
+     1419,
+     799
+    ],
+    "/home/claude/qa/deep_route113/1920x1080_angle2/batch00/shots/Route113_03.png",
+    "/home/claude/qa/geom/crops/route113/fill/fill_W1_1920x1080_angle2_Route113_03.png"
+   ]
+  },
+  "2560x1440_angle0": {
+   "pictures": 15,
+   "with_pixels": 15,
+   "best": [
+    "Route113_04",
+    1714,
+    [
+     716,
+     1029,
+     876,
+     1149
+    ],
+    "/home/claude/qa/deep_route113/2560x1440_angle0/batch00/shots/Route113_04.jpg",
+    "/home/claude/qa/geom/crops/route113/fill/fill_W1_2560x1440_angle0_Route113_04.png"
+   ]
+  },
+  "2560x1440_angle1": {
+   "pictures": 12,
+   "with_pixels": 11,
+   "best": [
+    "Route113_04",
+    1418,
+    [
+     637,
+     995,
+     797,
+     1115
+    ],
+    "/home/claude/qa/deep_route113/2560x1440_angle1/batch00/shots/Route113_04.jpg",
+    "/home/claude/qa/geom/crops/route113/fill/fill_W1_2560x1440_angle1_Route113_04.png"
+   ]
+  },
+  "2560x1440_angle2": {
+   "pictures": 11,
+   "with_pixels": 10,
+   "best": [
+    "Route113_13",
+    1017,
+    [
+     1555,
+     706,
+     1715,
+     826
+    ],
+    "/home/claude/qa/deep_route113/2560x1440_angle2/batch00/shots/Route113_13.png",
+    "/home/claude/qa/geom/crops/route113/fill/fill_W1_2560x1440_angle2_Route113_13.png"
+   ]
+  }
+ },
+ "W2": {
+  "1920x1080_angle0": {
+   "pictures": 13,
+   "with_pixels": 13,
+   "best": [
+    "Route113_03",
+    1453,
+    [
+     1458,
+     771,
+     1578,
+     861
+    ],
+    "/home/claude/qa/deep_route113/1920x1080_angle0/batch00/shots/Route113_03.jpg",
+    "/home/claude/qa/geom/crops/route113/fill/fill_W2_1920x1080_angle0_Route113_03.png"
+   ]
+  },
+  "1920x1080_angle1": {
+   "pictures": 12,
+   "with_pixels": 11,
+   "best": [
+    "Route113_03",
+    465,
+    [
+     1549,
+     746,
+     1669,
+     836
+    ],
+    "/home/claude/qa/deep_route113/1920x1080_angle1/batch00/shots/Route113_03.jpg",
+    "/home/claude/qa/geom/crops/route113/fill/fill_W2_1920x1080_angle1_Route113_03.png"
+   ]
+  },
+  "1920x1080_angle2": {
+   "pictures": 11,
+   "with_pixels": 7,
+   "best": [
+    "Route113_15",
+    683,
+    [
+     190,
+     529,
+     310,
+     619
+    ],
+    "/home/claude/qa/deep_route113/1920x1080_angle2/batch00/shots/Route113_15.png",
+    "/home/claude/qa/geom/crops/route113/fill/fill_W2_1920x1080_angle2_Route113_15.png"
+   ]
+  },
+  "2560x1440_angle0": {
+   "pictures": 13,
+   "with_pixels": 13,
+   "best": [
+    "Route113_03",
+    2441,
+    [
+     1944,
+     1028,
+     2104,
+     1148
+    ],
+    "/home/claude/qa/deep_route113/2560x1440_angle0/batch00/shots/Route113_03.jpg",
+    "/home/claude/qa/geom/crops/route113/fill/fill_W2_2560x1440_angle0_Route113_03.png"
+   ]
+  },
+  "2560x1440_angle1": {
+   "pictures": 12,
+   "with_pixels": 11,
+   "best": [
+    "Route113_03",
+    805,
+    [
+     2065,
+     994,
+     2225,
+     1114
+    ],
+    "/home/claude/qa/deep_route113/2560x1440_angle1/batch00/shots/Route113_03.jpg",
+    "/home/claude/qa/geom/crops/route113/fill/fill_W2_2560x1440_angle1_Route113_03.png"
+   ]
+  },
+  "2560x1440_angle2": {
+   "pictures": 10,
+   "with_pixels": 6,
+   "best": [
+    "Route113_15",
+    1186,
+    [
+     253,
+     706,
+     413,
+     826
+    ],
+    "/home/claude/qa/deep_route113/2560x1440_angle2/batch00/shots/Route113_15.png",
+    "/home/claude/qa/geom/crops/route113/fill/fill_W2_2560x1440_angle2_Route113_15.png"
+   ]
+  }
+ }
+}

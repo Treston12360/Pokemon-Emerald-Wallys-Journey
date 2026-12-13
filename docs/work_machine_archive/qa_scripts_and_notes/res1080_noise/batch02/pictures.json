@@ -1,0 +1,629 @@
+{
+"PacifidlogTown_00": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 1,
+"flat": [
+[
+1320,
+912
+]
+],
+"flat_areas": []
+},
+"PacifidlogTown_01": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 0,
+"flat": [],
+"flat_areas": []
+},
+"PacifidlogTown_02": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 0,
+"flat": [],
+"flat_areas": []
+},
+"Route101_00": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 0,
+"flat": [],
+"flat_areas": []
+},
+"Route101_01": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 0,
+"flat": [],
+"flat_areas": []
+},
+"Route102_00": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 0,
+"flat": [],
+"flat_areas": []
+},
+"Route102_01": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 0,
+"flat": [],
+"flat_areas": []
+},
+"Route102_02": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 0,
+"flat": [],
+"flat_areas": []
+},
+"Route102_03": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 0,
+"flat": [],
+"flat_areas": []
+},
+"Route103_00": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 0,
+"flat": [],
+"flat_areas": []
+},
+"Route103_01": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 2,
+"flat": [
+[
+1680,
+696
+],
+[
+1848,
+696
+]
+],
+"flat_areas": []
+},
+"Route103_02": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 1,
+"flat": [
+[
+408,
+696
+]
+],
+"flat_areas": []
+},
+"Route103_03": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 0,
+"flat": [],
+"flat_areas": []
+},
+"Route103_04": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 0,
+"flat": [],
+"flat_areas": []
+},
+"Route103_05": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 0,
+"flat": [],
+"flat_areas": []
+},
+"Route104_00": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 0,
+"flat": [],
+"flat_areas": []
+},
+"Route104_01": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 0,
+"flat": [],
+"flat_areas": []
+},
+"Route104_02": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 12,
+"flat": [
+[
+408,
+696
+],
+[
+576,
+696
+],
+[
+792,
+696
+],
+[
+960,
+696
+],
+[
+1128,
+696
+],
+[
+1344,
+696
+],
+[
+1512,
+696
+],
+[
+432,
+720
+],
+[
+600,
+720
+],
+[
+768,
+720
+],
+[
+1104,
+720
+],
+[
+1440,
+720
+]
+],
+"flat_areas": []
+},
+"Route104_03": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 11,
+"flat": [
+[
+24,
+696
+],
+[
+240,
+696
+],
+[
+408,
+696
+],
+[
+576,
+696
+],
+[
+960,
+696
+],
+[
+1128,
+696
+],
+[
+264,
+720
+],
+[
+600,
+720
+],
+[
+936,
+720
+],
+[
+1104,
+720
+],
+[
+1272,
+720
+]
+],
+"flat_areas": []
+},
+"Route104_04": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 1,
+"flat": [
+[
+768,
+1032
+]
+],
+"flat_areas": []
+},
+"Route104_05": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 0,
+"flat": [],
+"flat_areas": []
+},
+"Route104_06": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 10,
+"flat": [
+[
+1440,
+720
+],
+[
+936,
+888
+],
+[
+960,
+912
+],
+[
+1080,
+912
+],
+[
+936,
+936
+],
+[
+1056,
+936
+],
+[
+960,
+960
+],
+[
+1080,
+960
+],
+[
+936,
+984
+],
+[
+1056,
+984
+]
+],
+"flat_areas": []
+},
+"Route104_07": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 12,
+"flat": [
+[
+936,
+720
+],
+[
+456,
+888
+],
+[
+576,
+888
+],
+[
+480,
+912
+],
+[
+600,
+912
+],
+[
+384,
+936
+],
+[
+504,
+936
+],
+[
+528,
+960
+],
+[
+432,
+984
+],
+[
+552,
+984
+],
+[
+456,
+1008
+],
+[
+576,
+1008
+]
+],
+"flat_areas": []
+},
+"Route104_08": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 11,
+"flat": [
+[
+1128,
+696
+],
+[
+1776,
+696
+],
+[
+1752,
+720
+],
+[
+1056,
+1008
+],
+[
+1320,
+1008
+],
+[
+1392,
+1008
+],
+[
+1032,
+1032
+],
+[
+1296,
+1032
+],
+[
+1368,
+1032
+],
+[
+1560,
+1032
+],
+[
+1632,
+1032
+]
+],
+"flat_areas": []
+},
+"Route104_09": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 28,
+"flat": [
+[
+1272,
+720
+],
+[
+504,
+816
+],
+[
+672,
+816
+],
+[
+792,
+816
+],
+[
+528,
+840
+],
+[
+648,
+840
+],
+[
+816,
+840
+],
+[
+432,
+864
+],
+[
+672,
+864
+],
+[
+840,
+864
+],
+[
+960,
+864
+],
+[
+456,
+888
+],
+[
+576,
+888
+],
+[
+936,
+888
+],
+[
+480,
+912
+],
+[
+600,
+912
+],
+[
+840,
+912
+],
+[
+960,
+912
+],
+[
+504,
+936
+],
+[
+936,
+936
+],
+[
+528,
+960
+],
+[
+840,
+960
+],
+[
+960,
+960
+],
+[
+552,
+984
+],
+[
+744,
+984
+],
+[
+864,
+984
+],
+[
+576,
+1008
+],
+[
+768,
+1008
+]
+],
+"flat_areas": []
+},
+"Route104_10": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 0,
+"flat": [],
+"flat_areas": []
+},
+"Route104_11": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 0,
+"flat": [],
+"flat_areas": []
+},
+"VerdanturfTown_00": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 0,
+"flat": [],
+"flat_areas": []
+},
+"VerdanturfTown_01": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 0,
+"flat": [],
+"flat_areas": []
+}
+}

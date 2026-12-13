@@ -1,0 +1,508 @@
+wait 200
+press A 3
+wait 120
+press A 3
+wait 120
+press A 3
+wait 200
+press A 3
+wait 300
+press A 3
+wait 560
+warp 0 0 15 9
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/PetalburgCity_game.png
+mvp shots/PetalburgCity_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/PetalburgCity_east.png
+mvp shots/PetalburgCity_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/PetalburgCity_north.png
+mvp shots/PetalburgCity_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/PetalburgCity_west.png
+mvp shots/PetalburgCity_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/PetalburgCity_low.png
+mvp shots/PetalburgCity_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 0 1 23 37
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/SlateportCity_game.png
+mvp shots/SlateportCity_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/SlateportCity_east.png
+mvp shots/SlateportCity_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/SlateportCity_north.png
+mvp shots/SlateportCity_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/SlateportCity_west.png
+mvp shots/SlateportCity_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/SlateportCity_low.png
+mvp shots/SlateportCity_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 0 2 24 11
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/MauvilleCity_game.png
+mvp shots/MauvilleCity_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/MauvilleCity_east.png
+mvp shots/MauvilleCity_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/MauvilleCity_north.png
+mvp shots/MauvilleCity_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/MauvilleCity_west.png
+mvp shots/MauvilleCity_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/MauvilleCity_low.png
+mvp shots/MauvilleCity_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 0 3 24 37
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/RustboroCity_game.png
+mvp shots/RustboroCity_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/RustboroCity_east.png
+mvp shots/RustboroCity_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/RustboroCity_north.png
+mvp shots/RustboroCity_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/RustboroCity_west.png
+mvp shots/RustboroCity_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/RustboroCity_low.png
+mvp shots/RustboroCity_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 0 4 24 12
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/FortreeCity_game.png
+mvp shots/FortreeCity_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/FortreeCity_east.png
+mvp shots/FortreeCity_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/FortreeCity_north.png
+mvp shots/FortreeCity_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/FortreeCity_west.png
+mvp shots/FortreeCity_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/FortreeCity_low.png
+mvp shots/FortreeCity_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 0 5 39 19
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/LilycoveCity_game.png
+mvp shots/LilycoveCity_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/LilycoveCity_east.png
+mvp shots/LilycoveCity_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/LilycoveCity_north.png
+mvp shots/LilycoveCity_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/LilycoveCity_west.png
+mvp shots/LilycoveCity_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/LilycoveCity_low.png
+mvp shots/LilycoveCity_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 0 6 39 19
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/MossdeepCity_game.png
+mvp shots/MossdeepCity_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/MossdeepCity_east.png
+mvp shots/MossdeepCity_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/MossdeepCity_north.png
+mvp shots/MossdeepCity_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/MossdeepCity_west.png
+mvp shots/MossdeepCity_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/MossdeepCity_low.png
+mvp shots/MossdeepCity_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 0 7 44 37
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/SootopolisCity_game.png
+mvp shots/SootopolisCity_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/SootopolisCity_east.png
+mvp shots/SootopolisCity_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/SootopolisCity_north.png
+mvp shots/SootopolisCity_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/SootopolisCity_west.png
+mvp shots/SootopolisCity_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/SootopolisCity_low.png
+mvp shots/SootopolisCity_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 0 8 24 46
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/EverGrandeCity_game.png
+mvp shots/EverGrandeCity_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/EverGrandeCity_east.png
+mvp shots/EverGrandeCity_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/EverGrandeCity_north.png
+mvp shots/EverGrandeCity_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/EverGrandeCity_west.png
+mvp shots/EverGrandeCity_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/EverGrandeCity_low.png
+mvp shots/EverGrandeCity_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 0 9 10 12
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/LittlerootTown_game.png
+mvp shots/LittlerootTown_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/LittlerootTown_east.png
+mvp shots/LittlerootTown_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/LittlerootTown_north.png
+mvp shots/LittlerootTown_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/LittlerootTown_west.png
+mvp shots/LittlerootTown_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/LittlerootTown_low.png
+mvp shots/LittlerootTown_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 0 10 10 12
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/OldaleTown_game.png
+mvp shots/OldaleTown_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/OldaleTown_east.png
+mvp shots/OldaleTown_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/OldaleTown_north.png
+mvp shots/OldaleTown_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/OldaleTown_west.png
+mvp shots/OldaleTown_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/OldaleTown_low.png
+mvp shots/OldaleTown_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 0 11 10 12
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/DewfordTown_game.png
+mvp shots/DewfordTown_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/DewfordTown_east.png
+mvp shots/DewfordTown_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/DewfordTown_north.png
+mvp shots/DewfordTown_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/DewfordTown_west.png
+mvp shots/DewfordTown_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/DewfordTown_low.png
+mvp shots/DewfordTown_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 0 12 10 12
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/LavaridgeTown_game.png
+mvp shots/LavaridgeTown_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/LavaridgeTown_east.png
+mvp shots/LavaridgeTown_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/LavaridgeTown_north.png
+mvp shots/LavaridgeTown_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/LavaridgeTown_west.png
+mvp shots/LavaridgeTown_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/LavaridgeTown_low.png
+mvp shots/LavaridgeTown_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 0 13 10 8
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/FallarborTown_game.png
+mvp shots/FallarborTown_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/FallarborTown_east.png
+mvp shots/FallarborTown_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/FallarborTown_north.png
+mvp shots/FallarborTown_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/FallarborTown_west.png
+mvp shots/FallarborTown_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/FallarborTown_low.png
+mvp shots/FallarborTown_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 0 14 10 11
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/VerdanturfTown_game.png
+mvp shots/VerdanturfTown_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/VerdanturfTown_east.png
+mvp shots/VerdanturfTown_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/VerdanturfTown_north.png
+mvp shots/VerdanturfTown_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/VerdanturfTown_west.png
+mvp shots/VerdanturfTown_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/VerdanturfTown_low.png
+mvp shots/VerdanturfTown_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+wait 60
+quit

@@ -1,0 +1,22 @@
+{
+"BattleFrontier_BattleTowerMultiBattleRoom_00": [
+{
+"hole": [
+10,
+1393,
+787,
+1396,
+794
+],
+"near": [
+[
+"26_17.models",
+10,
+8,
+1.0
+]
+],
+"belt_saved": true
+}
+]
+}

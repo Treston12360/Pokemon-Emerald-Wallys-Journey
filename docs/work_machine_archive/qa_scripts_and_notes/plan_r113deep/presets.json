@@ -1,0 +1,357 @@
+{
+ "maps": [
+  {
+   "name": "Route113",
+   "group": 0,
+   "num": 28,
+   "w": 100,
+   "h": 20,
+   "type": "MAP_TYPE_ROUTE",
+   "stops": [
+    {
+     "x": 5,
+     "y": 2,
+     "grid": [
+      5,
+      2
+     ],
+     "passable": true
+    },
+    {
+     "x": 11,
+     "y": 2,
+     "grid": [
+      15,
+      2
+     ],
+     "passable": true
+    },
+    {
+     "x": 27,
+     "y": 2,
+     "grid": [
+      25,
+      2
+     ],
+     "passable": true
+    },
+    {
+     "x": 34,
+     "y": 2,
+     "grid": [
+      35,
+      2
+     ],
+     "passable": true
+    },
+    {
+     "x": 45,
+     "y": 2,
+     "grid": [
+      45,
+      2
+     ],
+     "passable": true
+    },
+    {
+     "x": 54,
+     "y": 2,
+     "grid": [
+      54,
+      2
+     ],
+     "passable": true
+    },
+    {
+     "x": 65,
+     "y": 2,
+     "grid": [
+      64,
+      2
+     ],
+     "passable": true
+    },
+    {
+     "x": 74,
+     "y": 3,
+     "grid": [
+      74,
+      2
+     ],
+     "passable": true
+    },
+    {
+     "x": 85,
+     "y": 2,
+     "grid": [
+      84,
+      2
+     ],
+     "passable": true
+    },
+    {
+     "x": 91,
+     "y": 7,
+     "grid": [
+      94,
+      2
+     ],
+     "passable": true
+    },
+    {
+     "x": 5,
+     "y": 7,
+     "grid": [
+      5,
+      7
+     ],
+     "passable": true
+    },
+    {
+     "x": 14,
+     "y": 7,
+     "grid": [
+      15,
+      7
+     ],
+     "passable": true
+    },
+    {
+     "x": 25,
+     "y": 7,
+     "grid": [
+      25,
+      7
+     ],
+     "passable": true
+    },
+    {
+     "x": 35,
+     "y": 7,
+     "grid": [
+      35,
+      7
+     ],
+     "passable": true
+    },
+    {
+     "x": 45,
+     "y": 7,
+     "grid": [
+      45,
+      7
+     ],
+     "passable": true
+    },
+    {
+     "x": 54,
+     "y": 7,
+     "grid": [
+      54,
+      7
+     ],
+     "passable": true
+    },
+    {
+     "x": 64,
+     "y": 7,
+     "grid": [
+      64,
+      7
+     ],
+     "passable": true
+    },
+    {
+     "x": 74,
+     "y": 6,
+     "grid": [
+      74,
+      7
+     ],
+     "passable": true
+    },
+    {
+     "x": 84,
+     "y": 7,
+     "grid": [
+      84,
+      7
+     ],
+     "passable": true
+    },
+    {
+     "x": 94,
+     "y": 8,
+     "grid": [
+      94,
+      7
+     ],
+     "passable": true
+    },
+    {
+     "x": 5,
+     "y": 12,
+     "grid": [
+      5,
+      12
+     ],
+     "passable": true
+    },
+    {
+     "x": 15,
+     "y": 12,
+     "grid": [
+      15,
+      12
+     ],
+     "passable": true
+    },
+    {
+     "x": 25,
+     "y": 12,
+     "grid": [
+      25,
+      12
+     ],
+     "passable": true
+    },
+    {
+     "x": 35,
+     "y": 12,
+     "grid": [
+      35,
+      12
+     ],
+     "passable": true
+    },
+    {
+     "x": 46,
+     "y": 11,
+     "grid": [
+      45,
+      12
+     ],
+     "passable": true
+    },
+    {
+     "x": 54,
+     "y": 12,
+     "grid": [
+      54,
+      12
+     ],
+     "passable": true
+    },
+    {
+     "x": 64,
+     "y": 12,
+     "grid": [
+      64,
+      12
+     ],
+     "passable": true
+    },
+    {
+     "x": 74,
+     "y": 12,
+     "grid": [
+      74,
+      12
+     ],
+     "passable": true
+    },
+    {
+     "x": 83,
+     "y": 11,
+     "grid": [
+      84,
+      12
+     ],
+     "passable": true
+    },
+    {
+     "x": 94,
+     "y": 10,
+     "grid": [
+      94,
+      12
+     ],
+     "passable": true
+    },
+    {
+     "x": 5,
+     "y": 16,
+     "grid": [
+      5,
+      17
+     ],
+     "passable": true
+    },
+    {
+     "x": 15,
+     "y": 15,
+     "grid": [
+      15,
+      17
+     ],
+     "passable": true
+    },
+    {
+     "x": 25,
+     "y": 16,
+     "grid": [
+      25,
+      17
+     ],
+     "passable": true
+    },
+    {
+     "x": 37,
+     "y": 17,
+     "grid": [
+      35,
+      17
+     ],
+     "passable": true
+    },
+    {
+     "x": 45,
+     "y": 16,
+     "grid": [
+      45,
+      17
+     ],
+     "passable": true
+    },
+    {
+     "x": 52,
+     "y": 17,
+     "grid": [
+      54,
+      17
+     ],
+     "passable": true
+    },
+    {
+     "x": 63,
+     "y": 15,
+     "grid": [
+      64,
+      17
+     ],
+     "passable": true
+    },
+    {
+     "x": 74,
+     "y": 17,
+     "grid": [
+      74,
+      17
+     ],
+     "passable": true
+    }
+   ]
+  }
+ ],
+ "skipped": []
+}

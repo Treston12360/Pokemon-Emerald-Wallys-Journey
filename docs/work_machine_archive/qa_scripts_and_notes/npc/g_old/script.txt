@@ -1,0 +1,80 @@
+wait 200
+press A 3
+wait 120
+press A 3
+wait 120
+press A 3
+wait 200
+press A 3
+wait 300
+press A 3
+wait 560
+warp 0 2 3 9
+waitfor free 1500
+wait 240
+winshot shots/a00.png
+objcount a00
+press LEFT 16
+wait 20
+winshot shots/a01.png
+objcount a01
+press LEFT 16
+wait 20
+winshot shots/a02.png
+objcount a02
+press LEFT 16
+wait 20
+winshot shots/a03.png
+objcount a03
+press LEFT 16
+wait 20
+winshot shots/a04.png
+objcount a04
+press LEFT 16
+wait 20
+winshot shots/a05.png
+objcount a05
+press LEFT 16
+wait 20
+winshot shots/a06.png
+objcount a06
+press LEFT 16
+wait 20
+winshot shots/a07.png
+objcount a07
+press LEFT 16
+wait 20
+winshot shots/b00.png
+objcount b00
+press RIGHT 16
+wait 20
+winshot shots/b01.png
+objcount b01
+press RIGHT 16
+wait 20
+winshot shots/b02.png
+objcount b02
+press RIGHT 16
+wait 20
+winshot shots/b03.png
+objcount b03
+press RIGHT 16
+wait 20
+winshot shots/b04.png
+objcount b04
+press RIGHT 16
+wait 20
+winshot shots/b05.png
+objcount b05
+press RIGHT 16
+wait 20
+winshot shots/b06.png
+objcount b06
+press RIGHT 16
+wait 20
+winshot shots/b07.png
+objcount b07
+press RIGHT 16
+wait 20
+wait 60
+quit

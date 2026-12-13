@@ -1,0 +1,145 @@
+wait 200
+press A 3
+wait 120
+press A 3
+wait 120
+press A 3
+wait 200
+press A 3
+wait 300
+press A 3
+wait 560
+warp 24 63 4 3
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/AbandonedShip_CaptainsOffice_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 24 55 9 6
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/AbandonedShip_Corridors_1F_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 24 86 20 21
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/MagmaHideout_1F_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 24 0 14 21
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/MeteorFalls_1F_1R_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 0 55 18 33
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/Underwater_Route105_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 24 83 9 22
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/ShoalCave_LowTideIceRoom_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 24 94 10 9
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/MirageTower_1F_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 24 27 10 12
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/SeafloorCavern_Entrance_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 24 102 10 12
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/MarineCave_Entrance_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 24 67 8 25
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/IslandCave_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 24 43 30 22
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/VictoryRoad_1F_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 24 7 26 7
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/GraniteCave_1F_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+wait 60
+quit

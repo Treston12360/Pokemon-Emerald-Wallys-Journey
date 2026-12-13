@@ -1,0 +1,303 @@
+{
+"MeteorFalls_1F_1R_c": {
+"magenta": 24353,
+"edge_magenta": 24353,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+17230,
+0,
+0,
+166,
+195
+],
+[
+7123,
+1810,
+0,
+1920,
+117
+]
+],
+"version": 3
+},
+"MeteorFalls_1F_2R_c": {
+"magenta": 633134,
+"edge_magenta": 633134,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+633134,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"MeteorFalls_B1F_1R_c": {
+"magenta": 354906,
+"edge_magenta": 354906,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+354906,
+0,
+0,
+1920,
+744
+]
+],
+"version": 3
+},
+"Route115_c": {
+"magenta": 0,
+"edge_magenta": 0,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [],
+"version": 3
+},
+"Route116_c": {
+"magenta": 0,
+"edge_magenta": 0,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [],
+"version": 3
+},
+"Route117_c": {
+"magenta": 0,
+"edge_magenta": 0,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [],
+"version": 3
+},
+"Route118_c": {
+"magenta": 0,
+"edge_magenta": 0,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [],
+"version": 3
+},
+"Route119_c": {
+"magenta": 0,
+"edge_magenta": 0,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [],
+"version": 3
+},
+"Route120_c": {
+"magenta": 0,
+"edge_magenta": 0,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [],
+"version": 3
+},
+"Route121_c": {
+"magenta": 0,
+"edge_magenta": 0,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [],
+"version": 3
+},
+"Route122_c": {
+"magenta": 0,
+"edge_magenta": 0,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [],
+"version": 3
+},
+"Route123_c": {
+"magenta": 0,
+"edge_magenta": 0,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [],
+"version": 3
+},
+"Route124_c": {
+"magenta": 0,
+"edge_magenta": 0,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [],
+"version": 3
+},
+"Route125_c": {
+"magenta": 0,
+"edge_magenta": 0,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [],
+"version": 3
+},
+"Route126_c": {
+"magenta": 0,
+"edge_magenta": 0,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [],
+"version": 3
+},
+"Route127_c": {
+"magenta": 0,
+"edge_magenta": 0,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [],
+"version": 3
+},
+"Route128_c": {
+"magenta": 0,
+"edge_magenta": 0,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [],
+"version": 3
+},
+"Route129_c": {
+"magenta": 0,
+"edge_magenta": 0,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [],
+"version": 3
+},
+"Route130_c": {
+"magenta": 0,
+"edge_magenta": 0,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [],
+"version": 3
+},
+"Route131_c": {
+"magenta": 0,
+"edge_magenta": 0,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [],
+"version": 3
+},
+"Route132_c": {
+"magenta": 0,
+"edge_magenta": 0,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [],
+"version": 3
+},
+"Route133_c": {
+"magenta": 0,
+"edge_magenta": 0,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [],
+"version": 3
+},
+"Route134_c": {
+"magenta": 0,
+"edge_magenta": 0,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [],
+"version": 3
+},
+"Underwater_Route105_c": {
+"magenta": 0,
+"edge_magenta": 0,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [],
+"version": 3
+},
+"Underwater_Route124_c": {
+"magenta": 0,
+"edge_magenta": 0,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [],
+"version": 3
+},
+"Underwater_Route125_c": {
+"magenta": 0,
+"edge_magenta": 0,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [],
+"version": 3
+},
+"Underwater_Route126_c": {
+"magenta": 0,
+"edge_magenta": 0,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [],
+"version": 3
+},
+"Underwater_Route127_c": {
+"magenta": 0,
+"edge_magenta": 0,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [],
+"version": 3
+},
+"Underwater_Route128_c": {
+"magenta": 0,
+"edge_magenta": 0,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [],
+"version": 3
+},
+"Underwater_Route129_c": {
+"magenta": 0,
+"edge_magenta": 0,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [],
+"version": 3
+}
+}

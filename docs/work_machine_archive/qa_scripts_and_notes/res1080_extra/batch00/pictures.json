@@ -1,0 +1,98 @@
+{
+"Route111_18": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 3,
+"flat": [
+[
+960,
+768
+],
+[
+960,
+936
+],
+[
+960,
+984
+]
+],
+"flat_areas": []
+},
+"Route111_19": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 6,
+"flat": [
+[
+384,
+984
+],
+[
+408,
+1008
+],
+[
+360,
+1032
+],
+[
+432,
+1032
+],
+[
+384,
+1056
+],
+[
+456,
+1056
+]
+],
+"flat_areas": []
+},
+"Route119_18": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 3,
+"flat": [
+[
+1152,
+864
+],
+[
+1128,
+1008
+],
+[
+1104,
+1032
+]
+],
+"flat_areas": []
+},
+"Route119_19": {
+"blown": [],
+"blown_px": 0,
+"black": [],
+"black_px": 0,
+"flat_blocks": 2,
+"flat": [
+[
+600,
+864
+],
+[
+600,
+1008
+]
+],
+"flat_areas": []
+}
+}

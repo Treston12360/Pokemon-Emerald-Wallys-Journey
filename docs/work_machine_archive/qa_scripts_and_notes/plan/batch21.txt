@@ -1,0 +1,456 @@
+warp 24 102 10 7
+waitfor free 1500
+wait 240
+winshot shots/MarineCave_Entrance_00.png
+objcount MarineCave_Entrance_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/MarineCave_Entrance_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 102 10 12
+waitfor free 1500
+wait 240
+winshot shots/MarineCave_Entrance_01.png
+objcount MarineCave_Entrance_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/MarineCave_Entrance_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 103 13 7
+waitfor free 1500
+wait 240
+winshot shots/MarineCave_End_00.png
+objcount MarineCave_End_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/MarineCave_End_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 103 13 25
+waitfor free 1500
+wait 240
+winshot shots/MarineCave_End_01.png
+objcount MarineCave_End_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/MarineCave_End_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 104 10 7
+waitfor free 1500
+wait 240
+winshot shots/TerraCave_Entrance_00.png
+objcount TerraCave_Entrance_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/TerraCave_Entrance_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 104 10 12
+waitfor free 1500
+wait 240
+winshot shots/TerraCave_Entrance_01.png
+objcount TerraCave_Entrance_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/TerraCave_Entrance_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 105 13 7
+waitfor free 1500
+wait 240
+winshot shots/TerraCave_End_00.png
+objcount TerraCave_End_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/TerraCave_End_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 105 12 24
+waitfor free 1500
+wait 240
+winshot shots/TerraCave_End_01.png
+objcount TerraCave_End_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/TerraCave_End_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 106 15 7
+waitfor free 1500
+wait 240
+winshot shots/AlteringCave_00.png
+objcount AlteringCave_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/AlteringCave_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 106 16 7
+waitfor free 1500
+wait 240
+winshot shots/AlteringCave_01.png
+objcount AlteringCave_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/AlteringCave_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 106 15 16
+waitfor free 1500
+wait 240
+winshot shots/AlteringCave_02.png
+objcount AlteringCave_02
+wait 40
+fxkey 7
+wait 8
+winshot shots/AlteringCave_02.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 106 16 16
+waitfor free 1500
+wait 240
+winshot shots/AlteringCave_03.png
+objcount AlteringCave_03
+wait 40
+fxkey 7
+wait 8
+winshot shots/AlteringCave_03.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 107 15 7
+waitfor free 1500
+wait 240
+winshot shots/MeteorFalls_StevensCave_00.png
+objcount MeteorFalls_StevensCave_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/MeteorFalls_StevensCave_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 24 107 15 24
+waitfor free 1500
+wait 240
+winshot shots/MeteorFalls_StevensCave_01.png
+objcount MeteorFalls_StevensCave_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/MeteorFalls_StevensCave_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 0 14 7
+waitfor free 1500
+wait 240
+winshot shots/SafariZone_Northwest_00.png
+objcount SafariZone_Northwest_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SafariZone_Northwest_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 0 24 7
+waitfor free 1500
+wait 240
+winshot shots/SafariZone_Northwest_01.png
+objcount SafariZone_Northwest_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/SafariZone_Northwest_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 0 15 19
+waitfor free 1500
+wait 240
+winshot shots/SafariZone_Northwest_02.png
+objcount SafariZone_Northwest_02
+wait 40
+fxkey 7
+wait 8
+winshot shots/SafariZone_Northwest_02.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 0 23 19
+waitfor free 1500
+wait 240
+winshot shots/SafariZone_Northwest_03.png
+objcount SafariZone_Northwest_03
+wait 40
+fxkey 7
+wait 8
+winshot shots/SafariZone_Northwest_03.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 0 15 32
+waitfor free 1500
+wait 240
+winshot shots/SafariZone_Northwest_04.png
+objcount SafariZone_Northwest_04
+wait 40
+fxkey 7
+wait 8
+winshot shots/SafariZone_Northwest_04.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 0 22 32
+waitfor free 1500
+wait 240
+winshot shots/SafariZone_Northwest_05.png
+objcount SafariZone_Northwest_05
+wait 40
+fxkey 7
+wait 8
+winshot shots/SafariZone_Northwest_05.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 1 15 7
+waitfor free 1500
+wait 240
+winshot shots/SafariZone_North_00.png
+objcount SafariZone_North_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SafariZone_North_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 1 24 7
+waitfor free 1500
+wait 240
+winshot shots/SafariZone_North_01.png
+objcount SafariZone_North_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/SafariZone_North_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 1 15 19
+waitfor free 1500
+wait 240
+winshot shots/SafariZone_North_02.png
+objcount SafariZone_North_02
+wait 40
+fxkey 7
+wait 8
+winshot shots/SafariZone_North_02.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 1 24 19
+waitfor free 1500
+wait 240
+winshot shots/SafariZone_North_03.png
+objcount SafariZone_North_03
+wait 40
+fxkey 7
+wait 8
+winshot shots/SafariZone_North_03.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 1 15 32
+waitfor free 1500
+wait 240
+winshot shots/SafariZone_North_04.png
+objcount SafariZone_North_04
+wait 40
+fxkey 7
+wait 8
+winshot shots/SafariZone_North_04.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 1 24 32
+waitfor free 1500
+wait 240
+winshot shots/SafariZone_North_05.png
+objcount SafariZone_North_05
+wait 40
+fxkey 7
+wait 8
+winshot shots/SafariZone_North_05.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 2 18 7
+waitfor free 1500
+wait 240
+winshot shots/SafariZone_Southwest_00.png
+objcount SafariZone_Southwest_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SafariZone_Southwest_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 2 24 7
+waitfor free 1500
+wait 240
+winshot shots/SafariZone_Southwest_01.png
+objcount SafariZone_Southwest_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/SafariZone_Southwest_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 2 15 19
+waitfor free 1500
+wait 240
+winshot shots/SafariZone_Southwest_02.png
+objcount SafariZone_Southwest_02
+wait 40
+fxkey 7
+wait 8
+winshot shots/SafariZone_Southwest_02.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 2 24 19
+waitfor free 1500
+wait 240
+winshot shots/SafariZone_Southwest_03.png
+objcount SafariZone_Southwest_03
+wait 40
+fxkey 7
+wait 8
+winshot shots/SafariZone_Southwest_03.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 2 15 32
+waitfor free 1500
+wait 240
+winshot shots/SafariZone_Southwest_04.png
+objcount SafariZone_Southwest_04
+wait 40
+fxkey 7
+wait 8
+winshot shots/SafariZone_Southwest_04.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 2 24 32
+waitfor free 1500
+wait 240
+winshot shots/SafariZone_Southwest_05.png
+objcount SafariZone_Southwest_05
+wait 40
+fxkey 7
+wait 8
+winshot shots/SafariZone_Southwest_05.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 3 15 7
+waitfor free 1500
+wait 240
+winshot shots/SafariZone_South_00.png
+objcount SafariZone_South_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SafariZone_South_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 3 24 7
+waitfor free 1500
+wait 240
+winshot shots/SafariZone_South_01.png
+objcount SafariZone_South_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/SafariZone_South_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 3 16 19
+waitfor free 1500
+wait 240
+winshot shots/SafariZone_South_02.png
+objcount SafariZone_South_02
+wait 40
+fxkey 7
+wait 8
+winshot shots/SafariZone_South_02.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 3 24 17
+waitfor free 1500
+wait 240
+winshot shots/SafariZone_South_03.png
+objcount SafariZone_South_03
+wait 40
+fxkey 7
+wait 8
+winshot shots/SafariZone_South_03.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 3 15 32
+waitfor free 1500
+wait 240
+winshot shots/SafariZone_South_04.png
+objcount SafariZone_South_04
+wait 40
+fxkey 7
+wait 8
+winshot shots/SafariZone_South_04.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 3 24 32
+waitfor free 1500
+wait 240
+winshot shots/SafariZone_South_05.png
+objcount SafariZone_South_05
+wait 40
+fxkey 7
+wait 8
+winshot shots/SafariZone_South_05.gap.png
+wait 40
+fxkey 7
+wait 20

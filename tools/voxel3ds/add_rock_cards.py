@@ -32,6 +32,23 @@ CARDS += [('LAYOUT_FALLARBOR_TOWN', 0x223, 16, False)]
 # 0x20F's card)
 CARDS_ROW.update({('LAYOUT_METEOR_FALLS_1F_1R', 0x20E): 48, ('LAYOUT_METEOR_FALLS_1F_1R', 0x20F): 48})
 CARDS += [('LAYOUT_METEOR_FALLS_1F_1R', 0x20E, 64, False), ('LAYOUT_METEOR_FALLS_1F_1R', 0x20F, 0, False)]
+# Project QA 2026-12-03 (Brennan's Hoenn 3D review: Safari Zone North "pebble ricks are 2D, needs to be 3D"; Route 113
+# "the small rocks/boulders are 2D, needs to be 3D"): the General's small rock on the sand 0x0E2 (every map that has it)
+# at (192, 48); Route 113's (the Fallarbor tileset's) ash-covered boulder 0x219 at (208, 48) and rock pile 0x21A at
+# (224, 48). (Not 128-191 x 0-47: kanto-port's Kanto tree card is there.) Written with --only-new.
+CARDS_ROW.update({('LAYOUT_SAFARI_ZONE_NORTH', 0x0E2): 48, ('LAYOUT_ROUTE113', 0x219): 48, ('LAYOUT_ROUTE113', 0x21A): 48})
+CARDS += [('LAYOUT_SAFARI_ZONE_NORTH', 0x0E2, 192, False), ('LAYOUT_ROUTE113', 0x219, 208, False),
+          ('LAYOUT_ROUTE113', 0x21A, 224, False)]
+
+# Project QA 2026-12-03 (Brennan on the fixes page, Shoal Cave's ice room: "Rocks need to be 3D"): its ice rocks, 0x37D
+# (one rock) at (160, 48) and 0x37E (a cluster) at (176, 48), the Cave tileset's (only this room has them). They are
+# drawn on the bottom layer with the ice, no top layer: a rock pixel is one of the rock's own colours (ROCK_COLOURS:
+# its dark blue outlines and white) or enclosed by them. Written with --only-new.
+ICE = 'LAYOUT_SHOAL_CAVE_LOW_TIDE_ICE_ROOM'
+CARDS_ROW.update({(ICE, 0x37D): 48, (ICE, 0x37E): 48})
+CARDS += [(ICE, 0x37D, 160, False), (ICE, 0x37E, 176, False)]
+ROCK_COLOURS = {(ICE, 0x37D): {(0, 115, 222), (57, 148, 246), (106, 180, 255), (255, 255, 255)},
+                (ICE, 0x37E): {(0, 115, 222), (57, 148, 246), (106, 180, 255), (255, 255, 255)}}
 
 
 def slot_free(d, x0, y0):
@@ -41,10 +58,16 @@ def slot_free(d, x0, y0):
 
 # Brennan 2026-11-23 06:28 (Meteor Falls' 3D rocks came out darker than the drawing): "brighter them to darker grey"
 # - its cards' colours lifted BRIGHT x (still a grey darker than the floor). Applied as the cards are written.
-BRIGHT = {('LAYOUT_METEOR_FALLS_1F_1R', 0x20E): 1.3, ('LAYOUT_METEOR_FALLS_1F_1R', 0x20F): 1.3}
+BRIGHT = {('LAYOUT_METEOR_FALLS_1F_1R', 0x20E): 1.3, ('LAYOUT_METEOR_FALLS_1F_1R', 0x20F): 1.3,
+          # (the ice rocks: as mounds their sides - the drawing's mid blue - face the camera and the white tops are
+          # foreshortened; lifted so they read as the white rocks of the 2D drawing)
+          ('LAYOUT_SHOAL_CAVE_LOW_TIDE_ICE_ROOM', 0x37D): -0.35, ('LAYOUT_SHOAL_CAVE_LOW_TIDE_ICE_ROOM', 0x37E): -0.35}
 
 
 def bright(c, k):
+    # (k < 0: -k of the way to white, the hue kept - the ice rocks; multiplied, their blue went teal)
+    if k < 0:
+        return tuple(min(255, int(round(v + (255 - v) * -k))) for v in c)
     return tuple(min(255, int(round(v * k))) for v in c)
 
 
@@ -80,7 +103,10 @@ def main():
         a = LayoutArt(layout)
         base = a.cell_image(m, layers=(0,)).convert('RGB')
         full = a.cell_image(m).convert('RGB')
-        drawn = {(x, y) for y in range(16) for x in range(16) if full.getpixel((x, y)) != base.getpixel((x, y))}
+        if (layout, m) in ROCK_COLOURS:
+            drawn = {(x, y) for y in range(16) for x in range(16) if full.getpixel((x, y)) in ROCK_COLOURS[(layout, m)]}
+        else:
+            drawn = {(x, y) for y in range(16) for x in range(16) if full.getpixel((x, y)) != base.getpixel((x, y))}
         # the rock's own holes (its highlights are the ground's colour, drawn through it) are rock too: only what the
         # card's edge reaches without crossing the rock is ground
         out, todo = set(), [(x, y) for x in range(-1, 17) for y in (-1, 16)] + [(x, y) for y in range(16) for x in (-1, 16)]

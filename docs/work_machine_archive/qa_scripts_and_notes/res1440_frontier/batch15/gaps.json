@@ -1,0 +1,19 @@
+{
+"BattleFrontier_BattleArenaBattleRoom_00": {
+"magenta": 1427798,
+"edge_magenta": 1427798,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+1427798,
+0,
+0,
+2560,
+1440
+]
+],
+"version": 3
+}
+}

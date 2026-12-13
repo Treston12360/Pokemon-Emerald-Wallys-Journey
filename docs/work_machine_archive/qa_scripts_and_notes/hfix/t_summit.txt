@@ -1,0 +1,11 @@
+warp 24 22 34 18
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/MtPyre_Summit_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10

@@ -1,0 +1,6 @@
+# BattleFrontier_BattlePyramidFloor (warp 26 26)
+- **CONFIRMED hole** at stop 0 (player at tile 4,4): 6 spot(s), 34 pixels where nothing was drawn (sky/void shows through). Largest: 15px at (1550,461), 15px at (1502,461), 1px at (1550,480)
+  ![BattleFrontier_BattlePyramidFloor_00 hole 0](../img/BattleFrontier_BattlePyramidFloor_00.hole0.jpg)
+  ![BattleFrontier_BattlePyramidFloor_00 hole 1](../img/BattleFrontier_BattlePyramidFloor_00.hole1.jpg)
+  ![BattleFrontier_BattlePyramidFloor_00 hole 2](../img/BattleFrontier_BattlePyramidFloor_00.hole2.jpg)
+- note: BattleFrontier_BattlePyramidFloor_00: asked (4,4), player at map 26:26 (11,4) - the player ended up elsewhere (a map script, a cracked floor, or the warp limit of row 127)

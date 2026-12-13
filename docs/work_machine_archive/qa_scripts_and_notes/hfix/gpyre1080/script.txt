@@ -1,0 +1,39 @@
+wait 200
+press A 3
+wait 120
+press A 3
+wait 120
+press A 3
+wait 200
+press A 3
+wait 300
+press A 3
+wait 560
+warp 24 21 22 29
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/MtPyre_Exterior.png
+fxkey 7
+wait 8
+winshot shots/MtPyre_Exterior.gap.png
+fxkey 7
+wait 4
+qastill 0
+wait 10
+warp 24 22 34 18
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/MtPyre_Summit.png
+fxkey 7
+wait 8
+winshot shots/MtPyre_Summit.gap.png
+fxkey 7
+wait 4
+qastill 0
+wait 10
+wait 60
+quit

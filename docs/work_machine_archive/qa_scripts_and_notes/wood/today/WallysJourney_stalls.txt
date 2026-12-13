@@ -1,0 +1,14 @@
+MAP LATE frame 14: map 0:28 drawn after 13 frames missing (not built yet); the player came within 9 tiles of it
+MAP LATE frame 19: map 0:27 drawn after 18 frames missing (not built yet); the player came within 9 tiles of it
+MAP LATE frame 606: map 0:16 drawn after 4 frames missing (not built yet); the player came within 12 tiles of it
+    20.4s F5: depth blur OFF
+    26.0s F5: depth blur on again
+    31.2s F5: depth blur OFF
+    36.4s F5: depth blur on again
+    40.9s F5: depth blur OFF
+    46.8s F5: depth blur on again
+    52.0s F5: depth blur OFF
+    57.0s F5: depth blur on again
+MAP LATE frame 2164: map 0:37 drawn after 6 frames missing (not built yet); the player came within 8 tiles of it
+    60.5s F5: depth blur OFF
+    65.9s F5: depth blur on again

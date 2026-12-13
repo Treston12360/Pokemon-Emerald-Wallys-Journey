@@ -1,0 +1,480 @@
+warp 25 12 7 4
+waitfor free 1500
+wait 240
+winshot shots/SecretBase_RedCave3_00.png
+objcount SecretBase_RedCave3_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SecretBase_RedCave3_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 25 13 4 5
+waitfor free 1500
+wait 240
+winshot shots/SecretBase_BrownCave3_00.png
+objcount SecretBase_BrownCave3_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SecretBase_BrownCave3_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 25 14 5 7
+waitfor free 1500
+wait 240
+winshot shots/SecretBase_BlueCave3_00.png
+objcount SecretBase_BlueCave3_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SecretBase_BlueCave3_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 25 15 6 5
+waitfor free 1500
+wait 240
+winshot shots/SecretBase_YellowCave3_00.png
+objcount SecretBase_YellowCave3_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SecretBase_YellowCave3_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 25 16 8 4
+waitfor free 1500
+wait 240
+winshot shots/SecretBase_Tree3_00.png
+objcount SecretBase_Tree3_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SecretBase_Tree3_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 25 17 6 5
+waitfor free 1500
+wait 240
+winshot shots/SecretBase_Shrub3_00.png
+objcount SecretBase_Shrub3_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SecretBase_Shrub3_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 25 18 4 8
+waitfor free 1500
+wait 240
+winshot shots/SecretBase_RedCave4_00.png
+objcount SecretBase_RedCave4_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SecretBase_RedCave4_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 25 19 7 6
+waitfor free 1500
+wait 240
+winshot shots/SecretBase_BrownCave4_00.png
+objcount SecretBase_BrownCave4_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SecretBase_BrownCave4_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 25 20 4 7
+waitfor free 1500
+wait 240
+winshot shots/SecretBase_BlueCave4_00.png
+objcount SecretBase_BlueCave4_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SecretBase_BlueCave4_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 25 20 4 8
+waitfor free 1500
+wait 240
+winshot shots/SecretBase_BlueCave4_01.png
+objcount SecretBase_BlueCave4_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/SecretBase_BlueCave4_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 25 21 6 8
+waitfor free 1500
+wait 240
+winshot shots/SecretBase_YellowCave4_00.png
+objcount SecretBase_YellowCave4_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SecretBase_YellowCave4_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 25 22 8 6
+waitfor free 1500
+wait 240
+winshot shots/SecretBase_Tree4_00.png
+objcount SecretBase_Tree4_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SecretBase_Tree4_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 25 23 5 5
+waitfor free 1500
+wait 240
+winshot shots/SecretBase_Shrub4_00.png
+objcount SecretBase_Shrub4_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SecretBase_Shrub4_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 25 24 7 4
+waitfor free 1500
+wait 240
+winshot shots/BattleColosseum_2P_00.png
+objcount BattleColosseum_2P_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleColosseum_2P_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 25 25 6 4
+waitfor free 1500
+wait 240
+winshot shots/TradeCenter_00.png
+objcount TradeCenter_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/TradeCenter_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 25 26 10 3
+waitfor free 1500
+wait 240
+winshot shots/RecordCorner_00.png
+objcount RecordCorner_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/RecordCorner_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 25 27 7 4
+waitfor free 1500
+wait 240
+winshot shots/BattleColosseum_4P_00.png
+objcount BattleColosseum_4P_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleColosseum_4P_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 25 28 7 5
+waitfor free 1500
+wait 240
+winshot shots/ContestHall_00.png
+objcount ContestHall_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/ContestHall_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 25 35 7 5
+waitfor free 1500
+wait 240
+winshot shots/ContestHallBeauty_00.png
+objcount ContestHallBeauty_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/ContestHallBeauty_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 25 36 7 5
+waitfor free 1500
+wait 240
+winshot shots/ContestHallTough_00.png
+objcount ContestHallTough_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/ContestHallTough_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 25 37 7 5
+waitfor free 1500
+wait 240
+winshot shots/ContestHallCool_00.png
+objcount ContestHallCool_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/ContestHallCool_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 25 38 7 5
+waitfor free 1500
+wait 240
+winshot shots/ContestHallSmart_00.png
+objcount ContestHallSmart_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/ContestHallSmart_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 25 39 7 5
+waitfor free 1500
+wait 240
+winshot shots/ContestHallCute_00.png
+objcount ContestHallCute_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/ContestHallCute_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 25 40 2 2
+waitfor free 1500
+wait 240
+winshot shots/InsideOfTruck_00.png
+objcount InsideOfTruck_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/InsideOfTruck_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 25 41 9 3
+waitfor free 1500
+wait 240
+winshot shots/SSTidalCorridor_00.png
+objcount SSTidalCorridor_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SSTidalCorridor_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 25 42 8 5
+waitfor free 1500
+wait 240
+winshot shots/SSTidalLowerDeck_00.png
+objcount SSTidalLowerDeck_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SSTidalLowerDeck_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 25 43 15 7
+waitfor free 1500
+wait 240
+winshot shots/SSTidalRooms_00.png
+objcount SSTidalRooms_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SSTidalRooms_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 25 43 20 7
+waitfor free 1500
+wait 240
+winshot shots/SSTidalRooms_01.png
+objcount SSTidalRooms_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/SSTidalRooms_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 25 43 14 11
+waitfor free 1500
+wait 240
+winshot shots/SSTidalRooms_02.png
+objcount SSTidalRooms_02
+wait 40
+fxkey 7
+wait 8
+winshot shots/SSTidalRooms_02.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 25 43 21 11
+waitfor free 1500
+wait 240
+winshot shots/SSTidalRooms_03.png
+objcount SSTidalRooms_03
+wait 40
+fxkey 7
+wait 8
+winshot shots/SSTidalRooms_03.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 25 44 4 4
+waitfor free 1500
+wait 240
+winshot shots/BattlePyramidSquare01_00.png
+objcount BattlePyramidSquare01_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattlePyramidSquare01_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 25 45 4 4
+waitfor free 1500
+wait 240
+winshot shots/BattlePyramidSquare02_00.png
+objcount BattlePyramidSquare02_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattlePyramidSquare02_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 25 46 4 4
+waitfor free 1500
+wait 240
+winshot shots/BattlePyramidSquare03_00.png
+objcount BattlePyramidSquare03_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattlePyramidSquare03_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 25 47 4 4
+waitfor free 1500
+wait 240
+winshot shots/BattlePyramidSquare04_00.png
+objcount BattlePyramidSquare04_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattlePyramidSquare04_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 25 48 4 4
+waitfor free 1500
+wait 240
+winshot shots/BattlePyramidSquare05_00.png
+objcount BattlePyramidSquare05_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattlePyramidSquare05_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 25 49 4 4
+waitfor free 1500
+wait 240
+winshot shots/BattlePyramidSquare06_00.png
+objcount BattlePyramidSquare06_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattlePyramidSquare06_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 25 50 4 4
+waitfor free 1500
+wait 240
+winshot shots/BattlePyramidSquare07_00.png
+objcount BattlePyramidSquare07_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattlePyramidSquare07_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 25 51 4 4
+waitfor free 1500
+wait 240
+winshot shots/BattlePyramidSquare08_00.png
+objcount BattlePyramidSquare08_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattlePyramidSquare08_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 25 52 4 4
+waitfor free 1500
+wait 240
+winshot shots/BattlePyramidSquare09_00.png
+objcount BattlePyramidSquare09_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattlePyramidSquare09_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 25 53 4 3
+waitfor free 1500
+wait 240
+winshot shots/BattlePyramidSquare10_00.png
+objcount BattlePyramidSquare10_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattlePyramidSquare10_00.gap.png
+wait 40
+fxkey 7
+wait 20

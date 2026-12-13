@@ -1,0 +1,480 @@
+warp 29 2 5 7
+waitfor free 1500
+wait 240
+winshot shots/Route110_TrickHouseCorridor_00.png
+objcount Route110_TrickHouseCorridor_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route110_TrickHouseCorridor_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 29 2 2 16
+waitfor free 1500
+wait 240
+winshot shots/Route110_TrickHouseCorridor_01.png
+objcount Route110_TrickHouseCorridor_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route110_TrickHouseCorridor_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 29 3 7 7
+waitfor free 1500
+wait 240
+winshot shots/Route110_TrickHousePuzzle1_00.png
+objcount Route110_TrickHousePuzzle1_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route110_TrickHousePuzzle1_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 29 3 7 13
+waitfor free 1500
+wait 240
+winshot shots/Route110_TrickHousePuzzle1_01.png
+objcount Route110_TrickHousePuzzle1_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route110_TrickHousePuzzle1_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 29 4 7 7
+waitfor free 1500
+wait 240
+winshot shots/Route110_TrickHousePuzzle2_00.png
+objcount Route110_TrickHousePuzzle2_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route110_TrickHousePuzzle2_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 29 4 7 13
+waitfor free 1500
+wait 240
+winshot shots/Route110_TrickHousePuzzle2_01.png
+objcount Route110_TrickHousePuzzle2_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route110_TrickHousePuzzle2_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 29 5 7 7
+waitfor free 1500
+wait 240
+winshot shots/Route110_TrickHousePuzzle3_00.png
+objcount Route110_TrickHousePuzzle3_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route110_TrickHousePuzzle3_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 29 5 7 14
+waitfor free 1500
+wait 240
+winshot shots/Route110_TrickHousePuzzle3_01.png
+objcount Route110_TrickHousePuzzle3_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route110_TrickHousePuzzle3_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 29 6 7 7
+waitfor free 1500
+wait 240
+winshot shots/Route110_TrickHousePuzzle4_00.png
+objcount Route110_TrickHousePuzzle4_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route110_TrickHousePuzzle4_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 29 6 7 13
+waitfor free 1500
+wait 240
+winshot shots/Route110_TrickHousePuzzle4_01.png
+objcount Route110_TrickHousePuzzle4_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route110_TrickHousePuzzle4_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 29 7 7 7
+waitfor free 1500
+wait 240
+winshot shots/Route110_TrickHousePuzzle5_00.png
+objcount Route110_TrickHousePuzzle5_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route110_TrickHousePuzzle5_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 29 7 9 13
+waitfor free 1500
+wait 240
+winshot shots/Route110_TrickHousePuzzle5_01.png
+objcount Route110_TrickHousePuzzle5_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route110_TrickHousePuzzle5_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 29 8 7 7
+waitfor free 1500
+wait 240
+winshot shots/Route110_TrickHousePuzzle6_00.png
+objcount Route110_TrickHousePuzzle6_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route110_TrickHousePuzzle6_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 29 8 7 14
+waitfor free 1500
+wait 240
+winshot shots/Route110_TrickHousePuzzle6_01.png
+objcount Route110_TrickHousePuzzle6_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route110_TrickHousePuzzle6_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 29 9 7 7
+waitfor free 1500
+wait 240
+winshot shots/Route110_TrickHousePuzzle7_00.png
+objcount Route110_TrickHousePuzzle7_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route110_TrickHousePuzzle7_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 29 9 7 15
+waitfor free 1500
+wait 240
+winshot shots/Route110_TrickHousePuzzle7_01.png
+objcount Route110_TrickHousePuzzle7_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route110_TrickHousePuzzle7_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 29 10 7 7
+waitfor free 1500
+wait 240
+winshot shots/Route110_TrickHousePuzzle8_00.png
+objcount Route110_TrickHousePuzzle8_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route110_TrickHousePuzzle8_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 29 10 7 14
+waitfor free 1500
+wait 240
+winshot shots/Route110_TrickHousePuzzle8_01.png
+objcount Route110_TrickHousePuzzle8_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route110_TrickHousePuzzle8_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 29 11 7 2
+waitfor free 1500
+wait 240
+winshot shots/Route110_SeasideCyclingRoadSouthEntrance_00.png
+objcount Route110_SeasideCyclingRoadSouthEntrance_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route110_SeasideCyclingRoadSouthEntrance_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 29 12 7 2
+waitfor free 1500
+wait 240
+winshot shots/Route110_SeasideCyclingRoadNorthEntrance_00.png
+objcount Route110_SeasideCyclingRoadNorthEntrance_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route110_SeasideCyclingRoadNorthEntrance_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 30 0 5 4
+waitfor free 1500
+wait 240
+winshot shots/Route113_GlassWorkshop_00.png
+objcount Route113_GlassWorkshop_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route113_GlassWorkshop_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 31 0 5 3
+waitfor free 1500
+wait 240
+winshot shots/Route123_BerryMastersHouse_00.png
+objcount Route123_BerryMastersHouse_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route123_BerryMastersHouse_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 32 0 10 6
+waitfor free 1500
+wait 240
+winshot shots/Route119_WeatherInstitute_1F_00.png
+objcount Route119_WeatherInstitute_1F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route119_WeatherInstitute_1F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 32 1 10 5
+waitfor free 1500
+wait 240
+winshot shots/Route119_WeatherInstitute_2F_00.png
+objcount Route119_WeatherInstitute_2F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route119_WeatherInstitute_2F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 32 2 5 4
+waitfor free 1500
+wait 240
+winshot shots/Route119_House_00.png
+objcount Route119_House_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route119_House_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 33 0 5 4
+waitfor free 1500
+wait 240
+winshot shots/Route124_DivingTreasureHuntersHouse_00.png
+objcount Route124_DivingTreasureHuntersHouse_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/Route124_DivingTreasureHuntersHouse_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 25 0 5 4
+waitfor free 1500
+wait 240
+winshot shots/SecretBase_RedCave1_00.png
+objcount SecretBase_RedCave1_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SecretBase_RedCave1_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 25 1 5 4
+waitfor free 1500
+wait 240
+winshot shots/SecretBase_BrownCave1_00.png
+objcount SecretBase_BrownCave1_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SecretBase_BrownCave1_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 25 2 5 4
+waitfor free 1500
+wait 240
+winshot shots/SecretBase_BlueCave1_00.png
+objcount SecretBase_BlueCave1_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SecretBase_BlueCave1_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 25 3 5 4
+waitfor free 1500
+wait 240
+winshot shots/SecretBase_YellowCave1_00.png
+objcount SecretBase_YellowCave1_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SecretBase_YellowCave1_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 25 4 5 4
+waitfor free 1500
+wait 240
+winshot shots/SecretBase_Tree1_00.png
+objcount SecretBase_Tree1_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SecretBase_Tree1_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 25 5 5 4
+waitfor free 1500
+wait 240
+winshot shots/SecretBase_Shrub1_00.png
+objcount SecretBase_Shrub1_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SecretBase_Shrub1_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 25 6 3 7
+waitfor free 1500
+wait 240
+winshot shots/SecretBase_RedCave2_00.png
+objcount SecretBase_RedCave2_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SecretBase_RedCave2_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 25 6 3 8
+waitfor free 1500
+wait 240
+winshot shots/SecretBase_RedCave2_01.png
+objcount SecretBase_RedCave2_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/SecretBase_RedCave2_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 25 7 7 4
+waitfor free 1500
+wait 240
+winshot shots/SecretBase_BrownCave2_00.png
+objcount SecretBase_BrownCave2_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SecretBase_BrownCave2_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 25 8 7 3
+waitfor free 1500
+wait 240
+winshot shots/SecretBase_BlueCave2_00.png
+objcount SecretBase_BlueCave2_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SecretBase_BlueCave2_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 25 9 7 4
+waitfor free 1500
+wait 240
+winshot shots/SecretBase_YellowCave2_00.png
+objcount SecretBase_YellowCave2_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SecretBase_YellowCave2_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 25 10 3 7
+waitfor free 1500
+wait 240
+winshot shots/SecretBase_Tree2_00.png
+objcount SecretBase_Tree2_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SecretBase_Tree2_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 25 10 3 8
+waitfor free 1500
+wait 240
+winshot shots/SecretBase_Tree2_01.png
+objcount SecretBase_Tree2_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/SecretBase_Tree2_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 25 11 7 3
+waitfor free 1500
+wait 240
+winshot shots/SecretBase_Shrub2_00.png
+objcount SecretBase_Shrub2_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SecretBase_Shrub2_00.gap.png
+wait 40
+fxkey 7
+wait 20

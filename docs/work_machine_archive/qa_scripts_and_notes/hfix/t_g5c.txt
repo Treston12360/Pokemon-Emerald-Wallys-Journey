@@ -1,0 +1,44 @@
+warp 0 21 45 11
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/Route106_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 0 22 44 12
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/Route107_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 0 33 39 11
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/Route118_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 26 4 40 34
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/BattleFrontier_OutsideWest_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10

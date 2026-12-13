@@ -1,0 +1,29 @@
+m0_30_0: belt trees 1060, floor cells 1289, buried 28
+  20 buried trees x 41-60 rows 40-40 worst 8.33 tiles
+  8 buried trees x 72-79 rows 59-59 worst 1.74 tiles
+m0_31_1: belt trees 5449, floor cells 7837, buried 37
+  20 buried trees x 1-20 rows -40--40 worst 8.33 tiles
+  3 buried trees x 77-81 rows -27--25 worst 1.62 tiles
+  9 buried trees x 32-40 rows -21--21 worst 1.74 tiles
+  3 buried trees x 92-94 rows -21--21 worst 1.11 tiles
+m0_33_3: belt trees 1570, floor cells 1640, buried 8
+m0_34_4: belt trees 6229, floor cells 6570, buried 41
+  11 buried trees x 68-78 rows 39-39 worst 1.10 tiles
+  10 buried trees x 68-78 rows 43-43 worst 1.10 tiles
+  12 buried trees x -18--7 rows 84-86 worst 2.10 tiles
+  4 buried trees x -7--5 rows 97-102 worst 0.85 tiles
+  3 buried trees x -5--3 rows 121-124 worst 0.35 tiles
+m0_35_5: belt trees 5622, floor cells 7227, buried 27
+  3 buried trees x 79-79 rows 16-19 worst 2.85 tiles
+  12 buried trees x -13--2 rows 39-39 worst 1.10 tiles
+  12 buried trees x -17--2 rows 43-43 worst 1.10 tiles
+m0_36_6: belt trees 2818, floor cells 4459, buried 7
+  7 buried trees x -12--6 rows 41-41 worst 1.60 tiles
+m0_37_7: belt trees 3656, floor cells 4509, buried 28
+  3 buried trees x -24--22 rows 25-25 worst 1.60 tiles
+  14 buried trees x 73-86 rows 49-62 worst 0.35 tiles
+  7 buried trees x 52-60 rows 56-56 worst 1.60 tiles
+  4 buried trees x 69-72 rows 64-64 worst 1.10 tiles
+m0_38_8: belt trees 8453, floor cells 8841, buried 7
+  7 buried trees x 68-74 rows -15--15 worst 1.60 tiles
+total buried: 183

@@ -1,0 +1,450 @@
+warp 24 3 5 10
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/MeteorFalls_B1F_2R_c.png
+mvp shots/MeteorFalls_B1F_2R_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/MeteorFalls_B1F_2R_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 24 4 20 16
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/RusturfTunnel_c.png
+mvp shots/RusturfTunnel_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/RusturfTunnel_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 24 5 10 5
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/Underwater_SootopolisCity_c.png
+mvp shots/Underwater_SootopolisCity_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_SootopolisCity_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 24 6 8 25
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/DesertRuins_c.png
+mvp shots/DesertRuins_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/DesertRuins_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 24 7 26 7
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/GraniteCave_1F_c.png
+mvp shots/GraniteCave_1F_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/GraniteCave_1F_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 24 8 13 9
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/GraniteCave_B1F_c.png
+mvp shots/GraniteCave_B1F_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/GraniteCave_B1F_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 24 9 16 18
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/GraniteCave_B2F_c.png
+mvp shots/GraniteCave_B2F_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/GraniteCave_B2F_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 24 10 7 7
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/GraniteCave_StevensRoom_c.png
+mvp shots/GraniteCave_StevensRoom_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/GraniteCave_StevensRoom_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 24 11 32 22
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/PetalburgWoods_c.png
+mvp shots/PetalburgWoods_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/PetalburgWoods_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 24 12 24 23
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/MtChimney_c.png
+mvp shots/MtChimney_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/MtChimney_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 24 13 15 22
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/JaggedPass_c.png
+mvp shots/JaggedPass_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/JaggedPass_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 24 14 18 19
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/FieryPath_c.png
+mvp shots/FieryPath_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/FieryPath_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 24 21 22 29
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/MtPyre_Exterior_c.png
+mvp shots/MtPyre_Exterior_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/MtPyre_Exterior_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 24 22 34 18
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/MtPyre_Summit_c.png
+mvp shots/MtPyre_Summit_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/MtPyre_Summit_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 24 26 7 5
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/Underwater_SeafloorCavern_c.png
+mvp shots/Underwater_SeafloorCavern_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/Underwater_SeafloorCavern_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 24 27 10 12
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/SeafloorCavern_Entrance_c.png
+mvp shots/SeafloorCavern_Entrance_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/SeafloorCavern_Entrance_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 24 28 10 11
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/SeafloorCavern_Room1_c.png
+mvp shots/SeafloorCavern_Room1_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/SeafloorCavern_Room1_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 24 29 10 6
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/SeafloorCavern_Room2_c.png
+mvp shots/SeafloorCavern_Room2_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/SeafloorCavern_Room2_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 24 30 7 9
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/SeafloorCavern_Room3_c.png
+mvp shots/SeafloorCavern_Room3_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/SeafloorCavern_Room3_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 24 31 9 11
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/SeafloorCavern_Room4_c.png
+mvp shots/SeafloorCavern_Room4_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/SeafloorCavern_Room4_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 24 32 10 7
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/SeafloorCavern_Room5_c.png
+mvp shots/SeafloorCavern_Room5_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/SeafloorCavern_Room5_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 24 33 12 15
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/SeafloorCavern_Room6_c.png
+mvp shots/SeafloorCavern_Room6_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/SeafloorCavern_Room6_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 24 34 11 17
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/SeafloorCavern_Room7_c.png
+mvp shots/SeafloorCavern_Room7_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/SeafloorCavern_Room7_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 24 35 5 7
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/SeafloorCavern_Room8_c.png
+mvp shots/SeafloorCavern_Room8_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/SeafloorCavern_Room8_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 24 36 13 23
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/SeafloorCavern_Room9_c.png
+mvp shots/SeafloorCavern_Room9_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/SeafloorCavern_Room9_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 24 37 9 18
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/CaveOfOrigin_Entrance_c.png
+mvp shots/CaveOfOrigin_Entrance_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/CaveOfOrigin_Entrance_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 24 38 11 15
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/CaveOfOrigin_1F_c.png
+mvp shots/CaveOfOrigin_1F_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/CaveOfOrigin_1F_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 24 42 9 11
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/CaveOfOrigin_B1F_c.png
+mvp shots/CaveOfOrigin_B1F_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/CaveOfOrigin_B1F_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 24 43 30 22
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/VictoryRoad_1F_c.png
+mvp shots/VictoryRoad_1F_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/VictoryRoad_1F_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 24 44 30 8
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/VictoryRoad_B1F_c.png
+mvp shots/VictoryRoad_B1F_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/VictoryRoad_B1F_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20

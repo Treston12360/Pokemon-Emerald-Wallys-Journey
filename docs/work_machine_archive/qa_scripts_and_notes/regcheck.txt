@@ -1,0 +1,111 @@
+warp 0 18 40 14
+waitfor free 1500
+wait 200
+qastill 1
+wait 4
+timing start
+wait 60
+timing stop shots/timing.txt m18
+winshot shots/m18_40.png
+wait 100
+qastill 0
+warp 0 19 24 46
+waitfor free 1500
+wait 200
+qastill 1
+wait 4
+timing start
+wait 60
+timing stop shots/timing.txt m19
+winshot shots/m19_24.png
+wait 100
+qastill 0
+warp 0 31 49 9
+waitfor free 1500
+wait 200
+qastill 1
+wait 4
+timing start
+wait 60
+timing stop shots/timing.txt m31
+winshot shots/m31_49.png
+wait 100
+qastill 0
+warp 0 34 24 75
+waitfor free 1500
+wait 200
+qastill 1
+wait 4
+timing start
+wait 60
+timing stop shots/timing.txt m34
+winshot shots/m34_24.png
+wait 100
+qastill 0
+warp 0 35 24 49
+waitfor free 1500
+wait 200
+qastill 1
+wait 4
+timing start
+wait 60
+timing stop shots/timing.txt m35
+winshot shots/m35_24.png
+wait 100
+qastill 0
+warp 0 36 39 12
+waitfor free 1500
+wait 200
+qastill 1
+wait 4
+timing start
+wait 60
+timing stop shots/timing.txt m36
+winshot shots/m36_39.png
+wait 100
+qastill 0
+warp 0 38 69 12
+waitfor free 1500
+wait 200
+qastill 1
+wait 4
+timing start
+wait 60
+timing stop shots/timing.txt m38
+winshot shots/m38_69.png
+wait 100
+qastill 0
+warp 0 4 24 12
+waitfor free 1500
+wait 200
+qastill 1
+wait 4
+timing start
+wait 60
+timing stop shots/timing.txt m4
+winshot shots/m4_24.png
+wait 100
+qastill 0
+warp 0 2 24 11
+waitfor free 1500
+wait 200
+qastill 1
+wait 4
+timing start
+wait 60
+timing stop shots/timing.txt m2
+winshot shots/m2_24.png
+wait 100
+qastill 0
+warp 0 38 120 8
+waitfor free 1500
+wait 200
+qastill 1
+wait 4
+timing start
+wait 60
+timing stop shots/timing.txt m38
+winshot shots/m38_120.png
+wait 100
+qastill 0
+quit

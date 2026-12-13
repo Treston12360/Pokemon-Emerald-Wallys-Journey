@@ -1,0 +1,84 @@
+warp 25 54 4 4
+waitfor free 1500
+wait 240
+winshot shots/BattlePyramidSquare11_00.png
+objcount BattlePyramidSquare11_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattlePyramidSquare11_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 25 55 4 4
+waitfor free 1500
+wait 240
+winshot shots/BattlePyramidSquare12_00.png
+objcount BattlePyramidSquare12_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattlePyramidSquare12_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 25 56 4 4
+waitfor free 1500
+wait 240
+winshot shots/BattlePyramidSquare13_00.png
+objcount BattlePyramidSquare13_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattlePyramidSquare13_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 25 57 4 4
+waitfor free 1500
+wait 240
+winshot shots/BattlePyramidSquare14_00.png
+objcount BattlePyramidSquare14_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattlePyramidSquare14_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 25 58 4 4
+waitfor free 1500
+wait 240
+winshot shots/BattlePyramidSquare15_00.png
+objcount BattlePyramidSquare15_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattlePyramidSquare15_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 25 59 4 4
+waitfor free 1500
+wait 240
+winshot shots/BattlePyramidSquare16_00.png
+objcount BattlePyramidSquare16_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattlePyramidSquare16_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 25 60 7 6
+waitfor free 1500
+wait 240
+winshot shots/UnionRoom_00.png
+objcount UnionRoom_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/UnionRoom_00.gap.png
+wait 40
+fxkey 7
+wait 20

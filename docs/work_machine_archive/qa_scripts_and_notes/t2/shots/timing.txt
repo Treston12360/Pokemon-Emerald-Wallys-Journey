@@ -1,0 +1,1 @@
+R113 map 0:28 frames 199 frame_ms mean 3.13 mid 2.65 p99 7.08 max 7.63 draw3d_ms mean 0.59 p99 2.66

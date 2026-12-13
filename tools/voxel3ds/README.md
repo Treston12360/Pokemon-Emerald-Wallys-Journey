@@ -97,7 +97,7 @@ whoever regenerates buildings.bin). Apply with `patch -p0` in 3ds_port/scripts.
 
 ## trees.rgba5551 (Polish cards; 256x256 since 2026-11-26)
 `pc_data/voxel/trees.rgba5551` (in git) carries cards Polish added after the generator's output: add_tree_cards.py,
-add_rock_cards.py, add_seaweed_cards.py, add_mauville_flower_card.py and add_lavaridge_tree_cards.py (each one's
+add_rock_cards.py, add_seaweed_cards.py, add_mauville_flower_card.py, add_lavaridge_tree_cards.py and add_trunk_decal_card.py (QA 2026-12-03: the belt trees' trunks at 224,0) (each one's
 docstring says where its cards go). Since N77 (2026-11-26) the texture is **256x256** (voxel_tree.h
 VOXEL_TREE_TEXTURE_DIM; the game reads it at that size). The generator writes 128x128: whoever regenerates it must grow
 it first - `grow_trees_texture.py IN_128 OUT_256` (old pixels keep their x, y) - and put the Polish cards back.
@@ -182,3 +182,23 @@ land under its carried-on mountain - the mountain itself is drawn by voxel_mesh_
 belt_align.py --fix-all.**
 Run 2026-12-01 (--fix-all): Petalburg Woods N, Safari Zone Northeast E, Southern Island (inside) E and N - pictures
 checked. Left by the rule (a row off along the edge): Southern Island W 21-23, E 0-2, S 0,3-4,21-22,25-26.
+
+## Project QA relief hand edits (2026-12-03, Brennan's Hoenn 3D review "black boxes")
+Whoever regenerates relief.bin must make these again (set_relief_cell.py, or keep the layouts from git):
+- Route 133 (49), "bottom right has a black block": the two small rocks in the shallows east of the bottom rock -
+  (52,29) (53,27) (53,28) (53,29) (54,28) (54,29) (54,30) (55,30) were dipped to -16 between their halves (a V
+  under each rock; its side faces drew the sea's see-through texels: the night sky through them) - all 25 at 0.
+- Ever Grande City (9), "bottom left ... a black smudge of rock, on right side of lower mountain a black face of
+  rock": the cliff feet that went 16 px under the sea (-192 against the sea's -176) - (1,56) (2,56) (2,57) (2,58)
+  (39,50)-(39,55) - every point clamped to -176.
+- Artisan Cave B1F (400), "black box middle right": the plateau's south edge (27..30,19) at 48 met the next row's
+  north edge (27..30,20) at 42-46 - a slit of the cave's black; row 0 of (27..30,20) set to 48.
+
+- 2026-12-03 (Brennan's fixes-page comments, Magma Hideout "Buildings need fixed" / "falling apart"): the ground under
+  every machine laid flat at the floor in front of it, 1F's two at the lower floor -
+  `python3 tools/voxel3ds/flatten_model_floors.py pc_data/voxel/relief.bin pc_data/voxel/buildings.bin 336 337 338 339
+  340 341 379 380 --at=336:31,26:0 --at=336:28,30:0` (re-run after cave_relief.py remakes these rooms).
+- 2026-12-03 (his comments: Magma Hideout "Fix door it's scrunched down", "Entrance is scrunched down", 2F room 3 "Fix
+  the right side."): `python3 tools/voxel3ds/cave_relief.py pc_data/voxel/relief.bin 336 337 338 339 340 341 379 380
+  --edge-floor` (doorways now part of the rock face, the side edges at the terraces' height), then the
+  flatten_model_floors.py line above.

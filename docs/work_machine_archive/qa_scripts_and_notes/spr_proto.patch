@@ -1,0 +1,189 @@
+diff --git a/src/platform/voxel3d/voxel_mesh_builder.c b/src/platform/voxel3d/voxel_mesh_builder.c
+index 4fd6928f..74ad6cb1 100644
+--- a/src/platform/voxel3d/voxel_mesh_builder.c
++++ b/src/platform/voxel3d/voxel_mesh_builder.c
+@@ -1822,6 +1822,175 @@ static void EmitFeeder(VoxelBuilder *b, const VoxelMapInstance *inst, int x, int
+     b->lift = lift, b->shift = shift;
+ }
+ 
++/* PROTOTYPE (Brennan 2026-12-01 19:35/19:54: Sky Pillar's bottom-right rock "needs to be curved around the whole sides
++ * like it is in the front"; to be shown before/after before it is kept, this rock only): the rock past the map's
++ * south edge, x 22-27, as one model - a rounded-rectangle top (its far corners round), a rounded rim all round its
++ * sides and far end (a bevel from the top down a third of a level, drawn with the front's light rim), and the
++ * cliff face from the rim down into the sea. Its near end runs on from the map's bottom row (the rim's drop grows from
++ * nothing there, so it meets that row's straight sides). Each top piece is cut to its cell for the texture.
++ * WJPC_SP_ROCK_OLD=1: none (the flat fill of 05ff9874 is not in relief.bin with this). */
++#define SPR_X0 22.0f
++#define SPR_X1 27.0f
++#define SPR_Z0 23.0f
++#define SPR_LEN 9.0f
++#define SPR_R 1.75f
++#define SPR_E 0.30f
++#define SPR_D 0.30f
++#define SPR_SEA (-1.1f)
++
++typedef struct { float x, z, nx, nz, s; } SprPt;
++
++static int SprOutline(SprPt *o, int max)
++{
++    int n = 0;
++    float z1 = SPR_Z0 + SPR_LEN, s = 0.0f;
++    /* west side, north to south */
++    for (float z = SPR_Z0; z < z1 - SPR_R - 1e-4f && n < max; z += 0.25f)
++        o[n++] = (SprPt){ SPR_X0, z, -1.0f, 0.0f, 0 };
++    /* the south-west corner, then the far end, then the south-east corner */
++    for (int k = 0; k <= 8 && n < max; ++k)
++    {
++        float a = (float)M_PI * (1.0f + 0.5f * (k / 8.0f));   /* 180..270: west to south (z down = +) */
++        float cx = SPR_X0 + SPR_R, cz = z1 - SPR_R;
++        o[n++] = (SprPt){ cx + SPR_R * cosf(a), cz - SPR_R * sinf(a), cosf(a), -sinf(a), 0 };
++    }
++    for (float x = SPR_X0 + SPR_R + 0.25f; x < SPR_X1 - SPR_R - 1e-4f && n < max; x += 0.25f)
++        o[n++] = (SprPt){ x, z1, 0.0f, 1.0f, 0 };
++    for (int k = 0; k <= 8 && n < max; ++k)
++    {
++        float a = (float)M_PI * (1.5f + 0.5f * (k / 8.0f));   /* 270..360: south to east */
++        float cx = SPR_X1 - SPR_R, cz = z1 - SPR_R;
++        o[n++] = (SprPt){ cx + SPR_R * cosf(a), cz - SPR_R * sinf(a), cosf(a), -sinf(a), 0 };
++    }
++    for (float z = z1 - SPR_R - 0.25f; z > SPR_Z0 + 1e-4f && n < max; z -= 0.25f)
++        o[n++] = (SprPt){ SPR_X1, z, 1.0f, 0.0f, 0 };
++    if (n < max)
++        o[n++] = (SprPt){ SPR_X1, SPR_Z0, 1.0f, 0.0f, 0 };
++    for (int i = 0; i < n; ++i)
++    {
++        if (i > 0)
++            s += hypotf(o[i].x - o[i - 1].x, o[i].z - o[i - 1].z);
++        o[i].s = s;
++    }
++    return n;
++}
++
++/* the bevel's width (and drop) at a point: none at the map's edge, whole three quarters of a cell on */
++static float SprTaper(float z)
++{
++    float t = (z - SPR_Z0) / 0.75f;
++    return t < 0.0f ? 0.0f : t > 1.0f ? 1.0f : t;
++}
++
++static int SprClip(const float (*in)[2], int n, float (*out)[2], float ax, float az, float bx, float bz)
++{
++    /* keep the left of a->b (the outline runs west side south, then east side north: inside on the left as
++     * seen with z down... the sign is fixed by the caller's test below) */
++    int m = 0;
++    for (int i = 0; i < n; ++i)
++    {
++        const float *p = in[i], *q = in[(i + 1) % n];
++        float dp = (bx - ax) * (p[1] - az) - (bz - az) * (p[0] - ax);
++        float dq = (bx - ax) * (q[1] - az) - (bz - az) * (q[0] - ax);
++        if (dp <= 0.0f)
++        {
++            out[m][0] = p[0], out[m][1] = p[1], ++m;
++        }
++        if ((dp < 0.0f) != (dq < 0.0f) && dp != dq)
++        {
++            float t = dp / (dp - dq);
++            out[m][0] = p[0] + (q[0] - p[0]) * t, out[m][1] = p[1] + (q[1] - p[1]) * t, ++m;
++        }
++    }
++    return m;
++}
++
++static void EmitSkyPillarRock(VoxelBuilder *b, const VoxelMapInstance *inst, int x, int y)
++{
++    static int sOld = -1;
++    SprPt o[96];
++    float inner[96][2];
++    int n;
++    float tu0, tv0, tu1, tv1, ru0, rv0, ru1, rv1, wu0, wv0, wu1, wv1, lift, shift;
++    float ox = (float)inst->originX, oy = (float)inst->originY;
++
++    if (sOld < 0)
++        sOld = getenv("WJPC_SP_ROCK_OLD") != NULL;
++    if (sOld || inst->layoutId != 321 || x != inst->originX + 22 || y != inst->originY + inst->height - 1)
++        return;
++    if (!MetatileUV(b, 0x071, &tu0, &tv0, &tu1, &tv1) || !MetatileUV(b, 0x17B, &ru0, &rv0, &ru1, &rv1)
++     || !MetatileUV(b, 0x0A9, &wu0, &wv0, &wu1, &wv1))
++        return;
++    n = SprOutline(o, 96);
++    for (int i = 0; i < n; ++i)
++    {
++        /* (the same width all round - the top's outline stays convex; at the map's edge the rim lies flat instead) */
++        inner[i][0] = o[i].x - o[i].nx * SPR_E;
++        inner[i][1] = o[i].z - o[i].nz * SPR_E;
++    }
++    lift = b->lift, shift = b->shift;
++    b->lift = 0.0f, b->shift = 0.0f;
++    /* the top: each cell's square cut by the inner outline (closed along the map's edge) */
++    for (int cz = (int)SPR_Z0; cz < (int)(SPR_Z0 + SPR_LEN + 1.0f); ++cz)
++        for (int cx = (int)SPR_X0; cx < (int)SPR_X1; ++cx)
++        {
++            float a[128][2], c[128][2];
++            int m = 4;
++            a[0][0] = cx, a[0][1] = cz; a[1][0] = cx + 1, a[1][1] = cz;
++            a[2][0] = cx + 1, a[2][1] = cz + 1; a[3][0] = cx, a[3][1] = cz + 1;
++            for (int i = 0; i < n && m > 0; ++i)
++            {
++                int j = (i + 1) % n;   /* (the last point to the first: the map's edge) */
++                m = SprClip((const float (*)[2])a, m, c, inner[i][0], inner[i][1], inner[j][0], inner[j][1]);
++                memcpy(a, c, sizeof(float) * 2 * (size_t)m);
++            }
++            for (int k = 1; k + 1 < m; ++k)
++            {
++                VoxelVertex v[3];
++                const int idx[3] = { 0, k, k + 1 };
++                for (int q = 0; q < 3; ++q)
++                {
++                    float px = a[idx[q]][0], pz = a[idx[q]][1];
++                    v[q] = (VoxelVertex){ ox + px, 0.0f, oy + pz, tu0 + (px - cx) * (tu1 - tu0), tv0 + (pz - cz) * (tv1 - tv0), SHADE_TOP };
++                }
++                VoxelBuilder_Tri(b, &v[0], &v[1], &v[2]);
++                VoxelBuilder_Tri(b, &v[2], &v[1], &v[0]);
++            }
++        }
++    /* the rim and the cliff, segment by segment along the outline (not along the map's edge) */
++    for (int i = 0; i + 1 < n; ++i)
++    {
++        const SprPt *p = &o[i], *q = &o[i + 1];
++        float ea = SprTaper(p->z), eb = SprTaper(q->z);
++        float ua = p->s - floorf(p->s), ub = ua + (q->s - p->s);
++        float nxm = p->nx + q->nx, nzm = p->nz + q->nz;
++        float shade = nzm > 0.7f ? SHADE_SOUTH : nxm < 0.0f ? SHADE_WEST : SHADE_EAST;
++        if (ub > 1.0f)
++            ub = 1.0f;
++        {
++            /* rim: inner at the top, outer a third of a level down */
++            float hA = -SPR_D * ea, hB = -SPR_D * eb;
++            VoxelVertex r0 = { ox + inner[i][0], 0.0f, oy + inner[i][1], ru0 + ua * (ru1 - ru0), rv0 + 0.12f * (rv1 - rv0), SHADE_TOP };
++            VoxelVertex r1 = { ox + inner[i + 1][0], 0.0f, oy + inner[i + 1][1], ru0 + ub * (ru1 - ru0), rv0 + 0.12f * (rv1 - rv0), SHADE_TOP };
++            VoxelVertex r2 = { ox + q->x, hB, oy + q->z + hB, ru0 + ub * (ru1 - ru0), rv0 + 0.34f * (rv1 - rv0), (SHADE_TOP + shade) * 0.5f };
++            VoxelVertex r3 = { ox + p->x, hA, oy + p->z + hA, ru0 + ua * (ru1 - ru0), rv0 + 0.34f * (rv1 - rv0), (SHADE_TOP + shade) * 0.5f };
++            VoxelBuilder_Quad(b, &r0, &r1, &r2, &r3);
++            VoxelBuilder_Quad(b, &r3, &r2, &r1, &r0);
++            /* cliff: from the rim's foot down under the sea */
++            {
++                float va = wv1 + (wv0 - wv1) * (hA - SPR_SEA), vb = wv1 + (wv0 - wv1) * (hB - SPR_SEA);
++                VoxelVertex w0 = { ox + p->x, SPR_SEA, oy + p->z + SPR_SEA, wu0 + ua * (wu1 - wu0), wv1, shade };
++                VoxelVertex w1 = { ox + q->x, SPR_SEA, oy + q->z + SPR_SEA, wu0 + ub * (wu1 - wu0), wv1, shade };
++                VoxelVertex w2 = { ox + q->x, hB, oy + q->z + hB, wu0 + ub * (wu1 - wu0), vb, shade };
++                VoxelVertex w3 = { ox + p->x, hA, oy + p->z + hA, wu0 + ua * (wu1 - wu0), va, shade };
++                VoxelBuilder_Quad(b, &w0, &w1, &w2, &w3);
++                VoxelBuilder_Quad(b, &w3, &w2, &w1, &w0);
++            }
++        }
++    }
++    b->lift = lift, b->shift = shift;
++}
++
+ static int LadderGround(const VoxelMapInstance *inst, int x, int y, int art)
+ {
+     static int sDrawn = -1;
+@@ -4993,6 +5162,8 @@ void VoxelMesh_EmitGroundRow(VoxelBuilder *builder, const VoxelMapInstance *inst
+         EmitWalkwayRail(builder, inst, x, y);
+     for (int x = x0; x < x1; ++x)
+         EmitFeeder(builder, inst, x, y);
++    for (int x = x0; x < x1; ++x)
++        EmitSkyPillarRock(builder, inst, x, y);
+     for (int x = x0; x < x1; ++x)
+     {
+         VoxelVisualShape shape = VoxelMesh_Classify(x, y);

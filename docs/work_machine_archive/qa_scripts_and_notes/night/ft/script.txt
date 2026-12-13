@@ -1,0 +1,23 @@
+wait 200
+press A 3
+wait 120
+press A 3
+wait 120
+press A 3
+wait 200
+press A 3
+wait 300
+press A 3
+wait 560
+warp 0 4 24 12
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/fortree.png
+warp 0 2 22 9
+waitfor free 1500
+wait 120
+winshot shots/mauville.png
+wait 60
+quit

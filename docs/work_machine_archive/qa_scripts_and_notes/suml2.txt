@@ -1,0 +1,10 @@
+warp 24 22 20 30
+waitfor free 1500
+wait 200
+qastill 1
+qacam 0 26 0
+wait 6
+winshot shots/low.png
+qacam 30 34 0
+wait 6
+winshot shots/side.png

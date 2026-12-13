@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prism review - day 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a work review - plain, direct, his comments answered one by one.
+   IDEA: the same review sheet as days 1 and 2 (he knows how to read it).
+   PICTURE: each change as a before/after slider at the game's full size.
+   COLOUR and TYPE: white, ink, one warm yellow band for the questions; Manrope.
+   LAYOUT: questions first, then done-list, then the sliders, then the sheets. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#5a6470,#9aa4ae);
+--line:light-dark(#e3e6ea,#28303a);--hi:light-dark(#ffd84a,#5a4a10);--card:light-dark(#f6f7f9,#161c22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.2vw,46px);line-height:1.05;margin:0 0 10px;text-wrap:balance;font-weight:800}
+h2{font-size:28px;line-height:1.1;margin:0 0 14px;font-weight:800}
+h3{font-size:19px;margin:0 0 6px}
+p{max-width:70ch;margin:0 0 10px}
+.mute{color:var(--mute)}
+.nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.nav a{color:var(--ink);font-weight:600}
+.qs{background:var(--hi)}
+.qs ol{margin:0;padding-left:22px;max-width:80ch}
+.qs li{margin:0 0 12px}
+.qs a{color:inherit;font-weight:700}
+.done ul{max-width:80ch;padding-left:22px;margin:0}.done li{margin:0 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,560px),1fr));gap:22px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.item img{display:block;width:100%;height:auto;image-rendering:pixelated;border-radius:6px}
+.cmp{position:relative;margin:10px 0 6px;overflow:hidden;border-radius:6px}
+.cmp img{display:block;width:100%;height:auto}
+.cmp .after{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x,50%))}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;background:#ffd84a;box-shadow:0 0 0 1px #101418}
+.cmp .tag{position:absolute;top:8px;font:700 13px Manrope,sans-serif;background:#101418;color:#fff;padding:2px 8px;border-radius:4px}
+.cmp .l{left:8px}.cmp .r{right:8px}
+input[type=range]{width:100%;height:44px;accent-color:#101418}
+.links{display:flex;gap:16px;flex-wrap:wrap;font-size:14px}
+.links a{color:var(--ink)}
+.sheets img{width:100%;height:auto;border:1px solid var(--line);border-radius:6px;margin:0 0 18px;image-rendering:pixelated}
+details{margin-top:6px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.qs ul{margin:6px 0 0;padding-left:20px}.qs li li{margin:0 0 4px}
+table{border-collapse:collapse;width:100%;max-width:980px;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:800}
+.ok{font-weight:700}.no{font-weight:700;color:light-dark(#9a2b1f,#ff9a8a)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="band"><div class="wrap">
+<h1>Project Prism - your answers, day 3</h1>
+<p>Done from your day-2 comments: every Pokemon now has a Black-White picture (all 1,572, including Shadow Lugia, Mega
+Zygarde and Furfrou's trims from the files you sent), trainer pictures stay still, the Cool Couple and Copycat have
+their pictures, and the option is called <b>Sprites</b>. Below: what you sent and what is still missing, then each
+change as a before/after. All on the <b>prism</b> branch only. Drag the yellow line on any picture to compare.</p>
+<div class="nav"><a href="#questions">Questions</a><a href="#done">Done</a><a href="#backs">Nate and Rosa backs</a><a href="#downloads">Your downloads</a><a href="#pokemon">Pokemon</a><a href="#trainers">Trainers</a><a href="#option">Option name</a><a href="#sheets">All 123 new pictures</a><a href="#moves">Move animations</a></div>
+</div></div>
+
+<div class="band qs" id="questions"><div class="wrap">
+<h2>Questions for you</h2>
+<ol>
+<li><b>Kris for the Copycat</b> (<a href="#kris">picture</a>): I used the small full-body picture as "the battle scene
+picture". Is that the one you meant, or the tall one? (The back view is for a player, so it can't be a foe's picture.)</li>
+<li><b>Credits:</b> who made the Kris sheet, and the Calem sheet with the back pictures? Neither has a name on it.</li>
+<li><b>Sis and Bro (Kanto)</b> (<a href="#sisbro">picture</a>): the X/Y picture is official art, not pixel art. Shrunk to
+trainer size it is soft with no outlines. Use it anyway, or keep today's picture?</li>
+<li><b>Nate and Rosa (and now Elio)</b>: with Sprites on "Now" the game has no back picture of its own for them (today
+they borrow Brendan's and May's). Show their Black/White back picture with both settings? (Otherwise they could only be
+picked in the Outfit Case when Sprites is on Black-White.)</li>
+<li><b>Still to download</b> (details under <a href="#downloads">Your downloads</a>):
+<ul><li>Showdown's swimmerf-gen6 for the swimming female triathlete:
+<a href="https://play.pokemonshowdown.com/sprites/trainers/swimmerf-gen6.png">play.pokemonshowdown.com/sprites/trainers/swimmerf-gen6.png</a></li>
+<li>Black/White-style back pictures for May, Red, Leaf, Serena, Selene, Victor, Gloria, Florian, Juliana - I searched
+again and found none. If you find any, send them.</li>
+<li>Only if you can: the original PNG of the Shadow Lugia sheet and the Kris sheet (yours had been saved as JPEG
+somewhere; mine are cleaned up, an original would be sharper).</li></ul></li>
+</ol>
+</div></div>
+
+<div class="band done" id="done"><div class="wrap">
+<h2>Done from your comments</h2>
+<ul>
+<li><b>"no breathing animations for trainers"</b> - off for good (it was only ever on for the video). Pokemon still
+pictures keep theirs.</li>
+<li><b>"Keep B, one scale."</b> - kept.</li>
+<li><b>The 112 PokeAPI pictures: "Use them."</b> - in. With the files below, <b>no Pokemon or form keeps the old
+sprite any more: 1,572 of 1,572</b> (733 of them move; the rest are stills with the breathing).</li>
+<li><b>Furfrou: pixel art if it exists</b> - your Gen 9 Pack has pixel art for all 9 trims, so no 3D ones
+(<a href="#furfrou">side by side</a>).</li>
+<li><b>Shadow Lugia</b> - from your JoeTEStrikesBack sheet, cleaned up (<a href="#lugia">before/after</a>). Note: the game
+has a number for Shadow Lugia but no battle data for it yet, so it can't be seen in a battle - the picture is ready for
+when it is. No shiny one exists in the sheet.</li>
+<li><b>Mega Zygarde</b> - from your Gen 9 Pack.</li>
+<li><b>Cool Couple: Young Couple; Copycat: Kris</b> - in (<a href="#trainers">before/after</a>). The swimming female
+triathlete waits for swimmerf-gen6.</li>
+<li><b>"showdowns cries only with Black/White toggle"</b> - that is how it works already: Showdown's cries with
+Black-White, the game's own with Now. No change.</li>
+<li><b>"keep showdowns black/white ones"</b> (Pokemon back pictures) - kept. No change.</li>
+<li><b>"rename to Sprites"</b> - done (<a href="#option">before/after</a>).</li>
+<li><b>Credits</b> for everything above are in docs/PRISM_CREDITS.md.</li>
+</ul>
+</div></div>
+
+<div class="band" id="downloads"><div class="wrap">
+<h2>Your downloads: what each one gave</h2>
+<table class="stack">
+<thead><tr><th>What you sent</th><th>What it gave</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Generation 9 Pack v3.3.8</td><td>Furfrou's 9 trims and Mega Zygarde as real pixel art (front, shiny, back, back shiny)</td><td class="ok">In the game</td></tr>
+<tr><td>Shadow Lugia &amp; Primal Dialga sheet (JoeTEStrikesBack)</td><td>Shadow Lugia front and back (cleaned: it had JPEG blur). Primal Dialga: the game has no Primal Dialga</td><td class="ok">In the game</td></tr>
+<tr><td>Black/White "Trainers (Back)" (Barubary)</td><td>Hilbert, Hilda back pictures</td><td>Next: outfit back pictures</td></tr>
+<tr><td>Black 2/White 2 "Trainers (Back)" (redblueyellow)</td><td>Nate, Rosa (also Hilbert, Hilda) back pictures</td><td class="ok">Nate and Rosa in the game (<a href="#backs">see</a>)</td></tr>
+<tr><td>HeartGold/SoulSilver "Trainers (Back)" (MufasaKong)</td><td>Ethan, Lyra, Lucas, Dawn back pictures</td><td>Next</td></tr>
+<tr><td>Brendan back, BW style (Wolfang62)</td><td>Brendan back picture</td><td>Next</td></tr>
+<tr><td>Calem sheet</td><td>Calem back pictures (who made it? question 2)</td><td>Next</td></tr>
+<tr><td>Elio sheet (JrFort)</td><td>Elio back pictures - Elio could come back to the Outfit Case too</td><td>Next</td></tr>
+<tr><td>Victor and Gloria pictures</td><td>Front pictures, not back pictures</td><td class="no">No back</td></tr>
+<tr><td>Kris sheet</td><td>The Copycat's picture (question 1)</td><td class="ok">In the game</td></tr>
+<tr><td>Sis and Bro X/Y art</td><td>Official art, not pixel art (question 3)</td><td>Waiting for you</td></tr>
+<tr><td>DPPt Style Gen VI and Beyond</td><td>Pokemon back pictures in Diamond/Pearl style. You chose Showdown's Black/White backs, and every Pokemon has one, so not needed</td><td>Not used</td></tr>
+<tr><td>Lucas and Dawn zip</td><td>The same file as on Nov 29 (Lucas and Dawn backs are in it)</td><td>Next</td></tr>
+</tbody></table>
+<p class="mute" style="margin-top:12px">Back pictures still missing after this: May, Red, Leaf, Serena, Selene, Victor,
+Gloria, Florian, Juliana. Red, Leaf, May and Serena keep the back picture they have today; Selene, Victor, Gloria,
+Florian and Juliana stay hidden in the Outfit Case until one exists.</p>
+</div></div>
+
+<div class="band" id="backs"><div class="wrap">
+<h2>New: Nate's and Rosa's Black/White back pictures in battle</h2>
+<p class="mute">Black 2/White 2's own back pictures (from your sheet), drawn over the player's back sprite with Sprites on
+Black-White: standing while the battle starts, then raising the ball and throwing in step with the game's own throw.
+Same one scale as the other trainer pictures. Left of the line: today (Nate and Rosa borrow Brendan's and May's back).
+Set with a test command for now - they are still hidden in the Outfit Case until you answer question 4.</p>
+<div class="grid" id="g0"></div>
+</div></div>
+
+<div class="band" id="pokemon"><div class="wrap">
+<h2>The last missing Pokemon, in battle</h2>
+<p class="mute">Sprites on Black-White in both. Left of the line: before (no Black-White picture, so the game's own
+showed). Right: now.</p>
+<div class="grid" id="g1"></div>
+</div></div>
+
+<div class="band" id="trainers"><div class="wrap">
+<h2>Trainers: Cool Couple and Copycat</h2>
+<p class="mute">The Copycat's picture is shown on a Hoenn trainer's battle for the test (the picture swapped in a test
+copy of the files); in the game it shows on the Copycat's own battles. Its "before" is the game's own Copycat picture
+on its own.</p>
+<div class="grid" id="g2"></div>
+</div></div>
+
+<div class="band" id="option"><div class="wrap">
+<h2>The option is now called "Sprites"</h2>
+<div class="grid" id="g3"></div>
+</div></div>
+
+<div class="band sheets" id="sheets"><div class="wrap">
+<h2 id="lugia">Shadow Lugia: your sheet and the cleaned picture</h2>
+<p class="mute">The sheet had been saved as a JPEG somewhere, which blurs the pixels (thousands of colours). Cleaned:
+background off, colours snapped back to 20. Nothing redrawn. Right: the normal Lugia the game uses, for size.</p>
+<img src="shadow_lugia_clean.png" alt="Shadow Lugia before and after cleaning" loading="lazy">
+<h2 id="furfrou">Furfrou: the game's own, PokeAPI's 3D ones, the Gen 9 Pack's pixel art (used)</h2>
+<img src="furfrou_choice.png" alt="Furfrou trims compared" loading="lazy">
+<h2 id="kris">Kris: the three pictures on your sheet</h2>
+<img src="kris_options.png" alt="Kris pictures" loading="lazy">
+<h2 id="sisbro">Sis and Bro: today's picture and your X/Y art at trainer size</h2>
+<img src="sisbro_options.png" alt="Sis and Bro" loading="lazy">
+<h2>All 123 new pictures</h2>
+<p class="mute">Each: the game's own front (where it could be read) | the new Black-White front | the new back, 2x.</p>
+<div id="sheetlist"></div>
+</div></div>
+
+<div class="band" id="moves"><div class="wrap">
+<h2>Move animations</h2>
+<p>You asked if the move animations (Quick Attack and so on) are Black/White: no, all about 940 are still the game's
+own. I searched and found no Black/White move animation pack. Your EBDX, EBS4 and PE19 files are next: I'm going
+through them for move animations you can use, and I'll send a separate review page with what I find (and a short one on
+the Team Aqua's Asset Repo page).</p>
+</div></div>
+
+<script>
+{
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const G = {
+ g0: [["back_nate_stand","Nate - battle starts","Today (Brendan's)","Black-White"],["back_nate_throw","Nate - raising the ball","Today (Brendan's)","Black-White"],
+      ["back_rosa_stand","Rosa - battle starts","Today (May's)","Black-White"],["back_rosa_throw","Rosa - raising the ball","Today (May's)","Black-White"]],
+ g1: [["mon_furfrou","Furfrou (Heart Trim) - Gen 9 Pack pixel art","Before","Now"],
+      ["mon_zygarde_mega","Mega Zygarde - Gen 9 Pack","Before","Now"],
+      ["mon_pichu_spiky","Spiky-eared Pichu - PokeAPI","Before","Now"]],
+ g2: [["tr_coolcouple","Cool Couple - Black/White's Young Couple","Game's own","Black-White"],
+      ["tr_copycat","Copycat - Kris (small full-body picture)","Game's own","Kris"]],
+ g3: [["opt_sprites","Options > Speed","Pokemon Sprites","Sprites"]],
+};
+for (const [id, items] of Object.entries(G))
+  document.getElementById(id).innerHTML = items.map(([n, title, L = "Now", R = "Black-White"]) => `<div class="item">
+    <h3>${esc(title)}</h3>
+    <div class="cmp" style="--x:50%"><img src="${n}_before.png" alt="${esc(L)}" loading="lazy">
+      <img class="after" src="${n}_after.png" alt="${esc(R)}" loading="lazy"><div class="bar"></div>
+      <span class="tag l">${esc(L)}</span><span class="tag r">${esc(R)}</span></div>
+    <input type="range" min="0" max="100" value="50" aria-label="Compare ${esc(title)}">
+    <details><summary>Close-up</summary><img src="${n}_closeup.png" alt="close-up" loading="lazy"></details>
+    <div class="links"><a href="${n}_before.png">${esc(L)} (full size)</a><a href="${n}_after.png">${esc(R)} (full size)</a></div>
+  </div>`).join('');
+for (const r of document.querySelectorAll('.item input[type=range]')) {
+  const c = r.previousElementSibling;
+  r.addEventListener('input', () => c.style.setProperty('--x', r.value + '%'));
+}
+document.getElementById('sheetlist').innerHTML = [1,2,3,4,5,6].map(i => `<img src="new_${i}.png" alt="new pictures sheet ${i}" loading="lazy">`).join('');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+warp 0 37 22 31
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/r122_top.png
+qacam 0 26 0
+wait 4
+winshot shots/r122_low.png
+qacam 30 30 0
+wait 4
+winshot shots/r122_side.png
+qacam off
+wait 4
+fxkey 7
+wait 8
+winshot shots/r122_top.gap.png

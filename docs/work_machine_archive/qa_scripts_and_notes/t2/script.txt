@@ -1,0 +1,20 @@
+wait 200
+press A 3
+wait 120
+press A 3
+wait 120
+press A 3
+wait 200
+press A 3
+wait 300
+press A 3
+wait 560
+warp 0 28 50 9
+waitfor free 1500
+wait 100
+timing start
+wait 200
+timing stop shots/timing.txt R113
+wait 30
+wait 60
+quit

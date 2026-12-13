@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA - Hoenn 3D review fixes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a work review - plain, direct, his comments answered one by one.
+   IDEA: the same review sheet as days 1 and 2 (he knows how to read it).
+   PICTURE: each change as a before/after slider at the game's full size.
+   COLOUR and TYPE: white, ink, one warm yellow band for the questions; Manrope.
+   LAYOUT: questions first, then done-list, then the sliders, then the sheets. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#5a6470,#9aa4ae);
+--line:light-dark(#e3e6ea,#28303a);--hi:light-dark(#ffd84a,#5a4a10);--card:light-dark(#f6f7f9,#161c22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.2vw,46px);line-height:1.05;margin:0 0 10px;text-wrap:balance;font-weight:800}
+h2{font-size:28px;line-height:1.1;margin:0 0 14px;font-weight:800}
+h3{font-size:19px;margin:0 0 6px}
+p{max-width:70ch;margin:0 0 10px}
+.mute{color:var(--mute)}
+.nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.nav a{color:var(--ink);font-weight:600}
+.qs{background:var(--hi)}
+.qs ol{margin:0;padding-left:22px;max-width:80ch}
+.qs li{margin:0 0 12px}
+.qs a{color:inherit;font-weight:700}
+.done ul{max-width:80ch;padding-left:22px;margin:0}.done li{margin:0 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,560px),1fr));gap:22px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.item img{display:block;width:100%;height:auto;image-rendering:pixelated;border-radius:6px}
+.cmp{position:relative;margin:10px 0 6px;overflow:hidden;border-radius:6px}
+.cmp img{display:block;width:100%;height:auto}
+.cmp .after{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x,50%))}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;background:#ffd84a;box-shadow:0 0 0 1px #101418}
+.cmp .tag{position:absolute;top:8px;font:700 13px Manrope,sans-serif;background:#101418;color:#fff;padding:2px 8px;border-radius:4px}
+.cmp .l{left:8px}.cmp .r{right:8px}
+input[type=range]{width:100%;height:44px;accent-color:#101418}
+.links{display:flex;gap:16px;flex-wrap:wrap;font-size:14px}
+.links a{color:var(--ink)}
+.sheets img{width:100%;height:auto;border:1px solid var(--line);border-radius:6px;margin:0 0 18px;image-rendering:pixelated}
+details{margin-top:6px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.qs ul{margin:6px 0 0;padding-left:20px}.qs li li{margin:0 0 4px}
+table{border-collapse:collapse;width:100%;max-width:980px;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:800}
+.ok{font-weight:700}.no{font-weight:700;color:light-dark(#9a2b1f,#ff9a8a)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+
+<body>
+<div class="band"><div class="wrap">
+<h1>Project QA - Hoenn 3D review: the fixes so far, and what is left</h1>
+<p>Your Hoenn 3D review had 107 maps with notes. They come down to 7 kinds of problem. This page has the fixes so far:
+<b>the ground under the woods with trunks on every tree</b> and <b>no glow, a bit darker</b> in caves and under water
+(your picks this morning), <b>stairs in 3D</b> on Mt Chimney, Sootopolis, Magma Hideout and Rusturf Tunnel, and <b>black boxes</b> on Route 133,
+Ever Grande and Artisan Cave, and <b>3D rocks</b> on Route 113 and in the Safari Zone (new). Below them is everything that is still left, map by map. I'll add the rest here as
+they're done. Pictures: winter evening, 1920x1080, your settings, the same spot before and after. Gap test (holes, 1920x1080 and
+2560x1440) on every changed map: no holes. Drag the yellow line to
+compare. All on the <b>qa</b> branch.</p>
+<div class="nav"><a href="#questions">Questions</a><a href="#flat">3D rocks (new)</a><a href="#black">Black boxes</a><a href="#stairs">Stairs</a><a href="#woods">Woods</a><a href="#glow">Glow</a><a href="#left">What is left</a></div>
+</div></div>
+
+<div class="band qs" id="questions"><div class="wrap">
+<h2>Questions for you</h2>
+<ol>
+<li><b>Glow: every cave, or only the ones you marked?</b> You picked C ("no glow and a bit darker"). I put it on
+<b>every</b> cave and underground map (except Navel Rock, which has its own) and every underwater map. That includes
+ones you didn't mark, like Victory Road and Granite Cave (the last two below). Keep it on all of them, or put any back
+the way they were?</li>
+<li><b>Stairs (new):</b> Mt Chimney's and Sootopolis's stairs are now built like the Jagged Pass stairs you OK'd on
+Nov 27: real steps that stand out over the ground in front of the cliff. On Nov 27 you said "only on jagged pass for now".
+I took your review notes as the go-ahead for these two maps. OK?</li>
+<li><b>Pine trees and Mossdeep's trees (new question):</b> the "pine" on Routes 118, 119 and 121 is the
+<b>Secret Base tree</b> (the one you use Secret Power on). It and Mossdeep's round trees are already built the same way
+as the big 3D trees: a cutout of the drawing, leaning back. Theirs are short and wide, so from the game's camera they
+look flat. I tried standing them up straighter, and from this camera it hardly changes anything, so I put it back.
+To really look 3D they need real volume, which is new modelling work. Which do you want?
+<ul><li><b>A</b> - build them as solid 3D shapes from their own drawing (like the rocks below, but tree-shaped). This is new work, and I'd show you one first.</li>
+<li><b>B</b> - use the big round 3D tree's look for them too. They'd lose their own drawing, and the Secret Base tree would look like any other tree.</li>
+<li><b>C</b> - leave them as they are.</li></ul>
+<img src="q_pine_Route119.png" alt="Route 119's Secret Base tree today" style="width:48%;height:auto;image-rendering:pixelated;border-radius:6px;margin-top:8px">
+<img src="q_trees_Mossdeep.png" alt="Mossdeep's round trees today" style="width:48%;height:auto;border-radius:6px;margin-top:8px"></li>
+<li><b>Magma Hideout:</b> its stairs are real steps now, and its floors are at the heights the stairs climb, so
+the whole hideout rises level by level like the 2D map shows. That covers your "stairs not 3D", "whole 2D area is not
+3D" (2F) and "area does not look 3D" (3F) notes. It looks quite different from before, so check it. Do you like it?</li>
+</ol>
+</div></div>
+
+<div class="band done"><div class="wrap">
+<h2>Done</h2>
+<ul>
+<li><b>"Ground is good. But all trees need trunks."</b> - the floor under every wood past the maps is the ground under
+its trees again (snow in winter, regular ground the rest of the year), and every tree out there now shows its trunk and
+roots like the trees inside the maps. In a thick wood, the trees in front still hide most of the trunks behind them,
+like the trees inside a map. That covers your notes on Littleroot, Rustboro, Routes 102, 103, 116, 120 and 121, the
+Safari Zone (north, north-east, north-west, south-east), Southern Island and Petalburg Woods, and every other wood in
+Hoenn.</li>
+<li><b>3D rocks (new)</b>: Route 113 ("the small rocks/boulders are 2D") and Safari Zone North ("pebble ricks are
+2D") - the rocks are now rounded 3D rocks made from their own drawing, like the ones you picked for Rusturf Tunnel
+(option D). The Safari Zone's small rock is used all over Hoenn, so it is 3D everywhere it appears.</li>
+<li><b>Black boxes</b>: Route 133 ("bottom right has a black block") - gone; Artisan Cave B1F ("black box
+middle right") - gone; Ever Grande ("black smudge" bottom left, "black face of rock" on the right) - mostly gone, a thin
+dark line is left on the right side's cliff edge.</li>
+<li><b>Stairs</b>: "stairs not 3D" - Mt Chimney and Sootopolis ("all the stairs here look straight
+upright") now have the Jagged Pass stairs; Magma Hideout 1F to 4F has real steps, with floors that climb; Rusturf
+Tunnel's narrow rock stairs stand out as real steps, like Meteor Falls'.</li>
+<li><b>"C, no glow and a bit darker"</b> - caves, the Abandoned Ship, Magma Hideout, Mirage Tower, Shoal Cave,
+Seafloor Cavern and every map under water: no glow round bright things, and 80% of the brightness they had.</li>
+</ul>
+</div></div>
+
+<div class="band" id="flat"><div class="wrap">
+<h2>3D rocks (new)</h2>
+<p class="mute">Close-ups: before | after.</p>
+<div class="grid" id="g4"></div>
+</div></div>
+
+<div class="band" id="black"><div class="wrap">
+<h2>Black boxes</h2>
+<p class="mute">Each one was a crack in the ground, where the night sky (outside) or the cave's black showed through.
+Close-ups: before | after.</p>
+<div class="grid" id="g3"></div>
+</div></div>
+
+<div class="band" id="stairs"><div class="wrap">
+<h2>Stairs in 3D</h2>
+<p class="mute">Close-ups: before | after.</p>
+<div class="grid" id="g2"></div>
+</div></div>
+
+<div class="band" id="woods"><div class="wrap">
+<h2>The ground under the woods, with trunks</h2>
+<p class="mute">Close-ups: before | after, a part of the wood at full size.</p>
+<div class="grid" id="g0"></div>
+</div></div>
+
+<div class="band" id="glow"><div class="wrap">
+<h2>No glow and a bit darker (caves and under water)</h2>
+<p class="mute">Close-ups: before | after, the middle of the picture.</p>
+<div class="grid" id="g1"></div>
+</div></div>
+
+<div class="band" id="left"><div class="wrap">
+<h2>What is left</h2>
+<p class="mute">Your notes, by kind of problem. None of these are fixed yet. They're next, in this order.</p>
+<table class="stack">
+<thead><tr><th>Kind</th><th>Maps (your notes)</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Stairs and ladders that aren't 3D</td><td>Done: Rusturf Tunnel, Mt Chimney, Magma Hideout (all 8 rooms), Sootopolis. Left: Abandoned Ship deck and B1F, Sky Pillar top, Granite Cave B1F and B2F ladders, mud slides in Granite Cave B1F and Safari Zone south-west</td><td>Part done</td></tr>
+<tr><td>Black boxes, smudges, wrong shadows</td><td>Done: Route 133, Artisan Cave B1F, Ever Grande (a thin dark line left). Left: Mauville (the dark triangle above the gym - a different cause, still looking), Mt Pyre outside (black boxes), Routes 106, 107, 118 (shadows), Battle Frontier west (blob)</td><td>Part done</td></tr>
+<tr><td>Flat things that should be 3D</td><td>Done: small rocks (Route 113, Safari Zone north). Waiting for you: pine trees (Routes 118, 119, 121; Jagged Pass), Mossdeep's trees (question above). Left: Rustboro's fountain, gravestones (Mt Pyre), the podium (Mt Pyre summit), round bushes and water trims (Battle Frontier), fences (Battle Frontier east), boxes (Safari Zone north-west), chairs and trash cans (Abandoned Ship), drills (Magma Hideout), shelves (New Mauville), the bridge trim (Southern Island), doors (Abandoned Ship deck)</td><td>To do</td></tr>
+<tr><td>Cut-off and sunk pieces</td><td>Doors (Abandoned Ship B1F, hidden floor), trees (Fallarbor, Route 113, Southern Island, Battle Frontier east), entrances (Magma Hideout 1F, 2F, 3F), the gateway (Battle Frontier east), generators and boxes (New Mauville), the bridge (Shoal Cave), tree tops in the mountain (Route 117)</td><td>To do</td></tr>
+<tr><td>Whole areas that don't look 3D</td><td>Seafloor Cavern rooms 1-9, Sealed Chamber, Mirage Tower 1F-4F, Steven's cave (Meteor Falls), Sky Pillar top, Navel Rock top, Shoal Cave stairs room, Magma Hideout, Abandoned Ship deck; Meteor Falls 1F and B1F (sides slanting in)</td><td>To do (some may need a question for you first)</td></tr>
+<tr><td>One-offs</td><td>Route 115 east (extend the mountain down into the ground), Sky Pillar outside (the box, the sea, more small rocks), Pacifidlog's buildings, Route 110's cycle bridge colours, Safari Zone south's acro bike path, Sootopolis's east mountain, Mt Chimney's tree under the overhang, Fallarbor's raised background, Victory Road B2F and Shoal Cave stairs room top edges, Navel Rock top's far edge</td><td>To do</td></tr>
+</tbody></table>
+</div></div>
+
+<script>
+{
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const G = {"g0": [["wood_LittlerootTown", "Littleroot Town", "Before", "After"], ["wood_Route102", "Route 102", "Before", "After"], ["wood_RustboroCity", "Rustboro City", "Before", "After"], ["wood_Route116", "Route 116", "Before", "After"], ["wood_Route121", "Route 121", "Before", "After"], ["wood_Route103", "Route 103", "Before", "After"], ["wood_Route120", "Route 120", "Before", "After"], ["wood_SafariZone_North", "Safari Zone North", "Before", "After"], ["wood_SafariZone_Northeast", "Safari Zone Northeast", "Before", "After"], ["wood_SafariZone_Northwest", "Safari Zone Northwest", "Before", "After"], ["wood_SafariZone_Southeast", "Safari Zone Southeast", "Before", "After"], ["wood_SouthernIsland_Interior", "Southern Island (inside)", "Before", "After"], ["wood_PetalburgWoods", "Petalburg Woods", "Before", "After"]], "g1": [["glow_AbandonedShip_CaptainsOffice", "Abandoned Ship, captain's office", "Before", "After"], ["glow_AbandonedShip_Corridors_1F", "Abandoned Ship, corridors 1F", "Before", "After"], ["glow_MagmaHideout_1F", "Magma Hideout 1F", "Before", "After"], ["glow_MeteorFalls_1F_1R", "Meteor Falls 1F", "Before", "After"], ["glow_MirageTower_1F", "Mirage Tower 1F", "Before", "After"], ["glow_ShoalCave_LowTideIceRoom", "Shoal Cave, ice room", "Before", "After"], ["glow_SeafloorCavern_Entrance", "Seafloor Cavern entrance", "Before", "After"], ["glow_MarineCave_Entrance", "Marine Cave entrance", "Before", "After"], ["glow_IslandCave", "Island Cave", "Before", "After"], ["glow_Underwater_Route105", "Under water, Route 105", "Before", "After"], ["glow_VictoryRoad_1F", "Victory Road 1F (you didn't mark it)", "Before", "After"], ["glow_GraniteCave_1F", "Granite Cave 1F (you didn't mark it)", "Before", "After"]], "g2": [["stairs_MtChimney", "Mt Chimney", "Before", "After"], ["stairs_SootopolisCity", "Sootopolis City", "Before", "After"], ["stairs_RusturfTunnel", "Rusturf Tunnel", "Before", "After"], ["stairs_MagmaHideout_1F", "Magma Hideout 1F", "Before", "After"], ["stairs_MagmaHideout_2F_1R", "Magma Hideout 2F (room 1)", "Before", "After"], ["stairs_MagmaHideout_2F_2R", "Magma Hideout 2F (room 2)", "Before", "After"], ["stairs_MagmaHideout_2F_3R", "Magma Hideout 2F (room 3)", "Before", "After"], ["stairs_MagmaHideout_3F_1R", "Magma Hideout 3F (room 1)", "Before", "After"], ["stairs_MagmaHideout_3F_3R", "Magma Hideout 3F (room 3)", "Before", "After"], ["stairs_MagmaHideout_4F", "Magma Hideout 4F", "Before", "After"]], "g3": [["black_Route133", "Route 133", "Before", "After"], ["black_ArtisanCave_B1F", "Artisan Cave B1F", "Before", "After"], ["black_EverGrandeCity", "Ever Grande City, right side", "Before", "After"], ["black_EverGrandeCity_left", "Ever Grande City, bottom left", "Before", "After"]], "g4": [["flat_Route113", "Route 113", "Before", "After"], ["flat_SafariZone_North", "Safari Zone North", "Before", "After"]]};
+for (const [id, items] of Object.entries(G))
+  document.getElementById(id).innerHTML = items.map(([n, title, L = "Before", R = "Now"]) => `<div class="item">
+    <h3>${esc(title)}</h3>
+    <div class="cmp" style="--x:50%"><img src="${n}_before.jpg" alt="${esc(L)}" loading="lazy">
+      <img class="after" src="${n}_after.jpg" alt="${esc(R)}" loading="lazy"><div class="bar"></div>
+      <span class="tag l">${esc(L)}</span><span class="tag r">${esc(R)}</span></div>
+    <input type="range" min="0" max="100" value="50" aria-label="Compare ${esc(title)}">
+    <details><summary>Close-up</summary><img src="${n}_closeup.png" alt="close-up" loading="lazy"></details>
+    <div class="links"><a href="${n}_before.jpg">${esc(L)} (full size)</a><a href="${n}_after.jpg">${esc(R)} (full size)</a></div>
+  </div>`).join('');
+for (const r of document.querySelectorAll('.item input[type=range]')) {
+  const c = r.previousElementSibling;
+  r.addEventListener('input', () => c.style.setProperty('--x', r.value + '%'));
+}
+}
+</script>
+</body>
+</html>

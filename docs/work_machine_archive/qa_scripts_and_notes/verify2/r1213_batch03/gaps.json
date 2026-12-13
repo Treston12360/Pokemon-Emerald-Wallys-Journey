@@ -1,0 +1,522 @@
+{
+"AbandonedShip_CaptainsOffice_c": {
+"magenta": 1491585,
+"edge_magenta": 1491585,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+1491585,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"AbandonedShip_Corridors_1F_c": {
+"magenta": 908931,
+"edge_magenta": 908931,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+908931,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"AbandonedShip_Corridors_B1F_c": {
+"magenta": 872441,
+"edge_magenta": 872441,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+523994,
+0,
+0,
+773,
+1080
+],
+[
+348447,
+1304,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"AbandonedShip_Deck_c": {
+"magenta": 813787,
+"edge_magenta": 813787,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+813785,
+0,
+0,
+1920,
+1080
+],
+[
+2,
+1580,
+1078,
+1581,
+1080
+]
+],
+"version": 3
+},
+"AbandonedShip_HiddenFloorCorridors_c": {
+"magenta": 1027969,
+"edge_magenta": 1027969,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+1027969,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"AbandonedShip_HiddenFloorRooms_c": {
+"magenta": 531118,
+"edge_magenta": 513532,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+370152,
+0,
+0,
+1920,
+592
+],
+[
+143380,
+0,
+898,
+1920,
+1080
+]
+],
+"version": 3
+},
+"AbandonedShip_Room_B1F_c": {
+"magenta": 1665394,
+"edge_magenta": 1665394,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+1665394,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"AbandonedShip_Rooms2_1F_c": {
+"magenta": 1503125,
+"edge_magenta": 1503122,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+1503122,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"AbandonedShip_Rooms2_B1F_c": {
+"magenta": 1392481,
+"edge_magenta": 1392361,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+1392361,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"AbandonedShip_Rooms_1F_c": {
+"magenta": 949699,
+"edge_magenta": 949355,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+949355,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"AbandonedShip_Rooms_B1F_c": {
+"magenta": 1315096,
+"edge_magenta": 1314910,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+1314910,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"AbandonedShip_Underwater1_c": {
+"magenta": 0,
+"edge_magenta": 0,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [],
+"version": 3
+},
+"AbandonedShip_Underwater2_c": {
+"magenta": 0,
+"edge_magenta": 0,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [],
+"version": 3
+},
+"AncientTomb_c": {
+"magenta": 1387251,
+"edge_magenta": 1387249,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+1387249,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"IslandCave_c": {
+"magenta": 1387217,
+"edge_magenta": 1387215,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+1387215,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"NewMauville_Entrance_c": {
+"magenta": 1770518,
+"edge_magenta": 1770518,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+1770518,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"NewMauville_Inside_c": {
+"magenta": 290636,
+"edge_magenta": 290558,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+290558,
+0,
+0,
+1920,
+726
+]
+],
+"version": 3
+},
+"ScorchedSlab_c": {
+"magenta": 1484463,
+"edge_magenta": 1484463,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+1484463,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"SealedChamber_InnerRoom_c": {
+"magenta": 1268165,
+"edge_magenta": 1268163,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+1268163,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"SealedChamber_OuterRoom_c": {
+"magenta": 937750,
+"edge_magenta": 937750,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+937750,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"ShoalCave_HighTideEntranceRoom_c": {
+"magenta": 540781,
+"edge_magenta": 540665,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+328121,
+1162,
+0,
+1920,
+1080
+],
+[
+140239,
+0,
+851,
+759,
+1080
+],
+[
+72305,
+0,
+0,
+313,
+453
+]
+],
+"version": 3
+},
+"ShoalCave_HighTideInnerRoom_c": {
+"magenta": 312161,
+"edge_magenta": 312161,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+312161,
+0,
+0,
+1920,
+806
+]
+],
+"version": 3
+},
+"ShoalCave_LowTideEntranceRoom_c": {
+"magenta": 435224,
+"edge_magenta": 435108,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+435108,
+0,
+0,
+1920,
+724
+]
+],
+"version": 3
+},
+"ShoalCave_LowTideInnerRoom_c": {
+"magenta": 303802,
+"edge_magenta": 303802,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+303802,
+0,
+0,
+1920,
+811
+]
+],
+"version": 3
+},
+"ShoalCave_LowTideLowerRoom_c": {
+"magenta": 955411,
+"edge_magenta": 955364,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+596909,
+0,
+0,
+1920,
+804
+],
+[
+358455,
+0,
+850,
+1920,
+1080
+]
+],
+"version": 3
+},
+"ShoalCave_LowTideStairsRoom_c": {
+"magenta": 1208761,
+"edge_magenta": 1208759,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+1208759,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"SkyPillar_Entrance_c": {
+"magenta": 1303891,
+"edge_magenta": 1303886,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+1303886,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+},
+"Underwater_Route134_c": {
+"magenta": 0,
+"edge_magenta": 0,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [],
+"version": 3
+},
+"Underwater_SealedChamber_c": {
+"magenta": 0,
+"edge_magenta": 0,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [],
+"version": 3
+},
+"VictoryRoad_B2F_c": {
+"magenta": 475940,
+"edge_magenta": 475938,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+475938,
+0,
+0,
+1920,
+614
+]
+],
+"version": 3
+}
+}

@@ -1,0 +1,47 @@
+wait 200
+press A 3
+wait 120
+press A 3
+wait 120
+press A 3
+wait 200
+press A 3
+wait 300
+press A 3
+wait 560
+ff 6
+warp 0 32 30 16
+waitfor free 1500
+wait 30
+ff 0
+cry 335 0
+wait 120
+cry 335 1
+wait 120
+cry 335 2
+wait 120
+cry 335 3
+wait 120
+cry 335 4
+wait 120
+cry 335 5
+wait 120
+cry 335 6
+wait 120
+cry 335 7
+wait 120
+cry 335 8
+wait 120
+cry 335 9
+wait 120
+cry 335 10
+wait 120
+cry 335 11
+wait 120
+cry 335 12
+wait 120
+cry 335 13
+wait 120
+wait 30
+wait 60
+quit

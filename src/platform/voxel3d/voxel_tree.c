@@ -15,6 +15,7 @@ extern const struct Tileset gTileset_Fortree;
 extern const struct Tileset gTileset_Mauville;
 extern const struct Tileset gTileset_Lavaridge;
 extern const struct Tileset gTileset_Rustboro;
+extern const struct Tileset gTileset_Cave;
 extern const struct Tileset gTileset_Lilycove;
 extern const struct Tileset gTileset_EverGrande;
 extern const struct Tileset gTileset_BattleFrontierOutsideWest;
@@ -368,6 +369,11 @@ int VoxelTree_GroundMetatile(const void *secondaryTileset, int metatileId)
         if (secondaryTileset == &gTileset_RusturfTunnel && metatileId >= 0x203 && metatileId <= 0x206
          && getenv("WJPC_FLAT_FLOOR_ROCKS") == NULL)
             return metatileId <= 0x204 ? 0x202 : 0x211;
+        /* Project QA (Brennan 2026-12-03, Shoal Cave's ice room: "Rocks need to be 3D"): under its ice rocks (0x37D,
+         * 0x37E - rock mounds now, VoxelTree_EmitInstance) the striped ice (0x38D) */
+        if (secondaryTileset == &gTileset_Cave && (metatileId == 0x37D || metatileId == 0x37E)
+         && getenv("WJPC_FLAT_FLOOR_ROCKS") == NULL)
+            return 0x38D;
         /* C9: under Meteor Falls' floor rocks, the floor (0x21F: the darker floor) */
         if (secondaryTileset == &gTileset_MeteorFalls && (metatileId == 0x20E || metatileId == 0x20F || metatileId == 0x21F)
          && getenv("WJPC_FLAT_FLOOR_ROCKS") == NULL)
@@ -382,6 +388,11 @@ int VoxelTree_GroundMetatile(const void *secondaryTileset, int metatileId)
         /* Brennan 2026-11-22 (C7): under the rocks by Fallarbor's Contest Hall (0x223), the soil. */
         if (secondaryTileset == &gTileset_Fallarbor && metatileId == 0x223 && getenv("WJPC_FLAT_FLOOR_ROCKS") == NULL)
             return 0x279;
+        /* Project QA (Brennan's Hoenn 3D review, Route 113: "the small rocks/boulders are 2D"): under its ash-covered
+         * boulder (0x219) and rock pile (0x21A), the plain ash (0x218) */
+        if (secondaryTileset == &gTileset_Fallarbor && (metatileId == 0x219 || metatileId == 0x21A)
+         && getenv("WJPC_FLAT_FLOOR_ROCKS") == NULL)
+            return 0x218;
         /* Dewford's crown top over the sand. */
         if (secondaryTileset == &gTileset_Dewford && metatileId == 0x239)
             return 0x124;
@@ -424,6 +435,10 @@ int VoxelTree_GroundMetatile(const void *secondaryTileset, int metatileId)
             return 0x271;
         return metatileId;
     }
+    /* Project QA (Brennan's Hoenn 3D review, Safari Zone North: "pebble ricks are 2D"): under the General's small rock
+     * on the sand (0x0E2, a rock mound now: VoxelTree_EmitInstance), the plain sand (0x124) */
+    if (metatileId == 0x0E2 && getenv("WJPC_FLAT_FLOOR_ROCKS") == NULL)
+        return 0x124;
     switch (metatileId)
     {
     case 0x1C6: case 0x1C7: return 0x00D; /* tall grass without canopy */
@@ -664,6 +679,72 @@ static const LargeArt *LargeArtOf(const void *secondaryTileset, int metatileId)
  * y - row + 1. */
 static VOXEL_TLS bool sCrownCliff;   /* (VoxelTree_EmitInstance: a Lavaridge tree against its cliff) */
 
+/* Project QA (Brennan 2026-12-03 13:36, "Doubles ground in woods and trees need trunks."; on the review page "It
+ * needs to be ground underneath with the trees having trunks removing the weird shadows.", "Remove second ground
+ * layer. Should only be the ground then trees with trunks."): the General large tree (kLargeTree) stands on a real
+ * trunk - its crown raised by the trunk's height (WJPC_TREE_TRUNK_H, tiles, 0.4), a box of bark (the stump's own
+ * pixels in its ground card) under it - and its square is the plain ground (the card at 0,128,
+ * tools/voxel3ds/add_plain_ground_card.py), no stump or shadow ring drawn on it; past the map no trunk decal.
+ * WJPC_TREE_TRUNKS_OFF=1: as before. */
+/* (Brennan 2026-12-03 17:19, review part 2: "all trees trunks needs to revert back to the original, the second ground
+ * layer in the forest is the main fix here." - off: the trees as drawn, their trunks the game's own. WJPC_TREE_TRUNKS_ON=1:
+ * the trunk boxes, as the part 2 review) */
+static bool TreeTrunksOn(void)
+{
+    static int sOn = -1;
+    if (sOn < 0)
+        sOn = getenv("WJPC_TREE_TRUNKS_ON") != NULL;
+    return sOn != 0;
+}
+
+static float TreeTrunkH(void)
+{
+    static float sH = -1.0f;
+    if (sH < 0.0f)
+        sH = getenv("WJPC_TREE_TRUNK_H") ? (float)atof(getenv("WJPC_TREE_TRUNK_H")) : 0.4f;
+    return sH;
+}
+
+/* the trunk: a box under the crown's foot, centred on cx, its front just behind the crown's bottom edge at zf */
+static void EmitTreeTrunk(VoxelBuilder *builder, float cx, float zf)
+{
+    static float sW = -1.0f;
+    if (sW < 0.0f)
+        sW = getenv("WJPC_TREE_TRUNK_W") ? (float)atof(getenv("WJPC_TREE_TRUNK_W")) : 0.3f;
+    const float x0 = cx - sW * 0.5f, x1 = cx + sW * 0.5f, zb = zf - sW;
+    /* (its top runs on up behind the crown's leaves, WJPC_TREE_TRUNK_INTO (0.3): stopped at the crown's foot, a strip
+     * of ground showed between the trunk and the leaves - the crown's drawing has a clear margin at its bottom) */
+    static float sInto = -1.0f;
+    if (sInto < 0.0f)
+        sInto = getenv("WJPC_TREE_TRUNK_INTO") ? (float)atof(getenv("WJPC_TREE_TRUNK_INTO")) : 0.3f;
+    const float bot = -0.05f, top = TreeTrunkH() + sInto;
+    /* (its bark: the card at 32,128, the stump's browns lightened - tools/voxel3ds/add_plain_ground_card.py) */
+    const float su0 = TEX_U(32.5f), su1 = TEX_U(39.5f), sv0 = TEX_V(128.5f), sv1 = TEX_V(135.5f);
+    /* (lit as the ground round it - the shader's flat light, shade + 4, as Shoal Cave's ice rocks: by its facing,
+     * under its own crown, it came out black at any hour. WJPC_TREE_TRUNK_FACING_LIT=1: by its facing) */
+    const float sh = getenv("WJPC_TREE_TRUNK_FACING_LIT") ? 1.0f : 5.0f;
+
+    VoxelBuilder_Quad(builder,
+        &(VoxelVertex){x0, top, zf, su0, sv0, sh}, &(VoxelVertex){x1, top, zf, su1, sv0, sh},
+        &(VoxelVertex){x1, bot, zf, su1, sv1, sh}, &(VoxelVertex){x0, bot, zf, su0, sv1, sh});
+    VoxelBuilder_Quad(builder,
+        &(VoxelVertex){x0, top, zb, su0, sv0, sh}, &(VoxelVertex){x0, top, zf, su1, sv0, sh},
+        &(VoxelVertex){x0, bot, zf, su1, sv1, sh}, &(VoxelVertex){x0, bot, zb, su0, sv1, sh});
+    VoxelBuilder_Quad(builder,
+        &(VoxelVertex){x1, top, zf, su0, sv0, sh}, &(VoxelVertex){x1, top, zb, su1, sv0, sh},
+        &(VoxelVertex){x1, bot, zb, su1, sv1, sh}, &(VoxelVertex){x1, bot, zf, su0, sv1, sh});
+}
+
+/* (with its trunk the crown can be drawn bigger, WJPC_TREE_CROWN_SCALE (1.0): its rows then cover the floor between
+ * the rows of a wood) */
+static float TreeCrownScale(void)
+{
+    static float sK = -1.0f;
+    if (sK < 0.0f)
+        sK = getenv("WJPC_TREE_CROWN_SCALE") ? (float)atof(getenv("WJPC_TREE_CROWN_SCALE")) : 1.0f;
+    return sK;
+}
+
 static void EmitCrownCard(VoxelBuilder *builder, const LargeArt *art, int x, int y, int col, int row,
                           bool steep)
 {
@@ -678,7 +759,31 @@ static void EmitCrownCard(VoxelBuilder *builder, const LargeArt *art, int x, int
      * degrees), fixed in the world rather than camera billboarding.
      * Lower the transparent bottom margin into the ground so the visible
      * leaves overlap the trunk instead of exposing a horizontal cut. */
-    const float length = art->rowPx / 8.0f;
+    const bool trunked = art == &kLargeTree && TreeTrunksOn();
+    float k = trunked ? TreeCrownScale() : 1.0f;
+    /* Project QA (Brennan 2026-12-03 17:19: "the second ground layer in the forest is the main fix here"; on Route 116
+     * "The ground is doubled half way up the trees", "second ground layer needs removed, keep old tree trunks"): inside a
+     * wood the ground showed between its rows of trees - lanes of ground half way up the trees in front, a second ground
+     * over the real one. A General large tree with another tree behind it (inside a wood) is drawn bigger,
+     * WJPC_WOOD_CROWN_SCALE (1.15), its foot where it was: its crown reaches the row behind and the trees beside it, so
+     * inside a wood no ground shows between the trees, as in 2D; along the wood's front edge the trunks still show.
+     * WJPC_WOOD_CROWN_SCALE=1: as before. (Brennan 2026-12-03 18:18, review part 3: "all trees need to be same size",
+     * asked which: "All original size" - 1 by default now; WJPC_WOOD_CROWN_SCALE=1.15 for the part 3 look) */
+    if (!trunked && art == &kLargeTree)
+    {
+        static float sWood = -1.0f;
+        if (sWood < 0.0f)
+            sWood = getenv("WJPC_WOOD_CROWN_SCALE") ? (float)atof(getenv("WJPC_WOOD_CROWN_SCALE")) : 1.15f;
+        const int xl = x - col, yt = y - row + 1;
+        /* (Brennan 2026-12-03 19:1x, review part 4: "i think you were right, the bigger trees made the forests look much
+         * better change these trees to the bigger ones you showed earlier" - and one size for all ("all trees need to be
+         * same size"): every General large tree 1.15, not only those with a tree behind (part 3). WJPC_WOOD_CROWN_BEHIND=1:
+         * only those, as part 3) */
+        if (sWood != 1.0f && (getenv("WJPC_WOOD_CROWN_BEHIND") == NULL
+                              || VoxelTree_PartAt(xl, yt - 2) >= 0 || VoxelTree_PartAt(xl + 1, yt - 2) >= 0))
+            k = sWood;
+    }
+    const float length = art->rowPx / 8.0f * k;
     /* Against rock or higher ground behind the trunk, a tileset's own
      * tree stands up steeper as the small one does (EmitSmallCell): leant
      * back, its upper row ran into the rock. */
@@ -686,17 +791,24 @@ static void EmitCrownCard(VoxelBuilder *builder, const LargeArt *art, int x, int
      * LavaridgeCliffCrown: the crown's top at the trunk row's back edge, its foot 0.825 into the trunk row, as the
      * small tree's against rock - leant back it stood through the cliff, only its top over it) */
     const float rise = 0.766044f * length, run = (sCrownCliff ? 0.36f : steep ? 0.4f : 0.642788f) * length;
-    const float baseHeight = -0.10f;
+    const float baseHeight = -0.10f + (trunked ? TreeTrunkH() : 0.0f);
+    float wx0 = wx, wx1 = wx + 1.0f;
+    if (k != 1.0f)
+    {
+        const float cx = wx + (col == 0 ? 1.0f : 0.0f);
+        wx0 = cx + (wx0 - cx) * k;
+        wx1 = cx + (wx1 - cx) * k;
+    }
     float baseZ = wz - row + 1.0f + (sCrownCliff ? 0.825f : art->foot);
     float top = 1.0f - row * 0.5f, bottom = top - 0.5f;
 
     /* A crown card: lit as the rounded crown it stands for. */
     builder->rounded = true;
     VoxelBuilder_Quad(builder,
-        &(VoxelVertex){wx,        baseHeight + top * rise,    baseZ - top * run,    u0, v0, 1.0f},
-        &(VoxelVertex){wx + 1.0f, baseHeight + top * rise,    baseZ - top * run,    u1, v0, 1.0f},
-        &(VoxelVertex){wx + 1.0f, baseHeight + bottom * rise, baseZ - bottom * run, u1, v1, 1.0f},
-        &(VoxelVertex){wx,        baseHeight + bottom * rise, baseZ - bottom * run, u0, v1, 1.0f});
+        &(VoxelVertex){wx0, baseHeight + top * rise,    baseZ - top * run,    u0, v0, 1.0f},
+        &(VoxelVertex){wx1, baseHeight + top * rise,    baseZ - top * run,    u1, v0, 1.0f},
+        &(VoxelVertex){wx1, baseHeight + bottom * rise, baseZ - bottom * run, u1, v1, 1.0f},
+        &(VoxelVertex){wx0, baseHeight + bottom * rise, baseZ - bottom * run, u0, v1, 1.0f});
     builder->rounded = false;
 }
 
@@ -706,6 +818,27 @@ static void EmitCrownCard(VoxelBuilder *builder, const LargeArt *art, int x, int
  * VoxelTree_EmitInstance for the one cell. WJPC_LAVARIDGE_CROWN_OWN_LEVEL=1: each row at its own, as before. */
 static VOXEL_TLS bool sCrownAtSet;
 static VOXEL_TLS float sCrownLift, sCrownShift;
+
+static bool BeltTrunksOff(void)
+{
+    static int sOff = -1;
+    if (sOff < 0)
+        sOff = getenv("WJPC_BELT_TRUNKS_OFF") != NULL;
+    return sOff != 0;
+}
+
+/* Project QA (Brennan 2026-12-03, the pine trees and Mossdeep's trees: "Option A , yes show me one first."): the
+ * secret base tree (the "pine" of Routes 118, 119, 121) stood as a solid, round tree made from its own drawing
+ * (EmitSolidTree) instead of its two leaning cards. He OK'd it on the review page (his pick A, "every Secret Base
+ * tree like this"). WJPC_SOLID_BASE_TREE_OFF=1: the cards, as before. */
+static bool SolidBaseTree(void)
+{
+    static int sOn = -1;
+    if (sOn < 0)
+        sOn = getenv("WJPC_SOLID_BASE_TREE_OFF") == NULL;
+    return sOn != 0;
+}
+static void EmitSolidTree(VoxelBuilder *builder, const LargeArt *art, int x, int y);
 
 static void EmitCell(VoxelBuilder *builder, const VoxelMapInstance *inst, const void *secondaryTileset,
                      int x, int y, int part, int metatileId, bool rock)
@@ -727,7 +860,7 @@ static void EmitCell(VoxelBuilder *builder, const VoxelMapInstance *inst, const 
         if (mcol >= 0)
         {
             /* (Change 9, MossSandTree: its own crown, rows of half its height) */
-            const LargeArt moss = wide == 3 ? (LargeArt){ 0, 128, 24, 48, 176, 0.95f, false }
+            const LargeArt moss = wide == 3 ? (LargeArt){ 48, 192, 24, 48, 176, 0.95f, false }
                                             : (LargeArt){ 96, 128, 16, 128, 176, 0.95f, false };
             float gu0 = (moss.groundX + mcol * 16.0f) / VOXEL_TREE_TEXTURE_DIM, gu1 = gu0 + 16.0f / VOXEL_TREE_TEXTURE_DIM;
             float gv0 = 1.0f - (moss.groundY - 16.0f) / VOXEL_TREE_TEXTURE_DIM, gv1 = gv0 - 16.0f / VOXEL_TREE_TEXTURE_DIM;
@@ -737,6 +870,38 @@ static void EmitCell(VoxelBuilder *builder, const VoxelMapInstance *inst, const 
             return;
         }
     }
+    /* (Mossdeep's own trees the same - Brennan 2026-12-03, the pine trees and Mossdeep's trees: "Option A"; on his
+     * answer A for the Secret Base tree, Mossdeep's next. WJPC_SOLID_MOSSDEEP_OFF=1: the cards, as before) */
+    static int sSolidMossdeep = -1;
+    if (sSolidMossdeep < 0)
+        sSolidMossdeep = getenv("WJPC_SOLID_MOSSDEEP_ON") != NULL;   /* (review part 4: "they need to go back to what they were before.") */
+    if (inst != NULL && SolidBaseTree() && (art == &kBaseTree || art == &kBaseTreeOpen
+                                           || (sSolidMossdeep && (art == &kOwnTrees[OWN_GRASS] || art == &kOwnTrees[OWN_SHALLOWS]))))
+    {
+        /* (its cells' ground as drawn - the trunk's shadow - and the solid tree once, from its trunk row's west cell;
+         * a tree in the shallows its roots and shadow just off the water, as its cards' - the water shows through) */
+        if (art->decal)
+        {
+            InsetGroundUV(&u0, &v0, &u1, &v1);
+            VoxelMesh_Top(builder, (float)x, (float)y, 0.02f, 0.0f, u0, v0, u1, v1, 1.0f);
+        }
+        else
+            EmitGround(builder, inst, x, y, u0, v0, u1, v1);
+        if (part == 2)
+            EmitSolidTree(builder, art, x, y);
+        return;
+    }
+    if (art == &kLargeTree && TreeTrunksOn())
+    {
+        if (part == 2)
+            EmitTreeTrunk(builder, (float)x + 1.0f, (float)y + art->foot - 0.02f);
+        if (!(inst == NULL && sBeltNoGround))
+            EmitGround(builder, inst, x, y, (0.0f + col * 16.0f) / VOXEL_TREE_TEXTURE_DIM,
+                       1.0f - (128.0f + row * 16.0f) / VOXEL_TREE_TEXTURE_DIM,
+                       (16.0f + col * 16.0f) / VOXEL_TREE_TEXTURE_DIM,
+                       1.0f - (144.0f + row * 16.0f) / VOXEL_TREE_TEXTURE_DIM);
+        goto crown;
+    }
     /* over the water: its roots and shadow just off the surface, where the
      * water shows through and keeps its animation */
     if (art->decal)
@@ -744,8 +909,77 @@ static void EmitCell(VoxelBuilder *builder, const VoxelMapInstance *inst, const 
         InsetGroundUV(&u0, &v0, &u1, &v1);
         VoxelMesh_Top(builder, (float)x, (float)y, 0.02f, 0.0f, u0, v0, u1, v1, 1.0f);
     }
+    /* Project QA (Brennan 2026-12-03 09:05, the woods' floor: "Ground is good. But all trees need trunks."): a belt
+     * tree that lays no square of its own (sBeltNoGround - the wood's floor is the ground) lays its square's trunk,
+     * roots and shadow ring without the square's ground: the card at 224,0 (tools/voxel3ds/add_trunk_decal_card.py,
+     * the General large tree's ground card less its plain ground), just over the floor as its square would be.
+     * WJPC_BELT_TRUNKS_OFF=1: none, as before. */
+    else if (inst == NULL && sBeltNoGround && art == &kLargeTree && !BeltTrunksOff())
+    {
+        /* (the trunk row's half only: the upper row's half of the shadow lies under the crown, and where the wood
+         * climbs it showed through the crowns of the row in front as thin lines) */
+        /* (Brennan 2026-12-03, the fixes page: "Trees have weird shadows on them" - inside a wood the decals showed
+         * only as dark wedges between the crowns, the trunks behind the row in front: along the wood's edge only,
+         * where its trunks are seen. WJPC_WOOD_DECALS_ALL=1: under every belt tree, as 12-03 morning) */
+        /* (Brennan 2026-12-03 17:19, review part 2: "the trees that did not have trunks need the games original trunks
+         * with them" - under every belt tree, part 3; then on part 3's pictures, red boxes on the specks between the
+         * crowns inside the woods: "need these shadows gone, look weird", "shadows are still there", "check for bad
+         * shadows" - inside a wood a trunk shows only as a dark speck where two crowns part. Along the wood's edge
+         * again, where the trunks are seen (the front row with its whole trunk and shadow, below).
+         * WJPC_WOOD_DECALS_ALL=1: under every belt tree, as part 3) */
+        static int sAllDecals = -1;
+        if (sAllDecals < 0)
+            sAllDecals = getenv("WJPC_WOOD_DECALS_ALL") != NULL;
+        /* Project QA (Brennan 2026-12-03, review part 3, red boxes along the woods' front rows: "ground floor is
+         * doubled still. or its the ground underneath the tree behind the other tree?", "the white line in the middle
+         * of the tree line"): only the trunk row's half of the decal was laid - the lower half of the shadow ring, a
+         * half circle lying out in front, and between it and the crown the floor: a white band like a second, raised
+         * ground. A tree of the wood's front row (no tree south of its trunk row) lays the upper half too - its whole
+         * trunk and shadow under the crown, as a tree inside a map does. Inside the wood the upper half stays off (it
+         * showed through the crowns as thin lines where the wood climbs). WJPC_BELT_DECAL_UPPER_OFF=1: as before. */
+        bool upper = false;
+        if (row == 0 && getenv("WJPC_BELT_DECAL_UPPER_OFF") == NULL)
+        {
+            const int xl = x - col, yt = y + 1;
+            upper = VoxelTree_PartAt(xl, yt + 1) < 0 || VoxelTree_PartAt(xl + 1, yt + 1) < 0;
+        }
+        if ((row == 0 && !upper) || !VoxelMesh_WoodFloorGroundAt(x, y) || (!sAllDecals && !VoxelMesh_WoodEdgeAt(x, y + (row == 0))))
+            goto crown;
+        float du0 = (224.0f + col * 16.0f) / VOXEL_TREE_TEXTURE_DIM, du1 = du0 + 16.0f / VOXEL_TREE_TEXTURE_DIM;
+        float dv0 = 1.0f - (row * 16.0f) / VOXEL_TREE_TEXTURE_DIM, dv1 = dv0 - 16.0f / VOXEL_TREE_TEXTURE_DIM;
+        InsetGroundUV(&du0, &dv0, &du1, &dv1);
+        /* (in the floor's own shade: at full light the ring stood out round every tree, Route 103's north) */
+        {
+            /* (WJPC_WOOD_EDGE_DECAL_SHADE=x: a test - the decal along a wood's edge (WJPC_WOOD_FLOOR_EDGE) in that
+             * shade, as the ground round it) */
+            static float sEdgeShade = -2.0f;
+            if (sEdgeShade < -1.0f)
+                sEdgeShade = getenv("WJPC_WOOD_EDGE_DECAL_SHADE") ? (float)atof(getenv("WJPC_WOOD_EDGE_DECAL_SHADE")) : -1.0f;
+            VoxelMesh_Top(builder, (float)x, (float)y, sGroundRaise, 0.0f, du0, dv0, du1, dv1,
+                          sEdgeShade >= 0.0f ? sEdgeShade : VoxelMesh_WoodFloorShade());
+        }
+    }
     else if (!LavaridgeCliffCrown(secondaryTileset, metatileId))
-        EmitGround(builder, inst, x, y, u0, v0, u1, v1);
+    {
+        /* Project QA (Brennan 2026-12-03, review part 3, red boxes between the crowns inside Littleroot's and
+         * Southern Island's woods: "need these shadows gone, look weird", "fix shadow"): a tree inside a wood (another
+         * tree south of its trunk row) lays the plain ground (the card at 0,128) - its square's drawn trunk and shadow
+         * ring showed only as dark specks where two crowns part. A tree of a wood's front row keeps its drawn trunk
+         * and shadow. WJPC_WOOD_INNER_SHADOWS=1: as before. */
+        static int sInner = -1;
+        if (sInner < 0)
+            sInner = getenv("WJPC_WOOD_INNER_SHADOWS") != NULL;
+        const int yt = y - row + 1, xl = x - col;
+        if (!sInner && inst != NULL && art == &kLargeTree
+         && VoxelTree_PartAt(xl, yt + 1) >= 0 && VoxelTree_PartAt(xl + 1, yt + 1) >= 0)
+            EmitGround(builder, inst, x, y, (0.0f + col * 16.0f) / VOXEL_TREE_TEXTURE_DIM,
+                       1.0f - (128.0f + row * 16.0f) / VOXEL_TREE_TEXTURE_DIM,
+                       (16.0f + col * 16.0f) / VOXEL_TREE_TEXTURE_DIM,
+                       1.0f - (144.0f + row * 16.0f) / VOXEL_TREE_TEXTURE_DIM);
+        else
+            EmitGround(builder, inst, x, y, u0, v0, u1, v1);
+    }
+crown:
     {
         /* (a Lavaridge tree's upper row at its trunk row's level: sCrownAt, VoxelTree_EmitInstance) */
         float lift = builder->lift, shift = builder->shift;
@@ -837,6 +1071,9 @@ static void EmitMissingRow(VoxelBuilder *builder, const VoxelMapInstance *inst, 
         if (MossSandTree(secondaryTileset, metatileId, &wide) >= 0)
             return;   /* (its whole crown is stood by EmitCell) */
     }
+    if (SolidBaseTree() && (LargeArtOf(secondaryTileset, metatileId) == &kBaseTree
+                            || LargeArtOf(secondaryTileset, metatileId) == &kBaseTreeOpen))
+        return;
     if (own)
     {
         if (VoxelTree_PartAt(x, other) == (part ^ 2))
@@ -978,6 +1215,10 @@ static bool CardPixel(unsigned x, unsigned y)
 }
 
 static VOXEL_TLS float sMoundCapPx;   /* (> 0: this mound's own height, px - kPropMounds) */
+/* (a mound lit as the cave floor round it, not by its facing - the shader's flat light, shade + 4: Shoal Cave's ice
+ * rocks came out a dark blue against the white ice, a cave having no sun. Set by the caller for the one mound.) */
+static VOXEL_TLS bool sMoundFloorLit;
+
 static void EmitRockMound(VoxelBuilder *builder, int x, int y, unsigned tx, unsigned ty)
 {
     /* a height field over the drawn pixels, the outline on the ground and neighbouring columns sharing their corners
@@ -1045,6 +1286,8 @@ static void EmitRockMound(VoxelBuilder *builder, int x, int y, unsigned tx, unsi
             float nx = ((h[r][c] + h[r + 1][c]) - (h[r][c + 1] + h[r + 1][c + 1])) * 0.5f / p;
             float s = 0.96f - 0.22f * nz + 0.06f * nx;
             s = s < 0.6f ? 0.6f : s > 1.0f ? 1.0f : s;
+            if (sMoundFloorLit)
+                s += 4.0f;
 
             static float sSouth = -1.0f;
             if (sSouth < 0.0f)
@@ -1055,6 +1298,133 @@ static void EmitRockMound(VoxelBuilder *builder, int x, int y, unsigned tx, unsi
                 &(VoxelVertex){x1, h[r + 1][c + 1], z1 + sSouth * h[r + 1][c + 1], u1, v1, s},
                 &(VoxelVertex){x0, h[r + 1][c], z1 + sSouth * h[r + 1][c], u0, v1, s});
         }
+}
+
+/* The secret base tree as a solid (SolidBaseTree): turned round an upright axis through the middle of its two
+ * columns, a ring for every other row of its 32x32 drawing as wide as the drawing's leaves (and trunk) are on that
+ * row, the row's height from the drawing's foot. The drawing is laid on it from the front, as the GBA shows it; the
+ * sides take the same columns. WJPC_SOLID_TREE_H (tiles tall, 1.75), WJPC_SOLID_TREE_DEPTH (its depth for its
+ * width, 0.8), WJPC_SOLID_TREE_Z (the axis, cells into its trunk row, 0.5). */
+static void EmitSolidTree(VoxelBuilder *builder, const LargeArt *art, int x, int y)
+{
+    enum { SEG = 16, MAXR = 40 };
+    const unsigned tx = art->crownX, ty = art->crownY;
+    const int rows = art->rowPx * 2;
+    static float sH = -1.0f, sDepth, sZ, sLean;
+    float left[MAXR], right[MAXR];
+    int vrow[MAXR], n = 0;
+
+    if (sH < 0.0f)
+    {
+        sH = getenv("WJPC_SOLID_TREE_H") ? (float)atof(getenv("WJPC_SOLID_TREE_H")) : 2.2f;
+        sDepth = getenv("WJPC_SOLID_TREE_DEPTH") ? (float)atof(getenv("WJPC_SOLID_TREE_DEPTH")) : 0.7f;
+        sZ = getenv("WJPC_SOLID_TREE_Z") ? (float)atof(getenv("WJPC_SOLID_TREE_Z")) : 0.6f;
+        /* (leant back as the cards are - the camera looks down steeply, an upright tree came out squat) */
+        sLean = getenv("WJPC_SOLID_TREE_LEAN") ? (float)atof(getenv("WJPC_SOLID_TREE_LEAN")) : 0.5f;
+    }
+    for (int v = 0; v <= rows && n < MAXR; v += 2)
+    {
+        int row = v < rows ? v : rows - 1, l = -1, r = -1;
+        for (int c = 0; c < 32; c++)
+            if (CardPixel(tx + (unsigned)c, ty + (unsigned)row))
+            {
+                if (l < 0)
+                    l = c;
+                r = c;
+            }
+        if (l < 0)
+            continue;
+        left[n] = (float)l;
+        right[n] = (float)r + 1.0f;
+        vrow[n] = row;
+        n++;
+    }
+    const float cx = (float)x + 1.0f, cz = (float)y + sZ;
+    /* Project QA (Brennan 2026-12-03, review part 2: "the trunk of the secret base tree doesnt look like its there at
+     * all, use the original secret base tree for reference"): the drawing's trunk rows (under its last row of leaves at
+     * least half the drawing wide) stand WJPC_SOLID_TREE_TRUNK (0.6) tiles tall and the leaves on top of them, their
+     * own height as before: in proportion the trunk was a third of that, and from the camera's height the leaves' lowest
+     * ring hid it, the drawing showing it under them. WJPC_SOLID_TREE_TRUNK=0: in proportion, as before. */
+    static float sTrunk = -1.0f;
+    if (sTrunk < 0.0f)
+        sTrunk = getenv("WJPC_SOLID_TREE_TRUNK") ? (float)atof(getenv("WJPC_SOLID_TREE_TRUNK")) : 0.6f;
+    int leafBottom = -1;
+    for (int k = 0; k < n; k++)
+        if (right[k] - left[k] >= 16.0f)
+            leafBottom = vrow[k];
+    const float hb = leafBottom >= 0 ? (float)(rows - leafBottom - 1) : 0.0f;
+    /* (the trunk rows as a straight trunk: the drawing narrows them to a point at the foot - the GBA's perspective -
+     * and turned round they stood as a cone on its tip. Each the widest trunk row's middle, at most 8 pixels, and its
+     * pixels; WJPC_SOLID_TREE_TRUNK=0 as before) */
+    int trow[MAXR];
+    for (int k = 0; k < n; k++)
+        trow[k] = vrow[k];
+    if (sTrunk > 0.0f && leafBottom >= 0)
+    {
+        int wk = -1;
+        for (int k = 0; k < n; k++)
+            if (vrow[k] > leafBottom && (wk < 0 || right[k] - left[k] > right[wk] - left[wk]))
+                wk = k;
+        if (wk >= 0)
+        {
+            /* (Brennan 2026-12-03, review part 3: "unless you have another tree trunk idea for it that has a wider lower
+             * base to look more natural", "pine tree needs to look more natural like box 2 tree trunk" - the big tree's
+             * trunk, its roots spreading at the foot: 6 px wide, its foot ring the widest trunk row's whole width (10)) */
+            const float full = (right[wk] - left[wk]) * 0.5f;
+            const float m = (left[wk] + right[wk]) * 0.5f, hw = full > 3.0f ? 3.0f : full, root = full > 5.0f ? 5.0f : full;
+            const int wr = vrow[wk];
+            for (int k = 0; k < n; k++)
+                if (vrow[k] > leafBottom)
+                {
+                    const float w = k == n - 1 ? root : hw;
+                    left[k] = m - w;
+                    right[k] = m + w;
+                    trow[k] = wr;
+                }
+        }
+    }
+#define SOLID_PY(hr) ((sTrunk > 0.0f && hb > 0.0f) \
+        ? ((hr) <= hb ? (hr) / hb * sTrunk : sTrunk + ((hr) - hb) / (float)rows * sH) \
+        : (hr) / (float)rows * sH)
+    for (int k = 0; k + 1 < n; k++)
+    {
+        VoxelVertex ring[2][SEG + 1];
+        for (int e = 0; e < 2; e++)
+        {
+            const int kk = k + e;
+            const float mid = (left[kk] + right[kk]) * 0.5f, rad = (right[kk] - left[kk]) * 0.5f;
+            const float py = SOLID_PY((float)(rows - vrow[kk] - (kk == n - 1 ? 1 : 0))) - 0.05f;
+            for (int i = 0; i <= SEG; i++)
+            {
+                const float t = (float)i / SEG * 6.2831853f;
+                const float sx = sinf(t), cz2 = cosf(t);
+                float pu = mid + rad * sx;
+                pu = pu < left[kk] + 0.05f ? left[kk] + 0.05f : pu > right[kk] - 0.05f ? right[kk] - 0.05f : pu;
+                ring[e][i] = (VoxelVertex){ cx + (mid - 16.0f + rad * sx) / 16.0f, py,
+                                            cz + rad * cz2 * sDepth / 16.0f - py * sLean,
+                                            TEX_U(tx + pu), TEX_V(ty + trow[kk] + 0.5f), 1.0f };
+            }
+        }
+        for (int i = 0; i < SEG; i++)
+            VoxelBuilder_Quad(builder, &ring[0][i], &ring[0][i + 1], &ring[1][i + 1], &ring[1][i]);
+    }
+    if (n > 0)
+    {
+        /* its top: a fan to the middle of the top ring */
+        const float mid = (left[0] + right[0]) * 0.5f, rad = (right[0] - left[0]) * 0.5f;
+        const float py = SOLID_PY((float)(rows - vrow[0])) - 0.05f;
+        VoxelVertex c = { cx + (mid - 16.0f) / 16.0f, py + 0.02f, cz - py * sLean, TEX_U(tx + mid), TEX_V(ty + vrow[0] + 0.5f), 1.0f };
+        for (int i = 0; i < SEG; i++)
+        {
+            const float t0 = (float)i / SEG * 6.2831853f, t1 = (float)(i + 1) / SEG * 6.2831853f;
+            VoxelVertex a = { cx + (mid - 16.0f + rad * sinf(t0)) / 16.0f, py, cz + rad * cosf(t0) * sDepth / 16.0f - py * sLean,
+                              TEX_U(tx + mid + rad * 0.9f * sinf(t0)), TEX_V(ty + vrow[0] + 0.5f), 1.0f };
+            VoxelVertex b = { cx + (mid - 16.0f + rad * sinf(t1)) / 16.0f, py, cz + rad * cosf(t1) * sDepth / 16.0f - py * sLean,
+                              TEX_U(tx + mid + rad * 0.9f * sinf(t1)), TEX_V(ty + vrow[0] + 0.5f), 1.0f };
+            VoxelBuilder_Tri(builder, &c, &a, &b);
+        }
+    }
+#undef SOLID_PY
 }
 
 static bool FlatRelief(const VoxelMapInstance *inst, int x, int y)
@@ -1225,12 +1595,38 @@ void VoxelTree_EmitInstance(VoxelBuilder *builder, const VoxelMapInstance *inst,
                 builder->lift = 0.0f;
                 builder->shift = 0.0f;
             }
+            /* (Shoal Cave's ice rocks: cards (160,48) 0x37D and (176,48) 0x37E, add_rock_cards.py) */
+            else if (inst->secondaryTileset == &gTileset_Cave && (metatileId == 0x37D || metatileId == 0x37E)
+                  && getenv("WJPC_FLAT_FLOOR_ROCKS") == NULL)
+            {
+                builder->lift = VoxelRelief_CellLift(inst, x, y);
+                builder->shift = VoxelRelief_CellShift(inst, x, y);
+                sMoundFloorLit = getenv("WJPC_ICE_ROCKS_FACING_LIT") == NULL;
+                EmitRockMound(builder, x, y, metatileId == 0x37D ? 160u : 176u, 48u);
+                sMoundFloorLit = false;
+                builder->lift = 0.0f;
+                builder->shift = 0.0f;
+            }
             else if (inst->secondaryTileset == &gTileset_Fallarbor && metatileId == 0x223
                   && getenv("WJPC_FLAT_FLOOR_ROCKS") == NULL)
             {
                 builder->lift = VoxelRelief_CellLift(inst, x, y);
                 builder->shift = VoxelRelief_CellShift(inst, x, y);
                 EmitRockMound(builder, x, y, 16u, 48u);
+                builder->lift = 0.0f;
+                builder->shift = 0.0f;
+            }
+            /* Project QA (Brennan's Hoenn 3D review 2026-12-02: Route 113 "the small rocks/boulders are 2D, needs to be
+             * 3D"; Safari Zone North "pebble ricks are 2D, needs to be 3D"): rock mounds as Rusturf's (his pick D) -
+             * Route 113's ash-covered boulder 0x219 (card 208,48) and rock pile 0x21A (224,48), the General's small rock
+             * on the sand 0x0E2 (192,48), tools/voxel3ds/add_rock_cards.py. WJPC_FLAT_FLOOR_ROCKS=1: flat. */
+            else if (((inst->secondaryTileset == &gTileset_Fallarbor && (metatileId == 0x219 || metatileId == 0x21A))
+                      || metatileId == 0x0E2)
+                  && getenv("WJPC_FLAT_FLOOR_ROCKS") == NULL)
+            {
+                builder->lift = VoxelRelief_CellLift(inst, x, y);
+                builder->shift = VoxelRelief_CellShift(inst, x, y);
+                EmitRockMound(builder, x, y, metatileId == 0x0E2 ? 192u : metatileId == 0x219 ? 208u : 224u, 48u);
                 builder->lift = 0.0f;
                 builder->shift = 0.0f;
             }

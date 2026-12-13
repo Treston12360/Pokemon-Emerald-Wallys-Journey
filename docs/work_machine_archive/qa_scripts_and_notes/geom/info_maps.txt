@@ -1,0 +1,2 @@
+# maps whose gap-test holes are the empty space a room is built with (INFO, see deep.md); left out of the top-30 list
+25_43 SSTidalRooms: space between the cabins

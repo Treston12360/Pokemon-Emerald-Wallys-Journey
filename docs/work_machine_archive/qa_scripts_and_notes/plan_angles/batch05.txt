@@ -1,0 +1,450 @@
+warp 26 0 23 19
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/SafariZone_Northwest_c.png
+mvp shots/SafariZone_Northwest_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/SafariZone_Northwest_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 26 1 24 19
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/SafariZone_North_c.png
+mvp shots/SafariZone_North_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/SafariZone_North_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 26 2 24 19
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/SafariZone_Southwest_c.png
+mvp shots/SafariZone_Southwest_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/SafariZone_Southwest_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 26 3 16 19
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/SafariZone_South_c.png
+mvp shots/SafariZone_South_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/SafariZone_South_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 26 4 40 34
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/BattleFrontier_OutsideWest_c.png
+mvp shots/BattleFrontier_OutsideWest_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_OutsideWest_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 26 9 16 8
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/SouthernIsland_Exterior_c.png
+mvp shots/SouthernIsland_Exterior_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/SouthernIsland_Exterior_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 26 10 13 16
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/SouthernIsland_Interior_c.png
+mvp shots/SouthernIsland_Interior_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/SouthernIsland_Interior_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 26 12 24 19
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/SafariZone_Northeast_c.png
+mvp shots/SafariZone_Northeast_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/SafariZone_Northeast_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 26 13 17 19
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/SafariZone_Southeast_c.png
+mvp shots/SafariZone_Southeast_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/SafariZone_Southeast_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 26 14 56 35
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/BattleFrontier_OutsideEast_c.png
+mvp shots/BattleFrontier_OutsideEast_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_OutsideEast_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 26 68 10 24
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/NavelRock_Entrance_c.png
+mvp shots/NavelRock_Entrance_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/NavelRock_Entrance_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 26 69 11 5
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/NavelRock_B1F_c.png
+mvp shots/NavelRock_B1F_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/NavelRock_B1F_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 26 70 13 50
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/NavelRock_Fork_c.png
+mvp shots/NavelRock_Fork_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/NavelRock_Fork_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 26 71 4 4
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/NavelRock_Up1_c.png
+mvp shots/NavelRock_Up1_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/NavelRock_Up1_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 26 72 4 4
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/NavelRock_Up2_c.png
+mvp shots/NavelRock_Up2_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/NavelRock_Up2_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 26 73 4 4
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/NavelRock_Up3_c.png
+mvp shots/NavelRock_Up3_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/NavelRock_Up3_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 26 74 4 4
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/NavelRock_Up4_c.png
+mvp shots/NavelRock_Up4_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/NavelRock_Up4_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 26 75 12 9
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/NavelRock_Top_c.png
+mvp shots/NavelRock_Top_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/NavelRock_Top_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 26 76 4 4
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/NavelRock_Down01_c.png
+mvp shots/NavelRock_Down01_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/NavelRock_Down01_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 26 77 4 4
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/NavelRock_Down02_c.png
+mvp shots/NavelRock_Down02_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/NavelRock_Down02_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 26 78 4 4
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/NavelRock_Down03_c.png
+mvp shots/NavelRock_Down03_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/NavelRock_Down03_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 26 79 4 4
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/NavelRock_Down04_c.png
+mvp shots/NavelRock_Down04_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/NavelRock_Down04_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 26 80 4 4
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/NavelRock_Down05_c.png
+mvp shots/NavelRock_Down05_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/NavelRock_Down05_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 26 81 4 4
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/NavelRock_Down06_c.png
+mvp shots/NavelRock_Down06_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/NavelRock_Down06_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 26 82 4 4
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/NavelRock_Down07_c.png
+mvp shots/NavelRock_Down07_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/NavelRock_Down07_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 26 83 4 4
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/NavelRock_Down08_c.png
+mvp shots/NavelRock_Down08_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/NavelRock_Down08_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 26 84 4 4
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/NavelRock_Down09_c.png
+mvp shots/NavelRock_Down09_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/NavelRock_Down09_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 26 85 4 4
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/NavelRock_Down10_c.png
+mvp shots/NavelRock_Down10_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/NavelRock_Down10_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 26 86 4 4
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/NavelRock_Down11_c.png
+mvp shots/NavelRock_Down11_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/NavelRock_Down11_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20
+warp 26 87 11 12
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/NavelRock_Bottom_c.png
+mvp shots/NavelRock_Bottom_c.cam
+wait 40
+fxkey 7
+wait 8
+winshot shots/NavelRock_Bottom_c.gap.png
+wait 40
+fxkey 7
+qastill 0
+wait 20

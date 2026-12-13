@@ -1,0 +1,30 @@
+{
+"batch": 4,
+"version_1080": [
+2
+],
+"pictures_1440": 34,
+"pictures_1080": 34,
+"only_1440": [],
+"only_1080": [],
+"new": [],
+"gone": [
+{
+"shot": "Route111_08",
+"kind": "hole",
+"box_1080": [
+48,
+132,
+49,
+133
+],
+"px_1080": 1,
+"mesh_1080": "covered",
+"text_1080": "The mesh dump covers this spot, even at 64 samples a pixel (ground, 0_27.page0 cell 32,33): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop_1080": "/home/claude/qa/geom/crops/b04_Route111_08_hole_48_132.png"
+}
+],
+"matched": [],
+"notes": [],
+"scale": 1.3333333333333333
+}

@@ -1,0 +1,29 @@
+wait 200
+press A 3
+wait 120
+press A 3
+wait 120
+press A 3
+wait 200
+press A 3
+wait 300
+press A 3
+wait 560
+warp 24 21 22 47
+waitfor free 1500
+wait 240
+winshot shots/sea2d_47.png
+warp 24 21 22 30
+waitfor free 1500
+wait 120
+winshot shots/sea2d_30.png
+warp 24 21 22 12
+waitfor free 1500
+wait 120
+winshot shots/sea2d_12.png
+warp 24 22 20 30
+waitfor free 1500
+wait 120
+winshot shots/sea2d_summit.png
+wait 60
+quit

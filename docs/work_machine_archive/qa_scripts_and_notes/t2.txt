@@ -1,0 +1,7 @@
+warp 0 28 50 9
+waitfor free 1500
+wait 100
+timing start
+wait 200
+timing stop shots/timing.txt R113
+wait 30

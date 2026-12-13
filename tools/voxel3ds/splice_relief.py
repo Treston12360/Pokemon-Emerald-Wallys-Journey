@@ -91,6 +91,7 @@ def main():
           + [e for e in donor['edges'] if lid_of(e) in take]
     # write
     blob = bytearray(ours['head'])
+    struct.pack_into('<H', blob, 4, len(rows))   # (2026-12-12: a layout added from the donor counts too)
     data_at = 8 + ROW * len(rows)
     blob += b'\0' * (ROW * len(rows))
     for i, (lid, r, d) in enumerate(rows):

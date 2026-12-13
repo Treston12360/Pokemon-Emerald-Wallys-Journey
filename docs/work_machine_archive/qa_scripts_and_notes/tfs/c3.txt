@@ -1,0 +1,150 @@
+warp 26 0 23 19
+waitfor free 1500
+wait 700
+winshot shots/m26_0_90.png
+wait 30
+warp 26 1 24 19
+waitfor free 1500
+wait 700
+winshot shots/m26_1_91.png
+wait 30
+warp 26 2 24 19
+waitfor free 1500
+wait 700
+winshot shots/m26_2_92.png
+wait 30
+warp 26 3 16 19
+waitfor free 1500
+wait 700
+winshot shots/m26_3_93.png
+wait 30
+warp 26 4 40 34
+waitfor free 1500
+wait 700
+winshot shots/m26_4_94.png
+wait 30
+warp 26 9 16 8
+waitfor free 1500
+wait 700
+winshot shots/m26_9_95.png
+wait 30
+warp 26 10 13 16
+waitfor free 1500
+wait 700
+winshot shots/m26_10_96.png
+wait 30
+warp 26 12 24 19
+waitfor free 1500
+wait 700
+winshot shots/m26_12_97.png
+wait 30
+warp 26 13 17 19
+waitfor free 1500
+wait 700
+winshot shots/m26_13_98.png
+wait 30
+warp 26 14 56 35
+waitfor free 1500
+wait 700
+winshot shots/m26_14_99.png
+wait 30
+warp 26 68 10 24
+waitfor free 1500
+wait 700
+winshot shots/m26_68_100.png
+wait 30
+warp 26 69 11 5
+waitfor free 1500
+wait 700
+winshot shots/m26_69_101.png
+wait 30
+warp 26 70 13 50
+waitfor free 1500
+wait 700
+winshot shots/m26_70_102.png
+wait 30
+warp 26 71 4 4
+waitfor free 1500
+wait 700
+winshot shots/m26_71_103.png
+wait 30
+warp 26 72 4 4
+waitfor free 1500
+wait 700
+winshot shots/m26_72_104.png
+wait 30
+warp 26 73 4 4
+waitfor free 1500
+wait 700
+winshot shots/m26_73_105.png
+wait 30
+warp 26 74 4 4
+waitfor free 1500
+wait 700
+winshot shots/m26_74_106.png
+wait 30
+warp 26 75 12 9
+waitfor free 1500
+wait 700
+winshot shots/m26_75_107.png
+wait 30
+warp 26 76 4 4
+waitfor free 1500
+wait 700
+winshot shots/m26_76_108.png
+wait 30
+warp 26 77 4 4
+waitfor free 1500
+wait 700
+winshot shots/m26_77_109.png
+wait 30
+warp 26 78 4 4
+waitfor free 1500
+wait 700
+winshot shots/m26_78_110.png
+wait 30
+warp 26 79 4 4
+waitfor free 1500
+wait 700
+winshot shots/m26_79_111.png
+wait 30
+warp 26 80 4 4
+waitfor free 1500
+wait 700
+winshot shots/m26_80_112.png
+wait 30
+warp 26 81 4 4
+waitfor free 1500
+wait 700
+winshot shots/m26_81_113.png
+wait 30
+warp 26 82 4 4
+waitfor free 1500
+wait 700
+winshot shots/m26_82_114.png
+wait 30
+warp 26 83 4 4
+waitfor free 1500
+wait 700
+winshot shots/m26_83_115.png
+wait 30
+warp 26 84 4 4
+waitfor free 1500
+wait 700
+winshot shots/m26_84_116.png
+wait 30
+warp 26 85 4 4
+waitfor free 1500
+wait 700
+winshot shots/m26_85_117.png
+wait 30
+warp 26 86 4 4
+waitfor free 1500
+wait 700
+winshot shots/m26_86_118.png
+wait 30
+warp 26 87 11 12
+waitfor free 1500
+wait 700
+winshot shots/m26_87_119.png
+wait 30

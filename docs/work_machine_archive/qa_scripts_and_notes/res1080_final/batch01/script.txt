@@ -1,0 +1,481 @@
+wait 200
+press A 3
+wait 120
+press A 3
+wait 120
+press A 3
+wait 200
+press A 3
+wait 300
+press A 3
+wait 560
+warp 0 6 15 7
+waitfor free 1500
+wait 240
+winshot shots/MossdeepCity_00.png
+objcount MossdeepCity_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/MossdeepCity_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 6 39 5
+waitfor free 1500
+wait 240
+winshot shots/MossdeepCity_01.png
+objcount MossdeepCity_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/MossdeepCity_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 6 64 7
+waitfor free 1500
+wait 240
+winshot shots/MossdeepCity_02.png
+objcount MossdeepCity_02
+wait 40
+fxkey 7
+wait 8
+winshot shots/MossdeepCity_02.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 6 14 19
+waitfor free 1500
+wait 240
+winshot shots/MossdeepCity_03.png
+objcount MossdeepCity_03
+wait 40
+fxkey 7
+wait 8
+winshot shots/MossdeepCity_03.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 6 39 19
+waitfor free 1500
+wait 240
+winshot shots/MossdeepCity_04.png
+objcount MossdeepCity_04
+wait 40
+fxkey 7
+wait 8
+winshot shots/MossdeepCity_04.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 6 64 19
+waitfor free 1500
+wait 240
+winshot shots/MossdeepCity_05.png
+objcount MossdeepCity_05
+wait 40
+fxkey 7
+wait 8
+winshot shots/MossdeepCity_05.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 6 15 32
+waitfor free 1500
+wait 240
+winshot shots/MossdeepCity_06.png
+objcount MossdeepCity_06
+wait 40
+fxkey 7
+wait 8
+winshot shots/MossdeepCity_06.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 6 37 32
+waitfor free 1500
+wait 240
+winshot shots/MossdeepCity_07.png
+objcount MossdeepCity_07
+wait 40
+fxkey 7
+wait 8
+winshot shots/MossdeepCity_07.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 6 64 32
+waitfor free 1500
+wait 240
+winshot shots/MossdeepCity_08.png
+objcount MossdeepCity_08
+wait 40
+fxkey 7
+wait 8
+winshot shots/MossdeepCity_08.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 7 15 7
+waitfor free 1500
+wait 240
+winshot shots/SootopolisCity_00.png
+objcount SootopolisCity_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SootopolisCity_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 7 45 7
+waitfor free 1500
+wait 240
+winshot shots/SootopolisCity_01.png
+objcount SootopolisCity_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/SootopolisCity_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 7 14 22
+waitfor free 1500
+wait 240
+winshot shots/SootopolisCity_02.png
+objcount SootopolisCity_02
+wait 40
+fxkey 7
+wait 8
+winshot shots/SootopolisCity_02.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 7 44 22
+waitfor free 1500
+wait 240
+winshot shots/SootopolisCity_03.png
+objcount SootopolisCity_03
+wait 40
+fxkey 7
+wait 8
+winshot shots/SootopolisCity_03.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 7 15 37
+waitfor free 1500
+wait 240
+winshot shots/SootopolisCity_04.png
+objcount SootopolisCity_04
+wait 40
+fxkey 7
+wait 8
+winshot shots/SootopolisCity_04.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 7 44 37
+waitfor free 1500
+wait 240
+winshot shots/SootopolisCity_05.png
+objcount SootopolisCity_05
+wait 40
+fxkey 7
+wait 8
+winshot shots/SootopolisCity_05.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 7 16 52
+waitfor free 1500
+wait 240
+winshot shots/SootopolisCity_06.png
+objcount SootopolisCity_06
+wait 40
+fxkey 7
+wait 8
+winshot shots/SootopolisCity_06.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 7 44 49
+waitfor free 1500
+wait 240
+winshot shots/SootopolisCity_07.png
+objcount SootopolisCity_07
+wait 40
+fxkey 7
+wait 8
+winshot shots/SootopolisCity_07.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 8 16 7
+waitfor free 1500
+wait 240
+winshot shots/EverGrandeCity_00.png
+objcount EverGrandeCity_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/EverGrandeCity_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 8 23 7
+waitfor free 1500
+wait 240
+winshot shots/EverGrandeCity_01.png
+objcount EverGrandeCity_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/EverGrandeCity_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 8 15 19
+waitfor free 1500
+wait 240
+winshot shots/EverGrandeCity_02.png
+objcount EverGrandeCity_02
+wait 40
+fxkey 7
+wait 8
+winshot shots/EverGrandeCity_02.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 8 24 20
+waitfor free 1500
+wait 240
+winshot shots/EverGrandeCity_03.png
+objcount EverGrandeCity_03
+wait 40
+fxkey 7
+wait 8
+winshot shots/EverGrandeCity_03.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 8 15 33
+waitfor free 1500
+wait 240
+winshot shots/EverGrandeCity_04.png
+objcount EverGrandeCity_04
+wait 40
+fxkey 7
+wait 8
+winshot shots/EverGrandeCity_04.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 8 24 31
+waitfor free 1500
+wait 240
+winshot shots/EverGrandeCity_05.png
+objcount EverGrandeCity_05
+wait 40
+fxkey 7
+wait 8
+winshot shots/EverGrandeCity_05.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 8 15 46
+waitfor free 1500
+wait 240
+winshot shots/EverGrandeCity_06.png
+objcount EverGrandeCity_06
+wait 40
+fxkey 7
+wait 8
+winshot shots/EverGrandeCity_06.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 8 24 46
+waitfor free 1500
+wait 240
+winshot shots/EverGrandeCity_07.png
+objcount EverGrandeCity_07
+wait 40
+fxkey 7
+wait 8
+winshot shots/EverGrandeCity_07.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 8 15 59
+waitfor free 1500
+wait 240
+winshot shots/EverGrandeCity_08.png
+objcount EverGrandeCity_08
+wait 40
+fxkey 7
+wait 8
+winshot shots/EverGrandeCity_08.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 8 24 59
+waitfor free 1500
+wait 240
+winshot shots/EverGrandeCity_09.png
+objcount EverGrandeCity_09
+wait 40
+fxkey 7
+wait 8
+winshot shots/EverGrandeCity_09.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 8 14 72
+waitfor free 1500
+wait 240
+winshot shots/EverGrandeCity_10.png
+objcount EverGrandeCity_10
+wait 40
+fxkey 7
+wait 8
+winshot shots/EverGrandeCity_10.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 8 24 72
+waitfor free 1500
+wait 240
+winshot shots/EverGrandeCity_11.png
+objcount EverGrandeCity_11
+wait 40
+fxkey 7
+wait 8
+winshot shots/EverGrandeCity_11.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 9 10 7
+waitfor free 1500
+wait 240
+winshot shots/LittlerootTown_00.png
+objcount LittlerootTown_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/LittlerootTown_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 9 10 12
+waitfor free 1500
+wait 240
+winshot shots/LittlerootTown_01.png
+objcount LittlerootTown_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/LittlerootTown_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 10 10 7
+waitfor free 1500
+wait 240
+winshot shots/OldaleTown_00.png
+objcount OldaleTown_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/OldaleTown_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 10 10 12
+waitfor free 1500
+wait 240
+winshot shots/OldaleTown_01.png
+objcount OldaleTown_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/OldaleTown_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 11 11 7
+waitfor free 1500
+wait 240
+winshot shots/DewfordTown_00.png
+objcount DewfordTown_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/DewfordTown_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 11 10 12
+waitfor free 1500
+wait 240
+winshot shots/DewfordTown_01.png
+objcount DewfordTown_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/DewfordTown_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 12 10 7
+waitfor free 1500
+wait 240
+winshot shots/LavaridgeTown_00.png
+objcount LavaridgeTown_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/LavaridgeTown_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 12 10 12
+waitfor free 1500
+wait 240
+winshot shots/LavaridgeTown_01.png
+objcount LavaridgeTown_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/LavaridgeTown_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 13 10 8
+waitfor free 1500
+wait 240
+winshot shots/FallarborTown_00.png
+objcount FallarborTown_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/FallarborTown_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 0 13 10 12
+waitfor free 1500
+wait 240
+winshot shots/FallarborTown_01.png
+objcount FallarborTown_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/FallarborTown_01.gap.png
+wait 40
+fxkey 7
+wait 20
+wait 60
+quit

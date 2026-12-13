@@ -1,0 +1,22 @@
+warp 0 7 44 37
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/SootopolisCity_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 24 12 24 23
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/MtChimney_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10

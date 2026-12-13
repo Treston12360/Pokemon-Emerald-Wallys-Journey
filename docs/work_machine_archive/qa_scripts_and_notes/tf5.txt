@@ -1,0 +1,18 @@
+warp 0 38 69 12
+waitfor free 1500
+wait 700
+qastill 1
+wait 4
+winshot shots/d1.png
+wait 30
+qastill 0
+warp 0 35 24 49
+waitfor free 1500
+wait 700
+warp 0 38 69 12
+waitfor free 1500
+wait 700
+qastill 1
+wait 4
+winshot shots/d2.png
+wait 30

@@ -1,0 +1,480 @@
+warp 26 65 12 7
+waitfor free 1500
+wait 240
+winshot shots/TrainerHill_Roof_00.png
+objcount TrainerHill_Roof_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/TrainerHill_Roof_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 65 12 8
+waitfor free 1500
+wait 240
+winshot shots/TrainerHill_Roof_01.png
+objcount TrainerHill_Roof_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/TrainerHill_Roof_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 66 10 7
+waitfor free 1500
+wait 240
+winshot shots/NavelRock_Exterior_00.png
+objcount NavelRock_Exterior_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/NavelRock_Exterior_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 66 10 16
+waitfor free 1500
+wait 240
+winshot shots/NavelRock_Exterior_01.png
+objcount NavelRock_Exterior_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/NavelRock_Exterior_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 67 8 4
+waitfor free 1500
+wait 240
+winshot shots/NavelRock_Harbor_00.png
+objcount NavelRock_Harbor_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/NavelRock_Harbor_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 68 10 7
+waitfor free 1500
+wait 240
+winshot shots/NavelRock_Entrance_00.png
+objcount NavelRock_Entrance_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/NavelRock_Entrance_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 68 10 24
+waitfor free 1500
+wait 240
+winshot shots/NavelRock_Entrance_01.png
+objcount NavelRock_Entrance_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/NavelRock_Entrance_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 69 11 5
+waitfor free 1500
+wait 240
+winshot shots/NavelRock_B1F_00.png
+objcount NavelRock_B1F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/NavelRock_B1F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 70 13 7
+waitfor free 1500
+wait 240
+winshot shots/NavelRock_Fork_00.png
+objcount NavelRock_Fork_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/NavelRock_Fork_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 70 13 21
+waitfor free 1500
+wait 240
+winshot shots/NavelRock_Fork_01.png
+objcount NavelRock_Fork_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/NavelRock_Fork_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 70 13 35
+waitfor free 1500
+wait 240
+winshot shots/NavelRock_Fork_02.png
+objcount NavelRock_Fork_02
+wait 40
+fxkey 7
+wait 8
+winshot shots/NavelRock_Fork_02.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 70 13 50
+waitfor free 1500
+wait 240
+winshot shots/NavelRock_Fork_03.png
+objcount NavelRock_Fork_03
+wait 40
+fxkey 7
+wait 8
+winshot shots/NavelRock_Fork_03.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 70 13 64
+waitfor free 1500
+wait 240
+winshot shots/NavelRock_Fork_04.png
+objcount NavelRock_Fork_04
+wait 40
+fxkey 7
+wait 8
+winshot shots/NavelRock_Fork_04.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 70 13 78
+waitfor free 1500
+wait 240
+winshot shots/NavelRock_Fork_05.png
+objcount NavelRock_Fork_05
+wait 40
+fxkey 7
+wait 8
+winshot shots/NavelRock_Fork_05.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 71 4 4
+waitfor free 1500
+wait 240
+winshot shots/NavelRock_Up1_00.png
+objcount NavelRock_Up1_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/NavelRock_Up1_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 72 4 4
+waitfor free 1500
+wait 240
+winshot shots/NavelRock_Up2_00.png
+objcount NavelRock_Up2_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/NavelRock_Up2_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 73 4 4
+waitfor free 1500
+wait 240
+winshot shots/NavelRock_Up3_00.png
+objcount NavelRock_Up3_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/NavelRock_Up3_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 74 4 4
+waitfor free 1500
+wait 240
+winshot shots/NavelRock_Up4_00.png
+objcount NavelRock_Up4_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/NavelRock_Up4_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 75 12 9
+waitfor free 1500
+wait 240
+winshot shots/NavelRock_Top_00.png
+objcount NavelRock_Top_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/NavelRock_Top_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 75 12 20
+waitfor free 1500
+wait 240
+winshot shots/NavelRock_Top_01.png
+objcount NavelRock_Top_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/NavelRock_Top_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 76 4 4
+waitfor free 1500
+wait 240
+winshot shots/NavelRock_Down01_00.png
+objcount NavelRock_Down01_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/NavelRock_Down01_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 77 4 4
+waitfor free 1500
+wait 240
+winshot shots/NavelRock_Down02_00.png
+objcount NavelRock_Down02_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/NavelRock_Down02_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 78 4 4
+waitfor free 1500
+wait 240
+winshot shots/NavelRock_Down03_00.png
+objcount NavelRock_Down03_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/NavelRock_Down03_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 79 4 4
+waitfor free 1500
+wait 240
+winshot shots/NavelRock_Down04_00.png
+objcount NavelRock_Down04_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/NavelRock_Down04_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 80 4 4
+waitfor free 1500
+wait 240
+winshot shots/NavelRock_Down05_00.png
+objcount NavelRock_Down05_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/NavelRock_Down05_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 81 4 4
+waitfor free 1500
+wait 240
+winshot shots/NavelRock_Down06_00.png
+objcount NavelRock_Down06_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/NavelRock_Down06_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 82 4 4
+waitfor free 1500
+wait 240
+winshot shots/NavelRock_Down07_00.png
+objcount NavelRock_Down07_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/NavelRock_Down07_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 83 4 4
+waitfor free 1500
+wait 240
+winshot shots/NavelRock_Down08_00.png
+objcount NavelRock_Down08_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/NavelRock_Down08_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 84 4 4
+waitfor free 1500
+wait 240
+winshot shots/NavelRock_Down09_00.png
+objcount NavelRock_Down09_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/NavelRock_Down09_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 85 4 4
+waitfor free 1500
+wait 240
+winshot shots/NavelRock_Down10_00.png
+objcount NavelRock_Down10_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/NavelRock_Down10_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 86 4 4
+waitfor free 1500
+wait 240
+winshot shots/NavelRock_Down11_00.png
+objcount NavelRock_Down11_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/NavelRock_Down11_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 87 11 12
+waitfor free 1500
+wait 240
+winshot shots/NavelRock_Bottom_00.png
+objcount NavelRock_Bottom_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/NavelRock_Bottom_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 87 11 14
+waitfor free 1500
+wait 240
+winshot shots/NavelRock_Bottom_01.png
+objcount NavelRock_Bottom_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/NavelRock_Bottom_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 88 2 3
+waitfor free 1500
+wait 240
+winshot shots/TrainerHill_Elevator_00.png
+objcount TrainerHill_Elevator_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/TrainerHill_Elevator_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 1 0 5 4
+waitfor free 1500
+wait 240
+winshot shots/LittlerootTown_BrendansHouse_1F_00.png
+objcount LittlerootTown_BrendansHouse_1F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/LittlerootTown_BrendansHouse_1F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 1 1 4 4
+waitfor free 1500
+wait 240
+winshot shots/LittlerootTown_BrendansHouse_2F_00.png
+objcount LittlerootTown_BrendansHouse_2F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/LittlerootTown_BrendansHouse_2F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 1 2 5 4
+waitfor free 1500
+wait 240
+winshot shots/LittlerootTown_MaysHouse_1F_00.png
+objcount LittlerootTown_MaysHouse_1F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/LittlerootTown_MaysHouse_1F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 1 3 4 4
+waitfor free 1500
+wait 240
+winshot shots/LittlerootTown_MaysHouse_2F_00.png
+objcount LittlerootTown_MaysHouse_2F_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/LittlerootTown_MaysHouse_2F_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 1 4 6 6
+waitfor free 1500
+wait 240
+winshot shots/LittlerootTown_ProfessorBirchsLab_00.png
+objcount LittlerootTown_ProfessorBirchsLab_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/LittlerootTown_ProfessorBirchsLab_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 2 0 5 4
+waitfor free 1500
+wait 240
+winshot shots/OldaleTown_House1_00.png
+objcount OldaleTown_House1_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/OldaleTown_House1_00.gap.png
+wait 40
+fxkey 7
+wait 20

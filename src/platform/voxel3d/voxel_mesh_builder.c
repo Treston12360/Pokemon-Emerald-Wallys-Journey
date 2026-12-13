@@ -289,6 +289,21 @@ bool VoxelMesh_TileUV(VoxelBuilder *builder, int x, int y,
             { 49, 15, 8, 0x0DF }, { 49, 16, 8, 0x0DF }, { 49, 17, 8, 0x0DF }, { 49, 18, 8, 0x0DF }, { 49, 19, 8, 0x0DF },
             { 49, 20, 8, 0x0DF },
             { 49, 19, 7, 0x15E }, { 49, 20, 7, 0x157 },   /* (the rock's north-east corner one cell west: relief.bin) */
+            /* Route 103 (Project QA, Brennan 2026-12-03, review parts 1-3: the ridge "Along the north water side", "Add
+             * ridge on this north water line", "needs ridgeline, see box 3 for example" - box 3 the lake's own bank):
+             * its lake runs off the map's top edge into the wood past it, plain water against the snow. Its top row
+             * drawn with the lake's own north bank - 0x188 / 0x189 / 0x18A, the north-west corner, the bank, the
+             * north-east corner, as on its other shores. */
+            { 19, 26, 0, 0x188 }, { 19, 27, 0, 0x189 }, { 19, 28, 0, 0x189 }, { 19, 29, 0, 0x189 }, { 19, 30, 0, 0x189 },
+            { 19, 31, 0, 0x189 }, { 19, 32, 0, 0x189 }, { 19, 33, 0, 0x189 }, { 19, 34, 0, 0x189 }, { 19, 35, 0, 0x189 },
+            { 19, 36, 0, 0x189 }, { 19, 37, 0, 0x18A },
+            /* Magma Hideout 3F room 2 (Project QA, Brennan 2026-12-03, review part 3, the piece left of the right-hand
+             * machine: "needs fixed"): the drills' box beside it shows its east side over the floor cell 0x30E, whose
+             * light edge stretched down it in stripes - drawn as the plain floor 0x308 */
+            { 340, 19, 3, 0x308 },
+            /* (and the floor under the machine itself: its 2D drawing showed in stripes beside the model) */
+            { 340, 20, 3, 0x308 }, { 340, 21, 3, 0x308 }, { 340, 20, 4, 0x308 }, { 340, 21, 4, 0x308 },
+            { 340, 20, 5, 0x308 }, { 340, 21, 5, 0x308 },
         };
         static int sNoSwap = -1;
         if (sNoSwap < 0)
@@ -845,6 +860,7 @@ static void EmitReliefUV(VoxelBuilder *b, int x, int y, const int16_t *g, const 
  * is laid on it by the 45-degree screen key (z - y): its drawn steps where the real ones are. Treads lit full, risers
  * a little darker, the flight's sides darker still. WJPC_CAVE_STAIRS_FLAT=1: the relief's wall, as before.
  */
+extern bool Port_LayoutJaggedStairs(int id);   /* (voxel3d_pc.c: Jagged Pass and the layouts whose stairs are laid as its) */
 extern const struct Tileset gTileset_Cave;
 extern const struct Tileset gTileset_Lavaridge;
 extern const struct Tileset gTileset_MeteorFalls;
@@ -887,6 +903,10 @@ static bool CaveStairCell(int x, int y, const VoxelMapInstance **out)
         return m == 0x202;
     if (inst->secondaryTileset == (const void *)&gTileset_NavelRock)
         return m == 0x204 || m == 0x37B;
+    /* (Project QA, Brennan's Hoenn 3D review 2026-12-02: Magma Hideout "stairs not 3D" on 1F-4F - its yellow-edged
+     * flights 0x2AF and the General's grey one 0x0AF/0x0CF (1F), on the floors cave_relief.py now lifts by them) */
+    if (inst->secondaryTileset == (const void *)&gTileset_Lavaridge && getenv("WJPC_MAGMA_STAIRS_FLAT") == NULL)
+        return m == 0x2AF || m == 0x0AF || m == 0x0CF;
     return false;
 }
 
@@ -1789,6 +1809,20 @@ static int FeederGround(const VoxelMapInstance *inst, int x, int y, int art)
     cand[0] = VoxelWorld_GetInstanceAt(x - 1, fy) == inst ? VoxelWorld_GetMetatileId(x - 1, fy) : -1;
     cand[1] = VoxelWorld_GetInstanceAt(x + 1, fy) == inst ? VoxelWorld_GetMetatileId(x + 1, fy) : -1;
     cand[2] = VoxelWorld_GetInstanceAt(x, fy + 1) == inst ? VoxelWorld_GetMetatileId(x, fy + 1) : -1;
+    /* (Brennan 2026-12-03, Safari Zone Southeast: "Weird water texture under box." - a feeder by the water, its foot
+     * cell's west and south neighbours the shore, east the grass, one each: the first, the shore's water, was laid
+     * under it. A neighbour that is water is no candidate while one that isn't is there. WJPC_FEEDER_WATER_GROUND=1:
+     * as before) */
+    if (getenv("WJPC_FEEDER_WATER_GROUND") == NULL)
+    {
+        const int cx[3] = { x - 1, x + 1, x }, cy[3] = { fy, fy, fy + 1 };
+        bool dry = false;
+        for (int i = 0; i < 3; ++i)
+            dry = dry || (cand[i] >= 0 && VoxelMesh_Classify(cx[i], cy[i]) != VOXEL_SHAPE_WATER);
+        for (int i = 0; dry && i < 3; ++i)
+            if (cand[i] >= 0 && VoxelMesh_Classify(cx[i], cy[i]) == VOXEL_SHAPE_WATER)
+                cand[i] = -1;
+    }
     for (int i = 0; i < 3; ++i)
     {
         int n = 0;
@@ -5346,7 +5380,7 @@ static void EmitFlightSides(VoxelBuilder *b, const VoxelMapInstance *inst, int x
     }
     face = VoxelRelief_FaceTile(inst);
     const bool sideByZ = in && (inst->layoutId == 163 || inst->layoutId == 285 || inst->layoutId == 286 /* VR */
-                                || inst->layoutId == 292 /* Jagged Pass: laid as Victory Road 1F's */
+                                || Port_LayoutJaggedStairs((int)inst->layoutId) /* Jagged Pass and the maps laid as it: as Victory Road 1F's */
                                 || (inst->layoutId == 290 && getenv("WJPC_SI_STAIRS_OLD") == NULL) /* Southern Island, QA C5 */)
                       && getenv("WJPC_VR_STAIRS_SIDES_OLD") == NULL;
     /* (there, each tread's side in 8 pieces, the ground beside read at each: where the rock beside it drops straight
@@ -9448,12 +9482,22 @@ static void FieldTriangle(VoxelBuilder *b, int cellX, int cellY, FieldPt p0, Fie
 /* Brennan 2026-11-22 17:01/17:14 (Verdanturf's west woods: "There shouldn't be open grass/snow blocks sitting in the
  * middle of that forest corner ... Fill that entire red-box area with full-height 3D trees"): where the wood climbs, its
  * floor shows between the rows of crowns. The floor under a wood is the wood's own drawing (its crowns, the cell's
- * border metatile), so what shows between the trees is forest. WJPC_WOOD_FLOOR_GRASS=1: the grass, as before. */
+ * border metatile), so what shows between the trees is forest. (Since 2026-12-03 the ground again: WoodFloorTile.) */
 /* Brennan 2026-11-22 13:39 (D2, Route 119 south of Fortree: "that row of 3D trees is flickering/strobing when
  * moving"; B4 the same on Route 119's middle-west terrace): the belt trees' ground squares (1/64 tile over their level)
  * and the wood's floor under them at that level fought in the depth buffer far from the camera - speckled dark feet
  * that change as the camera moves. Fixed by raising the squares (voxel_tree.c, 1/16); lowering the floor instead
  * opened sky at the horizon. WJPC_WOOD_FLOOR_DROP=x tiles: lower it anyway (test). */
+/* the shade the floor under a wood is drawn in (the crowns' shade); the belt trees' trunk decals take it too
+ * (voxel_tree.c EmitCell), so their roots and shadow ring don't stand out bright on the shaded floor */
+float VoxelMesh_WoodFloorShade(void)
+{
+    static float sShade = -1.0f;
+    if (sShade < 0.0f)
+        sShade = getenv("WJPC_WOOD_FLOOR_SHADE") ? (float)atof(getenv("WJPC_WOOD_FLOOR_SHADE")) : 0.35f;
+    return sShade;
+}
+
 static float WoodFloorDrop(void)
 {
     static float sDrop = -1.0f;
@@ -9466,6 +9510,43 @@ bool VoxelMesh_BeltWater(int x, int y)
 {
     float l, sh;
     return VoxelWorld_GetInstanceAt(x, y) == NULL && BorderAt(x, y) && BorderWaterLevel(x, y, &l, &sh);
+}
+
+/* Project QA (Brennan 2026-12-03 09:05, the picks page's B - the ground under the trees - for Littleroot, Rustboro,
+ * Routes 116 and 121: "Ground is good."; his review 12-02: "the forest floor is all green this needs to be like the
+ * snowed ground underneath it (regular ground when not in season)"): the floor under a wood is the ground under its
+ * trees again (BeltTreeGround - snowy in winter), not the wood's own drawing (the 11-22 crowns).
+ * WJPC_WOOD_FLOOR_CROWNS=1: the crowns' drawing, as 11-22 to 12-03. */
+/* Project QA (Brennan 2026-12-03, the fixes page: "Looks like there is doubles ground midway up them north and
+ * south", "Ground doubled", "Trees have weird shadows on them, they also need trunks"): seen between the rows of a
+ * wood, its floor was lanes of ground half way up the trees - as the 11-26 "thin lanes of snow" (#26) - and the
+ * trunk decals inside the wood dark wedges between the crowns. The ground only along the wood's edge now, where it
+ * is seen in front of the trees (a cell with a cell round it that is not a tree's), the trunks with it; inside the
+ * wood the crowns' drawing, as 11-26. A test for his pick (WJPC_WOOD_FLOOR_EDGE=1): where the wood's trees stand
+ * apart (Route 103's north) its floor shows wide, and the crowns' drawing there is the green floor he didn't want. */
+static bool WoodFloorEdgeOn(void)
+{
+    static int sOn = -1;
+    if (sOn < 0)
+        sOn = getenv("WJPC_WOOD_FLOOR_EDGE") != NULL;
+    return sOn != 0;
+}
+
+/* a wood's cell with a cell round it that is not a tree's: its edge, where the ground is seen in front of the trees */
+bool VoxelMesh_WoodEdgeAt(int x, int y)
+{
+    for (int dy = -1; dy <= 1; dy++)
+        for (int dx = -1; dx <= 1; dx++)
+            if ((dx || dy) && VoxelTree_PartAt(x + dx, y + dy) < 0)
+                return true;
+    return false;
+}
+
+bool VoxelMesh_WoodFloorGroundAt(int x, int y)
+{
+    if (getenv("WJPC_WOOD_FLOOR_CROWNS") != NULL)
+        return false;
+    return !WoodFloorEdgeOn() || VoxelMesh_WoodEdgeAt(x, y);
 }
 
 static int WoodFloorTile(int x, int y)

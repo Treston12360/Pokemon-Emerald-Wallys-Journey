@@ -1,0 +1,6790 @@
+{
+"batch": 25,
+"home_maps": [
+"26_65",
+"26_66",
+"26_67",
+"26_68",
+"26_69",
+"26_70",
+"26_71",
+"26_72",
+"26_73",
+"26_74",
+"26_75",
+"26_76",
+"26_77",
+"26_78",
+"26_79",
+"26_80",
+"26_81",
+"26_82",
+"26_83",
+"26_84",
+"26_85",
+"26_86",
+"26_87",
+"26_88",
+"1_0",
+"1_1",
+"1_2",
+"1_3",
+"1_4",
+"2_0"
+],
+"home_names": {
+"26_65": "TrainerHill_Roof",
+"26_66": "NavelRock_Exterior",
+"26_67": "NavelRock_Harbor",
+"26_68": "NavelRock_Entrance",
+"26_69": "NavelRock_B1F",
+"26_70": "NavelRock_Fork",
+"26_71": "NavelRock_Up1",
+"26_72": "NavelRock_Up2",
+"26_73": "NavelRock_Up3",
+"26_74": "NavelRock_Up4",
+"26_75": "NavelRock_Top",
+"26_76": "NavelRock_Down01",
+"26_77": "NavelRock_Down02",
+"26_78": "NavelRock_Down03",
+"26_79": "NavelRock_Down04",
+"26_80": "NavelRock_Down05",
+"26_81": "NavelRock_Down06",
+"26_82": "NavelRock_Down07",
+"26_83": "NavelRock_Down08",
+"26_84": "NavelRock_Down09",
+"26_85": "NavelRock_Down10",
+"26_86": "NavelRock_Down11",
+"26_87": "NavelRock_Bottom",
+"26_88": "TrainerHill_Elevator",
+"1_0": "LittlerootTown_BrendansHouse_1F",
+"1_1": "LittlerootTown_BrendansHouse_2F",
+"1_2": "LittlerootTown_MaysHouse_1F",
+"1_3": "LittlerootTown_MaysHouse_2F",
+"1_4": "LittlerootTown_ProfessorBirchsLab",
+"2_0": "OldaleTown_House1"
+},
+"findings": [
+{
+"map": "26_75",
+"map_name": "NavelRock_Top",
+"check": "gap_hole",
+"label": "SUSPECTED",
+"layer": "-",
+"x": 0.0,
+"y": 0.0,
+"z": 0.0,
+"pos": "0.00, 0.00 (height 0.00)",
+"size": 0.0,
+"size_text": "4402 px in picture NavelRock_Top_01; gap 0.000 tiles",
+"score": 540.2,
+"visible": 1.0,
+"text": "Gap test edge area in NavelRock_Top_01 (4402 px at [515, 0, 1405, 9]). The mesh dump covers this spot, even at 64 samples a pixel (belt ground, belt (far ground ring) at home-map cell 12,-7): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop": "/home/claude/qa/geom/crops/b25_NavelRock_Top_01_edge_area_515_0.png"
+},
+{
+"map": "26_75",
+"map_name": "NavelRock_Top",
+"check": "gap_hole",
+"label": "SUSPECTED",
+"layer": "-",
+"x": 0.0,
+"y": 0.0,
+"z": 0.0,
+"pos": "0.00, 0.00 (height 0.00)",
+"size": 0.0,
+"size_text": "74 px in picture NavelRock_Top_01; gap 0.000 tiles",
+"score": 107.4,
+"visible": 1.0,
+"text": "Gap test edge area in NavelRock_Top_01 (74 px at [1409, 0, 1425, 6]). The mesh dump covers this spot, even at 64 samples a pixel (belt ground, belt (far ground ring) at home-map cell 27,-7): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop": "/home/claude/qa/geom/crops/b25_NavelRock_Top_01_edge_area_1409_0.png"
+},
+{
+"map": "26_75",
+"map_name": "NavelRock_Top",
+"check": "gap_hole",
+"label": "SUSPECTED",
+"layer": "-",
+"x": 0.0,
+"y": 0.0,
+"z": 0.0,
+"pos": "0.00, 0.00 (height 0.00)",
+"size": 0.0,
+"size_text": "71 px in picture NavelRock_Top_01; gap 0.000 tiles",
+"score": 107.1,
+"visible": 1.0,
+"text": "Gap test edge area in NavelRock_Top_01 (71 px at [495, 0, 510, 6]). The mesh dump covers this spot, even at 64 samples a pixel (belt ground, belt (far ground ring) at home-map cell -3,-7): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop": "/home/claude/qa/geom/crops/b25_NavelRock_Top_01_edge_area_495_0.png"
+},
+{
+"map": "2_0",
+"map_name": "OldaleTown_House1",
+"check": "gap_hole",
+"label": "SUSPECTED",
+"layer": "-",
+"x": 0.0,
+"y": 0.0,
+"z": 0.0,
+"pos": "0.00, 0.00 (height 0.00)",
+"size": 0.0,
+"size_text": "1 px in picture OldaleTown_House1_00; gap 0.000 tiles",
+"score": 100.1,
+"visible": 1.0,
+"text": "Gap test hole in OldaleTown_House1_00 (1 px at [470, 521, 471, 522]). The mesh dump covers this spot, even at 64 samples a pixel (model, 2_0.models cell 0,6): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop": "/home/claude/qa/geom/crops/b25_OldaleTown_House1_00_hole_470_521.png"
+},
+{
+"map": "2_0",
+"map_name": "OldaleTown_House1",
+"check": "gap_hole",
+"label": "SUSPECTED",
+"layer": "-",
+"x": 0.0,
+"y": 0.0,
+"z": 0.0,
+"pos": "0.00, 0.00 (height 0.00)",
+"size": 0.0,
+"size_text": "1 px in picture OldaleTown_House1_00; gap 0.000 tiles",
+"score": 100.1,
+"visible": 1.0,
+"text": "Gap test hole in OldaleTown_House1_00 (1 px at [469, 524, 470, 525]). The mesh dump covers this spot, even at 64 samples a pixel (model, 2_0.models cell 0,6): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop": "/home/claude/qa/geom/crops/b25_OldaleTown_House1_00_hole_469_524.png"
+},
+{
+"map": "2_0",
+"map_name": "OldaleTown_House1",
+"check": "gap_hole",
+"label": "SUSPECTED",
+"layer": "-",
+"x": 0.0,
+"y": 0.0,
+"z": 0.0,
+"pos": "0.00, 0.00 (height 0.00)",
+"size": 0.0,
+"size_text": "1 px in picture OldaleTown_House1_00; gap 0.000 tiles",
+"score": 100.1,
+"visible": 1.0,
+"text": "Gap test hole in OldaleTown_House1_00 (1 px at [468, 527, 469, 528]). The mesh dump covers this spot, even at 64 samples a pixel (model, 2_0.models cell 0,6): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop": "/home/claude/qa/geom/crops/b25_OldaleTown_House1_00_hole_468_527.png"
+},
+{
+"map": "2_0",
+"map_name": "OldaleTown_House1",
+"check": "gap_hole",
+"label": "SUSPECTED",
+"layer": "-",
+"x": 0.0,
+"y": 0.0,
+"z": 0.0,
+"pos": "0.00, 0.00 (height 0.00)",
+"size": 0.0,
+"size_text": "1 px in picture OldaleTown_House1_00; gap 0.000 tiles",
+"score": 100.1,
+"visible": 1.0,
+"text": "Gap test hole in OldaleTown_House1_00 (1 px at [467, 530, 468, 531]). The mesh dump covers this spot, even at 64 samples a pixel (model, 2_0.models cell 0,6): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop": "/home/claude/qa/geom/crops/b25_OldaleTown_House1_00_hole_467_530.png"
+},
+{
+"map": "2_0",
+"map_name": "OldaleTown_House1",
+"check": "gap_hole",
+"label": "SUSPECTED",
+"layer": "-",
+"x": 0.0,
+"y": 0.0,
+"z": 0.0,
+"pos": "0.00, 0.00 (height 0.00)",
+"size": 0.0,
+"size_text": "1 px in picture OldaleTown_House1_00; gap 0.000 tiles",
+"score": 100.1,
+"visible": 1.0,
+"text": "Gap test hole in OldaleTown_House1_00 (1 px at [466, 533, 467, 534]). The mesh dump covers this spot, even at 64 samples a pixel (model, 2_0.models cell 0,6): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop": "/home/claude/qa/geom/crops/b25_OldaleTown_House1_00_hole_466_533.png"
+},
+{
+"map": "2_0",
+"map_name": "OldaleTown_House1",
+"check": "gap_hole",
+"label": "SUSPECTED",
+"layer": "-",
+"x": 0.0,
+"y": 0.0,
+"z": 0.0,
+"pos": "0.00, 0.00 (height 0.00)",
+"size": 0.0,
+"size_text": "1 px in picture OldaleTown_House1_00; gap 0.000 tiles",
+"score": 100.1,
+"visible": 1.0,
+"text": "Gap test hole in OldaleTown_House1_00 (1 px at [459, 553, 460, 554]). The mesh dump covers this spot, even at 64 samples a pixel (model, 2_0.models cell 0,6): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop": "/home/claude/qa/geom/crops/b25_OldaleTown_House1_00_hole_459_553.png"
+},
+{
+"map": "2_0",
+"map_name": "OldaleTown_House1",
+"check": "gap_hole",
+"label": "SUSPECTED",
+"layer": "-",
+"x": 0.0,
+"y": 0.0,
+"z": 0.0,
+"pos": "0.00, 0.00 (height 0.00)",
+"size": 0.0,
+"size_text": "1 px in picture OldaleTown_House1_00; gap 0.000 tiles",
+"score": 100.1,
+"visible": 1.0,
+"text": "Gap test hole in OldaleTown_House1_00 (1 px at [458, 556, 459, 557]). The mesh dump covers this spot, even at 64 samples a pixel (model, 2_0.models cell 0,6): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop": "/home/claude/qa/geom/crops/b25_OldaleTown_House1_00_hole_458_556.png"
+},
+{
+"map": "2_0",
+"map_name": "OldaleTown_House1",
+"check": "gap_hole",
+"label": "SUSPECTED",
+"layer": "-",
+"x": 0.0,
+"y": 0.0,
+"z": 0.0,
+"pos": "0.00, 0.00 (height 0.00)",
+"size": 0.0,
+"size_text": "1 px in picture OldaleTown_House1_00; gap 0.000 tiles",
+"score": 100.1,
+"visible": 1.0,
+"text": "Gap test hole in OldaleTown_House1_00 (1 px at [457, 559, 458, 560]). The mesh dump covers this spot, even at 64 samples a pixel (model, 2_0.models cell 0,6): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop": "/home/claude/qa/geom/crops/b25_OldaleTown_House1_00_hole_457_559.png"
+},
+{
+"map": "2_0",
+"map_name": "OldaleTown_House1",
+"check": "gap_hole",
+"label": "SUSPECTED",
+"layer": "-",
+"x": 0.0,
+"y": 0.0,
+"z": 0.0,
+"pos": "0.00, 0.00 (height 0.00)",
+"size": 0.0,
+"size_text": "1 px in picture OldaleTown_House1_00; gap 0.000 tiles",
+"score": 100.1,
+"visible": 1.0,
+"text": "Gap test hole in OldaleTown_House1_00 (1 px at [456, 562, 457, 563]). The mesh dump covers this spot, even at 64 samples a pixel (model, 2_0.models cell 0,6): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop": "/home/claude/qa/geom/crops/b25_OldaleTown_House1_00_hole_456_562.png"
+},
+{
+"map": "26_88",
+"map_name": "TrainerHill_Elevator",
+"check": "gap_hole",
+"label": "CONFIRMED",
+"layer": "-",
+"x": 5.081,
+"y": 3.028,
+"z": 5.293,
+"pos": "5.08, 5.29 (height 3.03)",
+"size": 0.0,
+"size_text": "1 px in picture TrainerHill_Elevator_00; gap 0.000 tiles",
+"score": 100.1,
+"visible": 1.0,
+"text": "Gap test hole in TrainerHill_Elevator_00 (1 px at [1311, 461, 1312, 462]). Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_88.models (model, cells 5,5, height 2).",
+"crop": "/home/claude/qa/geom/crops/b25_TrainerHill_Elevator_00_hole_1311_461.png"
+},
+{
+"map": "1_3",
+"map_name": "LittlerootTown_MaysHouse_2F",
+"check": "coplanar",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 7.5781,
+"y": 0.5312,
+"z": 2.5,
+"pos": "7.58, 2.50 (height 0.53)",
+"size": 0.0293,
+"size_text": "0.029 sq. tiles, same plane",
+"score": 47.89,
+"visible": 1.0,
+"text": "Map tile about 7, 1 (x, row; drawn at x 7.58, z 2.50, height 0.53). Two triangles in exactly the same plane overlap by 0.029 sq. tiles (models and models) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. 131 findings of this kind in a group here (x 5.2-9.0, z 2.0-3.0); this is the most visible one.",
+"tri": 136,
+"group_count": 131,
+"partner_map": "1_3",
+"partner_layer": "models",
+"partner_tri": 171,
+"separation": 0.0,
+"crop": "/home/claude/qa/geom/crops/b25_find00_coplanar_1_3_LittlerootTown_MaysHouse_2F_00_1194_435.png",
+"crop_picture": "LittlerootTown_MaysHouse_2F_00",
+"crop_pixel": [
+1194,
+436
+]
+},
+{
+"map": "1_3",
+"map_name": "LittlerootTown_MaysHouse_2F",
+"check": "coplanar",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 1.2917,
+"y": 0.3125,
+"z": 0.8125,
+"pos": "1.29, 0.81 (height 0.31)",
+"size": 0.3281,
+"size_text": "0.328 sq. tiles, same plane",
+"score": 46.62,
+"visible": 0.2,
+"text": "Map tile about 1, 0 (x, row; drawn at x 1.29, z 0.81, height 0.31). Two triangles in exactly the same plane overlap by 0.328 sq. tiles (models and models) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. Covered from 4 of 5 usual camera angles. 24 findings of this kind in a group here (x 1.0-2.0, z 0.8-1.7); this is the most visible one.",
+"tri": 113,
+"group_count": 24,
+"partner_map": "1_3",
+"partner_layer": "models",
+"partner_tri": 663,
+"separation": 0.0
+},
+{
+"map": "1_1",
+"map_name": "LittlerootTown_BrendansHouse_2F",
+"check": "coplanar",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 1.5234,
+"y": 0.5182,
+"z": 2.5,
+"pos": "1.52, 2.50 (height 0.52)",
+"size": 0.0202,
+"size_text": "0.020 sq. tiles, same plane",
+"score": 42.79,
+"visible": 1.0,
+"text": "Map tile about 1, 1 (x, row; drawn at x 1.52, z 2.50, height 0.52). Two triangles in exactly the same plane overlap by 0.020 sq. tiles (models and models) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. 145 findings of this kind in a group here (x 0.0-3.9, z 2.0-3.0); this is the most visible one.",
+"tri": 292,
+"group_count": 145,
+"partner_map": "1_1",
+"partner_layer": "models",
+"partner_tri": 326,
+"separation": 0.0,
+"crop": "/home/claude/qa/geom/crops/b25_find01_coplanar_1_1_LittlerootTown_BrendansHouse_2F_00_733_436.png",
+"crop_picture": "LittlerootTown_BrendansHouse_2F_00",
+"crop_pixel": [
+733,
+436
+]
+},
+{
+"map": "1_2",
+"map_name": "LittlerootTown_MaysHouse_1F",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 6.0625,
+"y": 0.0205,
+"z": 6.0156,
+"pos": "6.06, 6.02 (height 0.02)",
+"size": 0.0379,
+"size_text": "0.0379 gap x 1.00 long",
+"score": 42.38,
+"visible": 0.8,
+"text": "Map tile about 6, 5 (x, row; drawn at x 6.06, z 6.02, height 0.02). Gap of 0.0379 tiles between models and models, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 7.6 px wide at 4K (3.8 at 1080p) at normal zoom. Covered from 1 of 5 usual camera angles. Behind the gap, 0.03 tiles further from the camera, is other page0 geometry (LittlerootTown_MaysHouse_1F), so the line shows that surface rather than the sky/void.",
+"tri": 275,
+"group_count": 1,
+"partner_map": "1_2",
+"partner_layer": "models",
+"partner_tri": 570,
+"behind": {
+"distance": 0.032,
+"map": "1_2",
+"layer": "page0",
+"tri": 177
+},
+"crop": "/home/claude/qa/geom/crops/b25_find02_crack_1_2_LittlerootTown_MaysHouse_1F_00_1005_644.png",
+"crop_picture": "LittlerootTown_MaysHouse_1F_00",
+"crop_pixel": [
+1006,
+644
+]
+},
+{
+"map": "1_2",
+"map_name": "LittlerootTown_MaysHouse_1F",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 7.9375,
+"y": 0.0205,
+"z": 6.0156,
+"pos": "7.94, 6.02 (height 0.02)",
+"size": 0.0379,
+"size_text": "0.0379 gap x 1.00 long",
+"score": 42.38,
+"visible": 0.8,
+"text": "Map tile about 7, 5 (x, row; drawn at x 7.94, z 6.02, height 0.02). Gap of 0.0379 tiles between models and models, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 7.6 px wide at 4K (3.8 at 1080p) at normal zoom. Covered from 1 of 5 usual camera angles. Behind the gap, 0.03 tiles further from the camera, is other page0 geometry (LittlerootTown_MaysHouse_1F), so the line shows that surface rather than the sky/void.",
+"tri": 321,
+"group_count": 1,
+"partner_map": "1_2",
+"partner_layer": "models",
+"partner_tri": 574,
+"behind": {
+"distance": 0.032,
+"map": "1_2",
+"layer": "page0",
+"tri": 179
+}
+},
+{
+"map": "1_4",
+"map_name": "LittlerootTown_ProfessorBirchsLab",
+"check": "coplanar",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 13.0,
+"y": 0.35,
+"z": 3.3875,
+"pos": "13.00, 3.39 (height 0.35)",
+"size": 0.2375,
+"size_text": "0.238 sq. tiles, same plane",
+"score": 34.06,
+"visible": 0.4,
+"text": "Map tile about 13, 3 (x, row; drawn at x 13.00, z 3.39, height 0.35). Two triangles in exactly the same plane overlap by 0.238 sq. tiles (models and models) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. Covered from 3 of 5 usual camera angles. 456 findings of this kind in a group here (x 0.0-13.0, z 2.0-4.0); this is the most visible one.",
+"tri": 1490,
+"group_count": 456,
+"partner_map": "1_4",
+"partner_layer": "models",
+"partner_tri": 1745,
+"separation": 0.0
+},
+{
+"map": "26_75",
+"map_name": "NavelRock_Top",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 1.125,
+"y": 4.5,
+"z": 4.4844,
+"pos": "1.12, 4.48 (height 4.50)",
+"size": 0.0312,
+"size_text": "0.0312 gap x 1.00 long",
+"score": 32.86,
+"visible": 1.0,
+"text": "Map tile about 1, -1 (x, row; drawn at x 1.12, z 4.48, height 4.50). Gap of 0.0312 tiles between page0 and page0, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 6.3 px wide at 4K (3.1 at 1080p) at normal zoom. The gap is exactly 1/32 tile (half a texture pixel): the mesh builder makes offsets of this size on purpose in places (voxel_mesh_builder.c: EmitReliefSpan lays rock over flat ground \"half a pixel over it\"; EdgeOverBelt stands a north edge's wall 1/32 behind the edge against z-fighting). If this is one of those, it is intended; a screenshot shows whether a line is seen. Through the gap one sees the other surface itself (it goes on behind the edge, 0.020 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 28 findings of this kind in a group here (x 0.4-24.6, z 4.5-4.5); this is the most visible one.",
+"tri": 356,
+"group_count": 28,
+"partner_map": "26_75",
+"partner_layer": "page0",
+"partner_tri": 77,
+"behind": {
+"distance": 0.02,
+"map": "26_75",
+"layer": "page0",
+"tri": 77,
+"is_partner": true
+},
+"crop": "/home/claude/qa/geom/crops/b25_find04_crack_26_75_NavelRock_Top_00_482_294.png",
+"crop_picture": "NavelRock_Top_00",
+"crop_pixel": [
+483,
+294
+]
+},
+{
+"map": "26_87",
+"map_name": "NavelRock_Bottom",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 1.125,
+"y": 2.5,
+"z": 2.4844,
+"pos": "1.12, 2.48 (height 2.50)",
+"size": 0.0312,
+"size_text": "0.0312 gap x 1.00 long",
+"score": 32.86,
+"visible": 1.0,
+"text": "Map tile about 1, -1 (x, row; drawn at x 1.12, z 2.48, height 2.50). Gap of 0.0312 tiles between page0 and page0, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 6.3 px wide at 4K (3.1 at 1080p) at normal zoom. The gap is exactly 1/32 tile (half a texture pixel): the mesh builder makes offsets of this size on purpose in places (voxel_mesh_builder.c: EmitReliefSpan lays rock over flat ground \"half a pixel over it\"; EdgeOverBelt stands a north edge's wall 1/32 behind the edge against z-fighting). If this is one of those, it is intended; a screenshot shows whether a line is seen. Through the gap one sees the other surface itself (it goes on behind the edge, 0.020 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 26 findings of this kind in a group here (x 0.4-21.6, z 2.5-2.5); this is the most visible one.",
+"tri": 240,
+"group_count": 26,
+"partner_map": "26_87",
+"partner_layer": "page0",
+"partner_tri": 57,
+"behind": {
+"distance": 0.02,
+"map": "26_87",
+"layer": "page0",
+"tri": 57,
+"is_partner": true
+},
+"crop": "/home/claude/qa/geom/crops/b25_find05_crack_26_87_NavelRock_Bottom_00_532_218.png",
+"crop_picture": "NavelRock_Bottom_00",
+"crop_pixel": [
+532,
+219
+]
+},
+{
+"map": "26_66",
+"map_name": "NavelRock_Exterior",
+"check": "coplanar",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 5.0833,
+"y": 0.25,
+"z": 20.25,
+"pos": "5.08, 20.25 (height 0.25)",
+"size": 0.0312,
+"size_text": "0.031 sq. tiles, same plane",
+"score": 30.09,
+"visible": 1.0,
+"text": "Map tile about 5, 20 (x, row; drawn at x 5.08, z 20.25, height 0.25). Two triangles in exactly the same plane overlap by 0.031 sq. tiles (page0 and page0) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. 48 findings of this kind in a group here (x 4.1-5.9, z 16.2-21.0); this is the most visible one.",
+"tri": 4649,
+"group_count": 48,
+"partner_map": "26_66",
+"partner_layer": "page0",
+"partner_tri": 4737,
+"separation": 0.0,
+"crop": "/home/claude/qa/geom/crops/b25_find06_coplanar_26_66_NavelRock_Exterior_01_587_714.png",
+"crop_picture": "NavelRock_Exterior_01",
+"crop_pixel": [
+587,
+715
+]
+},
+{
+"map": "26_66",
+"map_name": "NavelRock_Exterior",
+"check": "coplanar",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 16.0833,
+"y": 0.25,
+"z": 21.25,
+"pos": "16.08, 21.25 (height 0.25)",
+"size": 0.0312,
+"size_text": "0.031 sq. tiles, same plane",
+"score": 30.09,
+"visible": 1.0,
+"text": "Map tile about 16, 21 (x, row; drawn at x 16.08, z 21.25, height 0.25). Two triangles in exactly the same plane overlap by 0.031 sq. tiles (page0 and page0) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. 24 findings of this kind in a group here (x 15.1-16.9, z 20.2-22.0); this is the most visible one.",
+"tri": 5437,
+"group_count": 24,
+"partner_map": "26_66",
+"partner_layer": "page0",
+"partner_tri": 5485,
+"separation": 0.0,
+"crop": "/home/claude/qa/geom/crops/b25_find07_coplanar_26_66_NavelRock_Exterior_01_1356_765.png",
+"crop_picture": "NavelRock_Exterior_01",
+"crop_pixel": [
+1356,
+766
+]
+},
+{
+"map": "26_66",
+"map_name": "NavelRock_Exterior",
+"check": "coplanar",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 14.0833,
+"y": 0.25,
+"z": 17.25,
+"pos": "14.08, 17.25 (height 0.25)",
+"size": 0.0312,
+"size_text": "0.031 sq. tiles, same plane",
+"score": 30.09,
+"visible": 1.0,
+"text": "Map tile about 14, 17 (x, row; drawn at x 14.08, z 17.25, height 0.25). Two triangles in exactly the same plane overlap by 0.031 sq. tiles (page0 and page0) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. 48 findings of this kind in a group here (x 13.1-17.9, z 15.2-18.0); this is the most visible one.",
+"tri": 4923,
+"group_count": 48,
+"partner_map": "26_66",
+"partner_layer": "page0",
+"partner_tri": 5011,
+"separation": 0.0
+},
+{
+"map": "26_66",
+"map_name": "NavelRock_Exterior",
+"check": "coplanar",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 3.0833,
+"y": 0.25,
+"z": 2.25,
+"pos": "3.08, 2.25 (height 0.25)",
+"size": 0.0312,
+"size_text": "0.031 sq. tiles, same plane",
+"score": 30.09,
+"visible": 1.0,
+"text": "Map tile about 3, 2 (x, row; drawn at x 3.08, z 2.25, height 0.25). Two triangles in exactly the same plane overlap by 0.031 sq. tiles (page0 and page0) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. 24 findings of this kind in a group here (x 2.1-3.9, z 1.2-3.0); this is the most visible one.",
+"tri": 89,
+"group_count": 24,
+"partner_map": "26_66",
+"partner_layer": "page0",
+"partner_tri": 189,
+"separation": 0.0
+},
+{
+"map": "1_1",
+"map_name": "LittlerootTown_BrendansHouse_2F",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 1.5,
+"y": 0.0234,
+"z": 5.7109,
+"pos": "1.50, 5.71 (height 0.02)",
+"size": 0.0221,
+"size_text": "0.0221 gap x 1.00 long",
+"score": 28.26,
+"visible": 0.8,
+"text": "Map tile about 1, 5 (x, row; drawn at x 1.50, z 5.71, height 0.02). Gap of 0.0221 tiles between models and models, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 4.5 px wide at 4K (2.2 at 1080p) at normal zoom. Covered from 1 of 5 usual camera angles. Through the gap one sees the other surface itself (it goes on behind the edge, 0.012 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void.",
+"tri": 802,
+"group_count": 1,
+"partner_map": "1_1",
+"partner_layer": "models",
+"partner_tri": 809,
+"behind": {
+"distance": 0.012,
+"map": "1_1",
+"layer": "models",
+"tri": 809,
+"is_partner": true
+}
+},
+{
+"map": "1_4",
+"map_name": "LittlerootTown_ProfessorBirchsLab",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 3.5,
+"y": -0.0674,
+"z": 12.9326,
+"pos": "3.50, 12.93 (height -0.07)",
+"size": 0.0138,
+"size_text": "0.0138 gap x 1.00 long",
+"score": 28.26,
+"visible": 0.8,
+"text": "Map tile about 3, 13 (x, row; drawn at x 3.50, z 12.93, height -0.07). Gap of 0.0138 tiles between page0 and models, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 2.8 px wide at 4K (1.4 at 1080p) at normal zoom. Covered from 1 of 5 usual camera angles. Through the gap one sees the other surface itself (it goes on behind the edge, 0.008 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void.",
+"tri": 551,
+"group_count": 1,
+"partner_map": "1_4",
+"partner_layer": "models",
+"partner_tri": 1786,
+"behind": {
+"distance": 0.008,
+"map": "1_4",
+"layer": "page0",
+"tri": 551,
+"is_partner": true
+}
+},
+{
+"map": "1_2",
+"map_name": "LittlerootTown_MaysHouse_1F",
+"check": "coplanar",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 11.0,
+"y": 1.3125,
+"z": 2.7656,
+"pos": "11.00, 2.77 (height 1.31)",
+"size": 0.1406,
+"size_text": "0.141 sq. tiles, same plane",
+"score": 27.55,
+"visible": 0.4,
+"text": "Map tile about 11, 1 (x, row; drawn at x 11.00, z 2.77, height 1.31). Two triangles in exactly the same plane overlap by 0.141 sq. tiles (models and models) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. Covered from 3 of 5 usual camera angles. 54 findings of this kind in a group here (x 7.8-11.0, z 2.0-3.0); this is the most visible one.",
+"tri": 982,
+"group_count": 54,
+"partner_map": "1_2",
+"partner_layer": "models",
+"partner_tri": 1218,
+"separation": 0.0
+},
+{
+"map": "1_4",
+"map_name": "LittlerootTown_ProfessorBirchsLab",
+"check": "coplanar",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 0.0,
+"y": 0.1981,
+"z": 6.3491,
+"pos": "0.00, 6.35 (height 0.20)",
+"size": 0.3962,
+"size_text": "0.396 sq. tiles, same plane",
+"score": 26.4,
+"visible": 0.2,
+"text": "Map tile about 0, 6 (x, row; drawn at x 0.00, z 6.35, height 0.20). Two triangles in exactly the same plane overlap by 0.396 sq. tiles (models and models) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. Covered from 4 of 5 usual camera angles. 16 findings of this kind in a group here (x 0.0-0.0, z 6.1-7.9); this is the most visible one.",
+"tri": 53,
+"group_count": 16,
+"partner_map": "1_4",
+"partner_layer": "models",
+"partner_tri": 693,
+"separation": 0.0
+},
+{
+"map": "1_0",
+"map_name": "LittlerootTown_BrendansHouse_1F",
+"check": "coplanar",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 0.0,
+"y": 1.0,
+"z": 2.9062,
+"pos": "0.00, 2.91 (height 1.00)",
+"size": 0.2188,
+"size_text": "0.219 sq. tiles, same plane",
+"score": 24.98,
+"visible": 0.2,
+"text": "Map tile about 0, 1 (x, row; drawn at x 0.00, z 2.91, height 1.00). Two triangles in exactly the same plane overlap by 0.219 sq. tiles (models and models) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. Covered from 4 of 5 usual camera angles. 53 findings of this kind in a group here (x 0.0-4.5, z 2.0-3.0); this is the most visible one.",
+"tri": 904,
+"group_count": 53,
+"partner_map": "1_0",
+"partner_layer": "models",
+"partner_tri": 1231,
+"separation": 0.0
+},
+{
+"map": "2_0",
+"map_name": "OldaleTown_House1",
+"check": "coplanar",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 0.0,
+"y": 1.0139,
+"z": 2.3194,
+"pos": "0.00, 2.32 (height 1.01)",
+"size": 0.2014,
+"size_text": "0.201 sq. tiles, same plane",
+"score": 24.15,
+"visible": 0.2,
+"text": "Map tile about 0, 1 (x, row; drawn at x 0.00, z 2.32, height 1.01). Two triangles in exactly the same plane overlap by 0.201 sq. tiles (models and models) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. Covered from 4 of 5 usual camera angles. 57 findings of this kind in a group here (x 0.0-3.5, z 2.0-2.4); this is the most visible one.",
+"tri": 460,
+"group_count": 57,
+"partner_map": "2_0",
+"partner_layer": "models",
+"partner_tri": 548,
+"separation": 0.0
+},
+{
+"map": "1_3",
+"map_name": "LittlerootTown_MaysHouse_2F",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 9.0,
+"y": -0.0674,
+"z": 2.9639,
+"pos": "9.00, 2.96 (height -0.07)",
+"size": 0.0098,
+"size_text": "0.0098 gap x 1.00 long",
+"score": 18.79,
+"visible": 0.4,
+"text": "Map tile about 9, 3 (x, row; drawn at x 9.00, z 2.96, height -0.07). Gap of 0.0098 tiles between page0 and models, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 2.0 px wide at 4K (1.0 at 1080p) at normal zoom. Covered from 3 of 5 usual camera angles. Through the gap one sees the other surface itself (it goes on behind the edge, 0.008 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 6 findings of this kind in a group here (x 9.0-9.0, z 2.2-7.0); this is the most visible one.",
+"tri": 268,
+"group_count": 6,
+"partner_map": "1_3",
+"partner_layer": "models",
+"partner_tri": 926,
+"behind": {
+"distance": 0.008,
+"map": "1_3",
+"layer": "page0",
+"tri": 268,
+"is_partner": true
+}
+},
+{
+"map": "1_1",
+"map_name": "LittlerootTown_BrendansHouse_2F",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 9.0,
+"y": -0.0674,
+"z": 2.9639,
+"pos": "9.00, 2.96 (height -0.07)",
+"size": 0.0098,
+"size_text": "0.0098 gap x 1.00 long",
+"score": 18.79,
+"visible": 0.4,
+"text": "Map tile about 9, 3 (x, row; drawn at x 9.00, z 2.96, height -0.07). Gap of 0.0098 tiles between page0 and models, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 2.0 px wide at 4K (1.0 at 1080p) at normal zoom. Covered from 3 of 5 usual camera angles. Through the gap one sees the other surface itself (it goes on behind the edge, 0.008 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 6 findings of this kind in a group here (x 9.0-9.0, z 2.2-7.0); this is the most visible one.",
+"tri": 268,
+"group_count": 6,
+"partner_map": "1_1",
+"partner_layer": "models",
+"partner_tri": 904,
+"behind": {
+"distance": 0.008,
+"map": "1_1",
+"layer": "page0",
+"tri": 268,
+"is_partner": true
+}
+},
+{
+"map": "1_2",
+"map_name": "LittlerootTown_MaysHouse_1F",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 11.0,
+"y": -0.0674,
+"z": 3.9639,
+"pos": "11.00, 3.96 (height -0.07)",
+"size": 0.0098,
+"size_text": "0.0098 gap x 1.00 long",
+"score": 18.79,
+"visible": 0.4,
+"text": "Map tile about 11, 4 (x, row; drawn at x 11.00, z 3.96, height -0.07). Gap of 0.0098 tiles between page0 and models, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 2.0 px wide at 4K (1.0 at 1080p) at normal zoom. Covered from 3 of 5 usual camera angles. Through the gap one sees the other surface itself (it goes on behind the edge, 0.008 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 7 findings of this kind in a group here (x 11.0-11.0, z 2.8-8.0); this is the most visible one.",
+"tri": 296,
+"group_count": 7,
+"partner_map": "1_2",
+"partner_layer": "models",
+"partner_tri": 1228,
+"behind": {
+"distance": 0.008,
+"map": "1_2",
+"layer": "page0",
+"tri": 296,
+"is_partner": true
+}
+},
+{
+"map": "1_0",
+"map_name": "LittlerootTown_BrendansHouse_1F",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 11.0,
+"y": -0.0674,
+"z": 3.9639,
+"pos": "11.00, 3.96 (height -0.07)",
+"size": 0.0098,
+"size_text": "0.0098 gap x 1.00 long",
+"score": 18.79,
+"visible": 0.4,
+"text": "Map tile about 11, 4 (x, row; drawn at x 11.00, z 3.96, height -0.07). Gap of 0.0098 tiles between page0 and models, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 2.0 px wide at 4K (1.0 at 1080p) at normal zoom. Covered from 3 of 5 usual camera angles. Through the gap one sees the other surface itself (it goes on behind the edge, 0.008 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 6 findings of this kind in a group here (x 11.0-11.0, z 3.5-8.0); this is the most visible one.",
+"tri": 296,
+"group_count": 6,
+"partner_map": "1_0",
+"partner_layer": "models",
+"partner_tri": 1294,
+"behind": {
+"distance": 0.008,
+"map": "1_0",
+"layer": "page0",
+"tri": 296,
+"is_partner": true
+}
+},
+{
+"map": "2_0",
+"map_name": "OldaleTown_House1",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 10.0,
+"y": -0.0674,
+"z": 3.9639,
+"pos": "10.00, 3.96 (height -0.07)",
+"size": 0.0098,
+"size_text": "0.0098 gap x 1.00 long",
+"score": 18.79,
+"visible": 0.4,
+"text": "Map tile about 10, 4 (x, row; drawn at x 10.00, z 3.96, height -0.07). Gap of 0.0098 tiles between page0 and models, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 2.0 px wide at 4K (1.0 at 1080p) at normal zoom. Covered from 3 of 5 usual camera angles. Through the gap one sees the other surface itself (it goes on behind the edge, 0.008 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 7 findings of this kind in a group here (x 10.0-10.0, z 2.5-8.0); this is the most visible one.",
+"tri": 290,
+"group_count": 7,
+"partner_map": "2_0",
+"partner_layer": "models",
+"partner_tri": 582,
+"behind": {
+"distance": 0.008,
+"map": "2_0",
+"layer": "page0",
+"tri": 290,
+"is_partner": true
+}
+},
+{
+"map": "26_88",
+"map_name": "TrainerHill_Elevator",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 5.0,
+"y": -0.0674,
+"z": 3.9639,
+"pos": "5.00, 3.96 (height -0.07)",
+"size": 0.0098,
+"size_text": "0.0098 gap x 1.00 long",
+"score": 18.79,
+"visible": 0.4,
+"text": "Map tile about 5, 4 (x, row; drawn at x 5.00, z 3.96, height -0.07). Gap of 0.0098 tiles between page0 and models, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 2.0 px wide at 4K (1.0 at 1080p) at normal zoom. Covered from 3 of 5 usual camera angles. Through the gap one sees the other surface itself (it goes on behind the edge, 0.008 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 4 findings of this kind in a group here (x 5.0-5.0, z 3.5-6.0); this is the most visible one.",
+"tri": 88,
+"group_count": 4,
+"partner_map": "26_88",
+"partner_layer": "models",
+"partner_tri": 28,
+"behind": {
+"distance": 0.008,
+"map": "26_88",
+"layer": "page0",
+"tri": 88,
+"is_partner": true
+}
+},
+{
+"map": "1_3",
+"map_name": "LittlerootTown_MaysHouse_2F",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 5.0,
+"y": 0.0205,
+"z": 2.4375,
+"pos": "5.00, 2.44 (height 0.02)",
+"size": 0.0215,
+"size_text": "0.0215 gap x 0.81 long",
+"score": 14.46,
+"visible": 0.2,
+"text": "Map tile about 5, 2 (x, row; drawn at x 5.00, z 2.44, height 0.02). Gap of 0.0215 tiles between models and models, along 0.81 tiles: the two surfaces meet but their edges are not joined, so a line of background 4.3 px wide at 4K (2.2 at 1080p) at normal zoom. Covered from 4 of 5 usual camera angles. Through the gap one sees the other surface itself (it goes on behind the edge, 0.017 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void.",
+"tri": 94,
+"group_count": 1,
+"partner_map": "1_3",
+"partner_layer": "models",
+"partner_tri": 399,
+"behind": {
+"distance": 0.017,
+"map": "1_3",
+"layer": "models",
+"tri": 94,
+"is_partner": true
+}
+},
+{
+"map": "1_2",
+"map_name": "LittlerootTown_MaysHouse_1F",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 6.125,
+"y": 0.0234,
+"z": 6.5234,
+"pos": "6.12, 6.52 (height 0.02)",
+"size": 0.0156,
+"size_text": "0.0156 gap x 1.00 long",
+"score": 14.46,
+"visible": 0.2,
+"text": "Map tile about 6, 6 (x, row; drawn at x 6.12, z 6.52, height 0.02). Gap of 0.0156 tiles between models and models, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 3.1 px wide at 4K (1.6 at 1080p) at normal zoom. Covered from 4 of 5 usual camera angles. Through the gap one sees the other surface itself (it goes on behind the edge, 0.012 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void.",
+"tri": 570,
+"group_count": 1,
+"partner_map": "1_2",
+"partner_layer": "models",
+"partner_tri": 579,
+"behind": {
+"distance": 0.012,
+"map": "1_2",
+"layer": "models",
+"tri": 579,
+"is_partner": true
+}
+},
+{
+"map": "1_2",
+"map_name": "LittlerootTown_MaysHouse_1F",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 7.875,
+"y": 0.0234,
+"z": 6.5234,
+"pos": "7.88, 6.52 (height 0.02)",
+"size": 0.0156,
+"size_text": "0.0156 gap x 0.98 long",
+"score": 14.46,
+"visible": 0.2,
+"text": "Map tile about 7, 6 (x, row; drawn at x 7.88, z 6.52, height 0.02). Gap of 0.0156 tiles between models and models, along 0.98 tiles: the two surfaces meet but their edges are not joined, so a line of background 3.1 px wide at 4K (1.6 at 1080p) at normal zoom. Covered from 4 of 5 usual camera angles. Through the gap one sees the other surface itself (it goes on behind the edge, 0.012 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 2 findings of this kind in a group here (x 7.9-7.9, z 6.5-7.0); this is the most visible one.",
+"tri": 582,
+"group_count": 2,
+"partner_map": "1_2",
+"partner_layer": "models",
+"partner_tri": 575,
+"behind": {
+"distance": 0.012,
+"map": "1_2",
+"layer": "models",
+"tri": 582,
+"is_partner": true
+}
+},
+{
+"map": "1_0",
+"map_name": "LittlerootTown_BrendansHouse_1F",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 3.125,
+"y": 0.0234,
+"z": 6.5234,
+"pos": "3.12, 6.52 (height 0.02)",
+"size": 0.0156,
+"size_text": "0.0156 gap x 1.00 long",
+"score": 14.46,
+"visible": 0.2,
+"text": "Map tile about 3, 6 (x, row; drawn at x 3.12, z 6.52, height 0.02). Gap of 0.0156 tiles between models and models, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 3.1 px wide at 4K (1.6 at 1080p) at normal zoom. Covered from 4 of 5 usual camera angles. Through the gap one sees the other surface itself (it goes on behind the edge, 0.012 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void.",
+"tri": 738,
+"group_count": 1,
+"partner_map": "1_0",
+"partner_layer": "models",
+"partner_tri": 747,
+"behind": {
+"distance": 0.012,
+"map": "1_0",
+"layer": "models",
+"tri": 747,
+"is_partner": true
+}
+},
+{
+"map": "1_0",
+"map_name": "LittlerootTown_BrendansHouse_1F",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 4.875,
+"y": 0.0234,
+"z": 6.5234,
+"pos": "4.88, 6.52 (height 0.02)",
+"size": 0.0156,
+"size_text": "0.0156 gap x 0.98 long",
+"score": 14.46,
+"visible": 0.2,
+"text": "Map tile about 4, 6 (x, row; drawn at x 4.88, z 6.52, height 0.02). Gap of 0.0156 tiles between models and models, along 0.98 tiles: the two surfaces meet but their edges are not joined, so a line of background 3.1 px wide at 4K (1.6 at 1080p) at normal zoom. Covered from 4 of 5 usual camera angles. Through the gap one sees the other surface itself (it goes on behind the edge, 0.012 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 2 findings of this kind in a group here (x 4.9-4.9, z 6.5-7.0); this is the most visible one.",
+"tri": 750,
+"group_count": 2,
+"partner_map": "1_0",
+"partner_layer": "models",
+"partner_tri": 743,
+"behind": {
+"distance": 0.012,
+"map": "1_0",
+"layer": "models",
+"tri": 750,
+"is_partner": true
+}
+},
+{
+"map": "1_3",
+"map_name": "LittlerootTown_MaysHouse_2F",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 0.0,
+"y": -0.0674,
+"z": 2.7139,
+"pos": "0.00, 2.71 (height -0.07)",
+"size": 0.0098,
+"size_text": "0.0098 gap x 0.93 long",
+"score": 14.25,
+"visible": 0.2,
+"text": "Map tile about 0, 2 (x, row; drawn at x 0.00, z 2.71, height -0.07). Gap of 0.0098 tiles between page0 and models, along 0.93 tiles: the two surfaces meet but their edges are not joined, so a line of background 2.0 px wide at 4K (1.0 at 1080p) at normal zoom. Covered from 4 of 5 usual camera angles. Through the gap one sees the other surface itself (it goes on behind the edge, 0.008 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 6 findings of this kind in a group here (x 0.0-0.0, z 2.7-7.7); this is the most visible one.",
+"tri": 65,
+"group_count": 6,
+"partner_map": "1_3",
+"partner_layer": "models",
+"partner_tri": 714,
+"behind": {
+"distance": 0.008,
+"map": "1_3",
+"layer": "page0",
+"tri": 65,
+"is_partner": true
+}
+},
+{
+"map": "1_1",
+"map_name": "LittlerootTown_BrendansHouse_2F",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 0.0,
+"y": -0.0674,
+"z": 2.7139,
+"pos": "0.00, 2.71 (height -0.07)",
+"size": 0.0098,
+"size_text": "0.0098 gap x 0.93 long",
+"score": 14.25,
+"visible": 0.2,
+"text": "Map tile about 0, 2 (x, row; drawn at x 0.00, z 2.71, height -0.07). Gap of 0.0098 tiles between page0 and models, along 0.93 tiles: the two surfaces meet but their edges are not joined, so a line of background 2.0 px wide at 4K (1.0 at 1080p) at normal zoom. Covered from 4 of 5 usual camera angles. Through the gap one sees the other surface itself (it goes on behind the edge, 0.008 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 6 findings of this kind in a group here (x 0.0-0.0, z 2.7-7.7); this is the most visible one.",
+"tri": 65,
+"group_count": 6,
+"partner_map": "1_1",
+"partner_layer": "models",
+"partner_tri": 888,
+"behind": {
+"distance": 0.008,
+"map": "1_1",
+"layer": "page0",
+"tri": 65,
+"is_partner": true
+}
+},
+{
+"map": "1_2",
+"map_name": "LittlerootTown_MaysHouse_1F",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 0.0,
+"y": -0.0674,
+"z": 3.4639,
+"pos": "0.00, 3.46 (height -0.07)",
+"size": 0.0098,
+"size_text": "0.0098 gap x 0.93 long",
+"score": 14.25,
+"visible": 0.2,
+"text": "Map tile about 0, 3 (x, row; drawn at x 0.00, z 3.46, height -0.07). Gap of 0.0098 tiles between page0 and models, along 0.93 tiles: the two surfaces meet but their edges are not joined, so a line of background 2.0 px wide at 4K (1.0 at 1080p) at normal zoom. Covered from 4 of 5 usual camera angles. Through the gap one sees the other surface itself (it goes on behind the edge, 0.008 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 6 findings of this kind in a group here (x 0.0-0.0, z 3.5-8.5); this is the most visible one.",
+"tri": 85,
+"group_count": 6,
+"partner_map": "1_2",
+"partner_layer": "models",
+"partner_tri": 778,
+"behind": {
+"distance": 0.008,
+"map": "1_2",
+"layer": "page0",
+"tri": 85,
+"is_partner": true
+}
+},
+{
+"map": "1_4",
+"map_name": "LittlerootTown_ProfessorBirchsLab",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 13.0,
+"y": -0.0674,
+"z": 4.4639,
+"pos": "13.00, 4.46 (height -0.07)",
+"size": 0.0098,
+"size_text": "0.0098 gap x 0.93 long",
+"score": 14.25,
+"visible": 0.2,
+"text": "Map tile about 13, 4 (x, row; drawn at x 13.00, z 4.46, height -0.07). Gap of 0.0098 tiles between page0 and models, along 0.93 tiles: the two surfaces meet but their edges are not joined, so a line of background 2.0 px wide at 4K (1.0 at 1080p) at normal zoom. Covered from 4 of 5 usual camera angles. Through the gap one sees the other surface itself (it goes on behind the edge, 0.008 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 9 findings of this kind in a group here (x 13.0-13.0, z 4.5-12.0); this is the most visible one.",
+"tri": 344,
+"group_count": 9,
+"partner_map": "1_4",
+"partner_layer": "models",
+"partner_tri": 1750,
+"behind": {
+"distance": 0.008,
+"map": "1_4",
+"layer": "page0",
+"tri": 344,
+"is_partner": true
+}
+},
+{
+"map": "1_4",
+"map_name": "LittlerootTown_ProfessorBirchsLab",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 0.0,
+"y": -0.0674,
+"z": 2.25,
+"pos": "0.00, 2.25 (height -0.07)",
+"size": 0.0098,
+"size_text": "0.0098 gap x 1.43 long",
+"score": 14.25,
+"visible": 0.2,
+"text": "Map tile about 0, 2 (x, row; drawn at x 0.00, z 2.25, height -0.07). Gap of 0.0098 tiles between page0 and models, along 1.43 tiles: the two surfaces meet but their edges are not joined, so a line of background 2.0 px wide at 4K (1.0 at 1080p) at normal zoom. Covered from 4 of 5 usual camera angles. Through the gap one sees the other surface itself (it goes on behind the edge, 0.008 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 5 findings of this kind in a group here (x 0.0-0.0, z 2.2-6.0); this is the most visible one.",
+"tri": 65,
+"group_count": 5,
+"partner_map": "1_4",
+"partner_layer": "models",
+"partner_tri": 658,
+"behind": {
+"distance": 0.008,
+"map": "1_4",
+"layer": "page0",
+"tri": 65,
+"is_partner": true
+}
+},
+{
+"map": "1_4",
+"map_name": "LittlerootTown_ProfessorBirchsLab",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 0.0,
+"y": -0.0674,
+"z": 8.4639,
+"pos": "0.00, 8.46 (height -0.07)",
+"size": 0.0098,
+"size_text": "0.0098 gap x 0.93 long",
+"score": 14.25,
+"visible": 0.2,
+"text": "Map tile about 0, 8 (x, row; drawn at x 0.00, z 8.46, height -0.07). Gap of 0.0098 tiles between page0 and models, along 0.93 tiles: the two surfaces meet but their edges are not joined, so a line of background 2.0 px wide at 4K (1.0 at 1080p) at normal zoom. Covered from 4 of 5 usual camera angles. Through the gap one sees the other surface itself (it goes on behind the edge, 0.008 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 5 findings of this kind in a group here (x 0.0-0.0, z 8.5-12.5); this is the most visible one.",
+"tri": 417,
+"group_count": 5,
+"partner_map": "1_4",
+"partner_layer": "models",
+"partner_tri": 686,
+"behind": {
+"distance": 0.008,
+"map": "1_4",
+"layer": "page0",
+"tri": 417,
+"is_partner": true
+}
+},
+{
+"map": "1_0",
+"map_name": "LittlerootTown_BrendansHouse_1F",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 0.0,
+"y": -0.0674,
+"z": 2.7764,
+"pos": "0.00, 2.78 (height -0.07)",
+"size": 0.0098,
+"size_text": "0.0098 gap x 1.23 long",
+"score": 14.25,
+"visible": 0.2,
+"text": "Map tile about 0, 2 (x, row; drawn at x 0.00, z 2.78, height -0.07). Gap of 0.0098 tiles between page0 and models, along 1.23 tiles: the two surfaces meet but their edges are not joined, so a line of background 2.0 px wide at 4K (1.0 at 1080p) at normal zoom. Covered from 4 of 5 usual camera angles. Through the gap one sees the other surface itself (it goes on behind the edge, 0.008 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 2 findings of this kind in a group here (x 0.0-0.0, z 2.8-3.0); this is the most visible one.",
+"tri": 65,
+"group_count": 2,
+"partner_map": "1_0",
+"partner_layer": "models",
+"partner_tri": 906,
+"behind": {
+"distance": 0.008,
+"map": "1_0",
+"layer": "page0",
+"tri": 65,
+"is_partner": true
+}
+},
+{
+"map": "1_0",
+"map_name": "LittlerootTown_BrendansHouse_1F",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 0.0,
+"y": -0.0674,
+"z": 4.7139,
+"pos": "0.00, 4.71 (height -0.07)",
+"size": 0.0098,
+"size_text": "0.0098 gap x 1.00 long",
+"score": 14.25,
+"visible": 0.2,
+"text": "Map tile about 0, 4 (x, row; drawn at x 0.00, z 4.71, height -0.07). Gap of 0.0098 tiles between page0 and models, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 2.0 px wide at 4K (1.0 at 1080p) at normal zoom. Covered from 4 of 5 usual camera angles. Through the gap one sees the other surface itself (it goes on behind the edge, 0.008 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 5 findings of this kind in a group here (x 0.0-0.0, z 4.7-8.7); this is the most visible one.",
+"tri": 129,
+"group_count": 5,
+"partner_map": "1_0",
+"partner_layer": "models",
+"partner_tri": 1216,
+"behind": {
+"distance": 0.008,
+"map": "1_0",
+"layer": "page0",
+"tri": 129,
+"is_partner": true
+}
+},
+{
+"map": "2_0",
+"map_name": "OldaleTown_House1",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 0.0,
+"y": -0.0674,
+"z": 2.25,
+"pos": "0.00, 2.25 (height -0.07)",
+"size": 0.0098,
+"size_text": "0.0098 gap x 1.43 long",
+"score": 14.25,
+"visible": 0.2,
+"text": "Map tile about 0, 2 (x, row; drawn at x 0.00, z 2.25, height -0.07). Gap of 0.0098 tiles between page0 and models, along 1.43 tiles: the two surfaces meet but their edges are not joined, so a line of background 2.0 px wide at 4K (1.0 at 1080p) at normal zoom. Covered from 4 of 5 usual camera angles. Through the gap one sees the other surface itself (it goes on behind the edge, 0.008 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 7 findings of this kind in a group here (x 0.0-0.0, z 2.2-8.5); this is the most visible one.",
+"tri": 65,
+"group_count": 7,
+"partner_map": "2_0",
+"partner_layer": "models",
+"partner_tri": 462,
+"behind": {
+"distance": 0.008,
+"map": "2_0",
+"layer": "page0",
+"tri": 65,
+"is_partner": true
+}
+},
+{
+"map": "26_88",
+"map_name": "TrainerHill_Elevator",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 0.0,
+"y": -0.0674,
+"z": 3.4639,
+"pos": "0.00, 3.46 (height -0.07)",
+"size": 0.0098,
+"size_text": "0.0098 gap x 0.93 long",
+"score": 14.25,
+"visible": 0.2,
+"text": "Map tile about 0, 3 (x, row; drawn at x 0.00, z 3.46, height -0.07). Gap of 0.0098 tiles between page0 and models, along 0.93 tiles: the two surfaces meet but their edges are not joined, so a line of background 2.0 px wide at 4K (1.0 at 1080p) at normal zoom. Covered from 4 of 5 usual camera angles. Through the gap one sees the other surface itself (it goes on behind the edge, 0.008 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 4 findings of this kind in a group here (x 0.0-0.0, z 3.5-6.5); this is the most visible one.",
+"tri": 61,
+"group_count": 4,
+"partner_map": "26_88",
+"partner_layer": "models",
+"partner_tri": 16,
+"behind": {
+"distance": 0.008,
+"map": "26_88",
+"layer": "page0",
+"tri": 61,
+"is_partner": true
+}
+},
+{
+"map": "26_68",
+"map_name": "NavelRock_Entrance",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 6.0,
+"y": 2.1875,
+"z": 3.4375,
+"pos": "6.00, 3.44 (height 2.19)",
+"size": 0.7906,
+"size_text": "0.79 long",
+"score": 11.11,
+"visible": 1.0,
+"text": "Map tile about 6, 1 (x, row; drawn at x 6.00, z 3.44, height 2.19). T-junction between page0 and page0 along 0.79 tiles (a corner on the middle of another edge: pixels may blink through now and then). Nothing is behind it within 3 tiles: the sky/clear colour shows through. 14 findings of this kind in a group here (x 6.0-8.0, z 3.1-4.0); this is the most visible one.",
+"tri": 104,
+"group_count": 14,
+"partner_map": "26_68",
+"partner_layer": "page0",
+"partner_tri": 107,
+"behind": null
+},
+{
+"map": "26_68",
+"map_name": "NavelRock_Entrance",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 18.0,
+"y": 2.0625,
+"z": 3.8125,
+"pos": "18.00, 3.81 (height 2.06)",
+"size": 0.7906,
+"size_text": "0.79 long",
+"score": 11.11,
+"visible": 1.0,
+"text": "Map tile about 18, 1 (x, row; drawn at x 18.00, z 3.81, height 2.06). T-junction between page0 and page0 along 0.79 tiles (a corner on the middle of another edge: pixels may blink through now and then). Nothing is behind it within 3 tiles: the sky/clear colour shows through. 25 findings of this kind in a group here (x 18.0-19.5, z 3.0-6.1); this is the most visible one.",
+"tri": 904,
+"group_count": 25,
+"partner_map": "26_68",
+"partner_layer": "page0",
+"partner_tri": 907,
+"behind": null
+},
+{
+"map": "26_68",
+"map_name": "NavelRock_Entrance",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 3.0,
+"y": 2.0625,
+"z": 3.8125,
+"pos": "3.00, 3.81 (height 2.06)",
+"size": 0.7906,
+"size_text": "0.79 long",
+"score": 11.11,
+"visible": 1.0,
+"text": "Map tile about 3, 1 (x, row; drawn at x 3.00, z 3.81, height 2.06). T-junction between page0 and page0 along 0.79 tiles (a corner on the middle of another edge: pixels may blink through now and then). Nothing is behind it within 3 tiles: the sky/clear colour shows through. 22 findings of this kind in a group here (x 1.5-3.0, z 3.0-5.5); this is the most visible one.",
+"tri": 101,
+"group_count": 22,
+"partner_map": "26_68",
+"partner_layer": "page0",
+"partner_tri": 76,
+"behind": null
+},
+{
+"map": "26_69",
+"map_name": "NavelRock_B1F",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 20.0,
+"y": 2.0625,
+"z": 3.8125,
+"pos": "20.00, 3.81 (height 2.06)",
+"size": 0.7906,
+"size_text": "0.79 long",
+"score": 11.11,
+"visible": 1.0,
+"text": "Map tile about 20, 1 (x, row; drawn at x 20.00, z 3.81, height 2.06). T-junction between page0 and page0 along 0.79 tiles (a corner on the middle of another edge: pixels may blink through now and then). Nothing is behind it within 3 tiles: the sky/clear colour shows through. 49 findings of this kind in a group here (x 18.8-22.0, z 3.0-13.2); this is the most visible one.",
+"tri": 834,
+"group_count": 49,
+"partner_map": "26_69",
+"partner_layer": "page0",
+"partner_tri": 837,
+"behind": null
+},
+{
+"map": "26_69",
+"map_name": "NavelRock_B1F",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 3.0,
+"y": 2.0625,
+"z": 3.8125,
+"pos": "3.00, 3.81 (height 2.06)",
+"size": 0.7906,
+"size_text": "0.79 long",
+"score": 11.11,
+"visible": 1.0,
+"text": "Map tile about 3, 1 (x, row; drawn at x 3.00, z 3.81, height 2.06). T-junction between page0 and page0 along 0.79 tiles (a corner on the middle of another edge: pixels may blink through now and then). Nothing is behind it within 3 tiles: the sky/clear colour shows through. 55 findings of this kind in a group here (x 1.0-4.2, z 3.0-13.2); this is the most visible one.",
+"tri": 101,
+"group_count": 55,
+"partner_map": "26_69",
+"partner_layer": "page0",
+"partner_tri": 76,
+"behind": null
+},
+{
+"map": "26_70",
+"map_name": "NavelRock_Fork",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 3.75,
+"y": 2.0625,
+"z": 16.5625,
+"pos": "3.75, 16.56 (height 2.06)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 11.11,
+"visible": 1.0,
+"text": "Map tile about 3, 14 (x, row; drawn at x 3.75, z 16.56, height 2.06). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Nothing is behind it within 3 tiles: the sky/clear colour shows through. 87 findings of this kind in a group here (x 1.0-6.0, z 14.4-26.5); this is the most visible one.",
+"tri": 1918,
+"group_count": 87,
+"partner_map": "26_70",
+"partner_layer": "page0",
+"partner_tri": 1917,
+"behind": null
+},
+{
+"map": "26_70",
+"map_name": "NavelRock_Fork",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 23.25,
+"y": 2.0625,
+"z": 16.5625,
+"pos": "23.25, 16.56 (height 2.06)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 11.11,
+"visible": 1.0,
+"text": "Map tile about 23, 14 (x, row; drawn at x 23.25, z 16.56, height 2.06). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Nothing is behind it within 3 tiles: the sky/clear colour shows through. 78 findings of this kind in a group here (x 21.0-26.0, z 14.8-25.3); this is the most visible one.",
+"tri": 3026,
+"group_count": 78,
+"partner_map": "26_70",
+"partner_layer": "page0",
+"partner_tri": 3025,
+"behind": null
+},
+{
+"map": "26_70",
+"map_name": "NavelRock_Fork",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 15.125,
+"y": 2.0625,
+"z": 36.3125,
+"pos": "15.12, 36.31 (height 2.06)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 11.11,
+"visible": 1.0,
+"text": "Map tile about 15, 34 (x, row; drawn at x 15.12, z 36.31, height 2.06). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Nothing is behind it within 3 tiles: the sky/clear colour shows through. 44 findings of this kind in a group here (x 13.0-17.8, z 30.3-39.6); this is the most visible one.",
+"tri": 7626,
+"group_count": 44,
+"partner_map": "26_70",
+"partner_layer": "page0",
+"partner_tri": 7628,
+"behind": null
+},
+{
+"map": "26_70",
+"map_name": "NavelRock_Fork",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 20.25,
+"y": 2.0625,
+"z": 36.3125,
+"pos": "20.25, 36.31 (height 2.06)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 11.11,
+"visible": 1.0,
+"text": "Map tile about 20, 34 (x, row; drawn at x 20.25, z 36.31, height 2.06). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Nothing is behind it within 3 tiles: the sky/clear colour shows through. 63 findings of this kind in a group here (x 20.2-26.0, z 29.9-38.0); this is the most visible one.",
+"tri": 8172,
+"group_count": 63,
+"partner_map": "26_70",
+"partner_layer": "page0",
+"partner_tri": 8175,
+"behind": null
+},
+{
+"map": "26_70",
+"map_name": "NavelRock_Fork",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 6.75,
+"y": 2.0625,
+"z": 47.3125,
+"pos": "6.75, 47.31 (height 2.06)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 11.11,
+"visible": 1.0,
+"text": "Map tile about 6, 45 (x, row; drawn at x 6.75, z 47.31, height 2.06). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Nothing is behind it within 3 tiles: the sky/clear colour shows through. 77 findings of this kind in a group here (x 1.0-7.2, z 38.2-49.0); this is the most visible one.",
+"tri": 9288,
+"group_count": 77,
+"partner_map": "26_70",
+"partner_layer": "page0",
+"partner_tri": 9291,
+"behind": null
+},
+{
+"map": "26_71",
+"map_name": "NavelRock_Up1",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 3.75,
+"y": 2.125,
+"z": 3.625,
+"pos": "3.75, 3.62 (height 2.12)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 11.11,
+"visible": 1.0,
+"text": "Map tile about 3, 1 (x, row; drawn at x 3.75, z 3.62, height 2.12). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Nothing is behind it within 3 tiles: the sky/clear colour shows through. 112 findings of this kind in a group here (x 1.0-8.0, z 3.0-10.2); this is the most visible one.",
+"tri": 102,
+"group_count": 112,
+"partner_map": "26_71",
+"partner_layer": "page0",
+"partner_tri": 105,
+"behind": null
+},
+{
+"map": "26_72",
+"map_name": "NavelRock_Up2",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 3.75,
+"y": 2.125,
+"z": 3.625,
+"pos": "3.75, 3.62 (height 2.12)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 11.11,
+"visible": 1.0,
+"text": "Map tile about 3, 1 (x, row; drawn at x 3.75, z 3.62, height 2.12). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Nothing is behind it within 3 tiles: the sky/clear colour shows through. 105 findings of this kind in a group here (x 1.0-8.0, z 3.0-9.8); this is the most visible one.",
+"tri": 102,
+"group_count": 105,
+"partner_map": "26_72",
+"partner_layer": "page0",
+"partner_tri": 105,
+"behind": null
+},
+{
+"map": "26_73",
+"map_name": "NavelRock_Up3",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 3.75,
+"y": 2.125,
+"z": 3.625,
+"pos": "3.75, 3.62 (height 2.12)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 11.11,
+"visible": 1.0,
+"text": "Map tile about 3, 1 (x, row; drawn at x 3.75, z 3.62, height 2.12). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Nothing is behind it within 3 tiles: the sky/clear colour shows through. 112 findings of this kind in a group here (x 1.0-8.0, z 3.0-10.2); this is the most visible one.",
+"tri": 102,
+"group_count": 112,
+"partner_map": "26_73",
+"partner_layer": "page0",
+"partner_tri": 105,
+"behind": null
+},
+{
+"map": "26_74",
+"map_name": "NavelRock_Up4",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 3.75,
+"y": 2.125,
+"z": 3.625,
+"pos": "3.75, 3.62 (height 2.12)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 11.11,
+"visible": 1.0,
+"text": "Map tile about 3, 1 (x, row; drawn at x 3.75, z 3.62, height 2.12). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Nothing is behind it within 3 tiles: the sky/clear colour shows through. 105 findings of this kind in a group here (x 1.0-8.0, z 3.0-9.8); this is the most visible one.",
+"tri": 102,
+"group_count": 105,
+"partner_map": "26_74",
+"partner_layer": "page0",
+"partner_tri": 105,
+"behind": null
+},
+{
+"map": "26_76",
+"map_name": "NavelRock_Down01",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 3.75,
+"y": 2.125,
+"z": 3.625,
+"pos": "3.75, 3.62 (height 2.12)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 11.11,
+"visible": 1.0,
+"text": "Map tile about 3, 1 (x, row; drawn at x 3.75, z 3.62, height 2.12). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Nothing is behind it within 3 tiles: the sky/clear colour shows through. 112 findings of this kind in a group here (x 1.0-8.0, z 3.0-10.2); this is the most visible one.",
+"tri": 102,
+"group_count": 112,
+"partner_map": "26_76",
+"partner_layer": "page0",
+"partner_tri": 105,
+"behind": null
+},
+{
+"map": "26_77",
+"map_name": "NavelRock_Down02",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 3.75,
+"y": 2.125,
+"z": 3.625,
+"pos": "3.75, 3.62 (height 2.12)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 11.11,
+"visible": 1.0,
+"text": "Map tile about 3, 1 (x, row; drawn at x 3.75, z 3.62, height 2.12). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Nothing is behind it within 3 tiles: the sky/clear colour shows through. 105 findings of this kind in a group here (x 1.0-8.0, z 3.0-9.8); this is the most visible one.",
+"tri": 102,
+"group_count": 105,
+"partner_map": "26_77",
+"partner_layer": "page0",
+"partner_tri": 105,
+"behind": null
+},
+{
+"map": "26_78",
+"map_name": "NavelRock_Down03",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 3.75,
+"y": 2.125,
+"z": 3.625,
+"pos": "3.75, 3.62 (height 2.12)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 11.11,
+"visible": 1.0,
+"text": "Map tile about 3, 1 (x, row; drawn at x 3.75, z 3.62, height 2.12). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Nothing is behind it within 3 tiles: the sky/clear colour shows through. 112 findings of this kind in a group here (x 1.0-8.0, z 3.0-10.2); this is the most visible one.",
+"tri": 102,
+"group_count": 112,
+"partner_map": "26_78",
+"partner_layer": "page0",
+"partner_tri": 105,
+"behind": null
+},
+{
+"map": "26_79",
+"map_name": "NavelRock_Down04",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 3.75,
+"y": 2.125,
+"z": 3.625,
+"pos": "3.75, 3.62 (height 2.12)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 11.11,
+"visible": 1.0,
+"text": "Map tile about 3, 1 (x, row; drawn at x 3.75, z 3.62, height 2.12). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Nothing is behind it within 3 tiles: the sky/clear colour shows through. 105 findings of this kind in a group here (x 1.0-8.0, z 3.0-9.8); this is the most visible one.",
+"tri": 102,
+"group_count": 105,
+"partner_map": "26_79",
+"partner_layer": "page0",
+"partner_tri": 105,
+"behind": null
+},
+{
+"map": "26_80",
+"map_name": "NavelRock_Down05",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 3.75,
+"y": 2.125,
+"z": 3.625,
+"pos": "3.75, 3.62 (height 2.12)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 11.11,
+"visible": 1.0,
+"text": "Map tile about 3, 1 (x, row; drawn at x 3.75, z 3.62, height 2.12). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Nothing is behind it within 3 tiles: the sky/clear colour shows through. 112 findings of this kind in a group here (x 1.0-8.0, z 3.0-10.2); this is the most visible one.",
+"tri": 102,
+"group_count": 112,
+"partner_map": "26_80",
+"partner_layer": "page0",
+"partner_tri": 105,
+"behind": null
+},
+{
+"map": "26_81",
+"map_name": "NavelRock_Down06",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 3.75,
+"y": 2.125,
+"z": 3.625,
+"pos": "3.75, 3.62 (height 2.12)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 11.11,
+"visible": 1.0,
+"text": "Map tile about 3, 1 (x, row; drawn at x 3.75, z 3.62, height 2.12). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Nothing is behind it within 3 tiles: the sky/clear colour shows through. 105 findings of this kind in a group here (x 1.0-8.0, z 3.0-9.8); this is the most visible one.",
+"tri": 102,
+"group_count": 105,
+"partner_map": "26_81",
+"partner_layer": "page0",
+"partner_tri": 105,
+"behind": null
+},
+{
+"map": "26_82",
+"map_name": "NavelRock_Down07",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 3.75,
+"y": 2.125,
+"z": 3.625,
+"pos": "3.75, 3.62 (height 2.12)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 11.11,
+"visible": 1.0,
+"text": "Map tile about 3, 1 (x, row; drawn at x 3.75, z 3.62, height 2.12). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Nothing is behind it within 3 tiles: the sky/clear colour shows through. 112 findings of this kind in a group here (x 1.0-8.0, z 3.0-10.2); this is the most visible one.",
+"tri": 102,
+"group_count": 112,
+"partner_map": "26_82",
+"partner_layer": "page0",
+"partner_tri": 105,
+"behind": null
+},
+{
+"map": "26_83",
+"map_name": "NavelRock_Down08",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 3.75,
+"y": 2.125,
+"z": 3.625,
+"pos": "3.75, 3.62 (height 2.12)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 11.11,
+"visible": 1.0,
+"text": "Map tile about 3, 1 (x, row; drawn at x 3.75, z 3.62, height 2.12). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Nothing is behind it within 3 tiles: the sky/clear colour shows through. 105 findings of this kind in a group here (x 1.0-8.0, z 3.0-9.8); this is the most visible one.",
+"tri": 102,
+"group_count": 105,
+"partner_map": "26_83",
+"partner_layer": "page0",
+"partner_tri": 105,
+"behind": null
+},
+{
+"map": "26_84",
+"map_name": "NavelRock_Down09",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 3.75,
+"y": 2.125,
+"z": 3.625,
+"pos": "3.75, 3.62 (height 2.12)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 11.11,
+"visible": 1.0,
+"text": "Map tile about 3, 1 (x, row; drawn at x 3.75, z 3.62, height 2.12). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Nothing is behind it within 3 tiles: the sky/clear colour shows through. 112 findings of this kind in a group here (x 1.0-8.0, z 3.0-10.2); this is the most visible one.",
+"tri": 102,
+"group_count": 112,
+"partner_map": "26_84",
+"partner_layer": "page0",
+"partner_tri": 105,
+"behind": null
+},
+{
+"map": "26_85",
+"map_name": "NavelRock_Down10",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 3.75,
+"y": 2.125,
+"z": 3.625,
+"pos": "3.75, 3.62 (height 2.12)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 11.11,
+"visible": 1.0,
+"text": "Map tile about 3, 1 (x, row; drawn at x 3.75, z 3.62, height 2.12). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Nothing is behind it within 3 tiles: the sky/clear colour shows through. 105 findings of this kind in a group here (x 1.0-8.0, z 3.0-9.8); this is the most visible one.",
+"tri": 102,
+"group_count": 105,
+"partner_map": "26_85",
+"partner_layer": "page0",
+"partner_tri": 105,
+"behind": null
+},
+{
+"map": "26_86",
+"map_name": "NavelRock_Down11",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 3.75,
+"y": 2.125,
+"z": 3.625,
+"pos": "3.75, 3.62 (height 2.12)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 11.11,
+"visible": 1.0,
+"text": "Map tile about 3, 1 (x, row; drawn at x 3.75, z 3.62, height 2.12). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Nothing is behind it within 3 tiles: the sky/clear colour shows through. 112 findings of this kind in a group here (x 1.0-8.0, z 3.0-10.2); this is the most visible one.",
+"tri": 102,
+"group_count": 112,
+"partner_map": "26_86",
+"partner_layer": "page0",
+"partner_tri": 105,
+"behind": null
+},
+{
+"map": "26_66",
+"map_name": "NavelRock_Exterior",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 9.25,
+"y": 0.0,
+"z": 14.0,
+"pos": "9.25, 14.00 (height 0.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 10.6,
+"visible": 1.0,
+"text": "Map tile about 9, 14 (x, row; drawn at x 9.25, z 14.00, height 0.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Nothing is behind it within 3 tiles: the sky/clear colour shows through. 424 findings of this kind in a group here (x 2.0-18.0, z 0.9-20.9); this is the most visible one.",
+"tri": 3615,
+"group_count": 424,
+"partner_map": "26_66",
+"partner_layer": "page0",
+"partner_tri": 3826,
+"behind": null
+},
+{
+"map": "2_0",
+"map_name": "OldaleTown_House1",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 10.0,
+"y": -0.0312,
+"z": 9.0,
+"pos": "10.00, 9.00 (height -0.03)",
+"size": 2.0,
+"size_text": "2.00 long",
+"score": 10.6,
+"visible": 1.0,
+"text": "Map tile about 10, 9 (x, row; drawn at x 10.00, z 9.00, height -0.03). T-junction between models and models along 2.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Nothing is behind it within 3 tiles: the sky/clear colour shows through.",
+"tri": 564,
+"group_count": 1,
+"partner_map": "2_0",
+"partner_layer": "models",
+"partner_tri": 602,
+"behind": null
+},
+{
+"map": "1_4",
+"map_name": "LittlerootTown_ProfessorBirchsLab",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 10.9375,
+"y": 0.0234,
+"z": 4.7422,
+"pos": "10.94, 4.74 (height 0.02)",
+"size": 0.0156,
+"size_text": "0.0156 gap x 0.42 long",
+"score": 10.44,
+"visible": 0.2,
+"text": "Map tile about 10, 4 (x, row; drawn at x 10.94, z 4.74, height 0.02). Gap of 0.0156 tiles between models and models, along 0.42 tiles: the two surfaces meet but their edges are not joined, so a line of background 3.1 px wide at 4K (1.6 at 1080p) at normal zoom. Covered from 4 of 5 usual camera angles. Through the gap one sees the other surface itself (it goes on behind the edge, 0.012 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 2 findings of this kind in a group here (x 10.0-10.9, z 4.7-4.7); this is the most visible one.",
+"tri": 1111,
+"group_count": 2,
+"partner_map": "1_4",
+"partner_layer": "models",
+"partner_tri": 1112,
+"behind": {
+"distance": 0.012,
+"map": "1_4",
+"layer": "models",
+"tri": 1112,
+"is_partner": true
+}
+},
+{
+"map": "26_75",
+"map_name": "NavelRock_Top",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 9.125,
+"y": 2.9375,
+"z": 17.1875,
+"pos": "9.12, 17.19 (height 2.94)",
+"size": 0.6124,
+"size_text": "0.61 long",
+"score": 9.93,
+"visible": 1.0,
+"text": "Map tile about 9, 14 (x, row; drawn at x 9.12, z 17.19, height 2.94). T-junction between page0 and page0 along 0.61 tiles (a corner on the middle of another edge: pixels may blink through now and then). Nothing is behind it within 3 tiles: the sky/clear colour shows through. 1226 findings of this kind in a group here (x 0.2-24.8, z 4.6-32.2); this is the most visible one.",
+"tri": 6556,
+"group_count": 1226,
+"partner_map": "26_75",
+"partner_layer": "page0",
+"partner_tri": 6559,
+"behind": null
+},
+{
+"map": "26_75",
+"map_name": "NavelRock_Top",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 1.25,
+"y": 4.4375,
+"z": 28.9375,
+"pos": "1.25, 28.94 (height 4.44)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 9.86,
+"visible": 1.0,
+"text": "Map tile about 1, 24 (x, row; drawn at x 1.25, z 28.94, height 4.44). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Nothing is behind it within 3 tiles: the sky/clear colour shows through. 206 findings of this kind in a group here (x 0.2-9.8, z 22.7-32.2); this is the most visible one.",
+"tri": 13048,
+"group_count": 206,
+"partner_map": "26_75",
+"partner_layer": "page0",
+"partner_tri": 13051,
+"behind": null
+},
+{
+"map": "26_87",
+"map_name": "NavelRock_Bottom",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 1.75,
+"y": 2.5625,
+"z": 6.0625,
+"pos": "1.75, 6.06 (height 2.56)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 9.86,
+"visible": 1.0,
+"text": "Map tile about 1, 3 (x, row; drawn at x 1.75, z 6.06, height 2.56). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Nothing is behind it within 3 tiles: the sky/clear colour shows through. 1069 findings of this kind in a group here (x 0.2-21.8, z 2.6-24.2); this is the most visible one.",
+"tri": 562,
+"group_count": 1069,
+"partner_map": "26_87",
+"partner_layer": "page0",
+"partner_tri": 565,
+"behind": null
+},
+{
+"map": "26_70",
+"map_name": "NavelRock_Fork",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 9.75,
+"y": 2.0,
+"z": 47.5,
+"pos": "9.75, 47.50 (height 2.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 9.86,
+"visible": 1.0,
+"text": "Map tile about 9, 45 (x, row; drawn at x 9.75, z 47.50, height 2.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Nothing is behind it within 3 tiles: the sky/clear colour shows through. 73 findings of this kind in a group here (x 9.1-15.8, z 44.2-55.4); this is the most visible one.",
+"tri": 9850,
+"group_count": 73,
+"partner_map": "26_70",
+"partner_layer": "page0",
+"partner_tri": 9853,
+"behind": null
+},
+{
+"map": "26_70",
+"map_name": "NavelRock_Fork",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 15.125,
+"y": 2.0625,
+"z": 79.3125,
+"pos": "15.12, 79.31 (height 2.06)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 9.86,
+"visible": 1.0,
+"text": "Map tile about 15, 77 (x, row; drawn at x 15.12, z 79.31, height 2.06). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Nothing is behind it within 3 tiles: the sky/clear colour shows through. 155 findings of this kind in a group here (x 9.0-18.0, z 74.8-88.2); this is the most visible one.",
+"tri": 14756,
+"group_count": 155,
+"partner_map": "26_70",
+"partner_layer": "page0",
+"partner_tri": 14762,
+"behind": null
+},
+{
+"map": "26_70",
+"map_name": "NavelRock_Fork",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 11.75,
+"y": 2.0,
+"z": 11.0,
+"pos": "11.75, 11.00 (height 2.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 9.86,
+"visible": 1.0,
+"text": "Map tile about 11, 9 (x, row; drawn at x 11.75, z 11.00, height 2.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Nothing is behind it within 3 tiles: the sky/clear colour shows through. 63 findings of this kind in a group here (x 11.0-16.0, z 10.2-14.2); this is the most visible one.",
+"tri": 2097,
+"group_count": 63,
+"partner_map": "26_70",
+"partner_layer": "page0",
+"partner_tri": 2140,
+"behind": null
+},
+{
+"map": "26_70",
+"map_name": "NavelRock_Fork",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 24.0,
+"y": 2.0,
+"z": 10.625,
+"pos": "24.00, 10.62 (height 2.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 9.86,
+"visible": 1.0,
+"text": "Map tile about 24, 8 (x, row; drawn at x 24.00, z 10.62, height 2.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Nothing is behind it within 3 tiles: the sky/clear colour shows through. 43 findings of this kind in a group here (x 19.2-26.0, z 4.6-11.0); this is the most visible one.",
+"tri": 2768,
+"group_count": 43,
+"partner_map": "26_70",
+"partner_layer": "page0",
+"partner_tri": 3135,
+"behind": null
+},
+{
+"map": "26_70",
+"map_name": "NavelRock_Fork",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 3.0,
+"y": 2.0,
+"z": 10.125,
+"pos": "3.00, 10.12 (height 2.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 9.86,
+"visible": 1.0,
+"text": "Map tile about 3, 8 (x, row; drawn at x 3.00, z 10.12, height 2.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Nothing is behind it within 3 tiles: the sky/clear colour shows through. 42 findings of this kind in a group here (x 1.0-7.8, z 4.2-11.0); this is the most visible one.",
+"tri": 1625,
+"group_count": 42,
+"partner_map": "26_70",
+"partner_layer": "page0",
+"partner_tri": 1598,
+"behind": null
+},
+{
+"map": "1_3",
+"map_name": "LittlerootTown_MaysHouse_2F",
+"check": "coplanar",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 6.8482,
+"y": 0.4367,
+"z": 4.8125,
+"pos": "6.85, 4.81 (height 0.44)",
+"size": 0.0001,
+"size_text": "0.000 sq. tiles, same plane",
+"score": 8.5,
+"visible": 0.2,
+"text": "Map tile about 6, 4 (x, row; drawn at x 6.85, z 4.81, height 0.44). Two triangles in exactly the same plane overlap by 0.000 sq. tiles (models and models) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. Covered from 4 of 5 usual camera angles. 45 findings of this kind in a group here (x 6.8-8.2, z 4.8-5.8); this is the most visible one.",
+"tri": 442,
+"group_count": 45,
+"partner_map": "1_3",
+"partner_layer": "models",
+"partner_tri": 493,
+"separation": 0.0
+},
+{
+"map": "1_1",
+"map_name": "LittlerootTown_BrendansHouse_2F",
+"check": "coplanar",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 0.8482,
+"y": 0.4367,
+"z": 4.8125,
+"pos": "0.85, 4.81 (height 0.44)",
+"size": 0.0001,
+"size_text": "0.000 sq. tiles, same plane",
+"score": 8.5,
+"visible": 0.2,
+"text": "Map tile about 0, 4 (x, row; drawn at x 0.85, z 4.81, height 0.44). Two triangles in exactly the same plane overlap by 0.000 sq. tiles (models and models) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. Covered from 4 of 5 usual camera angles. 45 findings of this kind in a group here (x 0.8-2.2, z 4.8-5.8); this is the most visible one.",
+"tri": 596,
+"group_count": 45,
+"partner_map": "1_1",
+"partner_layer": "models",
+"partner_tri": 653,
+"separation": 0.0
+},
+{
+"map": "1_4",
+"map_name": "LittlerootTown_ProfessorBirchsLab",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 4.0,
+"y": 0.6562,
+"z": 8.0,
+"pos": "4.00, 8.00 (height 0.66)",
+"size": 1.375,
+"size_text": "1.38 long",
+"score": 8.48,
+"visible": 1.0,
+"text": "Map tile about 4, 7 (x, row; drawn at x 4.00, z 8.00, height 0.66). T-junction between models and models along 1.38 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 1.02 tiles further from the camera, is other page0 geometry (LittlerootTown_ProfessorBirchsLab), so the line shows that surface rather than the sky/void. 174 findings of this kind in a group here (x 0.0-13.0, z 2.0-8.0); this is the most visible one.",
+"tri": 74,
+"group_count": 174,
+"partner_map": "1_4",
+"partner_layer": "models",
+"partner_tri": 93,
+"behind": {
+"distance": 1.021,
+"map": "1_4",
+"layer": "page0",
+"tri": 249
+}
+},
+{
+"map": "1_4",
+"map_name": "LittlerootTown_ProfessorBirchsLab",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 12.0,
+"y": 0.5,
+"z": 8.0,
+"pos": "12.00, 8.00 (height 0.50)",
+"size": 1.0625,
+"size_text": "1.06 long",
+"score": 8.48,
+"visible": 1.0,
+"text": "Map tile about 12, 7 (x, row; drawn at x 12.00, z 8.00, height 0.50). T-junction between models and models along 1.06 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 0.61 tiles further from the camera, is other models geometry (LittlerootTown_ProfessorBirchsLab), so the line shows that surface rather than the sky/void. 9 findings of this kind in a group here (x 12.0-12.9, z 7.8-8.0); this is the most visible one.",
+"tri": 909,
+"group_count": 9,
+"partner_map": "1_4",
+"partner_layer": "models",
+"partner_tri": 1062,
+"behind": {
+"distance": 0.612,
+"map": "1_4",
+"layer": "models",
+"tri": 857
+}
+},
+{
+"map": "2_0",
+"map_name": "OldaleTown_House1",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 2.0,
+"y": 0.625,
+"z": 2.5,
+"pos": "2.00, 2.50 (height 0.62)",
+"size": 1.3125,
+"size_text": "1.31 long",
+"score": 8.48,
+"visible": 1.0,
+"text": "Map tile about 2, 1 (x, row; drawn at x 2.00, z 2.50, height 0.62). T-junction between models and models along 1.31 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 0.65 tiles further from the camera, is other models geometry (OldaleTown_House1), so the line shows that surface rather than the sky/void. 19 findings of this kind in a group here (x 0.0-3.5, z 2.0-3.0); this is the most visible one.",
+"tri": 454,
+"group_count": 19,
+"partner_map": "2_0",
+"partner_layer": "models",
+"partner_tri": 465,
+"behind": {
+"distance": 0.653,
+"map": "2_0",
+"layer": "models",
+"tri": 522
+}
+},
+{
+"map": "26_68",
+"map_name": "NavelRock_Entrance",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 2.75,
+"y": 2.0,
+"z": 12.0,
+"pos": "2.75, 12.00 (height 2.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 8.39,
+"visible": 1.0,
+"text": "Map tile about 2, 10 (x, row; drawn at x 2.75, z 12.00, height 2.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Nothing is behind it within 3 tiles: the sky/clear colour shows through. 22 findings of this kind in a group here (x 1.0-4.0, z 8.4-12.0); this is the most visible one.",
+"tri": 1430,
+"group_count": 22,
+"partner_map": "26_68",
+"partner_layer": "page0",
+"partner_tri": 1323,
+"behind": null
+},
+{
+"map": "1_2",
+"map_name": "LittlerootTown_MaysHouse_1F",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 8.6875,
+"y": 0.5625,
+"z": 4.5,
+"pos": "8.69, 4.50 (height 0.56)",
+"size": 1.9375,
+"size_text": "1.94 long",
+"score": 7.89,
+"visible": 1.0,
+"text": "Map tile about 8, 3 (x, row; drawn at x 8.69, z 4.50, height 0.56). T-junction between models and models along 1.94 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 0.88 tiles further from the camera, is other page0 geometry (LittlerootTown_MaysHouse_1F), so the line shows that surface rather than the sky/void. 112 findings of this kind in a group here (x 5.1-8.9, z 4.5-8.0); this is the most visible one.",
+"tri": 280,
+"group_count": 112,
+"partner_map": "1_2",
+"partner_layer": "models",
+"partner_tri": 284,
+"behind": {
+"distance": 0.875,
+"map": "1_2",
+"layer": "page0",
+"tri": 287
+}
+},
+{
+"map": "1_2",
+"map_name": "LittlerootTown_MaysHouse_1F",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 7.75,
+"y": 1.4375,
+"z": 2.625,
+"pos": "7.75, 2.62 (height 1.44)",
+"size": 1.3125,
+"size_text": "1.31 long",
+"score": 7.89,
+"visible": 1.0,
+"text": "Map tile about 7, 1 (x, row; drawn at x 7.75, z 2.62, height 1.44). T-junction between models and models along 1.31 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 0.82 tiles further from the camera, is other models geometry (LittlerootTown_MaysHouse_1F), so the line shows that surface rather than the sky/void. 55 findings of this kind in a group here (x 6.6-11.0, z 2.0-3.0); this is the most visible one.",
+"tri": 594,
+"group_count": 55,
+"partner_map": "1_2",
+"partner_layer": "models",
+"partner_tri": 599,
+"behind": {
+"distance": 0.816,
+"map": "1_2",
+"layer": "models",
+"tri": 752
+}
+},
+{
+"map": "1_4",
+"map_name": "LittlerootTown_ProfessorBirchsLab",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 1.125,
+"y": 0.5,
+"z": 11.2188,
+"pos": "1.12, 11.22 (height 0.50)",
+"size": 2.1875,
+"size_text": "2.19 long",
+"score": 7.89,
+"visible": 1.0,
+"text": "Map tile about 1, 10 (x, row; drawn at x 1.12, z 11.22, height 0.50). T-junction between models and models along 2.19 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 0.78 tiles further from the camera, is other page0 geometry (LittlerootTown_ProfessorBirchsLab), so the line shows that surface rather than the sky/void. 86 findings of this kind in a group here (x 0.1-2.9, z 9.9-12.0); this is the most visible one.",
+"tri": 2254,
+"group_count": 86,
+"partner_map": "1_4",
+"partner_layer": "models",
+"partner_tri": 2261,
+"behind": {
+"distance": 0.778,
+"map": "1_4",
+"layer": "page0",
+"tri": 499
+}
+},
+{
+"map": "1_4",
+"map_name": "LittlerootTown_ProfessorBirchsLab",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 11.125,
+"y": 0.5,
+"z": 11.2188,
+"pos": "11.12, 11.22 (height 0.50)",
+"size": 2.1875,
+"size_text": "2.19 long",
+"score": 7.89,
+"visible": 1.0,
+"text": "Map tile about 11, 10 (x, row; drawn at x 11.12, z 11.22, height 0.50). T-junction between models and models along 2.19 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 0.78 tiles further from the camera, is other page0 geometry (LittlerootTown_ProfessorBirchsLab), so the line shows that surface rather than the sky/void. 49 findings of this kind in a group here (x 10.1-13.0, z 9.9-12.0); this is the most visible one.",
+"tri": 2636,
+"group_count": 49,
+"partner_map": "1_4",
+"partner_layer": "models",
+"partner_tri": 2643,
+"behind": {
+"distance": 0.778,
+"map": "1_4",
+"layer": "page0",
+"tri": 633
+}
+},
+{
+"map": "1_0",
+"map_name": "LittlerootTown_BrendansHouse_1F",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 4.25,
+"y": 1.4375,
+"z": 2.625,
+"pos": "4.25, 2.62 (height 1.44)",
+"size": 1.3125,
+"size_text": "1.31 long",
+"score": 7.89,
+"visible": 1.0,
+"text": "Map tile about 4, 1 (x, row; drawn at x 4.25, z 2.62, height 1.44). T-junction between models and models along 1.31 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 0.82 tiles further from the camera, is other models geometry (LittlerootTown_BrendansHouse_1F), so the line shows that surface rather than the sky/void. 50 findings of this kind in a group here (x 0.0-4.5, z 2.0-3.0); this is the most visible one.",
+"tri": 1008,
+"group_count": 50,
+"partner_map": "1_0",
+"partner_layer": "models",
+"partner_tri": 1013,
+"behind": {
+"distance": 0.816,
+"map": "1_0",
+"layer": "models",
+"tri": 1178
+}
+},
+{
+"map": "2_0",
+"map_name": "OldaleTown_House1",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 3.875,
+"y": 0.6875,
+"z": 5.8125,
+"pos": "3.88, 5.81 (height 0.69)",
+"size": 1.3125,
+"size_text": "1.31 long",
+"score": 7.89,
+"visible": 1.0,
+"text": "Map tile about 3, 5 (x, row; drawn at x 3.88, z 5.81, height 0.69). T-junction between models and models along 1.31 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 1.02 tiles further from the camera, is other models geometry (OldaleTown_House1), so the line shows that surface rather than the sky/void. 62 findings of this kind in a group here (x 2.1-4.8, z 4.6-6.1); this is the most visible one.",
+"tri": 378,
+"group_count": 62,
+"partner_map": "2_0",
+"partner_layer": "models",
+"partner_tri": 404,
+"behind": {
+"distance": 1.021,
+"map": "2_0",
+"layer": "models",
+"tri": 363
+}
+},
+{
+"map": "26_68",
+"map_name": "NavelRock_Entrance",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 13.625,
+"y": 2.0,
+"z": 13.25,
+"pos": "13.62, 13.25 (height 2.00)",
+"size": 0.5,
+"size_text": "0.50 long",
+"score": 7.89,
+"visible": 1.0,
+"text": "Map tile about 13, 11 (x, row; drawn at x 13.62, z 13.25, height 2.00). T-junction between page0 and page0 along 0.50 tiles (a corner on the middle of another edge: pixels may blink through now and then). Nothing is behind it within 3 tiles: the sky/clear colour shows through. 27 findings of this kind in a group here (x 13.0-15.0, z 10.2-15.8); this is the most visible one.",
+"tri": 1944,
+"group_count": 27,
+"partner_map": "26_68",
+"partner_layer": "page0",
+"partner_tri": 1953,
+"behind": null
+},
+{
+"map": "26_68",
+"map_name": "NavelRock_Entrance",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 7.125,
+"y": 2.0625,
+"z": 24.3125,
+"pos": "7.12, 24.31 (height 2.06)",
+"size": 0.5,
+"size_text": "0.50 long",
+"score": 7.89,
+"visible": 1.0,
+"text": "Map tile about 7, 22 (x, row; drawn at x 7.12, z 24.31, height 2.06). T-junction between page0 and page0 along 0.50 tiles (a corner on the middle of another edge: pixels may blink through now and then). Nothing is behind it within 3 tiles: the sky/clear colour shows through. 41 findings of this kind in a group here (x 6.0-8.0, z 22.1-30.0); this is the most visible one.",
+"tri": 2858,
+"group_count": 41,
+"partner_map": "26_68",
+"partner_layer": "page0",
+"partner_tri": 2862,
+"behind": null
+},
+{
+"map": "26_68",
+"map_name": "NavelRock_Entrance",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 13.625,
+"y": 2.0625,
+"z": 20.3125,
+"pos": "13.62, 20.31 (height 2.06)",
+"size": 0.5,
+"size_text": "0.50 long",
+"score": 7.89,
+"visible": 1.0,
+"text": "Map tile about 13, 18 (x, row; drawn at x 13.62, z 20.31, height 2.06). T-junction between page0 and page0 along 0.50 tiles (a corner on the middle of another edge: pixels may blink through now and then). Nothing is behind it within 3 tiles: the sky/clear colour shows through. 23 findings of this kind in a group here (x 13.0-14.0, z 19.3-24.2); this is the most visible one.",
+"tri": 3048,
+"group_count": 23,
+"partner_map": "26_68",
+"partner_layer": "page0",
+"partner_tri": 3057,
+"behind": null
+},
+{
+"map": "1_4",
+"map_name": "LittlerootTown_ProfessorBirchsLab",
+"check": "coplanar",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 2.875,
+"y": 0.075,
+"z": 10.85,
+"pos": "2.88, 10.85 (height 0.07)",
+"size": 0.0052,
+"size_text": "0.005 sq. tiles, same plane",
+"score": 7.58,
+"visible": 0.2,
+"text": "Map tile about 2, 10 (x, row; drawn at x 2.88, z 10.85, height 0.07). Two triangles in exactly the same plane overlap by 0.005 sq. tiles (models and models) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. Covered from 4 of 5 usual camera angles. 85 findings of this kind in a group here (x 0.1-2.9, z 10.4-11.9); this is the most visible one.",
+"tri": 1876,
+"group_count": 85,
+"partner_map": "1_4",
+"partner_layer": "models",
+"partner_tri": 1897,
+"separation": 0.0
+},
+{
+"map": "1_3",
+"map_name": "LittlerootTown_MaysHouse_2F",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 8.1875,
+"y": 0.0234,
+"z": 4.1719,
+"pos": "8.19, 4.17 (height 0.02)",
+"size": 0.0156,
+"size_text": "0.0156 gap x 0.19 long",
+"score": 7.05,
+"visible": 0.2,
+"text": "Map tile about 8, 4 (x, row; drawn at x 8.19, z 4.17, height 0.02). Gap of 0.0156 tiles between models and models, along 0.19 tiles: the two surfaces meet but their edges are not joined, so a line of background 3.1 px wide at 4K (1.6 at 1080p) at normal zoom. Covered from 4 of 5 usual camera angles. Through the gap one sees the other surface itself (it goes on behind the edge, 0.012 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 4 findings of this kind in a group here (x 8.0-8.2, z 4.2-5.7); this is the most visible one.",
+"tri": 479,
+"group_count": 4,
+"partner_map": "1_3",
+"partner_layer": "models",
+"partner_tri": 480,
+"behind": {
+"distance": 0.012,
+"map": "1_3",
+"layer": "models",
+"tri": 480,
+"is_partner": true
+}
+},
+{
+"map": "1_2",
+"map_name": "LittlerootTown_MaysHouse_1F",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 4.0,
+"y": 0.0234,
+"z": 2.6719,
+"pos": "4.00, 2.67 (height 0.02)",
+"size": 0.0156,
+"size_text": "0.0156 gap x 0.06 long",
+"score": 6.91,
+"visible": 0.4,
+"text": "Map tile about 4, 2 (x, row; drawn at x 4.00, z 2.67, height 0.02). Gap of 0.0156 tiles between models and models, along 0.06 tiles: the two surfaces meet but their edges are not joined, so a line of background 3.1 px wide at 4K (1.6 at 1080p) at normal zoom. Covered from 3 of 5 usual camera angles. Through the gap one sees the other surface itself (it goes on behind the edge, 0.012 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 2 findings of this kind in a group here (x 3.0-4.0, z 2.7-2.7); this is the most visible one.",
+"tri": 749,
+"group_count": 2,
+"partner_map": "1_2",
+"partner_layer": "models",
+"partner_tri": 736,
+"behind": {
+"distance": 0.012,
+"map": "1_2",
+"layer": "models",
+"tri": 736,
+"is_partner": true
+}
+},
+{
+"map": "1_0",
+"map_name": "LittlerootTown_BrendansHouse_1F",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 4.2812,
+"y": 1.25,
+"z": 5.0625,
+"pos": "4.28, 5.06 (height 1.25)",
+"size": 0.5625,
+"size_text": "0.56 long",
+"score": 6.8,
+"visible": 1.0,
+"text": "Map tile about 4, 3 (x, row; drawn at x 4.28, z 5.06, height 1.25). T-junction between models and models along 0.56 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 1.94 tiles further from the camera, is other page0 geometry (LittlerootTown_BrendansHouse_1F), so the line shows that surface rather than the sky/void. 116 findings of this kind in a group here (x 2.0-5.9, z 4.5-8.0); this is the most visible one.",
+"tri": 794,
+"group_count": 116,
+"partner_map": "1_0",
+"partner_layer": "models",
+"partner_tri": 754,
+"behind": {
+"distance": 1.945,
+"map": "1_0",
+"layer": "page0",
+"tri": 121
+}
+},
+{
+"map": "1_1",
+"map_name": "LittlerootTown_BrendansHouse_2F",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 1.6875,
+"y": 0.5625,
+"z": 2.0,
+"pos": "1.69, 2.00 (height 0.56)",
+"size": 1.875,
+"size_text": "1.88 long",
+"score": 6.78,
+"visible": 0.8,
+"text": "Map tile about 1, 1 (x, row; drawn at x 1.69, z 2.00, height 0.56). T-junction between models and models along 1.88 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 1 of 5 usual camera angles. Behind the gap, 0.88 tiles further from the camera, is other page0 geometry (LittlerootTown_BrendansHouse_2F), so the line shows that surface rather than the sky/void. 72 findings of this kind in a group here (x 0.0-5.0, z 2.0-3.0); this is the most visible one.",
+"tri": 324,
+"group_count": 72,
+"partner_map": "1_1",
+"partner_layer": "models",
+"partner_tri": 329,
+"behind": {
+"distance": 0.875,
+"map": "1_1",
+"layer": "page0",
+"tri": 50
+}
+},
+{
+"map": "26_68",
+"map_name": "NavelRock_Entrance",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 19.125,
+"y": 1.9688,
+"z": 9.7188,
+"pos": "19.12, 9.72 (height 1.97)",
+"size": 1.6677,
+"size_text": "1.67 long",
+"score": 6.51,
+"visible": 0.8,
+"text": "Map tile about 19, 7 (x, row; drawn at x 19.12, z 9.72, height 1.97). T-junction between page0 and page0 along 1.67 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 1 of 5 usual camera angles. Nothing is behind it within 3 tiles: the sky/clear colour shows through. 16 findings of this kind in a group here (x 18.0-20.0, z 8.4-11.0); this is the most visible one.",
+"tri": 1191,
+"group_count": 16,
+"partner_map": "26_68",
+"partner_layer": "page0",
+"partner_tri": 1192,
+"behind": null
+},
+{
+"map": "1_3",
+"map_name": "LittlerootTown_MaysHouse_2F",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 5.875,
+"y": 0.2812,
+"z": 2.4375,
+"pos": "5.88, 2.44 (height 0.28)",
+"size": 1.1875,
+"size_text": "1.19 long",
+"score": 6.36,
+"visible": 1.0,
+"text": "Map tile about 5, 2 (x, row; drawn at x 5.88, z 2.44, height 0.28). T-junction between models and models along 1.19 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 0.39 tiles further from the camera, is other models geometry (LittlerootTown_MaysHouse_2F), so the line shows that surface rather than the sky/void. 73 findings of this kind in a group here (x 4.0-9.0, z 2.0-3.0); this is the most visible one.",
+"tri": 382,
+"group_count": 73,
+"partner_map": "1_3",
+"partner_layer": "models",
+"partner_tri": 395,
+"behind": {
+"distance": 0.389,
+"map": "1_3",
+"layer": "models",
+"tri": 398
+}
+},
+{
+"map": "1_3",
+"map_name": "LittlerootTown_MaysHouse_2F",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 8.125,
+"y": 0.6562,
+"z": 4.8125,
+"pos": "8.12, 4.81 (height 0.66)",
+"size": 0.9375,
+"size_text": "0.94 long",
+"score": 6.36,
+"visible": 1.0,
+"text": "Map tile about 8, 4 (x, row; drawn at x 8.12, z 4.81, height 0.66). T-junction between models and models along 0.94 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 0.16 tiles further from the camera, is other models geometry (LittlerootTown_MaysHouse_2F), so the line shows that surface rather than the sky/void. 38 findings of this kind in a group here (x 6.8-8.2, z 4.7-5.8); this is the most visible one.",
+"tri": 464,
+"group_count": 38,
+"partner_map": "1_3",
+"partner_layer": "models",
+"partner_tri": 475,
+"behind": {
+"distance": 0.163,
+"map": "1_3",
+"layer": "models",
+"tri": 467
+}
+},
+{
+"map": "1_1",
+"map_name": "LittlerootTown_BrendansHouse_2F",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 2.125,
+"y": 0.6562,
+"z": 4.8125,
+"pos": "2.12, 4.81 (height 0.66)",
+"size": 0.9375,
+"size_text": "0.94 long",
+"score": 6.36,
+"visible": 1.0,
+"text": "Map tile about 2, 4 (x, row; drawn at x 2.12, z 4.81, height 0.66). T-junction between models and models along 0.94 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 0.16 tiles further from the camera, is other models geometry (LittlerootTown_BrendansHouse_2F), so the line shows that surface rather than the sky/void. 40 findings of this kind in a group here (x 0.8-2.2, z 4.7-5.8); this is the most visible one.",
+"tri": 618,
+"group_count": 40,
+"partner_map": "1_1",
+"partner_layer": "models",
+"partner_tri": 629,
+"behind": {
+"distance": 0.163,
+"map": "1_1",
+"layer": "models",
+"tri": 621
+}
+},
+{
+"map": "26_68",
+"map_name": "NavelRock_Entrance",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 13.625,
+"y": 1.25,
+"z": 28.25,
+"pos": "13.62, 28.25 (height 1.25)",
+"size": 1.5,
+"size_text": "1.50 long",
+"score": 6.18,
+"visible": 1.0,
+"text": "Map tile about 13, 27 (x, row; drawn at x 13.62, z 28.25, height 1.25). T-junction between page0 and page0 along 1.50 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 2.06 tiles further from the camera, is other page0 geometry (NavelRock_Entrance), so the line shows that surface rather than the sky/void. 13 findings of this kind in a group here (x 13.0-14.8, z 25.8-28.9); this is the most visible one.",
+"tri": 4069,
+"group_count": 13,
+"partner_map": "26_68",
+"partner_layer": "page0",
+"partner_tri": 4128,
+"behind": {
+"distance": 2.057,
+"map": "26_68",
+"layer": "page0",
+"tri": 4053
+}
+},
+{
+"map": "1_4",
+"map_name": "LittlerootTown_ProfessorBirchsLab",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 10.75,
+"y": 0.625,
+"z": 6.625,
+"pos": "10.75, 6.62 (height 0.62)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 5.68,
+"visible": 0.6,
+"text": "Map tile about 10, 6 (x, row; drawn at x 10.75, z 6.62, height 0.62). T-junction between models and models along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 2 of 5 usual camera angles. Behind the gap, 0.97 tiles further from the camera, is other page0 geometry (LittlerootTown_ProfessorBirchsLab), so the line shows that surface rather than the sky/void.",
+"tri": 867,
+"group_count": 1,
+"partner_map": "1_4",
+"partner_layer": "models",
+"partner_tri": 842,
+"behind": {
+"distance": 0.972,
+"map": "1_4",
+"layer": "page0",
+"tri": 371
+}
+},
+{
+"map": "26_68",
+"map_name": "NavelRock_Entrance",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 6.875,
+"y": 1.8125,
+"z": 14.8125,
+"pos": "6.88, 14.81 (height 1.81)",
+"size": 1.5,
+"size_text": "1.50 long",
+"score": 5.31,
+"visible": 0.8,
+"text": "Map tile about 6, 13 (x, row; drawn at x 6.88, z 14.81, height 1.81). T-junction between page0 and page0 along 1.50 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 1 of 5 usual camera angles. Behind the gap, 2.93 tiles further from the camera, is other page0 geometry (NavelRock_Entrance), so the line shows that surface rather than the sky/void. 22 findings of this kind in a group here (x 6.0-8.0, z 10.1-15.6); this is the most visible one.",
+"tri": 1660,
+"group_count": 22,
+"partner_map": "26_68",
+"partner_layer": "page0",
+"partner_tri": 1603,
+"behind": {
+"distance": 2.932,
+"map": "26_68",
+"layer": "page0",
+"tri": 1584
+}
+},
+{
+"map": "26_88",
+"map_name": "TrainerHill_Elevator",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 0.4688,
+"y": 0.0312,
+"z": 4.0312,
+"pos": "0.47, 4.03 (height 0.03)",
+"size": 0.9375,
+"size_text": "0.94 long",
+"score": 5.09,
+"visible": 0.8,
+"text": "Map tile about 0, 4 (x, row; drawn at x 0.47, z 4.03, height 0.03). T-junction between models and models along 0.94 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 1 of 5 usual camera angles. Behind the gap, 0.05 tiles further from the camera, is other page0 geometry (TrainerHill_Elevator), so the line shows that surface rather than the sky/void. 2 findings of this kind in a group here (x 0.0-0.5, z 3.0-4.0); this is the most visible one.",
+"tri": 19,
+"group_count": 2,
+"partner_map": "26_88",
+"partner_layer": "models",
+"partner_tri": 20,
+"behind": {
+"distance": 0.049,
+"map": "26_88",
+"layer": "page0",
+"tri": 71
+}
+},
+{
+"map": "26_69",
+"map_name": "NavelRock_B1F",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 1.0,
+"y": 0.0,
+"z": 1.75,
+"pos": "1.00, 1.75 (height 0.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 5.09,
+"visible": 0.8,
+"text": "Map tile about 1, 1 (x, row; drawn at x 1.00, z 1.75, height 0.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 1 of 5 usual camera angles. Behind the gap, 0.11 tiles further from the camera, is other page0 geometry (NavelRock_B1F), so the line shows that surface rather than the sky/void.",
+"tri": 48,
+"group_count": 1,
+"partner_map": "26_69",
+"partner_layer": "page0",
+"partner_tri": 53,
+"behind": {
+"distance": 0.112,
+"map": "26_69",
+"layer": "page0",
+"tri": 32
+}
+},
+{
+"map": "26_69",
+"map_name": "NavelRock_B1F",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 1.0,
+"y": 0.0,
+"z": 6.75,
+"pos": "1.00, 6.75 (height 0.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 5.09,
+"visible": 0.8,
+"text": "Map tile about 1, 6 (x, row; drawn at x 1.00, z 6.75, height 0.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 1 of 5 usual camera angles. Behind the gap, 0.11 tiles further from the camera, is other page0 geometry (NavelRock_B1F), so the line shows that surface rather than the sky/void.",
+"tri": 386,
+"group_count": 1,
+"partner_map": "26_69",
+"partner_layer": "page0",
+"partner_tri": 389,
+"behind": {
+"distance": 0.112,
+"map": "26_69",
+"layer": "page0",
+"tri": 370
+}
+},
+{
+"map": "26_69",
+"map_name": "NavelRock_B1F",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 22.0,
+"y": 0.0,
+"z": 1.375,
+"pos": "22.00, 1.38 (height 0.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 5.09,
+"visible": 0.8,
+"text": "Map tile about 22, 1 (x, row; drawn at x 22.00, z 1.38, height 0.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 1 of 5 usual camera angles. Behind the gap, 0.11 tiles further from the camera, is other page0 geometry (NavelRock_B1F), so the line shows that surface rather than the sky/void.",
+"tri": 887,
+"group_count": 1,
+"partner_map": "26_69",
+"partner_layer": "page0",
+"partner_tri": 881,
+"behind": {
+"distance": 0.112,
+"map": "26_69",
+"layer": "page0",
+"tri": 824
+}
+},
+{
+"map": "26_69",
+"map_name": "NavelRock_B1F",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 22.0,
+"y": 0.0,
+"z": 6.75,
+"pos": "22.00, 6.75 (height 0.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 5.09,
+"visible": 0.8,
+"text": "Map tile about 22, 6 (x, row; drawn at x 22.00, z 6.75, height 0.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 1 of 5 usual camera angles. Behind the gap, 0.11 tiles further from the camera, is other page0 geometry (NavelRock_B1F), so the line shows that surface rather than the sky/void.",
+"tri": 1197,
+"group_count": 1,
+"partner_map": "26_69",
+"partner_layer": "page0",
+"partner_tri": 1178,
+"behind": {
+"distance": 0.112,
+"map": "26_69",
+"layer": "page0",
+"tri": 1136
+}
+},
+{
+"map": "26_71",
+"map_name": "NavelRock_Up1",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 1.0,
+"y": 0.0,
+"z": 1.75,
+"pos": "1.00, 1.75 (height 0.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 5.09,
+"visible": 0.8,
+"text": "Map tile about 1, 1 (x, row; drawn at x 1.00, z 1.75, height 0.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 1 of 5 usual camera angles. Behind the gap, 0.11 tiles further from the camera, is other page0 geometry (NavelRock_Up1), so the line shows that surface rather than the sky/void.",
+"tri": 48,
+"group_count": 1,
+"partner_map": "26_71",
+"partner_layer": "page0",
+"partner_tri": 53,
+"behind": {
+"distance": 0.112,
+"map": "26_71",
+"layer": "page0",
+"tri": 32
+}
+},
+{
+"map": "26_71",
+"map_name": "NavelRock_Up1",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 8.0,
+"y": 0.0,
+"z": 1.375,
+"pos": "8.00, 1.38 (height 0.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 5.09,
+"visible": 0.8,
+"text": "Map tile about 8, 1 (x, row; drawn at x 8.00, z 1.38, height 0.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 1 of 5 usual camera angles. Behind the gap, 0.11 tiles further from the camera, is other page0 geometry (NavelRock_Up1), so the line shows that surface rather than the sky/void.",
+"tri": 887,
+"group_count": 1,
+"partner_map": "26_71",
+"partner_layer": "page0",
+"partner_tri": 171,
+"behind": {
+"distance": 0.112,
+"map": "26_71",
+"layer": "page0",
+"tri": 46
+}
+},
+{
+"map": "26_72",
+"map_name": "NavelRock_Up2",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 1.0,
+"y": 0.0,
+"z": 1.75,
+"pos": "1.00, 1.75 (height 0.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 5.09,
+"visible": 0.8,
+"text": "Map tile about 1, 1 (x, row; drawn at x 1.00, z 1.75, height 0.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 1 of 5 usual camera angles. Behind the gap, 0.11 tiles further from the camera, is other page0 geometry (NavelRock_Up2), so the line shows that surface rather than the sky/void.",
+"tri": 48,
+"group_count": 1,
+"partner_map": "26_72",
+"partner_layer": "page0",
+"partner_tri": 53,
+"behind": {
+"distance": 0.112,
+"map": "26_72",
+"layer": "page0",
+"tri": 32
+}
+},
+{
+"map": "26_72",
+"map_name": "NavelRock_Up2",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 8.0,
+"y": 0.0,
+"z": 1.75,
+"pos": "8.00, 1.75 (height 0.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 5.09,
+"visible": 0.8,
+"text": "Map tile about 8, 1 (x, row; drawn at x 8.00, z 1.75, height 0.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 1 of 5 usual camera angles. Behind the gap, 0.11 tiles further from the camera, is other page0 geometry (NavelRock_Up2), so the line shows that surface rather than the sky/void.",
+"tri": 1073,
+"group_count": 1,
+"partner_map": "26_72",
+"partner_layer": "page0",
+"partner_tri": 172,
+"behind": {
+"distance": 0.112,
+"map": "26_72",
+"layer": "page0",
+"tri": 46
+}
+},
+{
+"map": "26_73",
+"map_name": "NavelRock_Up3",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 1.0,
+"y": 0.0,
+"z": 1.75,
+"pos": "1.00, 1.75 (height 0.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 5.09,
+"visible": 0.8,
+"text": "Map tile about 1, 1 (x, row; drawn at x 1.00, z 1.75, height 0.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 1 of 5 usual camera angles. Behind the gap, 0.11 tiles further from the camera, is other page0 geometry (NavelRock_Up3), so the line shows that surface rather than the sky/void.",
+"tri": 48,
+"group_count": 1,
+"partner_map": "26_73",
+"partner_layer": "page0",
+"partner_tri": 53,
+"behind": {
+"distance": 0.112,
+"map": "26_73",
+"layer": "page0",
+"tri": 32
+}
+},
+{
+"map": "26_73",
+"map_name": "NavelRock_Up3",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 8.0,
+"y": 0.0,
+"z": 1.375,
+"pos": "8.00, 1.38 (height 0.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 5.09,
+"visible": 0.8,
+"text": "Map tile about 8, 1 (x, row; drawn at x 8.00, z 1.38, height 0.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 1 of 5 usual camera angles. Behind the gap, 0.11 tiles further from the camera, is other page0 geometry (NavelRock_Up3), so the line shows that surface rather than the sky/void.",
+"tri": 887,
+"group_count": 1,
+"partner_map": "26_73",
+"partner_layer": "page0",
+"partner_tri": 171,
+"behind": {
+"distance": 0.112,
+"map": "26_73",
+"layer": "page0",
+"tri": 46
+}
+},
+{
+"map": "26_74",
+"map_name": "NavelRock_Up4",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 1.0,
+"y": 0.0,
+"z": 1.75,
+"pos": "1.00, 1.75 (height 0.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 5.09,
+"visible": 0.8,
+"text": "Map tile about 1, 1 (x, row; drawn at x 1.00, z 1.75, height 0.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 1 of 5 usual camera angles. Behind the gap, 0.11 tiles further from the camera, is other page0 geometry (NavelRock_Up4), so the line shows that surface rather than the sky/void.",
+"tri": 48,
+"group_count": 1,
+"partner_map": "26_74",
+"partner_layer": "page0",
+"partner_tri": 53,
+"behind": {
+"distance": 0.112,
+"map": "26_74",
+"layer": "page0",
+"tri": 32
+}
+},
+{
+"map": "26_74",
+"map_name": "NavelRock_Up4",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 8.0,
+"y": 0.0,
+"z": 1.75,
+"pos": "8.00, 1.75 (height 0.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 5.09,
+"visible": 0.8,
+"text": "Map tile about 8, 1 (x, row; drawn at x 8.00, z 1.75, height 0.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 1 of 5 usual camera angles. Behind the gap, 0.11 tiles further from the camera, is other page0 geometry (NavelRock_Up4), so the line shows that surface rather than the sky/void.",
+"tri": 1073,
+"group_count": 1,
+"partner_map": "26_74",
+"partner_layer": "page0",
+"partner_tri": 172,
+"behind": {
+"distance": 0.112,
+"map": "26_74",
+"layer": "page0",
+"tri": 46
+}
+},
+{
+"map": "26_76",
+"map_name": "NavelRock_Down01",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 1.0,
+"y": 0.0,
+"z": 1.75,
+"pos": "1.00, 1.75 (height 0.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 5.09,
+"visible": 0.8,
+"text": "Map tile about 1, 1 (x, row; drawn at x 1.00, z 1.75, height 0.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 1 of 5 usual camera angles. Behind the gap, 0.11 tiles further from the camera, is other page0 geometry (NavelRock_Down01), so the line shows that surface rather than the sky/void.",
+"tri": 48,
+"group_count": 1,
+"partner_map": "26_76",
+"partner_layer": "page0",
+"partner_tri": 53,
+"behind": {
+"distance": 0.112,
+"map": "26_76",
+"layer": "page0",
+"tri": 32
+}
+},
+{
+"map": "26_76",
+"map_name": "NavelRock_Down01",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 8.0,
+"y": 0.0,
+"z": 1.375,
+"pos": "8.00, 1.38 (height 0.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 5.09,
+"visible": 0.8,
+"text": "Map tile about 8, 1 (x, row; drawn at x 8.00, z 1.38, height 0.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 1 of 5 usual camera angles. Behind the gap, 0.11 tiles further from the camera, is other page0 geometry (NavelRock_Down01), so the line shows that surface rather than the sky/void.",
+"tri": 887,
+"group_count": 1,
+"partner_map": "26_76",
+"partner_layer": "page0",
+"partner_tri": 171,
+"behind": {
+"distance": 0.112,
+"map": "26_76",
+"layer": "page0",
+"tri": 46
+}
+},
+{
+"map": "26_77",
+"map_name": "NavelRock_Down02",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 1.0,
+"y": 0.0,
+"z": 1.75,
+"pos": "1.00, 1.75 (height 0.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 5.09,
+"visible": 0.8,
+"text": "Map tile about 1, 1 (x, row; drawn at x 1.00, z 1.75, height 0.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 1 of 5 usual camera angles. Behind the gap, 0.11 tiles further from the camera, is other page0 geometry (NavelRock_Down02), so the line shows that surface rather than the sky/void.",
+"tri": 48,
+"group_count": 1,
+"partner_map": "26_77",
+"partner_layer": "page0",
+"partner_tri": 53,
+"behind": {
+"distance": 0.112,
+"map": "26_77",
+"layer": "page0",
+"tri": 32
+}
+},
+{
+"map": "26_77",
+"map_name": "NavelRock_Down02",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 8.0,
+"y": 0.0,
+"z": 1.75,
+"pos": "8.00, 1.75 (height 0.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 5.09,
+"visible": 0.8,
+"text": "Map tile about 8, 1 (x, row; drawn at x 8.00, z 1.75, height 0.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 1 of 5 usual camera angles. Behind the gap, 0.11 tiles further from the camera, is other page0 geometry (NavelRock_Down02), so the line shows that surface rather than the sky/void.",
+"tri": 1073,
+"group_count": 1,
+"partner_map": "26_77",
+"partner_layer": "page0",
+"partner_tri": 172,
+"behind": {
+"distance": 0.112,
+"map": "26_77",
+"layer": "page0",
+"tri": 46
+}
+},
+{
+"map": "26_78",
+"map_name": "NavelRock_Down03",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 1.0,
+"y": 0.0,
+"z": 1.75,
+"pos": "1.00, 1.75 (height 0.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 5.09,
+"visible": 0.8,
+"text": "Map tile about 1, 1 (x, row; drawn at x 1.00, z 1.75, height 0.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 1 of 5 usual camera angles. Behind the gap, 0.11 tiles further from the camera, is other page0 geometry (NavelRock_Down03), so the line shows that surface rather than the sky/void.",
+"tri": 48,
+"group_count": 1,
+"partner_map": "26_78",
+"partner_layer": "page0",
+"partner_tri": 53,
+"behind": {
+"distance": 0.112,
+"map": "26_78",
+"layer": "page0",
+"tri": 32
+}
+},
+{
+"map": "26_78",
+"map_name": "NavelRock_Down03",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 8.0,
+"y": 0.0,
+"z": 1.375,
+"pos": "8.00, 1.38 (height 0.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 5.09,
+"visible": 0.8,
+"text": "Map tile about 8, 1 (x, row; drawn at x 8.00, z 1.38, height 0.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 1 of 5 usual camera angles. Behind the gap, 0.11 tiles further from the camera, is other page0 geometry (NavelRock_Down03), so the line shows that surface rather than the sky/void.",
+"tri": 887,
+"group_count": 1,
+"partner_map": "26_78",
+"partner_layer": "page0",
+"partner_tri": 171,
+"behind": {
+"distance": 0.112,
+"map": "26_78",
+"layer": "page0",
+"tri": 46
+}
+},
+{
+"map": "26_79",
+"map_name": "NavelRock_Down04",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 1.0,
+"y": 0.0,
+"z": 1.75,
+"pos": "1.00, 1.75 (height 0.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 5.09,
+"visible": 0.8,
+"text": "Map tile about 1, 1 (x, row; drawn at x 1.00, z 1.75, height 0.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 1 of 5 usual camera angles. Behind the gap, 0.11 tiles further from the camera, is other page0 geometry (NavelRock_Down04), so the line shows that surface rather than the sky/void.",
+"tri": 48,
+"group_count": 1,
+"partner_map": "26_79",
+"partner_layer": "page0",
+"partner_tri": 53,
+"behind": {
+"distance": 0.112,
+"map": "26_79",
+"layer": "page0",
+"tri": 32
+}
+},
+{
+"map": "26_79",
+"map_name": "NavelRock_Down04",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 8.0,
+"y": 0.0,
+"z": 1.75,
+"pos": "8.00, 1.75 (height 0.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 5.09,
+"visible": 0.8,
+"text": "Map tile about 8, 1 (x, row; drawn at x 8.00, z 1.75, height 0.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 1 of 5 usual camera angles. Behind the gap, 0.11 tiles further from the camera, is other page0 geometry (NavelRock_Down04), so the line shows that surface rather than the sky/void.",
+"tri": 1073,
+"group_count": 1,
+"partner_map": "26_79",
+"partner_layer": "page0",
+"partner_tri": 172,
+"behind": {
+"distance": 0.112,
+"map": "26_79",
+"layer": "page0",
+"tri": 46
+}
+},
+{
+"map": "26_80",
+"map_name": "NavelRock_Down05",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 1.0,
+"y": 0.0,
+"z": 1.75,
+"pos": "1.00, 1.75 (height 0.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 5.09,
+"visible": 0.8,
+"text": "Map tile about 1, 1 (x, row; drawn at x 1.00, z 1.75, height 0.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 1 of 5 usual camera angles. Behind the gap, 0.11 tiles further from the camera, is other page0 geometry (NavelRock_Down05), so the line shows that surface rather than the sky/void.",
+"tri": 48,
+"group_count": 1,
+"partner_map": "26_80",
+"partner_layer": "page0",
+"partner_tri": 53,
+"behind": {
+"distance": 0.112,
+"map": "26_80",
+"layer": "page0",
+"tri": 32
+}
+},
+{
+"map": "26_80",
+"map_name": "NavelRock_Down05",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 8.0,
+"y": 0.0,
+"z": 1.375,
+"pos": "8.00, 1.38 (height 0.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 5.09,
+"visible": 0.8,
+"text": "Map tile about 8, 1 (x, row; drawn at x 8.00, z 1.38, height 0.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 1 of 5 usual camera angles. Behind the gap, 0.11 tiles further from the camera, is other page0 geometry (NavelRock_Down05), so the line shows that surface rather than the sky/void.",
+"tri": 887,
+"group_count": 1,
+"partner_map": "26_80",
+"partner_layer": "page0",
+"partner_tri": 171,
+"behind": {
+"distance": 0.112,
+"map": "26_80",
+"layer": "page0",
+"tri": 46
+}
+},
+{
+"map": "26_81",
+"map_name": "NavelRock_Down06",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 1.0,
+"y": 0.0,
+"z": 1.75,
+"pos": "1.00, 1.75 (height 0.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 5.09,
+"visible": 0.8,
+"text": "Map tile about 1, 1 (x, row; drawn at x 1.00, z 1.75, height 0.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 1 of 5 usual camera angles. Behind the gap, 0.11 tiles further from the camera, is other page0 geometry (NavelRock_Down06), so the line shows that surface rather than the sky/void.",
+"tri": 48,
+"group_count": 1,
+"partner_map": "26_81",
+"partner_layer": "page0",
+"partner_tri": 53,
+"behind": {
+"distance": 0.112,
+"map": "26_81",
+"layer": "page0",
+"tri": 32
+}
+},
+{
+"map": "26_81",
+"map_name": "NavelRock_Down06",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 8.0,
+"y": 0.0,
+"z": 1.75,
+"pos": "8.00, 1.75 (height 0.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 5.09,
+"visible": 0.8,
+"text": "Map tile about 8, 1 (x, row; drawn at x 8.00, z 1.75, height 0.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 1 of 5 usual camera angles. Behind the gap, 0.11 tiles further from the camera, is other page0 geometry (NavelRock_Down06), so the line shows that surface rather than the sky/void.",
+"tri": 1073,
+"group_count": 1,
+"partner_map": "26_81",
+"partner_layer": "page0",
+"partner_tri": 172,
+"behind": {
+"distance": 0.112,
+"map": "26_81",
+"layer": "page0",
+"tri": 46
+}
+},
+{
+"map": "26_82",
+"map_name": "NavelRock_Down07",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 1.0,
+"y": 0.0,
+"z": 1.75,
+"pos": "1.00, 1.75 (height 0.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 5.09,
+"visible": 0.8,
+"text": "Map tile about 1, 1 (x, row; drawn at x 1.00, z 1.75, height 0.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 1 of 5 usual camera angles. Behind the gap, 0.11 tiles further from the camera, is other page0 geometry (NavelRock_Down07), so the line shows that surface rather than the sky/void.",
+"tri": 48,
+"group_count": 1,
+"partner_map": "26_82",
+"partner_layer": "page0",
+"partner_tri": 53,
+"behind": {
+"distance": 0.112,
+"map": "26_82",
+"layer": "page0",
+"tri": 32
+}
+},
+{
+"map": "26_82",
+"map_name": "NavelRock_Down07",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 8.0,
+"y": 0.0,
+"z": 1.375,
+"pos": "8.00, 1.38 (height 0.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 5.09,
+"visible": 0.8,
+"text": "Map tile about 8, 1 (x, row; drawn at x 8.00, z 1.38, height 0.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 1 of 5 usual camera angles. Behind the gap, 0.11 tiles further from the camera, is other page0 geometry (NavelRock_Down07), so the line shows that surface rather than the sky/void.",
+"tri": 887,
+"group_count": 1,
+"partner_map": "26_82",
+"partner_layer": "page0",
+"partner_tri": 171,
+"behind": {
+"distance": 0.112,
+"map": "26_82",
+"layer": "page0",
+"tri": 46
+}
+},
+{
+"map": "26_83",
+"map_name": "NavelRock_Down08",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 1.0,
+"y": 0.0,
+"z": 1.75,
+"pos": "1.00, 1.75 (height 0.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 5.09,
+"visible": 0.8,
+"text": "Map tile about 1, 1 (x, row; drawn at x 1.00, z 1.75, height 0.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 1 of 5 usual camera angles. Behind the gap, 0.11 tiles further from the camera, is other page0 geometry (NavelRock_Down08), so the line shows that surface rather than the sky/void.",
+"tri": 48,
+"group_count": 1,
+"partner_map": "26_83",
+"partner_layer": "page0",
+"partner_tri": 53,
+"behind": {
+"distance": 0.112,
+"map": "26_83",
+"layer": "page0",
+"tri": 32
+}
+},
+{
+"map": "26_83",
+"map_name": "NavelRock_Down08",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 8.0,
+"y": 0.0,
+"z": 1.75,
+"pos": "8.00, 1.75 (height 0.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 5.09,
+"visible": 0.8,
+"text": "Map tile about 8, 1 (x, row; drawn at x 8.00, z 1.75, height 0.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 1 of 5 usual camera angles. Behind the gap, 0.11 tiles further from the camera, is other page0 geometry (NavelRock_Down08), so the line shows that surface rather than the sky/void.",
+"tri": 1073,
+"group_count": 1,
+"partner_map": "26_83",
+"partner_layer": "page0",
+"partner_tri": 172,
+"behind": {
+"distance": 0.112,
+"map": "26_83",
+"layer": "page0",
+"tri": 46
+}
+},
+{
+"map": "26_84",
+"map_name": "NavelRock_Down09",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 1.0,
+"y": 0.0,
+"z": 1.75,
+"pos": "1.00, 1.75 (height 0.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 5.09,
+"visible": 0.8,
+"text": "Map tile about 1, 1 (x, row; drawn at x 1.00, z 1.75, height 0.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 1 of 5 usual camera angles. Behind the gap, 0.11 tiles further from the camera, is other page0 geometry (NavelRock_Down09), so the line shows that surface rather than the sky/void.",
+"tri": 48,
+"group_count": 1,
+"partner_map": "26_84",
+"partner_layer": "page0",
+"partner_tri": 53,
+"behind": {
+"distance": 0.112,
+"map": "26_84",
+"layer": "page0",
+"tri": 32
+}
+},
+{
+"map": "26_84",
+"map_name": "NavelRock_Down09",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 8.0,
+"y": 0.0,
+"z": 1.375,
+"pos": "8.00, 1.38 (height 0.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 5.09,
+"visible": 0.8,
+"text": "Map tile about 8, 1 (x, row; drawn at x 8.00, z 1.38, height 0.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 1 of 5 usual camera angles. Behind the gap, 0.11 tiles further from the camera, is other page0 geometry (NavelRock_Down09), so the line shows that surface rather than the sky/void.",
+"tri": 887,
+"group_count": 1,
+"partner_map": "26_84",
+"partner_layer": "page0",
+"partner_tri": 171,
+"behind": {
+"distance": 0.112,
+"map": "26_84",
+"layer": "page0",
+"tri": 46
+}
+},
+{
+"map": "26_85",
+"map_name": "NavelRock_Down10",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 1.0,
+"y": 0.0,
+"z": 1.75,
+"pos": "1.00, 1.75 (height 0.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 5.09,
+"visible": 0.8,
+"text": "Map tile about 1, 1 (x, row; drawn at x 1.00, z 1.75, height 0.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 1 of 5 usual camera angles. Behind the gap, 0.11 tiles further from the camera, is other page0 geometry (NavelRock_Down10), so the line shows that surface rather than the sky/void.",
+"tri": 48,
+"group_count": 1,
+"partner_map": "26_85",
+"partner_layer": "page0",
+"partner_tri": 53,
+"behind": {
+"distance": 0.112,
+"map": "26_85",
+"layer": "page0",
+"tri": 32
+}
+},
+{
+"map": "26_85",
+"map_name": "NavelRock_Down10",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 8.0,
+"y": 0.0,
+"z": 1.75,
+"pos": "8.00, 1.75 (height 0.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 5.09,
+"visible": 0.8,
+"text": "Map tile about 8, 1 (x, row; drawn at x 8.00, z 1.75, height 0.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 1 of 5 usual camera angles. Behind the gap, 0.11 tiles further from the camera, is other page0 geometry (NavelRock_Down10), so the line shows that surface rather than the sky/void.",
+"tri": 1073,
+"group_count": 1,
+"partner_map": "26_85",
+"partner_layer": "page0",
+"partner_tri": 172,
+"behind": {
+"distance": 0.112,
+"map": "26_85",
+"layer": "page0",
+"tri": 46
+}
+},
+{
+"map": "26_86",
+"map_name": "NavelRock_Down11",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 1.0,
+"y": 0.0,
+"z": 1.75,
+"pos": "1.00, 1.75 (height 0.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 5.09,
+"visible": 0.8,
+"text": "Map tile about 1, 1 (x, row; drawn at x 1.00, z 1.75, height 0.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 1 of 5 usual camera angles. Behind the gap, 0.11 tiles further from the camera, is other page0 geometry (NavelRock_Down11), so the line shows that surface rather than the sky/void.",
+"tri": 48,
+"group_count": 1,
+"partner_map": "26_86",
+"partner_layer": "page0",
+"partner_tri": 53,
+"behind": {
+"distance": 0.112,
+"map": "26_86",
+"layer": "page0",
+"tri": 32
+}
+},
+{
+"map": "26_86",
+"map_name": "NavelRock_Down11",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 8.0,
+"y": 0.0,
+"z": 1.375,
+"pos": "8.00, 1.38 (height 0.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 5.09,
+"visible": 0.8,
+"text": "Map tile about 8, 1 (x, row; drawn at x 8.00, z 1.38, height 0.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 1 of 5 usual camera angles. Behind the gap, 0.11 tiles further from the camera, is other page0 geometry (NavelRock_Down11), so the line shows that surface rather than the sky/void.",
+"tri": 887,
+"group_count": 1,
+"partner_map": "26_86",
+"partner_layer": "page0",
+"partner_tri": 171,
+"behind": {
+"distance": 0.112,
+"map": "26_86",
+"layer": "page0",
+"tri": 46
+}
+},
+{
+"map": "1_2",
+"map_name": "LittlerootTown_MaysHouse_1F",
+"check": "coplanar",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 7.0,
+"y": 0.5417,
+"z": 5.4991,
+"pos": "7.00, 5.50 (height 0.54)",
+"size": 0.0001,
+"size_text": "0.000 sq. tiles, same plane",
+"score": 4.8,
+"visible": 0.2,
+"text": "Map tile about 7, 4 (x, row; drawn at x 7.00, z 5.50, height 0.54). Two triangles in exactly the same plane overlap by 0.000 sq. tiles (models and models) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. Covered from 4 of 5 usual camera angles. 17 findings of this kind in a group here (x 7.0-7.0, z 5.2-5.5); this is the most visible one.",
+"tri": 202,
+"group_count": 17,
+"partner_map": "1_2",
+"partner_layer": "models",
+"partner_tri": 304,
+"separation": 0.0
+},
+{
+"map": "1_2",
+"map_name": "LittlerootTown_MaysHouse_1F",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 7.0,
+"y": 0.0205,
+"z": 3.0156,
+"pos": "7.00, 3.02 (height 0.02)",
+"size": 0.0215,
+"size_text": "0.0215 gap x 0.03 long",
+"score": 4.79,
+"visible": 0.2,
+"text": "Map tile about 7, 2 (x, row; drawn at x 7.00, z 3.02, height 0.02). Gap of 0.0215 tiles between models and models, along 0.03 tiles: the two surfaces meet but their edges are not joined, so a line of background 4.3 px wide at 4K (2.2 at 1080p) at normal zoom. Covered from 4 of 5 usual camera angles. Through the gap one sees the other surface itself (it goes on behind the edge, 0.017 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void.",
+"tri": 272,
+"group_count": 1,
+"partner_map": "1_2",
+"partner_layer": "models",
+"partner_tri": 693,
+"behind": {
+"distance": 0.017,
+"map": "1_2",
+"layer": "models",
+"tri": 272,
+"is_partner": true
+}
+},
+{
+"map": "26_75",
+"map_name": "NavelRock_Top",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 0.25,
+"y": -0.0723,
+"z": 0.9277,
+"pos": "0.25, 0.93 (height -0.07)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 4.34,
+"visible": 0.2,
+"text": "Map tile about 0, 1 (x, row; drawn at x 0.25, z 0.93, height -0.07). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 4 of 5 usual camera angles. Nothing is behind it within 3 tiles: the sky/clear colour shows through. 2 findings of this kind in a group here (x 0.2-1.2, z 0.9-0.9); this is the most visible one.",
+"tri": 378,
+"group_count": 2,
+"partner_map": "26_75",
+"partner_layer": "page0",
+"partner_tri": 5,
+"behind": null
+},
+{
+"map": "26_75",
+"map_name": "NavelRock_Top",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 23.25,
+"y": -0.0723,
+"z": 0.9277,
+"pos": "23.25, 0.93 (height -0.07)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 4.34,
+"visible": 0.2,
+"text": "Map tile about 23, 1 (x, row; drawn at x 23.25, z 0.93, height -0.07). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 4 of 5 usual camera angles. Nothing is behind it within 3 tiles: the sky/clear colour shows through. 28 findings of this kind in a group here (x 23.2-24.0, z 0.9-27.2); this is the most visible one.",
+"tri": 3004,
+"group_count": 28,
+"partner_map": "26_75",
+"partner_layer": "page0",
+"partner_tri": 2631,
+"behind": null
+},
+{
+"map": "26_69",
+"map_name": "NavelRock_B1F",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 20.0,
+"y": 0.0,
+"z": 6.75,
+"pos": "20.00, 6.75 (height 0.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 4.26,
+"visible": 0.6,
+"text": "Map tile about 20, 6 (x, row; drawn at x 20.00, z 6.75, height 0.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 2 of 5 usual camera angles. Behind the gap, 0.11 tiles further from the camera, is other page0 geometry (NavelRock_B1F), so the line shows that surface rather than the sky/void.",
+"tri": 1146,
+"group_count": 1,
+"partner_map": "26_69",
+"partner_layer": "page0",
+"partner_tri": 1149,
+"behind": {
+"distance": 0.112,
+"map": "26_69",
+"layer": "page0",
+"tri": 1132
+}
+},
+{
+"map": "26_69",
+"map_name": "NavelRock_B1F",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 3.0,
+"y": 0.0,
+"z": 6.75,
+"pos": "3.00, 6.75 (height 0.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 4.26,
+"visible": 0.6,
+"text": "Map tile about 3, 6 (x, row; drawn at x 3.00, z 6.75, height 0.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 2 of 5 usual camera angles. Behind the gap, 0.11 tiles further from the camera, is other page0 geometry (NavelRock_B1F), so the line shows that surface rather than the sky/void.",
+"tri": 437,
+"group_count": 1,
+"partner_map": "26_69",
+"partner_layer": "page0",
+"partner_tri": 418,
+"behind": {
+"distance": 0.112,
+"map": "26_69",
+"layer": "page0",
+"tri": 374
+}
+},
+{
+"map": "1_3",
+"map_name": "LittlerootTown_MaysHouse_2F",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 1.0,
+"y": 0.0312,
+"z": 2.1875,
+"pos": "1.00, 2.19 (height 0.03)",
+"size": 0.3125,
+"size_text": "0.31 long",
+"score": 3.62,
+"visible": 1.0,
+"text": "Map tile about 1, 2 (x, row; drawn at x 1.00, z 2.19, height 0.03). T-junction between models and models along 0.31 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 0.05 tiles further from the camera, is other page0 geometry (LittlerootTown_MaysHouse_2F), so the line shows that surface rather than the sky/void. 2 findings of this kind in a group here (x 0.0-1.0, z 2.0-2.2); this is the most visible one.",
+"tri": 720,
+"group_count": 2,
+"partner_map": "1_3",
+"partner_layer": "models",
+"partner_tri": 125,
+"behind": {
+"distance": 0.049,
+"map": "1_3",
+"layer": "page0",
+"tri": 80
+}
+},
+{
+"map": "1_2",
+"map_name": "LittlerootTown_MaysHouse_1F",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 1.0,
+"y": 0.0312,
+"z": 3.1875,
+"pos": "1.00, 3.19 (height 0.03)",
+"size": 0.3125,
+"size_text": "0.31 long",
+"score": 3.62,
+"visible": 1.0,
+"text": "Map tile about 1, 3 (x, row; drawn at x 1.00, z 3.19, height 0.03). T-junction between models and models along 0.31 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 0.05 tiles further from the camera, is other page0 geometry (LittlerootTown_MaysHouse_1F), so the line shows that surface rather than the sky/void. 10 findings of this kind in a group here (x 0.0-4.0, z 2.2-3.2); this is the most visible one.",
+"tri": 744,
+"group_count": 10,
+"partner_map": "1_2",
+"partner_layer": "models",
+"partner_tri": 747,
+"behind": {
+"distance": 0.049,
+"map": "1_2",
+"layer": "page0",
+"tri": 100
+}
+},
+{
+"map": "1_1",
+"map_name": "LittlerootTown_BrendansHouse_2F",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 9.0,
+"y": -0.0312,
+"z": 2.0,
+"pos": "9.00, 2.00 (height -0.03)",
+"size": 2.0625,
+"size_text": "2.06 long",
+"score": 2.8,
+"visible": 0.2,
+"text": "Map tile about 9, 2 (x, row; drawn at x 9.00, z 2.00, height -0.03). T-junction between models and models along 2.06 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 4 of 5 usual camera angles. Behind the gap, 0.06 tiles further from the camera, is other page0 geometry (LittlerootTown_BrendansHouse_2F), so the line shows that surface rather than the sky/void. 6 findings of this kind in a group here (x 7.0-9.0, z 1.2-2.0); this is the most visible one.",
+"tri": 844,
+"group_count": 6,
+"partner_map": "1_1",
+"partner_layer": "models",
+"partner_tri": 901,
+"behind": {
+"distance": 0.064,
+"map": "1_1",
+"layer": "page0",
+"tri": 264
+}
+},
+{
+"map": "1_0",
+"map_name": "LittlerootTown_BrendansHouse_1F",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 11.0,
+"y": -0.0312,
+"z": 3.0,
+"pos": "11.00, 3.00 (height -0.03)",
+"size": 2.0625,
+"size_text": "2.06 long",
+"score": 2.8,
+"visible": 0.2,
+"text": "Map tile about 11, 3 (x, row; drawn at x 11.00, z 3.00, height -0.03). T-junction between models and models along 2.06 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 4 of 5 usual camera angles. Behind the gap, 0.06 tiles further from the camera, is other page0 geometry (LittlerootTown_BrendansHouse_1F), so the line shows that surface rather than the sky/void.",
+"tri": 1168,
+"group_count": 1,
+"partner_map": "1_0",
+"partner_layer": "models",
+"partner_tri": 1295,
+"behind": {
+"distance": 0.064,
+"map": "1_0",
+"layer": "page0",
+"tri": 284
+}
+},
+{
+"map": "2_0",
+"map_name": "OldaleTown_House1",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 10.0,
+"y": -0.0312,
+"z": 2.0,
+"pos": "10.00, 2.00 (height -0.03)",
+"size": 2.0625,
+"size_text": "2.06 long",
+"score": 2.8,
+"visible": 0.2,
+"text": "Map tile about 10, 2 (x, row; drawn at x 10.00, z 2.00, height -0.03). T-junction between models and models along 2.06 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 4 of 5 usual camera angles. Behind the gap, 0.06 tiles further from the camera, is other page0 geometry (OldaleTown_House1), so the line shows that surface rather than the sky/void.",
+"tri": 522,
+"group_count": 1,
+"partner_map": "2_0",
+"partner_layer": "models",
+"partner_tri": 579,
+"behind": {
+"distance": 0.064,
+"map": "2_0",
+"layer": "page0",
+"tri": 274
+}
+},
+{
+"map": "26_88",
+"map_name": "TrainerHill_Elevator",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 5.0,
+"y": -0.0312,
+"z": 3.0,
+"pos": "5.00, 3.00 (height -0.03)",
+"size": 3.0625,
+"size_text": "3.06 long",
+"score": 2.8,
+"visible": 0.2,
+"text": "Map tile about 5, 3 (x, row; drawn at x 5.00, z 3.00, height -0.03). T-junction between models and models along 3.06 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 4 of 5 usual camera angles. Behind the gap, 0.06 tiles further from the camera, is other page0 geometry (TrainerHill_Elevator), so the line shows that surface rather than the sky/void.",
+"tri": 0,
+"group_count": 1,
+"partner_map": "26_88",
+"partner_layer": "models",
+"partner_tri": 29,
+"behind": {
+"distance": 0.064,
+"map": "26_88",
+"layer": "page0",
+"tri": 68
+}
+},
+{
+"map": "26_67",
+"map_name": "NavelRock_Harbor",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 5.0,
+"y": 0.0,
+"z": 5.8125,
+"pos": "5.00, 5.81 (height 0.00)",
+"size": 0.375,
+"size_text": "0.38 long",
+"score": 1.76,
+"visible": 0.2,
+"text": "Map tile about 5, 5 (x, row; drawn at x 5.00, z 5.81, height 0.00). T-junction between page0 and page0 along 0.38 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 4 of 5 usual camera angles. Behind the gap, 0.11 tiles further from the camera, is other page0 geometry (NavelRock_Harbor), so the line shows that surface rather than the sky/void. 3 findings of this kind in a group here (x 5.0-7.0, z 4.8-5.8); this is the most visible one.",
+"tri": 188,
+"group_count": 3,
+"partner_map": "26_67",
+"partner_layer": "page0",
+"partner_tri": 195,
+"behind": {
+"distance": 0.112,
+"map": "26_67",
+"layer": "page0",
+"tri": 172
+}
+},
+{
+"map": "26_67",
+"map_name": "NavelRock_Harbor",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 11.0,
+"y": 0.0,
+"z": 4.8125,
+"pos": "11.00, 4.81 (height 0.00)",
+"size": 0.375,
+"size_text": "0.38 long",
+"score": 1.76,
+"visible": 0.2,
+"text": "Map tile about 11, 4 (x, row; drawn at x 11.00, z 4.81, height 0.00). T-junction between page0 and page0 along 0.38 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 4 of 5 usual camera angles. Behind the gap, 0.11 tiles further from the camera, is other page0 geometry (NavelRock_Harbor), so the line shows that surface rather than the sky/void. 3 findings of this kind in a group here (x 10.0-12.0, z 4.8-5.8); this is the most visible one.",
+"tri": 388,
+"group_count": 3,
+"partner_map": "26_67",
+"partner_layer": "page0",
+"partner_tri": 395,
+"behind": {
+"distance": 0.112,
+"map": "26_67",
+"layer": "page0",
+"tri": 372
+}
+}
+],
+"counts": {
+"1_3": {
+"coplanar": {
+"CONFIRMED": 200,
+"SUSPECTED": 0,
+"INFO": 1
+},
+"crack": {
+"CONFIRMED": 17,
+"SUSPECTED": 0,
+"INFO": 0
+},
+"t_junction": {
+"CONFIRMED": 113,
+"SUSPECTED": 0,
+"INFO": 0
+}
+},
+"1_1": {
+"coplanar": {
+"CONFIRMED": 190,
+"SUSPECTED": 0,
+"INFO": 1
+},
+"crack": {
+"CONFIRMED": 16,
+"SUSPECTED": 0,
+"INFO": 0
+},
+"t_junction": {
+"CONFIRMED": 118,
+"SUSPECTED": 0,
+"INFO": 0
+}
+},
+"1_2": {
+"crack": {
+"CONFIRMED": 23,
+"SUSPECTED": 0,
+"INFO": 0
+},
+"coplanar": {
+"CONFIRMED": 159,
+"SUSPECTED": 0,
+"INFO": 2
+},
+"t_junction": {
+"CONFIRMED": 177,
+"SUSPECTED": 0,
+"INFO": 0
+}
+},
+"1_4": {
+"coplanar": {
+"CONFIRMED": 611,
+"SUSPECTED": 0,
+"INFO": 2
+},
+"crack": {
+"CONFIRMED": 22,
+"SUSPECTED": 0,
+"INFO": 0
+},
+"t_junction": {
+"CONFIRMED": 319,
+"SUSPECTED": 0,
+"INFO": 0
+}
+},
+"26_75": {
+"crack": {
+"CONFIRMED": 28,
+"SUSPECTED": 0,
+"INFO": 0
+},
+"t_junction": {
+"CONFIRMED": 1462,
+"SUSPECTED": 0,
+"INFO": 0
+},
+"degenerate": {
+"CONFIRMED": 0,
+"SUSPECTED": 0,
+"INFO": 1
+}
+},
+"26_87": {
+"crack": {
+"CONFIRMED": 26,
+"SUSPECTED": 0,
+"INFO": 0
+},
+"t_junction": {
+"CONFIRMED": 1093,
+"SUSPECTED": 0,
+"INFO": 0
+},
+"degenerate": {
+"CONFIRMED": 0,
+"SUSPECTED": 0,
+"INFO": 1
+}
+},
+"26_66": {
+"coplanar": {
+"CONFIRMED": 183,
+"SUSPECTED": 0,
+"INFO": 0
+},
+"t_junction": {
+"CONFIRMED": 432,
+"SUSPECTED": 0,
+"INFO": 0
+},
+"uv_stretch": {
+"CONFIRMED": 0,
+"SUSPECTED": 20,
+"INFO": 0
+},
+"degenerate": {
+"CONFIRMED": 0,
+"SUSPECTED": 0,
+"INFO": 1
+}
+},
+"1_0": {
+"coplanar": {
+"CONFIRMED": 141,
+"SUSPECTED": 0,
+"INFO": 1
+},
+"crack": {
+"CONFIRMED": 18,
+"SUSPECTED": 0,
+"INFO": 0
+},
+"t_junction": {
+"CONFIRMED": 174,
+"SUSPECTED": 0,
+"INFO": 0
+}
+},
+"2_0": {
+"coplanar": {
+"CONFIRMED": 93,
+"SUSPECTED": 0,
+"INFO": 1
+},
+"crack": {
+"CONFIRMED": 14,
+"SUSPECTED": 0,
+"INFO": 0
+},
+"t_junction": {
+"CONFIRMED": 83,
+"SUSPECTED": 0,
+"INFO": 0
+}
+},
+"26_88": {
+"crack": {
+"CONFIRMED": 8,
+"SUSPECTED": 0,
+"INFO": 0
+},
+"t_junction": {
+"CONFIRMED": 3,
+"SUSPECTED": 0,
+"INFO": 0
+}
+},
+"26_68": {
+"t_junction": {
+"CONFIRMED": 233,
+"SUSPECTED": 0,
+"INFO": 0
+}
+},
+"26_69": {
+"t_junction": {
+"CONFIRMED": 110,
+"SUSPECTED": 0,
+"INFO": 0
+}
+},
+"26_70": {
+"t_junction": {
+"CONFIRMED": 913,
+"SUSPECTED": 0,
+"INFO": 0
+}
+},
+"26_71": {
+"t_junction": {
+"CONFIRMED": 114,
+"SUSPECTED": 0,
+"INFO": 0
+}
+},
+"26_72": {
+"t_junction": {
+"CONFIRMED": 107,
+"SUSPECTED": 0,
+"INFO": 0
+}
+},
+"26_73": {
+"t_junction": {
+"CONFIRMED": 114,
+"SUSPECTED": 0,
+"INFO": 0
+}
+},
+"26_74": {
+"t_junction": {
+"CONFIRMED": 107,
+"SUSPECTED": 0,
+"INFO": 0
+}
+},
+"26_76": {
+"t_junction": {
+"CONFIRMED": 114,
+"SUSPECTED": 0,
+"INFO": 0
+}
+},
+"26_77": {
+"t_junction": {
+"CONFIRMED": 107,
+"SUSPECTED": 0,
+"INFO": 0
+}
+},
+"26_78": {
+"t_junction": {
+"CONFIRMED": 114,
+"SUSPECTED": 0,
+"INFO": 0
+}
+},
+"26_79": {
+"t_junction": {
+"CONFIRMED": 107,
+"SUSPECTED": 0,
+"INFO": 0
+}
+},
+"26_80": {
+"t_junction": {
+"CONFIRMED": 114,
+"SUSPECTED": 0,
+"INFO": 0
+}
+},
+"26_81": {
+"t_junction": {
+"CONFIRMED": 107,
+"SUSPECTED": 0,
+"INFO": 0
+}
+},
+"26_82": {
+"t_junction": {
+"CONFIRMED": 114,
+"SUSPECTED": 0,
+"INFO": 0
+}
+},
+"26_83": {
+"t_junction": {
+"CONFIRMED": 107,
+"SUSPECTED": 0,
+"INFO": 0
+}
+},
+"26_84": {
+"t_junction": {
+"CONFIRMED": 114,
+"SUSPECTED": 0,
+"INFO": 0
+}
+},
+"26_85": {
+"t_junction": {
+"CONFIRMED": 107,
+"SUSPECTED": 0,
+"INFO": 0
+}
+},
+"26_86": {
+"t_junction": {
+"CONFIRMED": 114,
+"SUSPECTED": 0,
+"INFO": 0
+}
+},
+"26_67": {
+"coplanar": {
+"CONFIRMED": 56,
+"SUSPECTED": 0,
+"INFO": 0
+},
+"t_junction": {
+"CONFIRMED": 6,
+"SUSPECTED": 0,
+"INFO": 0
+}
+}
+},
+"vis_counts": {
+"1_3": {
+"CONFIRMED": 7,
+"SUSPECTED": 0,
+"T_JUNCTION": 3
+},
+"1_1": {
+"CONFIRMED": 5,
+"SUSPECTED": 0,
+"T_JUNCTION": 3
+},
+"1_2": {
+"CONFIRMED": 10,
+"SUSPECTED": 0,
+"T_JUNCTION": 3
+},
+"1_4": {
+"CONFIRMED": 8,
+"SUSPECTED": 0,
+"T_JUNCTION": 5
+},
+"26_75": {
+"CONFIRMED": 1,
+"SUSPECTED": 0,
+"T_JUNCTION": 4
+},
+"26_87": {
+"CONFIRMED": 1,
+"SUSPECTED": 0,
+"T_JUNCTION": 1
+},
+"26_66": {
+"CONFIRMED": 4,
+"SUSPECTED": 0,
+"T_JUNCTION": 1
+},
+"1_0": {
+"CONFIRMED": 6,
+"SUSPECTED": 0,
+"T_JUNCTION": 3
+},
+"2_0": {
+"CONFIRMED": 3,
+"SUSPECTED": 0,
+"T_JUNCTION": 4
+},
+"26_88": {
+"CONFIRMED": 2,
+"SUSPECTED": 0,
+"T_JUNCTION": 2
+},
+"26_68": {
+"CONFIRMED": 0,
+"SUSPECTED": 0,
+"T_JUNCTION": 16
+},
+"26_69": {
+"CONFIRMED": 0,
+"SUSPECTED": 0,
+"T_JUNCTION": 8
+},
+"26_70": {
+"CONFIRMED": 0,
+"SUSPECTED": 0,
+"T_JUNCTION": 51
+},
+"26_71": {
+"CONFIRMED": 0,
+"SUSPECTED": 0,
+"T_JUNCTION": 3
+},
+"26_72": {
+"CONFIRMED": 0,
+"SUSPECTED": 0,
+"T_JUNCTION": 3
+},
+"26_73": {
+"CONFIRMED": 0,
+"SUSPECTED": 0,
+"T_JUNCTION": 3
+},
+"26_74": {
+"CONFIRMED": 0,
+"SUSPECTED": 0,
+"T_JUNCTION": 3
+},
+"26_76": {
+"CONFIRMED": 0,
+"SUSPECTED": 0,
+"T_JUNCTION": 3
+},
+"26_77": {
+"CONFIRMED": 0,
+"SUSPECTED": 0,
+"T_JUNCTION": 3
+},
+"26_78": {
+"CONFIRMED": 0,
+"SUSPECTED": 0,
+"T_JUNCTION": 3
+},
+"26_79": {
+"CONFIRMED": 0,
+"SUSPECTED": 0,
+"T_JUNCTION": 3
+},
+"26_80": {
+"CONFIRMED": 0,
+"SUSPECTED": 0,
+"T_JUNCTION": 3
+},
+"26_81": {
+"CONFIRMED": 0,
+"SUSPECTED": 0,
+"T_JUNCTION": 3
+},
+"26_82": {
+"CONFIRMED": 0,
+"SUSPECTED": 0,
+"T_JUNCTION": 3
+},
+"26_83": {
+"CONFIRMED": 0,
+"SUSPECTED": 0,
+"T_JUNCTION": 3
+},
+"26_84": {
+"CONFIRMED": 0,
+"SUSPECTED": 0,
+"T_JUNCTION": 3
+},
+"26_85": {
+"CONFIRMED": 0,
+"SUSPECTED": 0,
+"T_JUNCTION": 3
+},
+"26_86": {
+"CONFIRMED": 0,
+"SUSPECTED": 0,
+"T_JUNCTION": 3
+},
+"26_67": {
+"CONFIRMED": 0,
+"SUSPECTED": 0,
+"T_JUNCTION": 2
+}
+},
+"holes": [
+{
+"shot": "LittlerootTown_BrendansHouse_1F_00",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+1080
+],
+"gap_px": 1344809,
+"home": "1_0",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (1344809 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "LittlerootTown_BrendansHouse_2F_00",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+1080
+],
+"gap_px": 1396517,
+"home": "1_1",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (1396517 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "LittlerootTown_MaysHouse_1F_00",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+1080
+],
+"gap_px": 1344893,
+"home": "1_2",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (1344893 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "LittlerootTown_MaysHouse_2F_00",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+1080
+],
+"gap_px": 1396517,
+"home": "1_3",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (1396517 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "LittlerootTown_ProfessorBirchsLab_00",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+1080
+],
+"gap_px": 1115628,
+"home": "1_4",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (1115628 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "NavelRock_B1F_00",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+1080
+],
+"gap_px": 1582630,
+"home": "26_69",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (1582630 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "NavelRock_Bottom_00",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+1080
+],
+"gap_px": 1162542,
+"home": "26_87",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (1162542 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "NavelRock_Bottom_01",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+1080
+],
+"gap_px": 1284555,
+"home": "26_87",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (1284555 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "NavelRock_Down01_00",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+1080
+],
+"gap_px": 1839647,
+"home": "26_76",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (1839647 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "NavelRock_Down02_00",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+1080
+],
+"gap_px": 1839826,
+"home": "26_77",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (1839826 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "NavelRock_Down03_00",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+1080
+],
+"gap_px": 1839647,
+"home": "26_78",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (1839647 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "NavelRock_Down04_00",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+1080
+],
+"gap_px": 1839826,
+"home": "26_79",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (1839826 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "NavelRock_Down05_00",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+1080
+],
+"gap_px": 1839647,
+"home": "26_80",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (1839647 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "NavelRock_Down06_00",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+1080
+],
+"gap_px": 1839826,
+"home": "26_81",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (1839826 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "NavelRock_Down07_00",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+1080
+],
+"gap_px": 1839647,
+"home": "26_82",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (1839647 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "NavelRock_Down08_00",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+1080
+],
+"gap_px": 1839826,
+"home": "26_83",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (1839826 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "NavelRock_Down09_00",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+1080
+],
+"gap_px": 1839647,
+"home": "26_84",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (1839647 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "NavelRock_Down10_00",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+1080
+],
+"gap_px": 1839826,
+"home": "26_85",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (1839826 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "NavelRock_Down11_00",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+1080
+],
+"gap_px": 1839647,
+"home": "26_86",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (1839647 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "NavelRock_Entrance_00",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+1080
+],
+"gap_px": 1186467,
+"home": "26_68",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (1186467 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "NavelRock_Entrance_01",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+1080
+],
+"gap_px": 1219840,
+"home": "26_68",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (1219840 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "NavelRock_Fork_00",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+1080
+],
+"gap_px": 1048432,
+"home": "26_70",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (1048432 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "NavelRock_Fork_01",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+1080
+],
+"gap_px": 677006,
+"home": "26_70",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (677006 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "NavelRock_Fork_02",
+"kind": "edge_area",
+"box": [
+0,
+0,
+524,
+1080
+],
+"gap_px": 302366,
+"home": "26_70",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (302366 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "NavelRock_Fork_02",
+"kind": "edge_area",
+"box": [
+1395,
+0,
+1920,
+1080
+],
+"gap_px": 299101,
+"home": "26_70",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (299101 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "NavelRock_Fork_03",
+"kind": "edge_area",
+"box": [
+0,
+0,
+530,
+1080
+],
+"gap_px": 299968,
+"home": "26_70",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (299968 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "NavelRock_Fork_03",
+"kind": "edge_area",
+"box": [
+1390,
+0,
+1920,
+1080
+],
+"gap_px": 298276,
+"home": "26_70",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (298276 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "NavelRock_Fork_04",
+"kind": "edge_area",
+"box": [
+0,
+0,
+529,
+1080
+],
+"gap_px": 297413,
+"home": "26_70",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (297413 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "NavelRock_Fork_04",
+"kind": "edge_area",
+"box": [
+1398,
+0,
+1920,
+1080
+],
+"gap_px": 296670,
+"home": "26_70",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (296670 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "NavelRock_Fork_05",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+1080
+],
+"gap_px": 970171,
+"home": "26_70",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (970171 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "NavelRock_Harbor_00",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+1080
+],
+"gap_px": 893130,
+"home": "26_67",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (893130 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "NavelRock_Top_00",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+1080
+],
+"gap_px": 982498,
+"home": "26_75",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (982498 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "NavelRock_Top_01",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+1080
+],
+"gap_px": 823455,
+"home": "26_75",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (823455 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "NavelRock_Top_01",
+"kind": "edge_area",
+"box": [
+515,
+0,
+1405,
+9
+],
+"gap_px": 4402,
+"home": "26_75",
+"samples": [
+{
+"box": [
+954,
+1,
+966,
+7
+],
+"samples_per_px": 4,
+"empty_samples": 0,
+"empty_pixels": 0,
+"box_pixels": 91,
+"verdict": "covered",
+"covering": [
+{
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 8088,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell 12,-7",
+"cell": [
+12.67,
+-6.67
+],
+"height": 0.0
+},
+{
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 8073,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell 12,-8",
+"cell": [
+12.33,
+-7.33
+],
+"height": 0.0
+},
+{
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 8089,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell 12,-7",
+"cell": [
+12.33,
+-6.33
+],
+"height": 0.0
+}
+]
+}
+],
+"mesh_empty_pixels": 0,
+"grid_step": 4,
+"text": "The mesh dump covers this spot, even at 64 samples a pixel (belt ground, belt (far ground ring) at home-map cell 12,-7): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop": "/home/claude/qa/geom/crops/b25_NavelRock_Top_01_edge_area_515_0.png"
+},
+{
+"shot": "NavelRock_Top_01",
+"kind": "edge_area",
+"box": [
+1409,
+0,
+1425,
+6
+],
+"gap_px": 74,
+"home": "26_75",
+"samples": [
+{
+"box": [
+1411,
+0,
+1423,
+6
+],
+"samples_per_px": 4,
+"empty_samples": 0,
+"empty_pixels": 0,
+"box_pixels": 91,
+"verdict": "covered",
+"covering": [
+{
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 8342,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell 27,-7",
+"cell": [
+27.67,
+-6.67
+],
+"height": 0.0
+},
+{
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 8327,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell 27,-8",
+"cell": [
+27.33,
+-7.33
+],
+"height": 0.0
+},
+{
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 8343,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell 27,-7",
+"cell": [
+27.33,
+-6.33
+],
+"height": 0.0
+},
+{
+"source": "26_75.page0",
+"map": "26_75",
+"layer": "page0",
+"tri": 3721,
+"kind": "ground",
+"where": "26_75.page0 cell 24,2",
+"cell": [
+24.83,
+2.97
+],
+"height": 3.333
+}
+]
+},
+{
+"box": [
+1411,
+0,
+1423,
+6
+],
+"samples_per_px": 64,
+"empty_samples": 0,
+"empty_pixels": 0,
+"box_pixels": 91,
+"verdict": "covered",
+"covering": [
+{
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 8342,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell 27,-7",
+"cell": [
+27.67,
+-6.67
+],
+"height": 0.0
+},
+{
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 8327,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell 27,-8",
+"cell": [
+27.33,
+-7.33
+],
+"height": 0.0
+},
+{
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 8343,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell 27,-7",
+"cell": [
+27.33,
+-6.33
+],
+"height": 0.0
+},
+{
+"source": "26_75.page0",
+"map": "26_75",
+"layer": "page0",
+"tri": 3721,
+"kind": "ground",
+"where": "26_75.page0 cell 24,2",
+"cell": [
+24.83,
+2.97
+],
+"height": 3.333
+}
+],
+"fine_sampling": true
+}
+],
+"mesh_empty_pixels": 0,
+"grid_step": 4,
+"text": "The mesh dump covers this spot, even at 64 samples a pixel (belt ground, belt (far ground ring) at home-map cell 27,-7): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop": "/home/claude/qa/geom/crops/b25_NavelRock_Top_01_edge_area_1409_0.png"
+},
+{
+"shot": "NavelRock_Top_01",
+"kind": "edge_area",
+"box": [
+495,
+0,
+510,
+6
+],
+"gap_px": 71,
+"home": "26_75",
+"samples": [
+{
+"box": [
+496,
+0,
+508,
+6
+],
+"samples_per_px": 4,
+"empty_samples": 0,
+"empty_pixels": 0,
+"box_pixels": 91,
+"verdict": "covered",
+"covering": [
+{
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 7834,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell -3,-7",
+"cell": [
+-2.33,
+-6.67
+],
+"height": 0.0
+},
+{
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 7819,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell -3,-8",
+"cell": [
+-2.67,
+-7.33
+],
+"height": 0.0
+},
+{
+"source": "26_75.page0",
+"map": "26_75",
+"layer": "page0",
+"tri": 34,
+"kind": "ground",
+"where": "26_75.page0 cell 0,2",
+"cell": [
+0.17,
+2.97
+],
+"height": 3.333
+},
+{
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 7818,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell -3,-8",
+"cell": [
+-2.33,
+-7.67
+],
+"height": 0.0
+}
+]
+},
+{
+"box": [
+496,
+0,
+508,
+6
+],
+"samples_per_px": 64,
+"empty_samples": 0,
+"empty_pixels": 0,
+"box_pixels": 91,
+"verdict": "covered",
+"covering": [
+{
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 7834,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell -3,-7",
+"cell": [
+-2.33,
+-6.67
+],
+"height": 0.0
+},
+{
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 7819,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell -3,-8",
+"cell": [
+-2.67,
+-7.33
+],
+"height": 0.0
+},
+{
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 7818,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell -3,-8",
+"cell": [
+-2.33,
+-7.67
+],
+"height": 0.0
+},
+{
+"source": "26_75.page0",
+"map": "26_75",
+"layer": "page0",
+"tri": 34,
+"kind": "ground",
+"where": "26_75.page0 cell 0,2",
+"cell": [
+0.17,
+2.97
+],
+"height": 3.333
+}
+],
+"fine_sampling": true
+}
+],
+"mesh_empty_pixels": 0,
+"grid_step": 4,
+"text": "The mesh dump covers this spot, even at 64 samples a pixel (belt ground, belt (far ground ring) at home-map cell -3,-7): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop": "/home/claude/qa/geom/crops/b25_NavelRock_Top_01_edge_area_495_0.png"
+},
+{
+"shot": "NavelRock_Up1_00",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+1080
+],
+"gap_px": 1839647,
+"home": "26_71",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (1839647 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "NavelRock_Up2_00",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+1080
+],
+"gap_px": 1839826,
+"home": "26_72",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (1839826 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "NavelRock_Up3_00",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+1080
+],
+"gap_px": 1839647,
+"home": "26_73",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (1839647 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "NavelRock_Up4_00",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+1080
+],
+"gap_px": 1839826,
+"home": "26_74",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (1839826 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "OldaleTown_House1_00",
+"kind": "hole",
+"box": [
+470,
+521,
+471,
+522
+],
+"gap_px": 1,
+"home": "2_0",
+"samples": [
+{
+"box": [
+470,
+521,
+471,
+522
+],
+"samples_per_px": 4,
+"empty_samples": 0,
+"empty_pixels": 0,
+"box_pixels": 4,
+"verdict": "covered",
+"covering": [
+{
+"source": "2_0.models",
+"map": "2_0",
+"layer": "models",
+"tri": 532,
+"kind": "model",
+"where": "2_0.models cell 0,6",
+"cell": [
+0.0,
+6.33
+],
+"height": 1.333
+},
+{
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 9663,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell -1,3",
+"cell": [
+-0.67,
+3.67
+],
+"height": 0.0
+}
+]
+},
+{
+"box": [
+470,
+521,
+471,
+522
+],
+"samples_per_px": 64,
+"empty_samples": 0,
+"empty_pixels": 0,
+"box_pixels": 4,
+"verdict": "covered",
+"covering": [
+{
+"source": "2_0.models",
+"map": "2_0",
+"layer": "models",
+"tri": 532,
+"kind": "model",
+"where": "2_0.models cell 0,6",
+"cell": [
+0.0,
+6.33
+],
+"height": 1.333
+},
+{
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 9663,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell -1,3",
+"cell": [
+-0.67,
+3.67
+],
+"height": 0.0
+}
+],
+"fine_sampling": true
+}
+],
+"text": "The mesh dump covers this spot, even at 64 samples a pixel (model, 2_0.models cell 0,6): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop": "/home/claude/qa/geom/crops/b25_OldaleTown_House1_00_hole_470_521.png"
+},
+{
+"shot": "OldaleTown_House1_00",
+"kind": "hole",
+"box": [
+469,
+524,
+470,
+525
+],
+"gap_px": 1,
+"home": "2_0",
+"samples": [
+{
+"box": [
+469,
+524,
+470,
+525
+],
+"samples_per_px": 4,
+"empty_samples": 0,
+"empty_pixels": 0,
+"box_pixels": 4,
+"verdict": "covered",
+"covering": [
+{
+"source": "2_0.models",
+"map": "2_0",
+"layer": "models",
+"tri": 532,
+"kind": "model",
+"where": "2_0.models cell 0,6",
+"cell": [
+0.0,
+6.33
+],
+"height": 1.333
+},
+{
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 9663,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell -1,3",
+"cell": [
+-0.67,
+3.67
+],
+"height": 0.0
+}
+]
+},
+{
+"box": [
+469,
+524,
+470,
+525
+],
+"samples_per_px": 64,
+"empty_samples": 0,
+"empty_pixels": 0,
+"box_pixels": 4,
+"verdict": "covered",
+"covering": [
+{
+"source": "2_0.models",
+"map": "2_0",
+"layer": "models",
+"tri": 532,
+"kind": "model",
+"where": "2_0.models cell 0,6",
+"cell": [
+0.0,
+6.33
+],
+"height": 1.333
+},
+{
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 9663,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell -1,3",
+"cell": [
+-0.67,
+3.67
+],
+"height": 0.0
+}
+],
+"fine_sampling": true
+}
+],
+"text": "The mesh dump covers this spot, even at 64 samples a pixel (model, 2_0.models cell 0,6): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop": "/home/claude/qa/geom/crops/b25_OldaleTown_House1_00_hole_469_524.png"
+},
+{
+"shot": "OldaleTown_House1_00",
+"kind": "hole",
+"box": [
+468,
+527,
+469,
+528
+],
+"gap_px": 1,
+"home": "2_0",
+"samples": [
+{
+"box": [
+468,
+527,
+469,
+528
+],
+"samples_per_px": 4,
+"empty_samples": 0,
+"empty_pixels": 0,
+"box_pixels": 4,
+"verdict": "covered",
+"covering": [
+{
+"source": "2_0.models",
+"map": "2_0",
+"layer": "models",
+"tri": 532,
+"kind": "model",
+"where": "2_0.models cell 0,6",
+"cell": [
+0.0,
+6.33
+],
+"height": 1.333
+},
+{
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 9663,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell -1,3",
+"cell": [
+-0.67,
+3.67
+],
+"height": 0.0
+}
+]
+},
+{
+"box": [
+468,
+527,
+469,
+528
+],
+"samples_per_px": 64,
+"empty_samples": 0,
+"empty_pixels": 0,
+"box_pixels": 4,
+"verdict": "covered",
+"covering": [
+{
+"source": "2_0.models",
+"map": "2_0",
+"layer": "models",
+"tri": 532,
+"kind": "model",
+"where": "2_0.models cell 0,6",
+"cell": [
+0.0,
+6.33
+],
+"height": 1.333
+},
+{
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 9663,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell -1,3",
+"cell": [
+-0.67,
+3.67
+],
+"height": 0.0
+}
+],
+"fine_sampling": true
+}
+],
+"text": "The mesh dump covers this spot, even at 64 samples a pixel (model, 2_0.models cell 0,6): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop": "/home/claude/qa/geom/crops/b25_OldaleTown_House1_00_hole_468_527.png"
+},
+{
+"shot": "OldaleTown_House1_00",
+"kind": "hole",
+"box": [
+467,
+530,
+468,
+531
+],
+"gap_px": 1,
+"home": "2_0",
+"samples": [
+{
+"box": [
+467,
+530,
+468,
+531
+],
+"samples_per_px": 4,
+"empty_samples": 0,
+"empty_pixels": 0,
+"box_pixels": 4,
+"verdict": "covered",
+"covering": [
+{
+"source": "2_0.models",
+"map": "2_0",
+"layer": "models",
+"tri": 532,
+"kind": "model",
+"where": "2_0.models cell 0,6",
+"cell": [
+0.0,
+6.33
+],
+"height": 1.333
+},
+{
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 9663,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell -1,3",
+"cell": [
+-0.67,
+3.67
+],
+"height": 0.0
+}
+]
+},
+{
+"box": [
+467,
+530,
+468,
+531
+],
+"samples_per_px": 64,
+"empty_samples": 0,
+"empty_pixels": 0,
+"box_pixels": 4,
+"verdict": "covered",
+"covering": [
+{
+"source": "2_0.models",
+"map": "2_0",
+"layer": "models",
+"tri": 532,
+"kind": "model",
+"where": "2_0.models cell 0,6",
+"cell": [
+0.0,
+6.33
+],
+"height": 1.333
+},
+{
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 9663,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell -1,3",
+"cell": [
+-0.67,
+3.67
+],
+"height": 0.0
+}
+],
+"fine_sampling": true
+}
+],
+"text": "The mesh dump covers this spot, even at 64 samples a pixel (model, 2_0.models cell 0,6): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop": "/home/claude/qa/geom/crops/b25_OldaleTown_House1_00_hole_467_530.png"
+},
+{
+"shot": "OldaleTown_House1_00",
+"kind": "hole",
+"box": [
+466,
+533,
+467,
+534
+],
+"gap_px": 1,
+"home": "2_0",
+"samples": [
+{
+"box": [
+466,
+533,
+467,
+534
+],
+"samples_per_px": 4,
+"empty_samples": 0,
+"empty_pixels": 0,
+"box_pixels": 4,
+"verdict": "covered",
+"covering": [
+{
+"source": "2_0.models",
+"map": "2_0",
+"layer": "models",
+"tri": 532,
+"kind": "model",
+"where": "2_0.models cell 0,6",
+"cell": [
+0.0,
+6.33
+],
+"height": 1.333
+},
+{
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 9663,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell -1,3",
+"cell": [
+-0.67,
+3.67
+],
+"height": 0.0
+}
+]
+},
+{
+"box": [
+466,
+533,
+467,
+534
+],
+"samples_per_px": 64,
+"empty_samples": 0,
+"empty_pixels": 0,
+"box_pixels": 4,
+"verdict": "covered",
+"covering": [
+{
+"source": "2_0.models",
+"map": "2_0",
+"layer": "models",
+"tri": 532,
+"kind": "model",
+"where": "2_0.models cell 0,6",
+"cell": [
+0.0,
+6.33
+],
+"height": 1.333
+},
+{
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 9663,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell -1,3",
+"cell": [
+-0.67,
+3.67
+],
+"height": 0.0
+}
+],
+"fine_sampling": true
+}
+],
+"text": "The mesh dump covers this spot, even at 64 samples a pixel (model, 2_0.models cell 0,6): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop": "/home/claude/qa/geom/crops/b25_OldaleTown_House1_00_hole_466_533.png"
+},
+{
+"shot": "OldaleTown_House1_00",
+"kind": "hole",
+"box": [
+459,
+553,
+460,
+554
+],
+"gap_px": 1,
+"home": "2_0",
+"samples": [
+{
+"box": [
+459,
+553,
+460,
+554
+],
+"samples_per_px": 4,
+"empty_samples": 0,
+"empty_pixels": 0,
+"box_pixels": 4,
+"verdict": "covered",
+"covering": [
+{
+"source": "2_0.models",
+"map": "2_0",
+"layer": "models",
+"tri": 532,
+"kind": "model",
+"where": "2_0.models cell 0,6",
+"cell": [
+0.0,
+6.33
+],
+"height": 1.333
+},
+{
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 9679,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell -1,4",
+"cell": [
+-0.67,
+4.67
+],
+"height": 0.0
+}
+]
+},
+{
+"box": [
+459,
+553,
+460,
+554
+],
+"samples_per_px": 64,
+"empty_samples": 0,
+"empty_pixels": 0,
+"box_pixels": 4,
+"verdict": "covered",
+"covering": [
+{
+"source": "2_0.models",
+"map": "2_0",
+"layer": "models",
+"tri": 532,
+"kind": "model",
+"where": "2_0.models cell 0,6",
+"cell": [
+0.0,
+6.33
+],
+"height": 1.333
+},
+{
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 9679,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell -1,4",
+"cell": [
+-0.67,
+4.67
+],
+"height": 0.0
+}
+],
+"fine_sampling": true
+}
+],
+"text": "The mesh dump covers this spot, even at 64 samples a pixel (model, 2_0.models cell 0,6): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop": "/home/claude/qa/geom/crops/b25_OldaleTown_House1_00_hole_459_553.png"
+},
+{
+"shot": "OldaleTown_House1_00",
+"kind": "hole",
+"box": [
+458,
+556,
+459,
+557
+],
+"gap_px": 1,
+"home": "2_0",
+"samples": [
+{
+"box": [
+458,
+556,
+459,
+557
+],
+"samples_per_px": 4,
+"empty_samples": 0,
+"empty_pixels": 0,
+"box_pixels": 4,
+"verdict": "covered",
+"covering": [
+{
+"source": "2_0.models",
+"map": "2_0",
+"layer": "models",
+"tri": 532,
+"kind": "model",
+"where": "2_0.models cell 0,6",
+"cell": [
+0.0,
+6.33
+],
+"height": 1.333
+},
+{
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 9679,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell -1,4",
+"cell": [
+-0.67,
+4.67
+],
+"height": 0.0
+}
+]
+},
+{
+"box": [
+458,
+556,
+459,
+557
+],
+"samples_per_px": 64,
+"empty_samples": 0,
+"empty_pixels": 0,
+"box_pixels": 4,
+"verdict": "covered",
+"covering": [
+{
+"source": "2_0.models",
+"map": "2_0",
+"layer": "models",
+"tri": 532,
+"kind": "model",
+"where": "2_0.models cell 0,6",
+"cell": [
+0.0,
+6.33
+],
+"height": 1.333
+},
+{
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 9679,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell -1,4",
+"cell": [
+-0.67,
+4.67
+],
+"height": 0.0
+}
+],
+"fine_sampling": true
+}
+],
+"text": "The mesh dump covers this spot, even at 64 samples a pixel (model, 2_0.models cell 0,6): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop": "/home/claude/qa/geom/crops/b25_OldaleTown_House1_00_hole_458_556.png"
+},
+{
+"shot": "OldaleTown_House1_00",
+"kind": "hole",
+"box": [
+457,
+559,
+458,
+560
+],
+"gap_px": 1,
+"home": "2_0",
+"samples": [
+{
+"box": [
+457,
+559,
+458,
+560
+],
+"samples_per_px": 4,
+"empty_samples": 0,
+"empty_pixels": 0,
+"box_pixels": 4,
+"verdict": "covered",
+"covering": [
+{
+"source": "2_0.models",
+"map": "2_0",
+"layer": "models",
+"tri": 532,
+"kind": "model",
+"where": "2_0.models cell 0,6",
+"cell": [
+0.0,
+6.33
+],
+"height": 1.333
+},
+{
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 9679,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell -1,4",
+"cell": [
+-0.67,
+4.67
+],
+"height": 0.0
+}
+]
+},
+{
+"box": [
+457,
+559,
+458,
+560
+],
+"samples_per_px": 64,
+"empty_samples": 0,
+"empty_pixels": 0,
+"box_pixels": 4,
+"verdict": "covered",
+"covering": [
+{
+"source": "2_0.models",
+"map": "2_0",
+"layer": "models",
+"tri": 532,
+"kind": "model",
+"where": "2_0.models cell 0,6",
+"cell": [
+0.0,
+6.33
+],
+"height": 1.333
+},
+{
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 9679,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell -1,4",
+"cell": [
+-0.67,
+4.67
+],
+"height": 0.0
+}
+],
+"fine_sampling": true
+}
+],
+"text": "The mesh dump covers this spot, even at 64 samples a pixel (model, 2_0.models cell 0,6): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop": "/home/claude/qa/geom/crops/b25_OldaleTown_House1_00_hole_457_559.png"
+},
+{
+"shot": "OldaleTown_House1_00",
+"kind": "hole",
+"box": [
+456,
+562,
+457,
+563
+],
+"gap_px": 1,
+"home": "2_0",
+"samples": [
+{
+"box": [
+456,
+562,
+457,
+563
+],
+"samples_per_px": 4,
+"empty_samples": 0,
+"empty_pixels": 0,
+"box_pixels": 4,
+"verdict": "covered",
+"covering": [
+{
+"source": "2_0.models",
+"map": "2_0",
+"layer": "models",
+"tri": 532,
+"kind": "model",
+"where": "2_0.models cell 0,6",
+"cell": [
+0.0,
+6.33
+],
+"height": 1.333
+},
+{
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 9679,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell -1,4",
+"cell": [
+-0.67,
+4.67
+],
+"height": 0.0
+}
+]
+},
+{
+"box": [
+456,
+562,
+457,
+563
+],
+"samples_per_px": 64,
+"empty_samples": 0,
+"empty_pixels": 0,
+"box_pixels": 4,
+"verdict": "covered",
+"covering": [
+{
+"source": "2_0.models",
+"map": "2_0",
+"layer": "models",
+"tri": 532,
+"kind": "model",
+"where": "2_0.models cell 0,6",
+"cell": [
+0.0,
+6.33
+],
+"height": 1.333
+},
+{
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 9679,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell -1,4",
+"cell": [
+-0.67,
+4.67
+],
+"height": 0.0
+}
+],
+"fine_sampling": true
+}
+],
+"text": "The mesh dump covers this spot, even at 64 samples a pixel (model, 2_0.models cell 0,6): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop": "/home/claude/qa/geom/crops/b25_OldaleTown_House1_00_hole_456_562.png"
+},
+{
+"shot": "OldaleTown_House1_00",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+1080
+],
+"gap_px": 1358122,
+"home": "2_0",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (1358122 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "TrainerHill_Elevator_00",
+"kind": "hole",
+"box": [
+1311,
+461,
+1312,
+462
+],
+"gap_px": 1,
+"home": "26_88",
+"samples": [
+{
+"box": [
+1311,
+461,
+1312,
+462
+],
+"samples_per_px": 4,
+"empty_samples": 13,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 424,
+"centre_px": [
+1318.8,
+455.2
+],
+"border": [
+{
+"source": "26_88.models",
+"kind": "model",
+"samples": 70,
+"cells": [
+"5,5"
+],
+"heights": [
+2.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+5.081,
+3.028,
+5.293
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 26_88.models (model, cells 5,5, height 2).",
+"crop": "/home/claude/qa/geom/crops/b25_TrainerHill_Elevator_00_hole_1311_461.png"
+},
+{
+"shot": "TrainerHill_Elevator_00",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+1080
+],
+"gap_px": 1019981,
+"home": "26_88",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (1019981 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "TrainerHill_Roof_00",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+954
+],
+"gap_px": 612429,
+"home": "26_65",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (612429 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "TrainerHill_Roof_00",
+"kind": "edge_area",
+"box": [
+0,
+994,
+1920,
+1080
+],
+"gap_px": 139737,
+"home": "26_65",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (139737 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+},
+{
+"shot": "TrainerHill_Roof_01",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+1080
+],
+"gap_px": 827295,
+"home": "26_65",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (827295 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+}
+],
+"unrated": [
+{
+"map": "26_66",
+"map_name": "NavelRock_Exterior",
+"check": "uv_stretch",
+"label": "SUSPECTED",
+"layer": "page0",
+"x": 2.4167,
+"y": 0.1458,
+"z": 2.1458,
+"pos": "2.42, 2.15 (height 0.15)",
+"size": 101.5802,
+"size_text": "101.6 px/tile (map median 15.1)",
+"score": 4.0,
+"visible": 0.0,
+"text": "Map tile about 2, 2 (x, row; drawn at x 2.42, z 2.15, height 0.15). The picture on this triangle is squashed (101.6 atlas pixels per tile; most of the map: 15.1). Fine for a deliberately stretched cliff face, otherwise a smeared texture. 8 findings of this kind in a group here (x 2.4-3.6, z 2.1-2.2); this is the most visible one.",
+"tri": 66,
+"group_count": 8,
+"visible_tested": false
+},
+{
+"map": "26_66",
+"map_name": "NavelRock_Exterior",
+"check": "uv_stretch",
+"label": "SUSPECTED",
+"layer": "page0",
+"x": 16.4167,
+"y": 0.1458,
+"z": 16.1458,
+"pos": "16.42, 16.15 (height 0.15)",
+"size": 101.5802,
+"size_text": "101.6 px/tile (map median 15.1)",
+"score": 4.0,
+"visible": 0.0,
+"text": "Map tile about 16, 16 (x, row; drawn at x 16.42, z 16.15, height 0.15). The picture on this triangle is squashed (101.6 atlas pixels per tile; most of the map: 15.1). Fine for a deliberately stretched cliff face, otherwise a smeared texture. 4 findings of this kind in a group here (x 16.4-17.6, z 16.1-16.2); this is the most visible one.",
+"tri": 4328,
+"group_count": 4,
+"visible_tested": false
+},
+{
+"map": "26_66",
+"map_name": "NavelRock_Exterior",
+"check": "uv_stretch",
+"label": "SUSPECTED",
+"layer": "page0",
+"x": 4.4167,
+"y": 0.1458,
+"z": 17.1458,
+"pos": "4.42, 17.15 (height 0.15)",
+"size": 101.5802,
+"size_text": "101.6 px/tile (map median 15.1)",
+"score": 4.0,
+"visible": 0.0,
+"text": "Map tile about 4, 17 (x, row; drawn at x 4.42, z 17.15, height 0.15). The picture on this triangle is squashed (101.6 atlas pixels per tile; most of the map: 15.1). Fine for a deliberately stretched cliff face, otherwise a smeared texture. 8 findings of this kind in a group here (x 4.4-5.6, z 17.1-17.2); this is the most visible one.",
+"tri": 4418,
+"group_count": 8,
+"visible_tested": false
+}
+],
+"seams": [],
+"notes": [],
+"seconds": 20.4
+}

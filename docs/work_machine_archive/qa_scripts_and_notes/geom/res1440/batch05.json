@@ -1,0 +1,300 @@
+{
+"batch": 5,
+"version_1080": [
+2
+],
+"pictures_1440": 38,
+"pictures_1080": 38,
+"only_1440": [],
+"only_1080": [],
+"new": [],
+"gone": [
+{
+"shot": "Route112_00",
+"kind": "edge_area",
+"box_1080": [
+375,
+1077,
+384,
+1080
+],
+"px_1080": 17,
+"mesh_1080": "covered",
+"text_1080": "The mesh dump covers this spot, even at 64 samples a pixel (ground, 0_27.page0 cell 16,29): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop_1080": "/home/claude/qa/geom/crops/b05_Route112_00_edge_area_375_1077.png",
+"at_1440": {
+"empty_samples": 0,
+"samples": 114,
+"belt": false,
+"belt_from": null,
+"picture_kept": false
+}
+},
+{
+"shot": "Route112_01",
+"kind": "hole",
+"box_1080": [
+1,
+931,
+2,
+933
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 0_27.page0 (ground, cells 14,21 15,24 16,23 16,24, height 5.97/8.67/8.93/9). The gap is inside map 0_27, between its ground and its ground: 0_27.page0 cell 14,21 (ground, triangle 7465) and 0_27.page0 cell 16,23 (ground, triangle 7818). Their nearest open edges are 2.862 tiles apart (1465/512 tile; height difference 2.031), at [14.25, 5.969, 22.0] and [16.0, 8.0, 23.0] (home-map cells x, height, z); across the line of sight through the hole the opening is 4.194 tiles (67.1 texture pixels).",
+"crop_1080": "/home/claude/qa/geom/crops/b05_Route112_01_hole_1_931.png"
+},
+{
+"shot": "Route112_04",
+"kind": "hole",
+"box_1080": [
+667,
+573,
+669,
+575
+],
+"px_1080": 4,
+"mesh_1080": "covered",
+"text_1080": "The mesh dump covers this spot, even at 64 samples a pixel (ground, 0_27.page0 cell 9,43): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop_1080": "/home/claude/qa/geom/crops/b05_Route112_04_hole_667_573.png"
+},
+{
+"shot": "Route112_04",
+"kind": "hole",
+"box_1080": [
+1238,
+302,
+1239,
+303
+],
+"px_1080": 1,
+"mesh_1080": "covered",
+"text_1080": "The mesh dump covers this spot, even at 64 samples a pixel (tree card, 0_27.trees cell 21,34): the hole is not in the dumped map/belt ground. Not verified: it may be a far-background tree (belt trees are not dumped), an object, the far haze, or the picture and the dump are from different moments.",
+"crop_1080": "/home/claude/qa/geom/crops/b05_Route112_04_hole_1238_302.png"
+},
+{
+"shot": "Route113_04",
+"kind": "hole",
+"box_1080": [
+1507,
+897,
+1521,
+898
+],
+"px_1080": 14,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 14 of the 30 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by belt (belt ground, cells 58,22 58,23 59,22, height 1.33/2). The gap is inside the belt (far ground ring) itself, between two of its pieces: belt (far ground ring) at home-map cell 58,23 (belt ground, triangle 14504) and belt (far ground ring) at home-map cell 58,22 (belt ground, triangle 11277). Their nearest open edges are 0.001 tiles apart (1/512 tile; height difference 0.001), at [59.0, 2.0, 23.001] and [59.0, 2.001, 23.001] (home-map cells x, height, z); across the line of sight through the hole the opening is 0.002 tiles (0.0 texture pixels).",
+"crop_1080": "/home/claude/qa/geom/crops/b05_Route113_04_hole_1507_897.png",
+"at_1440": {
+"empty_samples": 29,
+"samples": 87,
+"belt": true,
+"belt_from": "1080 (same camera and places)",
+"picture_kept": false
+}
+},
+{
+"shot": "Route114_02",
+"kind": "hole",
+"box_1080": [
+268,
+258,
+270,
+261
+],
+"px_1080": 5,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 10 of the 12 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 0_29.page0 (ground, cells 0,15, height 4.08/4.17/4.33/4.42); belt (belt ground, cells 0,14, height 4.46).",
+"crop_1080": "/home/claude/qa/geom/crops/b05_Route114_02_hole_268_258.png",
+"at_1440": {
+"empty_samples": 31,
+"samples": 35,
+"belt": true,
+"belt_from": "1080 (same camera and places)",
+"picture_kept": false
+}
+},
+{
+"shot": "Route114_02",
+"kind": "hole",
+"box_1080": [
+187,
+548,
+189,
+549
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 3 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 0_29.page0 (ground, cells 0,22 0,23, height 2/2.67); belt (belt ground, cells 0,22, height 2.58). The gap is between map 0_29's edge and the belt (far ground ring past the maps' edges): 0_29.page0 cell 0,23 (ground, triangle 5505) and belt (far ground ring) at home-map cell 0,22 (belt ground, triangle 11978). Their nearest open edges are 0.293 tiles apart (150/512 tile; height difference -0.133), at [0.25, 2.75, 23.25] and [0.0, 2.617, 23.324] (home-map cells x, height, z); across the line of sight through the hole the opening is 0.966 tiles (15.5 text",
+"crop_1080": "/home/claude/qa/geom/crops/b05_Route114_02_hole_187_548.png"
+},
+{
+"shot": "Route114_04",
+"kind": "hole",
+"box_1080": [
+388,
+43,
+393,
+45
+],
+"px_1080": 9,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 12 of the 18 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by belt (belt ground, cells -1,14 -2,13 -2,14, height 3/3.5/4). The gap is inside the belt (far ground ring) itself, between two of its pieces: belt (far ground ring) at home-map cell -2,14 (belt ground, triangle 6350) and belt (far ground ring) at home-map cell -2,13 (belt ground, triangle 7380). Their nearest open edges are 0.500 tiles apart (256/512 tile; height difference -0.500), at [-1.0, 3.5, 14.5] and [-1.0, 3.0, 14.5] (home-map cells x, height, z); across the line of sight through the hole the opening is 0.707 tiles (11.3 texture pixels).",
+"crop_1080": "/home/claude/qa/geom/crops/b05_Route114_04_hole_388_43.png",
+"at_1440": {
+"empty_samples": 44,
+"samples": 55,
+"belt": true,
+"belt_from": "1080 (same camera and places)",
+"picture_kept": false
+}
+},
+{
+"shot": "Route114_05",
+"kind": "hole",
+"box_1080": [
+74,
+43,
+76,
+45
+],
+"px_1080": 3,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 5 of the 9 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by belt (belt ground, cells -1,14 -2,13 -2,14, height 3/3.5/4); 0_29.page0 (ground, cells 0,16, height 3.67). The gap is inside the belt (far ground ring) itself, between two of its pieces: belt (far ground ring) at home-map cell -2,14 (belt ground, triangle 5884) and belt (far ground ring) at home-map cell -2,13 (belt ground, triangle 6644). Their nearest open edges are 0.500 tiles apart (256/512 tile; height difference -0.500), at [-1.0, 3.5, 14.5] and [-1.0, 3.0, 14.5] (home-map cells x, height, z); across the line of sight through the hole the opening",
+"crop_1080": "/home/claude/qa/geom/crops/b05_Route114_05_hole_74_43.png"
+},
+{
+"shot": "Route115_02",
+"kind": "hole",
+"box_1080": [
+947,
+49,
+949,
+53
+],
+"px_1080": 6,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 10 of the 15 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by belt (belt ground, cells 16,-1 16,-3 16,-4 16,1, height 1/2/5.33). The gap is inside the belt (far ground ring) itself, between two of its pieces: belt (far ground ring) at home-map cell 16,-1 (belt ground, triangle 7238) and belt (far ground ring) at home-map cell 16,1 (belt ground, triangle 7265). Their nearest open edges are 0.022 tiles apart (11/512 tile; height difference -0.002), at [16.145, 2.0, -1.834] and [16.166, 1.998, -1.835] (home-map cells x, height, z); across the line of sight through the hole the opening is 1.030 tiles (16.5 texture ",
+"crop_1080": "/home/claude/qa/geom/crops/b05_Route115_02_hole_947_49.png",
+"at_1440": {
+"empty_samples": 24,
+"samples": 45,
+"belt": true,
+"belt_from": "1080 (same camera and places)",
+"picture_kept": false
+}
+},
+{
+"shot": "Route115_02",
+"kind": "hole",
+"box_1080": [
+947,
+67,
+948,
+68
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by belt (belt ground, cells 16,-2 16,-3, height 1). The gap is inside the belt (far ground ring) itself, between two of its pieces: belt (far ground ring) at home-map cell 16,-3 (belt ground, triangle 6976) and belt (far ground ring) at home-map cell 16,-3 (belt ground, triangle 7206). Their open edges touch at one corner ([16.0, 1.0, -3.0], home-map cells x, height, z) and open out from it: a wedge-shaped opening; across the line of sight through the hole the opening is 0.017 tiles (0.3 texture pixels).",
+"crop_1080": "/home/claude/qa/geom/crops/b05_Route115_02_hole_947_67.png"
+}
+],
+"matched": [
+{
+"shot": "Route114_03",
+"kind": "hole",
+"box": [
+2431,
+961,
+2486,
+1018
+],
+"px": 1258,
+"px_1080": [
+771
+]
+},
+{
+"shot": "Route114_05",
+"kind": "hole",
+"box": [
+2149,
+434,
+2178,
+447
+],
+"px": 186,
+"px_1080": [
+117
+]
+},
+{
+"shot": "Route115_00",
+"kind": "hole",
+"box": [
+1307,
+341,
+1312,
+351
+],
+"px": 23,
+"px_1080": [
+14,
+2,
+1
+]
+},
+{
+"shot": "Route115_00",
+"kind": "hole",
+"box": [
+1320,
+363,
+1323,
+368
+],
+"px": 8,
+"px_1080": [
+2,
+2,
+1
+]
+},
+{
+"shot": "Route115_00",
+"kind": "hole",
+"box": [
+1312,
+354,
+1314,
+358
+],
+"px": 8,
+"px_1080": [
+14,
+2,
+2,
+1
+]
+},
+{
+"shot": "Route115_00",
+"kind": "hole",
+"box": [
+1318,
+356,
+1319,
+359
+],
+"px": 3,
+"px_1080": [
+14,
+2,
+2,
+1
+]
+}
+],
+"notes": [],
+"scale": 1.3333333333333333
+}

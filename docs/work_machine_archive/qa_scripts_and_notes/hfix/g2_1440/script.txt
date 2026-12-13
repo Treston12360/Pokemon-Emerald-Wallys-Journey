@@ -1,0 +1,39 @@
+wait 200
+press A 3
+wait 120
+press A 3
+wait 120
+press A 3
+wait 200
+press A 3
+wait 300
+press A 3
+wait 560
+warp 0 31 49 9
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/Route116.png
+fxkey 7
+wait 8
+winshot shots/Route116.gap.png
+fxkey 7
+wait 4
+qastill 0
+wait 10
+warp 26 13 17 19
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/SafariZone_Southeast.png
+fxkey 7
+wait 8
+winshot shots/SafariZone_Southeast.gap.png
+fxkey 7
+wait 4
+qastill 0
+wait 10
+wait 60
+quit

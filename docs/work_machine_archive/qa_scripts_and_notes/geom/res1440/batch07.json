@@ -1,0 +1,73 @@
+{
+"batch": 7,
+"version_1080": [
+2
+],
+"pictures_1440": 36,
+"pictures_1080": 36,
+"only_1440": [],
+"only_1080": [],
+"new": [],
+"gone": [
+{
+"shot": "Route120_04",
+"kind": "hole",
+"box_1080": [
+112,
+650,
+117,
+655
+],
+"px_1080": 14,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 30 of the 36 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 0_35.trees (tree card, cells 1,49 2,50, height 11.41/11.92); belt (belt ground, cells -1,45, height 9.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b07_Route120_04_hole_112_650.png",
+"at_1440": {
+"empty_samples": 94,
+"samples": 121,
+"belt": true,
+"belt_from": "1080 (same camera and places)",
+"picture_kept": false
+}
+},
+{
+"shot": "Route120_05",
+"kind": "hole",
+"box_1080": [
+1880,
+196,
+1885,
+198
+],
+"px_1080": 10,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 12 of the 18 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by belt (belt ground, cells 48,30 49,29 49,30, height 8.67/9).",
+"crop_1080": "/home/claude/qa/geom/crops/b07_Route120_05_hole_1880_196.png",
+"at_1440": {
+"empty_samples": 33,
+"samples": 55,
+"belt": true,
+"belt_from": "1080 (same camera and places)",
+"picture_kept": false
+}
+}
+],
+"matched": [
+{
+"shot": "Route120_11",
+"kind": "hole",
+"box": [
+2331,
+642,
+2348,
+658
+],
+"px": 145,
+"px_1080": [
+96
+]
+}
+],
+"notes": [],
+"scale": 1.3333333333333333
+}

@@ -1,0 +1,4 @@
+warp 26 9 16 20
+waitfor free 1500
+wait 400
+quit

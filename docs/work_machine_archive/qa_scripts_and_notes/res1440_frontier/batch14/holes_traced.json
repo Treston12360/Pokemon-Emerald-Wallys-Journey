@@ -1,0 +1,58 @@
+{
+"BattleFrontier_BattleArenaCorridor_00": [
+{
+"hole": [
+1,
+1289,
+724,
+1290,
+725
+],
+"near": [
+[
+"belt",
+4,
+3,
+0.0
+]
+],
+"belt_saved": true
+},
+{
+"hole": [
+1,
+1259,
+636,
+1260,
+637
+],
+"near": [
+[
+"belt",
+4,
+2,
+0.0
+]
+],
+"belt_saved": true
+},
+{
+"hole": [
+1,
+1254,
+687,
+1255,
+688
+],
+"near": [
+[
+"belt",
+4,
+2,
+5.5
+]
+],
+"belt_saved": true
+}
+]
+}

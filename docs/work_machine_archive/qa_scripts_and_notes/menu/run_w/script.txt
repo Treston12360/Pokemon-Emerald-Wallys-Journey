@@ -1,0 +1,20 @@
+wait 200
+press A 3
+wait 120
+press A 3
+wait 120
+press A 3
+wait 200
+press A 3
+wait 300
+press A 3
+wait 560
+wait 30
+winshot shots/a.png
+press A 4
+wait 30
+press START 4
+wait 30
+winshot shots/b_menu.png
+wait 60
+quit

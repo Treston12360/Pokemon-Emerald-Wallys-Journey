@@ -1,0 +1,19 @@
+{
+"BattleFrontier_BattlePikeRoomFinal_00": {
+"magenta": 1063637,
+"edge_magenta": 1063633,
+"holes": [],
+"hole_count": 0,
+"hole_px": 0,
+"edge_areas": [
+[
+1063633,
+0,
+0,
+1920,
+1080
+]
+],
+"version": 3
+}
+}

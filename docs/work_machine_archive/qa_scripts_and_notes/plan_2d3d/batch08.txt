@@ -1,0 +1,495 @@
+warp 24 78 14 15
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/SkyPillar_Outside_game.png
+mvp shots/SkyPillar_Outside_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/SkyPillar_Outside_east.png
+mvp shots/SkyPillar_Outside_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/SkyPillar_Outside_north.png
+mvp shots/SkyPillar_Outside_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/SkyPillar_Outside_west.png
+mvp shots/SkyPillar_Outside_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/SkyPillar_Outside_low.png
+mvp shots/SkyPillar_Outside_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 24 79 7 4
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/SkyPillar_1F_game.png
+mvp shots/SkyPillar_1F_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/SkyPillar_1F_east.png
+mvp shots/SkyPillar_1F_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/SkyPillar_1F_north.png
+mvp shots/SkyPillar_1F_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/SkyPillar_1F_west.png
+mvp shots/SkyPillar_1F_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/SkyPillar_1F_low.png
+mvp shots/SkyPillar_1F_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 24 80 7 4
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/SkyPillar_2F_game.png
+mvp shots/SkyPillar_2F_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/SkyPillar_2F_east.png
+mvp shots/SkyPillar_2F_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/SkyPillar_2F_north.png
+mvp shots/SkyPillar_2F_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/SkyPillar_2F_west.png
+mvp shots/SkyPillar_2F_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/SkyPillar_2F_low.png
+mvp shots/SkyPillar_2F_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 24 81 7 4
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/SkyPillar_3F_game.png
+mvp shots/SkyPillar_3F_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/SkyPillar_3F_east.png
+mvp shots/SkyPillar_3F_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/SkyPillar_3F_north.png
+mvp shots/SkyPillar_3F_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/SkyPillar_3F_west.png
+mvp shots/SkyPillar_3F_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/SkyPillar_3F_low.png
+mvp shots/SkyPillar_3F_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 24 82 7 4
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/SkyPillar_4F_game.png
+mvp shots/SkyPillar_4F_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/SkyPillar_4F_east.png
+mvp shots/SkyPillar_4F_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/SkyPillar_4F_north.png
+mvp shots/SkyPillar_4F_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/SkyPillar_4F_west.png
+mvp shots/SkyPillar_4F_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/SkyPillar_4F_low.png
+mvp shots/SkyPillar_4F_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 24 83 9 22
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/ShoalCave_LowTideIceRoom_game.png
+mvp shots/ShoalCave_LowTideIceRoom_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/ShoalCave_LowTideIceRoom_east.png
+mvp shots/ShoalCave_LowTideIceRoom_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/ShoalCave_LowTideIceRoom_north.png
+mvp shots/ShoalCave_LowTideIceRoom_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/ShoalCave_LowTideIceRoom_west.png
+mvp shots/ShoalCave_LowTideIceRoom_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/ShoalCave_LowTideIceRoom_low.png
+mvp shots/ShoalCave_LowTideIceRoom_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 24 84 7 3
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/SkyPillar_5F_game.png
+mvp shots/SkyPillar_5F_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/SkyPillar_5F_east.png
+mvp shots/SkyPillar_5F_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/SkyPillar_5F_north.png
+mvp shots/SkyPillar_5F_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/SkyPillar_5F_west.png
+mvp shots/SkyPillar_5F_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/SkyPillar_5F_low.png
+mvp shots/SkyPillar_5F_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 24 85 13 16
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/SkyPillar_Top_game.png
+mvp shots/SkyPillar_Top_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/SkyPillar_Top_east.png
+mvp shots/SkyPillar_Top_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/SkyPillar_Top_north.png
+mvp shots/SkyPillar_Top_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/SkyPillar_Top_west.png
+mvp shots/SkyPillar_Top_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/SkyPillar_Top_low.png
+mvp shots/SkyPillar_Top_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 24 86 20 21
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/MagmaHideout_1F_game.png
+mvp shots/MagmaHideout_1F_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/MagmaHideout_1F_east.png
+mvp shots/MagmaHideout_1F_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/MagmaHideout_1F_north.png
+mvp shots/MagmaHideout_1F_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/MagmaHideout_1F_west.png
+mvp shots/MagmaHideout_1F_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/MagmaHideout_1F_low.png
+mvp shots/MagmaHideout_1F_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 24 87 17 19
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/MagmaHideout_2F_1R_game.png
+mvp shots/MagmaHideout_2F_1R_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/MagmaHideout_2F_1R_east.png
+mvp shots/MagmaHideout_2F_1R_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/MagmaHideout_2F_1R_north.png
+mvp shots/MagmaHideout_2F_1R_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/MagmaHideout_2F_1R_west.png
+mvp shots/MagmaHideout_2F_1R_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/MagmaHideout_2F_1R_low.png
+mvp shots/MagmaHideout_2F_1R_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 24 88 33 18
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/MagmaHideout_2F_2R_game.png
+mvp shots/MagmaHideout_2F_2R_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/MagmaHideout_2F_2R_east.png
+mvp shots/MagmaHideout_2F_2R_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/MagmaHideout_2F_2R_north.png
+mvp shots/MagmaHideout_2F_2R_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/MagmaHideout_2F_2R_west.png
+mvp shots/MagmaHideout_2F_2R_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/MagmaHideout_2F_2R_low.png
+mvp shots/MagmaHideout_2F_2R_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 24 89 14 6
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/MagmaHideout_3F_1R_game.png
+mvp shots/MagmaHideout_3F_1R_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/MagmaHideout_3F_1R_east.png
+mvp shots/MagmaHideout_3F_1R_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/MagmaHideout_3F_1R_north.png
+mvp shots/MagmaHideout_3F_1R_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/MagmaHideout_3F_1R_west.png
+mvp shots/MagmaHideout_3F_1R_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/MagmaHideout_3F_1R_low.png
+mvp shots/MagmaHideout_3F_1R_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 24 90 10 9
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/MagmaHideout_3F_2R_game.png
+mvp shots/MagmaHideout_3F_2R_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/MagmaHideout_3F_2R_east.png
+mvp shots/MagmaHideout_3F_2R_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/MagmaHideout_3F_2R_north.png
+mvp shots/MagmaHideout_3F_2R_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/MagmaHideout_3F_2R_west.png
+mvp shots/MagmaHideout_3F_2R_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/MagmaHideout_3F_2R_low.png
+mvp shots/MagmaHideout_3F_2R_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 24 91 43 20
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/MagmaHideout_4F_game.png
+mvp shots/MagmaHideout_4F_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/MagmaHideout_4F_east.png
+mvp shots/MagmaHideout_4F_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/MagmaHideout_4F_north.png
+mvp shots/MagmaHideout_4F_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/MagmaHideout_4F_west.png
+mvp shots/MagmaHideout_4F_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/MagmaHideout_4F_low.png
+mvp shots/MagmaHideout_4F_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 24 92 17 16
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/MagmaHideout_3F_3R_game.png
+mvp shots/MagmaHideout_3F_3R_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/MagmaHideout_3F_3R_east.png
+mvp shots/MagmaHideout_3F_3R_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/MagmaHideout_3F_3R_north.png
+mvp shots/MagmaHideout_3F_3R_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/MagmaHideout_3F_3R_west.png
+mvp shots/MagmaHideout_3F_3R_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/MagmaHideout_3F_3R_low.png
+mvp shots/MagmaHideout_3F_3R_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10

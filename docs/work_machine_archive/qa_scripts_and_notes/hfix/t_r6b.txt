@@ -1,0 +1,44 @@
+warp 26 13 17 19
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/SafariZone_Southeast_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 24 11 32 22
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/PetalburgWoods_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 0 6 39 19
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/MossdeepCity_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10
+warp 24 54 11 11
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/AbandonedShip_Deck_game.png
+wait 30
+fxkey 5
+qastill 0
+wait 10

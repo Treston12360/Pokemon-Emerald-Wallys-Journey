@@ -1,0 +1,54 @@
+{
+"batch": 13,
+"home_maps": [
+"0_52",
+"0_53",
+"0_54"
+],
+"home_names": {
+"0_52": "Underwater_Route127",
+"0_53": "Underwater_Route128",
+"0_54": "Underwater_Route129"
+},
+"findings": [],
+"counts": {},
+"vis_counts": {},
+"holes": [],
+"unrated": [],
+"seams": [
+{
+"maps": [
+"0_51",
+"0_52"
+],
+"names": [
+"Underwater_Route126",
+"Underwater_Route127"
+],
+"border": "x=0 from 0 to 80",
+"length": 80,
+"steps_open": 0,
+"steps_closed_by_wall": 0,
+"max_step": 0.0,
+"coplanar_overlaps": 0
+},
+{
+"maps": [
+"0_52",
+"0_53"
+],
+"names": [
+"Underwater_Route127",
+"Underwater_Route128"
+],
+"border": "z=80 from 0 to 80",
+"length": 80,
+"steps_open": 0,
+"steps_closed_by_wall": 0,
+"max_step": 0.0,
+"coplanar_overlaps": 0
+}
+],
+"notes": [],
+"seconds": 2.1
+}

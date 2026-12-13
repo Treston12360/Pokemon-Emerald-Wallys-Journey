@@ -1,0 +1,275 @@
+{
+"batch": 16,
+"home_maps": [
+"26_31"
+],
+"home_names": {
+"26_31": "BattleFrontier_BattleFactoryLobby"
+},
+"findings": [
+{
+"map": "26_31",
+"map_name": "BattleFrontier_BattleFactoryLobby",
+"check": "coplanar",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 0.0,
+"y": 1.0561,
+"z": 6.3862,
+"pos": "0.00, 6.39 (height 1.06)",
+"size": 0.2189,
+"size_text": "0.219 sq. tiles, same plane",
+"score": 24.98,
+"visible": 0.2,
+"text": "Map tile about 0, 5 (x, row; drawn at x 0.00, z 6.39, height 1.06). Two triangles in exactly the same plane overlap by 0.219 sq. tiles (models and models) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. Covered from 4 of 5 usual camera angles. 8 findings of this kind in a group here (x 0.0-0.0, z 6.2-6.5); this is the most visible one.",
+"tri": 48,
+"group_count": 8,
+"partner_map": "26_31",
+"partner_layer": "models",
+"partner_tri": 193,
+"separation": 0.0
+},
+{
+"map": "26_31",
+"map_name": "BattleFrontier_BattleFactoryLobby",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 19.0,
+"y": -0.0674,
+"z": 5.4639,
+"pos": "19.00, 5.46 (height -0.07)",
+"size": 0.0098,
+"size_text": "0.0098 gap x 0.93 long",
+"score": 14.25,
+"visible": 0.2,
+"text": "Map tile about 19, 5 (x, row; drawn at x 19.00, z 5.46, height -0.07). Gap of 0.0098 tiles between page0 and models, along 0.93 tiles: the two surfaces meet but their edges are not joined, so a line of background 2.0 px wide at 4K (1.0 at 1080p) at normal zoom. Covered from 4 of 5 usual camera angles. Through the gap one sees the other surface itself (it goes on behind the edge, 0.008 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 7 findings of this kind in a group here (x 19.0-19.0, z 5.5-11.0); this is the most visible one.",
+"tri": 576,
+"group_count": 7,
+"partner_map": "26_31",
+"partner_layer": "models",
+"partner_tri": 320,
+"behind": {
+"distance": 0.008,
+"map": "26_31",
+"layer": "page0",
+"tri": 576,
+"is_partner": true
+}
+},
+{
+"map": "26_31",
+"map_name": "BattleFrontier_BattleFactoryLobby",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 0.0,
+"y": -0.0674,
+"z": 5.4639,
+"pos": "0.00, 5.46 (height -0.07)",
+"size": 0.0098,
+"size_text": "0.0098 gap x 0.93 long",
+"score": 14.25,
+"visible": 0.2,
+"text": "Map tile about 0, 5 (x, row; drawn at x 0.00, z 5.46, height -0.07). Gap of 0.0098 tiles between page0 and models, along 0.93 tiles: the two surfaces meet but their edges are not joined, so a line of background 2.0 px wide at 4K (1.0 at 1080p) at normal zoom. Covered from 4 of 5 usual camera angles. Through the gap one sees the other surface itself (it goes on behind the edge, 0.008 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 7 findings of this kind in a group here (x 0.0-0.0, z 5.5-11.5); this is the most visible one.",
+"tri": 161,
+"group_count": 7,
+"partner_map": "26_31",
+"partner_layer": "models",
+"partner_tri": 198,
+"behind": {
+"distance": 0.008,
+"map": "26_31",
+"layer": "page0",
+"tri": 161,
+"is_partner": true
+}
+},
+{
+"map": "26_31",
+"map_name": "BattleFrontier_BattleFactoryLobby",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 17.0,
+"y": 0.5625,
+"z": 8.0,
+"pos": "17.00, 8.00 (height 0.56)",
+"size": 1.1875,
+"size_text": "1.19 long",
+"score": 8.48,
+"visible": 1.0,
+"text": "Map tile about 17, 7 (x, row; drawn at x 17.00, z 8.00, height 0.56). T-junction between models and models along 1.19 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 0.82 tiles further from the camera, is other models geometry (BattleFrontier_BattleFactoryLobby), so the line shows that surface rather than the sky/void. 12 findings of this kind in a group here (x 14.0-17.0, z 7.4-8.0); this is the most visible one.",
+"tri": 302,
+"group_count": 12,
+"partner_map": "26_31",
+"partner_layer": "models",
+"partner_tri": 311,
+"behind": {
+"distance": 0.816,
+"map": "26_31",
+"layer": "models",
+"tri": 305
+}
+},
+{
+"map": "26_31",
+"map_name": "BattleFrontier_BattleFactoryLobby",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 16.0,
+"y": 0.5,
+"z": 12.0,
+"pos": "16.00, 12.00 (height 0.50)",
+"size": 1.0625,
+"size_text": "1.06 long",
+"score": 8.48,
+"visible": 1.0,
+"text": "Map tile about 16, 11 (x, row; drawn at x 16.00, z 12.00, height 0.50). T-junction between models and models along 1.06 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 0.75 tiles further from the camera, is other models geometry (BattleFrontier_BattleFactoryLobby), so the line shows that surface rather than the sky/void. 33 findings of this kind in a group here (x 15.0-18.0, z 10.2-12.0); this is the most visible one.",
+"tri": 382,
+"group_count": 33,
+"partner_map": "26_31",
+"partner_layer": "models",
+"partner_tri": 407,
+"behind": {
+"distance": 0.754,
+"map": "26_31",
+"layer": "models",
+"tri": 412
+}
+},
+{
+"map": "26_31",
+"map_name": "BattleFrontier_BattleFactoryLobby",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 2.0,
+"y": 0.5625,
+"z": 8.0,
+"pos": "2.00, 8.00 (height 0.56)",
+"size": 1.1875,
+"size_text": "1.19 long",
+"score": 8.48,
+"visible": 1.0,
+"text": "Map tile about 2, 7 (x, row; drawn at x 2.00, z 8.00, height 0.56). T-junction between models and models along 1.19 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 0.82 tiles further from the camera, is other models geometry (BattleFrontier_BattleFactoryLobby), so the line shows that surface rather than the sky/void. 35 findings of this kind in a group here (x 0.0-5.0, z 5.0-8.0); this is the most visible one.",
+"tri": 105,
+"group_count": 35,
+"partner_map": "26_31",
+"partner_layer": "models",
+"partner_tri": 108,
+"behind": {
+"distance": 0.816,
+"map": "26_31",
+"layer": "models",
+"tri": 106
+}
+},
+{
+"map": "26_31",
+"map_name": "BattleFrontier_BattleFactoryLobby",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 0.25,
+"y": 0.0312,
+"z": 9.0312,
+"pos": "0.25, 9.03 (height 0.03)",
+"size": 0.5,
+"size_text": "0.50 long",
+"score": 4.07,
+"visible": 0.8,
+"text": "Map tile about 0, 9 (x, row; drawn at x 0.25, z 9.03, height 0.03). T-junction between models and models along 0.50 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 1 of 5 usual camera angles. Behind the gap, 0.05 tiles further from the camera, is other page0 geometry (BattleFrontier_BattleFactoryLobby), so the line shows that surface rather than the sky/void. 4 findings of this kind in a group here (x 0.2-0.2, z 8.0-11.0); this is the most visible one.",
+"tri": 206,
+"group_count": 4,
+"partner_map": "26_31",
+"partner_layer": "models",
+"partner_tri": 205,
+"behind": {
+"distance": 0.049,
+"map": "26_31",
+"layer": "page0",
+"tri": 625
+}
+},
+{
+"map": "26_31",
+"map_name": "BattleFrontier_BattleFactoryLobby",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 19.0,
+"y": -0.0312,
+"z": 5.0,
+"pos": "19.00, 5.00 (height -0.03)",
+"size": 5.0625,
+"size_text": "5.06 long",
+"score": 2.8,
+"visible": 0.2,
+"text": "Map tile about 19, 5 (x, row; drawn at x 19.00, z 5.00, height -0.03). T-junction between models and models along 5.06 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 4 of 5 usual camera angles. Behind the gap, 0.06 tiles further from the camera, is other page0 geometry (BattleFrontier_BattleFactoryLobby), so the line shows that surface rather than the sky/void.",
+"tri": 170,
+"group_count": 1,
+"partner_map": "26_31",
+"partner_layer": "models",
+"partner_tri": 321,
+"behind": {
+"distance": 0.064,
+"map": "26_31",
+"layer": "page0",
+"tri": 576
+}
+}
+],
+"counts": {
+"26_31": {
+"coplanar": {
+"CONFIRMED": 35,
+"SUSPECTED": 0,
+"INFO": 1
+},
+"crack": {
+"CONFIRMED": 21,
+"SUSPECTED": 0,
+"INFO": 0
+},
+"t_junction": {
+"CONFIRMED": 87,
+"SUSPECTED": 0,
+"INFO": 0
+}
+}
+},
+"vis_counts": {
+"26_31": {
+"CONFIRMED": 3,
+"SUSPECTED": 0,
+"T_JUNCTION": 5
+}
+},
+"holes": [
+{
+"shot": "BattleFrontier_BattleFactoryLobby_00",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+1080
+],
+"gap_px": 811211,
+"home": "26_31",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (811211 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+}
+],
+"unrated": [],
+"seams": [],
+"notes": [],
+"seconds": 0.3
+}

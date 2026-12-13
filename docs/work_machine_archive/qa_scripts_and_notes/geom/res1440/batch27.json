@@ -1,0 +1,8576 @@
+{
+"batch": 27,
+"version_1080": [
+3
+],
+"pictures_1440": 40,
+"pictures_1080": 40,
+"only_1440": [],
+"only_1080": [],
+"new": [
+{
+"shot": "MauvilleCity_Gym_00",
+"kind": "hole",
+"box": [
+1690,
+690,
+1691,
+691
+],
+"gap_px": 1,
+"home": "10_0",
+"samples": [
+{
+"box": [
+1690,
+690,
+1691,
+691
+],
+"samples_per_px": 1,
+"empty_samples": 3,
+"empty_pixels": 3,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 106,
+"centre_px": [
+1697.5,
+684.5
+],
+"border": [
+{
+"source": "10_0.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"9,3"
+],
+"heights": [
+1.5
+]
+}
+],
+"gap": null,
+"los_point_home": [
+10.086,
+1.525,
+7.211
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 3 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 10_0.models (model, cells 9,3, height 1.5).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_MauvilleCity_Gym_00_hole_1690_690.png",
+"batch": 27,
+"at_1080": {
+"px": 1273.1,
+"py": 513.4,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1266,
+516,
+1270,
+520
+],
+"game": {
+"sub": 2,
+"empty_samples": 63,
+"samples": 100,
+"pixels_half_empty": 17
+},
+"fine": {
+"sub": 6,
+"empty_samples": 566,
+"samples": 900,
+"pixels_half_empty": 16
+}
+}
+},
+{
+"shot": "MauvilleCity_Gym_00",
+"kind": "hole",
+"box": [
+1680,
+644,
+1681,
+645
+],
+"gap_px": 1,
+"home": "10_0",
+"samples": [
+{
+"box": [
+1680,
+644,
+1681,
+645
+],
+"samples_per_px": 1,
+"empty_samples": 3,
+"empty_pixels": 3,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 106,
+"centre_px": [
+1687.5,
+638.5
+],
+"border": [
+{
+"source": "10_0.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"9,3"
+],
+"heights": [
+1.5
+]
+}
+],
+"gap": null,
+"los_point_home": [
+10.089,
+1.526,
+6.391
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 3 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 10_0.models (model, cells 9,3, height 1.5).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_MauvilleCity_Gym_00_hole_1680_644.png",
+"batch": 27,
+"at_1080": {
+"px": 1265.7,
+"py": 478.9,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1259,
+482,
+1262,
+485
+],
+"game": {
+"sub": 2,
+"empty_samples": 43,
+"samples": 64,
+"pixels_half_empty": 12
+},
+"fine": {
+"sub": 6,
+"empty_samples": 380,
+"samples": 576,
+"pixels_half_empty": 11
+}
+}
+},
+{
+"shot": "PacifidlogTown_House2_00",
+"kind": "hole",
+"box": [
+1774,
+556,
+1775,
+557
+],
+"gap_px": 1,
+"home": "7_3",
+"samples": [
+{
+"box": [
+1774,
+556,
+1775,
+557
+],
+"samples_per_px": 1,
+"empty_samples": 3,
+"empty_pixels": 3,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 106,
+"centre_px": [
+1781.5,
+550.5
+],
+"border": [
+{
+"source": "7_3.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"10,2",
+"10,3"
+],
+"heights": [
+0.67,
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+10.071,
+2.027,
+3.012
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 3 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 7_3.models (model, cells 10,2 10,3, height 0.67/1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PacifidlogTown_House2_00_hole_1774_556.png",
+"batch": 27,
+"at_1080": {
+"px": 1336.1,
+"py": 412.9,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1329,
+416,
+1333,
+419
+],
+"game": {
+"sub": 2,
+"empty_samples": 49,
+"samples": 80,
+"pixels_half_empty": 13
+},
+"fine": {
+"sub": 6,
+"empty_samples": 443,
+"samples": 720,
+"pixels_half_empty": 13
+}
+}
+},
+{
+"shot": "PacifidlogTown_House2_00",
+"kind": "hole",
+"box": [
+1770,
+542,
+1771,
+543
+],
+"gap_px": 1,
+"home": "7_3",
+"samples": [
+{
+"box": [
+1770,
+542,
+1771,
+543
+],
+"samples_per_px": 1,
+"empty_samples": 3,
+"empty_pixels": 3,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 104,
+"centre_px": [
+1777.5,
+536.5
+],
+"border": [
+{
+"source": "7_3.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"10,2"
+],
+"heights": [
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+10.071,
+2.027,
+2.792
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 3 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 7_3.models (model, cells 10,2, height 1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PacifidlogTown_House2_00_hole_1770_542.png",
+"batch": 27,
+"at_1080": {
+"px": 1333.1,
+"py": 402.3,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1326,
+405,
+1330,
+409
+],
+"game": {
+"sub": 2,
+"empty_samples": 61,
+"samples": 100,
+"pixels_half_empty": 17
+},
+"fine": {
+"sub": 6,
+"empty_samples": 547,
+"samples": 900,
+"pixels_half_empty": 15
+}
+}
+},
+{
+"shot": "PacifidlogTown_House3_00",
+"kind": "hole",
+"box": [
+1774,
+556,
+1775,
+557
+],
+"gap_px": 1,
+"home": "7_4",
+"samples": [
+{
+"box": [
+1774,
+556,
+1775,
+557
+],
+"samples_per_px": 1,
+"empty_samples": 3,
+"empty_pixels": 3,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 106,
+"centre_px": [
+1781.5,
+550.5
+],
+"border": [
+{
+"source": "7_4.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"10,2",
+"10,3"
+],
+"heights": [
+0.67,
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+10.071,
+2.027,
+3.012
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 3 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 7_4.models (model, cells 10,2 10,3, height 0.67/1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PacifidlogTown_House3_00_hole_1774_556.png",
+"batch": 27,
+"at_1080": {
+"px": 1336.1,
+"py": 412.9,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1329,
+416,
+1333,
+419
+],
+"game": {
+"sub": 2,
+"empty_samples": 49,
+"samples": 80,
+"pixels_half_empty": 13
+},
+"fine": {
+"sub": 6,
+"empty_samples": 443,
+"samples": 720,
+"pixels_half_empty": 13
+}
+}
+},
+{
+"shot": "PacifidlogTown_House3_00",
+"kind": "hole",
+"box": [
+1770,
+542,
+1771,
+543
+],
+"gap_px": 1,
+"home": "7_4",
+"samples": [
+{
+"box": [
+1770,
+542,
+1771,
+543
+],
+"samples_per_px": 1,
+"empty_samples": 3,
+"empty_pixels": 3,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 104,
+"centre_px": [
+1777.5,
+536.5
+],
+"border": [
+{
+"source": "7_4.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"10,2"
+],
+"heights": [
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+10.071,
+2.027,
+2.792
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 3 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 7_4.models (model, cells 10,2, height 1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PacifidlogTown_House3_00_hole_1770_542.png",
+"batch": 27,
+"at_1080": {
+"px": 1333.1,
+"py": 402.3,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1326,
+405,
+1330,
+409
+],
+"game": {
+"sub": 2,
+"empty_samples": 61,
+"samples": 100,
+"pixels_half_empty": 17
+},
+"fine": {
+"sub": 6,
+"empty_samples": 547,
+"samples": 900,
+"pixels_half_empty": 15
+}
+}
+},
+{
+"shot": "PacifidlogTown_House4_00",
+"kind": "hole",
+"box": [
+1774,
+556,
+1775,
+557
+],
+"gap_px": 1,
+"home": "7_5",
+"samples": [
+{
+"box": [
+1774,
+556,
+1775,
+557
+],
+"samples_per_px": 1,
+"empty_samples": 3,
+"empty_pixels": 3,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 106,
+"centre_px": [
+1781.5,
+550.5
+],
+"border": [
+{
+"source": "7_5.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"10,2",
+"10,3"
+],
+"heights": [
+0.67,
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+10.071,
+2.027,
+3.012
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 3 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 7_5.models (model, cells 10,2 10,3, height 0.67/1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PacifidlogTown_House4_00_hole_1774_556.png",
+"batch": 27,
+"at_1080": {
+"px": 1336.1,
+"py": 412.9,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1329,
+416,
+1333,
+419
+],
+"game": {
+"sub": 2,
+"empty_samples": 49,
+"samples": 80,
+"pixels_half_empty": 13
+},
+"fine": {
+"sub": 6,
+"empty_samples": 443,
+"samples": 720,
+"pixels_half_empty": 13
+}
+}
+},
+{
+"shot": "PacifidlogTown_House4_00",
+"kind": "hole",
+"box": [
+1770,
+542,
+1771,
+543
+],
+"gap_px": 1,
+"home": "7_5",
+"samples": [
+{
+"box": [
+1770,
+542,
+1771,
+543
+],
+"samples_per_px": 1,
+"empty_samples": 3,
+"empty_pixels": 3,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 104,
+"centre_px": [
+1777.5,
+536.5
+],
+"border": [
+{
+"source": "7_5.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"10,2"
+],
+"heights": [
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+10.071,
+2.027,
+2.792
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 3 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 7_5.models (model, cells 10,2, height 1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PacifidlogTown_House4_00_hole_1770_542.png",
+"batch": 27,
+"at_1080": {
+"px": 1333.1,
+"py": 402.3,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1326,
+405,
+1330,
+409
+],
+"game": {
+"sub": 2,
+"empty_samples": 61,
+"samples": 100,
+"pixels_half_empty": 17
+},
+"fine": {
+"sub": 6,
+"empty_samples": 547,
+"samples": 900,
+"pixels_half_empty": 15
+}
+}
+},
+{
+"shot": "PacifidlogTown_House5_00",
+"kind": "hole",
+"box": [
+1774,
+556,
+1775,
+557
+],
+"gap_px": 1,
+"home": "7_6",
+"samples": [
+{
+"box": [
+1774,
+556,
+1775,
+557
+],
+"samples_per_px": 1,
+"empty_samples": 3,
+"empty_pixels": 3,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 106,
+"centre_px": [
+1781.5,
+550.5
+],
+"border": [
+{
+"source": "7_6.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"10,2",
+"10,3"
+],
+"heights": [
+0.67,
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+10.071,
+2.027,
+3.012
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 3 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 7_6.models (model, cells 10,2 10,3, height 0.67/1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PacifidlogTown_House5_00_hole_1774_556.png",
+"batch": 27,
+"at_1080": {
+"px": 1336.1,
+"py": 412.9,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1329,
+416,
+1333,
+419
+],
+"game": {
+"sub": 2,
+"empty_samples": 49,
+"samples": 80,
+"pixels_half_empty": 13
+},
+"fine": {
+"sub": 6,
+"empty_samples": 443,
+"samples": 720,
+"pixels_half_empty": 13
+}
+}
+},
+{
+"shot": "PacifidlogTown_House5_00",
+"kind": "hole",
+"box": [
+1770,
+542,
+1771,
+543
+],
+"gap_px": 1,
+"home": "7_6",
+"samples": [
+{
+"box": [
+1770,
+542,
+1771,
+543
+],
+"samples_per_px": 1,
+"empty_samples": 3,
+"empty_pixels": 3,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 104,
+"centre_px": [
+1777.5,
+536.5
+],
+"border": [
+{
+"source": "7_6.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"10,2"
+],
+"heights": [
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+10.071,
+2.027,
+2.792
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 3 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 7_6.models (model, cells 10,2, height 1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PacifidlogTown_House5_00_hole_1770_542.png",
+"batch": 27,
+"at_1080": {
+"px": 1333.1,
+"py": 402.3,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1326,
+405,
+1330,
+409
+],
+"game": {
+"sub": 2,
+"empty_samples": 61,
+"samples": 100,
+"pixels_half_empty": 17
+},
+"fine": {
+"sub": 6,
+"empty_samples": 547,
+"samples": 900,
+"pixels_half_empty": 15
+}
+}
+},
+{
+"shot": "PetalburgCity_Gym_00",
+"kind": "hole",
+"box": [
+1648,
+564,
+1649,
+566
+],
+"gap_px": 2,
+"home": "8_1",
+"samples": [
+{
+"box": [
+1648,
+564,
+1649,
+566
+],
+"samples_per_px": 1,
+"empty_samples": 5,
+"empty_pixels": 5,
+"box_pixels": 6,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 115,
+"centre_px": [
+1655.5,
+558.5
+],
+"border": [
+{
+"source": "8_1.models",
+"kind": "model",
+"samples": 36,
+"cells": [
+"9,6",
+"9,7"
+],
+"heights": [
+0.67,
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+9.099,
+2.028,
+6.339
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 5 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,6 9,7, height 0.67/1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PetalburgCity_Gym_00_hole_1648_564.png",
+"batch": 27,
+"at_1080": {
+"px": 1241.6,
+"py": 418.8,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1235,
+422,
+1238,
+426
+],
+"game": {
+"sub": 2,
+"empty_samples": 54,
+"samples": 80,
+"pixels_half_empty": 14
+},
+"fine": {
+"sub": 6,
+"empty_samples": 486,
+"samples": 720,
+"pixels_half_empty": 13
+}
+}
+},
+{
+"shot": "PetalburgCity_Gym_00",
+"kind": "hole",
+"box": [
+1650,
+749,
+1651,
+750
+],
+"gap_px": 1,
+"home": "8_1",
+"samples": [
+{
+"box": [
+1650,
+749,
+1651,
+750
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 110,
+"centre_px": [
+1657.5,
+756.5
+],
+"border": [
+{
+"source": "8_1.models",
+"kind": "model",
+"samples": 32,
+"cells": [
+"9,6",
+"9,7"
+],
+"heights": [
+0.67,
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+9.096,
+0.277,
+8.021
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,6 9,7, height 0.67/1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PetalburgCity_Gym_00_hole_1650_749.png",
+"batch": 27,
+"at_1080": {
+"px": 1243.1,
+"py": 567.4,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1236,
+560,
+1240,
+564
+],
+"game": {
+"sub": 2,
+"empty_samples": 67,
+"samples": 100,
+"pixels_half_empty": 18
+},
+"fine": {
+"sub": 6,
+"empty_samples": 613,
+"samples": 900,
+"pixels_half_empty": 17
+}
+}
+},
+{
+"shot": "PetalburgCity_Gym_00",
+"kind": "hole",
+"box": [
+1648,
+763,
+1649,
+764
+],
+"gap_px": 1,
+"home": "8_1",
+"samples": [
+{
+"box": [
+1648,
+763,
+1649,
+764
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 109,
+"centre_px": [
+1655.5,
+770.5
+],
+"border": [
+{
+"source": "8_1.models",
+"kind": "model",
+"samples": 17,
+"cells": [
+"9,6",
+"9,7"
+],
+"heights": [
+0.67,
+1.33
+]
+},
+{
+"source": "8_1.page0",
+"kind": "ground",
+"samples": 15,
+"cells": [
+"8,7"
+],
+"heights": [
+0.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+9.096,
+0.05,
+8.021
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,6 9,7, height 0.67/1.33); 8_1.page0 (ground, cells 8,7, height 0).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PetalburgCity_Gym_00_hole_1648_763.png",
+"batch": 27,
+"at_1080": {
+"px": 1241.6,
+"py": 577.9,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1235,
+571,
+1238,
+574
+],
+"game": {
+"sub": 2,
+"empty_samples": 46,
+"samples": 64,
+"pixels_half_empty": 12
+},
+"fine": {
+"sub": 6,
+"empty_samples": 412,
+"samples": 576,
+"pixels_half_empty": 12
+}
+}
+},
+{
+"shot": "PetalburgCity_Gym_00",
+"kind": "hole",
+"box": [
+1646,
+555,
+1647,
+556
+],
+"gap_px": 1,
+"home": "8_1",
+"samples": [
+{
+"box": [
+1646,
+555,
+1647,
+556
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 108,
+"centre_px": [
+1653.5,
+549.5
+],
+"border": [
+{
+"source": "8_1.models",
+"kind": "model",
+"samples": 33,
+"cells": [
+"9,5",
+"9,7"
+],
+"heights": [
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+9.098,
+2.027,
+6.151
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,5 9,7, height 1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PetalburgCity_Gym_00_hole_1646_555.png",
+"batch": 27,
+"at_1080": {
+"px": 1240.1,
+"py": 412.1,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1233,
+415,
+1237,
+418
+],
+"game": {
+"sub": 2,
+"empty_samples": 52,
+"samples": 80,
+"pixels_half_empty": 14
+},
+"fine": {
+"sub": 6,
+"empty_samples": 471,
+"samples": 720,
+"pixels_half_empty": 13
+}
+}
+},
+{
+"shot": "PetalburgCity_Gym_00",
+"kind": "hole",
+"box": [
+1638,
+517,
+1639,
+518
+],
+"gap_px": 1,
+"home": "8_1",
+"samples": [
+{
+"box": [
+1638,
+517,
+1639,
+518
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 107,
+"centre_px": [
+1645.5,
+511.5
+],
+"border": [
+{
+"source": "8_1.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"9,5"
+],
+"heights": [
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+9.099,
+2.028,
+5.335
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,5, height 1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PetalburgCity_Gym_00_hole_1638_517.png",
+"batch": 27,
+"at_1080": {
+"px": 1234.1,
+"py": 383.6,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1227,
+386,
+1231,
+390
+],
+"game": {
+"sub": 2,
+"empty_samples": 65,
+"samples": 100,
+"pixels_half_empty": 17
+},
+"fine": {
+"sub": 6,
+"empty_samples": 581,
+"samples": 900,
+"pixels_half_empty": 16
+}
+}
+},
+{
+"shot": "PetalburgCity_Gym_00",
+"kind": "hole",
+"box": [
+911,
+775,
+912,
+776
+],
+"gap_px": 1,
+"home": "8_1",
+"samples": [
+{
+"box": [
+911,
+775,
+912,
+776
+],
+"samples_per_px": 1,
+"empty_samples": 2,
+"empty_pixels": 2,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 94,
+"centre_px": [
+905.5,
+769.5
+],
+"border": [
+{
+"source": "8_1.models",
+"kind": "model",
+"samples": 28,
+"cells": [
+"0,7",
+"0,8"
+],
+"heights": [
+0.03,
+0.67
+]
+},
+{
+"source": "8_1.page0",
+"kind": "ground",
+"samples": 5,
+"cells": [
+"0,7"
+],
+"heights": [
+0.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+-0.083,
+0.064,
+8.018
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 0,7 0,8, height 0.03/0.67); 8_1.page0 (ground, cells 0,7, height 0).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PetalburgCity_Gym_00_hole_911_775.png",
+"batch": 27,
+"at_1080": {
+"px": 679.1,
+"py": 577.1,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+682,
+580,
+685,
+583
+],
+"game": {
+"sub": 2,
+"empty_samples": 28,
+"samples": 64,
+"pixels_half_empty": 8
+},
+"fine": {
+"sub": 6,
+"empty_samples": 254,
+"samples": 576,
+"pixels_half_empty": 7
+}
+}
+},
+{
+"shot": "PetalburgCity_Gym_00",
+"kind": "hole",
+"box": [
+907,
+796,
+908,
+797
+],
+"gap_px": 1,
+"home": "8_1",
+"samples": [
+{
+"box": [
+907,
+796,
+908,
+797
+],
+"samples_per_px": 1,
+"empty_samples": 2,
+"empty_pixels": 2,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 95,
+"centre_px": [
+901.5,
+790.5
+],
+"border": [
+{
+"source": "8_1.models",
+"kind": "model",
+"samples": 32,
+"cells": [
+"0,8"
+],
+"heights": [
+0.03
+]
+}
+],
+"gap": null,
+"los_point_home": [
+-0.085,
+0.052,
+8.391
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 0,8, height 0.03).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PetalburgCity_Gym_00_hole_907_796.png",
+"batch": 27,
+"at_1080": {
+"px": 676.1,
+"py": 592.9,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+679,
+596,
+682,
+599
+],
+"game": {
+"sub": 2,
+"empty_samples": 28,
+"samples": 64,
+"pixels_half_empty": 8
+},
+"fine": {
+"sub": 6,
+"empty_samples": 255,
+"samples": 576,
+"pixels_half_empty": 7
+}
+}
+},
+{
+"shot": "PetalburgCity_Gym_00",
+"kind": "hole",
+"box": [
+905,
+807,
+906,
+808
+],
+"gap_px": 1,
+"home": "8_1",
+"samples": [
+{
+"box": [
+905,
+807,
+906,
+808
+],
+"samples_per_px": 1,
+"empty_samples": 2,
+"empty_pixels": 2,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 94,
+"centre_px": [
+899.5,
+801.5
+],
+"border": [
+{
+"source": "8_1.models",
+"kind": "model",
+"samples": 33,
+"cells": [
+"0,8"
+],
+"heights": [
+0.03
+]
+}
+],
+"gap": null,
+"los_point_home": [
+-0.084,
+0.052,
+8.59
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 0,8, height 0.03).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PetalburgCity_Gym_00_hole_905_807.png",
+"batch": 27,
+"at_1080": {
+"px": 674.6,
+"py": 601.1,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+677,
+604,
+681,
+607
+],
+"game": {
+"sub": 2,
+"empty_samples": 36,
+"samples": 80,
+"pixels_half_empty": 10
+},
+"fine": {
+"sub": 6,
+"empty_samples": 327,
+"samples": 720,
+"pixels_half_empty": 9
+}
+}
+},
+{
+"shot": "PetalburgCity_Gym_01",
+"kind": "hole",
+"box": [
+1648,
+564,
+1649,
+566
+],
+"gap_px": 2,
+"home": "8_1",
+"samples": [
+{
+"box": [
+1648,
+564,
+1649,
+566
+],
+"samples_per_px": 1,
+"empty_samples": 5,
+"empty_pixels": 5,
+"box_pixels": 6,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 115,
+"centre_px": [
+1655.5,
+558.5
+],
+"border": [
+{
+"source": "8_1.models",
+"kind": "model",
+"samples": 36,
+"cells": [
+"9,19",
+"9,20"
+],
+"heights": [
+0.67,
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+9.099,
+2.028,
+19.339
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 5 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,19 9,20, height 0.67/1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PetalburgCity_Gym_01_hole_1648_564.png",
+"batch": 27,
+"at_1080": {
+"px": 1241.6,
+"py": 418.8,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1235,
+422,
+1238,
+426
+],
+"game": {
+"sub": 2,
+"empty_samples": 54,
+"samples": 80,
+"pixels_half_empty": 14
+},
+"fine": {
+"sub": 6,
+"empty_samples": 486,
+"samples": 720,
+"pixels_half_empty": 13
+}
+}
+},
+{
+"shot": "PetalburgCity_Gym_01",
+"kind": "hole",
+"box": [
+1650,
+749,
+1651,
+750
+],
+"gap_px": 1,
+"home": "8_1",
+"samples": [
+{
+"box": [
+1650,
+749,
+1651,
+750
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 110,
+"centre_px": [
+1657.5,
+756.5
+],
+"border": [
+{
+"source": "8_1.models",
+"kind": "model",
+"samples": 32,
+"cells": [
+"9,19",
+"9,20"
+],
+"heights": [
+0.67,
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+9.096,
+0.277,
+21.021
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,19 9,20, height 0.67/1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PetalburgCity_Gym_01_hole_1650_749.png",
+"batch": 27,
+"at_1080": {
+"px": 1243.1,
+"py": 567.4,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1236,
+560,
+1240,
+564
+],
+"game": {
+"sub": 2,
+"empty_samples": 67,
+"samples": 100,
+"pixels_half_empty": 18
+},
+"fine": {
+"sub": 6,
+"empty_samples": 613,
+"samples": 900,
+"pixels_half_empty": 17
+}
+}
+},
+{
+"shot": "PetalburgCity_Gym_01",
+"kind": "hole",
+"box": [
+1648,
+763,
+1649,
+764
+],
+"gap_px": 1,
+"home": "8_1",
+"samples": [
+{
+"box": [
+1648,
+763,
+1649,
+764
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 109,
+"centre_px": [
+1655.5,
+770.5
+],
+"border": [
+{
+"source": "8_1.models",
+"kind": "model",
+"samples": 17,
+"cells": [
+"9,19",
+"9,20"
+],
+"heights": [
+0.67,
+1.33
+]
+},
+{
+"source": "8_1.page0",
+"kind": "ground",
+"samples": 15,
+"cells": [
+"8,20"
+],
+"heights": [
+0.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+9.096,
+0.05,
+21.021
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,19 9,20, height 0.67/1.33); 8_1.page0 (ground, cells 8,20, height 0).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PetalburgCity_Gym_01_hole_1648_763.png",
+"batch": 27,
+"at_1080": {
+"px": 1241.6,
+"py": 577.9,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1235,
+571,
+1238,
+574
+],
+"game": {
+"sub": 2,
+"empty_samples": 46,
+"samples": 64,
+"pixels_half_empty": 12
+},
+"fine": {
+"sub": 6,
+"empty_samples": 412,
+"samples": 576,
+"pixels_half_empty": 12
+}
+}
+},
+{
+"shot": "PetalburgCity_Gym_01",
+"kind": "hole",
+"box": [
+1646,
+555,
+1647,
+556
+],
+"gap_px": 1,
+"home": "8_1",
+"samples": [
+{
+"box": [
+1646,
+555,
+1647,
+556
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 108,
+"centre_px": [
+1653.5,
+549.5
+],
+"border": [
+{
+"source": "8_1.models",
+"kind": "model",
+"samples": 33,
+"cells": [
+"9,18",
+"9,20"
+],
+"heights": [
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+9.098,
+2.027,
+19.151
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,18 9,20, height 1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PetalburgCity_Gym_01_hole_1646_555.png",
+"batch": 27,
+"at_1080": {
+"px": 1240.1,
+"py": 412.1,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1233,
+415,
+1237,
+418
+],
+"game": {
+"sub": 2,
+"empty_samples": 52,
+"samples": 80,
+"pixels_half_empty": 14
+},
+"fine": {
+"sub": 6,
+"empty_samples": 471,
+"samples": 720,
+"pixels_half_empty": 13
+}
+}
+},
+{
+"shot": "PetalburgCity_Gym_01",
+"kind": "hole",
+"box": [
+1638,
+517,
+1639,
+518
+],
+"gap_px": 1,
+"home": "8_1",
+"samples": [
+{
+"box": [
+1638,
+517,
+1639,
+518
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 107,
+"centre_px": [
+1645.5,
+511.5
+],
+"border": [
+{
+"source": "8_1.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"9,18"
+],
+"heights": [
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+9.099,
+2.028,
+18.335
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,18, height 1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PetalburgCity_Gym_01_hole_1638_517.png",
+"batch": 27,
+"at_1080": {
+"px": 1234.1,
+"py": 383.6,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1227,
+386,
+1231,
+390
+],
+"game": {
+"sub": 2,
+"empty_samples": 65,
+"samples": 100,
+"pixels_half_empty": 17
+},
+"fine": {
+"sub": 6,
+"empty_samples": 581,
+"samples": 900,
+"pixels_half_empty": 16
+}
+}
+},
+{
+"shot": "PetalburgCity_Gym_01",
+"kind": "hole",
+"box": [
+911,
+775,
+912,
+776
+],
+"gap_px": 1,
+"home": "8_1",
+"samples": [
+{
+"box": [
+911,
+775,
+912,
+776
+],
+"samples_per_px": 1,
+"empty_samples": 2,
+"empty_pixels": 2,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 94,
+"centre_px": [
+905.5,
+769.5
+],
+"border": [
+{
+"source": "8_1.models",
+"kind": "model",
+"samples": 28,
+"cells": [
+"0,20",
+"0,21"
+],
+"heights": [
+0.03,
+0.67
+]
+},
+{
+"source": "8_1.page0",
+"kind": "ground",
+"samples": 5,
+"cells": [
+"0,20"
+],
+"heights": [
+0.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+-0.083,
+0.064,
+21.018
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 0,20 0,21, height 0.03/0.67); 8_1.page0 (ground, cells 0,20, height 0).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PetalburgCity_Gym_01_hole_911_775.png",
+"batch": 27,
+"at_1080": {
+"px": 679.1,
+"py": 577.1,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+682,
+580,
+685,
+583
+],
+"game": {
+"sub": 2,
+"empty_samples": 28,
+"samples": 64,
+"pixels_half_empty": 8
+},
+"fine": {
+"sub": 6,
+"empty_samples": 254,
+"samples": 576,
+"pixels_half_empty": 7
+}
+}
+},
+{
+"shot": "PetalburgCity_Gym_01",
+"kind": "hole",
+"box": [
+907,
+796,
+908,
+797
+],
+"gap_px": 1,
+"home": "8_1",
+"samples": [
+{
+"box": [
+907,
+796,
+908,
+797
+],
+"samples_per_px": 1,
+"empty_samples": 2,
+"empty_pixels": 2,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 95,
+"centre_px": [
+901.5,
+790.5
+],
+"border": [
+{
+"source": "8_1.models",
+"kind": "model",
+"samples": 32,
+"cells": [
+"0,21"
+],
+"heights": [
+0.03
+]
+}
+],
+"gap": null,
+"los_point_home": [
+-0.085,
+0.052,
+21.391
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 0,21, height 0.03).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PetalburgCity_Gym_01_hole_907_796.png",
+"batch": 27,
+"at_1080": {
+"px": 676.1,
+"py": 592.9,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+679,
+596,
+682,
+599
+],
+"game": {
+"sub": 2,
+"empty_samples": 28,
+"samples": 64,
+"pixels_half_empty": 8
+},
+"fine": {
+"sub": 6,
+"empty_samples": 255,
+"samples": 576,
+"pixels_half_empty": 7
+}
+}
+},
+{
+"shot": "PetalburgCity_Gym_01",
+"kind": "hole",
+"box": [
+905,
+807,
+906,
+808
+],
+"gap_px": 1,
+"home": "8_1",
+"samples": [
+{
+"box": [
+905,
+807,
+906,
+808
+],
+"samples_per_px": 1,
+"empty_samples": 2,
+"empty_pixels": 2,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 94,
+"centre_px": [
+899.5,
+801.5
+],
+"border": [
+{
+"source": "8_1.models",
+"kind": "model",
+"samples": 33,
+"cells": [
+"0,21"
+],
+"heights": [
+0.03
+]
+}
+],
+"gap": null,
+"los_point_home": [
+-0.084,
+0.052,
+21.59
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 0,21, height 0.03).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PetalburgCity_Gym_01_hole_905_807.png",
+"batch": 27,
+"at_1080": {
+"px": 674.6,
+"py": 601.1,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+677,
+604,
+681,
+607
+],
+"game": {
+"sub": 2,
+"empty_samples": 36,
+"samples": 80,
+"pixels_half_empty": 10
+},
+"fine": {
+"sub": 6,
+"empty_samples": 327,
+"samples": 720,
+"pixels_half_empty": 9
+}
+}
+},
+{
+"shot": "PetalburgCity_Gym_02",
+"kind": "hole",
+"box": [
+1648,
+564,
+1649,
+566
+],
+"gap_px": 2,
+"home": "8_1",
+"samples": [
+{
+"box": [
+1648,
+564,
+1649,
+566
+],
+"samples_per_px": 1,
+"empty_samples": 5,
+"empty_pixels": 5,
+"box_pixels": 6,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 115,
+"centre_px": [
+1655.5,
+558.5
+],
+"border": [
+{
+"source": "8_1.models",
+"kind": "model",
+"samples": 36,
+"cells": [
+"9,32",
+"9,33"
+],
+"heights": [
+0.67,
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+9.099,
+2.028,
+32.339
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 5 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,32 9,33, height 0.67/1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PetalburgCity_Gym_02_hole_1648_564.png",
+"batch": 27,
+"at_1080": {
+"px": 1241.6,
+"py": 418.8,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1235,
+422,
+1238,
+426
+],
+"game": {
+"sub": 2,
+"empty_samples": 54,
+"samples": 80,
+"pixels_half_empty": 14
+},
+"fine": {
+"sub": 6,
+"empty_samples": 486,
+"samples": 720,
+"pixels_half_empty": 13
+}
+}
+},
+{
+"shot": "PetalburgCity_Gym_02",
+"kind": "hole",
+"box": [
+1650,
+749,
+1651,
+750
+],
+"gap_px": 1,
+"home": "8_1",
+"samples": [
+{
+"box": [
+1650,
+749,
+1651,
+750
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 110,
+"centre_px": [
+1657.5,
+756.5
+],
+"border": [
+{
+"source": "8_1.models",
+"kind": "model",
+"samples": 32,
+"cells": [
+"9,32",
+"9,33"
+],
+"heights": [
+0.67,
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+9.096,
+0.277,
+34.021
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,32 9,33, height 0.67/1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PetalburgCity_Gym_02_hole_1650_749.png",
+"batch": 27,
+"at_1080": {
+"px": 1243.1,
+"py": 567.4,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1236,
+560,
+1240,
+564
+],
+"game": {
+"sub": 2,
+"empty_samples": 67,
+"samples": 100,
+"pixels_half_empty": 18
+},
+"fine": {
+"sub": 6,
+"empty_samples": 613,
+"samples": 900,
+"pixels_half_empty": 17
+}
+}
+},
+{
+"shot": "PetalburgCity_Gym_02",
+"kind": "hole",
+"box": [
+1648,
+763,
+1649,
+764
+],
+"gap_px": 1,
+"home": "8_1",
+"samples": [
+{
+"box": [
+1648,
+763,
+1649,
+764
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 109,
+"centre_px": [
+1655.5,
+770.5
+],
+"border": [
+{
+"source": "8_1.models",
+"kind": "model",
+"samples": 17,
+"cells": [
+"9,32",
+"9,33"
+],
+"heights": [
+0.67,
+1.33
+]
+},
+{
+"source": "8_1.page0",
+"kind": "ground",
+"samples": 15,
+"cells": [
+"8,33"
+],
+"heights": [
+0.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+9.096,
+0.05,
+34.021
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,32 9,33, height 0.67/1.33); 8_1.page0 (ground, cells 8,33, height 0).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PetalburgCity_Gym_02_hole_1648_763.png",
+"batch": 27,
+"at_1080": {
+"px": 1241.6,
+"py": 577.9,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1235,
+571,
+1238,
+574
+],
+"game": {
+"sub": 2,
+"empty_samples": 46,
+"samples": 64,
+"pixels_half_empty": 12
+},
+"fine": {
+"sub": 6,
+"empty_samples": 412,
+"samples": 576,
+"pixels_half_empty": 12
+}
+}
+},
+{
+"shot": "PetalburgCity_Gym_02",
+"kind": "hole",
+"box": [
+1646,
+555,
+1647,
+556
+],
+"gap_px": 1,
+"home": "8_1",
+"samples": [
+{
+"box": [
+1646,
+555,
+1647,
+556
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 108,
+"centre_px": [
+1653.5,
+549.5
+],
+"border": [
+{
+"source": "8_1.models",
+"kind": "model",
+"samples": 33,
+"cells": [
+"9,31",
+"9,33"
+],
+"heights": [
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+9.098,
+2.027,
+32.151
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,31 9,33, height 1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PetalburgCity_Gym_02_hole_1646_555.png",
+"batch": 27,
+"at_1080": {
+"px": 1240.1,
+"py": 412.1,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1233,
+415,
+1237,
+418
+],
+"game": {
+"sub": 2,
+"empty_samples": 52,
+"samples": 80,
+"pixels_half_empty": 14
+},
+"fine": {
+"sub": 6,
+"empty_samples": 471,
+"samples": 720,
+"pixels_half_empty": 13
+}
+}
+},
+{
+"shot": "PetalburgCity_Gym_02",
+"kind": "hole",
+"box": [
+1638,
+517,
+1639,
+518
+],
+"gap_px": 1,
+"home": "8_1",
+"samples": [
+{
+"box": [
+1638,
+517,
+1639,
+518
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 107,
+"centre_px": [
+1645.5,
+511.5
+],
+"border": [
+{
+"source": "8_1.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"9,31"
+],
+"heights": [
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+9.099,
+2.028,
+31.335
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,31, height 1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PetalburgCity_Gym_02_hole_1638_517.png",
+"batch": 27,
+"at_1080": {
+"px": 1234.1,
+"py": 383.6,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1227,
+386,
+1231,
+390
+],
+"game": {
+"sub": 2,
+"empty_samples": 65,
+"samples": 100,
+"pixels_half_empty": 17
+},
+"fine": {
+"sub": 6,
+"empty_samples": 581,
+"samples": 900,
+"pixels_half_empty": 16
+}
+}
+},
+{
+"shot": "PetalburgCity_Gym_02",
+"kind": "hole",
+"box": [
+911,
+775,
+912,
+776
+],
+"gap_px": 1,
+"home": "8_1",
+"samples": [
+{
+"box": [
+911,
+775,
+912,
+776
+],
+"samples_per_px": 1,
+"empty_samples": 2,
+"empty_pixels": 2,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 94,
+"centre_px": [
+905.5,
+769.5
+],
+"border": [
+{
+"source": "8_1.models",
+"kind": "model",
+"samples": 28,
+"cells": [
+"0,33",
+"0,34"
+],
+"heights": [
+0.03,
+0.67
+]
+},
+{
+"source": "8_1.page0",
+"kind": "ground",
+"samples": 5,
+"cells": [
+"0,33"
+],
+"heights": [
+0.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+-0.083,
+0.064,
+34.018
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 0,33 0,34, height 0.03/0.67); 8_1.page0 (ground, cells 0,33, height 0).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PetalburgCity_Gym_02_hole_911_775.png",
+"batch": 27,
+"at_1080": {
+"px": 679.1,
+"py": 577.1,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+682,
+580,
+685,
+583
+],
+"game": {
+"sub": 2,
+"empty_samples": 28,
+"samples": 64,
+"pixels_half_empty": 8
+},
+"fine": {
+"sub": 6,
+"empty_samples": 254,
+"samples": 576,
+"pixels_half_empty": 7
+}
+}
+},
+{
+"shot": "PetalburgCity_Gym_02",
+"kind": "hole",
+"box": [
+907,
+796,
+908,
+797
+],
+"gap_px": 1,
+"home": "8_1",
+"samples": [
+{
+"box": [
+907,
+796,
+908,
+797
+],
+"samples_per_px": 1,
+"empty_samples": 2,
+"empty_pixels": 2,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 95,
+"centre_px": [
+901.5,
+790.5
+],
+"border": [
+{
+"source": "8_1.models",
+"kind": "model",
+"samples": 32,
+"cells": [
+"0,34"
+],
+"heights": [
+0.03
+]
+}
+],
+"gap": null,
+"los_point_home": [
+-0.085,
+0.052,
+34.391
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 0,34, height 0.03).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PetalburgCity_Gym_02_hole_907_796.png",
+"batch": 27,
+"at_1080": {
+"px": 676.1,
+"py": 592.9,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+679,
+596,
+682,
+599
+],
+"game": {
+"sub": 2,
+"empty_samples": 28,
+"samples": 64,
+"pixels_half_empty": 8
+},
+"fine": {
+"sub": 6,
+"empty_samples": 255,
+"samples": 576,
+"pixels_half_empty": 7
+}
+}
+},
+{
+"shot": "PetalburgCity_Gym_02",
+"kind": "hole",
+"box": [
+905,
+807,
+906,
+808
+],
+"gap_px": 1,
+"home": "8_1",
+"samples": [
+{
+"box": [
+905,
+807,
+906,
+808
+],
+"samples_per_px": 1,
+"empty_samples": 2,
+"empty_pixels": 2,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 94,
+"centre_px": [
+899.5,
+801.5
+],
+"border": [
+{
+"source": "8_1.models",
+"kind": "model",
+"samples": 33,
+"cells": [
+"0,34"
+],
+"heights": [
+0.03
+]
+}
+],
+"gap": null,
+"los_point_home": [
+-0.084,
+0.052,
+34.59
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 0,34, height 0.03).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PetalburgCity_Gym_02_hole_905_807.png",
+"batch": 27,
+"at_1080": {
+"px": 674.6,
+"py": 601.1,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+677,
+604,
+681,
+607
+],
+"game": {
+"sub": 2,
+"empty_samples": 36,
+"samples": 80,
+"pixels_half_empty": 10
+},
+"fine": {
+"sub": 6,
+"empty_samples": 327,
+"samples": 720,
+"pixels_half_empty": 9
+}
+}
+},
+{
+"shot": "PetalburgCity_Gym_03",
+"kind": "hole",
+"box": [
+1648,
+564,
+1649,
+566
+],
+"gap_px": 2,
+"home": "8_1",
+"samples": [
+{
+"box": [
+1648,
+564,
+1649,
+566
+],
+"samples_per_px": 1,
+"empty_samples": 5,
+"empty_pixels": 5,
+"box_pixels": 6,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 115,
+"centre_px": [
+1655.5,
+558.5
+],
+"border": [
+{
+"source": "8_1.models",
+"kind": "model",
+"samples": 36,
+"cells": [
+"9,45",
+"9,46"
+],
+"heights": [
+0.67,
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+9.099,
+2.028,
+45.339
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 5 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,45 9,46, height 0.67/1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PetalburgCity_Gym_03_hole_1648_564.png",
+"batch": 27,
+"at_1080": {
+"px": 1241.6,
+"py": 418.8,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1235,
+422,
+1238,
+426
+],
+"game": {
+"sub": 2,
+"empty_samples": 54,
+"samples": 80,
+"pixels_half_empty": 14
+},
+"fine": {
+"sub": 6,
+"empty_samples": 486,
+"samples": 720,
+"pixels_half_empty": 13
+}
+}
+},
+{
+"shot": "PetalburgCity_Gym_03",
+"kind": "hole",
+"box": [
+1650,
+749,
+1651,
+750
+],
+"gap_px": 1,
+"home": "8_1",
+"samples": [
+{
+"box": [
+1650,
+749,
+1651,
+750
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 110,
+"centre_px": [
+1657.5,
+756.5
+],
+"border": [
+{
+"source": "8_1.models",
+"kind": "model",
+"samples": 32,
+"cells": [
+"9,45",
+"9,46"
+],
+"heights": [
+0.67,
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+9.096,
+0.277,
+47.021
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,45 9,46, height 0.67/1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PetalburgCity_Gym_03_hole_1650_749.png",
+"batch": 27,
+"at_1080": {
+"px": 1243.1,
+"py": 567.4,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1236,
+560,
+1240,
+564
+],
+"game": {
+"sub": 2,
+"empty_samples": 67,
+"samples": 100,
+"pixels_half_empty": 18
+},
+"fine": {
+"sub": 6,
+"empty_samples": 613,
+"samples": 900,
+"pixels_half_empty": 17
+}
+}
+},
+{
+"shot": "PetalburgCity_Gym_03",
+"kind": "hole",
+"box": [
+1648,
+763,
+1649,
+764
+],
+"gap_px": 1,
+"home": "8_1",
+"samples": [
+{
+"box": [
+1648,
+763,
+1649,
+764
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 109,
+"centre_px": [
+1655.5,
+770.5
+],
+"border": [
+{
+"source": "8_1.models",
+"kind": "model",
+"samples": 17,
+"cells": [
+"9,45",
+"9,46"
+],
+"heights": [
+0.67,
+1.33
+]
+},
+{
+"source": "8_1.page0",
+"kind": "ground",
+"samples": 15,
+"cells": [
+"8,46"
+],
+"heights": [
+0.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+9.096,
+0.05,
+47.021
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,45 9,46, height 0.67/1.33); 8_1.page0 (ground, cells 8,46, height 0).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PetalburgCity_Gym_03_hole_1648_763.png",
+"batch": 27,
+"at_1080": {
+"px": 1241.6,
+"py": 577.9,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1235,
+571,
+1238,
+574
+],
+"game": {
+"sub": 2,
+"empty_samples": 46,
+"samples": 64,
+"pixels_half_empty": 12
+},
+"fine": {
+"sub": 6,
+"empty_samples": 412,
+"samples": 576,
+"pixels_half_empty": 12
+}
+}
+},
+{
+"shot": "PetalburgCity_Gym_03",
+"kind": "hole",
+"box": [
+1646,
+555,
+1647,
+556
+],
+"gap_px": 1,
+"home": "8_1",
+"samples": [
+{
+"box": [
+1646,
+555,
+1647,
+556
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 108,
+"centre_px": [
+1653.5,
+549.5
+],
+"border": [
+{
+"source": "8_1.models",
+"kind": "model",
+"samples": 33,
+"cells": [
+"9,44",
+"9,46"
+],
+"heights": [
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+9.098,
+2.027,
+45.151
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,44 9,46, height 1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PetalburgCity_Gym_03_hole_1646_555.png",
+"batch": 27,
+"at_1080": {
+"px": 1240.1,
+"py": 412.1,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1233,
+415,
+1237,
+418
+],
+"game": {
+"sub": 2,
+"empty_samples": 52,
+"samples": 80,
+"pixels_half_empty": 14
+},
+"fine": {
+"sub": 6,
+"empty_samples": 471,
+"samples": 720,
+"pixels_half_empty": 13
+}
+}
+},
+{
+"shot": "PetalburgCity_Gym_03",
+"kind": "hole",
+"box": [
+1638,
+517,
+1639,
+518
+],
+"gap_px": 1,
+"home": "8_1",
+"samples": [
+{
+"box": [
+1638,
+517,
+1639,
+518
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 107,
+"centre_px": [
+1645.5,
+511.5
+],
+"border": [
+{
+"source": "8_1.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"9,44"
+],
+"heights": [
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+9.099,
+2.028,
+44.335
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,44, height 1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PetalburgCity_Gym_03_hole_1638_517.png",
+"batch": 27,
+"at_1080": {
+"px": 1234.1,
+"py": 383.6,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1227,
+386,
+1231,
+390
+],
+"game": {
+"sub": 2,
+"empty_samples": 65,
+"samples": 100,
+"pixels_half_empty": 17
+},
+"fine": {
+"sub": 6,
+"empty_samples": 581,
+"samples": 900,
+"pixels_half_empty": 16
+}
+}
+},
+{
+"shot": "PetalburgCity_Gym_03",
+"kind": "hole",
+"box": [
+911,
+775,
+912,
+776
+],
+"gap_px": 1,
+"home": "8_1",
+"samples": [
+{
+"box": [
+911,
+775,
+912,
+776
+],
+"samples_per_px": 1,
+"empty_samples": 2,
+"empty_pixels": 2,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 94,
+"centre_px": [
+905.5,
+769.5
+],
+"border": [
+{
+"source": "8_1.models",
+"kind": "model",
+"samples": 28,
+"cells": [
+"0,46",
+"0,47"
+],
+"heights": [
+0.03,
+0.67
+]
+},
+{
+"source": "8_1.page0",
+"kind": "ground",
+"samples": 5,
+"cells": [
+"0,46"
+],
+"heights": [
+0.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+-0.083,
+0.064,
+47.018
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 0,46 0,47, height 0.03/0.67); 8_1.page0 (ground, cells 0,46, height 0).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PetalburgCity_Gym_03_hole_911_775.png",
+"batch": 27,
+"at_1080": {
+"px": 679.1,
+"py": 577.1,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+682,
+580,
+685,
+583
+],
+"game": {
+"sub": 2,
+"empty_samples": 28,
+"samples": 64,
+"pixels_half_empty": 8
+},
+"fine": {
+"sub": 6,
+"empty_samples": 254,
+"samples": 576,
+"pixels_half_empty": 7
+}
+}
+},
+{
+"shot": "PetalburgCity_Gym_03",
+"kind": "hole",
+"box": [
+907,
+796,
+908,
+797
+],
+"gap_px": 1,
+"home": "8_1",
+"samples": [
+{
+"box": [
+907,
+796,
+908,
+797
+],
+"samples_per_px": 1,
+"empty_samples": 2,
+"empty_pixels": 2,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 95,
+"centre_px": [
+901.5,
+790.5
+],
+"border": [
+{
+"source": "8_1.models",
+"kind": "model",
+"samples": 32,
+"cells": [
+"0,47"
+],
+"heights": [
+0.03
+]
+}
+],
+"gap": null,
+"los_point_home": [
+-0.085,
+0.052,
+47.391
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 0,47, height 0.03).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PetalburgCity_Gym_03_hole_907_796.png",
+"batch": 27,
+"at_1080": {
+"px": 676.1,
+"py": 592.9,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+679,
+596,
+682,
+599
+],
+"game": {
+"sub": 2,
+"empty_samples": 28,
+"samples": 64,
+"pixels_half_empty": 8
+},
+"fine": {
+"sub": 6,
+"empty_samples": 255,
+"samples": 576,
+"pixels_half_empty": 7
+}
+}
+},
+{
+"shot": "PetalburgCity_Gym_03",
+"kind": "hole",
+"box": [
+905,
+807,
+906,
+808
+],
+"gap_px": 1,
+"home": "8_1",
+"samples": [
+{
+"box": [
+905,
+807,
+906,
+808
+],
+"samples_per_px": 1,
+"empty_samples": 2,
+"empty_pixels": 2,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 94,
+"centre_px": [
+899.5,
+801.5
+],
+"border": [
+{
+"source": "8_1.models",
+"kind": "model",
+"samples": 33,
+"cells": [
+"0,47"
+],
+"heights": [
+0.03
+]
+}
+],
+"gap": null,
+"los_point_home": [
+-0.084,
+0.052,
+47.59
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 0,47, height 0.03).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PetalburgCity_Gym_03_hole_905_807.png",
+"batch": 27,
+"at_1080": {
+"px": 674.6,
+"py": 601.1,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+677,
+604,
+681,
+607
+],
+"game": {
+"sub": 2,
+"empty_samples": 36,
+"samples": 80,
+"pixels_half_empty": 10
+},
+"fine": {
+"sub": 6,
+"empty_samples": 327,
+"samples": 720,
+"pixels_half_empty": 9
+}
+}
+},
+{
+"shot": "PetalburgCity_Gym_04",
+"kind": "hole",
+"box": [
+1648,
+564,
+1649,
+566
+],
+"gap_px": 2,
+"home": "8_1",
+"samples": [
+{
+"box": [
+1648,
+564,
+1649,
+566
+],
+"samples_per_px": 1,
+"empty_samples": 5,
+"empty_pixels": 5,
+"box_pixels": 6,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 115,
+"centre_px": [
+1655.5,
+558.5
+],
+"border": [
+{
+"source": "8_1.models",
+"kind": "model",
+"samples": 36,
+"cells": [
+"9,58",
+"9,59"
+],
+"heights": [
+0.67,
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+9.099,
+2.028,
+58.339
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 5 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,58 9,59, height 0.67/1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PetalburgCity_Gym_04_hole_1648_564.png",
+"batch": 27,
+"at_1080": {
+"px": 1241.6,
+"py": 418.8,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1235,
+422,
+1238,
+426
+],
+"game": {
+"sub": 2,
+"empty_samples": 54,
+"samples": 80,
+"pixels_half_empty": 14
+},
+"fine": {
+"sub": 6,
+"empty_samples": 486,
+"samples": 720,
+"pixels_half_empty": 13
+}
+}
+},
+{
+"shot": "PetalburgCity_Gym_04",
+"kind": "hole",
+"box": [
+1650,
+749,
+1651,
+750
+],
+"gap_px": 1,
+"home": "8_1",
+"samples": [
+{
+"box": [
+1650,
+749,
+1651,
+750
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 110,
+"centre_px": [
+1657.5,
+756.5
+],
+"border": [
+{
+"source": "8_1.models",
+"kind": "model",
+"samples": 32,
+"cells": [
+"9,58",
+"9,59"
+],
+"heights": [
+0.67,
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+9.096,
+0.277,
+60.021
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,58 9,59, height 0.67/1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PetalburgCity_Gym_04_hole_1650_749.png",
+"batch": 27,
+"at_1080": {
+"px": 1243.1,
+"py": 567.4,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1236,
+560,
+1240,
+564
+],
+"game": {
+"sub": 2,
+"empty_samples": 67,
+"samples": 100,
+"pixels_half_empty": 18
+},
+"fine": {
+"sub": 6,
+"empty_samples": 613,
+"samples": 900,
+"pixels_half_empty": 17
+}
+}
+},
+{
+"shot": "PetalburgCity_Gym_04",
+"kind": "hole",
+"box": [
+1648,
+763,
+1649,
+764
+],
+"gap_px": 1,
+"home": "8_1",
+"samples": [
+{
+"box": [
+1648,
+763,
+1649,
+764
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 109,
+"centre_px": [
+1655.5,
+770.5
+],
+"border": [
+{
+"source": "8_1.models",
+"kind": "model",
+"samples": 17,
+"cells": [
+"9,58",
+"9,59"
+],
+"heights": [
+0.67,
+1.33
+]
+},
+{
+"source": "8_1.page0",
+"kind": "ground",
+"samples": 15,
+"cells": [
+"8,59"
+],
+"heights": [
+0.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+9.096,
+0.05,
+60.021
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,58 9,59, height 0.67/1.33); 8_1.page0 (ground, cells 8,59, height 0).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PetalburgCity_Gym_04_hole_1648_763.png",
+"batch": 27,
+"at_1080": {
+"px": 1241.6,
+"py": 577.9,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1235,
+571,
+1238,
+574
+],
+"game": {
+"sub": 2,
+"empty_samples": 46,
+"samples": 64,
+"pixels_half_empty": 12
+},
+"fine": {
+"sub": 6,
+"empty_samples": 412,
+"samples": 576,
+"pixels_half_empty": 12
+}
+}
+},
+{
+"shot": "PetalburgCity_Gym_04",
+"kind": "hole",
+"box": [
+1646,
+555,
+1647,
+556
+],
+"gap_px": 1,
+"home": "8_1",
+"samples": [
+{
+"box": [
+1646,
+555,
+1647,
+556
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 108,
+"centre_px": [
+1653.5,
+549.5
+],
+"border": [
+{
+"source": "8_1.models",
+"kind": "model",
+"samples": 33,
+"cells": [
+"9,57",
+"9,59"
+],
+"heights": [
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+9.098,
+2.027,
+58.151
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,57 9,59, height 1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PetalburgCity_Gym_04_hole_1646_555.png",
+"batch": 27,
+"at_1080": {
+"px": 1240.1,
+"py": 412.1,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1233,
+415,
+1237,
+418
+],
+"game": {
+"sub": 2,
+"empty_samples": 52,
+"samples": 80,
+"pixels_half_empty": 14
+},
+"fine": {
+"sub": 6,
+"empty_samples": 471,
+"samples": 720,
+"pixels_half_empty": 13
+}
+}
+},
+{
+"shot": "PetalburgCity_Gym_04",
+"kind": "hole",
+"box": [
+1638,
+517,
+1639,
+518
+],
+"gap_px": 1,
+"home": "8_1",
+"samples": [
+{
+"box": [
+1638,
+517,
+1639,
+518
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 107,
+"centre_px": [
+1645.5,
+511.5
+],
+"border": [
+{
+"source": "8_1.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"9,57"
+],
+"heights": [
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+9.099,
+2.028,
+57.335
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,57, height 1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PetalburgCity_Gym_04_hole_1638_517.png",
+"batch": 27,
+"at_1080": {
+"px": 1234.1,
+"py": 383.6,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1227,
+386,
+1231,
+390
+],
+"game": {
+"sub": 2,
+"empty_samples": 65,
+"samples": 100,
+"pixels_half_empty": 17
+},
+"fine": {
+"sub": 6,
+"empty_samples": 581,
+"samples": 900,
+"pixels_half_empty": 16
+}
+}
+},
+{
+"shot": "PetalburgCity_Gym_04",
+"kind": "hole",
+"box": [
+911,
+775,
+912,
+776
+],
+"gap_px": 1,
+"home": "8_1",
+"samples": [
+{
+"box": [
+911,
+775,
+912,
+776
+],
+"samples_per_px": 1,
+"empty_samples": 2,
+"empty_pixels": 2,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 94,
+"centre_px": [
+905.5,
+769.5
+],
+"border": [
+{
+"source": "8_1.models",
+"kind": "model",
+"samples": 28,
+"cells": [
+"0,59",
+"0,60"
+],
+"heights": [
+0.03,
+0.67
+]
+},
+{
+"source": "8_1.page0",
+"kind": "ground",
+"samples": 5,
+"cells": [
+"0,59"
+],
+"heights": [
+0.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+-0.083,
+0.064,
+60.018
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 0,59 0,60, height 0.03/0.67); 8_1.page0 (ground, cells 0,59, height 0).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PetalburgCity_Gym_04_hole_911_775.png",
+"batch": 27,
+"at_1080": {
+"px": 679.1,
+"py": 577.1,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+682,
+580,
+685,
+583
+],
+"game": {
+"sub": 2,
+"empty_samples": 28,
+"samples": 64,
+"pixels_half_empty": 8
+},
+"fine": {
+"sub": 6,
+"empty_samples": 254,
+"samples": 576,
+"pixels_half_empty": 7
+}
+}
+},
+{
+"shot": "PetalburgCity_Gym_04",
+"kind": "hole",
+"box": [
+907,
+796,
+908,
+797
+],
+"gap_px": 1,
+"home": "8_1",
+"samples": [
+{
+"box": [
+907,
+796,
+908,
+797
+],
+"samples_per_px": 1,
+"empty_samples": 2,
+"empty_pixels": 2,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 95,
+"centre_px": [
+901.5,
+790.5
+],
+"border": [
+{
+"source": "8_1.models",
+"kind": "model",
+"samples": 32,
+"cells": [
+"0,60"
+],
+"heights": [
+0.03
+]
+}
+],
+"gap": null,
+"los_point_home": [
+-0.085,
+0.052,
+60.391
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 0,60, height 0.03).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PetalburgCity_Gym_04_hole_907_796.png",
+"batch": 27,
+"at_1080": {
+"px": 676.1,
+"py": 592.9,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+679,
+596,
+682,
+599
+],
+"game": {
+"sub": 2,
+"empty_samples": 28,
+"samples": 64,
+"pixels_half_empty": 8
+},
+"fine": {
+"sub": 6,
+"empty_samples": 255,
+"samples": 576,
+"pixels_half_empty": 7
+}
+}
+},
+{
+"shot": "PetalburgCity_Gym_04",
+"kind": "hole",
+"box": [
+905,
+807,
+906,
+808
+],
+"gap_px": 1,
+"home": "8_1",
+"samples": [
+{
+"box": [
+905,
+807,
+906,
+808
+],
+"samples_per_px": 1,
+"empty_samples": 2,
+"empty_pixels": 2,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 94,
+"centre_px": [
+899.5,
+801.5
+],
+"border": [
+{
+"source": "8_1.models",
+"kind": "model",
+"samples": 33,
+"cells": [
+"0,60"
+],
+"heights": [
+0.03
+]
+}
+],
+"gap": null,
+"los_point_home": [
+-0.084,
+0.052,
+60.59
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 0,60, height 0.03).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PetalburgCity_Gym_04_hole_905_807.png",
+"batch": 27,
+"at_1080": {
+"px": 674.6,
+"py": 601.1,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+677,
+604,
+681,
+607
+],
+"game": {
+"sub": 2,
+"empty_samples": 36,
+"samples": 80,
+"pixels_half_empty": 10
+},
+"fine": {
+"sub": 6,
+"empty_samples": 327,
+"samples": 720,
+"pixels_half_empty": 9
+}
+}
+},
+{
+"shot": "PetalburgCity_Gym_05",
+"kind": "hole",
+"box": [
+1648,
+564,
+1649,
+566
+],
+"gap_px": 2,
+"home": "8_1",
+"samples": [
+{
+"box": [
+1648,
+564,
+1649,
+566
+],
+"samples_per_px": 1,
+"empty_samples": 5,
+"empty_pixels": 5,
+"box_pixels": 6,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 115,
+"centre_px": [
+1655.5,
+558.5
+],
+"border": [
+{
+"source": "8_1.models",
+"kind": "model",
+"samples": 36,
+"cells": [
+"9,71",
+"9,72"
+],
+"heights": [
+0.67,
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+9.099,
+2.028,
+71.339
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 5 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,71 9,72, height 0.67/1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PetalburgCity_Gym_05_hole_1648_564.png",
+"batch": 27,
+"at_1080": {
+"px": 1241.6,
+"py": 418.8,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1235,
+422,
+1238,
+426
+],
+"game": {
+"sub": 2,
+"empty_samples": 54,
+"samples": 80,
+"pixels_half_empty": 14
+},
+"fine": {
+"sub": 6,
+"empty_samples": 486,
+"samples": 720,
+"pixels_half_empty": 13
+}
+}
+},
+{
+"shot": "PetalburgCity_Gym_05",
+"kind": "hole",
+"box": [
+1650,
+749,
+1651,
+750
+],
+"gap_px": 1,
+"home": "8_1",
+"samples": [
+{
+"box": [
+1650,
+749,
+1651,
+750
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 110,
+"centre_px": [
+1657.5,
+756.5
+],
+"border": [
+{
+"source": "8_1.models",
+"kind": "model",
+"samples": 32,
+"cells": [
+"9,71",
+"9,72"
+],
+"heights": [
+0.67,
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+9.096,
+0.277,
+73.021
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,71 9,72, height 0.67/1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PetalburgCity_Gym_05_hole_1650_749.png",
+"batch": 27,
+"at_1080": {
+"px": 1243.1,
+"py": 567.4,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1236,
+560,
+1240,
+564
+],
+"game": {
+"sub": 2,
+"empty_samples": 67,
+"samples": 100,
+"pixels_half_empty": 18
+},
+"fine": {
+"sub": 6,
+"empty_samples": 613,
+"samples": 900,
+"pixels_half_empty": 17
+}
+}
+},
+{
+"shot": "PetalburgCity_Gym_05",
+"kind": "hole",
+"box": [
+1648,
+763,
+1649,
+764
+],
+"gap_px": 1,
+"home": "8_1",
+"samples": [
+{
+"box": [
+1648,
+763,
+1649,
+764
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 109,
+"centre_px": [
+1655.5,
+770.5
+],
+"border": [
+{
+"source": "8_1.models",
+"kind": "model",
+"samples": 17,
+"cells": [
+"9,71",
+"9,72"
+],
+"heights": [
+0.67,
+1.33
+]
+},
+{
+"source": "8_1.page0",
+"kind": "ground",
+"samples": 15,
+"cells": [
+"8,72"
+],
+"heights": [
+0.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+9.096,
+0.05,
+73.021
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,71 9,72, height 0.67/1.33); 8_1.page0 (ground, cells 8,72, height 0).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PetalburgCity_Gym_05_hole_1648_763.png",
+"batch": 27,
+"at_1080": {
+"px": 1241.6,
+"py": 577.9,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1235,
+571,
+1238,
+574
+],
+"game": {
+"sub": 2,
+"empty_samples": 46,
+"samples": 64,
+"pixels_half_empty": 12
+},
+"fine": {
+"sub": 6,
+"empty_samples": 412,
+"samples": 576,
+"pixels_half_empty": 12
+}
+}
+},
+{
+"shot": "PetalburgCity_Gym_05",
+"kind": "hole",
+"box": [
+1646,
+555,
+1647,
+556
+],
+"gap_px": 1,
+"home": "8_1",
+"samples": [
+{
+"box": [
+1646,
+555,
+1647,
+556
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 108,
+"centre_px": [
+1653.5,
+549.5
+],
+"border": [
+{
+"source": "8_1.models",
+"kind": "model",
+"samples": 33,
+"cells": [
+"9,70",
+"9,72"
+],
+"heights": [
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+9.098,
+2.027,
+71.151
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,70 9,72, height 1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PetalburgCity_Gym_05_hole_1646_555.png",
+"batch": 27,
+"at_1080": {
+"px": 1240.1,
+"py": 412.1,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1233,
+415,
+1237,
+418
+],
+"game": {
+"sub": 2,
+"empty_samples": 52,
+"samples": 80,
+"pixels_half_empty": 14
+},
+"fine": {
+"sub": 6,
+"empty_samples": 471,
+"samples": 720,
+"pixels_half_empty": 13
+}
+}
+},
+{
+"shot": "PetalburgCity_Gym_05",
+"kind": "hole",
+"box": [
+1638,
+517,
+1639,
+518
+],
+"gap_px": 1,
+"home": "8_1",
+"samples": [
+{
+"box": [
+1638,
+517,
+1639,
+518
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 107,
+"centre_px": [
+1645.5,
+511.5
+],
+"border": [
+{
+"source": "8_1.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"9,70"
+],
+"heights": [
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+9.099,
+2.028,
+70.335
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,70, height 1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PetalburgCity_Gym_05_hole_1638_517.png",
+"batch": 27,
+"at_1080": {
+"px": 1234.1,
+"py": 383.6,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1227,
+386,
+1231,
+390
+],
+"game": {
+"sub": 2,
+"empty_samples": 65,
+"samples": 100,
+"pixels_half_empty": 17
+},
+"fine": {
+"sub": 6,
+"empty_samples": 581,
+"samples": 900,
+"pixels_half_empty": 16
+}
+}
+},
+{
+"shot": "PetalburgCity_Gym_05",
+"kind": "hole",
+"box": [
+911,
+775,
+912,
+776
+],
+"gap_px": 1,
+"home": "8_1",
+"samples": [
+{
+"box": [
+911,
+775,
+912,
+776
+],
+"samples_per_px": 1,
+"empty_samples": 2,
+"empty_pixels": 2,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 94,
+"centre_px": [
+905.5,
+769.5
+],
+"border": [
+{
+"source": "8_1.models",
+"kind": "model",
+"samples": 28,
+"cells": [
+"0,72",
+"0,73"
+],
+"heights": [
+0.03,
+0.67
+]
+},
+{
+"source": "8_1.page0",
+"kind": "ground",
+"samples": 5,
+"cells": [
+"0,72"
+],
+"heights": [
+0.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+-0.083,
+0.064,
+73.018
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 0,72 0,73, height 0.03/0.67); 8_1.page0 (ground, cells 0,72, height 0).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PetalburgCity_Gym_05_hole_911_775.png",
+"batch": 27,
+"at_1080": {
+"px": 679.1,
+"py": 577.1,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+682,
+580,
+685,
+583
+],
+"game": {
+"sub": 2,
+"empty_samples": 28,
+"samples": 64,
+"pixels_half_empty": 8
+},
+"fine": {
+"sub": 6,
+"empty_samples": 254,
+"samples": 576,
+"pixels_half_empty": 7
+}
+}
+},
+{
+"shot": "PetalburgCity_Gym_05",
+"kind": "hole",
+"box": [
+907,
+796,
+908,
+797
+],
+"gap_px": 1,
+"home": "8_1",
+"samples": [
+{
+"box": [
+907,
+796,
+908,
+797
+],
+"samples_per_px": 1,
+"empty_samples": 2,
+"empty_pixels": 2,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 95,
+"centre_px": [
+901.5,
+790.5
+],
+"border": [
+{
+"source": "8_1.models",
+"kind": "model",
+"samples": 32,
+"cells": [
+"0,73"
+],
+"heights": [
+0.03
+]
+}
+],
+"gap": null,
+"los_point_home": [
+-0.085,
+0.052,
+73.391
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 0,73, height 0.03).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PetalburgCity_Gym_05_hole_907_796.png",
+"batch": 27,
+"at_1080": {
+"px": 676.1,
+"py": 592.9,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+679,
+596,
+682,
+599
+],
+"game": {
+"sub": 2,
+"empty_samples": 28,
+"samples": 64,
+"pixels_half_empty": 8
+},
+"fine": {
+"sub": 6,
+"empty_samples": 255,
+"samples": 576,
+"pixels_half_empty": 7
+}
+}
+},
+{
+"shot": "PetalburgCity_Gym_05",
+"kind": "hole",
+"box": [
+905,
+807,
+906,
+808
+],
+"gap_px": 1,
+"home": "8_1",
+"samples": [
+{
+"box": [
+905,
+807,
+906,
+808
+],
+"samples_per_px": 1,
+"empty_samples": 2,
+"empty_pixels": 2,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 94,
+"centre_px": [
+899.5,
+801.5
+],
+"border": [
+{
+"source": "8_1.models",
+"kind": "model",
+"samples": 33,
+"cells": [
+"0,73"
+],
+"heights": [
+0.03
+]
+}
+],
+"gap": null,
+"los_point_home": [
+-0.084,
+0.052,
+73.59
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 0,73, height 0.03).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PetalburgCity_Gym_05_hole_905_807.png",
+"batch": 27,
+"at_1080": {
+"px": 674.6,
+"py": 601.1,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+677,
+604,
+681,
+607
+],
+"game": {
+"sub": 2,
+"empty_samples": 36,
+"samples": 80,
+"pixels_half_empty": 10
+},
+"fine": {
+"sub": 6,
+"empty_samples": 327,
+"samples": 720,
+"pixels_half_empty": 9
+}
+}
+},
+{
+"shot": "PetalburgCity_Gym_06",
+"kind": "hole",
+"box": [
+1044,
+426,
+1045,
+429
+],
+"gap_px": 3,
+"home": "8_1",
+"samples": [
+{
+"box": [
+1044,
+426,
+1045,
+429
+],
+"samples_per_px": 1,
+"empty_samples": 8,
+"empty_pixels": 8,
+"box_pixels": 8,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 127,
+"centre_px": [
+1051.5,
+435.5
+],
+"border": [
+{
+"source": "8_1.models",
+"kind": "model",
+"samples": 36,
+"cells": [
+"0,86"
+],
+"heights": [
+0.03
+]
+}
+],
+"gap": null,
+"los_point_home": [
+1.122,
+0.009,
+86.467
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 8 of the 8 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 0,86, height 0.03).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PetalburgCity_Gym_06_hole_1044_426.png",
+"batch": 27,
+"at_1080": {
+"px": 788.6,
+"py": 326.6,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+782,
+318,
+785,
+323
+],
+"game": {
+"sub": 2,
+"empty_samples": 71,
+"samples": 96,
+"pixels_half_empty": 19
+},
+"fine": {
+"sub": 6,
+"empty_samples": 635,
+"samples": 864,
+"pixels_half_empty": 18
+}
+}
+},
+{
+"shot": "PetalburgCity_Gym_06",
+"kind": "hole",
+"box": [
+1042,
+440,
+1043,
+443
+],
+"gap_px": 3,
+"home": "8_1",
+"samples": [
+{
+"box": [
+1042,
+440,
+1043,
+443
+],
+"samples_per_px": 1,
+"empty_samples": 8,
+"empty_pixels": 8,
+"box_pixels": 8,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 127,
+"centre_px": [
+1049.5,
+449.5
+],
+"border": [
+{
+"source": "8_1.models",
+"kind": "model",
+"samples": 36,
+"cells": [
+"0,86"
+],
+"heights": [
+0.03
+]
+}
+],
+"gap": null,
+"los_point_home": [
+1.121,
+0.009,
+86.842
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 8 of the 8 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 0,86, height 0.03).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PetalburgCity_Gym_06_hole_1042_440.png",
+"batch": 27,
+"at_1080": {
+"px": 787.1,
+"py": 337.1,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+780,
+329,
+784,
+334
+],
+"game": {
+"sub": 2,
+"empty_samples": 85,
+"samples": 120,
+"pixels_half_empty": 23
+},
+"fine": {
+"sub": 6,
+"empty_samples": 764,
+"samples": 1080,
+"pixels_half_empty": 21
+}
+}
+},
+{
+"shot": "PetalburgCity_Gym_06",
+"kind": "hole",
+"box": [
+1702,
+823,
+1703,
+824
+],
+"gap_px": 1,
+"home": "8_1",
+"samples": [
+{
+"box": [
+1702,
+823,
+1703,
+824
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 108,
+"centre_px": [
+1709.5,
+817.5
+],
+"border": [
+{
+"source": "8_1.models",
+"kind": "model",
+"samples": 33,
+"cells": [
+"9,96",
+"9,97",
+"9,98"
+],
+"heights": [
+0.67,
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+9.085,
+2.024,
+97.031
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,96 9,97 9,98, height 0.67/1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PetalburgCity_Gym_06_hole_1702_823.png",
+"batch": 27,
+"at_1080": {
+"px": 1282.2,
+"py": 613.1,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1275,
+616,
+1279,
+619
+],
+"game": {
+"sub": 2,
+"empty_samples": 52,
+"samples": 80,
+"pixels_half_empty": 14
+},
+"fine": {
+"sub": 6,
+"empty_samples": 467,
+"samples": 720,
+"pixels_half_empty": 13
+}
+}
+},
+{
+"shot": "PetalburgCity_Gym_06",
+"kind": "hole",
+"box": [
+1694,
+785,
+1695,
+786
+],
+"gap_px": 1,
+"home": "8_1",
+"samples": [
+{
+"box": [
+1694,
+785,
+1695,
+786
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 107,
+"centre_px": [
+1701.5,
+779.5
+],
+"border": [
+{
+"source": "8_1.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"9,96"
+],
+"heights": [
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+9.086,
+2.024,
+96.419
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,96, height 1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PetalburgCity_Gym_06_hole_1694_785.png",
+"batch": 27,
+"at_1080": {
+"px": 1276.2,
+"py": 584.6,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1269,
+587,
+1273,
+591
+],
+"game": {
+"sub": 2,
+"empty_samples": 64,
+"samples": 100,
+"pixels_half_empty": 17
+},
+"fine": {
+"sub": 6,
+"empty_samples": 576,
+"samples": 900,
+"pixels_half_empty": 16
+}
+}
+},
+{
+"shot": "PetalburgCity_Gym_06",
+"kind": "hole",
+"box": [
+1692,
+775,
+1693,
+776
+],
+"gap_px": 1,
+"home": "8_1",
+"samples": [
+{
+"box": [
+1692,
+775,
+1693,
+776
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 108,
+"centre_px": [
+1699.5,
+769.5
+],
+"border": [
+{
+"source": "8_1.models",
+"kind": "model",
+"samples": 33,
+"cells": [
+"9,96"
+],
+"heights": [
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+9.087,
+2.024,
+96.254
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,96, height 1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PetalburgCity_Gym_06_hole_1692_775.png",
+"batch": 27,
+"at_1080": {
+"px": 1274.6,
+"py": 577.1,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1268,
+580,
+1271,
+583
+],
+"game": {
+"sub": 2,
+"empty_samples": 44,
+"samples": 64,
+"pixels_half_empty": 12
+},
+"fine": {
+"sub": 6,
+"empty_samples": 399,
+"samples": 576,
+"pixels_half_empty": 11
+}
+}
+},
+{
+"shot": "PetalburgCity_Gym_06",
+"kind": "hole",
+"box": [
+1515,
+426,
+1516,
+427
+],
+"gap_px": 1,
+"home": "8_1",
+"samples": [
+{
+"box": [
+1515,
+426,
+1516,
+427
+],
+"samples_per_px": 1,
+"empty_samples": 2,
+"empty_pixels": 2,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 95,
+"centre_px": [
+1509.5,
+433.5
+],
+"border": [
+{
+"source": "8_1.models",
+"kind": "model",
+"samples": 32,
+"cells": [
+"8,86"
+],
+"heights": [
+0.03
+]
+}
+],
+"gap": null,
+"los_point_home": [
+7.897,
+0.012,
+86.418
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 8,86, height 0.03).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PetalburgCity_Gym_06_hole_1515_426.png",
+"batch": 27,
+"at_1080": {
+"px": 1132.1,
+"py": 325.1,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1135,
+318,
+1138,
+322
+],
+"game": {
+"sub": 2,
+"empty_samples": 37,
+"samples": 80,
+"pixels_half_empty": 10
+},
+"fine": {
+"sub": 6,
+"empty_samples": 336,
+"samples": 720,
+"pixels_half_empty": 10
+}
+}
+},
+{
+"shot": "PetalburgCity_Gym_07",
+"kind": "hole",
+"box": [
+1044,
+426,
+1045,
+429
+],
+"gap_px": 3,
+"home": "8_1",
+"samples": [
+{
+"box": [
+1044,
+426,
+1045,
+429
+],
+"samples_per_px": 1,
+"empty_samples": 8,
+"empty_pixels": 8,
+"box_pixels": 8,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 127,
+"centre_px": [
+1051.5,
+435.5
+],
+"border": [
+{
+"source": "8_1.models",
+"kind": "model",
+"samples": 36,
+"cells": [
+"0,99"
+],
+"heights": [
+0.03
+]
+}
+],
+"gap": null,
+"los_point_home": [
+1.122,
+0.009,
+99.467
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 8 of the 8 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 0,99, height 0.03).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PetalburgCity_Gym_07_hole_1044_426.png",
+"batch": 27,
+"at_1080": {
+"px": 788.6,
+"py": 326.6,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+782,
+318,
+785,
+323
+],
+"game": {
+"sub": 2,
+"empty_samples": 71,
+"samples": 96,
+"pixels_half_empty": 19
+},
+"fine": {
+"sub": 6,
+"empty_samples": 635,
+"samples": 864,
+"pixels_half_empty": 18
+}
+}
+},
+{
+"shot": "PetalburgCity_Gym_07",
+"kind": "hole",
+"box": [
+1042,
+440,
+1043,
+443
+],
+"gap_px": 3,
+"home": "8_1",
+"samples": [
+{
+"box": [
+1042,
+440,
+1043,
+443
+],
+"samples_per_px": 1,
+"empty_samples": 8,
+"empty_pixels": 8,
+"box_pixels": 8,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 127,
+"centre_px": [
+1049.5,
+449.5
+],
+"border": [
+{
+"source": "8_1.models",
+"kind": "model",
+"samples": 36,
+"cells": [
+"0,99"
+],
+"heights": [
+0.03
+]
+}
+],
+"gap": null,
+"los_point_home": [
+1.121,
+0.009,
+99.842
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 8 of the 8 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 0,99, height 0.03).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PetalburgCity_Gym_07_hole_1042_440.png",
+"batch": 27,
+"at_1080": {
+"px": 787.1,
+"py": 337.1,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+780,
+329,
+784,
+334
+],
+"game": {
+"sub": 2,
+"empty_samples": 85,
+"samples": 120,
+"pixels_half_empty": 23
+},
+"fine": {
+"sub": 6,
+"empty_samples": 764,
+"samples": 1080,
+"pixels_half_empty": 21
+}
+}
+},
+{
+"shot": "PetalburgCity_Gym_07",
+"kind": "hole",
+"box": [
+1702,
+823,
+1703,
+824
+],
+"gap_px": 1,
+"home": "8_1",
+"samples": [
+{
+"box": [
+1702,
+823,
+1703,
+824
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 108,
+"centre_px": [
+1709.5,
+817.5
+],
+"border": [
+{
+"source": "8_1.models",
+"kind": "model",
+"samples": 33,
+"cells": [
+"9,109",
+"9,110",
+"9,111"
+],
+"heights": [
+0.67,
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+9.085,
+2.024,
+110.031
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,109 9,110 9,111, height 0.67/1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PetalburgCity_Gym_07_hole_1702_823.png",
+"batch": 27,
+"at_1080": {
+"px": 1282.2,
+"py": 613.1,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1275,
+616,
+1279,
+619
+],
+"game": {
+"sub": 2,
+"empty_samples": 52,
+"samples": 80,
+"pixels_half_empty": 14
+},
+"fine": {
+"sub": 6,
+"empty_samples": 467,
+"samples": 720,
+"pixels_half_empty": 13
+}
+}
+},
+{
+"shot": "PetalburgCity_Gym_07",
+"kind": "hole",
+"box": [
+1694,
+785,
+1695,
+786
+],
+"gap_px": 1,
+"home": "8_1",
+"samples": [
+{
+"box": [
+1694,
+785,
+1695,
+786
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 107,
+"centre_px": [
+1701.5,
+779.5
+],
+"border": [
+{
+"source": "8_1.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"9,109"
+],
+"heights": [
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+9.086,
+2.024,
+109.419
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,109, height 1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PetalburgCity_Gym_07_hole_1694_785.png",
+"batch": 27,
+"at_1080": {
+"px": 1276.2,
+"py": 584.6,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1269,
+587,
+1273,
+591
+],
+"game": {
+"sub": 2,
+"empty_samples": 64,
+"samples": 100,
+"pixels_half_empty": 17
+},
+"fine": {
+"sub": 6,
+"empty_samples": 576,
+"samples": 900,
+"pixels_half_empty": 16
+}
+}
+},
+{
+"shot": "PetalburgCity_Gym_07",
+"kind": "hole",
+"box": [
+1692,
+775,
+1693,
+776
+],
+"gap_px": 1,
+"home": "8_1",
+"samples": [
+{
+"box": [
+1692,
+775,
+1693,
+776
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 108,
+"centre_px": [
+1699.5,
+769.5
+],
+"border": [
+{
+"source": "8_1.models",
+"kind": "model",
+"samples": 33,
+"cells": [
+"9,109"
+],
+"heights": [
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+9.087,
+2.024,
+109.254
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,109, height 1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PetalburgCity_Gym_07_hole_1692_775.png",
+"batch": 27,
+"at_1080": {
+"px": 1274.6,
+"py": 577.1,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1268,
+580,
+1271,
+583
+],
+"game": {
+"sub": 2,
+"empty_samples": 44,
+"samples": 64,
+"pixels_half_empty": 12
+},
+"fine": {
+"sub": 6,
+"empty_samples": 399,
+"samples": 576,
+"pixels_half_empty": 11
+}
+}
+},
+{
+"shot": "PetalburgCity_Gym_07",
+"kind": "hole",
+"box": [
+1515,
+426,
+1516,
+427
+],
+"gap_px": 1,
+"home": "8_1",
+"samples": [
+{
+"box": [
+1515,
+426,
+1516,
+427
+],
+"samples_per_px": 1,
+"empty_samples": 2,
+"empty_pixels": 2,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 95,
+"centre_px": [
+1509.5,
+433.5
+],
+"border": [
+{
+"source": "8_1.models",
+"kind": "model",
+"samples": 32,
+"cells": [
+"8,99"
+],
+"heights": [
+0.03
+]
+}
+],
+"gap": null,
+"los_point_home": [
+7.897,
+0.012,
+99.418
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 8,99, height 0.03).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_PetalburgCity_Gym_07_hole_1515_426.png",
+"batch": 27,
+"at_1080": {
+"px": 1132.1,
+"py": 325.1,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1135,
+318,
+1138,
+322
+],
+"game": {
+"sub": 2,
+"empty_samples": 37,
+"samples": 80,
+"pixels_half_empty": 10
+},
+"fine": {
+"sub": 6,
+"empty_samples": 336,
+"samples": 720,
+"pixels_half_empty": 10
+}
+}
+},
+{
+"shot": "SlateportCity_BattleTentBattleRoom_00",
+"kind": "hole",
+"box": [
+1792,
+620,
+1793,
+621
+],
+"gap_px": 1,
+"home": "9_4",
+"samples": [
+{
+"box": [
+1792,
+620,
+1793,
+621
+],
+"samples_per_px": 1,
+"empty_samples": 3,
+"empty_pixels": 3,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 104,
+"centre_px": [
+1799.5,
+614.5
+],
+"border": [
+{
+"source": "9_4.models",
+"kind": "model",
+"samples": 34,
+"cells": [
+"10,4",
+"10,5"
+],
+"heights": [
+0.67,
+1.33
+]
+}
+],
+"gap": null,
+"los_point_home": [
+10.068,
+2.026,
+4.971
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 3 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 9_4.models (model, cells 10,4 10,5, height 0.67/1.33).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_SlateportCity_BattleTentBattleRoom_00_hole_1792_620.png",
+"batch": 27,
+"at_1080": {
+"px": 1349.6,
+"py": 460.9,
+"belt_1080": true,
+"same_camera": true,
+"box_1080": [
+1343,
+464,
+1346,
+467
+],
+"game": {
+"sub": 2,
+"empty_samples": 41,
+"samples": 64,
+"pixels_half_empty": 11
+},
+"fine": {
+"sub": 6,
+"empty_samples": 366,
+"samples": 576,
+"pixels_half_empty": 10
+}
+}
+},
+{
+"shot": "SlateportCity_BattleTentLobby_00",
+"kind": "hole",
+"box": [
+1942,
+542,
+1943,
+543
+],
+"gap_px": 1,
+"home": "9_2",
+"samples": [
+{
+"box": [
+1942,
+542,
+1943,
+543
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 108,
+"centre_px": [
+1949.5,
+536.5
+],
+"border": [
+{
+"source": "9_2.models",
+"kind": "model",
+"samples": 37,
+"cells": [
+"12,3",
+"12,4"
+],
+"heights": [
+2.0
+]
+}
+],
+"gap": null,
+"los_point_home": [
+13.076,
+2.038,
+4.625
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 9_2.models (model, cells 12,3 12,4, height 2).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_SlateportCity_BattleTentLobby_00_hole_1942_542.png",
+"batch": 27,
+"at_1080": {
+"px": 1462.1,
+"py": 402.4,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+1455,
+405,
+1459,
+409
+],
+"game": {
+"sub": 2,
+"empty_samples": 64,
+"samples": 100,
+"pixels_half_empty": 17
+},
+"fine": {
+"sub": 6,
+"empty_samples": 575,
+"samples": 900,
+"pixels_half_empty": 16
+}
+}
+},
+{
+"shot": "SlateportCity_BattleTentLobby_00",
+"kind": "hole",
+"box": [
+647,
+1063,
+648,
+1064
+],
+"gap_px": 1,
+"home": "9_2",
+"samples": [
+{
+"box": [
+647,
+1063,
+648,
+1064
+],
+"samples_per_px": 1,
+"empty_samples": 2,
+"empty_pixels": 2,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 19,
+"centre_px": [
+649.5,
+1057.5
+],
+"border": [
+{
+"source": "9_2.models",
+"kind": "model",
+"samples": 22,
+"cells": [
+"0,9"
+],
+"heights": [
+0.03
+]
+},
+{
+"source": "9_2.page0",
+"kind": "ground",
+"samples": 20,
+"cells": [
+"1,9"
+],
+"heights": [
+0.0
+]
+}
+],
+"gap": {
+"width": 0.0312,
+"width_512": 16.0,
+"a": {
+"source": "9_2.models",
+"map": "9_2",
+"layer": "models",
+"tri": 248,
+"kind": "model",
+"where": "9_2.models cell 0,9",
+"cell": [
+0.67,
+9.36
+],
+"height": 0.031
+},
+"b": {
+"source": "9_2.page0",
+"map": "9_2",
+"layer": "page0",
+"tri": 463,
+"kind": "ground",
+"where": "9_2.page0 cell 1,9",
+"cell": [
+1.33,
+9.67
+],
+"height": 0.0
+},
+"a_open": true,
+"b_open": true,
+"a_point": [
+1.0,
+0.031,
+9.031
+],
+"b_point": [
+1.0,
+0.0,
+9.031
+],
+"across_line_of_sight": 0.0397,
+"dy": -0.0312,
+"a_point_home": [
+1.0,
+0.031,
+9.031
+],
+"b_point_home": [
+1.0,
+0.0,
+9.031
+]
+},
+"los_point_home": [
+1.005,
+0.029,
+9.611
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 9_2.models (model, cells 0,9, height 0.03); 9_2.page0 (ground, cells 1,9, height 0). The gap is inside map 9_2, between its model and its ground: 9_2.models cell 0,9 (model, triangle 248) and 9_2.page0 cell 1,9 (ground, triangle 463). Their nearest open edges are 0.031 tiles apart (16/512 tile; height difference -0.031), at [1.0, 0.031, 9.031] and [1.0, 0.0, 9.031] (home-map cells x, height, z); across the line of sight through the hole the opening is 0.040 tiles (0.6 texture pixels).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_SlateportCity_BattleTentLobby_00_hole_647_1063.png",
+"batch": 27,
+"at_1080": {
+"px": 487.1,
+"py": 793.1,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+484,
+796,
+487,
+799
+],
+"game": {
+"sub": 2,
+"empty_samples": 15,
+"samples": 64,
+"pixels_half_empty": 5
+},
+"fine": {
+"sub": 6,
+"empty_samples": 142,
+"samples": 576,
+"pixels_half_empty": 4
+}
+}
+},
+{
+"shot": "SlateportCity_BattleTentLobby_00",
+"kind": "hole",
+"box": [
+644,
+1075,
+645,
+1076
+],
+"gap_px": 1,
+"home": "9_2",
+"samples": [
+{
+"box": [
+644,
+1075,
+645,
+1076
+],
+"samples_per_px": 1,
+"empty_samples": 2,
+"empty_pixels": 2,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 19,
+"centre_px": [
+645.5,
+1069.5
+],
+"border": [
+{
+"source": "9_2.page0",
+"kind": "ground",
+"samples": 22,
+"cells": [
+"1,9"
+],
+"heights": [
+0.0
+]
+},
+{
+"source": "9_2.models",
+"kind": "model",
+"samples": 20,
+"cells": [
+"0,9"
+],
+"heights": [
+0.03
+]
+}
+],
+"gap": {
+"width": 0.0312,
+"width_512": 16.0,
+"a": {
+"source": "9_2.models",
+"map": "9_2",
+"layer": "models",
+"tri": 248,
+"kind": "model",
+"where": "9_2.models cell 0,9",
+"cell": [
+0.67,
+9.36
+],
+"height": 0.031
+},
+"b": {
+"source": "9_2.page0",
+"map": "9_2",
+"layer": "page0",
+"tri": 463,
+"kind": "ground",
+"where": "9_2.page0 cell 1,9",
+"cell": [
+1.33,
+9.67
+],
+"height": 0.0
+},
+"a_open": true,
+"b_open": true,
+"a_point": [
+1.0,
+0.031,
+9.031
+],
+"b_point": [
+1.0,
+0.0,
+9.031
+],
+"across_line_of_sight": 0.0395,
+"dy": -0.0312,
+"a_point_home": [
+1.0,
+0.031,
+9.031
+],
+"b_point_home": [
+1.0,
+0.0,
+9.031
+]
+},
+"los_point_home": [
+1.0,
+0.031,
+9.75
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 9_2.page0 (ground, cells 1,9, height 0); 9_2.models (model, cells 0,9, height 0.03). The gap is inside map 9_2, between its model and its ground: 9_2.models cell 0,9 (model, triangle 248) and 9_2.page0 cell 1,9 (ground, triangle 463). Their nearest open edges are 0.031 tiles apart (16/512 tile; height difference -0.031), at [1.0, 0.031, 9.031] and [1.0, 0.0, 9.031] (home-map cells x, height, z); across the line of sight through the hole the opening is 0.040 tiles (0.6 texture pixels).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_SlateportCity_BattleTentLobby_00_hole_644_1075.png",
+"batch": 27,
+"at_1080": {
+"px": 484.1,
+"py": 802.1,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+482,
+805,
+485,
+808
+],
+"game": {
+"sub": 2,
+"empty_samples": 16,
+"samples": 64,
+"pixels_half_empty": 6
+},
+"fine": {
+"sub": 6,
+"empty_samples": 143,
+"samples": 576,
+"pixels_half_empty": 4
+}
+}
+},
+{
+"shot": "SlateportCity_BattleTentLobby_00",
+"kind": "hole",
+"box": [
+642,
+1082,
+643,
+1083
+],
+"gap_px": 1,
+"home": "9_2",
+"samples": [
+{
+"box": [
+642,
+1082,
+643,
+1083
+],
+"samples_per_px": 1,
+"empty_samples": 2,
+"empty_pixels": 2,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 18,
+"centre_px": [
+644.5,
+1076.5
+],
+"border": [
+{
+"source": "9_2.page0",
+"kind": "ground",
+"samples": 21,
+"cells": [
+"1,9"
+],
+"heights": [
+0.0
+]
+},
+{
+"source": "9_2.models",
+"kind": "model",
+"samples": 21,
+"cells": [
+"0,9"
+],
+"heights": [
+0.03
+]
+}
+],
+"gap": {
+"width": 0.0312,
+"width_512": 16.0,
+"a": {
+"source": "9_2.page0",
+"map": "9_2",
+"layer": "page0",
+"tri": 463,
+"kind": "ground",
+"where": "9_2.page0 cell 1,9",
+"cell": [
+1.33,
+9.67
+],
+"height": 0.0
+},
+"b": {
+"source": "9_2.models",
+"map": "9_2",
+"layer": "models",
+"tri": 248,
+"kind": "model",
+"where": "9_2.models cell 0,9",
+"cell": [
+0.67,
+9.36
+],
+"height": 0.031
+},
+"a_open": true,
+"b_open": true,
+"a_point": [
+1.0,
+0.0,
+10.0
+],
+"b_point": [
+1.0,
+0.031,
+10.0
+],
+"across_line_of_sight": 0.0395,
+"dy": 0.0312,
+"a_point_home": [
+1.0,
+0.0,
+10.0
+],
+"b_point_home": [
+1.0,
+0.031,
+10.0
+]
+},
+"los_point_home": [
+0.997,
+0.001,
+9.803
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 9_2.page0 (ground, cells 1,9, height 0); 9_2.models (model, cells 0,9, height 0.03). The gap is inside map 9_2, between its ground and its model: 9_2.page0 cell 1,9 (ground, triangle 463) and 9_2.models cell 0,9 (model, triangle 248). Their nearest open edges are 0.031 tiles apart (16/512 tile; height difference 0.031), at [1.0, 0.0, 10.0] and [1.0, 0.031, 10.0] (home-map cells x, height, z); across the line of sight through the hole the opening is 0.040 tiles (0.6 texture pixels).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_SlateportCity_BattleTentLobby_00_hole_642_1082.png",
+"batch": 27,
+"at_1080": {
+"px": 483.4,
+"py": 807.3,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+480,
+810,
+484,
+814
+],
+"game": {
+"sub": 2,
+"empty_samples": 20,
+"samples": 100,
+"pixels_half_empty": 7
+},
+"fine": {
+"sub": 6,
+"empty_samples": 179,
+"samples": 900,
+"pixels_half_empty": 5
+}
+}
+},
+{
+"shot": "SlateportCity_BattleTentLobby_00",
+"kind": "hole",
+"box": [
+527,
+1095,
+528,
+1096
+],
+"gap_px": 1,
+"home": "9_2",
+"samples": [
+{
+"box": [
+527,
+1095,
+528,
+1096
+],
+"samples_per_px": 1,
+"empty_samples": 4,
+"empty_pixels": 4,
+"box_pixels": 4,
+"verdict": "empty",
+"touches_window_edge": true,
+"comp_samples": 125,
+"centre_px": [
+533.5,
+1102.5
+],
+"border": [
+{
+"source": "9_2.models",
+"kind": "model",
+"samples": 40,
+"cells": [
+"0,9"
+],
+"heights": [
+-0.04,
+-0.02,
+0.03,
+0.67
+]
+}
+],
+"gap": null,
+"los_point_home": [
+0.103,
+-0.013,
+10.083
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 9_2.models (model, cells 0,9, height -0.04/-0.02/0.03/0.67).",
+"crop": "/home/claude/qa/geom/crops/res1440/b27_SlateportCity_BattleTentLobby_00_hole_527_1095.png",
+"batch": 27,
+"at_1080": {
+"px": 400.1,
+"py": 826.8,
+"belt_1080": false,
+"same_camera": true,
+"box_1080": [
+394,
+820,
+397,
+823
+],
+"game": {
+"sub": 2,
+"empty_samples": 43,
+"samples": 64,
+"pixels_half_empty": 11
+},
+"fine": {
+"sub": 6,
+"empty_samples": 411,
+"samples": 576,
+"pixels_half_empty": 11
+}
+}
+}
+],
+"gone": [
+{
+"shot": "MauvilleCity_Gym_00",
+"kind": "hole",
+"box_1080": [
+635,
+321,
+636,
+323
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 3 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 10_0.models (model, cells 1,6, height 1.5).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_MauvilleCity_Gym_00_hole_635_321.png"
+},
+{
+"shot": "MauvilleCity_Gym_00",
+"kind": "hole",
+"box_1080": [
+631,
+336,
+632,
+338
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 3 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 10_0.models (model, cells 1,6, height 1.5).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_MauvilleCity_Gym_00_hole_631_336.png"
+},
+{
+"shot": "MauvilleCity_Gym_00",
+"kind": "hole",
+"box_1080": [
+627,
+351,
+628,
+353
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 3 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 10_0.models (model, cells 1,6, height 1.5).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_MauvilleCity_Gym_00_hole_627_351.png"
+},
+{
+"shot": "MauvilleCity_Gym_00",
+"kind": "hole",
+"box_1080": [
+623,
+366,
+624,
+368
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 3 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 10_0.models (model, cells 1,6, height 1.5).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_MauvilleCity_Gym_00_hole_623_366.png"
+},
+{
+"shot": "MauvilleCity_Gym_00",
+"kind": "hole",
+"box_1080": [
+619,
+381,
+620,
+383
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 3 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 10_0.models (model, cells 1,6, height 1.5).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_MauvilleCity_Gym_00_hole_619_381.png"
+},
+{
+"shot": "MauvilleCity_Gym_00",
+"kind": "hole",
+"box_1080": [
+624,
+363,
+625,
+364
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 10_0.models (model, cells 1,6, height 1.5).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_MauvilleCity_Gym_00_hole_624_363.png"
+},
+{
+"shot": "MauvilleCity_Gym_00",
+"kind": "hole",
+"box_1080": [
+620,
+378,
+621,
+379
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 10_0.models (model, cells 1,6, height 1.5).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_MauvilleCity_Gym_00_hole_620_378.png"
+},
+{
+"shot": "MauvilleCity_Gym_00",
+"kind": "hole",
+"box_1080": [
+615,
+397,
+616,
+398
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 10_0.models (model, cells 1,6, height 1.5).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_MauvilleCity_Gym_00_hole_615_397.png"
+},
+{
+"shot": "MauvilleCity_Gym_00",
+"kind": "hole",
+"box_1080": [
+614,
+401,
+615,
+402
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 10_0.models (model, cells 1,6, height 1.5).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_MauvilleCity_Gym_00_hole_614_401.png"
+},
+{
+"shot": "MauvilleCity_Gym_00",
+"kind": "hole",
+"box_1080": [
+607,
+427,
+608,
+428
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 10_0.models (model, cells 1,6, height 1.5).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_MauvilleCity_Gym_00_hole_607_427.png"
+},
+{
+"shot": "MauvilleCity_Gym_00",
+"kind": "hole",
+"box_1080": [
+606,
+431,
+607,
+432
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 10_0.models (model, cells 1,6, height 1.5).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_MauvilleCity_Gym_00_hole_606_431.png"
+},
+{
+"shot": "MauvilleCity_Gym_00",
+"kind": "hole",
+"box_1080": [
+603,
+442,
+604,
+443
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 10_0.models (model, cells 1,6, height 1.5).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_MauvilleCity_Gym_00_hole_603_442.png"
+},
+{
+"shot": "MauvilleCity_Gym_00",
+"kind": "hole",
+"box_1080": [
+602,
+446,
+603,
+447
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 10_0.models (model, cells 1,6, height 1.5).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_MauvilleCity_Gym_00_hole_602_446.png"
+},
+{
+"shot": "MauvilleCity_Gym_00",
+"kind": "hole",
+"box_1080": [
+599,
+457,
+600,
+458
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 10_0.models (model, cells 1,6, height 1.5).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_MauvilleCity_Gym_00_hole_599_457.png"
+},
+{
+"shot": "MauvilleCity_Gym_00",
+"kind": "hole",
+"box_1080": [
+598,
+461,
+599,
+462
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 10_0.models (model, cells 1,6, height 1.5).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_MauvilleCity_Gym_00_hole_598_461.png"
+},
+{
+"shot": "MauvilleCity_Gym_00",
+"kind": "hole",
+"box_1080": [
+594,
+476,
+595,
+477
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 10_0.models (model, cells 1,6, height 1.5).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_MauvilleCity_Gym_00_hole_594_476.png"
+},
+{
+"shot": "MauvilleCity_Gym_00",
+"kind": "hole",
+"box_1080": [
+593,
+480,
+594,
+481
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 10_0.models (model, cells 1,6, height 1.5).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_MauvilleCity_Gym_00_hole_593_480.png"
+},
+{
+"shot": "MauvilleCity_Gym_00",
+"kind": "hole",
+"box_1080": [
+590,
+491,
+591,
+492
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 10_0.models (model, cells 1,6, height 1.5).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_MauvilleCity_Gym_00_hole_590_491.png"
+},
+{
+"shot": "MauvilleCity_Gym_00",
+"kind": "hole",
+"box_1080": [
+589,
+495,
+590,
+496
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 10_0.models (model, cells 1,6, height 1.5).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_MauvilleCity_Gym_00_hole_589_495.png"
+},
+{
+"shot": "MauvilleCity_Gym_00",
+"kind": "hole",
+"box_1080": [
+586,
+506,
+587,
+507
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 10_0.models (model, cells 1,6, height 1.5).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_MauvilleCity_Gym_00_hole_586_506.png"
+},
+{
+"shot": "MauvilleCity_Gym_00",
+"kind": "hole",
+"box_1080": [
+585,
+510,
+586,
+511
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 10_0.models (model, cells 1,6, height 1.5).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_MauvilleCity_Gym_00_hole_585_510.png"
+},
+{
+"shot": "MauvilleCity_Gym_00",
+"kind": "hole",
+"box_1080": [
+582,
+521,
+583,
+522
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 10_0.models (model, cells 1,6, height 1.5).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_MauvilleCity_Gym_00_hole_582_521.png"
+},
+{
+"shot": "MauvilleCity_Gym_00",
+"kind": "hole",
+"box_1080": [
+581,
+525,
+582,
+526
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 10_0.models (model, cells 1,6, height 1.5).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_MauvilleCity_Gym_00_hole_581_525.png"
+},
+{
+"shot": "MauvilleCity_Gym_01",
+"kind": "hole",
+"box_1080": [
+640,
+302,
+641,
+304
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 3 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 10_0.models (model, cells 1,6, height 1.5).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_MauvilleCity_Gym_01_hole_640_302.png"
+},
+{
+"shot": "MauvilleCity_Gym_01",
+"kind": "hole",
+"box_1080": [
+1214,
+271,
+1215,
+272
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 10_0.models (model, cells 9,3, height 1.5).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_MauvilleCity_Gym_01_hole_1214_271.png"
+},
+{
+"shot": "MauvilleCity_Gym_01",
+"kind": "hole",
+"box_1080": [
+641,
+299,
+642,
+300
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 10_0.models (model, cells 1,6, height 1.5).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_MauvilleCity_Gym_01_hole_641_299.png"
+},
+{
+"shot": "MauvilleCity_House1_00",
+"kind": "hole",
+"box_1080": [
+467,
+563,
+468,
+564
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 10_2.models (model, cells 0,5, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_MauvilleCity_House1_00_hole_467_563.png"
+},
+{
+"shot": "MauvilleCity_House1_00",
+"kind": "hole",
+"box_1080": [
+466,
+566,
+467,
+567
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 10_2.models (model, cells 0,5, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_MauvilleCity_House1_00_hole_466_566.png"
+},
+{
+"shot": "MauvilleCity_House1_00",
+"kind": "hole",
+"box_1080": [
+465,
+569,
+466,
+570
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 10_2.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_MauvilleCity_House1_00_hole_465_569.png"
+},
+{
+"shot": "MauvilleCity_House1_00",
+"kind": "hole",
+"box_1080": [
+464,
+572,
+465,
+573
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 10_2.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_MauvilleCity_House1_00_hole_464_572.png"
+},
+{
+"shot": "MauvilleCity_House1_00",
+"kind": "hole",
+"box_1080": [
+463,
+575,
+464,
+576
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 10_2.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_MauvilleCity_House1_00_hole_463_575.png"
+},
+{
+"shot": "MauvilleCity_House1_00",
+"kind": "hole",
+"box_1080": [
+462,
+578,
+463,
+579
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 10_2.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_MauvilleCity_House1_00_hole_462_578.png"
+},
+{
+"shot": "MauvilleCity_House1_00",
+"kind": "hole",
+"box_1080": [
+461,
+581,
+462,
+582
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 10_2.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_MauvilleCity_House1_00_hole_461_581.png"
+},
+{
+"shot": "MauvilleCity_House1_00",
+"kind": "hole",
+"box_1080": [
+460,
+584,
+461,
+585
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 10_2.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_MauvilleCity_House1_00_hole_460_584.png"
+},
+{
+"shot": "MauvilleCity_House1_00",
+"kind": "hole",
+"box_1080": [
+459,
+587,
+460,
+588
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 10_2.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_MauvilleCity_House1_00_hole_459_587.png"
+},
+{
+"shot": "MauvilleCity_House2_00",
+"kind": "hole",
+"box_1080": [
+470,
+521,
+471,
+522
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 10_4.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_MauvilleCity_House2_00_hole_470_521.png"
+},
+{
+"shot": "MauvilleCity_House2_00",
+"kind": "hole",
+"box_1080": [
+469,
+524,
+470,
+525
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 10_4.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_MauvilleCity_House2_00_hole_469_524.png"
+},
+{
+"shot": "MauvilleCity_House2_00",
+"kind": "hole",
+"box_1080": [
+468,
+527,
+469,
+528
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 10_4.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_MauvilleCity_House2_00_hole_468_527.png"
+},
+{
+"shot": "MauvilleCity_House2_00",
+"kind": "hole",
+"box_1080": [
+467,
+530,
+468,
+531
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 10_4.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_MauvilleCity_House2_00_hole_467_530.png"
+},
+{
+"shot": "MauvilleCity_House2_00",
+"kind": "hole",
+"box_1080": [
+466,
+533,
+467,
+534
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 10_4.models (model, cells 0,6, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_MauvilleCity_House2_00_hole_466_533.png"
+},
+{
+"shot": "MauvilleCity_House2_00",
+"kind": "hole",
+"box_1080": [
+459,
+553,
+460,
+554
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 10_4.models (model, cells 0,6, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_MauvilleCity_House2_00_hole_459_553.png"
+},
+{
+"shot": "MauvilleCity_House2_00",
+"kind": "hole",
+"box_1080": [
+458,
+556,
+459,
+557
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 10_4.models (model, cells 0,6, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_MauvilleCity_House2_00_hole_458_556.png"
+},
+{
+"shot": "MauvilleCity_House2_00",
+"kind": "hole",
+"box_1080": [
+457,
+559,
+458,
+560
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 10_4.models (model, cells 0,6, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_MauvilleCity_House2_00_hole_457_559.png"
+},
+{
+"shot": "MauvilleCity_House2_00",
+"kind": "hole",
+"box_1080": [
+456,
+562,
+457,
+563
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 10_4.models (model, cells 0,6, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_MauvilleCity_House2_00_hole_456_562.png"
+},
+{
+"shot": "PetalburgCity_Gym_00",
+"kind": "hole",
+"box_1080": [
+1241,
+446,
+1242,
+448
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 6 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,7, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_Gym_00_hole_1241_446.png"
+},
+{
+"shot": "PetalburgCity_Gym_00",
+"kind": "hole",
+"box_1080": [
+1248,
+485,
+1249,
+486
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,7, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_Gym_00_hole_1248_485.png"
+},
+{
+"shot": "PetalburgCity_Gym_00",
+"kind": "hole",
+"box_1080": [
+1247,
+476,
+1248,
+477
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,7, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_Gym_00_hole_1247_476.png"
+},
+{
+"shot": "PetalburgCity_Gym_00",
+"kind": "hole",
+"box_1080": [
+1246,
+471,
+1247,
+472
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,7, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_Gym_00_hole_1246_471.png"
+},
+{
+"shot": "PetalburgCity_Gym_00",
+"kind": "hole",
+"box_1080": [
+1242,
+452,
+1243,
+453
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,7, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_Gym_00_hole_1242_452.png"
+},
+{
+"shot": "PetalburgCity_Gym_01",
+"kind": "hole",
+"box_1080": [
+1241,
+446,
+1242,
+448
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 6 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,20, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_Gym_01_hole_1241_446.png"
+},
+{
+"shot": "PetalburgCity_Gym_01",
+"kind": "hole",
+"box_1080": [
+1248,
+485,
+1249,
+486
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,20, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_Gym_01_hole_1248_485.png"
+},
+{
+"shot": "PetalburgCity_Gym_01",
+"kind": "hole",
+"box_1080": [
+1247,
+476,
+1248,
+477
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,20, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_Gym_01_hole_1247_476.png"
+},
+{
+"shot": "PetalburgCity_Gym_01",
+"kind": "hole",
+"box_1080": [
+1246,
+471,
+1247,
+472
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,20, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_Gym_01_hole_1246_471.png"
+},
+{
+"shot": "PetalburgCity_Gym_01",
+"kind": "hole",
+"box_1080": [
+1242,
+452,
+1243,
+453
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,20, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_Gym_01_hole_1242_452.png"
+},
+{
+"shot": "PetalburgCity_Gym_02",
+"kind": "hole",
+"box_1080": [
+1241,
+446,
+1242,
+448
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 6 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,33, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_Gym_02_hole_1241_446.png"
+},
+{
+"shot": "PetalburgCity_Gym_02",
+"kind": "hole",
+"box_1080": [
+1248,
+485,
+1249,
+486
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,33, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_Gym_02_hole_1248_485.png"
+},
+{
+"shot": "PetalburgCity_Gym_02",
+"kind": "hole",
+"box_1080": [
+1247,
+476,
+1248,
+477
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,33, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_Gym_02_hole_1247_476.png"
+},
+{
+"shot": "PetalburgCity_Gym_02",
+"kind": "hole",
+"box_1080": [
+1246,
+471,
+1247,
+472
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,33, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_Gym_02_hole_1246_471.png"
+},
+{
+"shot": "PetalburgCity_Gym_02",
+"kind": "hole",
+"box_1080": [
+1242,
+452,
+1243,
+453
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,33, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_Gym_02_hole_1242_452.png"
+},
+{
+"shot": "PetalburgCity_Gym_03",
+"kind": "hole",
+"box_1080": [
+1241,
+446,
+1242,
+448
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 6 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,46, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_Gym_03_hole_1241_446.png"
+},
+{
+"shot": "PetalburgCity_Gym_03",
+"kind": "hole",
+"box_1080": [
+1248,
+485,
+1249,
+486
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,46, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_Gym_03_hole_1248_485.png"
+},
+{
+"shot": "PetalburgCity_Gym_03",
+"kind": "hole",
+"box_1080": [
+1247,
+476,
+1248,
+477
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,46, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_Gym_03_hole_1247_476.png"
+},
+{
+"shot": "PetalburgCity_Gym_03",
+"kind": "hole",
+"box_1080": [
+1246,
+471,
+1247,
+472
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,46, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_Gym_03_hole_1246_471.png"
+},
+{
+"shot": "PetalburgCity_Gym_03",
+"kind": "hole",
+"box_1080": [
+1242,
+452,
+1243,
+453
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,46, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_Gym_03_hole_1242_452.png"
+},
+{
+"shot": "PetalburgCity_Gym_04",
+"kind": "hole",
+"box_1080": [
+1241,
+446,
+1242,
+448
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 6 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,59, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_Gym_04_hole_1241_446.png"
+},
+{
+"shot": "PetalburgCity_Gym_04",
+"kind": "hole",
+"box_1080": [
+1248,
+485,
+1249,
+486
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,59, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_Gym_04_hole_1248_485.png"
+},
+{
+"shot": "PetalburgCity_Gym_04",
+"kind": "hole",
+"box_1080": [
+1247,
+476,
+1248,
+477
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,59, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_Gym_04_hole_1247_476.png"
+},
+{
+"shot": "PetalburgCity_Gym_04",
+"kind": "hole",
+"box_1080": [
+1246,
+471,
+1247,
+472
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,59, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_Gym_04_hole_1246_471.png"
+},
+{
+"shot": "PetalburgCity_Gym_04",
+"kind": "hole",
+"box_1080": [
+1242,
+452,
+1243,
+453
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,59, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_Gym_04_hole_1242_452.png"
+},
+{
+"shot": "PetalburgCity_Gym_05",
+"kind": "hole",
+"box_1080": [
+1241,
+446,
+1242,
+448
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 6 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,72, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_Gym_05_hole_1241_446.png"
+},
+{
+"shot": "PetalburgCity_Gym_05",
+"kind": "hole",
+"box_1080": [
+1248,
+485,
+1249,
+486
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,72, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_Gym_05_hole_1248_485.png"
+},
+{
+"shot": "PetalburgCity_Gym_05",
+"kind": "hole",
+"box_1080": [
+1247,
+476,
+1248,
+477
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,72, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_Gym_05_hole_1247_476.png"
+},
+{
+"shot": "PetalburgCity_Gym_05",
+"kind": "hole",
+"box_1080": [
+1246,
+471,
+1247,
+472
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,72, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_Gym_05_hole_1246_471.png"
+},
+{
+"shot": "PetalburgCity_Gym_05",
+"kind": "hole",
+"box_1080": [
+1242,
+452,
+1243,
+453
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,72, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_Gym_05_hole_1242_452.png"
+},
+{
+"shot": "PetalburgCity_Gym_06",
+"kind": "hole",
+"box_1080": [
+1193,
+240,
+1194,
+244
+],
+"px_1080": 4,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 10 of the 10 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,85, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_Gym_06_hole_1193_240.png"
+},
+{
+"shot": "PetalburgCity_Gym_06",
+"kind": "hole",
+"box_1080": [
+1186,
+311,
+1187,
+314
+],
+"px_1080": 3,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 8 of the 8 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 8,86 9,84 9,85, height 0.03/0.67/1.33); 8_1.page0 (ground, cells 8,85, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_Gym_06_hole_1186_311.png"
+},
+{
+"shot": "PetalburgCity_Gym_06",
+"kind": "hole",
+"box_1080": [
+733,
+312,
+734,
+314
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 3 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 0,85 0,86, height 0.03/0.67); 8_1.page0 (ground, cells 0,85, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_Gym_06_hole_733_312.png"
+},
+{
+"shot": "PetalburgCity_Gym_06",
+"kind": "hole",
+"box_1080": [
+1279,
+812,
+1280,
+813
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 8,99 9,97 9,98, height 0.03/0.67/1.33); 8_1.page0 (ground, cells 8,98, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_Gym_06_hole_1279_812.png"
+},
+{
+"shot": "PetalburgCity_Gym_06",
+"kind": "hole",
+"box_1080": [
+1260,
+538,
+1261,
+539
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,94 9,95 9,96, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_Gym_06_hole_1260_538.png"
+},
+{
+"shot": "PetalburgCity_Gym_06",
+"kind": "hole",
+"box_1080": [
+1247,
+476,
+1248,
+477
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,94, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_Gym_06_hole_1247_476.png"
+},
+{
+"shot": "PetalburgCity_Gym_06",
+"kind": "hole",
+"box_1080": [
+1246,
+471,
+1247,
+472
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,93 9,94, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_Gym_06_hole_1246_471.png"
+},
+{
+"shot": "PetalburgCity_Gym_06",
+"kind": "hole",
+"box_1080": [
+1242,
+452,
+1243,
+453
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 8,93 9,94, height 0.62/1.31/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_Gym_06_hole_1242_452.png"
+},
+{
+"shot": "PetalburgCity_Gym_06",
+"kind": "hole",
+"box_1080": [
+1241,
+447,
+1242,
+448
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 8,93 9,93 9,94, height 0.62/0.67/1.31/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_Gym_06_hole_1241_447.png"
+},
+{
+"shot": "PetalburgCity_Gym_07",
+"kind": "hole",
+"box_1080": [
+1193,
+240,
+1194,
+244
+],
+"px_1080": 4,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 10 of the 10 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,98, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_Gym_07_hole_1193_240.png"
+},
+{
+"shot": "PetalburgCity_Gym_07",
+"kind": "hole",
+"box_1080": [
+1186,
+311,
+1187,
+314
+],
+"px_1080": 3,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 8 of the 8 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 8,99 9,97 9,98, height 0.03/0.67/1.33); 8_1.page0 (ground, cells 8,98, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_Gym_07_hole_1186_311.png"
+},
+{
+"shot": "PetalburgCity_Gym_07",
+"kind": "hole",
+"box_1080": [
+733,
+312,
+734,
+314
+],
+"px_1080": 2,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 3 of the 6 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 0,98 0,99, height 0.03/0.67); 8_1.page0 (ground, cells 0,98, height 0).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_Gym_07_hole_733_312.png"
+},
+{
+"shot": "PetalburgCity_Gym_07",
+"kind": "hole",
+"box_1080": [
+1260,
+538,
+1261,
+539
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,107 9,108 9,109, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_Gym_07_hole_1260_538.png"
+},
+{
+"shot": "PetalburgCity_Gym_07",
+"kind": "hole",
+"box_1080": [
+1247,
+476,
+1248,
+477
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,107, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_Gym_07_hole_1247_476.png"
+},
+{
+"shot": "PetalburgCity_Gym_07",
+"kind": "hole",
+"box_1080": [
+1246,
+471,
+1247,
+472
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 9,106 9,107, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_Gym_07_hole_1246_471.png"
+},
+{
+"shot": "PetalburgCity_Gym_07",
+"kind": "hole",
+"box_1080": [
+1242,
+452,
+1243,
+453
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 8,106 9,107, height 0.62/1.31/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_Gym_07_hole_1242_452.png"
+},
+{
+"shot": "PetalburgCity_Gym_07",
+"kind": "hole",
+"box_1080": [
+1241,
+447,
+1242,
+448
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 4 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_1.models (model, cells 8,106 9,106 9,107, height 0.62/0.67/1.31/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_Gym_07_hole_1241_447.png"
+},
+{
+"shot": "PetalburgCity_House1_00",
+"kind": "hole",
+"box_1080": [
+470,
+521,
+471,
+522
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_2.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_House1_00_hole_470_521.png"
+},
+{
+"shot": "PetalburgCity_House1_00",
+"kind": "hole",
+"box_1080": [
+469,
+524,
+470,
+525
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_2.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_House1_00_hole_469_524.png"
+},
+{
+"shot": "PetalburgCity_House1_00",
+"kind": "hole",
+"box_1080": [
+468,
+527,
+469,
+528
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_2.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_House1_00_hole_468_527.png"
+},
+{
+"shot": "PetalburgCity_House1_00",
+"kind": "hole",
+"box_1080": [
+467,
+530,
+468,
+531
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_2.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_House1_00_hole_467_530.png"
+},
+{
+"shot": "PetalburgCity_House1_00",
+"kind": "hole",
+"box_1080": [
+466,
+533,
+467,
+534
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_2.models (model, cells 0,6, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_House1_00_hole_466_533.png"
+},
+{
+"shot": "PetalburgCity_House1_00",
+"kind": "hole",
+"box_1080": [
+459,
+553,
+460,
+554
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_2.models (model, cells 0,6, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_House1_00_hole_459_553.png"
+},
+{
+"shot": "PetalburgCity_House1_00",
+"kind": "hole",
+"box_1080": [
+458,
+556,
+459,
+557
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_2.models (model, cells 0,6, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_House1_00_hole_458_556.png"
+},
+{
+"shot": "PetalburgCity_House1_00",
+"kind": "hole",
+"box_1080": [
+457,
+559,
+458,
+560
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_2.models (model, cells 0,6, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_House1_00_hole_457_559.png"
+},
+{
+"shot": "PetalburgCity_House1_00",
+"kind": "hole",
+"box_1080": [
+456,
+562,
+457,
+563
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_2.models (model, cells 0,6, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_House1_00_hole_456_562.png"
+},
+{
+"shot": "PetalburgCity_House2_00",
+"kind": "hole",
+"box_1080": [
+470,
+521,
+471,
+522
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_3.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_House2_00_hole_470_521.png"
+},
+{
+"shot": "PetalburgCity_House2_00",
+"kind": "hole",
+"box_1080": [
+469,
+524,
+470,
+525
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_3.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_House2_00_hole_469_524.png"
+},
+{
+"shot": "PetalburgCity_House2_00",
+"kind": "hole",
+"box_1080": [
+468,
+527,
+469,
+528
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_3.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_House2_00_hole_468_527.png"
+},
+{
+"shot": "PetalburgCity_House2_00",
+"kind": "hole",
+"box_1080": [
+467,
+530,
+468,
+531
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_3.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_House2_00_hole_467_530.png"
+},
+{
+"shot": "PetalburgCity_House2_00",
+"kind": "hole",
+"box_1080": [
+466,
+533,
+467,
+534
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_3.models (model, cells 0,6, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_House2_00_hole_466_533.png"
+},
+{
+"shot": "PetalburgCity_House2_00",
+"kind": "hole",
+"box_1080": [
+459,
+553,
+460,
+554
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_3.models (model, cells 0,6, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_House2_00_hole_459_553.png"
+},
+{
+"shot": "PetalburgCity_House2_00",
+"kind": "hole",
+"box_1080": [
+458,
+556,
+459,
+557
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_3.models (model, cells 0,6, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_House2_00_hole_458_556.png"
+},
+{
+"shot": "PetalburgCity_House2_00",
+"kind": "hole",
+"box_1080": [
+457,
+559,
+458,
+560
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_3.models (model, cells 0,6, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_House2_00_hole_457_559.png"
+},
+{
+"shot": "PetalburgCity_House2_00",
+"kind": "hole",
+"box_1080": [
+456,
+562,
+457,
+563
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_3.models (model, cells 0,6, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_House2_00_hole_456_562.png"
+},
+{
+"shot": "PetalburgCity_WallysHouse_00",
+"kind": "hole",
+"box_1080": [
+467,
+563,
+468,
+564
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_0.models (model, cells 0,5, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_WallysHouse_00_hole_467_563.png"
+},
+{
+"shot": "PetalburgCity_WallysHouse_00",
+"kind": "hole",
+"box_1080": [
+466,
+566,
+467,
+567
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_0.models (model, cells 0,5, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_WallysHouse_00_hole_466_566.png"
+},
+{
+"shot": "PetalburgCity_WallysHouse_00",
+"kind": "hole",
+"box_1080": [
+465,
+569,
+466,
+570
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_0.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_WallysHouse_00_hole_465_569.png"
+},
+{
+"shot": "PetalburgCity_WallysHouse_00",
+"kind": "hole",
+"box_1080": [
+464,
+572,
+465,
+573
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_0.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_WallysHouse_00_hole_464_572.png"
+},
+{
+"shot": "PetalburgCity_WallysHouse_00",
+"kind": "hole",
+"box_1080": [
+463,
+575,
+464,
+576
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_0.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_WallysHouse_00_hole_463_575.png"
+},
+{
+"shot": "PetalburgCity_WallysHouse_00",
+"kind": "hole",
+"box_1080": [
+462,
+578,
+463,
+579
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_0.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_WallysHouse_00_hole_462_578.png"
+},
+{
+"shot": "PetalburgCity_WallysHouse_00",
+"kind": "hole",
+"box_1080": [
+461,
+581,
+462,
+582
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_0.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_WallysHouse_00_hole_461_581.png"
+},
+{
+"shot": "PetalburgCity_WallysHouse_00",
+"kind": "hole",
+"box_1080": [
+460,
+584,
+461,
+585
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_0.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_WallysHouse_00_hole_460_584.png"
+},
+{
+"shot": "PetalburgCity_WallysHouse_00",
+"kind": "hole",
+"box_1080": [
+459,
+587,
+460,
+588
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 8_0.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_PetalburgCity_WallysHouse_00_hole_459_587.png"
+},
+{
+"shot": "SlateportCity_BattleTentBattleRoom_00",
+"kind": "hole",
+"box_1080": [
+1393,
+773,
+1399,
+794
+],
+"px_1080": 35,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 114 of the 154 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 9_4.models (model, cells 10,8, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_SlateportCity_BattleTentBattleRoom_00_hole_1393_773.png",
+"at_1440": {
+"empty_samples": 378,
+"samples": 559,
+"belt": true,
+"belt_from": "1440",
+"picture_kept": true
+}
+},
+{
+"shot": "SlateportCity_House_00",
+"kind": "hole",
+"box_1080": [
+467,
+563,
+468,
+564
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 9_10.models (model, cells 0,5, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_SlateportCity_House_00_hole_467_563.png"
+},
+{
+"shot": "SlateportCity_House_00",
+"kind": "hole",
+"box_1080": [
+466,
+566,
+467,
+567
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 9_10.models (model, cells 0,5, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_SlateportCity_House_00_hole_466_566.png"
+},
+{
+"shot": "SlateportCity_House_00",
+"kind": "hole",
+"box_1080": [
+465,
+569,
+466,
+570
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 9_10.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_SlateportCity_House_00_hole_465_569.png"
+},
+{
+"shot": "SlateportCity_House_00",
+"kind": "hole",
+"box_1080": [
+464,
+572,
+465,
+573
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 9_10.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_SlateportCity_House_00_hole_464_572.png"
+},
+{
+"shot": "SlateportCity_House_00",
+"kind": "hole",
+"box_1080": [
+463,
+575,
+464,
+576
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 9_10.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_SlateportCity_House_00_hole_463_575.png"
+},
+{
+"shot": "SlateportCity_House_00",
+"kind": "hole",
+"box_1080": [
+462,
+578,
+463,
+579
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 9_10.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_SlateportCity_House_00_hole_462_578.png"
+},
+{
+"shot": "SlateportCity_House_00",
+"kind": "hole",
+"box_1080": [
+461,
+581,
+462,
+582
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 9_10.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_SlateportCity_House_00_hole_461_581.png"
+},
+{
+"shot": "SlateportCity_House_00",
+"kind": "hole",
+"box_1080": [
+460,
+584,
+461,
+585
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 9_10.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_SlateportCity_House_00_hole_460_584.png"
+},
+{
+"shot": "SlateportCity_House_00",
+"kind": "hole",
+"box_1080": [
+459,
+587,
+460,
+588
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 9_10.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_SlateportCity_House_00_hole_459_587.png"
+},
+{
+"shot": "SlateportCity_NameRatersHouse_00",
+"kind": "hole",
+"box_1080": [
+470,
+521,
+471,
+522
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 9_5.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_SlateportCity_NameRatersHouse_00_hole_470_521.png"
+},
+{
+"shot": "SlateportCity_NameRatersHouse_00",
+"kind": "hole",
+"box_1080": [
+469,
+524,
+470,
+525
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 9_5.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_SlateportCity_NameRatersHouse_00_hole_469_524.png"
+},
+{
+"shot": "SlateportCity_NameRatersHouse_00",
+"kind": "hole",
+"box_1080": [
+468,
+527,
+469,
+528
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 9_5.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_SlateportCity_NameRatersHouse_00_hole_468_527.png"
+},
+{
+"shot": "SlateportCity_NameRatersHouse_00",
+"kind": "hole",
+"box_1080": [
+467,
+530,
+468,
+531
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 9_5.models (model, cells 0,5 0,6, height 0.67/1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_SlateportCity_NameRatersHouse_00_hole_467_530.png"
+},
+{
+"shot": "SlateportCity_NameRatersHouse_00",
+"kind": "hole",
+"box_1080": [
+466,
+533,
+467,
+534
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 9_5.models (model, cells 0,6, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_SlateportCity_NameRatersHouse_00_hole_466_533.png"
+},
+{
+"shot": "SlateportCity_NameRatersHouse_00",
+"kind": "hole",
+"box_1080": [
+459,
+553,
+460,
+554
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 9_5.models (model, cells 0,6, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_SlateportCity_NameRatersHouse_00_hole_459_553.png"
+},
+{
+"shot": "SlateportCity_NameRatersHouse_00",
+"kind": "hole",
+"box_1080": [
+458,
+556,
+459,
+557
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 9_5.models (model, cells 0,6, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_SlateportCity_NameRatersHouse_00_hole_458_556.png"
+},
+{
+"shot": "SlateportCity_NameRatersHouse_00",
+"kind": "hole",
+"box_1080": [
+457,
+559,
+458,
+560
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 9_5.models (model, cells 0,6, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_SlateportCity_NameRatersHouse_00_hole_457_559.png"
+},
+{
+"shot": "SlateportCity_NameRatersHouse_00",
+"kind": "hole",
+"box_1080": [
+456,
+562,
+457,
+563
+],
+"px_1080": 1,
+"mesh_1080": "empty",
+"text_1080": "Nothing is drawn here in the mesh either: 2 of the 4 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 9_5.models (model, cells 0,6, height 1.33).",
+"crop_1080": "/home/claude/qa/geom/crops/b27_SlateportCity_NameRatersHouse_00_hole_456_562.png"
+}
+],
+"matched": [
+{
+"shot": "MauvilleCity_Gym_00",
+"kind": "hole",
+"box": [
+813,
+556,
+814,
+558
+],
+"px": 2,
+"px_1080": [
+1,
+1
+]
+},
+{
+"shot": "PetalburgCity_Gym_02",
+"kind": "edge_area",
+"box": [
+1420,
+0,
+1470,
+13
+],
+"px": 649,
+"px_1080": [
+339
+]
+},
+{
+"shot": "PetalburgCity_Gym_03",
+"kind": "edge_area",
+"box": [
+1089,
+0,
+1139,
+13
+],
+"px": 644,
+"px_1080": [
+333
+]
+},
+{
+"shot": "PetalburgCity_Gym_04",
+"kind": "edge_area",
+"box": [
+1420,
+0,
+1470,
+13
+],
+"px": 649,
+"px_1080": [
+339
+]
+},
+{
+"shot": "PetalburgCity_Gym_05",
+"kind": "edge_area",
+"box": [
+1420,
+0,
+1470,
+13
+],
+"px": 649,
+"px_1080": [
+339
+]
+},
+{
+"shot": "PetalburgCity_Gym_05",
+"kind": "edge_area",
+"box": [
+1089,
+0,
+1139,
+13
+],
+"px": 644,
+"px_1080": [
+333
+]
+},
+{
+"shot": "PetalburgCity_Gym_06",
+"kind": "hole",
+"box": [
+1684,
+737,
+1685,
+738
+],
+"px": 1,
+"px_1080": [
+1
+]
+},
+{
+"shot": "PetalburgCity_Gym_06",
+"kind": "hole",
+"box": [
+1682,
+727,
+1683,
+728
+],
+"px": 1,
+"px_1080": [
+1
+]
+},
+{
+"shot": "PetalburgCity_Gym_06",
+"kind": "hole",
+"box": [
+1674,
+689,
+1675,
+690
+],
+"px": 1,
+"px_1080": [
+1,
+1
+]
+},
+{
+"shot": "PetalburgCity_Gym_06",
+"kind": "hole",
+"box": [
+1668,
+660,
+1669,
+661
+],
+"px": 1,
+"px_1080": [
+1,
+1,
+1
+]
+},
+{
+"shot": "PetalburgCity_Gym_06",
+"kind": "hole",
+"box": [
+948,
+1087,
+949,
+1088
+],
+"px": 1,
+"px_1080": [
+1
+]
+},
+{
+"shot": "PetalburgCity_Gym_07",
+"kind": "hole",
+"box": [
+1684,
+737,
+1685,
+738
+],
+"px": 1,
+"px_1080": [
+1
+]
+},
+{
+"shot": "PetalburgCity_Gym_07",
+"kind": "hole",
+"box": [
+1682,
+727,
+1683,
+728
+],
+"px": 1,
+"px_1080": [
+1
+]
+},
+{
+"shot": "PetalburgCity_Gym_07",
+"kind": "hole",
+"box": [
+1674,
+689,
+1675,
+690
+],
+"px": 1,
+"px_1080": [
+1,
+1
+]
+},
+{
+"shot": "PetalburgCity_Gym_07",
+"kind": "hole",
+"box": [
+1668,
+660,
+1669,
+661
+],
+"px": 1,
+"px_1080": [
+1,
+1,
+1
+]
+},
+{
+"shot": "SlateportCity_SternsShipyard_1F_00",
+"kind": "edge_area",
+"box": [
+760,
+1374,
+867,
+1440
+],
+"px": 6218,
+"px_1080": [
+3520
+]
+}
+],
+"notes": [],
+"scale": 1.3333333333333333
+}

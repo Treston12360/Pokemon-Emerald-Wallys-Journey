@@ -1,0 +1,44 @@
+{
+"batch": 14,
+"version_1080": [
+3
+],
+"pictures_1440": 40,
+"pictures_1080": 40,
+"only_1440": [],
+"only_1080": [],
+"new": [],
+"gone": [],
+"matched": [
+{
+"shot": "MeteorFalls_1F_1R_01",
+"kind": "edge_area",
+"box": [
+0,
+0,
+221,
+261
+],
+"px": 30792,
+"px_1080": [
+17230
+]
+},
+{
+"shot": "MeteorFalls_1F_1R_01",
+"kind": "edge_area",
+"box": [
+2413,
+0,
+2560,
+157
+],
+"px": 12766,
+"px_1080": [
+7123
+]
+}
+],
+"notes": [],
+"scale": 1.3333333333333333
+}

@@ -1,0 +1,277 @@
+[
+{
+"name": "wood_LittlerootTown",
+"before": "/home/claude/qa/woods2/before/shots/LittlerootTown_game.png",
+"after": "/home/claude/qa/woods2/after4/shots/LittlerootTown_game.png",
+"box": [
+1200,
+520,
+1840,
+880
+]
+},
+{
+"name": "wood_Route102",
+"before": "/home/claude/qa/woods2/before/shots/Route102_game.png",
+"after": "/home/claude/qa/woods2/after4/shots/Route102_game.png",
+"box": [
+0,
+0,
+640,
+360
+]
+},
+{
+"name": "wood_RustboroCity",
+"before": "/home/claude/qa/woods2/before/shots/RustboroCity_game.png",
+"after": "/home/claude/qa/woods2/after4/shots/RustboroCity_game.png",
+"box": [
+1280,
+300,
+1920,
+660
+]
+},
+{
+"name": "wood_Route116",
+"before": "/home/claude/qa/woods2/before/shots/Route116_game.png",
+"after": "/home/claude/qa/woods2/after4/shots/Route116_game.png",
+"box": [
+0,
+0,
+640,
+360
+]
+},
+{
+"name": "wood_Route121",
+"before": "/home/claude/qa/woods2/before/shots/Route121_game.png",
+"after": "/home/claude/qa/woods2/after4/shots/Route121_game.png",
+"box": [
+640,
+0,
+1280,
+360
+]
+},
+{
+"name": "wood_Route103",
+"before": "/home/claude/qa/woods2/before/shots/Route103_game.png",
+"after": "/home/claude/qa/woods2/after4/shots/Route103_game.png",
+"box": [
+1150,
+0,
+1790,
+360
+]
+},
+{
+"name": "wood_Route120",
+"before": "/home/claude/qa/woods2/before/shots/Route120_game.png",
+"after": "/home/claude/qa/woods2/after4/shots/Route120_game.png",
+"box": [
+1280,
+300,
+1920,
+660
+]
+},
+{
+"name": "wood_SafariZone_North",
+"before": "/home/claude/qa/woods2/before/shots/SafariZone_North_game.png",
+"after": "/home/claude/qa/woods2/after4/shots/SafariZone_North_game.png",
+"box": [
+0,
+0,
+640,
+360
+]
+},
+{
+"name": "wood_SafariZone_Northeast",
+"before": "/home/claude/qa/woods2/before/shots/SafariZone_Northeast_game.png",
+"after": "/home/claude/qa/woods2/after4/shots/SafariZone_Northeast_game.png",
+"box": [
+1280,
+500,
+1920,
+860
+]
+},
+{
+"name": "wood_SafariZone_Northwest",
+"before": "/home/claude/qa/woods2/before/shots/SafariZone_Northwest_game.png",
+"after": "/home/claude/qa/woods2/after4/shots/SafariZone_Northwest_game.png",
+"box": [
+1280,
+300,
+1920,
+660
+]
+},
+{
+"name": "wood_SafariZone_Southeast",
+"before": "/home/claude/qa/woods2/before/shots/SafariZone_Southeast_game.png",
+"after": "/home/claude/qa/woods2/after4/shots/SafariZone_Southeast_game.png",
+"box": [
+1280,
+300,
+1920,
+660
+]
+},
+{
+"name": "wood_SouthernIsland_Interior",
+"before": "/home/claude/qa/woods2/before/shots/SouthernIsland_Interior_game.png",
+"after": "/home/claude/qa/woods2/after4/shots/SouthernIsland_Interior_game.png",
+"box": [
+0,
+600,
+640,
+960
+]
+},
+{
+"name": "wood_PetalburgWoods",
+"before": "/home/claude/qa/woods2/before/shots/PetalburgWoods_game.png",
+"after": "/home/claude/qa/woods2/after4/shots/PetalburgWoods_game.png",
+"box": [
+0,
+600,
+640,
+960
+]
+},
+{
+"name": "glow_AbandonedShip_CaptainsOffice",
+"before": "/home/claude/qa/hfix/glow_before/shots/AbandonedShip_CaptainsOffice_game.png",
+"after": "/home/claude/qa/hfix/glow_after/shots/AbandonedShip_CaptainsOffice_game.png",
+"box": [
+480,
+270,
+1440,
+810
+]
+},
+{
+"name": "glow_AbandonedShip_Corridors_1F",
+"before": "/home/claude/qa/hfix/glow_before/shots/AbandonedShip_Corridors_1F_game.png",
+"after": "/home/claude/qa/hfix/glow_after/shots/AbandonedShip_Corridors_1F_game.png",
+"box": [
+480,
+270,
+1440,
+810
+]
+},
+{
+"name": "glow_MagmaHideout_1F",
+"before": "/home/claude/qa/hfix/glow_before/shots/MagmaHideout_1F_game.png",
+"after": "/home/claude/qa/hfix/glow_after/shots/MagmaHideout_1F_game.png",
+"box": [
+480,
+270,
+1440,
+810
+]
+},
+{
+"name": "glow_MeteorFalls_1F_1R",
+"before": "/home/claude/qa/hfix/glow_before/shots/MeteorFalls_1F_1R_game.png",
+"after": "/home/claude/qa/hfix/glow_after/shots/MeteorFalls_1F_1R_game.png",
+"box": [
+480,
+270,
+1440,
+810
+]
+},
+{
+"name": "glow_MirageTower_1F",
+"before": "/home/claude/qa/hfix/glow_before/shots/MirageTower_1F_game.png",
+"after": "/home/claude/qa/hfix/glow_after/shots/MirageTower_1F_game.png",
+"box": [
+480,
+270,
+1440,
+810
+]
+},
+{
+"name": "glow_ShoalCave_LowTideIceRoom",
+"before": "/home/claude/qa/hfix/glow_before/shots/ShoalCave_LowTideIceRoom_game.png",
+"after": "/home/claude/qa/hfix/glow_after/shots/ShoalCave_LowTideIceRoom_game.png",
+"box": [
+480,
+270,
+1440,
+810
+]
+},
+{
+"name": "glow_SeafloorCavern_Entrance",
+"before": "/home/claude/qa/hfix/glow_before/shots/SeafloorCavern_Entrance_game.png",
+"after": "/home/claude/qa/hfix/glow_after/shots/SeafloorCavern_Entrance_game.png",
+"box": [
+480,
+270,
+1440,
+810
+]
+},
+{
+"name": "glow_MarineCave_Entrance",
+"before": "/home/claude/qa/hfix/glow_before/shots/MarineCave_Entrance_game.png",
+"after": "/home/claude/qa/hfix/glow_after/shots/MarineCave_Entrance_game.png",
+"box": [
+480,
+270,
+1440,
+810
+]
+},
+{
+"name": "glow_IslandCave",
+"before": "/home/claude/qa/hfix/glow_before/shots/IslandCave_game.png",
+"after": "/home/claude/qa/hfix/glow_after/shots/IslandCave_game.png",
+"box": [
+480,
+270,
+1440,
+810
+]
+},
+{
+"name": "glow_Underwater_Route105",
+"before": "/home/claude/qa/hfix/glow_before/shots/Underwater_Route105_game.png",
+"after": "/home/claude/qa/hfix/glow_after/shots/Underwater_Route105_game.png",
+"box": [
+480,
+270,
+1440,
+810
+]
+},
+{
+"name": "glow_VictoryRoad_1F",
+"before": "/home/claude/qa/hfix/glow_before/shots/VictoryRoad_1F_game.png",
+"after": "/home/claude/qa/hfix/glow_after/shots/VictoryRoad_1F_game.png",
+"box": [
+480,
+270,
+1440,
+810
+]
+},
+{
+"name": "glow_GraniteCave_1F",
+"before": "/home/claude/qa/hfix/glow_before/shots/GraniteCave_1F_game.png",
+"after": "/home/claude/qa/hfix/glow_after/shots/GraniteCave_1F_game.png",
+"box": [
+480,
+270,
+1440,
+810
+]
+}
+]

@@ -1,0 +1,429 @@
+{
+"batch": 14,
+"home_maps": [
+"26_29"
+],
+"home_names": {
+"26_29": "BattleFrontier_BattleArenaCorridor"
+},
+"findings": [
+{
+"map": "26_29",
+"map_name": "BattleFrontier_BattleArenaCorridor",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 3.0,
+"y": 0.0156,
+"z": 6.0156,
+"pos": "3.00, 6.02 (height 0.02)",
+"size": 0.0312,
+"size_text": "0.0312 gap x 1.00 long",
+"score": 28.58,
+"visible": 0.4,
+"text": "Map tile about 3, 6 (x, row; drawn at x 3.00, z 6.02, height 0.02). Gap of 0.0312 tiles between page0 and models, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 6.3 px wide at 4K (3.1 at 1080p) at normal zoom. The gap is exactly 1/32 tile (half a texture pixel): the mesh builder makes offsets of this size on purpose in places (voxel_mesh_builder.c: EmitReliefSpan lays rock over flat ground \"half a pixel over it\"; EdgeOverBelt stands a north edge's wall 1/32 behind the edge against z-fighting). If this is one of those, it is intended; a screenshot shows whether a line is seen. Covered from 3 of 5 usual camera angles. Behind the gap, 0.02 tiles further from the camera, is other page0 geometry (BattleFrontier_BattleArenaCorridor), so the line shows that surface rather than the sky/void. 3 findings of this kind in a group here (x 3.0-3.0, z 5.5-7.0); this is the most visible one.",
+"tri": 142,
+"group_count": 3,
+"partner_map": "26_29",
+"partner_layer": "models",
+"partner_tri": 77,
+"behind": {
+"distance": 0.024,
+"map": "26_29",
+"layer": "page0",
+"tri": 130
+}
+},
+{
+"map": "26_29",
+"map_name": "BattleFrontier_BattleArenaCorridor",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 15.0,
+"y": 0.0156,
+"z": 6.0156,
+"pos": "15.00, 6.02 (height 0.02)",
+"size": 0.0312,
+"size_text": "0.0312 gap x 1.00 long",
+"score": 28.58,
+"visible": 0.4,
+"text": "Map tile about 15, 6 (x, row; drawn at x 15.00, z 6.02, height 0.02). Gap of 0.0312 tiles between page0 and models, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 6.3 px wide at 4K (3.1 at 1080p) at normal zoom. The gap is exactly 1/32 tile (half a texture pixel): the mesh builder makes offsets of this size on purpose in places (voxel_mesh_builder.c: EmitReliefSpan lays rock over flat ground \"half a pixel over it\"; EdgeOverBelt stands a north edge's wall 1/32 behind the edge against z-fighting). If this is one of those, it is intended; a screenshot shows whether a line is seen. Covered from 3 of 5 usual camera angles. Behind the gap, 0.02 tiles further from the camera, is other page0 geometry (BattleFrontier_BattleArenaCorridor), so the line shows that surface rather than the sky/void. 3 findings of this kind in a group here (x 15.0-15.0, z 5.5-7.0); this is the most visible one.",
+"tri": 243,
+"group_count": 3,
+"partner_map": "26_29",
+"partner_layer": "models",
+"partner_tri": 202,
+"behind": {
+"distance": 0.024,
+"map": "26_29",
+"layer": "page0",
+"tri": 239
+}
+},
+{
+"map": "26_29",
+"map_name": "BattleFrontier_BattleArenaCorridor",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 3.5,
+"y": 0.0156,
+"z": 5.0156,
+"pos": "3.50, 5.02 (height 0.02)",
+"size": 0.0442,
+"size_text": "0.0442 gap x 1.00 long",
+"score": 23.66,
+"visible": 0.6,
+"text": "Map tile about 3, 5 (x, row; drawn at x 3.50, z 5.02, height 0.02). Gap of 0.0442 tiles between page0 and models, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 8.9 px wide at 4K (4.5 at 1080p) at normal zoom. Covered from 2 of 5 usual camera angles. Through the gap one sees the other surface itself (it goes on behind the edge, 0.024 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 2 findings of this kind in a group here (x 3.5-4.5, z 5.0-5.0); this is the most visible one.",
+"tri": 115,
+"group_count": 2,
+"partner_map": "26_29",
+"partner_layer": "models",
+"partner_tri": 76,
+"behind": {
+"distance": 0.024,
+"map": "26_29",
+"layer": "page0",
+"tri": 115,
+"is_partner": true
+},
+"crop": "/home/claude/qa/geom/frontier/crops/b14_find00_crack_26_29_BattleFrontier_BattleArenaCorridor_00_876_891.png",
+"crop_picture": "BattleFrontier_BattleArenaCorridor_00",
+"crop_pixel": [
+877,
+892
+]
+},
+{
+"map": "26_29",
+"map_name": "BattleFrontier_BattleArenaCorridor",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 13.5,
+"y": 0.0156,
+"z": 5.0156,
+"pos": "13.50, 5.02 (height 0.02)",
+"size": 0.0442,
+"size_text": "0.0442 gap x 1.00 long",
+"score": 23.66,
+"visible": 0.6,
+"text": "Map tile about 13, 5 (x, row; drawn at x 13.50, z 5.02, height 0.02). Gap of 0.0442 tiles between page0 and models, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 8.9 px wide at 4K (4.5 at 1080p) at normal zoom. Covered from 2 of 5 usual camera angles. Through the gap one sees the other surface itself (it goes on behind the edge, 0.024 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 2 findings of this kind in a group here (x 13.5-14.5, z 5.0-5.0); this is the most visible one.",
+"tri": 231,
+"group_count": 2,
+"partner_map": "26_29",
+"partner_layer": "models",
+"partner_tri": 192,
+"behind": {
+"distance": 0.024,
+"map": "26_29",
+"layer": "page0",
+"tri": 231,
+"is_partner": true
+},
+"crop": "/home/claude/qa/geom/frontier/crops/b14_find01_crack_26_29_BattleFrontier_BattleArenaCorridor_00_1708_891.png",
+"crop_picture": "BattleFrontier_BattleArenaCorridor_00",
+"crop_pixel": [
+1708,
+892
+]
+},
+{
+"map": "26_29",
+"map_name": "BattleFrontier_BattleArenaCorridor",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 15.0,
+"y": 0.0234,
+"z": 9.0234,
+"pos": "15.00, 9.02 (height 0.02)",
+"size": 0.0156,
+"size_text": "0.0156 gap x 1.00 long",
+"score": 21.68,
+"visible": 0.2,
+"text": "Map tile about 15, 9 (x, row; drawn at x 15.00, z 9.02, height 0.02). Gap of 0.0156 tiles between models and models, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 3.1 px wide at 4K (1.6 at 1080p) at normal zoom. Covered from 4 of 5 usual camera angles. Behind the gap, 0.01 tiles further from the camera, is other models geometry (BattleFrontier_BattleArenaCorridor), so the line shows that surface rather than the sky/void. 5 findings of this kind in a group here (x 15.0-15.0, z 8.5-11.5); this is the most visible one.",
+"tri": 448,
+"group_count": 5,
+"partner_map": "26_29",
+"partner_layer": "models",
+"partner_tri": 213,
+"behind": {
+"distance": 0.012,
+"map": "26_29",
+"layer": "models",
+"tri": 446
+}
+},
+{
+"map": "26_29",
+"map_name": "BattleFrontier_BattleArenaCorridor",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 18.0,
+"y": -0.0674,
+"z": 3.4639,
+"pos": "18.00, 3.46 (height -0.07)",
+"size": 0.0098,
+"size_text": "0.0098 gap x 0.93 long",
+"score": 14.25,
+"visible": 0.2,
+"text": "Map tile about 18, 3 (x, row; drawn at x 18.00, z 3.46, height -0.07). Gap of 0.0098 tiles between page0 and models, along 0.93 tiles: the two surfaces meet but their edges are not joined, so a line of background 2.0 px wide at 4K (1.0 at 1080p) at normal zoom. Covered from 4 of 5 usual camera angles. Through the gap one sees the other surface itself (it goes on behind the edge, 0.008 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 11 findings of this kind in a group here (x 18.0-18.0, z 3.5-13.0); this is the most visible one.",
+"tri": 274,
+"group_count": 11,
+"partner_map": "26_29",
+"partner_layer": "models",
+"partner_tri": 292,
+"behind": {
+"distance": 0.008,
+"map": "26_29",
+"layer": "page0",
+"tri": 274,
+"is_partner": true
+}
+},
+{
+"map": "26_29",
+"map_name": "BattleFrontier_BattleArenaCorridor",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 0.0,
+"y": -0.0674,
+"z": 3.4639,
+"pos": "0.00, 3.46 (height -0.07)",
+"size": 0.0098,
+"size_text": "0.0098 gap x 0.93 long",
+"score": 14.25,
+"visible": 0.2,
+"text": "Map tile about 0, 3 (x, row; drawn at x 0.00, z 3.46, height -0.07). Gap of 0.0098 tiles between page0 and models, along 0.93 tiles: the two surfaces meet but their edges are not joined, so a line of background 2.0 px wide at 4K (1.0 at 1080p) at normal zoom. Covered from 4 of 5 usual camera angles. Through the gap one sees the other surface itself (it goes on behind the edge, 0.008 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 11 findings of this kind in a group here (x 0.0-0.0, z 3.5-13.5); this is the most visible one.",
+"tri": 73,
+"group_count": 11,
+"partner_map": "26_29",
+"partner_layer": "models",
+"partner_tri": 264,
+"behind": {
+"distance": 0.008,
+"map": "26_29",
+"layer": "page0",
+"tri": 73,
+"is_partner": true
+}
+},
+{
+"map": "26_29",
+"map_name": "BattleFrontier_BattleArenaCorridor",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 12.0,
+"y": 1.5,
+"z": 3.0,
+"pos": "12.00, 3.00 (height 1.50)",
+"size": 3.0,
+"size_text": "3.00 long",
+"score": 4.8,
+"visible": 1.0,
+"text": "Map tile about 12, 1 (x, row; drawn at x 12.00, z 3.00, height 1.50). T-junction between models and models along 3.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 2.33 tiles further from the camera, is other page0 geometry (BattleFrontier_BattleArenaCorridor), so the line shows that surface rather than the sky/void. 3 findings of this kind in a group here (x 12.0-13.0, z 3.0-3.3); this is the most visible one.",
+"tri": 42,
+"group_count": 3,
+"partner_map": "26_29",
+"partner_layer": "models",
+"partner_tri": 289,
+"behind": {
+"distance": 2.334,
+"map": "26_29",
+"layer": "page0",
+"tri": 181
+}
+},
+{
+"map": "26_29",
+"map_name": "BattleFrontier_BattleArenaCorridor",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 6.0,
+"y": 1.5,
+"z": 3.0,
+"pos": "6.00, 3.00 (height 1.50)",
+"size": 3.0,
+"size_text": "3.00 long",
+"score": 4.8,
+"visible": 1.0,
+"text": "Map tile about 6, 1 (x, row; drawn at x 6.00, z 3.00, height 1.50). T-junction between models and models along 3.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 2.33 tiles further from the camera, is other page0 geometry (BattleFrontier_BattleArenaCorridor), so the line shows that surface rather than the sky/void. 3 findings of this kind in a group here (x 5.0-6.0, z 3.0-3.3); this is the most visible one.",
+"tri": 3,
+"group_count": 3,
+"partner_map": "26_29",
+"partner_layer": "models",
+"partner_tri": 0,
+"behind": {
+"distance": 2.334,
+"map": "26_29",
+"layer": "page0",
+"tri": 46
+}
+},
+{
+"map": "26_29",
+"map_name": "BattleFrontier_BattleArenaCorridor",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 0.25,
+"y": 0.0312,
+"z": 13.0312,
+"pos": "0.25, 13.03 (height 0.03)",
+"size": 0.5,
+"size_text": "0.50 long",
+"score": 4.07,
+"visible": 0.8,
+"text": "Map tile about 0, 13 (x, row; drawn at x 0.25, z 13.03, height 0.03). T-junction between models and models along 0.50 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 1 of 5 usual camera angles. Behind the gap, 0.05 tiles further from the camera, is other page0 geometry (BattleFrontier_BattleArenaCorridor), so the line shows that surface rather than the sky/void.",
+"tri": 286,
+"group_count": 1,
+"partner_map": "26_29",
+"partner_layer": "models",
+"partner_tri": 285,
+"behind": {
+"distance": 0.049,
+"map": "26_29",
+"layer": "page0",
+"tri": 457
+}
+},
+{
+"map": "26_29",
+"map_name": "BattleFrontier_BattleArenaCorridor",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 17.75,
+"y": 0.0312,
+"z": 13.0312,
+"pos": "17.75, 13.03 (height 0.03)",
+"size": 0.5,
+"size_text": "0.50 long",
+"score": 4.07,
+"visible": 0.8,
+"text": "Map tile about 17, 13 (x, row; drawn at x 17.75, z 13.03, height 0.03). T-junction between models and models along 0.50 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 1 of 5 usual camera angles. Behind the gap, 0.05 tiles further from the camera, is other page0 geometry (BattleFrontier_BattleArenaCorridor), so the line shows that surface rather than the sky/void.",
+"tri": 354,
+"group_count": 1,
+"partner_map": "26_29",
+"partner_layer": "models",
+"partner_tri": 353,
+"behind": {
+"distance": 0.049,
+"map": "26_29",
+"layer": "page0",
+"tri": 735
+}
+},
+{
+"map": "26_29",
+"map_name": "BattleFrontier_BattleArenaCorridor",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 0.25,
+"y": 0.0312,
+"z": 4.0312,
+"pos": "0.25, 4.03 (height 0.03)",
+"size": 0.5,
+"size_text": "0.50 long",
+"score": 4.07,
+"visible": 0.8,
+"text": "Map tile about 0, 4 (x, row; drawn at x 0.25, z 4.03, height 0.03). T-junction between models and models along 0.50 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 1 of 5 usual camera angles. Behind the gap, 0.05 tiles further from the camera, is other page0 geometry (BattleFrontier_BattleArenaCorridor), so the line shows that surface rather than the sky/void. 2 findings of this kind in a group here (x 0.0-0.2, z 3.0-4.0); this is the most visible one.",
+"tri": 267,
+"group_count": 2,
+"partner_map": "26_29",
+"partner_layer": "models",
+"partner_tri": 268,
+"behind": {
+"distance": 0.049,
+"map": "26_29",
+"layer": "page0",
+"tri": 85
+}
+},
+{
+"map": "26_29",
+"map_name": "BattleFrontier_BattleArenaCorridor",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "models",
+"x": 17.75,
+"y": 0.0312,
+"z": 4.0312,
+"pos": "17.75, 4.03 (height 0.03)",
+"size": 0.5,
+"size_text": "0.50 long",
+"score": 4.07,
+"visible": 0.8,
+"text": "Map tile about 17, 4 (x, row; drawn at x 17.75, z 4.03, height 0.03). T-junction between models and models along 0.50 tiles (a corner on the middle of another edge: pixels may blink through now and then). Covered from 1 of 5 usual camera angles. Behind the gap, 0.05 tiles further from the camera, is other page0 geometry (BattleFrontier_BattleArenaCorridor), so the line shows that surface rather than the sky/void. 2 findings of this kind in a group here (x 17.8-18.0, z 3.0-4.0); this is the most visible one.",
+"tri": 335,
+"group_count": 2,
+"partner_map": "26_29",
+"partner_layer": "models",
+"partner_tri": 336,
+"behind": {
+"distance": 0.049,
+"map": "26_29",
+"layer": "page0",
+"tri": 279
+}
+}
+],
+"counts": {
+"26_29": {
+"crack": {
+"CONFIRMED": 47,
+"SUSPECTED": 0,
+"INFO": 0
+},
+"t_junction": {
+"CONFIRMED": 14,
+"SUSPECTED": 0,
+"INFO": 0
+},
+"coplanar": {
+"CONFIRMED": 0,
+"SUSPECTED": 0,
+"INFO": 1
+}
+}
+},
+"vis_counts": {
+"26_29": {
+"CONFIRMED": 7,
+"SUSPECTED": 0,
+"T_JUNCTION": 6
+}
+},
+"holes": [
+{
+"shot": "BattleFrontier_BattleArenaCorridor_00",
+"kind": "edge_area",
+"box": [
+0,
+0,
+1920,
+1080
+],
+"gap_px": 1064304,
+"home": "26_29",
+"skipped": true,
+"samples": [
+{
+"verdict": "skipped"
+}
+],
+"text": "Large area reaching the picture's edge (1064304 px): the empty space beyond the map or room, seen past its edge. Not analysed (far too big to be a gap; in caves and rooms nothing is built outside the walls)."
+}
+],
+"unrated": [],
+"seams": [],
+"notes": [],
+"seconds": 0.3
+}

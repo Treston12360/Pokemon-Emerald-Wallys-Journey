@@ -1,0 +1,28 @@
+warp 26 0 23 19
+waitfor free 1500
+wait 300
+qastill 1
+wait 4
+winshot shots/nw.png
+wait 20
+qacam 60 40 0
+wait 30
+winshot shots/nw_side.png
+wait 20
+qacam off
+qastill 0
+warp 26 0 33 18
+waitfor free 1500
+wait 300
+qastill 1
+wait 4
+winshot shots/nw_close.png
+wait 20
+qastill 0
+warp 26 2 18 19
+waitfor free 1500
+wait 300
+qastill 1
+wait 4
+winshot shots/sw.png
+wait 20

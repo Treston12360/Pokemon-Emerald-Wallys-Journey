@@ -1,0 +1,262 @@
+warp 0 38 120 12
+waitfor free 1500
+wait 240
+winshot shots/live.png
+qastill 1
+qacam 0 40 0 0 0 0
+wait 2
+winshot shots/p40_z0_f0.png
+wait 2
+qacam 0 40 0 0 0 0.004
+wait 2
+winshot shots/p40_z0_f1.png
+wait 2
+qacam 0 40 0 0 0 0
+wait 2
+winshot shots/p40_z0_f2.png
+wait 2
+qacam 0 40 0 0 0 0.004
+wait 2
+winshot shots/p40_z0_f3.png
+wait 2
+qacam 0 40 0 0 0 0.5
+wait 2
+winshot shots/p40_z0.5_f0.png
+wait 2
+qacam 0 40 0 0 0 0.504
+wait 2
+winshot shots/p40_z0.5_f1.png
+wait 2
+qacam 0 40 0 0 0 0.5
+wait 2
+winshot shots/p40_z0.5_f2.png
+wait 2
+qacam 0 40 0 0 0 0.504
+wait 2
+winshot shots/p40_z0.5_f3.png
+wait 2
+qacam 0 40 0 0 0 1.0
+wait 2
+winshot shots/p40_z1.0_f0.png
+wait 2
+qacam 0 40 0 0 0 1.004
+wait 2
+winshot shots/p40_z1.0_f1.png
+wait 2
+qacam 0 40 0 0 0 1.0
+wait 2
+winshot shots/p40_z1.0_f2.png
+wait 2
+qacam 0 40 0 0 0 1.004
+wait 2
+winshot shots/p40_z1.0_f3.png
+wait 2
+qacam 0 40 0 0 0 1.5
+wait 2
+winshot shots/p40_z1.5_f0.png
+wait 2
+qacam 0 40 0 0 0 1.504
+wait 2
+winshot shots/p40_z1.5_f1.png
+wait 2
+qacam 0 40 0 0 0 1.5
+wait 2
+winshot shots/p40_z1.5_f2.png
+wait 2
+qacam 0 40 0 0 0 1.504
+wait 2
+winshot shots/p40_z1.5_f3.png
+wait 2
+qacam 0 32 0 0 0 0
+wait 2
+winshot shots/p32_z0_f0.png
+wait 2
+qacam 0 32 0 0 0 0.004
+wait 2
+winshot shots/p32_z0_f1.png
+wait 2
+qacam 0 32 0 0 0 0
+wait 2
+winshot shots/p32_z0_f2.png
+wait 2
+qacam 0 32 0 0 0 0.004
+wait 2
+winshot shots/p32_z0_f3.png
+wait 2
+qacam 0 32 0 0 0 0.5
+wait 2
+winshot shots/p32_z0.5_f0.png
+wait 2
+qacam 0 32 0 0 0 0.504
+wait 2
+winshot shots/p32_z0.5_f1.png
+wait 2
+qacam 0 32 0 0 0 0.5
+wait 2
+winshot shots/p32_z0.5_f2.png
+wait 2
+qacam 0 32 0 0 0 0.504
+wait 2
+winshot shots/p32_z0.5_f3.png
+wait 2
+qacam 0 32 0 0 0 1.0
+wait 2
+winshot shots/p32_z1.0_f0.png
+wait 2
+qacam 0 32 0 0 0 1.004
+wait 2
+winshot shots/p32_z1.0_f1.png
+wait 2
+qacam 0 32 0 0 0 1.0
+wait 2
+winshot shots/p32_z1.0_f2.png
+wait 2
+qacam 0 32 0 0 0 1.004
+wait 2
+winshot shots/p32_z1.0_f3.png
+wait 2
+qacam 0 32 0 0 0 1.5
+wait 2
+winshot shots/p32_z1.5_f0.png
+wait 2
+qacam 0 32 0 0 0 1.504
+wait 2
+winshot shots/p32_z1.5_f1.png
+wait 2
+qacam 0 32 0 0 0 1.5
+wait 2
+winshot shots/p32_z1.5_f2.png
+wait 2
+qacam 0 32 0 0 0 1.504
+wait 2
+winshot shots/p32_z1.5_f3.png
+wait 2
+qacam 0 26 0 0 0 0
+wait 2
+winshot shots/p26_z0_f0.png
+wait 2
+qacam 0 26 0 0 0 0.004
+wait 2
+winshot shots/p26_z0_f1.png
+wait 2
+qacam 0 26 0 0 0 0
+wait 2
+winshot shots/p26_z0_f2.png
+wait 2
+qacam 0 26 0 0 0 0.004
+wait 2
+winshot shots/p26_z0_f3.png
+wait 2
+qacam 0 26 0 0 0 0.5
+wait 2
+winshot shots/p26_z0.5_f0.png
+wait 2
+qacam 0 26 0 0 0 0.504
+wait 2
+winshot shots/p26_z0.5_f1.png
+wait 2
+qacam 0 26 0 0 0 0.5
+wait 2
+winshot shots/p26_z0.5_f2.png
+wait 2
+qacam 0 26 0 0 0 0.504
+wait 2
+winshot shots/p26_z0.5_f3.png
+wait 2
+qacam 0 26 0 0 0 1.0
+wait 2
+winshot shots/p26_z1.0_f0.png
+wait 2
+qacam 0 26 0 0 0 1.004
+wait 2
+winshot shots/p26_z1.0_f1.png
+wait 2
+qacam 0 26 0 0 0 1.0
+wait 2
+winshot shots/p26_z1.0_f2.png
+wait 2
+qacam 0 26 0 0 0 1.004
+wait 2
+winshot shots/p26_z1.0_f3.png
+wait 2
+qacam 0 26 0 0 0 1.5
+wait 2
+winshot shots/p26_z1.5_f0.png
+wait 2
+qacam 0 26 0 0 0 1.504
+wait 2
+winshot shots/p26_z1.5_f1.png
+wait 2
+qacam 0 26 0 0 0 1.5
+wait 2
+winshot shots/p26_z1.5_f2.png
+wait 2
+qacam 0 26 0 0 0 1.504
+wait 2
+winshot shots/p26_z1.5_f3.png
+wait 2
+qacam 0 18 0 0 0 0
+wait 2
+winshot shots/p18_z0_f0.png
+wait 2
+qacam 0 18 0 0 0 0.004
+wait 2
+winshot shots/p18_z0_f1.png
+wait 2
+qacam 0 18 0 0 0 0
+wait 2
+winshot shots/p18_z0_f2.png
+wait 2
+qacam 0 18 0 0 0 0.004
+wait 2
+winshot shots/p18_z0_f3.png
+wait 2
+qacam 0 18 0 0 0 0.5
+wait 2
+winshot shots/p18_z0.5_f0.png
+wait 2
+qacam 0 18 0 0 0 0.504
+wait 2
+winshot shots/p18_z0.5_f1.png
+wait 2
+qacam 0 18 0 0 0 0.5
+wait 2
+winshot shots/p18_z0.5_f2.png
+wait 2
+qacam 0 18 0 0 0 0.504
+wait 2
+winshot shots/p18_z0.5_f3.png
+wait 2
+qacam 0 18 0 0 0 1.0
+wait 2
+winshot shots/p18_z1.0_f0.png
+wait 2
+qacam 0 18 0 0 0 1.004
+wait 2
+winshot shots/p18_z1.0_f1.png
+wait 2
+qacam 0 18 0 0 0 1.0
+wait 2
+winshot shots/p18_z1.0_f2.png
+wait 2
+qacam 0 18 0 0 0 1.004
+wait 2
+winshot shots/p18_z1.0_f3.png
+wait 2
+qacam 0 18 0 0 0 1.5
+wait 2
+winshot shots/p18_z1.5_f0.png
+wait 2
+qacam 0 18 0 0 0 1.504
+wait 2
+winshot shots/p18_z1.5_f1.png
+wait 2
+qacam 0 18 0 0 0 1.5
+wait 2
+winshot shots/p18_z1.5_f2.png
+wait 2
+qacam 0 18 0 0 0 1.504
+wait 2
+winshot shots/p18_z1.5_f3.png
+wait 2
+qacam off

@@ -1,0 +1,495 @@
+warp 24 60 4 4
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/AbandonedShip_Underwater1_game.png
+mvp shots/AbandonedShip_Underwater1_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/AbandonedShip_Underwater1_east.png
+mvp shots/AbandonedShip_Underwater1_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/AbandonedShip_Underwater1_north.png
+mvp shots/AbandonedShip_Underwater1_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/AbandonedShip_Underwater1_west.png
+mvp shots/AbandonedShip_Underwater1_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/AbandonedShip_Underwater1_low.png
+mvp shots/AbandonedShip_Underwater1_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 24 61 4 4
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/AbandonedShip_Room_B1F_game.png
+mvp shots/AbandonedShip_Room_B1F_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/AbandonedShip_Room_B1F_east.png
+mvp shots/AbandonedShip_Room_B1F_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/AbandonedShip_Room_B1F_north.png
+mvp shots/AbandonedShip_Room_B1F_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/AbandonedShip_Room_B1F_west.png
+mvp shots/AbandonedShip_Room_B1F_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/AbandonedShip_Room_B1F_low.png
+mvp shots/AbandonedShip_Room_B1F_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 24 62 4 9
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/AbandonedShip_Rooms2_1F_game.png
+mvp shots/AbandonedShip_Rooms2_1F_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/AbandonedShip_Rooms2_1F_east.png
+mvp shots/AbandonedShip_Rooms2_1F_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/AbandonedShip_Rooms2_1F_north.png
+mvp shots/AbandonedShip_Rooms2_1F_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/AbandonedShip_Rooms2_1F_west.png
+mvp shots/AbandonedShip_Rooms2_1F_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/AbandonedShip_Rooms2_1F_low.png
+mvp shots/AbandonedShip_Rooms2_1F_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 24 63 4 3
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/AbandonedShip_CaptainsOffice_game.png
+mvp shots/AbandonedShip_CaptainsOffice_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/AbandonedShip_CaptainsOffice_east.png
+mvp shots/AbandonedShip_CaptainsOffice_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/AbandonedShip_CaptainsOffice_north.png
+mvp shots/AbandonedShip_CaptainsOffice_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/AbandonedShip_CaptainsOffice_west.png
+mvp shots/AbandonedShip_CaptainsOffice_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/AbandonedShip_CaptainsOffice_low.png
+mvp shots/AbandonedShip_CaptainsOffice_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 24 64 10 3
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/AbandonedShip_Underwater2_game.png
+mvp shots/AbandonedShip_Underwater2_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/AbandonedShip_Underwater2_east.png
+mvp shots/AbandonedShip_Underwater2_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/AbandonedShip_Underwater2_north.png
+mvp shots/AbandonedShip_Underwater2_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/AbandonedShip_Underwater2_west.png
+mvp shots/AbandonedShip_Underwater2_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/AbandonedShip_Underwater2_low.png
+mvp shots/AbandonedShip_Underwater2_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 24 65 6 3
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/AbandonedShip_HiddenFloorCorridors_game.png
+mvp shots/AbandonedShip_HiddenFloorCorridors_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/AbandonedShip_HiddenFloorCorridors_east.png
+mvp shots/AbandonedShip_HiddenFloorCorridors_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/AbandonedShip_HiddenFloorCorridors_north.png
+mvp shots/AbandonedShip_HiddenFloorCorridors_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/AbandonedShip_HiddenFloorCorridors_west.png
+mvp shots/AbandonedShip_HiddenFloorCorridors_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/AbandonedShip_HiddenFloorCorridors_low.png
+mvp shots/AbandonedShip_HiddenFloorCorridors_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 24 66 27 6
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/AbandonedShip_HiddenFloorRooms_game.png
+mvp shots/AbandonedShip_HiddenFloorRooms_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/AbandonedShip_HiddenFloorRooms_east.png
+mvp shots/AbandonedShip_HiddenFloorRooms_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/AbandonedShip_HiddenFloorRooms_north.png
+mvp shots/AbandonedShip_HiddenFloorRooms_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/AbandonedShip_HiddenFloorRooms_west.png
+mvp shots/AbandonedShip_HiddenFloorRooms_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/AbandonedShip_HiddenFloorRooms_low.png
+mvp shots/AbandonedShip_HiddenFloorRooms_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 24 67 8 25
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/IslandCave_game.png
+mvp shots/IslandCave_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/IslandCave_east.png
+mvp shots/IslandCave_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/IslandCave_north.png
+mvp shots/IslandCave_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/IslandCave_west.png
+mvp shots/IslandCave_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/IslandCave_low.png
+mvp shots/IslandCave_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 24 68 8 25
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/AncientTomb_game.png
+mvp shots/AncientTomb_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/AncientTomb_east.png
+mvp shots/AncientTomb_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/AncientTomb_north.png
+mvp shots/AncientTomb_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/AncientTomb_west.png
+mvp shots/AncientTomb_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/AncientTomb_low.png
+mvp shots/AncientTomb_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 24 69 9 5
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/Underwater_Route134_game.png
+mvp shots/Underwater_Route134_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/Underwater_Route134_east.png
+mvp shots/Underwater_Route134_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/Underwater_Route134_north.png
+mvp shots/Underwater_Route134_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/Underwater_Route134_west.png
+mvp shots/Underwater_Route134_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/Underwater_Route134_low.png
+mvp shots/Underwater_Route134_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 24 70 11 23
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/Underwater_SealedChamber_game.png
+mvp shots/Underwater_SealedChamber_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/Underwater_SealedChamber_east.png
+mvp shots/Underwater_SealedChamber_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/Underwater_SealedChamber_north.png
+mvp shots/Underwater_SealedChamber_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/Underwater_SealedChamber_west.png
+mvp shots/Underwater_SealedChamber_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/Underwater_SealedChamber_low.png
+mvp shots/Underwater_SealedChamber_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 24 71 10 7
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/SealedChamber_OuterRoom_game.png
+mvp shots/SealedChamber_OuterRoom_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/SealedChamber_OuterRoom_east.png
+mvp shots/SealedChamber_OuterRoom_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/SealedChamber_OuterRoom_north.png
+mvp shots/SealedChamber_OuterRoom_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/SealedChamber_OuterRoom_west.png
+mvp shots/SealedChamber_OuterRoom_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/SealedChamber_OuterRoom_low.png
+mvp shots/SealedChamber_OuterRoom_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 24 72 10 15
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/SealedChamber_InnerRoom_game.png
+mvp shots/SealedChamber_InnerRoom_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/SealedChamber_InnerRoom_east.png
+mvp shots/SealedChamber_InnerRoom_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/SealedChamber_InnerRoom_north.png
+mvp shots/SealedChamber_InnerRoom_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/SealedChamber_InnerRoom_west.png
+mvp shots/SealedChamber_InnerRoom_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/SealedChamber_InnerRoom_low.png
+mvp shots/SealedChamber_InnerRoom_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 24 73 7 12
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/ScorchedSlab_game.png
+mvp shots/ScorchedSlab_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/ScorchedSlab_east.png
+mvp shots/ScorchedSlab_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/ScorchedSlab_north.png
+mvp shots/ScorchedSlab_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/ScorchedSlab_west.png
+mvp shots/ScorchedSlab_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/ScorchedSlab_low.png
+mvp shots/ScorchedSlab_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10
+warp 24 77 8 10
+waitfor free 1500
+wait 240
+qastill 1
+fxkey 5
+wait 20
+winshot shots/SkyPillar_Entrance_game.png
+mvp shots/SkyPillar_Entrance_game.cam
+wait 30
+qacam 90 30 14
+wait 20
+winshot shots/SkyPillar_Entrance_east.png
+mvp shots/SkyPillar_Entrance_east.cam
+wait 30
+qacam 180 30 14
+wait 20
+winshot shots/SkyPillar_Entrance_north.png
+mvp shots/SkyPillar_Entrance_north.cam
+wait 30
+qacam 270 30 14
+wait 20
+winshot shots/SkyPillar_Entrance_west.png
+mvp shots/SkyPillar_Entrance_west.cam
+wait 30
+qacam 0 14 10
+wait 20
+winshot shots/SkyPillar_Entrance_low.png
+mvp shots/SkyPillar_Entrance_low.cam
+wait 30
+qacam off
+fxkey 5
+qastill 0
+wait 10

@@ -1,0 +1,13 @@
+warp 24 83 9 22
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/ShoalCave_LowTideIceRoom.png
+fxkey 7
+wait 8
+winshot shots/ShoalCave_LowTideIceRoom.gap.png
+fxkey 7
+wait 4
+qastill 0
+wait 10

@@ -1,0 +1,19 @@
+warp 0 28 50 9
+waitfor free 1500
+wait 240
+timing start
+wait 300
+timing stop shots/timing.txt Route113_50_9
+qastill 1
+wait 10
+winshot shots/still_a.png
+wait 37
+winshot shots/still_b.png
+wait 20
+qastill 0
+wait 37
+winshot shots/moving.png
+wait 20
+atlas shots
+mvp shots/cam.mvp
+wait 60

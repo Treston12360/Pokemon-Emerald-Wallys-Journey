@@ -1,0 +1,19 @@
+warp 0 38 60 9
+waitfor free 1500
+wait 240
+qastill 1
+wait 4
+winshot shots/p4.png
+wait 20
+fxkey 7
+wait 8
+winshot shots/p4.gap.png
+fxkey 7
+warp 0 9 10 10
+waitfor free 1500
+wait 120
+winshot shots/littleroot.png
+wait 20
+fxkey 7
+wait 8
+winshot shots/littleroot.gap.png

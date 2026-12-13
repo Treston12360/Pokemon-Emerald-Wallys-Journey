@@ -1,0 +1,2181 @@
+{
+"batch": 11,
+"home_maps": [
+"0_47",
+"0_48",
+"0_49"
+],
+"home_names": {
+"0_47": "Route132",
+"0_48": "Route133",
+"0_49": "Route134"
+},
+"findings": [
+{
+"map": "0_47",
+"map_name": "Route132",
+"check": "gap_hole",
+"label": "CONFIRMED",
+"layer": "belt / 0_47.page0",
+"x": 67.0,
+"y": -1.0,
+"z": 39.0,
+"pos": "67.00, 39.00 (height -1.00)",
+"size": 1.4142,
+"size_text": "825 px in picture Route132_08; gap 1.414 tiles",
+"score": 182.5,
+"visible": 1.0,
+"text": "Gap test hole in Route132_08 (825 px at [1109, 841, 1227, 849]). Nothing is drawn here in the mesh either: 851 of the 1071 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 0_47.page0 (ground, cells 66,39 67,38 68,38 69,38 69,39, height -1.06/-1/-0.92/0); belt (belt ground, cells 66,40 67,40 68,40, height 0). The gap is between map 0_47's edge and the belt (far ground ring past the maps' edges): belt (far ground ring) at home-map cell 67,40 (belt ground, triangle 6278) and 0_47.page0 cell 67,38 (ground, triangle 27495). Their nearest open edges are 1.414 tiles apart (724/512 tile; height difference -1.000), at [67.0, 0.0, 40.0] and [67.0, -1.0, 39.0] (home-map cells x, height, z); across the line of sight through the hole the opening is 1.420 tiles (22.7 texture pixels).",
+"crop": "/home/claude/qa/geom/crops/b11_Route132_08_hole_1109_841.png"
+},
+{
+"map": "0_48",
+"map_name": "Route133",
+"check": "gap_hole",
+"label": "CONFIRMED",
+"layer": "0_48.page0 / 0_48.page0",
+"x": 52.0,
+"y": 0.0,
+"z": 30.0,
+"pos": "52.00, 30.00 (height 0.00)",
+"size": 0.0,
+"size_text": "237 px in picture Route133_05; gap 0.000 tiles",
+"score": 123.7,
+"visible": 1.0,
+"text": "Gap test hole in Route133_05 (237 px at [146, 988, 180, 1002]). Nothing is drawn here in the mesh either: 228 of the 525 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 0_48.page0 (ground, cells 51,30 52,29 52,30, height -1.12/-0.67/-0.07/0). The gap is inside map 0_48, between its ground and its ground: 0_48.page0 cell 52,30 (ground, triangle 22636) and 0_48.page0 cell 52,29 (ground, triangle 22555). Their open edges touch at one corner ([52.0, 0.0, 30.0], home-map cells x, height, z) and open out from it: a wedge-shaped opening; across the line of sight through the hole the opening is 0.978 tiles (15.6 texture pixels).",
+"crop": "/home/claude/qa/geom/crops/b11_Route133_05_hole_146_988.png"
+},
+{
+"map": "0_48",
+"map_name": "Route133",
+"check": "gap_hole",
+"label": "CONFIRMED",
+"layer": "0_48.page0 / 0_48.page0",
+"x": 54.75,
+"y": -0.25,
+"z": 27.75,
+"pos": "54.75, 27.75 (height -0.25)",
+"size": 1.1446,
+"size_text": "110 px in picture Route133_07; gap 1.145 tiles",
+"score": 111.0,
+"visible": 1.0,
+"text": "Gap test hole in Route133_07 (110 px at [1639, 423, 1662, 431]). Nothing is drawn here in the mesh either: 109 of the 216 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 0_48.page0 (ground, cells 54,26 54,27 54,28 55,27, height -1.09/-1.08/-0.25/-0.12). The gap is inside map 0_48, between its ground and its ground: 0_48.page0 cell 54,27 (ground, triangle 22381) and 0_48.page0 cell 55,27 (ground, triangle 22486). Their nearest open edges are 1.145 tiles apart (586/512 tile; height difference -0.844), at [54.75, -0.25, 27.75] and [55.297, -1.094, 27.203] (home-map cells x, height, z); across the line of sight through the hole the opening is 1.484 tiles (23.7 texture pixels).",
+"crop": "/home/claude/qa/geom/crops/b11_Route133_07_hole_1639_423.png"
+},
+{
+"map": "0_48",
+"map_name": "Route133",
+"check": "gap_hole",
+"label": "CONFIRMED",
+"layer": "0_48.page0 / 0_48.page0",
+"x": 53.0,
+"y": 0.0,
+"z": 27.0,
+"pos": "53.00, 27.00 (height 0.00)",
+"size": 0.0,
+"size_text": "94 px in picture Route133_08; gap 0.000 tiles",
+"score": 109.4,
+"visible": 1.0,
+"text": "Gap test hole in Route133_08 (94 px at [449, 397, 470, 405]). Nothing is drawn here in the mesh either: 94 of the 198 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 0_48.page0 (ground, cells 52,26 53,25 53,26 53,27, height -1.09/-1.07/-0.25/-0.08). The gap is inside map 0_48, between its ground and its ground: 0_48.page0 cell 53,26 (ground, triangle 22194) and 0_48.page0 cell 53,27 (ground, triangle 22348). Their open edges touch at one corner ([53.0, 0.0, 27.0], home-map cells x, height, z) and open out from it: a wedge-shaped opening; across the line of sight through the hole the opening is 0.203 tiles (3.2 texture pixels).",
+"crop": "/home/claude/qa/geom/crops/b11_Route133_08_hole_449_397.png"
+},
+{
+"map": "0_49",
+"map_name": "Route134",
+"check": "fill_poke",
+"label": "SUSPECTED",
+"layer": "page0",
+"x": 62.7129,
+"y": 0.9219,
+"z": 15.7865,
+"pos": "62.71, 15.79 (height 0.92)",
+"size": 0.0869,
+"size_text": "0.087 sq. tiles seen, up to 0.922 above the ground under it",
+"score": 73.77,
+"visible": 1.0,
+"text": "Map tile about 62, 14 (x, row; drawn at x 62.71, z 15.79, height 0.92). A ground fill (the flat ground the builder runs on under a terrace's cells, EmitRunOn) sticks out: about 0.087 sq. tiles of it is seen from the camera and has other ground up to 0.922 tiles below it, so flat ground art shows over a slope or lower floor (typically a wedge of grass inside rock). 3 findings of this kind in a group here (x 62.1-62.7, z 15.1-15.8); this is the most visible one.",
+"tri": 10656,
+"group_count": 3,
+"crop": "/home/claude/qa/geom/crops/b11_find00_fill_poke_0_49_Route134_05_876_409.png",
+"crop_picture": "Route134_05",
+"crop_pixel": [
+876,
+410
+]
+},
+{
+"map": "0_49",
+"map_name": "Route134",
+"check": "fill_poke",
+"label": "SUSPECTED",
+"layer": "page0",
+"x": 65.7129,
+"y": 0.9219,
+"z": 13.7865,
+"pos": "65.71, 13.79 (height 0.92)",
+"size": 0.0869,
+"size_text": "0.087 sq. tiles seen, up to 0.922 above the ground under it",
+"score": 73.77,
+"visible": 1.0,
+"text": "Map tile about 65, 12 (x, row; drawn at x 65.71, z 13.79, height 0.92). A ground fill (the flat ground the builder runs on under a terrace's cells, EmitRunOn) sticks out: about 0.087 sq. tiles of it is seen from the camera and has other ground up to 0.922 tiles below it, so flat ground art shows over a slope or lower floor (typically a wedge of grass inside rock). 3 findings of this kind in a group here (x 65.1-65.7, z 13.1-13.8); this is the most visible one.",
+"tri": 11676,
+"group_count": 3,
+"crop": "/home/claude/qa/geom/crops/b11_find01_fill_poke_0_49_Route134_05_1014_357.png",
+"crop_picture": "Route134_05",
+"crop_pixel": [
+1015,
+357
+]
+},
+{
+"map": "0_47",
+"map_name": "Route132",
+"check": "fill_poke",
+"label": "SUSPECTED",
+"layer": "page0",
+"x": 69.2007,
+"y": -0.0703,
+"z": 38.5014,
+"pos": "69.20, 38.50 (height -0.07)",
+"size": 0.2533,
+"size_text": "0.253 sq. tiles seen, up to 0.930 above the ground under it",
+"score": 59.33,
+"visible": 0.68,
+"text": "Map tile about 69, 38 (x, row; drawn at x 69.20, z 38.50, height -0.07). A ground fill (the flat ground the builder runs on under a terrace's cells, EmitRunOn) sticks out: about 0.253 sq. tiles of it is seen from the camera and has other ground up to 0.930 tiles below it, so flat ground art shows over a slope or lower floor (typically a wedge of grass inside rock). 6 findings of this kind in a group here (x 68.9-70.9, z 37.9-38.9); this is the most visible one.",
+"tri": 27153,
+"group_count": 6,
+"crop": "/home/claude/qa/geom/crops/b11_find02_fill_poke_0_47_Route132_08_1231_784.png",
+"crop_picture": "Route132_08",
+"crop_pixel": [
+1231,
+784
+]
+},
+{
+"map": "0_47",
+"map_name": "Route132",
+"check": "fill_poke",
+"label": "SUSPECTED",
+"layer": "page0",
+"x": 74.3516,
+"y": 0.9141,
+"z": 36.9023,
+"pos": "74.35, 36.90 (height 0.91)",
+"size": 0.1034,
+"size_text": "0.103 sq. tiles seen, up to 0.914 above the ground under it",
+"score": 52.13,
+"visible": 0.53,
+"text": "Map tile about 74, 35 (x, row; drawn at x 74.35, z 36.90, height 0.91). A ground fill (the flat ground the builder runs on under a terrace's cells, EmitRunOn) sticks out: about 0.103 sq. tiles of it is seen from the camera and has other ground up to 0.914 tiles below it, so flat ground art shows over a slope or lower floor (typically a wedge of grass inside rock). 6 findings of this kind in a group here (x 72.9-74.9, z 36.9-37.9); this is the most visible one.",
+"tri": 28722,
+"group_count": 6
+},
+{
+"map": "0_48",
+"map_name": "Route133",
+"check": "fill_poke",
+"label": "SUSPECTED",
+"layer": "page0",
+"x": 7.6255,
+"y": 0.9062,
+"z": 11.2775,
+"pos": "7.63, 11.28 (height 0.91)",
+"size": 0.6142,
+"size_text": "0.614 sq. tiles seen, up to 0.938 above the ground under it",
+"score": 50.5,
+"visible": 0.5,
+"text": "Map tile about 7, 10 (x, row; drawn at x 7.63, z 11.28, height 0.91). A ground fill (the flat ground the builder runs on under a terrace's cells, EmitRunOn) sticks out: about 0.614 sq. tiles of it is seen from the camera and has other ground up to 0.938 tiles below it, so flat ground art shows over a slope or lower floor (typically a wedge of grass inside rock). 2 findings of this kind in a group here (x 7.4-7.6, z 11.3-11.5); this is the most visible one.",
+"tri": 6583,
+"group_count": 2
+},
+{
+"map": "0_49",
+"map_name": "Route134",
+"check": "fill_poke",
+"label": "SUSPECTED",
+"layer": "page0",
+"x": 63.6008,
+"y": 0.9141,
+"z": 12.1647,
+"pos": "63.60, 12.16 (height 0.91)",
+"size": 0.4141,
+"size_text": "0.414 sq. tiles seen, up to 0.945 above the ground under it",
+"score": 48.94,
+"visible": 0.47,
+"text": "Map tile about 63, 11 (x, row; drawn at x 63.60, z 12.16, height 0.91). A ground fill (the flat ground the builder runs on under a terrace's cells, EmitRunOn) sticks out: about 0.414 sq. tiles of it is seen from the camera and has other ground up to 0.945 tiles below it, so flat ground art shows over a slope or lower floor (typically a wedge of grass inside rock). 4 findings of this kind in a group here (x 63.2-64.2, z 11.0-12.5); this is the most visible one.",
+"tri": 11677,
+"group_count": 4
+},
+{
+"map": "0_47",
+"map_name": "Route132",
+"check": "fill_poke",
+"label": "SUSPECTED",
+"layer": "page0",
+"x": 71.4016,
+"y": 0.8672,
+"z": 0.7992,
+"pos": "71.40, 0.80 (height 0.87)",
+"size": 0.1436,
+"size_text": "0.144 sq. tiles seen, up to 0.867 above the ground under it",
+"score": 42.33,
+"visible": 0.33,
+"text": "Map tile about 71, -1 (x, row; drawn at x 71.40, z 0.80, height 0.87). A ground fill (the flat ground the builder runs on under a terrace's cells, EmitRunOn) sticks out: about 0.144 sq. tiles of it is seen from the camera and has other ground up to 0.867 tiles below it, so flat ground art shows over a slope or lower floor (typically a wedge of grass inside rock). 4 findings of this kind in a group here (x 70.9-72.6, z 0.8-1.0); this is the most visible one.",
+"tri": 5798,
+"group_count": 4
+},
+{
+"map": "0_48",
+"map_name": "Route133",
+"check": "fill_poke",
+"label": "SUSPECTED",
+"layer": "page0",
+"x": 50.6924,
+"y": -0.0625,
+"z": 17.2024,
+"pos": "50.69, 17.20 (height -0.06)",
+"size": 0.1551,
+"size_text": "0.155 sq. tiles seen, up to 0.010 above the ground under it",
+"score": 42.33,
+"visible": 0.33,
+"text": "Map tile about 50, 17 (x, row; drawn at x 50.69, z 17.20, height -0.06). A ground fill (the flat ground the builder runs on under a terrace's cells, EmitRunOn) sticks out: about 0.155 sq. tiles of it is seen from the camera and has other ground up to 0.010 tiles below it, so flat ground art shows over a slope or lower floor (typically a wedge of grass inside rock). 2 findings of this kind in a group here (x 50.2-50.7, z 17.2-17.3); this is the most visible one.",
+"tri": 15922,
+"group_count": 2
+},
+{
+"map": "0_48",
+"map_name": "Route133",
+"check": "fill_poke",
+"label": "SUSPECTED",
+"layer": "page0",
+"x": 36.4795,
+"y": -0.0625,
+"z": 26.2115,
+"pos": "36.48, 26.21 (height -0.06)",
+"size": 0.1206,
+"size_text": "0.121 sq. tiles seen, up to 0.010 above the ground under it",
+"score": 42.33,
+"visible": 0.33,
+"text": "Map tile about 36, 26 (x, row; drawn at x 36.48, z 26.21, height -0.06). A ground fill (the flat ground the builder runs on under a terrace's cells, EmitRunOn) sticks out: about 0.121 sq. tiles of it is seen from the camera and has other ground up to 0.010 tiles below it, so flat ground art shows over a slope or lower floor (typically a wedge of grass inside rock). 3 findings of this kind in a group here (x 36.2-36.9, z 26.2-26.3); this is the most visible one.",
+"tri": 19782,
+"group_count": 3
+},
+{
+"map": "0_48",
+"map_name": "Route133",
+"check": "fill_poke",
+"label": "SUSPECTED",
+"layer": "page0",
+"x": 33.4795,
+"y": -0.0625,
+"z": 27.2115,
+"pos": "33.48, 27.21 (height -0.06)",
+"size": 0.1206,
+"size_text": "0.121 sq. tiles seen, up to 0.010 above the ground under it",
+"score": 42.33,
+"visible": 0.33,
+"text": "Map tile about 33, 27 (x, row; drawn at x 33.48, z 27.21, height -0.06). A ground fill (the flat ground the builder runs on under a terrace's cells, EmitRunOn) sticks out: about 0.121 sq. tiles of it is seen from the camera and has other ground up to 0.010 tiles below it, so flat ground art shows over a slope or lower floor (typically a wedge of grass inside rock). 3 findings of this kind in a group here (x 33.2-33.9, z 27.2-27.3); this is the most visible one.",
+"tri": 19968,
+"group_count": 3
+},
+{
+"map": "0_49",
+"map_name": "Route134",
+"check": "fill_poke",
+"label": "SUSPECTED",
+"layer": "page0",
+"x": 30.8516,
+"y": -0.0625,
+"z": 10.0664,
+"pos": "30.85, 10.07 (height -0.06)",
+"size": 0.0574,
+"size_text": "0.057 sq. tiles seen, up to 0.010 above the ground under it",
+"score": 34.83,
+"visible": 0.33,
+"text": "Map tile about 30, 10 (x, row; drawn at x 30.85, z 10.07, height -0.06). A ground fill (the flat ground the builder runs on under a terrace's cells, EmitRunOn) sticks out: about 0.057 sq. tiles of it is seen from the camera and has other ground up to 0.010 tiles below it, so flat ground art shows over a slope or lower floor (typically a wedge of grass inside rock).",
+"tri": 8236,
+"group_count": 1
+},
+{
+"map": "0_47",
+"map_name": "Route132",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 16.125,
+"y": 1.0,
+"z": 0.9844,
+"pos": "16.12, 0.98 (height 1.00)",
+"size": 0.0312,
+"size_text": "0.0312 gap x 1.00 long",
+"score": 32.86,
+"visible": 1.0,
+"text": "Map tile about 16, -1 (x, row; drawn at x 16.12, z 0.98, height 1.00). Gap of 0.0312 tiles between page0 and page0, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 6.3 px wide at 4K (3.1 at 1080p) at normal zoom. The gap is exactly 1/32 tile (half a texture pixel): the mesh builder makes offsets of this size on purpose in places (voxel_mesh_builder.c: EmitReliefSpan lays rock over flat ground \"half a pixel over it\"; EdgeOverBelt stands a north edge's wall 1/32 behind the edge against z-fighting). If this is one of those, it is intended; a screenshot shows whether a line is seen. Through the gap one sees the other surface itself (it goes on behind the edge, 0.020 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 2 findings of this kind in a group here (x 16.1-17.1, z 1.0-1.0); this is the most visible one.",
+"tri": 1822,
+"group_count": 2,
+"partner_map": "0_47",
+"partner_layer": "page0",
+"partner_tri": 1759,
+"behind": {
+"distance": 0.02,
+"map": "0_47",
+"layer": "page0",
+"tri": 1759,
+"is_partner": true
+},
+"crop": "/home/claude/qa/geom/crops/b11_find03_crack_0_47_Route132_00_987_310.png",
+"crop_picture": "Route132_00",
+"crop_pixel": [
+987,
+310
+]
+},
+{
+"map": "0_47",
+"map_name": "Route132",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 63.125,
+"y": 1.0,
+"z": 0.9844,
+"pos": "63.12, 0.98 (height 1.00)",
+"size": 0.0312,
+"size_text": "0.0312 gap x 1.00 long",
+"score": 32.86,
+"visible": 1.0,
+"text": "Map tile about 63, -1 (x, row; drawn at x 63.12, z 0.98, height 1.00). Gap of 0.0312 tiles between page0 and page0, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 6.3 px wide at 4K (3.1 at 1080p) at normal zoom. The gap is exactly 1/32 tile (half a texture pixel): the mesh builder makes offsets of this size on purpose in places (voxel_mesh_builder.c: EmitReliefSpan lays rock over flat ground \"half a pixel over it\"; EdgeOverBelt stands a north edge's wall 1/32 behind the edge against z-fighting). If this is one of those, it is intended; a screenshot shows whether a line is seen. Through the gap one sees the other surface itself (it goes on behind the edge, 0.020 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 2 findings of this kind in a group here (x 63.1-64.1, z 1.0-1.0); this is the most visible one.",
+"tri": 5146,
+"group_count": 2,
+"partner_map": "0_47",
+"partner_layer": "page0",
+"partner_tri": 5049,
+"behind": {
+"distance": 0.02,
+"map": "0_47",
+"layer": "page0",
+"tri": 5049,
+"is_partner": true
+},
+"crop": "/home/claude/qa/geom/crops/b11_find04_crack_0_47_Route132_02_898_334.png",
+"crop_picture": "Route132_02",
+"crop_pixel": [
+899,
+334
+]
+},
+{
+"map": "0_47",
+"map_name": "Route132",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 71.125,
+"y": 2.0,
+"z": 1.9844,
+"pos": "71.12, 1.98 (height 2.00)",
+"size": 0.0312,
+"size_text": "0.0312 gap x 1.00 long",
+"score": 32.86,
+"visible": 1.0,
+"text": "Map tile about 71, -1 (x, row; drawn at x 71.12, z 1.98, height 2.00). Gap of 0.0312 tiles between page0 and page0, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 6.3 px wide at 4K (3.1 at 1080p) at normal zoom. The gap is exactly 1/32 tile (half a texture pixel): the mesh builder makes offsets of this size on purpose in places (voxel_mesh_builder.c: EmitReliefSpan lays rock over flat ground \"half a pixel over it\"; EdgeOverBelt stands a north edge's wall 1/32 behind the edge against z-fighting). If this is one of those, it is intended; a screenshot shows whether a line is seen. Through the gap one sees the other surface itself (it goes on behind the edge, 0.020 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void.",
+"tri": 5800,
+"group_count": 1,
+"partner_map": "0_47",
+"partner_layer": "page0",
+"partner_tri": 5709,
+"behind": {
+"distance": 0.02,
+"map": "0_47",
+"layer": "page0",
+"tri": 5709,
+"is_partner": true
+},
+"crop": "/home/claude/qa/geom/crops/b11_find05_crack_0_47_Route132_02_1265_320.png",
+"crop_picture": "Route132_02",
+"crop_pixel": [
+1265,
+321
+]
+},
+{
+"map": "0_47",
+"map_name": "Route132",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 74.125,
+"y": 3.0,
+"z": 2.9844,
+"pos": "74.12, 2.98 (height 3.00)",
+"size": 0.0312,
+"size_text": "0.0312 gap x 1.00 long",
+"score": 32.86,
+"visible": 1.0,
+"text": "Map tile about 74, -1 (x, row; drawn at x 74.12, z 2.98, height 3.00). Gap of 0.0312 tiles between page0 and page0, along 1.00 tiles: the two surfaces meet but their edges are not joined, so a line of background 6.3 px wide at 4K (3.1 at 1080p) at normal zoom. The gap is exactly 1/32 tile (half a texture pixel): the mesh builder makes offsets of this size on purpose in places (voxel_mesh_builder.c: EmitReliefSpan lays rock over flat ground \"half a pixel over it\"; EdgeOverBelt stands a north edge's wall 1/32 behind the edge against z-fighting). If this is one of those, it is intended; a screenshot shows whether a line is seen. Through the gap one sees the other surface itself (it goes on behind the edge, 0.020 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 6 findings of this kind in a group here (x 74.1-79.1, z 3.0-3.0); this is the most visible one.",
+"tri": 6990,
+"group_count": 6,
+"partner_map": "0_47",
+"partner_layer": "page0",
+"partner_tri": 6689,
+"behind": {
+"distance": 0.02,
+"map": "0_47",
+"layer": "page0",
+"tri": 6689,
+"is_partner": true
+},
+"crop": "/home/claude/qa/geom/crops/b11_find06_crack_0_47_Route132_02_1420_306.png",
+"crop_picture": "Route132_02",
+"crop_pixel": [
+1421,
+306
+]
+},
+{
+"map": "0_49",
+"map_name": "Route134",
+"check": "fill_poke",
+"label": "SUSPECTED",
+"layer": "page0",
+"x": 61.1875,
+"y": -0.0625,
+"z": 13.0143,
+"pos": "61.19, 13.01 (height -0.06)",
+"size": 0.0345,
+"size_text": "0.034 sq. tiles seen, up to 0.010 above the ground under it",
+"score": 28.1,
+"visible": 0.33,
+"text": "Map tile about 61, 13 (x, row; drawn at x 61.19, z 13.01, height -0.06). A ground fill (the flat ground the builder runs on under a terrace's cells, EmitRunOn) sticks out: about 0.034 sq. tiles of it is seen from the camera and has other ground up to 0.010 tiles below it, so flat ground art shows over a slope or lower floor (typically a wedge of grass inside rock). 2 findings of this kind in a group here (x 61.1-61.2, z 13.0-13.1); this is the most visible one.",
+"tri": 10451,
+"group_count": 2
+},
+{
+"map": "0_49",
+"map_name": "Route134",
+"check": "fill_poke",
+"label": "SUSPECTED",
+"layer": "page0",
+"x": 67.1875,
+"y": -0.0625,
+"z": 10.0143,
+"pos": "67.19, 10.01 (height -0.06)",
+"size": 0.0345,
+"size_text": "0.034 sq. tiles seen, up to 0.010 above the ground under it",
+"score": 28.1,
+"visible": 0.33,
+"text": "Map tile about 67, 10 (x, row; drawn at x 67.19, z 10.01, height -0.06). A ground fill (the flat ground the builder runs on under a terrace's cells, EmitRunOn) sticks out: about 0.034 sq. tiles of it is seen from the camera and has other ground up to 0.010 tiles below it, so flat ground art shows over a slope or lower floor (typically a wedge of grass inside rock). 2 findings of this kind in a group here (x 67.1-67.2, z 10.0-10.1); this is the most visible one.",
+"tri": 11195,
+"group_count": 2
+},
+{
+"map": "0_47",
+"map_name": "Route132",
+"check": "fill_poke",
+"label": "SUSPECTED",
+"layer": "page0",
+"x": 5.1875,
+"y": -0.0625,
+"z": 14.0143,
+"pos": "5.19, 14.01 (height -0.06)",
+"size": 0.0345,
+"size_text": "0.034 sq. tiles seen, up to 0.010 above the ground under it",
+"score": 28.1,
+"visible": 0.33,
+"text": "Map tile about 5, 14 (x, row; drawn at x 5.19, z 14.01, height -0.06). A ground fill (the flat ground the builder runs on under a terrace's cells, EmitRunOn) sticks out: about 0.034 sq. tiles of it is seen from the camera and has other ground up to 0.010 tiles below it, so flat ground art shows over a slope or lower floor (typically a wedge of grass inside rock). 2 findings of this kind in a group here (x 5.1-5.2, z 14.0-14.1); this is the most visible one.",
+"tri": 8418,
+"group_count": 2
+},
+{
+"map": "0_48",
+"map_name": "Route133",
+"check": "fill_poke",
+"label": "SUSPECTED",
+"layer": "page0",
+"x": 10.1875,
+"y": -0.0625,
+"z": 11.0143,
+"pos": "10.19, 11.01 (height -0.06)",
+"size": 0.0345,
+"size_text": "0.034 sq. tiles seen, up to 0.010 above the ground under it",
+"score": 28.1,
+"visible": 0.33,
+"text": "Map tile about 10, 11 (x, row; drawn at x 10.19, z 11.01, height -0.06). A ground fill (the flat ground the builder runs on under a terrace's cells, EmitRunOn) sticks out: about 0.034 sq. tiles of it is seen from the camera and has other ground up to 0.010 tiles below it, so flat ground art shows over a slope or lower floor (typically a wedge of grass inside rock). 2 findings of this kind in a group here (x 10.1-10.2, z 11.0-11.1); this is the most visible one.",
+"tri": 7586,
+"group_count": 2
+},
+{
+"map": "0_48",
+"map_name": "Route133",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 49.125,
+"y": 0.0156,
+"z": 19.0,
+"pos": "49.12, 19.00 (height 0.02)",
+"size": 0.0312,
+"size_text": "0.0312 gap x 0.25 long",
+"score": 27.11,
+"visible": 1.0,
+"text": "Map tile about 49, 18 (x, row; drawn at x 49.12, z 19.00, height 0.02). Gap of 0.0312 tiles between page0 and page0, along 0.25 tiles: the two surfaces meet but their edges are not joined, so a line of background 6.3 px wide at 4K (3.1 at 1080p) at normal zoom. The gap is exactly 1/32 tile (half a texture pixel): the mesh builder makes offsets of this size on purpose in places (voxel_mesh_builder.c: EmitReliefSpan lays rock over flat ground \"half a pixel over it\"; EdgeOverBelt stands a north edge's wall 1/32 behind the edge against z-fighting). If this is one of those, it is intended; a screenshot shows whether a line is seen. Behind the gap, 0.02 tiles further from the camera, is other page0 geometry (Route133), so the line shows that surface rather than the sky/void. 2 findings of this kind in a group here (x 49.0-49.1, z 18.9-19.0); this is the most visible one.",
+"tri": 16300,
+"group_count": 2,
+"partner_map": "0_48",
+"partner_layer": "page0",
+"partner_tri": 16209,
+"behind": {
+"distance": 0.024,
+"map": "0_48",
+"layer": "page0",
+"tri": 16175
+},
+"crop": "/home/claude/qa/geom/crops/b11_find07_crack_0_48_Route133_04_1436_539.png",
+"crop_picture": "Route133_04",
+"crop_pixel": [
+1436,
+539
+]
+},
+{
+"map": "0_48",
+"map_name": "Route133",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 24.125,
+"y": -0.0156,
+"z": 9.0,
+"pos": "24.12, 9.00 (height -0.02)",
+"size": 0.0312,
+"size_text": "0.0312 gap x 0.50 long",
+"score": 26.28,
+"visible": 1.0,
+"text": "Map tile about 24, 9 (x, row; drawn at x 24.12, z 9.00, height -0.02). Gap of 0.0312 tiles between page0 and page0, along 0.50 tiles: the two surfaces meet but their edges are not joined, so a line of background 6.3 px wide at 4K (3.1 at 1080p) at normal zoom. The gap is exactly 1/32 tile (half a texture pixel): the mesh builder makes offsets of this size on purpose in places (voxel_mesh_builder.c: EmitReliefSpan lays rock over flat ground \"half a pixel over it\"; EdgeOverBelt stands a north edge's wall 1/32 behind the edge against z-fighting). If this is one of those, it is intended; a screenshot shows whether a line is seen. Through the gap one sees the other surface itself (it goes on behind the edge, 0.024 tiles further), so it shows as a thin line of that surface's picture, not of the sky/void. 5 findings of this kind in a group here (x 24.1-25.1, z 9.0-9.0); this is the most visible one.",
+"tri": 9208,
+"group_count": 5,
+"partner_map": "0_48",
+"partner_layer": "page0",
+"partner_tri": 3055,
+"behind": {
+"distance": 0.024,
+"map": "0_48",
+"layer": "page0",
+"tri": 3055,
+"is_partner": true
+}
+},
+{
+"map": "0_47",
+"map_name": "Route132",
+"check": "coplanar",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 62.1328,
+"y": 0.0,
+"z": 0.1094,
+"pos": "62.13, 0.11 (height 0.00)",
+"size": 0.0034,
+"size_text": "0.003 sq. tiles, same plane",
+"score": 26.03,
+"visible": 1.0,
+"text": "Map tile about 62, 0 (x, row; drawn at x 62.13, z 0.11, height 0.00). Two triangles in exactly the same plane overlap by 0.003 sq. tiles (page0 and page0) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. 61 findings of this kind in a group here (x 62.1-65.9, z -0.0-0.9); this is the most visible one.",
+"tri": 5014,
+"group_count": 61,
+"partner_map": "0_47",
+"partner_layer": "page0",
+"partner_tri": 5015,
+"separation": 0.0
+},
+{
+"map": "0_47",
+"map_name": "Route132",
+"check": "coplanar",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 15.0703,
+"y": 0.0,
+"z": 0.0547,
+"pos": "15.07, 0.05 (height 0.00)",
+"size": 0.0034,
+"size_text": "0.003 sq. tiles, same plane",
+"score": 26.03,
+"visible": 1.0,
+"text": "Map tile about 15, 0 (x, row; drawn at x 15.07, z 0.05, height 0.00). Two triangles in exactly the same plane overlap by 0.003 sq. tiles (page0 and page0) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. 61 findings of this kind in a group here (x 15.1-18.9, z -0.0-0.9); this is the most visible one.",
+"tri": 843,
+"group_count": 61,
+"partner_map": "0_47",
+"partner_layer": "page0",
+"partner_tri": 922,
+"separation": 0.0
+},
+{
+"map": "0_48",
+"map_name": "Route133",
+"check": "fill_poke",
+"label": "SUSPECTED",
+"layer": "page0",
+"x": 11.9102,
+"y": -0.0625,
+"z": 12.0234,
+"pos": "11.91, 12.02 (height -0.06)",
+"size": 0.0172,
+"size_text": "0.017 sq. tiles seen, up to 0.010 above the ground under it",
+"score": 21.34,
+"visible": 0.33,
+"text": "Map tile about 11, 12 (x, row; drawn at x 11.91, z 12.02, height -0.06). A ground fill (the flat ground the builder runs on under a terrace's cells, EmitRunOn) sticks out: about 0.017 sq. tiles of it is seen from the camera and has other ground up to 0.010 tiles below it, so flat ground art shows over a slope or lower floor (typically a wedge of grass inside rock).",
+"tri": 7629,
+"group_count": 1
+},
+{
+"map": "0_48",
+"map_name": "Route133",
+"check": "fill_poke",
+"label": "SUSPECTED",
+"layer": "page0",
+"x": 54.0859,
+"y": -1.0625,
+"z": 26.8711,
+"pos": "54.09, 26.87 (height -1.06)",
+"size": 0.0115,
+"size_text": "0.011 sq. tiles seen, up to 0.010 above the ground under it",
+"score": 18.34,
+"visible": 0.33,
+"text": "Map tile about 54, 27 (x, row; drawn at x 54.09, z 26.87, height -1.06). A ground fill (the flat ground the builder runs on under a terrace's cells, EmitRunOn) sticks out: about 0.011 sq. tiles of it is seen from the camera and has other ground up to 0.010 tiles below it, so flat ground art shows over a slope or lower floor (typically a wedge of grass inside rock).",
+"tri": 22338,
+"group_count": 1
+},
+{
+"map": "0_48",
+"map_name": "Route133",
+"check": "fill_poke",
+"label": "SUSPECTED",
+"layer": "page0",
+"x": 53.9336,
+"y": -1.0625,
+"z": 29.0234,
+"pos": "53.93, 29.02 (height -1.06)",
+"size": 0.0115,
+"size_text": "0.011 sq. tiles seen, up to 0.010 above the ground under it",
+"score": 18.34,
+"visible": 0.33,
+"text": "Map tile about 53, 30 (x, row; drawn at x 53.93, z 29.02, height -1.06). A ground fill (the flat ground the builder runs on under a terrace's cells, EmitRunOn) sticks out: about 0.011 sq. tiles of it is seen from the camera and has other ground up to 0.010 tiles below it, so flat ground art shows over a slope or lower floor (typically a wedge of grass inside rock).",
+"tri": 22479,
+"group_count": 1
+},
+{
+"map": "0_48",
+"map_name": "Route133",
+"check": "crack",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 15.125,
+"y": -0.0156,
+"z": 8.0,
+"pos": "15.12, 8.00 (height -0.02)",
+"size": 0.0312,
+"size_text": "0.0312 gap x 0.50 long",
+"score": 17.35,
+"visible": 0.2,
+"text": "Map tile about 15, 8 (x, row; drawn at x 15.12, z 8.00, height -0.02). Gap of 0.0312 tiles between page0 and page0, along 0.50 tiles: the two surfaces meet but their edges are not joined, so a line of background 6.3 px wide at 4K (3.1 at 1080p) at normal zoom. The gap is exactly 1/32 tile (half a texture pixel): the mesh builder makes offsets of this size on purpose in places (voxel_mesh_builder.c: EmitReliefSpan lays rock over flat ground \"half a pixel over it\"; EdgeOverBelt stands a north edge's wall 1/32 behind the edge against z-fighting). If this is one of those, it is intended; a screenshot shows whether a line is seen. Covered from 4 of 5 usual camera angles. Behind the gap, 0.09 tiles further from the camera, is other page0 geometry (Route133), so the line shows that surface rather than the sky/void. 29 findings of this kind in a group here (x 12.0-26.0, z 7.0-8.2); this is the most visible one.",
+"tri": 1475,
+"group_count": 29,
+"partner_map": "0_48",
+"partner_layer": "page0",
+"partner_tri": 7412,
+"behind": {
+"distance": 0.088,
+"map": "0_48",
+"layer": "page0",
+"tri": 7192
+}
+},
+{
+"map": "0_47",
+"map_name": "Route132",
+"check": "coplanar",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 72.9375,
+"y": -0.0625,
+"z": 37.0,
+"pos": "72.94, 37.00 (height -0.06)",
+"size": 0.0156,
+"size_text": "0.016 sq. tiles, same plane",
+"score": 16.26,
+"visible": 0.2,
+"text": "Map tile about 72, 37 (x, row; drawn at x 72.94, z 37.00, height -0.06). Two triangles in exactly the same plane overlap by 0.016 sq. tiles (page0 and page0) with different pictures: z-fighting - the two pictures flicker through each other as the camera moves. Covered from 4 of 5 usual camera angles. 150 findings of this kind in a group here (x 70.0-79.0, z 32.9-41.0); this is the most visible one.",
+"tri": 28289,
+"group_count": 150,
+"partner_map": "0_47",
+"partner_layer": "page0",
+"partner_tri": 28818,
+"separation": 0.0
+},
+{
+"map": "0_48",
+"map_name": "Route133",
+"check": "fill_poke",
+"label": "SUSPECTED",
+"layer": "page0",
+"x": 12.0508,
+"y": -0.0625,
+"z": 10.0234,
+"pos": "12.05, 10.02 (height -0.06)",
+"size": 0.0057,
+"size_text": "0.006 sq. tiles seen, up to 0.010 above the ground under it",
+"score": 14.43,
+"visible": 0.33,
+"text": "Map tile about 12, 10 (x, row; drawn at x 12.05, z 10.02, height -0.06). A ground fill (the flat ground the builder runs on under a terrace's cells, EmitRunOn) sticks out: about 0.006 sq. tiles of it is seen from the camera and has other ground up to 0.010 tiles below it, so flat ground art shows over a slope or lower floor (typically a wedge of grass inside rock).",
+"tri": 7247,
+"group_count": 1
+},
+{
+"map": "0_48",
+"map_name": "Route133",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 15.125,
+"y": 2.0,
+"z": 10.0,
+"pos": "15.12, 10.00 (height 2.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 9.86,
+"visible": 1.0,
+"text": "Map tile about 15, 8 (x, row; drawn at x 15.12, z 10.00, height 2.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Nothing is behind it within 3 tiles: the sky/clear colour shows through. 4 findings of this kind in a group here (x 15.1-18.1, z 10.0-10.0); this is the most visible one.",
+"tri": 7406,
+"group_count": 4,
+"partner_map": "0_48",
+"partner_layer": "page0",
+"partner_tri": 7411,
+"behind": null
+},
+{
+"map": "0_48",
+"map_name": "Route133",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 23.75,
+"y": 2.0,
+"z": 10.0,
+"pos": "23.75, 10.00 (height 2.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 9.86,
+"visible": 1.0,
+"text": "Map tile about 23, 8 (x, row; drawn at x 23.75, z 10.00, height 2.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Nothing is behind it within 3 tiles: the sky/clear colour shows through. 765 findings of this kind in a group here (x 0.0-80.0, z 0.2-16.0); this is the most visible one.",
+"tri": 2475,
+"group_count": 765,
+"partner_map": "0_48",
+"partner_layer": "page0",
+"partner_tri": 8474,
+"behind": null
+},
+{
+"map": "0_49",
+"map_name": "Route134",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 63.25,
+"y": 1.0,
+"z": 14.0,
+"pos": "63.25, 14.00 (height 1.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 8.48,
+"visible": 1.0,
+"text": "Map tile about 63, 13 (x, row; drawn at x 63.25, z 14.00, height 1.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 1.60 tiles further from the camera, is other page0 geometry (Route134), so the line shows that surface rather than the sky/void. 221 findings of this kind in a group here (x 56.0-71.0, z 8.9-19.0); this is the most visible one.",
+"tri": 10693,
+"group_count": 221,
+"partner_map": "0_49",
+"partner_layer": "page0",
+"partner_tri": 10518,
+"behind": {
+"distance": 1.604,
+"map": "0_49",
+"layer": "page0",
+"tri": 10360
+}
+},
+{
+"map": "0_49",
+"map_name": "Route134",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 29.75,
+"y": 0.5,
+"z": 12.0,
+"pos": "29.75, 12.00 (height 0.50)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 8.48,
+"visible": 1.0,
+"text": "Map tile about 29, 11 (x, row; drawn at x 29.75, z 12.00, height 0.50). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 0.89 tiles further from the camera, is other page0 geometry (Route134), so the line shows that surface rather than the sky/void. 173 findings of this kind in a group here (x 28.0-44.0, z 8.9-19.0); this is the most visible one.",
+"tri": 8426,
+"group_count": 173,
+"partner_map": "0_49",
+"partner_layer": "page0",
+"partner_tri": 8427,
+"behind": {
+"distance": 0.89,
+"map": "0_49",
+"layer": "page0",
+"tri": 8375
+}
+},
+{
+"map": "0_49",
+"map_name": "Route134",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 8.25,
+"y": 0.5,
+"z": 21.0,
+"pos": "8.25, 21.00 (height 0.50)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 8.48,
+"visible": 1.0,
+"text": "Map tile about 8, 20 (x, row; drawn at x 8.25, z 21.00, height 0.50). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 0.89 tiles further from the camera, is other page0 geometry (Route134), so the line shows that surface rather than the sky/void. 1186 findings of this kind in a group here (x 0.2-80.0, z 14.9-39.2); this is the most visible one.",
+"tri": 13424,
+"group_count": 1186,
+"partner_map": "0_49",
+"partner_layer": "page0",
+"partner_tri": 13425,
+"behind": {
+"distance": 0.89,
+"map": "0_49",
+"layer": "page0",
+"tri": 13396
+}
+},
+{
+"map": "0_47",
+"map_name": "Route132",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 73.75,
+"y": 1.0,
+"z": 5.0,
+"pos": "73.75, 5.00 (height 1.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 8.48,
+"visible": 1.0,
+"text": "Map tile about 73, 4 (x, row; drawn at x 73.75, z 5.00, height 1.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 1.67 tiles further from the camera, is other page0 geometry (Route132), so the line shows that surface rather than the sky/void. 1363 findings of this kind in a group here (x 0.2-80.0, z 0.1-18.0); this is the most visible one.",
+"tri": 7514,
+"group_count": 1363,
+"partner_map": "0_47",
+"partner_layer": "page0",
+"partner_tri": 7353,
+"behind": {
+"distance": 1.668,
+"map": "0_47",
+"layer": "page0",
+"tri": 7287
+}
+},
+{
+"map": "0_48",
+"map_name": "Route133",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 50.75,
+"y": 0.5,
+"z": 19.0,
+"pos": "50.75, 19.00 (height 0.50)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 8.48,
+"visible": 1.0,
+"text": "Map tile about 50, 18 (x, row; drawn at x 50.75, z 19.00, height 0.50). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 0.89 tiles further from the camera, is other page0 geometry (Route133), so the line shows that surface rather than the sky/void. 352 findings of this kind in a group here (x 22.0-52.0, z 11.9-20.0); this is the most visible one.",
+"tri": 16217,
+"group_count": 352,
+"partner_map": "0_48",
+"partner_layer": "page0",
+"partner_tri": 16218,
+"behind": {
+"distance": 0.887,
+"map": "0_48",
+"layer": "page0",
+"tri": 16074
+}
+},
+{
+"map": "0_48",
+"map_name": "Route133",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 36.25,
+"y": 0.5,
+"z": 29.0,
+"pos": "36.25, 29.00 (height 0.50)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 8.48,
+"visible": 1.0,
+"text": "Map tile about 36, 28 (x, row; drawn at x 36.25, z 29.00, height 0.50). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 0.78 tiles further from the camera, is other page0 geometry (Route133), so the line shows that surface rather than the sky/void. 587 findings of this kind in a group here (x 10.0-60.0, z 21.9-33.0); this is the most visible one.",
+"tri": 20475,
+"group_count": 587,
+"partner_map": "0_48",
+"partner_layer": "page0",
+"partner_tri": 20476,
+"behind": {
+"distance": 0.778,
+"map": "0_48",
+"layer": "page0",
+"tri": 20451
+}
+},
+{
+"map": "0_49",
+"map_name": "Route134",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 6.0,
+"y": 1.0,
+"z": 5.125,
+"pos": "6.00, 5.12 (height 1.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 7.89,
+"visible": 1.0,
+"text": "Map tile about 6, 4 (x, row; drawn at x 6.00, z 5.12, height 1.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 1.56 tiles further from the camera, is other page0 geometry (Route134), so the line shows that surface rather than the sky/void. 660 findings of this kind in a group here (x 0.2-80.0, z 0.2-9.0); this is the most visible one.",
+"tri": 368,
+"group_count": 660,
+"partner_map": "0_49",
+"partner_layer": "page0",
+"partner_tri": 408,
+"behind": {
+"distance": 1.556,
+"map": "0_49",
+"layer": "page0",
+"tri": 182
+}
+},
+{
+"map": "0_47",
+"map_name": "Route132",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 75.0,
+"y": 1.0,
+"z": 29.125,
+"pos": "75.00, 29.12 (height 1.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 7.89,
+"visible": 1.0,
+"text": "Map tile about 75, 28 (x, row; drawn at x 75.00, z 29.12, height 1.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 1.56 tiles further from the camera, is other page0 geometry (Route132), so the line shows that surface rather than the sky/void. 916 findings of this kind in a group here (x 0.2-80.0, z 21.9-42.0); this is the most visible one.",
+"tri": 21076,
+"group_count": 916,
+"partner_map": "0_47",
+"partner_layer": "page0",
+"partner_tri": 21116,
+"behind": {
+"distance": 1.556,
+"map": "0_47",
+"layer": "page0",
+"tri": 20880
+}
+},
+{
+"map": "0_49",
+"map_name": "Route134",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 25.25,
+"y": 0.0,
+"z": 15.0,
+"pos": "25.25, 15.00 (height 0.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 5.92,
+"visible": 1.0,
+"text": "Map tile about 25, 15 (x, row; drawn at x 25.25, z 15.00, height 0.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 0.11 tiles further from the camera, is other page0 geometry (Route134), so the line shows that surface rather than the sky/void. 60 findings of this kind in a group here (x 21.0-26.0, z 11.9-19.0); this is the most visible one.",
+"tri": 8767,
+"group_count": 60,
+"partner_map": "0_49",
+"partner_layer": "page0",
+"partner_tri": 8710,
+"behind": {
+"distance": 0.112,
+"map": "0_49",
+"layer": "page0",
+"tri": 8670
+}
+},
+{
+"map": "0_49",
+"map_name": "Route134",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 35.25,
+"y": 0.0,
+"z": 11.0,
+"pos": "35.25, 11.00 (height 0.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 5.92,
+"visible": 1.0,
+"text": "Map tile about 35, 11 (x, row; drawn at x 35.25, z 11.00, height 0.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 0.11 tiles further from the camera, is other page0 geometry (Route134), so the line shows that surface rather than the sky/void. 32 findings of this kind in a group here (x 35.0-40.0, z 8.9-12.0); this is the most visible one.",
+"tri": 8983,
+"group_count": 32,
+"partner_map": "0_49",
+"partner_layer": "page0",
+"partner_tri": 8920,
+"behind": {
+"distance": 0.112,
+"map": "0_49",
+"layer": "page0",
+"tri": 8880
+}
+},
+{
+"map": "0_49",
+"map_name": "Route134",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 24.25,
+"y": 0.0,
+"z": 28.0,
+"pos": "24.25, 28.00 (height 0.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 5.92,
+"visible": 1.0,
+"text": "Map tile about 24, 28 (x, row; drawn at x 24.25, z 28.00, height 0.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 0.11 tiles further from the camera, is other page0 geometry (Route134), so the line shows that surface rather than the sky/void. 36 findings of this kind in a group here (x 24.0-28.0, z 24.9-29.0); this is the most visible one.",
+"tri": 18371,
+"group_count": 36,
+"partner_map": "0_49",
+"partner_layer": "page0",
+"partner_tri": 18308,
+"behind": {
+"distance": 0.112,
+"map": "0_49",
+"layer": "page0",
+"tri": 18268
+}
+},
+{
+"map": "0_49",
+"map_name": "Route134",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 79.25,
+"y": 0.0,
+"z": 38.0,
+"pos": "79.25, 38.00 (height 0.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 5.92,
+"visible": 1.0,
+"text": "Map tile about 79, 38 (x, row; drawn at x 79.25, z 38.00, height 0.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 0.11 tiles further from the camera, is other page0 geometry (Route134), so the line shows that surface rather than the sky/void. 10 findings of this kind in a group here (x 78.0-80.0, z 37.9-39.2); this is the most visible one.",
+"tri": 27119,
+"group_count": 10,
+"partner_map": "0_49",
+"partner_layer": "page0",
+"partner_tri": 27002,
+"behind": {
+"distance": 0.112,
+"map": "0_49",
+"layer": "page0",
+"tri": 26938
+}
+},
+{
+"map": "0_49",
+"map_name": "Route134",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 73.25,
+"y": 0.0,
+"z": 39.0,
+"pos": "73.25, 39.00 (height 0.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 5.92,
+"visible": 1.0,
+"text": "Map tile about 73, 39 (x, row; drawn at x 73.25, z 39.00, height 0.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 0.11 tiles further from the camera, is other page0 geometry (Route134), so the line shows that surface rather than the sky/void. 6 findings of this kind in a group here (x 73.0-74.0, z 38.9-39.2); this is the most visible one.",
+"tri": 27175,
+"group_count": 6,
+"partner_map": "0_49",
+"partner_layer": "page0",
+"partner_tri": 27076,
+"behind": {
+"distance": 0.112,
+"map": "0_49",
+"layer": "page0",
+"tri": 27018
+}
+},
+{
+"map": "0_47",
+"map_name": "Route132",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 21.25,
+"y": 0.0,
+"z": 14.0,
+"pos": "21.25, 14.00 (height 0.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 5.92,
+"visible": 1.0,
+"text": "Map tile about 21, 14 (x, row; drawn at x 21.25, z 14.00, height 0.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 0.11 tiles further from the camera, is other page0 geometry (Route132), so the line shows that surface rather than the sky/void. 60 findings of this kind in a group here (x 20.0-27.0, z 11.9-18.0); this is the most visible one.",
+"tri": 10146,
+"group_count": 60,
+"partner_map": "0_47",
+"partner_layer": "page0",
+"partner_tri": 10107,
+"behind": {
+"distance": 0.112,
+"map": "0_47",
+"layer": "page0",
+"tri": 10079
+}
+},
+{
+"map": "0_47",
+"map_name": "Route132",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 52.25,
+"y": 0.0,
+"z": 15.0,
+"pos": "52.25, 15.00 (height 0.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 5.92,
+"visible": 1.0,
+"text": "Map tile about 52, 15 (x, row; drawn at x 52.25, z 15.00, height 0.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 0.11 tiles further from the camera, is other page0 geometry (Route132), so the line shows that surface rather than the sky/void. 116 findings of this kind in a group here (x 48.0-66.0, z 12.9-19.0); this is the most visible one.",
+"tri": 11980,
+"group_count": 116,
+"partner_map": "0_47",
+"partner_layer": "page0",
+"partner_tri": 11899,
+"behind": {
+"distance": 0.112,
+"map": "0_47",
+"layer": "page0",
+"tri": 11859
+}
+},
+{
+"map": "0_47",
+"map_name": "Route132",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 28.25,
+"y": 0.0,
+"z": 19.0,
+"pos": "28.25, 19.00 (height 0.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 5.92,
+"visible": 1.0,
+"text": "Map tile about 28, 19 (x, row; drawn at x 28.25, z 19.00, height 0.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 0.11 tiles further from the camera, is other page0 geometry (Route132), so the line shows that surface rather than the sky/void. 16 findings of this kind in a group here (x 28.0-30.0, z 16.9-19.0); this is the most visible one.",
+"tri": 15000,
+"group_count": 16,
+"partner_map": "0_47",
+"partner_layer": "page0",
+"partner_tri": 14961,
+"behind": {
+"distance": 0.112,
+"map": "0_47",
+"layer": "page0",
+"tri": 14933
+}
+},
+{
+"map": "0_47",
+"map_name": "Route132",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 0.25,
+"y": 0.0,
+"z": 24.0,
+"pos": "0.25, 24.00 (height 0.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 5.92,
+"visible": 1.0,
+"text": "Map tile about 0, 24 (x, row; drawn at x 0.25, z 24.00, height 0.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 0.11 tiles further from the camera, is other page0 geometry (Route132), so the line shows that surface rather than the sky/void. 108 findings of this kind in a group here (x 0.2-9.0, z 21.9-34.0); this is the most visible one.",
+"tri": 17426,
+"group_count": 108,
+"partner_map": "0_47",
+"partner_layer": "page0",
+"partner_tri": 14135,
+"behind": {
+"distance": 0.112,
+"map": "0_47",
+"layer": "page0",
+"tri": 14077
+}
+},
+{
+"map": "0_47",
+"map_name": "Route132",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 59.25,
+"y": 0.0,
+"z": 24.0,
+"pos": "59.25, 24.00 (height 0.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 5.92,
+"visible": 1.0,
+"text": "Map tile about 59, 24 (x, row; drawn at x 59.25, z 24.00, height 0.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 0.11 tiles further from the camera, is other page0 geometry (Route132), so the line shows that surface rather than the sky/void. 32 findings of this kind in a group here (x 59.0-64.0, z 21.9-24.0); this is the most visible one.",
+"tri": 20178,
+"group_count": 32,
+"partner_map": "0_47",
+"partner_layer": "page0",
+"partner_tri": 16797,
+"behind": {
+"distance": 0.112,
+"map": "0_47",
+"layer": "page0",
+"tri": 16757
+}
+},
+{
+"map": "0_48",
+"map_name": "Route133",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 32.25,
+"y": 0.0,
+"z": 8.0,
+"pos": "32.25, 8.00 (height 0.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 5.92,
+"visible": 1.0,
+"text": "Map tile about 32, 8 (x, row; drawn at x 32.25, z 8.00, height 0.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 0.11 tiles further from the camera, is other page0 geometry (Route133), so the line shows that surface rather than the sky/void. 16 findings of this kind in a group here (x 32.0-34.0, z 5.9-8.0); this is the most visible one.",
+"tri": 10040,
+"group_count": 16,
+"partner_map": "0_48",
+"partner_layer": "page0",
+"partner_tri": 3703,
+"behind": {
+"distance": 0.112,
+"map": "0_48",
+"layer": "page0",
+"tri": 3675
+}
+},
+{
+"map": "0_48",
+"map_name": "Route133",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 71.25,
+"y": 0.0,
+"z": 19.0,
+"pos": "71.25, 19.00 (height 0.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 5.92,
+"visible": 1.0,
+"text": "Map tile about 71, 19 (x, row; drawn at x 71.25, z 19.00, height 0.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 0.11 tiles further from the camera, is other page0 geometry (Route133), so the line shows that surface rather than the sky/void. 16 findings of this kind in a group here (x 71.0-73.0, z 16.9-19.0); this is the most visible one.",
+"tri": 17430,
+"group_count": 16,
+"partner_map": "0_48",
+"partner_layer": "page0",
+"partner_tri": 17397,
+"behind": {
+"distance": 0.112,
+"map": "0_48",
+"layer": "page0",
+"tri": 17375
+}
+},
+{
+"map": "0_48",
+"map_name": "Route133",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 62.25,
+"y": 0.0,
+"z": 24.0,
+"pos": "62.25, 24.00 (height 0.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 5.92,
+"visible": 1.0,
+"text": "Map tile about 62, 24 (x, row; drawn at x 62.25, z 24.00, height 0.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 0.11 tiles further from the camera, is other page0 geometry (Route133), so the line shows that surface rather than the sky/void. 168 findings of this kind in a group here (x 62.0-79.2, z 21.9-34.0); this is the most visible one.",
+"tri": 22782,
+"group_count": 168,
+"partner_map": "0_48",
+"partner_layer": "page0",
+"partner_tri": 17269,
+"behind": {
+"distance": 0.112,
+"map": "0_48",
+"layer": "page0",
+"tri": 17217
+}
+},
+{
+"map": "0_48",
+"map_name": "Route133",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 0.25,
+"y": 0.0,
+"z": 39.0,
+"pos": "0.25, 39.00 (height 0.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 5.92,
+"visible": 1.0,
+"text": "Map tile about 0, 39 (x, row; drawn at x 0.25, z 39.00, height 0.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 0.11 tiles further from the camera, is other page0 geometry (Route133), so the line shows that surface rather than the sky/void. 6 findings of this kind in a group here (x 0.2-2.0, z 38.9-39.2); this is the most visible one.",
+"tri": 24346,
+"group_count": 6,
+"partner_map": "0_48",
+"partner_layer": "page0",
+"partner_tri": 24235,
+"behind": {
+"distance": 0.112,
+"map": "0_48",
+"layer": "page0",
+"tri": 24177
+}
+},
+{
+"map": "0_48",
+"map_name": "Route133",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 14.25,
+"y": 0.0,
+"z": 36.0,
+"pos": "14.25, 36.00 (height 0.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 5.92,
+"visible": 1.0,
+"text": "Map tile about 14, 36 (x, row; drawn at x 14.25, z 36.00, height 0.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 0.11 tiles further from the camera, is other page0 geometry (Route133), so the line shows that surface rather than the sky/void. 454 findings of this kind in a group here (x 0.0-79.2, z 32.9-39.7); this is the most visible one.",
+"tri": 24740,
+"group_count": 454,
+"partner_map": "0_48",
+"partner_layer": "page0",
+"partner_tri": 24641,
+"behind": {
+"distance": 0.112,
+"map": "0_48",
+"layer": "page0",
+"tri": 24601
+}
+},
+{
+"map": "0_48",
+"map_name": "Route133",
+"check": "t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 67.25,
+"y": 0.0,
+"z": 33.0,
+"pos": "67.25, 33.00 (height 0.00)",
+"size": 1.0,
+"size_text": "1.00 long",
+"score": 5.92,
+"visible": 1.0,
+"text": "Map tile about 67, 33 (x, row; drawn at x 67.25, z 33.00, height 0.00). T-junction between page0 and page0 along 1.00 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 0.11 tiles further from the camera, is other page0 geometry (Route133), so the line shows that surface rather than the sky/void. 16 findings of this kind in a group here (x 67.0-69.0, z 30.9-33.0); this is the most visible one.",
+"tri": 28456,
+"group_count": 16,
+"partner_map": "0_48",
+"partner_layer": "page0",
+"partner_tri": 28417,
+"behind": {
+"distance": 0.112,
+"map": "0_48",
+"layer": "page0",
+"tri": 28389
+}
+},
+{
+"map": "0_15",
+"map_name": "PacifidlogTown",
+"check": "seam_t_junction",
+"label": "CONFIRMED",
+"layer": "page0",
+"x": 0.0,
+"y": 1.0,
+"z": 6.125,
+"pos": "0.00, 6.12 (height 1.00)",
+"size": 0.5,
+"size_text": "0.50 long",
+"score": 5.58,
+"visible": 1.0,
+"text": "Map tile about 0, 5 (x, row; drawn at x 0.00, z 6.12, height 1.00). T-junction between PacifidlogTown (page0) and Route132 (page0) along 0.50 tiles (a corner on the middle of another edge: pixels may blink through now and then). Behind the gap, 1.75 tiles further from the camera, is other page0 geometry (Route132), so the line shows that surface rather than the sky/void. 4 findings of this kind in a group here (x 0.0-0.0, z 4.2-6.1); this is the most visible one.",
+"tri": 641,
+"group_count": 4,
+"partner_map": "0_47",
+"partner_layer": "page0",
+"partner_tri": 7639,
+"behind": {
+"distance": 1.75,
+"map": "0_47",
+"layer": "page0",
+"tri": 7736
+}
+},
+{
+"map": "0_15",
+"map_name": "PacifidlogTown",
+"check": "seam_step",
+"label": "SUSPECTED",
+"layer": "page0",
+"x": 0.0,
+"y": 0.9375,
+"z": 36.0625,
+"pos": "0.00, 36.06 (height 0.94)",
+"size": 0.0625,
+"size_text": "opening 0.062 (height +0.062)",
+"score": 2.97,
+"visible": 0.2,
+"text": "Map tile about 0, 35 (x, row; drawn at x 0.00, z 36.06, height 0.94). At the PacifidlogTown/Route132 border this map's ground ends with an open edge and the nearest open edge of Route132 is 0.062 tiles away (+0.062 in height), with no wall found between them: a slit of background can show here. Covered from 4 of 5 usual camera angles. Behind the gap, 0.01 tiles further from the camera, is other page0 geometry (PacifidlogTown), so the line shows that surface rather than the sky/void. 3 findings of this kind in a group here (x 0.0-0.0, z 36.1-36.7); this is the most visible one.",
+"tri": 7963,
+"group_count": 3,
+"partner_map": "0_47",
+"partner_layer": "page0",
+"partner_tri": 28490,
+"behind": {
+"distance": 0.012,
+"map": "0_15",
+"layer": "page0",
+"tri": 7809
+}
+},
+{
+"map": "0_47",
+"map_name": "Route132",
+"check": "seam_step",
+"label": "SUSPECTED",
+"layer": "page0",
+"x": 80.0,
+"y": 1.0,
+"z": 36.125,
+"pos": "80.00, 36.12 (height 1.00)",
+"size": 0.0625,
+"size_text": "opening 0.062 (height -0.062)",
+"score": 2.97,
+"visible": 0.2,
+"text": "Map tile about 80, 35 (x, row; drawn at x 80.00, z 36.12, height 1.00). At the Route132/PacifidlogTown border this map's ground ends with an open edge and the nearest open edge of PacifidlogTown is 0.062 tiles away (-0.062 in height), with no wall found between them: a slit of background can show here. Covered from 4 of 5 usual camera angles. Behind the gap, 0.10 tiles further from the camera, is other page0 geometry (PacifidlogTown), so the line shows that surface rather than the sky/void. 4 findings of this kind in a group here (x 80.0-80.0, z 36.1-36.9); this is the most visible one.",
+"tri": 28490,
+"group_count": 4,
+"partner_map": "0_15",
+"partner_layer": "page0",
+"partner_tri": 7963,
+"behind": {
+"distance": 0.097,
+"map": "0_15",
+"layer": "page0",
+"tri": 7749
+}
+}
+],
+"counts": {
+"0_49": {
+"fill_poke": {
+"CONFIRMED": 0,
+"SUSPECTED": 15,
+"INFO": 0
+},
+"t_junction": {
+"CONFIRMED": 2379,
+"SUSPECTED": 0,
+"INFO": 0
+},
+"seam_t_junction": {
+"CONFIRMED": 7,
+"SUSPECTED": 0,
+"INFO": 0
+},
+"coplanar": {
+"CONFIRMED": 476,
+"SUSPECTED": 0,
+"INFO": 1
+},
+"crack": {
+"CONFIRMED": 7,
+"SUSPECTED": 0,
+"INFO": 0
+},
+"degenerate": {
+"CONFIRMED": 0,
+"SUSPECTED": 0,
+"INFO": 1
+}
+},
+"0_47": {
+"fill_poke": {
+"CONFIRMED": 0,
+"SUSPECTED": 18,
+"INFO": 0
+},
+"crack": {
+"CONFIRMED": 14,
+"SUSPECTED": 0,
+"INFO": 0
+},
+"coplanar": {
+"CONFIRMED": 566,
+"SUSPECTED": 0,
+"INFO": 1
+},
+"t_junction": {
+"CONFIRMED": 2591,
+"SUSPECTED": 0,
+"INFO": 0
+},
+"seam_t_junction": {
+"CONFIRMED": 28,
+"SUSPECTED": 0,
+"INFO": 0
+},
+"seam_coplanar": {
+"CONFIRMED": 6,
+"SUSPECTED": 0,
+"INFO": 0
+},
+"seam_step": {
+"CONFIRMED": 0,
+"SUSPECTED": 7,
+"INFO": 0
+},
+"out_of_bounds": {
+"CONFIRMED": 0,
+"SUSPECTED": 0,
+"INFO": 1
+},
+"degenerate": {
+"CONFIRMED": 0,
+"SUSPECTED": 0,
+"INFO": 2
+}
+},
+"0_48": {
+"fill_poke": {
+"CONFIRMED": 0,
+"SUSPECTED": 16,
+"INFO": 0
+},
+"crack": {
+"CONFIRMED": 61,
+"SUSPECTED": 0,
+"INFO": 0
+},
+"t_junction": {
+"CONFIRMED": 2386,
+"SUSPECTED": 0,
+"INFO": 0
+},
+"seam_t_junction": {
+"CONFIRMED": 5,
+"SUSPECTED": 0,
+"INFO": 0
+},
+"coplanar": {
+"CONFIRMED": 837,
+"SUSPECTED": 0,
+"INFO": 1
+},
+"degenerate": {
+"CONFIRMED": 0,
+"SUSPECTED": 0,
+"INFO": 1
+}
+}
+},
+"vis_counts": {
+"0_49": {
+"CONFIRMED": 0,
+"SUSPECTED": 6,
+"T_JUNCTION": 9
+},
+"0_47": {
+"CONFIRMED": 7,
+"SUSPECTED": 6,
+"T_JUNCTION": 8
+},
+"0_48": {
+"CONFIRMED": 3,
+"SUSPECTED": 9,
+"T_JUNCTION": 11
+}
+},
+"holes": [
+{
+"shot": "Route132_08",
+"kind": "hole",
+"box": [
+1109,
+841,
+1227,
+849
+],
+"gap_px": 825,
+"home": "0_47",
+"samples": [
+{
+"box": [
+1109,
+841,
+1227,
+849
+],
+"samples_per_px": 4,
+"empty_samples": 3174,
+"empty_pixels": 851,
+"box_pixels": 1071,
+"verdict": "empty",
+"touches_window_edge": false,
+"comp_samples": 3174,
+"centre_px": [
+1116.2,
+845.2
+],
+"border": [
+{
+"source": "0_47.page0",
+"kind": "ground",
+"samples": 270,
+"cells": [
+"66,39",
+"67,38",
+"68,38",
+"69,38",
+"69,39"
+],
+"heights": [
+-1.06,
+-1.0,
+-0.92,
+0.0
+]
+},
+{
+"source": "belt",
+"kind": "belt ground",
+"samples": 238,
+"cells": [
+"66,40",
+"67,40",
+"68,40"
+],
+"heights": [
+0.0
+]
+}
+],
+"gap": {
+"width": 1.4142,
+"width_512": 724.1,
+"a": {
+"source": "belt",
+"map": "belt",
+"layer": "belt",
+"tri": 6278,
+"kind": "belt ground",
+"where": "belt (far ground ring) at home-map cell 67,40",
+"cell": [
+67.67,
+40.33
+],
+"height": 0.0
+},
+"b": {
+"source": "0_47.page0",
+"map": "0_47",
+"layer": "page0",
+"tri": 27495,
+"kind": "ground",
+"where": "0_47.page0 cell 67,38",
+"cell": [
+67.33,
+38.67
+],
+"height": -1.0
+},
+"a_open": true,
+"b_open": true,
+"a_point": [
+67.0,
+0.0,
+40.0
+],
+"b_point": [
+67.0,
+-1.0,
+39.0
+],
+"across_line_of_sight": 1.4199,
+"dy": -1.0,
+"a_point_home": [
+67.0,
+0.0,
+40.0
+],
+"b_point_home": [
+67.0,
+-1.0,
+39.0
+]
+},
+"los_point_home": [
+67.102,
+0.039,
+39.953
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 851 of the 1071 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 0_47.page0 (ground, cells 66,39 67,38 68,38 69,38 69,39, height -1.06/-1/-0.92/0); belt (belt ground, cells 66,40 67,40 68,40, height 0). The gap is between map 0_47's edge and the belt (far ground ring past the maps' edges): belt (far ground ring) at home-map cell 67,40 (belt ground, triangle 6278) and 0_47.page0 cell 67,38 (ground, triangle 27495). Their nearest open edges are 1.414 tiles apart (724/512 tile; height difference -1.000), at [67.0, 0.0, 40.0] and [67.0, -1.0, 39.0] (home-map cells x, height, z); across the line of sight through the hole the opening is 1.420 tiles (22.7 texture pixels).",
+"crop": "/home/claude/qa/geom/crops/b11_Route132_08_hole_1109_841.png"
+},
+{
+"shot": "Route133_05",
+"kind": "hole",
+"box": [
+146,
+988,
+180,
+1002
+],
+"gap_px": 237,
+"home": "0_48",
+"samples": [
+{
+"box": [
+146,
+988,
+180,
+1002
+],
+"samples_per_px": 4,
+"empty_samples": 887,
+"empty_pixels": 228,
+"box_pixels": 525,
+"verdict": "empty",
+"touches_window_edge": false,
+"comp_samples": 887,
+"centre_px": [
+171.2,
+996.8
+],
+"border": [
+{
+"source": "0_48.page0",
+"kind": "ground",
+"samples": 198,
+"cells": [
+"51,30",
+"52,29",
+"52,30"
+],
+"heights": [
+-1.12,
+-0.67,
+-0.07,
+0.0
+]
+}
+],
+"gap": {
+"width": 0.0,
+"width_512": 0.0,
+"a": {
+"source": "0_48.page0",
+"map": "0_48",
+"layer": "page0",
+"tri": 22636,
+"kind": "ground",
+"where": "0_48.page0 cell 52,30",
+"cell": [
+52.67,
+30.33
+],
+"height": 0.0
+},
+"b": {
+"source": "0_48.page0",
+"map": "0_48",
+"layer": "page0",
+"tri": 22555,
+"kind": "ground",
+"where": "0_48.page0 cell 52,29",
+"cell": [
+52.0,
+29.25
+],
+"height": -0.667
+},
+"a_open": true,
+"b_open": true,
+"a_point": [
+52.0,
+0.0,
+30.0
+],
+"b_point": [
+52.0,
+0.0,
+30.0
+],
+"across_line_of_sight": 0.9778,
+"dy": 0.0,
+"a_point_home": [
+52.0,
+0.0,
+30.0
+],
+"b_point_home": [
+52.0,
+0.0,
+30.0
+]
+},
+"los_point_home": [
+52.421,
+0.045,
+29.935
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 228 of the 525 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 0_48.page0 (ground, cells 51,30 52,29 52,30, height -1.12/-0.67/-0.07/0). The gap is inside map 0_48, between its ground and its ground: 0_48.page0 cell 52,30 (ground, triangle 22636) and 0_48.page0 cell 52,29 (ground, triangle 22555). Their open edges touch at one corner ([52.0, 0.0, 30.0], home-map cells x, height, z) and open out from it: a wedge-shaped opening; across the line of sight through the hole the opening is 0.978 tiles (15.6 texture pixels).",
+"crop": "/home/claude/qa/geom/crops/b11_Route133_05_hole_146_988.png"
+},
+{
+"shot": "Route133_07",
+"kind": "hole",
+"box": [
+1639,
+423,
+1662,
+431
+],
+"gap_px": 110,
+"home": "0_48",
+"samples": [
+{
+"box": [
+1639,
+423,
+1662,
+431
+],
+"samples_per_px": 4,
+"empty_samples": 385,
+"empty_pixels": 109,
+"box_pixels": 216,
+"verdict": "empty",
+"touches_window_edge": false,
+"comp_samples": 387,
+"centre_px": [
+1651.2,
+427.8
+],
+"border": [
+{
+"source": "0_48.page0",
+"kind": "ground",
+"samples": 128,
+"cells": [
+"54,26",
+"54,27",
+"54,28",
+"55,27"
+],
+"heights": [
+-1.09,
+-1.08,
+-0.25,
+-0.12,
+-0.08,
+-0.07,
+-0.04
+]
+}
+],
+"gap": {
+"width": 1.1446,
+"width_512": 586.0,
+"a": {
+"source": "0_48.page0",
+"map": "0_48",
+"layer": "page0",
+"tri": 22381,
+"kind": "ground",
+"where": "0_48.page0 cell 54,27",
+"cell": [
+54.83,
+27.92
+],
+"height": -0.083
+},
+"b": {
+"source": "0_48.page0",
+"map": "0_48",
+"layer": "page0",
+"tri": 22486,
+"kind": "ground",
+"where": "0_48.page0 cell 55,27",
+"cell": [
+55.71,
+27.2
+],
+"height": -1.094
+},
+"a_open": true,
+"b_open": true,
+"a_point": [
+54.75,
+-0.25,
+27.75
+],
+"b_point": [
+55.297,
+-1.094,
+27.203
+],
+"across_line_of_sight": 1.484,
+"dy": -0.8438,
+"a_point_home": [
+54.75,
+-0.25,
+27.75
+],
+"b_point_home": [
+55.297,
+-1.094,
+27.203
+]
+},
+"los_point_home": [
+54.822,
+-0.233,
+27.851
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 109 of the 216 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 0_48.page0 (ground, cells 54,26 54,27 54,28 55,27, height -1.09/-1.08/-0.25/-0.12). The gap is inside map 0_48, between its ground and its ground: 0_48.page0 cell 54,27 (ground, triangle 22381) and 0_48.page0 cell 55,27 (ground, triangle 22486). Their nearest open edges are 1.145 tiles apart (586/512 tile; height difference -0.844), at [54.75, -0.25, 27.75] and [55.297, -1.094, 27.203] (home-map cells x, height, z); across the line of sight through the hole the opening is 1.484 tiles (23.7 texture pixels).",
+"crop": "/home/claude/qa/geom/crops/b11_Route133_07_hole_1639_423.png"
+},
+{
+"shot": "Route133_08",
+"kind": "hole",
+"box": [
+449,
+397,
+470,
+405
+],
+"gap_px": 94,
+"home": "0_48",
+"samples": [
+{
+"box": [
+449,
+397,
+470,
+405
+],
+"samples_per_px": 4,
+"empty_samples": 345,
+"empty_pixels": 94,
+"box_pixels": 198,
+"verdict": "empty",
+"touches_window_edge": false,
+"comp_samples": 345,
+"centre_px": [
+460.2,
+401.8
+],
+"border": [
+{
+"source": "0_48.page0",
+"kind": "ground",
+"samples": 120,
+"cells": [
+"52,26",
+"53,25",
+"53,26",
+"53,27"
+],
+"heights": [
+-1.09,
+-1.07,
+-0.25,
+-0.08,
+-0.07,
+0.0
+]
+}
+],
+"gap": {
+"width": 0.0,
+"width_512": 0.0,
+"a": {
+"source": "0_48.page0",
+"map": "0_48",
+"layer": "page0",
+"tri": 22194,
+"kind": "ground",
+"where": "0_48.page0 cell 53,26",
+"cell": [
+53.17,
+26.92
+],
+"height": -0.083
+},
+"b": {
+"source": "0_48.page0",
+"map": "0_48",
+"layer": "page0",
+"tri": 22348,
+"kind": "ground",
+"where": "0_48.page0 cell 53,27",
+"cell": [
+53.08,
+27.08
+],
+"height": -0.083
+},
+"a_open": true,
+"b_open": true,
+"a_point": [
+53.0,
+0.0,
+27.0
+],
+"b_point": [
+53.0,
+0.0,
+27.0
+],
+"across_line_of_sight": 0.2028,
+"dy": 0.0,
+"a_point_home": [
+53.0,
+0.0,
+27.0
+],
+"b_point_home": [
+53.0,
+0.0,
+27.0
+]
+},
+"los_point_home": [
+53.193,
+-0.251,
+26.835
+]
+}
+],
+"text": "Nothing is drawn here in the mesh either: 94 of the 198 pixels in the box are empty (sky/clear colour), as the gap test found. It is bordered by 0_48.page0 (ground, cells 52,26 53,25 53,26 53,27, height -1.09/-1.07/-0.25/-0.08). The gap is inside map 0_48, between its ground and its ground: 0_48.page0 cell 53,26 (ground, triangle 22194) and 0_48.page0 cell 53,27 (ground, triangle 22348). Their open edges touch at one corner ([53.0, 0.0, 27.0], home-map cells x, height, z) and open out from it: a wedge-shaped opening; across the line of sight through the hole the opening is 0.203 tiles (3.2 texture pixels).",
+"crop": "/home/claude/qa/geom/crops/b11_Route133_08_hole_449_397.png"
+}
+],
+"unrated": [],
+"seams": [
+{
+"maps": [
+"0_1",
+"0_49"
+],
+"names": [
+"SlateportCity",
+"Route134"
+],
+"border": "x=0 from 0 to 40",
+"length": 40,
+"steps_open": 0,
+"steps_closed_by_wall": 0,
+"max_step": 0.0,
+"t_junction": 2,
+"coplanar_overlaps": 0
+},
+{
+"maps": [
+"0_15",
+"0_47"
+],
+"names": [
+"PacifidlogTown",
+"Route132"
+],
+"border": "x=240 from 0 to 40",
+"length": 40,
+"steps_open": 7,
+"steps_closed_by_wall": 27,
+"max_step": 0.0625,
+"t_junction": 27,
+"coplanar_overlaps": 96
+},
+{
+"maps": [
+"0_47",
+"0_48"
+],
+"names": [
+"Route132",
+"Route133"
+],
+"border": "x=160 from 0 to 40",
+"length": 40,
+"steps_open": 0,
+"steps_closed_by_wall": 0,
+"max_step": 0.0,
+"t_junction": 3,
+"coplanar_overlaps": 0
+},
+{
+"maps": [
+"0_48",
+"0_49"
+],
+"names": [
+"Route133",
+"Route134"
+],
+"border": "x=80 from 0 to 40",
+"length": 40,
+"steps_open": 0,
+"steps_closed_by_wall": 0,
+"max_step": 0.0,
+"t_junction": 8,
+"coplanar_overlaps": 0
+}
+],
+"notes": [],
+"seconds": 31.9
+}

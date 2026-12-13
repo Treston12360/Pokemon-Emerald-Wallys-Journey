@@ -1,0 +1,396 @@
+warp 26 4 15 7
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_OutsideWest_00.png
+objcount BattleFrontier_OutsideWest_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_OutsideWest_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 4 40 7
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_OutsideWest_01.png
+objcount BattleFrontier_OutsideWest_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_OutsideWest_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 4 15 21
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_OutsideWest_02.png
+objcount BattleFrontier_OutsideWest_02
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_OutsideWest_02.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 4 40 21
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_OutsideWest_03.png
+objcount BattleFrontier_OutsideWest_03
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_OutsideWest_03.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 4 15 38
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_OutsideWest_04.png
+objcount BattleFrontier_OutsideWest_04
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_OutsideWest_04.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 4 40 34
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_OutsideWest_05.png
+objcount BattleFrontier_OutsideWest_05
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_OutsideWest_05.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 4 15 50
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_OutsideWest_06.png
+objcount BattleFrontier_OutsideWest_06
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_OutsideWest_06.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 4 40 50
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_OutsideWest_07.png
+objcount BattleFrontier_OutsideWest_07
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_OutsideWest_07.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 4 15 64
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_OutsideWest_08.png
+objcount BattleFrontier_OutsideWest_08
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_OutsideWest_08.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 4 39 64
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_OutsideWest_09.png
+objcount BattleFrontier_OutsideWest_09
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_OutsideWest_09.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 5 12 6
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_BattleTowerLobby_00.png
+objcount BattleFrontier_BattleTowerLobby_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_BattleTowerLobby_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 6 2 3
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_BattleTowerElevator_00.png
+objcount BattleFrontier_BattleTowerElevator_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_BattleTowerElevator_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 7 8 2
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_BattleTowerCorridor_00.png
+objcount BattleFrontier_BattleTowerCorridor_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_BattleTowerCorridor_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 8 5 4
+waitfor free 1500
+wait 240
+winshot shots/BattleFrontier_BattleTowerBattleRoom_00.png
+objcount BattleFrontier_BattleTowerBattleRoom_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/BattleFrontier_BattleTowerBattleRoom_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 9 15 7
+waitfor free 1500
+wait 240
+winshot shots/SouthernIsland_Exterior_00.png
+objcount SouthernIsland_Exterior_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SouthernIsland_Exterior_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 9 16 8
+waitfor free 1500
+wait 240
+winshot shots/SouthernIsland_Exterior_01.png
+objcount SouthernIsland_Exterior_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/SouthernIsland_Exterior_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 9 15 22
+waitfor free 1500
+wait 240
+winshot shots/SouthernIsland_Exterior_02.png
+objcount SouthernIsland_Exterior_02
+wait 40
+fxkey 7
+wait 8
+winshot shots/SouthernIsland_Exterior_02.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 9 16 22
+waitfor free 1500
+wait 240
+winshot shots/SouthernIsland_Exterior_03.png
+objcount SouthernIsland_Exterior_03
+wait 40
+fxkey 7
+wait 8
+winshot shots/SouthernIsland_Exterior_03.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 10 13 7
+waitfor free 1500
+wait 240
+winshot shots/SouthernIsland_Interior_00.png
+objcount SouthernIsland_Interior_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SouthernIsland_Interior_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 10 13 16
+waitfor free 1500
+wait 240
+winshot shots/SouthernIsland_Interior_01.png
+objcount SouthernIsland_Interior_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/SouthernIsland_Interior_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 11 5 4
+waitfor free 1500
+wait 240
+winshot shots/SafariZone_RestHouse_00.png
+objcount SafariZone_RestHouse_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SafariZone_RestHouse_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 12 15 7
+waitfor free 1500
+wait 240
+winshot shots/SafariZone_Northeast_00.png
+objcount SafariZone_Northeast_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SafariZone_Northeast_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 12 24 6
+waitfor free 1500
+wait 240
+winshot shots/SafariZone_Northeast_01.png
+objcount SafariZone_Northeast_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/SafariZone_Northeast_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 12 15 19
+waitfor free 1500
+wait 240
+winshot shots/SafariZone_Northeast_02.png
+objcount SafariZone_Northeast_02
+wait 40
+fxkey 7
+wait 8
+winshot shots/SafariZone_Northeast_02.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 12 24 19
+waitfor free 1500
+wait 240
+winshot shots/SafariZone_Northeast_03.png
+objcount SafariZone_Northeast_03
+wait 40
+fxkey 7
+wait 8
+winshot shots/SafariZone_Northeast_03.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 12 16 32
+waitfor free 1500
+wait 240
+winshot shots/SafariZone_Northeast_04.png
+objcount SafariZone_Northeast_04
+wait 40
+fxkey 7
+wait 8
+winshot shots/SafariZone_Northeast_04.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 12 24 32
+waitfor free 1500
+wait 240
+winshot shots/SafariZone_Northeast_05.png
+objcount SafariZone_Northeast_05
+wait 40
+fxkey 7
+wait 8
+winshot shots/SafariZone_Northeast_05.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 13 15 7
+waitfor free 1500
+wait 240
+winshot shots/SafariZone_Southeast_00.png
+objcount SafariZone_Southeast_00
+wait 40
+fxkey 7
+wait 8
+winshot shots/SafariZone_Southeast_00.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 13 24 7
+waitfor free 1500
+wait 240
+winshot shots/SafariZone_Southeast_01.png
+objcount SafariZone_Southeast_01
+wait 40
+fxkey 7
+wait 8
+winshot shots/SafariZone_Southeast_01.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 13 17 19
+waitfor free 1500
+wait 240
+winshot shots/SafariZone_Southeast_02.png
+objcount SafariZone_Southeast_02
+wait 40
+fxkey 7
+wait 8
+winshot shots/SafariZone_Southeast_02.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 13 24 19
+waitfor free 1500
+wait 240
+winshot shots/SafariZone_Southeast_03.png
+objcount SafariZone_Southeast_03
+wait 40
+fxkey 7
+wait 8
+winshot shots/SafariZone_Southeast_03.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 13 15 32
+waitfor free 1500
+wait 240
+winshot shots/SafariZone_Southeast_04.png
+objcount SafariZone_Southeast_04
+wait 40
+fxkey 7
+wait 8
+winshot shots/SafariZone_Southeast_04.gap.png
+wait 40
+fxkey 7
+wait 20
+warp 26 13 24 32
+waitfor free 1500
+wait 240
+winshot shots/SafariZone_Southeast_05.png
+objcount SafariZone_Southeast_05
+wait 40
+fxkey 7
+wait 8
+winshot shots/SafariZone_Southeast_05.gap.png
+wait 40
+fxkey 7
+wait 20
