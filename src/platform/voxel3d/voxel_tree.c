@@ -1617,14 +1617,14 @@ void VoxelTree_EmitBorder(VoxelBuilder *builder, int x0, int y0, int x1, int y1)
                         sFull = getenv("WJPC_STEEP_WOOD_FULL") != NULL;
                     steepSkip = !sFull && part == 4 && !ledge && ((x + y) & 1)
                              && VoxelMesh_WoodFloorSpread(x, y, 1, &spread) && spread > 0.35f;
-                    /* (and no tree at all where the wood's floor climbs over a level and a half across the tree:
+                    /* (and no tree at all where the wood's floor climbs over three levels across the tree:
                      * a mountain's side - south of Route 113 the border's woods ran up onto the rock below Mt.
                      * Chimney, crowns hanging off the cliffs; the rock stands bare there) */
                     if (!sFull && !steepSkip && !ledge && part >= 0 && part <= 4)
                     {
                         const int span = part == 4 ? 1 : 2;
                         if (VoxelMesh_WoodFloorSpread(part == 4 ? x : ox, part == 4 ? y : oy, span, &spread)
-                         && spread > 1.5f)
+                         && spread > 3.0f)
                             steepSkip = true;
                     }
                 }
@@ -1634,6 +1634,29 @@ void VoxelTree_EmitBorder(VoxelBuilder *builder, int x0, int y0, int x1, int y1)
                  * drawn by one and its right half by the other, each at its own level - a crown split and stacked on
                  * itself, all the way down the seam. Such a tree stands whole at its left half's level now: the left
                  * cell draws the right half too, the right cell nothing. WJPC_SEAM_TREES_SPLIT=1: as before. */
+                /* Project QA Change 9 (Brennan 2026-12-12, Mauville's north woods on the ledges: "trees cut off
+                 * here"): a large tree of the belt whose crown row and trunk row stand on two ledges had its upper half
+                 * a level over its lower - the crown cut across, the halves apart. The crown row is now drawn with the
+                 * trunk row, at the trunk's level (the trunk row's cell draws both; the crown row's cell nothing).
+                 * WJPC_BELT_CROWN_OWN_LEVEL=1: each row at its own, as before. */
+                bool crownWithTrunk = false;
+                if (part >= 0 && part <= 3 && !mapHalf && !cutWhole && !ledge && !plateauOwn
+                 && getenv("WJPC_BELT_CROWN_OWN_LEVEL") == NULL)
+                {
+                    const int oy2 = (part >> 1) ? y : y + 1;   /* the trunk row */
+                    const VoxelMapInstance *na = VoxelWorld_GetInstanceAt(x, oy2) == NULL && VoxelWorld_GetInstanceAt(x, oy2 - 1) == NULL
+                                               ? VoxelWorld_BorderArtMap(x, oy2) : NULL;
+                    const VoxelMapInstance *ca = na != NULL ? VoxelWorld_BorderArtMap(x, oy2 - 1) : NULL;
+                    if (na != NULL && ca == na
+                     && VoxelTree_Part(na->secondaryTileset, VoxelWorld_BorderMetatile(x, oy2)) == ((part & 1) | 2)
+                     && VoxelTree_Part(na->secondaryTileset, VoxelWorld_BorderMetatile(x, oy2 - 1)) == (part & 1))
+                    {
+                        if ((part >> 1) == 0)
+                            steepSkip = true;           /* (drawn with its trunk row) */
+                        else
+                            crownWithTrunk = true;
+                    }
+                }
                 bool seamRight = false;
                 if (part >= 0 && part <= 3 && !mapHalf && !cutWhole && !ledge && getenv("WJPC_SEAM_TREES_SPLIT") == NULL)
                 {
@@ -1649,6 +1672,12 @@ void VoxelTree_EmitBorder(VoxelBuilder *builder, int x0, int y0, int x1, int y1)
                         else if (!(part & 1) && np == part + 1)
                             seamRight = true;
                     }
+                }
+                if (!steepSkip && crownWithTrunk)
+                {
+                    EmitCell(builder, NULL, art->secondaryTileset, x, y - 1, part - 2, metatileId - 8, false);
+                    if (seamRight)
+                        EmitCell(builder, NULL, art->secondaryTileset, x + 1, y - 1, part - 1, metatileId - 7, false);
                 }
                 if (!steepSkip)
                 {
