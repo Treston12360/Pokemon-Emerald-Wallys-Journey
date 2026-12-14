@@ -2933,3 +2933,15 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   merged into polish only 2026-12-12 21:20; Change 9's pictures (16:24) and releases v0.12.14-17 predate it. One piece
   lost in that merge (voxel_tree.c, cut large trees standing whole) restored 2026-12-14. Everything goes on one page,
   "Project QA - Change 11", with the open part 1-2 boxes from Change 10.
+- **Brennan 2026-12-14 07:42 (widescreen):** "I play with widescreen off because it messing with the UI menu it makes it
+  way to big for the screen and all cut off." Test with widescreen off; whether to fix the widescreen menus is asked on
+  Change 12 (question 1).
+- **Brennan 2026-12-14 08:30 (Change 12):** "Finish the rest of the fixes. Once they are all done continue onto a new full
+  review. With all the recent fixes complete a full review over the region again into one full review that I can overlook
+  and add red boxes for more things to fix."
+- **Brennan 2026-12-14 09:25 (Frontier curbs; Emerald 3DS models):** "The curbs looked way to tall in the frontier they need
+  to be lowered, all the curbs in this area need fixed as I only saw you fix a few that I boxed. If the Emerald 3DS changes
+  a model I want to see ours and I want to see theirs so I can choose which looks better. This goes towards the curbs
+  problems I see you speaking about. I want to look at their models and consider using them." So: every Frontier curb is
+  5 px (his pick of flat / 3 / 5 px asked on Change 12); and nothing Emerald 3DS changes goes into the game by itself any
+  more - each changed map is shown ours | theirs on a review page and he picks (tools/voxel3ds/README.md "Ours or theirs").
