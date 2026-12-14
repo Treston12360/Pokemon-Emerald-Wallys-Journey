@@ -8799,6 +8799,20 @@ static bool FieldCornerWood(int vx, int vy)
     }
     if (!wood)
         return false;
+    /* Project QA - Change 9 (Brennan, Route 120's west woods: "tree height here looks wrong", "tree line has a black
+     * lined edge"): the woods near the belt's sea climbing was for Route 118's wooded hill, but every wood within 12
+     * cells of any belt water climbed - Route 120's west woods (by its lakes) stood in rows of steps, the raised
+     * floor's side a dark line along its edge. The climb is kept for woods near Route 118 only (within 24 cells of
+     * it). WJPC_WOODS_CLIMB_BY_WATER=1: by any water, as before. */
+    {
+        static int sAny = -1;
+        if (sAny < 0)
+            sAny = getenv("WJPC_WOODS_CLIMB_BY_WATER") != NULL;
+        const VoxelMapInstance *r118 = sAny ? NULL : PlacedLayout(34 /* LAYOUT_ROUTE118 */);
+        if (!sAny && (r118 == NULL || vx < r118->originX - 24 || vx > r118->originX + r118->width + 24
+                      || vy < r118->originY - 24 || vy > r118->originY + r118->height + 24))
+            return true;
+    }
     for (int dy = -12; dy <= 12; dy += 2)
         for (int dx = -12; dx <= 12; dx += 2)
             if (VoxelWorld_GetInstanceAt(vx + dx, vy + dy) == NULL && BorderAt(vx + dx, vy + dy)
