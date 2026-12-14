@@ -185,6 +185,8 @@ extern const struct Tileset gTileset_Lavaridge;
  * metatile is also drawn as the sea's 0x170, VoxelWorld_SeaArtFor) and its shore pieces. 3D only. Kept per metatile,
  * so a pointer handed out stays good. WJPC_LAKE_OWN_COLOUR=1: as before. */
 extern const struct Tileset gTileset_Sootopolis;
+extern const struct Tileset gTileset_Petalburg;
+extern const struct Tileset gTileset_Mauville;
 static const uint16_t *SeaLakeEntries(const struct AtlasSource *src, unsigned m, const uint16_t *e)
 {
     static uint16_t sCopy[VOXEL_METATILE_IDS][NUM_TILES_PER_METATILE];
@@ -194,8 +196,13 @@ static const uint16_t *SeaLakeEntries(const struct AtlasSource *src, unsigned m,
 
     if (sOff < 0)
         sOff = getenv("WJPC_LAKE_OWN_COLOUR") != NULL;
+    /* (Change 11, Brennan Change 9 parts 1-2: Petalburg's pond, seen from Route 105, and Route 111's - "water needs
+     * to be same color as sea water", "water color changed to sea color": the same General calm water, on the
+     * Petalburg and Mauville pairs - Route 111 is drawn with Mauville's) */
     if (sOff || e == NULL || m >= VOXEL_METATILE_IDS || src->secondaryMetatiles == NULL
-     || src->secondaryMetatiles != Voxel_ResolveMetatiles(&gTileset_Sootopolis))
+     || (src->secondaryMetatiles != Voxel_ResolveMetatiles(&gTileset_Sootopolis)
+         && src->secondaryMetatiles != Voxel_ResolveMetatiles(&gTileset_Petalburg)
+         && src->secondaryMetatiles != Voxel_ResolveMetatiles(&gTileset_Mauville)))
         return e;
     for (unsigned k = 0; k < NUM_TILES_PER_METATILE; k++)
         any = any || ((e[k] & 0x3FF) == 286 && (e[k] >> 12) == 1);

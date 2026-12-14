@@ -1705,6 +1705,8 @@ static void MarkCut(int x, int y, int ground, int wall, void *ctx)
  * surfing) is unchanged. VoxelWorld_SeaArtFor: the metatile to draw, or -1. WJPC_LAKE_OWN_COLOUR=1: as before. */
 static const struct { uint16_t layout, mt; } kSeaArt[] = {
     { 8, 0x279 },     /* LAYOUT_SOOTOPOLIS_CITY: the crater's lake */
+    { 1, 0x0A1 },     /* LAYOUT_PETALBURG_CITY: its pond (Change 11, seen from Route 105) */
+    { 27, 0x0A1 },    /* LAYOUT_ROUTE111: its pond by the south (Change 11) */
 };
 
 bool VoxelWorld_SeaArtLayout(int layoutId)
