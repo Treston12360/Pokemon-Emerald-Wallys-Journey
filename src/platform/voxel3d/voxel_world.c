@@ -2587,6 +2587,45 @@ static int BorderMetatileUncached(int worldX, int worldY)
         if (f >= 0)
             return f;
     }
+    /* Project QA - Change 9 (Brennan, Route 123 north-east: "this portion needs to be sea"): north of Route 123's
+     * sea, between its wood and Route 122's sea three cells east, the belt stood as Route 123's border - a row of
+     * trees standing in the sea. A belt cell beside a map's edge that is open water, with another map within 6
+     * cells, continues that water (the edge cell's own metatile), so the two seas join. Up to 6 cells out from the
+     * edge. WJPC_BELT_EDGE_SEA_OLD=1: the border, as before. */
+    {
+        static int sEdgeSeaOld = -1;
+        if (sEdgeSeaOld < 0)
+            sEdgeSeaOld = getenv("WJPC_BELT_EDGE_SEA_OLD") != NULL;
+        if (!sEdgeSeaOld && mt >= 0 && !sInstances[0].indoor && VoxelWorld_GetInstanceAt(worldX, worldY) == NULL
+         && BehaviorShape(UNPACK_BEHAVIOR(GetMetatileAttribute(VoxelWorld_BorderArtMap(worldX, worldY), mt))) != VOXEL_SHAPE_WATER)
+            for (int d = 0; d < 4; ++d)
+            {
+                const VoxelMapInstance *edge = NULL;
+                int ex = worldX, ey = worldY;
+                for (int k = 1; k <= 6 && edge == NULL; ++k)
+                {
+                    ex = worldX + kDir[d][0] * k;
+                    ey = worldY + kDir[d][1] * k;
+                    edge = VoxelWorld_GetInstanceAt(ex, ey);
+                }
+                if (edge == NULL || edge->layout == NULL || edge->indoor
+                 || edge->primaryTileset != sInstances[0].primaryTileset)
+                    continue;
+                int em = VoxelWorld_GetMetatileId(ex, ey);
+                if (em < 0 || BehaviorShape(UNPACK_BEHAVIOR(GetMetatileAttribute(edge, em))) != VOXEL_SHAPE_WATER)
+                    continue;
+                /* another map near: the strip joins two maps' water, not a channel into the trees */
+                bool other = false;
+                for (int dy = -6; dy <= 6 && !other; ++dy)
+                    for (int dx = -6; dx <= 6 && !other; ++dx)
+                    {
+                        const VoxelMapInstance *o = VoxelWorld_GetInstanceAt(worldX + dx, worldY + dy);
+                        other = o != NULL && o != edge && !o->indoor;
+                    }
+                if (other)
+                    return em;
+            }
+    }
 
     if (sOld < 0)
         sOld = getenv("WJPC_BELT_HALF_TREE_GROUND") != NULL;
