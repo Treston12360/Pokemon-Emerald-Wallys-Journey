@@ -4699,7 +4699,7 @@ static bool DrawWorld(unsigned colorTexture, int w, int h, SavedGl *savedP, Worl
             }
             wj_glUniform3f(sUniChunky, 0.0f, 0.0f, 0.0f);
         }
-        else
+        else if (getenv("WJPC_3D_NOSPRITES") == NULL)   /* (test aid: the people and other cards left out) */
             MeshDraw(&sSpriteMesh, sSpriteTex, 0, 0, 0);
     }
     if (!sBattleMode && (sPoolMesh.count != 0 || sGlowMesh.count != 0 || sGlassMesh.count != 0))

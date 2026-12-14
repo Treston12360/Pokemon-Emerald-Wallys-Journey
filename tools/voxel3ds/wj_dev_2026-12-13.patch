@@ -54,10 +54,20 @@ index 8a56a66..8ae047f 100644
          for y in range(8):
              for x in range(8):
 diff --git a/3ds_port/scripts/gen_voxel_buildings.py b/3ds_port/scripts/gen_voxel_buildings.py
-index 418ca27..d267568 100644
+index 418ca27..652120c 100644
 --- a/3ds_port/scripts/gen_voxel_buildings.py
 +++ b/3ds_port/scripts/gen_voxel_buildings.py
-@@ -948,7 +948,10 @@ def reuse_everywhere():
+@@ -68,6 +68,9 @@ def component_specs(spec, layouts):
+     for entry in layouts_json:
+         if "blockdata_filepath" not in entry or entry.get("id") in comp.get("skip", ()):
+             continue
++        # (`only`: these layouts alone - Wally's Journey, Project QA Change 11: the Battle Frontier's curb row)
++        if "only" in comp and entry.get("id") not in comp["only"]:
++            continue
+         if ("primary" in comp and entry.get("primary_tileset") != comp["primary"]) or                 ("secondary" in comp and entry.get("secondary_tileset") != comp["secondary"]):
+             continue
+         # and the metatiles of the secondary tileset that draw the same object
+@@ -948,7 +951,10 @@ def reuse_everywhere():
                  or {"0", "NULL"} & {entry.get("primary_tileset"), entry.get("secondary_tileset")}
                  or not os.path.exists(os.path.join(vb.ROOT, entry["blockdata_filepath"]))):
              continue
@@ -69,7 +79,7 @@ index 418ca27..d267568 100644
  
  
  # Where the diagnostic images go (a room's claims): main sets it when it
-@@ -3096,11 +3099,15 @@ def build_models(only=None, *, jobs=1):
+@@ -3096,11 +3102,15 @@ def build_models(only=None, *, jobs=1):
          if "art" in spec:
              art = spec["art"]  # composed by its expander (a room's piece)
          else:
@@ -90,7 +100,7 @@ index 418ca27..d267568 100644
              relief = spec.get("relief", {})
              if relief.get("close") or relief.get("under"):
                  drawn = layout.building_art(x, y, w, h, layout.ground_tiles(spec["ground"]),
-@@ -3411,9 +3418,9 @@ def water_metatiles(primary, secondary):
+@@ -3411,9 +3421,9 @@ def water_metatiles(primary, secondary):
          out = set()
          for which, ts in enumerate((primary, secondary)):
              if ts in vc.ATTRIBUTES:
@@ -102,7 +112,7 @@ index 418ca27..d267568 100644
          _WATER[(primary, secondary)] = out
      return _WATER[(primary, secondary)]
  
-@@ -4897,7 +4904,7 @@ def ground_variants(models, layouts_json):
+@@ -4897,7 +4907,7 @@ def ground_variants(models, layouts_json):
                  if not (0 <= x < e["width"] and 0 <= y < e["height"]):
                      continue    # across a seam: the map next door draws it
                  mt = blocks_of[lid][y * e["width"] + x] & 0x3FF
@@ -151,7 +161,7 @@ index 384fb2f..de114ca 100644
          if len(data) < 32:
              return 0
 diff --git a/3ds_port/scripts/voxel_building_specs.py b/3ds_port/scripts/voxel_building_specs.py
-index 1c02d88..b878c2f 100644
+index 1c02d88..718acdb 100644
 --- a/3ds_port/scripts/voxel_building_specs.py
 +++ b/3ds_port/scripts/voxel_building_specs.py
 @@ -671,6 +671,37 @@ def devon():
@@ -240,7 +250,44 @@ index 1c02d88..b878c2f 100644
          "exact": [(0, 0, 96, 64)],
      },
      {
-@@ -8498,7 +8561,7 @@ SPECS = [
+@@ -8123,6 +8186,36 @@ SPECS = [
+         "patch_own": True,
+         "ground": [GRASS, 0x001],
+     },
++    {
++        # Wally's Journey, Project QA Change 11 (Brennan, Change 9 Part 4: the Battle Frontier's stone edge along
++        # the sea - "needs to be 3D, like others", "edge needs to be 3D, check this throughout area"): the General's
++        # curb row (03D-03F) where the Frontier draws it - along its piers and shores - stands as the curb does
++        # elsewhere; its paving (05D-05F, the "curb" spec's skip) stays a floor. (East: the curb row only - with the
++        # curb's other pieces its building page came to 512x520, over the generator's 512x512.)
++        "name": "frontier_curb",
++        "components": {
++            "primary": "gTileset_General",
++            "tiles": {0x03D, 0x03E, 0x03F},
++            "height": 3, "block": 4,
++            "only": ("LAYOUT_BATTLE_FRONTIER_OUTSIDE_EAST",),
++        },
++        "patch_own": True,
++        "ground": [GRASS, 0x001],
++    },
++    {
++        # (West: and the curb's other pieces, as the "curb" spec has them - 045-057 its sides and corners, 065-067
++        # the south row's slabs on the paving: its edge over the cliff by the flags)
++        "name": "frontier_curb_west",
++        "components": {
++            "primary": "gTileset_General",
++            "tiles": {0x03D, 0x03E, 0x03F, 0x045, 0x047, 0x04D, 0x04E, 0x04F, 0x055, 0x056, 0x057,
++                      0x065, 0x066, 0x067},
++            "height": 3, "block": 4,
++            "only": ("LAYOUT_BATTLE_FRONTIER_OUTSIDE_WEST",),
++        },
++        "patch_own": True,
++        "ground": [GRASS, 0x001],
++    },
+     {
+         # Mauville's fence of short logs (Mauville, Routes 111 and 117), log
+         # by log (voxel_fence.py): each an upright log 5 pixels across, its
+@@ -8498,7 +8591,7 @@ SPECS = [
          "layout": "LAYOUT_RUSTBORO_CITY",
          "rect": (7, 7, 10, 9),
          "ground": [0x2BB, 0x2C3, GRASS],
@@ -249,7 +296,7 @@ index 1c02d88..b878c2f 100644
          "exact": DEVON_EXACT,
      },
      {
-@@ -9660,7 +9723,27 @@ def trainer_hill_entrance():
+@@ -9660,7 +9753,27 @@ def trainer_hill_entrance():
      ]
  
  
@@ -278,7 +325,7 @@ index 1c02d88..b878c2f 100644
            for (n, lid, g, f) in (
                ("ss_tidal_corridor", "LAYOUT_SS_TIDAL_CORRIDOR", 0x2ba, ss_tidal_corridor),
                ("ss_tidal_lower_deck", "LAYOUT_SS_TIDAL_LOWER_DECK", 0x20d,
-@@ -10003,7 +10086,7 @@ ABANDONED_SHIP_ROOMS = [
+@@ -10003,7 +10116,7 @@ ABANDONED_SHIP_ROOMS = [
       lambda: [piece("wall", [(0, 0, 336, 32)], 32, fill=16, foot=32, side=(16, 0, 32, 32))]),
  ]
  SPECS += [{"name": n, "interior": {"layout": lid, "ground": [g], "pieces": own_shell(f())}}
