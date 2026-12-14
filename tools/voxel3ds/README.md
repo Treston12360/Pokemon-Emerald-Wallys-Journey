@@ -274,8 +274,10 @@ Buildings (pc_data/voxel/buildings.bin):
   Mt. Pyre's gravestones (models 4698-4701, 4703-4704) raised 2x (18 px) - vertex heights and per-cell height bytes,
   inline (raise_models.py picks by footprint and would take the bridge models too; the model numbers are for the
   buildings.bin of 2026-12-14).
-- (Buildings, later) The Battle Frontier's curbs (layouts 345 and 265): Emerald 3DS spec "frontier_curb" (our patch)
-  spliced with `splice_buildings.py --layout`, then its models raised 3x as the other curbs.
+- (Buildings, later) The Battle Frontier's curbs (layouts 345 and 265): Emerald 3DS specs "frontier_curb" (East, the curb
+  row only - more overflowed its 512x512 page) and "frontier_curb_west" (West, every curb piece), our patch
+  wj_dev_2026-12-13.patch; generated whole, `splice_buildings.py --layout` 345 then 265, then the 35 curb models (5014-5016,
+  5054-5085 in the buildings.bin of 2026-12-14) raised 3x (vertex heights and per-cell height bytes) as the other curbs.
 Trees texture (pc_data/voxel/trees.rgba5551):
 - `add_prop_cards.py trees.rgba5551 7`: the Battle Frontier east's round bush (0x202) card at (160,240).
 - `add_fortree_bush_card.py trees.rgba5551`: Fortree's big round bush (3x2) card at (208,208), 48x32.
