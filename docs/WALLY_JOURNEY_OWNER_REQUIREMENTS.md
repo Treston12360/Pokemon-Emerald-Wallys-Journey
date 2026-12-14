@@ -2919,3 +2919,17 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
 - 2026-12-13 14:57 Brennan: "we need to put in something that keeps a checkup on whenever Emerald 3DS makes updates and
   those updates gets pushed to our game anytime they do update it, further going" - tools/voxel3ds/e3ds_sync.py, run
   daily by a scheduled task, pushes updated models to polish (log: docs/qa/E3DS_SYNC_LOG.md).
+- 2026-12-13 22:37 Brennan: "overlook Project QA change 9 part 3, 4, 5, 6, 7. after reviewing add this into Project QA -
+  Change 11 so it is all together. some fixes may have been fixed already but make sure all things get fixed, look into
+  why some places are reverted back to before i had made fixes from the old claude chat like Magmas cave and others. i
+  fixed the lighting in caves and the sloping problem and now it is back this needs to be fixed. work overnight on this
+  ... continue on it all until i tell you i am awake. if any artifacts come up auto approve them. work all night."
+  (Parts 3-7: 131 pictures, 233 boxes - Routes 113-123, the Battle Frontier, Jagged Pass, Mt Chimney, Mt Pyre, Petalburg
+  Woods, the Safari Zone, Sky Pillar ("make the background black with stars and galaxies and nebulas around"), Southern
+  Island, Routes 124-134, every dive area ("show me what algae scattered around and looks more like a natural occurring
+  sea floor looks like"), the Abandoned Ship ("these areas are wayy to bright, this should have been already completed
+  why is it not in this build if its done by the old claude chat?"), Artisan Cave, Magma Hideout, Meteor Falls ("all of
+  this looks sloped in it should not be", "all caved in needs to not be").) Why: the Dec 2-3 fixes were on the qa branch,
+  merged into polish only 2026-12-12 21:20; Change 9's pictures (16:24) and releases v0.12.14-17 predate it. One piece
+  lost in that merge (voxel_tree.c, cut large trees standing whole) restored 2026-12-14. Everything goes on one page,
+  "Project QA - Change 11", with the open part 1-2 boxes from Change 10.

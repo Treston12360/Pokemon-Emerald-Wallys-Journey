@@ -248,3 +248,21 @@ Whoever regenerates relief.bin must make these again (set_relief_cell.py, or kee
   `splice_relief.py` (it now counts layouts added from the donor in the header).
 - relief.bin: Route 106's north edge (layout 22) is open sea - `add_relief_edge.py pc_data/voxel/relief.bin 22 N 0x170`
   (Brennan 2026-12-12, Route106_01/02: "all of this should be Sea"; its east edge was made sea on 2026-11-22).
+
+## Project QA Change 11 hand edits (2026-12-14, Change 9 parts 3-7) - whoever regenerates these files must make them again
+
+Relief (pc_data/voxel/relief.bin):
+- Meteor Falls 1F 2R, B1F 1R, B1F 2R, Steven's cave and Artisan Cave B1F (126 127 128 431 400):
+  `PYTHONPATH=<emerald-3ds>/3ds_port/scripts python3 cave_relief.py relief.bin 126 127 128 431 400 --flat-tops`.
+  --flat-tops (new): the rock's tops lie flat at the nearest face's top (they were smoothed toward the belt and each
+  other - "all of this looks sloped in", "all caved in"), a rock cell beside the floor (west, east, diagonal) drops in its
+  last quarter, the west/east edges keep the rock's height and the north edge lies at it too (no belt spikes at the
+  corners). The south edge still comes down. Meteor Falls 1F 1R (125) is Emerald 3DS's hand relief: --flat-tops broke
+  its back wall - not applied (question 6 on the Change 11 page).
+Buildings (pc_data/voxel/buildings.bin):
+- The Abandoned Ship's rooms (187-191 193-195 289 310) and the S.S. Tidal's (279) spliced from Emerald 3DS's newer
+  generator with our patch (wj_dev_2026-12-13.patch, ship_chairs: the cabins' chairs as Littleroot's kitchen chairs):
+  `splice_buildings.py --layout OURS DONOR OUT LID` for each. splice_buildings.py --layout now carries the donor's
+  conditions on the layout's placements (the scripted doors' columns, one per state).
+Trees texture (pc_data/voxel/trees.rgba5551):
+- `add_prop_cards.py trees.rgba5551 7`: the Battle Frontier east's round bush (0x202) card at (160,240).
