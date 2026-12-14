@@ -5536,6 +5536,17 @@ static void EmitFlightSides(VoxelBuilder *b, const VoxelMapInstance *inst, int x
         n = m;
     }
     const float *pz = sideByZ ? zr : z, *ph = sideByZ ? hr : h;
+    /* Project QA - Change 9 (Brennan, "fix texture on inner wall" - Route 120's and the Battle Frontier's flights cut
+     * into a ledge): the side faces east or west, and the one turned from the sun had the sky's light alone - the rock
+     * read near black, the treads' edges light bands across it. A recessed flight's sides are lit as the ground they
+     * are cut into (shade + 4, the shader's vFlat, as the Ever Grande nook). WJPC_FLIGHT_SIDE_SHADED=1: as before. */
+    static int sShaded = -1;
+    if (sShaded < 0)
+        sShaded = getenv("WJPC_FLIGHT_SIDE_SHADED") != NULL;
+    const unsigned litFrom = b->count;
+    const bool keepLit = b->lighting;
+    if (in && !sShaded)
+        b->lighting = false;
     for (int s = 0; s < 2; ++s)
     {
         float wx;
@@ -5610,7 +5621,14 @@ static void EmitFlightSides(VoxelBuilder *b, const VoxelMapInstance *inst, int x
             /* (Victory Road B2F, Brennan 2026-11-24 21:12: its flights cut back into the ledge, their sides showed the
              * rock's whole drawing squeezed into every 4 px stretch - streaks. There the drawing runs along the side
              * a tile a tile, as the rock beside it lies: u by z) */
-            if (sideByZ)
+            /* Project QA - Change 9 (Brennan, Route 120 and the Battle Frontier's flights: "fix texture on inner wall"):
+             * every other flight's sides had the same streaks - the rock's drawing squeezed into each tread's 4 px of
+             * side, dark and light bands. They run a tile a tile along the side too. WJPC_FLIGHT_SIDE_SQUEEZED=1: as
+             * before. */
+            static int sSqueezed = -1;
+            if (sSqueezed < 0)
+                sSqueezed = getenv("WJPC_FLIGHT_SIDE_SQUEEZED") != NULL;
+            if (sideByZ || !sSqueezed)
             {
                 float zm = floorf(0.5f * (pz[q] + pz[q + 1])), fa = pz[q] - zm, fb = pz[q + 1] - zm;
                 fa = fa < 0.0f ? 0.0f : fa > 1.0f ? 1.0f : fa;
@@ -5633,6 +5651,11 @@ static void EmitFlightSides(VoxelBuilder *b, const VoxelMapInstance *inst, int x
                     &(VoxelVertex){wx, ha,   pz[q],     u0, v1 - (v1 - v0) * (ta < 1.0f ? ta : 1.0f), SHADE_EAST});
         }
     }
+    b->lighting = keepLit;
+    if (in && !sShaded)
+        for (unsigned k = litFrom; k < b->count; ++k)
+            if (b->vertices[k].shade < 3.0f)
+                b->vertices[k].shade += 4.0f;
 }
 
 /*
