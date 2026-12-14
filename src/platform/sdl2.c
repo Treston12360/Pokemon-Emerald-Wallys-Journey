@@ -631,6 +631,12 @@ static bool TestStep(void)
                                 gObjectEvents[i].mapNum, gObjectEvents[i].localId, gObjectEvents[i].graphicsId,
                                 gObjectEvents[i].currentCoords.x - 7, gObjectEvents[i].currentCoords.y - 7,
                                 gObjectEvents[i].invisible ? " (invisible)" : "");
+                for (int i = 0; i < MAX_SPRITES; i++)
+                    if (gSprites[i].inUse)
+                        fprintf(f, "  sprite %d: oam %d,%d shape %d size %d prio %d pal %d tile %d invisible %d x %d y %d x2 %d y2 %d\n", i,
+                                gSprites[i].oam.x, gSprites[i].oam.y, gSprites[i].oam.shape, gSprites[i].oam.size,
+                                gSprites[i].oam.priority, gSprites[i].oam.paletteNum, gSprites[i].oam.tileNum,
+                                gSprites[i].invisible, gSprites[i].x, gSprites[i].y, gSprites[i].x2, gSprites[i].y2);
                 fclose(f);
             }
             continue;
@@ -1105,6 +1111,13 @@ static bool TestStep(void)
                 ToggleFx(10);
             continue;
         }
+        if (!strcmp(cmd, "fxoff"))
+        {
+            // Project QA test aid (Change 11): "fxoff MASK" sets the F1-F12 effect switches (gVoxelFxOff, VOXEL_FX_*)
+            extern unsigned gVoxelFxOff;
+            gVoxelFxOff = (unsigned)strtoul(arg1, NULL, 0);
+            continue;
+        }
         if (!strcmp(cmd, "qacam"))
         {
             // Project QA test aid A1 (Brennan 2026-11-30): "qacam YAW PITCH DIST [DX DY DZ]" turns the 3D camera round
@@ -1485,6 +1498,7 @@ static void DrawFieldScene(double t, int outW, int outH)
         // The 3D world fills the screen; the UI layer goes over it below.
         SDL_Rect whole = {0, 0, outW, outH};
         SDL_RenderCopy(sdlRenderer, sdl3DTexture, NULL, &whole);
+        if (getenv("WJPC_NO_LEAF_OVERLAY") == NULL)
         DrawLeafOverlay(t, outW, outH, z, baseX, baseY);   // (the falling leaves over it, as Emerald 3DS's snow)
     }
     else
