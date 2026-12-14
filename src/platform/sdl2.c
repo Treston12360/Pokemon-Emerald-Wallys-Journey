@@ -4165,12 +4165,25 @@ void VDraw(SDL_Texture *texture)
             if (sdl3DTransTexture != NULL)
                 SDL_SetTextureBlendMode(sdl3DTransTexture, SDL_BLENDMODE_BLEND);
         }
+        /* Widescreen off (Settings): the 3D field is drawn this way on every frame, not only while a battle's
+         * wipe plays (sFrameInfo.mode is the GBA screen's then). With no wipe running,
+         * the backdrop is only the holes between the map's tiles (Ever Grande's League wing corners,
+         * the Battle Frontier's doorways - GBA pixels of pure black): those show the 3D world too, not black
+         * squares over it (Brennan, Project QA - Change 9: EverGrandeCity_00, BattleFrontier_OutsideEast_07).
+         * During a wipe the backdrop is the wipe's black and stays. (WJPC_BACKDROP_OVER_3D=1: as before.) */
+        static int sOldBackdrop = -1;
+        if (sOldBackdrop < 0)
+            sOldBackdrop = getenv("WJPC_BACKDROP_OVER_3D") != NULL;
+        extern bool32 WallyJourney_IsBattleTransitionRunning(void);
+        bool backdropSeeThrough = s3DTransition && !sOldBackdrop && !WallyJourney_IsBattleTransitionRunning();
+        /* (as with widescreen on, where the layer over the 3D world is only BG0 and the UI sprites: the backdrop is
+         * never drawn over it. The field keeps WIN0/WIN1 on, with only BG0 outside them, so they say nothing here.) */
         for (int y = 0; y < DISPLAY_HEIGHT; y++)
             for (int x = 0; x < DISPLAY_WIDTH; x++)
             {
                 int i = y * DISPLAY_WIDTH + x;
                 u8 src = gPcPixelSource[i];
-                if (src == 2 || src == 3 || src == 4 || src == 5)
+                if (src == 2 || src == 3 || src == 4 || src == 5 || (src == 0 && backdropSeeThrough))
                 {
                     int f = gPcPixelFade[i];
                     sTransImage[i] = f > 0 ? ((uint32_t)(f * 255 / 16) << 24) | 0xFFFFFF
