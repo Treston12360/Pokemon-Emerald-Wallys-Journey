@@ -90,3 +90,12 @@ Fortree tree-trunk furniture and the Fortree decoration shop benches (DLX-28 lef
   after Project QA Change 11. Note for whoever works on 3D: with widescreen off, every 3D field frame is drawn by the
   battle-transition path in sdl2.c (s3DTransition, GBA-screen mode) - test 3D fixes with widescreen=0 too (the QA
   settings file has it off).
+- **Project QA - Change 11, day 2 (Brennan 2026-12-14 08:30: "Finish the rest of the fixes ... continue onto a new full
+  review ... one full review that I can overlook and add red boxes")**. Fixed today (each commit has the cause): the
+  black squares (widescreen off draws 3D through the transition path - backdrop now see-through), doubled log bridges
+  (safety floor plate), stair inner walls, Route 114's olive wedge, Petalburg/Route 111 ponds in sea colour, Route 123's
+  belt sea, Route 120's west woods (no terraces; floor meets the map edge), Route 112's north-row crowns against Route
+  113's cliff, the cut-tree comparison bug (art vs &kLargeTree), walls turned from the sun (wallFloor 0.6). In progress:
+  Battle Frontier East's own white curbs (e3ds spec frontier_curb_east_own, WJ_PAGE_ROWS=1024 for the PC page), the
+  full region shoot for "Project QA - Change 12" (/home/claude/qa/c12, 1227 stops). Still open: see the Change 11 page
+  and the "Still open" lists on Change 12.
