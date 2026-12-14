@@ -70,6 +70,8 @@ PROTECTED = {
     108: "Tate & Liza's gym: 4 hand-added decks",
     392: "Route 111 (no Mirage Tower): Trainer Hill door",
     414: "Trainer Hill lobby",
+    345: "Battle Frontier East: own curbs (frontier_curb_east_own) set to 5 px (lower_frontier_curbs.py)",
+    265: "Battle Frontier West: curbs set to 5 px (lower_frontier_curbs.py)",
 }
 # Hand steps redone after a layout is spliced: (script, args with OUT for the file)
 POST = {
