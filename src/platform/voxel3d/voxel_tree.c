@@ -835,7 +835,10 @@ static void EmitCrownCard(VoxelBuilder *builder, const LargeArt *art, int x, int
     /* (a Lavaridge tree whose crown the 2D art draws over the cliff behind it - its upper row is that cliff,
      * LavaridgeCliffCrown: the crown's top at the trunk row's back edge, its foot 0.825 into the trunk row, as the
      * small tree's against rock - leant back it stood through the cliff, only its top over it) */
-    const float rise = 0.766044f * length, run = (sCrownCliff ? 0.36f : steep ? 0.4f : 0.642788f) * length;
+    static float sRockRun = -1.0f;
+    if (sRockRun < 0.0f)
+        sRockRun = getenv("WJPC_ROCK_RUN") ? (float)atof(getenv("WJPC_ROCK_RUN")) : 0.4f;
+    const float rise = 0.766044f * length, run = (sCrownCliff ? 0.36f : steep ? sRockRun : 0.642788f) * length;
     const float baseHeight = -0.10f + (trunked ? TreeTrunkH() : 0.0f);
     float wx0 = wx, wx1 = wx + 1.0f;
     if (k != 1.0f)
@@ -1589,8 +1592,8 @@ void VoxelTree_EmitInstance(VoxelBuilder *builder, const VoxelMapInstance *inst,
                 builder->lift = lift;
                 builder->shift = VoxelRelief_CellShift(inst, x, y);
                 if (getenv("WJPC_TREE_DUMP") != NULL)
-                    fprintf(stderr, "MAPTREE %d %d part %d lift %.3f shift %.3f base %.3f\n", x, y, part,
-                            builder->lift, builder->shift, builder->base);
+                    fprintf(stderr, "MAPTREE %d %d part %d lift %.3f shift %.3f base %.3f rock %d\n", x, y, part,
+                            builder->lift, builder->shift, builder->base, (int)rock);
                 EmitCell(builder, inst, inst->secondaryTileset, x, y, part, metatileId, rock);
                 sCrownAtSet = false;
                 sCrownCliff = false;
@@ -1821,7 +1824,12 @@ void VoxelTree_EmitBorder(VoxelBuilder *builder, int x0, int y0, int x1, int y1)
                 float level, shift;
                 bool ledge = part < 0 && VoxelMesh_LedgeTree(x, y, &level, &shift);
                 if (ledge && getenv("WJPC_TREE_DUMP") != NULL)
-                    fprintf(stderr, "BELTLEDGE %d %d level %.3f shift %.3f\n", x, y, level, shift);
+                {
+                    float bl, bs;
+                    bool bk = VoxelMesh_BorderLevel(x, y, &bl, &bs);
+                    fprintf(stderr, "BELTLEDGE %d %d level %.3f shift %.3f border %d %.3f %.3f\n", x, y, level, shift,
+                            (int)bk, bl, bs);
+                }
 
             if (part >= 0 && VoxelMesh_TreeOverDrop(x, y))
             {

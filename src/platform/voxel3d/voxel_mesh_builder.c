@@ -10489,6 +10489,24 @@ bool VoxelMesh_LedgeTree(int x, int y, float *level, float *shift)
         }
     if (hi != lo)
         return false;   /* a wall crosses it or its neighbours: no tree on or over a cliff face */
+    /* Project QA Change 11 (Brennan, Change 9 Part 4, Mt. Chimney's south "cut off tree" x4): the crown leans back
+     * over the row north of the trunk - where that row is a higher shelf, the shelf's face cut the crown off flat
+     * (its top half behind the rock). No ledge tree right in front of a higher shelf (the row north), nor two rows in
+     * front of one more than a level up. WJPC_LEDGE_TREE_NORTH_WALL=1: as before. */
+    {
+        static int sNorthWall = -1;
+        if (sNorthWall < 0)
+            sNorthWall = getenv("WJPC_LEDGE_TREE_NORTH_WALL") != NULL;
+        for (int vy = y - 1; vy >= y - 2 && !sNorthWall; --vy)
+            for (int vx = x; vx <= x + (wide ? 2 : 1); ++vx)
+            {
+                float fh, fs;
+                BeltField(vx, vy, &fh, &fs);
+                fh = floorf(fh + 1e-4f);
+                if (fh > lo + (vy == y - 1 ? 0.0f : 1.0f))
+                    return false;
+            }
+    }
     ring = VoxelWorld_BeltRing(x, y);
     /* Brennan 2026-11-26 22:59 (Jagged Pass, bottom left: "plant clipped into the cliff"): a ledge tree beside a map
      * whose ground climbs from the tree's foot - (-1,30) at the foot of Jagged Pass's west slope - stood half sunk
@@ -10519,6 +10537,17 @@ bool VoxelMesh_LedgeTree(int x, int y, float *level, float *shift)
     }
     *level = lo - (ring != NULL ? VoxelRelief_Base(ring) : 0.0f);
     *shift = sh - (ring != NULL ? VoxelRelief_Base(ring) : 0.0f);
+    /* Project QA Change 11 (Brennan, Change 9 Part 4, Mt. Chimney's south: "cut off tree" - two root patches on the
+     * slope with no tree on them): south of Mt. Chimney the land drawn by the map's edge (VoxelMesh_BorderLevel, the
+     * slope down from its last row) stood levels over the field's shelf the tree was put on - the tree sank under the
+     * slope, only its roots' patch showing through. No tree there where the drawn land is over a level above the
+     * tree's foot. WJPC_CHIMNEY_SUNK_TREES=1: as before. */
+    if (chimney && getenv("WJPC_CHIMNEY_SUNK_TREES") == NULL)
+    {
+        float bl, bs;
+        if (VoxelMesh_BorderLevel(x, y, &bl, &bs) && bl > *level + 1.0f)
+            return false;
+    }
     return true;
 }
 
