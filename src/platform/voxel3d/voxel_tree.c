@@ -1176,6 +1176,17 @@ static bool AgainstRock(const VoxelMapInstance *inst, int x, int y, float lift)
         return true;
     if (y - 1 >= inst->originY && VoxelRelief_CellLift(inst, x, y - 1) > lift + 0.25f)
         return true;
+    /* Project QA - Change 9 (Brennan, Route 113 south: "cut off top of trees"): on a map's north row the cell behind is
+     * the next map's - Route 112's wood under Route 113's cliff - and its height was never read, so the crowns leant
+     * back into the cliff and lost their tops. Another map's cell behind counts too, by world height.
+     * WJPC_TREE_ROCK_OWN_MAP=1: this map's cells only, as before. */
+    if (y - 1 < inst->originY && getenv("WJPC_TREE_ROCK_OWN_MAP") == NULL)
+    {
+        const VoxelMapInstance *n = VoxelWorld_GetInstanceAt(x, y - 1);
+        if (n != NULL && n != inst
+         && VoxelRelief_Base(n) + VoxelRelief_CellLift(n, x, y - 1) > VoxelRelief_Base(inst) + lift + 0.25f)
+            return true;
+    }
     /* a 2x2 crown leans back over two rows: the terrace over a cliff's
      * face north of its crown row (Mossdeep's woods under the cliffs) */
     return large && y - 2 >= inst->originY && VoxelRelief_CellLift(inst, x, y - 2) > lift + 0.25f;
@@ -1993,7 +2004,11 @@ void VoxelTree_EmitBorder(VoxelBuilder *builder, int x0, int y0, int x1, int y1)
                      * trunk row's west cell, over the map's cells too; its other cut cells add nothing. This was on the
                      * qa branch and lost when qa was merged into polish (the merge kept polish's side of this block).
                      * WJPC_CUT_TREES_SMALL=1: small trees, as before. */
-                    else if (!CutTreesSmall() && art == &kLargeTree && metatileId < SECONDARY_ID)
+                    /* (Change 11 morning: compared the belt's map, `art`, with &kLargeTree - never equal, so this
+                     * never ran and the cut trees stood as small ones: "cut off top of trees", Route 113 south; the
+                     * tree's art is LargeArtOf its metatile) */
+                    else if (!CutTreesSmall() && LargeArtOf(art->secondaryTileset, metatileId) == &kLargeTree
+                          && metatileId < SECONDARY_ID)
                     {
                         if (part != 2)
                             continue;
