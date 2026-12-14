@@ -9355,6 +9355,16 @@ static void BeltFieldUncached(int vx, int vy, float *height, float *south)
             r118jUse = 0.0f;
         r = r < rise ? r : rise;
         *height = sumE / sumW + r * (sumBack / sumW);
+        /* Project QA - Change 9 (Brennan, Route 120: "tree line has a black lined edge"): a flat wood's floor was the
+         * blend of every map's edge, so beside a map it stood a little over that map's edge - its side a dark line
+         * along the wood. Within 2 cells of the nearest map it is that map's edge height, easing to the blend by 10
+         * cells. WJPC_WOOD_EDGE_BLEND=1: the blend, as before. */
+        if (woodFlat && getenv("WJPC_WOOD_EDGE_BLEND") == NULL)
+        {
+            float f = (dmin - 2.0f) / 8.0f;
+            f = f < 0.0f ? 0.0f : f > 1.0f ? 1.0f : f;
+            *height = nearE + (*height - nearE) * f;
+        }
         if (*height < drawnPeak)
             *height = drawnPeak;
         /* (on the land itself, whichever pull made it - added to the peak alone it changed nothing: the blend stood
