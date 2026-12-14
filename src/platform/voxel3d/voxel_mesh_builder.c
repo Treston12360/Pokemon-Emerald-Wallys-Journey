@@ -8918,8 +8918,59 @@ static bool FlatStepsOn(void)
     return sOn != 0;
 }
 
+/* Project QA Change 11 (Brennan, Change 9 Part 6: Underwater_Route125_02 #1 "all of this should be gone and only sloped
+ * down to the depths like it shows at the end of the rocks", Underwater_Route129_01 #1 "all this should only ... continue
+ * what is south of it"): under the sea the land past the map's edge climbed as the mountains round a town do - terraces
+ * up over the sea floor. There it slopes down from the edge instead, a level a cell, to the depths eight levels under
+ * the edge, and stays there. WJPC_UNDERWATER_BELT_UP=1: as before. */
+extern const struct Tileset gTileset_Underwater;
+static bool UnderwaterBeltPoint(int vx, int vy, float *height)
+{
+    static int sOld = -1;
+    const VoxelMapInstance *m0 = VoxelWorld_Instance(0);
+    float best = 1e9f, e = 0.0f;
+
+    if (sOld < 0)
+        sOld = getenv("WJPC_UNDERWATER_BELT_UP") != NULL;
+    if (sOld || m0 == NULL || m0->secondaryTileset != &gTileset_Underwater)
+        return false;
+    for (unsigned i = 0; i < VoxelWorld_InstanceCount(); ++i)
+    {
+        const VoxelMapInstance *m = VoxelWorld_Instance(i);
+        int ox, oy, cx, cy, gi, gj;
+        float qx, qy, d;
+        const int16_t *g;
+
+        if (m == NULL || m->layout == NULL || m->indoor || m->secondaryTileset != &gTileset_Underwater)
+            continue;
+        ox = m->originX;
+        oy = m->originY;
+        qx = vx < ox ? (float)ox : vx > ox + m->width ? (float)(ox + m->width) : (float)vx;
+        qy = vy < oy ? (float)oy : vy > oy + m->height ? (float)(oy + m->height) : (float)vy;
+        d = sqrtf(((float)vx - qx) * ((float)vx - qx) + ((float)vy - qy) * ((float)vy - qy));
+        if (d >= best)
+            continue;
+        cx = (int)qx - (qx >= (float)(ox + m->width) ? 1 : 0);
+        cy = (int)qy - (qy >= (float)(oy + m->height) ? 1 : 0);
+        gi = (int)((qx - (float)cx) * (VOXEL_RELIEF_SIDE - 1) + 0.5f);
+        gj = (int)((qy - (float)cy) * (VOXEL_RELIEF_SIDE - 1) + 0.5f);
+        g = VoxelRelief_Cell(m, cx, cy);
+        best = d;
+        e = VoxelRelief_Base(m) + (g != NULL ? g[gj * VOXEL_RELIEF_SIDE + gi] / 16.0f : 0.0f);
+    }
+    if (best > 1e8f)
+        return false;
+    *height = e - fminf(best, 8.0f);
+    return true;
+}
+
 static void BeltFieldUncached(int vx, int vy, float *height, float *south)
 {
+    if (UnderwaterBeltPoint(vx, vy, height))
+    {
+        *south = *height;
+        return;
+    }
     if (R115EastFlatPoint(vx, vy))
     {
         *height = *south = 0.0f;
