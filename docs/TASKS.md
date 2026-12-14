@@ -85,3 +85,8 @@ Fortree tree-trunk furniture and the Fortree decoration shop benches (DLX-28 lef
   Sprites (Black-White), src/platform/prism_bw.c, prism_cries.c, gba_easy_draw.c (sprite mask growth), sdl2.c,
   sound_mixer.c, wide_view.c, voxel3d/voxel_entities.c, hicolor, decompress.c, option_menu.c, wj_outfit.c, the
   Black-White outfits and overworld sprites (graphics/prism, pc_data/prism).
+- **Widescreen on: the menus are too big and cut off** (Brennan 2026-12-14 07:42: "I play with widescreen off because
+  it messing with the UI menu it makes it way to big for the screen and all cut off"). Open - asked whether to fix it
+  after Project QA Change 11. Note for whoever works on 3D: with widescreen off, every 3D field frame is drawn by the
+  battle-transition path in sdl2.c (s3DTransition, GBA-screen mode) - test 3D fixes with widescreen=0 too (the QA
+  settings file has it off).
