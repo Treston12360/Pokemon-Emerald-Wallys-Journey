@@ -410,6 +410,10 @@ int VoxelTree_GroundMetatile(const void *secondaryTileset, int metatileId)
         /* Dewford's crown top over the sand. */
         if (secondaryTileset == &gTileset_Dewford && metatileId == 0x239)
             return 0x124;
+        /* (Change 11, Brennan Change 9 part 2, Route 105's islands: "2D trees laying here", "2D Trees here" - the same
+         * crown top drawn over the water (0x219), north of a small tree on the shore: the water. WJPC_DEWFORD_WATER_CROWN=1) */
+        if (secondaryTileset == &gTileset_Dewford && metatileId == 0x219 && getenv("WJPC_DEWFORD_WATER_CROWN") == NULL)
+            return 0x170;
         /* A secondary tileset's own small crown top over its ground, north
          * of a trunk, on the maps the relief does not clear it on (its
          * CANOPY record): the ground the crown is drawn over. */
