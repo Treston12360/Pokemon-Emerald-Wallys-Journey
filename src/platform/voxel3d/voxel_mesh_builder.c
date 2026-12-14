@@ -1430,9 +1430,21 @@ static int CutsBetween(float a, float e, float off, float *out, int max)
     return n;
 }
 
+/* test aid (Project QA Change 11): WJPC_SKIP_EMIT=Name[,Name...] leaves those emitters' faces out, to find which one
+ * draws a face in a picture */
+static bool DebugSkipEmit(const char *name)
+{
+    static const char *sList = (const char *)1;
+    if (sList == (const char *)1)
+        sList = getenv("WJPC_SKIP_EMIT");
+    return sList != NULL && strstr(sList, name) != NULL;
+}
+
 static void EmitKeyedFace(VoxelBuilder *b, const VoxelMapInstance *inst, const KeyedFace *f, float s0, float s1,
                           float t0, float t1, float sOff, float tOff, bool flip, float shade)
 {
+    if (DebugSkipEmit("EmitKeyedFace"))
+        return;
     float sc[24], tc[24];
     int ns = CutsBetween(s0, s1, sOff, sc, 24), nt = CutsBetween(t0, t1, tOff, tc, 24);
 
@@ -3017,6 +3029,8 @@ static void EmitHillRails(VoxelBuilder *b, const VoxelMapInstance *inst, int x, 
 static void EmitStandingWall(VoxelBuilder *b, const VoxelMapInstance *inst, int x, int y, float rows,
                              float u0, float v0, float u1, float v1)
 {
+    if (DebugSkipEmit("EmitStandingWall"))
+        return;
     float foot = (float)inst->originY + rows, r = (float)(y - inst->originY);
     float top = rows - r, bot = rows - r - 1.0f;
     bool lighting = b->lighting;
@@ -3132,6 +3146,8 @@ static void EmitKeyedFlat(VoxelBuilder *b, const KeyedCell *c, const float (*pt)
 static void EmitKeyedSide(VoxelBuilder *b, const KeyedCell *c, float xa, float za, float xe, float ze, float H,
                           float shade)
 {
+    if (DebugSkipEmit("EmitKeyedSide"))
+        return;
     float sa = za < 0.0f ? 0.0f : za > H ? H : za, se = ze < 0.0f ? 0.0f : ze > H ? H : ze;
     VoxelVertex p[4];
 
@@ -3247,6 +3263,8 @@ static void EmitHillPillar(VoxelBuilder *b, const VoxelMapInstance *inst, int x,
 static void EmitHillWall(VoxelBuilder *b, const VoxelMapInstance *inst, int x, int y,
                          float u0, float v0, float u1, float v1)
 {
+    if (DebugSkipEmit("EmitHillWall"))
+        return;
     int col = x - inst->originX, r = y - inst->originY, foot, rise;
     bool lighting = b->lighting;
 
@@ -3983,6 +4001,8 @@ static void EdgeOverBelt(VoxelBuilder *b, const VoxelMapInstance *inst, int x, i
 
 static void EmitSeamSkirt(VoxelBuilder *b, const VoxelMapInstance *inst, int x, int y)
 {
+    if (DebugSkipEmit("EmitSeamSkirt"))
+        return;
     static const int kDir[4][2] = { {0, -1}, {0, 1}, {-1, 0}, {1, 0} };
     float wx = (float)x, southGap = 0.0f;
     float u0, v0, u1, v1;
@@ -4649,6 +4669,8 @@ static void EmitCliffWalls(VoxelBuilder *b, const VoxelMapInstance *inst, int x,
                            const int16_t *g, const int16_t *s, int wall, int art, int artY,
                            unsigned sides, bool backed)
 {
+    if (DebugSkipEmit("EmitCliffWalls"))
+        return;
     static const int16_t kLevel[VOXEL_RELIEF_SIDE * VOXEL_RELIEF_SIDE];
     const int n = VOXEL_RELIEF_SIDE - 1, R = VOXEL_RELIEF_SIDE;
     float f0, g0, f1, g1;      /* the face */
@@ -4930,6 +4952,8 @@ static void EmitGroundRunOn(VoxelBuilder *b, const VoxelMapInstance *inst, int x
 static void EmitNorthFace(VoxelBuilder *b, const VoxelMapInstance *inst, int x, int y,
                           const int16_t *g, const int16_t *s, int wallTile, int groundTile)
 {
+    if (DebugSkipEmit("EmitNorthFace"))
+        return;
     static const int16_t kFlat[VOXEL_RELIEF_SIDE * VOXEL_RELIEF_SIDE];
     const int n = VOXEL_RELIEF_SIDE - 1;
     const int16_t *o, *os;
@@ -5062,6 +5086,8 @@ static void EmitNorthFace(VoxelBuilder *b, const VoxelMapInstance *inst, int x, 
  */
 static void EmitTreeStep(VoxelBuilder *b, const VoxelMapInstance *inst, int x, int y)
 {
+    if (DebugSkipEmit("EmitTreeStep"))
+        return;
     const int16_t *relief = VoxelRelief_Cell(inst, x, y);
     float foot = 0.0f, u0, v0, u1, v1;
     int ground = -1, wall = -1;
@@ -5355,6 +5381,8 @@ static void EmitEverGrandePatch(VoxelBuilder *b, const VoxelMapInstance *inst, i
 
 static void EmitFlightSides(VoxelBuilder *b, const VoxelMapInstance *inst, int x, int y)
 {
+    if (DebugSkipEmit("EmitFlightSides"))
+        return;
     float z[65], h[65], foot, topH, u0, v0, u1, v1;
     unsigned n;
     int side, face;

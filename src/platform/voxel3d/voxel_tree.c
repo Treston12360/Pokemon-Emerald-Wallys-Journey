@@ -305,8 +305,9 @@ int VoxelTree_Part(const void *secondaryTileset, int metatileId)
             return VOXEL_TREE_SMALL;
         /* Fortree's long grass at a patch's south edge, over another ground */
         if (secondaryTileset == &gTileset_Fortree
-         && (metatileId == 0x208 || (metatileId >= 0x281 && metatileId <= 0x283)))
-            return VOXEL_TREE_GRASS;
+         && (metatileId == 0x208
+             || (metatileId >= 0x281 && metatileId <= 0x283 && getenv("WJPC_FLAT_BUSH") != NULL)))
+            return VOXEL_TREE_GRASS;   /* (0x281-0x283: the big bush's upper row - its card, EmitFortreeBush, Change 11) */
         return -1;
     }
     switch (metatileId)
@@ -432,6 +433,12 @@ int VoxelTree_GroundMetatile(const void *secondaryTileset, int metatileId)
             return 0x222;
         if (secondaryTileset == &gTileset_Fortree && (metatileId == 0x316 || metatileId == 0x317))
             return 0x001; /* grass (Faraway Island) */
+        /* Project QA Change 11 (Route120_01 #3, "these should be 3D around the region"): the big round bush's lower
+         * row - the bush stands as a card (EmitFortreeBush), the cells are its grass. WJPC_FLAT_BUSH=1: flat. */
+        if (secondaryTileset == &gTileset_Fortree
+         && ((metatileId >= 0x270 && metatileId <= 0x272) || (metatileId >= 0x281 && metatileId <= 0x283))
+         && getenv("WJPC_FLAT_BUSH") == NULL)
+            return 0x001;
         /* Fortree's canopy over the next row's trunks (its crowns' tops,
          * as 00E-00F are the General's), and the cells under a palm's
          * crown and trunk (the palm stands as a model of its own) */
@@ -1301,6 +1308,23 @@ static VOXEL_TLS float sMoundCapPx;   /* (> 0: this mound's own height, px - kPr
  * rocks came out a dark blue against the white ice, a cave having no sun. Set by the caller for the one mound.) */
 static VOXEL_TLS bool sMoundFloorLit;
 
+/* Fortree's big round bush as one card, 3 cells wide and 2 long (its 48x32 drawing at 208,208 of the trees texture),
+ * standing on the south edge of its lower row and leant back 50 degrees over its upper row, as a tree's crown. */
+static void EmitFortreeBush(VoxelBuilder *builder, int x, int y)
+{
+    const float len = 2.0f, rise = 0.766044f * len, run = 0.642788f * len;
+    const float baseZ = (float)y + 0.85f, baseH = -0.05f;
+    const float wx = (float)x;
+
+    builder->rounded = true;
+    VoxelBuilder_Quad(builder,
+        &(VoxelVertex){wx,        baseH + rise, baseZ - run, TEX_U(208),      TEX_V(208.25f), 1.0f},
+        &(VoxelVertex){wx + 3.0f, baseH + rise, baseZ - run, TEX_U(208 + 48), TEX_V(208.25f), 1.0f},
+        &(VoxelVertex){wx + 3.0f, baseH,        baseZ,       TEX_U(208 + 48), TEX_V(208 + 32), 1.0f},
+        &(VoxelVertex){wx,        baseH,        baseZ,       TEX_U(208),      TEX_V(208 + 32), 1.0f});
+    builder->rounded = false;
+}
+
 static void EmitRockMound(VoxelBuilder *builder, int x, int y, unsigned tx, unsigned ty)
 {
     /* a height field over the drawn pixels, the outline on the ground and neighbouring columns sharing their corners
@@ -1665,6 +1689,18 @@ void VoxelTree_EmitInstance(VoxelBuilder *builder, const VoxelMapInstance *inst,
                 builder->lift = VoxelRelief_CellLift(inst, x, y);
                 builder->shift = VoxelRelief_CellShift(inst, x, y);
                 EmitRockMound(builder, x, y, metatileId == 0x20E ? 64u : 0u, 48u);
+                builder->lift = 0.0f;
+                builder->shift = 0.0f;
+            }
+            /* Project QA Change 11 (Brennan, Change 9 Part 3, Route120_01 #3: "these should be 3D around the
+             * region"): Fortree's big round bush (3x2: 0x281-0x283 over 0x270-0x272) stands as one card of its own
+             * drawing (tools/voxel3ds/add_fortree_bush_card.py, 48x32 at 208,208), from its left lower cell, leant
+             * back as the trees' crowns. WJPC_FLAT_BUSH=1: flat, as before. */
+            else if (inst->secondaryTileset == &gTileset_Fortree && metatileId == 0x270 && getenv("WJPC_FLAT_BUSH") == NULL)
+            {
+                builder->lift = VoxelRelief_CellLift(inst, x, y);
+                builder->shift = VoxelRelief_CellShift(inst, x, y);
+                EmitFortreeBush(builder, x, y);
                 builder->lift = 0.0f;
                 builder->shift = 0.0f;
             }
