@@ -264,5 +264,18 @@ Buildings (pc_data/voxel/buildings.bin):
   generator with our patch (wj_dev_2026-12-13.patch, ship_chairs: the cabins' chairs as Littleroot's kitchen chairs):
   `splice_buildings.py --layout OURS DONOR OUT LID` for each. splice_buildings.py --layout now carries the donor's
   conditions on the layout's placements (the scripted doors' columns, one per state).
+- (later, Change 11 overnight) Steven's cave (431) rerun with two-level rock: `cave_relief.py relief.bin 431 --face 32
+  --flat-tops`.
+- Artisan Cave B1F (400), its two one-cell corridors (x18 rows 23-29, x25 rows 26-33) were missing - level 0, black
+  slits: `add_relief_cells.py relief.bin 400 48 18 18 23 29`, `... 400 48 25 25 26 33`; `patch_relief_cells.py relief.bin
+  400 64 17,22..17,30 18,22 18,30 19,23..19,29 24,25..24,33 25,25 26,26..26,33` (the rock ribs beside them) and
+  `patch_relief_cells.py relief.bin 400 48 19,30 24,34 25,34 26,34` (the old slit's ramps). Run AFTER cave_relief.py.
+- (Buildings, later) Route 110's last 3 px curbs (models 660 661 673 674 679 680 681) raised 3x, as Slateport's;
+  Mt. Pyre's gravestones (models 4698-4701, 4703-4704) raised 2x (18 px) - vertex heights and per-cell height bytes,
+  inline (raise_models.py picks by footprint and would take the bridge models too; the model numbers are for the
+  buildings.bin of 2026-12-14).
+- (Buildings, later) The Battle Frontier's curbs (layouts 345 and 265): Emerald 3DS spec "frontier_curb" (our patch)
+  spliced with `splice_buildings.py --layout`, then its models raised 3x as the other curbs.
 Trees texture (pc_data/voxel/trees.rgba5551):
 - `add_prop_cards.py trees.rgba5551 7`: the Battle Frontier east's round bush (0x202) card at (160,240).
+- `add_fortree_bush_card.py trees.rgba5551`: Fortree's big round bush (3x2) card at (208,208), 48x32.
