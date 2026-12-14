@@ -1222,6 +1222,40 @@ static void EmitSeaweedCard(VoxelBuilder *builder, int x, int y, unsigned tx)
     builder->rounded = false;
 }
 
+/* Project QA Change 11 (Brennan 2026-12-14, Change 9 part 6, the dive areas: "show me what algae scattered around and
+ * looks more like a natural occurring sea floor looks like"): clumps of the seaweed's drawing (its two cards, the
+ * lighter and the darker) scattered over the sea floor - about one cell in eight, one to three fronds a clump, each
+ * a third to two thirds of a cell wide and half to one and a quarter cells tall, leant back as the seaweed is, placed
+ * by the cell's own hash so every visit lays them alike. WJPC_ALGAE_OFF=1: none (as before). */
+static float AlgaeHash(int x, int y, int k)
+{
+    unsigned h = (unsigned)x * 73856093u ^ (unsigned)y * 19349663u ^ (unsigned)k * 83492791u;
+    h ^= h >> 13; h *= 0x5bd1e995u; h ^= h >> 15;
+    return (float)(h & 0xFFFFu) / 65535.0f;
+}
+
+static void EmitAlgae(VoxelBuilder *builder, int x, int y)
+{
+    const int n = 1 + (int)(AlgaeHash(x, y, 1) * 2.99f);
+    const float in = 1.0f / 32.0f;
+    const unsigned ty = 48;
+
+    builder->rounded = true;
+    for (int k = 0; k < n; k++)
+    {
+        const unsigned tx = AlgaeHash(x, y, 10 + k) < 0.5f ? 96u : 112u;
+        const float w = 0.35f + 0.3f * AlgaeHash(x, y, 20 + k), len = 0.5f + 0.75f * AlgaeHash(x, y, 30 + k);
+        const float cx = (float)x + 0.15f + 0.7f * AlgaeHash(x, y, 40 + k), cz = (float)y + 0.3f + 0.6f * AlgaeHash(x, y, 50 + k);
+        const float rise = 0.766044f * len, run = 0.642788f * len, base = -0.02f;
+        VoxelBuilder_Quad(builder,
+            &(VoxelVertex){cx - w / 2, base + rise, cz - run, TEX_U(tx + in),      TEX_V(ty + 0.25f), 1.0f},
+            &(VoxelVertex){cx + w / 2, base + rise, cz - run, TEX_U(tx + 16 - in), TEX_V(ty + 0.25f), 1.0f},
+            &(VoxelVertex){cx + w / 2, base,        cz,       TEX_U(tx + 16 - in), TEX_V(ty + 16 - in), 1.0f},
+            &(VoxelVertex){cx - w / 2, base,        cz,       TEX_U(tx + in),      TEX_V(ty + 16 - in), 1.0f});
+    }
+    builder->rounded = false;
+}
+
 /*
  * Brennan 2026-11-22 13:37 (list B1, Rusturf Tunnel: the floor rocks "still flat 2D ground textures - convert them into
  * proper 3D rock models"): a rock drawn on the ground stands as a mound of its own drawing (its card in the trees
@@ -1583,6 +1617,18 @@ void VoxelTree_EmitInstance(VoxelBuilder *builder, const VoxelMapInstance *inst,
                 builder->lift = VoxelRelief_CellLift(inst, x, y);
                 builder->shift = VoxelRelief_CellShift(inst, x, y);
                 EmitSeaweedCard(builder, x, y, metatileId == 0x201 ? 96u : 112u);
+                builder->lift = 0.0f;
+                builder->shift = 0.0f;
+            }
+            else if (inst->secondaryTileset == &gTileset_Underwater
+                  && (metatileId == 0x213 || metatileId == 0x215 || metatileId == 0x217 || metatileId == 0x216
+                      || metatileId == 0x2A9 || metatileId == 0x228 || metatileId == 0x256 || metatileId == 0x23A
+                      || metatileId == 0x25B || metatileId == 0x21B)
+                  && AlgaeHash(x, y, 0) < 0.125f && getenv("WJPC_ALGAE_OFF") == NULL)
+            {
+                builder->lift = VoxelRelief_CellLift(inst, x, y);
+                builder->shift = VoxelRelief_CellShift(inst, x, y);
+                EmitAlgae(builder, x, y);   /* (Change 11: algae scattered over the sea floor) */
                 builder->lift = 0.0f;
                 builder->shift = 0.0f;
             }
