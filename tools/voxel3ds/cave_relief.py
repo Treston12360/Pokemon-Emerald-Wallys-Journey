@@ -260,6 +260,8 @@ def build(entry, face_px, belt_px, edge_floor=False, doors_flat=False):
                 # a face rises a rock's height over the floor at its foot
                 top[(i, j)] = face_px + max((base.get((c[0], c[1] + 1)) or 0) for c in faces)
                 face_top.add((i, j))
+            elif FLAT_TOPS and j == 0:
+                pass   # (--flat-tops: the north edge lies at the rock's own height too - the belt's stood spikes)
             elif j == 0 or (not edge_floor and (i in (0, W) or j == H)):
                 top[(i, j)] = belt_px
             elif i in (0, W) and not edge_drop:
@@ -301,6 +303,9 @@ def build(entry, face_px, belt_px, edge_floor=False, doors_flat=False):
                 dist[n] = 1
                 val[n] = v
             frontier = list(nxt)
+        for c in free:
+            if c not in dist:
+                val[c] = belt_px
     else:
         for _ in range(300):
             for (i, j) in free:

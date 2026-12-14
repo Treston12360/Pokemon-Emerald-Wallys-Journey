@@ -19,6 +19,7 @@ extern const struct Tileset gTileset_Cave;
 extern const struct Tileset gTileset_Lilycove;
 extern const struct Tileset gTileset_EverGrande;
 extern const struct Tileset gTileset_BattleFrontierOutsideWest;
+extern const struct Tileset gTileset_BattleFrontierOutsideEast; /* (Change 11: its round bushes) */
 extern const struct Tileset gTileset_Mossdeep;
 extern const struct Tileset gTileset_Fallarbor;
 extern const struct Tileset gTileset_MeteorFalls;
@@ -387,6 +388,10 @@ int VoxelTree_GroundMetatile(const void *secondaryTileset, int metatileId)
             return 0x19E;
         if (getenv("WJPC_FLAT_PROPS") == NULL && secondaryTileset == &gTileset_Mossdeep && metatileId == 0x300)
             return 0x001;
+        /* (Change 11: under the Battle Frontier's round bushes the grass - the dark grass round 0x202, the light 0x203) */
+        if (getenv("WJPC_FLAT_PROPS") == NULL && secondaryTileset == &gTileset_BattleFrontierOutsideEast
+         && (metatileId == 0x202 || metatileId == 0x203))
+            return metatileId == 0x202 ? 0x201 : 0x001;
         if (getenv("WJPC_FLAT_PROPS") == NULL && secondaryTileset == &gTileset_EverGrande)
         {
             if (metatileId == 0x23B || metatileId == 0x233 || metatileId == 0x234)
@@ -1618,7 +1623,9 @@ void VoxelTree_EmitInstance(VoxelBuilder *builder, const VoxelMapInstance *inst,
                       || (inst->secondaryTileset == &gTileset_EverGrande
                           && (metatileId == 0x23B || metatileId == 0x220 || metatileId == 0x23F
                               || metatileId == 0x233 || metatileId == 0x234))
-                      || (inst->secondaryTileset == &gTileset_Mossdeep && metatileId == 0x300))
+                      || (inst->secondaryTileset == &gTileset_Mossdeep && metatileId == 0x300)
+                      || (inst->secondaryTileset == &gTileset_BattleFrontierOutsideEast
+                          && (metatileId == 0x202 || metatileId == 0x203)))
                   && getenv("WJPC_FLAT_PROPS") == NULL)
             {
                 builder->lift = VoxelRelief_CellLift(inst, x, y);
@@ -1634,6 +1641,13 @@ void VoxelTree_EmitInstance(VoxelBuilder *builder, const VoxelMapInstance *inst,
                     /* (Mossdeep's white rock by the cliff, Brennan 2026-12-12: "rock not 3D") */
                     sMoundCapPx = 8.0f;
                     EmitRockMound(builder, x, y, 144u, 240u);
+                }
+                else if (inst->secondaryTileset == &gTileset_BattleFrontierOutsideEast)
+                {
+                    /* (the Battle Frontier's round bushes, Brennan 2026-12-14, Change 9 part 4: "these bushes need to
+                     * be 3D", "need to be 3D" - as Ever Grande's) */
+                    sMoundCapPx = 11.0f;
+                    EmitRockMound(builder, x, y, 160u, 240u);
                 }
                 else if (inst->secondaryTileset == &gTileset_EverGrande)
                 {
