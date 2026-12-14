@@ -4665,6 +4665,7 @@ static void WallBands(VoxelBuilder *b, const VoxelVertex p[4], float top, float 
     }
 }
 
+#define EVER_GRANDE_LAYOUT 9   /* LAYOUT_EVER_GRANDE_CITY */
 static void EmitCliffWalls(VoxelBuilder *b, const VoxelMapInstance *inst, int x, int y,
                            const int16_t *g, const int16_t *s, int wall, int art, int artY,
                            unsigned sides, bool backed)
@@ -4675,6 +4676,16 @@ static void EmitCliffWalls(VoxelBuilder *b, const VoxelMapInstance *inst, int x,
     const int n = VOXEL_RELIEF_SIDE - 1, R = VOXEL_RELIEF_SIDE;
     float f0, g0, f1, g1;      /* the face */
     float o0, p0, o1, p1;      /* the cell's own drawing */
+    /* Project QA Change 11 (Brennan, Change 9 Part 1 EverGrandeCity_00 #1 "the cliff on the left look out of place
+     * and discolored", Part 5 Route128_03 #1 - the same west cliff seen from the sea): Ever Grande's west edge
+     * (its column of the General's 0x073, the striped rock's slope) stood its block walls in that drawing - dark
+     * diagonal stripes, unlike every other cliff face there. They wear the town's cliff face 0x07C as the rest do.
+     * WJPC_EG_WEST_073=1: as before. */
+    static int sEgOld = -1;
+    if (sEgOld < 0)
+        sEgOld = getenv("WJPC_EG_WEST_073") != NULL;
+    if (wall == 0x073 && inst->layoutId == EVER_GRANDE_LAYOUT && !sEgOld)
+        wall = 0x07C;
     bool face = wall != VOXEL_RELIEF_NO_FACE && MetatileUV(b, wall, &f0, &g0, &f1, &g1);
     bool own = art >= 0 ? MetatileUV(b, art, &o0, &p0, &o1, &p1)
                         : VoxelMesh_TileUV(b, x, artY, &o0, &p0, &o1, &p1);
@@ -4684,6 +4695,12 @@ static void EmitCliffWalls(VoxelBuilder *b, const VoxelMapInstance *inst, int x,
      * on at 45 degrees as the old sloped back was, their north end hung past
      * the wall as a fin over the lower ground beside it */
     const bool walled = backed && NorthFaceStands(inst, x, y, g);
+    static int sWallDump = -1;
+    if (sWallDump < 0)
+        sWallDump = getenv("WJPC_WALL_DUMP") != NULL;   /* (test aid: each cell's cliff wall tile) */
+    if (sWallDump)
+        fprintf(stderr, "CLIFFWALL %d %d wall %03x art %d artY %d sides %x face %d own %d block %d\n", x, y, wall, art, artY,
+                sides, (int)face, (int)own, (int)blockWalls);
 
     for (int d = 0; d < 3; ++d)
     {
