@@ -236,6 +236,7 @@ static void UploadTiledRows(GLuint tex, const uint16_t *tiled, unsigned w, unsig
 // Shader: texture x the vertex's shade, alpha tested; a palette fade and distance haze on top.
 
 static void DrawSpace(int w, int h, float yaw); /* (Change 11: Sky Pillar's top in space) */
+static void DrawUnderlay(const float *mvp, float cx, float cz); /* (Change 11: the dark floor under the world) */
 static GLuint sProgram;
 static GLint sUniUnfade; // POL-16
 static GLint sUniTintMul, sUniTintAdd, sUniHazeMul; // POL-26b
@@ -4638,6 +4639,22 @@ static bool DrawWorld(unsigned colorTexture, int w, int h, SavedGl *savedP, Worl
         }
     }
 
+    /* Project QA Change 11 (Brennan, Change 9 Parts 3-7: "blue sky" / "blue sky shown" / "blue corner" boxes on
+     * Routes 114, 120, 127, 132, Mt. Chimney, the Safari Zone, Battle Frontier): where two of the world's pieces did
+     * not quite meet - a cliff's corner, a slope's seam - the light blue backdrop showed through the crack. A dark
+     * floor far under the world now fills whatever is left uncovered below the horizon, so a crack reads as shadowed
+     * rock, never as sky. Not indoors, in caves, in battle, on Sky Pillar's top (space) or with the gap test (F7,
+     * magenta). WJPC_UNDERLAY_OFF=1: none, as before. */
+    if (!sBattleMode && !inst0->indoor && !inst0->underground && !VoxelMesh_SkyPillarSpace(inst0)
+     && !(gVoxelFxOff & VOXEL_FX_GAPS) && getenv("WJPC_UNDERLAY_OFF") == NULL)
+    {
+        DrawUnderlay(mvp, sCamera.targetX, sCamera.targetZ);
+        wj_glUseProgram(sProgram);
+        wj_glEnableVertexAttribArray(0);
+        wj_glEnableVertexAttribArray(1);
+        wj_glEnableVertexAttribArray(2);
+    }
+
     // Shadows and reflections under the cards, then the cards.
     // As on the 3DS: blended, without writing depth.
     wj_glEnable(GL_BLEND);
@@ -4971,6 +4988,71 @@ static const char *sSpaceFs =
     "  col = lin > 0.0 ? col * col / lin * 1.6 : col;\n"
     "  gl_FragColor = vec4(col, 1.0);\n"
     "}\n";
+
+static GLuint sUnderProg, sUnderVbo;
+static GLint sUnderMvp, sUnderCol;
+static void DrawUnderlay(const float *mvp, float cx, float cz)
+{
+    static const char *vsrc = "#version 120\nattribute vec3 p;\nuniform mat4 mvp;\n"
+                              "void main() { gl_Position = mvp * vec4(p, 1.0); }\n";
+    static const char *fsrc = "#version 120\nuniform vec3 col;\nvoid main() { gl_FragColor = vec4(col, 1.0); }\n";
+    if (sUnderProg == 0)
+    {
+        GLuint vs = Compile(GL_VERTEX_SHADER, vsrc), fs = Compile(GL_FRAGMENT_SHADER, fsrc);
+        GLint ok = 0;
+        if (vs == 0 || fs == 0)
+            return;
+        sUnderProg = wj_glCreateProgram();
+        wj_glAttachShader(sUnderProg, vs);
+        wj_glAttachShader(sUnderProg, fs);
+        wj_glBindAttribLocation(sUnderProg, 0, "p");
+        wj_glLinkProgram(sUnderProg);
+        wj_glGetProgramiv(sUnderProg, GL_LINK_STATUS, &ok);
+        if (!ok)
+        {
+            char log[1024];
+            wj_glGetProgramInfoLog(sUnderProg, sizeof(log), NULL, log);
+            Voxel3D_Log("[3D] underlay link: %s", log);
+            sUnderProg = 0;
+            return;
+        }
+        sUnderMvp = wj_glGetUniformLocation(sUnderProg, "mvp");
+        sUnderCol = wj_glGetUniformLocation(sUnderProg, "col");
+        wj_glGenBuffers(1, &sUnderVbo);
+    }
+    /* (WJPC_UNDERLAY_Y, world tiles: -12, under the lowest belt; WJPC_UNDERLAY_RGB "r,g,b" 0-255: 52,42,38, a
+     * shadowed brown rock) */
+    static float sY = 1e9f, sCol[3];
+    if (sY > 1e8f)
+    {
+        int r = 52, g = 42, b = 38;
+        sY = getenv("WJPC_UNDERLAY_Y") ? (float)atof(getenv("WJPC_UNDERLAY_Y")) : -12.0f;
+        if (getenv("WJPC_UNDERLAY_RGB"))
+            sscanf(getenv("WJPC_UNDERLAY_RGB"), "%d,%d,%d", &r, &g, &b);
+        sCol[0] = r / 255.0f; sCol[1] = g / 255.0f; sCol[2] = b / 255.0f;
+    }
+    const float e = 400.0f;
+    float quad[12] = { cx - e, sY, cz - e,  cx + e, sY, cz - e,  cx - e, sY, cz + e,  cx + e, sY, cz + e };
+    float c[3];
+    for (int i = 0; i < 3; i++)
+    {
+        c[i] = sCol[i] * sTintMul[i] + sTintAdd[i];
+        if (gVoxelGammaLight)
+            c[i] = c[i] * c[i] / sExposure;   /* (in linear light, as the backdrop) */
+    }
+    wj_glEnable(GL_DEPTH_TEST);
+    wj_glDisable(GL_BLEND);
+    wj_glUseProgram(sUnderProg);
+    wj_glUniformMatrix4fv(sUnderMvp, 1, GL_FALSE, mvp);
+    wj_glUniform3f(sUnderCol, c[0], c[1], c[2]);
+    wj_glBindBuffer(GL_ARRAY_BUFFER, sUnderVbo);
+    wj_glBufferData(GL_ARRAY_BUFFER, sizeof(quad), quad, GL_DYNAMIC_DRAW);
+    wj_glDisableVertexAttribArray(1);
+    wj_glDisableVertexAttribArray(2);
+    wj_glEnableVertexAttribArray(0);
+    wj_glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 0, NULL);
+    wj_glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);
+}
 
 static void DrawSpace(int w, int h, float yaw)
 {
