@@ -1721,6 +1721,14 @@ bool VoxelTree_OwnLoneLedge(int x, int y)
     return art != NULL && art->secondaryTileset == &gTileset_Fallarbor && art->layoutId != 29;
 }
 
+static bool CutTreesSmall(void)
+{
+    static int sCutSmall = -1;
+    if (sCutSmall < 0)
+        sCutSmall = getenv("WJPC_CUT_TREES_SMALL") != NULL;
+    return sCutSmall != 0;
+}
+
 void VoxelTree_EmitBorder(VoxelBuilder *builder, int x0, int y0, int x1, int y1)
 {
     const VoxelMapInstance *current = VoxelWorld_Instance(0);
@@ -1803,7 +1811,7 @@ void VoxelTree_EmitBorder(VoxelBuilder *builder, int x0, int y0, int x1, int y1)
              * cell's level, completing the map's (a fill puts the belt's half there, tools/voxel3ds/safari_se_relief.py).
              * It was a small tree. WJPC_BELT_MAP_HALF_SMALL=1: as before. */
             static int sMapHalfSmall = -1;
-            bool mapHalf = false, cutWhole = false;
+            bool mapHalf = false, cutWhole = false, cutWholeQa = false;
             int mapCells = 0;
             if (sMapHalfSmall < 0)
                 sMapHalfSmall = getenv("WJPC_BELT_MAP_HALF_SMALL") != NULL;
@@ -1870,6 +1878,19 @@ void VoxelTree_EmitBorder(VoxelBuilder *builder, int x0, int y0, int x1, int y1)
                         cutWhole = true;
                         ox = x;
                         oy = y;
+                    }
+                    /* Project QA (Brennan 2026-12-03, review part 3, Southern Island: "wrong trees", "half done tree",
+                     * "all trees need to be same size"; again 2026-12-14, Change 9 part 4: Southern Island, Mt Chimney
+                     * "cut off trees"): in a wood of the General's large trees a cut large tree stands whole, from its
+                     * trunk row's west cell, over the map's cells too; its other cut cells add nothing. This was on the
+                     * qa branch and lost when qa was merged into polish (the merge kept polish's side of this block).
+                     * WJPC_CUT_TREES_SMALL=1: small trees, as before. */
+                    else if (!CutTreesSmall() && art == &kLargeTree && metatileId < SECONDARY_ID)
+                    {
+                        if (part != 2)
+                            continue;
+                        cutWhole = true;
+                        cutWholeQa = true;
                     }
                     else
                     {
@@ -2171,7 +2192,21 @@ void VoxelTree_EmitBorder(VoxelBuilder *builder, int x0, int y0, int x1, int y1)
                         EmitMissingRow(builder, NULL, art->secondaryTileset, x + 1, y, part + 1, metatileId + 1, false);
                     }
                 }
-                for (int k = 1; k < 4 && cutWhole && !steepSkip; k++)   /* (a cut tree stood whole: its other three parts) */
+                if (cutWholeQa && !steepSkip)
+                {
+                    /* (its other three quarters, from its trunk row's west cell: over a map's cell no square of the
+                     * belt's ground - qa branch, 2026-12-03) */
+                    static const int kq[3][3] = {{0, 0, 0x1D4}, {1, 0, 0x1D5}, {1, 1, 0x1DD}};
+                    const bool noGround = sBeltNoGround;
+                    for (int q = 0; q < 3; q++)
+                    {
+                        const int cx = x + kq[q][0], cy = y - 1 + kq[q][1];
+                        sBeltNoGround = noGround || VoxelWorld_GetInstanceAt(cx, cy) != NULL;
+                        EmitCell(builder, NULL, art->secondaryTileset, cx, cy, q == 0 ? 0 : q == 1 ? 1 : 3, kq[q][2], false);
+                    }
+                    sBeltNoGround = noGround;
+                }
+                for (int k = 1; k < 4 && cutWhole && !cutWholeQa && !steepSkip; k++)   /* (a cut tree stood whole: its other three parts) */
                 {
                     /* (no squares over a map's cells - Route 116's first row: its own ground under its own trees; the
                      * squares lay a lighter ground there in triangles between the crowns: Change 5, "some left over

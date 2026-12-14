@@ -302,7 +302,8 @@ def splice_layout(ours, donor, lid):
     go, DONOR's come with their models, vertices, heights, masks, ground patches and a page of their
     own (appended; the renderer binds one page per map, and all of them are on it). Conditions of the
     removed placements go too (none expected)."""
-    dpl = [p for p in donor['places'] if u16(p, 0) == lid]
+    dpl_idx = [i for i, p in enumerate(donor['places']) if u16(p, 0) == lid]
+    dpl = [donor['places'][i] for i in dpl_idx]
     pages = {u16(donor['pms'][u16(p, 2)], 2) for p in dpl}
     assert len(pages) == 1, pages
     dpage = pages.pop()
@@ -381,6 +382,15 @@ def splice_layout(ours, donor, lid):
             ni += len(added)
         struct.pack_into('<H', c, 0, ni)
     ours['places'] = places
+    # (2026-12-14, Change 11: the Abandoned Ship's scripted doors) the donor's conditions on the layout's placements
+    # come with them - a door's column standing in each of its states ("when": placement, metatile, x, y)
+    for c in donor['conds']:
+        di = u16(c, 0)
+        if di in dpl_idx:
+            nc = bytearray(c)
+            struct.pack_into('<H', nc, 0, at + dpl_idx.index(di))
+            ours['conds'].append(nc)
+    ours['conds'].sort(key=lambda c: u16(c, 0))
     have = {bytes(v) for v in ours['variants']}
     for v in donor['variants']:
         if u16(v, 0) == lid and bytes(v) not in have:

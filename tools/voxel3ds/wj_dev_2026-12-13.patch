@@ -151,7 +151,7 @@ index 384fb2f..de114ca 100644
          if len(data) < 32:
              return 0
 diff --git a/3ds_port/scripts/voxel_building_specs.py b/3ds_port/scripts/voxel_building_specs.py
-index 1c02d88..644a15f 100644
+index 1c02d88..b878c2f 100644
 --- a/3ds_port/scripts/voxel_building_specs.py
 +++ b/3ds_port/scripts/voxel_building_specs.py
 @@ -671,6 +671,37 @@ def devon():
@@ -249,6 +249,44 @@ index 1c02d88..644a15f 100644
          "exact": DEVON_EXACT,
      },
      {
+@@ -9660,7 +9723,27 @@ def trainer_hill_entrance():
+     ]
+ 
+ 
+-SPECS += [{"name": n, "interior": {"layout": lid, "ground": [g], "pieces": own_shell(f())}}
++# Wally's Journey (Brennan 2026-12-14, Project QA Change 9 part 7, the Abandoned Ship's hidden rooms: "alll chairs like
++# this need to be 3D"): the cabins' chairs (InsideShip 0x260, its back to the west; 0x261, to the east), walked over in
++# the game, stand as Littleroot's kitchen chairs do (house_chair): the back a 4 px slab 9 px tall, the seat 5 px.
++# Cells read off the layouts (x, y, 0 = back west / 1 = back east).
++SHIP_CHAIRS = {"LAYOUT_ABANDONED_SHIP_ROOMS_1F": [[6, 4, 1], [14, 5, 0], [5, 7, 1], [5, 12, 0], [2, 15, 1]], "LAYOUT_ABANDONED_SHIP_ROOMS_B1F": [[15, 3, 1], [22, 3, 1], [4, 4, 1], [22, 5, 1], [5, 6, 0], [20, 6, 0]], "LAYOUT_ABANDONED_SHIP_ROOMS2_B1F": [[15, 6, 0]], "LAYOUT_ABANDONED_SHIP_ROOM_B1F": [[3, 3, 1], [2, 4, 0], [6, 5, 1]], "LAYOUT_ABANDONED_SHIP_ROOMS2_1F": [[6, 4, 1], [5, 6, 1], [5, 13, 1], [4, 14, 1]], "LAYOUT_SS_TIDAL_ROOMS": [[21, 5, 0], [24, 5, 1], [34, 5, 1], [12, 6, 0], [15, 6, 1], [21, 6, 0], [24, 6, 1], [4, 7, 0], [32, 7, 0], [13, 13, 1], [31, 14, 0]], "LAYOUT_ABANDONED_SHIP_HIDDEN_FLOOR_ROOMS": [[7, 3, 1], [17, 3, 1], [10, 4, 1], [18, 4, 0], [35, 4, 0], [11, 5, 0], [16, 5, 0], [26, 5, 1], [42, 5, 1], [37, 6, 1], [6, 11, 1], [21, 11, 0], [18, 12, 1], [19, 12, 0], [39, 12, 1], [3, 13, 0], [26, 14, 1], [31, 14, 0], [42, 14, 1]]}
++SHIP_FLOOR = ("de7b52", "dea462")
++
++
++def ship_chairs(layout):
++    out = []
++    for (x, y, east) in SHIP_CHAIRS.get(layout, []):
++        X, Y = x * 16, y * 16
++        if east:
++            back, seat = (X + 10, Y, X + 14, Y + 16), (X + 2, Y + 4, X + 10, Y + 13)
++        else:
++            back, seat = (X + 2, Y, X + 6, Y + 16), (X + 6, Y + 4, X + 14, Y + 13)
++        out += house_chair("chair_%d_%d" % (x, y), back, seat, SHIP_FLOOR)
++    return out
++
++
++SPECS += [{"name": n, "interior": {"layout": lid, "ground": [g], "pieces": own_shell(f()) + ship_chairs(lid)}}
+           for (n, lid, g, f) in (
+               ("ss_tidal_corridor", "LAYOUT_SS_TIDAL_CORRIDOR", 0x2ba, ss_tidal_corridor),
+               ("ss_tidal_lower_deck", "LAYOUT_SS_TIDAL_LOWER_DECK", 0x20d,
+@@ -10003,7 +10086,7 @@ ABANDONED_SHIP_ROOMS = [
+      lambda: [piece("wall", [(0, 0, 336, 32)], 32, fill=16, foot=32, side=(16, 0, 32, 32))]),
+ ]
+ SPECS += [{"name": n, "interior": {"layout": lid, "ground": [g], "pieces": own_shell(f())}}
+-          for (n, lid, g, f) in ABANDONED_SHIP_ROOMS]
++          for (n, lid, g, f) in ABANDONED_SHIP_ROOMS]   # (their chairs: the Tidal's, found again - ship_chairs)
+ # the scripted doors' other state, read off the room drawn so
+ SPECS += [
+     {"name": "abandoned_ship_hidden_floor_corridors_unlocked",
 diff --git a/3ds_port/scripts/voxel_cells.py b/3ds_port/scripts/voxel_cells.py
 index ddbcdb1..9920b40 100644
 --- a/3ds_port/scripts/voxel_cells.py

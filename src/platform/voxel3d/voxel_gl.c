@@ -4453,6 +4453,8 @@ static bool DrawWorld(unsigned colorTexture, int w, int h, SavedGl *savedP, Worl
              * the caves he marked "too much glow" / "dim the glow" in his review (and Shoal Cave's low-tide entrance
              * room, noted though not ticked); every underwater map was marked. WJPC_CAVE_GLOW_ALL=1: every cave. */
             static const u16 sMarked[] = {
+                /* (Brennan 2026-12-14, Change 9 part 7, the deck: "also needs dimmed") */
+                MAP_ABANDONED_SHIP_DECK,
                 MAP_ABANDONED_SHIP_CAPTAINS_OFFICE, MAP_ABANDONED_SHIP_CORRIDORS_1F, MAP_ABANDONED_SHIP_CORRIDORS_B1F,
                 MAP_ABANDONED_SHIP_HIDDEN_FLOOR_CORRIDORS, MAP_ABANDONED_SHIP_HIDDEN_FLOOR_ROOMS, MAP_ABANDONED_SHIP_ROOM_B1F,
                 MAP_ABANDONED_SHIP_ROOMS2_1F, MAP_ABANDONED_SHIP_ROOMS2_B1F, MAP_ABANDONED_SHIP_ROOMS_1F,

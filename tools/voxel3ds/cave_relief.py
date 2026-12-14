@@ -65,6 +65,7 @@ STAIRS_BY_LAYOUT = {133: {0x0E8}}
 # face standing over the floor in front of it, the arch the rock over it. (--doors-flat: as before)
 DOORS_BY_SET = {"gTileset_Lavaridge": {0x256, 0x25E}}
 EDGE_DROP = False   # (--edge-drop, main)
+FLAT_TOPS = False   # (--flat-tops, main)
 
 
 def cave_levels(W, H, mt, elev, kind, face_px, stairs_set=None):
@@ -279,10 +280,32 @@ def build(entry, face_px, belt_px, edge_floor=False, doors_flat=False):
     val = dict(top)
     for c in free:
         val[c] = belt_px
-    for _ in range(300):
-        for (i, j) in free:
-            nb = [val[n] for n in ((i - 1, j), (i + 1, j), (i, j - 1), (i, j + 1)) if n in val]
-            val[(i, j)] = sum(nb) / len(nb)
+    if FLAT_TOPS and face_top:
+        # (Project QA Change 11, Brennan 2026-12-14, Meteor Falls 1F 2R: "all of this looks sloped in it should not
+        # be", "all caved in needs to not be"; B1F 1R: "caved in should not be"): the rock's top between its faces
+        # was smoothed from each face's top to the belt's height and to the other faces' - every top a slope, the
+        # rock leaning in over the floor. With --flat-tops a top lies flat at the height of the face nearest it (a
+        # tie: the higher), a level step where two faces' tops differ.
+        dist = {c: 0 for c in face_top}
+        for c in face_top:
+            val[c] = top[c]
+        frontier = sorted(face_top)
+        free_set = set(free)
+        while frontier:
+            nxt = {}
+            for (i, j) in frontier:
+                for n in ((i - 1, j), (i + 1, j), (i, j - 1), (i, j + 1)):
+                    if n in free_set and n not in dist:
+                        nxt[n] = max(nxt.get(n, -1 << 30), val[(i, j)])
+            for n, v in nxt.items():
+                dist[n] = 1
+                val[n] = v
+            frontier = list(nxt)
+    else:
+        for _ in range(300):
+            for (i, j) in free:
+                nb = [val[n] for n in ((i - 1, j), (i + 1, j), (i, j - 1), (i, j + 1)) if n in val]
+                val[(i, j)] = sum(nb) / len(nb)
 
     # a flight of stairs with no floor at its foot (Shoal Cave's, down into the rock): its foot a rock's height down
     for c, h in stair_south.items():
@@ -340,6 +363,14 @@ def build(entry, face_px, belt_px, edge_floor=False, doors_flat=False):
                                 for cx in (x + s // 4 - 1, x + s // 4) for cy in (y + r // 4 - 1, y + r // 4))))
                     if down:
                         g[r * 5 + s] = min(g[r * 5 + s], floor_at(x, y, s, r))
+            if FLAT_TOPS:
+                # (Change 11: a rock cell with the floor west or east of it, or on a diagonal, sloped from its top
+                # down to the floor right across the cell - the rock leaning in. Its inner points stand at its top,
+                # the drop in the cell's last quarter, toward the floor)
+                for r in range(5):
+                    m = max(g[r * 5:(r + 1) * 5])
+                    for s in range(1, 4):
+                        g[r * 5 + s] = m
             for (dx, dy) in ((-1, 0), (1, 0), (0, -1), (0, 1)):
                 n = (x + dx, y + dy)
                 if kind.get(n) != "A":
@@ -352,11 +383,13 @@ def build(entry, face_px, belt_px, edge_floor=False, doors_flat=False):
                     g[r * 5 + s] = fc[rn * 5 + sn]
         # the map's west, east and south edges: down to the floor's level at the edge itself - there is nothing
         # beyond (a cave's black), and a raised edge stood a tall cut face of the rock's drawing, stretched, along
-        # them (the north edge rises behind, never seen)
+        # them (the north edge rises behind, never seen). (--flat-tops, Change 11: the edges keep the rock's height -
+        # dropped, the flat rock ended at each edge in a slope down to the floor: the spikes at the north corners,
+        # a pale slanted plane down the west and east sides)
         if k != "F":
             for r in range(5):
                 for s in range(5):
-                    if (x == 0 and s == 0) or (x == W - 1 and s == 4) or (y == H - 1 and r == 4):
+                    if (not FLAT_TOPS and ((x == 0 and s == 0) or (x == W - 1 and s == 4))) or (y == H - 1 and r == 4):
                         g[r * 5 + s] = near_floor(x + s / 4.0, y + r / 4.0) if edge_floor else 0
         cells[(x, y)] = [int(round(h)) for h in g]
     # two rock cells side by side meet at the same heights along their shared edge (the lower of the two): where
@@ -395,9 +428,12 @@ def main():
     ap.add_argument("--doors-flat", action="store_true", help="doorways in the rock's face as floor (before 12-03)")
     ap.add_argument("--edge-drop", action="store_true",
                     help="with --edge-floor, west/east edges a rock over the nearest floor (before 12-03)")
+    ap.add_argument("--flat-tops", action="store_true",
+                    help="the rock's tops flat at the nearest face's top, not smoothed (Change 11, Meteor Falls)")
     a = ap.parse_args()
-    global EDGE_DROP
+    global EDGE_DROP, FLAT_TOPS
     EDGE_DROP = a.edge_drop
+    FLAT_TOPS = a.flat_tops
     LL = json.load(open(os.path.join(ROOT, "data/layouts/layouts.json")))["layouts"]
     relief = vrf.parse(open(a.relief, "rb").read())
     for lid in a.layouts:
