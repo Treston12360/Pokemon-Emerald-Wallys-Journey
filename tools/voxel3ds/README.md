@@ -40,6 +40,17 @@ It stops and changes nothing when our patch no longer applies (exit 2) or a mode
 Not covered yet: relief.bin and the other voxel files (too many hand splices to take blind).
 First run 2026-12-13: their 24 new commits (9157075..8667c92) changed no model.
 
+**Ours or theirs: his pick (2026-12-14).** Brennan 2026-12-14 09:25: "If the Emerald 3DS changes a model I want to see
+ours and I want to see theirs so I can choose which looks better ... I want to look at their models and consider using
+them." Since then a changed map no longer goes into the game by itself: the sync OFFERS it (`e3ds_sync.json`
+"offered": the head, its fingerprint, whether we edited it by hand) and draws it both ways into `--previews DIR`
+(`LID_ours.png` - the generator as last synced with our patch; `LID_theirs.png` - their new generator), and the
+scheduled task puts the two side by side on a "Project QA - Change N" page with a choice per map. His pick is applied
+with `e3ds_sync.py --apply LID[,LID] --commit` (theirs: regenerated at the offered head, spliced, POST steps redone)
+or `--keep-ours LID[,LID] --commit` (the offer is dropped; it comes back only if they change it again). `--auto` is
+the old way (splice at once). For maps we edited by hand, "ours" in the generator's picture is without the hand
+edits (the raised curbs and so on); the page says so.
+
 ## Setup (what session 019khs4X used)
 1. Clone emerald-3ds; copy this repo's `data/ graphics/ include/ src/ tools/` next to its
    `3ds_port/` (so the scripts read OUR maps).

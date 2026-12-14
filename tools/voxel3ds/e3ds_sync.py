@@ -17,11 +17,22 @@ What one run does (a scheduled task runs it every day; it can be run by hand the
      that changed is spliced whole into pc_data/voxel/buildings.bin (splice_buildings.py --layout), then the
      hand steps that layout needs are done again (POST). A layout we edited by hand in ways a splice would undo
      (PROTECTED) is not spliced: it is listed for a look instead.
+  4b. Brennan 2026-12-14 09:25 ("If the Emerald 3DS changes a model I want to see ours and I want to see theirs so
+     I can choose which looks better ... I want to look at their models and consider using them"): by default no
+     changed layout goes into the game by itself any more. Each one is OFFERED: its picture from their new
+     generator (theirs) and from the generator as last synced, with our patch (ours), side by side in DIR
+     (--previews: LID_ours.png / LID_theirs.png), and recorded in e3ds_sync.json "offered" until he chooses.
+     Then: e3ds_sync.py --apply LID[,LID...] (his "use theirs": regenerates at the offered head, splices those
+     layouts, redoes their POST steps) or --keep-ours LID[,LID...] (his "keep ours": the offer is dropped). A
+     layout offered once is not offered again until it changes again upstream. --auto: the old way (splice every
+     changed layout that is not PROTECTED at once).
   5. Writes the new head, fingerprints and patch to e3ds_sync.json / wj_dev patch, logs the run in
      docs/qa/E3DS_SYNC_LOG.md, and prints what changed. With --commit it commits and pushes to the current branch.
      With --previews DIR it also renders each changed model from five angles (the generator's own preview) into DIR.
 
-usage: e3ds_sync.py [--work DIR] [--commit] [--previews DIR] [--force]
+usage: e3ds_sync.py [--work DIR] [--commit] [--previews DIR] [--force] [--auto]
+       e3ds_sync.py --apply LID[,LID...] [--commit]      (his pick: theirs)
+       e3ds_sync.py --keep-ours LID[,LID...] [--commit]  (his pick: ours)
   --work: where Emerald 3DS is cloned and built (default ~/e3ds-sync); --force: run even when the head is unchanged.
 Exit codes: 0 synced (something changed or not), 10 already up to date, 2 patch failed, 3 a model failed its check.
 """
@@ -114,12 +125,152 @@ def log(lines):
         fp.write('\n' + '\n'.join(lines) + '\n')
 
 
+def prepare_tree(clone, tree, rev, patch_text):
+    """A worktree of Emerald 3DS at REV with this repo's data linked in and our generator patch applied."""
+    if os.path.isdir(tree):
+        sh(['git', 'worktree', 'remove', '--force', tree], cwd=clone, check=False)
+        shutil.rmtree(tree, ignore_errors=True)
+    sh(['git', 'worktree', 'prune'], cwd=clone)
+    sh(['git', 'worktree', 'add', '-q', '--detach', tree, rev], cwd=clone)
+    for d in LINKS:
+        p = os.path.join(tree, d)
+        if os.path.lexists(p):
+            shutil.move(p, p + '_upstream')
+        os.symlink(os.path.join(REPO, d), p)
+    pf = os.path.join(tree, '..', os.path.basename(tree) + '.patch')
+    open(pf, 'w').write(patch_text)
+    return sh(['git', 'apply', '--3way', pf], cwd=tree, check=False).returncode == 0
+
+
+def tools_ready():
+    """tools the generator needs: gbagfx, the tile animations' 4bpp"""
+    gbagfx = os.path.join(REPO, 'tools', 'gbagfx', 'gbagfx')
+    if not os.path.exists(gbagfx):
+        sh(['make', '-C', os.path.join(REPO, 'tools', 'gbagfx')])
+    for root, _, files in os.walk(os.path.join(REPO, 'data', 'tilesets')):
+        if '/anim' not in root.replace(os.sep, '/'):
+            continue
+        for fn in files:
+            if fn.endswith('.png'):
+                png = os.path.join(root, fn)
+                out = png[:-4] + '.4bpp'
+                if not os.path.exists(out):
+                    subprocess.run([gbagfx, png, out], check=False)
+
+
+def town_picture(tree, layout_name, dest):
+    """the generator's own picture of a whole layout, models and all (its --town view), copied to DEST"""
+    port = os.path.join(tree, '3ds_port')
+    r = subprocess.run([sys.executable, 'scripts/gen_voxel_buildings.py', '--town', layout_name], cwd=port,
+                       text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    got = [l.split('town preview:', 1)[1].strip() for l in r.stdout.splitlines() if 'town preview:' in l]
+    if got:
+        shutil.copy(os.path.join(port, got[0]) if not os.path.isabs(got[0]) else got[0], dest)
+        return True
+    return False
+
+
+def splice_into_game(donor, lids, work):
+    """splice LIDS from DONOR into the game's buildings.bin, each layout's POST steps after it; the ones done"""
+    tmp = os.path.join(work, 'buildings_work.bin')
+    shutil.copy(BUILDINGS, tmp)
+    done = []
+    for lid in lids:
+        out = tmp + '.next'
+        r = sh([sys.executable, os.path.join(HERE, 'splice_buildings.py'), '--layout', tmp, donor, out, str(lid)],
+               check=False)
+        if r.returncode != 0:
+            continue
+        for script, args in POST.get(lid, []):
+            sh([sys.executable, os.path.join(HERE, script)] + [out if x == 'OUT' else x for x in args])
+        shutil.move(out, tmp)
+        done.append(lid)
+    if done:
+        shutil.copy(tmp, BUILDINGS)
+    return done
+
+
+def layout_names():
+    return {i + 1: e.get('id') for i, e in enumerate(json.load(open(os.path.join(
+        REPO, 'data', 'layouts', 'layouts.json')))['layouts'])}
+
+
+def commit(files, msg, a):
+    if a.commit:
+        sh(['git', 'add'] + files, cwd=REPO)
+        sh(['git', 'commit', '-q', '-m', msg + '\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'],
+           cwd=REPO, check=False)
+        sh(['git', 'push', '-q', 'origin', 'HEAD'], cwd=REPO, check=False)
+
+
+def choose(a, state):
+    """--apply / --keep-ours: Brennan's pick for offered layouts"""
+    offered = state.setdefault('offered', {})
+    names = layout_names()
+    lids = [int(x) for x in (a.apply or a.keep_ours).split(',') if x.strip()]
+    missing = [l for l in lids if str(l) not in offered]
+    if missing:
+        print('not offered (nothing to choose):', missing)
+    lids = [l for l in lids if str(l) in offered]
+    if not lids:
+        return 1
+    today = datetime.date.today()
+    if a.keep_ours:
+        for l in lids:
+            state['fingerprints'][str(l)] = offered.pop(str(l))['fingerprint']
+        json.dump(state, open(STATE, 'w'), indent=1, sort_keys=True)
+        lines = ['## %s - Brennan kept ours: %s' % (today, ', '.join('%d %s' % (l, names.get(l, '?')) for l in lids))]
+        log(lines)
+        commit([STATE, LOG], 'E3DS sync: kept our models for ' + ', '.join(names.get(l, str(l)) for l in lids), a)
+        print('\n'.join(lines))
+        return 0
+    # theirs: regenerate at the offered head (each offer records its head and the patch it was made with)
+    heads = {offered[str(l)]['head'] for l in lids}
+    clone = os.path.join(a.work, 'emerald-3ds')
+    os.makedirs(a.work, exist_ok=True)
+    if not os.path.isdir(os.path.join(clone, '.git')):
+        sh(['git', 'clone', '--filter=blob:none', '--no-checkout', UPSTREAM, clone])
+    sh(['git', 'fetch', '-q', 'origin', BRANCH], cwd=clone)
+    tools_ready()
+    applied = []
+    for head in sorted(heads):
+        group = [l for l in lids if offered[str(l)]['head'] == head]
+        tree = os.path.join(a.work, 'tree')
+        if not prepare_tree(clone, tree, head, open(PATCH).read()):
+            print('PATCH FAILED at', head, '- port the patch first')
+            return 2
+        donor = os.path.join(a.work, 'donor_%s.bin' % head[:10])
+        r = sh([sys.executable, 'scripts/gen_voxel_buildings.py', '--verify', '--output', donor],
+               cwd=os.path.join(tree, '3ds_port'), check=False)
+        if r.returncode != 0:
+            print('A MODEL FAILED ITS CHECK - nothing changed')
+            return 3
+        done = splice_into_game(donor, group, a.work)
+        for l in done:
+            state['fingerprints'][str(l)] = offered.pop(str(l))['fingerprint']
+        applied += done
+    json.dump(state, open(STATE, 'w'), indent=1, sort_keys=True)
+    lines = ['## %s - Brennan picked theirs: %s' % (today, ', '.join('%d %s' % (l, names.get(l, '?'))
+                                                                      for l in applied) or 'none spliced')]
+    left = [l for l in lids if l not in applied]
+    if left:
+        lines.append('- could not splice (still offered): %s' % ', '.join(map(str, left)))
+    log(lines)
+    commit([STATE, LOG] + ([BUILDINGS] if applied else []),
+           'E3DS sync: Emerald 3DS models taken for ' + ', '.join(names.get(l, str(l)) for l in applied), a)
+    print('\n'.join(lines))
+    return 0 if not left else 4
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--work', default=os.path.expanduser('~/e3ds-sync'))
     ap.add_argument('--commit', action='store_true')
     ap.add_argument('--previews', default=None)
     ap.add_argument('--force', action='store_true')
+    ap.add_argument('--auto', action='store_true', help='splice changed layouts at once (the old way), no offer')
+    ap.add_argument('--apply', default=None, help='LID[,LID...]: his pick "theirs" for offered layouts')
+    ap.add_argument('--keep-ours', default=None, help='LID[,LID...]: his pick "ours" for offered layouts')
     ap.add_argument('--baseline', default=None,
                     help='only record DONOR.bin\'s fingerprints and HEAD as synced (first set-up)')
     ap.add_argument('--head', default=None)
@@ -131,6 +282,8 @@ def main():
         json.dump(state, open(STATE, 'w'), indent=1, sort_keys=True)
         print('baseline recorded:', a.head, len(state['fingerprints']), 'layouts')
         return 0
+    if a.apply or a.keep_ours:
+        return choose(a, state)
 
     work = a.work
     clone = os.path.join(work, 'emerald-3ds')
@@ -149,36 +302,15 @@ def main():
 
     # 2. the worktree with our maps and our generator changes
     tree = os.path.join(work, 'tree')
-    if os.path.isdir(tree):
-        sh(['git', 'worktree', 'remove', '--force', tree], cwd=clone, check=False)
-        shutil.rmtree(tree, ignore_errors=True)
-    sh(['git', 'worktree', 'prune'], cwd=clone)
-    sh(['git', 'worktree', 'add', '-q', '--detach', tree, head], cwd=clone)
-    for d in LINKS:
-        p = os.path.join(tree, d)
-        if os.path.lexists(p):
-            shutil.move(p, p + '_upstream')
-        os.symlink(os.path.join(REPO, d), p)
-    r = sh(['git', 'apply', '--3way', PATCH], cwd=tree, check=False)
-    if r.returncode != 0:
+    old_patch = open(PATCH).read()
+    if not prepare_tree(clone, tree, head, old_patch):
         log(['## %s - %s..%s: STOPPED, our generator patch no longer applies' % (datetime.date.today(), old, head),
              'Their new commits:', '```', news, '```'])
         print('PATCH FAILED: port tools/voxel3ds/wj_dev_2026-12-13.patch to the new code by hand')
         return 2
 
-    # 3. tools the generator needs: gbagfx, the tile animations' 4bpp
-    gbagfx = os.path.join(REPO, 'tools', 'gbagfx', 'gbagfx')
-    if not os.path.exists(gbagfx):
-        sh(['make', '-C', os.path.join(REPO, 'tools', 'gbagfx')])
-    for root, _, files in os.walk(os.path.join(REPO, 'data', 'tilesets')):
-        if '/anim' not in root.replace(os.sep, '/'):
-            continue
-        for fn in files:
-            if fn.endswith('.png'):
-                png = os.path.join(root, fn)
-                out = png[:-4] + '.4bpp'
-                if not os.path.exists(out):
-                    subprocess.run([gbagfx, png, out], check=False)
+    # 3. the whole file from our maps, every model checked
+    tools_ready()
     donor = os.path.join(work, 'donor.bin')
     port = os.path.join(tree, '3ds_port')
     # (every model is checked; the checks' diagnostics go to 3ds_port/build/buildings)
@@ -193,67 +325,64 @@ def main():
     # 4. what changed, layout by layout
     now = fingerprints(donor)
     before = state.get('fingerprints', {})
-    changed = sorted((int(k) for k, v in now.items() if before.get(k) != v), key=int)
+    offered = state.setdefault('offered', {})
+    # (a layout already offered with these very models is not offered again)
+    changed = sorted(int(k) for k, v in now.items()
+                     if before.get(k) != v and offered.get(k, {}).get('fingerprint') != v)
     gone = sorted(int(k) for k in before if k not in now)
-    names = {i + 1: e.get('id') for i, e in enumerate(json.load(open(os.path.join(
-        REPO, 'data', 'layouts', 'layouts.json')))['layouts'])}
-    spliced, held = [], []
-    cur = BUILDINGS
-    tmp = os.path.join(work, 'buildings_work.bin')
-    shutil.copy(cur, tmp)
-    for lid in changed:
-        if lid in PROTECTED:
-            held.append(lid)
-            continue
-        out = tmp + '.next'
-        r = sh([sys.executable, os.path.join(HERE, 'splice_buildings.py'), '--layout', tmp, donor, out, str(lid)],
-               check=False)
-        if r.returncode != 0:
-            held.append(lid)
-            continue
-        for script, args in POST.get(lid, []):
-            sh([sys.executable, os.path.join(HERE, script)] + [out if x == 'OUT' else x for x in args])
-        shutil.move(out, tmp)
-        spliced.append(lid)
-    if spliced:
-        shutil.copy(tmp, BUILDINGS)
-    if a.previews and spliced:
-        # the generator's own picture of each updated map, models and all (its --town view), the first 6
+    names = layout_names()
+    spliced, held, offer = [], [], []
+    if a.auto:
+        spliced = splice_into_game(donor, [l for l in changed if l not in PROTECTED], work)
+        held = [l for l in changed if l not in spliced]
+    else:
+        offer = changed
+        for l in offer:
+            offered[str(l)] = {'head': head, 'fingerprint': now[str(l)], 'when': datetime.date.today().isoformat(),
+                               'hand_edited': PROTECTED.get(l)}
+    if a.previews and (spliced or offer):
         os.makedirs(a.previews, exist_ok=True)
-        for lid in spliced[:6]:
-            sh([sys.executable, 'scripts/gen_voxel_buildings.py', '--town', names[lid], '--preview', a.previews],
-               cwd=port, check=False)
+        show = (spliced or offer)[:8]
+        for lid in show:
+            town_picture(tree, names[lid], os.path.join(a.previews, '%d_theirs.png' % lid))
+        if offer and old:
+            # ours: the generator as last synced, with our patch as it was
+            otree = os.path.join(work, 'tree_ours')
+            if prepare_tree(clone, otree, old, old_patch):
+                for lid in show:
+                    town_picture(otree, names[lid], os.path.join(a.previews, '%d_ours.png' % lid))
 
     # 5. record
+    keep = set(held) | set(offer)
     state.update(upstream=UPSTREAM, branch=BRANCH, synced=head, when=datetime.date.today().isoformat(),
-                 fingerprints={k: (now[k] if int(k) not in held else before.get(k, now[k])) for k in now})
+                 fingerprints={k: (now[k] if int(k) not in keep else before.get(k, now[k])) for k in now})
     json.dump(state, open(STATE, 'w'), indent=1, sort_keys=True)
     # our changes as they now stand on their code (git apply --3way stages them: against HEAD)
     fresh = subprocess.run(['git', 'diff', 'HEAD', '--', '3ds_port/scripts'], cwd=tree, text=True,
                            stdout=subprocess.PIPE).stdout
     if fresh.strip():
         open(PATCH, 'w').write(fresh)
+    def nm(ls, why=None):
+        return ', '.join('%d %s%s' % (l, names.get(l, '?'), (' (%s)' % why(l)) if why and why(l) else '')
+                         for l in ls) or 'none'
     lines = ['## %s - Emerald 3DS %s..%s' % (datetime.date.today(), (old or '')[:10], head[:10]),
-             '- their commits: %d (%d touch the 3D generator)' % (len(news.splitlines()), len(gen_news.splitlines())),
-             '- models updated in the game: %s' % (', '.join('%d %s' % (l, names.get(l, '?')) for l in spliced)
-                                                   or 'none'),
-             '- changed upstream but held for a look (we edited them by hand): %s' % (
-                 ', '.join('%d %s (%s)' % (l, names.get(l, '?'), PROTECTED.get(l, 'splice failed')) for l in held)
-                 or 'none')]
+             '- their commits: %d (%d touch the 3D generator)' % (len(news.splitlines()), len(gen_news.splitlines()))]
+    if a.auto:
+        lines += ['- models updated in the game: %s' % nm(spliced),
+                  '- changed upstream but held for a look: %s' % nm(held, lambda l: PROTECTED.get(l, 'splice failed'))]
+    else:
+        lines += ['- changed upstream, offered to Brennan (ours | theirs; nothing in the game changed): %s'
+                  % nm(offer, lambda l: ('we edited it by hand: ' + PROTECTED[l]) if l in PROTECTED else '')]
     if gone:
         lines.append('- layouts with no models upstream any more (left as they are): %s' % ', '.join(map(str, gone)))
     if gen_news:
         lines += ['', '```', gen_news, '```']
     log(lines)
     print('\n'.join(lines))
-    if a.commit:
-        files = [STATE, PATCH, LOG] + ([BUILDINGS] if spliced else [])
-        sh(['git', 'add'] + files, cwd=REPO)
-        msg = 'E3DS sync: Emerald 3DS %s..%s - %s\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>' % (
-            (old or '')[:10], head[:10], ('models updated: ' + ', '.join(names.get(l, str(l)) for l in spliced))
-            if spliced else 'no model changes')
-        sh(['git', 'commit', '-q', '-m', msg], cwd=REPO, check=False)
-        sh(['git', 'push', '-q', 'origin', 'HEAD'], cwd=REPO, check=False)
+    commit([STATE, PATCH, LOG] + ([BUILDINGS] if spliced else []),
+           'E3DS sync: Emerald 3DS %s..%s - %s' % ((old or '')[:10], head[:10],
+                                                   ('models updated: ' + nm(spliced)) if spliced else
+                                                   ('offered: ' + nm(offer)) if offer else 'no model changes'), a)
     return 0
 
 
