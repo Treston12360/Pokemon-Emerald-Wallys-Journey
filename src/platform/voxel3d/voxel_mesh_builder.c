@@ -3391,6 +3391,30 @@ static void EmitRelief(VoxelBuilder *b, int x, int y, const int16_t *g, const in
     float u0, v0, u1, v1;
     const VoxelMapInstance *stairs = NULL;
 
+    {   /* (test aid WJPC_SKIP_RELIEF=Y[,Y...] or Y:ARTY: relief cells on world rows Y (drawn from art row ARTY) left
+         * out - found the second bridge under Meteor Falls' deck, Change 11) */
+        static int sOn = -1, sY, sA;
+        if (sOn < 0)
+        {
+            const char *e = getenv("WJPC_SKIP_RELIEF");
+            sOn = e != NULL;
+            sA = -9999;
+            if (e != NULL)
+                sscanf(e, "%d:%d", &sY, &sA);
+        }
+        if (sOn && y == sY && (sA == -9999 || artY == sA))
+            return;
+        if (sOn && sA == -9999)
+        {
+            char key[16];
+            snprintf(key, sizeof key, ",%d,", y);
+            char list[128];
+            snprintf(list, sizeof list, ",%s,", getenv("WJPC_SKIP_RELIEF"));
+            if (strstr(list, key) != NULL)
+                return;
+        }
+    }
+
     if (metatile >= 0 ? !MetatileUV(b, metatile, &u0, &v0, &u1, &v1)
                       : !VoxelMesh_TileUV(b, x, artY, &u0, &v0, &u1, &v1))
         return;
@@ -5259,21 +5283,52 @@ haveUV:
      * everything. Found by turning it off (WJPC_NO_SAFETY_FLOOR=1). */
     if (VoxelRelief_InNotch(inst, x, y))
         return;
+    float own = 1e9f;
+    int lowDir = 0;
     for (int d = 0; d < 5; ++d)
     {
         int nx = x + kDir[d][0], ny = y + kDir[d][1];
         const int16_t *g;
+        float m = 1e9f;
 
         if (VoxelWorld_GetInstanceAt(nx, ny) != inst)
             continue;
         g = VoxelRelief_Cell(inst, nx, ny);
         if (g == NULL)
+            m = 0.0f;
+        else
+            for (int i = 0; i < VOXEL_RELIEF_SIDE * VOXEL_RELIEF_SIDE; ++i)
+                m = fminf(m, g[i] / 16.0f);
+        if (d == 0)
+            own = m;
+        if (m < low)
         {
-            low = fminf(low, 0.0f);
-            continue;
+            low = m;
+            lowDir = d;
         }
-        for (int i = 0; i < VOXEL_RELIEF_SIDE * VOXEL_RELIEF_SIDE; ++i)
-            low = fminf(low, g[i] / 16.0f);
+    }
+    /* Project QA - Change 9 (Brennan, Meteor Falls 1F "doubled bridge", Route 120 "looks like doubled bridge"): the
+     * plate lies at the lowest level of the cell and its neighbours, a pixel under it. Under a cell standing wholly
+     * over that level - a bridge's deck, a level over the water beside it - it was the cell's own drawing laid on the
+     * water: a whole second bridge a level down, its north row of log ends showing behind the deck's. There the plate
+     * wears the drawing of the low neighbour it lies at (the water), as it would if it showed. (Found by turning the
+     * plate off, WJPC_NO_SAFETY_FLOOR=1.) WJPC_SAFETY_FLOOR_OWN_ART=1: its own drawing, as before. */
+    static int sOwnArt = -1;
+    if (sOwnArt < 0)
+        sOwnArt = getenv("WJPC_SAFETY_FLOOR_OWN_ART") != NULL;
+    if (!sOwnArt && lowDir != 0 && own >= low + 1.0f / 16.0f)
+    {
+        float nu0, nv0, nu1, nv1;
+
+        /* (over water - the bridges: none at all; the water is drawn there, and the shore's drawing on the plate
+         * was a thin dark line across Route 120's water by the deck) */
+        if (VoxelMesh_Classify(x + kDir[lowDir][0], y + kDir[lowDir][1]) == VOXEL_SHAPE_WATER)
+            return;
+
+        if (VoxelMesh_TileUV(b, x + kDir[lowDir][0], y + kDir[lowDir][1], &nu0, &nv0, &nu1, &nv1))
+        {
+            u0 = nu0; v0 = nv0; u1 = nu1; v1 = nv1;
+        }
     }
     /* (5/512 tile lower again: the ground's levels are whole 1/16ths and EmitGroundRunOn's floors 2 or 2 1/8 pixels
      * under them - 1/64 more landed on those (Route 111 still had 261 doubled cells); a 5/512 step never can,
