@@ -246,6 +246,7 @@ static GLint sUniLamp; // POL-26b: night lamps
 #define GLOW_UNIT 1 // texture unit of a building page's window mask
 static float sTintMul[3] = {1, 1, 1}, sTintAdd[3]; // POL-26b: this frame's time-of-day colour (world)
 static GLint sUniMode, sUniAlphaMin, sUniMvp, sUniOrigin, sUniTex, sUniFade, sUniFog, sUniFogColor, sUniCam;
+static GLint sUniWallFloor;
 static GLint sUniChunky, sUniAtlasTexel, sUniTime, sUniGamma, sUniSunDir, sUniSunLight, sUniSkyTint, sUniSh, sUniSat, sUniExposure;
 
 static const char *sVertexSrc =
@@ -288,6 +289,7 @@ static const char *sFragmentSrc =
     "uniform vec3 sunDir;\n"     // towards the sun
     "uniform vec3 sunLight;\n"   // colour x intensity / pi
     "uniform vec3 skyTint;\n"    // sky light colour x intensity
+    "uniform float wallFloor;\n" // (Change 11: a wall gets at least this much of flat ground's light there - WJPC_WALL_FLOOR)
     "uniform vec3 sh[9];\n"      // sky light cubemap irradiance / pi, order-2 SH, our axes (x east, y up, z south)
     "uniform float saturation;\n"
     "uniform float exposure;\n"
@@ -368,7 +370,12 @@ static const char *sFragmentSrc =
     // from it took only the blue sky light and came out grey-green against the warm floor
     "    if (flatLight > 0.5 || vFlat > 0.5) n = vec3(0.0, 1.0, 0.0);\n"
     "    vec3 albedo = toLinear(c.rgb);\n"
-    "    vec3 light = sunLight * max(dot(n, sunDir), 0.0) * vShade * clouds(vWorld) + skyTint * max(skyIrr(n), 0.0);\n"
+    "    float cl = clouds(vWorld);\n"
+    "    vec3 light = sunLight * max(dot(n, sunDir), 0.0) * vShade * cl + skyTint * max(skyIrr(n), 0.0);\n"
+    // Project QA (Change 9: Ever Grande's west cliff "discolored", Route 128's dark wall, Mauville's "black triangle"):
+    // a face turned from the sun had the sky's blue alone - warm rock read near black. It keeps at least wallFloor of
+    // the light flat ground has at that spot (its baked shade counted at half at least: the walls turned away bake near 0).
+    "    if (wallFloor > 0.0 && abs(n.y) < 0.7) light = max(light, wallFloor * (sunLight * max(sunDir.y, 0.0) * max(vShade, 0.5) * cl + skyTint * max(skyIrr(vec3(0.0, 1.0, 0.0)), 0.0)));\n"
     "    rgb = albedo * light;\n"
     "    if (glowStrength > 0.0) rgb = mix(rgb, glowLin, texture2D(glowTex, vUv).r * glowStrength);\n"
     "    if (gammaLight > 1.5 && gammaLight < 2.5) { gl_FragColor = vec4(vec3(vShade) * 0.1, 1.0); return; }\n"
@@ -425,6 +432,13 @@ static void GammaLightUniforms(void)
     wj_glUniform3f(sUniSunDir, 0.1747f, 0.6428f, 0.7459f);
     wj_glUniform3f(sUniSunLight, 0.788f * sunI, 0.738f * sunI, 0.700f * sunI);
     wj_glUniform3f(sUniSkyTint, 1.0f * skyI, 0.701f * skyI, 0.271f * skyI);
+    {
+        /* Project QA - Change 9 (dark walls): WJPC_WALL_FLOOR=F sets the share (default 0.6; 0 = as before) */
+        static float sFloor = -1.0f;
+        if (sFloor < 0.0f)
+            sFloor = getenv("WJPC_WALL_FLOOR") != NULL ? (float)atof(getenv("WJPC_WALL_FLOOR")) : 0.6f;
+        wj_glUniform1f(sUniWallFloor, sFloor);
+    }
     wj_glUniform3fv(sUniSh, 9, &sGammaSh[0][0]);
     wj_glUniform1f(sUniSat, 1.25f); /* camera colour saturation */
     wj_glUniform1f(sUniTime, (float)sFrame / 60.0f);
@@ -532,6 +546,7 @@ static bool MakeProgram(void)
     sUniSunDir = wj_glGetUniformLocation(sProgram, "sunDir");
     sUniSunLight = wj_glGetUniformLocation(sProgram, "sunLight");
     sUniSkyTint = wj_glGetUniformLocation(sProgram, "skyTint");
+    sUniWallFloor = wj_glGetUniformLocation(sProgram, "wallFloor");
     sUniSh = wj_glGetUniformLocation(sProgram, "sh");
     sUniSat = wj_glGetUniformLocation(sProgram, "saturation");
     sUniExposure = wj_glGetUniformLocation(sProgram, "exposure");
