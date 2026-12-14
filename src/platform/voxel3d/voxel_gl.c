@@ -235,6 +235,7 @@ static void UploadTiledRows(GLuint tex, const uint16_t *tiled, unsigned w, unsig
 // ---------------------------------------------------------------------------
 // Shader: texture x the vertex's shade, alpha tested; a palette fade and distance haze on top.
 
+static void DrawSpace(int w, int h, float yaw); /* (Change 11: Sky Pillar's top in space) */
 static GLuint sProgram;
 static GLint sUniUnfade; // POL-16
 static GLint sUniTintMul, sUniTintAdd, sUniHazeMul; // POL-26b
@@ -4287,6 +4288,8 @@ static bool DrawWorld(unsigned colorTexture, int w, int h, SavedGl *savedP, Worl
         wj_glClearColor(r, g, b, 1.0f);
     }
     wj_glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+    if (VoxelMesh_SkyPillarSpace(inst0) && !(gVoxelFxOff & VOXEL_FX_GAPS) && !sBattleMode)
+        DrawSpace(w, h, 0.0f);   /* (Change 11: Sky Pillar's top in space) */
     wj_glEnable(GL_DEPTH_TEST);
     wj_glDepthFunc(GL_LEQUAL);
     wj_glDisable(GL_BLEND);
@@ -4494,7 +4497,7 @@ static bool DrawWorld(unsigned colorTexture, int w, int h, SavedGl *savedP, Worl
                    0.95f * sTintMul[2] + sTintAdd[2]); // POL-26b: the sky's colour at this time of day
     GammaLightUniforms();
     // Gamma's cloud shadows are its sun's light function: none where the sun does not reach (indoors, caves)
-    wj_glUniform1f(wj_glGetUniformLocation(sProgram, "cloudsOn"), inst0->indoor || inst0->underground || getenv("WJPC_3D_NOCLOUDS") != NULL || gVoxelQaStill || (gVoxelFxOff & VOXEL_FX_CLOUDS) ? 0.0f : 1.0f);   /* WJPC_3D_NOCLOUDS: test aid */
+    wj_glUniform1f(wj_glGetUniformLocation(sProgram, "cloudsOn"), inst0->indoor || inst0->underground || VoxelMesh_SkyPillarSpace(inst0) /* (Change 11: no clouds in space) */ || getenv("WJPC_3D_NOCLOUDS") != NULL || gVoxelQaStill || (gVoxelFxOff & VOXEL_FX_CLOUDS) ? 0.0f : 1.0f);   /* WJPC_3D_NOCLOUDS: test aid */
     {
         int sx, sy;
         VoxelWorld_SteadyOrigin(&sx, &sy);
@@ -4916,6 +4919,102 @@ void Voxel3D_SetDrawSpan(unsigned frames)
 {
     sDrawSpan = frames < 1 ? 1 : frames > 24 ? 24 : frames;
     VoxelEntities_SetDrawSpan(sDrawSpan);
+}
+
+/*
+ * Project QA Change 11 (Brennan 2026-12-14, Change 9 part 4, Sky Pillar's top: "make the background black with stars
+ * and galaxies and nebulas around."): on the tower's top (VoxelMesh_SkyPillarSpace - its clouds and the belt are not
+ * drawn) the backdrop is space, drawn before the world: black, three layers of stars (a few bright ones with a soft
+ * glow, many faint), two nebulas (violet-blue and teal-rose clouds of layered noise), a pale band of the galaxy across
+ * them and two small far galaxies (tilted, softly lit cores). It turns with the camera's yaw (a slow pan) so it reads as
+ * far away. WJPC_SKY_PILLAR_CLOUDS=1: the clouds and the sky colour, as before.
+ */
+static GLuint sSpaceProg, sSpaceVbo;
+static GLint sSpaceRes, sSpacePan, sSpaceLin;
+
+static const char *sSpaceFs =
+    "#version 120\n"
+    "uniform vec2 res;\n"
+    "uniform float pan, lin;\n"
+    "float h(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }\n"
+    "float n(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);\n"
+    "  return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); }\n"
+    "float fbm(vec2 p) { float v = 0.0, a = 0.5; for (int k = 0; k < 6; k++) { v += a * n(p); p = p * 2.03 + 17.0; a *= 0.5; } return v; }\n"
+    "float stars(vec2 p, float cell, float keep, float size) {\n"
+    "  vec2 c = floor(p / cell), f = fract(p / cell) - 0.5; float r = h(c);\n"
+    "  if (r > keep) return 0.0;\n"
+    "  vec2 o = vec2(h(c + 3.1), h(c + 7.7)) - 0.5; float d = length((f - o * 0.7) * cell);\n"
+    "  return smoothstep(size, 0.0, d) * (0.4 + 0.6 * h(c + 1.9)); }\n"
+    "vec3 galaxy(vec2 p, vec2 at, float ang, float sz, vec3 col) {\n"
+    "  vec2 d = p - at; float c = cos(ang), s = sin(ang); d = vec2(c * d.x - s * d.y, s * d.x + c * d.y); d.y *= 3.0;\n"
+    "  float r = length(d) / sz; float arm = 0.5 + 0.5 * sin(atan(d.y, d.x) * 2.0 + r * 9.0);\n"
+    "  return col * (exp(-r * r * 9.0) * 1.6 + exp(-r * 3.0) * 0.35 * arm); }\n"
+    "void main() {\n"
+    "  vec2 p = gl_FragCoord.xy / res.y * 600.0; p.x += pan;\n"
+    "  vec2 q = p / 600.0;\n"
+    "  vec3 col = vec3(0.004, 0.005, 0.012);\n"
+    "  float neb1 = fbm(q * 2.2 + vec2(3.0, 1.0)); float neb2 = fbm(q * 3.1 + vec2(-5.0, 7.0));\n"
+    "  col += vec3(0.30, 0.12, 0.45) * pow(smoothstep(0.45, 0.95, neb1), 2.0) * 0.55;\n"
+    "  col += vec3(0.05, 0.25, 0.32) * pow(smoothstep(0.50, 0.95, neb2), 2.0) * 0.45;\n"
+    "  col += vec3(0.40, 0.10, 0.18) * pow(smoothstep(0.62, 0.98, fbm(q * 4.0 + 11.0)), 3.0) * 0.5;\n"
+    "  float band = exp(-pow((q.y - 0.55 - 0.25 * sin(q.x * 0.9)) * 3.2, 2.0));\n"
+    "  col += vec3(0.20, 0.20, 0.26) * band * (0.35 + 0.65 * fbm(q * 9.0)) * 0.55;\n"
+    "  col += galaxy(q, vec2(0.45, 0.78), 0.5, 0.09, vec3(0.75, 0.65, 1.0));\n"
+    "  col += galaxy(q, vec2(1.55, 0.30), -0.8, 0.06, vec3(1.0, 0.75, 0.60));\n"
+    "  float s1 = stars(p, 7.0, 0.20 + band * 0.25, 0.9);\n"
+    "  float s2 = stars(p + 101.0, 23.0, 0.16, 1.6);\n"
+    "  float s3 = stars(p + 57.0, 61.0, 0.18, 2.6);\n"
+    "  float glow = 0.0; { vec2 c = floor((p + 57.0) / 61.0); if (h(c) < 0.06) { vec2 o = vec2(h(c + 3.1), h(c + 7.7)) - 0.5;\n"
+    "    float d = length(((fract((p + 57.0) / 61.0) - 0.5) - o * 0.7) * 61.0); glow = exp(-d * 0.35) * 0.6; } }\n"
+    "  vec3 tint = mix(vec3(0.75, 0.85, 1.0), vec3(1.0, 0.85, 0.7), h(floor(p / 23.0)));\n"
+    "  col += tint * (s1 * 0.55 + s2 * 0.9 + s3 * 1.3 + glow);\n"
+    "  col = lin > 0.0 ? col * col / lin * 1.6 : col;\n"
+    "  gl_FragColor = vec4(col, 1.0);\n"
+    "}\n";
+
+static void DrawSpace(int w, int h, float yaw)
+{
+    static const float quad[8] = {-1, -1, 1, -1, -1, 1, 1, 1};
+    if (sSpaceProg == 0)
+    {
+        static const char *vsrc = "#version 120\nattribute vec2 p;\nvoid main() { gl_Position = vec4(p, 0.0, 1.0); }\n";
+        GLuint vs = Compile(GL_VERTEX_SHADER, vsrc), fs = Compile(GL_FRAGMENT_SHADER, sSpaceFs);
+        GLint ok = 0;
+        if (vs == 0 || fs == 0)
+            return;
+        sSpaceProg = wj_glCreateProgram();
+        wj_glAttachShader(sSpaceProg, vs);
+        wj_glAttachShader(sSpaceProg, fs);
+        wj_glBindAttribLocation(sSpaceProg, 0, "p");
+        wj_glLinkProgram(sSpaceProg);
+        wj_glGetProgramiv(sSpaceProg, GL_LINK_STATUS, &ok);
+        if (!ok)
+        {
+            char log[1024];
+            wj_glGetProgramInfoLog(sSpaceProg, sizeof(log), NULL, log);
+            Voxel3D_Log("[3D] space link: %s", log);
+            sSpaceProg = 0;
+            return;
+        }
+        sSpaceRes = wj_glGetUniformLocation(sSpaceProg, "res");
+        sSpacePan = wj_glGetUniformLocation(sSpaceProg, "pan");
+        sSpaceLin = wj_glGetUniformLocation(sSpaceProg, "lin");
+        wj_glGenBuffers(1, &sSpaceVbo);
+        wj_glBindBuffer(GL_ARRAY_BUFFER, sSpaceVbo);
+        wj_glBufferData(GL_ARRAY_BUFFER, sizeof(quad), quad, GL_STATIC_DRAW);
+    }
+    wj_glDisable(GL_DEPTH_TEST);
+    wj_glDisable(GL_BLEND);
+    wj_glUseProgram(sSpaceProg);
+    wj_glUniform2f(sSpaceRes, (float)w, (float)h);
+    wj_glUniform1f(sSpacePan, yaw * 600.0f / 3.14159f);
+    wj_glUniform1f(sSpaceLin, gVoxelGammaLight ? sExposure : 0.0f);
+    wj_glBindBuffer(GL_ARRAY_BUFFER, sSpaceVbo);
+    wj_glDisableVertexAttribArray(1);
+    wj_glDisableVertexAttribArray(2);
+    wj_glEnableVertexAttribArray(0);
+    wj_glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, 0, NULL);
+    wj_glDrawArrays(GL_TRIANGLE_STRIP, 0, 4);
 }
 
 bool Voxel3D_Render(unsigned colorTexture, int w, int h)

@@ -1747,8 +1747,8 @@ void VoxelTree_EmitBorder(VoxelBuilder *builder, int x0, int y0, int x1, int y1)
 {
     const VoxelMapInstance *current = VoxelWorld_Instance(0);
 
-    if (getenv("WJPC_DEBUG_NO_BELT_TREES") != NULL)
-        return;
+    if (getenv("WJPC_DEBUG_NO_BELT_TREES") != NULL || VoxelMesh_SkyPillarSpace(current))
+        return;   /* (Change 11: nothing past Sky Pillar's top - space) */
     for (int y = y0; y < y1; ++y)
         for (int x = x0; x < x1; ++x)
         {

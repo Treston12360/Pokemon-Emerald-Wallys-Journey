@@ -5924,35 +5924,59 @@ static void EmitCraterRim(VoxelBuilder *b, const VoxelMapInstance *inst, int x, 
     b->shift = 0.0f;
 }
 
+/* Project QA Change 11 (Brennan 2026-12-14, Change 9 part 4, Sky Pillar's top: "make the background black with stars
+ * and galaxies and nebulas around."): the cloud tiles round the tower's top (Pacifidlog 0x2C1) and the belt past the
+ * map are not drawn - the space backdrop (voxel_gl.c DrawSpace) shows round it. WJPC_SKY_PILLAR_CLOUDS=1: as before. */
+bool VoxelMesh_SkyPillarSpace(const VoxelMapInstance *inst)
+{
+    static int sOld = -1;
+    if (sOld < 0)
+        sOld = getenv("WJPC_SKY_PILLAR_CLOUDS") != NULL;
+    return !sOld && inst != NULL && (inst->layoutId == 331 || inst->layoutId == 438);
+}
+
 void VoxelMesh_EmitGroundRow(VoxelBuilder *builder, const VoxelMapInstance *inst,
                              int x0, int x1, int y)
 {
+    const bool space = VoxelMesh_SkyPillarSpace(inst);   /* (Change 11: Sky Pillar's clouds not drawn) */
     for (int x = x0; x < x1; ++x)
+        if (!(space && VoxelWorld_GetMetatileId(x, y) == 0x2C1))
         EmitRailCell(builder, inst, x, y);
     for (int x = x0; x < x1; ++x)
+        if (!(space && VoxelWorld_GetMetatileId(x, y) == 0x2C1))
         EmitCableCell(builder, inst, x, y);
     for (int x = x0; x < x1; ++x)
+        if (!(space && VoxelWorld_GetMetatileId(x, y) == 0x2C1))
         EmitCraterRim(builder, inst, x, y);
     for (int x = x0; x < x1; ++x)
+        if (!(space && VoxelWorld_GetMetatileId(x, y) == 0x2C1))
         EmitSafetyFloor(builder, inst, x, y);
     for (int x = x0; x < x1; ++x)
+        if (!(space && VoxelWorld_GetMetatileId(x, y) == 0x2C1))
         if ((x == inst->originX || x == inst->originX + inst->width - 1
           || y == inst->originY || y == inst->originY + inst->height - 1) && !SPRockCell(inst, x, y))
             EmitSeamSkirt(builder, inst, x, y);
     for (int x = x0; x < x1; ++x)
+        if (!(space && VoxelWorld_GetMetatileId(x, y) == 0x2C1))
         EmitFlightSides(builder, inst, x, y);
     for (int x = x0; x < x1; ++x)
+        if (!(space && VoxelWorld_GetMetatileId(x, y) == 0x2C1))
         EmitWalkwayRail(builder, inst, x, y);
     for (int x = x0; x < x1; ++x)
+        if (!(space && VoxelWorld_GetMetatileId(x, y) == 0x2C1))
         EmitFeeder(builder, inst, x, y);
     for (int x = x0; x < x1; ++x)
+        if (!(space && VoxelWorld_GetMetatileId(x, y) == 0x2C1))
         EmitR115East(builder, inst, x, y);
     for (int x = x0; x < x1; ++x)
+        if (!(space && VoxelWorld_GetMetatileId(x, y) == 0x2C1))
         EmitSkyPillarRock(builder, inst, x, y);
     for (int x = x0; x < x1; ++x)
     {
         VoxelVisualShape shape = VoxelMesh_Classify(x, y);
 
+        if (VoxelMesh_SkyPillarSpace(inst) && VoxelWorld_GetMetatileId(x, y) == 0x2C1)
+            continue;   /* (Change 11: Sky Pillar's clouds - space shows round its top) */
         /* The tree pass supplies both the trunk's ground and its crown; a
          * step it stands on is drawn here. A trunk in water leaves the
          * water to this pass (VoxelTree_LaysGround). */
@@ -10511,6 +10535,8 @@ void VoxelMesh_EmitBorder(VoxelBuilder *builder, int x0, int y0, int x1, int y1)
      * the doorway. The 2D game shows black there, and so does the clear. */
     if (VoxelWorld_Instance(0) != NULL && VoxelWorld_Instance(0)->indoor)
         return;
+    if (VoxelMesh_SkyPillarSpace(VoxelWorld_Instance(0)))
+        return;   /* (Change 11: no clouds past Sky Pillar's top - space) */
     /* A belt laid as the drawing (above): each cell stands `drawn` courses,
      * that many rows south. Its cells are the window's; their blocks may
      * stand past it. */

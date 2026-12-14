@@ -225,4 +225,6 @@ void VoxelMesh_SetBorderFollowsEdge(bool on);
 
 int VoxelMesh_CableArtPlain(int metatile); /* the cable car: the plain rock under its drawn line (Lavaridge set) */
 
+bool VoxelMesh_SkyPillarSpace(const VoxelMapInstance *inst); /* Change 11: Sky Pillar's top in space */
+
 #endif
