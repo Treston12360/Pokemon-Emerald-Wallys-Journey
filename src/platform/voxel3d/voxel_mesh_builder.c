@@ -4151,6 +4151,35 @@ static void EmitSeamSkirt(VoxelBuilder *b, const VoxelMapInstance *inst, int x, 
                 if (face < 0 && !sOwn && ring->primaryTileset == inst->primaryTileset
                  && ring->secondaryTileset == inst->secondaryTileset)
                     face = VoxelRelief_FaceTile(ring);
+                /* Project QA - Change 9 (Brennan, Route 114 north: "rock right here needs fixed" - an olive wedge on the
+                 * brick cliff's top by the wood past the edge): the wall was the map's own face (Route 114's olive rock,
+                 * 0x265) whatever rock the cliffs at that point are (the brick, 0x269). Over a wood of the belt, where the
+                 * map's face is its own tileset's (0x200 up; the General cliff's edges keep it), it takes the face of the
+                 * nearest cliff in from the edge - a relief cell's wall, else the first sloped cell's own drawing, within
+                 * 6 cells - the rock it is the back of. WJPC_EDGE_WOOD_FACE_MAP=1: the map's face, as before. */
+                if (!sOwn && face >= 0x200 && BeltIsTree(nx, ny) && getenv("WJPC_EDGE_WOOD_FACE_MAP") == NULL)
+                    for (int r = 0; r < 6; ++r)
+                    {
+                        int cx = x - kDir[d][0] * r, cy = y - kDir[d][1] * r, cg, cw = -1;
+                        float cf, wu0, wv0, wu1, wv1;
+                        unsigned cs;
+
+                        if (VoxelWorld_GetInstanceAt(cx, cy) != inst || VoxelRelief_Cell(inst, cx, cy) == NULL)
+                            continue;
+                        /* its wall, or the cliff cell's own drawing (Route 114's brick faces have no wall record) */
+                        if (!(VoxelRelief_Cut(inst, cx, cy, &cf, &cg, &cw, &cs) != -1 && cw >= 0 && cw < VOXEL_RELIEF_NO_FACE
+                              && !(cs & (VOXEL_RELIEF_FACE_TOP | VOXEL_RELIEF_CANOPY))))
+                            cw = VoxelRelief_IsSlope(VoxelRelief_Cell(inst, cx, cy))
+                               && VoxelTree_Part(inst->secondaryTileset, VoxelWorld_GetMetatileId(cx, cy)) < 0
+                               ? VoxelWorld_GetMetatileId(cx, cy) : -1;
+                        if (cw >= 0 && MetatileUV(b, cw, &wu0, &wv0, &wu1, &wv1))
+                        {
+                            if (getenv("WJPC_EDGE_DUMP") != NULL)
+                                fprintf(stderr, "EDGEWOODFACE %d %d d%d face %03x -> %03x (cell %d,%d)\n", x, y, d, face, cw, cx, cy);
+                            face = cw;
+                            break;
+                        }
+                    }
                 uv = face >= 0 && MetatileUV(b, face, &u0, &v0, &u1, &v1);
                 if (getenv("WJPC_EDGE_DUMP") != NULL)
                     fprintf(stderr, "EDGEWALL %d %d d%d foot %.2f..%.2f footZ %.2f lowest %.2f belt %.2f beltZ %.2f level %.2f shift %.2f instFace %d ringFace %d tiles %d/%d vs %d/%d uv %d\n",
