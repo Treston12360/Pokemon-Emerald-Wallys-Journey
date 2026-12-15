@@ -1137,10 +1137,29 @@ static bool EmitCaveStairs(VoxelBuilder *b, const VoxelMapInstance *inst, int x,
                            const int16_t *s, float u0, float v0, float u1, float v1)
 {
     const int n5 = VOXEL_RELIEF_SIDE;
-    float hn = g[2] / 16.0f, hs = g[(n5 - 1) * n5 + 2] / 16.0f;
-    float zn = y + s[2] / 16.0f, zs = y + 1.0f + s[(n5 - 1) * n5 + 2] / 16.0f;
+    /* Project QA Change 13 (Brennan, Change 12 ShoalCave_LowTideEntranceRoom_00 #1 "should be one stairs not 2
+     * stacked onto another", ShoalCave_LowTideInnerRoom_04, ArtisanCave_B1F_06 #1 "doubles stairs ... should be one
+     * staircase"): a flight two cells long (two stair tiles, one above the other) was two flights, each from its own
+     * cell's top to its foot and each run on to the same half tile past its cell - the lower one stood under the upper
+     * one. The cells of a column of stair tiles are one flight now: from the top cell's top to the bottom cell's foot,
+     * each cell laying its share of the steps. WJPC_CAVE_STAIRS_PER_CELL=1: as before. */
+    static int sPerCell = -1;
+    const VoxelMapInstance *other;
+    int top = y, bot = y;
+    if (sPerCell < 0)
+        sPerCell = getenv("WJPC_CAVE_STAIRS_PER_CELL") != NULL;
+    while (!sPerCell && top > inst->originY && CaveStairCell(x, top - 1, &other) && other == inst
+           && VoxelRelief_Cell(inst, x, top - 1) != NULL)
+        --top;
+    while (!sPerCell && bot < inst->originY + inst->height - 1 && CaveStairCell(x, bot + 1, &other) && other == inst
+           && VoxelRelief_Cell(inst, x, bot + 1) != NULL)
+        ++bot;
+    const int16_t *gt = top == y ? g : VoxelRelief_Cell(inst, x, top), *st = top == y ? s : VoxelRelief_Depth(inst, x, top);
+    const int16_t *gb = bot == y ? g : VoxelRelief_Cell(inst, x, bot), *sb = bot == y ? s : VoxelRelief_Depth(inst, x, bot);
+    float hn = gt[2] / 16.0f, hs = gb[(n5 - 1) * n5 + 2] / 16.0f;
+    float zn = top + st[2] / 16.0f, zs = bot + 1.0f + sb[(n5 - 1) * n5 + 2] / 16.0f;
     float rise = hn - hs, run, q0, q1;
-    int steps;
+    int steps, k0, k1;
     bool lighting = b->lighting;
 
     if (rise < 2.0f / 16.0f)
@@ -1149,7 +1168,7 @@ static bool EmitCaveStairs(VoxelBuilder *b, const VoxelMapInstance *inst, int x,
     /* steeper than the path: on over the floor at its foot, if there is floor there */
     if (run < rise * 0.5f)
     {
-        const int16_t *below = VoxelRelief_Cell(inst, x, y + 1);
+        const int16_t *below = VoxelRelief_Cell(inst, x, bot + 1);
         float fb = below != NULL ? below[2] / 16.0f : 0.0f;
 
         if (fabsf(fb - hs) < 1.0f / 16.0f)
@@ -1160,10 +1179,13 @@ static bool EmitCaveStairs(VoxelBuilder *b, const VoxelMapInstance *inst, int x,
     zs = zn + run;
     steps = (int)lroundf(rise * 4.0f);
     steps = steps < 1 ? 1 : steps;
+    /* (this cell's share of the flight's steps) */
+    k0 = steps * (y - top) / (bot - top + 1);
+    k1 = steps * (y - top + 1) / (bot - top + 1);
     q0 = zn - hn;
     q1 = zs - hs;
     b->lighting = false;  /* (their own shades: a cave has no sun) */
-    for (int k = 0; k < steps; ++k)
+    for (int k = k0; k < k1; ++k)
     {
         float ht = hn - rise * k / steps, hb = hn - rise * (k + 1) / steps;
         float za = zn + run * k / steps, zb = zn + run * (k + 1) / steps;
