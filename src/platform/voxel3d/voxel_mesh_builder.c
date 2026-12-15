@@ -319,7 +319,6 @@ static const struct { const void *secondary; uint16_t from, to; } kSeaStripTwins
     { NULL, 0x17B, 0x069 }, { NULL, 0x173, 0x069 }, { NULL, 0x191, 0x069 },
     { &gTileset_Mossdeep, 0x33C, 0x069 }, { &gTileset_Mossdeep, 0x2AC, 0x2A9 }, { &gTileset_Mossdeep, 0x339, 0x2A9 },
     { &gTileset_Mossdeep, 0x2F3, 0x2FB }, { &gTileset_Mauville, 0x26C, 0x2A7 }, { &gTileset_Mauville, 0x2F2, 0x344 },
-    { &gTileset_Fortree, 0x210, 0x211 },
 };
 int VoxelMesh_SeaStripTwin(const VoxelMapInstance *inst, int metatile)
 {
@@ -3082,6 +3081,128 @@ static void EmitHillFloor(VoxelBuilder *b, const VoxelMapInstance *inst, int x, 
  * Each stands as a low wall: the rail's half of the cell raised RAIL_H (8 px), its top the drawing (each point the
  * drawing's pixel at its screen key, as the museum's boxes), its sides and, at a run's south end, its front.
  * WJPC_WALKWAY_RAIL_FLAT=1: as before; WJPC_WALKWAY_RAIL_H=px. */
+/* Project QA Change 13 (Brennan 2026-12-14, Change 12 q5 pick A: Route 120's log bridge "real round logs side by side
+ * with rope rails and short posts at each end"): every log bridge of the Fortree tiles (Routes 119, 120, 123 - the
+ * deck's two rows, 0x2F5/0x297/0x296/0x30C/0x2EF over 0x29F/0x29E/0x314/0x2F7) - each 8 px log drawn there stands as
+ * a log in the round: an octagonal half-cylinder lying north-south across the deck, its axis at the deck, its drawing
+ * the drawn log's. At the bridge's ends, a short post at each side (dark wood, 10 px), and between them along both
+ * edges a rope at 7 px, sagging 2 px at the middle. WJPC_LOG_BRIDGE_FLAT=1: the drawn deck alone, as before. */
+extern const struct Tileset gTileset_Fortree;
+/* (the deck's metatiles, found by their drawing - the drawn logs - in Routes 119 and 120: tools/voxel3ds note in the
+ * commit) */
+static bool LogBridgeTop(int m)
+{
+    return (m >= 0x210 && m <= 0x217) || m == 0x285 || m == 0x286 || m == 0x287 || m == 0x295 || m == 0x296
+        || m == 0x297 || m == 0x2EF || m == 0x2F5 || m == 0x2FB || m == 0x2FC || m == 0x2FE || m == 0x30B || m == 0x30C;
+}
+static bool LogBridgeBottom(int m)
+{
+    return (m >= 0x218 && m <= 0x21F) || m == 0x28D || m == 0x28E || m == 0x28F || m == 0x29D || m == 0x29E
+        || m == 0x29F || m == 0x2F7 || m == 0x303 || m == 0x304 || m == 0x306 || m == 0x313 || m == 0x314;
+}
+
+static void SolidBoxWorld(VoxelBuilder *b, float x0, float x1, float y0, float y1, float z0, float z1, VoxelSolidColor c)
+{
+    float u0, v0, u1, v1;
+    VoxelAtlas_SolidUV(c, &u0, &v0, &u1, &v1);
+    const float u = (u0 + u1) * 0.5f, v = (v0 + v1) * 0.5f;
+    /* top, south, west, east, north */
+    VoxelBuilder_Quad(b, &(VoxelVertex){x0, y1, z0, u, v, 1.0f}, &(VoxelVertex){x1, y1, z0, u, v, 1.0f},
+                      &(VoxelVertex){x1, y1, z1, u, v, 1.0f}, &(VoxelVertex){x0, y1, z1, u, v, 1.0f});
+    VoxelBuilder_Quad(b, &(VoxelVertex){x0, y1, z1, u, v, 0.8f}, &(VoxelVertex){x1, y1, z1, u, v, 0.8f},
+                      &(VoxelVertex){x1, y0, z1, u, v, 0.8f}, &(VoxelVertex){x0, y0, z1, u, v, 0.8f});
+    VoxelBuilder_Quad(b, &(VoxelVertex){x0, y1, z0, u, v, 0.7f}, &(VoxelVertex){x0, y1, z1, u, v, 0.7f},
+                      &(VoxelVertex){x0, y0, z1, u, v, 0.7f}, &(VoxelVertex){x0, y0, z0, u, v, 0.7f});
+    VoxelBuilder_Quad(b, &(VoxelVertex){x1, y1, z1, u, v, 0.7f}, &(VoxelVertex){x1, y1, z0, u, v, 0.7f},
+                      &(VoxelVertex){x1, y0, z0, u, v, 0.7f}, &(VoxelVertex){x1, y0, z1, u, v, 0.7f});
+    VoxelBuilder_Quad(b, &(VoxelVertex){x1, y1, z0, u, v, 0.6f}, &(VoxelVertex){x0, y1, z0, u, v, 0.6f},
+                      &(VoxelVertex){x0, y0, z0, u, v, 0.6f}, &(VoxelVertex){x1, y0, z0, u, v, 0.6f});
+}
+
+static void EmitLogBridgeCell(VoxelBuilder *b, const VoxelMapInstance *inst, int x, int y)
+{
+    static int sFlat = -1;
+    if (sFlat < 0)
+        sFlat = getenv("WJPC_LOG_BRIDGE_FLAT") != NULL;
+    if (sFlat || inst->indoor || inst->secondaryTileset != (const void *)&gTileset_Fortree)
+        return;
+    if (!LogBridgeTop(VoxelWorld_GetMetatileId(x, y)) || y + 1 >= inst->originY + inst->height
+     || !LogBridgeBottom(VoxelWorld_GetMetatileId(x, y + 1)))
+        return;
+    {
+        const float lift = VoxelRelief_CellLift(inst, x, y), shift = VoxelRelief_CellShift(inst, x, y);
+        KeyedSpace ks = { inst, lift, shift, false, false };
+        const float px = (float)((x - inst->originX) * 16), row0 = (float)((y - inst->originY) * 16), row1 = row0 + 32.0f;
+        const float r = 4.0f;
+        bool lighting = b->lighting;
+
+        /* two logs a cell, 8 px each: a half octagon round, along the deck's two rows */
+        for (int lg = 0; lg < 2; ++lg)
+        {
+            const float xc = px + 4.0f + 8.0f * lg;
+            float ang[5] = { 180.0f, 135.0f, 90.0f, 45.0f, 0.0f };
+            for (int i = 0; i < 4; ++i)
+            {
+                const float a0 = ang[i] * 3.14159265f / 180.0f, a1 = ang[i + 1] * 3.14159265f / 180.0f;
+                const float xa = xc + r * cosf(a0), ha = r * sinf(a0), xb = xc + r * cosf(a1), hb = r * sinf(a1);
+                const float shade = i == 0 || i == 3 ? 0.8f : 1.0f;
+                /* (world z = the drawing's row + the height: the log shows the drawn log under it) */
+                const float t1[3][3] = { { xa, ha, row0 + ha }, { xb, hb, row0 + hb }, { xb, hb, row1 + hb } };
+                const float t2[3][3] = { { xa, ha, row0 + ha }, { xb, hb, row1 + hb }, { xa, ha, row1 + ha } };
+                EmitKeyedTri(b, &ks, t1, shade);
+                EmitKeyedTri(b, &ks, t2, shade);
+            }
+            /* the south end: its round face, the drawn log's end */
+            for (int i = 0; i < 4; ++i)
+            {
+                const float a0 = ang[i] * 3.14159265f / 180.0f, a1 = ang[i + 1] * 3.14159265f / 180.0f;
+                const float t[3][3] = { { xc, 0.0f, row1 }, { xc + r * cosf(a0), r * sinf(a0), row1 },
+                                        { xc + r * cosf(a1), r * sinf(a1), row1 } };
+                EmitKeyedTri(b, &ks, t, 0.75f);
+            }
+        }
+        /* the ends' posts and the ropes between them */
+        {
+            const bool west = !LogBridgeTop(VoxelWorld_GetMetatileId(x - 1, y)), east = !LogBridgeTop(VoxelWorld_GetMetatileId(x + 1, y));
+            const float ox = (float)inst->originX, oz = (float)inst->originY;
+            const float hPost = 10.0f / 16.0f, hRope = 7.0f / 16.0f, t = 1.0f / 16.0f;
+            const float zN = oz + (row0 + 1.0f) / 16.0f + shift, zS = oz + (row1 - 1.0f) / 16.0f + shift;
+            int x0 = x, x1 = x;
+            b->lighting = true;
+            if (west || east)
+                for (int side = 0; side < 2; ++side)
+                {
+                    const float pxw = ox + (px + (west ? 0.0f : 14.0f)) / 16.0f;
+                    const float zz = side == 0 ? zN : zS;
+                    if (west || east)
+                        SolidBoxWorld(b, pxw, pxw + 2.0f / 16.0f, lift - 4.0f / 16.0f, lift + hPost, zz - t, zz + t,
+                                      VOXEL_SOLID_WOOD_DARK);
+                }
+            /* the rope along this cell, its sag from the run's ends */
+            while (LogBridgeTop(VoxelWorld_GetMetatileId(x0 - 1, y)))
+                --x0;
+            while (LogBridgeTop(VoxelWorld_GetMetatileId(x1 + 1, y)))
+                ++x1;
+            {
+                const float L = (float)(x1 - x0 + 1);
+                for (int seg = 0; seg < 4; ++seg)
+                {
+                    const float fa = ((float)(x - x0) + seg * 0.25f) / L, fb = ((float)(x - x0) + (seg + 1) * 0.25f) / L;
+                    const float sa = 2.0f / 16.0f * 4.0f * fa * (1.0f - fa), sb = 2.0f / 16.0f * 4.0f * fb * (1.0f - fb);
+                    const float xa = ox + (px + seg * 4.0f) / 16.0f, xb = xa + 4.0f / 16.0f;
+                    const float ya = lift + hRope - (sa + sb) * 0.5f;
+                    for (int side = 0; side < 2; ++side)
+                    {
+                        const float zz = side == 0 ? zN : zS;
+                        SolidBoxWorld(b, xa, xb, ya - t * 0.5f, ya + t * 0.5f, zz - t * 0.5f, zz + t * 0.5f, VOXEL_SOLID_WOOD);
+                    }
+                }
+            }
+        }
+        b->lighting = lighting;
+    }
+}
+
 /* Project QA Change 13 (Brennan 2026-12-14, Change 12 q9, his pick D on the Battle Frontier's curbs: "All these look
  * horrible. Either some are raised and others aren't, some of the ground in front of them are raised needs to not be,
  * the ones under the flags are not raised at all. All should be raised by 3px" - and Slateport's, Route 110's ("All
@@ -5198,6 +5319,16 @@ static void EmitNorthFace(VoxelBuilder *b, const VoxelMapInstance *inst, int x, 
 {
     if (DebugSkipEmit("EmitNorthFace"))
         return;
+    /* (a log bridge's deck stands on nothing: the face under it, up from the water south of it, stays open - Brennan,
+     * Change 12, Route 120 "weird rock under bridge". WJPC_LOG_BRIDGE_FLAT=1: as before) */
+    if (inst->secondaryTileset == (const void *)&gTileset_Fortree && getenv("WJPC_LOG_BRIDGE_FLAT") == NULL
+     && y > inst->originY)
+        for (int dy = -2; dy <= 1; ++dy)
+        {
+            const int m = VoxelWorld_GetMetatileId(x, y + dy);
+            if (LogBridgeTop(m) || LogBridgeBottom(m))
+                return;
+        }
     static const int16_t kFlat[VOXEL_RELIEF_SIDE * VOXEL_RELIEF_SIDE];
     const int n = VOXEL_RELIEF_SIDE - 1;
     const int16_t *o, *os;
@@ -6402,6 +6533,8 @@ void VoxelMesh_EmitGroundRow(VoxelBuilder *builder, const VoxelMapInstance *inst
         if (!(space && VoxelWorld_GetMetatileId(x, y) == 0x2C1))
         EmitWalkwayRail(builder, inst, x, y);
     EmitCurbRow(builder, inst, x0, x1, y);
+    for (int x = x0; x < x1; ++x)
+        EmitLogBridgeCell(builder, inst, x, y);
     EmitIndoorSurround(builder, inst, x0, x1, y);
     for (int x = x0; x < x1; ++x)
         if (!(space && VoxelWorld_GetMetatileId(x, y) == 0x2C1))
@@ -6794,7 +6927,12 @@ void VoxelMesh_EmitGroundRow(VoxelBuilder *builder, const VoxelMapInstance *inst
                     builder->lighting = false;
                 EmitRelief(builder, x, y, relief, VoxelRelief_Depth(inst, x, y),
                            sign ? y + 1 : y, art, cut >= 0, (int)lroundf(foot * 16.0f), cutRows);
-                if (wall >= 0)
+                /* (a log bridge's deck stands on nothing: no rock face under it - Brennan, Change 12, Route 120 "weird
+                 * rock under bridge"; the logs, EmitLogBridgeCell. WJPC_LOG_BRIDGE_FLAT=1: as before) */
+                const bool logDeck = inst->secondaryTileset == (const void *)&gTileset_Fortree
+                                  && getenv("WJPC_LOG_BRIDGE_FLAT") == NULL
+                                  && (LogBridgeTop(VoxelWorld_GetMetatileId(x, y)) || LogBridgeBottom(VoxelWorld_GetMetatileId(x, y)));
+                if (wall >= 0 && !logDeck)
                     EmitCliffWalls(builder, inst, x, y, relief, VoxelRelief_Depth(inst, x, y), wall,
                                    art, sign ? y + 1 : y, sides, back >= 0 && backStands);
                 EmitEverGrandePatch(builder, inst, x, y);
