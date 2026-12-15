@@ -1517,14 +1517,23 @@ static bool EmitFerry(VoxelBuilder *builder, const VoxelSpriteSlot *slot, unsign
     if (slot->color256 || slot->width != 96 || slot->atlasWidth <= 0 || VisibleRows(slot) < 37)
         return false;
     f.squeeze = (float)slot->atlasWidth / (float)slot->width;
-    f.scale = 1.0f;
+    /* Project QA Change 13 (Brennan, Change 12 q6: the S.S. Tidal "full size" at the Frontier's pier - "Show me both
+     * the smaller version and full size"): WJPC_FERRY_SCALE=x draws the ship x times its drawing's size (test aid for
+     * the question's pictures; 1 = as now), moved out from the pier by the extra length so its decks stay off it. */
+    {
+        static float sScale = -1.0f;
+        if (sScale < 0.0f)
+            sScale = getenv("WJPC_FERRY_SCALE") ? (float)atof(getenv("WJPC_FERRY_SCALE")) : 1.0f;
+        f.scale = sScale > 0.1f ? sScale : 1.0f;
+    }
     f.baseX = (float)((index % VOXEL_SPRITE_COLUMNS) * VOXEL_SPRITE_SLOT_DIM);
     f.baseY = (float)((index / VOXEL_SPRITE_COLUMNS) * VOXEL_SPRITE_SLOT_DIM);
     f.cx = cx;
     /* Brennan 2026-11-24 17:14 ("does it cover the whole door? if so bring this to the front more so that you can see
      * the walkway"): stood where its card stood, the ship's decks reached back over the harbor's walkway to the
      * door. It sits one cell further out on the water: the walkway clear behind it. */
-    f.front = cz + VoxelRelief_ShiftAt(cx, cz) + (getenv("WJPC_FERRY_AT_CARD") ? 0.0f : 1.0f);
+    f.front = cz + VoxelRelief_ShiftAt(cx, cz) + (getenv("WJPC_FERRY_AT_CARD") ? 0.0f : 1.0f)
+            + (f.scale - 1.0f) * 2.5f;
     f.lift = VoxelRelief_LiftAt(cx, cz) + rise;
     f.rows = (float)VisibleRows(slot);
     f.w = (float)slot->width;
