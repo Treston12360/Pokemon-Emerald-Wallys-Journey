@@ -246,7 +246,7 @@ static GLint sUniLamp; // POL-26b: night lamps
 #define GLOW_UNIT 1 // texture unit of a building page's window mask
 static float sTintMul[3] = {1, 1, 1}, sTintAdd[3]; // POL-26b: this frame's time-of-day colour (world)
 static GLint sUniMode, sUniAlphaMin, sUniMvp, sUniOrigin, sUniTex, sUniFade, sUniFog, sUniFogColor, sUniCam;
-static GLint sUniWallFloor;
+static GLint sUniWallFloor, sUniWallFloorNy;
 static GLint sUniChunky, sUniAtlasTexel, sUniTime, sUniGamma, sUniSunDir, sUniSunLight, sUniSkyTint, sUniSh, sUniSat, sUniExposure;
 
 static const char *sVertexSrc =
@@ -309,6 +309,7 @@ static const char *sFragmentSrc =
     "uniform vec3 sunLight;\n"   // colour x intensity / pi
     "uniform vec3 skyTint;\n"    // sky light colour x intensity
     "uniform float wallFloor;\n"
+    "uniform float wallFloorNy;\n"
     "uniform float lavaGain;\n"
     "varying float vSlosh;\n" // (Change 11: a wall gets at least this much of flat ground's light there - WJPC_WALL_FLOOR)
     "uniform vec3 sh[9];\n"      // sky light cubemap irradiance / pi, order-2 SH, our axes (x east, y up, z south)
@@ -416,7 +417,7 @@ static const char *sFragmentSrc =
     // Project QA (Change 9: Ever Grande's west cliff "discolored", Route 128's dark wall, Mauville's "black triangle"):
     // a face turned from the sun had the sky's blue alone - warm rock read near black. It keeps at least wallFloor of
     // the light flat ground has at that spot (its baked shade counted at half at least: the walls turned away bake near 0).
-    "    if (wallFloor > 0.0 && abs(n.y) < 0.7) light = max(light, wallFloor * (sunLight * max(sunDir.y, 0.0) * max(vShade, 0.5) * cl + skyTint * max(skyIrr(vec3(0.0, 1.0, 0.0)), 0.0)));\n"
+    "    if (wallFloor > 0.0 && abs(n.y) < wallFloorNy) light = max(light, wallFloor * (sunLight * max(sunDir.y, 0.0) * max(vShade, 0.5) * cl + skyTint * max(skyIrr(vec3(0.0, 1.0, 0.0)), 0.0)));\n"
     "    rgb = albedo * light;\n"
     "    if (glowStrength > 0.0) rgb = mix(rgb, glowLin, texture2D(glowTex, vUv).r * glowStrength);\n"
     "    float lava = vLava > 0.5 ? LavaMask(c.rgb) : 0.0;\n"
@@ -486,6 +487,14 @@ static void GammaLightUniforms(void)
         if (sFloor < 0.0f)
             sFloor = getenv("WJPC_WALL_FLOOR") != NULL ? (float)atof(getenv("WJPC_WALL_FLOOR")) : 0.6f;
         wj_glUniform1f(sUniWallFloor, sFloor);
+        /* Project QA - Change 13 (Brennan, Change 12 Battle Frontier west, the rocks in the sea: "black lines" x4): a
+         * face of a level under a rock's rounded lip runs back at 45 degrees (drawn as far south as it is high), turned
+         * from the sun - its normal's up 0.707, just past the walls' 0.7, so it had the sky's light alone: a black band.
+         * Faces up to 0.75 keep the walls' floor. WJPC_WALL_FLOOR_NY=y sets it (0.7: as before). */
+        static float sFloorNy = -1.0f;
+        if (sFloorNy < 0.0f)
+            sFloorNy = getenv("WJPC_WALL_FLOOR_NY") != NULL ? (float)atof(getenv("WJPC_WALL_FLOOR_NY")) : 0.75f;
+        wj_glUniform1f(sUniWallFloorNy, sFloorNy);
         static float sLavaGain = -1.0f;
         if (sLavaGain < 0.0f)
             sLavaGain = getenv("WJPC_LAVA_GAIN") != NULL ? (float)atof(getenv("WJPC_LAVA_GAIN"))   /* (the molten look, */
@@ -607,6 +616,7 @@ static bool MakeProgram(void)
     sUniSunLight = wj_glGetUniformLocation(sProgram, "sunLight");
     sUniSkyTint = wj_glGetUniformLocation(sProgram, "skyTint");
     sUniWallFloor = wj_glGetUniformLocation(sProgram, "wallFloor");
+    sUniWallFloorNy = wj_glGetUniformLocation(sProgram, "wallFloorNy");
     sUniSh = wj_glGetUniformLocation(sProgram, "sh");
     sUniSat = wj_glGetUniformLocation(sProgram, "saturation");
     sUniExposure = wj_glGetUniformLocation(sProgram, "exposure");
