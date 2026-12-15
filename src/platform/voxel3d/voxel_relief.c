@@ -306,6 +306,25 @@ static LaidFlight sLaid[MAX_LAID];
 static unsigned sLaidCount;
 
 /* a flight laid half and half beside cell (x, y): TRUE, and where its face stood (world z) */
+/* Is (x, y) a cell of a flight of stairs laid as steps (LayFlight, LayRampFlight's)? (Project QA Change 13: its
+ * quads lit one by one - VoxelMesh's EmitReliefUV - so treads and risers read) */
+bool VoxelRelief_InFlight(const VoxelMapInstance *inst, int x, int y)
+{
+    int lx, ly;
+
+    if (inst == NULL)
+        return false;
+    lx = x - inst->originX;
+    ly = y - inst->originY;
+    for (unsigned f = 0; f < sLaidCount; ++f)
+    {
+        const LaidFlight *L = &sLaid[f];
+        if (L->layoutId == (uint16_t)inst->layoutId && ly >= L->row && ly < L->row + L->rows && lx >= L->x0 && lx <= L->x1)
+            return true;
+    }
+    return false;
+}
+
 bool VoxelRelief_FlightHalf(const VoxelMapInstance *inst, int x, int y, float *faceZ)
 {
     int lx, ly;

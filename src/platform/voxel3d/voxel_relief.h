@@ -70,6 +70,7 @@ int VoxelRelief_FaceTile(const VoxelMapInstance *inst);
 /* POL-51: a cell of a laid stair flight or of the ground cut back for it (the notch). */
 bool VoxelRelief_InNotch(const VoxelMapInstance *inst, int x, int y);
 bool VoxelRelief_FlightHalf(const VoxelMapInstance *inst, int x, int y, float *faceZ);
+bool VoxelRelief_InFlight(const VoxelMapInstance *inst, int x, int y);
 bool VoxelRelief_FlightSide(const VoxelMapInstance *inst, int x, int y, int *side, unsigned *n,
                             float *z, float *h, float *foot, float *topH, bool *in);
 

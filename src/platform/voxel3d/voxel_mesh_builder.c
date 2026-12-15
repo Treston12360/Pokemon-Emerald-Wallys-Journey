@@ -4347,6 +4347,44 @@ static void EmitReliefUV(VoxelBuilder *b, int x, int y, const int16_t *g, const 
             for (int a = 0; a <= n; ++a)
                 face[c * VOXEL_RELIEF_SIDE + a] = ReliefFace(cells, a, c);
     }
+    /* Project QA Change 13 (Brennan, Change 12 Route114_08 #1 / Route114_10 #0 "not a 3D step", Route116_01 #0
+     * "steps need redone", FarawayIsland_Entrance_02 "stairs need to be 3D"): a flight laid as steps (LayFlight) has
+     * its treads and risers, but the face term above is the slope smoothed over a tile - two lattice steps either way
+     * - and over a step 8 px tall that is the whole flight's slope: every tread and riser lit alike, one pale slab.
+     * A flight's quads are lit one by one, each by its own facing: treads as level ground, risers (facing south) in
+     * the shade. WJPC_STAIRS_SMOOTH_LIGHT=1: as before. */
+    {
+        static int sSmooth = -1;
+        if (sSmooth < 0)
+            sSmooth = getenv("WJPC_STAIRS_SMOOTH_LIGHT") != NULL;
+        if (b->lighting && !sSmooth && cut.count == 0 && VoxelRelief_InFlight(inst, x, y))
+        {
+            float one[VOXEL_RELIEF_SIDE * VOXEL_RELIEF_SIDE];
+
+            b->vertexFace = true;
+            for (int j = 0; j < n; ++j)
+                for (int i = 0; i < n; ++i)
+                {
+                    const int k00 = j * VOXEL_RELIEF_SIDE + i, k10 = k00 + 1, k01 = k00 + VOXEL_RELIEF_SIDE,
+                              k11 = k01 + 1;
+                    /* the quad's mean tangents: across (x) and down (z, with the depths) */
+                    const float ax = 1.0f / n, ay = ((g[k10] - g[k00]) + (g[k11] - g[k01])) / 32.0f,
+                                az = ((s[k10] - s[k00]) + (s[k11] - s[k01])) / 32.0f;
+                    const float cy = ((g[k01] - g[k00]) + (g[k11] - g[k10])) / 32.0f,
+                                cz = 1.0f / n + ((s[k01] - s[k00]) + (s[k11] - s[k10])) / 32.0f;
+                    /* normal = down x across (y up) */
+                    float nx = cy * az - cz * ay, ny = cz * ax, nz = -cy * ax;
+
+                    if (ny < 0.0f)
+                        nx = -nx, ny = -ny, nz = -nz;
+                    one[k00] = one[k10] = one[k01] = one[k11] = VoxelLighting_Face(nx, ny, nz);
+                    EmitReliefSpan(b, x, y, g, s, u0, v0, u1, v1, one, i, j, 1, 1, onFloor, floor, rows, &cut);
+                }
+            b->vertexFace = false;
+            b->artShaded = false;
+            return;
+        }
+    }
     b->vertexFace = b->lighting;
     /* its shadows read ahead, with fewer rays (VoxelLighting_Lattice) */
     bool latticeLit = b->lighting && b->lightingConstant < 0.0f && !b->rounded;
