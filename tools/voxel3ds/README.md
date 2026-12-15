@@ -423,3 +423,5 @@ Trees texture (pc_data/voxel/trees.rgba5551):
   Spliced 346.
 - 2026-12-15 (Change 13, buildings): the Cove Lily Motel 1F's stairs up stand as 3 real steps in the doorway's recess
   (alcove_steps_spec.py; rise 3, tread 2, back to the recess's back row 13). Spliced 299.
+- 2026-12-15 (Change 13, buildings): Devon Corp 2F/3F stair doorways recessed their full drawn width (26 px, under
+  the lintel to row 11) instead of one cell (devon_doors_spec.py). Spliced 93 and 269.
