@@ -3181,6 +3181,89 @@ static void KeyedQuadTex(VoxelBuilder *b, const KeyedSpace *k, const float ta[3]
     EmitKeyedTriTex(b, k, t2, g2, shade);
 }
 
+/* Project QA Change 13 (Brennan, Change 12 q4 "Show me pictures of each of these options so I can choose" - the
+ * Battle Dome - and q7 "I need pictures of these to decide which one" - Verdanturf's Battle Tent): test shapes for the
+ * pictures only, each a round building of rings wearing the drawing at its keys (as the Pacifidlog huts), drawn when
+ * WJPC_MOCK_TENT / WJPC_MOCK_DOME name an option (the model taken out of a test buildings.bin). Nothing here is on
+ * unless those are set. */
+typedef struct { float r, h; } MockRing;
+static void EmitRoundMock(VoxelBuilder *b, const VoxelMapInstance *inst, int cellX, int cellY, float xc, float zc,
+                          float rx, float rz, float wallH, const MockRing *rings, int nRings, int segs, bool open)
+{
+    const float lift = VoxelRelief_CellLift(inst, cellX, cellY), shift = VoxelRelief_CellShift(inst, cellX, cellY);
+    KeyedSpace ks = { inst, lift, shift, false, false };
+    const bool lighting = b->lighting;
+    b->lighting = false;
+    for (int sgm = 0; sgm < segs; ++sgm)
+    {
+        const float a0 = (sgm + 0.5f) * 6.2831853f / segs, a1 = (sgm + 1.5f) * 6.2831853f / segs;
+        const float c0 = cosf(a0), s0 = sinf(a0), c1 = cosf(a1), s1 = sinf(a1);
+        const float shade = 0.72f + 0.28f * fmaxf(0.0f, 0.5f * (s0 + s1));
+        if (wallH > 0.0f)
+        {
+            const float p0[3] = { xc + rx * c0, 0.0f, zc + rz * s0 }, p1[3] = { xc + rx * c1, 0.0f, zc + rz * s1 };
+            const float q0[3] = { xc + rx * c0, wallH, zc + rz * s0 }, q1[3] = { xc + rx * c1, wallH, zc + rz * s1 };
+            const float tp0[3] = { p0[0], 0.0f, zc + rz * fabsf(s0) }, tp1[3] = { p1[0], 0.0f, zc + rz * fabsf(s1) };
+            const float tq0[3] = { q0[0], wallH, zc + rz * fabsf(s0) }, tq1[3] = { q1[0], wallH, zc + rz * fabsf(s1) };
+            KeyedQuadTex(b, &ks, tq0, tq1, tp1, tp0, q0, q1, p1, p0, shade);
+            if (open)   /* (its inside too, seen over the far wall) */
+                KeyedQuadTex(b, &ks, tp0, tp1, tq1, tq0, p0, p1, q1, q0, 0.6f);
+        }
+        for (int r = 0; r + 1 < nRings; ++r)
+        {
+            const float ra = rings[r].r, ha = wallH + rings[r].h, rb = rings[r + 1].r, hb = wallH + rings[r + 1].h;
+            const float A0[3] = { xc + rx * ra * c0, ha, zc + rz * ra * s0 }, A1[3] = { xc + rx * ra * c1, ha, zc + rz * ra * s1 };
+            const float B0[3] = { xc + rx * rb * c0, hb, zc + rz * rb * s0 }, B1[3] = { xc + rx * rb * c1, hb, zc + rz * rb * s1 };
+            const float tA0[3] = { A0[0], ha, zc + rz * ra * fabsf(s0) }, tA1[3] = { A1[0], ha, zc + rz * ra * fabsf(s1) };
+            const float tB0[3] = { B0[0], hb, zc + rz * rb * fabsf(s0) }, tB1[3] = { B1[0], hb, zc + rz * rb * fabsf(s1) };
+            KeyedQuadTex(b, &ks, tB0, tB1, tA1, tA0, B0, B1, A1, A0, 0.8f + 0.2f * (float)r / (float)(nRings - 1));
+        }
+    }
+    b->lighting = lighting;
+}
+
+static void EmitMockups(VoxelBuilder *b, const VoxelMapInstance *inst, int x, int y)
+{
+    static const char *sTent = (const char *)1, *sDome = (const char *)1;
+    if (sTent == (const char *)1)
+    {
+        sTent = getenv("WJPC_MOCK_TENT");
+        sDome = getenv("WJPC_MOCK_DOME");
+    }
+    /* Verdanturf's Battle Tent (layout 15, its drawing over cells 1-5 x 3-7, the door at the bottom middle) */
+    if (sTent != NULL && inst->layoutId == 15 && x - inst->originX == 3 && y - inst->originY == 7)
+    {
+        static const MockRing kDome[] = { { 1.06f, -1 }, { 0.97f, 9 }, { 0.82f, 17 }, { 0.6f, 23 }, { 0.32f, 27 }, { 0.0f, 28 } };
+        static const MockRing kCircus[] = { { 1.12f, -2 }, { 0.75f, 9 }, { 0.42f, 19 }, { 0.15f, 28 }, { 0.0f, 32 } };
+        static const MockRing kArena[] = { { 1.0f, 0 }, { 1.1f, 3 } };
+        const float xc = 56.0f, zc = 104.0f, rx = 37.0f, rz = 20.0f;
+        if (sTent[0] == 'A')
+            EmitRoundMock(b, inst, x, y, xc, zc, rx, rz, 14.0f, kDome, 6, 16, false);
+        else if (sTent[0] == 'B')
+            EmitRoundMock(b, inst, x, y, xc, zc, rx, rz, 16.0f, kCircus, 5, 12, false);
+        else if (sTent[0] == 'C')
+        {
+            EmitRoundMock(b, inst, x, y, xc, zc, rx, rz, 18.0f, kArena, 2, 20, true);
+            /* (a lower ring of seats inside) */
+            EmitRoundMock(b, inst, x, y, xc, zc, rx * 0.72f, rz * 0.72f, 9.0f, kArena, 2, 20, true);
+        }
+    }
+    /* the Battle Dome (Battle Frontier west, layout 265: its drawing over cells 13-25 x 4-17) */
+    if (sDome != NULL && inst->layoutId == 265 && x - inst->originX == 19 && y - inst->originY == 17)
+    {
+        static const MockRing kRibbed[] = { { 1.0f, 0 }, { 0.98f, 18 }, { 0.9f, 34 }, { 0.75f, 48 }, { 0.52f, 58 }, { 0.25f, 64 }, { 0.0f, 66 } };
+        static const MockRing kBowlDome[] = { { 1.08f, 0 }, { 1.12f, 10 }, { 0.82f, 12 }, { 0.8f, 30 }, { 0.66f, 44 }, { 0.42f, 53 }, { 0.0f, 58 } };
+        static const MockRing kClean[] = { { 1.02f, -1 }, { 0.96f, 14 }, { 0.8f, 30 }, { 0.55f, 42 }, { 0.0f, 48 } };
+        const float xc = 312.0f, zc = 236.0f, rx = 100.0f, rz = 40.0f;
+        if (sDome[0] == 'A')
+            EmitRoundMock(b, inst, x, y, xc, zc, rx, rz, 22.0f, kRibbed, 7, 24, false);
+        else if (sDome[0] == 'B')
+            EmitRoundMock(b, inst, x, y, xc, zc, rx, rz, 16.0f, kBowlDome, 7, 24, false);
+        else if (sDome[0] == 'C')
+            EmitRoundMock(b, inst, x, y, xc, zc, rx, rz, 26.0f, kClean, 5, 24, false);
+    }
+}
+
 static void EmitPacifidlogHut(VoxelBuilder *b, const VoxelMapInstance *inst, int x, int y)
 {
     static const int8_t kHuts[][2] = { { 1, 9 }, { 2, 19 }, { 11, 21 }, { 15, 10 }, { 16, 18 } };
@@ -6747,7 +6830,10 @@ void VoxelMesh_EmitGroundRow(VoxelBuilder *builder, const VoxelMapInstance *inst
     for (int x = x0; x < x1; ++x)
         EmitLogBridgeCell(builder, inst, x, y);
     for (int x = x0; x < x1; ++x)
+    {
         EmitPacifidlogHut(builder, inst, x, y);
+        EmitMockups(builder, inst, x, y);
+    }
     EmitIndoorSurround(builder, inst, x0, x1, y);
     for (int x = x0; x < x1; ++x)
         if (!(space && VoxelWorld_GetMetatileId(x, y) == 0x2C1))
