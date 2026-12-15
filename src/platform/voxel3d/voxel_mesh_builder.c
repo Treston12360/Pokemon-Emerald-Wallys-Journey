@@ -6224,6 +6224,119 @@ bool VoxelMesh_SkyPillarSpace(const VoxelMapInstance *inst)
     return !sOld && inst != NULL && (inst->layoutId == 331 || inst->layoutId == 438);
 }
 
+/* Project QA Change 13 (Brennan, Change 12 notes on nearly every interior: "make the black background the texture and
+ * color of the wall going out so it doesnt look empty space"): round a room, where the 2D game shows black (the void's
+ * cells, and past the map's edge), a level surface at the top of the room's walls - the tallest model the room has -
+ * drawn with the back wall: WJPC_INDOOR_SURROUND=wall (its drawing tiled on), =plain (one colour of it), unset: black as before (a choice for him, asked with pictures). */
+static int IndoorSurroundMode(void)
+{
+    static int sMode = -1;
+    if (sMode < 0)
+    {
+        const char *e = getenv("WJPC_INDOOR_SURROUND");
+        sMode = e == NULL ? 0 : !strcmp(e, "wall") ? 1 : !strcmp(e, "plain") ? 2 : 0;
+    }
+    return sMode;
+}
+
+static bool IndoorSurroundOf(const VoxelMapInstance *inst, float *h, int *mt)
+{
+    static int sLayout = -1;
+    static float sH;
+    static int sMt;
+    if (inst->layoutId != sLayout)
+    {
+        sLayout = inst->layoutId;
+        sH = 0.0f;
+        sMt = -1;
+        /* its height: the room's tallest model (its walls) */
+        for (int y = 0; y < inst->height; ++y)
+            for (int x = 0; x < inst->width; ++x)
+            {
+                float top = 0.0f;
+                if (VoxelBuildings_CellAt(inst, inst->originX + x, inst->originY + y, NULL, &top) && top > sH)
+                    sH = top;
+            }
+        /* its drawing: the back wall's - the commonest metatile of the first row that is mostly model (the wall) */
+        for (int y = 0; y < inst->height && y < 6 && sMt < 0; ++y)
+        {
+            int cnt = 0, best = 0;
+            for (int x = 0; x < inst->width; ++x)
+                cnt += VoxelBuildings_CellAt(inst, inst->originX + x, inst->originY + y, NULL, NULL) ? 1 : 0;
+            if (cnt * 2 < inst->width)
+                continue;
+            for (int x = 0; x < inst->width; ++x)
+            {
+                const int m = VoxelWorld_GetMetatileId(inst->originX + x, inst->originY + y);
+                int n = 0;
+                if (!VoxelBuildings_CellAt(inst, inst->originX + x, inst->originY + y, NULL, NULL))
+                    continue;
+                for (int k = 0; k < inst->width; ++k)
+                    n += VoxelWorld_GetMetatileId(inst->originX + k, inst->originY + y) == m;
+                if (n > best)
+                {
+                    best = n;
+                    sMt = m;
+                }
+            }
+        }
+    }
+    *h = sH;
+    *mt = sMt;
+    return sMt >= 0 && sH > 0.2f;
+}
+
+static void IndoorSurroundCell(VoxelBuilder *b, float wx, float wz, float h, int mt, int mode)
+{
+    float u0, v0, u1, v1;
+    bool lighting = b->lighting;
+    if (!MetatileUV(b, mt, &u0, &v0, &u1, &v1))
+        return;
+    if (mode == 2)
+    {
+        /* one texel of it: the wallpaper's, the middle of its lower half */
+        const float u = u0 + (u1 - u0) * (8.5f / 16.0f), v = v0 + (v1 - v0) * (11.5f / 16.0f);
+        u0 = u1 = u;
+        v0 = v1 = v;
+    }
+    b->lighting = false;
+    /* drawn as far south as it is high, as everything at that height (u, h, v + h); and at the floor's level too,
+     * filling what the raised one leaves open beside the room's front corners */
+    VoxelMesh_Top(b, wx, wz + h, h, 0.0f, u0, v0, u1, v1, 1.0f);
+    VoxelMesh_Top(b, wx, wz, -0.02f, 0.0f, u0, v0, u1, v1, 1.0f);
+    b->lighting = lighting;
+}
+
+static void EmitIndoorSurround(VoxelBuilder *b, const VoxelMapInstance *inst, int x0, int x1, int y)
+{
+    const int mode = IndoorSurroundMode(), M = 28;
+    float h;
+    int mt;
+    if (mode == 0 || !inst->indoor || !IndoorSurroundOf(inst, &h, &mt))
+        return;
+    for (int x = x0; x < x1; ++x)
+        if (VoxelWorld_ClassifyTile(x, y) == VOXEL_SHAPE_VOID)
+            IndoorSurroundCell(b, (float)x, (float)y, h, mt, mode);
+    {
+        const int left = inst->originX, right = inst->originX + inst->width, top = inst->originY,
+                  bottom = inst->originY + inst->height;
+        if (x0 == left)
+            for (int x = left - M; x < left; ++x)
+                IndoorSurroundCell(b, (float)x, (float)y, h, mt, mode);
+        if (x1 == right)
+            for (int x = right; x < right + M; ++x)
+                IndoorSurroundCell(b, (float)x, (float)y, h, mt, mode);
+        if (y == top)
+            for (int yy = top - M; yy < top; ++yy)
+                for (int x = (x0 == left ? left - M : x0); x < (x1 == right ? right + M : x1); ++x)
+                    IndoorSurroundCell(b, (float)x, (float)yy, h, mt, mode);
+        if (y == bottom - 1)
+            for (int yy = bottom; yy < bottom + M; ++yy)
+                for (int x = (x0 == left ? left - M : x0); x < (x1 == right ? right + M : x1); ++x)
+                    IndoorSurroundCell(b, (float)x, (float)yy, h, mt, mode);
+    }
+}
+
 void VoxelMesh_EmitGroundRow(VoxelBuilder *builder, const VoxelMapInstance *inst,
                              int x0, int x1, int y)
 {
@@ -6252,6 +6365,7 @@ void VoxelMesh_EmitGroundRow(VoxelBuilder *builder, const VoxelMapInstance *inst
         if (!(space && VoxelWorld_GetMetatileId(x, y) == 0x2C1))
         EmitWalkwayRail(builder, inst, x, y);
     EmitCurbRow(builder, inst, x0, x1, y);
+    EmitIndoorSurround(builder, inst, x0, x1, y);
     for (int x = x0; x < x1; ++x)
         if (!(space && VoxelWorld_GetMetatileId(x, y) == 0x2C1))
         EmitFeeder(builder, inst, x, y);
