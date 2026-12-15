@@ -416,3 +416,5 @@ Trees texture (pc_data/voxel/trees.rgba5551):
 - 2026-12-15 (Change 13, buildings): the Battle Tower's lamps are round columns (tower_lamp_spec.py: tower_lamp_plan,
   a 16-gon 12 x 8 px under the drawn top; WJ_TOWER_BOX_LAMPS=1 the boxes). Spliced 268 (battle room), 267 and 391
   (corridors, the lamps found again) and 399 (reception gate, found again), one per call; positions unchanged.
+- 2026-12-15 (Change 13, buildings): the Battle Pike's and Battle Palace's glass terminals (cards before) stand as a
+  screen block on a post (frontier_terminal_spec.py; WJ_FLAT_TERMINALS=1 the cards). Spliced 349 and 342.
