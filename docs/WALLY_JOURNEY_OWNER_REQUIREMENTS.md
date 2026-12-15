@@ -2964,3 +2964,21 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   then a mock-up of each room standing in its town: "just keep the original black and mark this complete." Interiors
   keep the black round the room (WJPC_INDOOR_SURROUND stays a test option, off). Menus: "i believe i had it set on 1440p
   and it would go bigger than my screen like the before" - the cover-crop fixed in c717713fbe; 1440p checked both ways.
+- **Brennan 2026-12-14 22:0x (Pacifidlog):** shown the Change 12 model vs a hut built new (round walls, domed thatch
+  roof, finial; the roof takes the season's colours like the drawing): "New build". At 22:05: "tops of houses in
+  pacificlog the backs are blue" (the roof's back half read the sea past the drawn roof - now the front's thatch,
+  mirrored), and the deck's square notch on the hut row is gone (that row is sea with the deck's straight north edge).
+  The old model (4286) is dropped from buildings.bin; WJPC_PACIFIDLOG_OLD_HUTS=1 hides the new ones (test aid).
+- **Brennan 2026-12-14 22:05 (red boxes on the Change 13 pictures):** "route 103 bank on top left side doesnt look
+  right, fill in the blue triangles with ground" - the wood's front and sides by the sea lie on ground, the bank its
+  edge (the sea under a shore tree stays only where the sea is north of it - his 11-20 "ZERO green ground ... behind
+  the back row"); "fix what is in red" - Route 123's pier curb end (an 8 px walkway rail inside the 3 px curb: none in
+  the curb maps now), Slateport's canal corner (the same), the Frontier's canal curb under its last flag (the flag's
+  drawn pole lay on the raised curb: plain curb under the 3D flags; and four curb ends/corners the sign scan took for
+  posts dropped from signposts.bin).
+- **Brennan 2026-12-14 22:09:** "continue onto the rest of all the fixes, compile all photos with questions underneath
+  each of the photos they go with if any ... work on all fixes and dont stop for anything. create a review after youve
+  completed all fixes. provide photos of before/after so i can see the differences, continue through the night until i
+  say i am awake. REMEMBER DONT create a review until ALL FIXES are completed with a before/after photo of it ... do
+  not leave any fixes behind, fix all." So: the next review page (Project QA - Change 13) only once every item is done,
+  each with its before/after; questions sit under the picture they belong to.

@@ -371,11 +371,34 @@ int VoxelMesh_ShoreArt(int x, int y, int metatile)
 }
 
 int VoxelMesh_CableArtSwap(const VoxelMapInstance *inst, int metatile);
+/* Project QA Change 13 (Brennan 22:05, red box on the Battle Frontier's west canal under its last flag): a flag's pole
+ * is drawn on the curb it stands on (0x3F5 / 0x3F6 on the curb down, 0x3FD on the curb across, 0x39E on the ground
+ * above it) - with the 3D flag's own pole rising there, the drawn one lay along the raised curb as dark stripes, the
+ * curb past the flag looking a block wider. Under the 3D flags the curb and ground are drawn plain (0x05D, 0x066,
+ * 0x05E): the cells' tops and the raised curbs' faces (EmitKeyedFace / EmitKeyedTriTex). WJPC_FLAG_POLE_ART=1: as
+ * before. */
+static int FlagPoleArt(const VoxelMapInstance *inst, int metatile)
+{
+    static int sOld = -1;
+    if (sOld < 0)
+        sOld = getenv("WJPC_FLAG_POLE_ART") != NULL;
+    if (sOld || inst == NULL || (inst->layoutId != 265 && inst->layoutId != 345))
+        return metatile;
+    if (metatile == 0x3F5 || metatile == 0x3F6)
+        return 0x05D;
+    if (metatile == 0x3FD)
+        return 0x066;
+    if (metatile == 0x39E)
+        return 0x05E;
+    return metatile;
+}
+
 bool VoxelMesh_TileUV(VoxelBuilder *builder, int x, int y,
                    float *u0, float *v0, float *u1, float *v1)
 {
     unsigned slot;
     int metatile;
+    bool hutTopEdge = false;
 
     /*
      * Nothing stands on a tile that belongs to no map on screen, and indoors
@@ -451,8 +474,34 @@ bool VoxelMesh_TileUV(VoxelBuilder *builder, int x, int y,
                 metatile = kArtSwap[i].as;
         if (inst != NULL)
             metatile = VoxelMesh_ShoreArt(x, y, metatile);
+        if (inst != NULL)
+            metatile = FlagPoleArt(inst, metatile);
+        /* (the new Pacifidlog huts, EmitPacifidlogHut: under them the deck, the finial's cell the sea) */
+        if (inst != NULL && inst->layoutId == 16 && getenv("WJPC_PACIFIDLOG_OLD_HUTS") == NULL)
+        {
+            static const int8_t kHutAt[][2] = { { 1, 9 }, { 2, 19 }, { 11, 21 }, { 15, 10 }, { 16, 18 } };
+            const int lx = x - inst->originX, ly = y - inst->originY;
+            for (unsigned i = 0; i < sizeof(kHutAt) / sizeof(kHutAt[0]); ++i)
+            {
+                const int dx = lx - kHutAt[i][0], dy = ly - kHutAt[i][1];
+                if (dx == 1 && dy == 0)
+                    metatile = 0x170;
+                else if (dx >= 0 && dx <= 2 && dy == 1)
+                    metatile = 0x208, hutTopEdge = true;   /* (the deck's straight north edge: 0x208's east half) */
+                else if (dx >= 0 && dx <= 2 && dy >= 2 && dy <= 3)
+                    metatile = 0x221;
+            }
+        }
     }
     slot = builder->atlas->slotOf[metatile];
+    if (hutTopEdge && slot != 0 && slot != VOXEL_SLOT_PENDING && slot != VOXEL_SLOT_ABSENT)
+    {
+        /* (Brennan 22:05's picture: a square notch where the corner cells' rounded edge met the full deck the huts'
+         * row had become - the row the 2D hut stood on is sea with the deck's north edge, as the corners draw it) */
+        VoxelAtlas_SlotUV(slot - 1, u0, v0, u1, v1);
+        *u0 = *u0 + (*u1 - *u0) * 0.5f;
+        return true;
+    }
 
     if (slot == 0 || slot == VOXEL_SLOT_PENDING)
     {
@@ -1587,7 +1636,7 @@ static void EmitKeyedFace(VoxelBuilder *b, const VoxelMapInstance *inst, const K
             if (cx < 0) cx = 0;
             if (cx >= inst->width) cx = inst->width - 1;
             if (cy >= inst->height) cy = inst->height - 1;
-            if (!MetatileUV(b, VoxelWorld_GetMetatileId(inst->originX + cx, inst->originY + cy), &u0, &v0, &u1, &v1))
+            if (!MetatileUV(b, FlagPoleArt(inst, VoxelWorld_GetMetatileId(inst->originX + cx, inst->originY + cy)), &u0, &v0, &u1, &v1))
                 continue;
             for (int k = 0; k < 4; ++k)
             {
@@ -1665,7 +1714,8 @@ typedef struct
                           * trunk) showing the pixels drawn at its foot all the way up */
 } KeyedSpace;
 
-static void EmitKeyedTri(VoxelBuilder *b, const KeyedSpace *k, const float p[3][3], float shade)
+/* (the texture read at `tx`'s keys, the geometry at `p`'s: a face wearing another place's drawing) */
+static void EmitKeyedTriTex(VoxelBuilder *b, const KeyedSpace *k, const float tx[3][3], const float p[3][3], float shade)
 {
     /* p: x, h, z (drawing pixels); screen: sx = x / 16, sq = (z - h) / 16 (cells) */
     float sx[3], sq[3], minx = 1e9f, maxx = -1e9f, minq = 1e9f, maxq = -1e9f;
@@ -1673,8 +1723,8 @@ static void EmitKeyedTri(VoxelBuilder *b, const KeyedSpace *k, const float p[3][
 
     for (int i = 0; i < 3; ++i)
     {
-        sx[i] = p[i][0] / 16.0f;
-        sq[i] = (p[i][2] - (k->flatKey ? 0.0f : p[i][1])) / 16.0f;
+        sx[i] = tx[i][0] / 16.0f;
+        sq[i] = (tx[i][2] - (k->flatKey ? 0.0f : tx[i][1])) / 16.0f;
         minx = fminf(minx, sx[i]); maxx = fmaxf(maxx, sx[i]);
         minq = fminf(minq, sq[i]); maxq = fmaxf(maxq, sq[i]);
     }
@@ -1740,7 +1790,7 @@ static void EmitKeyedTri(VoxelBuilder *b, const KeyedSpace *k, const float p[3][
                 if (n < 3)
                     continue;
             }
-            if (!MetatileUV(b, VoxelWorld_GetMetatileId(k->inst->originX + mx, k->inst->originY + my), &u0, &v0, &u1, &v1))
+            if (!MetatileUV(b, FlagPoleArt(k->inst, VoxelWorld_GetMetatileId(k->inst->originX + mx, k->inst->originY + my)), &u0, &v0, &u1, &v1))
                 continue;
             for (int i = 1; i + 1 < n; ++i)
             {
@@ -1759,6 +1809,10 @@ static void EmitKeyedTri(VoxelBuilder *b, const KeyedSpace *k, const float p[3][
                 VoxelBuilder_Tri(b, &t[0], &t[1], &t[2]);
             }
         }
+}
+static void EmitKeyedTri(VoxelBuilder *b, const KeyedSpace *k, const float p[3][3], float shade)
+{
+    EmitKeyedTriTex(b, k, p, p, shade);
 }
 
 /* an upright ellipsoid (centre x, h, z; radii rx, ry up, rz) - or with ry < 0, an upright cylinder from h to h - ry -
@@ -3081,6 +3135,93 @@ static void EmitHillFloor(VoxelBuilder *b, const VoxelMapInstance *inst, int x, 
  * Each stands as a low wall: the rail's half of the cell raised RAIL_H (8 px), its top the drawing (each point the
  * drawing's pixel at its screen key, as the museum's boxes), its sides and, at a run's south end, its front.
  * WJPC_WALKWAY_RAIL_FLAT=1: as before; WJPC_WALKWAY_RAIL_H=px. */
+/* Project QA Change 13 (Brennan, Change 12 q8: Pacifidlog's houses, his pick C "clean the edges" and "Try also
+ * building them new to see what they could look like"): a hut built new, in the round, on the drawing - eight-sided
+ * walls 24 px tall on an ellipse 44 x 20 px round the drawn walls' middle, an eight-sided thatch roof over them (its
+ * rim out past the walls, bulging up to its peak 20 px over the walls' top), and on the peak a small finial; each face
+ * wearing the drawing at its key (z - h) - the drawn walls, door and thatch where they are drawn. Shown with the old
+ * model (4286) taken out of buildings.bin. His pick (22:0x): "New build". WJPC_PACIFIDLOG_OLD_HUTS=1: none (put the model
+ * back in buildings.bin to see the old ones). */
+static void KeyedQuadPts(VoxelBuilder *b, const KeyedSpace *k, const float a[3], const float c[3], const float d[3],
+                         const float e[3], float shade)
+{
+    const float t1[3][3] = { { a[0], a[1], a[2] }, { c[0], c[1], c[2] }, { d[0], d[1], d[2] } };
+    const float t2[3][3] = { { a[0], a[1], a[2] }, { d[0], d[1], d[2] }, { e[0], e[1], e[2] } };
+    EmitKeyedTri(b, k, t1, shade);
+    EmitKeyedTri(b, k, t2, shade);
+}
+
+static void KeyedQuadTex(VoxelBuilder *b, const KeyedSpace *k, const float ta[3], const float tc[3], const float td[3],
+                         const float te[3], const float a[3], const float c[3], const float d[3], const float e[3],
+                         float shade)
+{
+    const float t1[3][3] = { { ta[0], ta[1], ta[2] }, { tc[0], tc[1], tc[2] }, { td[0], td[1], td[2] } };
+    const float t2[3][3] = { { ta[0], ta[1], ta[2] }, { td[0], td[1], td[2] }, { te[0], te[1], te[2] } };
+    const float g1[3][3] = { { a[0], a[1], a[2] }, { c[0], c[1], c[2] }, { d[0], d[1], d[2] } };
+    const float g2[3][3] = { { a[0], a[1], a[2] }, { d[0], d[1], d[2] }, { e[0], e[1], e[2] } };
+    EmitKeyedTriTex(b, k, t1, g1, shade);
+    EmitKeyedTriTex(b, k, t2, g2, shade);
+}
+
+static void EmitPacifidlogHut(VoxelBuilder *b, const VoxelMapInstance *inst, int x, int y)
+{
+    static const int8_t kHuts[][2] = { { 1, 9 }, { 2, 19 }, { 11, 21 }, { 15, 10 }, { 16, 18 } };
+    static int sOn = -1;
+    if (sOn < 0)
+        sOn = getenv("WJPC_PACIFIDLOG_OLD_HUTS") == NULL;
+    if (!sOn || inst->layoutId != 16 /* LAYOUT_PACIFIDLOG_TOWN */)
+        return;
+    for (unsigned i = 0; i < sizeof(kHuts) / sizeof(kHuts[0]); ++i)
+    {
+        if (x - inst->originX != kHuts[i][0] + 1 || y - inst->originY != kHuts[i][1] + 3)
+            continue;
+        {
+            const float X0 = kHuts[i][0] * 16.0f, Z0 = kHuts[i][1] * 16.0f;
+            const float xc = X0 + 24.0f, zc = Z0 + 52.0f, rx = 22.0f, rz = 10.0f, H = 24.0f;
+            const float lift = VoxelRelief_CellLift(inst, x, y), shift = VoxelRelief_CellShift(inst, x, y);
+            KeyedSpace ks = { inst, lift, shift, false, false };
+            const bool lighting = b->lighting;
+            /* roof rings: (radius share, height over the walls' top) */
+            static const float kRoof[][2] = { { 1.12f, -2.0f }, { 0.85f, 8.0f }, { 0.5f, 15.0f }, { 0.12f, 20.0f } };
+            b->lighting = false;
+            for (int sgm = 0; sgm < 8; ++sgm)
+            {
+                const float a0 = (sgm + 0.5f) * 3.14159265f / 4.0f, a1 = (sgm + 1.5f) * 3.14159265f / 4.0f;
+                const float c0 = cosf(a0), s0 = sinf(a0), c1 = cosf(a1), s1 = sinf(a1);
+                /* (s > 0: the side towards the camera, south) */
+                const float shade = 0.75f + 0.25f * fmaxf(0.0f, 0.5f * (s0 + s1));
+                {
+                    const float p0[3] = { xc + rx * c0, 0.0f, zc + rz * s0 }, p1[3] = { xc + rx * c1, 0.0f, zc + rz * s1 };
+                    const float q0[3] = { xc + rx * c0, H, zc + rz * s0 }, q1[3] = { xc + rx * c1, H, zc + rz * s1 };
+                    KeyedQuadPts(b, &ks, q0, q1, p1, p0, shade);
+                }
+                for (int r = 0; r + 1 < 4; ++r)
+                {
+                    const float ra = kRoof[r][0], ha = H + kRoof[r][1], rb = kRoof[r + 1][0], hb = H + kRoof[r + 1][1];
+                    const float A0[3] = { xc + rx * ra * c0, ha, zc + rz * ra * s0 }, A1[3] = { xc + rx * ra * c1, ha, zc + rz * ra * s1 };
+                    const float B0[3] = { xc + rx * rb * c0, hb, zc + rz * rb * s0 }, B1[3] = { xc + rx * rb * c1, hb, zc + rz * rb * s1 };
+                    /* (its back half wears the front's thatch, mirrored: at its own keys the drawing past the drawn roof
+                     * is the sea - Brennan 22:05, "tops of houses in pacificlog the backs are blue") */
+                    const float tA0[3] = { A0[0], ha, zc + rz * ra * fabsf(s0) }, tA1[3] = { A1[0], ha, zc + rz * ra * fabsf(s1) };
+                    const float tB0[3] = { B0[0], hb, zc + rz * rb * fabsf(s0) }, tB1[3] = { B1[0], hb, zc + rz * rb * fabsf(s1) };
+                    KeyedQuadTex(b, &ks, tB0, tB1, tA1, tA0, B0, B1, A1, A0, 0.85f + 0.15f * (float)r / 3.0f);
+                }
+                {
+                    /* the finial: a short post up from the peak */
+                    const float fr = 2.5f, h0 = H + 20.0f, h1 = H + 27.0f;
+                    const float f0[3] = { xc + fr * c0, h0, zc + fr * 0.6f * s0 }, f1[3] = { xc + fr * c1, h0, zc + fr * 0.6f * s1 };
+                    const float g0[3] = { xc + fr * c0, h1, zc + fr * 0.6f * s0 }, g1[3] = { xc + fr * c1, h1, zc + fr * 0.6f * s1 };
+                    const float top[3] = { xc, h1 + 2.0f, zc };
+                    const float tri[3][3] = { { g0[0], g0[1], g0[2] }, { g1[0], g1[1], g1[2] }, { top[0], top[1], top[2] } };
+                    KeyedQuadPts(b, &ks, g0, g1, f1, f0, shade);
+                    EmitKeyedTri(b, &ks, tri, 1.0f);
+                }
+            }
+            b->lighting = lighting;
+        }
+    }
+}
+
 /* Project QA Change 13 (Brennan 2026-12-14, Change 12 q5 pick A: Route 120's log bridge "real round logs side by side
  * with rope rails and short posts at each end"): every log bridge of the Fortree tiles (Routes 119, 120, 123 - the
  * deck's two rows, 0x2F5/0x297/0x296/0x30C/0x2EF over 0x29F/0x29E/0x314/0x2F7) - each 8 px log drawn there stands as
@@ -3273,6 +3414,12 @@ static void EmitWalkwayRail(VoxelBuilder *b, const VoxelMapInstance *inst, int x
         return;
     if (VoxelRelief_Cell(inst, x, y) != NULL)   /* (only on flat ground: every walkway's is) */
         return;
+    /* Project QA Change 13 (Brennan 22:05, red boxes on Route 123's pier and Slateport's canal corner): where the
+     * curb table raises the curbs (EmitCurbRow, every curb 3 px), the 8 px rail stood inside them too - its side a
+     * dark wedge past the curb's end, a second box in its corner. The curb is the curb there. */
+    for (unsigned l = 0; l < sizeof(kCurbLayouts) / sizeof(kCurbLayouts[0]); ++l)
+        if (kCurbLayouts[l].layout == inst->layoutId && getenv("WJPC_CURBS_OFF") == NULL)
+            return;
     south = y + 1 < inst->originY + inst->height ? VoxelWorld_GetMetatileId(x, y + 1) : -1;
     box.x0 = (int16_t)((x - inst->originX) * 16 + (m == 0x045 ? 0 : 8));
     box.x1 = (int16_t)(box.x0 + 8);
@@ -6535,6 +6682,8 @@ void VoxelMesh_EmitGroundRow(VoxelBuilder *builder, const VoxelMapInstance *inst
     EmitCurbRow(builder, inst, x0, x1, y);
     for (int x = x0; x < x1; ++x)
         EmitLogBridgeCell(builder, inst, x, y);
+    for (int x = x0; x < x1; ++x)
+        EmitPacifidlogHut(builder, inst, x, y);
     EmitIndoorSurround(builder, inst, x0, x1, y);
     for (int x = x0; x < x1; ++x)
         if (!(space && VoxelWorld_GetMetatileId(x, y) == 0x2C1))
@@ -8116,7 +8265,19 @@ static int BeltTreeGround(int x, int y)
         int wx, wy;
         /* (not in the forest past Route 115's east edge: its floor is the forest's ground beside the sea under the
          * mountain too - Change 3) */
-        if (!R115EastArea(x, y, 45, 79) && ShoreTree(x, y, &wx, &wy))
+        /* Project QA Change 13 (Brennan 2026-12-14 22:05, Route 103's coast west of Slateport, now with its banks:
+         * "fill in the blue triangles with ground"): a shore tree's cell with the sea south, west or east of it -
+         * the wood's front and sides, seen - lies on the ground, the sea's bank (VoxelMesh_ShoreArt) its edge; the sea
+         * under it stays for the back rows only (the sea north of it: his 11-20 "ZERO green ground ... behind the
+         * back row"). WJPC_SHORE_TREE_SEA_ALL=1: the sea under every shore tree, as before. */
+        static int sSeaAll = -1;
+        float wl, ws;
+        if (sSeaAll < 0)
+            sSeaAll = getenv("WJPC_SHORE_TREE_SEA_ALL") != NULL;
+        if (!R115EastArea(x, y, 45, 79) && ShoreTree(x, y, &wx, &wy)
+         && (sSeaAll || !((VoxelWorld_GetInstanceAt(x, y + 1) == NULL && BorderWaterLevel(x, y + 1, &wl, &ws))
+                          || (VoxelWorld_GetInstanceAt(x - 1, y) == NULL && BorderWaterLevel(x - 1, y, &wl, &ws))
+                          || (VoxelWorld_GetInstanceAt(x + 1, y) == NULL && BorderWaterLevel(x + 1, y, &wl, &ws)))))
             return VoxelWorld_BorderMetatile(wx, wy);   /* the sea under a shore tree */
     }
     g = VoxelTree_GroundMetatile(art->secondaryTileset, mt);
