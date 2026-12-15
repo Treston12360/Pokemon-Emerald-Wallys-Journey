@@ -431,3 +431,7 @@ Trees texture (pc_data/voxel/trees.rgba5551):
 - 2026-12-15 (Change 13, buildings): the Exchange Service Corner (layout 398, only the Tower bench before): its own
   room (exchange_corner_spec.py) - U counter one height, the two sofas (back + seat), the terminal, walls. Spliced
   398 (1 -> 10 placements).
+- Project QA - Change 13 (Brennan, Change 12 Pretty Petal flower shop "desk needs fixed", "pillars need fixed"):
+  layout 117 re-spliced from `gen_voxel_buildings.py --only flower_shop_room` with the counter modelled whole (plan
+  prism, its east end on the slant), the shelf west of it, and the back wall's three pillars standing out of it
+  (excerpt `flower_shop_spec.py`).
