@@ -425,3 +425,6 @@ Trees texture (pc_data/voxel/trees.rgba5551):
   (alcove_steps_spec.py; rise 3, tread 2, back to the recess's back row 13). Spliced 299.
 - 2026-12-15 (Change 13, buildings): Devon Corp 2F/3F stair doorways recessed their full drawn width (26 px, under
   the lintel to row 11) instead of one cell (devon_doors_spec.py). Spliced 93 and 269.
+- 2026-12-15 (Change 13, buildings): Slateport's Oceanic Museum 1F (layout 86, no models before): its own room
+  (oceanic_museum_spec.py) - back wall, glass tanks, round cases as cylinders, glass cases, U counters. Spliced 86
+  (0 -> 12 placements). (The 2F's round cases find the 1F's again; 2F not spliced.)
