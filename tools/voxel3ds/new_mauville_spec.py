@@ -115,7 +115,7 @@ def new_mauville_inside():
                 group.append((cx, cy))
                 for nx, ny in ((cx + 1, cy), (cx - 1, cy), (cx, cy + 1), (cx, cy - 1)):
                     if 0 <= nx < lay.w and 0 <= ny < lay.h and (nx, ny) not in seen \
-                       and lay.metatile(nx, ny) in kind:
+                       and kind.get(lay.metatile(nx, ny)) == kind[m]:
                         seen.add((nx, ny))
                         todo.append((nx, ny))
             x0 = min(c[0] for c in group); x1 = max(c[0] for c in group) + 1
@@ -126,9 +126,89 @@ def new_mauville_inside():
             # its sides a patch of its own front, inside its outline (not the dark outline the generator
             # otherwise takes: "dark sides" in the interior lint)
             fx = (x0 * 16 + x1 * 16) // 2
+            # Wally's Journey, Project QA - Change 13 (Brennan's red boxes on every machine, shelf and desk: "bad 3D
+            # model"): neighbouring props of different kinds (a shelf beside a tank machine, the computers beside the
+            # generator) had been one box of the tallest one's height, their sides a 4 px stretch of the front pulled
+            # across (stripes). Now each kind is its own group (above) and its sides are its casing (plain_side).
+            # NM_OLD_PROP_SIDES=1: the stretch of the front, as before.
+            # (and the props drawn as more than one thing are modelled so: the desk with a crate on it, the
+            # generator's dome on its plate, the tank machine's tank, cabinet, console and coil - each fitted to its
+            # drawing. NM_BOX_PROPS=1: one box each, as before)
+            X, Y, kk = x0 * 16, y0 * 16, kind[m]
+            nm_leave = NEW_MAUVILLE_FLOOR + ("acac8b", "947b6a", "cdcdb4")
+            if not os.environ.get("NM_BOX_PROPS") and kk == 2 and (x1 - x0, y1 - y0) == (2, 2):
+                # (the crate first: the pieces before take their pixels - the desk's top under it is the crate's)
+                pieces.append(piece("prop_crate_%d_%d" % (x0, y0), [(X + 2, Y - 3, X + 15, Y + 10)], 6, base=13,
+                                    leave=nm_leave, side="plain"))
+                pieces.append(piece("prop_%d_%d" % (x0, y0), [(X, Y + 4, X + 32, Y + 24)], 13,
+                                    leave=nm_leave, side="plain"))
+                continue
+            if not os.environ.get("NM_BOX_PROPS") and kk == 5 and (x1 - x0, y1 - y0) == (4, 4):
+                pieces.append(piece("prop_dome_%d_%d" % (x0, y0), [(X + 10, Y + 1, X + 56, Y + 55)], 22, base=2,
+                                    leave=nm_leave + ("dedec5", "ffffe6", "b4b4a4", "7b7b6a"), round="lathe"))
+                pieces.append(piece("prop_%d_%d" % (x0, y0), [(X, Y + 8, X + 64, Y + 64)], 2,
+                                    leave=nm_leave, side="plain"))
+                continue
+            if not os.environ.get("NM_BOX_PROPS") and kk == 6:
+                continue   # (the bench's legs: with its seat, the crates' group below)
+            if not os.environ.get("NM_BOX_PROPS") and kk == 3:
+                # the crates (and the red parts, the bench's seat): each thing its own box, found by its colours -
+                # a stack of crates had stood as one box the stack's size
+                stuff = {"f6e67b", "f6c55a", "9c735a", "d5a44a", "c5414a", "f67b7b", "397b9c", "739cb4", "a4bdbd"}
+                cimg = {}
+
+                def nmpx(x, y):
+                    mm = lay.metatile(x // 16, y // 16)
+                    if mm not in cimg:
+                        cimg[mm] = lay.cell_image(mm).convert("RGB").load()
+                    return "%02x%02x%02x" % cimg[mm][x % 16, y % 16]
+                cells = set(group)
+                bench = {c for c in cells if lay.metatile(*c) in (0x2a3, 0x2a4)}
+                if bench:
+                    bx0 = min(c[0] for c in bench) * 16; bx1 = (max(c[0] for c in bench) + 1) * 16
+                    by0 = min(c[1] for c in bench) * 16
+                    pieces.append(piece("prop_bench_%d_%d" % (bx0 // 16, by0 // 16),
+                                        [(bx0, by0, bx1, by0 + 32)], 9, leave=nm_leave, side="plain"))
+                own = {(x, y) for (cx, cy) in cells if (cx, cy) not in bench
+                       for y in range(cy * 16 - 4, cy * 16 + 16) for x in range(cx * 16, cx * 16 + 16)
+                       if y >= 0 and nmpx(x, y) in stuff}
+                done = set()
+                for st in sorted(own, key=lambda q: (q[1], q[0])):
+                    if st in done:
+                        continue
+                    comp, todo = [], [st]
+                    done.add(st)
+                    while todo:
+                        q = todo.pop()
+                        comp.append(q)
+                        for nq in ((q[0] + 1, q[1]), (q[0] - 1, q[1]), (q[0], q[1] + 1), (q[0], q[1] - 1)):
+                            if nq in own and nq not in done:
+                                done.add(nq)
+                                todo.append(nq)
+                    if len(comp) < 12:
+                        continue
+                    cx0 = min(q[0] for q in comp) - 1; cx1 = max(q[0] for q in comp) + 2
+                    cy0 = min(q[1] for q in comp) - 1; cy1 = max(q[1] for q in comp) + 2
+                    red = any(nmpx(*q) in ("c5414a", "f67b7b") for q in comp)
+                    front = len({q[1] for q in comp if nmpx(*q) == "9c735a"})
+                    hh2 = 4 if red else max(4, min(8, front + 1))
+                    pieces.append(piece("prop_%s_%d_%d" % ("red" if red else "crate", cx0, cy0),
+                                        [(cx0, cy0, cx1, cy1)], hh2, leave=nm_leave, side="plain"))
+                continue
+            if not os.environ.get("NM_BOX_PROPS") and kk == 4 and (x1 - x0, y1 - y0) == (2, 3):
+                pieces.append(piece("prop_%d_%d" % (x0, y0), [(X + 15, Y + 26, X + 32, Y + 48)], 16,
+                                    leave=nm_leave, side="plain"))
+                pieces.append(piece("prop_cab_%d_%d" % (x0, y0), [(X, Y + 9, X + 16, Y + 48)], 22,
+                                    leave=nm_leave, side="plain"))
+                pieces.append(piece("prop_coil_%d_%d" % (x0, y0), [(X + 24, Y + 12, X + 32, Y + 26)], 8,
+                                    leave=nm_leave, side="plain"))
+                pieces.append(piece("prop_tank_%d_%d" % (x0, y0), [(X + 8, Y + 1, X + 24, Y + 26)], 16,
+                                    leave=nm_leave, side="plain"))
+                continue
             pieces.append(piece("prop_%d_%d" % (x0, y0), [(x0 * 16, y0 * 16, x1 * 16, y1 * 16)], hh,
                                 leave=NEW_MAUVILLE_FLOOR, against=(y0 + 1) * 16 if backed else None,
-                                side=(fx - 2, y1 * 16 - hh + 3, fx + 2, y1 * 16 - 4)))
+                                side=((fx - 2, y1 * 16 - hh + 3, fx + 2, y1 * 16 - 4)
+                                      if os.environ.get("NM_OLD_PROP_SIDES") else "plain")))
     # a wall whose top is drawn on the walkable cell north of it (0x237 and its kind: the wall's top band and
     # the top of its face on a floor cell - the cartridge lets you walk there, behind the wall) takes those
     # rows too: its drawing from the band down, as a wall whose top cell is blocked has it (Brennan's red boxes

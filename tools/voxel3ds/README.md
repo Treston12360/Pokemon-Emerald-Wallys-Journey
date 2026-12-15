@@ -321,3 +321,12 @@ Trees texture (pc_data/voxel/trees.rgba5551):
 - 2026-12-15 (Project QA Change 13, Battle Factory lobby "this is too raised"): the counter's end piece (layout 346,
   model 2170 at 16,6) stood 1.125 tall beside the counter's 0.625: `scale_model_height.py pc_data/voxel/buildings.bin
   346 16 6 0.5556`.
+- **New Mauville's props remodelled (layout 185, Brennan's 35 "bad 3D model" boxes).** Spec change in
+  `tools/voxel3ds/new_mauville_spec.py` (copied into 3ds_port/scripts/voxel_building_specs.py): props group by
+  their own kind only (a shelf beside a tank machine, the computers beside the generator had been one box of the
+  tallest one's height) and their sides are their casing (`side="plain"`, not a 4 px stretch of the front: the
+  stripes); the desk is a desk 13 px tall in front of the wall with its crate a box on it; the generator a turned
+  dome (`round="lathe"`) on a 2 px plate; the tank machine its console, cabinet, coil and tank; every crate (and red
+  part, and the bench's seat) its own box found by its colours. Generated with `gen_voxel_buildings.py --only
+  new_mauville_inside --output DONOR` (MAX_TEXTURE (512, 1024)), spliced with `splice_buildings.py --layout OURS
+  DONOR OUT 185`. NM_BOX_PROPS=1 / NM_OLD_PROP_SIDES=1 in the generator: as before.
