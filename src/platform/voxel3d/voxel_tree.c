@@ -1103,11 +1103,34 @@ crown:
             builder->lift = sCrownLift;
             builder->shift = sCrownShift;
         }
-        EmitCrownCard(builder, art, x, y, col, row,
-                      rock && ((metatileId >= SECONDARY_ID && (OwnLargePart(secondaryTileset, metatileId, NULL) >= 0
-                                                               || LavaridgeLargePart(secondaryTileset, metatileId, NULL) >= 0))
-                               || (metatileId < SECONDARY_ID && art == &kLargeTree
-                                   && GeneralCliffBehind(inst, x - col, y - row + 1, lift))));
+        const bool steep = rock && ((metatileId >= SECONDARY_ID && (OwnLargePart(secondaryTileset, metatileId, NULL) >= 0
+                                                                    || LavaridgeLargePart(secondaryTileset, metatileId, NULL) >= 0))
+                                    || (metatileId < SECONDARY_ID && art == &kLargeTree
+                                        && GeneralCliffBehind(inst, x - col, y - row + 1, lift)));
+        EmitCrownCard(builder, art, x, y, col, row, steep);
+        /* Project QA - Change 13 (Brennan, Change 12 Route114_00 "half trees", Route 113/115/121 and the Safari Zone
+         * "cut off trees"): a tree on a map's west or east edge whose other half lies past the edge, where the next
+         * map or the border has no tree's half (the belt's ground or rock there), stood as half a tree - its crown cut
+         * down the edge. Its other half's crown card stands too, at this cell's level. WJPC_EDGE_HALF_TREES=1: as
+         * before. */
+        if (inst != NULL && part >= 0 && part <= 3)
+        {
+            static int sHalf = -1;
+            if (sHalf < 0)
+                sHalf = getenv("WJPC_EDGE_HALF_TREES") != NULL;
+            const int ox = col ? x - 1 : x + 1;
+            /* (the other half is there only when the next map has it: the border's belt stands its trees at the
+             * belt's own level - Route 114's west wood 3.5 tiles under the map's at 7 - or leaves them out) */
+            const VoxelMapInstance *next = VoxelWorld_GetInstanceAt(ox, y);
+            if (!sHalf && (ox < inst->originX || ox >= inst->originX + inst->width)
+             && (next == NULL || VoxelTree_PartAt(ox, y) != (part ^ 1)))
+            {
+                EmitCrownCard(builder, art, ox, y, col ^ 1, row, steep);
+                /* (a trunk row's half: its crown row's half over it too, as EmitMissingRow adds this cell's) */
+                if (row == 1)
+                    EmitCrownCard(builder, art, ox, y - 1, col ^ 1, 0, steep);
+            }
+        }
         builder->lift = lift;
         builder->shift = shift;
     }
