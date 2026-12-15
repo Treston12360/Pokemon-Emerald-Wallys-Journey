@@ -27,7 +27,7 @@ def island_harbor():
     ]
 
 
-ISLAND_HARBOR_SPEC = 
+ISLAND_HARBOR_SPEC = \
     {
         # Wally's Journey PC: Birth Island's / Navel Rock's harbour (island_harbor)
         "name": "island_harbor",
