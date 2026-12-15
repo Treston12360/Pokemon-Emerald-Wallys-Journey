@@ -1840,6 +1840,19 @@ void VoxelWorld_MarkUsedMetatiles(const void *primaryTileset, const void *second
             for (unsigned k = 0; k < sizeof(kSand) / sizeof(kSand[0]); ++k)
                 if (used[kSand[k]] < ps) used[kSand[k]] = (uint8_t)ps;
         }
+        /* (the sea-strip twins drawn for lifted rock edges, voxel_mesh_builder.c VoxelMesh_SeaStripTwin) */
+        {
+            extern int VoxelMesh_SeaStripTwin(const VoxelMapInstance *inst, int metatile);
+            VoxelMapInstance probe;
+            memset(&probe, 0, sizeof(probe));
+            probe.secondaryTileset = secondaryTileset;
+            for (int m = 0; m < 0x400; ++m)
+                if (used[m])
+                {
+                    const int t = VoxelMesh_SeaStripTwin(&probe, m);
+                    if (t >= 0 && used[t] < used[m]) used[t] = used[m];
+                }
+        }
     }
 }
 

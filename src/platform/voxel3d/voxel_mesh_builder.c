@@ -280,6 +280,22 @@ static int ShoreCellMetatile(int x, int y, bool *belt)
     return VoxelWorld_BorderMetatile(x, y) & 0xFFFF;
 }
 
+/* land a bank is drawn against: not the General's rock and cliffs (0x060-0x0BF), nor a secondary tileset's - beside a
+ * cliff the bank lay out on the water as a dark line apart from it (Ever Grande's cliff over Routes 127/128) */
+static bool ShoreLand(int x, int y, int m)
+{
+    const VoxelMapInstance *inst;
+    if (m < 0 || (m >= 0x060 && m < 0x0C0) || (m >= 0x140 && m < 0x1C0))   /* (rock, cliffs, rocks in the sea) */
+        return false;
+    if (m < 0x200)
+        return true;
+    /* a secondary tileset's: its trees only (a wood's, Routes 106 / 118) */
+    inst = VoxelWorld_GetInstanceAt(x, y);
+    if (inst == NULL)
+        inst = VoxelWorld_BorderArtMap(x, y);
+    return inst != NULL && VoxelTree_Part(inst->secondaryTileset, m) >= 0;
+}
+
 static bool ShoreWater(int m)
 {
     switch (m)
@@ -291,6 +307,27 @@ static bool ShoreWater(int m)
     default:
         return false;
     }
+}
+
+/* Project QA Change 13 (Brennan, Change 12: "blue lines need fixed" on Routes 124, 127, 128, 129; "raised water here"):
+ * a rock's north-edge metatile carries a strip of sea along its top row (the waterline the 2D game draws there). On a
+ * lifted cell the strip stood up with the rock - a blue line along the rock's top, the rock behind it. Lifted, such a
+ * cell is drawn as its twin without the strip (same pixels below it; found by tools/voxel3ds/sea_strip_twins.py).
+ * WJPC_SEA_STRIP_KEEP=1: as before. */
+extern const struct Tileset gTileset_Mossdeep, gTileset_Mauville, gTileset_Fortree;
+static const struct { const void *secondary; uint16_t from, to; } kSeaStripTwins[] = {
+    { NULL, 0x17B, 0x069 }, { NULL, 0x173, 0x069 }, { NULL, 0x191, 0x069 },
+    { &gTileset_Mossdeep, 0x33C, 0x069 }, { &gTileset_Mossdeep, 0x2AC, 0x2A9 }, { &gTileset_Mossdeep, 0x339, 0x2A9 },
+    { &gTileset_Mossdeep, 0x2F3, 0x2FB }, { &gTileset_Mauville, 0x26C, 0x2A7 }, { &gTileset_Mauville, 0x2F2, 0x344 },
+    { &gTileset_Fortree, 0x210, 0x211 },
+};
+int VoxelMesh_SeaStripTwin(const VoxelMapInstance *inst, int metatile)
+{
+    for (unsigned i = 0; i < sizeof(kSeaStripTwins) / sizeof(kSeaStripTwins[0]); ++i)
+        if (kSeaStripTwins[i].from == metatile
+         && (kSeaStripTwins[i].secondary == NULL ? metatile < 0x200 : kSeaStripTwins[i].secondary == inst->secondaryTileset))
+            return kSeaStripTwins[i].to;
+    return -1;
 }
 
 int VoxelMesh_ShoreArt(int x, int y, int metatile)
@@ -316,11 +353,11 @@ int VoxelMesh_ShoreArt(int x, int y, int metatile)
     if (metatile != 0x170 || ShoreCellMetatile(x, y, &belt) != 0x170)
         return metatile;
     n = ShoreCellMetatile(x, y - 1, &nb);
-    landN = n >= 0 && n < 0x400 && !ShoreWater(n) && (belt || nb);
+    landN = ShoreLand(x, y - 1, n) && !ShoreWater(n) && (belt || nb);
     w = ShoreCellMetatile(x - 1, y, &nb);
-    landW = w >= 0 && w < 0x400 && !ShoreWater(w) && (belt || nb);
+    landW = ShoreLand(x - 1, y, w) && !ShoreWater(w) && (belt || nb);
     e = ShoreCellMetatile(x + 1, y, &nb);
-    landE = e >= 0 && e < 0x400 && !ShoreWater(e) && (belt || nb);
+    landE = ShoreLand(x + 1, y, e) && !ShoreWater(e) && (belt || nb);
     if (landN && landW)
         return 0x188;
     if (landN && landE)
