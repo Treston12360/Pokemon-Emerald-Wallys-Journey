@@ -59,6 +59,7 @@
 
 #include "voxel_atlas.h"
 #include "voxel_building.h"
+#include "voxel_tree.h"
 #include "voxel_file.h"
 #include "voxel_grade.h"
 #include "voxel_lighting.h"
@@ -1682,6 +1683,28 @@ bool VoxelBuildings_EmitSome(VoxelBuilder *builder, const VoxelMapInstance *inst
             cursor->part = 1;
             cursor->vertex = 0;
         }
+        /* Project QA Change 13 (Brennan, Change 12 EverGrandeCity_01, "Ever Grande bush green rims"): a model that
+         * stands for a drawn prop - a bush, a crown, a rock: its top-left... any of its cells has a plain ground
+         * under it (VoxelTree_GroundMetatile) - takes the season on its upright sides too. voxel_gl.c's FaceKind put
+         * every upright face on the page as drawn (a house's walls keep their colours in winter), and the bushes'
+         * sides stood summer green under their autumn crowns. Marked here by shade + 16 (voxel_gl.c strips it:
+         * PLANT_FACE_MARK). WJPC_PROP_SIDES_RAW=1: as before. */
+        const unsigned markFrom = builder->count;
+        bool plant = false;
+        {
+            static int sRaw = -1;
+            if (sRaw < 0)
+                sRaw = getenv("WJPC_PROP_SIDES_RAW") != NULL;
+            for (int cy = 0; !sRaw && !plant && cy < m->h; ++cy)
+                for (int cx = 0; !plant && cx < m->w; ++cx)
+                {
+                    const int gx = inst->originX + p[i].x + cx, gy = inst->originY + p[i].y + cy;
+                    const int own = VoxelWorld_GetMetatileId(gx, gy);
+                    if (VoxelWorld_GetInstanceAt(gx, gy) == inst && own >= 0
+                     && VoxelTree_GroundMetatile(inst->secondaryTileset, own) != own)
+                        plant = true;
+                }
+        }
         for (; cursor->part < 2; ++cursor->part, cursor->vertex = 0)
         {
             unsigned r = cursor->part;
@@ -1739,6 +1762,9 @@ bool VoxelBuildings_EmitSome(VoxelBuilder *builder, const VoxelMapInstance *inst
                 }
             }
         }
+        if (plant)
+            for (unsigned k = markFrom; k < builder->count; ++k)
+                builder->vertices[k].shade += 16.0f;
         builder->lift = 0.0f;
         builder->shift = 0.0f;
     }

@@ -1350,8 +1350,11 @@ static bool WinterWallsOld(void)
         sOld = getenv("WJPC_WINTER_WALLS_OLD") != NULL;
     return sOld;
 }
+#define PLANT_FACE_MARK 16.0f   /* (voxel_building.c: a prop model's triangle - every face seasoned) */
 static int FaceKind(const VoxelVertex *t)
 {
+    if (t[0].shade >= PLANT_FACE_MARK - 4.0f)
+        return FACE_GROUND;
     float ax = t[1].x - t[0].x, ay = t[1].y - t[0].y, az = t[1].z - t[0].z;
     float bx = t[2].x - t[0].x, by = t[2].y - t[0].y, bz = t[2].z - t[0].z;
     float nx = ay * bz - az * by, ny = az * bx - ax * bz, nz = ax * by - ay * bx;
@@ -1389,6 +1392,9 @@ static unsigned FacesOfKind(const VoxelVertex *v, unsigned count, int kind, Voxe
             out[n++] = v[t];
             out[n++] = v[t + 1];
             out[n++] = v[t + 2];
+            for (unsigned j = n - 3; j < n; ++j)
+                if (out[j].shade >= PLANT_FACE_MARK - 4.0f)
+                    out[j].shade -= PLANT_FACE_MARK;
         }
     return n;
 }
@@ -2261,7 +2267,19 @@ static void BuildFinish(InstanceBuild *pb, const VoxelMapInstance *inst, Instanc
     CullBox(inst, pb->v[1], pb->n[1]);
     CullBox(inst, pb->v[2], pb->n[2]);
     MeshSet(&m->trees, pb->v[1], pb->n[1], GL_STATIC_DRAW);
-    MeshSet(&m->buildings, pb->v[2], pb->n[2], GL_STATIC_DRAW);
+    {
+        /* (the whole chunk too, without voxel_building.c's prop mark - PLANT_FACE_MARK) */
+        VoxelVertex *plain = pb->n[2] ? malloc((size_t)pb->n[2] * sizeof(VoxelVertex)) : NULL;
+        if (plain != NULL)
+        {
+            memcpy(plain, pb->v[2], (size_t)pb->n[2] * sizeof(VoxelVertex));
+            for (unsigned j = 0; j < pb->n[2]; ++j)
+                if (plain[j].shade >= PLANT_FACE_MARK - 4.0f)
+                    plain[j].shade -= PLANT_FACE_MARK;
+        }
+        MeshSet(&m->buildings, plain != NULL ? plain : pb->v[2], pb->n[2], GL_STATIC_DRAW);
+        free(plain);
+    }
     if (getenv("WJPC_DUMP_TERRAIN_ALL"))
     {
         char name[256];

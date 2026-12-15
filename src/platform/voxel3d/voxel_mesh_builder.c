@@ -7135,6 +7135,22 @@ void VoxelMesh_EmitGroundRow(VoxelBuilder *builder, const VoxelMapInstance *inst
 
             if (VoxelBuildings_CellAt(inst, x, y, &ground, NULL))
             {
+                /* Project QA Change 13 (Brennan, Change 12 EverGrandeCity_01: "There should be no 2D models still
+                 * laying on the floor throughout the whole region when 3D is toggled on ... Anything that is 2D should
+                 * not be on the floor behind the same 3D object like these bushes"): under a model standing for a
+                 * drawn prop (a bush, a crown, a rock) whose plain ground is known (VoxelTree_GroundMetatile), that
+                 * ground - the model's ground variant kept the prop's own drawing, its green rim round the 3D bush.
+                 * WJPC_MODEL_GROUND_VARIANT=1: the variant, as before. */
+                {
+                    static int sVariant = -1;
+                    const int own = VoxelWorld_GetMetatileId(x, y);
+                    const int plain = VoxelTree_GroundMetatile(inst->secondaryTileset, own);
+                    if (sVariant < 0)
+                        sVariant = getenv("WJPC_MODEL_GROUND_VARIANT") != NULL;
+                    if (!sVariant && plain != own && plain >= 0 && builder->atlas->slotOf[plain] != 0
+                     && builder->atlas->slotOf[plain] != VOXEL_SLOT_PENDING && builder->atlas->slotOf[plain] != VOXEL_SLOT_ABSENT)
+                        ground = plain;
+                }
                 bool drawn = MetatileUV(builder, ground, &u0, &v0, &u1, &v1);
 
                 /* A ground variant the atlas has no slot for (a full atlas)
