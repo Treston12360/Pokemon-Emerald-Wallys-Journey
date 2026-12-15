@@ -368,3 +368,7 @@ Trees texture (pc_data/voxel/trees.rgba5551):
 - 2026-12-15 (Change 13, generator spec + splice): Lilycove Trainer Fan Club's partitions (trainer_fan_club:
   partition_w/e) without their end walls= (a thin slanted grey plane at each end); FAN_CLUB_OLD_ENDS=1: as before.
   Full generation, splice_buildings.py --layout ... 107.
+- 2026-12-15 (Change 13): Fortree's 4-wide bush (2D7/2DF/2DF/2E7 over 270-272) - its 64x32 card at (128,96) in
+  trees.rgba5551 (add_fortree_wide_bush_card.py, run with PYTHONPATH=<3ds_port/scripts>), stood as a mound
+  (voxel_tree.c EmitBushMound); its old leaning models dropped from buildings.bin with drop_placements.py:
+  35 4242, 35 4243, 36 4231, 36 4233, 36 4234.

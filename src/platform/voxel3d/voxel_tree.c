@@ -459,6 +459,10 @@ int VoxelTree_GroundMetatile(const void *secondaryTileset, int metatileId)
             return 0x001; /* grass (Faraway Island) */
         /* Project QA Change 11 (Route120_01 #3, "these should be 3D around the region"): the big round bush's lower
          * row - the bush stands as a card (EmitFortreeBush), the cells are its grass. WJPC_FLAT_BUSH=1: flat. */
+        /* (Change 13: and the 4-wide bush's upper row - 0x2D7/0x2DF/0x2E7, its mound EmitBushMound - the grass) */
+        if (secondaryTileset == &gTileset_Fortree && getenv("WJPC_FLAT_CARD_BUSH") == NULL
+         && (metatileId == 0x2D7 || metatileId == 0x2DF || metatileId == 0x2E7))
+            return 0x001;
         if (secondaryTileset == &gTileset_Fortree
          && ((metatileId >= 0x270 && metatileId <= 0x272) || (metatileId >= 0x281 && metatileId <= 0x283))
          && getenv("WJPC_FLAT_BUSH") == NULL)
@@ -1380,7 +1384,7 @@ static VOXEL_TLS bool sMoundFloorLit;
 
 /* Fortree's big round bush as one card, 3 cells wide and 2 long (its 48x32 drawing at 208,208 of the trees texture),
  * standing on the south edge of its lower row and leant back 50 degrees over its upper row, as a tree's crown. */
-static void EmitBushMound(VoxelBuilder *builder, int x, int y);
+static void EmitBushMound(VoxelBuilder *builder, int x, int y, unsigned tx, unsigned ty, int w);
 
 static void EmitFortreeBush(VoxelBuilder *builder, int x, int y)
 {
@@ -1389,7 +1393,7 @@ static void EmitFortreeBush(VoxelBuilder *builder, int x, int y)
      * as the rocks are. WJPC_FLAT_CARD_BUSH=1: the leant card, as Change 11. */
     if (getenv("WJPC_FLAT_CARD_BUSH") == NULL)
     {
-        EmitBushMound(builder, x, y);
+        EmitBushMound(builder, x, y, 208, 208, 48);
         return;
     }
     const float len = 2.0f, rise = 0.766044f * len, run = 0.642788f * len;
@@ -1489,13 +1493,14 @@ static void EmitRockMound(VoxelBuilder *builder, int x, int y, unsigned tx, unsi
 /* Fortree's big round bush (its 48x32 drawing at 208,208) as a mound of its drawing, as the rocks are (EmitRockMound):
  * a height field over its drawn pixels rising from the outline in a rounded dome to WJPC_BUSH_CAP px (24) by
  * WJPC_BUSH_ROUND px (12) in, each point WJPC_BUSH_SOUTH (0.6) of its height south so it stands up toward the camera;
- * its texels land where drawn. Over its two rows (y - 1, y), three cells wide. */
-static void EmitBushMound(VoxelBuilder *builder, int x, int y)
+ * its texels land where drawn. Over its two rows (y - 1, y), W / 16 cells wide (the 3x2 bush's card at 208,208, 48
+ * wide; the 4-wide bush's at 128,96, 64 wide - add_fortree_wide_bush_card.py). */
+static void EmitBushMound(VoxelBuilder *builder, int x, int y, unsigned TX, unsigned TY, int W)
 {
-    enum { TX = 208, TY = 208, W = 48, H = 32 };
+    enum { H = 32, WMAX = 64 };
     static float sCap = -1.0f, sRound, sSouth;
-    float h[H + 1][W + 1];
-    bool leaf[H][W];
+    float h[H + 1][WMAX + 1];
+    bool leaf[H][WMAX];
     const float p = 1.0f / 16.0f;
 
     if (sCap < 0.0f)
@@ -1843,6 +1848,19 @@ void VoxelTree_EmitInstance(VoxelBuilder *builder, const VoxelMapInstance *inst,
                 builder->lift = VoxelRelief_CellLift(inst, x, y);
                 builder->shift = VoxelRelief_CellShift(inst, x, y);
                 EmitFortreeBush(builder, x, y);
+                builder->lift = 0.0f;
+                builder->shift = 0.0f;
+            }
+            /* Project QA Change 13 (Brennan, Change 12 Route119_00 #0/#1 "needs to be 3D, looks to flat"): Fortree's
+             * 4-wide bush (0x2D7/0x2DF/0x2DF/0x2E7 over 0x270-0x272), a leaning building model till now (dropped from
+             * buildings.bin: models 4231/4233/4234/4242/4243), a mound of its own drawing as the 3x2 bush. Its card at
+             * 128,96 (add_fortree_wide_bush_card.py). WJPC_FLAT_CARD_BUSH=1: none (the old model's placements gone). */
+            else if (inst->secondaryTileset == &gTileset_Fortree && metatileId == 0x270 && getenv("WJPC_FLAT_BUSH") == NULL
+                     && getenv("WJPC_FLAT_CARD_BUSH") == NULL && VoxelWorld_GetMetatileId(x, y - 1) == 0x2D7)
+            {
+                builder->lift = VoxelRelief_CellLift(inst, x, y);
+                builder->shift = VoxelRelief_CellShift(inst, x, y);
+                EmitBushMound(builder, x, y, 128, 96, 64);
                 builder->lift = 0.0f;
                 builder->shift = 0.0f;
             }
