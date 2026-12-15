@@ -305,3 +305,6 @@ Trees texture (pc_data/voxel/trees.rgba5551):
 - relief.bin: `evergrande_west_steps.py pc_data/voxel/relief.bin` (Ever Grande's west cliff in rough steps, his q3 pick
   B): the west 4 columns of every row over the sea laid as terraces down to the sea (-176 px), each with a cut record
   (ground 0x071 down to the sea, wall 0x073, sides 0x04FF); their tops drawn as 0x071 (voxel_mesh_builder.c TileUV).
+- relief.bin (Route 104, layout 20, Change 12 Route104_01 "Water should not be raised"): the pier's south edge cells
+  (24..31,17: its front drawn dark over the water) at 8 px for their top three lattice rows and 0 below; its north
+  edge (26..29,15: a strip of sea over the planks) at 0 for the top lattice row. `set_relief_cell.py` each.
