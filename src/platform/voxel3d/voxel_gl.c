@@ -263,14 +263,29 @@ static const char *sVertexSrc =
     "varying float vLava;\n"
     "varying float vDist;\n"
     "varying vec3 vWorld;\n"
+    "varying float vSlosh;\n"
+    "uniform float time;\n"
+    "uniform float lavaSlosh;\n"
     "void main() {\n"
     "  vec3 p = pos + origin;\n"
+    // Change 13 (Brennan 2026-12-14 21:06: "revert back the lava to the original i dont like how it looks, maybe try
+    // making the lava move around or slosh around?"): the game's own lava drawing, its surface heaving and drifting -
+    // each lava point not shared with the rock round the pool (shade over 80, MarkLava) rises and falls on two slow
+    // waves and sways a little across, so the drawing between the points flows; the rim stays put
+    "  vSlosh = 0.0;\n"
+    "  if (shade > 80.0 && lavaSlosh > 0.0) {\n"
+    "    float w1 = sin(time * 1.3 + p.x * 0.9 + p.z * 0.6), w2 = sin(time * 2.1 - p.x * 0.5 + p.z * 1.3);\n"
+    "    p.y += lavaSlosh * (0.6 * w1 + 0.4 * w2);\n"
+    "    p.x += lavaSlosh * 0.8 * sin(time * 1.1 + p.z * 1.2);\n"
+    "    p.z += lavaSlosh * 0.8 * cos(time * 0.9 + p.x * 1.1);\n"
+    "    vSlosh = 0.6 * w1 + 0.4 * w2;\n"
+    "  }\n"
     "  vWorld = p;\n"
     "  vUv = vec2(uv.x, 1.0 - uv.y);\n" // PICA textures count v from the bottom row
 
     // #29: a shade over 3 marks a cave's model (voxel_building.c CaveFlatShade): lit as the floor, shade - 4
     // Change 13: a shade over 16 marks a lava cell's surface (MarkLava): lava, shade - 32
-    "  float sh0 = shade > 16.0 ? shade - 32.0 : shade;\n"
+    "  float sh0 = shade > 80.0 ? shade - 96.0 : shade > 16.0 ? shade - 32.0 : shade;\n"
     "  vLava = shade > 16.0 ? 1.0 : 0.0;\n"
     "  vFlat = sh0 > 3.0 ? 1.0 : 0.0;\n"
     "  vShade = sh0 > 3.0 ? sh0 - 4.0 : sh0;\n"
@@ -294,7 +309,8 @@ static const char *sFragmentSrc =
     "uniform vec3 sunLight;\n"   // colour x intensity / pi
     "uniform vec3 skyTint;\n"    // sky light colour x intensity
     "uniform float wallFloor;\n"
-    "uniform float lavaGain;\n" // (Change 11: a wall gets at least this much of flat ground's light there - WJPC_WALL_FLOOR)
+    "uniform float lavaGain;\n"
+    "varying float vSlosh;\n" // (Change 11: a wall gets at least this much of flat ground's light there - WJPC_WALL_FLOOR)
     "uniform vec3 sh[9];\n"      // sky light cubemap irradiance / pi, order-2 SH, our axes (x east, y up, z south)
     "uniform float saturation;\n"
     "uniform float exposure;\n"
@@ -406,7 +422,8 @@ static const char *sFragmentSrc =
     "    float lava = vLava > 0.5 ? LavaMask(c.rgb) : 0.0;\n"
     // (in the lit scene's own scale - a lit floor is ~0.2-0.5 here: the crust dark, the cracks over it, the hottest veins
     // just past the bloom's threshold. WJPC_LAVA_GAIN (0.3))
-    "    if (lava > 0.0) rgb = mix(rgb, LavaColor(vWorld, time) * lavaGain, lava);\n"
+    "    if (lava > 0.0 && lavaGain > 0.0) rgb = mix(rgb, LavaColor(vWorld, time) * lavaGain, lava);\n"
+    "    if (vLava > 0.5) rgb *= 1.0 + 0.12 * vSlosh;\n"
     "    if (gammaLight > 1.5 && gammaLight < 2.5) { gl_FragColor = vec4(vec3(vShade) * 0.1, 1.0); return; }\n"
     "    if (gammaLight > 4.5) { vec2 f = fract(vWorld.xz / 8.0); vec2 g = fract(vWorld.xz); gl_FragColor = vec4(min(f.x, f.y) < 0.015 ? 0.1 : 0.0, min(g.x, g.y) < 0.03 ? 0.03 : 0.0, 0.02, 1.0); return; }\n"
     "    if (gammaLight > 3.5) { gl_FragColor = vec4(vec3(clouds(vWorld)) * 0.1, 1.0); return; }\n"
@@ -425,7 +442,8 @@ static const char *sFragmentSrc =
     "  } else {\n"
     "    rgb = c.rgb * vShade;\n"
     "    if (glowStrength > 0.0) rgb = mix(rgb, vec3(1.0, 0.847, 0.627), texture2D(glowTex, vUv).r * glowStrength);\n"
-    "    if (vLava > 0.5) rgb = mix(rgb, min(toSrgb(LavaColor(vWorld, time)), vec3(1.0)), LavaMask(c.rgb));\n"
+    "    if (vLava > 0.5 && lavaGain > 0.0) rgb = mix(rgb, min(toSrgb(LavaColor(vWorld, time)), vec3(1.0)), LavaMask(c.rgb));\n"
+    "    if (vLava > 0.5) rgb *= 1.0 + 0.12 * vSlosh;\n"
     "    float f = clamp((vDist - fog.x) / max(fog.y - fog.x, 0.001), 0.0, 1.0);\n"
     "    rgb = mix(rgb, fogColor, f * f);\n"
     "  }\n"
@@ -470,12 +488,20 @@ static void GammaLightUniforms(void)
         wj_glUniform1f(sUniWallFloor, sFloor);
         static float sLavaGain = -1.0f;
         if (sLavaGain < 0.0f)
-            sLavaGain = getenv("WJPC_LAVA_GAIN") != NULL ? (float)atof(getenv("WJPC_LAVA_GAIN")) : 0.3f;
+            sLavaGain = getenv("WJPC_LAVA_GAIN") != NULL ? (float)atof(getenv("WJPC_LAVA_GAIN"))   /* (the molten look, */
+                      : getenv("WJPC_LAVA_MOLTEN") != NULL ? 0.3f : 0.0f;   /* 12-14 20:36: he did not like it - off) */
         wj_glUniform1f(wj_glGetUniformLocation(sProgram, "lavaGain"), sLavaGain);
     }
     wj_glUniform3fv(sUniSh, 9, &sGammaSh[0][0]);
     wj_glUniform1f(sUniSat, 1.25f); /* camera colour saturation */
     wj_glUniform1f(sUniTime, (float)sFrame / 60.0f);
+    {
+        /* the lava's slosh (vertex shader): how far its points heave, tiles - WJPC_LAVA_SLOSH (0.09, 1.5 px; 0: still) */
+        static float sSlosh = -1.0f;
+        if (sSlosh < 0.0f)
+            sSlosh = getenv("WJPC_LAVA_SLOSH") != NULL ? (float)atof(getenv("WJPC_LAVA_SLOSH")) : 0.09f;
+        wj_glUniform1f(wj_glGetUniformLocation(sProgram, "lavaSlosh"), sSlosh);
+    }
     if (sCloudTex[0] != 0)
     {
         wj_glUniform1i(wj_glGetUniformLocation(sProgram, "cloudTex"), 6);
@@ -846,6 +872,52 @@ static void MarkLava(VoxelBuilder *b, const VoxelMapInstance *inst, unsigned fir
                 v[2].shade += 32.0f;
                 break;
             }
+    }
+    /* (Brennan 2026-12-14 21:06, "maybe try making the lava move around or slosh around?"): a lava point at no place a
+     * point of anything else has (the rock round the pool, its rim) is inner: shade + 64 more, and the vertex shader
+     * moves it (lavaSlosh). The points the rock shares stay where they are - no crack opens at the rim. */
+    {
+        unsigned cap = 1u << 12, shift = 20;
+        while (cap < 2u * (end - first)) cap <<= 1, --shift;
+        uint32_t *keys = calloc(cap, sizeof(uint32_t));
+        if (keys == NULL)
+            return;
+#define LAVA_KEY(vx) ((uint32_t)lroundf((vx).x * 64.0f) * 73856093u ^ (uint32_t)lroundf((vx).y * 64.0f) * 19349663u \
+                      ^ (uint32_t)lroundf((vx).z * 64.0f) * 83492791u) | 1u
+        for (unsigned i = first; i < end; ++i)
+            if (b->vertices[i].shade <= 16.0f)
+            {
+                uint32_t k = LAVA_KEY(b->vertices[i]), h = (k * 2654435761u) >> shift;
+                for (unsigned probe = 0; probe < cap; ++probe, h = (h + 1) & (cap - 1))
+                {
+                    if (keys[h] == k)
+                        break;
+                    if (keys[h] == 0)
+                    {
+                        keys[h] = k;
+                        break;
+                    }
+                }
+            }
+        for (unsigned i = first; i < end; ++i)
+        {
+            VoxelVertex *v = &b->vertices[i];
+            bool shared = false;
+            uint32_t k, h;
+            if (v->shade <= 16.0f || v->shade > 80.0f)
+                continue;
+            k = LAVA_KEY(*v);
+            h = (k * 2654435761u) >> shift;
+            for (unsigned probe = 0; probe < cap; ++probe, h = (h + 1) & (cap - 1))
+            {
+                if (keys[h] == k) { shared = true; break; }
+                if (keys[h] == 0) break;
+            }
+            if (!shared)
+                v->shade += 64.0f;
+        }
+#undef LAVA_KEY
+        free(keys);
     }
 }
 static void CaveToneDown(uint16_t *texels, unsigned count)

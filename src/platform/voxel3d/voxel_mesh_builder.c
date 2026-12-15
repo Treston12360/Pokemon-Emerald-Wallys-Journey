@@ -249,6 +249,91 @@ bool VoxelMesh_MetatileUV(VoxelBuilder *builder, int metatileId,
     return MetatileUV(builder, metatileId, u0, v0, u1, v1);
 }
 
+/* Project QA Change 13 (Brennan 2026-12-14, Change 12 q2, his pick D: "I think it was route 103 ... Apply this when
+ * doing an edge on where land and water meet" - Route 103's fix, the lake's north bank drawn along the map's top row
+ * (kArtSwap); his boxes "needs edge where land meets water like route 103" on Routes 117 and 118, "Needs an edge here
+ * where the land and water meet" in Slateport, "Needs to have an edge" on Route 106): wherever open water (the
+ * General's 0x170) meets land across a map's edge or in the belt past it - where the game draws no shore, the map's
+ * own shores being drawn - the water cell is drawn as the game's own bank on that side: 0x189 land north, 0x190 west,
+ * 0x192 east, 0x188 / 0x18A the north-west / north-east corners (Route 103's lake); sand with that water north of it,
+ * the game's sand shore (0x11B-0x11D). Drawing only. WJPC_SHORE_ART_OFF=1:
+ * plain water, as before. */
+static bool BorderAt(int x, int y);
+struct Tileset;
+extern const struct Tileset gTileset_General;
+static int ShoreCellMetatile(int x, int y, bool *belt)
+{
+    const VoxelMapInstance *inst = VoxelWorld_GetInstanceAt(x, y);
+
+    if (inst != NULL)
+    {
+        *belt = false;
+        return inst->indoor || inst->primaryTileset != (const void *)&gTileset_General ? -1
+             : VoxelWorld_GetMetatileId(x, y);
+    }
+    if (!BorderAt(x, y))
+        return -1;
+    inst = VoxelWorld_BorderArtMap(x, y);
+    if (inst != NULL && inst->primaryTileset != (const void *)&gTileset_General)
+        return -1;
+    *belt = true;
+    return VoxelWorld_BorderMetatile(x, y) & 0xFFFF;
+}
+
+static bool ShoreWater(int m)
+{
+    switch (m)
+    {
+    case 0x170: case 0x171: case 0x175: case 0x176: case 0x17D: case 0x17E: case 0x150: case 0x151: case 0x158:
+    case 0x159: case 0x188: case 0x189: case 0x18A: case 0x190: case 0x192: case 0x198: case 0x19A: case 0x183:
+    case 0x18B: case 0x1A2: case 0x164: case 0x165: case 0x16C: case 0x16D:
+        return true;
+    default:
+        return false;
+    }
+}
+
+int VoxelMesh_ShoreArt(int x, int y, int metatile)
+{
+    static int sOff = -1;
+    bool belt, nb;
+    int n, w, e;
+    bool landN, landW, landE;
+
+    if (sOff < 0)
+        sOff = getenv("WJPC_SHORE_ART_OFF") != NULL;
+    if (sOff)
+        return metatile;
+    /* sand with the water north of it (Route 118's sandbars at its top row): the game's own sand shore, the water
+     * along its top - 0x11B / 0x11C / 0x11D for the sand with water west, none, east */
+    if ((metatile == 0x123 || metatile == 0x124 || metatile == 0x125) && ShoreCellMetatile(x, y, &belt) == metatile)
+    {
+        n = ShoreCellMetatile(x, y - 1, &nb);
+        if (n >= 0 && ShoreWater(n) && (belt || nb))
+            return metatile == 0x123 ? 0x11B : metatile == 0x124 ? 0x11C : 0x11D;
+        return metatile;
+    }
+    if (metatile != 0x170 || ShoreCellMetatile(x, y, &belt) != 0x170)
+        return metatile;
+    n = ShoreCellMetatile(x, y - 1, &nb);
+    landN = n >= 0 && n < 0x400 && !ShoreWater(n) && (belt || nb);
+    w = ShoreCellMetatile(x - 1, y, &nb);
+    landW = w >= 0 && w < 0x400 && !ShoreWater(w) && (belt || nb);
+    e = ShoreCellMetatile(x + 1, y, &nb);
+    landE = e >= 0 && e < 0x400 && !ShoreWater(e) && (belt || nb);
+    if (landN && landW)
+        return 0x188;
+    if (landN && landE)
+        return 0x18A;
+    if (landN)
+        return 0x189;
+    if (landW)
+        return 0x190;
+    if (landE)
+        return 0x192;
+    return metatile;
+}
+
 int VoxelMesh_CableArtSwap(const VoxelMapInstance *inst, int metatile);
 bool VoxelMesh_TileUV(VoxelBuilder *builder, int x, int y,
                    float *u0, float *v0, float *u1, float *v1)
@@ -328,6 +413,8 @@ bool VoxelMesh_TileUV(VoxelBuilder *builder, int x, int y,
             if (inst->layoutId == kArtSwap[i].layout && x - inst->originX == kArtSwap[i].x
              && y - inst->originY == kArtSwap[i].y)
                 metatile = kArtSwap[i].as;
+        if (inst != NULL)
+            metatile = VoxelMesh_ShoreArt(x, y, metatile);
     }
     slot = builder->atlas->slotOf[metatile];
 
@@ -2958,6 +3045,56 @@ static void EmitHillFloor(VoxelBuilder *b, const VoxelMapInstance *inst, int x, 
  * Each stands as a low wall: the rail's half of the cell raised RAIL_H (8 px), its top the drawing (each point the
  * drawing's pixel at its screen key, as the museum's boxes), its sides and, at a run's south end, its front.
  * WJPC_WALKWAY_RAIL_FLAT=1: as before; WJPC_WALKWAY_RAIL_H=px. */
+/* Project QA Change 13 (Brennan 2026-12-14, Change 12 q9, his pick D on the Battle Frontier's curbs: "All these look
+ * horrible. Either some are raised and others aren't, some of the ground in front of them are raised needs to not be,
+ * the ones under the flags are not raised at all. All should be raised by 3px" - and Slateport's, Route 110's ("All
+ * curbs needs fixed"), Route 123's): every curb of the region 3 px tall, read off the game's drawing
+ * (tools/voxel3ds/gen_curbs.py: its white bar and the greys round it, the curb models it replaces dropped from
+ * buildings.bin). Each box a run of one or more pixel columns: its top the drawing down to the curb's last white row,
+ * seen 3 px up, its front the drawn side under it (rows rTop..r1), standing where the drawing has it - the ground round
+ * it flat. Emitted with the cell its run starts in. WJPC_CURBS_OFF=1: none (test aid - the models are gone). */
+#include "voxel_curbs_table.h"
+
+static void EmitCurbRow(VoxelBuilder *b, const VoxelMapInstance *inst, int x0, int x1, int y)
+{
+    static int sOff = -1;
+    const int cy = y - inst->originY;
+
+    if (sOff < 0)
+        sOff = getenv("WJPC_CURBS_OFF") != NULL;
+    if (sOff || inst->indoor)
+        return;
+    for (unsigned l = 0; l < sizeof(kCurbLayouts) / sizeof(kCurbLayouts[0]); ++l)
+    {
+        if (kCurbLayouts[l].layout != inst->layoutId)
+            continue;
+        for (unsigned i = 0; i < kCurbLayouts[l].count; ++i)
+        {
+            const CurbBox *c = &kCurbLayouts[l].boxes[i];
+            const int cx = c->x0 / 16 + inst->originX;
+            KeyedBox box;
+
+            if (c->r0 / 16 != cy || cx < x0 || cx >= x1)
+                continue;
+            /* (on the ground as the relief lifts it: its cell's lift, and drawn as far south as it is high) */
+            const float lift = VoxelRelief_CellLift(inst, cx, y), shift = VoxelRelief_CellShift(inst, cx, y);
+
+            box.x0 = (int16_t)c->x0;
+            box.x1 = (int16_t)c->x1;
+            box.h0 = lift;
+            box.h1 = lift + CURB_RISE_PX / 16.0f;
+            box.za = (c->r0 + CURB_RISE_PX) / 16.0f + shift;
+            box.zb = (c->rTop + CURB_RISE_PX) / 16.0f + shift;
+            box.zKey = c->r1 / 16.0f + lift;
+            if (c->r1 == c->rTop && c->r1 == c->r0)
+                continue;
+            box.faces = (c->r1 > c->rTop ? 1 : 0) | 4 | 8 | (c->rTop > c->r0 ? 2 : 0);
+            EmitKeyedBox(b, inst, &box);
+        }
+        return;
+    }
+}
+
 static void EmitWalkwayRail(VoxelBuilder *b, const VoxelMapInstance *inst, int x, int y)
 {
     static int sFlat = -1;
@@ -6114,6 +6251,7 @@ void VoxelMesh_EmitGroundRow(VoxelBuilder *builder, const VoxelMapInstance *inst
     for (int x = x0; x < x1; ++x)
         if (!(space && VoxelWorld_GetMetatileId(x, y) == 0x2C1))
         EmitWalkwayRail(builder, inst, x, y);
+    EmitCurbRow(builder, inst, x0, x1, y);
     for (int x = x0; x < x1; ++x)
         if (!(space && VoxelWorld_GetMetatileId(x, y) == 0x2C1))
         EmitFeeder(builder, inst, x, y);
@@ -10842,11 +10980,17 @@ void VoxelMesh_EmitBorder(VoxelBuilder *builder, int x0, int y0, int x1, int y1)
                             am ? am->originX : 0, am ? am->originY : 0, (const void *)rg, rg ? rg->originX : 0,
                             rg ? rg->originY : 0, u0, v0, u1, v1);
                 }
-                /* flat, and no faces: the map's own edge closes any step */
+                /* flat, and no faces: the map's own edge closes any step (against land: its bank, VoxelMesh_ShoreArt) */
                 if (MetatileUV(builder, VoxelWorld_BorderMetatile(x, y), &u0, &v0, &u1, &v1))
                 {
+                    float su0 = u0, sv0 = v0, su1 = u1, sv1 = v1;
+                    const int shore = VoxelMesh_ShoreArt(x, y, VoxelWorld_BorderMetatile(x, y));
+
+                    if (shore != VoxelWorld_BorderMetatile(x, y))
+                        (void)MetatileUV(builder, shore, &su0, &sv0, &su1, &sv1);
                     VoxelMesh_Top(builder, wx, wz + shift, level, 0.0f,
-                                  u0, v0, u1, v1, SHADE_TOP);
+                                  su0, sv0, su1, sv1, SHADE_TOP);
+                    /* (its skirts and steps the plain water: a bank's brown down a skirt stood as a dark wall) */
                     BeltWaterSkirts(builder, x, y, wx, wz, level, shift, u0, v0, u1, v1);
                     BeltFlatSteps(builder, x, y, level, shift, u0, v0, u1, v1);
                 }

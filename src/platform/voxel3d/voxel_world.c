@@ -1825,6 +1825,22 @@ void VoxelWorld_MarkUsedMetatiles(const void *primaryTileset, const void *second
             if (used[m] > used[ground])
                 used[ground] = used[m];
         }
+    /* Project QA Change 13 (voxel_mesh_builder.c VoxelMesh_ShoreArt): where the sea meets land across a map's edge it is
+     * drawn as the game's bank (0x188-0x192), and sand with water north of it as its shore (0x11B-0x11D) - in the atlas
+     * with the water and sand they are drawn for (not in it, the cell was a hole) */
+    {
+        if (primaryTileset == (const void *)&gTileset_General)
+        {
+            static const uint16_t kBank[] = { 0x188, 0x189, 0x18A, 0x190, 0x192 };
+            static const uint16_t kSand[] = { 0x11B, 0x11C, 0x11D };
+            unsigned pw = used[0x170], ps = used[0x123] > used[0x124] ? used[0x123] : used[0x124];
+            if (used[0x125] > ps) ps = used[0x125];
+            for (unsigned k = 0; k < sizeof(kBank) / sizeof(kBank[0]); ++k)
+                if (used[kBank[k]] < pw) used[kBank[k]] = (uint8_t)pw;
+            for (unsigned k = 0; k < sizeof(kSand) / sizeof(kSand[0]); ++k)
+                if (used[kSand[k]] < ps) used[kSand[k]] = (uint8_t)ps;
+        }
+    }
 }
 
 /* A layout's own drawing, not the live grid (voxel_world.h). */
