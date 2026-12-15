@@ -407,3 +407,6 @@ Trees texture (pc_data/voxel/trees.rgba5551):
   and chair_e48/e64_back/seat, 9 px backs and 5 px seats as the houses' chairs; SAFARI_ENTRANCE_OLD_CHAIRS=1 as
   before) and the Weather Institute 1F bed (layout 271: institute_1f() "machine" h17 -> pillow / bed_head / bed as
   house_with_bed, 16 rows up; INSTITUTE_OLD_BED=1 as before). Full generation, splice 124 and 271 (one per call).
+- 2026-12-15 (Change 13, buildings): Sootopolis House2's bookcase (layout 308): PLAIN_FURNITURE gains
+  "LAYOUT_SOOTOPOLIS_CITY_HOUSE2": [piece("bookcase", [(16, 11, 48, 39)], 21, leave=("d5d5ac",), back=32)].
+  Full generation, splice 308.
