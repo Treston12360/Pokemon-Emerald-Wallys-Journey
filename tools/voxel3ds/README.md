@@ -351,3 +351,7 @@ Trees texture (pc_data/voxel/trees.rgba5551):
   pc_data/voxel/trees.rgba5551 --only-new`. voxel_tree.c stands them as rock mounds on the sand 0x211.
 - **Cave rocks (Shoal Cave, Victory Road).** add_rock_cards.py: the Cave tileset's dark rock 0x205 at (160,80) (its own
   colours, bottom layer) and Shoal Cave's pale stones 0x35B at (176,80) (top layer); rock mounds on the sand 0x211.
+
+- 2026-12-15 (Change 13, engine only, no data): Route 106's south wood (Dewford's own small trees 0x23A/0x243 past the
+  map's edge) - its floor is the sand 0x124 instead of the trees' green drawing (BeltTreeGround in
+  voxel_mesh_builder.c). WJPC_DEWFORD_BELT_TREE_ART=1: as before.

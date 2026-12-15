@@ -8843,6 +8843,13 @@ static int BeltTreeGround(int x, int y)
      * =1 above: as before. */
     if (g == mt && mt >= 0x1D4 && mt <= 0x1FD && VoxelTree_Part(art->secondaryTileset, mt) >= 0)
         g = 0x001;
+    /* Project QA Change 13 (Brennan, Change 12 red boxes on Route 106's south, "2D trees still on floor", "2D trees
+     * still showing here"): Dewford's own small trees (0x23A on the sand, 0x243 inside its wood) name no ground either -
+     * past Route 106's south edge the wood's floor was their whole green drawing, flat under the 3D trees. Their
+     * sand (0x124, as under Dewford's crown top 0x239). WJPC_DEWFORD_BELT_TREE_ART=1: as before. */
+    if (g == mt && art->secondaryTileset == (const void *)&gTileset_Dewford && (mt == 0x23A || mt == 0x243)
+     && getenv("WJPC_DEWFORD_BELT_TREE_ART") == NULL)
+        g = 0x124;
     return g >= 0 ? g : mt;
 }
 
