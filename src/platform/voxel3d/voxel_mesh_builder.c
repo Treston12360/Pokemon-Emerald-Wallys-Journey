@@ -11402,6 +11402,11 @@ static void EmitFieldCell(VoxelBuilder *b, int x, int y)
                     if (sShade < 0.0f)
                         sShade = getenv("WJPC_WOOD_FLOOR_SHADE") ? (float)atof(getenv("WJPC_WOOD_FLOOR_SHADE")) : 0.35f;
                     v[k].shade = SHADE_TOP * sShade; /* the wood's floor, in the crowns' shade */
+                    /* (Change 13, as the belt's woods: a corner out where the wood meets open ground is in that
+                     * ground's light, the shade running from it under the crowns - no dark line along the tree line.
+                     * WJPC_BELT_WOOD_EDGE_DARK=1: as before) */
+                    if (open && getenv("WJPC_BELT_WOOD_EDGE_DARK") == NULL)
+                        v[k].shade = SHADE_TOP;
                 }
             }
             /* Project QA - Change 13 (Brennan, Route 119's woods up the slopes: "filled with trees not weird upright
@@ -12191,6 +12196,27 @@ void VoxelMesh_EmitBorder(VoxelBuilder *builder, int x0, int y0, int x1, int y1)
                             v[k].shade = SHADE_TOP * sWoodShade; /* the floor under a wood, in its shade (also with Gamma lighting) */
                             if (gapHere)
                                 v[k].shade = SHADE_TOP * 0.85f; /* (an open patch of a thinned wood: in the light) */
+                            /* Project QA - Change 13 (Brennan, Change 12 Littleroot "Tree line has black edge", Route 120_06
+                             * "black tree edge line", Route 101 "weird shadow on tree line"): where the belt's wood meets a
+                             * map's open ground, its floor - in the crowns' shade - ended against the map's ground in full
+                             * light: a dark strip and a hard line down the map's edge. A corner of the wood's floor that
+                             * touches the map's open ground is in that ground's light, the shade running from it under the
+                             * crowns. WJPC_BELT_WOOD_EDGE_DARK=1: as before. */
+                            {
+                                static int sEdgeDark = -1;
+                                if (sEdgeDark < 0)
+                                    sEdgeDark = getenv("WJPC_BELT_WOOD_EDGE_DARK") != NULL;
+                                const int cxk = x + (k & 1), cyk = y + (k >> 1);
+                                bool lit = false;
+                                for (int q = 0; q < 4 && !sEdgeDark; ++q)
+                                {
+                                    const int qx = cxk - 1 + (q & 1), qy = cyk - 1 + (q >> 1);
+                                    if (VoxelWorld_GetInstanceAt(qx, qy) != NULL && VoxelTree_PartAt(qx, qy) < 0)
+                                        lit = true;
+                                }
+                                if (lit)
+                                    v[k].shade = SHADE_TOP;
+                            }
                         }
                         if (getenv("WJPC_WOOD_DUMP") != NULL) /* test aid: the wood floor's corners */
                             fprintf(stderr, "WOODFLOOR %d %d gap %d base %.3f y %.3f %.3f %.3f %.3f z %.3f %.3f %.3f %.3f\n", x, y,
