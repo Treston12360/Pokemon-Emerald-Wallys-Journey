@@ -340,3 +340,6 @@ Trees texture (pc_data/voxel/trees.rgba5551):
   pot_w (0,47,16,64 h10); frontier_tower_lobby() the orange bench (384,64,400,112 h8, side plain), found again in
   the multi-battle partner room. WJ_ARENA_FLAT_POTS=1 / WJ_TOWER_FLAT_BENCH=1: as before. Generated whole, spliced
   `--layout` 264, 354, 355, 390.
+- **S.S. Tidal lower deck bins (layout 278, Brennan "trashcans need to be 3D").** The lower deck's pieces gain three
+  turned bins (round="lathe", 10 px, at (2,32), (146,32), (2,192), 12x15). WJ_TIDAL_FLAT_BINS=1: as before.
+  Spliced `--layout` 278.
