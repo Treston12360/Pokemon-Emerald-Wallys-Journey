@@ -446,3 +446,6 @@ Trees texture (pc_data/voxel/trees.rgba5551):
   `set_relief_cell.py pc_data/voxel/relief.bin 48 62,0 0,0,0,0,0,0,4,4,4,4,0,4,8,8,8,0,4,8,12,12,0,4,8,12,16`,
   `... 48 63,0 0,0,0,0,0,4,4,4,4,4,8,8,8,8,8,12,12,12,12,12,16,16,16,16,16`, the same for 64,0, and
   `... 48 65,0 0,0,0,0,0,4,4,4,4,0,8,8,8,4,0,12,12,8,4,0,16,12,8,4,0`.
+- Project QA - Change 13 (Brennan, Change 12 Dewford Center 2F "black spot"): LAYOUT_POKEMON_CENTER_2F (62) re-spliced
+  from a full generator run, the counter's stretch behind the first terminal from x 62 (excerpt
+  `center_2f_counter_spec.py`).
