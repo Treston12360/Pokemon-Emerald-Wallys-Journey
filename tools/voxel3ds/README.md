@@ -299,3 +299,6 @@ Trees texture (pc_data/voxel/trees.rgba5551):
   Island, Shoal/Seafloor rooms 340/341/379, layout 127).
 - buildings.bin: `drop_placements.py ... 16 4286` (Pacifidlog's old huts; the new ones are built in code).
 - signposts.bin: `drop_signposts.py` (four curb ends/corners taken for posts).
+- relief.bin: `smooth_relief_region.py pc_data/voxel/relief.bin 9 6 9 38 43` (Ever Grande: the flower patch on the west
+  slope, "Weird height raised here" - Change 12 EverGrandeCity_04); `set_relief_cell.py ... 400 35,26 ...` (Artisan
+  Cave B1F: the corner notch of (35,26) raised to 64).

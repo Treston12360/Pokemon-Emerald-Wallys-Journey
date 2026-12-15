@@ -144,6 +144,10 @@ static int SmallTrunkGround(const void *secondaryTileset, int metatileId)
      && (metatileId == 0x374 || metatileId == 0x37C || metatileId == 0x375 || metatileId == 0x37D)
      && getenv("WJPC_FLAT_PILLAR_TREES") == NULL)
         return TRUNK_GENERAL;
+    /* (Change 12 EverGrandeCity_03: "Still 2D trees on ground in 3D mode" - Ever Grande's small trunk on its grass,
+     * 0x26A, under the General's crowns by the League: it lay flat at the foot of the 3D trees. Same rule.) */
+    if (secondaryTileset == &gTileset_EverGrande && metatileId == 0x26A && getenv("WJPC_FLAT_PILLAR_TREES") == NULL)
+        return TRUNK_GENERAL;
     /* At a wood's way in, on the darker grass of its path: Rustboro's 307
      * (Route 104, Southern Island, Faraway Island) and Lavaridge's 201
      * (Route 112) */
