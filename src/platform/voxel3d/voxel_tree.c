@@ -1834,7 +1834,11 @@ void VoxelTree_EmitInstance(VoxelBuilder *builder, const VoxelMapInstance *inst,
              * region"): Fortree's big round bush (3x2: 0x281-0x283 over 0x270-0x272) stands as one card of its own
              * drawing (tools/voxel3ds/add_fortree_bush_card.py, 48x32 at 208,208), from its left lower cell, leant
              * back as the trees' crowns. WJPC_FLAT_BUSH=1: flat, as before. */
-            else if (inst->secondaryTileset == &gTileset_Fortree && metatileId == 0x270 && getenv("WJPC_FLAT_BUSH") == NULL)
+            /* (Change 13: only under its own upper row, 0x281 - Route 119's 4-wide bush, 0x2D7-0x2E7 over 0x270-0x272,
+             * is a building model of its own (4242/4243 in layout 35): the card or mound stood doubled beside it.
+             * WJPC_BUSH_ANY_TOP=1: as before) */
+            else if (inst->secondaryTileset == &gTileset_Fortree && metatileId == 0x270 && getenv("WJPC_FLAT_BUSH") == NULL
+                     && (VoxelWorld_GetMetatileId(x, y - 1) == 0x281 || getenv("WJPC_BUSH_ANY_TOP") != NULL))
             {
                 builder->lift = VoxelRelief_CellLift(inst, x, y);
                 builder->shift = VoxelRelief_CellShift(inst, x, y);
