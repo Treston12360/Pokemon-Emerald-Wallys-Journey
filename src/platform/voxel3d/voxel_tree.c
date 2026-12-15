@@ -813,6 +813,27 @@ static float TreeCrownScale(void)
     return sK;
 }
 
+/*
+ * Project QA - Change 13 (Brennan, Safari Zone North/Northeast/Northwest/Southwest/Southeast, Sootopolis: "tops of
+ * trees cut off", "trees cut off"): a General large tree against a cliff stood leant back as in the open, only a
+ * tileset's own tree stood up steeper (EmitCrownCard) - its crown's top ran in behind the cliff's face and was cut
+ * flat. A General large tree whose ground rises a level (the relief) within three rows behind its trunk stands up as
+ * the own tree does. WJPC_GENERAL_TREE_ROCK_OFF=1: as before.
+ */
+static bool GeneralCliffBehind(const VoxelMapInstance *inst, int x, int yt, float lift)
+{
+    static int sOff = -1;
+    if (sOff < 0)
+        sOff = getenv("WJPC_GENERAL_TREE_ROCK_OFF") != NULL;
+    if (sOff || inst == NULL || x < inst->originX || x >= inst->originX + inst->width)
+        return false;
+    for (int r = 1; r <= 3; ++r)
+        if (yt - r >= inst->originY && yt - r < inst->originY + inst->height
+         && VoxelRelief_CellLift(inst, x, yt - r) > lift + 0.75f)
+            return true;
+    return false;
+}
+
 static void EmitCrownCard(VoxelBuilder *builder, const LargeArt *art, int x, int y, int col, int row,
                           bool steep)
 {
@@ -1071,8 +1092,10 @@ crown:
             builder->shift = sCrownShift;
         }
         EmitCrownCard(builder, art, x, y, col, row,
-                      rock && metatileId >= SECONDARY_ID && (OwnLargePart(secondaryTileset, metatileId, NULL) >= 0
-                                                             || LavaridgeLargePart(secondaryTileset, metatileId, NULL) >= 0));
+                      rock && ((metatileId >= SECONDARY_ID && (OwnLargePart(secondaryTileset, metatileId, NULL) >= 0
+                                                               || LavaridgeLargePart(secondaryTileset, metatileId, NULL) >= 0))
+                               || (metatileId < SECONDARY_ID && art == &kLargeTree
+                                   && GeneralCliffBehind(inst, x - col, y - row + 1, lift))));
         builder->lift = lift;
         builder->shift = shift;
     }
@@ -1167,7 +1190,9 @@ static void EmitMissingRow(VoxelBuilder *builder, const VoxelMapInstance *inst, 
         if (VoxelTree_Part(inst->secondaryTileset, VoxelWorld_GetMetatileId(x, other)) == (part ^ 2))
             return;
     }
-    EmitCrownCard(builder, LargeArtOf(secondaryTileset, metatileId), x, other, part & 1, row ^ 1, rock && own);
+    EmitCrownCard(builder, LargeArtOf(secondaryTileset, metatileId), x, other, part & 1, row ^ 1,
+                  rock && (own || (metatileId < SECONDARY_ID && LargeArtOf(secondaryTileset, metatileId) == &kLargeTree
+                                   && GeneralCliffBehind(inst, x - (part & 1), row == 0 ? y + 1 : y, builder->lift))));
 }
 
 /*
