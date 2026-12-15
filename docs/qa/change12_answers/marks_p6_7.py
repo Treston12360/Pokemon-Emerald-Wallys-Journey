@@ -1,0 +1,32 @@
+# parts 6-7
+M = {
+'Underwater_Route125_02':[(.489,.308,.378,.692,"this sloped darkness of rock needs to be the background throughout all the underwater make it go around the main rock formations like an underground mountain, remove the floating algae")],
+'AbandonedShip_Deck_00':[(.375,.420,.035,.070,"looks like floor floating"),(.264,.455,.029,.057,"missing wall"),(.567,.526,.033,.063,"looks like floor floating"),(.566,.369,.022,.100,"missing wall")],
+'AbandonedShip_HiddenFloorRooms_00':[(.098,.614,.059,.057,"not correct"),(.673,.381,.027,.042,"split in two needs to be one whole desk")],
+'AbandonedShip_HiddenFloorRooms_01':[(.795,.364,.073,.070,"split in two, one whole desk"),(.853,.611,.086,.075,"split in two, one whole desk")],
+'ArtisanCave_B1F_00':[(.015,.819,.246,.181,"height is wrong here"),(.699,.409,.123,.136,"sloped weirdly here")],
+'ArtisanCave_B1F_02':[(.817,.694,.024,.064,"black box"),(.744,.667,.021,.052,"black box"),(.713,.339,.156,.123,"sloped needs fixed shouldnt be this way"),(.841,.488,.152,.130,"sloped needs fixed"),(.514,.265,.067,.093,"sloped needs fixed"),(.154,.414,.180,.326,"sloped needs fixed")],
+'ArtisanCave_B1F_03':[(.158,.565,.265,.249,"black boxes"),(.617,.733,.033,.054,"black boxes")],
+'ArtisanCave_B1F_04':[(.691,.280,.053,.082,"black boxes"),(.606,.542,.249,.354,"weird slopes")],
+'ArtisanCave_B1F_06':[(.633,.320,.040,.056,"black boxes"),(.860,.181,.052,.109,"doubles stairs shouldn't be like this, should be one staircase")],
+'GraniteCave_B1F_02':[(.436,.232,.040,.046,"black box")],
+'MagmaHideout_2F_1R_00':[(.445,.834,.134,.044,"weird rock here")],
+'MagmaHideout_3F_2R_00':[(.588,.410,.033,.048,"cut off head"),(.507,.369,.181,.034,"cut off machines"),(.196,.633,.023,.137,"weird machine overlap"),(.412,.507,.243,.270,"should be 3D"),(.710,.520,.095,.165,"should be 3D")],
+'MagmaHideout_4F_00':[(.278,.346,.130,.089,"cut off building and machine"),(.829,.578,.149,.139,"fix model")],
+'MeteorFalls_1F_1R_00':[(.528,.809,.078,.073,"need fixed"),(.882,.907,.026,.038,"black box")],
+'MeteorFalls_1F_1R_01':[(.514,.647,.117,.240,"weird triangles here")],
+'MeteorFalls_1F_2R_00':[(0,.560,.249,.370,"should not be sloped"),(.229,.669,.164,.233,"should not be sloped")],
+'MeteorFalls_B1F_1R_00':[(.217,.724,.060,.138,"weird slope and black box")],
+'MeteorFalls_B1F_1R_01':[(.210,.759,.023,.065,"black box"),(.769,.721,.090,.052,"weird edge/spike")],
+'MeteorFalls_StevensCave_00':[(.577,.300,.045,.107,"doesnt look placed correctly")],
+'MeteorFalls_StevensCave_01':[(.191,.325,.092,.167,"weird sloping here")],
+'MirageTower_3F_01':[(.256,.429,.097,.134,"rocks should be 3D"),(.641,.401,.098,.090,"rocks should be 3D")],
+}
+NOTES = {
+ 'UNDERWATER_ALL':'add algae around everywhere underwater to give it a more realistic underwater seas (MarineCave, Route105, Route124); this sloped darkness of rock needs to be the background throughout all the underwater, make it go around the main rock formations like an underground mountain (all underwater maps); remove the floating algae (125_02)',
+ 'AbandonedShip_*':'all good (Corridors_1F, Corridors_B1F, HiddenFloorCorridors, Room_B1F, Rooms2_1F, Rooms2_B1F, Rooms_1F, Rooms_B1F)',
+ 'CAVES_ALL':'make all background rock same texture and height level as the surrounding instead of black (AlteringCave, AncientTomb, ArtisanCave, CaveOfOrigin, DesertRuins, DesertUnderpass, FieryPath, GraniteCave, IslandCave, MagmaHideout, MarineCave, MeteorFalls, MirageTower)',
+ 'ArtisanCave_B1F':'all sloped weird rocks need fixed they shouldnt be this way',
+ 'DIM':'dim the light: CaveOfOrigin_1F (a little more), CaveOfOrigin_B1F, CaveOfOrigin_Entrance, FieryPath, MagmaHideout_1F, MeteorFalls_B1F_2R',
+ 'MirageTower_3F':'rocks should be 3D',
+}
