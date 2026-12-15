@@ -410,3 +410,6 @@ Trees texture (pc_data/voxel/trees.rgba5551):
 - 2026-12-15 (Change 13, buildings): Sootopolis House2's bookcase (layout 308): PLAIN_FURNITURE gains
   "LAYOUT_SOOTOPOLIS_CITY_HOUSE2": [piece("bookcase", [(16, 11, 48, 39)], 21, leave=("d5d5ac",), back=32)].
   Full generation, splice 308.
+- 2026-12-15 (Change 13, engine table): Slateport market's price board (0x366 at 10,36) stands as a box 9 px tall -
+  gen_hedges.py MANUAL_BOXES writes it into voxel_hedges_table.h (Slateport's models are hand-edited, so it is not
+  a generator splice).
