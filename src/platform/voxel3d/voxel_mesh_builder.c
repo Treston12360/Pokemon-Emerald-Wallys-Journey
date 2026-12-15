@@ -8850,6 +8850,16 @@ static int BeltTreeGround(int x, int y)
     if (g == mt && art->secondaryTileset == (const void *)&gTileset_Dewford && (mt == 0x23A || mt == 0x243)
      && getenv("WJPC_DEWFORD_BELT_TREE_ART") == NULL)
         g = 0x124;
+    /* (the same for Fallarbor's own large trees past Routes 113's and 114's and Fallarbor's edges - "2D trees need
+     * gone", "2D Trees", "2D trees on ground need to be gone": the floor between the 3D crowns was the trees' own
+     * drawing, flat crowns. Their wood's plain ground, VoxelTree_OwnWoodGround: the ash 0x218, the brown soil 0x279.
+     * WJPC_OWN_BELT_TREE_ART=1: as before) */
+    if (g == mt && getenv("WJPC_OWN_BELT_TREE_ART") == NULL)
+    {
+        int own = VoxelTree_OwnWoodGround(art->secondaryTileset, mt, false);
+        if (own >= 0)
+            g = own;
+    }
     return g >= 0 ? g : mt;
 }
 

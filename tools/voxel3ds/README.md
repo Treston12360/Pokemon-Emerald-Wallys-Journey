@@ -355,3 +355,6 @@ Trees texture (pc_data/voxel/trees.rgba5551):
 - 2026-12-15 (Change 13, engine only, no data): Route 106's south wood (Dewford's own small trees 0x23A/0x243 past the
   map's edge) - its floor is the sand 0x124 instead of the trees' green drawing (BeltTreeGround in
   voxel_mesh_builder.c). WJPC_DEWFORD_BELT_TREE_ART=1: as before.
+- 2026-12-15 (Change 13, engine only): the woods past Routes 113/114's and Fallarbor's edges (Fallarbor's own ash and
+  soil trees) - their floor is the wood's plain ground (VoxelTree_OwnWoodGround: ash 0x218, soil 0x279) instead of the
+  trees' own drawing (BeltTreeGround). WJPC_OWN_BELT_TREE_ART=1: as before.
