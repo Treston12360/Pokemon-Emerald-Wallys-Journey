@@ -2384,6 +2384,26 @@ void VoxelTree_EmitBorder(VoxelBuilder *builder, int x0, int y0, int x1, int y1)
  * tree (0C7) standing on the cell, its crown only - the ground under it is the map's own, already drawn.
  * World coordinates (the builder's origin 0).
  */
+/* Change 13 (Change 12 q5 A): a Ninja Boy's still rock disguise as a mossy boulder - the mound of Fallarbor's mossy
+ * boulder card (16,48), as the rocks by its Contest Hall (voxel_entities.c StillRockDisguise) */
+void VoxelTree_EmitDisguiseRock(VoxelBuilder *builder, int x, int y)
+{
+    const VoxelMapInstance *inst = VoxelWorld_GetInstanceAt(x, y);
+    float base = builder->base;
+
+    if (inst == NULL)
+        return;
+    builder->base = VoxelRelief_Base(inst);
+    builder->lift = VoxelRelief_CellLift(inst, x, y);
+    builder->shift = VoxelRelief_CellShift(inst, x, y);
+    sMoundCapPx = 9.0f;   /* (a boulder a boy could hide behind: taller than the floor rocks' 6 px) */
+    EmitRockMound(builder, x, y, 16u, 48u);
+    sMoundCapPx = 0.0f;
+    builder->lift = 0.0f;
+    builder->shift = 0.0f;
+    builder->base = base;
+}
+
 void VoxelTree_EmitDisguise(VoxelBuilder *builder, int x, int y)
 {
     const VoxelMapInstance *inst = VoxelWorld_GetInstanceAt(x, y);

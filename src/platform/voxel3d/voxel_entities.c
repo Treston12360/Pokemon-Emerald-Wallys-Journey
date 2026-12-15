@@ -954,6 +954,34 @@ static const struct Sprite *StillTreeDisguise(const struct ObjectEvent *obj)
     return d;
 }
 
+/* Project QA Change 13 (Brennan, Change 12 q5 pick A: Route 120's hidden rock - the Ninja Boy in his rock disguise,
+ * (10,72), and Route 119's (19,49) - "a mossy grey boulder"): while a mountain disguise is still, or shaking off as the
+ * tree's does (RevealAsTree), it stands as a 3D boulder - a mound of the mossy boulder's own drawing (Fallarbor's 0x223
+ * card, voxel_tree.c VoxelTree_EmitDisguiseRock) - neither the cloth's card nor the boy drawn. WJPC_ROCK_DISGUISE_CARD=1:
+ * the card as before. */
+static bool DisguiseAsRock(void)
+{
+    static int sOn = -1;
+
+    if (sOn < 0)
+        sOn = getenv("WJPC_ROCK_DISGUISE_CARD") == NULL;
+    return sOn != 0;
+}
+
+static const struct Sprite *StillRockDisguise(const struct ObjectEvent *obj)
+{
+    const struct Sprite *d;
+
+    if (!DisguiseAsRock() || obj->movementType != MOVEMENT_TYPE_MOUNTAIN_DISGUISE || obj->directionSequenceIndex != 1
+     || obj->fieldEffectSpriteId >= MAX_SPRITES)
+        return NULL;
+    d = &gSprites[obj->fieldEffectSpriteId];
+    if (!d->inUse || d->callback != UpdateDisguiseFieldEffect || d->data[1] != FLDEFF_MOUNTAIN_DISGUISE
+     || !DisguiseStateIsTree(d))
+        return NULL;
+    return d;
+}
+
 static void NoteDisguiseTree(float worldX, float worldZ)
 {
     if (sDisguiseCount < VOXEL_DISGUISE_MAX)
@@ -968,6 +996,25 @@ unsigned VoxelEntities_DisguiseTrees(const int (**cells)[2])
 {
     *cells = sDisguiseTrees;
     return sDisguiseCount;
+}
+
+static int sDisguiseRocks[VOXEL_DISGUISE_MAX][2];
+static unsigned sDisguiseRockCount;
+
+static void NoteDisguiseRock(float worldX, float worldZ)
+{
+    if (sDisguiseRockCount < VOXEL_DISGUISE_MAX)
+    {
+        sDisguiseRocks[sDisguiseRockCount][0] = (int)floorf(worldX);
+        sDisguiseRocks[sDisguiseRockCount][1] = (int)floorf(worldZ);
+        sDisguiseRockCount++;
+    }
+}
+
+unsigned VoxelEntities_DisguiseRocks(const int (**cells)[2])
+{
+    *cells = sDisguiseRocks;
+    return sDisguiseRockCount;
 }
 
 /*
@@ -2864,6 +2911,7 @@ unsigned VoxelEntities_Emit(VoxelBuilder *builder, uint16_t *atlas, const VoxelC
     /* A card tilted to face the swoop's camera is seen square on: nothing
      * to make up (upright at a top-down pose it was a hair wide, seven tall). */
     sDisguiseCount = 0; /* POL-48: noted again this frame */
+    sDisguiseRockCount = 0;
     sInterpCur ^= 1;    /* (step 5: this frame's records; last frame's kept to measure the moves) */
     sInterpCount[sInterpCur] = 0;
     sInterpOpen = false;
@@ -2946,6 +2994,11 @@ unsigned VoxelEntities_Emit(VoxelBuilder *builder, uint16_t *atlas, const VoxelC
              && getenv("WJPC_CUT_TREE_CARD") == NULL))
         {
             NoteDisguiseTree(worldX, worldZ);
+            continue;
+        }
+        if (StillRockDisguise(obj) != NULL)
+        {
+            NoteDisguiseRock(worldX, worldZ);
             continue;
         }
         /* Object coordinates are map-local; the mesh is in world space. */
@@ -3045,6 +3098,9 @@ unsigned VoxelEntities_Emit(VoxelBuilder *builder, uint16_t *atlas, const VoxelC
             continue;
         /* POL-48: a still tree disguise is the 3D tree its object noted */
         if (DisguiseAsTree() && sprite->callback == UpdateDisguiseFieldEffect && sprite->data[1] == FLDEFF_TREE_DISGUISE
+         && DisguiseStateIsTree(sprite))
+            continue;
+        if (DisguiseAsRock() && sprite->callback == UpdateDisguiseFieldEffect && sprite->data[1] == FLDEFF_MOUNTAIN_DISGUISE
          && DisguiseStateIsTree(sprite))
             continue;
         cloud = CtrSprite_IsVoxelCloud(sprite);

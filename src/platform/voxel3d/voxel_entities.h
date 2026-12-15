@@ -101,5 +101,6 @@ void VoxelEntities_SetLampBuilders(VoxelBuilder *glows, VoxelBuilder *pools, Vox
 
 /* POL-48: the cells of Ninja Boys hidden as a tree this frame (drawn as 3D trees). */
 unsigned VoxelEntities_DisguiseTrees(const int (**cells)[2]);
+unsigned VoxelEntities_DisguiseRocks(const int (**cells)[2]);
 
 #endif

@@ -4851,6 +4851,24 @@ static bool DrawWorld(unsigned colorTexture, int w, int h, SavedGl *savedP, Worl
             MeshDraw(&sDisguiseMesh, sTreeTex, 0, 0, 0);
         }
     }
+    // Change 13 (Change 12 q5 A): Ninja Boys hidden as a rock, as a mossy boulder (the trees texture's boulder card)
+    {
+        static Mesh sRockDisguiseMesh;
+        static VoxelVertex sRockDisguiseVerts[4 * 8192];
+        const int (*cells)[2];
+        unsigned n = VoxelEntities_DisguiseRocks(&cells);
+        VoxelBuilder b;
+
+        VoxelBuilder_Init(&b, sRockDisguiseVerts, (unsigned)(sizeof sRockDisguiseVerts / sizeof sRockDisguiseVerts[0]));
+        VoxelBuilder_SetOrigin(&b, 0, 0);
+        for (unsigned i = 0; i < n; i++)
+            VoxelTree_EmitDisguiseRock(&b, cells[i][0], cells[i][1]);
+        if (b.count > 0)
+        {
+            MeshSetQuantised(&sRockDisguiseMesh, sRockDisguiseVerts, b.count, GL_DYNAMIC_DRAW);
+            MeshDraw(&sRockDisguiseMesh, sTreeTex, 0, 0, 0);
+        }
+    }
 
     /* Project QA Change 11 (Brennan, Change 9 Parts 3-7: "blue sky" / "blue sky shown" / "blue corner" boxes on
      * Routes 114, 120, 127, 132, Mt. Chimney, the Safari Zone, Battle Frontier): where two of the world's pieces did
