@@ -428,3 +428,6 @@ Trees texture (pc_data/voxel/trees.rgba5551):
 - 2026-12-15 (Change 13, buildings): Slateport's Oceanic Museum 1F (layout 86, no models before): its own room
   (oceanic_museum_spec.py) - back wall, glass tanks, round cases as cylinders, glass cases, U counters. Spliced 86
   (0 -> 12 placements). (The 2F's round cases find the 1F's again; 2F not spliced.)
+- 2026-12-15 (Change 13, buildings): the Exchange Service Corner (layout 398, only the Tower bench before): its own
+  room (exchange_corner_spec.py) - U counter one height, the two sofas (back + seat), the terminal, walls. Spliced
+  398 (1 -> 10 placements).
