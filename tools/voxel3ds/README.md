@@ -439,3 +439,10 @@ Trees texture (pc_data/voxel/trees.rgba5551):
   Poke Mart) re-spliced from a full generator run with the back corners on the drawn chamfer, 32 tall as the wall
   (excerpt `mart_corners_spec.py`). Note: `--only` leaves out pieces a room reuses from other rooms' specs (the Mart's
   donor lacked one placement); splice from a full run for such rooms.
+- relief.bin (Route 132, layout 48, Change 13 - Brennan's Change 12 Route132_02 "edges need fixed"): the rock in the
+  sea at the map's north edge (62..65, 0) stood its top full height to the edge, so the edge's wall down to the sea
+  rose there in two triangles (the side slopes' ends) - "ears" out past the rock - with notches of sea along its top.
+  Its north row now rounds down to the sea as its south row does (each cell its row 2 cell mirrored north-south):
+  `set_relief_cell.py pc_data/voxel/relief.bin 48 62,0 0,0,0,0,0,0,4,4,4,4,0,4,8,8,8,0,4,8,12,12,0,4,8,12,16`,
+  `... 48 63,0 0,0,0,0,0,4,4,4,4,4,8,8,8,8,8,12,12,12,12,12,16,16,16,16,16`, the same for 64,0, and
+  `... 48 65,0 0,0,0,0,0,4,4,4,4,0,8,8,8,4,0,12,12,8,4,0,16,12,8,4,0`.
