@@ -292,3 +292,10 @@ Buildings (pc_data/voxel/buildings.bin):
 Trees texture (pc_data/voxel/trees.rgba5551):
 - `add_prop_cards.py trees.rgba5551 7`: the Battle Frontier east's round bush (0x202) card at (160,240).
 - `add_fortree_bush_card.py trees.rgba5551`: Fortree's big round bush (3x2) card at (208,208), 48x32.
+
+## Project QA Change 13 hand edits (2026-12-14/15, Change 12 boxes) - whoever regenerates these files must make them again
+- relief.bin: `fill_relief_slits.py pc_data/voxel/relief.bin pc_data/voxel/relief.bin --min 12` (every layout): 225
+  lattice points in edge trenches raised (Artisan Cave B1F's black wedges, Mt Pyre's outside and summit, Southern
+  Island, Shoal/Seafloor rooms 340/341/379, layout 127).
+- buildings.bin: `drop_placements.py ... 16 4286` (Pacifidlog's old huts; the new ones are built in code).
+- signposts.bin: `drop_signposts.py` (four curb ends/corners taken for posts).
