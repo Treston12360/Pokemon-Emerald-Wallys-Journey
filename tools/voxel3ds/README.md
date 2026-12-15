@@ -381,3 +381,7 @@ Trees texture (pc_data/voxel/trees.rgba5551):
   before. Full generation, splice ... 85.
 - 2026-12-15 (Change 13, relief hand edit): Route 114's plank bridge (layout 30, x19-22 rows 21-33) raised 8 px
   with a ramp at each end - tools/voxel3ds/route114_bridge_relief.py pc_data/voxel/relief.bin 8.
+- 2026-12-15 (Change 13, generator spec + splice): the Weather Institute's exterior is Emerald 3DS's own model
+  (weather_institute(art) from its dev branch, copied into our specs as weather_institute_e3ds; its radome solid
+  left out - from the PC's camera its far side showed streaked; WJ_WI_RADOMES=1 adds it, WJ_OLD_WI=1 our POL-36
+  model). Full generation, splice ... 35 (Route 119's old bush models, already replaced by mounds, are not in it).
