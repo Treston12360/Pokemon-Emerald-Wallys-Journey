@@ -330,3 +330,7 @@ Trees texture (pc_data/voxel/trees.rgba5551):
   part, and the bench's seat) its own box found by its colours. Generated with `gen_voxel_buildings.py --only
   new_mauville_inside --output DONOR` (MAX_TEXTURE (512, 1024)), spliced with `splice_buildings.py --layout OURS
   DONOR OUT 185`. NM_BOX_PROPS=1 / NM_OLD_PROP_SIDES=1 in the generator: as before.
+- **Aqua Hideout props (layouts 143-145, Brennan's "needs to be 3D" / "3D" / "fix model" boxes).** See
+  `tools/voxel3ds/aqua_hideout_spec.py`: the orange containers are low boxes (each 8 px column, cut after its
+  vents), the computers along the walls, stools, bins, chairs, glass cases, TV table, sofa and boat model each their
+  own box (side "plain"), the tanks' sides their casing. Generated whole and spliced `--layout` 143, 144, 145.
