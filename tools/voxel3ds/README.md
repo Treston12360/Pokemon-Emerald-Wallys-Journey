@@ -418,3 +418,6 @@ Trees texture (pc_data/voxel/trees.rgba5551):
   (corridors, the lamps found again) and 399 (reception gate, found again), one per call; positions unchanged.
 - 2026-12-15 (Change 13, buildings): the Battle Pike's and Battle Palace's glass terminals (cards before) stand as a
   screen block on a post (frontier_terminal_spec.py; WJ_FLAT_TERMINALS=1 the cards). Spliced 349 and 342.
+- 2026-12-15 (Change 13, buildings): the Battle Factory lobby's two bins round (frontier_factory_lobby bin_15/bin_17
+  plan=round_plan(cx, 187, 6.5, 4.0), round_plan in frontier_terminal_spec.py; WJ_FACTORY_BOX_BINS=1 the boxes).
+  Spliced 346.
