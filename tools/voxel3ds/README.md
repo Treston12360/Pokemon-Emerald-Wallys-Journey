@@ -372,3 +372,7 @@ Trees texture (pc_data/voxel/trees.rgba5551):
   trees.rgba5551 (add_fortree_wide_bush_card.py, run with PYTHONPATH=<3ds_port/scripts>), stood as a mound
   (voxel_tree.c EmitBushMound); its old leaning models dropped from buildings.bin with drop_placements.py:
   35 4242, 35 4243, 36 4231, 36 4233, 36 4234.
+- 2026-12-15 (Change 13, generator spec + splice): Trainer Hill entrance's stools (trainer_hill_entrance:
+  benches_w (16,237,64,256), benches_e (240,237,288,256), h12, leave the floor's yellow) - their cushions are drawn
+  from row 237, past their cells; TRAINER_HILL_OLD_STOOLS=1: as before. Full generation, splice ... 414.
+  Note: the splices since 6e8c894c8f start from pc_data's buildings.bin, so the wide-bush model drops stay.
