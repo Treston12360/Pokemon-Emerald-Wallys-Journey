@@ -1,0 +1,166 @@
+#!/usr/bin/env python3
+"""Ever Grande's stone hedges raised, read off the game's drawing: gen_hedges.py BUILDINGS HEADER_OUT
+
+Project QA Change 13 (Brennan, Change 12 EverGrandeCity_03: "All hedges need to be 3D", twice): the low stone walls
+round Ever Grande's flower beds (its tileset's 0x232-0x237, 0x23A and the bed edges 0x299-0x29E) lay flat - their top
+drawn light, their front drawn dark. As the curbs (gen_curbs.py): each pixel column's run of hedge becomes a box - its
+top the light stones (164,172,123 / 197,197,164 / 222,222,197), seen RISE px up, its front the dark stones under them
+(98,98,123 / 131,131,139; the navy outline 65,74,106 goes with whichever it borders), RISE the front's drawn height
+(a column with no front - the runs north-south - stands at the hedge's usual height, the median of the fronts).
+Cells under a model (buildings.bin) are left to it. Writes src/platform/voxel3d/voxel_hedges_table.h
+(src/platform/voxel3d/voxel_mesh_builder.c EmitHedgeRow).
+"""
+import os, re, struct, sys
+import numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.environ.get('E3DS_SCRIPTS', '/home/claude/e3ds-dev/3ds_port/scripts'))
+import voxel_building as vb
+from splice_buildings import parse, u16, u32
+
+LAYOUTS = ('LAYOUT_EVER_GRANDE_CITY',)
+TOP = [(164, 172, 123), (197, 197, 164), (222, 222, 197)]
+FRONT = [(98, 98, 123), (131, 131, 139)]
+NAVY = (65, 74, 106)
+MIN_TOP = 20   # a hedge cell: at least this many light-stone pixels
+# the hedge's metatiles (Ever Grande's tileset): tops on grass 0x22A-0x22F, the runs 0x232-0x237 and 0x263, the dark
+# fronts 0x233-0x235 / 0x23A, tops under the flower beds 0x298-0x2A7
+HEDGE = set(range(0x22A, 0x230)) | set(range(0x232, 0x238)) | {0x23A, 0x263} | set(range(0x298, 0x2A8))
+
+
+def image(L):
+    im = np.zeros((L.h * 16, L.w * 16, 3), np.uint8); c = {}
+    for y in range(L.h):
+        for x in range(L.w):
+            m = L.metatile(x, y)
+            if m not in c:
+                c[m] = np.array(L.cell_image(m, (0, 1)).convert('RGB'))
+            im[y * 16:y * 16 + 16, x * 16:x * 16 + 16] = c[m]
+    return im
+
+
+def isin(im, cols):
+    out = np.zeros(im.shape[:2], bool)
+    for c in cols:
+        out |= np.all(im == c, axis=2)
+    return out
+
+
+def main():
+    src, header = sys.argv[1:3]
+    f = parse(src)
+    consts = {}
+    for line in open(os.path.join(vb.ROOT, 'include/constants/layouts.h')):
+        mm = re.match(r'#define (LAYOUT_\w+) (\d+)', line)
+        if mm:
+            consts[mm.group(1)] = int(mm.group(2))
+    tables = []
+    for lid in LAYOUTS:
+        num = consts[lid]; L = vb.LayoutArt(lid)
+        im = image(L)
+        top, front, navy = isin(im, TOP), isin(im, FRONT), np.all(im == NAVY, axis=2)
+        # hedge cells: enough light stone, a secondary (Ever Grande) metatile, not under a model
+        cell = np.zeros((L.h, L.w), bool)
+        for y in range(L.h):
+            for x in range(L.w):
+                if L.metatile(x, y) in HEDGE and top[y * 16:y * 16 + 16, x * 16:x * 16 + 16].sum() >= MIN_TOP:
+                    cell[y, x] = True
+        for p in f['places']:
+            if u16(p, 0) != num:
+                continue
+            mi = u16(f['pms'][u16(p, 2)], 0); m = f['models'][mi]; w, h, hts = m[0], m[1], u32(m, 12)
+            x, y = u16(p, 4), u16(p, 6)
+            for j in range(h):
+                for i in range(w):
+                    if f['heights'][hts + j * w + i] < 255 and f['heights'][hts + j * w + i] > 0 \
+                       and 0 <= x + i < L.w and 0 <= y + j < L.h:
+                        cell[y + j, x + i] = False
+        # a front's cells: the cell under a hedge cell whose top half is dark (0x233/0x234 under 0x29x)
+        allow = np.repeat(np.repeat(cell, 16, 0), 16, 1)
+        for y in range(L.h - 1):
+            for x in range(L.w):
+                if cell[y, x] and front[(y + 1) * 16:(y + 1) * 16 + 8, x * 16:x * 16 + 16].sum() >= 30:
+                    allow[(y + 1) * 16:(y + 2) * 16, x * 16:x * 16 + 16] = True
+        hedge = (top | front | navy) & allow
+        H, Wd = hedge.shape
+        cols = []
+        for x in range(Wd):
+            r = 0
+            while r < H:
+                if not hedge[r, x]:
+                    r += 1; continue
+                r0 = r
+                while r < H and hedge[r, x]:
+                    r += 1
+                seg = slice(r0, r)
+                tr = np.nonzero(top[seg, x])[0]
+                if len(tr) == 0:
+                    continue
+                # the front begins at the first dark stone (its light highlights are front too), the navy line over it
+                # included; a column with no dark stone is all top
+                dark = front[seg, x] | navy[seg, x]
+                fr = [k for k in range(len(dark) - 2) if front[r0 + k, x] and dark[k + 1] and dark[k + 2]]
+                if fr:
+                    rtop = r0 + fr[0]
+                    if rtop - 1 >= r0 and navy[rtop - 1, x]:
+                        rtop -= 1
+                    r1 = r
+                else:
+                    rtop = r1 = r
+                if rtop <= r0 + tr[0]:
+                    continue
+                cols.append((x, r0 + tr[0], rtop, r1))
+        fronts = [c[3] - c[2] for c in cols if c[3] - c[2] >= 4]
+        rise = int(np.median(fronts)) if fronts else 8
+        # (one box per cell along a run, at the run's median rows there: column by column the stones' wavy outline
+        # stood up as a fence of 1 px side faces, the top streaked)
+        groups = {}
+        for x, r0, rt, r1 in cols:
+            groups.setdefault((x // 16, r0 // 16), []).append((x, r0, rt, r1))
+        cols = []
+        for k, g in groups.items():
+            med = lambda i: int(np.median([c[i] for c in g]))
+            r0, rt, r1 = med(1), med(2), med(3)
+            for c in g:
+                cols.append((c[0], r0, rt, r1))
+        runs = {}
+        for x, r0, rt, r1 in cols:
+            d = r1 - rt if r1 - rt >= 4 else 0
+            runs.setdefault((r0, rt, r1 if d else rt, d or rise), []).append(x)
+        boxes = []
+        for (r0, rt, r1, rs), xs in runs.items():
+            xs.sort(); s = xs[0]
+            for i in range(1, len(xs) + 1):
+                if i == len(xs) or xs[i] != xs[i - 1] + 1:
+                    boxes.append((s, xs[i - 1] + 1, r0, rt, r1, rs))
+                    if i < len(xs): s = xs[i]
+        # one cell each (its own lift): cut at the cells' columns and rows
+        cut = []
+        for (x0, x1, r0, rt, r1, rs) in boxes:
+            xs = list(range((x0 // 16 + 1) * 16, x1, 16))
+            for a, b in zip([x0] + xs, xs + [x1]):
+                ys = list(range((r0 // 16 + 1) * 16, max(r1, rt), 16))
+                for c, d in zip([r0] + ys, ys + [max(r1, rt)]):
+                    if d < max(r1, rt):
+                        if c < rt:
+                            cut.append((a, b, c, min(d, rt), min(d, rt), rs))
+                    else:
+                        cut.append((a, b, c, max(c, rt), r1, rs))
+        cut.sort(key=lambda b: (b[2] // 16, b[0] // 16, b))
+        tables.append((num, lid, cut))
+        print(lid, num, 'hedge cells', int(cell.sum()), 'boxes', len(cut), 'rise', rise)
+    with open(header, 'w') as o:
+        o.write('/* Generated by tools/voxel3ds/gen_hedges.py - Ever Grande\'s stone hedges raised (see there). Do not edit. */\n')
+        o.write('typedef struct { uint16_t x0, x1, r0, rTop, r1, rise; } HedgeBox;   /* layout pixels */\n')
+        for num, lid, boxes in tables:
+            o.write('static const HedgeBox kHedges_%d[] = {\n' % num)
+            for b in boxes:
+                o.write('    {%d, %d, %d, %d, %d, %d},\n' % b)
+            o.write('};\n')
+        o.write('static const struct { uint16_t layout; uint16_t count; const HedgeBox *boxes; } kHedgeLayouts[] = {\n')
+        for num, lid, boxes in tables:
+            o.write('    {%d, %d, kHedges_%d},   /* %s */\n' % (num, len(boxes), num, lid))
+        o.write('};\n')
+
+
+if __name__ == '__main__':
+    main()

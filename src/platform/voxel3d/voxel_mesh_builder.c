@@ -3398,6 +3398,51 @@ static void EmitCurbRow(VoxelBuilder *b, const VoxelMapInstance *inst, int x0, i
     }
 }
 
+/* Project QA Change 13 (Brennan, Change 12 EverGrandeCity_03: "All hedges need to be 3D"): Ever Grande's stone
+ * hedges round its flower beds, raised as the curbs are (EmitCurbRow), read off their drawing by
+ * tools/voxel3ds/gen_hedges.py: each box a run of pixel columns, its top the light stones seen `rise` px up, its front
+ * the dark stones drawn under them. WJPC_HEDGES_OFF=1: flat, as before. */
+#include "voxel_hedges_table.h"
+
+static void EmitHedgeRow(VoxelBuilder *b, const VoxelMapInstance *inst, int x0, int x1, int y)
+{
+    static int sOff = -1;
+    const int cy = y - inst->originY;
+
+    if (sOff < 0)
+        sOff = getenv("WJPC_HEDGES_OFF") != NULL;
+    if (sOff || inst->indoor)
+        return;
+    for (unsigned l = 0; l < sizeof(kHedgeLayouts) / sizeof(kHedgeLayouts[0]); ++l)
+    {
+        if (kHedgeLayouts[l].layout != inst->layoutId)
+            continue;
+        for (unsigned i = 0; i < kHedgeLayouts[l].count; ++i)
+        {
+            const HedgeBox *c = &kHedgeLayouts[l].boxes[i];
+            const int cx = c->x0 / 16 + inst->originX;
+            KeyedBox box;
+
+            if (c->r0 / 16 != cy || cx < x0 || cx >= x1)
+                continue;
+            const float lift = VoxelRelief_CellLift(inst, cx, y), shift = VoxelRelief_CellShift(inst, cx, y);
+
+            box.x0 = (int16_t)c->x0;
+            box.x1 = (int16_t)c->x1;
+            box.h0 = lift;
+            box.h1 = lift + c->rise / 16.0f;
+            box.za = (c->r0 + c->rise) / 16.0f + shift;
+            box.zb = (c->rTop + c->rise) / 16.0f + shift;
+            box.zKey = (c->r1 > c->rTop ? c->r1 : c->rTop + c->rise) / 16.0f + lift;
+            if (c->r1 == c->rTop && c->rTop == c->r0)
+                continue;
+            box.faces = (c->r1 > c->rTop ? 1 : 0) | 4 | 8 | (c->rTop > c->r0 ? 2 : 0);
+            EmitKeyedBox(b, inst, &box);
+        }
+        return;
+    }
+}
+
 static void EmitWalkwayRail(VoxelBuilder *b, const VoxelMapInstance *inst, int x, int y)
 {
     static int sFlat = -1;
@@ -6684,6 +6729,7 @@ void VoxelMesh_EmitGroundRow(VoxelBuilder *builder, const VoxelMapInstance *inst
         if (!(space && VoxelWorld_GetMetatileId(x, y) == 0x2C1))
         EmitWalkwayRail(builder, inst, x, y);
     EmitCurbRow(builder, inst, x0, x1, y);
+    EmitHedgeRow(builder, inst, x0, x1, y);
     for (int x = x0; x < x1; ++x)
         EmitLogBridgeCell(builder, inst, x, y);
     for (int x = x0; x < x1; ++x)
