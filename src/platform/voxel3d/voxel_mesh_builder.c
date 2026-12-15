@@ -377,6 +377,9 @@ int VoxelMesh_CableArtSwap(const VoxelMapInstance *inst, int metatile);
  * curb past the flag looking a block wider. Under the 3D flags the curb and ground are drawn plain (0x05D, 0x066,
  * 0x05E): the cells' tops and the raised curbs' faces (EmitKeyedFace / EmitKeyedTriTex). WJPC_FLAG_POLE_ART=1: as
  * before. */
+static bool LogBridgeTop(int m);
+static bool LogBridgeBottom(int m);
+extern const struct Tileset gTileset_Fortree;
 static int FlagPoleArt(const VoxelMapInstance *inst, int metatile)
 {
     static int sOld = -1;
@@ -512,6 +515,27 @@ bool VoxelMesh_TileUV(VoxelBuilder *builder, int x, int y,
         }
     }
     slot = builder->atlas->slotOf[metatile];
+    /* Project QA Change 13 (Brennan, Change 12 Route119_02: "weird raised water" north of the log bridge): a log
+     * bridge's deck rows carry a strip of the river (the top row's first 3 px, the bottom row's last 3); lifted with
+     * the deck the strip stood as a band of water up at the logs. The deck is drawn without it - its logs stretched
+     * over the cell - the river beside it being the river's. WJPC_LOG_DECK_WATER=1: as before. */
+    {
+        const VoxelMapInstance *li = VoxelWorld_GetInstanceAt(x, y);
+        static int sKeep = -1;
+        if (sKeep < 0)
+            sKeep = getenv("WJPC_LOG_DECK_WATER") != NULL || getenv("WJPC_LOG_BRIDGE_FLAT") != NULL;
+        if (!sKeep && li != NULL && li->secondaryTileset == (const void *)&gTileset_Fortree
+         && (LogBridgeTop(metatile) || LogBridgeBottom(metatile))
+         && slot != 0 && slot != VOXEL_SLOT_PENDING && slot != VOXEL_SLOT_ABSENT)
+        {
+            VoxelAtlas_SlotUV(slot - 1, u0, v0, u1, v1);
+            if (LogBridgeTop(metatile))
+                *v0 = *v0 + (*v1 - *v0) * (3.0f / 16.0f);
+            else
+                *v1 = *v1 - (*v1 - *v0) * (3.0f / 16.0f);
+            return true;
+        }
+    }
     if (hutTopEdge && slot != 0 && slot != VOXEL_SLOT_PENDING && slot != VOXEL_SLOT_ABSENT)
     {
         /* (Brennan 22:05's picture: a square notch where the corner cells' rounded edge met the full deck the huts'
@@ -5572,15 +5596,28 @@ void VoxelMesh_DraftCell(VoxelBuilder *b, const VoxelMapInstance *inst, int x, i
  * would find the clear colour. Those of cells side by side overlap: a hair
  * apart, by parity, so two drawings never share a plane.
  */
+static VOXEL_TLS int sRunOnGround = -1;   /* (the metatile the caller runs on, for EmitGroundRunOn: -1 unknown) */
 static void EmitGroundRunOn(VoxelBuilder *b, const VoxelMapInstance *inst, int x, int y,
                             float foot, float u0, float v0, float u1, float v1)
 {
-    b->lift = foot - (2.0f + 0.125f * (float)((x + y) & 1)) / 16.0f;
+    /* Project QA Change 13 (Brennan, Change 12 Route119_02 / 04 / 10: "weird raised water or lines" by the log
+     * bridges): under a log bridge's deck the river runs on (its cut record's ground at the river's level); two pixels
+     * down and sunlit it showed between the river and the lifted deck as a second, lighter sheet of water with a line
+     * along it. There it lies a hair under the river and is lit as the river is. WJPC_LOG_RUNON_OLD=1: as before. */
+    const int m = VoxelWorld_GetMetatileId(x, y);
+    static int sOld = -1;
+    if (sOld < 0)
+        sOld = getenv("WJPC_LOG_RUNON_OLD") != NULL;
+    /* (and any run on of water - a sand bank's cut over the river: Route 119_04's light strip and line) */
+    const bool logDeck = !sOld && ((inst->secondaryTileset == (const void *)&gTileset_Fortree
+                                    && (LogBridgeTop(m) || LogBridgeBottom(m)))
+                                   || (sRunOnGround >= 0 && ShoreWater(sRunOnGround)));
+    b->lift = foot - (logDeck ? 0.25f / 16.0f : (2.0f + 0.125f * (float)((x + y) & 1)) / 16.0f);
     b->shift = b->lift;
     /* sunlit as the open ground it stands for: under the terrain's own
      * heights every ray is stopped, and the fill came out as a shadowed
      * olive patch */
-    b->lightingConstant = 1.0f;
+    b->lightingConstant = logDeck ? -1.0f : 1.0f;
     EmitRunOn(b, inst, x, y, u0, v0, u1, v1);
     b->lightingConstant = -1.0f;
     b->lift = 0.0f;
@@ -7076,7 +7113,11 @@ void VoxelMesh_EmitGroundRow(VoxelBuilder *builder, const VoxelMapInstance *inst
                     if (sides & VOXEL_RELIEF_GOES_ON_FACE)
                         wall = -1;
                     if (ground >= 0 && MetatileUV(builder, ground, &u0, &v0, &u1, &v1))
+                    {
+                        sRunOnGround = ground;
                         EmitGroundRunOn(builder, inst, x, y, foot, u0, v0, u1, v1);
+                        sRunOnGround = -1;
+                    }
                     cut = -1;
                 }
                 else if (cut >= 0 && cut < (int)VOXEL_CUTS
