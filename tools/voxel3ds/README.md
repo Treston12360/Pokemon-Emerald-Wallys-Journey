@@ -399,3 +399,7 @@ Trees texture (pc_data/voxel/trees.rgba5551):
   lying on the sea. New interior spec `island_harbor()` (island_harbor_spec.py here), the Harbor's kit: pillars,
   railings (through, the floor and sea seen between the bars), the back wall. Full generation, then
   `splice_buildings.py --layout pc_data/voxel/buildings.bin DONOR OUT 405`.
+- 2026-12-15 (Change 13, engine table): the Battle Frontier's flower planters (General 0x005-0x007, layouts 265 and
+  345) raised as boxes 6 px tall - gen_hedges.py now also writes them into voxel_hedges_table.h (PLANTER_*; rise
+  PLANTER_RISE=6, env override when regenerating): `python3 tools/voxel3ds/gen_hedges.py pc_data/voxel/buildings.bin
+  src/platform/voxel3d/voxel_hedges_table.h`. WJPC_HEDGES_OFF=1 lays them (and Ever Grande's hedges) flat.
