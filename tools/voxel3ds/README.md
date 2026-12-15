@@ -376,3 +376,6 @@ Trees texture (pc_data/voxel/trees.rgba5551):
   benches_w (16,237,64,256), benches_e (240,237,288,256), h12, leave the floor's yellow) - their cushions are drawn
   from row 237, past their cells; TRAINER_HILL_OLD_STOOLS=1: as before. Full generation, splice ... 414.
   Note: the splices since 6e8c894c8f start from pc_data's buildings.bin, so the wide-bush model drops stay.
+- 2026-12-15 (Change 13, generator spec + splice): Slateport Fan Club's corner plants (slateport_fan_club:
+  plant_sw/se from row 147, not 150 - their leaves' top rows lay on the floor); SLATEPORT_FAN_OLD_PLANTS=1: as
+  before. Full generation, splice ... 85.
