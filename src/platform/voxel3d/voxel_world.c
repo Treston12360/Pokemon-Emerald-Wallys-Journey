@@ -2305,6 +2305,34 @@ static const VoxelMapInstance *NearestBeltMapUncached(int worldX, int worldY, bo
                 return own;
         }
     }
+    /* Project QA - Change 13 (Brennan, Change 12 Route 113 (04): "should be trees here and no rock texture"): in the
+     * corner south of Route 113 and west of Route 112, beside Route 112's wood (its rows 0-4), the belt was Route
+     * 112's - the nearer map - its border the mountain's rock, a bare red slope between Route 113's ash wood and Route
+     * 112's. There Route 113's wood goes on (its border, its edge's level), up to 8 cells west of Route 112.
+     * WJPC_R113_CORNER_OLD=1: as before. */
+    {
+        static int sOld = -1;
+        if (sOld < 0)
+            sOld = getenv("WJPC_R113_CORNER_OLD") != NULL;
+        if (!sOld)
+        {
+            const VoxelMapInstance *m112 = NULL, *m113 = NULL;
+            for (unsigned i = 0; i < sInstanceCount; ++i)
+            {
+                if (sInstances[i].layout == NULL || sInstances[i].indoor)
+                    continue;
+                if (sInstances[i].layoutId == 28 /* LAYOUT_ROUTE112 */)
+                    m112 = &sInstances[i];
+                else if (sInstances[i].layoutId == 29 /* LAYOUT_ROUTE113 */)
+                    m113 = &sInstances[i];
+            }
+            if (m112 != NULL && m113 != NULL && (!art || BeltArtOk(m113))
+             && worldX < m112->originX && worldX >= m112->originX - 8
+             && worldY >= m113->originY + m113->height && worldY < m112->originY + 5
+             && worldX >= m113->originX && worldX < m113->originX + m113->width)
+                return m113;
+        }
+    }
     for (unsigned i = 0; i < sInstanceCount; ++i)
     {
         const VoxelMapInstance *m = &sInstances[i];
