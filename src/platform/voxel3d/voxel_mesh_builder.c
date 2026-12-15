@@ -480,6 +480,20 @@ bool VoxelMesh_TileUV(VoxelBuilder *builder, int x, int y,
             metatile = VoxelMesh_ShoreArt(x, y, metatile);
         if (inst != NULL)
             metatile = FlagPoleArt(inst, metatile);
+        /* Project QA Change 13 (Change 12 q3 B, Ever Grande's west cliff in rough steps -
+         * tools/voxel3ds/evergrande_west_steps.py): a step's top is the rock's top (0x071), not the cliff face it was
+         * drawn as - the face's drawing laid flat read as dark slabs. Its cut record names it: the rock run on down to
+         * the sea (foot -176 px), walled with 0x073. */
+        if (inst != NULL && inst->layoutId == 9 && x - inst->originX < 4)
+        {
+            float foot;
+            int g, w;
+            unsigned sd;
+            if (VoxelRelief_Cut(inst, x, y, &foot, &g, &w, &sd) >= 0 && g == 0x071 && w == 0x073 && foot < -10.5f
+             && builder->atlas->slotOf[0x071] != 0 && builder->atlas->slotOf[0x071] != VOXEL_SLOT_PENDING
+             && builder->atlas->slotOf[0x071] != VOXEL_SLOT_ABSENT)
+                metatile = 0x071;
+        }
         /* (the new Pacifidlog huts, EmitPacifidlogHut: under them the deck, the finial's cell the sea) */
         if (inst != NULL && inst->layoutId == 16 && getenv("WJPC_PACIFIDLOG_OLD_HUTS") == NULL)
         {

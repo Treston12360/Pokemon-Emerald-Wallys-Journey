@@ -302,3 +302,6 @@ Trees texture (pc_data/voxel/trees.rgba5551):
 - relief.bin: `smooth_relief_region.py pc_data/voxel/relief.bin 9 6 9 38 43` (Ever Grande: the flower patch on the west
   slope, "Weird height raised here" - Change 12 EverGrandeCity_04); `set_relief_cell.py ... 400 35,26 ...` (Artisan
   Cave B1F: the corner notch of (35,26) raised to 64).
+- relief.bin: `evergrande_west_steps.py pc_data/voxel/relief.bin` (Ever Grande's west cliff in rough steps, his q3 pick
+  B): the west 4 columns of every row over the sea laid as terraces down to the sea (-176 px), each with a cut record
+  (ground 0x071 down to the sea, wall 0x073, sides 0x04FF); their tops drawn as 0x071 (voxel_mesh_builder.c TileUV).
