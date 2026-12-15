@@ -4066,8 +4066,9 @@ static void EmitReliefStitch(VoxelBuilder *b, int x, int y, const int16_t *g, co
             continue;
         if (cutOurs || (!sCuts && VoxelRelief_Cut(inst, nx, ny, &foot, &ground, &wall2, &sides2) != -1))
         {
-            bool up = d == 0 && !sCutUpOff && gn != kPlain;   /* (not over plain ground - the sea north of an
-                                                                 * island: a strip lay across the water) */
+            bool up = d == 0 && !sCutUpOff && gn != kPlain   /* (not over plain ground - the sea north of an
+                                                                * island: a strip lay across the water) */
+                   && !ShoreWater(VoxelWorld_GetMetatileId(nx, ny));   /* (nor over water: Route 119's river) */
             for (int k = 0; k <= n && up; ++k)
                 up = g[k] > gn[n * VOXEL_RELIEF_SIDE + k];
             if (!up)
@@ -5921,6 +5922,19 @@ static void EmitGroundRunOn(VoxelBuilder *b, const VoxelMapInstance *inst, int x
     const bool logDeck = !sOld && ((inst->secondaryTileset == (const void *)&gTileset_Fortree
                                     && (LogBridgeTop(m) || LogBridgeBottom(m)))
                                    || (sRunOnGround >= 0 && ShoreWater(sRunOnGround)));
+    /* (not water run on north over sea that lies far lower - Mt Pyre's summit: its back wall's foot at the map's base,
+     * the sea north of it at -64 px: the run on lay over it as a bright cyan strip along the wall's top, Brennan's
+     * Change 12 MtPyre_Summit_01 #0. WJPC_RUNON_OVER_SEA=1: as before) */
+    if (((sRunOnGround >= 0 && ShoreWater(sRunOnGround)) || ShoreWater(m)) && getenv("WJPC_RUNON_OVER_SEA") == NULL)
+        for (int dy = 0; dy <= 1; ++dy)
+        {
+            const int16_t *gn = VoxelWorld_GetInstanceAt(x, y - dy) == inst ? VoxelRelief_Cell(inst, x, y - dy) : NULL;
+            int hi = -32768;
+            for (int i = 0; gn != NULL && i < VOXEL_RELIEF_SIDE * VOXEL_RELIEF_SIDE; ++i)
+                hi = gn[i] > hi ? gn[i] : hi;
+            if (gn != NULL && hi < (int)lroundf(foot * 16.0f) - 16)
+                return;   /* (the water itself - its own cell or the one north - lies far under the foot) */
+        }
     b->lift = foot - (logDeck ? 0.25f / 16.0f : (2.0f + 0.125f * (float)((x + y) & 1)) / 16.0f);
     b->shift = b->lift;
     /* sunlit as the open ground it stands for: under the terrain's own
