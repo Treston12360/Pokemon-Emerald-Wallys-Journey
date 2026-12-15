@@ -24,6 +24,7 @@ extern const struct Tileset gTileset_Mossdeep;
 extern const struct Tileset gTileset_Fallarbor;
 extern const struct Tileset gTileset_MeteorFalls;
 extern const struct Tileset gTileset_RusturfTunnel;
+extern const struct Tileset gTileset_MirageTower;
 extern const struct Tileset gTileset_Underwater;
 extern const struct Tileset gTileset_Slateport;
 
@@ -388,6 +389,10 @@ int VoxelTree_GroundMetatile(const void *secondaryTileset, int metatileId)
         if (secondaryTileset == &gTileset_Cave && (metatileId == 0x37D || metatileId == 0x37E)
          && getenv("WJPC_FLAT_FLOOR_ROCKS") == NULL)
             return 0x38D;
+        /* (Change 13: under Mirage Tower's rocks its sand, 0x211) */
+        if (secondaryTileset == &gTileset_MirageTower && (metatileId == 0x202 || metatileId == 0x203)
+         && getenv("WJPC_FLAT_FLOOR_ROCKS") == NULL)
+            return 0x211;
         /* C9: under Meteor Falls' floor rocks, the floor (0x21F: the darker floor) */
         if (secondaryTileset == &gTileset_MeteorFalls && (metatileId == 0x20E || metatileId == 0x20F || metatileId == 0x21F)
          && getenv("WJPC_FLAT_FLOOR_ROCKS") == NULL)
@@ -1825,6 +1830,18 @@ void VoxelTree_EmitInstance(VoxelBuilder *builder, const VoxelMapInstance *inst,
                 sMoundFloorLit = getenv("WJPC_ICE_ROCKS_FACING_LIT") == NULL;
                 EmitRockMound(builder, x, y, metatileId == 0x37D ? 160u : 176u, 48u);
                 sMoundFloorLit = false;
+                builder->lift = 0.0f;
+                builder->shift = 0.0f;
+            }
+            /* Project QA - Change 13 (Brennan, Mirage Tower 3F: "rocks should be 3D"): its boulder 0x202 and rock cluster
+             * 0x203 rock mounds as Rusturf's, cards (128,80) and (144,80) (add_rock_cards.py), on the sand 0x211.
+             * WJPC_FLAT_FLOOR_ROCKS=1: flat. */
+            else if (inst->secondaryTileset == &gTileset_MirageTower && (metatileId == 0x202 || metatileId == 0x203)
+                  && getenv("WJPC_FLAT_FLOOR_ROCKS") == NULL)
+            {
+                builder->lift = VoxelRelief_CellLift(inst, x, y);
+                builder->shift = VoxelRelief_CellShift(inst, x, y);
+                EmitRockMound(builder, x, y, metatileId == 0x202 ? 128u : 144u, 80u);
                 builder->lift = 0.0f;
                 builder->shift = 0.0f;
             }

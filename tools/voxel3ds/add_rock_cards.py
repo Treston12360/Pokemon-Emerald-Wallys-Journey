@@ -47,6 +47,11 @@ CARDS += [('LAYOUT_SAFARI_ZONE_NORTH', 0x0E2, 192, False), ('LAYOUT_ROUTE113', 0
 ICE = 'LAYOUT_SHOAL_CAVE_LOW_TIDE_ICE_ROOM'
 CARDS_ROW.update({(ICE, 0x37D): 48, (ICE, 0x37E): 48})
 CARDS += [(ICE, 0x37D, 160, False), (ICE, 0x37E, 176, False)]
+# Project QA - Change 13 (Brennan, Mirage Tower 3F: "rocks should be 3D"): the Mirage Tower tileset's boulder 0x202 at
+# (128, 80) and rock cluster 0x203 at (144, 80) (drawn on the top layer over the sand). Written with --only-new.
+MIRAGE = 'LAYOUT_MIRAGE_TOWER_3F'
+CARDS_ROW.update({(MIRAGE, 0x202): 80, (MIRAGE, 0x203): 80})
+CARDS += [(MIRAGE, 0x202, 128, False), (MIRAGE, 0x203, 144, False)]
 ROCK_COLOURS = {(ICE, 0x37D): {(0, 115, 222), (57, 148, 246), (106, 180, 255), (255, 255, 255)},
                 (ICE, 0x37E): {(0, 115, 222), (57, 148, 246), (106, 180, 255), (255, 255, 255)}}
 

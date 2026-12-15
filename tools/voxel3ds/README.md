@@ -346,3 +346,6 @@ Trees texture (pc_data/voxel/trees.rgba5551):
 - **Cable Car Station benches (layout 118, Brennan "chairs should be 3D").** cable_car_station() gains the two
   green benches by the west wall, each a seat 8 px tall ((0,119,16,151), (0,152,16,184), side plain).
   WJ_CABLE_FLAT_BENCHES=1: as before. Spliced `--layout` 118.
+- **Mirage Tower rocks (Brennan "rocks should be 3D").** add_rock_cards.py gains the Mirage Tower tileset's boulder
+  0x202 at (128,80) and rock cluster 0x203 at (144,80); run `PYTHONPATH=<3ds_port/scripts> add_rock_cards.py
+  pc_data/voxel/trees.rgba5551 --only-new`. voxel_tree.c stands them as rock mounds on the sand 0x211.
