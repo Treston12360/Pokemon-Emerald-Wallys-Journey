@@ -4672,6 +4672,35 @@ static bool DrawWorld(unsigned colorTexture, int w, int h, SavedGl *savedP, Worl
             sMapExposure = sNavelDim * 0.8f;
             sMapBloom = 0.0f;
         }
+        /* Project QA Change 13 (Brennan, Change 12 notes "dim the light" / "dim the brightness"): these darker again,
+         * on whatever they had - 0.62 (Cave of Origin 1F "a little more": 0.58; 0.8 was ~10% darker on screen, too little). WJPC_DIM_LIST_OFF=1: as before;
+         * WJPC_DIM_LIST=x: another share. */
+        {
+            static const u16 sDim[] = {
+                MAP_CAVE_OF_ORIGIN_1F, MAP_CAVE_OF_ORIGIN_B1F, MAP_CAVE_OF_ORIGIN_ENTRANCE, MAP_FIERY_PATH,
+                MAP_MAGMA_HIDEOUT_1F, MAP_METEOR_FALLS_B1F_2R,
+                MAP_NAVEL_ROCK_DOWN01, MAP_NAVEL_ROCK_DOWN02, MAP_NAVEL_ROCK_DOWN03, MAP_NAVEL_ROCK_DOWN04,
+                MAP_NAVEL_ROCK_DOWN05, MAP_NAVEL_ROCK_DOWN06, MAP_NAVEL_ROCK_DOWN07, MAP_NAVEL_ROCK_DOWN08,
+                MAP_NAVEL_ROCK_DOWN09, MAP_NAVEL_ROCK_DOWN10, MAP_NAVEL_ROCK_DOWN11, MAP_NAVEL_ROCK_FORK,
+                MAP_NAVEL_ROCK_UP1, MAP_NAVEL_ROCK_UP2, MAP_NAVEL_ROCK_UP3, MAP_NAVEL_ROCK_UP4,
+                MAP_NEW_MAUVILLE_ENTRANCE, MAP_NEW_MAUVILLE_INSIDE, MAP_RUSTURF_TUNNEL,
+                MAP_SEAFLOOR_CAVERN_ROOM6, MAP_SEAFLOOR_CAVERN_ROOM7, MAP_SEAFLOOR_CAVERN_ROOM8,
+                MAP_SEALED_CHAMBER_OUTER_ROOM, MAP_SHOAL_CAVE_HIGH_TIDE_ENTRANCE_ROOM, MAP_SHOAL_CAVE_HIGH_TIDE_INNER_ROOM,
+                MAP_SHOAL_CAVE_LOW_TIDE_ENTRANCE_ROOM, MAP_SHOAL_CAVE_LOW_TIDE_ICE_ROOM, MAP_SHOAL_CAVE_LOW_TIDE_INNER_ROOM,
+                MAP_SHOAL_CAVE_LOW_TIDE_LOWER_ROOM, MAP_SHOAL_CAVE_LOW_TIDE_STAIRS_ROOM, MAP_SKY_PILLAR_ENTRANCE,
+                MAP_TERRA_CAVE_END, MAP_VICTORY_ROAD_B2F, MAP_FARAWAY_ISLAND_ENTRANCE, MAP_FARAWAY_ISLAND_INTERIOR,
+            };
+            static float sDimShare = -1.0f;
+            const u16 here = (u16)(inst0->mapNum | (inst0->mapGroup << 8));
+            if (sDimShare < 0.0f)
+                sDimShare = getenv("WJPC_DIM_LIST_OFF") ? 1.0f : getenv("WJPC_DIM_LIST") ? (float)atof(getenv("WJPC_DIM_LIST")) : 0.62f;
+            for (unsigned k = 0; k < sizeof(sDim) / sizeof(sDim[0]); k++)
+                if (sDim[k] == here)
+                {
+                    sMapExposure *= here == MAP_CAVE_OF_ORIGIN_1F ? sDimShare * 0.94f : sDimShare;
+                    break;
+                }
+        }
     }
     // Haze, outdoors only: starts well past the player, the sky's colour.
     if (inst0->indoor || inst0->underground)

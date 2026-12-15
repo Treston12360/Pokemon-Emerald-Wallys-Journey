@@ -2960,3 +2960,7 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   under the flags too, the ground in front flat). Boxes and notes: docs/qa/change12_answers/.
 - **Brennan 2026-12-14 21:06 (lava):** "revert back the lava to the original i dont like how it looks, maybe try making
   the lava move around or slosh around?" The molten recolour is off; the drawn lava sloshes (heaves and sways).
+- **Brennan 2026-12-14 21:2x (interiors' black background):** shown A (the back wall's drawing carried out), B (its colour),
+  then a mock-up of each room standing in its town: "just keep the original black and mark this complete." Interiors
+  keep the black round the room (WJPC_INDOOR_SURROUND stays a test option, off). Menus: "i believe i had it set on 1440p
+  and it would go bigger than my screen like the before" - the cover-crop fixed in c717713fbe; 1440p checked both ways.
