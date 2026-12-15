@@ -145,11 +145,20 @@ def prepare_tree(clone, tree, rev, patch_text):
 
 
 def tools_ready():
-    """tools the generator needs: gbagfx, the tile animations' 4bpp"""
+    """what the generator reads that git does not hold (a fresh checkout has none of it, and the generator takes a
+    missing one for an empty drawing): gbagfx, every tileset's tiles.4bpp and palettes, the tile animations' 4bpp"""
+    # (our Battle Frontier curbs' page is taller than the console's 512 rows; the PC's renderer takes 1024)
+    os.environ.setdefault('WJ_PAGE_ROWS', '1024')
     gbagfx = os.path.join(REPO, 'tools', 'gbagfx', 'gbagfx')
     if not os.path.exists(gbagfx):
         sh(['make', '-C', os.path.join(REPO, 'tools', 'gbagfx')])
     for root, _, files in os.walk(os.path.join(REPO, 'data', 'tilesets')):
+        for fn in files:
+            src = os.path.join(root, fn)
+            out = (src[:-4] + '.4bpp' if fn == 'tiles.png' else
+                   src[:-4] + '.gbapal' if fn.endswith('.pal') and os.path.basename(root) == 'palettes' else None)
+            if out and not os.path.exists(out):
+                sh([gbagfx, src, out], quiet=True)
         if '/anim' not in root.replace(os.sep, '/'):
             continue
         for fn in files:

@@ -51,6 +51,11 @@ or `--keep-ours LID[,LID] --commit` (the offer is dropped; it comes back only if
 the old way (splice at once). For maps we edited by hand, "ours" in the generator's picture is without the hand
 edits (the raised curbs and so on); the page says so.
 
+**When you change our patch (2026-12-15).** Regenerate it with the path limit - `git diff HEAD -- 3ds_port/scripts` - or
+it picks up deletions of their tools/ (linked to ours in the worktree) and no longer applies. Then build a whole
+donor with it at the synced head and record it: `e3ds_sync.py --baseline DONOR.bin --head SYNCED_HEAD`. Otherwise the
+next sync offers our own changes as if they were theirs.
+
 ## Setup (what session 019khs4X used)
 1. Clone emerald-3ds; copy this repo's `data/ graphics/ include/ src/ tools/` next to its
    `3ds_port/` (so the scripts read OUR maps).
