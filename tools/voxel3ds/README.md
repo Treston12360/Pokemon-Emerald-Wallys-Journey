@@ -362,3 +362,6 @@ Trees texture (pc_data/voxel/trees.rgba5551):
   (voxel_building_specs.py shipyard_1f: monitor_n/m/s, (1, y, 16, y+8) for y 72/120/168, h8, base 10, leave the
   floor less its dark 62627b, side "plain", placed before the desks; SHIPYARD_FLAT_MONITORS=1: as before). Found
   again in Shipyard 2F and Aqua Hideout B1F. Full generation, then splice_buildings.py --layout for 81, 144, 82.
+- 2026-12-15 (Change 13, generator spec + splice): Weather Institute 1F's partition posts (institute_1f:
+  partition_post_w/e) without their walls= (they stood up north of the post's top as grey spikes), side "plain";
+  INSTITUTE_OLD_POSTS=1: as before. Full generation, splice_buildings.py --layout ... 271.
