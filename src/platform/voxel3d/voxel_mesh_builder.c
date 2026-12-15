@@ -10244,6 +10244,37 @@ static bool UnderwaterBeltPoint(int vx, int vy, float *height)
     return true;
 }
 
+/* Project QA - Change 13 (Brennan, Change 12 Route 115 (00): "all this needs to be same height as the south"): north of
+ * Route 115 the field fell away from its edge (80-96 px) to a level or two, a low shelf seen past the map's top. Up to
+ * R115_NORTH_REACH rows north of its edge, over its own width, the field holds the edge's height: each vertex that of
+ * the edge's lattice at its column (row 0's north edge). WJPC_R115_NORTH_OLD=1: as before. */
+#define R115_NORTH_REACH 24
+static bool R115NorthFlatPoint(int vx, int vy, float *height)
+{
+    static int sOld = -1;
+    if (sOld < 0)
+        sOld = getenv("WJPC_R115_NORTH_OLD") != NULL;
+    if (sOld)
+        return false;
+    for (unsigned i = 0; i < VoxelWorld_InstanceCount(); ++i)
+    {
+        const VoxelMapInstance *m = VoxelWorld_Instance(i);
+        if (m == NULL || m->layout == NULL || m->layoutId != R115_LAYOUT)
+            continue;
+        if (vy > m->originY || vy < m->originY - R115_NORTH_REACH || vx < m->originX || vx > m->originX + m->width)
+            return false;
+        {
+            const int cx = vx < m->originX + m->width ? vx : vx - 1;
+            const int16_t *g = VoxelRelief_Cell(m, cx, m->originY);
+            if (g == NULL)
+                return false;
+            *height = (cx == vx ? g[0] : g[VOXEL_RELIEF_SIDE - 1]) / 16.0f + VoxelRelief_Base(m);
+            return true;
+        }
+    }
+    return false;
+}
+
 static void BeltFieldUncached(int vx, int vy, float *height, float *south)
 {
     if (UnderwaterBeltPoint(vx, vy, height))
@@ -10254,6 +10285,11 @@ static void BeltFieldUncached(int vx, int vy, float *height, float *south)
     if (R115EastFlatPoint(vx, vy))
     {
         *height = *south = 0.0f;
+        return;
+    }
+    if (R115NorthFlatPoint(vx, vy, height))
+    {
+        *south = *height;
         return;
     }
     if (FlatFillPoint(vx, vy, height))
