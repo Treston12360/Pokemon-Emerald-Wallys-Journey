@@ -389,7 +389,8 @@ int VoxelTree_GroundMetatile(const void *secondaryTileset, int metatileId)
         if (secondaryTileset == &gTileset_Cave && (metatileId == 0x37D || metatileId == 0x37E)
          && getenv("WJPC_FLAT_FLOOR_ROCKS") == NULL)
             return 0x38D;
-        if (secondaryTileset == &gTileset_Cave && metatileId == 0x205 && getenv("WJPC_FLAT_FLOOR_ROCKS") == NULL)
+        if (secondaryTileset == &gTileset_Cave && (metatileId == 0x205 || metatileId == 0x35B)
+         && getenv("WJPC_FLAT_FLOOR_ROCKS") == NULL)
             return 0x211;
         /* (Change 13: under Mirage Tower's rocks its sand, 0x211) */
         if (secondaryTileset == &gTileset_MirageTower && (metatileId == 0x202 || metatileId == 0x203)
@@ -1839,12 +1840,13 @@ void VoxelTree_EmitInstance(VoxelBuilder *builder, const VoxelMapInstance *inst,
              * 0x203 rock mounds as Rusturf's, cards (128,80) and (144,80) (add_rock_cards.py), on the sand 0x211.
              * WJPC_FLAT_FLOOR_ROCKS=1: flat. */
             /* (and the Cave tileset's dark rock 0x205 - Shoal Cave, Victory Road - card (160,80), on the sand 0x211) */
-            else if (inst->secondaryTileset == &gTileset_Cave && metatileId == 0x205
+            else if (inst->secondaryTileset == &gTileset_Cave && (metatileId == 0x205 || metatileId == 0x35B)
                   && getenv("WJPC_FLAT_FLOOR_ROCKS") == NULL)
             {
+                /* (0x35B: Shoal Cave's pale stones by the tide pools, card (176,80)) */
                 builder->lift = VoxelRelief_CellLift(inst, x, y);
                 builder->shift = VoxelRelief_CellShift(inst, x, y);
-                EmitRockMound(builder, x, y, 160u, 80u);
+                EmitRockMound(builder, x, y, metatileId == 0x205 ? 160u : 176u, 80u);
                 builder->lift = 0.0f;
                 builder->shift = 0.0f;
             }

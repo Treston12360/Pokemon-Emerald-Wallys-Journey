@@ -58,6 +58,9 @@ CARDS += [(MIRAGE, 0x202, 128, False), (MIRAGE, 0x203, 144, False)]
 SHOAL = 'LAYOUT_SHOAL_CAVE_HIGH_TIDE_INNER_ROOM'
 CARDS_ROW.update({(SHOAL, 0x205): 80})
 CARDS += [(SHOAL, 0x205, 160, False)]
+# (and its pale stones by the tide pools, 0x35B, drawn on the top layer: at (176, 80))
+CARDS_ROW.update({(SHOAL, 0x35B): 80})
+CARDS += [(SHOAL, 0x35B, 176, False)]
 ROCK_COLOURS = {(ICE, 0x37D): {(0, 115, 222), (57, 148, 246), (106, 180, 255), (255, 255, 255)},
                 (ICE, 0x37E): {(0, 115, 222), (57, 148, 246), (106, 180, 255), (255, 255, 255)},
                 (SHOAL, 0x205): {(0, 0, 0), (82, 41, 49), (115, 74, 57), (255, 230, 156)}}

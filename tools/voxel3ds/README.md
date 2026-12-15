@@ -349,3 +349,5 @@ Trees texture (pc_data/voxel/trees.rgba5551):
 - **Mirage Tower rocks (Brennan "rocks should be 3D").** add_rock_cards.py gains the Mirage Tower tileset's boulder
   0x202 at (128,80) and rock cluster 0x203 at (144,80); run `PYTHONPATH=<3ds_port/scripts> add_rock_cards.py
   pc_data/voxel/trees.rgba5551 --only-new`. voxel_tree.c stands them as rock mounds on the sand 0x211.
+- **Cave rocks (Shoal Cave, Victory Road).** add_rock_cards.py: the Cave tileset's dark rock 0x205 at (160,80) (its own
+  colours, bottom layer) and Shoal Cave's pale stones 0x35B at (176,80) (top layer); rock mounds on the sand 0x211.
