@@ -365,3 +365,6 @@ Trees texture (pc_data/voxel/trees.rgba5551):
 - 2026-12-15 (Change 13, generator spec + splice): Weather Institute 1F's partition posts (institute_1f:
   partition_post_w/e) without their walls= (they stood up north of the post's top as grey spikes), side "plain";
   INSTITUTE_OLD_POSTS=1: as before. Full generation, splice_buildings.py --layout ... 271.
+- 2026-12-15 (Change 13, generator spec + splice): Lilycove Trainer Fan Club's partitions (trainer_fan_club:
+  partition_w/e) without their end walls= (a thin slanted grey plane at each end); FAN_CLUB_OLD_ENDS=1: as before.
+  Full generation, splice_buildings.py --layout ... 107.
