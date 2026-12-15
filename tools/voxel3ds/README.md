@@ -435,3 +435,7 @@ Trees texture (pc_data/voxel/trees.rgba5551):
   layout 117 re-spliced from `gen_voxel_buildings.py --only flower_shop_room` with the counter modelled whole (plan
   prism, its east end on the slant), the shelf west of it, and the back wall's three pillars standing out of it
   (excerpt `flower_shop_spec.py`).
+- Project QA - Change 13 (Brennan, Change 12 Battle Frontier Mart "corner needs fixed" x2): LAYOUT_MART (63, every
+  Poke Mart) re-spliced from a full generator run with the back corners on the drawn chamfer, 32 tall as the wall
+  (excerpt `mart_corners_spec.py`). Note: `--only` leaves out pieces a room reuses from other rooms' specs (the Mart's
+  donor lacked one placement); splice from a full run for such rooms.
