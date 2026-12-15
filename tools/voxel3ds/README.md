@@ -393,7 +393,7 @@ Trees texture (pc_data/voxel/trees.rgba5551):
   metatiles 0x352-0x377) had no model and lay flat on the sea. New `ferry_terminal()` (ferry_terminal_spec.py here):
   the hall a lean-to SectionPrism (front wall 25 px on row 79, roof rising back to 32 px at z 40), four steel
   trestles as 16x14 PlanPrism boxes 12 px tall. Full generation, then
-  `splice_buildings.py --layout pc_data/voxel/buildings.bin DONOR OUT 404 421`.
+  `splice_buildings.py --layout pc_data/voxel/buildings.bin DONOR OUT 404`, then the same for 421 (one layout per call).
 - 2026-12-15 (Change 13, buildings): the island harbour room (layout 405, Birth Island's and Navel Rock's) had no
   room model - the engine's own walls left its pillar bases flat on the floor and the south railing's top rail
   lying on the sea. New interior spec `island_harbor()` (island_harbor_spec.py here), the Harbor's kit: pillars,
