@@ -136,6 +136,14 @@ static int SmallTrunkGround(const void *secondaryTileset, int metatileId)
      * It stands as the General's small tree on grass. WJPC_FLAT_2C9=1: flat, as before. */
     if (secondaryTileset == &gTileset_Mauville && metatileId == 0x2C9 && getenv("WJPC_FLAT_2C9") == NULL)
         return TRUNK_GENERAL;
+    /* Project QA Change 13 (Brennan, Change 12 Route110_00: "Tree cut off or 2D trees still"): the small trees drawn half
+     * behind the cycling road's pillars (Mauville's 374/37C left of a pillar, 375/37D right of one) lay flat as 2D half
+     * trees at the end of the 3D rows. They stand as the General's small tree; the pillar is its own model.
+     * WJPC_FLAT_PILLAR_TREES=1: flat, as before. */
+    if (secondaryTileset == &gTileset_Mauville
+     && (metatileId == 0x374 || metatileId == 0x37C || metatileId == 0x375 || metatileId == 0x37D)
+     && getenv("WJPC_FLAT_PILLAR_TREES") == NULL)
+        return TRUNK_GENERAL;
     /* At a wood's way in, on the darker grass of its path: Rustboro's 307
      * (Route 104, Southern Island, Faraway Island) and Lavaridge's 201
      * (Route 112) */
@@ -429,6 +437,10 @@ int VoxelTree_GroundMetatile(const void *secondaryTileset, int metatileId)
             return 0x204;
         if (secondaryTileset == &gTileset_Mauville && metatileId == 0x2C1)
             return 0x205; /* Verdanturf's grass */
+        /* (their crown tops beside the pillars - 36C/37E left, 36D right: the grass, Change 13) */
+        if (secondaryTileset == &gTileset_Mauville && getenv("WJPC_FLAT_PILLAR_TREES") == NULL
+         && (metatileId == 0x36C || metatileId == 0x37E || metatileId == 0x36D))
+            return 0x001;
         if (secondaryTileset == &gTileset_EverGrande && metatileId == 0x262)
             return 0x222;
         if (secondaryTileset == &gTileset_Fortree && (metatileId == 0x316 || metatileId == 0x317))

@@ -390,6 +390,10 @@ static int FlagPoleArt(const VoxelMapInstance *inst, int metatile)
         return 0x066;
     if (metatile == 0x39E)
         return 0x05E;
+    /* (and the cloth's east half on the ground beside the pole - 0x39F, 0x3F7: Brennan, Change 12 on the Frontier
+     * east, "should be no 2D flags on the ground": a flat tail of yellow cloth beside every 3D flag) */
+    if (metatile == 0x39F || metatile == 0x3F7)
+        return 0x05E;
     return metatile;
 }
 
