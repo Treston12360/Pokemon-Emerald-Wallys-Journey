@@ -421,3 +421,5 @@ Trees texture (pc_data/voxel/trees.rgba5551):
 - 2026-12-15 (Change 13, buildings): the Battle Factory lobby's two bins round (frontier_factory_lobby bin_15/bin_17
   plan=round_plan(cx, 187, 6.5, 4.0), round_plan in frontier_terminal_spec.py; WJ_FACTORY_BOX_BINS=1 the boxes).
   Spliced 346.
+- 2026-12-15 (Change 13, buildings): the Cove Lily Motel 1F's stairs up stand as 3 real steps in the doorway's recess
+  (alcove_steps_spec.py; rise 3, tread 2, back to the recess's back row 13). Spliced 299.
