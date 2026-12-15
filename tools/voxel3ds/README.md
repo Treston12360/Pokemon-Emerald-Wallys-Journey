@@ -403,3 +403,7 @@ Trees texture (pc_data/voxel/trees.rgba5551):
   345) raised as boxes 6 px tall - gen_hedges.py now also writes them into voxel_hedges_table.h (PLANTER_*; rise
   PLANTER_RISE=6, env override when regenerating): `python3 tools/voxel3ds/gen_hedges.py pc_data/voxel/buildings.bin
   src/platform/voxel3d/voxel_hedges_table.h`. WJPC_HEDGES_OFF=1 lays them (and Ever Grande's hedges) flat.
+- 2026-12-15 (Change 13, buildings): Safari Zone entrance chairs (layout 124: safari_entrance() gains chair_w_back/seat
+  and chair_e48/e64_back/seat, 9 px backs and 5 px seats as the houses' chairs; SAFARI_ENTRANCE_OLD_CHAIRS=1 as
+  before) and the Weather Institute 1F bed (layout 271: institute_1f() "machine" h17 -> pillow / bed_head / bed as
+  house_with_bed, 16 rows up; INSTITUTE_OLD_BED=1 as before). Full generation, splice 124 and 271 (one per call).
