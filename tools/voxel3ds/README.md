@@ -358,3 +358,7 @@ Trees texture (pc_data/voxel/trees.rgba5551):
 - 2026-12-15 (Change 13, engine only): the woods past Routes 113/114's and Fallarbor's edges (Fallarbor's own ash and
   soil trees) - their floor is the wood's plain ground (VoxelTree_OwnWoodGround: ash 0x218, soil 0x279) instead of the
   trees' own drawing (BeltTreeGround). WJPC_OWN_BELT_TREE_ART=1: as before.
+- 2026-12-15 (Change 13, hand edit to the generator's specs + splice): Stern's Shipyard 1F's desk computers
+  (voxel_building_specs.py shipyard_1f: monitor_n/m/s, (1, y, 16, y+8) for y 72/120/168, h8, base 10, leave the
+  floor less its dark 62627b, side "plain", placed before the desks; SHIPYARD_FLAT_MONITORS=1: as before). Found
+  again in Shipyard 2F and Aqua Hideout B1F. Full generation, then splice_buildings.py --layout for 81, 144, 82.
