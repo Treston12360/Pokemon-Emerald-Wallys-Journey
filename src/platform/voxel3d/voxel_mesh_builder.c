@@ -4032,7 +4032,15 @@ static void EmitReliefStitch(VoxelBuilder *b, int x, int y, const int16_t *g, co
     static int sCuts = -1;
     if (sCuts < 0)
         sCuts = getenv("WJPC_RELIEF_STITCH_CUTS") != NULL;
-    if (!sCuts && VoxelRelief_Cut(inst, x, y, &foot, &ground, &wall, &sides) != -1)
+    /* (beside a cut record: only a north edge this cell stands above all along - the north cell's own cliff wall
+     * hangs only from a north cell standing higher, and this cell's walls are its west, east and south: that step
+     * was open - the sea's blue under the islands' tiers on Routes 124-129, Brennan's "blue lines".
+     * WJPC_RELIEF_STITCH_CUT_UP_OFF=1: none beside a cut record) */
+    static int sCutUpOff = -1;
+    if (sCutUpOff < 0)
+        sCutUpOff = getenv("WJPC_RELIEF_STITCH_CUT_UP_OFF") != NULL;
+    const bool cutOurs = !sCuts && VoxelRelief_Cut(inst, x, y, &foot, &ground, &wall, &sides) != -1;
+    if (cutOurs && sCutUpOff)
         return;
     for (int d = 0; d < (sWest ? 2 : 1); ++d)
     {
@@ -4054,8 +4062,17 @@ static void EmitReliefStitch(VoxelBuilder *b, int x, int y, const int16_t *g, co
             sPlainOff = getenv("WJPC_RELIEF_STITCH_PLAIN_OFF") != NULL;
         if (gn == NULL && !sPlainOff && d == 0)
             gn = sn = kPlain;
-        if (gn == NULL || sn == NULL || (!sCuts && VoxelRelief_Cut(inst, nx, ny, &foot, &ground, &wall2, &sides2) != -1))
+        if (gn == NULL || sn == NULL)
             continue;
+        if (cutOurs || (!sCuts && VoxelRelief_Cut(inst, nx, ny, &foot, &ground, &wall2, &sides2) != -1))
+        {
+            bool up = d == 0 && !sCutUpOff && gn != kPlain;   /* (not over plain ground - the sea north of an
+                                                                 * island: a strip lay across the water) */
+            for (int k = 0; k <= n && up; ++k)
+                up = g[k] > gn[n * VOXEL_RELIEF_SIDE + k];
+            if (!up)
+                continue;
+        }
         for (int k = 0; k < n; ++k)
         {
             VoxelVertex p[4];
@@ -4085,6 +4102,26 @@ static void EmitReliefStitch(VoxelBuilder *b, int x, int y, const int16_t *g, co
             float su0 = u0, sv0 = v0, su1 = u1, sv1 = v1;
             if (theirsUp && !(VoxelMesh_TileUV(b, nx, ny, &su0, &sv0, &su1, &sv1)))
                 su0 = u0, sv0 = v0, su1 = u1, sv1 = v1;
+            /* (this cell's own cliff wall, when its cut record names one: the step is that rock's face - its edge
+             * row of grass stretched down it stood as green spikes on Ever Grande's cliff steps) */
+            if (d == 0 && !theirsUp && cutOurs && wall >= 0 && wall != VOXEL_RELIEF_NO_FACE)
+            {
+                float wu0, wv0, wu1, wv1;
+                if (MetatileUV(b, wall, &wu0, &wv0, &wu1, &wv1))
+                {
+                    const float drop = 0.5f * ((g[ours[0]] - gn[theirs[0]]) + (g[ours[1]] - gn[theirs[1]]));
+                    const float vb = wv0 + (wv1 - wv0) * fminf(1.0f, drop / 16.0f);
+                    for (int e = 0; e < 2; ++e)
+                    {
+                        const int kk = k + e;
+                        const float uu = wu0 + (wu1 - wu0) * kk / n;
+                        p[e] = (VoxelVertex){ x + kk / (float)n, gn[theirs[e]] / 16.0f, y + sn[theirs[e]] / 16.0f, uu, vb, SHADE_TOP };
+                        p[3 - e] = (VoxelVertex){ x + kk / (float)n, g[ours[e]] / 16.0f, y + s[ours[e]] / 16.0f, uu, wv0, SHADE_TOP };
+                    }
+                    VoxelBuilder_Quad(b, &p[0], &p[1], &p[2], &p[3]);
+                    continue;
+                }
+            }
             if (d == 1)
             {
                 /* (a west step: an upright wall in the plane x - the higher cell's whole drawing, a tile of it each
