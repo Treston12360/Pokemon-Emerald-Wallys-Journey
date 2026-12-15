@@ -4856,6 +4856,94 @@ static void EdgeOverBelt(VoxelBuilder *b, const VoxelMapInstance *inst, int x, i
     }
 }
 
+/*
+ * Project QA Change 13 (Brennan, Change 12 NavelRock_Top_01 #0-#2: "continue rocks here"): Navel Rock's summit
+ * (layout 423) is its rock's top - 72 px and up - with nothing south of its last row: the camera looked down past
+ * its front edge into the black under it, the summit a slab floating. Its south, west and east edges go on down as the rock's
+ * face: an upright wall, each 16 px a tile of the summit's rock, to VOID_CLIFF_DEPTH tiles under the map's base. WJPC_VOID_CLIFF_OFF=1: none.
+ */
+#define VOID_CLIFF_DEPTH 12.0f
+#define VOID_CLIFF_OUT 12
+static void EmitVoidCliff(VoxelBuilder *b, const VoxelMapInstance *inst, int x, int y)
+{
+    static int sOff = -1;
+    const int n = VOXEL_RELIEF_SIDE - 1;
+    const int16_t *g, *s;
+    float u0, v0, u1, v1;
+
+    if (sOff < 0)
+        sOff = getenv("WJPC_VOID_CLIFF_OFF") != NULL;
+    const bool south = y == inst->originY + inst->height - 1, west = x == inst->originX,
+               east = x == inst->originX + inst->width - 1;
+    if (sOff || inst == NULL || inst->layoutId != 423 || !(south || west || east))
+        return;
+    g = VoxelRelief_Cell(inst, x, y);
+    s = VoxelRelief_Depth(inst, x, y);
+    /* (the summit's rock face - its cell (7, 27), 0x34C, beside the stairs on its last row: the edge cells' drawing
+     * repeated the stairs' middle all the way down) */
+    if (g == NULL || s == NULL || !VoxelMesh_TileUV(b, inst->originX + 7, inst->originY + 27, &u0, &v0, &u1, &v1))
+        return;
+    for (int side = 0; side < 3; ++side)
+    for (int k = 0; k < n; ++k)
+    {
+        /* (south: along its last row; west / east: down its first / last column - Brennan's boxes #1 #2 beside it) */
+        if ((side == 0 && !south) || (side == 1 && !west) || (side == 2 && !east))
+            break;
+        const int a = side == 0 ? n * VOXEL_RELIEF_SIDE + k : k * VOXEL_RELIEF_SIDE + (side == 1 ? 0 : n),
+                  c = side == 0 ? a + 1 : a + VOXEL_RELIEF_SIDE;
+        const float xa = side == 0 ? x + k / (float)n : x + (side == 2 ? 1.0f : 0.0f),
+                    xc = side == 0 ? x + (k + 1) / (float)n : xa;
+        const float za = (side == 0 ? y + 1.0f : y + k / (float)n) + s[a] / 16.0f,
+                    zc = (side == 0 ? y + 1.0f : y + (k + 1) / (float)n) + s[c] / 16.0f;
+        const float ha = g[a] / 16.0f, hc = g[c] / 16.0f, ua = u0 + (u1 - u0) * k / n, uc = u0 + (u1 - u0) * (k + 1) / n;
+        float top = fmaxf(ha, hc);
+
+        /* (west / east: the rock's top goes on out past the map's side VOID_CLIFF_OUT tiles, level with the edge, in
+         * the edge cell's own drawing a tile at a time; south: the face goes on that far past both corners) */
+        if (side != 0)
+        {
+            float eu0, ev0, eu1, ev1;
+            if (VoxelMesh_TileUV(b, x, y, &eu0, &ev0, &eu1, &ev1))
+                for (int t = 0; t < VOID_CLIFF_OUT; ++t)
+                {
+                    const float x0 = side == 1 ? xa - t - 1 : xa + t, x1 = x0 + 1.0f;
+                    const float va = ev0 + (ev1 - ev0) * k / n, vc = ev0 + (ev1 - ev0) * (k + 1) / n;
+                    VoxelBuilder_Quad(b, &(VoxelVertex){ x0, ha, za, eu0, va, SHADE_TOP },
+                                      &(VoxelVertex){ x1, ha, za, eu1, va, SHADE_TOP },
+                                      &(VoxelVertex){ x1, hc, zc, eu1, vc, SHADE_TOP },
+                                      &(VoxelVertex){ x0, hc, zc, eu0, vc, SHADE_TOP });
+                }
+        }
+        if (side == 0 && ((west && k == 0) || (east && k == n - 1)))
+            for (int t = 0; t < VOID_CLIFF_OUT; ++t)
+            {
+                const float h = west && k == 0 ? ha : hc, z = west && k == 0 ? za : zc;
+                const float x0 = west && k == 0 ? xa - t - 1 : xc + t, x1 = x0 + 1.0f;
+                for (float q = 0.0f; q < h + VOID_CLIFF_DEPTH; q += 1.0f)
+                {
+                    const float b1 = q + 1.0f > h + VOID_CLIFF_DEPTH ? h + VOID_CLIFF_DEPTH : q + 1.0f;
+                    const float vb = v0 + (v1 - v0) * (b1 - q);
+                    VoxelBuilder_Quad(b, &(VoxelVertex){ x0, h - q, z, u0, v0, SHADE_TOP },
+                                      &(VoxelVertex){ x1, h - q, z, u1, v0, SHADE_TOP },
+                                      &(VoxelVertex){ x1, h - b1, z, u1, vb, SHADE_TOP },
+                                      &(VoxelVertex){ x0, h - b1, z, u0, vb, SHADE_TOP });
+                }
+            }
+        if (side != 0)
+            continue;   /* (the sides' own faces stand under the rock carried on: none) */
+
+        for (float t = 0.0f; t < top + VOID_CLIFF_DEPTH; t += 1.0f)
+        {
+            const float b0 = t + 1.0f > top + VOID_CLIFF_DEPTH ? top + VOID_CLIFF_DEPTH : t + 1.0f;
+            const float vb = v0 + (v1 - v0) * (b0 - t);
+            VoxelBuilder_Quad(b, &(VoxelVertex){ xa, ha - t, za, ua, v0, SHADE_TOP },
+                              &(VoxelVertex){ xc, hc - t, zc, uc, v0, SHADE_TOP },
+                              &(VoxelVertex){ xc, hc - b0, zc, uc, vb, SHADE_TOP },
+                              &(VoxelVertex){ xa, ha - b0, za, ua, vb, SHADE_TOP });
+        }
+    }
+}
+
 static void EmitSeamSkirt(VoxelBuilder *b, const VoxelMapInstance *inst, int x, int y)
 {
     if (DebugSkipEmit("EmitSeamSkirt"))
@@ -7077,6 +7165,8 @@ void VoxelMesh_EmitGroundRow(VoxelBuilder *builder, const VoxelMapInstance *inst
         if ((x == inst->originX || x == inst->originX + inst->width - 1
           || y == inst->originY || y == inst->originY + inst->height - 1) && !SPRockCell(inst, x, y))
             EmitSeamSkirt(builder, inst, x, y);
+    for (int x = x0; x < x1; ++x)
+        EmitVoidCliff(builder, inst, x, y);
     for (int x = x0; x < x1; ++x)
         if (!(space && VoxelWorld_GetMetatileId(x, y) == 0x2C1))
         EmitFlightSides(builder, inst, x, y);
