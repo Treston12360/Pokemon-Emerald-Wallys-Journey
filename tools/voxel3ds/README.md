@@ -334,3 +334,9 @@ Trees texture (pc_data/voxel/trees.rgba5551):
   `tools/voxel3ds/aqua_hideout_spec.py`: the orange containers are low boxes (each 8 px column, cut after its
   vents), the computers along the walls, stools, bins, chairs, glass cases, TV table, sofa and boat model each their
   own box (side "plain"), the tanks' sides their casing. Generated whole and spliced `--layout` 143, 144, 145.
+- **Battle Frontier pots and bench (layouts 264, 354, 355, 390; Brennan "pots need to be 3D", "needs to be 3D").**
+  In 3ds_port/scripts/voxel_building_specs.py: frontier_arena_lobby() gains pot_stage (112,47,128,64 h10) and the
+  east shelf's planter_e1/e2 (h6) and pot_e3/e4 (h8) standing on it (base 16), before shelf_e; arena_corridor() a
+  pot_w (0,47,16,64 h10); frontier_tower_lobby() the orange bench (384,64,400,112 h8, side plain), found again in
+  the multi-battle partner room. WJ_ARENA_FLAT_POTS=1 / WJ_TOWER_FLAT_BENCH=1: as before. Generated whole, spliced
+  `--layout` 264, 354, 355, 390.
