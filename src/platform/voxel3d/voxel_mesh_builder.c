@@ -4085,6 +4085,39 @@ static void EmitReliefStitch(VoxelBuilder *b, int x, int y, const int16_t *g, co
             float su0 = u0, sv0 = v0, su1 = u1, sv1 = v1;
             if (theirsUp && !(VoxelMesh_TileUV(b, nx, ny, &su0, &sv0, &su1, &sv1)))
                 su0 = u0, sv0 = v0, su1 = u1, sv1 = v1;
+            if (d == 1)
+            {
+                /* (a west step: an upright wall in the plane x - the higher cell's whole drawing, a tile of it each
+                 * 16 px down from its top, along the edge as the edge runs; a column of pixels stretched down it
+                 * was streaks) */
+                const int16_t *hg = theirsUp ? gn : g, *hs = theirsUp ? sn : s, *lg = theirsUp ? g : gn, *ls = theirsUp ? s : sn;
+                const int hi[2] = { theirsUp ? theirs[0] : ours[0], theirsUp ? theirs[1] : ours[1] };
+                const int lo[2] = { theirsUp ? ours[0] : theirs[0], theirsUp ? ours[1] : theirs[1] };
+                float drop = fmaxf((float)(hg[hi[0]] - lg[lo[0]]), (float)(hg[hi[1]] - lg[lo[1]]));
+                int bands = drop > 0.0f ? (int)ceilf(drop / 16.0f - 0.01f) : 1;
+
+                if (drop <= 0.0f)
+                    continue;
+                for (int j = 0; j < bands; ++j)
+                {
+                    const float f0 = fminf(1.0f, 16.0f * j / drop), f1 = fminf(1.0f, 16.0f * (j + 1) / drop);
+                    const float vb = sv0 + (sv1 - sv0) * (f1 - f0) * drop / 16.0f;
+                    VoxelVertex q[4];
+
+                    for (int e = 0; e < 2; ++e)
+                    {
+                        const int kk = k + e;
+                        const float az = y + kk / (float)n, uu = su0 + (su1 - su0) * kk / n;
+                        const float gt = hg[hi[e]] + (lg[lo[e]] - hg[hi[e]]) * f0, st0 = hs[hi[e]] + (ls[lo[e]] - hs[hi[e]]) * f0;
+                        const float gb = hg[hi[e]] + (lg[lo[e]] - hg[hi[e]]) * f1, sb0 = hs[hi[e]] + (ls[lo[e]] - hs[hi[e]]) * f1;
+
+                        q[e] = (VoxelVertex){ (float)x, gt / 16.0f, az + st0 / 16.0f, uu, sv0, SHADE_TOP };
+                        q[3 - e] = (VoxelVertex){ (float)x, gb / 16.0f, az + sb0 / 16.0f, uu, vb, SHADE_TOP };
+                    }
+                    VoxelBuilder_Quad(b, &q[0], &q[1], &q[2], &q[3]);
+                }
+                continue;
+            }
             for (int e = 0; e < 2; ++e)
             {
                 const int kk = k + e;
