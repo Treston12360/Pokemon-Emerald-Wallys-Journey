@@ -1129,6 +1129,41 @@ unsigned VoxelLighting_SurfaceTests(void)
     return sSurfaceTests;
 }
 
+/* A point on a map's edge line with a belt wood's tree past it (and the map's own cell inside). */
+static bool WoodEdgeOpen(int ix, int iz)
+{
+    return VoxelWorld_GetInstanceAt(ix, iz) == NULL && VoxelTree_PartAt(ix, iz) >= 0;
+}
+
+static bool WoodEdgePoint(float x, float z)
+{
+    static int sOff = -1;
+    if (sOff < 0)
+        sOff = getenv("WJPC_WOOD_EDGE_SHADOW") != NULL;
+    if (sOff)
+        return false;
+    float fx = x - floorf(x + 0.5f), fz = z - floorf(z + 0.5f);
+    if (fabsf(fx) < 0.02f)
+    {
+        int ex = (int)floorf(x + 0.5f), cz = Tile(z);
+        for (int dz = 0; dz < (fabsf(fz) < 0.02f ? 2 : 1); ++dz)
+        {
+            int zz = fabsf(fz) < 0.02f ? (int)floorf(z + 0.5f) - 1 + dz : cz;
+            if ((VoxelWorld_GetInstanceAt(ex - 1, zz) != NULL && WoodEdgeOpen(ex, zz))
+             || (VoxelWorld_GetInstanceAt(ex, zz) != NULL && WoodEdgeOpen(ex - 1, zz)))
+                return true;
+        }
+    }
+    if (fabsf(fz) < 0.02f)
+    {
+        int ez = (int)floorf(z + 0.5f), cx = Tile(x);
+        if ((VoxelWorld_GetInstanceAt(cx, ez - 1) != NULL && WoodEdgeOpen(cx, ez))
+         || (VoxelWorld_GetInstanceAt(cx, ez) != NULL && WoodEdgeOpen(cx, ez - 1)))
+            return true;
+    }
+    return false;
+}
+
 float VoxelLighting_Sample(float x, float y, float z)
 {
     /* Brennan 2026-11-24 12:39 ("fix the dark shadows that show"): no sun in a cave - its raised rock cast the
@@ -1143,8 +1178,16 @@ float VoxelLighting_Sample(float x, float y, float z)
             return 1.0f;
     }
     const LightSample *sample = CachedSample(x, y, z);
+    float shade = (sample->lit ? 1.0f : sAmbient) * sample->contact;
 
-    return (sample->lit ? 1.0f : sAmbient) * sample->contact;
+    /* Project QA - Change 13 (Brennan, Change 12 Route 101: "Weird shadow on tree line", Littleroot: "Tree line has
+     * black edge"): on a map's edge against the woods past it, the crowns' shadow fell to the full shadow on the
+     * edge's line alone - the map's ground ran dark to it and the wood's floor, in its own lighter shade, rose from
+     * it: a dark line down the tree line. There the ground is at least in the wood floor's shade, the two meeting.
+     * WJPC_WOOD_EDGE_SHADOW=1: as before. */
+    if (shade < VoxelMesh_WoodFloorShade() && !sAlone && WoodEdgePoint(x, z))
+        shade = VoxelMesh_WoodFloorShade();
+    return shade;
 }
 
 float VoxelLighting_SampleAlone(float x, float y, float z)
@@ -1262,6 +1305,15 @@ static void WorldPoint(const VoxelBuilder *builder, const VoxelVertex *v,
     *y = v->y + builder->lift + builder->base;
     /* where it is drawn (VoxelBuilder_StretchZ): the rays start there */
     *z = VoxelBuilder_StretchZ(builder, v->z + builder->shift);
+}
+
+/* The shade a ground corner takes from the sun at v (its cast shadow and contact), as LightPolygon gives a face
+ * looking up - for a surface kept out of the lighting (the belt's wood floor) where it meets a lit map. */
+float VoxelLighting_VertexShade(const VoxelBuilder *builder, const VoxelVertex *v)
+{
+    float px, py, pz;
+    WorldPoint(builder, v, &px, &py, &pz);
+    return VoxelLighting_Sample(px, py, pz); /* (as the map's ground is lit: its refined squares) */
 }
 
 /* ── Faces ──────────────────────────────────────────────────────────────── */

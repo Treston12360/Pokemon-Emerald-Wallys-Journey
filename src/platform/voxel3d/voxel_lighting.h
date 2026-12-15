@@ -40,6 +40,7 @@ float VoxelLighting_Sample(float x, float y, float z);
  * without the blocks' bound, which pays for itself over a build's rays but
  * classifies some four hundred cells the first time a lone ray needs it. */
 float VoxelLighting_SampleAlone(float x, float y, float z);
+float VoxelLighting_VertexShade(const VoxelBuilder *builder, const VoxelVertex *v);
 /* Ahead of the ground of cells x0..x1, z0..z1: the casters' bounds its rays
  * will read, `budget` new ones a call from `*cursor` (0 to begin). True once
  * all are read. The same shadows either way; it only spreads their cost. */

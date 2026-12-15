@@ -12214,8 +12214,11 @@ void VoxelMesh_EmitBorder(VoxelBuilder *builder, int x0, int y0, int x1, int y1)
                                     if (VoxelWorld_GetInstanceAt(qx, qy) != NULL && VoxelTree_PartAt(qx, qy) < 0)
                                         lit = true;
                                 }
+                                /* (in the light the map's ground has there - its corner's cast shadow too: at full light
+                                 * a bright line stood where the crowns shade the map's last cells, Route 101's east) */
                                 if (lit)
-                                    v[k].shade = SHADE_TOP;
+                                    v[k].shade = SHADE_TOP * (getenv("WJPC_BELT_WOOD_EDGE_FULL") ? 1.0f
+                                                              : VoxelLighting_VertexShade(builder, &v[k]));
                             }
                         }
                         if (getenv("WJPC_WOOD_DUMP") != NULL) /* test aid: the wood floor's corners */
