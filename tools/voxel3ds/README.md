@@ -379,3 +379,5 @@ Trees texture (pc_data/voxel/trees.rgba5551):
 - 2026-12-15 (Change 13, generator spec + splice): Slateport Fan Club's corner plants (slateport_fan_club:
   plant_sw/se from row 147, not 150 - their leaves' top rows lay on the floor); SLATEPORT_FAN_OLD_PLANTS=1: as
   before. Full generation, splice ... 85.
+- 2026-12-15 (Change 13, relief hand edit): Route 114's plank bridge (layout 30, x19-22 rows 21-33) raised 8 px
+  with a ramp at each end - tools/voxel3ds/route114_bridge_relief.py pc_data/voxel/relief.bin 8.
