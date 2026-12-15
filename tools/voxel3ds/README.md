@@ -343,3 +343,6 @@ Trees texture (pc_data/voxel/trees.rgba5551):
 - **S.S. Tidal lower deck bins (layout 278, Brennan "trashcans need to be 3D").** The lower deck's pieces gain three
   turned bins (round="lathe", 10 px, at (2,32), (146,32), (2,192), 12x15). WJ_TIDAL_FLAT_BINS=1: as before.
   Spliced `--layout` 278.
+- **Cable Car Station benches (layout 118, Brennan "chairs should be 3D").** cable_car_station() gains the two
+  green benches by the west wall, each a seat 8 px tall ((0,119,16,151), (0,152,16,184), side plain).
+  WJ_CABLE_FLAT_BENCHES=1: as before. Spliced `--layout` 118.
