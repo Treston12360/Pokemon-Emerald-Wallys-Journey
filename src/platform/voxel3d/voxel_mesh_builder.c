@@ -3997,6 +3997,117 @@ static int BirthTreeGround(const VoxelMapInstance *inst, int x, int y, int art)
     return art;
 }
 
+/*
+ * Project QA Change 13 (Brennan, Change 12 boxes "black box" / "black boxes" / "black bar" in Granite Cave, Artisan
+ * Cave, Meteor Falls, Victory Road, Seafloor Cavern, Shoal Cave, New Mauville, Scorched Slab): two relief cells side by
+ * side whose shared edge the relief gives two heights - Granite Cave B1F (11,8) ends at 32 px along its south edge,
+ * (11,9) starts at 24 px - and no cut record (no cliff wall, EmitCliffWalls) between them: the camera saw between the
+ * two edges into the black under the map. The edge is stitched: a strip from the neighbour's edge to this cell's, in
+ * the higher side's edge pixels. Each cell stitches its north edge, either way (below). West edges too with
+ * WJPC_RELIEF_STITCH_WEST=1 - off: tried, they closed no hole Brennan boxed and drew stretched flanks down Artisan
+ * Cave B1F's rock ridges. Not beside a cut record: its
+ * cliff walls close those steps, and a strip in their plane fought them (tried: Meteor Falls' east wall striped).
+ * WJPC_RELIEF_STITCH_OFF=1: none; WJPC_RELIEF_STITCH_CUTS=1: beside cut records too (test only).
+ */
+static void EmitReliefStitch(VoxelBuilder *b, int x, int y, const int16_t *g, const int16_t *s,
+                             float u0, float v0, float u1, float v1)
+{
+    static int sOff = -1;
+    const int n = VOXEL_RELIEF_SIDE - 1;
+    const VoxelMapInstance *inst = VoxelWorld_GetInstanceAt(x, y);
+    float foot;
+    int ground, wall = -1;
+    unsigned sides = 0;
+
+    static int sWest = -1;
+    static float sK = -1.0f;
+    if (sK < 0.0f)
+        sK = getenv("WJPC_RELIEF_STITCH_K") != NULL ? (float)atof(getenv("WJPC_RELIEF_STITCH_K")) : 0.0f;
+    if (sOff < 0)
+        sOff = getenv("WJPC_RELIEF_STITCH_OFF") != NULL;
+    if (sWest < 0)
+        sWest = getenv("WJPC_RELIEF_STITCH_WEST") != NULL ? atoi(getenv("WJPC_RELIEF_STITCH_WEST")) : 0;
+    if (sOff || inst == NULL || s == NULL)
+        return;
+    static int sCuts = -1;
+    if (sCuts < 0)
+        sCuts = getenv("WJPC_RELIEF_STITCH_CUTS") != NULL;
+    if (!sCuts && VoxelRelief_Cut(inst, x, y, &foot, &ground, &wall, &sides) != -1)
+        return;
+    for (int d = 0; d < (sWest ? 2 : 1); ++d)
+    {
+        const int nx = d == 0 ? x : x - 1, ny = d == 0 ? y - 1 : y;
+        const int16_t *gn, *sn;
+        int wall2 = -1;
+        unsigned sides2 = 0;
+
+        if (VoxelWorld_GetInstanceAt(nx, ny) != inst)
+            continue;
+        gn = VoxelRelief_Cell(inst, nx, ny);
+        sn = gn != NULL ? VoxelRelief_Depth(inst, nx, ny) : NULL;
+        /* (a cell with no relief is plain ground at the map's base (voxel_relief.c) - Scorched Slab's pool, row 16,
+         * at 0 beside the ledge's 23 px of row 17: Brennan's "black bar" along its south edge.
+         * WJPC_RELIEF_STITCH_PLAIN_OFF=1: relief neighbours only) */
+        static const int16_t kPlain[VOXEL_RELIEF_SIDE * VOXEL_RELIEF_SIDE];
+        static int sPlainOff = -1;
+        if (sPlainOff < 0)
+            sPlainOff = getenv("WJPC_RELIEF_STITCH_PLAIN_OFF") != NULL;
+        if (gn == NULL && !sPlainOff && d == 0)
+            gn = sn = kPlain;
+        if (gn == NULL || sn == NULL || (!sCuts && VoxelRelief_Cut(inst, nx, ny, &foot, &ground, &wall2, &sides2) != -1))
+            continue;
+        for (int k = 0; k < n; ++k)
+        {
+            VoxelVertex p[4];
+            int ours[2], theirs[2];
+            bool higher = false, any = false;
+
+            for (int e = 0; e < 2; ++e)
+            {
+                const int kk = k + e;
+                ours[e] = d == 0 ? kk : kk * VOXEL_RELIEF_SIDE;
+                theirs[e] = d == 0 ? n * VOXEL_RELIEF_SIDE + kk : kk * VOXEL_RELIEF_SIDE + n;
+                /* (north either way: the camera looks down more steeply at the bottom of the screen than at the
+                 * top - about 0.8 rows south a row up there, 1.65 here - so the step opens up the screen where the
+                 * north cell stands higher (Granite Cave B1F), down it where this one does (Meteor Falls B1F (6,27)).
+                 * WJPC_RELIEF_STITCH_K=k: north only where k rows a row up would see between them (tests)) */
+                if (sK <= 0.0f || sK * (gn[theirs[e]] - g[ours[e]]) > (float)(sn[theirs[e]] - s[ours[e]]) + 0.5f)
+                    higher = true;
+                if (gn[theirs[e]] != g[ours[e]] || sn[theirs[e]] != s[ours[e]])
+                    any = true;
+            }
+            if (!any || (d == 0 && !higher))
+                continue;
+            /* (drawn from the higher side's edge: the step is that ground's face - its last row or column of
+             * pixels at the shared edge, stretched down the step. Ours was the floor's colour up a rock ridge's
+             * flank - Artisan Cave B1F's light stripes) */
+            const bool theirsUp = gn[theirs[0]] + gn[theirs[1]] > g[ours[0]] + g[ours[1]];
+            float su0 = u0, sv0 = v0, su1 = u1, sv1 = v1;
+            if (theirsUp && !(VoxelMesh_TileUV(b, nx, ny, &su0, &sv0, &su1, &sv1)))
+                su0 = u0, sv0 = v0, su1 = u1, sv1 = v1;
+            for (int e = 0; e < 2; ++e)
+            {
+                const int kk = k + e;
+                const float ax = d == 0 ? x + kk / (float)n : (float)x, az = d == 0 ? (float)y : y + kk / (float)n;
+                /* along the edge, and the edge's own pixel row (or column) and the next one in */
+                const float al = d == 0 ? su0 + (su1 - su0) * kk / n : sv0 + (sv1 - sv0) * kk / n;
+                const float at = d == 0 ? (theirsUp ? sv1 : sv0) : (theirsUp ? su1 : su0);
+                const float in = d == 0 ? (theirsUp ? sv1 - (sv1 - sv0) / n : sv0 + (sv1 - sv0) / n)
+                                        : (theirsUp ? su1 - (su1 - su0) / n : su0 + (su1 - su0) / n);
+                /* the higher side's point takes the edge's pixels, the lower one's the next ones in */
+                const float tHi = at, tLo = in;
+                const float tTheirs = theirsUp ? tHi : tLo, tOurs = theirsUp ? tLo : tHi;
+
+                p[e] = (VoxelVertex){ ax, gn[theirs[e]] / 16.0f, az + sn[theirs[e]] / 16.0f,
+                                      d == 0 ? al : tTheirs, d == 0 ? tTheirs : al, SHADE_TOP };
+                p[3 - e] = (VoxelVertex){ ax, g[ours[e]] / 16.0f, az + s[ours[e]] / 16.0f,
+                                          d == 0 ? al : tOurs, d == 0 ? tOurs : al, SHADE_TOP };
+            }
+            VoxelBuilder_Quad(b, &p[0], &p[1], &p[2], &p[3]);
+        }
+    }
+}
+
 static void EmitRelief(VoxelBuilder *b, int x, int y, const int16_t *g, const int16_t *s,
                        int artY, int metatile, bool onFloor, int floor, const uint8_t *rows)
 {
@@ -4034,6 +4145,8 @@ static void EmitRelief(VoxelBuilder *b, int x, int y, const int16_t *g, const in
      && EmitCaveStairs(b, stairs, x, y, g, s, u0, v0, u1, v1))
         return;
     EmitReliefUV(b, x, y, g, s, u0, v0, u1, v1, onFloor, floor, rows);
+    if (b->lift == 0.0f && b->shift == 0.0f)
+        EmitReliefStitch(b, x, y, g, s, u0, v0, u1, v1);
 }
 
 /* A tree's cell on a slope (voxel_tree.c): the trunk's ground, drawn from
