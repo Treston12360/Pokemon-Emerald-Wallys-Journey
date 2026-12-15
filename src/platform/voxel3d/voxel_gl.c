@@ -260,6 +260,7 @@ static const char *sVertexSrc =
     "centroid varying vec2 vUv;\n" // (option 5: with anti-aliasing an edge pixel reads its uv inside its own face)
     "varying float vShade;\n"
     "varying float vFlat;\n"
+    "varying float vLava;\n"
     "varying float vDist;\n"
     "varying vec3 vWorld;\n"
     "void main() {\n"
@@ -268,8 +269,11 @@ static const char *sVertexSrc =
     "  vUv = vec2(uv.x, 1.0 - uv.y);\n" // PICA textures count v from the bottom row
 
     // #29: a shade over 3 marks a cave's model (voxel_building.c CaveFlatShade): lit as the floor, shade - 4
-    "  vFlat = shade > 3.0 ? 1.0 : 0.0;\n"
-    "  vShade = shade > 3.0 ? shade - 4.0 : shade;\n"
+    // Change 13: a shade over 16 marks a lava cell's surface (MarkLava): lava, shade - 32
+    "  float sh0 = shade > 16.0 ? shade - 32.0 : shade;\n"
+    "  vLava = shade > 16.0 ? 1.0 : 0.0;\n"
+    "  vFlat = sh0 > 3.0 ? 1.0 : 0.0;\n"
+    "  vShade = sh0 > 3.0 ? sh0 - 4.0 : sh0;\n"
     "  vDist = length(p - cam);\n"
     "  gl_Position = mvp * vec4(p, 1.0);\n"
     "}\n";
@@ -289,7 +293,8 @@ static const char *sFragmentSrc =
     "uniform vec3 sunDir;\n"     // towards the sun
     "uniform vec3 sunLight;\n"   // colour x intensity / pi
     "uniform vec3 skyTint;\n"    // sky light colour x intensity
-    "uniform float wallFloor;\n" // (Change 11: a wall gets at least this much of flat ground's light there - WJPC_WALL_FLOOR)
+    "uniform float wallFloor;\n"
+    "uniform float lavaGain;\n" // (Change 11: a wall gets at least this much of flat ground's light there - WJPC_WALL_FLOOR)
     "uniform vec3 sh[9];\n"      // sky light cubemap irradiance / pi, order-2 SH, our axes (x east, y up, z south)
     "uniform float saturation;\n"
     "uniform float exposure;\n"
@@ -297,6 +302,7 @@ static const char *sFragmentSrc =
     "centroid varying vec2 vUv;\n" // (option 5: with anti-aliasing an edge pixel reads its uv inside its own face)
     "varying float vShade;\n"
     "varying float vFlat;\n"
+    "varying float vLava;\n"
     "varying float vDist;\n"
     "varying vec3 vWorld;\n"
     "vec3 toLinear(vec3 c) { return mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4)), step(0.04045, c)); }\n"
@@ -309,6 +315,25 @@ static const char *sFragmentSrc =
     "float vnoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f);\n"
     "  return mix(mix(hash(i), hash(i+vec2(1,0)), f.x), mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), f.x), f.y); }\n"
     "float fbm(vec2 p) { float a = 0.5, s = 0.0; for (int k = 0; k < 4; k++) { s += a * vnoise(p); p *= 2.03; a *= 0.5; } return s / 0.9375; }\n"
+    /* Change 13 (Brennan 2026-12-14 20:03: "try making the lava in the lava caves real lava"): a lava cell's surface
+     * (vLava, MarkLava) where its drawing is lava (the drawing's orange-red, LavaMask) is drawn as molten rock - a
+     * dark cooling crust broken by glowing cracks that flow and churn, in the game's pixels (16 to a tile), its own
+     * light (it ignores the sun, shadow and darkness; past 1.0 the bloom picks it up). */
+    "float LavaMask(vec3 c) { return smoothstep(0.18, 0.32, c.r - max(c.g, c.b)) * step(0.45, c.r); }\n"
+    "vec3 LavaColor(vec3 w, float t) {\n"
+    "  vec2 q = (floor((w.xz + vec2(w.y * 0.6, -w.y * 0.9)) * 16.0) + 0.5) / 16.0;\n"
+    "  vec2 flow = vec2(t * 0.06, t * 0.035);\n"
+    "  float a = fbm(q * 1.4 + flow + vec2(fbm(q * 0.7 - flow * 0.5) * 1.5));\n"
+    "  float b = fbm(q * 3.3 - flow * 1.7);\n"
+    "  float n = clamp(a * 0.75 + b * 0.35, 0.0, 1.0);\n"
+    "  float crack = smoothstep(0.50, 0.60, n);\n"
+    "  float hot = smoothstep(0.66, 0.80, n);\n"
+    "  float pulse = 0.85 + 0.15 * sin(t * 1.7 + (q.x + q.y) * 3.0);\n"
+    "  vec3 crust = vec3(0.035, 0.008, 0.004) + vec3(0.32, 0.035, 0.0) * smoothstep(0.38, 0.50, n);\n"
+    "  vec3 col = mix(crust, vec3(1.25, 0.16, 0.01), crack);\n"
+    "  col = mix(col, vec3(2.6, 1.05, 0.12), hot);\n"
+    "  return col * pulse;\n"
+    "}\n"
     // M_SunCloudShadows_LF1 with Gamma's numbers; the two noise textures are stand-ins (theirs are art assets)
     "uniform sampler2D cloudTex, roughTex;\n"
     "uniform float cloudsOn;\n"
@@ -378,6 +403,10 @@ static const char *sFragmentSrc =
     "    if (wallFloor > 0.0 && abs(n.y) < 0.7) light = max(light, wallFloor * (sunLight * max(sunDir.y, 0.0) * max(vShade, 0.5) * cl + skyTint * max(skyIrr(vec3(0.0, 1.0, 0.0)), 0.0)));\n"
     "    rgb = albedo * light;\n"
     "    if (glowStrength > 0.0) rgb = mix(rgb, glowLin, texture2D(glowTex, vUv).r * glowStrength);\n"
+    "    float lava = vLava > 0.5 ? LavaMask(c.rgb) : 0.0;\n"
+    // (in the lit scene's own scale - a lit floor is ~0.2-0.5 here: the crust dark, the cracks over it, the hottest veins
+    // just past the bloom's threshold. WJPC_LAVA_GAIN (0.3))
+    "    if (lava > 0.0) rgb = mix(rgb, LavaColor(vWorld, time) * lavaGain, lava);\n"
     "    if (gammaLight > 1.5 && gammaLight < 2.5) { gl_FragColor = vec4(vec3(vShade) * 0.1, 1.0); return; }\n"
     "    if (gammaLight > 4.5) { vec2 f = fract(vWorld.xz / 8.0); vec2 g = fract(vWorld.xz); gl_FragColor = vec4(min(f.x, f.y) < 0.015 ? 0.1 : 0.0, min(g.x, g.y) < 0.03 ? 0.03 : 0.0, 0.02, 1.0); return; }\n"
     "    if (gammaLight > 3.5) { gl_FragColor = vec4(vec3(clouds(vWorld)) * 0.1, 1.0); return; }\n"
@@ -388,7 +417,7 @@ static const char *sFragmentSrc =
     "    float amt = clamp((d - 10.0) / 39990.0, 0.0, 1.0) * 0.35;\n"
     "    vec3 v = normalize(cam - vWorld);\n"
     "    amt = min(amt, clamp(1.0 - 0.4 * (dot(sunDir, v) - 0.5), 0.0, 1.0));\n"
-    "    rgb = mix(rgb, vec3(0.2, 0.467, 1.0) * hazeMul, amt);\n"
+    "    rgb = mix(rgb, vec3(0.2, 0.467, 1.0) * hazeMul, amt * (1.0 - lava));\n"
     "    if (mode > 1.5) { gl_FragColor = vec4(albedo * (sunLight * 0.643 + skyTint * skyIrr(vec3(0,1,0))), 0.45); return; }\n"
     "    if (mode > 0.5) { gl_FragColor = vec4(0.0, 0.0, 0.0, vShade); return; }\n"
     "    gl_FragColor = vec4(rgb, 1.0);\n"
@@ -396,6 +425,7 @@ static const char *sFragmentSrc =
     "  } else {\n"
     "    rgb = c.rgb * vShade;\n"
     "    if (glowStrength > 0.0) rgb = mix(rgb, vec3(1.0, 0.847, 0.627), texture2D(glowTex, vUv).r * glowStrength);\n"
+    "    if (vLava > 0.5) rgb = mix(rgb, min(toSrgb(LavaColor(vWorld, time)), vec3(1.0)), LavaMask(c.rgb));\n"
     "    float f = clamp((vDist - fog.x) / max(fog.y - fog.x, 0.001), 0.0, 1.0);\n"
     "    rgb = mix(rgb, fogColor, f * f);\n"
     "  }\n"
@@ -438,6 +468,10 @@ static void GammaLightUniforms(void)
         if (sFloor < 0.0f)
             sFloor = getenv("WJPC_WALL_FLOOR") != NULL ? (float)atof(getenv("WJPC_WALL_FLOOR")) : 0.6f;
         wj_glUniform1f(sUniWallFloor, sFloor);
+        static float sLavaGain = -1.0f;
+        if (sLavaGain < 0.0f)
+            sLavaGain = getenv("WJPC_LAVA_GAIN") != NULL ? (float)atof(getenv("WJPC_LAVA_GAIN")) : 0.3f;
+        wj_glUniform1f(wj_glGetUniformLocation(sProgram, "lavaGain"), sLavaGain);
     }
     wj_glUniform3fv(sUniSh, 9, &sGammaSh[0][0]);
     wj_glUniform1f(sUniSat, 1.25f); /* camera colour saturation */
@@ -752,6 +786,68 @@ static Atlas *sJobSlot;
  * darker: each texel 45% of the way to its grey, then 88% bright. WJPC_RUSTURF_NEON=1: as before. */
 extern const struct Tileset gTileset_RusturfTunnel;
 extern const struct Tileset gTileset_General, gTileset_Cave;
+extern const struct Tileset gTileset_Lavaridge;
+
+/* Change 13 (Brennan 2026-12-14 20:03: "try making the lava in the lava caves real lava, i want to see the
+ * before/after"): the lava metatiles - those drawn from the lava animation's tiles (Lavaridge's secondary tiles
+ * 160-163, the Cave tileset's 416-419; src/tileset_anims.c QueueAnimTiles_Lavaridge_Lava / _Cave_Lava). Mt. Chimney's
+ * crater, Magma Hideout 2F-4F, Terra Cave's end, Seafloor Cavern's Groudon room. */
+/* (and the still lava between them: Lavaridge's tile 608 in palette 6 - 0x2BD and the rims round it; the Cave
+ * tileset's tile 696 - 0x35F) */
+static const uint16_t kLavaridgeLava[] = { 0x213, 0x214, 0x215, 0x21B, 0x21C, 0x21D, 0x289, 0x333, 0x35C, 0x3A3,
+                                           0x2BD, 0x31E, 0x31F, 0x324, 0x325, 0x326, 0x327, 0x32B, 0x330, 0x332,
+                                           0x334, 0x33B, 0x346 };
+static const uint16_t kCaveLava[] = { 0x35F, 0x360, 0x361, 0x362, 0x364, 0x365, 0x366, 0x367, 0x368, 0x369, 0x36A,
+                                      0x36B, 0x36C, 0x36D, 0x36E, 0x36F, 0x370, 0x371, 0x372, 0x373 };
+
+/* The level surfaces of a chunk's ground drawn from a lava metatile: their shade + 32, for the shader (vLava; it
+ * draws the lava where the drawing is lava, the rock of an edge metatile as drawn). WJPC_LAVA_FLAT=1: off. */
+static void MarkLava(VoxelBuilder *b, const VoxelMapInstance *inst, unsigned first, unsigned end)
+{
+    const uint16_t *ids;
+    unsigned n;
+    float r[32][4];
+    unsigned nr = 0;
+
+    if (getenv("WJPC_LAVA_FLAT") != NULL)
+        return;
+    if (inst->secondaryTileset == &gTileset_Lavaridge)
+        ids = kLavaridgeLava, n = ARRAY_COUNT(kLavaridgeLava);
+    else if (inst->secondaryTileset == &gTileset_Cave)
+        ids = kCaveLava, n = ARRAY_COUNT(kCaveLava);
+    else
+        return;
+    for (unsigned i = 0; i < n && nr < 32; i++)
+        if (VoxelMesh_MetatileUV(b, ids[i], &r[nr][0], &r[nr][1], &r[nr][2], &r[nr][3]))
+            nr++;
+    if (nr == 0)
+        return;
+    for (unsigned t = first; t + 2 < end; t += 3)
+    {
+        VoxelVertex *v = &b->vertices[t];
+        if (v[0].shade > 16.0f)
+            continue;
+        {
+            /* (facing up: its normal within ~30 degrees of straight up - the relief's lava cells are not all level) */
+            const float ax = v[1].x - v[0].x, ay = v[1].y - v[0].y, az = v[1].z - v[0].z;
+            const float bx = v[2].x - v[0].x, by = v[2].y - v[0].y, bz = v[2].z - v[0].z;
+            const float nx = ay * bz - az * by, ny = az * bx - ax * bz, nz = ax * by - ay * bx;
+            const float len = sqrtf(nx * nx + ny * ny + nz * nz);
+            if (len < 1e-9f)   /* (any facing: a lava cell's drawn side - a step in the lava - is lava too) */
+                continue;
+        }
+        const float u = (v[0].u + v[1].u + v[2].u) / 3.0f, w = (v[0].v + v[1].v + v[2].v) / 3.0f;
+        for (unsigned k = 0; k < nr; k++)
+            if (u >= fminf(r[k][0], r[k][2]) && u <= fmaxf(r[k][0], r[k][2])
+             && w >= fminf(r[k][1], r[k][3]) && w <= fmaxf(r[k][1], r[k][3]))
+            {
+                v[0].shade += 32.0f;
+                v[1].shade += 32.0f;
+                v[2].shade += 32.0f;
+                break;
+            }
+    }
+}
 static void CaveToneDown(uint16_t *texels, unsigned count)
 {
     static int sOff = -1;
@@ -1596,6 +1692,7 @@ static bool BuildSteps(InstanceBuild *pb, const VoxelMapInstance *inst, Uint64 d
         for (int y = y0; y < y1; y++)
             VoxelMesh_EmitGroundRow(&b, inst, x0, x1, y);
         terrainEnd = b.count;
+        MarkLava(&b, inst, 0, terrainEnd);
         VoxelTree_EmitInstance(&b, inst, x0, y0, x1, y1);
         treeEnd = b.count;
         VoxelBuildings_EmitInstance(&b, inst, x0, y0, x1, y1);

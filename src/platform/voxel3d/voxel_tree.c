@@ -950,7 +950,12 @@ static void EmitCell(VoxelBuilder *builder, const VoxelMapInstance *inst, const 
     {
         if (part == 2)
             EmitTreeTrunk(builder, (float)x + 1.0f, (float)y + art->foot - 0.02f);
-        if (!(inst == NULL && sBeltNoGround))
+        /* (Brennan 2026-12-14 20:03, "make sure all background trees have stumps/trunks like original" - his reference
+         * the lone tree in Safari Zone North: its drawn stump and shadow ring. WJPC_TREE_TRUNK_RING=1: with the trunk
+         * box, the square's drawn ground (stump, roots and ring) instead of the plain ground - a choice for him) */
+        if (!(inst == NULL && sBeltNoGround) && getenv("WJPC_TREE_TRUNK_RING") != NULL)
+            EmitGround(builder, inst, x, y, u0, v0, u1, v1);
+        else if (!(inst == NULL && sBeltNoGround))
             EmitGround(builder, inst, x, y, (0.0f + col * 16.0f) / VOXEL_TREE_TEXTURE_DIM,
                        1.0f - (128.0f + row * 16.0f) / VOXEL_TREE_TEXTURE_DIM,
                        (16.0f + col * 16.0f) / VOXEL_TREE_TEXTURE_DIM,
@@ -982,9 +987,12 @@ static void EmitCell(VoxelBuilder *builder, const VoxelMapInstance *inst, const 
          * shadows" - inside a wood a trunk shows only as a dark speck where two crowns part. Along the wood's edge
          * again, where the trunks are seen (the front row with its whole trunk and shadow, below).
          * WJPC_WOOD_DECALS_ALL=1: under every belt tree, as part 3) */
+        /* (Brennan 2026-12-14 20:03: "make sure all background trees have stumps/trunks like original" - shown four
+         * looks, his pick "B - Drawn stumps": the game's drawn stump and ring under every tree. Under every belt tree
+         * again, by default. WJPC_WOOD_DECALS_EDGE_ONLY=1: along the wood's edge only, as 12-03 to 12-14) */
         static int sAllDecals = -1;
         if (sAllDecals < 0)
-            sAllDecals = getenv("WJPC_WOOD_DECALS_ALL") != NULL;
+            sAllDecals = getenv("WJPC_WOOD_DECALS_EDGE_ONLY") == NULL;
         /* Project QA (Brennan 2026-12-03, review part 3, red boxes along the woods' front rows: "ground floor is
          * doubled still. or its the ground underneath the tree behind the other tree?", "the white line in the middle
          * of the tree line"): only the trunk row's half of the decal was laid - the lower half of the shadow ring, a
@@ -1021,9 +1029,11 @@ static void EmitCell(VoxelBuilder *builder, const VoxelMapInstance *inst, const 
          * tree south of its trunk row) lays the plain ground (the card at 0,128) - its square's drawn trunk and shadow
          * ring showed only as dark specks where two crowns part. A tree of a wood's front row keeps its drawn trunk
          * and shadow. WJPC_WOOD_INNER_SHADOWS=1: as before. */
+        /* (Brennan 2026-12-14 20:03, his pick "B - Drawn stumps": a tree inside a wood keeps its drawn trunk and
+         * shadow ring again, as every tree. WJPC_WOOD_INNER_PLAIN=1: the plain ground, as 12-03 to 12-14) */
         static int sInner = -1;
         if (sInner < 0)
-            sInner = getenv("WJPC_WOOD_INNER_SHADOWS") != NULL;
+            sInner = getenv("WJPC_WOOD_INNER_PLAIN") == NULL;
         const int yt = y - row + 1, xl = x - col;
         if (!sInner && inst != NULL && art == &kLargeTree
          && VoxelTree_PartAt(xl, yt + 1) >= 0 && VoxelTree_PartAt(xl + 1, yt + 1) >= 0)
