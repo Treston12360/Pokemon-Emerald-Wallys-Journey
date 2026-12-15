@@ -2945,3 +2945,18 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   problems I see you speaking about. I want to look at their models and consider using them." So: every Frontier curb is
   5 px (his pick of flat / 3 / 5 px asked on Change 12); and nothing Emerald 3DS changes goes into the game by itself any
   more - each changed map is shown ours | theirs on a review page and he picks (tools/voxel3ds/README.md "Ours or theirs").
+- **Brennan 2026-12-14 20:03 (Change 12 answered; Change 13):** "make sure all background trees have stumps/trunks like
+  original, any fixes that we make in the region look for similar problems and use what we figure out to fix those similar
+  problems. try making the lava in the lava caves real lava, i want to see the before/after ... overlook all the the
+  reviews, i have answered all. fix everything that needs to be fixed. fix everything completely before making a new
+  review ... if there are any questions ask me and provide the before/after of the question so i can answer it for you.
+  complete all fixes." Rules from it: every fix is applied region-wide to the same kind of problem; no new review page
+  until every boxed item and note is done; questions go to him with before/after pictures. Trunks: shown 4 looks, his pick
+  "B - Drawn stumps" (the game's drawn stump and ring under every tree, no 3D trunk). Change 12 answers: q1 A (fix the
+  widescreen menus), q2 D (Route 103's bank wherever land meets water), q3 B (Ever Grande's west cliff in rough steps),
+  q4 "show me pictures of each" (Battle Dome A/B/C), q5 A (Route 120 log bridge with rope rails + mossy boulder), q6 A
+  (S.S. Tidal full size at the West pier - "show me both the smaller version and full size"), q7 "I need pictures"
+  (Verdanturf Battle Tent A-D), q8 C (Pacifidlog's edges cleaned - "try also building them new"), q9 D (every curb 3 px,
+  under the flags too, the ground in front flat). Boxes and notes: docs/qa/change12_answers/.
+- **Brennan 2026-12-14 21:06 (lava):** "revert back the lava to the original i dont like how it looks, maybe try making
+  the lava move around or slosh around?" The molten recolour is off; the drawn lava sloshes (heaves and sways).
