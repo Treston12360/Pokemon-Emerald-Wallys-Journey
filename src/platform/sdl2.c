@@ -1662,14 +1662,38 @@ static void DrawScene(double t, int outputWidth, int outputHeight)
                 g = e;
             }
         }
+        /* Project QA Change 13 (Brennan 2026-12-14, Change 12 q1 "fix the widescreen menus"): with widescreen off the
+         * 3D field is drawn here on every frame, and its picture - the start menu, text boxes - covered the screen like
+         * a battle's wipe: on a 16:9 screen (fullscreen, or a wide window) the menu's top and bottom were cut off. Only
+         * while a wipe runs does the picture cover the screen; otherwise it fits it as every other menu does (Lock
+         * aspect ratio: the whole picture, centred; off: stretched to the screen). WJPC_MENU_COVER=1: as before. */
+        SDL_Rect ui = cover;
+        {
+            extern bool32 WallyJourney_IsBattleTransitionRunning(void);
+            if (getenv("WJPC_MENU_COVER") == NULL && !WallyJourney_IsBattleTransitionRunning())
+            {
+                if (sPlatformSettings[PLATFORM_SETTING_LOCK_ASPECT])
+                {
+                    int fw = outputWidth, fh = outputWidth * DISPLAY_HEIGHT / DISPLAY_WIDTH;
+                    if (fh > outputHeight)
+                    {
+                        fh = outputHeight;
+                        fw = outputHeight * DISPLAY_WIDTH / DISPLAY_HEIGHT;
+                    }
+                    ui = (SDL_Rect){(outputWidth - fw) / 2, (outputHeight - fh) / 2, fw, fh};
+                }
+                else
+                    ui = (SDL_Rect){0, 0, outputWidth, outputHeight};
+            }
+        }
         if (sdl3DTransTexture != NULL)
         {
             SDL_SetTextureScaleMode(sdl3DTransTexture, SDL_ScaleModeNearest);
-            SDL_RenderCopy(sdlRenderer, sdl3DTransTexture, NULL, &cover);
+            SDL_RenderCopy(sdlRenderer, sdl3DTransTexture, NULL, &ui);
         }
         // Project Prism: the VS screen's foe pictures (Elite Four) over the transition picture
-        Prism_DrawOverlay(sdlRenderer, &sPrismCur, cover, 0, 0, DISPLAY_WIDTH, DISPLAY_HEIGHT,
-                          (float)cover.w / DISPLAY_WIDTH, (float)cover.h / DISPLAY_HEIGHT);
+        Prism_DrawOverlay(sdlRenderer, &sPrismCur, ui, 0, 0, DISPLAY_WIDTH, DISPLAY_HEIGHT,
+                          (float)ui.w / DISPLAY_WIDTH, (float)ui.h / DISPLAY_HEIGHT);
         return;
     }
     if (s2DTransition)
