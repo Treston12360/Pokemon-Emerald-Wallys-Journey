@@ -413,3 +413,6 @@ Trees texture (pc_data/voxel/trees.rgba5551):
 - 2026-12-15 (Change 13, engine table): Slateport market's price board (0x366 at 10,36) stands as a box 9 px tall -
   gen_hedges.py MANUAL_BOXES writes it into voxel_hedges_table.h (Slateport's models are hand-edited, so it is not
   a generator splice).
+- 2026-12-15 (Change 13, buildings): the Battle Tower's lamps are round columns (tower_lamp_spec.py: tower_lamp_plan,
+  a 16-gon 12 x 8 px under the drawn top; WJ_TOWER_BOX_LAMPS=1 the boxes). Spliced 268 (battle room), 267 and 391
+  (corridors, the lamps found again) and 399 (reception gate, found again), one per call; positions unchanged.
