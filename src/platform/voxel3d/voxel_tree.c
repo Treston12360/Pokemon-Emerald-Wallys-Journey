@@ -1380,8 +1380,18 @@ static VOXEL_TLS bool sMoundFloorLit;
 
 /* Fortree's big round bush as one card, 3 cells wide and 2 long (its 48x32 drawing at 208,208 of the trees texture),
  * standing on the south edge of its lower row and leant back 50 degrees over its upper row, as a tree's crown. */
+static void EmitBushMound(VoxelBuilder *builder, int x, int y);
+
 static void EmitFortreeBush(VoxelBuilder *builder, int x, int y)
 {
+    /* Project QA Change 13 (Brennan, Change 12 red boxes on the big round bushes of Routes 119 and 120: "needs to be 3D,
+     * looks to flat", "needs fixed and raised", "needs fixed"): the bush is a mound of its own drawing (EmitBushMound),
+     * as the rocks are. WJPC_FLAT_CARD_BUSH=1: the leant card, as Change 11. */
+    if (getenv("WJPC_FLAT_CARD_BUSH") == NULL)
+    {
+        EmitBushMound(builder, x, y);
+        return;
+    }
     const float len = 2.0f, rise = 0.766044f * len, run = 0.642788f * len;
     const float baseZ = (float)y + 0.85f, baseH = -0.05f;
     const float wx = (float)x;
@@ -1468,6 +1478,64 @@ static void EmitRockMound(VoxelBuilder *builder, int x, int y, unsigned tx, unsi
             static float sSouth = -1.0f;
             if (sSouth < 0.0f)
                 sSouth = getenv("WJPC_ROCK_SOUTH") ? (float)atof(getenv("WJPC_ROCK_SOUTH")) : 0.4f;
+            VoxelBuilder_Quad(builder,
+                &(VoxelVertex){x0, h[r][c], z0 + sSouth * h[r][c], u0, v0, s},
+                &(VoxelVertex){x1, h[r][c + 1], z0 + sSouth * h[r][c + 1], u1, v0, s},
+                &(VoxelVertex){x1, h[r + 1][c + 1], z1 + sSouth * h[r + 1][c + 1], u1, v1, s},
+                &(VoxelVertex){x0, h[r + 1][c], z1 + sSouth * h[r + 1][c], u0, v1, s});
+        }
+}
+
+/* Fortree's big round bush (its 48x32 drawing at 208,208) as a mound of its drawing, as the rocks are (EmitRockMound):
+ * a height field over its drawn pixels rising from the outline in a rounded dome to WJPC_BUSH_CAP px (24) by
+ * WJPC_BUSH_ROUND px (12) in, each point WJPC_BUSH_SOUTH (0.6) of its height south so it stands up toward the camera;
+ * its texels land where drawn. Over its two rows (y - 1, y), three cells wide. */
+static void EmitBushMound(VoxelBuilder *builder, int x, int y)
+{
+    enum { TX = 208, TY = 208, W = 48, H = 32 };
+    static float sCap = -1.0f, sRound, sSouth;
+    float h[H + 1][W + 1];
+    bool leaf[H][W];
+    const float p = 1.0f / 16.0f;
+
+    if (sCap < 0.0f)
+    {
+        sCap = getenv("WJPC_BUSH_CAP") ? (float)atof(getenv("WJPC_BUSH_CAP")) : 24.0f;
+        sRound = getenv("WJPC_BUSH_ROUND") ? (float)atof(getenv("WJPC_BUSH_ROUND")) : 12.0f;
+        sSouth = getenv("WJPC_BUSH_SOUTH") ? (float)atof(getenv("WJPC_BUSH_SOUTH")) : 0.6f;
+    }
+    for (int r = 0; r < H; r++)
+        for (int c = 0; c < W; c++)
+            leaf[r][c] = CardPixel(TX + (unsigned)c, TY + (unsigned)r);
+    for (int j = 0; j <= H; j++)
+        for (int i = 0; i <= W; i++)
+        {
+            float best = 99.0f;
+            for (int r = -1; r <= H; r++)
+                for (int c = -1; c <= W; c++)
+                {
+                    if (r >= 0 && r < H && c >= 0 && c < W && leaf[r][c])
+                        continue;
+                    float dx = (c + 0.5f) - (float)i, dy = (r + 0.5f) - (float)j, e = sqrtf(dx * dx + dy * dy) - 0.7071f;
+                    if (e < best)
+                        best = e;
+                }
+            float t = best < 0.0f ? 0.0f : best / sRound;
+            h[j][i] = sCap * sinf((t > 1.0f ? 1.0f : t) * 1.5707963f) * p;
+        }
+    const float ox = (float)x, oz = (float)y - 1.0f;
+    for (int r = 0; r < H; r++)
+        for (int c = 0; c < W; c++)
+        {
+            if (!leaf[r][c])
+                continue;
+            float x0 = ox + c * p, x1 = x0 + p, z0 = oz + r * p, z1 = z0 + p;
+            float u0 = TEX_U(TX + (unsigned)c + 0.02f), u1 = TEX_U(TX + (unsigned)c + 0.98f);
+            float v0 = TEX_V(TY + (unsigned)r + 0.02f), v1 = TEX_V(TY + (unsigned)r + 0.98f);
+            float nz = ((h[r][c] + h[r][c + 1]) - (h[r + 1][c] + h[r + 1][c + 1])) * 0.5f / p;
+            float nx = ((h[r][c] + h[r + 1][c]) - (h[r][c + 1] + h[r + 1][c + 1])) * 0.5f / p;
+            float s = 0.96f - 0.22f * nz + 0.06f * nx;
+            s = s < 0.6f ? 0.6f : s > 1.0f ? 1.0f : s;
             VoxelBuilder_Quad(builder,
                 &(VoxelVertex){x0, h[r][c], z0 + sSouth * h[r][c], u0, v0, s},
                 &(VoxelVertex){x1, h[r][c + 1], z0 + sSouth * h[r][c + 1], u1, v0, s},
