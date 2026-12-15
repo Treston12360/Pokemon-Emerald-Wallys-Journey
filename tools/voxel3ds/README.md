@@ -449,3 +449,7 @@ Trees texture (pc_data/voxel/trees.rgba5551):
 - Project QA - Change 13 (Brennan, Change 12 Dewford Center 2F "black spot"): LAYOUT_POKEMON_CENTER_2F (62) re-spliced
   from a full generator run, the counter's stretch behind the first terminal from x 62 (excerpt
   `center_2f_counter_spec.py`).
+- Project QA - Change 13: the sofa (Dewford Hall, the Fan Club, Rustboro House1, Sootopolis House3 - layouts 66, 107, 97,
+  309) is a seat on short legs with its back standing on it, not a 12 px box; the Contest Lobby's counter flaps (layout
+  105) stand shut as counter while the map draws them shut (`when=`). Full generator run, then splice each layout
+  (excerpt `sofa_flaps_spec.py`).
