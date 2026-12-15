@@ -313,3 +313,6 @@ Trees texture (pc_data/voxel/trees.rgba5551):
   `scale_model_height.py pc_data/voxel/buildings.bin 310 X Y 1.2` for (22,2) (40,2) (40,10), then
   `match_desk_halves.py pc_data/voxel/buildings.bin` - the west halves (models 4884-4886) now 0.75 high, front at
   z 2.0, top/front read from the east half's (4877) drawing rows. See the script's docstring.
+- 2026-12-15 (Project QA Change 13, Battle Factory lobby "this is too raised"): the counter's end piece (layout 346,
+  model 2170 at 16,6) stood 1.125 tall beside the counter's 0.625: `scale_model_height.py pc_data/voxel/buildings.bin
+  346 16 6 0.5556`.
