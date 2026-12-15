@@ -1113,6 +1113,24 @@ crown:
     }
 }
 
+/* Project QA - Change 13 (Brennan, Route 124 looking at Mossdeep's beach: "line in tree"): Mossdeep's two overlapping
+ * beach trees (the south-west beach, 4,23) share a cell - the first tree's trunk-row east half with the second
+ * tree's crown over it, metatile 0x356, which elsewhere is a grass wood tree's trunk-row east half. There it stood
+ * that wood tree's half card a little deeper than the beach tree's west half: a seam down the crown. A 0x356 east of
+ * the beach tree's trunk-row west half (0x310) is that tree's east half (0x311); the second tree stands its own
+ * crown from its trunk row. WJPC_MOSS_OVERLAP_OLD=1: as before. */
+static int MossOverlapTrunk(const VoxelMapInstance *inst, int x, int y, int metatileId)
+{
+    extern const struct Tileset gTileset_Mossdeep;
+    static int sOld = -1;
+    if (sOld < 0)
+        sOld = getenv("WJPC_MOSS_OVERLAP_OLD") != NULL;
+    if (sOld || metatileId != 0x356 || inst->secondaryTileset != &gTileset_Mossdeep || x - 1 < inst->originX
+     || VoxelWorld_GetMetatileId(x - 1, y) != 0x310)
+        return metatileId;
+    return 0x311;
+}
+
 /* A tree part at a cell anywhere: this map's, the next map's (its own
  * tileset), or the repeated border's past the last map. */
 int VoxelTree_PartAt(int x, int y)
@@ -1702,7 +1720,7 @@ void VoxelTree_EmitInstance(VoxelBuilder *builder, const VoxelMapInstance *inst,
     for (int y = y0; y < y1; ++y)
         for (int x = x0; x < x1; ++x)
         {
-            int metatileId = VoxelWorld_GetMetatileId(x, y);
+            int metatileId = MossOverlapTrunk(inst, x, y, VoxelWorld_GetMetatileId(x, y));
             int part = VoxelTree_Part(inst->secondaryTileset, metatileId);
             /* Brennan 2026-11-20 17:50 (Lilycove's north edge over the sea: "two cut-off, half-rendered green tree
              * canopies floating over the blue water ... Completely remove those"): a large tree's lower row on a
