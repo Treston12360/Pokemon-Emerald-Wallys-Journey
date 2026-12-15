@@ -52,8 +52,15 @@ CARDS += [(ICE, 0x37D, 160, False), (ICE, 0x37E, 176, False)]
 MIRAGE = 'LAYOUT_MIRAGE_TOWER_3F'
 CARDS_ROW.update({(MIRAGE, 0x202): 80, (MIRAGE, 0x203): 80})
 CARDS += [(MIRAGE, 0x202, 128, False), (MIRAGE, 0x203, 144, False)]
+# (Brennan, Shoal Cave high tide inner room: "these all should be 3D"): the Cave tileset's dark rock 0x205 on the sand
+# (Shoal Cave, Victory Road) at (160, 80), drawn on the bottom layer: its own colours (black, the dark reds, the
+# highlight) and what they enclose.
+SHOAL = 'LAYOUT_SHOAL_CAVE_HIGH_TIDE_INNER_ROOM'
+CARDS_ROW.update({(SHOAL, 0x205): 80})
+CARDS += [(SHOAL, 0x205, 160, False)]
 ROCK_COLOURS = {(ICE, 0x37D): {(0, 115, 222), (57, 148, 246), (106, 180, 255), (255, 255, 255)},
-                (ICE, 0x37E): {(0, 115, 222), (57, 148, 246), (106, 180, 255), (255, 255, 255)}}
+                (ICE, 0x37E): {(0, 115, 222), (57, 148, 246), (106, 180, 255), (255, 255, 255)},
+                (SHOAL, 0x205): {(0, 0, 0), (82, 41, 49), (115, 74, 57), (255, 230, 156)}}
 
 
 def slot_free(d, x0, y0):
