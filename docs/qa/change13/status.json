@@ -379,7 +379,8 @@
 ],
 "note": "stairs need to be 3D",
 "cat": "stairs",
-"status": "open"
+"status": "fixed",
+"item": "aqua_dock_steps"
 },
 {
 "stop": "AquaHideout_B1F_00",
@@ -406,7 +407,8 @@
 ],
 "note": "fix model",
 "cat": "3d",
-"status": "open"
+"status": "fixed",
+"item": "aqua_b1f_robot_sides"
 },
 {
 "stop": "AquaHideout_B1F_00",
@@ -475,7 +477,8 @@
 ],
 "note": "fix wall",
 "cat": "other",
-"status": "open"
+"status": "fixed",
+"item": "aqua_b1f_wall_end"
 },
 {
 "stop": "AquaHideout_B1F_00",
@@ -530,7 +533,8 @@
 ],
 "note": "fix wall/floor",
 "cat": "other",
-"status": "open"
+"status": "fixed",
+"item": "aqua_b1f_wall_lip"
 },
 {
 "stop": "AquaHideout_B1F_00",
@@ -641,7 +645,8 @@
 ],
 "note": "needs to be 3D, fix seam of flooring through it",
 "cat": "3d",
-"status": "open"
+"status": "fixed",
+"item": "aqua_b1f_generator"
 },
 {
 "stop": "AquaHideout_B1F_02",
@@ -863,7 +868,8 @@
 ],
 "note": "weird off wall line and floor showing",
 "cat": "other",
-"status": "open"
+"status": "fixed",
+"item": "aqua_b2f_wall_lip"
 },
 {
 "stop": "AquaHideout_B2F_00",
@@ -876,7 +882,8 @@
 ],
 "note": "wall needs fixed",
 "cat": "other",
-"status": "open"
+"status": "fixed",
+"item": "aqua_b2f_back_wall"
 },
 {
 "stop": "AquaHideout_B2F_03",
@@ -4228,7 +4235,8 @@
 ],
 "note": "Weird brown square.",
 "cat": "other",
-"status": "open"
+"status": "fixed",
+"item": "r111_fence_corner"
 },
 {
 "stop": "Route111_19",

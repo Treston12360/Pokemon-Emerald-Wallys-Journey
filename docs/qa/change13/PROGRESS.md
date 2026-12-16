@@ -177,3 +177,4 @@ Status: 207 fixed / 17 question / 293 open. Review page not made yet (his rule: 
 - Route111_18:1 fixed (e6b857b051). Found: Brennan's save runs Route 111 on LAYOUT_ROUTE111_NO_MIRAGE_TOWER (relief 392), not 27 - edits to 27 alone never show. Route111_18:2 = flat corner plate inside fence model 743 (needs model rebuild).
 - Final reshoot of all 250 stops with c13_140 started.
 - Final reshoot of all 250 stops with c13_140 done; Project QA - Change 13 review created in 10 parts.
+- Route111_18:2 fixed (84f50d3f45 fence patch). Aqua 1F_01:9, B1F_00:1/6/10, B1F_01:3, B2F_00:7/8 fixed (1bede59930). 23 open.
