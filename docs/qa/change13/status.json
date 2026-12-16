@@ -3859,7 +3859,8 @@
 ],
 "note": "weird white lines around",
 "cat": "other",
-"status": "open"
+"status": "fixed",
+"item": "nm_wall_strip_05"
 },
 {
 "stop": "OldaleTown_00",
