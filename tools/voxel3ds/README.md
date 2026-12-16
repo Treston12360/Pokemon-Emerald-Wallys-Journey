@@ -565,3 +565,9 @@ Trees texture (pc_data/voxel/trees.rgba5551):
   here"): the dirt edge east of the small rock at (28-30,3-5): its cell (31,3)
   (0x085, the dirt edge) stood at 16, a block a level up, while the edge's next cell (31,4) lies at 0. Lowered to 0:
   `set_relief_cell.py pc_data/voxel/relief.bin 34 31,3 0,...` (25 zeros).
+- buildings.bin (Route 121, layout 37, Change 13 - Brennan's Change 12 Route121_00 box 1 "corner needs to be 3D like
+  the rest of the edge"): the landing's curb frame stood raised along its sides but its foot's corners (0x065 / 0x067,
+  the frame's foot - not in the "curb" component's tiles) lay flat. The "curb" component (voxel_building_specs.py, in
+  the generator these models were made with) now takes 0x065-0x067 too; only Route 121's two landing pieces were
+  swapped: `splice_merge.py ... 37 28 16 --replace` and `... 37 32 16 --replace` (other maps' curbs untouched here -
+  the curb models elsewhere are gone, gen_curbs.py raises those).
