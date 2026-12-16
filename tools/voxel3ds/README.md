@@ -483,3 +483,8 @@ Trees texture (pc_data/voxel/trees.rgba5551):
   pocket at 96 and the pocket's west end ramps 96 to 112 into the plateau:
   `set_relief_cell.py pc_data/voxel/relief.bin 36 X,42 96,...` for X 8-13 (25 values of 96), and
   `... 36 8,43 96x5,100x5,104x5,108x5,112x5` and the same for 9,43.
+- relief.bin (Route 120, layout 36, Change 13 - Brennan's Change 12 Route120_08 "needs fixed"): the lake's south-east
+  corner (30,77; 0x098, the water's corner against the rocks) sloped 48 to 64 west to east while the lake round it lies
+  at 32: a thin rock wedge pointing out over the water with a dark square of water under it. It now lies with the lake
+  at 32, the rocks east of it (31,77) rising from it as the lake's rim does: `set_relief_cell.py pc_data/voxel/relief.bin
+  36 30,77 32,...` (25 values of 32).
