@@ -171,3 +171,4 @@ Status: 207 fixed / 17 question / 293 open. Review page not made yet (his rule: 
 - Route114_08:0 retry: (5,68)/(6,68)/(6,69) bilinear blend toward the 96 hill made a bigger dark wedge; reverted. Route111_18:1 (6,136) blend: no change (dark face is the rock's cut wall). 
 - Route119_01:0 -> question q_r119_wood_band (rows 14-15 x24-27 are 0x017/0x00F edge-tree tiles inside the 0xC6/0xC7 wood)
 - MeteorFalls_B1F_1R_01:1 fixed (820b5d778f: rim cut records 23..25,26). Route116_02:1 (Mart roof corner under Route 116's rock) still open.
+- Route116_02:1 fixed (77f48b8a03: ground behind Mart/PC lowered). MeteorFalls_1F_1R_00:0 researched: strip is a one-row slope laid only behind the boulder's bottom tiles; not stitch/north face/cliff walls/cut records (tested).
