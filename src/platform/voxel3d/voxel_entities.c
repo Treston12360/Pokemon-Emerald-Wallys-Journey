@@ -576,9 +576,9 @@ static int StandingFootPad(const struct ObjectEventGraphicsInfo *info,
  * each frame's feet are the card's foot. Only a frame within a row of the standing pose: art drawn higher on purpose
  * (a hop in the drawing) keeps its lift. WJPC_FOOT_BOB=1: the standing pose's feet for every frame, as before.
  */
-static int FrameFootPad(const VoxelSpriteSlot *slot, const struct ObjectEventGraphicsInfo *info)
+static int FrameFootPad(const VoxelSpriteSlot *slot, const struct ObjectEventGraphicsInfo *info, bool still)
 {
-    static int bob = -1;
+    static int bob = -1, standOwn = -1;
     int pad;
 
     if (bob < 0)
@@ -592,6 +592,15 @@ static int FrameFootPad(const VoxelSpriteSlot *slot, const struct ObjectEventGra
      || slot->sourceBytes < (u32)((info->width / 8) * (info->height / 8)) * TILE_SIZE_4BPP)
         return slot->standFootPad;
     pad = FootPadOf(slot->source, info->width, info->height);
+    /* Project QA Change 13 (Brennan, Change 12 BattleFrontier_BattleTowerMultiBattleRoom_00 box 0, "feet in floor"):
+     * the Black-White people (Project Prism) are drawn with their feet lower facing left or right than facing down
+     * (images[0], the standing pose measured) - more than a row lower, so a person standing still facing sideways
+     * had their shoes cut off. Standing still, a frame's own feet are the card's foot however much lower they are
+     * (a walk's strides still keep the row band: their bob). WJPC_FOOT_STAND_POSE_ONLY=1: as before. */
+    if (standOwn < 0)
+        standOwn = getenv("WJPC_FOOT_STAND_POSE_ONLY") == NULL;
+    if (standOwn && still && pad < slot->standFootPad - 1)
+        return pad;
     if (pad < slot->standFootPad - 1 || pad > slot->standFootPad + 1)
         return slot->standFootPad;
     return pad;
@@ -3058,7 +3067,7 @@ unsigned VoxelEntities_Emit(VoxelBuilder *builder, uint16_t *atlas, const VoxelC
                     sSlots[i].standFootPad = pad;
                 sSlots[i].footPadExact = exact;
             }
-            sSlots[i].footPad = FrameFootPad(&sSlots[i], info);
+            sSlots[i].footPad = FrameFootPad(&sSlots[i], info, !obj->singleMovementActive && !obj->heldMovementActive);
         }
         /* POL-17: a berry plant shows its whole frame (its art is the plant, from the soil up), see BerryPlant */
         if (BerryPlant(obj->graphicsId))
