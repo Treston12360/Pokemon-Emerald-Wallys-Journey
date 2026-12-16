@@ -501,3 +501,5 @@ Trees texture (pc_data/voxel/trees.rgba5551):
   model 4881, found again) stood skewed, legs slanting. The spec (ship_hidden_rooms) now builds each as a kitchen chair
   of its own (house_chair: back 2-6, seat 6-14); the room spliced whole from the generator as synced (Emerald 3DS
   a12f1835 + wj_dev patch + that spec change): `splice_buildings.py --layout pc_data/voxel/buildings.bin DONOR OUT 310`.
+  The east side rail likewise (Change 12 box 3, "missing wall"): its found piece (14,0; model 1684) stood out of line
+  with the drawing below it, a kink. Dropped: `drop_placements.py ... 186 1684 14 0`.
