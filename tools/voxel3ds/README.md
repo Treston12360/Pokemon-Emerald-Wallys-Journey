@@ -468,3 +468,7 @@ Trees texture (pc_data/voxel/trees.rgba5551):
   north-west cell (54,18) lay flat at 32 against the west rock's slope down to 16 - a 16 px crease standing up between
   the two rocks. Its west side now rises from 16 as the cell below it does:
   `set_relief_cell.py pc_data/voxel/relief.bin 40 54,18 16,20,24,28,32` (that row five times).
+- relief.bin (Route 133, layout 49, Change 13 - Brennan's Change 12 Route133_06 "raised rocks wrong heights it seems"):
+  the rock's back rim (6,10 and 7,10; 0x0be, 0x15f - the rim tiles that lie at the rock's 16 elsewhere) stood at 32, a
+  ledge a level up along the rock's back with a dark slanted face under it. Lowered to the rock's 16:
+  `set_relief_cell.py pc_data/voxel/relief.bin 49 6,10 16,...` and `... 49 7,10 16,...` (25 values of 16 each).
