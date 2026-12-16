@@ -6641,7 +6641,8 @@
 ],
 "note": "black box and weird stairs",
 "cat": "black",
-"status": "open"
+"status": "fixed",
+"item": "shoal_stair_foot"
 },
 {
 "stop": "ShoalCave_HighTideInnerRoom_03",
@@ -6668,7 +6669,8 @@
 ],
 "note": "fix steps",
 "cat": "stairs",
-"status": "open"
+"status": "fixed",
+"item": "shoal_stair_foot"
 },
 {
 "stop": "ShoalCave_LowTideEntranceRoom_00",

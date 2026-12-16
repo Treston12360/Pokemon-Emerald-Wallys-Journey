@@ -8,4 +8,4 @@
   first (answer under each picture), then fixed boxes (before = Change 12 with his box, after = final reshoot at the
   game's widest zoom, Black-White on, 1920x1080), then the boxes still being fixed. Paths in it are the QA machine's
   (/home/claude/qa/...); pictures are not in the repo.
-- 2026-12-16 ~11:15 UTC: 348 fixed, 126 questions, 43 open.
+- 2026-12-16 ~13:30 UTC: 350 fixed, 126 questions, 41 open.

@@ -18,7 +18,7 @@
  "MtPyre_Exterior_03.gap:0": "Not done yet: the rock block here has a seam line down its side.",
  "NewMauville_Inside_05:3": "Not done yet: the white lines are the model's edges.",
  "PetalburgCity_House2_00:0": "The raised strip at the back is the wall's baseboard drawn as floor; leaving it out of the wall did not change it. Still looking.",
- "Route104_06:0": "The tree strip over the sea is gone (the sea now starts at the shore), but the woods past the edge end at the water with no rock face under them. Carrying the rock west needs the edge code to build a face there; still working on it.",
+ "Route104_06:0": "The rock ledge at the map's west edge slopes down to the sand; the ground past the edge can only be laid flat, one height per cell, so it can't copy a slope. A flat test carried the rock west but drew it as stripes. Working on letting the ground past the edge copy the edge's own slope, which would fix this and several other edge boxes.",
  "Route111_18:1": "The corner post of the log fence is left as a flat dark patch on the ground (the fence builder does not stand it up). Needs a change in the fence builder; still working on it.",
  "Route111_18:2": "Same as box 1: the log fence's corner post lies flat as a brown square. Needs the fence builder changed.",
  "Route113_03:3": "The trees are cut along a straight line where two maps' woods meet past the edge. Still looking.",
@@ -38,8 +38,6 @@
  "SafariZone_Northeast_03:0": "Not done yet: the woods past the edge need to run down the slope.",
  "SafariZone_Northeast_05:1": "Not done yet: a strip of ground between tree rows past the edge.",
  "SafariZone_Southwest_00:0": "The green wedge past the west edge: two tries (a straight terrace, a flat woods edge) made it smaller but left a side face and stretched trees. Still looking.",
- "ShoalCave_HighTideInnerRoom_01:0": "Not done yet: a dark wedge beside the stairs at high tide.",
- "ShoalCave_HighTideInnerRoom_05:0": "Not done yet: the steps need fixing.",
  "SkyPillar_Top_00:0": "Not done yet: the wall, stairs and entrance need 3D models, and the background a sky.",
  "Underwater_Route125_02:0": "Not done yet: the dark slope of rock is the edge's background; it needs carrying all the way round.",
  "VerdanturfTown_00:0": "The trees past Verdanturf's west edge stand on a slope between Route 116's rock and the town. A flat woods edge made the trees stretch; still looking."
