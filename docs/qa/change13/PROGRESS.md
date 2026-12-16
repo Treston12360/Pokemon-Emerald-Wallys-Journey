@@ -169,3 +169,4 @@ Status: 207 fixed / 17 question / 293 open. Review page not made yet (his rule: 
 - Route120_13.gap:0,1 fixed (engine art table, c13_139 HEAD)
 - MtPyre_Exterior_01.gap:0 fixed (11,0/13,0); 03.gap:0 -> q_mtpyre_ext03_heights
 - Route114_08:0 retry: (5,68)/(6,68)/(6,69) bilinear blend toward the 96 hill made a bigger dark wedge; reverted. Route111_18:1 (6,136) blend: no change (dark face is the rock's cut wall). 
+- Route119_01:0 -> question q_r119_wood_band (rows 14-15 x24-27 are 0x017/0x00F edge-tree tiles inside the 0xC6/0xC7 wood)
