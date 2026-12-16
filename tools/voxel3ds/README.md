@@ -488,3 +488,16 @@ Trees texture (pc_data/voxel/trees.rgba5551):
   at 32: a thin rock wedge pointing out over the water with a dark square of water under it. It now lies with the lake
   at 32, the rocks east of it (31,77) rising from it as the lake's rim does: `set_relief_cell.py pc_data/voxel/relief.bin
   36 30,77 32,...` (25 values of 32).
+- buildings.bin (Abandoned Ship deck, layout 186, Change 13 - Brennan's Change 12 AbandonedShip_Deck_00 boxes 0 and 2
+  "looks like floor floating", box 1 "missing wall"): the post at (7,4) (model 2983, the shipyard's pilaster with
+  another top) and the post at (14,6) (model 1702, found again) each carried a strip of the deck's floor across their
+  middles; the side rail's lower piece at (3,4) (model 1729, found again) stood out of line with the upper one (1684)
+  with a kink and a gap between them. All three dropped; the map's own drawing stands there (the posts' fronts on the
+  cabins' fronts, the rail on the deck's edge): `drop_placements.py pc_data/voxel/buildings.bin
+  pc_data/voxel/buildings.bin 186 2983`, `... 186 1702 14 6`, `... 186 1729 3 4` (drop_placements.py now takes an
+  optional X Y: only the placement at that cell).
+- buildings.bin (Abandoned Ship hidden floor rooms, layout 310, Change 13 - Brennan's Change 12
+  AbandonedShip_HiddenFloorRooms_00 box 0 "not correct"): the chairs facing east (0x267 at 2,10 / 33,10 / 37,2;
+  model 4881, found again) stood skewed, legs slanting. The spec (ship_hidden_rooms) now builds each as a kitchen chair
+  of its own (house_chair: back 2-6, seat 6-14); the room spliced whole from the generator as synced (Emerald 3DS
+  a12f1835 + wj_dev patch + that spec change): `splice_buildings.py --layout pc_data/voxel/buildings.bin DONOR OUT 310`.
