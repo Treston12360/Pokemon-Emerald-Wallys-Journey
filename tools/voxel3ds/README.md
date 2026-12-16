@@ -508,3 +508,9 @@ Trees texture (pc_data/voxel/trees.rgba5551):
   12 high, front rows 20-32, its glass top rows 8-20 laid back over 12), generated with the synced generator (Emerald
   3DS a12f1835 + wj_dev patch + the spec) and spliced as one placement: `splice_buildings.py
   pc_data/voxel/buildings.bin DONOR OUT 136 14 5`.
+- buildings.bin (Magma Hideout 3F 2R, layout 340, Change 13 - Brennan's Change 12 MagmaHideout_3F_2R_00 boxes 2-4,
+  "weird machine overlap", "should be 3D"): the long control desk (10,6, 7x3), the console and two tanks before it,
+  the drills by the west wall and in the second row, and the domed machines on the east side were flat or found again
+  out of place. MAGMA_MACHINES["3F_2R"] now names them (desk 18 high, console 24, tanks 30, drills and domes 16); the
+  three domes along the north wall stay found again (made the room's own, they hid the Magma grunt standing before
+  them). The room spliced from the synced generator: `splice_buildings.py --layout ... 340`.
