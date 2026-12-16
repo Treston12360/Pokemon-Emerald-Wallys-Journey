@@ -548,3 +548,8 @@ Trees texture (pc_data/voxel/trees.rgba5551):
   PLAIN_ROOMS): the desk 9 high, its drawers the front and its white top laid back, and the sofa (9-10,1-2) its own
   piece, both standing before the wall. Merged in with splice_merge.py: the wall (0,0, --replace), the desk (1,1)
   and the sofa (9,1); the sofa found again at (9,2) (model 6154) dropped.
+- buildings.bin (Rustboro house, layout 96 - Rustboro's second house, Change 13 - Brennan's Change 12
+  RustboroCity_House2_00 box 0 "needs fixed"): the green cabinet, the white desk and the glass cabinet along the back
+  wall were the plain room's wall drawing, flat. Own spec rustboro_city_house (out of PLAIN_ROOMS): cabinet 13 high,
+  desk 9, glass cabinet 22, each before the wall. Merged with splice_merge.py: (0,0) --replace (the wall and the
+  bookshelf found again, both from the donor), (6,1), (2,1), (10,0).
