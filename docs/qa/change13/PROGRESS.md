@@ -180,3 +180,4 @@ Status: 207 fixed / 17 question / 293 open. Review page not made yet (his rule: 
 - Route111_18:2 fixed (84f50d3f45 fence patch). Aqua 1F_01:9, B1F_00:1/6/10, B1F_01:3, B2F_00:7/8 fixed (1bede59930). 23 open.
 - NewMauville_Inside_05:3 fixed (77151ce38c strip painted). 22 open. (The 10-part review made early is not the review; it is rebuilt only when every box is fixed.)
 - MagmaHideout_2F_1R_00:0 fixed (9ec8bf3721 floor strips behind the machines). 21 open.
+- MagmaHideout_3F_2R_00:0 fixed (5101d353cd card push over raised blocks; engine c13_141). 20 open.

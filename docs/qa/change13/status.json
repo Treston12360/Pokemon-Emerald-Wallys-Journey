@@ -2702,7 +2702,8 @@
 ],
 "note": "cut off head",
 "cat": "cuttree",
-"status": "open"
+"status": "fixed",
+"item": "magma_3f_grunt"
 },
 {
 "stop": "MagmaHideout_3F_2R_00",
