@@ -4379,7 +4379,8 @@
 ],
 "note": "cut off trees here",
 "cat": "cuttree",
-"status": "open"
+"status": "fixed",
+"item": "r113_wood_halves"
 },
 {
 "stop": "Route113_03",
@@ -4392,7 +4393,8 @@
 ],
 "note": "weird line here",
 "cat": "other",
-"status": "open"
+"status": "fixed",
+"item": "r113_wood_halves"
 },
 {
 "stop": "Route113_04",
@@ -4517,7 +4519,8 @@
 ],
 "note": "weird up and down lines",
 "cat": "other",
-"status": "open"
+"status": "fixed",
+"item": "r114_wood_lines"
 },
 {
 "stop": "Route114_02",

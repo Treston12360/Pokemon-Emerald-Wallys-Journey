@@ -182,3 +182,4 @@ Status: 207 fixed / 17 question / 293 open. Review page not made yet (his rule: 
 - MagmaHideout_2F_1R_00:0 fixed (9ec8bf3721 floor strips behind the machines). 21 open.
 - MagmaHideout_3F_2R_00:0 fixed (5101d353cd card push over raised blocks; engine c13_141). 20 open.
 - BattleFrontier_BattleTowerMultiBattleRoom_00:0 fixed (95da49a7cd still people's own feet; engine c13_142). 19 open.
+- Route114_01:1, Route113_03:3, Route113_03:4 fixed (own-wood tree halves at one level; engine c13_143). 16 open.
