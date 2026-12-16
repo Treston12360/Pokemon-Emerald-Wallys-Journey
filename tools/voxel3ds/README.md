@@ -514,3 +514,13 @@ Trees texture (pc_data/voxel/trees.rgba5551):
   out of place. MAGMA_MACHINES["3F_2R"] now names them (desk 18 high, console 24, tanks 30, drills and domes 16); the
   three domes along the north wall stay found again (made the room's own, they hid the Magma grunt standing before
   them). The room spliced from the synced generator: `splice_buildings.py --layout ... 340`.
+- tools/voxel3ds/splice_merge.py (new, Change 13): copies the donor's placements at one cell of a layout into ours,
+  their drawing (and their ground patches' pixels) added at the foot of OUR layout's page - nothing else of that
+  layout moves. For when pc_data's room or town was made by an older generator than the donor (splice_buildings.py
+  needs the two pages to agree texel for texel, and --layout brings every model of the layout as today's generator
+  makes it). `splice_merge.py OURS DONOR OUT LAYOUT X Y [--replace]`.
+- buildings.bin (Lilycove, layout 6, Change 13 - Brennan's Change 12 LilycoveCity_08 box 0 "Needs fixed and 3D
+  reflect off of what original game shows"): the beacon on the point (61,33-34: drum, post, gallery, lamp) stood as
+  two flat drawings a step apart. Emerald 3DS's generator (as synced, a12f1835) builds it whole, turned (spec
+  lilycove_beacon, ProjLathe); that one placement merged in: `splice_merge.py pc_data/voxel/buildings.bin DONOR OUT 6
+  61 33`.
