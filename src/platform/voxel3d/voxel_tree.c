@@ -2137,6 +2137,16 @@ void VoxelTree_EmitBorder(VoxelBuilder *builder, int x0, int y0, int x1, int y1)
             /* (a thinned wood: this tree left out - its left cell's, VoxelMesh_WoodGap) */
             if (ownWood && !plateauOwn && VoxelMesh_WoodGap(x - (part & 1), y))
                 continue;
+            /* Project QA Change 13 (Brennan, Change 12 Route114_01 box 1, "weird up and down lines"): such a tree's
+             * right half stood at its own cell's level - where the belt climbs, a little under and before its left
+             * half, and between the two a line one pixel wide down every crown. The right half stands at its left
+             * half's level (that cell the same tree's left part). WJPC_OWN_WOOD_HALVES_OWN_LEVEL=1: as before. */
+            static int sOwnHalves = -1;
+            if (sOwnHalves < 0)
+                sOwnHalves = getenv("WJPC_OWN_WOOD_HALVES_OWN_LEVEL") != NULL;
+            if (ownWood && !plateauOwn && !ledge && !sOwnHalves && part >= 0 && part <= 3 && (part & 1)
+             && VoxelWorld_GetInstanceAt(x - 1, y) == NULL && VoxelTree_PartAt(x - 1, y) == part - 1)
+                ox = x - 1;
             /* Brennan 2026-12-01 07:03 (Safari Zone Southeast's east edge: "Make the trees on the left of the seam
              * continue to the right looking like they're all in a line"): a tree the map's edge cuts in half - its
              * other half the map's own cells, the same tree's parts - is whole: the belt draws its half at its own
