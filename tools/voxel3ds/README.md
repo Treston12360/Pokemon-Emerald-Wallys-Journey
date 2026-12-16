@@ -524,3 +524,10 @@ Trees texture (pc_data/voxel/trees.rgba5551):
   two flat drawings a step apart. Emerald 3DS's generator (as synced, a12f1835) builds it whole, turned (spec
   lilycove_beacon, ProjLathe); that one placement merged in: `splice_merge.py pc_data/voxel/buildings.bin DONOR OUT 6
   61 33`.
+- buildings.bin (Aqua Hideout 1F and B2F, layouts 143 and 145, Change 13 - Brennan's Change 12 AquaHideout_1F_00 box 4
+  "needs to be 3D, fix", AquaHideout_1F_01 boxes 0-3 "fix model"): the tanks with their pipes and control panel stood
+  as 2x2 blocks 20 high from their cell's top, the tank's dome - drawn from 13 px into the row above - left flat on
+  the floor behind. The spec (aqua_hideout, block_tank) now takes the whole drawing, 22 high; each tank's old
+  placement dropped and the new one merged in (drop_placements.py ... 143 5426 2 16, then splice_merge.py ... 143 2
+  15; likewise 5427 24,19 / 5428 2,23 / 5429 24,24 on 1F and 5565 17,7 / 5566 21,8 / 5567 25,8 / 5568 28,8 on B2F,
+  each new placement a row higher).
