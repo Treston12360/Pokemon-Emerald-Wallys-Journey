@@ -531,3 +531,9 @@ Trees texture (pc_data/voxel/trees.rgba5551):
   placement dropped and the new one merged in (drop_placements.py ... 143 5426 2 16, then splice_merge.py ... 143 2
   15; likewise 5427 24,19 / 5428 2,23 / 5429 24,24 on 1F and 5565 17,7 / 5566 21,8 / 5567 25,8 / 5568 28,8 on B2F,
   each new placement a row higher).
+- relief.bin (Route 134, layout 50, Change 13 - Brennan's Change 12 Route134_08 box 0 "need fixed"): the rock ridge
+  running south-west in the shallows (cells 60-70, rows 9-15) lies at 16, but five of its cells stood at 32
+  (63,11 / 64,11 / 61,13 and the slopes 64,12 / 61,14 falling from 32) with two slopes beside them falling from 32
+  (65,12 / 62,14): bumps a level up with a dark notch between them and squares of the shallows showing at their
+  feet. Set to the ridge's 16: `set_relief_cell.py pc_data/voxel/relief.bin 50 X,Y 16,...` for the five, and
+  `16,12,8,4,0` x5 (falling east) for 65,12 and 62,14.
