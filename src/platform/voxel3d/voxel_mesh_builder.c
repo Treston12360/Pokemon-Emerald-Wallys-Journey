@@ -1107,6 +1107,14 @@ static bool CaveStairCell(int x, int y, const VoxelMapInstance **out)
             return m == 0x0AF || m == 0x0CF;
         if (inst->layoutId == 8)   /* LAYOUT_SOOTOPOLIS_CITY */
             return m == 0x244 || m == 0x245;
+        /* Project QA Change 13 (Brennan, Change 12 Route116_01 box 0 "steps need redone"): Route 116's grey stone
+         * flights (General 0xAF / 0xCF), one level high, were a grey block with steps painted on it; as real
+         * steps like Mossdeep's. Only Route 116: the taller flights elsewhere (Battle Frontier, Mt Pyre, Route
+         * 115) look better as the jagged flights they are (tried 2026-12-16: as real steps they turned into a few
+         * big blocks). WJPC_ROUTE_STAIRS_FLAT=1: as before. */
+        if (inst->layoutId == 32 /* LAYOUT_ROUTE116 */ && (m == 0x0AF || m == 0x0CF)
+         && getenv("WJPC_ROUTE_STAIRS_FLAT") == NULL)
+            return true;
     }
     if (!inst->underground)
         return false;
