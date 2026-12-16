@@ -453,3 +453,7 @@ Trees texture (pc_data/voxel/trees.rgba5551):
   309) is a seat on short legs with its back standing on it, not a 12 px box; the Contest Lobby's counter flaps (layout
   105) stand shut as counter while the map draws them shut (`when=`). Full generator run, then splice each layout
   (excerpt `sofa_flaps_spec.py`).
+- relief.bin (Route 126, layout 42, Change 13 - Brennan's Change 12 Route126_03 "raised water height needs fixed"): a
+  stray relief cell on open water (20,18; metatile 0x216, water) sloped 16 -> 0 with nothing round it, its west side a
+  thin rock spike standing out of the sea. Flattened to 0:
+  `set_relief_cell.py pc_data/voxel/relief.bin 42 20,18 0,0,0,...` (25 zeros).
