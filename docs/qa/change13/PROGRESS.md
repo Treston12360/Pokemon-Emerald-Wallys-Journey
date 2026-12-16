@@ -176,3 +176,4 @@ Status: 207 fixed / 17 question / 293 open. Review page not made yet (his rule: 
 - Route124_15:0 researched: seam floor (pattern B) between Route 124 (slopes to 0) and Route 126 (rock at 48) takes Route 124's edge art; three texture tries (none / our edge row / their edge cell) all still leave a square; maps' edges disagree. NewMauville_Inside_05:3: line is the wall model's own floor strip (generator spec).
 - Route111_18:1 fixed (e6b857b051). Found: Brennan's save runs Route 111 on LAYOUT_ROUTE111_NO_MIRAGE_TOWER (relief 392), not 27 - edits to 27 alone never show. Route111_18:2 = flat corner plate inside fence model 743 (needs model rebuild).
 - Final reshoot of all 250 stops with c13_140 started.
+- Final reshoot of all 250 stops with c13_140 done; Project QA - Change 13 review created in 10 parts.
