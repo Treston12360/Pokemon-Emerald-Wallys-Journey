@@ -561,3 +561,7 @@ Trees texture (pc_data/voxel/trees.rgba5551):
   tools/voxel3ds/aqua_hideout_spec.py. Generated whole with the generator these rooms were made with (the one with
   the *_spec.py excerpts, not the synced Emerald 3DS tree, whose partitions are taller) and spliced --layout 143, 144,
   145 (replacing the tank merges above).
+- relief.bin (Route 118, layout 34, Change 13 - Brennan's Change 12 Route118_00 box 6 "weird height on dirt edge
+  here"): the dirt edge east of the small rock at (28-30,3-5): its cell (31,3)
+  (0x085, the dirt edge) stood at 16, a block a level up, while the edge's next cell (31,4) lies at 0. Lowered to 0:
+  `set_relief_cell.py pc_data/voxel/relief.bin 34 31,3 0,...` (25 zeros).
