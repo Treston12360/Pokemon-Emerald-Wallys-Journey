@@ -1223,6 +1223,61 @@ static bool EmitCaveStairs(VoxelBuilder *b, const VoxelMapInstance *inst, int x,
             VoxelBuilder_Quad(b, &p[0], &p[1], &p[2], &p[3]);
         }
     }
+    /* Project QA Change 13 (Brennan, Change 12 ShoalCave_HighTideInnerRoom_01 "black box and weird stairs", _05 "fix
+     * steps"): the flight's foot is one straight line (height hs at zs) across the cell, but the ground south of it
+     * meets the stair cell along its own north edge - on the relief's 45-degree key, a line that rises where that
+     * ground stands higher (Shoal Cave: 16 px at the flight's west side, 0 at its east). Between the two lines the
+     * camera saw through to the black under the map: the black wedge beside the foot. The foot is joined to that
+     * edge, in the foot's colour. WJPC_STAIR_FOOT_OPEN=1: as before. */
+    static int sFootOpen = -1;
+    if (sFootOpen < 0)
+        sFootOpen = getenv("WJPC_STAIR_FOOT_OPEN") != NULL;
+    if (!sFootOpen && y == bot && k1 == steps)
+    {
+        const int16_t *gS = VoxelRelief_Cell(inst, x, bot + 1), *sS = gS != NULL ? VoxelRelief_Depth(inst, x, bot + 1) : NULL;
+        if (gS != NULL && sS != NULL)
+        {
+            b->lighting = false;
+            for (int k = 0; k < n5 - 1; ++k)
+            {
+                VoxelVertex p[4];
+                const float xa = x + k / (float)(n5 - 1), xb = x + (k + 1) / (float)(n5 - 1);
+                const float ua = u0 + (u1 - u0) * k / (n5 - 1), ub = u0 + (u1 - u0) * (k + 1) / (n5 - 1);
+                const float ha = gS[k] / 16.0f, hb = gS[k + 1] / 16.0f;
+                const float za = bot + 1 + sS[k] / 16.0f, zb = bot + 1 + sS[k + 1] / 16.0f;
+
+                if (fabsf(ha - hs) < 0.5f / 16.0f && fabsf(hb - hs) < 0.5f / 16.0f
+                 && fabsf(za - zs) < 0.5f / 16.0f && fabsf(zb - zs) < 0.5f / 16.0f)
+                    continue;
+                StairVertex(&p[0], xa, hs, zs, ua, q0, q1, v0, v1, 0.84f);
+                StairVertex(&p[1], xb, hs, zs, ub, q0, q1, v0, v1, 0.84f);
+                StairVertex(&p[2], xb, hb, zb, ub, q0, q1, v0, v1, 0.84f);
+                StairVertex(&p[3], xa, ha, za, ua, q0, q1, v0, v1, 0.84f);
+                VoxelBuilder_Quad(b, &p[0], &p[1], &p[2], &p[3]);
+                VoxelBuilder_Quad(b, &p[3], &p[2], &p[1], &p[0]);
+            }
+            /* ... and the flight's side walls on down past that joint, where the ground beside stands higher
+             * (the rock the flight is sunk into): from the flight's top down to the joint, in its edge columns */
+            for (int e = 0; e < 2; ++e)
+            {
+                VoxelVertex p[4];
+                const int kk = e == 0 ? 0 : n5 - 1;
+                const float sx = (float)(x + e), su = e == 0 ? u0 + (u1 - u0) / 32.0f : u1 - (u1 - u0) / 32.0f;
+                const float he = gS[kk] / 16.0f, ze = bot + 1 + sS[kk] / 16.0f;
+                const int16_t *gW = VoxelRelief_Cell(inst, x + (e == 0 ? -1 : 1), bot);
+                const float hw = gW != NULL ? gW[(n5 - 1) * n5 + (e == 0 ? n5 - 1 : 0)] / 16.0f : 0.0f;
+
+                if (hw <= hs + 0.5f / 16.0f || ze <= zs + 0.5f / 16.0f)
+                    continue;
+                StairVertex(&p[0], sx, hw, zs, su, q0, q1, v0, v1, 0.68f);
+                StairVertex(&p[1], sx, hw > he ? hw : he, ze, su, q0, q1, v0, v1, 0.68f);
+                StairVertex(&p[2], sx, he, ze, su, q0, q1, v0, v1, 0.68f);
+                StairVertex(&p[3], sx, hs, zs, su, q0, q1, v0, v1, 0.68f);
+                VoxelBuilder_Quad(b, &p[0], &p[1], &p[2], &p[3]);
+                VoxelBuilder_Quad(b, &p[3], &p[2], &p[1], &p[0]);
+            }
+        }
+    }
     b->lighting = lighting;
     return true;
 }
