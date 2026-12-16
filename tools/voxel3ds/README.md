@@ -572,3 +572,4 @@ Trees texture (pc_data/voxel/trees.rgba5551):
   swapped: `splice_merge.py ... 37 28 16 --replace` and `... 37 32 16 --replace` (other maps' curbs untouched here -
   the curb models elsewhere are gone, gen_curbs.py raises those).
 - 2026-12-16 Safari Zone South (relief layout 241): the sunken pen's north-east corner was wrong. The fence blocks at (25,3),(25,4) had made the east wall flat 16, the corner ramp sat at (22,2), and (24,5)/(25,5) formed a stray wedge. Fixed: (22..24,2) north ramp 16->0, (25,2) NE corner 16-4*min(r,4-c), (25,3..5) east ramp 0->16 (4*c), (24,5) flat 0. Set with set_relief_cell.py.
+- 2026-12-16 Artisan Cave B1F (relief layout 400): the dark sand ridge at x 4-6 is 16 px high its whole length, but rows 18-28 had taken the terraces' heights from the east (64, 48, 32), a tall wall bending the ridge. Rows 18-28 of x 4, 5, 6 set to the ridge's own cells (copied from row 17). set_relief_cell.py.
