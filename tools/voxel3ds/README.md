@@ -598,3 +598,11 @@ Trees texture (pc_data/voxel/trees.rgba5551):
   `python3 tools/voxel3ds/drop_model_tris.py IN OUT 185 29 25 29 27 29.5 29.1 --fill=4.5,50.5` (new tool).
   The generator's fix (new_mauville_inside's block pieces: a half that is all black should give no floor) is still
   to be made there.
+- 2026-12-16 (Change 13, buildings, Change 12 MagmaHideout_2F_1R_00 box 0 "weird rock here"): the Magma Hideout
+  machines' models (3096 the capsule, 3097 the console under a dish; layouts 337, and found again in 336 and 341)
+  stand one cell deep on their drawing's last row; the rows behind them were flat strips 1/64 over the floor with
+  gaps between, textured from texels their page shares with the machines' side pictures - a pale striped slab
+  behind the machines. New tool `paint_patch_floor.py`: those strips closed to the cell lines and textured from 16
+  new rows at the bottom of page 218 painted with the floor tile 0x308 (tools/voxel3ds/data/magma_floor_308.png):
+  `paint_patch_floor.py IN OUT 337 16 16 tools/voxel3ds/data/magma_floor_308.png 0 2`, then the same with `337 14 16`.
+  The generator's fix (the machines' pieces leaving no floor strips behind them) is still to be made there.
