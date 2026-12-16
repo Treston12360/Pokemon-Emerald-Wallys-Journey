@@ -166,3 +166,6 @@ Status: 207 fixed / 17 question / 293 open. Review page not made yet (his rule: 
 - Devon1F:0 -> q_devon_counter. AquaB1F_01:3: generator plate z11.25-11.81 h0.75, machine front z10.5: floor strip between; plate from a component, not aqua_hideout spec. Open.
 - Shoal 01:0, 05:0 fixed (engine: stair foot joint + side walls; exe c13_138 HEAD). 05 keeps a thin dark sliver high on the flight's west side.
 - Route104_06:0 research: map rows past the west edge are 37 grass edge 0x016 at 0, 38 rock ledge 0x079 sloping 0->-16, 39 sand -16, 40+ sea. Belt fills are flat per cell, so a sloped ledge can't be copied; tried 38 = 0x079 flat at 0 + 39 sand at -16: the rock carries west but its face is stripes and a dark line lies in the water. Next: let an edge fill copy the edge cell's own relief profile (needs voxel_relief.c EdgeFill to take a profile).
+- Route120_13.gap:0,1 fixed (engine art table, c13_139 HEAD)
+- MtPyre_Exterior_01.gap:0 fixed (11,0/13,0); 03.gap:0 -> q_mtpyre_ext03_heights
+- Route114_08:0 retry: (5,68)/(6,68)/(6,69) bilinear blend toward the 96 hill made a bigger dark wedge; reverted. Route111_18:1 (6,136) blend: no change (dark face is the rock's cut wall). 

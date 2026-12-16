@@ -3152,7 +3152,8 @@
 ],
 "note": "needs fixed",
 "cat": "other",
-"status": "open"
+"status": "fixed",
+"item": "mtpyre_north_spike"
 },
 {
 "stop": "MtPyre_Exterior_03",
@@ -3179,7 +3180,7 @@
 ],
 "note": "heights need fixed",
 "cat": "other",
-"status": "open"
+"status": "question"
 },
 {
 "stop": "MtPyre_Summit_01",
@@ -5754,7 +5755,8 @@
 ],
 "note": "this should not be in the water should be a straight line down with the rest",
 "cat": "water",
-"status": "open"
+"status": "fixed",
+"item": "r120_corner"
 },
 {
 "stop": "Route120_13.gap",
@@ -5767,7 +5769,8 @@
 ],
 "note": "fix this",
 "cat": "other",
-"status": "open"
+"status": "fixed",
+"item": "r120_corner"
 },
 {
 "stop": "Route120_13.gap",
