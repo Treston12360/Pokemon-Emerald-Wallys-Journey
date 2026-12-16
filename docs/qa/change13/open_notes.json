@@ -12,7 +12,6 @@
  "MagmaHideout_2F_1R_00:0": "Not done yet: rock model in the room.",
  "MagmaHideout_3F_2R_00:0": "The person's head is hidden behind the machine dome beside him (sprite drawn behind the model). Still looking into it.",
  "MeteorFalls_1F_1R_00:0": "Not done yet: a cliff edge at the water's corner leaves a thin strip and a dark wedge.",
- "MeteorFalls_B1F_1R_01:1": "A thin sliver of cliff wall where the high ledge ends over the water. I flattened the ledge's corner; the sliver did not change, so it comes from somewhere else. Still looking.",
  "MtChimney_01:1": "The rock corner by the machine is drawn foreshortened, so its edge shows as blue-gray stripes. Three tries (a slope down to the lava, lava under the machine's cells, dropping the corner's cut) each left part of the stripes. Still looking.",
  "NewMauville_Inside_05:3": "Not done yet: the white lines are the model's edges.",
  "PetalburgCity_House2_00:0": "The raised strip at the back is the wall's baseboard drawn as floor; leaving it out of the wall did not change it. Still looking.",
