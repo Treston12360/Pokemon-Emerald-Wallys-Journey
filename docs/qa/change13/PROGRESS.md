@@ -172,3 +172,5 @@ Status: 207 fixed / 17 question / 293 open. Review page not made yet (his rule: 
 - Route119_01:0 -> question q_r119_wood_band (rows 14-15 x24-27 are 0x017/0x00F edge-tree tiles inside the 0xC6/0xC7 wood)
 - MeteorFalls_B1F_1R_01:1 fixed (820b5d778f: rim cut records 23..25,26). Route116_02:1 (Mart roof corner under Route 116's rock) still open.
 - Route116_02:1 fixed (77f48b8a03: ground behind Mart/PC lowered). MeteorFalls_1F_1R_00:0 researched: strip is a one-row slope laid only behind the boulder's bottom tiles; not stitch/north face/cliff walls/cut records (tested).
+- PetalburgCity_House2_00:0 fixed (a053ce4683: GenericBuilding 0x224 wall-shadow floor row drawn as 0x223, all 10 layouts). VerdanturfTown_00:0 -> question q_verdanturf_west_woods. Route119_12:3 stale note dropped (already fixed).
+- Route124_15:0 researched: seam floor (pattern B) between Route 124 (slopes to 0) and Route 126 (rock at 48) takes Route 124's edge art; three texture tries (none / our edge row / their edge cell) all still leave a square; maps' edges disagree. NewMauville_Inside_05:3: line is the wall model's own floor strip (generator spec).

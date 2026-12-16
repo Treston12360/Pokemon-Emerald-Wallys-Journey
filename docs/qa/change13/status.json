@@ -2930,7 +2930,8 @@
 ],
 "note": "weird edge/spike",
 "cat": "edge",
-"status": "open"
+"status": "fixed",
+"item": "meteor_b1f_rim_spike"
 },
 {
 "stop": "MeteorFalls_StevensCave_00",
@@ -3878,7 +3879,8 @@
 ],
 "note": "back floor looks raised",
 "cat": "other",
-"status": "open"
+"status": "fixed",
+"item": "house_wall_shadow_floor"
 },
 {
 "stop": "PetalburgWoods_00",
@@ -4779,7 +4781,8 @@
 ],
 "note": "building is being cut off",
 "cat": "cuttree",
-"status": "open"
+"status": "fixed",
+"item": "r116_mart_roof"
 },
 {
 "stop": "Route116_03",
@@ -7021,7 +7024,8 @@
 ],
 "note": "Needs fixed. Problem persists.",
 "cat": "other",
-"status": "open"
+"status": "question",
+"item": "q_verdanturf_west_woods"
 },
 {
 "stop": "VictoryRoad_1F_00",
