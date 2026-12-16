@@ -4214,7 +4214,8 @@
 ],
 "note": "Black box and missing rocks",
 "cat": "black",
-"status": "open"
+"status": "fixed",
+"item": "r111_ridge_end"
 },
 {
 "stop": "Route111_18",
