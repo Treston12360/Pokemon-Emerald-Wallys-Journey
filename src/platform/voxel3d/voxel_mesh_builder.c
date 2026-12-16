@@ -380,6 +380,7 @@ int VoxelMesh_CableArtSwap(const VoxelMapInstance *inst, int metatile);
 static bool LogBridgeTop(int m);
 static bool LogBridgeBottom(int m);
 extern const struct Tileset gTileset_Fortree;
+extern const struct Tileset gTileset_GenericBuilding;
 static int FlagPoleArt(const VoxelMapInstance *inst, int metatile)
 {
     static int sOld = -1;
@@ -483,6 +484,14 @@ bool VoxelMesh_TileUV(VoxelBuilder *builder, int x, int y,
             metatile = VoxelMesh_ShoreArt(x, y, metatile);
         if (inst != NULL)
             metatile = FlagPoleArt(inst, metatile);
+        /* Project QA Change 13 (Brennan, Change 12 PetalburgCity_House2 box 0 "back floor looks raised"): the floor
+         * row under a house's back wall (GenericBuilding 0x224, only ever under the wall's foot - 10 layouts) is drawn
+         * with the wall's shadow across its top, a dark band that read in 3D as a step up to the wall. Drawn as the
+         * plain floor (0x223); the 3D wall stands there itself. WJPC_WALL_SHADOW_FLOOR=1: as drawn. */
+        if (inst != NULL && !sNoSwap && metatile == 0x224 && inst->secondaryTileset == (const void *)&gTileset_GenericBuilding
+         && getenv("WJPC_WALL_SHADOW_FLOOR") == NULL && builder->atlas->slotOf[0x223] != 0
+         && builder->atlas->slotOf[0x223] != VOXEL_SLOT_PENDING && builder->atlas->slotOf[0x223] != VOXEL_SLOT_ABSENT)
+            metatile = 0x223;
         /* Project QA Change 13 (Change 12 q3 B, Ever Grande's west cliff in rough steps -
          * tools/voxel3ds/evergrande_west_steps.py): a step's top is the rock's top (0x071), not the cliff face it was
          * drawn as - the face's drawing laid flat read as dark slabs. Its cut record names it: the rock run on down to
