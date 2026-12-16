@@ -733,12 +733,25 @@ static float CardPush(float cx, float cz, float halfW, float height)
     int y0 = (int)floorf(cz - height), y1 = (int)floorf(cz);
     bool relief = false;
 
+    /* Project QA Change 13 (Brennan, Change 12 MagmaHideout_3F_2R_00 box 0, "cut off head"): a flat block raised
+     * over the ground (the Magma Hideout's robots, drawn as relief 16 px up with no model) is no slope, so the card
+     * leaning back from the grunt south of them ran into the block and its middle - the face - was hidden. A cell
+     * standing over the feet counts as a slope does. WJPC_CARD_PUSH_SLOPES_ONLY=1: slopes only, as before. */
+    static int sSlopesOnly = -1;
+    if (sSlopesOnly < 0)
+        sSlopesOnly = getenv("WJPC_CARD_PUSH_SLOPES_ONLY") != NULL;
+    feet = inst != NULL ? VoxelRelief_LiftAt(cx, cz) : 0.0f;
     for (int y = y0; y <= y1 && !relief; ++y)
         for (int x = x0; x <= x1 && !relief; ++x)
-            relief = VoxelRelief_IsSlope(VoxelRelief_Cell(VoxelWorld_GetInstanceAt(x, y), x, y));
+        {
+            const VoxelMapInstance *ci = VoxelWorld_GetInstanceAt(x, y);
+            const int16_t *g = VoxelRelief_Cell(ci, x, y);
+
+            relief = VoxelRelief_IsSlope(g)
+                  || (!sSlopesOnly && g != NULL && g[0] / 16.0f > feet + VOXEL_CARD_CLEAR);
+        }
     if (inst == NULL || !relief)
         return 0.0f;
-    feet = VoxelRelief_LiftAt(cx, cz);
     for (int i = -1; i <= 1; ++i)
     {
         float x = cx + i * halfW * 0.75f;
