@@ -8,6 +8,18 @@ they are built too) and spliced with splice_buildings.py --layout OURS DONOR OUT
 """
 def aqua_hideout(floor):
     rows = AQUA_MAPS[floor].strip("\n").split("\n")
+    # (Project QA Change 13 - Brennan, Change 12 AquaHideout_1F_00 box 9, AquaHideout_B1F_00 boxes 0, 7 and 8,
+    # AquaHideout_B2F_00 box 5, "fix entrance", "entrances need fixed": a doorway in a wall - a cell of floor between two of the
+    # wall's cells with the wall above it (each a warp) - stood as a notch cut down to the floor, its
+    # sides and its dark inside askew. The wall runs on across it, the door drawn on its face. AQUA_DOOR_NOTCH=1: as
+    # before)
+    if not os.environ.get("AQUA_DOOR_NOTCH"):
+        rows = [list(r) for r in rows]
+        for y in range(1, len(rows) - 1):
+            for x in range(1, len(rows[y]) - 1):
+                if rows[y][x] == "." and rows[y - 1][x] == "#" and rows[y][x - 1] == "#" and rows[y][x + 1] == "#":
+                    rows[y][x] = "#"
+        rows = ["".join(r) for r in rows]
     at = lambda ch: [(x, y) for y, r in enumerate(rows) for x, c in enumerate(r) if c == ch]
     out = rect_pieces("partition", runs_of(at("#")), 23, leave=AQUA_FLOOR)
     longs = run_rects(runs_of(at("-")))
@@ -30,8 +42,12 @@ def aqua_hideout(floor):
     # (Wally's Journey, Project QA - Change 13: Brennan "fix model" on the tanks - their sides a stretch of the
     # front's dark outline pulled across; now their casing. AQUA_OLD_PROPS=1: as before)
     old = bool(os.environ.get("AQUA_OLD_PROPS"))
-    out += [piece("block_tank_%d_%d" % (x, y), [(x * 16, y * 16, x * 16 + 32, y * 16 + 32)], 20,
-                  leave=AQUA_FLOOR, **({} if old else {"side": "plain"}))
+    # (Project QA Change 13 - Brennan, Change 12 AquaHideout_1F_00/01 "fix model", "needs to be 3D": the machine is
+    # drawn from 13 px into the row above its cell - the tank's dome; cut at its cell's top that row lay flat on the
+    # floor behind a block too low. Its whole drawing, 22 high. AQUA_TANK_CELL=1: as before)
+    tank_old = bool(os.environ.get("AQUA_TANK_CELL"))
+    out += [piece("block_tank_%d_%d" % (x, y), [(x * 16, y * 16 - (0 if tank_old else 13), x * 16 + 32, y * 16 + 32)],
+                  20 if tank_old else 22, leave=AQUA_FLOOR, **({} if old else {"side": "plain"}))
             for (x, y) in AQUA_TANKS.get(floor, ())]
     if not old:
         out += aqua_props(floor)

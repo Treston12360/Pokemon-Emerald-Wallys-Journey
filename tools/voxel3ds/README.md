@@ -553,3 +553,11 @@ Trees texture (pc_data/voxel/trees.rgba5551):
   wall were the plain room's wall drawing, flat. Own spec rustboro_city_house (out of PLAIN_ROOMS): cabinet 13 high,
   desk 9, glass cabinet 22, each before the wall. Merged with splice_merge.py: (0,0) --replace (the wall and the
   bookshelf found again, both from the donor), (6,1), (2,1), (10,0).
+- buildings.bin (Aqua Hideout 1F, B1F, B2F, layouts 143-145, Change 13 - Brennan's Change 12 "fix entrance",
+  "entrances need fixed" (AquaHideout_1F_00 9, AquaHideout_B1F_00 0/7/8, AquaHideout_B2F_00 5)): each doorway in a
+  wall (a cell of floor between two wall cells with the wall above it - all warps) stood as a notch cut down to the
+  floor, its sides and dark inside askew. aqua_hideout() now runs the wall across it, the door drawn on its face
+  (AQUA_DOOR_NOTCH=1: as before); with it the tanks' whole drawing (block_tank, AQUA_TANK_CELL=1: as before). Both in
+  tools/voxel3ds/aqua_hideout_spec.py. Generated whole with the generator these rooms were made with (the one with
+  the *_spec.py excerpts, not the synced Emerald 3DS tree, whose partitions are taller) and spliced --layout 143, 144,
+  145 (replacing the tank merges above).
