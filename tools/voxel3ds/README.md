@@ -464,3 +464,7 @@ Trees texture (pc_data/voxel/trees.rgba5551):
   "support not in right spot"): two bridge cells over the river (23,94 and 23,95; bridge metatiles 0x0f1, 0x0f9) stood
   at 16 px, a raised block of river under the bridge with its last span up on it. Flattened to the river's 0:
   `set_relief_cell.py pc_data/voxel/relief.bin 35 23,94 0,...` and `... 35 23,95 0,...` (25 zeros each).
+- relief.bin (Route 124, layout 40, Change 13 - Brennan's Change 12 Route124_05 "spike needs fixed"): the east rock's
+  north-west cell (54,18) lay flat at 32 against the west rock's slope down to 16 - a 16 px crease standing up between
+  the two rocks. Its west side now rises from 16 as the cell below it does:
+  `set_relief_cell.py pc_data/voxel/relief.bin 40 54,18 16,20,24,28,32` (that row five times).
