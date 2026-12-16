@@ -2688,7 +2688,8 @@
 ],
 "note": "weird rock here",
 "cat": "other",
-"status": "open"
+"status": "fixed",
+"item": "magma_2f_slab"
 },
 {
 "stop": "MagmaHideout_3F_2R_00",
