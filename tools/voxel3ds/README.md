@@ -542,3 +542,9 @@ Trees texture (pc_data/voxel/trees.rgba5551):
   apart, a triangle of wall with no drawing (dark). The two cells blended (bilinear: 14,10 corners 32/32/16/0, 14,11
   corners 16/0/0/0): `set_relief_cell.py pc_data/voxel/relief.bin 49 14,10 32,32,32,32,32,28,28,26,24,24,24,22,20,18,16,20,16,14,12,8,16,12,8,4,0` and
   `... 49 14,11 16,12,8,4,0,12,8,6,4,0,8,6,4,2,0,4,4,2,0,0,0,0,0,0,0`.
+- buildings.bin (Rustboro house 1, layout 97, Change 13 - Brennan's Change 12 RustboroCity_House1_00 box 0 "needs
+  fixed"): the white desk by the back wall (1-2,1-2) stood as an upright white panel - the plain room's two-cell back
+  wall took its top as the wall's own drawing. The room now has its own spec (rustboro_city_house1, out of
+  PLAIN_ROOMS): the desk 9 high, its drawers the front and its white top laid back, and the sofa (9-10,1-2) its own
+  piece, both standing before the wall. Merged in with splice_merge.py: the wall (0,0, --replace), the desk (1,1)
+  and the sofa (9,1); the sofa found again at (9,2) (model 6154) dropped.
