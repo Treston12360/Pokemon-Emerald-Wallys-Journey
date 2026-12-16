@@ -537,3 +537,8 @@ Trees texture (pc_data/voxel/trees.rgba5551):
   (65,12 / 62,14): bumps a level up with a dark notch between them and squares of the shallows showing at their
   feet. Set to the ridge's 16: `set_relief_cell.py pc_data/voxel/relief.bin 50 X,Y 16,...` for the five, and
   `16,12,8,4,0` x5 (falling east) for 65,12 and 62,14.
+- relief.bin (Route 133, layout 49, Change 13 - Brennan's Change 12 Route133_07 "missing texture"): where the rock's
+  two-row slope (14,10-11: 32 to 16 to 0) meets its one-row slope (15,10: 32 to 0) the cells' shared edges stood
+  apart, a triangle of wall with no drawing (dark). The two cells blended (bilinear: 14,10 corners 32/32/16/0, 14,11
+  corners 16/0/0/0): `set_relief_cell.py pc_data/voxel/relief.bin 49 14,10 32,32,32,32,32,28,28,26,24,24,24,22,20,18,16,20,16,14,12,8,16,12,8,4,0` and
+  `... 49 14,11 16,12,8,4,0,12,8,6,4,0,8,6,4,2,0,4,4,2,0,0,0,0,0,0,0`.
