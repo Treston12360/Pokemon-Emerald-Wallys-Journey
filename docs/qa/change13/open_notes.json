@@ -1,5 +1,4 @@
 {
-"BattleFrontier_BattleTowerMultiBattleRoom_00:0": "The room's floor is flat and nothing stands on the circle; the feet are hidden where the four people stand on top of each other (their pictures overlap). Still looking into it.",
 "BattleFrontier_OutsideWest_03:3": "Not done yet: the Battle Pike's stairs are part of its own model; real steps need that model changed.",
 "EverGrandeCity_08:0": "Not done yet: jagged rock edge and a missing rock piece at the map's edge.",
 "MeteorFalls_1F_1R_00:0": "Not done yet: a cliff edge at the water's corner leaves a thin strip and a dark wedge. Found so far: the strip is a one-row slope from the water up to the ledge, drawn with the ledge's own pixels, laid only where the boulder's two bottom tiles sit north of the ledge (the plain water beside them has none). It is not the seam strip, the ledge's back face, its cliff walls or its cut records (each switched off in a test: no change). The wedge is the ledge's east cell sloping down to the water instead of a wall (tried both ways at 16 and 0 earlier: worse).",

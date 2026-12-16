@@ -1316,7 +1316,8 @@
 ],
 "note": "feet in floor",
 "cat": "other",
-"status": "open"
+"status": "fixed",
+"item": "bt_multi_feet"
 },
 {
 "stop": "BattleFrontier_BattleTowerMultiPartnerRoom_00",

@@ -181,3 +181,4 @@ Status: 207 fixed / 17 question / 293 open. Review page not made yet (his rule: 
 - NewMauville_Inside_05:3 fixed (77151ce38c strip painted). 22 open. (The 10-part review made early is not the review; it is rebuilt only when every box is fixed.)
 - MagmaHideout_2F_1R_00:0 fixed (9ec8bf3721 floor strips behind the machines). 21 open.
 - MagmaHideout_3F_2R_00:0 fixed (5101d353cd card push over raised blocks; engine c13_141). 20 open.
+- BattleFrontier_BattleTowerMultiBattleRoom_00:0 fixed (95da49a7cd still people's own feet; engine c13_142). 19 open.
