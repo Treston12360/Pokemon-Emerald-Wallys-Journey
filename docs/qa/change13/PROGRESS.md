@@ -160,3 +160,7 @@ Status: 207 fixed / 17 question / 293 open. Review page not made yet (his rule: 
 - AquaHideout_B2F_00:4 fixed by the Aqua room splice 780688d07c (verified FIN)
 - AquaHideout_B2F_03:0 fixed (Aqua splice); B1F_00:13, B2F_00:6, B1F_02:4 -> question q_aqua_unclear
 - Devon1F:1 -> q_doorway_stairs_3d; Magma4F:0,1 -> q_magma_4f; TrickHouse8:0 -> q_trickhouse8_door
+- ShoalCave_HighTideInnerRoom_01:0/_05:0 black wedge west of the stairs (16,17): straight ramp cells made the hole bigger (no wall west of a lowered stair: the old west-stitch problem). Reverted, open.
+- ~09:35Z: final reshoot runs FIN00-FIN10 (c13_137); review pages built in pages/ (tools/build_review.py), NOT published (waiting until fixes are done / Brennan's word). Counts: 345 fixed, 121 questions, 51 open. Next check-in trig_01M4FEd34aYquRwoF2ivMSs4 10:53Z.
+- NM 02:3, 03:1, 03:2 fixed (277a874ebc walls/props, verified FIN); NM 03:5, 05:2, 00:9, 03:4 -> q_nm_desks
+- Devon1F:0 -> q_devon_counter. AquaB1F_01:3: generator plate z11.25-11.81 h0.75, machine front z10.5: floor strip between; plate from a component, not aqua_hideout spec. Open.
