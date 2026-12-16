@@ -503,3 +503,8 @@ Trees texture (pc_data/voxel/trees.rgba5551):
   a12f1835 + wj_dev patch + that spec change): `splice_buildings.py --layout pc_data/voxel/buildings.bin DONOR OUT 310`.
   The east side rail likewise (Change 12 box 3, "missing wall"): its found piece (14,0; model 1684) stood out of line
   with the drawing below it, a kink. Dropped: `drop_placements.py ... 186 1684 14 0`.
+- buildings.bin (Mt Chimney, layout 136, Change 13 - Brennan's Change 12 MtChimney_01 box 0 "needs to be 3D"): Team
+  Magma's machine by the crater (14,5-6) was its flat drawing on the rock. A new spec, chimney_machine (PlatePrism, a box
+  12 high, front rows 20-32, its glass top rows 8-20 laid back over 12), generated with the synced generator (Emerald
+  3DS a12f1835 + wj_dev patch + the spec) and spliced as one placement: `splice_buildings.py
+  pc_data/voxel/buildings.bin DONOR OUT 136 14 5`.
