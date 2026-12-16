@@ -571,3 +571,4 @@ Trees texture (pc_data/voxel/trees.rgba5551):
   the generator these models were made with) now takes 0x065-0x067 too; only Route 121's two landing pieces were
   swapped: `splice_merge.py ... 37 28 16 --replace` and `... 37 32 16 --replace` (other maps' curbs untouched here -
   the curb models elsewhere are gone, gen_curbs.py raises those).
+- 2026-12-16 Safari Zone South (relief layout 241): the sunken pen's north-east corner was wrong. The fence blocks at (25,3),(25,4) had made the east wall flat 16, the corner ramp sat at (22,2), and (24,5)/(25,5) formed a stray wedge. Fixed: (22..24,2) north ramp 16->0, (25,2) NE corner 16-4*min(r,4-c), (25,3..5) east ramp 0->16 (4*c), (24,5) flat 0. Set with set_relief_cell.py.
