@@ -472,3 +472,7 @@ Trees texture (pc_data/voxel/trees.rgba5551):
   the rock's back rim (6,10 and 7,10; 0x0be, 0x15f - the rim tiles that lie at the rock's 16 elsewhere) stood at 32, a
   ledge a level up along the rock's back with a dark slanted face under it. Lowered to the rock's 16:
   `set_relief_cell.py pc_data/voxel/relief.bin 49 6,10 16,...` and `... 49 7,10 16,...` (25 values of 16 each).
+- relief.bin (Route 118, layout 34, Change 13 - Brennan's Change 12 Route118_02 "ground under tree needs lowered
+  height"): two cells on the map's east edge (79,5 and 79,6; grass and a tree) stood at 32, a block two levels up under
+  a tree among the wood. Lowered to the ground's 0: `set_relief_cell.py pc_data/voxel/relief.bin 34 79,5 0,...` and
+  `... 34 79,6 0,...` (25 zeros each).
