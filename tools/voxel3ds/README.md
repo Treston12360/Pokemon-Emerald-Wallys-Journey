@@ -476,3 +476,10 @@ Trees texture (pc_data/voxel/trees.rgba5551):
   height"): two cells on the map's east edge (79,5 and 79,6; grass and a tree) stood at 32, a block two levels up under
   a tree among the wood. Lowered to the ground's 0: `set_relief_cell.py pc_data/voxel/relief.bin 34 79,5 0,...` and
   `... 34 79,6 0,...` (25 zeros each).
+- relief.bin (Route 120, layout 36, Change 13 - Brennan's Change 12 Route120_04 "weird ground lines"): below the wood
+  west of the ponds, the tree row (8-13,42) stood at 80 and the grass pocket in front of it (8-12,43) at 96, and the
+  pocket's west end (8-9,43) met the plateau (8-9,44) at 112: two 16-high steps that the original game does not draw
+  (no ledge art there), each showing as a thin rock-coloured line across the grass. The tree row now stands with the
+  pocket at 96 and the pocket's west end ramps 96 to 112 into the plateau:
+  `set_relief_cell.py pc_data/voxel/relief.bin 36 X,42 96,...` for X 8-13 (25 values of 96), and
+  `... 36 8,43 96x5,100x5,104x5,108x5,112x5` and the same for 9,43.
