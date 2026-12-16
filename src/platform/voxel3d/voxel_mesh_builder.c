@@ -4061,6 +4061,18 @@ static int BirthTreeGround(const VoxelMapInstance *inst, int x, int y, int art)
         0x334, 0x335, 0x336, 0x32F, 0x340, 0x337, 0x348 };
     int m;
 
+    /* Project QA Change 13 (Brennan, Change 12 Route120_13 gap box 0: "this should not be in the water should be a
+     * straight line down with the rest"): Route 120's last row (99) carries two land tiles at its south-east corner
+     * (0x0CB, 0x0D3: the corner of the shore it shares with Route 121 below). In 3D they stuck out into the lake past
+     * the shore's diagonal. They lie as the lake and the shore's edge, the shore one straight line down.
+     * WJPC_R120_CORNER_DRAWN=1: as drawn. */
+    if (inst != NULL && inst->layoutId == 36 && y - inst->originY == 99 && getenv("WJPC_R120_CORNER_DRAWN") == NULL)
+    {
+        if (x - inst->originX == 38)
+            return 0x0A1;
+        if (x - inst->originX == 39)
+            return 0x0BA;
+    }
     if (inst == NULL || (inst->layoutId != 404 && inst->layoutId != 421))
         return art;
     m = VoxelWorld_GetMetatileId(x, y);
