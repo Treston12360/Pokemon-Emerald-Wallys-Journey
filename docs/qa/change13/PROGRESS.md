@@ -200,3 +200,6 @@ Status: 207 fixed / 17 question / 293 open. Review page not made yet (his rule: 
   smooth slope (replaces his Change 12 q3 "B" steps, logged in the owner requirements); Ever Grande's waterfall foot
   (sea rock spike, cliff-foot rocks); Route 124/126 cove corner smoothed. Still open: MeteorFalls_1F_1R_00:0,
   MtChimney_01:1, Route114_08:0, Route115_00:1.
+- 2026-12-17 evening: fixed MeteorFalls_1F_1R_00:0 (skirts, cut ground; corner flat per Brennan's pick B),
+  MtChimney_01:1 (corner cell's cut shape), Route114_08:0 (engine: UnderLedges, Route 114 only). 1 open:
+  Route115_00:1 (notes in open_notes.json).
