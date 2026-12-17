@@ -677,3 +677,7 @@ Trees texture (pc_data/voxel/trees.rgba5551):
 - 2026-12-17 Route 126 (layout 42) west of Route 124's cove (Brennan, Route124_15 after picture, circled: the rock at
   the cove's west corner stepped into the sea as a sawtooth): `smooth_relief_region.py ... 42 6 8 1 4` (the ridge and
   shore cells east of it, rows 1-4; row 0 left - smoothing it opened water panels; columns 7-8 only left the steps).
+- 2026-12-17 Meteor Falls 1F 1R (layout 125; Change 12 MeteorFalls_1F_1R_00 box 0 "need fixed"): the cut records of
+  the ledge's north row at (17,17) and (18,17) had the rock-in-the-water's bottom tiles (0x158, 0x159) as their
+  ground - run on at the ledge's foot it showed as a band of rock pixels; set to the sea (0x170) as the rest of that
+  row. (With the engine's model skirts now left out against a ledge a level up.)

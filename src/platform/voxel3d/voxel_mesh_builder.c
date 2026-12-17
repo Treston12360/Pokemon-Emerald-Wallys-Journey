@@ -6290,10 +6290,24 @@ static void ModelFlatSkirts(VoxelBuilder *b, const VoxelMapInstance *inst, int x
         if (VoxelWorld_GetInstanceAt(nx, ny) != inst || VoxelRelief_Cell(inst, nx, ny) == NULL)
             continue;
         SeamEdge(inst, nx, ny, d ^ 1, theirH, theirZ, NULL);
+        float far = 0.0f;
         for (unsigned k = 0; k < n; ++k)
+        {
             differs = differs || fabsf(theirH[k] / 16.0f - h) > 0.001f || fabsf(theirZ[k] - z) > 0.001f;
+            far = fmaxf(far, fabsf(theirH[k] / 16.0f - h));
+        }
         if (!differs)
             continue;
+        /* Project QA Change 13 (Change 12 MeteorFalls_1F_1R_00 box 0 "need fixed"): a skirt is for the pixel or so a
+         * sea slope misses by; from a rock standing in the water to a ledge a level up (Meteor Falls) it was a
+         * whole-level slope of the ledge's pixels, a strip in front of the ledge. WJPC_MODEL_SKIRTS_TALL=1: as before. */
+        {
+            static int sTall = -1;
+            if (sTall < 0)
+                sTall = getenv("WJPC_MODEL_SKIRTS_TALL") != NULL;
+            if (!sTall && far >= 0.5f && ShoreWater(VoxelWorld_GetMetatileId(x, y)))
+                continue;
+        }
         if (!uv)
         {
             /* a lookup only: a model cell's own art missing from the atlas must not hold the map back */
