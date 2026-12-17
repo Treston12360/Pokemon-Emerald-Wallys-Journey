@@ -633,3 +633,8 @@ Trees texture (pc_data/voxel/trees.rgba5551):
   (and row 1), `... 0x07c 2 2 --extrude`, `... 0x1ef,0x1ee,0x1ef,0x1ee 3 3 --extrude --inset 1` - row 3's column 0
   is the ledge's end cap (0x074), so its shape is taken from column 1 (new `--inset N`: the extrude fill's top field,
   hasTop clear). Rows 4 on stay the border's woods.
+- 2026-12-16 Route 119 west edge (relief layout 35; Change 12 Route119_16 box 0 "trees height wrong and cut off": the
+  river runs off the map's west edge at rows 112-113 and past it the belt had woods at the water's level, a tall
+  tree pushed south): rows 110-119 are extruded with `--inset 1` (column 0 is where the map's relief closes the
+  river's end): 110 0x017, 111 0x079 (the north bank's face), 112-113 0x206 (the river), 114 0x207 (its south bank),
+  115-119 0x0c7 (the woods: drawn on their trees' ground, the 3D trees on it).

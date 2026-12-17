@@ -7935,6 +7935,10 @@ static bool BorderAt(int x, int y)
 static bool BorderWaterLevelUncached(int x, int y, float *level, float *shift);
 static bool BorderWaterLevel(int x, int y, float *level, float *shift)
 {
+    /* Project QA Change 13: a cell carried out from the map's edge (BeltExtruded - Route 119's river on west past the
+     * edge) is the map's own cell, drawn as the map draws its water (its relief and drawing), not the belt's sea */
+    if (BeltExtruded(x, y))
+        return false;
     /* (kept per cell, as BeltField) */
     enum { N = 32768 };
     typedef struct { int x, y; unsigned gen; bool ok; float l, s; } WaterMemo;
@@ -9107,7 +9111,12 @@ static bool ExtrudeSource(const VoxelMapInstance *ring, int x, int y, const Voxe
     *keep = *side ? (lx < 0 ? 0 : n) : (ly < 0 ? 0 : n);
     *g = VoxelRelief_Cell(ring, ring->originX + cx, ring->originY + cy);
     *s = VoxelRelief_Depth(ring, ring->originX + cx, ring->originY + cy);
-    return *g != NULL && *s != NULL;
+    if (*g == NULL || *s == NULL)
+    {   /* (a cell with no relief of its own is flat on the map's base - Route 119's river) */
+        static const int16_t kFlat[VOXEL_RELIEF_SIDE * VOXEL_RELIEF_SIDE];
+        *g = *s = kFlat;
+    }
+    return true;
 }
 
 static bool BeltExtruded(int x, int y)
@@ -12271,8 +12280,10 @@ void VoxelMesh_EmitBorder(VoxelBuilder *builder, int x0, int y0, int x1, int y1)
                     int keep;
                     bool side;
                     float xu0, xv0, xu1, xv1;
+                    /* (a tree's cell is drawn with the ground under its tree, the 3D tree standing on it as on the
+                     * map - VoxelMesh_BorderLevel - not with the tree's picture laid flat) */
                     if (ExtrudeSource(xr, x, y, &xf, &eg, &es, &keep, &side)
-                     && MetatileUV(builder, xf.metatile, &xu0, &xv0, &xu1, &xv1))
+                     && MetatileUV(builder, BeltIsTree(x, y) ? BeltTreeGround(x, y) : xf.metatile, &xu0, &xv0, &xu1, &xv1))
                     {
                         int16_t g2[VOXEL_RELIEF_SIDE * VOXEL_RELIEF_SIDE], s2[VOXEL_RELIEF_SIDE * VOXEL_RELIEF_SIDE];
                         for (int r = 0; r <= n; ++r)
@@ -12283,6 +12294,16 @@ void VoxelMesh_EmitBorder(VoxelBuilder *builder, int x0, int y0, int x1, int y1)
                                 s2[r * VOXEL_RELIEF_SIDE + c] = es[k];
                             }
                         builder->base = VoxelRelief_Base(xr);
+                        if (getenv("WJPC_EXTRUDE_DUMP") != NULL) /* test aid: each extruded cell and its lattice */
+                        {
+                            fprintf(stderr, "EXTRUDE %d %d mt %03x base %.2f g", x, y, xf.metatile, builder->base);
+                            for (int k = 0; k < VOXEL_RELIEF_SIDE * VOXEL_RELIEF_SIDE; ++k)
+                                fprintf(stderr, " %d", g2[k]);
+                            fprintf(stderr, " s");
+                            for (int k = 0; k < VOXEL_RELIEF_SIDE * VOXEL_RELIEF_SIDE; ++k)
+                                fprintf(stderr, " %d", s2[k]);
+                            fprintf(stderr, "\n");
+                        }
                         EmitReliefUV(builder, x, y, g2, s2, xu0, xv0, xu1, xv1, false, 0, NULL);
                         continue;
                     }
