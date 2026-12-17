@@ -196,3 +196,7 @@ Status: 207 fixed / 17 question / 293 open. Review page not made yet (his rule: 
   cells. Also fixed: Underwater_Route125_02:0 (dark trench round every underwater map), Route124_15:0 and
   Route127_00:0 (seam fill under the other map's ground; Route 126's corner cell), EverGrandeCity_08:0 (smoothed
   cliff). Regression RK (c13_162) clean. 4 open: MeteorFalls_1F_1R_00:0, MtChimney_01:1, Route114_08:0, Route115_00:1.
+- 2026-12-17 afternoon (Brennan 11:37 follow-ups): underwater trench algae removed; Ever Grande's west mountain one
+  smooth slope (replaces his Change 12 q3 "B" steps, logged in the owner requirements); Ever Grande's waterfall foot
+  (sea rock spike, cliff-foot rocks); Route 124/126 cove corner smoothed. Still open: MeteorFalls_1F_1R_00:0,
+  MtChimney_01:1, Route114_08:0, Route115_00:1.
