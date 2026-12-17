@@ -2474,7 +2474,11 @@ void VoxelTree_EmitBorder(VoxelBuilder *builder, int x0, int y0, int x1, int y1)
                     /* (and no tree at all where the wood's floor climbs over three levels across the tree:
                      * a mountain's side - south of Route 113 the border's woods ran up onto the rock below Mt.
                      * Chimney, crowns hanging off the cliffs; the rock stands bare there) */
-                    if (!sFull && !steepSkip && !ledge && part >= 0 && part <= 4)
+                    /* (Project QA Change 13: not on a cell carried out from the map's edge - its ground is the map
+                     * edge cell's, not the wood's floor: Safari Zone NE's woods past the east edge) */
+                    if (VoxelMesh_BeltExtruded(x, y))
+                        steepSkip = false;
+                    else if (!sFull && !steepSkip && !ledge && part >= 0 && part <= 4)
                     {
                         const int span = part == 4 ? 1 : 2;
                         if (VoxelMesh_WoodFloorSpread(part == 4 ? x : ox, part == 4 ? y : oy, span, &spread)
@@ -2527,6 +2531,9 @@ void VoxelTree_EmitBorder(VoxelBuilder *builder, int x0, int y0, int x1, int y1)
                             seamRight = true;
                     }
                 }
+                if (getenv("WJPC_TREE_DUMP") != NULL)
+                    fprintf(stderr, "BELTDRAW %d %d part %d skip %d crown %d seam %d lift %.2f\n", x, y, part,
+                            (int)steepSkip, (int)crownWithTrunk, (int)seamRight, builder->lift);
                 if (!steepSkip && crownWithTrunk)
                 {
                     EmitCell(builder, NULL, art->secondaryTileset, x, y - 1, part - 2, metatileId - 8, false);

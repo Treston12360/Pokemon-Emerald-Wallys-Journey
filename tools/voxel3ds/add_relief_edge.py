@@ -89,7 +89,17 @@ def main():
             b[o:o + 18] = rec
             break
     else:
-        b[end:end] = rec
+        # (before the first fill of the same edge whose cells it overlaps: the first match wins, and a narrower fill
+        # added over a whole-edge one - Safari Zone NE's woods, Change 13 - must come before it)
+        at = end
+        for k in range(count):
+            o = i + 8 + 18 * k
+            l, e = struct.unpack_from('<HB', b, o)
+            f, la = struct.unpack_from('<hh', b, o + 4)
+            if l == lid and (e & 0x0F) == edge and (f < 0 or first < 0 or (f <= last and first <= la)):
+                at = o
+                break
+        b[at:at] = rec
         struct.pack_into('<H', b, i + 4, count + 1)
     # ranged fills first, those with a reach before them: the game takes the first fill of an edge that covers a cell
     # (voxel_relief.c)

@@ -641,3 +641,9 @@ Trees texture (pc_data/voxel/trees.rgba5551):
 - 2026-12-16 Route 119 north edge (layout 35; Change 12 Route119_00 box 2 "the river needs to continue north with
   the ridges alongside"): columns 12-18 extruded north from row 0 - 12-14 0x017 (the west ridge), 15 0x17c, 16-17
   0x206 (the river), 18 0x17a (the east bank): `add_relief_edge.py ... 35 N 0x206 16 16 --extrude` etc.
+- 2026-12-16 Safari Zone Northeast east edge (layout 394; Change 12 SafariZone_Northeast_03 box 0 "ground slope needs
+  trees down it"): beside the mountain (rows 0-20) the woods' column next to the map was right halves of trees whose
+  left halves are the map's rock - left out, their drawing flat on the bare slope. Rows 0-20 now extrude the map's
+  edge column with the woods' tiles in the other phase (left halves at column 40):
+  `add_relief_edge.py ... 394 E 0x1d4,0x1d5,0x1dc,0x1dd 0 20 --extrude` (placed before the whole-edge woods fill;
+  add_relief_edge.py now inserts a new fill before an overlapping one of the same edge).
