@@ -649,3 +649,8 @@ Trees texture (pc_data/voxel/trees.rgba5551):
   steps fall inside a tree and no ground strip shows between two rows of trees - NE_05 box 1; placed before the
   whole-edge woods fill;
   add_relief_edge.py now inserts a new fill before an overlapping one of the same edge).
+- 2026-12-17 every underwater map on the Underwater tileset (layouts 51 52 53 130 146 274 282 283 406 410 411 412;
+  Change 12 Underwater_Route125_02 box 0, Brennan: "this sloped darkness of rock needs to be the background throughout
+  all the underwater, make it go around the main rock"): past every edge the border's purple rock (0x213) is replaced
+  by the dark trench, 0x256 (Route 125's east trench): `add_relief_edge.py ... LID N|E|S|W 0x256` for each.
+  Not the Abandoned Ship's underwater rooms (InsideShip tileset).
