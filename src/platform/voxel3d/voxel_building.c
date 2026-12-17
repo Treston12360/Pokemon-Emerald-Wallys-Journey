@@ -304,7 +304,9 @@ static bool TakePage(unsigned i, const uint8_t *r)
     sPages[i].texHeight = (uint16_t)th;
     sPages[i].glow = (U16(r + 2) & 0x8000u) != 0;
     sPages[i].offset = U32(r + 4);
-    return w >= 8 && w <= 1024 && (w & (w - 1)) == 0 && h > 0 && h % 8 == 0 && th <= 1024;
+    /* (Project QA Change 13, NO LIMITS - owner rule 2026-11-13: a page up to 4096 rows, the 3DS's 1024 is no limit on
+     * PC - the Battle Frontier's west page grew past it with the Battle Pike's steps, splice_merge.py) */
+    return w >= 8 && w <= 1024 && (w & (w - 1)) == 0 && h > 0 && h % 8 == 0 && th <= 4096;
 }
 
 static bool TakeModel(unsigned i, const uint8_t *r)

@@ -606,3 +606,11 @@ Trees texture (pc_data/voxel/trees.rgba5551):
   new rows at the bottom of page 218 painted with the floor tile 0x308 (tools/voxel3ds/data/magma_floor_308.png):
   `paint_patch_floor.py IN OUT 337 16 16 tools/voxel3ds/data/magma_floor_308.png 0 2`, then the same with `337 14 16`.
   The generator's fix (the machines' pieces leaving no floor strips behind them) is still to be made there.
+- 2026-12-16 (Change 13, buildings, Change 12 BattleFrontier_OutsideWest_03 box 3 "needs to be 3D stairs"): the
+  Battle Pike's flight up into the mouth (drawing columns 31-48, rows 168-207) stood drawn on the head's nearly
+  upright front. In `battle_pike()` (tools/voxel3ds/battle_pike_spec.py, the generator's excerpt) ten steps 2 px
+  high and 2 deep stand on columns 32-48 (PlanPrisms, projected as drawn: identical from the game's view, real steps
+  from any other), and over those columns the head is cut down to the line through the steps' inner corners from
+  z 186 forward. PIKE_FLAT_STAIRS=1: as before. Built `gen_voxel_buildings.py --only battle_pike`, then
+  `splice_merge.py pc_data/voxel/buildings.bin X.bin OUT 265 40 17 --replace` (layout 265's page grows to 1240
+  rows: splice_merge.py and the engine's TakePage now take pages up to 4096 rows - the 3DS's 1024 is no PC limit).

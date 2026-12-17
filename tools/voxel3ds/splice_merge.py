@@ -101,7 +101,8 @@ def main():
             ow = nw
         add = (y1 - y0 + 7) // 8 * 8
         nh = oh + add
-        assert nh <= 1024, 'our page would be %d rows' % nh
+        # (the PC game takes pages up to 4096 rows - voxel_building.c TakePage; the 3DS's 1024 is no limit here)
+        assert nh <= 4096, 'our page would be %d rows' % nh
         glass = oglass or dglass
         dt, ot = donor['texels'][dpage], ours['texels'][page]
         tex = bytearray(ot[:2 * ow * oh]) + bytearray(2 * ow * add)
