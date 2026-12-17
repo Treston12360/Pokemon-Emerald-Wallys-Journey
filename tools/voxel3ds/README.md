@@ -645,5 +645,7 @@ Trees texture (pc_data/voxel/trees.rgba5551):
   trees down it"): beside the mountain (rows 0-20) the woods' column next to the map was right halves of trees whose
   left halves are the map's rock - left out, their drawing flat on the bare slope. Rows 0-20 now extrude the map's
   edge column with the woods' tiles in the other phase (left halves at column 40):
-  `add_relief_edge.py ... 394 E 0x1d4,0x1d5,0x1dc,0x1dd 0 20 --extrude` (placed before the whole-edge woods fill;
+  `add_relief_edge.py ... 394 E 0x1dc,0x1dd,0x1d4,0x1d5 0 20 --extrude` (rows shifted one too, so the mountain's
+  steps fall inside a tree and no ground strip shows between two rows of trees - NE_05 box 1; placed before the
+  whole-edge woods fill;
   add_relief_edge.py now inserts a new fill before an overlapping one of the same edge).
