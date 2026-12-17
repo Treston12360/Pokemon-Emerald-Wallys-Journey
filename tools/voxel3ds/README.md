@@ -668,3 +668,9 @@ Trees texture (pc_data/voxel/trees.rgba5551):
   1-55 re-laid as one smooth slope down to the map's west edge, `smooth_relief_region.py ... 9 0 3 1 55` (220 cells;
   the steps' 219 cut records lose their walls). smooth_relief_region.py now reads a cell with no relief of its own
   as flat on the base (the sea) instead of failing.
+- 2026-12-17 Ever Grande City (layout 9) at the waterfall's right foot (Brennan 12:xx: "The rock in the water has a
+  spike off of it on the bottom right of it. And then the rocks in the top part of the circle is deformed"): the
+  cliff-foot rock cells smoothed, `smooth_relief_region.py ... 9 27 30 68 69` and `... 9 29 30 70 70` (not the sea
+  cells under the rock in the water - smoothing those lifted them and its skirts made a striped line); the rock
+  below it (27..29,72) gets its north edge sloped into the sea (lattice row 0 at -176, row 1 half way) instead of a
+  16 px wall that the rock-in-the-water's skirt met as a thin spike.
