@@ -638,3 +638,6 @@ Trees texture (pc_data/voxel/trees.rgba5551):
   tree pushed south): rows 110-119 are extruded with `--inset 1` (column 0 is where the map's relief closes the
   river's end): 110 0x017, 111 0x079 (the north bank's face), 112-113 0x206 (the river), 114 0x207 (its south bank),
   115-119 0x0c7 (the woods: drawn on their trees' ground, the 3D trees on it).
+- 2026-12-16 Route 119 north edge (layout 35; Change 12 Route119_00 box 2 "the river needs to continue north with
+  the ridges alongside"): columns 12-18 extruded north from row 0 - 12-14 0x017 (the west ridge), 15 0x17c, 16-17
+  0x206 (the river), 18 0x17a (the east bank): `add_relief_edge.py ... 35 N 0x206 16 16 --extrude` etc.
