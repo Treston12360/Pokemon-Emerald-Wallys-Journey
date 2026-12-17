@@ -2989,3 +2989,4 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   removed" (the dark trench round the dive areas: no algae on it).
 
 - Mt. Chimney (Brennan 2026-12-17 16:24): it must read as a mountain - the lava pool is the top, the land round it lowest at the outer sides and stepping UP to the summit (ledges like the stepped rock east of the path); the rock north of the lava raised so there is no angled part; the lava must not be darkened by shadows. Engine: BeltField summit flank (WJPC_SUMMIT_FALL_OFF=1 off), lava unshaded (WJPC_LAVA_SHADOWS=1 off).
+- Mt. Chimney (Brennan 2026-12-17 16:35/16:36): the rock pieces standing in the lava must not be red (rock colour); no thin black lines along the steps or dark wedges at their ends. Engine (voxel_gl.c): lava-cell faces that are not level take the rock's colour; slanted back faces baked black keep most of the floor's light (WJPC_SLOPE_DARK=1 off).

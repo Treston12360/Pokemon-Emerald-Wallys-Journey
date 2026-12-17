@@ -312,6 +312,7 @@ static const char *sFragmentSrc =
     "uniform float wallFloorNy;\n"
     "uniform float lavaGain;\n"
     "uniform float lavaUnshaded;\n"
+    "uniform float slopeLit;\n"
     "varying float vSlosh;\n" // (Change 11: a wall gets at least this much of flat ground's light there - WJPC_WALL_FLOOR)
     "uniform vec3 sh[9];\n"      // sky light cubemap irradiance / pi, order-2 SH, our axes (x east, y up, z south)
     "uniform float saturation;\n"
@@ -412,13 +413,26 @@ static const char *sFragmentSrc =
     // #29: a cave's models lit as the floor round them - no sun in a cave; by their facing, their sides turned
     // from it took only the blue sky light and came out grey-green against the warm floor
     "    if (flatLight > 0.5 || vFlat > 0.5) n = vec3(0.0, 1.0, 0.0);\n"
+    // (Brennan 2026-12-17 16:35, Mt. Chimney: "the rock should not be red" - the rock corners standing up round the
+    // pool are drawn from the lava tiles' pixels, the lava's red on them: on a lava cell's faces that are not level, the
+    // lava-coloured pixels take the mountain rock's colour at their own brightness. WJPC_LAVA_SHADOWS=1: as before.)
+    "    if (vLava > 0.5 && lavaUnshaded > 0.5 && n.y < 0.9) c.rgb = mix(c.rgb, vec3(c.r) * vec3(0.95, 0.38, 0.42), LavaMask(c.rgb));\n"
     "    vec3 albedo = toLinear(c.rgb);\n"
     "    float cl = clouds(vWorld);\n"
     // Project QA Change 13 (Brennan 2026-12-17 16:24, Mt. Chimney: "the lava shadow still needs fixed"): molten rock
     // gives off its own light - the rim's baked shadow and the clouds' shadows darkened half the pool to a flat dull red.
     // A lava surface (vLava) takes the full sun, no shadow. WJPC_LAVA_SHADOWS=1: as before.
-    "    float shv = vLava > 0.5 && lavaUnshaded > 0.5 ? 1.0 : vShade;\n"
-    "    if (vLava > 0.5 && lavaUnshaded > 0.5) cl = 1.0;\n"
+    // (16:35: "the rock should not be red" - only the molten surface itself: level faces, lava-coloured pixels; the
+    // rock pieces standing in the pool keep their shading)
+    "    float lu = vLava > 0.5 && lavaUnshaded > 0.5 && n.y > 0.9 ? LavaMask(c.rgb) : 0.0;\n"
+    "    float shv = mix(vShade, 1.0, lu);\n"
+    "    cl = mix(cl, 1.0, lu);\n"
+    // Project QA Change 13 (Brennan 2026-12-17 16:36, Mt. Chimney: red boxes on the thin black lines along the steps and
+    // the dark wedges at their ends): a step's slanted back face (half a cell, 45 degrees, turned from the sun) bakes a
+    // shade of 0 - seen from above it is a black line along every ledge. A face that slopes no steeper than ~50 degrees
+    // is ground, not wall: baked black (turned from the sun), it keeps most of a level floor's light - the ground's
+    // own cast shadows (trees, rocks: a shade over 0) stay. WJPC_SLOPE_DARK=1: as before.
+    "    if (slopeLit > 0.5 && n.y < 0.95 && vShade < 0.1) shv = max(shv, 0.8 * smoothstep(0.6, 0.72, n.y));\n"
     "    vec3 light = sunLight * max(dot(n, sunDir), 0.0) * shv * cl + skyTint * max(skyIrr(n), 0.0);\n"
     // Project QA (Change 9: Ever Grande's west cliff "discolored", Route 128's dark wall, Mauville's "black triangle"):
     // a face turned from the sun had the sky's blue alone - warm rock read near black. It keeps at least wallFloor of
@@ -507,6 +521,7 @@ static void GammaLightUniforms(void)
                       : getenv("WJPC_LAVA_MOLTEN") != NULL ? 0.3f : 0.0f;   /* 12-14 20:36: he did not like it - off) */
         wj_glUniform1f(wj_glGetUniformLocation(sProgram, "lavaGain"), sLavaGain);
         wj_glUniform1f(wj_glGetUniformLocation(sProgram, "lavaUnshaded"), getenv("WJPC_LAVA_SHADOWS") == NULL ? 1.0f : 0.0f);
+        wj_glUniform1f(wj_glGetUniformLocation(sProgram, "slopeLit"), getenv("WJPC_SLOPE_DARK") == NULL ? 1.0f : 0.0f);
     }
     wj_glUniform3fv(sUniSh, 9, &sGammaSh[0][0]);
     wj_glUniform1f(sUniSat, 1.25f); /* camera colour saturation */
