@@ -184,3 +184,4 @@ Status: 207 fixed / 17 question / 293 open. Review page not made yet (his rule: 
 - BattleFrontier_BattleTowerMultiBattleRoom_00:0 fixed (95da49a7cd still people's own feet; engine c13_142). 19 open.
 - Route114_01:1, Route113_03:3, Route113_03:4 fixed (own-wood tree halves at one level; engine c13_143). 16 open.
 - BattleFrontier_OutsideWest_03:3 fixed (f6bf858f8c Pike steps; engine c13_144 pages to 4096 rows). Route119_16:0 note updated (river off the west edge). 15 open.
+- SkyPillar_Top_00:0 fixed (d4fe899c97 relief for the clean top 438 + pixel space; engine c13_145). Notes updated for Route104_06:0 and Route114_08:0. 14 open.

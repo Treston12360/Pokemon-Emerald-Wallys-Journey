@@ -6805,7 +6805,8 @@
 ],
 "note": "the wall and stairs and entrance doesn't look 3D, the background looks sick but needs to be at whatever bit the pixels are in the game to look more correct with the surrounding",
 "cat": "stairs",
-"status": "open"
+"status": "fixed",
+"item": "skypillar_top"
 },
 {
 "stop": "SlateportCity_00",
