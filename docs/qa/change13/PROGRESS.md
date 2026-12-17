@@ -192,3 +192,7 @@ Status: 207 fixed / 17 question / 293 open. Review page not made yet (his rule: 
 - 2026-12-16 late: also fixed with the extrude fills: Route119_00:2 (river north), SafariZone_Northeast_03:0 and
   _05:1 (woods down the mountain). 8 open: EverGrandeCity_08:0, MeteorFalls_1F_1R_00:0, MtChimney_01:1,
   Route114_08:0, Route115_00:1, Route124_15:0, Route127_00:0, Underwater_Route125_02:0 (notes in open_notes.json).
+- 2026-12-17: Brennan's follow-ups (trees past the edge need shadows / no 2D trees) fixed: tree squares on extruded
+  cells. Also fixed: Underwater_Route125_02:0 (dark trench round every underwater map), Route124_15:0 and
+  Route127_00:0 (seam fill under the other map's ground; Route 126's corner cell), EverGrandeCity_08:0 (smoothed
+  cliff). Regression RK (c13_162) clean. 4 open: MeteorFalls_1F_1R_00:0, MtChimney_01:1, Route114_08:0, Route115_00:1.

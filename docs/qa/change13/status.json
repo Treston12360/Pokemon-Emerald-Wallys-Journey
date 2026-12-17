@@ -2439,7 +2439,8 @@
 ],
 "note": "Jagged edges and missing rock",
 "cat": "edge",
-"status": "open"
+"status": "fixed",
+"item": "evergrande_cliff"
 },
 {
 "stop": "FallarborTown_00",
@@ -5946,7 +5947,8 @@
 ],
 "note": "weird box here",
 "cat": "other",
-"status": "open"
+"status": "fixed",
+"item": "route124_seam"
 },
 {
 "stop": "Route124_15",
@@ -6015,7 +6017,8 @@
 ],
 "note": "weird edge here",
 "cat": "edge",
-"status": "open"
+"status": "fixed",
+"item": "route127_corner"
 },
 {
 "stop": "Route127_02",
@@ -7035,7 +7038,8 @@
 ],
 "note": "this sloped darkness of rock needs to be the background throughout all the underwater make it go around the main rock formations like an underground mountain, remove the floating algae",
 "cat": "water",
-"status": "open"
+"status": "fixed",
+"item": "underwater_trench"
 },
 {
 "stop": "VerdanturfTown_00",
