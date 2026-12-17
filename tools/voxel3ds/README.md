@@ -684,3 +684,7 @@ Trees texture (pc_data/voxel/trees.rgba5551):
 - 2026-12-17 Meteor Falls 1F 1R (layout 125) ledge corner (18,17), Brennan's pick "B: flat like the ledge" (the dark
   wedge): `set_relief_cell.py ... 125 18,17` all 16; its cut record's sides byte cleared (its north side's corner
   stood up past the ledge's edge as a dark speck).
+- 2026-12-17 Mt Chimney (layout 136) cell 15,6 beside Team Magma's machine (Change 12 MtChimney_01 box 1 "height on rock
+  is not good"): its cut record's shape (variant 0x6e) and west side drew a face foreshortened across four levels -
+  a thin blue-gray striped slab. Its cut variant dropped (0xFFFF, byte 12 255), sides cleared, and its north edge
+  sloped down to the floor north of it (lattice row 0 at 112, row 1 half way) instead of a 64 px wall there.
