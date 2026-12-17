@@ -5206,12 +5206,12 @@ void Voxel3D_SetDrawSpan(unsigned frames)
  * far away. WJPC_SKY_PILLAR_CLOUDS=1: the clouds and the sky colour, as before.
  */
 static GLuint sSpaceProg, sSpaceVbo;
-static GLint sSpaceRes, sSpacePan, sSpaceLin;
+static GLint sSpaceRes, sSpacePan, sSpaceLin, sSpacePx;
 
 static const char *sSpaceFs =
     "#version 120\n"
     "uniform vec2 res;\n"
-    "uniform float pan, lin;\n"
+    "uniform float pan, lin, px;\n"
     "float h(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }\n"
     "float n(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);\n"
     "  return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); }\n"
@@ -5226,7 +5226,9 @@ static const char *sSpaceFs =
     "  float r = length(d) / sz; float arm = 0.5 + 0.5 * sin(atan(d.y, d.x) * 2.0 + r * 9.0);\n"
     "  return col * (exp(-r * r * 9.0) * 1.6 + exp(-r * 3.0) * 0.35 * arm); }\n"
     "void main() {\n"
-    "  vec2 p = gl_FragCoord.xy / res.y * 600.0; p.x += pan;\n"
+    "  vec2 fc = px > 0.0 ? (floor(gl_FragCoord.xy / px) + 0.5) * px : gl_FragCoord.xy;\n"
+    "  float big = px > 0.0 ? 2.2 : 1.0;\n"
+    "  vec2 p = fc / res.y * 600.0; p.x += pan;\n"
     "  vec2 q = p / 600.0;\n"
     "  vec3 col = vec3(0.004, 0.005, 0.012);\n"
     "  float neb1 = fbm(q * 2.2 + vec2(3.0, 1.0)); float neb2 = fbm(q * 3.1 + vec2(-5.0, 7.0));\n"
@@ -5237,13 +5239,14 @@ static const char *sSpaceFs =
     "  col += vec3(0.20, 0.20, 0.26) * band * (0.35 + 0.65 * fbm(q * 9.0)) * 0.55;\n"
     "  col += galaxy(q, vec2(0.45, 0.78), 0.5, 0.09, vec3(0.75, 0.65, 1.0));\n"
     "  col += galaxy(q, vec2(1.55, 0.30), -0.8, 0.06, vec3(1.0, 0.75, 0.60));\n"
-    "  float s1 = stars(p, 7.0, 0.20 + band * 0.25, 0.9);\n"
-    "  float s2 = stars(p + 101.0, 23.0, 0.16, 1.6);\n"
+    "  float s1 = stars(p, 7.0, 0.20 + band * 0.25, 0.9 * big);\n"
+    "  float s2 = stars(p + 101.0, 23.0, 0.16, 1.6 * big);\n"
     "  float s3 = stars(p + 57.0, 61.0, 0.18, 2.6);\n"
     "  float glow = 0.0; { vec2 c = floor((p + 57.0) / 61.0); if (h(c) < 0.06) { vec2 o = vec2(h(c + 3.1), h(c + 7.7)) - 0.5;\n"
     "    float d = length(((fract((p + 57.0) / 61.0) - 0.5) - o * 0.7) * 61.0); glow = exp(-d * 0.35) * 0.6; } }\n"
     "  vec3 tint = mix(vec3(0.75, 0.85, 1.0), vec3(1.0, 0.85, 0.7), h(floor(p / 23.0)));\n"
     "  col += tint * (s1 * 0.55 + s2 * 0.9 + s3 * 1.3 + glow);\n"
+    "  if (px > 0.0) col = floor(col * 31.0 + 0.5) / 31.0;\n"
     "  col = lin > 0.0 ? col * col / lin * 1.6 : col;\n"
     "  gl_FragColor = vec4(col, 1.0);\n"
     "}\n";
@@ -5340,6 +5343,7 @@ static void DrawSpace(int w, int h, float yaw)
         sSpaceRes = wj_glGetUniformLocation(sSpaceProg, "res");
         sSpacePan = wj_glGetUniformLocation(sSpaceProg, "pan");
         sSpaceLin = wj_glGetUniformLocation(sSpaceProg, "lin");
+        sSpacePx = wj_glGetUniformLocation(sSpaceProg, "px");
         wj_glGenBuffers(1, &sSpaceVbo);
         wj_glBindBuffer(GL_ARRAY_BUFFER, sSpaceVbo);
         wj_glBufferData(GL_ARRAY_BUFFER, sizeof(quad), quad, GL_STATIC_DRAW);
@@ -5350,6 +5354,16 @@ static void DrawSpace(int w, int h, float yaw)
     wj_glUniform2f(sSpaceRes, (float)w, (float)h);
     wj_glUniform1f(sSpacePan, yaw * 600.0f / 3.14159f);
     wj_glUniform1f(sSpaceLin, gVoxelGammaLight ? sExposure : 0.0f);
+    /* Project QA Change 13 (Brennan, Change 12 SkyPillar_Top_00: "the background looks sick but needs to be at whatever
+     * bit the pixels are in the game to look more correct with the surrounding"): the space drawn in the game's own
+     * pixels - blocks of a GBA pixel (the screen's height over 160 rows), its colours in the GBA's 32 steps a channel,
+     * the small stars at least a block. WJPC_SPACE_SMOOTH=1: drawn smooth, as Change 11. */
+    {
+        static int sSmooth = -1;
+        if (sSmooth < 0)
+            sSmooth = getenv("WJPC_SPACE_SMOOTH") != NULL;
+        wj_glUniform1f(sSpacePx, sSmooth ? 0.0f : (float)h / 160.0f);
+    }
     wj_glBindBuffer(GL_ARRAY_BUFFER, sSpaceVbo);
     wj_glDisableVertexAttribArray(1);
     wj_glDisableVertexAttribArray(2);

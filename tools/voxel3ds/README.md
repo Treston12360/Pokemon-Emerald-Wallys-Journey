@@ -614,3 +614,8 @@ Trees texture (pc_data/voxel/trees.rgba5551):
   z 186 forward. PIKE_FLAT_STAIRS=1: as before. Built `gen_voxel_buildings.py --only battle_pike`, then
   `splice_merge.py pc_data/voxel/buildings.bin X.bin OUT 265 40 17 --replace` (layout 265's page grows to 1240
   rows: splice_merge.py and the engine's TakePage now take pages up to 4096 rows - the 3DS's 1024 is no PC limit).
+- 2026-12-16 Sky Pillar top (relief layout 438, LAYOUT_SKY_PILLAR_TOP_CLEAN - the top after Rayquaza's visit, which
+  Brennan's save shows; Change 12 SkyPillar_Top_00 "the wall and stairs and entrance doesn't look 3D"): it had no
+  relief at all, its wall across the middle and the pillar's outer wall flat on the floor. It takes the relief of
+  LAYOUT_SKY_PILLAR_TOP (331, the same map with the floor's cracks): `copy_relief_layout.py relief.bin OUT 331 438`
+  (new tool: the records renumbered and spliced with splice_relief.py).
