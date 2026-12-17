@@ -9138,6 +9138,30 @@ bool VoxelMesh_BeltExtruded(int x, int y)
     return BeltExtruded(x, y);
 }
 
+/* The heights and depths (sixteenths, over the ring's base) an extruded belt cell is drawn with - its map edge cell's
+ * outer column (or row) repeated across, as VoxelMesh_EmitBorder draws it. For the squares of the trees on it. */
+bool VoxelMesh_ExtrudedLattice(int x, int y, int16_t *g2, int16_t *s2)
+{
+    const int n = VOXEL_RELIEF_SIDE - 1;
+    const VoxelMapInstance *ring;
+    VoxelEdgeFill fill;
+    const int16_t *eg, *es;
+    int keep;
+    bool side;
+
+    if (!BeltExtruded(x, y) || (ring = VoxelWorld_BeltRing(x, y)) == NULL || !VoxelRelief_EdgeFillAt(ring, x, y, &fill)
+     || !ExtrudeSource(ring, x, y, &fill, &eg, &es, &keep, &side))
+        return false;
+    for (int r = 0; r <= n; ++r)
+        for (int c = 0; c <= n; ++c)
+        {
+            int k = side ? r * VOXEL_RELIEF_SIDE + keep : keep * VOXEL_RELIEF_SIDE + c;
+            g2[r * VOXEL_RELIEF_SIDE + c] = eg[k];
+            s2[r * VOXEL_RELIEF_SIDE + c] = es[k];
+        }
+    return true;
+}
+
 static void BeltFlatSteps(VoxelBuilder *builder, int x, int y, float level, float shift,
                           float u0, float v0, float u1, float v1)
 {

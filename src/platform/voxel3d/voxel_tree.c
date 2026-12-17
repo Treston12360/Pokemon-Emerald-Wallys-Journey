@@ -584,8 +584,38 @@ static void EmitGround(VoxelBuilder *builder, const VoxelMapInstance *inst, int 
     /* Project QA Change 13: a cell carried out from the map's edge lays its own ground (the map's edge cell's, as the
      * map's own trees stand on theirs) - a square of the wood's floor over it stood down the rock face past Route
      * 104's west edge, its skirt hanging as dark arches */
+    /* (Brennan 2026-12-17 08:03, Route 119's river and Route 104: "Trees need shadows underneath it", "There are
+     * still 2D trees on the ground"): without its square the tree had no trunk or shadow ring. Its square is laid
+     * flat at the tree's own level (the extruded cell's, VoxelMesh_BorderLevel), with no skirt. */
     if (inst == NULL && VoxelMesh_BeltExtruded(x, y))
+    {
+        int16_t g[VOXEL_RELIEF_SIDE * VOXEL_RELIEF_SIDE], sd[VOXEL_RELIEF_SIDE * VOXEL_RELIEF_SIDE];
+        const int n = VOXEL_RELIEF_SIDE - 1;
+        /* (its corners on the cell's own ground - where the mountain ramps under it a flat square stood out as a
+         * panel between the rows of trees, Safari Zone NE) */
+        if (getenv("WJPC_EXTRUDE_NO_SQUARES") == NULL && VoxelMesh_ExtrudedLattice(x, y, g, sd))
+        {
+            static const int kCorner[4] = { 0, VOXEL_RELIEF_SIDE - 1, (VOXEL_RELIEF_SIDE - 1) * VOXEL_RELIEF_SIDE,
+                                            VOXEL_RELIEF_SIDE * VOXEL_RELIEF_SIDE - 1 };
+            VoxelVertex v[4];
+            for (int q = 0; q < 4; q++)
+            {
+                int k = kCorner[q];
+                v[q] = (VoxelVertex){ (float)x + (float)(q & 1), g[k] / 16.0f - builder->lift + sGroundRaise,
+                                      (float)y + (float)(q >> 1) + sd[k] / 16.0f - builder->shift,
+                                      (q & 1) ? u1 : u0, (q >> 1) ? v1 : v0, 1.0f };
+            }
+            float lo = v[0].y, hi = v[0].y;
+            for (int q = 1; q < 4; q++)
+                lo = v[q].y < lo ? v[q].y : lo, hi = v[q].y > hi ? v[q].y : hi;
+            (void)n;
+            /* (not on a steep cell - over half a level across it, as the wood's squares: stretched there it showed as
+             * striped slivers beside the crowns; the trunk is behind the crown anyway) */
+            if (hi - lo <= 0.5f)
+                VoxelBuilder_Quad(builder, &v[0], &v[1], &v[3], &v[2]);
+        }
         return;
+    }
     if (inst == NULL && getenv("WJPC_BELT_SQUARE_FLAT") == NULL && VoxelTree_PartAt(x, y) >= 0)
     {   /* (a wood's tree; not a lone ledge tree, whose ground is not the wood's floor - Lavaridge's terraces) */
         float hc[4], hs;
