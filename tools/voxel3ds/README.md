@@ -663,3 +663,8 @@ Trees texture (pc_data/voxel/trees.rgba5551):
   px over its neighbours, row 63 tilted sideways), each with its own dark cut walls. Re-laid as one smooth surface:
   `smooth_relief_region.py ... 9 27 29 61 67` (21 cells, 19 cut records' walls dropped). Rows 68-69 too (tried)
   half-buried the flower patch at the foot.
+- 2026-12-17 Ever Grande City (layout 9) west side, Brennan 11:37: "left side mountain needs to be sloped not blocked
+  ... match how the front left is sloping downwards" (replaces his Change 12 q3 "B" rough steps): columns 0-3, rows
+  1-55 re-laid as one smooth slope down to the map's west edge, `smooth_relief_region.py ... 9 0 3 1 55` (220 cells;
+  the steps' 219 cut records lose their walls). smooth_relief_region.py now reads a cell with no relief of its own
+  as flat on the base (the sea) instead of failing.

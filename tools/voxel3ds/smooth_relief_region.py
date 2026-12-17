@@ -39,6 +39,8 @@ def main():
     at = {(b[off + k * 27], b[off + k * 27 + 1]): off + k * 27 + 2 for k in range(cells)}
 
     def sample(x, y, r, c):
+        if (x, y) not in at:   # (a cell with no relief of its own is flat on the base - the sea; Change 13)
+            return 0
         return struct.unpack_from('b', b, at[(x, y)] + r * S + c)[0] * unit
 
     # lattice point (X, Y) = (4x + c, 4y + r)

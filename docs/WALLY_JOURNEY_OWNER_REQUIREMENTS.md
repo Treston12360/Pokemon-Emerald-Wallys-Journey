@@ -2982,3 +2982,8 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   say i am awake. REMEMBER DONT create a review until ALL FIXES are completed with a before/after photo of it ... do
   not leave any fixes behind, fix all." So: the next review page (Project QA - Change 13) only once every item is done,
   each with its before/after; questions sit under the picture they belong to.
+- Brennan 2026-12-17 11:37 (Project QA Change 13, Ever Grande City after picture): "Ever grande city left side mountain
+  needs to be sloped not blocked like how you have it now it should match how the front left is sloping downwards."
+  This replaces his earlier pick (Change 12 q3 "B", the west cliff in rough steps - evergrande_west_steps.py): the
+  west side is one smooth slope down to the sea, as the front-left (south-west) is. Same message: "This algae needs
+  removed" (the dark trench round the dive areas: no algae on it).
