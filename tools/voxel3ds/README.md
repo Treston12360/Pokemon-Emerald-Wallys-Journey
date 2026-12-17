@@ -658,3 +658,8 @@ Trees texture (pc_data/voxel/trees.rgba5551):
   north-east corner sloped 48 -> 32 px east while the cell south of it stood at 48, a triangle hole between them
   showed Route 124 through it as a dark notch. Set flat at 48 like the rock's other row-0 cells:
   `set_relief_cell.py ... 42 79,0 48,48,...` (25 x 48).
+- 2026-12-17 Ever Grande City (layout 9) beside the waterfall (Change 12 EverGrandeCity_08 box 0 "Jagged edges and
+  missing rock"): the cliff cells at columns 27-29, rows 61-67 had heights that did not follow one slope (column 28 32
+  px over its neighbours, row 63 tilted sideways), each with its own dark cut walls. Re-laid as one smooth surface:
+  `smooth_relief_region.py ... 9 27 29 61 67` (21 cells, 19 cut records' walls dropped). Rows 68-69 too (tried)
+  half-buried the flower patch at the foot.
