@@ -3989,7 +3989,8 @@
 ],
 "note": "This needs fixed. Try continuing the rock from the east moving to the west.",
 "cat": "other",
-"status": "open"
+"status": "fixed",
+"item": "route104_rock"
 },
 {
 "stop": "Route104_08",
@@ -5483,7 +5484,8 @@
 ],
 "note": "trees height wrong and cut off",
 "cat": "cuttree",
-"status": "open"
+"status": "fixed",
+"item": "route119_river"
 },
 {
 "stop": "Route119_19",
@@ -6568,7 +6570,8 @@
 ],
 "note": "needs fixed",
 "cat": "other",
-"status": "open"
+"status": "fixed",
+"item": "safari_sw_cliff"
 },
 {
 "stop": "SafariZone_Southwest_00",
