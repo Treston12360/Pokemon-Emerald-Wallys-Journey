@@ -674,3 +674,6 @@ Trees texture (pc_data/voxel/trees.rgba5551):
   cells under the rock in the water - smoothing those lifted them and its skirts made a striped line); the rock
   below it (27..29,72) gets its north edge sloped into the sea (lattice row 0 at -176, row 1 half way) instead of a
   16 px wall that the rock-in-the-water's skirt met as a thin spike.
+- 2026-12-17 Route 126 (layout 42) west of Route 124's cove (Brennan, Route124_15 after picture, circled: the rock at
+  the cove's west corner stepped into the sea as a sawtooth): `smooth_relief_region.py ... 42 6 8 1 4` (the ridge and
+  shore cells east of it, rows 1-4; row 0 left - smoothing it opened water panels; columns 7-8 only left the steps).
