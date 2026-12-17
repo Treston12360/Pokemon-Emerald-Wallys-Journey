@@ -178,6 +178,45 @@ static int FindIn(const ReliefLayout *l, int x, int y)
 }
 
 /*
+ * Project QA Change 13 (Brennan, Change 12 Route114_08 box 0 "weird spike"; 2026-12-17 "Keep trying"): a point stands
+ * as far south as it is high, so where low ground meets the foot of a higher ledge just south of it (Route 114's rock
+ * steps at a ledge's back), the ledge's north edge stood further south than the low ground's south edge, and the
+ * space between was filled by a slanted sheet - a wedge. There the low cell's south edge points stand as far south
+ * as the ledge's north edge (their depth, not their height): the low ground runs on under the ledge's front. Only
+ * the layouts listed (Route 114, layout 30). WJPC_UNDER_LEDGES_OFF=1: none.
+ */
+static const uint16_t sUnderLedgeLayouts[] = { 30 /* LAYOUT_ROUTE114 */ };
+
+static void UnderLedges(ReliefLayout *l)
+{
+    const unsigned n = VOXEL_RELIEF_SIDE, last = (VOXEL_RELIEF_SIDE - 1) * VOXEL_RELIEF_SIDE;
+    bool listed = false;
+    int16_t *depths;
+
+    for (unsigned i = 0; i < sizeof(sUnderLedgeLayouts) / sizeof(sUnderLedgeLayouts[0]); ++i)
+        listed = listed || sUnderLedgeLayouts[i] == l->layoutId;
+    if (!listed || getenv("WJPC_UNDER_LEDGES_OFF") != NULL)
+        return;
+    for (unsigned k = 0; k < l->count; ++k)
+    {
+        const uint8_t *c = l->cells + (unsigned)k * l->stride;
+        int south = FindIn(l, c[0], c[1] + 1);
+        if (south < 0)
+            continue;
+        for (unsigned col = 0; col < n; ++col)
+        {
+            int16_t low = l->heights[k * GRID + last + col], high = l->heights[(unsigned)south * GRID + col];
+            if (high < low + 8)
+                continue;
+            if ((depths = DepthsOf(l)) == NULL)
+                return;
+            if (depths[k * GRID + last + col] < high)
+                depths[k * GRID + last + col] = high;
+        }
+    }
+}
+
+/*
  * POL-47 (Brennan 2026-11-19 01:52, Routes 115 and 116: "every staircase is pasted flat onto a 90-degree vertical
  * cliff wall ... update our global terrain/metatile mesher so that every stair metatile across the entire region is
  * built as a true 3D sloped staircase"): stairs found, not listed. A stair cell is one the player walks on (collision
@@ -1048,6 +1087,7 @@ bool VoxelRelief_Init(void)
                     : (int16_t)((int8_t)l->cells[k * CELL_BYTES + 2 + g] * (int)unit);
         if (!StairFlights(l))
             goto fail;
+        UnderLedges(l);
     }
     fclose(file);
     /* each map's commonest cliff wall (VoxelRelief_FaceTile): its cut cells
