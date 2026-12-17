@@ -654,3 +654,7 @@ Trees texture (pc_data/voxel/trees.rgba5551):
   all the underwater, make it go around the main rock"): past every edge the border's purple rock (0x213) is replaced
   by the dark trench, 0x256 (Route 125's east trench): `add_relief_edge.py ... LID N|E|S|W 0x256` for each.
   Not the Abandoned Ship's underwater rooms (InsideShip tileset).
+- 2026-12-17 Route 126 (layout 42) cell 79,0 (Change 12 Route127_00 box 0 "weird edge here"): the raised rock's
+  north-east corner sloped 48 -> 32 px east while the cell south of it stood at 48, a triangle hole between them
+  showed Route 124 through it as a dark notch. Set flat at 48 like the rock's other row-0 cells:
+  `set_relief_cell.py ... 42 79,0 48,48,...` (25 x 48).

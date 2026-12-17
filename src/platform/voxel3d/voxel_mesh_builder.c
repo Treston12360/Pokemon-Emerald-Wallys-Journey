@@ -5482,13 +5482,21 @@ static void EmitSeamSkirt(VoxelBuilder *b, const VoxelMapInstance *inst, int x, 
                         float da = zB[k] - zA[k], db = zB[k + 1] - zA[k + 1];
                         float va = v0 + (v1 - v0) * fminf(da, 1.0f), vb = v0 + (v1 - v0) * fminf(db, 1.0f);
 
+                        /* (Project QA Change 13, Change 12 Route124_15 box 0 "weird box here": in those rows the other
+                         * map draws its own ground too where it is low - Route 126's sea beside its rock, at Route
+                         * 124's foot's height - and the two flickered as a striped square. The fill lies 1/64 level
+                         * under: theirs shows where they have ground, ours fills the rest. WJPC_SEAM_FILL_LEVEL=1: as
+                         * before.) */
+                        static float sSink = -1.0f;
+                        if (sSink < 0.0f)
+                            sSink = getenv("WJPC_SEAM_FILL_LEVEL") != NULL ? 0.0f : getenv("WJPC_SEAM_FILL_SINK") ? (float)atof(getenv("WJPC_SEAM_FILL_SINK")) : 1.0f / 256.0f;
                         if (hB[k] <= hA[k] + 1.0f || hB[k + 1] <= hA[k + 1] + 1.0f || (da <= 0.02f && db <= 0.02f))
                             continue;
                         VoxelBuilder_Quad(b,
-                            &(VoxelVertex){xa, hA[k] / 16.0f,     zA[k],     ua, v0, SHADE_TOP},
-                            &(VoxelVertex){xb, hA[k + 1] / 16.0f, zA[k + 1], ub, v0, SHADE_TOP},
-                            &(VoxelVertex){xb, hA[k + 1] / 16.0f, zB[k + 1], ub, vb, SHADE_TOP},
-                            &(VoxelVertex){xa, hA[k] / 16.0f,     zB[k],     ua, va, SHADE_TOP});
+                            &(VoxelVertex){xa, hA[k] / 16.0f - sSink,     zA[k],     ua, v0, SHADE_TOP},
+                            &(VoxelVertex){xb, hA[k + 1] / 16.0f - sSink, zA[k + 1], ub, v0, SHADE_TOP},
+                            &(VoxelVertex){xb, hA[k + 1] / 16.0f - sSink, zB[k + 1], ub, vb, SHADE_TOP},
+                            &(VoxelVertex){xa, hA[k] / 16.0f - sSink,     zB[k],     ua, va, SHADE_TOP});
                     }
                 }
             }
