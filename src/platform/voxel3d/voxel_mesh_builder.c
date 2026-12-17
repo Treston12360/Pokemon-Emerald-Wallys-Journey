@@ -330,6 +330,8 @@ int VoxelMesh_SeaStripTwin(const VoxelMapInstance *inst, int metatile)
 }
 
 static bool BeltExtruded(int x, int y);
+static bool ExtrudeSource(const VoxelMapInstance *ring, int x, int y, const VoxelEdgeFill *fill,
+                          const int16_t **g, const int16_t **s, int *keep, bool *side);
 int VoxelMesh_ShoreArt(int x, int y, int metatile)
 {
     static int sOff = -1;
@@ -8434,17 +8436,16 @@ bool VoxelMesh_BorderLevel(int x, int y, float *level, float *shift)
      * 104's row of tree bottoms west of the map hung down the rock face as dark arches) */
     if (BeltExtruded(x, y))
     {
-        int lx = x - ring->originX, ly = y - ring->originY;
-        int cx = lx < 0 ? 0 : lx >= ring->width ? ring->width - 1 : lx;
-        int cy = ly < 0 ? 0 : ly >= ring->height ? ring->height - 1 : ly;
-        const int16_t *eg = VoxelRelief_Cell(ring, ring->originX + cx, ring->originY + cy);
-        const int16_t *es = VoxelRelief_Depth(ring, ring->originX + cx, ring->originY + cy);
+        VoxelEdgeFill xf;
+        const int16_t *eg, *es;
+        int keep;
+        bool side;
         const int n = VOXEL_RELIEF_SIDE - 1, mid = n / 2;
-        const bool side = lx < 0 || lx >= ring->width;
-        int k = side ? mid * VOXEL_RELIEF_SIDE + (lx < 0 ? 0 : n) : (ly < 0 ? 0 : n) * VOXEL_RELIEF_SIDE + mid;
 
-        if (eg != NULL && es != NULL)
+        if (VoxelRelief_EdgeFillAt(ring, x, y, &xf) && ExtrudeSource(ring, x, y, &xf, &eg, &es, &keep, &side))
         {
+            int k = side ? mid * VOXEL_RELIEF_SIDE + keep : keep * VOXEL_RELIEF_SIDE + mid;
+            (void)n;
             *level = eg[k] / 16.0f;
             *shift = es[k] / 16.0f;
             return true;
@@ -9083,6 +9084,32 @@ static void BeltStepFaces(VoxelBuilder *builder, int x, int y, int d, int nx, in
  * trees: the blue saw teeth, Brennan 2026-11-15.) */
 /* Project QA Change 13: a belt cell an edge fill stands as the map's edge cell carried out (VoxelEdgeFill.extrude,
  * VoxelMesh_EmitBorder) - its own heights, not the field's. WJPC_EXTRUDE_OFF=1: none are. */
+/* Project QA Change 13: the map cell an extruded belt cell copies, and which lattice point of it each of the
+ * cell's points takes (along the edge's line: the cell's outer column, or row, repeated across). An extrude fill's
+ * top field (no hasTop) is an inset: the cell that many cells in from the edge - past an edge cell that is an end
+ * piece (Safari Zone's west cliff ends in a cap at column 0; column 1 is the face). */
+static bool ExtrudeSource(const VoxelMapInstance *ring, int x, int y, const VoxelEdgeFill *fill,
+                          const int16_t **g, const int16_t **s, int *keep, bool *side)
+{
+    const int n = VOXEL_RELIEF_SIDE - 1;
+    int lx = x - ring->originX, ly = y - ring->originY;
+    int inset = fill->hasTop ? 0 : fill->top;
+    int cx = lx < 0 ? 0 : lx >= ring->width ? ring->width - 1 : lx;
+    int cy = ly < 0 ? 0 : ly >= ring->height ? ring->height - 1 : ly;
+
+    *side = lx < 0 || lx >= ring->width;
+    if (*side)
+        cx += lx < 0 ? inset : -inset;
+    else
+        cy += ly < 0 ? inset : -inset;
+    if (cx < 0 || cy < 0 || cx >= ring->width || cy >= ring->height)
+        return false;
+    *keep = *side ? (lx < 0 ? 0 : n) : (ly < 0 ? 0 : n);
+    *g = VoxelRelief_Cell(ring, ring->originX + cx, ring->originY + cy);
+    *s = VoxelRelief_Depth(ring, ring->originX + cx, ring->originY + cy);
+    return *g != NULL && *s != NULL;
+}
+
 static bool BeltExtruded(int x, int y)
 {
     static int sOff = -1;
@@ -12240,17 +12267,14 @@ void VoxelMesh_EmitBorder(VoxelBuilder *builder, int x0, int y0, int x1, int y1)
                 if (!sExtrudeOff && xr != NULL && VoxelRelief_EdgeFillAt(xr, x, y, &xf) && xf.extrude && !xf.water)
                 {
                     const int n = VOXEL_RELIEF_SIDE - 1;
-                    int lx = x - xr->originX, ly = y - xr->originY;
-                    int ex = lx < 0 ? 0 : lx >= xr->width ? xr->width - 1 : lx;
-                    int ey = ly < 0 ? 0 : ly >= xr->height ? xr->height - 1 : ly;
-                    const int16_t *eg = VoxelRelief_Cell(xr, xr->originX + ex, xr->originY + ey);
-                    const int16_t *es = VoxelRelief_Depth(xr, xr->originX + ex, xr->originY + ey);
+                    const int16_t *eg, *es;
+                    int keep;
+                    bool side;
                     float xu0, xv0, xu1, xv1;
-                    if (eg != NULL && es != NULL && MetatileUV(builder, xf.metatile, &xu0, &xv0, &xu1, &xv1))
+                    if (ExtrudeSource(xr, x, y, &xf, &eg, &es, &keep, &side)
+                     && MetatileUV(builder, xf.metatile, &xu0, &xv0, &xu1, &xv1))
                     {
                         int16_t g2[VOXEL_RELIEF_SIDE * VOXEL_RELIEF_SIDE], s2[VOXEL_RELIEF_SIDE * VOXEL_RELIEF_SIDE];
-                        const bool side = lx < 0 || lx >= xr->width;  /* (west or east: rows go on; else columns) */
-                        const int keep = side ? (lx < 0 ? 0 : n) : (ly < 0 ? 0 : n);
                         for (int r = 0; r <= n; ++r)
                             for (int c = 0; c <= n; ++c)
                             {

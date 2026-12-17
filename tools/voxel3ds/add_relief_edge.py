@@ -6,6 +6,8 @@ usage: add_relief_edge.py RELIEF.bin LAYOUT_ID EDGE METATILE [FIRST LAST] [--top
   EDGE: W, E, N or S.  METATILE: hex or decimal; one id, or four comma-separated (the 2x2 block).
   FIRST LAST: the cells along the edge it covers (default: all of it).
   --flat: its top stays level out to the horizon (not rounded off); --sparse: a wood of it thinned; --scatter: only a few trees.
+  --extrude: the cells stand as the map's edge cell on their row/column carried out (edge byte 0x10);
+            --inset N with it: copy the cell N cells in from the edge instead (past an end piece).
   Fills are looked up first match first: a ranged fill must come before a whole-edge one of the same edge
   (this script puts ranged fills first).
   --reach N: only N cells out from the edge (a fill without one covers the cells past it).
@@ -42,6 +44,11 @@ def main():
     if '--extrude' in args:   # edge byte 0x10 (Project QA Change 13): the cells stand as the map's edge cell carried out
         extrude = 0x10        # - its heights and depth along the edge's line, this fill's drawing (VoxelEdgeFill.extrude)
         args.remove('--extrude')
+    inset = None
+    if '--inset' in args:     # with --extrude: copy the map cell N cells in from the edge (past an end piece)
+        i = args.index('--inset')
+        inset = int(args[i + 1])
+        del args[i:i + 2]
     if '--top' in args:
         i = args.index('--top')
         top = int(args[i + 1])
@@ -66,6 +73,9 @@ def main():
     end = i + 8 + 18 * count
     assert end == tail, 'EDGE block is not last before the trailer'
     flags = (2 if top is not None else 0) | extra
+    if inset is not None:
+        assert extrude and top is None, '--inset goes with --extrude, without --top'
+        top = inset   # (the top field, hasTop clear: VoxelEdgeFill.top is the inset)
     for k in range(4):
         if mt[k] in WATER:
             flags |= 1 << (4 + k)

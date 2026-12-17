@@ -627,3 +627,9 @@ Trees texture (pc_data/voxel/trees.rgba5551):
   as the map's own edge cell on that row carried out west (its heights and depth along the edge, the fill's drawing).
   The sea from row 40 on is the old fill. Engine: VoxelEdgeFill.extrude (voxel_relief.c), drawn in
   VoxelMesh_EmitBorder; WJPC_EXTRUDE_OFF=1 draws the field as before.
+- 2026-12-16 Safari Zone Southwest west edge (relief layout 240; Change 12 SafariZone_Southwest_00 box 0, the green
+  wedge past the edge under the cliff): it had no edge fills (the border's woods on the field). Rows 0-1 (0x001),
+  2 (0x07c, the cliff) and 3 (0x1ef/0x1ee, its foot) are extruded: `add_relief_edge.py ... 240 W 0x001 0 0 --extrude`
+  (and row 1), `... 0x07c 2 2 --extrude`, `... 0x1ef,0x1ee,0x1ef,0x1ee 3 3 --extrude --inset 1` - row 3's column 0
+  is the ledge's end cap (0x074), so its shape is taken from column 1 (new `--inset N`: the extrude fill's top field,
+  hasTop clear). Rows 4 on stay the border's woods.
