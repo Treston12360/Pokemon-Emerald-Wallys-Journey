@@ -1872,8 +1872,11 @@ void VoxelTree_EmitInstance(VoxelBuilder *builder, const VoxelMapInstance *inst,
             }
             else if (inst->secondaryTileset == &gTileset_Underwater
                   && (metatileId == 0x213 || metatileId == 0x215 || metatileId == 0x217 || metatileId == 0x216
-                      || metatileId == 0x2A9 || metatileId == 0x228 || metatileId == 0x256 || metatileId == 0x23A
-                      || metatileId == 0x25B || metatileId == 0x21B)
+                      || metatileId == 0x2A9 || metatileId == 0x228 || metatileId == 0x23A
+                      || metatileId == 0x25B || metatileId == 0x21B
+                      /* (not the dark trench, 0x256 - Brennan 2026-12-17 11:37, Underwater Route 125: "This algae needs
+                       * removed"; it is the background round every dive area now. WJPC_ALGAE_TRENCH=1: as before) */
+                      || (metatileId == 0x256 && getenv("WJPC_ALGAE_TRENCH") != NULL))
                   && AlgaeHash(x, y, 0) < 0.125f && getenv("WJPC_ALGAE_OFF") == NULL)
             {
                 builder->lift = VoxelRelief_CellLift(inst, x, y);
