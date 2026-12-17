@@ -189,3 +189,6 @@ Status: 207 fixed / 17 question / 293 open. Review page not made yet (his rule: 
   the problem"): a cell past a map's edge can stand as the map's edge cell carried out. Fixed with it: Route104_06:0
   (rock ledge west), SafariZone_Southwest_00:0 (cliff west), Route119_16:0 (river west). Full regression RJ clean.
   11 boxes open.
+- 2026-12-16 late: also fixed with the extrude fills: Route119_00:2 (river north), SafariZone_Northeast_03:0 and
+  _05:1 (woods down the mountain). 8 open: EverGrandeCity_08:0, MeteorFalls_1F_1R_00:0, MtChimney_01:1,
+  Route114_08:0, Route115_00:1, Route124_15:0, Route127_00:0, Underwater_Route125_02:0 (notes in open_notes.json).

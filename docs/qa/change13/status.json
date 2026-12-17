@@ -5107,7 +5107,8 @@
 ],
 "note": "the river needs to continue north with the ridges alongside it the whole way",
 "cat": "other",
-"status": "open"
+"status": "fixed",
+"item": "route119_north"
 },
 {
 "stop": "Route119_01",
@@ -6446,7 +6447,8 @@
 ],
 "note": "ground slope needs trees down it",
 "cat": "slope",
-"status": "open"
+"status": "fixed",
+"item": "safari_ne_trees"
 },
 {
 "stop": "SafariZone_Northeast_04",
@@ -6487,7 +6489,8 @@
 ],
 "note": "weird ground here",
 "cat": "other",
-"status": "open"
+"status": "fixed",
+"item": "safari_ne_strip"
 },
 {
 "stop": "SafariZone_Northwest_00",
