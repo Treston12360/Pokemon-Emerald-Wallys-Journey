@@ -1958,7 +1958,8 @@
 ],
 "note": "needs to be 3D stairs",
 "cat": "stairs",
-"status": "open"
+"status": "fixed",
+"item": "pike_stairs"
 },
 {
 "stop": "BattleFrontier_OutsideWest_03",
