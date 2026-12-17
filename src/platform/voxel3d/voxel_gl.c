@@ -311,6 +311,7 @@ static const char *sFragmentSrc =
     "uniform float wallFloor;\n"
     "uniform float wallFloorNy;\n"
     "uniform float lavaGain;\n"
+    "uniform float lavaUnshaded;\n"
     "varying float vSlosh;\n" // (Change 11: a wall gets at least this much of flat ground's light there - WJPC_WALL_FLOOR)
     "uniform vec3 sh[9];\n"      // sky light cubemap irradiance / pi, order-2 SH, our axes (x east, y up, z south)
     "uniform float saturation;\n"
@@ -413,7 +414,12 @@ static const char *sFragmentSrc =
     "    if (flatLight > 0.5 || vFlat > 0.5) n = vec3(0.0, 1.0, 0.0);\n"
     "    vec3 albedo = toLinear(c.rgb);\n"
     "    float cl = clouds(vWorld);\n"
-    "    vec3 light = sunLight * max(dot(n, sunDir), 0.0) * vShade * cl + skyTint * max(skyIrr(n), 0.0);\n"
+    // Project QA Change 13 (Brennan 2026-12-17 16:24, Mt. Chimney: "the lava shadow still needs fixed"): molten rock
+    // gives off its own light - the rim's baked shadow and the clouds' shadows darkened half the pool to a flat dull red.
+    // A lava surface (vLava) takes the full sun, no shadow. WJPC_LAVA_SHADOWS=1: as before.
+    "    float shv = vLava > 0.5 && lavaUnshaded > 0.5 ? 1.0 : vShade;\n"
+    "    if (vLava > 0.5 && lavaUnshaded > 0.5) cl = 1.0;\n"
+    "    vec3 light = sunLight * max(dot(n, sunDir), 0.0) * shv * cl + skyTint * max(skyIrr(n), 0.0);\n"
     // Project QA (Change 9: Ever Grande's west cliff "discolored", Route 128's dark wall, Mauville's "black triangle"):
     // a face turned from the sun had the sky's blue alone - warm rock read near black. It keeps at least wallFloor of
     // the light flat ground has at that spot (its baked shade counted at half at least: the walls turned away bake near 0).
@@ -500,6 +506,7 @@ static void GammaLightUniforms(void)
             sLavaGain = getenv("WJPC_LAVA_GAIN") != NULL ? (float)atof(getenv("WJPC_LAVA_GAIN"))   /* (the molten look, */
                       : getenv("WJPC_LAVA_MOLTEN") != NULL ? 0.3f : 0.0f;   /* 12-14 20:36: he did not like it - off) */
         wj_glUniform1f(wj_glGetUniformLocation(sProgram, "lavaGain"), sLavaGain);
+        wj_glUniform1f(wj_glGetUniformLocation(sProgram, "lavaUnshaded"), getenv("WJPC_LAVA_SHADOWS") == NULL ? 1.0f : 0.0f);
     }
     wj_glUniform3fv(sUniSh, 9, &sGammaSh[0][0]);
     wj_glUniform1f(sUniSat, 1.25f); /* camera colour saturation */

@@ -2987,3 +2987,5 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   This replaces his earlier pick (Change 12 q3 "B", the west cliff in rough steps - evergrande_west_steps.py): the
   west side is one smooth slope down to the sea, as the front-left (south-west) is. Same message: "This algae needs
   removed" (the dark trench round the dive areas: no algae on it).
+
+- Mt. Chimney (Brennan 2026-12-17 16:24): it must read as a mountain - the lava pool is the top, the land round it lowest at the outer sides and stepping UP to the summit (ledges like the stepped rock east of the path); the rock north of the lava raised so there is no angled part; the lava must not be darkened by shadows. Engine: BeltField summit flank (WJPC_SUMMIT_FALL_OFF=1 off), lava unshaded (WJPC_LAVA_SHADOWS=1 off).

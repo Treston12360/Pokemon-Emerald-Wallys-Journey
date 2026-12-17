@@ -10522,6 +10522,7 @@ static void BeltFieldUncached(int vx, int vy, float *height, float *south)
     float sumW = 0.0f, sumE = 0.0f, sumS = 0.0f, sumBack = 0.0f, dmin = 1e9f;
     float exactE = 0.0f, exactS = 0.0f, capMin = 1e9f, sumRise = 0.0f, nearE = 0.0f;
     bool nearSouth = false, nearDrawnSouth = false, nearDrawn = false;
+    int nearLayout = -1;
     float capOther = 1e9f;
     float drawnPeak = -1e9f, lumpAdd = 0.0f;
     const float r118j = R118FieldJitter(vx, vy), r118rate = R118FieldRate(vx, vy);
@@ -10717,6 +10718,7 @@ static void BeltFieldUncached(int vx, int vy, float *height, float *south)
         if (d < dmin)
         {
             nearE = e;
+            nearLayout = m->layoutId;
             nearSouth = vy >= oy + m->height && vx >= ox && vx <= ox + m->width;
             /* (Brennan 23:31: the south ridge "horizontally straight to the left edge": south of a drawn-belt map,
              * west and east of it too) */
@@ -10836,6 +10838,77 @@ static void BeltFieldUncached(int vx, int vy, float *height, float *south)
         }
         /* (Brennan 2026-11-27 04:47: rolling hills in front of Mt. Chimney and Jagged Pass - FrontHills) */
         *height += FrontHills(vx, vy);
+        /* Project QA Change 13 (Brennan 2026-12-17 15:44/15:55/16:24, Mt. Chimney: "north part looks way too low compared
+         * to the rest of the south"; "still needs to be a mountain, needs to be going up from bottom to the top of the
+         * mountain which the lava pool is the top, so the lowest sides should be the outer sides of the mountain flowing
+         * upwards"; "do the blue box idea of the sloping for the steps"; north of the lava "needs to be raised so that it
+         * doesnt have the angled portion"): the land behind a map climbs away from it, so round the summit it stood
+         * higher than the crater - the crater sank in a bowl. Behind Mt. Chimney (north, west, east; not in front) the
+         * land is the mountain's own flank: from every cell of its edge it steps DOWN a whole level every BELT_FIELD_RATE
+         * cells (square distance - ledges that follow the edge, stepping in and out like the map's own ledges), the
+         * highest of those wins; its top row counts at the rim's height all along (the lava reaches the map's north edge:
+         * the rim closes it there). Down to the map's foot level; past 40 cells it climbs back to the belt's own land a
+         * level every 3 cells. WJPC_SUMMIT_FALL_OFF=1: as before. */
+        {
+            const VoxelMapInstance *mc = getenv("WJPC_SUMMIT_FALL_OFF") == NULL ? PlacedLayout(136) : NULL;
+            if (mc != NULL && vy < mc->originY + mc->height)
+            {
+                const int ox = mc->originX, oy = mc->originY, ex = ox + mc->width, ey = oy + mc->height;
+                const int ddx = vx < ox ? ox - vx : vx > ex ? vx - ex : 0, ddy = vy < oy ? oy - vy : 0;
+                const int ring = ddx > ddy ? ddx : ddy;
+                if (ring > 0 && ring <= 100)
+                {
+                    const float base = VoxelRelief_Base(mc);
+                    float rim = -1e9f, best = -1e9f;
+                    for (int cx = ox; cx < ex; ++cx)
+                    {
+                        const int16_t *eg = VoxelRelief_Cell(mc, cx, oy);
+                        if (eg != NULL && eg[12] / 16.0f > rim)
+                            rim = eg[12] / 16.0f;
+                    }
+                    /* the top row (at the rim), then the two side columns at their own heights */
+                    for (int side = 0; side < 3; ++side)
+                    {
+                        const int n = side == 0 ? mc->width : mc->height;
+                        for (int k = 0; k < n; ++k)
+                        {
+                            const int cx = side == 0 ? ox + k : side == 1 ? ox : ex - 1, cy = side == 0 ? oy : oy + k;
+                            /* (the vertex at the cell's far corner: a vertex on the edge line is 0 from the cell) */
+                            const int dx = vx < cx ? cx - vx : vx > cx + 1 ? vx - cx - 1 : 0;
+                            const int dy = vy < cy ? cy - vy : vy > cy + 1 ? vy - cy - 1 : 0;
+                            const int d = dx > dy ? dx : dy;
+                            float hc;
+                            if (side == 0)
+                                hc = rim;
+                            else
+                            {
+                                const int16_t *eg = VoxelRelief_Cell(mc, cx, cy);
+                                if (eg == NULL)
+                                    continue;
+                                hc = eg[12] / 16.0f;
+                            }
+                            hc = floorf(hc + 1e-3f) - (float)(d / BELT_FIELD_RATE);
+                            if (hc > best)
+                                best = hc;
+                        }
+                    }
+                    (void)ey;
+                    if (best > -1e8f)
+                    {
+                        const float foot = 0.0f;
+                        float back = foot + (float)((ring > 40 ? ring - 40 : 0) / 3);
+                        float h;
+                        if (back > *height - base)
+                            back = *height - base;
+                        h = base + (best > foot ? best : foot);
+                        if (base + back > h)
+                            h = base + back;
+                        *height = h;
+                        capMin = capMin > h ? capMin : h;
+                    }
+                }
+            }
+        }
         if (*height > capMin)
             *height = capMin;
         /* POL-46 (Brennan 2026-11-18 19:18: "Step the mountain down on BOTH sides toward the water"): within
