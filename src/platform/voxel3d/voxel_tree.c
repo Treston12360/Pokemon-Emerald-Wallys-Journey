@@ -581,6 +581,11 @@ static void EmitGround(VoxelBuilder *builder, const VoxelMapInstance *inst, int 
      * at each tree's level stood as terraced panels with edges between the rows (Route 103's north woods). A belt
      * tree's square follows the wood's floor instead: each corner at the floor's height there (+ the raise).
      * WJPC_BELT_SQUARE_FLAT=1: flat at the tree's level, as before. */
+    /* Project QA Change 13: a cell carried out from the map's edge lays its own ground (the map's edge cell's, as the
+     * map's own trees stand on theirs) - a square of the wood's floor over it stood down the rock face past Route
+     * 104's west edge, its skirt hanging as dark arches */
+    if (inst == NULL && VoxelMesh_BeltExtruded(x, y))
+        return;
     if (inst == NULL && getenv("WJPC_BELT_SQUARE_FLAT") == NULL && VoxelTree_PartAt(x, y) >= 0)
     {   /* (a wood's tree; not a lone ledge tree, whose ground is not the wood's floor - Lavaridge's terraces) */
         float hc[4], hs;

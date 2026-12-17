@@ -96,6 +96,10 @@ typedef struct
     /* flags 1 (Brennan 2026-11-23 06:28, Route 114's west plateau: "Scatter some trees"): a wood of it keeps only
      * a few trees, the plateau's own ground between them (VoxelMesh_WoodGap, VoxelTree_OwnWoodGround) */
     bool scatter;
+    /* edge byte bit 0x10 (Project QA Change 13, Brennan 2026-12-16 "make the engine wide change"): the fill's cells
+     * stand as the map's edge cell they are past, carried out - its heights and its way south along the edge's own
+     * line, the fill's drawing on them (VoxelMesh_EmitBorder: Route 104's rock ledge on past the west edge) */
+    bool extrude;
 } VoxelEdgeFill;
 bool VoxelRelief_EdgeFill(unsigned layoutId, unsigned edge, int along, unsigned index, VoxelEdgeFill *fill);
 /* The fill past instance `ring`'s edges at a world cell outside it, if any. */

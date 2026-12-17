@@ -216,6 +216,7 @@ bool VoxelMesh_BeltWater(int x, int y); /* a belt cell of water (BorderWaterLeve
 bool VoxelMesh_WoodGap(int tx, int ty); /* a thinned wood's tree left out (Fallarbor's north woods) */
 bool VoxelMesh_WoodScatter(int x, int y); /* a scattered fill's belt cell (Route 114's west plateau) */
 bool VoxelMesh_TreeOverDrop(int x, int y); /* POL-46: a belt wood cell across a field wall */
+bool VoxelMesh_BeltExtruded(int x, int y); /* Project QA Change 13: a belt cell carried out from the map's edge cell */
 void VoxelMesh_SetBeltPass(const void *primaryTileset, const void *secondaryTileset); /* POL-30 */
 bool VoxelMesh_BeltCell(int x, int y, int *metatile, int *height16); /* POL-30 test aid */
 

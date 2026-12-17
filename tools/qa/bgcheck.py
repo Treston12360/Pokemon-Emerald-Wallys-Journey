@@ -51,7 +51,7 @@ def edge_fills(path):
     out = {}
     for k in range(n):
         lid, e, f, first, last, top, *mt = struct.unpack_from('<HBBhhH4H', b, i + 8 + 18 * k)
-        out.setdefault(lid, {}).setdefault(e, []).append(mt)
+        out.setdefault(lid, {}).setdefault(e & 0x0F, []).append(mt)   # (0x10: extrude, Change 13)
     return out
 
 

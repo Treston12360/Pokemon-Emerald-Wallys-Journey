@@ -38,6 +38,10 @@ def main():
     if '--sparse' in args:    # flags 4: a wood of it thinned, open patches between the trees (VoxelMesh_WoodGap)
         extra |= 4
         args.remove('--sparse')
+    extrude = 0
+    if '--extrude' in args:   # edge byte 0x10 (Project QA Change 13): the cells stand as the map's edge cell carried out
+        extrude = 0x10        # - its heights and depth along the edge's line, this fill's drawing (VoxelEdgeFill.extrude)
+        args.remove('--extrude')
     if '--top' in args:
         i = args.index('--top')
         top = int(args[i + 1])
@@ -66,12 +70,12 @@ def main():
         if mt[k] in WATER:
             flags |= 1 << (4 + k)
     assert (top or 0) < 1024 and (reach == 0 or (top or 0) >= 0)
-    rec = struct.pack('<HBBhhH4H', lid, edge, flags, first, last, ((top or 0) | reach << 10) & 0xFFFF, *mt)
+    rec = struct.pack('<HBBhhH4H', lid, edge | extrude, flags, first, last, ((top or 0) | reach << 10) & 0xFFFF, *mt)
     for k in range(count):
         o = i + 8 + 18 * k
         l, e = struct.unpack_from('<HB', b, o)
         f, la, tp = struct.unpack_from('<hhH', b, o + 4)
-        if l == lid and e == edge and f == first and la == last and (0 if tp & 0x8000 else tp >> 10) == reach:
+        if l == lid and (e & 0x0F) == edge and f == first and la == last and (0 if tp & 0x8000 else tp >> 10) == reach:
             b[o:o + 18] = rec
             break
     else:

@@ -1161,7 +1161,7 @@ static bool EdgeFillOut(unsigned layoutId, unsigned edge, int along, int out, un
         unsigned raw = U16(e + 8);
         int reach = (raw & 0x8000u) != 0 ? 0 : (int)(raw >> 10 & 31u);   /* (a top under the base: no reach) */
 
-        if (U16(e) != layoutId || e[2] != edge)
+        if (U16(e) != layoutId || (e[2] & 0x0Fu) != edge)
             continue;
         if (first >= 0 && (along < first || along > last))
             continue;
@@ -1174,6 +1174,7 @@ static bool EdgeFillOut(unsigned layoutId, unsigned edge, int along, int out, un
         fill->flat = (e[3] & 8) != 0;
         fill->sparse = (e[3] & 4) != 0;
         fill->scatter = (e[3] & 1) != 0;
+        fill->extrude = (e[2] & 0x10u) != 0;
         fill->top = (raw & 0x8000u) != 0 ? (int)(int16_t)raw : (int)(raw & 0x3FFu);
         return true;
     }

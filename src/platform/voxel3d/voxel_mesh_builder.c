@@ -329,6 +329,7 @@ int VoxelMesh_SeaStripTwin(const VoxelMapInstance *inst, int metatile)
     return -1;
 }
 
+static bool BeltExtruded(int x, int y);
 int VoxelMesh_ShoreArt(int x, int y, int metatile)
 {
     static int sOff = -1;
@@ -357,6 +358,11 @@ int VoxelMesh_ShoreArt(int x, int y, int metatile)
     landW = ShoreLand(x - 1, y, w) && !ShoreWater(w) && (belt || nb);
     e = ShoreCellMetatile(x + 1, y, &nb);
     landE = ShoreLand(x + 1, y, e) && !ShoreWater(e) && (belt || nb);
+    /* Project QA Change 13: land carried out from the map's edge (BeltExtruded) meets the water as the map's own does -
+     * the map's sea beside its sand is the plain sea, the shore line drawn on the sand */
+    landN = landN && !BeltExtruded(x, y - 1);
+    landW = landW && !BeltExtruded(x - 1, y);
+    landE = landE && !BeltExtruded(x + 1, y);
     if (landN && landW)
         return 0x188;
     if (landN && landE)
@@ -8423,6 +8429,27 @@ bool VoxelMesh_BorderLevel(int x, int y, float *level, float *shift)
         *level = *shift = -VoxelRelief_Base(ring);
         return true;
     }
+    /* Project QA Change 13: a cell carried out from the map's edge (BeltExtruded) stands where its edge cell's middle
+     * does on the edge's line - the trees on it, and whatever else asks, at its own height, not the field's (Route
+     * 104's row of tree bottoms west of the map hung down the rock face as dark arches) */
+    if (BeltExtruded(x, y))
+    {
+        int lx = x - ring->originX, ly = y - ring->originY;
+        int cx = lx < 0 ? 0 : lx >= ring->width ? ring->width - 1 : lx;
+        int cy = ly < 0 ? 0 : ly >= ring->height ? ring->height - 1 : ly;
+        const int16_t *eg = VoxelRelief_Cell(ring, ring->originX + cx, ring->originY + cy);
+        const int16_t *es = VoxelRelief_Depth(ring, ring->originX + cx, ring->originY + cy);
+        const int n = VOXEL_RELIEF_SIDE - 1, mid = n / 2;
+        const bool side = lx < 0 || lx >= ring->width;
+        int k = side ? mid * VOXEL_RELIEF_SIDE + (lx < 0 ? 0 : n) : (ly < 0 ? 0 : n) * VOXEL_RELIEF_SIDE + mid;
+
+        if (eg != NULL && es != NULL)
+        {
+            *level = eg[k] / 16.0f;
+            *shift = es[k] / 16.0f;
+            return true;
+        }
+    }
     ex = x < ring->originX ? ring->originX
        : x >= ring->originX + ring->width ? ring->originX + ring->width - 1 : x;
     ey = y < ring->originY ? ring->originY
@@ -9054,6 +9081,27 @@ static void BeltStepFaces(VoxelBuilder *builder, int x, int y, int d, int nx, in
 /* POL-30: a flat belt cell (water, or a filled edge's top - BorderWaterLevel) beside one that is not flat and
  * stands lower: BeltWaterSkirts only closes flat against flat. (Fallarbor's filled edge beside Route 113's
  * trees: the blue saw teeth, Brennan 2026-11-15.) */
+/* Project QA Change 13: a belt cell an edge fill stands as the map's edge cell carried out (VoxelEdgeFill.extrude,
+ * VoxelMesh_EmitBorder) - its own heights, not the field's. WJPC_EXTRUDE_OFF=1: none are. */
+static bool BeltExtruded(int x, int y)
+{
+    static int sOff = -1;
+    VoxelEdgeFill fill;
+    const VoxelMapInstance *ring;
+
+    if (sOff < 0)
+        sOff = getenv("WJPC_EXTRUDE_OFF") != NULL;
+    if (sOff || VoxelWorld_GetInstanceAt(x, y) != NULL)
+        return false;
+    ring = VoxelWorld_BeltRing(x, y);
+    return ring != NULL && VoxelRelief_EdgeFillAt(ring, x, y, &fill) && fill.extrude && !fill.water;
+}
+
+bool VoxelMesh_BeltExtruded(int x, int y)
+{
+    return BeltExtruded(x, y);
+}
+
 static void BeltFlatSteps(VoxelBuilder *builder, int x, int y, float level, float shift,
                           float u0, float v0, float u1, float v1)
 {
@@ -9065,6 +9113,9 @@ static void BeltFlatSteps(VoxelBuilder *builder, int x, int y, float level, floa
         float other, otherShift, rebase = BeltBase(nx, ny) - BeltBase(x, y);
 
         if (!BorderAt(nx, ny) || BorderWaterLevel(nx, ny, &other, &otherShift))
+            continue;
+        /* (an extruded cell stands as its map's edge cell, which meets the water itself - no step down to the field) */
+        if (BeltExtruded(nx, ny))
             continue;
         VoxelMesh_BorderLevel(nx, ny, &other, &otherShift);
         other += rebase + (BeltIsTree(nx, ny) ? 0.0f : (float)VOXEL_BORDER_COURSES);
@@ -11908,6 +11959,12 @@ bool VoxelMesh_LedgeTree(int x, int y, float *level, float *shift)
      || VoxelWorld_GetInstanceAt(x, y) != NULL || BeltIsTree(x, y) || BorderWaterLevel(x, y, &wl, &ws)
      || R115EastCovers(x, y) || R115EastArea(x, y, 30, 56))
         return false;
+    /* Project QA Change 13 (Brennan, Change 12 Route104_06 box 0, "Try continuing the rock from the east moving to the
+     * west"): a cell carried out from the map's edge (BeltExtruded: Route 104's rock ledge carried on west) is the
+     * map's edge cell as drawn - small ledge trees had stood on the carried-on rock. Only those cells: on the other
+     * edge fills' land (Routes 114 and 115) the ledge trees stay as approved. */
+    if (BeltExtruded(x, y))
+        return false;
     /* (south of Mt. Chimney its scattered ash trees, VoxelWorld_ChimneySouthTree - no General tree among them) */
     const bool chimney = VoxelWorld_ChimneySouth(x, y);
     if (chimney && VoxelWorld_ChimneySouthTree(x, y) < 0)
@@ -12165,6 +12222,47 @@ void VoxelMesh_EmitBorder(VoxelBuilder *builder, int x0, int y0, int x1, int y1)
                     BeltFlatSteps(builder, x, y, level, shift, u0, v0, u1, v1);
                 }
                 continue;
+            }
+            /* Project QA Change 13 (Brennan, Change 12 Route104_06 box 0 "Try continuing the rock from the east moving
+             * to the west"; 2026-12-16 20:31 "make the engine wide change if it will fix the problem"): the ground past
+             * a map's edge had one height and one way south a corner (the field), so a map's edge cell shaped inside
+             * itself - Route 104's rock ledge, a face standing up from the sand to the grass within one row - could
+             * not go on past the edge: it came out as a thin flat strip with a dark step over it. An edge fill marked
+             * to (edge byte 0x10, VoxelEdgeFill.extrude) stands its cells as the map's edge cell carried out: that
+             * cell's heights and way south along the edge's own line (its outer column, or row, repeated), the fill's
+             * drawing laid on them as the map lays its own (EmitReliefUV). WJPC_EXTRUDE_OFF=1: the field, as before. */
+            {
+                static int sExtrudeOff = -1;
+                VoxelEdgeFill xf;
+                const VoxelMapInstance *xr = VoxelWorld_BeltRing(x, y);
+                if (sExtrudeOff < 0)
+                    sExtrudeOff = getenv("WJPC_EXTRUDE_OFF") != NULL;
+                if (!sExtrudeOff && xr != NULL && VoxelRelief_EdgeFillAt(xr, x, y, &xf) && xf.extrude && !xf.water)
+                {
+                    const int n = VOXEL_RELIEF_SIDE - 1;
+                    int lx = x - xr->originX, ly = y - xr->originY;
+                    int ex = lx < 0 ? 0 : lx >= xr->width ? xr->width - 1 : lx;
+                    int ey = ly < 0 ? 0 : ly >= xr->height ? xr->height - 1 : ly;
+                    const int16_t *eg = VoxelRelief_Cell(xr, xr->originX + ex, xr->originY + ey);
+                    const int16_t *es = VoxelRelief_Depth(xr, xr->originX + ex, xr->originY + ey);
+                    float xu0, xv0, xu1, xv1;
+                    if (eg != NULL && es != NULL && MetatileUV(builder, xf.metatile, &xu0, &xv0, &xu1, &xv1))
+                    {
+                        int16_t g2[VOXEL_RELIEF_SIDE * VOXEL_RELIEF_SIDE], s2[VOXEL_RELIEF_SIDE * VOXEL_RELIEF_SIDE];
+                        const bool side = lx < 0 || lx >= xr->width;  /* (west or east: rows go on; else columns) */
+                        const int keep = side ? (lx < 0 ? 0 : n) : (ly < 0 ? 0 : n);
+                        for (int r = 0; r <= n; ++r)
+                            for (int c = 0; c <= n; ++c)
+                            {
+                                int k = side ? r * VOXEL_RELIEF_SIDE + keep : keep * VOXEL_RELIEF_SIDE + c;
+                                g2[r * VOXEL_RELIEF_SIDE + c] = eg[k];
+                                s2[r * VOXEL_RELIEF_SIDE + c] = es[k];
+                            }
+                        builder->base = VoxelRelief_Base(xr);
+                        EmitReliefUV(builder, x, y, g2, s2, xu0, xv0, xu1, xv1, false, 0, NULL);
+                        continue;
+                    }
+                }
             }
             /* #23 (Brennan 2026-11-23 21:03, Route 103's north woods: "fix both of these issues, making the forest look
              * natural still"): where the belt's land stands at two heights with no face between them (a wood's floor

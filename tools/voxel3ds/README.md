@@ -619,3 +619,11 @@ Trees texture (pc_data/voxel/trees.rgba5551):
   relief at all, its wall across the middle and the pillar's outer wall flat on the floor. It takes the relief of
   LAYOUT_SKY_PILLAR_TOP (331, the same map with the floor's cracks): `copy_relief_layout.py relief.bin OUT 331 438`
   (new tool: the records renumbered and spliced with splice_relief.py).
+- 2026-12-16 Route 104 west edge (relief layout 20; Change 12 Route104_06 box 0 "Try continuing the rock from the east
+  moving to the west"; Brennan 2026-12-16 20:31 "make the engine wide change if it will fix the problem"): the edge
+  fill over rows 38-39 (the sea) became four records: rows 32-36 the woods' tile 0x0c7 flat at level 0
+  (`add_relief_edge.py ... W 0x0c7 32 36 --top 0 --flat`), and rows 37 (0x016, the grass under the trees), 38 (0x079,
+  the rock face) and 39 (0x12c, the sand along the shore) with the new `--extrude` (edge byte 0x10): those cells stand
+  as the map's own edge cell on that row carried out west (its heights and depth along the edge, the fill's drawing).
+  The sea from row 40 on is the old fill. Engine: VoxelEdgeFill.extrude (voxel_relief.c), drawn in
+  VoxelMesh_EmitBorder; WJPC_EXTRUDE_OFF=1 draws the field as before.
