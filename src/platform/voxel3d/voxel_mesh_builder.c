@@ -415,9 +415,12 @@ int VoxelMesh_ShoreArt(int x, int y, int metatile)
      * along it) - the belt's sea beside them drew a second shore line out in the water. WJPC_SHORE_SAND_EDGE=1: as before */
     if (getenv("WJPC_SHORE_SAND_EDGE") == NULL)
     {
-        landN = landN && !(n >= 0x123 && n <= 0x125);
-        landW = landW && !(w >= 0x123 && w <= 0x125);
-        landE = landE && !(e >= 0x123 && e <= 0x125);
+        /* (and its other sand shore pieces down that coast: 0x12B, 0x12C, 0x145) */
+#define SAND_SHORE(m) (((m) >= 0x123 && (m) <= 0x125) || (m) == 0x12B || (m) == 0x12C || (m) == 0x145)
+        landN = landN && !SAND_SHORE(n);
+        landW = landW && !SAND_SHORE(w);
+        landE = landE && !SAND_SHORE(e);
+#undef SAND_SHORE
     }
     if (landN && landW)
         return 0x188;
