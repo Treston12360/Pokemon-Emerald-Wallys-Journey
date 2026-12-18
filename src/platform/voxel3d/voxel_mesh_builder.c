@@ -5926,8 +5926,12 @@ static void EmitCliffWalls(VoxelBuilder *b, const VoxelMapInstance *inst, int x,
             bb = (g[ib] > o[id] ? o[id] : g[ib]) / 16.0f;
             if (sides & VOXEL_RELIEF_THIN_DECK)
             {
-                ba = fmaxf(ba, ta - VOXEL_RELIEF_DECK_EDGE);
-                bb = fmaxf(bb, tb - VOXEL_RELIEF_DECK_EDGE);
+                /* (Mt. Chimney's walkway over the lava: a block a level deep - Brennan 2026-12-17 18:50, "needs to be
+                 * a 3D overhang ... a cube rectangle overhang"; a bridge's planks 4 px) */
+                const float edge = inst->layoutId == MT_CHIMNEY_LAYOUT && getenv("WJPC_CHIMNEY_DECK_OFF") == NULL
+                                 ? 1.0f : VOXEL_RELIEF_DECK_EDGE;
+                ba = fmaxf(ba, ta - edge);
+                bb = fmaxf(bb, tb - edge);
             }
             if (d == 2)
             {
@@ -7390,7 +7394,7 @@ static void EmitIndoorSurround(VoxelBuilder *b, const VoxelMapInstance *inst, in
 static void EmitChimneyDeck(VoxelBuilder *b, const VoxelMapInstance *inst, int x, int y)
 {
     static int sOff = -1;
-    const float slab = 0.5f;   /* (half a level) */
+    const float slab = 1.0f;   /* (a level, as the walkway's edge) */
     float u0, v0, u1, v1;
     const int16_t *ledge;
 
@@ -7408,6 +7412,20 @@ static void EmitChimneyDeck(VoxelBuilder *b, const VoxelMapInstance *inst, int x
                               &(VoxelVertex){x + 1.0f, lv, y + lv, lu1, lv0, SHADE_TOP},
                               &(VoxelVertex){x + 1.0f, lv, y + 1.0f + lv, lu1, lv1, SHADE_TOP},
                               &(VoxelVertex){(float)x, lv, y + 1.0f + lv, lu0, lv1, SHADE_TOP});
+    }
+    /* the walkway's front over the lava: a face a level deep under its south edge (18:50: "a cube rectangle") */
+    if (y - inst->originY == 7 && x - inst->originX >= 11 && x - inst->originX <= 14)
+    {
+        const int16_t *g = VoxelRelief_Cell(inst, x, y);
+        float fu0, fv0, fu1, fv1;
+        if (g != NULL && MetatileUV(b, 0x274, &fu0, &fv0, &fu1, &fv1))
+        {
+            const float h = g[22] / 16.0f, lo = h - slab, zs = y + 1.0f + h, zs2 = zs;   /* (upright in the world: a block's face, not leaning back under it) */
+            VoxelBuilder_Quad(b, &(VoxelVertex){(float)x, h, zs, fu0, fv0, SHADE_SOUTH},
+                              &(VoxelVertex){x + 1.0f, h, zs, fu1, fv0, SHADE_SOUTH},
+                              &(VoxelVertex){x + 1.0f, lo, zs2, fu1, fv1, SHADE_SOUTH},
+                              &(VoxelVertex){(float)x, lo, zs2, fu0, fv1, SHADE_SOUTH});
+        }
     }
     if (x - inst->originX != 15 || y - inst->originY != 6)
         return;
@@ -7427,7 +7445,7 @@ static void EmitChimneyDeck(VoxelBuilder *b, const VoxelMapInstance *inst, int x
         {
             const float xa = (float)(x + c), xb = x + c + 1.0f;
             /* (a point stands as far south as it is high) */
-            const float zn = y + r + h, zs = y + r + 1.0f + h, zn2 = y + r + lo, zs2 = y + r + 1.0f + lo;
+            const float zn = y + r + h, zs = y + r + 1.0f + h, zn2 = zn, zs2 = zs;   /* (faces upright) */
             VoxelBuilder_Quad(b, &(VoxelVertex){xa, h, zn, u0, v0, SHADE_TOP}, &(VoxelVertex){xb, h, zn, u1, v0, SHADE_TOP},
                               &(VoxelVertex){xb, h, zs, u1, v1, SHADE_TOP}, &(VoxelVertex){xa, h, zs, u0, v1, SHADE_TOP});
             /* east */
