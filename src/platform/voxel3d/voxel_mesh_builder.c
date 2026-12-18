@@ -7398,8 +7398,9 @@ static void EmitIndoorSurround(VoxelBuilder *b, const VoxelMapInstance *inst, in
 static void EmitChimneyDeck(VoxelBuilder *b, const VoxelMapInstance *inst, int x, int y)
 {
     static int sOff = -1;
-    /* (19:00: "fill in the lower part of the overhang" - its faces down to half a level over the lava) */
-    const float slab = 1.0f;
+    /* (a block a level and a half deep, hovering over the lava - 19:19: "it still needs to be hovering i ddint say
+     * make it go all the way to the ground") */
+    const float slab = 1.5f;
     float u0, v0, u1, v1;
     const int16_t *ledge;
 
@@ -7408,6 +7409,18 @@ static void EmitChimneyDeck(VoxelBuilder *b, const VoxelMapInstance *inst, int x
     if (sOff || inst->layoutId != MT_CHIMNEY_LAYOUT || x - inst->originX < 10 || x - inst->originX > 15
      || y - inst->originY < 5 || y - inst->originY > 7 || (x - inst->originX == 10 && y - inst->originY == 7))
         return;
+    /* the lava under the walkway, seen under its block: a hair over anything laid under a deck (its run on, the
+     * safety floor - the walkway's own drawing, the machine's) */
+    if (y - inst->originY >= 6)
+    {
+        const float lv = 112.0f / 16.0f + 0.25f / 16.0f;
+        float lu0, lv0, lu1, lv1;
+        if (MetatileUV(b, 0x2BD, &lu0, &lv0, &lu1, &lv1))
+            VoxelBuilder_Quad(b, &(VoxelVertex){(float)x, lv, y + lv, lu0, lv0, SHADE_TOP},
+                              &(VoxelVertex){x + 1.0f, lv, y + lv, lu1, lv0, SHADE_TOP},
+                              &(VoxelVertex){x + 1.0f, lv, y + 1.0f + lv, lu1, lv1, SHADE_TOP},
+                              &(VoxelVertex){(float)x, lv, y + 1.0f + lv, lu0, lv1, SHADE_TOP});
+    }
     /* the shelf behind the walkway (14,5): its east end an upright face down to the lava, as the walkway's */
     if (y - inst->originY == 5 && x - inst->originX == 14)
     {
@@ -7415,7 +7428,7 @@ static void EmitChimneyDeck(VoxelBuilder *b, const VoxelMapInstance *inst, int x
         float fu0, fv0, fu1, fv1;
         if (g != NULL && MetatileUV(b, 0x274, &fu0, &fv0, &fu1, &fv1))
         {
-            const float h = g[12] / 16.0f, lo = 112.0f / 16.0f + 0.5f, zn = y + h, zs = y + 1.0f + h;
+            const float h = g[12] / 16.0f, lo = h - slab, zn = y + h, zs = y + 1.0f + h;
             VoxelBuilder_Quad(b, &(VoxelVertex){x + 1.0f, h, zs, fu0, fv0, SHADE_EAST},
                               &(VoxelVertex){x + 1.0f, h, zn, fu1, fv0, SHADE_EAST},
                               &(VoxelVertex){x + 1.0f, lo, zn, fu1, fv1, SHADE_EAST},
@@ -7430,7 +7443,7 @@ static void EmitChimneyDeck(VoxelBuilder *b, const VoxelMapInstance *inst, int x
         float fu0, fv0, fu1, fv1;
         if (g != NULL && MetatileUV(b, 0x274, &fu0, &fv0, &fu1, &fv1))
         {
-            const float h = g[22] / 16.0f, lo = 112.0f / 16.0f + 0.5f, zs = y + 1.0f + h, zs2 = zs;   /* (upright in the world: a block's face, not leaning back under it) */
+            const float h = g[22] / 16.0f, lo = h - slab, zs = y + 1.0f + h, zs2 = zs;   /* (upright in the world: a block's face, not leaning back under it) */
             VoxelBuilder_Quad(b, &(VoxelVertex){(float)x, h, zs, fu0, fv0, SHADE_SOUTH},
                               &(VoxelVertex){x + 1.0f, h, zs, fu1, fv0, SHADE_SOUTH},
                               &(VoxelVertex){x + 1.0f, lo, zs2, fu1, fv1, SHADE_SOUTH},
@@ -7451,7 +7464,7 @@ static void EmitChimneyDeck(VoxelBuilder *b, const VoxelMapInstance *inst, int x
     {
         /* (Brennan 18:47, his blue box: the overhang a block of the walkway's rock, both its rows, its face a level
          * deep over the lava) */
-        const float h = ledge[12] / 16.0f, lo = 112.0f / 16.0f + 0.5f;
+        const float h = ledge[12] / 16.0f, lo = h - slab;
         float fu0, fv0, fu1, fv1;
         if (!MetatileUV(b, 0x274, &fu0, &fv0, &fu1, &fv1))
             fu0 = u0, fv0 = v0, fu1 = u1, fv1 = v1;
