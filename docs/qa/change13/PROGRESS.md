@@ -170,36 +170,10 @@ Status: 207 fixed / 17 question / 293 open. Review page not made yet (his rule: 
 - MtPyre_Exterior_01.gap:0 fixed (11,0/13,0); 03.gap:0 -> q_mtpyre_ext03_heights
 - Route114_08:0 retry: (5,68)/(6,68)/(6,69) bilinear blend toward the 96 hill made a bigger dark wedge; reverted. Route111_18:1 (6,136) blend: no change (dark face is the rock's cut wall). 
 - Route119_01:0 -> question q_r119_wood_band (rows 14-15 x24-27 are 0x017/0x00F edge-tree tiles inside the 0xC6/0xC7 wood)
-- MeteorFalls_B1F_1R_01:1 fixed (820b5d778f: rim cut records 23..25,26). Route116_02:1 (Mart roof corner under Route 116's rock) still open.
-- Route116_02:1 fixed (77f48b8a03: ground behind Mart/PC lowered). MeteorFalls_1F_1R_00:0 researched: strip is a one-row slope laid only behind the boulder's bottom tiles; not stitch/north face/cliff walls/cut records (tested).
-- PetalburgCity_House2_00:0 fixed (a053ce4683: GenericBuilding 0x224 wall-shadow floor row drawn as 0x223, all 10 layouts). VerdanturfTown_00:0 -> question q_verdanturf_west_woods. Route119_12:3 stale note dropped (already fixed).
-- Route124_15:0 researched: seam floor (pattern B) between Route 124 (slopes to 0) and Route 126 (rock at 48) takes Route 124's edge art; three texture tries (none / our edge row / their edge cell) all still leave a square; maps' edges disagree. NewMauville_Inside_05:3: line is the wall model's own floor strip (generator spec).
-- Route111_18:1 fixed (e6b857b051). Found: Brennan's save runs Route 111 on LAYOUT_ROUTE111_NO_MIRAGE_TOWER (relief 392), not 27 - edits to 27 alone never show. Route111_18:2 = flat corner plate inside fence model 743 (needs model rebuild).
-- Final reshoot of all 250 stops with c13_140 started.
-- Final reshoot of all 250 stops with c13_140 done; Project QA - Change 13 review created in 10 parts.
-- Route111_18:2 fixed (84f50d3f45 fence patch). Aqua 1F_01:9, B1F_00:1/6/10, B1F_01:3, B2F_00:7/8 fixed (1bede59930). 23 open.
-- NewMauville_Inside_05:3 fixed (77151ce38c strip painted). 22 open. (The 10-part review made early is not the review; it is rebuilt only when every box is fixed.)
-- MagmaHideout_2F_1R_00:0 fixed (9ec8bf3721 floor strips behind the machines). 21 open.
-- MagmaHideout_3F_2R_00:0 fixed (5101d353cd card push over raised blocks; engine c13_141). 20 open.
-- BattleFrontier_BattleTowerMultiBattleRoom_00:0 fixed (95da49a7cd still people's own feet; engine c13_142). 19 open.
-- Route114_01:1, Route113_03:3, Route113_03:4 fixed (own-wood tree halves at one level; engine c13_143). 16 open.
-- BattleFrontier_OutsideWest_03:3 fixed (f6bf858f8c Pike steps; engine c13_144 pages to 4096 rows). Route119_16:0 note updated (river off the west edge). 15 open.
-- SkyPillar_Top_00:0 fixed (d4fe899c97 relief for the clean top 438 + pixel space; engine c13_145). Notes updated for Route104_06:0 and Route114_08:0. 14 open.
-- 2026-12-16 evening: engine-wide "extrude" edge fills (Brennan 20:31 "make the engine wide change if it will fix
-  the problem"): a cell past a map's edge can stand as the map's edge cell carried out. Fixed with it: Route104_06:0
-  (rock ledge west), SafariZone_Southwest_00:0 (cliff west), Route119_16:0 (river west). Full regression RJ clean.
-  11 boxes open.
-- 2026-12-16 late: also fixed with the extrude fills: Route119_00:2 (river north), SafariZone_Northeast_03:0 and
-  _05:1 (woods down the mountain). 8 open: EverGrandeCity_08:0, MeteorFalls_1F_1R_00:0, MtChimney_01:1,
-  Route114_08:0, Route115_00:1, Route124_15:0, Route127_00:0, Underwater_Route125_02:0 (notes in open_notes.json).
-- 2026-12-17: Brennan's follow-ups (trees past the edge need shadows / no 2D trees) fixed: tree squares on extruded
-  cells. Also fixed: Underwater_Route125_02:0 (dark trench round every underwater map), Route124_15:0 and
-  Route127_00:0 (seam fill under the other map's ground; Route 126's corner cell), EverGrandeCity_08:0 (smoothed
-  cliff). Regression RK (c13_162) clean. 4 open: MeteorFalls_1F_1R_00:0, MtChimney_01:1, Route114_08:0, Route115_00:1.
-- 2026-12-17 afternoon (Brennan 11:37 follow-ups): underwater trench algae removed; Ever Grande's west mountain one
-  smooth slope (replaces his Change 12 q3 "B" steps, logged in the owner requirements); Ever Grande's waterfall foot
-  (sea rock spike, cliff-foot rocks); Route 124/126 cove corner smoothed. Still open: MeteorFalls_1F_1R_00:0,
-  MtChimney_01:1, Route114_08:0, Route115_00:1.
-- 2026-12-17 evening: fixed MeteorFalls_1F_1R_00:0 (skirts, cut ground; corner flat per Brennan's pick B),
-  MtChimney_01:1 (corner cell's cut shape), Route114_08:0 (engine: UnderLedges, Route 114 only). 1 open:
-  Route115_00:1 (notes in open_notes.json).
+- 2026-12-17 ~18:20 local: Mt. Chimney machine platform ("hovering over the lava, no ground connecting it to below") NOT done.
+  Found: the wall under the machine's cell is ModelFlatSkirts (machine model cell 14,6) + EmitReliefStitch (15,6 north). Test
+  aid WJPC_WALL_TRACE="x0 x1 ylo yhi" (prints return RVA; symbolize: llvm-symbolizer --obj=EXE 0x400000+rva). Uncommitted
+  engine: no skirts/stitch from THIN_DECK cells + lava run-on under a model deck. Data tried (reverted): 14,6/15,6 THIN_DECK,
+  14-15 x 7-8 lava 112 FACE_TOP 0x2bd - result: slab top stretched dark, lava up to the machine, void bits. relief restored
+  from /tmp/relief_before_c136.bin.
+- 2026-12-17 22:23 local: Brennan "That's it continue." Route 115 north strip + Route 114 ledge end done (87cfad6b13); Route115_00:1 marked fixed. Final reshoot FIN00-FIN09 with c13_195 (250 stops), review pages rebuilt: 0 still open, every box fixed or a question. All 10 Change 13 review parts updated.
