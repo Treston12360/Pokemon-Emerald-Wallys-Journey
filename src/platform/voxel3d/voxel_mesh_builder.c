@@ -4328,8 +4328,13 @@ static void EmitReliefStitch(VoxelBuilder *b, int x, int y, const int16_t *g, co
                 const float at = d == 0 ? (theirsUp ? sv1 : sv0) : (theirsUp ? su1 : su0);
                 const float in = d == 0 ? (theirsUp ? sv1 - (sv1 - sv0) / n : sv0 + (sv1 - sv0) / n)
                                         : (theirsUp ? su1 - (su1 - su0) / n : su0 + (su1 - su0) / n);
-                /* the higher side's point takes the edge's pixels, the lower one's the next ones in */
-                const float tHi = at, tLo = in;
+                /* the higher side's point takes the edge's pixels, the lower one's the next ones in (19:24: on a
+                 * step's back - this cell the higher - a few pixels in: the edge row is the drawing's dark outline,
+                 * stretched down the step a black line along it. WJPC_STITCH_BACK_DARK=1: as before) */
+                const bool backIn = d == 0 && inst->layoutId == MT_CHIMNEY_LAYOUT && getenv("WJPC_STITCH_BACK_DARK") == NULL;
+                /* (one row of pixels, a few in: stretched over the strip, every point of it the ground's colour) */
+                const float tHi = !backIn ? at : theirsUp ? sv1 - (sv1 - sv0) * 4.5f / 16.0f : sv0 + (sv1 - sv0) * 4.5f / 16.0f;
+                const float tLo = !backIn ? in : tHi;
                 const float tTheirs = theirsUp ? tHi : tLo, tOurs = theirsUp ? tLo : tHi;
 
                 p[e] = (VoxelVertex){ ax, gn[theirs[e]] / 16.0f, az + sn[theirs[e]] / 16.0f,
@@ -4337,7 +4342,20 @@ static void EmitReliefStitch(VoxelBuilder *b, int x, int y, const int16_t *g, co
                 p[3 - e] = (VoxelVertex){ ax, g[ours[e]] / 16.0f, az + s[ours[e]] / 16.0f,
                                           d == 0 ? al : tOurs, d == 0 ? tOurs : al, SHADE_TOP };
             }
+            /* Project QA Change 13 (Brennan 2026-12-17 19:24, Mt. Chimney: red boxes on "black lines" along every
+             * step south of the lava): a step's strip, seen edge on, was its edge's dark outline row stretched and lit
+             * as a shadowed wall - a black line along every step. On Mt. Chimney it takes pixels a few in and is lit
+             * as the ground it joins. WJPC_STITCH_BACK_DARK=1: as before. */
+            static int sBackDark = -1;
+            if (sBackDark < 0)
+                sBackDark = getenv("WJPC_STITCH_BACK_DARK") != NULL;
+            const unsigned before = b->count;
             VoxelBuilder_Quad(b, &p[0], &p[1], &p[2], &p[3]);
+            /* (the bake gave it 0: lit as open ground) */
+            if (d == 0 && inst->layoutId == MT_CHIMNEY_LAYOUT && !sBackDark)
+                for (unsigned v = before; v < b->count; ++v)
+                    if (b->vertices[v].shade <= 1.0f)
+                        b->vertices[v].shade = 1.0f;
         }
     }
 }
@@ -6480,17 +6498,6 @@ static void EmitSafetyFloor(VoxelBuilder *b, const VoxelMapInstance *inst, int x
                                || (PyramidEdgeMetatile(VoxelWorld_GetMetatileId(x, y))
                                    && getenv("WJPC_PYRAMID_EDGE_WHOLE") == NULL)))
         return;
-    /* (under a thin deck: the ground it hovers over - its own drawing, the walkway and the machine, lay flat in Mt.
-     * Chimney's lava under it, 2026-12-17. WJPC_DECK_SKIRTS=1: as before) */
-    {
-        float foot;
-        int ground = -1, wall;
-        unsigned sides = 0;
-        if (getenv("WJPC_DECK_SKIRTS") == NULL && VoxelRelief_Cell(inst, x, y) != NULL
-         && VoxelRelief_Cut(inst, x, y, &foot, &ground, &wall, &sides) != -1 && (sides & VOXEL_RELIEF_THIN_DECK)
-         && ground >= 0 && MetatileUV(b, ground, &u0, &v0, &u1, &v1))
-            goto haveUV;
-    }
     if (!VoxelMesh_TileUV(b, x, y, &u0, &v0, &u1, &v1))
         return;
 haveUV:
@@ -7823,17 +7830,7 @@ void VoxelMesh_EmitGroundRow(VoxelBuilder *builder, const VoxelMapInstance *inst
                         unsigned vLayout = 0, vMetatile = 0;
                         float gnd[4];
 
-                        /* (under a thin deck the flat layer is the ground it hovers over, not its own drawing:
-                         * Mt. Chimney's walkway over the lava, 2026-12-17 - its rock and the machine lay flat in the
-                         * lava under it. WJPC_DECK_SKIRTS=1: as before) */
-                        float du0, dv0, du1, dv1;
-                        if ((sides & VOXEL_RELIEF_THIN_DECK) && ground >= 0 && getenv("WJPC_DECK_SKIRTS") == NULL
-                         && MetatileUV(builder, ground, &du0, &dv0, &du1, &dv1))
-                        {
-                            cutRows = NULL;
-                            EmitCutGround(builder, x, y, du0, dv0, du1, dv1, NULL, NULL, relief, 0);
-                        }
-                        else if (ground >= 0 && VoxelRelief_CutVariant((unsigned)cut, &vLayout, &vMetatile, &cutRows)
+                        if (ground >= 0 && VoxelRelief_CutVariant((unsigned)cut, &vLayout, &vMetatile, &cutRows)
                          && MetatileUV(builder, ground, &gnd[0], &gnd[1], &gnd[2], &gnd[3]))
                             EmitCutGround(builder, x, y, u0, v0, u1, v1, cutRows, gnd,
                                           relief, (int)lroundf(foot * 16.0f));

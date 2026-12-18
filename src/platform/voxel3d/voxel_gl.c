@@ -416,7 +416,9 @@ static const char *sFragmentSrc =
     // (Brennan 2026-12-17 16:35, Mt. Chimney: "the rock should not be red" - the rock corners standing up round the
     // pool are drawn from the lava tiles' pixels, the lava's red on them: on a lava cell's faces that are not level, the
     // lava-coloured pixels take the mountain rock's colour at their own brightness. WJPC_LAVA_SHADOWS=1: as before.)
-    "    if (vLava > 0.5 && lavaUnshaded > 0.5 && n.y < 0.9) c.rgb = mix(c.rgb, vec3(c.r) * vec3(0.95, 0.38, 0.42), LavaMask(c.rgb));\n"
+    // (19:24, "some left over red triangles": the rock's own dark red pixels there passed the mask - all of a
+    // standing piece's red-dominant pixels take the rock's colour)
+    "    if (vLava > 0.5 && lavaUnshaded > 0.5 && n.y < 0.9) c.rgb = mix(c.rgb, vec3(c.r) * vec3(0.95, 0.38, 0.42), max(LavaMask(c.rgb), smoothstep(0.08, 0.18, c.r - max(c.g, c.b))));\n"
     "    vec3 albedo = toLinear(c.rgb);\n"
     "    float cl = clouds(vWorld);\n"
     // Project QA Change 13 (Brennan 2026-12-17 16:24, Mt. Chimney: "the lava shadow still needs fixed"): molten rock
