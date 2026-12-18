@@ -7390,7 +7390,7 @@ static void EmitIndoorSurround(VoxelBuilder *b, const VoxelMapInstance *inst, in
 static void EmitChimneyDeck(VoxelBuilder *b, const VoxelMapInstance *inst, int x, int y)
 {
     static int sOff = -1;
-    const float slab = 4.0f / 16.0f;
+    const float slab = 0.5f;   /* (half a level) */
     float u0, v0, u1, v1;
     const int16_t *ledge;
 
@@ -7416,26 +7416,34 @@ static void EmitChimneyDeck(VoxelBuilder *b, const VoxelMapInstance *inst, int x
     if (ledge == NULL || !MetatileUV(b, 0x27F, &u0, &v0, &u1, &v1))
         return;
     {
+        /* (Brennan 18:47, his blue box: the overhang a block of the walkway's rock, both its rows, its face a level
+         * deep over the lava) */
         const float h = ledge[12] / 16.0f, lo = h - slab;
-        const float xa = (float)x, xb = x + 1.0f;
-        /* (a point stands as far south as it is high) */
-        const float zn = (float)y + h, zs = y + 1.0f + h, zn2 = (float)y + lo, zs2 = y + 1.0f + lo;
-        const float vs = v0 + (v1 - v0) * slab;
-
-        VoxelBuilder_Quad(b, &(VoxelVertex){xa, h, zn, u0, v0, SHADE_TOP}, &(VoxelVertex){xb, h, zn, u1, v0, SHADE_TOP},
-                          &(VoxelVertex){xb, h, zs, u1, v1, SHADE_TOP}, &(VoxelVertex){xa, h, zs, u0, v1, SHADE_TOP});
-        /* south */
-        VoxelBuilder_Quad(b, &(VoxelVertex){xa, h, zs, u0, v0, SHADE_SOUTH}, &(VoxelVertex){xb, h, zs, u1, v0, SHADE_SOUTH},
-                          &(VoxelVertex){xb, lo, zs2, u1, vs, SHADE_SOUTH}, &(VoxelVertex){xa, lo, zs2, u0, vs, SHADE_SOUTH});
-        /* east */
-        VoxelBuilder_Quad(b, &(VoxelVertex){xb, h, zs, u0, v0, SHADE_EAST}, &(VoxelVertex){xb, h, zn, u1, v0, SHADE_EAST},
-                          &(VoxelVertex){xb, lo, zn2, u1, vs, SHADE_EAST}, &(VoxelVertex){xb, lo, zs2, u0, vs, SHADE_EAST});
-        /* north */
-        VoxelBuilder_Quad(b, &(VoxelVertex){xb, h, zn, u0, v0, SHADE_NORTH}, &(VoxelVertex){xa, h, zn, u1, v0, SHADE_NORTH},
-                          &(VoxelVertex){xa, lo, zn2, u1, vs, SHADE_NORTH}, &(VoxelVertex){xb, lo, zn2, u0, vs, SHADE_NORTH});
-        /* underside */
-        VoxelBuilder_Quad(b, &(VoxelVertex){xa, lo, zs2, u0, v0, SHADE_NORTH}, &(VoxelVertex){xb, lo, zs2, u1, v0, SHADE_NORTH},
-                          &(VoxelVertex){xb, lo, zn2, u1, v1, SHADE_NORTH}, &(VoxelVertex){xa, lo, zn2, u0, v1, SHADE_NORTH});
+        float fu0, fv0, fu1, fv1;
+        if (!MetatileUV(b, 0x274, &fu0, &fv0, &fu1, &fv1))
+            fu0 = u0, fv0 = v0, fu1 = u1, fv1 = v1;
+        for (int c = 0; c < 2; ++c)   /* (two cells out from the machine) */
+        for (int r = 0; r < 2; ++r)
+        {
+            const float xa = (float)(x + c), xb = x + c + 1.0f;
+            /* (a point stands as far south as it is high) */
+            const float zn = y + r + h, zs = y + r + 1.0f + h, zn2 = y + r + lo, zs2 = y + r + 1.0f + lo;
+            VoxelBuilder_Quad(b, &(VoxelVertex){xa, h, zn, u0, v0, SHADE_TOP}, &(VoxelVertex){xb, h, zn, u1, v0, SHADE_TOP},
+                              &(VoxelVertex){xb, h, zs, u1, v1, SHADE_TOP}, &(VoxelVertex){xa, h, zs, u0, v1, SHADE_TOP});
+            /* east */
+            if (c == 1)
+            VoxelBuilder_Quad(b, &(VoxelVertex){xb, h, zs, fu0, fv0, SHADE_EAST}, &(VoxelVertex){xb, h, zn, fu1, fv0, SHADE_EAST},
+                              &(VoxelVertex){xb, lo, zn2, fu1, fv1, SHADE_EAST}, &(VoxelVertex){xb, lo, zs2, fu0, fv1, SHADE_EAST});
+            /* underside */
+            VoxelBuilder_Quad(b, &(VoxelVertex){xa, lo, zs2, u0, v0, SHADE_NORTH}, &(VoxelVertex){xb, lo, zs2, u1, v0, SHADE_NORTH},
+                              &(VoxelVertex){xb, lo, zn2, u1, v1, SHADE_NORTH}, &(VoxelVertex){xa, lo, zn2, u0, v1, SHADE_NORTH});
+            if (r == 1)   /* south: the face over the lava */
+                VoxelBuilder_Quad(b, &(VoxelVertex){xa, h, zs, fu0, fv0, SHADE_SOUTH}, &(VoxelVertex){xb, h, zs, fu1, fv0, SHADE_SOUTH},
+                                  &(VoxelVertex){xb, lo, zs2, fu1, fv1, SHADE_SOUTH}, &(VoxelVertex){xa, lo, zs2, fu0, fv1, SHADE_SOUTH});
+            else          /* north */
+                VoxelBuilder_Quad(b, &(VoxelVertex){xb, h, zn, fu0, fv0, SHADE_NORTH}, &(VoxelVertex){xa, h, zn, fu1, fv0, SHADE_NORTH},
+                                  &(VoxelVertex){xa, lo, zn2, fu1, fv1, SHADE_NORTH}, &(VoxelVertex){xb, lo, zn2, fu0, fv1, SHADE_NORTH});
+        }
     }
 }
 
