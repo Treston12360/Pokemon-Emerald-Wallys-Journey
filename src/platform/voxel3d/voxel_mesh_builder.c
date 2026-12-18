@@ -33,6 +33,7 @@
  * a dark north face away from it.
  */
 #define SHADE_TOP VOXEL_FACE_SHADE(1.00f)
+#define MT_CHIMNEY_LAYOUT 136
 #define SHADE_SOUTH VOXEL_FACE_SHADE(0.60f)
 #define SHADE_NORTH VOXEL_FACE_SHADE(0.50f)
 #define SHADE_WEST VOXEL_FACE_SHADE(0.65f)
@@ -150,6 +151,30 @@ void VoxelBuilder_Tri(VoxelBuilder *builder, const VoxelVertex *a,
         return;
     }
     const VoxelVertex *v[3] = { a, b, c };
+    {
+        /* test aid: WJPC_TRI_TRACE="x0 x1 y0 y1": who lays a triangle within world x0..x1, all its heights in y0..y1 */
+        static int sOn = -1;
+        static float tx0, tx1, ty0, ty1;
+        if (sOn < 0)
+            sOn = getenv("WJPC_TRI_TRACE") != NULL && sscanf(getenv("WJPC_TRI_TRACE"), "%f%*[ _]%f%*[ _]%f%*[ _]%f", &tx0, &tx1, &ty0, &ty1) == 4;
+        if (sOn)
+        {
+            bool in = true;
+            for (int i = 0; i < 3 && in; ++i)
+            {
+                float vx = v[i]->x - builder->originX, vy = v[i]->y + builder->lift + builder->base;
+                in = vx >= tx0 && vx <= tx1 && vy >= ty0 && vy <= ty1;
+            }
+#ifdef _WIN32
+            if (in)
+            {
+                extern char __ImageBase;
+                fprintf(stderr, "TRITRACE rva %lx y %.3f\n", (unsigned long)((char *)__builtin_return_address(0) - &__ImageBase),
+                        v[0]->y + builder->lift + builder->base);
+            }
+#endif
+        }
+    }
 
     for (int i = 0; i < 3; ++i)
     {
@@ -165,6 +190,26 @@ void VoxelBuilder_Tri(VoxelBuilder *builder, const VoxelVertex *a,
 void VoxelBuilder_Quad(VoxelBuilder *builder, const VoxelVertex *a, const VoxelVertex *b,
                        const VoxelVertex *c, const VoxelVertex *d)
 {
+    {
+        /* test aid: WJPC_WALL_TRACE="x0 x1 ylo yhi": who lays a quad inside world x0..x1 spanning heights ylo..yhi */
+        static int sOn = -1;
+        static float wx0, wx1, wy0, wy1;
+        if (sOn < 0)
+            sOn = getenv("WJPC_WALL_TRACE") != NULL && sscanf(getenv("WJPC_WALL_TRACE"), "%f%*[ _]%f%*[ _]%f%*[ _]%f", &wx0, &wx1, &wy0, &wy1) == 4;
+        if (sOn)
+        {
+            float x0 = fminf(fminf(a->x, b->x), fminf(c->x, d->x)) - builder->originX, x1 = fmaxf(fmaxf(a->x, b->x), fmaxf(c->x, d->x)) - builder->originX;
+            float y0 = fminf(fminf(a->y, b->y), fminf(c->y, d->y)) + builder->lift + builder->base;
+            float y1 = fmaxf(fmaxf(a->y, b->y), fmaxf(c->y, d->y)) + builder->lift + builder->base;
+            if (x0 >= wx0 && x1 <= wx1 && y0 <= wy0 + 0.01f && y1 >= wy1 - 0.01f)
+            {
+#ifdef _WIN32
+                extern char __ImageBase;
+                fprintf(stderr, "WALLTRACE rva %lx x %.2f-%.2f y %.2f-%.2f\n", (unsigned long)((char *)__builtin_return_address(0) - &__ImageBase), x0, x1, y0, y1);
+#endif
+            }
+        }
+    }
     {
         /* test aid: WJPC_QUAD_TRACE="x z y": who lays a quad over world point (x, z) at height y */
         static int sOn = -1;
@@ -4156,6 +4201,10 @@ static void EmitReliefStitch(VoxelBuilder *b, int x, int y, const int16_t *g, co
     const bool cutOurs = !sCuts && VoxelRelief_Cut(inst, x, y, &foot, &ground, &wall, &sides) != -1;
     if (cutOurs && sCutUpOff)
         return;
+    /* (a thin deck hovers: nothing closes its edges down - Mt. Chimney's machine, 2026-12-17 16:59. WJPC_DECK_SKIRTS=1:
+     * as before) */
+    if (cutOurs && (sides & VOXEL_RELIEF_THIN_DECK) && getenv("WJPC_DECK_SKIRTS") == NULL)
+        return;
     for (int d = 0; d < (sWest ? 2 : 1); ++d)
     {
         const int nx = d == 0 ? x : x - 1, ny = d == 0 ? y - 1 : y;
@@ -6282,6 +6331,29 @@ static void ModelFlatSkirts(VoxelBuilder *b, const VoxelMapInstance *inst, int x
 
     if (getenv("WJPC_NO_MODEL_SKIRTS"))
         return;
+    /* Project QA Change 13 (Brennan 2026-12-17 16:59, Mt. Chimney: "what the machine is sitting on is supposed to be
+     * hovering over the lava, there shouldnt be any ground connecting it to below"): a model standing on a thin deck
+     * (VOXEL_RELIEF_THIN_DECK) - its skirts stood from the deck's top down to the lava as a wall. None down from a
+     * deck more than half a level. WJPC_DECK_SKIRTS=1: as before. */
+    bool deck = false;
+    {
+        float foot;
+        int ground, wall;
+        unsigned sides = 0;
+        deck = getenv("WJPC_DECK_SKIRTS") == NULL && VoxelRelief_Cut(inst, x, y, &foot, &ground, &wall, &sides) != -1
+            && (sides & VOXEL_RELIEF_THIN_DECK);
+        /* (the machine's model stands on the cell south of the deck's row - its base row - which is the lava now:
+         * its skirts went UP from the lava to the deck, a wall all the same) */
+        const bool lavaUnder = getenv("WJPC_DECK_SKIRTS") == NULL && inst->layoutId == MT_CHIMNEY_LAYOUT
+            && VoxelRelief_Cut(inst, x, y, &foot, &ground, &wall, &sides) != -1 && (sides & VOXEL_RELIEF_FACE_TOP)
+            && wall == 0x2BD;
+        if (lavaUnder)
+            return;
+        /* (and what runs on under it - the lava - laid as under any deck: through the open sides it was the void) */
+        float gu0, gv0, gu1, gv1;
+        if (deck && ground >= 0 && MetatileUV(b, ground, &gu0, &gv0, &gu1, &gv1))
+            EmitGroundRunOn(b, inst, x, y, foot, gu0, gv0, gu1, gv1);
+    }
     for (int d = 0; d < 4; ++d)
     {
         int nx = x + kDir[d][0], ny = y + kDir[d][1];
@@ -6297,6 +6369,8 @@ static void ModelFlatSkirts(VoxelBuilder *b, const VoxelMapInstance *inst, int x
             far = fmaxf(far, fabsf(theirH[k] / 16.0f - h));
         }
         if (!differs)
+            continue;
+        if (deck && far >= 0.5f)
             continue;
         /* Project QA Change 13 (Change 12 MeteorFalls_1F_1R_00 box 0 "need fixed"): a skirt is for the pixel or so a
          * sea slope misses by; from a rock standing in the water to a ledge a level up (Meteor Falls) it was a
@@ -6398,6 +6472,17 @@ static void EmitSafetyFloor(VoxelBuilder *b, const VoxelMapInstance *inst, int x
                                || (PyramidEdgeMetatile(VoxelWorld_GetMetatileId(x, y))
                                    && getenv("WJPC_PYRAMID_EDGE_WHOLE") == NULL)))
         return;
+    /* (under a thin deck: the ground it hovers over - its own drawing, the walkway and the machine, lay flat in Mt.
+     * Chimney's lava under it, 2026-12-17. WJPC_DECK_SKIRTS=1: as before) */
+    {
+        float foot;
+        int ground = -1, wall;
+        unsigned sides = 0;
+        if (getenv("WJPC_DECK_SKIRTS") == NULL && VoxelRelief_Cell(inst, x, y) != NULL
+         && VoxelRelief_Cut(inst, x, y, &foot, &ground, &wall, &sides) != -1 && (sides & VOXEL_RELIEF_THIN_DECK)
+         && ground >= 0 && MetatileUV(b, ground, &u0, &v0, &u1, &v1))
+            goto haveUV;
+    }
     if (!VoxelMesh_TileUV(b, x, y, &u0, &v0, &u1, &v1))
         return;
 haveUV:
@@ -7294,6 +7379,66 @@ static void EmitIndoorSurround(VoxelBuilder *b, const VoxelMapInstance *inst, in
     }
 }
 
+/*
+ * Project QA Change 13 (Brennan 2026-12-17 16:59, Mt. Chimney: "what the machine is sitting on is supposed to be
+ * hovering over the lava, there shouldnt be any ground connecting it to below like it is now"): the rock tip the
+ * meteorite machine stands on (layout 136: the machine's cell 14,6 and the tip east of it, 15,6) reaches out over the
+ * lava. The cells under it are lava (relief.bin, tools/voxel3ds/README.md); the machine's cell is a thin deck (no
+ * skirts, lava run on under it, ModelFlatSkirts); the tip is drawn here as a slab of the ledge's rock at the ledge's
+ * height, DECK_SLAB thick, with nothing under it but the lava. WJPC_CHIMNEY_DECK_OFF=1: none.
+ */
+static void EmitChimneyDeck(VoxelBuilder *b, const VoxelMapInstance *inst, int x, int y)
+{
+    static int sOff = -1;
+    const float slab = 4.0f / 16.0f;
+    float u0, v0, u1, v1;
+    const int16_t *ledge;
+
+    if (sOff < 0)
+        sOff = getenv("WJPC_CHIMNEY_DECK_OFF") != NULL;
+    if (sOff || inst->layoutId != MT_CHIMNEY_LAYOUT || x - inst->originX < 10 || x - inst->originX > 15
+     || y - inst->originY < 6 || y - inst->originY > 7 || (x - inst->originX == 10 && y - inst->originY == 7))
+        return;
+    /* the lava under the walkway: a hair over anything laid under a deck (its run on, the safety floor) */
+    {
+        const float lv = 112.0f / 16.0f + 0.25f / 16.0f;
+        float lu0, lv0, lu1, lv1;
+        if (MetatileUV(b, 0x2BD, &lu0, &lv0, &lu1, &lv1))
+            VoxelBuilder_Quad(b, &(VoxelVertex){(float)x, lv, y + lv, lu0, lv0, SHADE_TOP},
+                              &(VoxelVertex){x + 1.0f, lv, y + lv, lu1, lv0, SHADE_TOP},
+                              &(VoxelVertex){x + 1.0f, lv, y + 1.0f + lv, lu1, lv1, SHADE_TOP},
+                              &(VoxelVertex){(float)x, lv, y + 1.0f + lv, lu0, lv1, SHADE_TOP});
+    }
+    if (x - inst->originX != 15 || y - inst->originY != 6)
+        return;
+    ledge = VoxelRelief_Cell(inst, x - 2, y);   /* (13,6): the ledge the tip comes off */
+    /* (in the ledge's own rock: 0x27F, its drawing west of the machine - (13,6)'s holds the machine's) */
+    if (ledge == NULL || !MetatileUV(b, 0x27F, &u0, &v0, &u1, &v1))
+        return;
+    {
+        const float h = ledge[12] / 16.0f, lo = h - slab;
+        const float xa = (float)x, xb = x + 1.0f;
+        /* (a point stands as far south as it is high) */
+        const float zn = (float)y + h, zs = y + 1.0f + h, zn2 = (float)y + lo, zs2 = y + 1.0f + lo;
+        const float vs = v0 + (v1 - v0) * slab;
+
+        VoxelBuilder_Quad(b, &(VoxelVertex){xa, h, zn, u0, v0, SHADE_TOP}, &(VoxelVertex){xb, h, zn, u1, v0, SHADE_TOP},
+                          &(VoxelVertex){xb, h, zs, u1, v1, SHADE_TOP}, &(VoxelVertex){xa, h, zs, u0, v1, SHADE_TOP});
+        /* south */
+        VoxelBuilder_Quad(b, &(VoxelVertex){xa, h, zs, u0, v0, SHADE_SOUTH}, &(VoxelVertex){xb, h, zs, u1, v0, SHADE_SOUTH},
+                          &(VoxelVertex){xb, lo, zs2, u1, vs, SHADE_SOUTH}, &(VoxelVertex){xa, lo, zs2, u0, vs, SHADE_SOUTH});
+        /* east */
+        VoxelBuilder_Quad(b, &(VoxelVertex){xb, h, zs, u0, v0, SHADE_EAST}, &(VoxelVertex){xb, h, zn, u1, v0, SHADE_EAST},
+                          &(VoxelVertex){xb, lo, zn2, u1, vs, SHADE_EAST}, &(VoxelVertex){xb, lo, zs2, u0, vs, SHADE_EAST});
+        /* north */
+        VoxelBuilder_Quad(b, &(VoxelVertex){xb, h, zn, u0, v0, SHADE_NORTH}, &(VoxelVertex){xa, h, zn, u1, v0, SHADE_NORTH},
+                          &(VoxelVertex){xa, lo, zn2, u1, vs, SHADE_NORTH}, &(VoxelVertex){xb, lo, zn2, u0, vs, SHADE_NORTH});
+        /* underside */
+        VoxelBuilder_Quad(b, &(VoxelVertex){xa, lo, zs2, u0, v0, SHADE_NORTH}, &(VoxelVertex){xb, lo, zs2, u1, v0, SHADE_NORTH},
+                          &(VoxelVertex){xb, lo, zn2, u1, v1, SHADE_NORTH}, &(VoxelVertex){xa, lo, zn2, u0, v1, SHADE_NORTH});
+    }
+}
+
 void VoxelMesh_EmitGroundRow(VoxelBuilder *builder, const VoxelMapInstance *inst,
                              int x0, int x1, int y)
 {
@@ -7307,6 +7452,8 @@ void VoxelMesh_EmitGroundRow(VoxelBuilder *builder, const VoxelMapInstance *inst
     for (int x = x0; x < x1; ++x)
         if (!(space && VoxelWorld_GetMetatileId(x, y) == 0x2C1))
         EmitCraterRim(builder, inst, x, y);
+    for (int x = x0; x < x1; ++x)
+        EmitChimneyDeck(builder, inst, x, y);
     for (int x = x0; x < x1; ++x)
         if (!(space && VoxelWorld_GetMetatileId(x, y) == 0x2C1))
         EmitSafetyFloor(builder, inst, x, y);
@@ -7622,7 +7769,17 @@ void VoxelMesh_EmitGroundRow(VoxelBuilder *builder, const VoxelMapInstance *inst
                         unsigned vLayout = 0, vMetatile = 0;
                         float gnd[4];
 
-                        if (ground >= 0 && VoxelRelief_CutVariant((unsigned)cut, &vLayout, &vMetatile, &cutRows)
+                        /* (under a thin deck the flat layer is the ground it hovers over, not its own drawing:
+                         * Mt. Chimney's walkway over the lava, 2026-12-17 - its rock and the machine lay flat in the
+                         * lava under it. WJPC_DECK_SKIRTS=1: as before) */
+                        float du0, dv0, du1, dv1;
+                        if ((sides & VOXEL_RELIEF_THIN_DECK) && ground >= 0 && getenv("WJPC_DECK_SKIRTS") == NULL
+                         && MetatileUV(builder, ground, &du0, &dv0, &du1, &dv1))
+                        {
+                            cutRows = NULL;
+                            EmitCutGround(builder, x, y, du0, dv0, du1, dv1, NULL, NULL, relief, 0);
+                        }
+                        else if (ground >= 0 && VoxelRelief_CutVariant((unsigned)cut, &vLayout, &vMetatile, &cutRows)
                          && MetatileUV(builder, ground, &gnd[0], &gnd[1], &gnd[2], &gnd[3]))
                             EmitCutGround(builder, x, y, u0, v0, u1, v1, cutRows, gnd,
                                           relief, (int)lroundf(foot * 16.0f));
@@ -7685,6 +7842,8 @@ void VoxelMesh_EmitGroundRow(VoxelBuilder *builder, const VoxelMapInstance *inst
                     builder->lift = 0.0f;
                     builder->shift = 0.0f;
                 }
+                if (getenv("WJPC_ART_DUMP") != NULL && inst->layoutId == MT_CHIMNEY_LAYOUT)   /* (test aid) */
+                    fprintf(stderr, "ARTDUMP %d %d art %d cut %d sides %x wall %x\n", x - inst->originX, y - inst->originY, art, cut, sides, wall);
                 /* a tree's cell on the rock: the rock's face, not the leaves */
                 if (art < 0 && (sides & VOXEL_RELIEF_FACE_TOP) && wall >= 0
                  && MetatileUV(builder, wall, &u0, &v0, &u1, &v1))
