@@ -715,6 +715,10 @@ static bool StairFlights(ReliefLayout *l)
                  * painted on a slab. As Victory Road's: cut at most two rows in, the rest out over the flat ground
                  * in front, that drawn shorter. WJPC_SI_STAIRS_OLD=1: as before) */
                 bool southern = l->layoutId == 290 && getenv("WJPC_SI_STAIRS_OLD") == NULL;
+                /* (Route 114, Project QA Change 13 - Brennan 2026-12-17 20:16 "no 3D stairs": the lower of each pair of
+                 * flights south of the Lanette's house path has one flat row above it, recess 0 - upright, the steps
+                 * painted on a slab. As Southern Island's. WJPC_R114_STAIRS_OLD=1: as before) */
+                southern = southern || (l->layoutId == 30 && getenv("WJPC_R114_STAIRS_OLD") == NULL);
                 if ((l->layoutId == 163 || l->layoutId == 285 || Port_LayoutJaggedStairs((int)l->layoutId) || southern) && getenv("WJPC_VR_STAIRS_DEEP") == NULL)
                 {
                     int bottomRow = found[f].row + found[f].rows, k = 0;

@@ -410,6 +410,15 @@ int VoxelMesh_ShoreArt(int x, int y, int metatile)
     landN = landN && !BeltExtruded(x, y - 1);
     landW = landW && !BeltExtruded(x - 1, y);
     landE = landE && !BeltExtruded(x + 1, y);
+    /* Project QA Change 13 (Brennan 2026-12-17 20:16, Route 115: "the edge is off in the water should not be there"):
+     * the sand shore pieces 0x123-0x125 carry the water's edge themselves (Route 115's west column: sea with the sand
+     * along it) - the belt's sea beside them drew a second shore line out in the water. WJPC_SHORE_SAND_EDGE=1: as before */
+    if (getenv("WJPC_SHORE_SAND_EDGE") == NULL)
+    {
+        landN = landN && !(n >= 0x123 && n <= 0x125);
+        landW = landW && !(w >= 0x123 && w <= 0x125);
+        landE = landE && !(e >= 0x123 && e <= 0x125);
+    }
     if (landN && landW)
         return 0x188;
     if (landN && landE)
@@ -12330,6 +12339,17 @@ bool VoxelMesh_LedgeTree(int x, int y, float *level, float *shift)
      * edge fills' land (Routes 114 and 115) the ledge trees stay as approved. */
     if (BeltExtruded(x, y))
         return false;
+    /* Project QA Change 13 (Brennan 2026-12-17 20:16, Route 115: "the tree should not be there" - a lone ledge tree on
+     * the bare land north of the map): none on the land north of Route 115, over its width. WJPC_R115_NORTH_TREES=1:
+     * as before. */
+    if (getenv("WJPC_R115_NORTH_TREES") == NULL)
+        for (unsigned i = 0; i < VoxelWorld_InstanceCount(); ++i)
+        {
+            const VoxelMapInstance *m = VoxelWorld_Instance(i);
+            if (m != NULL && m->layoutId == 31 /* LAYOUT_ROUTE115 */ && !m->indoor && x >= m->originX - 4
+             && x < m->originX + m->width + 4 && y < m->originY && y >= m->originY - 30)
+                return false;
+        }
     /* (south of Mt. Chimney its scattered ash trees, VoxelWorld_ChimneySouthTree - no General tree among them) */
     const bool chimney = VoxelWorld_ChimneySouth(x, y);
     if (chimney && VoxelWorld_ChimneySouthTree(x, y) < 0)

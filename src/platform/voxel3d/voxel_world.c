@@ -2522,6 +2522,17 @@ static bool RawIsWater(int x, int y, int *mt)
 static int BorderMetatileUncached(int worldX, int worldY);
 int VoxelWorld_BorderMetatile(int worldX, int worldY)
 {
+    {   /* test aid: WJPC_BORDER_AT="x,y" - the belt's metatile there, and its raw border */
+        static int sOn = -1, bx, by;
+        if (sOn < 0)
+            sOn = getenv("WJPC_BORDER_AT") != NULL && sscanf(getenv("WJPC_BORDER_AT"), "%d,%d", &bx, &by) == 2;
+        if (sOn == 1 && worldX == bx && worldY == by)
+        {
+            sOn = 2;
+            fprintf(stderr, "BORDERAT %d %d mt %03x raw %03x fill %d\n", worldX, worldY, BorderMetatileUncached(worldX, worldY),
+                    BorderMetatileRaw(worldX, worldY), EdgeFillAt(worldX, worldY, NULL));
+        }
+    }
     VOXEL_TLS_TABLE(CellMemoEntry, sMemo, CELL_MEMO_SIZE);
     if (sMemo == NULL)
         return BorderMetatileUncached(worldX, worldY);
