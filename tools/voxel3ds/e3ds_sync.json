@@ -297,7 +297,8 @@
   "98": "faa077f0617876633f7abf0452037726b3a4a2ae",
   "99": "83c4ee71d7d7f0e38c805532334e9c072fd4e00a"
  },
- "synced": "a12f183570154c0e48db99839bec311075ca9a8e",
+ "offered": {},
+ "synced": "3410f9312fe57c31ab19fa50d80a9c114f85a17e",
  "upstream": "https://github.com/ZallaxDev/emerald-3ds.git",
  "when": "2026-12-20"
 }

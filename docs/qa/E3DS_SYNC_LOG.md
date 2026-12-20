@@ -38,3 +38,7 @@ Cause found the same day, on our side (their 20 commits touch no file of the 3D 
 - built from a12f183570 and from 3410f9312f with the fixed patch, buildings.bin is byte for byte the same: Emerald 3DS
   changed no model;
 - the game's models (pc_data/voxel/buildings.bin) were not touched.
+
+## 2026-12-20 - Emerald 3DS a12f183570..3410f9312f
+- their commits: 20 (0 touch the 3D generator)
+- changed upstream, offered to Brennan (ours | theirs; nothing in the game changed): none
