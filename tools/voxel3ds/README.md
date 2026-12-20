@@ -55,6 +55,14 @@ edits (the raised curbs and so on); the page says so.
 it picks up deletions of their tools/ (linked to ours in the worktree) and no longer applies. Then build a whole
 donor with it at the synced head and record it: `e3ds_sync.py --baseline DONOR.bin --head SYNCED_HEAD`. Otherwise the
 next sync offers our own changes as if they were theirs.
+The donor must come from a run **with `--verify`** that exits 0 (`--output` alone checks nothing): the changes of
+2026-12-15/16 were recorded without it, and the next sync (2026-12-20) stopped on them (exit 3). What was wrong, and
+the rule for each: furniture drawn deeper than the floor before a wall needs `against=32`, or its top runs through the
+wall; furniture modelled for one room only goes in `room_own([...])`, or the generator stands it in every room that
+draws the same cells; a chair's seat ends at row 13 as in `ship_chairs`; a block's plan is its drawn outline
+(`planter_bed`: 45-degree corners, not a rounded plan).
+The game's own Rustboro House 1/2, hidden floor rooms and Frontier flowerbeds were NOT respliced: pc_data still has the
+2026-12-15/16 versions, which differ slightly from what the patch now builds. Resplicing them is Brennan's choice.
 
 ## Setup (what session 019khs4X used)
 1. Clone emerald-3ds; copy this repo's `data/ graphics/ include/ src/ tools/` next to its

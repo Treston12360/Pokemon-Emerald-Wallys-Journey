@@ -1,5 +1,5 @@
 diff --git a/3ds_port/scripts/dump_region_art.py b/3ds_port/scripts/dump_region_art.py
-index 8a56a665..8ae047fb 100644
+index 8a56a66..8ae047f 100644
 --- a/3ds_port/scripts/dump_region_art.py
 +++ b/3ds_port/scripts/dump_region_art.py
 @@ -57,11 +57,13 @@ def read_u16(path):
@@ -54,7 +54,7 @@ index 8a56a665..8ae047fb 100644
          for y in range(8):
              for x in range(8):
 diff --git a/3ds_port/scripts/gen_voxel_buildings.py b/3ds_port/scripts/gen_voxel_buildings.py
-index 418ca273..ecdfe0cb 100644
+index 418ca27..ecdfe0c 100644
 --- a/3ds_port/scripts/gen_voxel_buildings.py
 +++ b/3ds_port/scripts/gen_voxel_buildings.py
 @@ -68,6 +68,9 @@ def component_specs(spec, layouts):
@@ -134,7 +134,7 @@ index 418ca273..ecdfe0cb 100644
      variants = sorted((lid, mt, q) for (ts, mt, q), lid in out.items())
      if len(variants) > MAX_VARIANTS:
 diff --git a/3ds_port/scripts/voxel_building.py b/3ds_port/scripts/voxel_building.py
-index 384fb2f9..de114ca5 100644
+index 384fb2f..de114ca 100644
 --- a/3ds_port/scripts/voxel_building.py
 +++ b/3ds_port/scripts/voxel_building.py
 @@ -112,7 +112,10 @@ class LayoutArt:
@@ -173,7 +173,7 @@ index 384fb2f9..de114ca5 100644
          if len(data) < 32:
              return 0
 diff --git a/3ds_port/scripts/voxel_building_specs.py b/3ds_port/scripts/voxel_building_specs.py
-index 1c02d880..675935bb 100644
+index 1c02d88..6fc78cc 100644
 --- a/3ds_port/scripts/voxel_building_specs.py
 +++ b/3ds_port/scripts/voxel_building_specs.py
 @@ -671,6 +671,37 @@ def devon():
@@ -214,7 +214,7 @@ index 1c02d880..675935bb 100644
  # Rustboro's fountain (48 x 48), as its drawing tells it:
  #
  #   the basin's outer wall, 5 px: on the front rows 41-45 (its top edge,
-@@ -1909,6 +1940,19 @@ def frontier_arch(art):
+@@ -1909,6 +1940,23 @@ def frontier_arch(art):
      return parts
  
  
@@ -224,17 +224,21 @@ index 1c02d880..675935bb 100644
 +
 +
 +def planter_bed(w, h):
-+    """A Battle Frontier flowerbed: one rounded block 6 px high over its drawing (the rim's front course its south
-+    face, the flowers and the rim's top its top), from 1 px in at the sides to the drawing's foot."""
-+    back, front = 7.0, 16.0 * h - 0.5
-+    return flat(lambda: [PlanPrism("bed", rounded_plan(8.0 * w, (back + front) / 2, 8.0 * w - 1.0, (front - back) / 2,
-+                                                       p=6.0, n=32), 0, 6, (8, 16, int(front)))])
++    """A Battle Frontier flowerbed: one block 6 px high over its drawing (the rim's front course its south face, the
++    flowers and the rim's top its top), its plan the drawing's outline: 1 px in at the sides, its corners cut at 45
++    degrees. (2026-12-20: was a superellipse, which cut up to 254 drawn px off the corners and the back rim's first
++    row and failed the drawing check; the game's own beds, merged in 2026-12-16, are still those.)"""
++    W, H, top = 16.0 * w, 16.0 * h, 6.0
++    e, c = 1.0, 8.5     # the sides' inset; the corners' cut (row 0 begins at column 9, row 8 at column 1)
++    return flat(lambda: [PlanPrism("bed", [(W - e, H - c), (W - e - c, H), (e + c, H), (e, H - c),
++                                           (e, top + c), (e + c, top), (W - e - c, top), (W - e, top + c)],
++                                   0, top, (10, 16, 16 * h))])
 +
 +
  def rounded_plan(cx, cz, rx, rz, p=4.0, n=32):
      """A superellipse plan polygon (x, z), its corners rounded."""
      pts = []
-@@ -2382,6 +2426,35 @@ def beach_mat(art):
+@@ -2382,6 +2430,35 @@ def beach_mat(art):
      return [ProjSection("mat", sec, 0, 16, grown=2 * H, graze=0.6)], Mound.with_ring(art, ())
  
  
@@ -270,7 +274,23 @@ index 1c02d880..675935bb 100644
  def abandoned_ship(art):
      """Route 108's wreck, stranded on its shoal (art 96x64): a hull 8 high
      on a long plan (its deck v 16-36 = z 24-44; the side, then the green
-@@ -3735,8 +3808,6 @@ PLAIN_ROOMS = [
+@@ -3082,6 +3159,15 @@ def own_shell(pieces):
+     return pieces
+ 
+ 
++def room_own(pieces):
++    """Wally's Journey (2026-12-20): marks a room's furniture as that room's alone (`alone`, as own_shell its walls):
++    not stood again where another room draws the same cells. Rustboro's houses' furniture was modelled for Brennan's
++    Project QA Change 13 boxes in those two rooms only; found again, it stood in 12 rooms the game has without it."""
++    for pc in pieces:
++        pc["alone"] = True
++    return pieces
++
++
+ # the Center's floor and its shadows, and the counter's cream and trim: what
+ # a stool, the table or a Poke Ball on the counter leaves round it
+ CENTER_FLOOR = ("cdc58b", "eedea4", "ffffc5")
+@@ -3735,8 +3821,6 @@ PLAIN_ROOMS = [
      ("LAYOUT_VERDANTURF_TOWN_WANDAS_HOUSE", 17, 8, 0x223, 5, True),
      ("LAYOUT_PACIFIDLOG_TOWN_HOUSE1", 10, 9, 0x3A3, 4, True),
      ("LAYOUT_PACIFIDLOG_TOWN_HOUSE2", 10, 9, 0x3A3, 5, True),
@@ -279,7 +299,20 @@ index 1c02d880..675935bb 100644
      ("LAYOUT_RUSTBORO_CITY_CUTTERS_HOUSE", 11, 9, 0x32C, 4, True),
      ("LAYOUT_FORTREE_CITY_HOUSE1", 8, 6, 0x3D9, 2, True),
      ("LAYOUT_FORTREE_CITY_HOUSE2", 8, 6, 0x3D9, 1, True),
-@@ -6940,7 +7011,10 @@ SPECS = [
+@@ -3751,6 +3835,12 @@ PLAIN_ROOMS = [
+ ]
+ 
+ 
++# the wall and floor round the furniture of Rustboro's two houses (rustboro_city_house1, rustboro_city_house). Their
++# pieces are drawn deeper than the floor in front of the wall: `against` (32, the wall's foot) ends their tops there,
++# as the other rooms' desks and sinks do - without it they ran on through the wall (2026-12-20)
++RUSTBORO_PLASTER = ("f6f6a4", "ded552", "e0ca5b", "9c9410", "d5d5b4")
++
++
+ def plain_room(width, height, plain_x, sides):
+     w, h = width * 16, height * 16
+     side = (plain_x * 16, 0, plain_x * 16 + 16, 32)
+@@ -6940,7 +7030,10 @@ SPECS = [
          # it: the shallows' edge on the deep sea
          "patch_cells": [(i, 3) for i in range(6)],
          "keep": [(0, 0, 80, 64), (80, 19, 96, 64)],
@@ -291,7 +324,7 @@ index 1c02d880..675935bb 100644
          "exact": [(0, 0, 96, 64)],
      },
      {
-@@ -7170,6 +7244,17 @@ SPECS = [
+@@ -7170,6 +7263,17 @@ SPECS = [
          "parts_art": flat(lambda: [PlatePrism("station", [(96, 0), (96, 34), (40, 34), (8.5, 2.5), (8.5, 0)], 34, 80, (86, 94, 80))]),
          "exact": [(0, 0, 96, 80)],
      },
@@ -309,7 +342,7 @@ index 1c02d880..675935bb 100644
      {
          # the Winstrates' house on Route 111: the flat-roofed block five wide
          "name": "cycling_gate_5",
-@@ -8123,6 +8208,51 @@ SPECS = [
+@@ -8123,6 +8227,51 @@ SPECS = [
          "patch_own": True,
          "ground": [GRASS, 0x001],
      },
@@ -361,7 +394,7 @@ index 1c02d880..675935bb 100644
      {
          # Mauville's fence of short logs (Mauville, Routes 111 and 117), log
          # by log (voxel_fence.py): each an upright log 5 pixels across, its
-@@ -8498,7 +8628,7 @@ SPECS = [
+@@ -8498,7 +8647,7 @@ SPECS = [
          "layout": "LAYOUT_RUSTBORO_CITY",
          "rect": (7, 7, 10, 9),
          "ground": [0x2BB, 0x2C3, GRASS],
@@ -370,7 +403,7 @@ index 1c02d880..675935bb 100644
          "exact": DEVON_EXACT,
      },
      {
-@@ -8586,6 +8716,33 @@ SPECS = [
+@@ -8586,6 +8735,30 @@ SPECS = [
          "name": "house_with_bed",
          "interior": {"layout": "LAYOUT_HOUSE_WITH_BED", "ground": [0x223], "pieces": own_shell(house_with_bed())},
      },
@@ -381,11 +414,10 @@ index 1c02d880..675935bb 100644
 +        # 9 high (its drawers the front, its white top laid back), the sofa 9 high (its seat and back)
 +        "name": "rustboro_city_house1",
 +        "interior": {"layout": "LAYOUT_RUSTBORO_CITY_HOUSE1", "ground": [0x32C],
-+                     "pieces": own_shell([piece("desk", [(16, 16, 48, 39)], 9,
-+                                                leave=("f6f6a4", "ded552", "e0ca5b", "9c9410", "d5d5b4")),
-+                                          piece("sofa", [(144, 24, 176, 47)], 9,
-+                                                leave=("f6f6a4", "ded552", "e0ca5b", "9c9410", "d5d5b4"))]
-+                                         + plain_room(13, 8, 4, True))},
++                     "pieces": own_shell(room_own([
++                         piece("desk", [(16, 16, 48, 39)], 9, leave=RUSTBORO_PLASTER, against=32, side="plain", legs=8),
++                         piece("sofa", [(144, 24, 176, 47)], 9, leave=RUSTBORO_PLASTER, against=32, side="plain"),
++                     ]) + plain_room(13, 8, 4, True))},
 +    },
 +    {
 +        # Project QA Change 13 (Brennan, Change 12 RustboroCity_House2_00 box 0, "needs fixed"): the same plain
@@ -393,18 +425,16 @@ index 1c02d880..675935bb 100644
 +        # drawing - flat on the wall. Each its own piece before it (the bookshelf and the TV are found again)
 +        "name": "rustboro_city_house",
 +        "interior": {"layout": "LAYOUT_RUSTBORO_CITY_HOUSE", "ground": [0x32C],
-+                     "pieces": own_shell([piece("cabinet", [(32, 16, 48, 39)], 13,
-+                                                leave=("f6f6a4", "ded552", "e0ca5b", "9c9410", "d5d5b4")),
-+                                          piece("desk", [(96, 16, 128, 39)], 9,
-+                                                leave=("f6f6a4", "ded552", "e0ca5b", "9c9410", "d5d5b4")),
-+                                          piece("glass_case", [(160, 13, 192, 39)], 22,
-+                                                leave=("f6f6a4", "ded552", "e0ca5b", "9c9410", "d5d5b4"))]
-+                                         + plain_room(12, 9, 3, True))},
++                     "pieces": own_shell(room_own([
++                         piece("cabinet", [(32, 16, 48, 39)], 13, leave=RUSTBORO_PLASTER, against=32),
++                         piece("desk", [(96, 16, 128, 39)], 9, leave=RUSTBORO_PLASTER, against=32, side="plain", legs=8),
++                         piece("glass_case", [(160, 13, 192, 39)], 22, leave=RUSTBORO_PLASTER, against=32),
++                     ]) + plain_room(12, 9, 3, True))},
 +    },
  ] + [
      {
          "name": layout[len("LAYOUT_"):].lower(),
-@@ -9660,7 +9817,27 @@ def trainer_hill_entrance():
+@@ -9660,7 +9833,27 @@ def trainer_hill_entrance():
      ]
  
  
@@ -433,22 +463,24 @@ index 1c02d880..675935bb 100644
            for (n, lid, g, f) in (
                ("ss_tidal_corridor", "LAYOUT_SS_TIDAL_CORRIDOR", 0x2ba, ss_tidal_corridor),
                ("ss_tidal_lower_deck", "LAYOUT_SS_TIDAL_LOWER_DECK", 0x20d,
-@@ -9936,6 +10113,14 @@ def ship_hidden_rooms():
+@@ -9936,6 +10129,16 @@ def ship_hidden_rooms():
          gaps_n = [("e", 48, 64)] if i == 1 else [("w", 48, 64)] if i == 2 else []
          out += ship_cabin("n%d" % i, x0, 0, 32, 112, side_gaps=gaps_n, cells=n, reach=cabin_reach(i, 3))
          out += ship_cabin("s%d" % i, x0, 128, 160, 240, cells=n, reach=cabin_reach(i, 3))
 +    # Project QA Change 13 (Brennan, Change 12 AbandonedShip_HiddenFloorRooms_00 box 0, "not correct"): the chairs
 +    # facing east (0x267, the back at the west), found again from another room, stood skewed, their legs slanting;
-+    # each its own kitchen chair, its back and seat as house_chair builds them
++    # each its own kitchen chair, its back and seat as house_chair builds them (2026-12-20: the seat to row 13, as
++    # ship_chairs has it - to 16, the cabins' chairs' seat was found again there and left it the legs alone, a flat
++    # 4 px plane that failed the interior lint)
 +    carpet = ("bd5a41", "bd7341", "de7b52", "dea462", "6a6a73")
 +    for (x, y) in ((2, 10), (33, 10), (37, 2)):
 +        x0, y0 = x * 16, y * 16
 +        out += house_chair("chair_e_%d_%d" % (x, y), (x0 + 2, y0, x0 + 6, y0 + 16),
-+                           (x0 + 6, y0 + 4, x0 + 14, y0 + 16), carpet)
++                           (x0 + 6, y0 + 4, x0 + 14, y0 + 13), carpet)
      return out
  
  
-@@ -9958,7 +10143,11 @@ def ship_deck():
+@@ -9958,7 +10161,11 @@ def ship_deck():
      rails = (("low_w", (0, 192, 208, 208)), ("low_e", (240, 192, 368, 208)),
               ("mid_w", (48, 112, 160, 128)), ("mid_e", (192, 112, 224, 128)),
               ("isle_n", (0, 48, 32, 64)), ("isle_s", (0, 112, 32, 128)),
@@ -461,7 +493,7 @@ index 1c02d880..675935bb 100644
      stacks = ((80, 0, 96, 64, 56), (96, 0, 112, 80, 72), (256, 32, 272, 80, 40),
                (272, 16, 288, 80, 56), (320, 32, 336, 80, 40))
      return ([piece("edge_rail_" + n, [r], 12, through=True, leave=see) for n, r in rails]
-@@ -10003,7 +10192,7 @@ ABANDONED_SHIP_ROOMS = [
+@@ -10003,7 +10210,7 @@ ABANDONED_SHIP_ROOMS = [
       lambda: [piece("wall", [(0, 0, 336, 32)], 32, fill=16, foot=32, side=(16, 0, 32, 32))]),
  ]
  SPECS += [{"name": n, "interior": {"layout": lid, "ground": [g], "pieces": own_shell(f())}}
@@ -470,7 +502,7 @@ index 1c02d880..675935bb 100644
  # the scripted doors' other state, read off the room drawn so
  SPECS += [
      {"name": "abandoned_ship_hidden_floor_corridors_unlocked",
-@@ -10184,7 +10373,11 @@ def aqua_hideout(floor):
+@@ -10184,7 +10391,11 @@ def aqua_hideout(floor):
      # the tanks with pipes and a control panel along the walls, each floor's
      # own (named as blocks: drawn alike, found from one floor in the other
      # they would stand twice)
@@ -483,7 +515,7 @@ index 1c02d880..675935bb 100644
                    leave=AQUA_FLOOR)
              for (x, y) in AQUA_TANKS.get(floor, ())]
      return out
-@@ -10217,7 +10410,15 @@ SPECS += [{"name": "aqua_hideout_%s" % f.lower(),
+@@ -10217,7 +10428,15 @@ SPECS += [{"name": "aqua_hideout_%s" % f.lower(),
  MAGMA_FLOOR = ("d59c8b", "bd8373", "9c6252")
  MAGMA_MACHINES = {
      "3F_2R": [("console", 3, 6, 2, 3, 24), ("console", 5, 6, 2, 3, 24), ("tank", 20, 3, 2, 3, 30),
@@ -500,7 +532,7 @@ index 1c02d880..675935bb 100644
      "3F_3R": [("robot", 18, 20, 2, 2, 16)],
      "2F_1R": [("capsule", 16, 16, 2, 3, 32), ("dish_console", 14, 16, 2, 3, 24)],
      "4F": [("drill_floor", 12, 2, 2, 2, 16), ("drill_floor", 14, 2, 2, 2, 16), ("drill_floor", 9, 3, 2, 2, 16),
-@@ -10229,3 +10430,17 @@ SPECS += [{"name": "magma_hideout_%s" % f.lower(),
+@@ -10229,3 +10448,17 @@ SPECS += [{"name": "magma_hideout_%s" % f.lower(),
                                           ht, leave=MAGMA_FLOOR)
                                     for (k, x, y, w, h, ht) in machines]}}
            for f, machines in MAGMA_MACHINES.items()]
@@ -519,7 +551,7 @@ index 1c02d880..675935bb 100644
 +    "exact": [(0, 0, 16 * w, 16 * h)],
 +} for (side, x, y, w, h) in PLANTER_BEDS]
 diff --git a/3ds_port/scripts/voxel_cells.py b/3ds_port/scripts/voxel_cells.py
-index ddbcdb18..9920b402 100644
+index ddbcdb1..9920b40 100644
 --- a/3ds_port/scripts/voxel_cells.py
 +++ b/3ds_port/scripts/voxel_cells.py
 @@ -123,6 +123,35 @@ def _incbin(pattern):
@@ -617,7 +649,7 @@ index ddbcdb18..9920b402 100644
  
  def post_metatiles(events):
 diff --git a/3ds_port/scripts/voxel_props.py b/3ds_port/scripts/voxel_props.py
-index 8a4c367b..c01c2c56 100644
+index 8a4c367..c01c2c5 100644
 --- a/3ds_port/scripts/voxel_props.py
 +++ b/3ds_port/scripts/voxel_props.py
 @@ -45,10 +45,13 @@ OBJECTS = {
