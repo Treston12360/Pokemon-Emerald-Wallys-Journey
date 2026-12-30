@@ -731,6 +731,30 @@
   "n": "the steps drawn again as in the game, one flight",
   "s": "done"
  },
+ "P7.magma_2f_slab#1": {
+  "n": "four steps as drawn, evenly spaced, as before",
+  "s": "done"
+ },
+ "P7.magma_3f2r_machines#1": {
+  "n": "the wall's top runs straight",
+  "s": "done"
+ },
+ "P7.magma_3f2r_machines#2": {
+  "n": "the wall's top runs straight",
+  "s": "done"
+ },
+ "P7.magma_3f2r_machines#3": {
+  "n": "the wall's top runs straight",
+  "s": "done"
+ },
+ "P7.q_magma_4f#1": {
+  "n": "the spikes are gone, the whole hideout's cliffs stand at their drawn heights",
+  "s": "done"
+ },
+ "P7.q_magma_4f#2": {
+  "n": "the machine whole, and the two drills beside it that were hidden",
+  "s": "done"
+ },
  "P7.ship_deck_posts#1": {
   "n": "the low walls are as high as the railings now, solid, one piece to the end",
   "s": "done"
@@ -757,6 +781,10 @@
  },
  "P7.stairs_artisan06": {
   "n": "real steps again, one flight",
+  "s": "done"
+ },
+ "P7.stevens_cave_end": {
+  "n": "he stands in the middle of the path; people beside cliffs no longer slide off their square",
   "s": "done"
  },
  "P8.cave_black_vrb1f": {

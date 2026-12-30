@@ -888,6 +888,12 @@ static const uint16_t kLavaridgeLava[] = { 0x213, 0x214, 0x215, 0x21B, 0x21C, 0x
 static const uint16_t kCaveLava[] = { 0x35F, 0x360, 0x361, 0x362, 0x364, 0x365, 0x366, 0x367, 0x368, 0x369, 0x36A,
                                       0x36B, 0x36C, 0x36D, 0x36E, 0x36F, 0x370, 0x371, 0x372, 0x373 };
 
+/* (nothing but lava on it: no shore, no rock) */
+static bool LavaWhole(uint16_t id)
+{
+    return id == 0x21C || id == 0x333 || id == 0x2BD   /* Lavaridge's */ || id == 0x35F || id == 0x364;   /* the Cave's */
+}
+
 /* The level surfaces of a chunk's ground drawn from a lava metatile: their shade + 32, for the shader (vLava; it
  * draws the lava where the drawing is lava, the rock of an edge metatile as drawn). WJPC_LAVA_FLAT=1: off. */
 static void MarkLava(VoxelBuilder *b, const VoxelMapInstance *inst, unsigned first, unsigned end)
@@ -895,6 +901,7 @@ static void MarkLava(VoxelBuilder *b, const VoxelMapInstance *inst, unsigned fir
     const uint16_t *ids;
     unsigned n;
     float r[32][4];
+    bool whole[32];
     unsigned nr = 0;
 
     if (getenv("WJPC_LAVA_FLAT") != NULL)
@@ -907,12 +914,13 @@ static void MarkLava(VoxelBuilder *b, const VoxelMapInstance *inst, unsigned fir
         return;
     for (unsigned i = 0; i < n && nr < 32; i++)
         if (VoxelMesh_MetatileUV(b, ids[i], &r[nr][0], &r[nr][1], &r[nr][2], &r[nr][3]))
-            nr++;
+            whole[nr] = LavaWhole(ids[i]), nr++;
     if (nr == 0)
         return;
     for (unsigned t = first; t + 2 < end; t += 3)
     {
         VoxelVertex *v = &b->vertices[t];
+        bool level;
         if (v[0].shade > 16.0f)
             continue;
         {
@@ -923,12 +931,17 @@ static void MarkLava(VoxelBuilder *b, const VoxelMapInstance *inst, unsigned fir
             const float len = sqrtf(nx * nx + ny * ny + nz * nz);
             if (len < 1e-9f)   /* (any facing: a lava cell's drawn side - a step in the lava - is lava too) */
                 continue;
+            level = fabsf(ny) >= 0.9f * len;
         }
         const float u = (v[0].u + v[1].u + v[2].u) / 3.0f, w = (v[0].v + v[1].v + v[2].v) / 3.0f;
         for (unsigned k = 0; k < nr; k++)
             if (u >= fminf(r[k][0], r[k][2]) && u <= fmaxf(r[k][0], r[k][2])
              && w >= fminf(r[k][1], r[k][3]) && w <= fmaxf(r[k][1], r[k][3]))
             {
+                /* (Project QA Change 14, the Magma Hideout: a cave's shore rock standing up out of the lava is the cave's
+                 * own rock, drawn as it is - as lava's it took Mt. Chimney's rock colour, a grey see-through square) */
+                if (inst->underground && !level && !whole[k])
+                    break;
                 v[0].shade += 32.0f;
                 v[1].shade += 32.0f;
                 v[2].shade += 32.0f;

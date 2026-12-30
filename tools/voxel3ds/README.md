@@ -881,3 +881,9 @@ commit 8fa4d62e75.
 with a floor of mats a height of 6 px; layouts 64, 67, 74, 102, 119, 122, 244, 299 have records of their own in relief.bin now.
 - Abandoned Ship's deck, cells (14,6) rows 112 108 104 100 96 and (14,7) rows 96 92 88 84 80 (`set_relief_cell.py relief.bin 186
   14,6 ...`): the pillar's two cells fall 16 px over a row each, so it stands upright ("pillar looks crooked").
+- **The Magma Hideout** (layouts 336-341, 379, 380): `cave_levels.py` knows the Lavaridge set's red cave rock now (TILES; a map's own tile
+  set decides which sets it reads) and the machines on it: a machine stands on its last row of squares, the rows behind it are a cliff's
+  face or floor as the squares beside it say, as far back as its body reaches. Before, the 4F's cliffs climbed to 72 px on two rows and
+  leant out over the drills under them ("top of machine is gone"; two drills were not to be seen at all), its corners stood out as spikes
+  ("this needs fixed"), the pools of lava came out as pink steps. The curtain down a map's edge (EdgeOverBelt) is left out round these caves
+  as round the Cave set's.

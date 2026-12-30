@@ -1,6 +1,6 @@
 # Brennan's marks on the ten Change 13 review pages, one by one
 
-Made by `tools/qa/marks_list.py`; his words are quoted as he wrote them. 329 to do: **275 done, 0 a question for him, 54 open**. (98 more only say a fix is fine.)
+Made by `tools/qa/marks_list.py`; his words are quoted as he wrote them. 329 to do: **282 done, 0 a question for him, 47 open**. (98 more only say a fix is fine.)
 
 | id | his words | state | what was done |
 |---|---|---|---|
@@ -175,12 +175,12 @@ Made by `tools/qa/marks_list.py`; his words are quoted as he wrote them. 329 to 
 | P7.artisan_ridge#2 | should not be stretched like this | done | upright cliffs in the game's own drawing |
 | P7.artisan_ridge#3 | should not be stretched like this | done | upright cliffs in the game's own drawing |
 | P7.cave_black_meteor1f#1 | stairs look horrible | done | the steps drawn again as in the game, one flight |
-| P7.magma_2f_slab#1 | revert back not correct | open |  |
-| P7.magma_3f2r_machines#1 | wall should not be angled here | open |  |
-| P7.magma_3f2r_machines#2 | wall should not be angled here | open |  |
-| P7.magma_3f2r_machines#3 | wall should not be angled here | open |  |
-| P7.q_magma_4f#1 | this needs fixed | open |  |
-| P7.q_magma_4f#2 | top of machine is gone | open |  |
+| P7.magma_2f_slab#1 | revert back not correct | done | four steps as drawn, evenly spaced, as before |
+| P7.magma_3f2r_machines#1 | wall should not be angled here | done | the wall's top runs straight |
+| P7.magma_3f2r_machines#2 | wall should not be angled here | done | the wall's top runs straight |
+| P7.magma_3f2r_machines#3 | wall should not be angled here | done | the wall's top runs straight |
+| P7.q_magma_4f#1 | this needs fixed | done | the spikes are gone, the whole hideout's cliffs stand at their drawn heights |
+| P7.q_magma_4f#2 | top of machine is gone | done | the machine whole, and the two drills beside it that were hidden |
 | P7.ship_deck_posts#1 | walls needs raised | done | the low walls are as high as the railings now, solid, one piece to the end |
 | P7.ship_deck_posts#2 | walls needs raised | done | the same; both walls side by side |
 | P7.ship_deck_posts#3 | walls needs raised | done | the same; and the boards lie as stacks |
@@ -189,7 +189,7 @@ Made by `tools/qa/marks_list.py`; his words are quoted as he wrote them. 329 to 
 | P7.ship_desk_00 | nothing changed still needs fixed | done | one whole desk, made new in Blender, its chair before it |
 | P7.ship_desk_01 | desks still needs fixed | done | one whole desk, made new in Blender, its chair before it |
 | P7.stairs_artisan06 | make the stairs more prominent and not so smooth angled | done | real steps again, one flight |
-| P7.stevens_cave_end | he looks a little to far to the right still | open |  |
+| P7.stevens_cave_end | he looks a little to far to the right still | done | he stands in the middle of the path; people beside cliffs no longer slide off their square |
 | P8.q_cave_cliffs | whatever changes yo made in the after is not good revert back to before. | done | level floors one level apart, upright cliffs, as the game draws them |
 | P8.q_vr_b1f_bridge | shouldnt be like this underneath the bridges they should be hovering over the ground not the ground sloped up into the bottom of it all stairs need fixed, needs to be reverted back to how they were actual stairs and not sloped, the ladders need to be back to how they were before | done | bridges hover over level ground, real steps, ladders as before |
 | P8.q_vr_b2f_falls | do the first option | done | the water falls its three levels, upright |

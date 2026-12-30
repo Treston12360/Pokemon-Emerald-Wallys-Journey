@@ -123,3 +123,9 @@ that is a metatile of its own along the walls is drawn as the light one (voxel_m
 
 ## Find out who draws it before changing anything
 `tools/qa/whatis.py` for the map, square and height under a pixel; `tools/qa/cell_faces.py` for every face drawn for one square; `WJPC_QUAD_TRACE` + `tools/qa/who_draws.sh` for the line of code.
+
+**A person stands beside his square** ("he looks a little to far to the right still"): a card between cliffs is moved towards the camera so
+the rock stays behind it (voxel_entities.c CardPush); it has to come along the line to the camera's eye (sEye), and as much smaller as it
+is nearer, or it slides off its square the further it is from the middle of the picture.
+**A machine or a house shows its own foot once more on the ground**: the ground carried on behind a raised rim (EmitReliefStitch) or the
+square under a model took the square's own drawing; the model's floor (`ground` of its placement) has to be a square the map is drawn with.

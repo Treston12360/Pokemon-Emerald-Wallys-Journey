@@ -4720,7 +4720,11 @@ static void EmitReliefStitch(VoxelBuilder *b, int x, int y, const int16_t *g, co
                     int ng, nw;
                     unsigned ns;
 
-                    if (!TreeBareUV(b, nx, ny, &gu0, &gv0, &gu1, &gv1))
+                    /* (a model there - a Magma Hideout machine -: the floor it stands on, not its drawing once more) */
+                    int modelGround;
+                    if (!(VoxelBuildings_CellAt(inst, nx, ny, &modelGround, NULL) && modelGround >= 0
+                          && MetatileUV(b, modelGround, &gu0, &gv0, &gu1, &gv1))
+                     && !TreeBareUV(b, nx, ny, &gu0, &gv0, &gu1, &gv1))
                         continue;
                     /* (rock north of this one: a rim's drawing has the rock's top line in its upper half, which lay on the
                      * ground behind this rim as a second one - "weird lines" -, a corner's its rock in the lower. The
@@ -5698,7 +5702,9 @@ static void EmitSeamSkirt(VoxelBuilder *b, const VoxelMapInstance *inst, int x, 
         /* Project QA Change 14: a cave's rock ends at the map's edge, black round it as the game draws it - no wall down
          * its front. (Its last row fell away to the floor's level before: with the platforms level, tools/voxel3ds/
          * cave_levels.py, that fall stood out as spikes at the corners.) */
-        if (other == NULL && inst->secondaryTileset == (const void *)&gTileset_Cave)
+        if (other == NULL && (inst->secondaryTileset == (const void *)&gTileset_Cave
+                              /* (the Magma Hideout and the Fiery Path, "this needs fixed" on the same spikes) */
+                              || (inst->underground && inst->secondaryTileset == (const void *)&gTileset_Lavaridge)))
             continue;
         if (other == NULL && !inst->indoor)
         {

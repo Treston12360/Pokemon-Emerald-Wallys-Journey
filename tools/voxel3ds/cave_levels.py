@@ -52,17 +52,47 @@ INNER = {0x21D, 0x21E}                                            # floor, the r
 SW, SE = {0x218, 0x253, 0x268, 0x2AB, 0x2B3, 0x388}, {0x21A, 0x255, 0x269, 0x2AD, 0x2B5, 0x38A}   # its front corners
 CSW, CSE = {0x21C, 0x37C}, {0x21B, 0x246, 0x37B}                  # the front's inner corners: the low side south-west, south-east
 DECK = set(range(0x2BB, 0x2C0)) | set(range(0x2C3, 0x2C8)) | {0x393, 0x394, 0x395, 0x39B, 0x39C, 0x39D}
+MACHINE = set()                                                   # a machine's squares
+RISE, RISEW, RISEE = set(), set(), set()                          # the near wall of a pit, up to the south; its west, east end
 FACE = FRONT | WEST | EAST | BACKW | BACKE | SW | SE | CSW | CSE
+# the same for caves drawn with another tile set (load() takes the map's own): the Magma Hideout's red rock
+TILES = {'gTileset_Lavaridge': dict(
+    FRONT={0x274, 0x32D, 0x323, 0x347, 0x256, 0x25E, 0x2AF, 0x2EA, 0x2EC, 0x0AF, 0x0CF, 0x32B}, RISE={0x33B}, RISEW={0x33A}, RISEE={0x33C},
+    EAST={0x272, 0x307, 0x331, 0x34D, 0x346, 0x332}, WEST={0x270, 0x306, 0x289, 0x334},
+    BACK={0x269, 0x30C, 0x3A3, 0x3A4, 0x214, 0x20D, 0x20E, 0x20F}, BACKW={0x268, 0x30A, 0x213}, BACKE={0x26A, 0x30B, 0x215},
+    INNER={0x27E, 0x27F}, SW={0x278, 0x30E, 0x21B}, SE={0x27A, 0x30F, 0x21D}, CSW={0x27C, 0x32C}, CSE={0x27B, 0x32A}, DECK=set(),
+    MACHINE=set(range(0x358, 0x364)) - {0x35C} | set(range(0x365, 0x3A2)) | {0x3A8, 0x3A9})}
+ZERO_WALKED = {'gTileset_Lavaridge'}                              # their floors carry elevation 0 as well as 3
 NW_, NE_, SW_, SE_ = 0, 1, 2, 3
 # how far up a platform's north-west corner stands at its 5 x 5 points (0x208's drawing: outside its curved outline is the
 # ground behind); a north-east corner is its mirror
 CORNER = [[0, 0, 0, 0, 1], [0, 0, 0.2, 0.6, 1], [0, 0.1, 0.4, 0.7, 1], [0, 0.25, 0.5, 0.75, 1], [0, 0.25, 0.5, 0.75, 1]]
 
 
+def machines(lid):
+    """[(x, y, w, h, back)] of the models that stand on this map (buildings.bin); back: how far (px) its body reaches behind its last row"""
+    from splice_buildings import parse as parse_buildings
+    f = parse_buildings(os.path.join(ROOT, 'pc_data/voxel/buildings.bin'))
+    out = []
+    for p in f['places']:
+        l, m, x, y = struct.unpack_from('<4H', p, 0)
+        if l == lid:
+            w, h, _, first, n, _ = struct.unpack('<BBHIII', bytes(f['models'][struct.unpack_from('<H', f['pms'][m], 0)[0]]))
+            v = np.array([struct.unpack_from('<3f', bytes(q)) for q in f['verts'][first:first + (n & 0x7FFFFFFF)]]).reshape(-1, 3, 3)
+            body = v[v[..., 1].max(1) > 0.12]
+            out.append((x, y, w, h, int(round(16 * max(0.0, h - 1 - body[..., 2].min()))) if len(body) else 0))
+    return out
+
+
 def load(lid):
     L = json.load(open(os.path.join(ROOT, 'data/layouts/layouts.json')))['layouts'][lid - 1]
     w, h = L['width'], L['height']
     raw = struct.unpack('<%dH' % (w * h), open(os.path.join(ROOT, L['blockdata_filepath']), 'rb').read()[:2 * w * h])
+    t = TILES.get(L['secondary_tileset'])
+    if t:
+        globals().update(t)
+        globals()['FACE'] = set().union(*(t[k] for k in ('FRONT', 'WEST', 'EAST', 'BACKW', 'BACKE', 'SW', 'SE', 'CSW', 'CSE')))
+    globals()['ANY_FLOOR'] = L['secondary_tileset'] in ZERO_WALKED
     return w, h, [v & 0x3FF for v in raw], [v >> 12 for v in raw], [(v >> 10) & 3 for v in raw]
 
 
@@ -71,6 +101,13 @@ class Solver:
         self.lid = lid
         self.w, self.h, self.m, self.el, self.co = load(lid)
         self.old = cells(relief, lid)
+        # a machine stands on its last row (its body goes no further back); what is behind it is not drawn: a cliff's face or floor,
+        # as the squares beside it say
+        self.foot, self.hidden = set(), {}
+        for x, y, w, h, back in machines(lid):
+            if self.mt(x, y) in MACHINE:
+                self.foot |= {(x + i, y + h - 1) for i in range(w)}
+                self.hidden.update({(x + i, y + j): (back, (x + i, y + h - 1)) for i in range(w) for j in range(h - 1)})
         n = self.w * self.h * 4
         self.up = list(range(n))
         self.build()
@@ -96,7 +133,9 @@ class Solver:
         return self.mt(x, y) not in FACE and self.mt(x, y) not in DECK
 
     def walked(self, x, y):
-        return self.floor(x, y) and self.co[y * self.w + x] == 0 and self.el[y * self.w + x] != 0
+        if (x, y) in self.foot:
+            return True
+        return self.floor(x, y) and (x, y) not in self.hidden and self.co[y * self.w + x] == 0 and (ANY_FLOOR or self.el[y * self.w + x] != 0)
 
     def build(self):
         w, h = self.w, self.h
@@ -117,7 +156,8 @@ class Solver:
                         self.join(self.v(x, y, SW_), self.v(x, y + 1, NW_))
                     if b not in BACK and b not in INNER and b not in BACKW:
                         self.join(self.v(x, y, SE_), self.v(x, y + 1, NE_))
-        self.ground = [self.v(x, y, 0) for y in range(h) for x in range(w) if self.walked(x, y) and self.el[y * w + x] == 3]
+        self.ground = [self.v(x, y, 0) for y in range(h) for x in range(w) if self.walked(x, y) and (x, y) not in self.foot
+                       and (self.el[y * w + x] == 3 or ANY_FLOOR and self.el[y * w + x] == 0)]
         # the two ends of a bridge
         self.decks = []
         for y in range(h):
@@ -182,6 +222,17 @@ class Solver:
                     yield sw, se, 1, 0.7
                     yield nw, sw, 0, 0.5
                     yield ne, se, 0, 0.5
+                elif m in RISE:
+                    yield sw, nw, 1, 3
+                    yield se, ne, 1, 3
+                elif m in RISEW or m in RISEE:
+                    lo, hi, far, near = (ne, nw, sw, se) if m in RISEW else (nw, ne, se, sw)
+                    yield hi, lo, 1, 2
+                    yield near, lo, 1, 2
+                    yield far, hi, 0, 2
+                elif (x, y) in self.hidden:
+                    yield nw, ne, 0, 1
+                    yield sw, se, 0, 1
                 elif not self.walked(x, y):
                     for a, b in ((nw, ne), (sw, se), (nw, sw), (ne, se)):
                         yield a, b, 0, 6
@@ -271,6 +322,10 @@ class Solver:
                     lo, hi = (sw, se) if m in BACKW else (se, sw)
                     q = lo + (hi - lo) * k
                 g.append(int(round(q)))
+        if (x, y) in self.hidden:       # (a cliff's face behind a machine stands back as far as the machine reaches)
+            back, foot = self.hidden[(x, y)]
+            floor = int(round(16.0 * self.X[self.find(self.v(*foot, 0))]))
+            g = [max(floor, q - back) for q in g]
         return g
 
 

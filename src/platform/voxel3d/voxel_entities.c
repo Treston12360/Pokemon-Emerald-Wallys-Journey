@@ -857,6 +857,8 @@ static float SpriteScale(const struct Sprite *sprite)
 
 /* How far the cards lie down this update (VoxelCamera.lay), 0 upright. */
 static float sLay;
+/* Where the camera's eye is this update (Project QA Change 14). */
+static float sEye[3];
 
 static void EmitBillboard(VoxelBuilder *builder, const VoxelSpriteSlot *slot, unsigned index,
                           float cx, float cz, float offX, float offZ, float rise, float deck,
@@ -887,7 +889,34 @@ static void EmitBillboard(VoxelBuilder *builder, const VoxelSpriteSlot *slot, un
     float along = push > 0.0f ? push / sqrtf(rightX * rightX + rightZ * rightZ) : 0.0f;
     float px = cx + offX - rightZ * along, pz = cz + offZ + shift + rightX * along;
 
-    lift += push;
+    float up = push;
+
+    /* Project QA Change 14 (Brennan, Steven at the end of his cave's path: "he looks a little to far to the right still"): the
+     * card came as far up as forward - the line of sight only for a camera 45 degrees above and straight in front. Two
+     * tiles of it, between two cliffs beside the middle of the picture, put him 0.4 of a tile off to the side. It comes along
+     * the line to the camera's own eye now, and as much smaller as it is nearer: on the screen it stands where it stood,
+     * with the rock behind it. WJPC_CARD_PUSH_45=1: as before. */
+    if (push > 0.0f && sLay < 1.0f)
+    {
+        static int s45 = -1;
+        const float fx = cx + offX, fz = cz + offZ + shift, norm = along / push;
+        const float dx = sEye[0] - fx, dy = sEye[1] - lift, dz = sEye[2] - fz;
+        const float toward = (dx * -rightZ + dz * rightX) * norm;   /* (how far off the eye is, along the ground) */
+
+        if (s45 < 0)
+            s45 = getenv("WJPC_CARD_PUSH_45") != NULL;
+        if (!s45 && dy > 0.0f && toward > 2.0f * push)
+        {
+            const float t = push / toward, k = 1.0f - sLay;
+
+            px += (fx + dx * t - px) * k;
+            pz += (fz + dz * t - pz) * k;
+            up += (dy * t - up) * k;
+            halfW *= 1.0f - t * k;
+            height *= 1.0f - t * k;
+        }
+    }
+    lift += up;
     float ax = px - rightX * halfW, az = pz - rightZ * halfW;
     float bx = px + rightX * halfW, bz = pz + rightZ * halfW;
     /* Tilting back (sLay) to face the swoop's end camera, square on: the
@@ -2990,6 +3019,7 @@ unsigned VoxelEntities_Emit(VoxelBuilder *builder, uint16_t *atlas, const VoxelC
     sInterpB[1] = shadows;
     sInterpB[2] = reflections;
     sLay = camera->lay;
+    sEye[0] = camera->x, sEye[1] = camera->y, sEye[2] = camera->z;
     narrow = 1.0f + (narrow - 1.0f) * (1.0f - sLay);
     stretch = 1.0f / narrow;
     float rightX = cosf(yawRad) * narrow, rightZ = -sinf(yawRad) * narrow;

@@ -19,6 +19,7 @@ PLACES.json: a list of
    "without": [[x0, z0, x1, z1, low, high]],   ... first take the old model's own faces out that lie wholly in these boxes (the
                                     map's tiles and heights): a new front for an old house. The floor drawn under it (flat, on
                                     the ground) stays, unless the box has a seventh number. Without a "prop": they are only taken out
+                                    (and with "ground", that is the floor under the model from now on)
    "push": [dx, dy, dz],            moved, in pixels
    "move": [dx, dy, dz],            the old model itself, moved, in pixels ("onto" says which; no "prop")
    "lay": [[x0, z0, x1, z1, "223"]],  floor laid over what is there (the map's tiles; "map" for the map's own drawing; a sixth
@@ -400,6 +401,13 @@ class Game:
         self.f['models'].append(m)
         struct.pack_into('<H', rows[0], 2, self.page_model(len(self.f['models']) - 1, page, ox, oy))
 
+    def set_ground(self, lid, x, y, size, mt):
+        """another floor under all of the model that stands at x, y, without the patches it had"""
+        self.known(lid, mt)
+        for q in self.f['places']:
+            if (u16(q, 0), u16(q, 4), u16(q, 6)) == (lid, x, y) and (not size or self.size(u16(self.f['pms'][u16(q, 2)], 0)) == tuple(size[:2])):
+                struct.pack_into('<HHI', q, 8, mt, 0, 0)
+
     def move(self, lid, x, y, size, by):
         """the model that stands at x, y moved within its cells (a copy: others of its kind stay)"""
         rows = [q for q in self.f['places'] if (u16(q, 0), u16(q, 4), u16(q, 6)) == (lid, x, y)
@@ -688,6 +696,8 @@ def main():
             if 'prop' not in e:                      # "without" alone: only taken out
                 for x, y, *size in e['onto']:
                     g.onto(lid, x, y, np.zeros((0, 3, 3)), np.zeros((0, 3, 2)), None, e['without'], size or None)
+                    if 'ground' in e:
+                        g.set_ground(lid, x, y, size, int(e['ground'], 16))
                     print('  of the model at %d,%d on %s (layout %d)' % (x, y, e['map'], lid))
                     n += 1
                 continue
