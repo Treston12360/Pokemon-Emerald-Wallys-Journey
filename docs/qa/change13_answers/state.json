@@ -1,0 +1,198 @@
+{
+ "P1.treetop_sootopolis#1": {
+  "s": "done",
+  "n": "the crater goes on past the map's edge as the map draws it: same colour, same slanted steps"
+ },
+ "P1.eg_hedges#1": {
+  "s": "done",
+  "n": "the dark strips hung behind the rock are gone; the ground behind runs on level"
+ },
+ "P1.eg_hedges#2": {
+  "s": "done",
+  "n": "the mound of rock under the hedge is gone"
+ },
+ "P1.lilycove_beacon#1": {
+  "s": "done",
+  "n": "the mound behind the beacon is gone"
+ },
+ "P1.eg_bush_rims": {
+  "s": "done",
+  "n": "round bushes stand alone; the old flat models under them dropped"
+ },
+ "P1.slateport_bushes": {
+  "s": "done",
+  "n": "round bushes stand alone; the old flat models under them dropped"
+ },
+ "P2.q_r112_hidden_trees": {
+  "s": "done",
+  "n": "no tree pictures on the pink rock, no spikes on the mountain's back"
+ },
+ "P2.q_drawn_trunk_rows#1": {
+  "s": "done",
+  "n": "the ground run on under the ledges was the trees' own tile; pink rock now"
+ },
+ "P2.q_drawn_trunk_rows#2": {
+  "s": "done",
+  "n": "same"
+ },
+ "P2.q_drawn_trunk_rows#3": {
+  "s": "done",
+  "n": "same, on all 16 maps that had it"
+ },
+ "P2.q_drawn_trunk_rows#4": {
+  "s": "done",
+  "n": "same"
+ },
+ "P2.q_drawn_trunk_rows#5": {
+  "s": "done",
+  "n": "same"
+ },
+ "P2.q_drawn_trunk_rows#6": {
+  "s": "done",
+  "n": "the spikes were strips Change 13 hung down the back of every step; gone"
+ },
+ "P2.q_drawn_trunk_rows#7": {
+  "s": "done",
+  "n": "same strips, seen edge on"
+ },
+ "P2.q_drawn_trunk_rows#8": {
+  "s": "done",
+  "n": "same strips, seen edge on"
+ },
+ "P2.q_drawn_trunk_rows#9": {
+  "s": "done",
+  "n": "same strips, seen edge on"
+ },
+ "P3.bush_mound_120_07": {
+  "s": "done",
+  "n": "bushes as before, nothing under them"
+ },
+ "P3.bush_mound_119_00": {
+  "s": "done",
+  "n": "bushes as before, no grass picture under them"
+ },
+ "P3.bush_mound_119_03": {
+  "s": "done",
+  "n": "bushes as before, no grass picture under them"
+ },
+ "P3.bush_mound_119_09": {
+  "s": "done",
+  "n": "bushes as before, no grass picture under them"
+ },
+ "P3.bush_mound_119_12": {
+  "s": "done",
+  "n": "bushes as before, no grass picture under them"
+ },
+ "P3.bush_mound_120_00": {
+  "s": "done",
+  "n": "bushes as before, no grass picture under them"
+ },
+ "P3.q_wide_bush_120": {
+  "s": "done",
+  "n": "the long bushes as before"
+ },
+ "P3.q_wide_bush_120#1": {
+  "s": "done",
+  "n": "the strips hung behind the rock are gone"
+ },
+ "P3.q_wide_bush_120#2": {
+  "s": "done",
+  "n": "the strips hung behind the rock are gone"
+ },
+ "P3.q_wide_bush_120#3": {
+  "s": "done",
+  "n": "the strips hung behind the rock are gone"
+ },
+ "P3.q_r120_pond_colour#1": {
+  "s": "done",
+  "n": "the bushes as before"
+ },
+ "P3.q_r120_pond_colour#2": {
+  "s": "done",
+  "n": "bare ground under the trees"
+ },
+ "P3.q_r120_pond_colour#3": {
+  "s": "done",
+  "n": "the pond goes on past the map's edge at its own height; no line"
+ },
+ "P3.line_r120_13": {
+  "s": "done",
+  "n": "the pond goes on past the map's edge at its own height; no line"
+ },
+ "P3.r120_corner#1": {
+  "s": "done",
+  "n": "the pond, then a strip of rock, then the sea"
+ },
+ "P3.q_r116_wood_floor": {
+  "s": "done",
+  "n": "tree heights as before, bare ground, every tree standing"
+ },
+ "P3.q_r120_belt_steps": {
+  "s": "done",
+  "n": "bare ground under all trees past the maps"
+ },
+ "P3.r119_water3": {
+  "s": "done",
+  "n": "bare ground under the trees"
+ },
+ "P3.r119_ninja_rock": {
+  "s": "done",
+  "n": "the Ninja Boy behind his panel again, as drawn"
+ },
+ "P3.woodsteep_119_05": {
+  "s": "done",
+  "n": "every tree is a 3D tree, bare ground between"
+ },
+ "P3.woodsteep_119_06": {
+  "s": "done",
+  "n": "every tree is a 3D tree, bare ground between"
+ },
+ "P3.woodsteep_119_07": {
+  "s": "done",
+  "n": "every tree is a 3D tree, bare ground between"
+ },
+ "P3.woodsteep_119_08": {
+  "s": "done",
+  "n": "every tree is a 3D tree, bare ground between"
+ },
+ "P3.woodsteep_119_10": {
+  "s": "done",
+  "n": "every tree is a 3D tree, bare ground between"
+ },
+ "P3.woodsteep_119_11": {
+  "s": "done",
+  "n": "every tree is a 3D tree, bare ground between"
+ },
+ "P3.woodsteep_120_10": {
+  "s": "done",
+  "n": "every tree is a 3D tree, bare ground between"
+ },
+ "P7.cave_black_meteor1f#1": {
+  "s": "done",
+  "n": "the steps drawn again as in the game, one flight"
+ },
+ "P7.cave_black_meteor00": {
+  "s": "done",
+  "n": "same"
+ },
+ "P7.stairs_artisan06": {
+  "s": "done",
+  "n": "real steps again, one flight"
+ },
+ "P8.stairs_shoal_entrance": {
+  "s": "done",
+  "n": "real steps again, one flight"
+ },
+ "P8.stairs_shoal_inner04": {
+  "s": "done",
+  "n": "real steps again, one flight"
+ },
+ "P10.q_rustboro_house1_hiker#3": {
+  "s": "done",
+  "n": "the chair modelled in Blender: seat, back, four legs"
+ },
+ "P10.q_rustboro_table_line#2": {
+  "s": "done",
+  "n": "the chairs modelled in Blender"
+ }
+}

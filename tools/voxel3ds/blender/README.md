@@ -1,0 +1,27 @@
+# Blender models in the game, and the game's maps in Blender or Godot
+
+Brennan, 2026-12-29: "look into 3D programs Godot and blender for help with 3D". What each can do for this game, what was
+tried and what was not worth it: `docs/qa/BLENDER_GODOT.md`. This folder is the part that works.
+
+**A new piece of furniture, a machine, a pillar (Blender -> the game)**
+
+1. Make it. Two ways, both end in `props/NAME.glb`:
+   - in Blender by hand: 1 unit = 1 tile (16 pixels), Y up in the .glb (Blender's own exporter does that), the model's
+     north-west corner at the origin, picture textures with "Closest" filtering;
+   - or in a few lines of `make_props.py` with the kit (`wjkit.py`): boxes, prisms, lathed and round shapes in the game's
+     pixels, their colours and drawings cut from the game's own 2D tiles. Run `python make_props.py [NAME]` with Blender's
+     Python (`pip install bpy`, 5.3 here).
+2. Look at it without the game: `preview.py OUT.png NAME... --floor MAP:METATILE` (Blender draws it).
+3. Say where it stands: a list in `places_*.json` (map, square, prop; `"drop"` names the old model it takes the place of).
+4. `glb_to_game.py places_X.json` puts it into `pc_data/voxel/buildings.bin`: the picture packed into the map's page, the
+   faces lit as the game's other models are, the old model out, its floor kept. `placed.json` is the list of what has been
+   put in; whoever regenerates `buildings.bin` runs every `places_*.json` again.
+
+**A map of the game (the game -> Blender or Godot)**
+
+`map_to_glb.py RUN_DIR GROUP_NUM OUT.glb` writes a whole map as the game draws it - ground, trees, buildings, each with its
+own picture - from a test run that dumped its meshes (`WJPC_DUMP_TERRAIN_ALL=dump`, `atlas shots` in the test script). Open
+it in Blender (File > Import > glTF) or with `godot --path godot_viewer -- FILE.glb` (left button turns, wheel zooms, right
+button moves, L the sun; `--shot OUT.png` for a picture) to look round it, measure, or model a new piece beside what stands
+there. It is one way: the ground
+itself is not modelled in Blender but in `relief.bin` (heights) with the tools one folder up.

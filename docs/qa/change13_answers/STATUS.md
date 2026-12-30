@@ -1,15 +1,15 @@
 # Brennan's marks on the ten Change 13 review pages, one by one
 
-Made by `tools/qa/marks_list.py`; his words are quoted as he wrote them. 329 to do: **0 done, 0 a question for him, 329 open**. (98 more only say a fix is fine.)
+Made by `tools/qa/marks_list.py`; his words are quoted as he wrote them. 329 to do: **49 done, 0 a question for him, 280 open**. (98 more only say a fix is fine.)
 
 | id | his words | state | what was done |
 |---|---|---|---|
 | P1.q_verdanturf_west_woods | Give me both 1 & 2 to see which one’s best. | open |  |
 | P1.eg_flower_ledge#1 | Still black lines here | open |  |
-| P1.eg_hedges#1 | These spiked sloped walls need to be gone. | open |  |
-| P1.eg_hedges#2 | this looks doubled | open |  |
+| P1.eg_hedges#1 | These spiked sloped walls need to be gone. | done | the dark strips hung behind the rock are gone; the ground behind runs on level |
+| P1.eg_hedges#2 | this looks doubled | done | the mound of rock under the hedge is gone |
 | P1.fallarbor_doubled#1 | Floating patch of dirt ground here needs fixed | open |  |
-| P1.lilycove_beacon#1 | whats behind it needs removed | open |  |
+| P1.lilycove_beacon#1 | whats behind it needs removed | done | the mound behind the beacon is gone |
 | P1.q_verdanturf_west_woods#1 | just doesnt look good, maybe lower the slope even with the ground, and remove the 2D trees on the ground beneath the trees | open |  |
 | P1.tree2d_fallarbor#1 | cut off tree | open |  |
 | P1.tree2d_fallarbor#2 | cut off tree | open |  |
@@ -19,24 +19,24 @@ Made by `tools/qa/marks_list.py`; his words are quoted as he wrote them. 329 to 
 | P1.tree2d_fallarbor#6 | line  upright needs gone | open |  |
 | P1.tree2d_fallarbor#7 | shouldnt be raised | open |  |
 | P1.tree2d_fallarbor#8 | shouldnt be raised | open |  |
-| P1.treetop_sootopolis#1 | the color of the upright step needs to be the same color and texture of the surrounding, also needs to be slanted like the surrounding | open |  |
+| P1.treetop_sootopolis#1 | the color of the upright step needs to be the same color and texture of the surrounding, also needs to be slanted like the surrounding | done | the crater goes on past the map's edge as the map draws it: same colour, same slanted steps |
 | P1.wood_edge_line_littleroot#1 | tree line edge needs fixed | open |  |
 | P1.wood_edge_line_littleroot_e#1 | Line by tree still persists | open |  |
-| P1.eg_bush_rims | The bushes still have the 2D model on the floor. The 2D need to be removed | open |  |
+| P1.eg_bush_rims | The bushes still have the 2D model on the floor. The 2D need to be removed | done | round bushes stand alone; the old flat models under them dropped |
 | P1.eg_west_steps_city | The after picture is black, but from looking at picture 5 box 1 it looked to be fixed. | open |  |
-| P1.slateport_bushes | These bushes still have the 2D model below them on the floor they need to be gone | open |  |
+| P1.slateport_bushes | These bushes still have the 2D model below them on the floor they need to be gone | done | round bushes stand alone; the old flat models under them dropped |
 | P2.q_r103_woods_level | (a) the trees level at the cliff top as in the test | open |  |
 | P2.q_r104_02_dock | the bridge needs to be hovering over the water, no water cells should be up with the bridge, try making the bridge hover and ramps on either end and make it look like a bridge with like rope and posts. | open |  |
-| P2.q_r112_hidden_trees | none, the 2D trees that are laying underneath the tree needs to be gone, also whatever you did in this area made spikes on the back of this mountain | open |  |
-| P2.q_drawn_trunk_rows#1 | there is a faint tree on the ground behind all the trees around here | open |  |
-| P2.q_drawn_trunk_rows#2 | there is a faint tree on the ground behind all the trees around here | open |  |
-| P2.q_drawn_trunk_rows#3 | there is a faint tree on the ground behind all the trees around here, look all over | open |  |
-| P2.q_drawn_trunk_rows#4 | shouldnt be here | open |  |
-| P2.q_drawn_trunk_rows#5 | shouldnt be here | open |  |
-| P2.q_drawn_trunk_rows#6 | all these spikes needs fixed. | open |  |
-| P2.q_drawn_trunk_rows#7 | black line appeared | open |  |
-| P2.q_drawn_trunk_rows#8 | black line appeared | open |  |
-| P2.q_drawn_trunk_rows#9 | black line appeared | open |  |
+| P2.q_r112_hidden_trees | none, the 2D trees that are laying underneath the tree needs to be gone, also whatever you did in this area made spikes on the back of this mountain | done | no tree pictures on the pink rock, no spikes on the mountain's back |
+| P2.q_drawn_trunk_rows#1 | there is a faint tree on the ground behind all the trees around here | done | the ground run on under the ledges was the trees' own tile; pink rock now |
+| P2.q_drawn_trunk_rows#2 | there is a faint tree on the ground behind all the trees around here | done | same |
+| P2.q_drawn_trunk_rows#3 | there is a faint tree on the ground behind all the trees around here, look all over | done | same, on all 16 maps that had it |
+| P2.q_drawn_trunk_rows#4 | shouldnt be here | done | same |
+| P2.q_drawn_trunk_rows#5 | shouldnt be here | done | same |
+| P2.q_drawn_trunk_rows#6 | all these spikes needs fixed. | done | the spikes were strips Change 13 hung down the back of every step; gone |
+| P2.q_drawn_trunk_rows#7 | black line appeared | done | same strips, seen edge on |
+| P2.q_drawn_trunk_rows#8 | black line appeared | done | same strips, seen edge on |
+| P2.q_drawn_trunk_rows#9 | black line appeared | done | same strips, seen edge on |
 | P2.q_r103_woods_level#1 | cut off tree | open |  |
 | P2.q_r103_woods_level#2 | idk what this is but needs to be gone | open |  |
 | P2.q_r103_woods_level#3 | trunks are cut off | open |  |
@@ -53,13 +53,13 @@ Made by `tools/qa/marks_list.py`; his words are quoted as he wrote them. 329 to 
 | P2.r110_pillar_trees | there is still a strip of 2D trees on the ground floor underneath the trees, there shouldnt be any 2D trees in 3D toggled on. | open |  |
 | P2.r111_ridge_end | looks good, other than one fix | open |  |
 | P2.wood_edge_shadow_101 | line still persists | open |  |
-| P3.bush_mound_120_07 | eh revert to old keep the one before. | open |  |
+| P3.bush_mound_120_07 | eh revert to old keep the one before. | done | bushes as before, nothing under them |
 | P3.q_r113_belt_wall | use however you did route 115 norths mountain sloped stepped look | open |  |
-| P3.q_r116_wood_floor | you changed the woods heights they need to be the same tree heights so revert the tree heights like before, just add the games trunks under the trees like everywhere else, and everywhere should have no crown tree leaves on the ground, should only be ground floor beneath the trees they sit on. | open |  |
+| P3.q_r116_wood_floor | you changed the woods heights they need to be the same tree heights so revert the tree heights like before, just add the games trunks under the trees like everywhere else, and everywhere should have no crown tree leaves on the ground, should only be ground floor beneath the trees they sit on. | done | tree heights as before, bare ground, every tree standing |
 | P3.q_r119_wood_band | the ground underneath trees need to be bare ground like before do not have the ground be leaves or tree pictures, the river going up looks good though | open |  |
-| P3.q_r120_belt_steps | NOO do not fill the ground with "drawn with the tree picture" it needs to be bare ground underneath all trees through the region, it should not be a stretched tree picture at all, revert the ground back to how it was before! | open |  |
+| P3.q_r120_belt_steps | NOO do not fill the ground with "drawn with the tree picture" it needs to be bare ground underneath all trees through the region, it should not be a stretched tree picture at all, revert the ground back to how it was before! | done | bare ground under all trees past the maps |
 | P3.q_r120_pond_colour | disregard the color change keep same but fix the fixes needed in the boxes | open |  |
-| P3.q_wide_bush_120 | revert back the long bushes, i dont like them | open |  |
+| P3.q_wide_bush_120 | revert back the long bushes, i dont like them | done | the long bushes as before |
 | P3.r114_bridge_raised | this looks fine, try adding posts and ropes | open |  |
 | P3.r115_north_level | no this looks good, annotate a note for future help on the north rock, the slope and everything there looks perfect. | open |  |
 | P3.bush_mound_120_07#1 | i saw these trees raised they shouldnt have raised revert them back to how they were before | open |  |
@@ -78,15 +78,15 @@ Made by `tools/qa/marks_list.py`; his words are quoted as he wrote them. 329 to 
 | P3.q_r119_wood_band#1 | 2D tree laid here needs to be gone | open |  |
 | P3.q_r119_wood_band#2 | add tree line south to north on the empty ground spot | open |  |
 | P3.q_r119_wood_band#3 | remove the tree leaves from the ground floor revert back to how the ground looked before, add trees in the empty spaces along this ridge | open |  |
-| P3.q_r120_pond_colour#1 | revert back to before | open |  |
-| P3.q_r120_pond_colour#2 | the ground should not be crown tree leaves it should be bare ground. | open |  |
-| P3.q_r120_pond_colour#3 | fix this line should just be water | open |  |
+| P3.q_r120_pond_colour#1 | revert back to before | done | the bushes as before |
+| P3.q_r120_pond_colour#2 | the ground should not be crown tree leaves it should be bare ground. | done | bare ground under the trees |
+| P3.q_r120_pond_colour#3 | fix this line should just be water | done | the pond goes on past the map's edge at its own height; no line |
 | P3.q_r121_03_tree#1 | shold be level ground witha stu,p under the tree | open |  |
 | P3.q_r121_03_tree#2 | remove the trees here, there is also 2D tree still on the ground, make this area rock | open |  |
 | P3.q_r121_03_tree#3 | this upright ground should be rock texture | open |  |
-| P3.q_wide_bush_120#1 | fix these spikes of rock | open |  |
-| P3.q_wide_bush_120#2 | fix these spikes of rock | open |  |
-| P3.q_wide_bush_120#3 | fix these spikes of rock | open |  |
+| P3.q_wide_bush_120#1 | fix these spikes of rock | done | the strips hung behind the rock are gone |
+| P3.q_wide_bush_120#2 | fix these spikes of rock | done | the strips hung behind the rock are gone |
+| P3.q_wide_bush_120#3 | fix these spikes of rock | done | the strips hung behind the rock are gone |
 | P3.r117_01_treetop#1 | ground showing through | open |  |
 | P3.r118_dirt_edge#1 | this edge needs to come out to complete it together | open |  |
 | P3.r119_10_lines#1 | bridge is sloped and pulling away needs fixed | open |  |
@@ -102,7 +102,7 @@ Made by `tools/qa/marks_list.py`; his words are quoted as he wrote them. 329 to 
 | P3.r119_water#7 | fix this | open |  |
 | P3.r120_bridge_rock#1 | fix this | open |  |
 | P3.r120_bridge_rock#2 | fix this | open |  |
-| P3.r120_corner#1 | not fixed, needs fixing | open |  |
+| P3.r120_corner#1 | not fixed, needs fixing | done | the pond, then a strip of rock, then the sea |
 | P3.r120_water_shadow#1 | looks like the bridge is slivered sloped here | open |  |
 | P3.route114_spike#1 | remove spike/slanted wall | open |  |
 | P3.stairs_r114_10#1 | fix spot | open |  |
@@ -113,28 +113,28 @@ Made by `tools/qa/marks_list.py`; his words are quoted as he wrote them. 329 to 
 | P3.tree2d_120_04#1 | needs fixed | open |  |
 | P3.treetop_r115_07#1 | trees still cut off | open |  |
 | P3.wood_edge_line_120_06#1 | needs fixed | open |  |
-| P3.bush_mound_119_00 | revert back, remove the tall grass 2D picture out from underneath all of these | open |  |
-| P3.bush_mound_119_03 | revert back, remove the tall grass 2D picture out from underneath all of these | open |  |
-| P3.bush_mound_119_09 | revert back, remove the tall grass 2D picture out from underneath all of these | open |  |
-| P3.bush_mound_119_12 | revert back, remove the tall grass 2D picture out from underneath all of these | open |  |
-| P3.bush_mound_120_00 | revert back, remove the tall grass 2D picture out from underneath all of these | open |  |
-| P3.line_r120_13 | black line still there needs to be water | open |  |
+| P3.bush_mound_119_00 | revert back, remove the tall grass 2D picture out from underneath all of these | done | bushes as before, no grass picture under them |
+| P3.bush_mound_119_03 | revert back, remove the tall grass 2D picture out from underneath all of these | done | bushes as before, no grass picture under them |
+| P3.bush_mound_119_09 | revert back, remove the tall grass 2D picture out from underneath all of these | done | bushes as before, no grass picture under them |
+| P3.bush_mound_119_12 | revert back, remove the tall grass 2D picture out from underneath all of these | done | bushes as before, no grass picture under them |
+| P3.bush_mound_120_00 | revert back, remove the tall grass 2D picture out from underneath all of these | done | bushes as before, no grass picture under them |
+| P3.line_r120_13 | black line still there needs to be water | done | the pond goes on past the map's edge at its own height; no line |
 | P3.r119_02_rock_wall | not fixed | open |  |
 | P3.r119_bridge_rock | better on this side, needs fixed on otherside | open |  |
-| P3.r119_ninja_rock | wtf no it needs to be a ninja boy hidden behind the panel dont remove it what the hell | open |  |
-| P3.r119_water3 | revert the ground floor back to how it was before, should not be tree leaves on floor | open |  |
+| P3.r119_ninja_rock | wtf no it needs to be a ninja boy hidden behind the panel dont remove it what the hell | done | the Ninja Boy behind his panel again, as drawn |
+| P3.r119_water3 | revert the ground floor back to how it was before, should not be tree leaves on floor | done | bare ground under the trees |
 | P3.r120_04_ground_lines | not fixed | open |  |
 | P3.r120_08_lake_corner | not fixed | open |  |
 | P3.route119_north | much better, needs trees added to left and right on the ridge of no trees | open |  |
 | P3.tree2d_117_01 | 2D tree still there | open |  |
 | P3.tree2d_120_04 | revert back and remove the 2D trees | open |  |
-| P3.woodsteep_119_05 | incorrect needs to be 3D trees not picture of trees filling in the space | open |  |
-| P3.woodsteep_119_06 | incorrect needs to be 3D trees not picture of trees filling in the space | open |  |
-| P3.woodsteep_119_07 | incorrect needs to be 3D trees not picture of trees filling in the space | open |  |
-| P3.woodsteep_119_08 | incorrect needs to be 3D trees not picture of trees filling in the space | open |  |
-| P3.woodsteep_119_10 | incorrect needs to be 3D trees not picture of trees filling in the space | open |  |
-| P3.woodsteep_119_11 | incorrect needs to be 3D trees not picture of trees filling in the space | open |  |
-| P3.woodsteep_120_10 | incorrect needs to be 3D trees not picture of trees filling in the space | open |  |
+| P3.woodsteep_119_05 | incorrect needs to be 3D trees not picture of trees filling in the space | done | every tree is a 3D tree, bare ground between |
+| P3.woodsteep_119_06 | incorrect needs to be 3D trees not picture of trees filling in the space | done | every tree is a 3D tree, bare ground between |
+| P3.woodsteep_119_07 | incorrect needs to be 3D trees not picture of trees filling in the space | done | every tree is a 3D tree, bare ground between |
+| P3.woodsteep_119_08 | incorrect needs to be 3D trees not picture of trees filling in the space | done | every tree is a 3D tree, bare ground between |
+| P3.woodsteep_119_10 | incorrect needs to be 3D trees not picture of trees filling in the space | done | every tree is a 3D tree, bare ground between |
+| P3.woodsteep_119_11 | incorrect needs to be 3D trees not picture of trees filling in the space | done | every tree is a 3D tree, bare ground between |
+| P3.woodsteep_120_10 | incorrect needs to be 3D trees not picture of trees filling in the space | done | every tree is a 3D tree, bare ground between |
 | P4.bf_planters_07 | black picture cannot see | open |  |
 | P4.q_bf_palace | after picture is black so i cannot see, archway and surrounding walls need to be 3D | open |  |
 | P4.q_bf_tower_lobby | black picture cant see | open |  |
@@ -174,7 +174,7 @@ Made by `tools/qa/marks_list.py`; his words are quoted as he wrote them. 329 to 
 | P7.artisan_ridge#1 | should not be stretched like this | open |  |
 | P7.artisan_ridge#2 | should not be stretched like this | open |  |
 | P7.artisan_ridge#3 | should not be stretched like this | open |  |
-| P7.cave_black_meteor1f#1 | stairs look horrible | open |  |
+| P7.cave_black_meteor1f#1 | stairs look horrible | done | the steps drawn again as in the game, one flight |
 | P7.magma_2f_slab#1 | revert back not correct | open |  |
 | P7.magma_3f2r_machines#1 | wall should not be angled here | open |  |
 | P7.magma_3f2r_machines#2 | wall should not be angled here | open |  |
@@ -185,10 +185,10 @@ Made by `tools/qa/marks_list.py`; his words are quoted as he wrote them. 329 to 
 | P7.ship_deck_posts#2 | walls needs raised | open |  |
 | P7.ship_deck_posts#3 | walls needs raised | open |  |
 | P7.ship_deck_posts#4 | pillar looks crooked | open |  |
-| P7.cave_black_meteor00 | stairs look horrible now | open |  |
+| P7.cave_black_meteor00 | stairs look horrible now | done | same |
 | P7.ship_desk_00 | nothing changed still needs fixed | open |  |
 | P7.ship_desk_01 | desks still needs fixed | open |  |
-| P7.stairs_artisan06 | make the stairs more prominent and not so smooth angled | open |  |
+| P7.stairs_artisan06 | make the stairs more prominent and not so smooth angled | done | real steps again, one flight |
 | P7.stevens_cave_end | he looks a little to far to the right still | open |  |
 | P8.q_cave_cliffs | whatever changes yo made in the after is not good revert back to before. | open |  |
 | P8.q_vr_b1f_bridge | shouldnt be like this underneath the bridges they should be hovering over the ground not the ground sloped up into the bottom of it all stairs need fixed, needs to be reverted back to how they were actual stairs and not sloped, the ladders need to be back to how they were before | open |  |
@@ -220,8 +220,8 @@ Made by `tools/qa/marks_list.py`; his words are quoted as he wrote them. 329 to 
 | P8.nm_02_windows | better but wall needs fixed | open |  |
 | P8.nm_wall_strip_05 | looks for the white lines in other spots in this area, there are more | open |  |
 | P8.shoal_stair_foot | fix this better | open |  |
-| P8.stairs_shoal_entrance | black box fixed, but stairs need to be not sloped but like the stairs before | open |  |
-| P8.stairs_shoal_inner04 | stairs need to be not sloped but like the stairs before | open |  |
+| P8.stairs_shoal_entrance | black box fixed, but stairs need to be not sloped but like the stairs before | done | real steps again, one flight |
+| P8.stairs_shoal_inner04 | stairs need to be not sloped but like the stairs before | done | real steps again, one flight |
 | P9.mays_mom | no this sprite is the ninja sprite it should only be mays mom in here noone else | open |  |
 | P9.q_aqua_rails | railing north to south should be a solid wall | open |  |
 | P9.q_bf_pc_balls | picture is black | open |  |
@@ -317,9 +317,9 @@ Made by `tools/qa/marks_list.py`; his words are quoted as he wrote them. 329 to 
 | P10.q_museum_wall_case#3 | desk looks to raised in some spots | open |  |
 | P10.q_rustboro_house1_hiker#1 | needs to be 3D | open |  |
 | P10.q_rustboro_house1_hiker#2 | trim needs to continue here | open |  |
-| P10.q_rustboro_house1_hiker#3 | chairs need to be 3D | open |  |
+| P10.q_rustboro_house1_hiker#3 | chairs need to be 3D | done | the chair modelled in Blender: seat, back, four legs |
 | P10.q_rustboro_table_line#1 | looks see through line needs to be a brown line like the rest of the table | open |  |
-| P10.q_rustboro_table_line#2 | chairs need to be 3D | open |  |
+| P10.q_rustboro_table_line#2 | chairs need to be 3D | done | the chairs modelled in Blender |
 | P10.q_trainer_hill_wall#1 | whole top of the wall is not aligned correctly | open |  |
 | P10.q_trainer_hill_wall#2 | pc bottom is on the floor | open |  |
 | P10.q_trainer_hill_wall#3 | door needs to be 3D | open |  |

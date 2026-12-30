@@ -1,0 +1,13 @@
+[
+ {"prop": "chair_w", "map": "RustboroCity_House1", "at": [[2, 4], [2, 5]], "drop": "*", "note": "Brennan, Rustboro House 1: \"chairs need to be 3D\""},
+ {"prop": "chair_e", "map": "RustboroCity_House1", "at": [[6, 4]], "drop": "*"},
+ {"prop": "chair_e", "map": "RustboroCity_CuttersHouse", "at": [[10, 4], [10, 5]], "drop": "*", "note": "Brennan, the Cutter's house: \"chairs need to be 3D\""},
+ {"prop": "chair_w", "map": "RustboroCity_CuttersHouse", "at": [[7, 5]], "drop": "*"},
+ {"prop": "chair_w", "map": "RustboroCity_Flat2_1F", "at": [[8, 3], [8, 4]], "drop": "*", "note": "the same chairs in the flats"},
+ {"prop": "chair_e", "map": "RustboroCity_Flat2_1F", "at": [[11, 3], [11, 4]], "drop": "*"},
+ {"prop": "chair_w", "map": "RustboroCity_Flat2_2F", "at": [[11, 4]], "drop": "*"},
+ {"prop": "chair_w", "map": "RustboroCity_Flat1_1F", "at": [[1, 3]], "drop": "*"},
+ {"prop": "chair_e", "map": "RustboroCity_Flat1_1F", "at": [[3, 5]], "drop": "*"},
+ {"prop": "chair_w", "map": "RustboroCity_Flat1_2F", "at": [[1, 4]], "drop": "*"},
+ {"prop": "chair_e", "map": "RustboroCity_Flat1_2F", "at": [[5, 4], [5, 5]], "drop": "*"}
+]
