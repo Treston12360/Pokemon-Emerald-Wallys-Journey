@@ -131,3 +131,12 @@ is nearer, or it slides off its square the further it is from the middle of the 
 square under a model took the square's own drawing; the model's floor (`ground` of its placement) has to be a square the map is drawn with.
 **A summit drawn with the land far below it** (Navel Rock): the drawing shows the lower terraces small and dark round the rock; as relief they
 stand up as steep strips of the same height. One model with each drawn terrace at its own depth, in the map's own squares, and the space sky round it.
+**A piece of furniture wavy, skirted or doubled inside a room**: the room stands twice - once as models, once by the old raised-room pass
+(voxel_mesh_builder.c RaisedBlockCell). That pass leaves squares with a model alone now; WJPC_RAISED_ROOMS_TWICE=1 shows the old picture.
+**Odd dark squares on a carpet beside walls and desks**: models bring their own flat floor pieces, with the painted shadow of the square they were
+cut from. `list_models.py LAYOUT --faces` ("looks (0 -1 0)" at 0.03) finds them; `"without"` with a seventh number 1 takes them out.
+**The ground under a new model has gone flat** (a sunk pool, a slope): a model levels the relief of every square it covers. Make the model
+only as big as what stands (the Palace's hall: the three rows with the wall, not the room).
+**A door that opens** is two models with `"when"`, and the two must not start at the same square: the second would take the first one's place.
+**A wood or a town in a pit with its cliffs round it like a wall** (Faraway Island): the generated heights had stopped at the edge of what they knew
+as ground. Give cave_levels.py's solver the map's own cliff tiles and pin the sea; when no floor comes out off a whole level, the drawing agrees.

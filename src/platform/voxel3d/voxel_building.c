@@ -1500,6 +1500,46 @@ bool VoxelBuildings_FrontAt(const VoxelMapInstance *inst, int x, int y,
     return found;
 }
 
+bool VoxelBuildings_PickDrawn(const VoxelMapInstance *inst, float x, float row, float *height, bool *upright)
+{
+    unsigned count;
+    const BuildingPlacement *p = LayoutPlacements(inst, &count);
+    bool found = false;
+
+    for (unsigned i = 0; p != NULL && i < count; ++i)
+    {
+        const BuildingModel *m = &sModels[sPageModels[p[i].pageModel].model];
+        const VoxelVertex *v = &sVertices[m->firstVertex];
+        const float px = x - (float)(inst->originX + p[i].x), pr = row - (float)(inst->originY + p[i].y);
+
+        if (px < -0.5f || px > m->w + 0.5f || !PlacementLive(inst, &p[i]))
+            continue;
+        for (uint32_t k = 0; k + 2 < m->vertexCount; k += 3)
+        {
+            /* on the drawing: across, and down (z - y) */
+            const float ax = v[k].x, ar = v[k].z - v[k].y;
+            const float bx = v[k + 1].x - ax, br = v[k + 1].z - v[k + 1].y - ar;
+            const float cx = v[k + 2].x - ax, cr = v[k + 2].z - v[k + 2].y - ar;
+            const float area = bx * cr - br * cx;
+            float s, t, h;
+
+            if (fabsf(area) < 1e-6f)
+                continue;   /* (seen edge on) */
+            s = ((px - ax) * cr - (pr - ar) * cx) / area;
+            t = (bx * (pr - ar) - br * (px - ax)) / area;
+            if (s < 0.0f || t < 0.0f || s + t > 1.0f)
+                continue;
+            h = v[k].y + s * (v[k + 1].y - v[k].y) + t * (v[k + 2].y - v[k].y);
+            if (found && h <= *height)
+                continue;
+            found = true;
+            *height = h;
+            *upright = fabsf(v[k + 1].z - v[k].z) < 1e-3f && fabsf(v[k + 2].z - v[k].z) < 1e-3f;
+        }
+    }
+    return found;
+}
+
 bool VoxelBuildings_StaticModel(unsigned pageModel, const VoxelVertex **vertices,
                                 unsigned *count, float *ox, float *oy, float *su, float *sv)
 {

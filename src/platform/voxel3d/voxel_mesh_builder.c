@@ -658,6 +658,13 @@ bool VoxelMesh_TileUV(VoxelBuilder *builder, int x, int y,
              && builder->atlas->slotOf[lit] != VOXEL_SLOT_ABSENT)
                 metatile = lit;
         }
+        /* (and Devon Corporation's three floors: the carpet's dark squares along the walls and round the counter, two reds
+         * side by side in 3D. WJPC_WALL_SHADOW_FLOOR=1: as drawn.) */
+        if (inst != NULL && !sNoSwap && (inst->layoutId == 92 || inst->layoutId == 93 || inst->layoutId == 269)
+         && (metatile == 0x381 || (metatile >= 0x383 && metatile <= 0x386)) && getenv("WJPC_WALL_SHADOW_FLOOR") == NULL
+         && builder->atlas->slotOf[0x380] != 0 && builder->atlas->slotOf[0x380] != VOXEL_SLOT_PENDING
+         && builder->atlas->slotOf[0x380] != VOXEL_SLOT_ABSENT)
+            metatile = 0x380;
         /* Project QA Change 13 (Change 12 q3 B, Ever Grande's west cliff in rough steps -
          * tools/voxel3ds/evergrande_west_steps.py): a step's top is the rock's top (0x071), not the cliff face it was
          * drawn as - the face's drawing laid flat read as dark slabs. Its cut record names it: the rock run on down to
@@ -1757,6 +1764,18 @@ static int RaisedBlockCell(const VoxelMapInstance *inst, int x, int y, float *he
 
     if (r == NULL)
         return 0;
+    /* Project QA Change 14 (Brennan 2026-12-27, the Oceanic Museum: "desk looks to raised in some spots", the round
+     * cases "not wider on the bottom", "backs of display is stil on the ground"): a square with a model of its own
+     * (buildings.bin) is that model's - these rooms got models after this pass was made, and both stood there, one in
+     * the other. WJPC_RAISED_ROOMS_TWICE=1: as before. */
+    {
+        static int sTwice = -1;
+
+        if (sTwice < 0)
+            sTwice = getenv("WJPC_RAISED_ROOMS_TWICE") != NULL;
+        if (!sTwice && VoxelBuildings_CellAt(inst, x, y, NULL, NULL))
+            return 0;
+    }
     {
         bool carpet;
 

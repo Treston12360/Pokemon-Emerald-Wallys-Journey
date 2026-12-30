@@ -84,11 +84,11 @@ def machines(lid):
     return out
 
 
-def load(lid):
+def load(lid, tiles=None):
     L = json.load(open(os.path.join(ROOT, 'data/layouts/layouts.json')))['layouts'][lid - 1]
     w, h = L['width'], L['height']
     raw = struct.unpack('<%dH' % (w * h), open(os.path.join(ROOT, L['blockdata_filepath']), 'rb').read()[:2 * w * h])
-    t = TILES.get(L['secondary_tileset'])
+    t = tiles or TILES.get(L['secondary_tileset'])
     if t:
         globals().update(t)
         globals()['FACE'] = set().union(*(t[k] for k in ('FRONT', 'WEST', 'EAST', 'BACKW', 'BACKE', 'SW', 'SE', 'CSW', 'CSE')))
@@ -97,9 +97,10 @@ def load(lid):
 
 
 class Solver:
-    def __init__(self, lid, relief):
+    def __init__(self, lid, relief, tiles=None):
+        """tiles: what each square is (the names above), for a map drawn with another tile set"""
         self.lid = lid
-        self.w, self.h, self.m, self.el, self.co = load(lid)
+        self.w, self.h, self.m, self.el, self.co = load(lid, tiles)
         self.old = cells(relief, lid)
         # a machine stands on its last row (its body goes no further back); what is behind it is not drawn: a cliff's face or floor,
         # as the squares beside it say
@@ -272,9 +273,10 @@ class Solver:
             out[f] = float(X[k])
         return out
 
-    def run(self):
-        fixed = {}
-        if self.ground:
+    def run(self, fixed=None):
+        """fixed: {corner: level} known beforehand (then the ground is not pinned to its old height)"""
+        pinned, fixed = fixed is not None, {self.find(a): float(v) for a, v in (fixed or {}).items()}
+        if self.ground and not pinned:
             most = Counter(self.find(a) for a in self.ground).most_common(1)[0][0]
             v = sorted(self.old.get((x, y), [0] * 25)[12] for y in range(self.h) for x in range(self.w)
                        if self.walked(x, y) and self.find(self.v(x, y, 0)) == most)
@@ -330,8 +332,13 @@ class Solver:
 
 
 def write(path, lid, new, out, always=()):
-    """relief.bin with these squares' heights"""
+    """relief.bin with these squares' heights (a map that has none yet gets its row)"""
     p = parse(path)
+    if lid not in [l for l, _, _ in p['rows']]:
+        import json
+        m = json.load(open(os.path.join(ROOT, 'data/layouts/layouts.json')))['layouts'][lid - 1]
+        p['rows'].append((lid, struct.pack('<HHHHIh', lid, 0, m['width'], m['height'], 0, 0), b''))
+        p['rows'].sort(key=lambda q: q[0])
     for i, (l, r, d) in enumerate(p['rows']):
         if l != lid:
             continue

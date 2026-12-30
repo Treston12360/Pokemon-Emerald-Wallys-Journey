@@ -762,6 +762,12 @@ Marine/Terra Cave, Sealed Chamber) nor on Meteor Falls.
   have raised, revert them back"); (30,77) `32,32,32,32,32,36,36,38,40,40,40,42,44,46,48,44,48,50,52,56,48,52,56,60,64` with
   `set_relief_cut.py relief.bin 36 30,77 none 32 0x0A1 0x073 0x100F`, (31,77) `none 32 0x0BA 0x07C 0x040F` (the lake's
   corner); the E fill 20-79 out, `0x0C7 0-76`, `0x001 77`, `0x0C7 78-83` extruded in; the ground 0x208 of four cuts is 0x001.
+- `palace_pool_relief.py relief.bin`: the Battle Palace's hall, its water 8 px down between banks ("all of this area should be 3D").
+- `faraway_relief.py relief.bin`: Faraway Island's shore worked out from its drawing with cave_levels.py's solver (its own tiles: 07C, 0A9
+  south faces, 073 / 075 west / east, 07B 07D 089 074 corners). Every drawn cliff one level: the wood is the top, five over the sea - by the
+  stairs, by the cliffs south of it and by the five cliffs side by side in the west alike, not one floor off a whole level. It had lain at the
+  sea's level inside a wall of rock ("needs fixed here", "needs to be 3D" on the flat stairs). The whole stands a level lower than drawn,
+  as before, for the pier lies on the water. The generator's cut records of the old heights are out.
 - Route 114, the rock's back slope by the bridge (row 69, x 4-7): **a back slope is laid from row to row** - its north edge takes
   the south edge of the row behind (96/80/64/64/64), its south edge the north edge of the row in front (96,96,96 -> 80,80 -> 64) -
   with cuts `none 64 0x241 0x241 0x1000`. That replaces every edit of 2026-12-17 to these cells ("remove spike/slanted wall").

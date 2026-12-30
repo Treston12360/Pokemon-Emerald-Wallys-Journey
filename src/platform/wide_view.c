@@ -915,6 +915,7 @@ static void AddNeighbourPeople(void)
 
 bool8 FieldEffect_IsMachineSprite(const struct Sprite *sprite); // field_effect.c
 bool Pc_MachineSpriteSpot(int x, int y, int w, int h, int *outX, int *outY); // sdl2.c
+bool VoxelEntities_MachineSprite(const struct Sprite *sprite); // voxel3d/voxel_entities.c
 
 static void BuildWideSprites(void)
 {
@@ -1005,12 +1006,15 @@ static void BuildWideSprites(void)
         else
         {
             // DLX-24: the healing machine's balls/monitors go where the machine is in the 3D view (Emerald 3DS).
+            // (Project QA Change 14: they are in the 3D world itself now, voxel_entities.c EmitMachineSprite)
             if (!sprite->coordOffsetEnabled && FieldEffect_IsMachineSprite(sprite))
             {
                 int w = gOamDimensions[oam.shape][oam.size].width, h = gOamDimensions[oam.shape][oam.size].height;
                 int nx, ny;
                 if (Pc_MachineSpriteSpot(x, y, w, h, &nx, &ny))
                 {
+                    if (VoxelEntities_MachineSprite(sprite))
+                        continue;
                     x = nx;
                     y = ny;
                 }

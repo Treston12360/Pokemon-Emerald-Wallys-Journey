@@ -164,6 +164,13 @@ bool VoxelBuildings_StaticModel(unsigned pageModel, const VoxelVertex **vertices
 
 bool VoxelBuildings_DoorWall(const VoxelMapInstance *inst, int x, int y, float *z);
 
+/*
+ * What of the models the drawing shows at a point of the map, x across and `row` down in world tiles: a point at
+ * height h stands at z = row + h, so the first face on that line from above. Its height there, and whether it is an
+ * upright face; false where no model is.
+ */
+bool VoxelBuildings_PickDrawn(const VoxelMapInstance *inst, float x, float row, float *height, bool *upright);
+
 /* POL-8: a triangle's uv (pixels of the drawing, before the page scale)
  * pulled 1/32 pixel in from its own uv box's edges, so a face whose edge
  * lies exactly on a pixel line never samples the next pixel of the page

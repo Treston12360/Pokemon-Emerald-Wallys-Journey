@@ -54,9 +54,19 @@ on the 4F it showed another drill -, the room's own floor under them.
 `props_navel.py` -> `places_navel.json`: Navel Rock's summit as one model, the pale rock with its two upper terraces and eight steps, and the
 green mountain under it: the map's own squares at their own depth (TIERS: a terrace a row of drawn cliff, read off the map's columns), carried on past the map's
 edges to the west, the south and - mirrored - the east. `cave_corner.py`: the corner squares' shape, as cave_levels.py lays them.
-All of `places_rooms.json`, `places_furniture.json`, `places_newmauville.json`, `places_facility.json`, `places_ship.json`, `places_magma.json`, `places_navel.json` was put in in one go, on the `buildings.bin` of commit
-e47d350b5f: whoever changes one of them starts from that file and `placed.json` again and runs them all:
-`glb_to_game.py places_rooms.json places_furniture.json places_newmauville.json places_facility.json places_ship.json places_magma.json places_navel.json`.
+`props_halls.py` -> `places_halls.json` (by hand): the big rooms with single things wrong - Devon's three floors, the Oceanic Museum, the
+Fan Club, the flower shop, Mt. Pyre's stairs, the Battle Palace's hall (`../palace_pool_relief.py` lowers its water), Factory, Arena, Trainer
+Hill's lobby, Game Corners, Mauville's gym, Lavaridge's spring, Faraway Island's sign and the missing square of its pier.
+`trick_places.py BUILDINGS.bin` -> `places_trick.json`: the Trick House's puzzles - their low walls' tops, which were left lying on the floor
+behind them, the paper door upright in a frame, shut and open (`"when"`), side walls where a script changes the squares beside.
+All of `places_rooms.json`, `places_furniture.json`, `places_newmauville.json`, `places_facility.json`, `places_ship.json`, `places_magma.json`,
+`places_navel.json`, `places_halls.json`, `places_trick.json` was put in in one go, on the `buildings.bin` of commit e47d350b5f: whoever changes
+one of them starts from that file and `placed.json` again and runs them all, in this order:
+`glb_to_game.py places_rooms.json places_furniture.json places_newmauville.json places_facility.json places_ship.json places_magma.json places_navel.json places_halls.json places_trick.json`.
+Model numbers in `"drop"` and `"onto"` are those of that `buildings.bin`.
+Newer keys (all in the head of glb_to_game.py): `"deck"` - who stands on a square stands so many pixels up (the shop's lady on her stool);
+`"drop"` alone - a model taken away, the squares the map's own drawing again; `"without"` with a seventh number 1 - an old model's own floor pieces
+too (Devon's dark squares on the carpet were the walls' floor with a painted shadow); `"hang"` with a seventh number - how bright.
 `list_models.py LAYOUT [x0 y0 x1 y1] [--faces]` (one folder up) says what stands in a room and what it is made of.
 
 What stands on the ground outdoors besides furniture: `trainer_hill` (Route 111), `chimney_machine` (Mt. Chimney), `palace_gate` and four

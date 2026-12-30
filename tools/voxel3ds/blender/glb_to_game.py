@@ -12,21 +12,23 @@ PLACES.json: a list of
    "floors": {"0,1": "32B"},        ... another one under single cells (column, row of the model)
    "drop": [[10, 4]],               models that start at these cells are taken away first ("*": every one that starts in
                                     the prop's own cells); [x, y, model] takes only that one, [x, y, w, h] the one that is
-                                    w by h cells ("onto" takes [x, y, w, h] too: a wall and a shelf often start at one cell)
+                                    w by h cells ("onto" takes [x, y, w, h] too: a wall and a shelf often start at one cell).
+                                    Without a "prop" and "same": only taken away, the squares are the map's own drawing again
    "onto": [[1, 26]],               instead of "at": set on the model that starts at this cell (domes on a house's roof), which
                                     stays; once only - to change it start again from the buildings.bin before it. A fifth number: the
                                     model (list_models.py), where two of a size start at one cell
    "without": [[x0, z0, x1, z1, low, high]],   ... first take the old model's own faces out that lie wholly in these boxes (the
                                     map's tiles and heights): a new front for an old house. The floor drawn under it (flat, on
                                     the ground) stays, unless the box has a seventh number. Without a "prop": they are only taken out
-                                    (and with "ground", that is the floor under the model from now on)
+                                    (and with "ground", that is the floor under the model from now on), or make room for a "hang"
    "push": [dx, dy, dz],            moved, in pixels
    "move": [dx, dy, dz],            the old model itself, moved, in pixels ("onto" says which; no "prop")
    "lay": [[x0, z0, x1, z1, "223"]],  floor laid over what is there (the map's tiles; "map" for the map's own drawing; a sixth
                                     number: how high, 0.036; a seventh: on ground raised this many px): a painted shadow or a line gone
    "hang": [[x0, x1, z, low, high, from]],  a piece of wall over the old one, its drawing taken from the map's own at pixel
                                     column `from` (rows as they are there), or `from` "237;227": the foot of these metatiles, side
-                                    by side. With "lay" and "hang" the "prop" may be left out
+                                    by side. With "lay" and "hang" the "prop" may be left out. A seventh number: how bright (0.91 as the
+                                    old walls that stand back, whose light is 0.8)
    "under": [[x, y, "208"]],        the floor drawn under single cells ("map": the map's own drawing), whatever model has them (all
                                     that have, open or shut): the
                                     old ones have the room's floor there, a white line where it looks out beside their black. No
@@ -34,6 +36,10 @@ PLACES.json: a list of
    "paint": [[x0, x1, "219;221"]],  the old model's own picture painted over: its columns of squares x0 to x1 (the map's) with these
                                     metatiles, from its picture's top row down: a wall with a cupboard painted on it plain again,
                                     or whole where it had a hole. "onto" says which; no "prop"
+   "same": [x, y],                  no "prop": the model that starts at this cell ([x, y, w, h] / [x, y, model] as above) stood at the cells "at"
+                                    too, with its floor
+   "deck": [[x, y, 6]],             no "prop": who stands on this square stands this many px up (on a stool)
+   "when": [c, r, "277"],           the prop is there only while its cell c, r (column, row) holds this metatile (a door a script opens)
    "note": "why"}
 A model already put there by this tool is replaced, so it can be run again after every change. The .glb: a tile a unit, x
 east, y up, z south (what Blender writes for x east, y north, z up); the picture is its material's, read without smoothing.
@@ -424,13 +430,10 @@ class Game:
         ox, oy = struct.unpack_from('<hh', pm, 4)
         struct.pack_into('<H', rows[0], 2, self.page_model(len(self.f['models']) - 1, u16(pm, 2), ox, oy))
 
-    def paint(self, lid, x, y, size, jobs, sets):
-        """the model's picture taken from its page, painted, put back in a place of its own (others that use it keep theirs)"""
-        from wjkit import tiles
-        rows = [q for q in self.f['places'] if (u16(q, 0), u16(q, 4), u16(q, 6)) == (lid, x, y)
-                and (size is None or self.size(u16(self.f['pms'][u16(q, 2)], 0)) == tuple(size))]
-        assert len(rows) == 1, '%d models start at %d,%d on layout %d' % (len(rows), x, y, lid)
-        pm = self.f['pms'][u16(rows[0], 2)]
+    def picture_of(self, pm):
+        """the picture a placement's model is drawn with, taken from its page -> (picture, its first column and row for the
+        model, the model, the page)"""
+        pm = self.f['pms'][pm]
         k, page = u16(pm, 0), u16(pm, 2)
         ox, oy = struct.unpack_from('<hh', pm, 4)
         m = self.f['models'][k]
@@ -446,6 +449,16 @@ class Game:
                 c = struct.unpack_from('<H', tex, 2 * spread(ox + u0 + i, oy + v0 + j, w))[0]
                 if c & 1:
                     im.putpixel((i, j), tuple((c >> s & 31) * 255 // 31 for s in (11, 6, 1)) + (255,))
+        return im, u0, v0, k, page
+
+    def paint(self, lid, x, y, size, jobs, sets):
+        """the model's picture taken from its page, painted, put back in a place of its own (others that use it keep theirs)"""
+        from wjkit import tiles
+        rows = [q for q in self.f['places'] if (u16(q, 0), u16(q, 4), u16(q, 6)) == (lid, x, y)
+                and (size is None or self.size(u16(self.f['pms'][u16(q, 2)], 0)) == tuple(size))]
+        assert len(rows) == 1, '%d models start at %d,%d on layout %d' % (len(rows), x, y, lid)
+        im, u0, v0, k, page = self.picture_of(u16(rows[0], 2))
+        u1, v1 = u0 + im.width, v0 + im.height
         # which row of the map its picture begins at (most at the model's first one): where it looks most like the map's own drawing
         from wjkit import Art
         art = Art(str(lid))
@@ -531,6 +544,22 @@ class Game:
         for c in self.f['conds']:
             if u16(c, 0) >= at:
                 struct.pack_into('<H', c, 0, u16(c, 0) + 1)
+
+    def when(self, lid, x, y, c, r, mt):
+        """the placement just put at x, y (the first of its map) stands only while its cell c, r holds the metatile"""
+        i = next(i for i, p in enumerate(self.f['places']) if u16(p, 0) == lid)
+        assert (u16(self.f['places'][i], 4), u16(self.f['places'][i], 6)) == (x, y)
+        self.f['conds'].append(bytearray(struct.pack('<HHBB', i, mt, c, r)))
+        self.f['conds'].sort(key=lambda v: u16(v, 0))
+
+    def same(self, lid, src, x, y):
+        """the model that starts at src stood at x, y too"""
+        rows = [q for q in self.f['places'] if (u16(q, 0), u16(q, 4), u16(q, 6)) == (lid, src[0], src[1])
+                and (len(src) != 4 or self.size(u16(self.f['pms'][u16(q, 2)], 0)) == tuple(src[2:]))
+                and (len(src) != 3 or u16(self.f['pms'][u16(q, 2)], 0) == src[2])]
+        assert len(rows) == 1, '%d models start at %d,%d on layout %d' % (len(rows), src[0], src[1], lid)
+        q = rows[0]
+        self.place(lid, u16(q, 2), x, y, u16(q, 8), (u16(q, 10), u32(q, 12)))
 
     def compact(self):
         """leave out what no placement uses"""
@@ -620,17 +649,20 @@ def patches(e, sets, name, origin):
                 quad([(a - ox, t, b + k), (c - ox, t, b + k), (c - ox, t, d + k), (a - ox, t, d + k)],
                      [(16 * (a - cx), v + 16 * (b - cz)), (16 * (c - cx), v + 16 * (b - cz)),
                       (16 * (c - cx), v + 16 * (d - cz)), (16 * (a - cx), v + 16 * (d - cz))])
-    for x0, x1, z, low, high, src in e.get('hang', []):
+    for x0, x1, z, low, high, src, *more in e.get('hang', []):
         w = int(round(16 * (x1 - x0)))
+        light = more[0] if more else 1.0
         top, bottom = int(round(16 * (z - high))), int(round(16 * (z - low)))
         if isinstance(src, str):
             one = tiles(sets, src)
             im = Image.new('RGBA', (w, bottom - top))
             for i in range(0, w, one.width):
                 im.paste(one.crop((0, one.height - (bottom - top), one.width, one.height)), (i, 0))
-            v = put(im)
         else:
-            v = put(art.cut(src, top, src + w, bottom))
+            im = art.cut(src, top, src + w, bottom)
+        if light != 1.0:
+            im = Image.merge('RGBA', [c.point(lambda q: int(round(q * light))) if i < 3 else c for i, c in enumerate(im.split())])
+        v = put(im)
         z += 0.01
         quad([(x0 - ox, high, z - oz), (x1 - ox, high, z - oz), (x1 - ox, low, z - oz), (x0 - ox, low, z - oz)],
              [(0, v), (w, v), (w, v + bottom - top), (0, v + bottom - top)])
@@ -681,6 +713,27 @@ def main():
                     print('the picture of the model at %d,%d on %s painted' % (x, y, e['map']))
                     n += 1
                 continue
+            if 'deck' in e:
+                for x, y, up in e['deck']:
+                    g.f['decks'] = [d for d in g.f['decks'] if (u16(d, 0), d[2], d[3]) != (lid, x, y)]
+                    g.f['decks'].append(bytearray(struct.pack('<H6B', lid, x, y, up, up, 0, 0)))
+                    print('who stands at %d,%d on %s stands %d px up' % (x, y, e['map'], up))
+                    n += 1
+                g.f['decks'].sort(key=lambda d: (u16(d, 0), d[3], d[2]))
+                continue
+            if 'same' in e or 'drop' in e and 'prop' not in e:
+                d = e.get('drop', [])
+                gone = g.drop(lambda i, l, m, px, py: l == lid and any((px, py) == tuple(q[:2]) and (len(q) < 3 or (len(q) == 3 and q[2] == m) or
+                                                                       (len(q) == 4 and g.size(m) == tuple(q[2:]))) for q in d))
+                if 'same' not in e:
+                    print('taken away on %s: ' % e['map'] + ', '.join('model %d at %d,%d' % q[1:] for q in gone))
+                    n += 1
+                    continue
+                for x, y in e['at']:
+                    g.same(lid, e['same'], x, y)
+                    print('the model at %d,%d on %s at %d,%d too, took away %d' % (e['same'][0], e['same'][1], e['map'], x, y, len(gone)))
+                    n += 1
+                continue
             if 'under' in e:
                 k = g.under(lid, sets, {(x, y): 0xFFFF if mt == 'map' else int(mt, 16) for x, y, mt in e['under']})
                 print('another floor under %d cells of models on %s (layout %d)' % (k, e['map'], lid))
@@ -688,7 +741,7 @@ def main():
                 continue
             if 'lay' in e or 'hang' in e:
                 x, y, *size = e['onto'][0]
-                g.onto(lid, x, y, *patches(e, sets, e['map'], (x, y)), (), size or None)
+                g.onto(lid, x, y, *patches(e, sets, e['map'], (x, y)), () if e.get('prop') else e.get('without', ()), size or None)
                 print('patches on the model at %d,%d on %s (layout %d)' % (x, y, e['map'], lid))
                 n += 1
                 if not e.get('prop'):
@@ -741,6 +794,8 @@ def main():
                 else:
                     gr, extra = int(str(ground), 16), None
                 g.place(lid, g.page_model(m, page, ox, oy), x, y, gr, extra if extra and not fl else g.floor(page, sets, fl))
+                if 'when' in e:
+                    g.when(lid, x, y, e['when'][0], e['when'][1], int(e['when'][2], 16))
                 made.append([lid, x, y, name])
                 n += 1
                 print('%s at %d,%d on %s (layout %d, page %d)%s' % (name, x, y, e['map'], lid, page,

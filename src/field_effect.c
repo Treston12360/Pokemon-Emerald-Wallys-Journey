@@ -1393,13 +1393,26 @@ static void SpriteCB_PokeballGlow(struct Sprite *sprite)
 #ifdef PORTABLE
 // DLX-24 (Emerald 3DS port hook): the healing machine's balls and monitors, and the Hall of Fame's, are placed
 // by hand on the 240x160 picture around the player rather than on the map; the 3D view moves them to where the
-// machine is (platform/wide_view.c).
+// machine is (voxel3d/voxel_entities.c EmitMachineSprite).
 bool8 FieldEffect_IsMachineSprite(const struct Sprite *sprite)
 {
     return sprite->template == &sSpriteTemplate_PokeballGlow
         || sprite->template == &sSpriteTemplate_PokecenterMonitor
         || sprite->template == &sSpriteTemplate_HofMonitorBig
         || sprite->template == &sSpriteTemplate_HofMonitorSmall;
+}
+
+// Project QA Change 14: is it one of the balls, and where on the picture is the middle of the six places they are put in.
+bool8 FieldEffect_IsMachineBall(const struct Sprite *sprite, s16 *midX, s16 *midY)
+{
+    const struct Sprite *effect;
+
+    if (sprite->template != &sSpriteTemplate_PokeballGlow || sprite->sEffectSpriteId >= MAX_SPRITES)
+        return FALSE;
+    effect = &gSprites[sprite->sEffectSpriteId];
+    *midX = effect->x2 + (sPokeballCoordOffsets[0].x + sPokeballCoordOffsets[PARTY_SIZE - 1].x) / 2;
+    *midY = effect->y2 + (sPokeballCoordOffsets[0].y + sPokeballCoordOffsets[PARTY_SIZE - 1].y) / 2;
+    return TRUE;
 }
 #endif
 

@@ -626,11 +626,37 @@ static int FrameFootPad(const VoxelSpriteSlot *slot, const struct ObjectEventGra
  * twice as wide, a picture is kept at every second column (DecodeSlot) and
  * its card at its full width. Their OAM alone was an 8x8 corner (#72).
  */
+bool VoxelEntities_MachineSprite(const struct Sprite *sprite);
+
 static void PictureSize(const struct Sprite *sprite, const struct ObjectEvent *obj, int *w, int *h)
 {
     const struct ObjectEventGraphicsInfo *info;
 
     GetSpriteDimensions(sprite->oam.shape, sprite->oam.size, w, h);
+    if (obj == NULL && sprite->subspriteTables != NULL && VoxelEntities_MachineSprite(sprite))
+    {
+        /* (a machine's screen: its pieces lie in rows, their tiles one after another as in one picture) */
+        const struct SubspriteTable *table = &sprite->subspriteTables[sprite->subspriteTableNum];
+        int x0 = 0, x1 = 0, y0 = 0, y1 = 0;
+
+        for (unsigned i = 0; table->subsprites != NULL && i < table->subspriteCount; ++i)
+        {
+            const struct Subsprite *sub = &table->subsprites[i];
+            int sw, sh;
+
+            GetSpriteDimensions(sub->shape, sub->size, &sw, &sh);
+            x0 = sub->x < x0 ? sub->x : x0, x1 = sub->x + sw > x1 ? sub->x + sw : x1;
+            y0 = sub->y < y0 ? sub->y : y0, y1 = sub->y + sh > y1 ? sub->y + sh : y1;
+        }
+        if (x1 - x0 >= *w && y1 - y0 >= *h
+         && VoxelSlots_Fits((unsigned)(x1 - x0), (unsigned)(y1 - y0), sprite->oam.bpp != 0, VOXEL_SPRITE_SLOT_DIM,
+                            VOXEL_SPRITE_MAX_BYTES))
+        {
+            *w = x1 - x0;
+            *h = y1 - y0;
+        }
+        return;
+    }
     if (obj == NULL || sprite->subspriteTables == NULL)
         return;
     info = GetObjectEventGraphicsInfo(obj->graphicsId);
@@ -1279,18 +1305,11 @@ static bool BallObject(u16 graphicsId)
 #define VOXEL_BALL_LON 20
 #define VOXEL_BALL_LAT 12
 
-static bool EmitBall(VoxelBuilder *builder, const VoxelSpriteSlot *slot, unsigned index,
-                     float cx, float cz, float rise, float rightX, float rightZ, float shade)
+/* the drawn ball's box in its picture: x0..x1, y0..y1 (its last column and row); false for no picture */
+static bool BallBox(const VoxelSpriteSlot *slot, int rows, int box[4])
 {
-    unsigned baseX = (index % VOXEL_SPRITE_COLUMNS) * VOXEL_SPRITE_SLOT_DIM;
-    unsigned baseY = (index / VOXEL_SPRITE_COLUMNS) * VOXEL_SPRITE_SLOT_DIM;
-    const float p = 1.0f / VOXEL_PIXELS_PER_TILE;
-    int rows = VisibleRows(slot), w = slot->width;
+    int w = slot->width;
     int x0 = w, x1 = -1, y0 = rows, y1 = -1;
-    float lift = VoxelRelief_LiftAt(cx, cz) + rise;
-    float front = cz + VoxelRelief_ShiftAt(cx, cz);
-    float len, tx, tz, r, ccx, ccy, ccz, dw, dh;
-    VoxelVertex vtx[VOXEL_BALL_LAT + 1][VOXEL_BALL_LON + 1];
 
     if (slot->atlasWidth != slot->width || slot->color256)
         return false;
@@ -1305,26 +1324,21 @@ static bool EmitBall(VoxelBuilder *builder, const VoxelSpriteSlot *slot, unsigne
                 y0 = y < y0 ? y : y0, y1 = y > y1 ? y : y1;
             }
         }
-    if (x1 < 0)
-        return false;
-    len = sqrtf(rightX * rightX + rightZ * rightZ);
-    if (len <= 0.0f)
-        return false;
-    rightX /= len, rightZ /= len;
-    tx = -rightZ, tz = rightX; /* towards the camera */
-    dw = (float)(x1 + 1 - x0), dh = (float)(y1 + 1 - y0);
-    r = dw * p * 0.5f;
-    /* across: the drawn ball's middle; down: its lowest screen key (the drawing's bottom row, on the ground) is the
-     * sphere's, sqrt(2) r ahead of the centre's key - the centre a little behind where the drawing touched */
-    {
-        float mid = ((float)(x0 + x1 + 1) * 0.5f - (float)w * 0.5f) * p;
-        float touch = front - (float)(rows - (y1 + 1)) * p;
+    box[0] = x0, box[1] = x1, box[2] = y0, box[3] = y1;
+    return x1 >= 0;
+}
 
-        ccx = cx + rightX * mid;
-        ccz = rightZ * mid + touch - (1.41421356f - 1.0f) * r;
-        ccy = lift + r;
-        (void)tz;
-    }
+/* the ball: its middle at (ccx, ccy, ccz), radius r, the drawing (box, BallBox) on it */
+static void EmitSphere(VoxelBuilder *builder, const VoxelSpriteSlot *slot, unsigned index, const int box[4],
+                       float ccx, float ccy, float ccz, float r, float rightX, float rightZ, float shade)
+{
+    unsigned baseX = (index % VOXEL_SPRITE_COLUMNS) * VOXEL_SPRITE_SLOT_DIM;
+    unsigned baseY = (index / VOXEL_SPRITE_COLUMNS) * VOXEL_SPRITE_SLOT_DIM;
+    const int w = slot->width, x0 = box[0], x1 = box[1], y0 = box[2], y1 = box[3];
+    const float dw = (float)(x1 + 1 - x0), dh = (float)(y1 + 1 - y0);
+    const float tx = -rightZ, tz = rightX; /* towards the camera */
+    VoxelVertex vtx[VOXEL_BALL_LAT + 1][VOXEL_BALL_LON + 1];
+
     for (int a = 0; a <= VOXEL_BALL_LAT; ++a)
     {
         float lat = -1.5707963f + 3.1415927f * (float)a / VOXEL_BALL_LAT;
@@ -1354,7 +1368,119 @@ static bool EmitBall(VoxelBuilder *builder, const VoxelSpriteSlot *slot, unsigne
     for (int a = 0; a < VOXEL_BALL_LAT; ++a)
         for (int b = 0; b < VOXEL_BALL_LON; ++b)
             VoxelBuilder_Quad(builder, &vtx[a][b], &vtx[a][b + 1], &vtx[a + 1][b + 1], &vtx[a + 1][b]);
+}
+
+static bool EmitBall(VoxelBuilder *builder, const VoxelSpriteSlot *slot, unsigned index,
+                     float cx, float cz, float rise, float rightX, float rightZ, float shade)
+{
+    const float p = 1.0f / VOXEL_PIXELS_PER_TILE;
+    int rows = VisibleRows(slot), w = slot->width, box[4], x0, x1, y1;
+    float lift = VoxelRelief_LiftAt(cx, cz) + rise;
+    float front = cz + VoxelRelief_ShiftAt(cx, cz);
+    float len, r, ccx, ccy, ccz;
+
+    if (!BallBox(slot, rows, box))
+        return false;
+    x0 = box[0], x1 = box[1], y1 = box[3];
+    len = sqrtf(rightX * rightX + rightZ * rightZ);
+    if (len <= 0.0f)
+        return false;
+    rightX /= len, rightZ /= len;
+    r = (float)(x1 + 1 - x0) * p * 0.5f;
+    /* across: the drawn ball's middle; down: its lowest screen key (the drawing's bottom row, on the ground) is the
+     * sphere's, sqrt(2) r ahead of the centre's key - the centre a little behind where the drawing touched */
+    {
+        float mid = ((float)(x0 + x1 + 1) * 0.5f - (float)w * 0.5f) * p;
+        float touch = front - (float)(rows - (y1 + 1)) * p;
+
+        ccx = cx + rightX * mid;
+        ccz = rightZ * mid + touch - (1.41421356f - 1.0f) * r;
+        ccy = lift + r;
+    }
+    EmitSphere(builder, slot, index, box, ccx, ccy, ccz, r, rightX, rightZ, shade);
     return true;
+}
+
+/*
+ * Project QA Change 14 (Brennan: "make sure pokeballs are placed correctly and not too forward or behind"): the balls
+ * a Pokemon Center's machine heals, and its screen (the Hall of Fame's too). The game puts them by hand on the 240x160
+ * picture around the player, so they were drawn over the 3D world where the camera saw that spot - or, without the
+ * wide view, not at all. In the world now: what the drawing shows at that spot is looked up in the models
+ * (VoxelBuildings_PickDrawn); a ball is a ball lying on the machine's tray there, the six as far apart as they are
+ * wide (drawn, their rows overlap), the screen lies on the wall's face. WJPC_MACHINE_SPRITES_2D=1: as before.
+ */
+bool8 FieldEffect_IsMachineSprite(const struct Sprite *sprite);                               /* field_effect.c */
+bool8 FieldEffect_IsMachineBall(const struct Sprite *sprite, s16 *midX, s16 *midY);
+
+bool VoxelEntities_MachineSprite(const struct Sprite *sprite)
+{
+    static int sOff = -1;
+
+    if (sOff < 0)
+        sOff = getenv("WJPC_MACHINE_SPRITES_2D") != NULL;
+    return !sOff && !sprite->coordOffsetEnabled && FieldEffect_IsMachineSprite(sprite);
+}
+
+#define VOXEL_TRAY_BALL 2.3f    /* radius, px: three rows of them on the tray's 16 px */
+#define VOXEL_TRAY_ROW 4.7f     /* from row to row, px */
+#define VOXEL_TRAY_SINK 0.6f    /* how far they lie in the tray, px */
+#define VOXEL_TRAY_FRONT 2.2f   /* and nearer than drawn, px: a ball stands up in front of what is behind it */
+
+/* (playerX, playerZ): the player's tile, world; on the picture it is at 112,72 */
+static void EmitMachineSprite(VoxelBuilder *builder, const VoxelSpriteSlot *slot, unsigned index,
+                              const struct Sprite *sprite, float playerX, float playerZ,
+                              float rightX, float rightZ, float shade)
+{
+    const float p = 1.0f / VOXEL_PIXELS_PER_TILE;
+    const float sx = (float)(sprite->x + sprite->x2), sy = (float)(sprite->y + sprite->y2);
+    s16 midX, midY;
+    float h = 0.0f, x, row;
+    bool upright = false;
+
+    if (VoxelWorld_InstanceCount() == 0)
+        return;
+    if (FieldEffect_IsMachineBall(sprite, &midX, &midY))
+    {
+        const float len = sqrtf(rightX * rightX + rightZ * rightZ);
+        int box[4];
+
+        x = playerX + ((float)midX - 112.0f) * p;
+        row = playerZ + ((float)midY - 72.0f) * p;
+        if (len <= 0.0f || !BallBox(slot, slot->height, box))
+            return;
+        if (!VoxelBuildings_PickDrawn(VoxelWorld_Instance(0), x, row, &h, &upright))
+            h = 0.0f;
+        {
+            const float down = (sy - (float)midY) * (VOXEL_TRAY_ROW / 4.0f), out = VOXEL_TRAY_BALL - VOXEL_TRAY_SINK;
+
+            /* (the Hall of Fame's machine stands up like a board: they are on its face, one over another) */
+            EmitSphere(builder, slot, index, box, x + (sx - (float)midX) * p, h + (upright ? -down : out) * p,
+                       row + h + (upright ? out : down + VOXEL_TRAY_FRONT) * p, VOXEL_TRAY_BALL * p,
+                       rightX / len, rightZ / len, shade);
+        }
+        return;
+    }
+    x = playerX + (sx - 112.0f) * p;
+    row = playerZ + (sy - 72.0f) * p;
+    if (!VoxelBuildings_PickDrawn(VoxelWorld_Instance(0), x, row, &h, &upright))
+        h = 0.0f, upright = false;
+    {
+        /* flat on what it is drawn on: a wall's face, or the top of a thing */
+        const float u0 = (index % VOXEL_SPRITE_COLUMNS) * VOXEL_SPRITE_SLOT_DIM / (float)VOXEL_SPRITE_ATLAS_W;
+        const float u1 = u0 + slot->atlasWidth / (float)VOXEL_SPRITE_ATLAS_W;
+        const float v0 = 1.0f - (index / VOXEL_SPRITE_COLUMNS) * VOXEL_SPRITE_SLOT_DIM / (float)VOXEL_SPRITE_ATLAS_H;
+        const float v1 = v0 - slot->height / (float)VOXEL_SPRITE_ATLAS_H;
+        const float halfW = slot->width * p * 0.5f, halfH = slot->height * p * 0.5f, off = 0.02f;
+        const float z = row + h;
+        const float yTop = upright ? h + halfH : h + off, yFoot = upright ? h - halfH : h + off;
+        const float zTop = upright ? z + off : z - halfH, zFoot = upright ? z + off : z + halfH;
+
+        VoxelBuilder_Quad(builder,
+            &(VoxelVertex){x - halfW, yFoot, zFoot, u0, v1, shade},
+            &(VoxelVertex){x + halfW, yFoot, zFoot, u1, v1, shade},
+            &(VoxelVertex){x + halfW, yTop,  zTop,  u1, v0, shade},
+            &(VoxelVertex){x - halfW, yTop,  zTop,  u0, v0, shade});
+    }
 }
 
 /*
@@ -2461,6 +2587,7 @@ typedef struct
     bool front, decal, tile;
     bool surf;               /* the surf mon: lying on the water, ridden */
     bool cloud;              /* a cloud, laid on the water (EmitCloud) */
+    bool machine;            /* a healing machine's ball or screen (EmitMachineSprite) */
 } VoxelEffectCard;
 
 static bool IsTemplate(const struct SpriteTemplate *template, unsigned first, unsigned last)
@@ -3195,11 +3322,12 @@ unsigned VoxelEntities_Emit(VoxelBuilder *builder, uint16_t *atlas, const VoxelC
         const VoxelObjectCard *reference;
         unsigned t;
         int w, h;
-        bool inRange = false, cloud;
+        bool inRange = false, cloud, machine;
 
         /* sprite->invisible is honoured: an effect hidden on purpose (a
          * blinking one's off frames) is hidden here too. */
-        if (!sprite->inUse || (sprite->invisible && !DisguiseShown(sprite)) || !sprite->coordOffsetEnabled
+        machine = sprite->inUse && VoxelEntities_MachineSprite(sprite);
+        if (!sprite->inUse || (sprite->invisible && !DisguiseShown(sprite)) || !(sprite->coordOffsetEnabled || machine)
          || objectSprite[id])
             continue;
         /* POL-48: a still tree disguise is the 3D tree its object noted */
@@ -3211,7 +3339,7 @@ unsigned VoxelEntities_Emit(VoxelBuilder *builder, uint16_t *atlas, const VoxelC
             continue;
         cloud = CtrSprite_IsVoxelCloud(sprite);
         if (IsTemplate(sprite->template, FLDEFFOBJ_SHADOW_S, FLDEFFOBJ_SHADOW_XL)
-         || (CtrSprite_IsVoxelWeather(sprite) && !cloud))
+         || (CtrSprite_IsVoxelWeather(sprite) && !cloud && !machine))
             continue;
         /* A reflection is a copy of its object's picture. */
         for (t = 0; t < objectTileCount && objectTiles[t] != sprite->oam.tileNum; ++t)
@@ -3225,11 +3353,12 @@ unsigned VoxelEntities_Emit(VoxelBuilder *builder, uint16_t *atlas, const VoxelC
         effect->slot = 0;
         effect->surf = sprite->template == gFieldEffectObjectTemplatePointers[FLDEFFOBJ_SURF_BLOB];
         effect->cloud = cloud;
+        effect->machine = machine;
         effect->decal = IsDecal(sprite->template) || cloud;
         effect->tile = IsTileEffect(sprite->template);
         /* A visible wild Pokemon stands on its own tile, never on an object:
          * a tile south of the player, owned by it, it sank under the ground. */
-        effect->owner = effect->decal || effect->tile || VisibleWild_IsSprite((u8)id)
+        effect->owner = effect->decal || effect->tile || machine || VisibleWild_IsSprite((u8)id)
                       ? -1 : EffectOwner(sprite, objects);
         effect->front = effect->owner < 0 || DrawnOver(sprite, objects[effect->owner].sprite);
 
@@ -3272,7 +3401,7 @@ unsigned VoxelEntities_Emit(VoxelBuilder *builder, uint16_t *atlas, const VoxelC
                    && fabsf(cz - camera->targetZ) <= VOXEL_EFFECT_RANGE;
         }
         /* A cloud is everywhere its lattice repeats it (EmitClouds). */
-        if (cloud)
+        if (cloud || machine)
             inRange = true;
         request->id = (uint8_t)id;
         request->priority = EffectPriority(sprite, id);
@@ -3559,6 +3688,15 @@ unsigned VoxelEntities_Emit(VoxelBuilder *builder, uint16_t *atlas, const VoxelC
 
                 VoxelSign_LampPool(sPoolBuilder, inst, px, pz);
             }
+            continue;
+        }
+        if (effect->machine)
+        {
+            reference = gPlayerAvatar.objectEventId < OBJECT_EVENTS_COUNT
+                      ? &objects[gPlayerAvatar.objectEventId] : NULL;
+            if (reference != NULL && reference->drawn)
+                EmitMachineSprite(builder, &sSlots[effect->slot], effect->slot, sprite, reference->worldX,
+                                  reference->worldZ, rightX, rightZ, reference->shade);
             continue;
         }
         if (effect->cloud)

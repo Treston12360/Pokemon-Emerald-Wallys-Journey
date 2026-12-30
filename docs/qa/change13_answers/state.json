@@ -83,12 +83,72 @@
   "n": "the wood's floor meets the town's ground in the same light, no line",
   "s": "done"
  },
+ "P10.devon_2f_doors#1": {
+  "n": "corner filled to the top",
+  "s": "done"
+ },
+ "P10.devon_2f_doors#2": {
+  "n": "corner filled to the top",
+  "s": "done"
+ },
+ "P10.devon_2f_doors#3": {
+  "n": "steps going up",
+  "s": "done"
+ },
+ "P10.devon_2f_doors#4": {
+  "n": "desks, computers, stools, bins and the drawing table in 3D",
+  "s": "done"
+ },
+ "P10.devon_3f_door#1": {
+  "n": "sliver gone",
+  "s": "done"
+ },
+ "P10.flower_shop_counter#1": {
+  "n": "squared out",
+  "s": "done"
+ },
+ "P10.flower_shop_counter#2": {
+  "n": "squared out",
+  "s": "done"
+ },
+ "P10.flower_shop_counter#3": {
+  "n": "vases in 3D",
+  "s": "done"
+ },
+ "P10.flower_shop_counter#4": {
+  "n": "she sits on top of her stool",
+  "s": "done"
+ },
  "P10.house_wall_shadow_floor#1": {
   "n": "No painted shadow on the floor any more",
   "s": "done"
  },
  "P10.house_wall_shadow_floor#2": {
   "n": "No painted shadow on the floor any more",
+  "s": "done"
+ },
+ "P10.oceanic_museum_1f": {
+  "n": "round cases, glass cases, desk and wall as whole 3D pieces",
+  "s": "done"
+ },
+ "P10.q_devon_counter#1": {
+  "n": "glass cases whole, plain wall behind them",
+  "s": "done"
+ },
+ "P10.q_devon_counter#2": {
+  "n": "steps going up into the dark",
+  "s": "done"
+ },
+ "P10.q_museum_wall_case#1": {
+  "n": "the cases carry their own backs",
+  "s": "done"
+ },
+ "P10.q_museum_wall_case#2": {
+  "n": "round glass pillars, one width",
+  "s": "done"
+ },
+ "P10.q_museum_wall_case#3": {
+  "n": "desk level (the room stood twice)",
   "s": "done"
  },
  "P10.q_rustboro_house1_hiker#1": {
@@ -111,8 +171,48 @@
   "n": "the chairs modelled in Blender",
   "s": "done"
  },
+ "P10.q_trainer_hill_wall#1": {
+  "n": "one wall, its top in one line",
+  "s": "done"
+ },
+ "P10.q_trainer_hill_wall#2": {
+  "n": "the PC stands whole",
+  "s": "done"
+ },
+ "P10.q_trainer_hill_wall#3": {
+  "n": "door set into the wall",
+  "s": "done"
+ },
+ "P10.q_trainer_hill_wall#4": {
+  "n": "desk with its own top",
+  "s": "done"
+ },
+ "P10.q_trickhouse1_walls": {
+  "n": "the low walls carry their own tops, in all eight puzzles",
+  "s": "done"
+ },
+ "P10.q_trickhouse1_walls#1": {
+  "n": "green line gone",
+  "s": "done"
+ },
+ "P10.q_trickhouse8_door": {
+  "n": "the door stands upright in its frame; open: stairs down in the dark",
+  "s": "done"
+ },
+ "P10.q_trickhouse8_door#1": {
+  "n": "line gone",
+  "s": "done"
+ },
  "P10.rustboro_house2_furniture#1": {
   "n": "The second window is gone",
+  "s": "done"
+ },
+ "P10.safari_entrance_chairs": {
+  "n": "as they were before Change 13",
+  "s": "done"
+ },
+ "P10.slateport_fanclub_plants": {
+  "n": "couch and armchairs in 3D, the back wall's pillars stand out",
   "s": "done"
  },
  "P10.tidal_bins#1": {
@@ -1039,6 +1139,10 @@
   "n": "round tanks with domed tops",
   "s": "done"
  },
+ "P9.bf_arena_corr": {
+  "n": "the planters as 3D boxes with their plants",
+  "s": "done"
+ },
  "P9.bf_mart_corners": {
   "n": "Right as it was, the picture was black by mistake; pictured again",
   "s": "done"
@@ -1055,6 +1159,14 @@
   "n": "Pictured again; the wall behind the PC in the corner is filled in too",
   "s": "done"
  },
+ "P9.factory_counter#1": {
+  "n": "the machine is a 3D terminal",
+  "s": "done"
+ },
+ "P9.factory_counter#2": {
+  "n": "as high as the counter",
+  "s": "done"
+ },
  "P9.fanclub_partition_ends#1": {
   "n": "The line is gone",
   "s": "done"
@@ -1063,12 +1175,28 @@
   "n": "The line is gone",
   "s": "done"
  },
+ "P9.faraway_3d#1": {
+  "n": "real steps, one level up to the wood like the island's other stairs",
+  "s": "done"
+ },
+ "P9.faraway_3d#2": {
+  "n": "the island's heights worked out from its drawing: every cliff one step, the wood on top (it lay in a pit)",
+  "s": "done"
+ },
+ "P9.faraway_3d#3": {
+  "n": "the board stands on its post",
+  "s": "done"
+ },
  "P9.ferry_terminal_3d": {
   "n": "Pictured again",
   "s": "done"
  },
  "P9.island_harbor_room": {
   "n": "Pictured again",
+  "s": "done"
+ },
+ "P9.mays_mom": {
+  "n": "only May's mom is in the house (the ninja boy stood in for her little brother; hidden in the map's script)",
   "s": "done"
  },
  "P9.motel_steps#1": {
@@ -1081,6 +1209,26 @@
  },
  "P9.motel_steps#3": {
   "n": "The green lines are gone",
+  "s": "done"
+ },
+ "P9.mtpyre_5f_pillar": {
+  "n": "no gap between the stairs and the pillars",
+  "s": "done"
+ },
+ "P9.mtpyre_5f_pillar#1": {
+  "n": "the wall's end in line with the wall, on 1F, 4F and 5F",
+  "s": "done"
+ },
+ "P9.mtpyre_6f_pillar": {
+  "n": "no gap between the stairs and the pillars",
+  "s": "done"
+ },
+ "P9.palace_terminals#1": {
+  "n": "whole desk with its top",
+  "s": "done"
+ },
+ "P9.palace_terminals#2": {
+  "n": "both feet",
   "s": "done"
  },
  "P9.pc2f_black_spot": {
@@ -1115,6 +1263,10 @@
   "n": "The green lines are gone",
   "s": "done"
  },
+ "P9.q_bf_pc_balls": {
+  "n": "the Pokemon Center's machine shows the balls on its tray, in every Center, the League, Trainer Hill and the Hall of Fame; the picture was black because the test had been held up by another room",
+  "s": "done"
+ },
  "P9.q_dewford_h1_tatami": {
   "n": "The whole floor of mats is raised like a real platform, with everyone and all furniture on it, and the furniture along the wall is 3D; the same in all eight houses with such a floor",
   "s": "done"
@@ -1123,8 +1275,40 @@
   "n": "The line is gone",
   "s": "done"
  },
+ "P9.q_gamecorner_counter": {
+  "n": "(a) is in the game, a glass prize case as one 3D piece; (c), the plain wall, as a second picture to choose from",
+  "s": "done"
+ },
+ "P9.q_lavaridge_pc_nook#1": {
+  "n": "the spring's corner built anew: rocks, water, the wall behind",
+  "s": "done"
+ },
+ "P9.q_mauville_gym_dark": {
+  "n": "the gym's end walls are as wide and high as the wall above them",
+  "s": "done"
+ },
+ "P9.q_mauville_gym_dark#1": {
+  "n": "both ends in line",
+  "s": "done"
+ },
+ "P9.q_mossdeep_gc_desk": {
+  "n": "the notice board hangs on the wall behind the desk, whole",
+  "s": "done"
+ },
+ "P9.q_mtpyre_arch": {
+  "n": "the frame's left corner whole; stairs go up into the dark, the same on every floor",
+  "s": "done"
+ },
+ "P9.q_palace_battle_room": {
+  "n": "the whole room in 3D: back wall with round pillars on their blocks, the water sunk between its banks",
+  "s": "done"
+ },
  "P9.q_pc2f_line": {
   "n": "The counters end where they are drawn to end, no strip or line behind them any more; the partitions stand straight and the passage at the right is free",
+  "s": "done"
+ },
+ "P9.q_pike_pillar": {
+  "n": "round like the others",
   "s": "done"
  },
  "P9.sofa_model": {

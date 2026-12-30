@@ -3034,5 +3034,15 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   - **Every drawn rock on a floor is a 3D rock** (Sky Pillar's top, "needs to be 3D").
   - **When one small spot is wrong, only that spot changes** (Route 124: "the little section in the before needs fixed not the whole
     rock").
+  - **Rooms: furniture stands in 3D, nothing of it is left painted on the floor or on the wall behind**, tops and backs of cases, desks and low
+    walls belong to the piece ("backs of display is stil on the ground", "top of desk is on the floor", "looks like the tops of all the walls in
+    this area are not lined up properly and show onto the floor above it", "all computers and desks need to be 3D", "couches need to be 3D").
+  - **Pillars are round where the others are, one width from top to bottom** ("pillar needs to be a cylinder and not wider on the bottom", "this one
+    pillar is different than the others it looks blocky").
+  - **Stairs to another floor go up into a dark opening** ("stairs need to be going up into the entrance like its going up then dark at top of stairs",
+    "the stairs need to look like theyre going upwards"): Mt. Pyre's, Devon's, the Trick House's.
+  - **A door stands upright in the wall** ("looks like the door is laying flat it needs to be upright"): the Trick House's paper doors, shut and open.
+  - **Who sits on a stool sits on top of it** ("lady needs to be on top of chair not inside it").
+  - **May's house: only her mom in there** ("no this sprite is the ninja sprite it should only be mays mom in here noone else").
   - **The Battle Palace's archway, the walls beside it and the deck's railings are 3D** ("archway and surrounding walls need to be 3D"),
     and so is the roof of the Weather Institute ("top of the weather institute needs to be 3D"): Blender models, tools/voxel3ds/blender.
