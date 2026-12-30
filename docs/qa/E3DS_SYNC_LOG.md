@@ -42,3 +42,27 @@ Cause found the same day, on our side (their 20 commits touch no file of the 3D 
 ## 2026-12-20 - Emerald 3DS a12f183570..3410f9312f
 - their commits: 20 (0 touch the 3D generator)
 - changed upstream, offered to Brennan (ours | theirs; nothing in the game changed): none
+
+## 2026-12-30 - Emerald 3DS 3410f9312f..8d93486520
+- their commits: 56 (17 touch the 3D generator)
+- changed upstream, offered to Brennan (ours | theirs; nothing in the game changed): 51 LAYOUT_UNDERWATER_ROUTE126, 109 LAYOUT_SOOTOPOLIS_CITY_GYM_1F, 110 LAYOUT_SOOTOPOLIS_CITY_GYM_B1F, 127 LAYOUT_METEOR_FALLS_B1F_1R, 146 LAYOUT_UNDERWATER_SEAFLOOR_CAVERN, 162 LAYOUT_CAVE_OF_ORIGIN_B1F, 166 LAYOUT_SHOAL_CAVE_LOW_TIDE_STAIRS_ROOM, 167 LAYOUT_SHOAL_CAVE_LOW_TIDE_LOWER_ROOM, 285 LAYOUT_VICTORY_ROAD_B1F, 286 LAYOUT_VICTORY_ROAD_B2F, 312 LAYOUT_CAVE_OF_ORIGIN_UNUSED_B4F_LAVA, 321 LAYOUT_SKY_PILLAR_OUTSIDE, 328 LAYOUT_SHOAL_CAVE_LOW_TIDE_ICE_ROOM, 331 LAYOUT_SKY_PILLAR_TOP, 400 LAYOUT_ARTISAN_CAVE_B1F, 425 LAYOUT_NAVEL_ROCK_LADDER_ROOM1, 427 LAYOUT_NAVEL_ROCK_B1F, 428 LAYOUT_NAVEL_ROCK_FORK, 438 LAYOUT_SKY_PILLAR_TOP_CLEAN
+
+```
+9e766de Merge pull request #356 from luksgrin/voxel/underwater-terrain
+8f74d40 Merge pull request #350 from luksgrin/voxel/sootopolis-gym
+8e4d3af Merge pull request #344 from luksgrin/voxel/cave-of-origin-ladder
+5537c2b Merge pull request #348 from luksgrin/voxel/underwater-models
+40bb269 Voxel: a model for the rock lying on the sea floor's plateaus
+153b962 Voxel: leave Route 105's sea floor flat, by a list in relief_fixes.json
+1d0ef09 Voxel: count the sea floor's levels from the pieces its tiles draw
+cb64f0d Voxel: Sootopolis gym's walls lean with its tiers; the sides' bands
+463baf7 Voxel: a room's piece can lean with the relief
+86e3f45 Voxel: stand the caves' ladders against their face
+a5772d2 Voxel: the Sky Pillar top's stairs stand as steps
+ff1de92 voxel_engine_view: the belt past the map's edges (--belt)
+7a064b7 Voxel: relief for the sea floor the player dives to
+c0e6c58 Voxel: the Sky Pillar's top, its rubble and its first-visit twin
+285078a Voxel: the Sky Pillar's door follows the game, shut or open
+27e604f voxel_engine_view: the belt past the map's edges (--belt)
+b21d184 Model Team Aqua's submarine; stand the Flooded Hold's wall
+```

@@ -54,7 +54,7 @@ index 8a56a66..8ae047f 100644
          for y in range(8):
              for x in range(8):
 diff --git a/3ds_port/scripts/gen_voxel_buildings.py b/3ds_port/scripts/gen_voxel_buildings.py
-index 418ca27..ecdfe0c 100644
+index 018a398..0654b53 100644
 --- a/3ds_port/scripts/gen_voxel_buildings.py
 +++ b/3ds_port/scripts/gen_voxel_buildings.py
 @@ -68,6 +68,9 @@ def component_specs(spec, layouts):
@@ -67,7 +67,7 @@ index 418ca27..ecdfe0c 100644
          if ("primary" in comp and entry.get("primary_tileset") != comp["primary"]) or                 ("secondary" in comp and entry.get("secondary_tileset") != comp["secondary"]):
              continue
          # and the metatiles of the secondary tileset that draw the same object
-@@ -948,7 +951,10 @@ def reuse_everywhere():
+@@ -959,7 +962,10 @@ def reuse_everywhere():
                  or {"0", "NULL"} & {entry.get("primary_tileset"), entry.get("secondary_tileset")}
                  or not os.path.exists(os.path.join(vb.ROOT, entry["blockdata_filepath"]))):
              continue
@@ -79,7 +79,7 @@ index 418ca27..ecdfe0c 100644
  
  
  # Where the diagnostic images go (a room's claims): main sets it when it
-@@ -3096,11 +3102,15 @@ def build_models(only=None, *, jobs=1):
+@@ -3113,11 +3119,15 @@ def build_models(only=None, *, jobs=1):
          if "art" in spec:
              art = spec["art"]  # composed by its expander (a room's piece)
          else:
@@ -100,7 +100,7 @@ index 418ca27..ecdfe0c 100644
              relief = spec.get("relief", {})
              if relief.get("close") or relief.get("under"):
                  drawn = layout.building_art(x, y, w, h, layout.ground_tiles(spec["ground"]),
-@@ -3411,9 +3421,9 @@ def water_metatiles(primary, secondary):
+@@ -3428,9 +3438,9 @@ def water_metatiles(primary, secondary):
          out = set()
          for which, ts in enumerate((primary, secondary)):
              if ts in vc.ATTRIBUTES:
@@ -112,7 +112,7 @@ index 418ca27..ecdfe0c 100644
          _WATER[(primary, secondary)] = out
      return _WATER[(primary, secondary)]
  
-@@ -4731,7 +4741,10 @@ def export(models, path, *, placement_cache=None):
+@@ -4762,7 +4772,10 @@ def export(models, path, *, placement_cache=None):
          images = list(art_img.items())
          images += [(("p", key), img) for key, img in patches.items()]
          (tw, rows), spots = pack_atlas(images)
@@ -124,7 +124,7 @@ index 418ca27..ecdfe0c 100644
              big = sorted(images, key=lambda kv: -kv[1].size[0] * kv[1].size[1])[:12]
              print("  page of %s: %d texels in %d images; largest: %s" % (
                  recs[0][6], sum(i.size[0] * i.size[1] for _, i in images), len(images),
-@@ -4897,7 +4910,7 @@ def ground_variants(models, layouts_json):
+@@ -4928,7 +4941,7 @@ def ground_variants(models, layouts_json):
                  if not (0 <= x < e["width"] and 0 <= y < e["height"]):
                      continue    # across a seam: the map next door draws it
                  mt = blocks_of[lid][y * e["width"] + x] & 0x3FF
@@ -134,7 +134,7 @@ index 418ca27..ecdfe0c 100644
      variants = sorted((lid, mt, q) for (ts, mt, q), lid in out.items())
      if len(variants) > MAX_VARIANTS:
 diff --git a/3ds_port/scripts/voxel_building.py b/3ds_port/scripts/voxel_building.py
-index 384fb2f..de114ca 100644
+index 06d01d7..1882232 100644
 --- a/3ds_port/scripts/voxel_building.py
 +++ b/3ds_port/scripts/voxel_building.py
 @@ -112,7 +112,10 @@ class LayoutArt:
@@ -173,7 +173,7 @@ index 384fb2f..de114ca 100644
          if len(data) < 32:
              return 0
 diff --git a/3ds_port/scripts/voxel_building_specs.py b/3ds_port/scripts/voxel_building_specs.py
-index 1c02d88..6fc78cc 100644
+index 2178f3a..f5b16b5 100644
 --- a/3ds_port/scripts/voxel_building_specs.py
 +++ b/3ds_port/scripts/voxel_building_specs.py
 @@ -671,6 +671,37 @@ def devon():
@@ -214,7 +214,7 @@ index 1c02d88..6fc78cc 100644
  # Rustboro's fountain (48 x 48), as its drawing tells it:
  #
  #   the basin's outer wall, 5 px: on the front rows 41-45 (its top edge,
-@@ -1909,6 +1940,23 @@ def frontier_arch(art):
+@@ -2010,6 +2041,23 @@ def frontier_arch(art):
      return parts
  
  
@@ -238,7 +238,7 @@ index 1c02d88..6fc78cc 100644
  def rounded_plan(cx, cz, rx, rz, p=4.0, n=32):
      """A superellipse plan polygon (x, z), its corners rounded."""
      pts = []
-@@ -2382,6 +2430,35 @@ def beach_mat(art):
+@@ -2483,6 +2531,35 @@ def beach_mat(art):
      return [ProjSection("mat", sec, 0, 16, grown=2 * H, graze=0.6)], Mound.with_ring(art, ())
  
  
@@ -274,7 +274,7 @@ index 1c02d88..6fc78cc 100644
  def abandoned_ship(art):
      """Route 108's wreck, stranded on its shoal (art 96x64): a hull 8 high
      on a long plan (its deck v 16-36 = z 24-44; the side, then the green
-@@ -3082,6 +3159,15 @@ def own_shell(pieces):
+@@ -3188,6 +3265,15 @@ def own_shell(pieces):
      return pieces
  
  
@@ -290,7 +290,7 @@ index 1c02d88..6fc78cc 100644
  # the Center's floor and its shadows, and the counter's cream and trim: what
  # a stool, the table or a Poke Ball on the counter leaves round it
  CENTER_FLOOR = ("cdc58b", "eedea4", "ffffc5")
-@@ -3735,8 +3821,6 @@ PLAIN_ROOMS = [
+@@ -3841,8 +3927,6 @@ PLAIN_ROOMS = [
      ("LAYOUT_VERDANTURF_TOWN_WANDAS_HOUSE", 17, 8, 0x223, 5, True),
      ("LAYOUT_PACIFIDLOG_TOWN_HOUSE1", 10, 9, 0x3A3, 4, True),
      ("LAYOUT_PACIFIDLOG_TOWN_HOUSE2", 10, 9, 0x3A3, 5, True),
@@ -299,7 +299,7 @@ index 1c02d88..6fc78cc 100644
      ("LAYOUT_RUSTBORO_CITY_CUTTERS_HOUSE", 11, 9, 0x32C, 4, True),
      ("LAYOUT_FORTREE_CITY_HOUSE1", 8, 6, 0x3D9, 2, True),
      ("LAYOUT_FORTREE_CITY_HOUSE2", 8, 6, 0x3D9, 1, True),
-@@ -3751,6 +3835,12 @@ PLAIN_ROOMS = [
+@@ -3857,6 +3941,12 @@ PLAIN_ROOMS = [
  ]
  
  
@@ -312,7 +312,7 @@ index 1c02d88..6fc78cc 100644
  def plain_room(width, height, plain_x, sides):
      w, h = width * 16, height * 16
      side = (plain_x * 16, 0, plain_x * 16 + 16, 32)
-@@ -6940,7 +7030,10 @@ SPECS = [
+@@ -7067,7 +7157,10 @@ SPECS = [
          # it: the shallows' edge on the deep sea
          "patch_cells": [(i, 3) for i in range(6)],
          "keep": [(0, 0, 80, 64), (80, 19, 96, 64)],
@@ -324,7 +324,7 @@ index 1c02d88..6fc78cc 100644
          "exact": [(0, 0, 96, 64)],
      },
      {
-@@ -7170,6 +7263,17 @@ SPECS = [
+@@ -7297,6 +7390,17 @@ SPECS = [
          "parts_art": flat(lambda: [PlatePrism("station", [(96, 0), (96, 34), (40, 34), (8.5, 2.5), (8.5, 0)], 34, 80, (86, 94, 80))]),
          "exact": [(0, 0, 96, 80)],
      },
@@ -342,7 +342,7 @@ index 1c02d88..6fc78cc 100644
      {
          # the Winstrates' house on Route 111: the flat-roofed block five wide
          "name": "cycling_gate_5",
-@@ -8123,6 +8227,51 @@ SPECS = [
+@@ -8250,6 +8354,51 @@ SPECS = [
          "patch_own": True,
          "ground": [GRASS, 0x001],
      },
@@ -394,7 +394,7 @@ index 1c02d88..6fc78cc 100644
      {
          # Mauville's fence of short logs (Mauville, Routes 111 and 117), log
          # by log (voxel_fence.py): each an upright log 5 pixels across, its
-@@ -8498,7 +8647,7 @@ SPECS = [
+@@ -8630,7 +8779,7 @@ SPECS = [
          "layout": "LAYOUT_RUSTBORO_CITY",
          "rect": (7, 7, 10, 9),
          "ground": [0x2BB, 0x2C3, GRASS],
@@ -403,7 +403,7 @@ index 1c02d88..6fc78cc 100644
          "exact": DEVON_EXACT,
      },
      {
-@@ -8586,6 +8735,30 @@ SPECS = [
+@@ -8718,6 +8867,30 @@ SPECS = [
          "name": "house_with_bed",
          "interior": {"layout": "LAYOUT_HOUSE_WITH_BED", "ground": [0x223], "pieces": own_shell(house_with_bed())},
      },
@@ -434,7 +434,7 @@ index 1c02d88..6fc78cc 100644
  ] + [
      {
          "name": layout[len("LAYOUT_"):].lower(),
-@@ -9660,7 +9833,27 @@ def trainer_hill_entrance():
+@@ -9792,7 +9965,27 @@ def trainer_hill_entrance():
      ]
  
  
@@ -463,7 +463,7 @@ index 1c02d88..6fc78cc 100644
            for (n, lid, g, f) in (
                ("ss_tidal_corridor", "LAYOUT_SS_TIDAL_CORRIDOR", 0x2ba, ss_tidal_corridor),
                ("ss_tidal_lower_deck", "LAYOUT_SS_TIDAL_LOWER_DECK", 0x20d,
-@@ -9936,6 +10129,16 @@ def ship_hidden_rooms():
+@@ -10109,6 +10302,16 @@ def ship_hidden_rooms():
          gaps_n = [("e", 48, 64)] if i == 1 else [("w", 48, 64)] if i == 2 else []
          out += ship_cabin("n%d" % i, x0, 0, 32, 112, side_gaps=gaps_n, cells=n, reach=cabin_reach(i, 3))
          out += ship_cabin("s%d" % i, x0, 128, 160, 240, cells=n, reach=cabin_reach(i, 3))
@@ -480,7 +480,7 @@ index 1c02d88..6fc78cc 100644
      return out
  
  
-@@ -9958,7 +10161,11 @@ def ship_deck():
+@@ -10131,7 +10334,11 @@ def ship_deck():
      rails = (("low_w", (0, 192, 208, 208)), ("low_e", (240, 192, 368, 208)),
               ("mid_w", (48, 112, 160, 128)), ("mid_e", (192, 112, 224, 128)),
               ("isle_n", (0, 48, 32, 64)), ("isle_s", (0, 112, 32, 128)),
@@ -493,8 +493,8 @@ index 1c02d88..6fc78cc 100644
      stacks = ((80, 0, 96, 64, 56), (96, 0, 112, 80, 72), (256, 32, 272, 80, 40),
                (272, 16, 288, 80, 56), (320, 32, 336, 80, 40))
      return ([piece("edge_rail_" + n, [r], 12, through=True, leave=see) for n, r in rails]
-@@ -10003,7 +10210,7 @@ ABANDONED_SHIP_ROOMS = [
-      lambda: [piece("wall", [(0, 0, 336, 32)], 32, fill=16, foot=32, side=(16, 0, 32, 32))]),
+@@ -10189,7 +10396,7 @@ ABANDONED_SHIP_ROOMS = [
+      lambda: [piece("wall", [(0, 0, 240, 32)], 32, fill=16, foot=32, side=(16, 0, 32, 32))]),
  ]
  SPECS += [{"name": n, "interior": {"layout": lid, "ground": [g], "pieces": own_shell(f())}}
 -          for (n, lid, g, f) in ABANDONED_SHIP_ROOMS]
@@ -502,7 +502,7 @@ index 1c02d88..6fc78cc 100644
  # the scripted doors' other state, read off the room drawn so
  SPECS += [
      {"name": "abandoned_ship_hidden_floor_corridors_unlocked",
-@@ -10184,7 +10391,11 @@ def aqua_hideout(floor):
+@@ -10370,7 +10577,11 @@ def aqua_hideout(floor):
      # the tanks with pipes and a control panel along the walls, each floor's
      # own (named as blocks: drawn alike, found from one floor in the other
      # they would stand twice)
@@ -515,7 +515,7 @@ index 1c02d88..6fc78cc 100644
                    leave=AQUA_FLOOR)
              for (x, y) in AQUA_TANKS.get(floor, ())]
      return out
-@@ -10217,7 +10428,15 @@ SPECS += [{"name": "aqua_hideout_%s" % f.lower(),
+@@ -10403,7 +10614,15 @@ SPECS += [{"name": "aqua_hideout_%s" % f.lower(),
  MAGMA_FLOOR = ("d59c8b", "bd8373", "9c6252")
  MAGMA_MACHINES = {
      "3F_2R": [("console", 3, 6, 2, 3, 24), ("console", 5, 6, 2, 3, 24), ("tank", 20, 3, 2, 3, 30),
@@ -532,10 +532,10 @@ index 1c02d88..6fc78cc 100644
      "3F_3R": [("robot", 18, 20, 2, 2, 16)],
      "2F_1R": [("capsule", 16, 16, 2, 3, 32), ("dish_console", 14, 16, 2, 3, 24)],
      "4F": [("drill_floor", 12, 2, 2, 2, 16), ("drill_floor", 14, 2, 2, 2, 16), ("drill_floor", 9, 3, 2, 2, 16),
-@@ -10229,3 +10448,17 @@ SPECS += [{"name": "magma_hideout_%s" % f.lower(),
-                                          ht, leave=MAGMA_FLOOR)
-                                    for (k, x, y, w, h, ht) in machines]}}
-           for f, machines in MAGMA_MACHINES.items()]
+@@ -10534,3 +10753,37 @@ SPECS += [{
+     "parts_art": stolen_submarine,
+     "exact": [(0, 0, 64, 32)],
+ }]
 +
 +
 +# Project QA Change 13 (Brennan 2026-12-14, BattleFrontier_OutsideWest_04 box 5, the planter "needs fixed"): the
@@ -550,11 +550,31 @@ index 1c02d88..6fc78cc 100644
 +    "parts_art": planter_bed(w, h),
 +    "exact": [(0, 0, 16 * w, 16 * h)],
 +} for (side, x, y, w, h) in PLANTER_BEDS]
++
++
++# Wally's Journey (E3DS sync 2026-12-30): the generator reads OUR maps, and Emerald 3DS now models maps of their own
++# that the game does not have (their pokeemerald patch 0099, the Old Sea Map's Flooded Hold, b21d184 2026-12-20). A
++# spec whose layout is not in our layouts.json is left out: LayoutArt stopped on it (StopIteration).
++def _wj_our_layouts():
++    import voxel_building as _vb
++    return {e["id"] for e in _vb._layouts_json() if "id" in e}
++
++
++_WJ_LAYOUTS = _wj_our_layouts()
++
++
++def _wj_missing(s):
++    lid = (s.get("interior") or {}).get("layout", s.get("layout"))
++    return isinstance(lid, str) and lid not in _WJ_LAYOUTS
++
++
++_WJ_DROPPED = [s.get("name") for s in SPECS if _wj_missing(s)]
++SPECS = [s for s in SPECS if not _wj_missing(s)]
 diff --git a/3ds_port/scripts/voxel_cells.py b/3ds_port/scripts/voxel_cells.py
-index ddbcdb1..9920b40 100644
+index fe75bd3..6632ab9 100644
 --- a/3ds_port/scripts/voxel_cells.py
 +++ b/3ds_port/scripts/voxel_cells.py
-@@ -123,6 +123,35 @@ def _incbin(pattern):
+@@ -127,6 +127,35 @@ def _incbin(pattern):
  ATTRIBUTES = _incbin(r"gMetatileAttributes_(\w+)\[\]\s*=\s*INCBIN_U16\(\"([^\"]+)\"\)")
  
  
@@ -590,7 +610,7 @@ index ddbcdb1..9920b40 100644
  def read_u16(path):
      raw = open(path, "rb").read()
      return list(struct.unpack("<%dH" % (len(raw) // 2), raw[:len(raw) // 2 * 2]))
-@@ -184,8 +213,13 @@ class Layout:
+@@ -188,8 +217,13 @@ class Layout:
          self.blocks = read_u16(os.path.join(ROOT, entry["blockdata_filepath"]))
          self.primary = entry["primary_tileset"]
          self.secondary = entry["secondary_tileset"]
@@ -606,7 +626,7 @@ index ddbcdb1..9920b40 100644
          self.outdoor = self.layout_id in events.outdoor
          self.warps = sorted(events.warps.get(self.layout_id, ()))
          self.signs = events.signs.get(self.layout_id, set())
-@@ -215,9 +249,9 @@ class Layout:
+@@ -219,9 +253,9 @@ class Layout:
      def attributes(self, metatile):
          if metatile is None:
              return 0
@@ -618,7 +638,7 @@ index ddbcdb1..9920b40 100644
          return table[index] if index < len(table) else 0
  
      def behaviour(self, x, y):
-@@ -359,16 +393,16 @@ class Layout:
+@@ -363,16 +397,16 @@ class Layout:
          if (x, y) in self.signs:
              return True
          m = self.metatile(x, y)
@@ -639,7 +659,7 @@ index ddbcdb1..9920b40 100644
                  not self.off_map(x + dx, y + dy) and self.mountain_drawn(self.metatile(x + dx, y + dy))
                  for dx, dy in ((1, 0), (-1, 0), (0, 1))):
              return False
-@@ -465,7 +499,7 @@ class Layout:
+@@ -469,7 +503,7 @@ class Layout:
  
  def post_key(layout, metatile):
      """A metatile as the tileset it is drawn from names it."""
@@ -649,10 +669,10 @@ index ddbcdb1..9920b40 100644
  
  def post_metatiles(events):
 diff --git a/3ds_port/scripts/voxel_props.py b/3ds_port/scripts/voxel_props.py
-index 8a4c367..c01c2c5 100644
+index 1e41eac..1d53b27 100644
 --- a/3ds_port/scripts/voxel_props.py
 +++ b/3ds_port/scripts/voxel_props.py
-@@ -45,10 +45,13 @@ OBJECTS = {
+@@ -46,10 +46,13 @@ OBJECTS = {
          "grid": ((88, 89),
                   (104, 105)),
      },
