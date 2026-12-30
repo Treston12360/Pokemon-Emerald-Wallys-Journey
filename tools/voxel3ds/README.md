@@ -712,7 +712,7 @@ drawing with its cells and models numbered), `tools/qa/whatis.py RUN/shots/NAME 
 picture a pixel of a test picture is), `tools/qa/marks_list.py` (his red boxes as one list).
 
 relief.bin:
-- `add_relief_edge.py relief.bin 36 S 0x0A1 34 37 --top 32` and `36 S 0x071 38 39 --top 32`: Route 120's south-east pond
+- `add_relief_edge.py relief.bin 36 S 0x0A1 34 37 --top 32` and `36 S 0x071 38 39 --extrude`: Route 120's south-east pond
   goes on past the map's edge at its own height (it stood a level higher, a black line between, and from Route 121 there was
   nothing at all), a strip of rock between it and the sea ("black line still there needs to be water", "make this area rock").
 - `set_relief_cut_wall.py relief.bin 28 0x069 0x271`: Route 112's cleared tree tops over the pink rock lay on the General's
@@ -720,6 +720,13 @@ relief.bin:
 - `set_relief_cut_ground.py relief.bin --no-trees`: on 16 maps the ground run on under a ledge's rim was a tree's own tile
   (trunk, crown, shadow ring) - a flat strip of 2D trees in front of the 3D ones; grass (or water) now. And
   `28 0x069 0x271 0x071 0x271` where no brown rock is within a cell or two (176 cells).
+- `set_relief_cut_wall.py relief.bin 28 0x272 0x274 13,12 15,14` and `28 0x07C 0x274 0,34 1,34 0,38 1,38 2,38 3,38 4,35
+  4,38 5,38 6,38 7,38`: Route 112's upright steps in the pink rock wore a slope's drawing (black streaks) or the brown
+  rock's cliff; the pink rock's own cliff now.
+- `add_relief_edge.py relief.bin 8 W|E|N|S 0x2D9,0x2E1,0x2D8,0x2DA --extrude --by-slope` (new: the drawing by how the
+  carried-out square lies - level, falling south, west, east): Sootopolis's crater goes on past its four edges as the map
+  draws it ("the color of the upright step needs to be the same color and texture of the surrounding, also needs to be
+  slanted like the surrounding").
 buildings.bin:
 - `drop_placements.py buildings.bin buildings.bin 2 27`, `9 4710`, `9 4711`, `9 4712`: the old bush models doubled under the
   round bushes.

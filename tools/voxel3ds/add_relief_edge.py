@@ -8,6 +8,8 @@ usage: add_relief_edge.py RELIEF.bin LAYOUT_ID EDGE METATILE [FIRST LAST] [--top
   --flat: its top stays level out to the horizon (not rounded off); --sparse: a wood of it thinned; --scatter: only a few trees.
   --extrude: the cells stand as the map's edge cell on their row/column carried out (edge byte 0x10);
             --inset N with it: copy the cell N cells in from the edge instead (past an end piece).
+            --by-slope with it (edge byte 0x20): the four metatiles are the drawing where the carried-out cell lies
+            level, falls south, falls west, falls east (Project QA Change 14, Sootopolis's crater).
   Fills are looked up first match first: a ranged fill must come before a whole-edge one of the same edge
   (this script puts ranged fills first).
   --reach N: only N cells out from the edge (a fill without one covers the cells past it).
@@ -44,6 +46,10 @@ def main():
     if '--extrude' in args:   # edge byte 0x10 (Project QA Change 13): the cells stand as the map's edge cell carried out
         extrude = 0x10        # - its heights and depth along the edge's line, this fill's drawing (VoxelEdgeFill.extrude)
         args.remove('--extrude')
+    if '--by-slope' in args:
+        assert extrude, '--by-slope goes with --extrude'
+        extrude |= 0x20
+        args.remove('--by-slope')
     inset = None
     if '--inset' in args:     # with --extrude: copy the map cell N cells in from the edge (past an end piece)
         i = args.index('--inset')

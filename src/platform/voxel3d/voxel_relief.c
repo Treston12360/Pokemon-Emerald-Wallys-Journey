@@ -1219,6 +1219,7 @@ static bool EdgeFillOut(unsigned layoutId, unsigned edge, int along, int out, un
         fill->sparse = (e[3] & 4) != 0;
         fill->scatter = (e[3] & 1) != 0;
         fill->extrude = (e[2] & 0x10u) != 0;
+        fill->bySlope = (e[2] & 0x20u) != 0 ? e : NULL;
         fill->top = (raw & 0x8000u) != 0 ? (int)(int16_t)raw : (int)(raw & 0x3FFu);
         return true;
     }
@@ -1230,7 +1231,39 @@ bool VoxelRelief_EdgeFill(unsigned layoutId, unsigned edge, int along, unsigned 
     return EdgeFillOut(layoutId, edge, along, 0, index, fill);
 }
 
-bool VoxelRelief_EdgeFillAt(const VoxelMapInstance *ring, int worldX, int worldY, VoxelEdgeFill *fill)
+/* Project QA Change 14 (Brennan, Sootopolis's crater past its west edge: "the color of the upright step needs to be the
+ * same color and texture of the surrounding, also needs to be slanted like the surrounding"): an extruded fill whose
+ * edge byte has 0x20 takes its drawing by how the carried-out cell lies, not by the border block's phase - its four
+ * metatiles are the ground (level), and the step falling south, west and east. So one record carries a whole stepped
+ * edge out as the map draws it (add_relief_edge.py --by-slope). */
+static void EdgeFillSlope(const VoxelMapInstance *ring, int lx, int ly, VoxelEdgeFill *fill)
+{
+    const int n = VOXEL_RELIEF_SIDE - 1, inset = fill->hasTop ? 0 : fill->top;
+    const bool side = lx < 0 || lx >= ring->width;
+    int cx = lx < 0 ? 0 : lx >= ring->width ? ring->width - 1 : lx;
+    int cy = ly < 0 ? 0 : ly >= ring->height ? ring->height - 1 : ly;
+    const int keep = (side ? lx < 0 : ly < 0) ? 0 : n;
+    const int16_t *g;
+    int from = 0, to = 0, k = 0;
+
+    if (side)
+        cx += lx < 0 ? inset : -inset;
+    else
+        cy += ly < 0 ? inset : -inset;
+    if (cx >= 0 && cy >= 0 && cx < ring->width && cy < ring->height
+     && (g = VoxelRelief_Cell(ring, ring->originX + cx, ring->originY + cy)) != NULL)
+    {
+        from = side ? g[keep] : g[keep * VOXEL_RELIEF_SIDE];
+        to = side ? g[n * VOXEL_RELIEF_SIDE + keep] : g[keep * VOXEL_RELIEF_SIDE + n];
+    }
+    if (side)
+        k = from > to ? 1 : 0;
+    else
+        k = from > to ? 3 : from < to ? 2 : 0;
+    fill->metatile = (int)U16(fill->bySlope + 10 + 2 * k);
+}
+
+static bool EdgeFillAtRaw(const VoxelMapInstance *ring, int worldX, int worldY, VoxelEdgeFill *fill)
 {
     int lx, ly, cx, cy;
     unsigned index;
@@ -1266,6 +1299,15 @@ bool VoxelRelief_EdgeFillAt(const VoxelMapInstance *ring, int worldX, int worldY
         return true;
     }
     return false;
+}
+
+bool VoxelRelief_EdgeFillAt(const VoxelMapInstance *ring, int worldX, int worldY, VoxelEdgeFill *fill)
+{
+    if (!EdgeFillAtRaw(ring, worldX, worldY, fill))
+        return false;
+    if (fill->extrude && fill->bySlope != NULL)
+        EdgeFillSlope(ring, worldX - ring->originX, worldY - ring->originY, fill);
+    return true;
 }
 
 bool VoxelRelief_EdgeFills(unsigned layoutId, unsigned i, int *metatile)

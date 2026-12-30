@@ -4303,6 +4303,47 @@ static void EmitReliefStitch(VoxelBuilder *b, int x, int y, const int16_t *g, co
             float su0 = u0, sv0 = v0, su1 = u1, sv1 = v1;
             if (theirsUp && !(VoxelMesh_TileUV(b, nx, ny, &su0, &sv0, &su1, &sv1)))
                 su0 = u0, sv0 = v0, su1 = u1, sv1 = v1;
+            /* Project QA Change 14 (Brennan, on the backs of Route 112's mountain, Route 120's and 121's mounds and the
+             * rock in its lake: "whatever you did in this area made spikes on the back of this mountain", "fix these spikes
+             * of rock", "black line appeared"): where this cell is the higher one the step looks away from the camera, and
+             * the strip down it, seen edge on, stuck out past the rock's sides as dark spikes and lay along its top as a
+             * dark line. What the camera finds over that edge is the ground behind: it runs on level under this cell
+             * instead, in its own drawing, a tile of it a row. (Mt. Chimney keeps its strips: seen and approved.)
+             * WJPC_STITCH_BACK_WALL=1: the strip, as before. */
+            {
+                static int sBackWall = -1;
+                if (sBackWall < 0)
+                    sBackWall = getenv("WJPC_STITCH_BACK_WALL") != NULL;
+                if (d == 0 && !theirsUp && !sBackWall && inst->layoutId != MT_CHIMNEY_LAYOUT)
+                {
+                    float gu0, gv0, gu1, gv1, na[2], za[2], zb[2];
+
+                    if (!VoxelMesh_TileUV(b, nx, ny, &gu0, &gv0, &gu1, &gv1))
+                        continue;
+                    for (int e = 0; e < 2; ++e)
+                    {
+                        na[e] = (gn[theirs[e]] - 0.5f) / 16.0f;
+                        za[e] = y + sn[theirs[e]] / 16.0f;
+                        zb[e] = y + s[ours[e]] / 16.0f;
+                    }
+                    const float ua = gu0 + (gu1 - gu0) * k / n, ub = gu0 + (gu1 - gu0) * (k + 1) / n;
+                    const int rows = (int)ceilf(fmaxf(zb[0] - za[0], zb[1] - za[1]) - 0.01f);
+                    for (int r = 0; r < rows; ++r)
+                    {
+                        const float a0 = fminf(za[0] + r, zb[0]), a1 = fminf(za[0] + r + 1.0f, zb[0]);
+                        const float b0 = fminf(za[1] + r, zb[1]), b1 = fminf(za[1] + r + 1.0f, zb[1]);
+
+                        if (a1 - a0 < 0.01f && b1 - b0 < 0.01f)
+                            continue;
+                        VoxelBuilder_Quad(b,
+                            &(VoxelVertex){ x + k / (float)n, na[0], a0, ua, gv0, SHADE_TOP },
+                            &(VoxelVertex){ x + (k + 1) / (float)n, na[1], b0, ub, gv0, SHADE_TOP },
+                            &(VoxelVertex){ x + (k + 1) / (float)n, na[1], b1, ub, gv0 + (gv1 - gv0) * (b1 - b0), SHADE_TOP },
+                            &(VoxelVertex){ x + k / (float)n, na[0], a1, ua, gv0 + (gv1 - gv0) * (a1 - a0), SHADE_TOP });
+                    }
+                    continue;
+                }
+            }
             /* (this cell's own cliff wall, when its cut record names one: the step is that rock's face - its edge
              * row of grass stretched down it stood as green spikes on Ever Grande's cliff steps) */
             if (d == 0 && !theirsUp && cutOurs && wall >= 0 && wall != VOXEL_RELIEF_NO_FACE)

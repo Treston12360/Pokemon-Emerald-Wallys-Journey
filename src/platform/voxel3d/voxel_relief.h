@@ -100,6 +100,9 @@ typedef struct
      * stand as the map's edge cell they are past, carried out - its heights and its way south along the edge's own
      * line, the fill's drawing on them (VoxelMesh_EmitBorder: Route 104's rock ledge on past the west edge) */
     bool extrude;
+    /* edge byte bit 0x20 (Project QA Change 14), with extrude: the record, when its drawing goes by how the cell lies
+     * (voxel_relief.c EdgeFillSlope); NULL else */
+    const uint8_t *bySlope;
 } VoxelEdgeFill;
 bool VoxelRelief_EdgeFill(unsigned layoutId, unsigned edge, int along, unsigned index, VoxelEdgeFill *fill);
 /* The fill past instance `ring`'s edges at a world cell outside it, if any. */

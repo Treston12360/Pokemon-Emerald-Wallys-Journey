@@ -19,5 +19,5 @@ for k in range(n):
         k, {1: 'W', 2: 'E', 4: 'N', 8: 'S'}.get(e & 15, '?'), 'all' if f < 0 else '%d-%d' % (f, la),
         ','.join('%03X' % m for m in (mt if len(set(mt)) > 1 else mt[:1])), ' water' if fl >> 4 else '',
         ' top %d px' % top if fl & 2 else '', ' flat' if fl & 8 else '', ' sparse' if fl & 4 else '',
-        ' scatter' if fl & 1 else '', ' extrude' + (' inset %d' % top if top and not fl & 2 else '') if e & 16 else '',
+        ' scatter' if fl & 1 else '', ' extrude' + (' by-slope' if e & 32 else '') + (' inset %d' % top if top and not fl & 2 else '') if e & 16 else '',
         ' reach %d' % (tp >> 10) if not tp & 0x8000 and tp >> 10 else ''))
