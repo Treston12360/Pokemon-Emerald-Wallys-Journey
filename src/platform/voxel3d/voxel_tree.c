@@ -450,7 +450,7 @@ int VoxelTree_GroundMetatile(const void *secondaryTileset, int metatileId)
         /* Route 112's crowns over its dark rock, where no slope of the
          * relief draws the rock instead */
         if (secondaryTileset == &gTileset_Lavaridge && (metatileId == 0x211 || metatileId == 0x20B))
-            return metatileId == 0x211 ? 0x079 : 0x07D;
+            return metatileId == 0x211 ? 0x274 : 0x27A;   /* (Change 14: the red rock they are drawn over; brown 0x079 / 0x07D before) */
         if (secondaryTileset == &gTileset_BattleFrontierOutsideWest && metatileId == 0x3F8)
             return 0x204;
         if (secondaryTileset == &gTileset_Mauville && metatileId == 0x2C1)

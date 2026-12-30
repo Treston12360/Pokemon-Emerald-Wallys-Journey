@@ -500,6 +500,7 @@ static int AreaArt(const VoxelMapInstance *inst, int x, int y)
         { 345, 33, 24, 45, 24, 0x071 },
         { 345, 35, 30, 43, 30, 0x2AD }, { 345, 33, 25, 45, 30, 0x286 }, { 345, 33, 31, 45, 31, 0x29E },
         { 345, 38, 36, 38, 40, 0x1D8 }, { 345, 39, 36, 39, 40, 0x1D9 }, { 345, 40, 36, 40, 40, 0x1DA },
+        { 7, 60, 2, 68, 5, 0x170 },   /* (Mossdeep's Space Center: the sea behind it, where its towers are drawn over the water) */
     };
     static int sOff = -1;
 
@@ -4764,6 +4765,21 @@ static void EmitReliefStitch(VoxelBuilder *b, int x, int y, const int16_t *g, co
                                                                                  za[e] - 0.01f, 0, 0, 1.0f });
 #endif
                     }
+                    /* (in a cave only as far as its front rim hides it: past that it hung out under the rim into the black, the
+                     * floor of Navel Rock's shafts with the ladder on it once more) */
+                    const int last = inst->originY + inst->height - 1;
+                    if (inst->underground && last - y < 6 && VoxelWorld_GetInstanceAt(x, last + 1) == NULL)
+                    {
+                        const int16_t *fg = VoxelRelief_Cell(inst, x, last), *fs = fg != NULL ? VoxelRelief_Depth(inst, x, last) : NULL;
+
+                        for (int e = 0; e < 2; ++e)
+                        {
+                            const float top = fg != NULL ? fg[n * VOXEL_RELIEF_SIDE + k + e] / 16.0f : 0.0f;
+                            const float edge = last + 1 + (fs != NULL ? fs[n * VOXEL_RELIEF_SIDE + k + e] / 16.0f : 0.0f);
+
+                            zb[e] = fminf(zb[e], fmaxf(za[e], edge - 1.7f * (top - na[e])));
+                        }
+                    }
                     /* (and from a pixel north of the edge, under that ground: half a pixel lower it left a crack along
                      * it, where the dark plate under the map showed as a thin line) */
                     if (gn == kPlain || (gn[theirs[0] - VOXEL_RELIEF_SIDE] >= gn[theirs[0]] && gn[theirs[1] - VOXEL_RELIEF_SIDE] >= gn[theirs[1]]))
@@ -5770,8 +5786,12 @@ static void EmitSeamSkirt(VoxelBuilder *b, const VoxelMapInstance *inst, int x, 
          * its front. (Its last row fell away to the floor's level before: with the platforms level, tools/voxel3ds/
          * cave_levels.py, that fall stood out as spikes at the corners.) */
         if (other == NULL && (inst->secondaryTileset == (const void *)&gTileset_Cave
-                              /* (the Magma Hideout and the Fiery Path, "this needs fixed" on the same spikes) */
-                              || (inst->underground && inst->secondaryTileset == (const void *)&gTileset_Lavaridge)))
+                              /* (the Magma Hideout and the Fiery Path, "this needs fixed" on the same spikes; Meteor Falls and
+                               * Navel Rock, whose front corners hung down as two pale triangles - but not the wall behind Steven, where
+                               * his path runs into the north edge) */
+                              || (inst->underground && (inst->secondaryTileset == (const void *)&gTileset_Lavaridge
+                                                        || (inst->secondaryTileset == (const void *)&gTileset_MeteorFalls && d != 0)
+                                                        || inst->secondaryTileset == (const void *)&gTileset_NavelRock))))
             continue;
         if (other == NULL && !inst->indoor)
         {
@@ -7154,6 +7174,23 @@ static void ModelFlatSkirts(VoxelBuilder *b, const VoxelMapInstance *inst, int x
         if (deck && (sides & VOXEL_RELIEF_THIN_DECK) && ground >= 0 && MetatileUV(b, ground, &gu0, &gv0, &gu1, &gv1))
             EmitGroundRunOn(b, inst, x, y, foot, gu0, gv0, gu1, gv1);
     }
+    /* Project QA Change 14 (Mossdeep's house on the town's north rim, seen from Route 125: a black hole behind it): what lies far below
+     * behind a building's square runs on under it as under any square of a rim (its cut record's ground) */
+    if (!deck)
+    {
+        float foot, gu0, gv0, gu1, gv1;
+        int ground, wall;
+        unsigned sides = 0;
+
+        if (VoxelRelief_Cut(inst, x, y, &foot, &ground, &wall, &sides) == VOXEL_RELIEF_NO_VARIANT && ground >= 0 && foot < h - 1.5f
+         && !(sides & (VOXEL_RELIEF_GOES_ON | VOXEL_RELIEF_GOES_ON_SOUTH | VOXEL_RELIEF_CANOPY))
+         && MetatileUV(b, ground, &gu0, &gv0, &gu1, &gv1))
+        {
+            sRunOnGround = ground;
+            EmitGroundRunOn(b, inst, x, y, foot, gu0, gv0, gu1, gv1);
+            sRunOnGround = -1;
+        }
+    }
     for (int d = 0; d < 4; ++d)
     {
         int nx = x + kDir[d][0], ny = y + kDir[d][1];
@@ -7215,6 +7252,22 @@ static void ModelFlatSkirts(VoxelBuilder *b, const VoxelMapInstance *inst, int x
                 xa = xb = xA = xB = x + e;
                 za = y + ka + z; zb = y + kb + z;
                 zA = y + ka + theirZ[k]; zB = y + kb + theirZ[k + 1];
+            }
+            /* (Change 14: a drop of a level and more is a cliff - in the map's rock, a tile of it a level, not the lawn stretched down it) */
+            {
+                const int face = inst->primaryTileset == (const void *)&gTileset_General ? 0x07C : VoxelRelief_FaceTile(inst);
+                float ru0, rv0, ru1, rv1;
+
+                if (far > 1.01f && theirH[k] / 16.0f < h - 0.01f && theirH[k + 1] / 16.0f < h + 0.001f && face >= 0
+                 && MetatileUV(b, face, &ru0, &rv0, &ru1, &rv1))
+                {
+                    const float ua = ru0 + (ru1 - ru0) * ka, ub = ru0 + (ru1 - ru0) * kb;
+                    const VoxelVertex p[4] = { { xa, h, za, ua, rv0, SHADE_TOP }, { xb, h, zb, ub, rv0, SHADE_TOP },
+                                               { xB, theirH[k + 1] / 16.0f, zB, ub, rv0, SHADE_TOP }, { xA, theirH[k] / 16.0f, zA, ua, rv0, SHADE_TOP } };
+
+                    WallBands(b, p, ceilf(h - 0.01f), rv0, rv1, d < 2 ? 0 : d == 2 ? 1 : -1, ru0, ru1);
+                    continue;
+                }
             }
             VoxelBuilder_Quad(b,
                 &(VoxelVertex){xa, h, za, u0, v0, SHADE_TOP},

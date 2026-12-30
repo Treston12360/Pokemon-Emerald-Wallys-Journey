@@ -932,3 +932,10 @@ with a floor of mats a height of 6 px; layouts 64, 67, 74, 102, 119, 122, 244, 2
   reach: `add_relief_edge.py relief.bin 31 N 0x243 16 20 --extrude --reach 5`, `... 26 26 ...`. (Fills with a reach go before those without.)
 - **Route 116's woods past its east edge**: trees stood a level inside their hill (VoxelMesh_BorderLevel, the rule for the forest east of Route 115
   was asked before the square carried out).
+- **Route 112 (28), (0..3,35)**: these four squares behind the trees had no height (a pit five levels deep; the land north of Lavaridge came down to it in
+  a dark bulge): the face 80 76 72 68 64 like (4,35) beside them, put in with cave_levels.py's `write()` (new squares; set_relief_cell.py only changes
+  squares that have heights). Under the trees on red rock the red rock (voxel_tree.c, 0x211 / 0x20B).
+- **Caves' front edges**: Meteor Falls and Navel Rock end at their front rim (two pale triangles hung down at the corners), and a floor carried on under a
+  rim stops where the rim hides it (Navel Rock's shafts showed their ladder once more below) - EmitSeamSkirt, EmitReliefStitch.
+- **Mossdeep City (7) from the north**: what lies far below a building's square on a rim runs on under it (ModelFlatSkirts: black hole behind a house), its
+  sides are rock, and behind the Space Center lies the sea (kArea).
