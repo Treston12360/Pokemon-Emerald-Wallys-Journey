@@ -703,3 +703,23 @@ Trees texture (pc_data/voxel/trees.rgba5551):
 - 2026-12-17 20:57 Route 114 (layout 30), "remove the weird corner next to the rock": (6,69) laid flat at the rock's ground (25 x 64, `set_relief_cut.py relief.bin 30 6,69 none 64 0x241 none 0`); the ledge's end (5,69) walled: `set_relief_cut.py relief.bin 30 5,69 none 64 0x245 0x245 0x04FF`.
 - 2026-12-17 21:13 Route 115 (layout 31), "this one spot needs the same textures": the ramp column x=26 north of the map carried its own cliff texture on with a ranged, extruded N fill, placed ahead of the 0x241 fills (first match wins): `add_relief_edge.py relief.bin 31 N 0x243 26 26 --extrude`, then the record moved to sit after the 0x243 x16-20 fill.
 - 2026-12-17 21:13 Route 114 (layout 30), "just some tidying" at the ledge end by the rock: row 69 laid the same as rows 70-71 below it, so the ledge's slope runs straight on down to the rock's ground with no pit or notch (this replaces the 20:57 corner edit): (5,69) 25 x 96, `none 80 0x245 none 0`; (6,69) 96->80 west to east, `none 64 0x241 none 0`; (7,69) 80->64, `none 64 0x241 none 0` (new cell and cut record).
+
+## Project QA Change 14 hand edits (2026-12-29) - whoever regenerates these files must make them again
+
+Reading aids written for it: `relief_at.py MAP x0 y0 x1 y1 [--mt]` (the ground heights of any map as a grid, or one cell's
+25 points), `list_relief_cuts.py MAP [x0 y0 x1 y1]`, `list_relief_edges.py RELIEF.bin LAYOUT`, `props/room.py` (a map's 2D
+drawing with its cells and models numbered), `tools/qa/whatis.py RUN/shots/NAME px,py` (which map, cell, height, mesh and
+picture a pixel of a test picture is), `tools/qa/marks_list.py` (his red boxes as one list).
+
+relief.bin:
+- `add_relief_edge.py relief.bin 36 S 0x0A1 34 37 --top 32` and `36 S 0x071 38 39 --top 32`: Route 120's south-east pond
+  goes on past the map's edge at its own height (it stood a level higher, a black line between, and from Route 121 there was
+  nothing at all), a strip of rock between it and the sea ("black line still there needs to be water", "make this area rock").
+- `set_relief_cut_wall.py relief.bin 28 0x069 0x271`: Route 112's cleared tree tops over the pink rock lay on the General's
+  brown rock ("there is a faint tree on the ground behind all the trees around here").
+- `set_relief_cut_ground.py relief.bin --no-trees`: on 16 maps the ground run on under a ledge's rim was a tree's own tile
+  (trunk, crown, shadow ring) - a flat strip of 2D trees in front of the 3D ones; grass (or water) now. And
+  `28 0x069 0x271 0x071 0x271` where no brown rock is within a cell or two (176 cells).
+buildings.bin:
+- `drop_placements.py buildings.bin buildings.bin 2 27`, `9 4710`, `9 4711`, `9 4712`: the old bush models doubled under the
+  round bushes.

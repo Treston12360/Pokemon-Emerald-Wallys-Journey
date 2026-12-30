@@ -5018,7 +5018,16 @@ static void EdgeOverBelt(VoxelBuilder *b, const VoxelMapInstance *inst, int x, i
         fprintf(stderr, "EDGEFACE %d %d d%d face %03x water %d\n", x, y, d, face, (int)overWater);
     if (face < 0 || !MetatileUV(b, face, &u0, &v0, &u1, &v1))
     {
-        if (!VoxelMesh_TileUV(b, x, y, &u0, &v0, &u1, &v1))
+        /* Project QA Change 14 (Brennan, Route 121's south-west corner: "this upright ground should be rock texture"): a
+         * map without a cliff tile of its own (no cut walls) stood its flat ground's grass upright down to the sea. The
+         * General's cliff face instead. WJPC_EDGE_GRASS_WALL=1: as before. */
+        static const int kCliff[] = { 0x07C, 0x129 };
+        bool cliff = false;
+
+        if (overWater && !VoxelRelief_IsSlope(grid) && getenv("WJPC_EDGE_GRASS_WALL") == NULL)
+            for (unsigned i = 0; !cliff && i < sizeof(kCliff) / sizeof(kCliff[0]); ++i)
+                cliff = MetatileUV(b, kCliff[i], &u0, &v0, &u1, &v1);
+        if (!cliff && !VoxelMesh_TileUV(b, x, y, &u0, &v0, &u1, &v1))
             return;
     }
     /* Q10 (Brennan 2026-11-20 16:22, "there is still blue sky showing" at Lilycove's north-west corner): a north
