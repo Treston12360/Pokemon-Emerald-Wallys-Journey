@@ -459,8 +459,8 @@ int VoxelTree_GroundMetatile(const void *secondaryTileset, int metatileId)
             return 0x001; /* grass (Faraway Island) */
         /* Project QA Change 11 (Route120_01 #3, "these should be 3D around the region"): the big round bush's lower
          * row - the bush stands as a card (EmitFortreeBush), the cells are its grass. WJPC_FLAT_BUSH=1: flat. */
-        /* (Change 13: and the 4-wide bush's upper row - 0x2D7/0x2DF/0x2E7, its mound EmitBushMound - the grass) */
-        if (secondaryTileset == &gTileset_Fortree && getenv("WJPC_FLAT_CARD_BUSH") == NULL
+        /* (Change 13: and the 4-wide bush's upper row - 0x2D7/0x2DF/0x2E7, its card - the grass) */
+        if (secondaryTileset == &gTileset_Fortree && getenv("WJPC_FLAT_BUSH") == NULL
          && (metatileId == 0x2D7 || metatileId == 0x2DF || metatileId == 0x2E7))
             return 0x001;
         if (secondaryTileset == &gTileset_Fortree
@@ -1520,26 +1520,28 @@ static VOXEL_TLS bool sMoundFloorLit;
  * standing on the south edge of its lower row and leant back 50 degrees over its upper row, as a tree's crown. */
 static void EmitBushMound(VoxelBuilder *builder, int x, int y, unsigned tx, unsigned ty, int w);
 
-static void EmitFortreeBush(VoxelBuilder *builder, int x, int y)
+static void EmitFortreeBush(VoxelBuilder *builder, float x, int y, unsigned tx, unsigned ty, int w)
 {
-    /* Project QA Change 13 (Brennan, Change 12 red boxes on the big round bushes of Routes 119 and 120: "needs to be 3D,
-     * looks to flat", "needs fixed and raised", "needs fixed"): the bush is a mound of its own drawing (EmitBushMound),
-     * as the rocks are. WJPC_FLAT_CARD_BUSH=1: the leant card, as Change 11. */
-    if (getenv("WJPC_FLAT_CARD_BUSH") == NULL)
+    /* Project QA Change 14 (Brennan, on Change 13's raised mounds of the big round and long bushes: "revert back",
+     * "revert back the long bushes, i dont like them"): the bush is the leant card of its drawing again, w px wide (the
+     * 3x2 bush's card at 208,208, the 4-wide one's at 128,96). WJPC_BUSH_MOUND=1: Change 13's mounds (EmitBushMound). */
+    if (getenv("WJPC_BUSH_MOUND") != NULL)
     {
-        EmitBushMound(builder, x, y, 208, 208, 48);
+        EmitBushMound(builder, (int)x, y, tx, ty, w);
         return;
     }
-    const float len = 2.0f, rise = 0.766044f * len, run = 0.642788f * len;
-    const float baseZ = (float)y + 0.85f, baseH = -0.05f;
-    const float wx = (float)x;
+    /* (the 4-wide one as the 3DS generator's model had it: from its lower row's south edge, 1.087 tiles up) */
+    const bool wideOne = w > 48;
+    const float rise = wideOne ? 1.087f : 0.766044f * 2.0f, run = wideOne ? 0.913f : 0.642788f * 2.0f;
+    const float baseZ = (float)y + (wideOne ? 1.0f : 0.85f), baseH = wideOne ? 0.0f : -0.05f;
+    const float wx = x, wide = (float)w / 16.0f;
 
     builder->rounded = true;
     VoxelBuilder_Quad(builder,
-        &(VoxelVertex){wx,        baseH + rise, baseZ - run, TEX_U(208),      TEX_V(208.25f), 1.0f},
-        &(VoxelVertex){wx + 3.0f, baseH + rise, baseZ - run, TEX_U(208 + 48), TEX_V(208.25f), 1.0f},
-        &(VoxelVertex){wx + 3.0f, baseH,        baseZ,       TEX_U(208 + 48), TEX_V(208 + 32), 1.0f},
-        &(VoxelVertex){wx,        baseH,        baseZ,       TEX_U(208),      TEX_V(208 + 32), 1.0f});
+        &(VoxelVertex){wx,        baseH + rise, baseZ - run, TEX_U(tx),               TEX_V(ty + 0.25f), 1.0f},
+        &(VoxelVertex){wx + wide, baseH + rise, baseZ - run, TEX_U(tx + (unsigned)w), TEX_V(ty + 0.25f), 1.0f},
+        &(VoxelVertex){wx + wide, baseH,        baseZ,       TEX_U(tx + (unsigned)w), TEX_V(ty + 32), 1.0f},
+        &(VoxelVertex){wx,        baseH,        baseZ,       TEX_U(tx),               TEX_V(ty + 32), 1.0f});
     builder->rounded = false;
 }
 
@@ -1681,6 +1683,40 @@ static void EmitBushMound(VoxelBuilder *builder, int x, int y, unsigned TX, unsi
                 &(VoxelVertex){x1, h[r + 1][c + 1], z1 + sSouth * h[r + 1][c + 1], u1, v1, s},
                 &(VoxelVertex){x0, h[r + 1][c], z1 + sSouth * h[r + 1][c], u0, v1, s});
         }
+}
+
+/* A small round bush as a ball of its own drawing (Project QA Change 14, Brennan on Slateport's and Ever Grande's:
+ * "These bushes still have the 2D model below them on the floor they need to be gone", "The bushes still have the 2D
+ * model on the floor"): raised as a mound its drawing's lower rows lay on the ground before it as a second, flat bush,
+ * its middle a dark hollow (and the 3DS generator's own model of it, 27 / 4710-4712, stood in the same cell - dropped
+ * from buildings.bin). Now a ball 14 px across standing on the ground, the drawing laid on it as the GBA looks at
+ * it - from the south, 45 degrees up (`up`: the drawing's own upward) - so its light top is on top and its dark foot at
+ * the foot, from every side; the far side carries the near one's texels. WJPC_BUSH_BALL_OFF=1: the mound, as before. */
+static void EmitBushBall(VoxelBuilder *builder, int x, int y, unsigned tx, unsigned ty)
+{
+    enum { SEG = 16, RINGS = 10 };
+    const float r = 7.0f / 16.0f, sink = 0.6f / 16.0f, upY = 0.7071f, upZ = -0.7071f;
+    const float cx = (float)x + 0.5f, cy = r - sink, cz = (float)y + 0.5f;
+    VoxelVertex ring[2][SEG + 1];
+
+    for (int k = 0; k < RINGS; k++)
+    {
+        for (int e = 0; e < 2; e++)
+        {
+            const float a = (float)(k + e) / RINGS * 3.14159265f, ny = cosf(a), nr = sinf(a);
+
+            for (int i = 0; i <= SEG; i++)
+            {
+                const float t = (float)i / SEG * 6.2831853f, nx = nr * sinf(t), nz = nr * cosf(t);
+                /* (6.2 of the drawing's 7 px: its outline's corners are clear) */
+                const float u = 8.0f + 6.2f * nx, v = 8.0f - 6.2f * (ny * upY + nz * upZ);
+
+                ring[e][i] = (VoxelVertex){ cx + r * nx, cy + r * ny, cz + r * nz, TEX_U(tx + u), TEX_V(ty + v), 1.0f };
+            }
+        }
+        for (int i = 0; i < SEG; i++)
+            VoxelBuilder_Quad(builder, &ring[0][i], &ring[0][i + 1], &ring[1][i + 1], &ring[1][i]);
+    }
 }
 
 /* The secret base tree as a solid (SolidBaseTree): turned round an upright axis through the middle of its two
@@ -1984,31 +2020,41 @@ void VoxelTree_EmitInstance(VoxelBuilder *builder, const VoxelMapInstance *inst,
             {
                 builder->lift = VoxelRelief_CellLift(inst, x, y);
                 builder->shift = VoxelRelief_CellShift(inst, x, y);
-                EmitFortreeBush(builder, x, y);
+                EmitFortreeBush(builder, (float)x, y, 208, 208, 48);
                 builder->lift = 0.0f;
                 builder->shift = 0.0f;
             }
             /* Project QA Change 13 (Brennan, Change 12 Route119_00 #0/#1 "needs to be 3D, looks to flat"): Fortree's
              * 4-wide bush (0x2D7/0x2DF/0x2DF/0x2E7 over 0x270-0x272), a leaning building model till now (dropped from
-             * buildings.bin: models 4231/4233/4234/4242/4243), a mound of its own drawing as the 3x2 bush. Its card at
-             * 128,96 (add_fortree_wide_bush_card.py). WJPC_FLAT_CARD_BUSH=1: none (the old model's placements gone). */
+             * buildings.bin: models 4231/4233/4234/4242/4243), stands from its own drawing as the 3x2 bush does (Change 14:
+             * the leant card again). Its card at 128,96 (add_fortree_wide_bush_card.py). */
             else if (inst->secondaryTileset == &gTileset_Fortree && metatileId == 0x270 && getenv("WJPC_FLAT_BUSH") == NULL
-                     && getenv("WJPC_FLAT_CARD_BUSH") == NULL && VoxelWorld_GetMetatileId(x, y - 1) == 0x2D7)
+                     && VoxelWorld_GetMetatileId(x, y - 1) == 0x2D7)
             {
                 builder->lift = VoxelRelief_CellLift(inst, x, y);
                 builder->shift = VoxelRelief_CellShift(inst, x, y);
-                EmitBushMound(builder, x, y, 128, 96, 64);
+                /* (as it was before Change 13: the round bush's card behind it, which gave it its height - now in its
+                 * middle - and the long one in front) */
+                if (getenv("WJPC_BUSH_MOUND") == NULL)
+                    EmitFortreeBush(builder, (float)x + 0.5f, y, 208, 208, 48);
+                EmitFortreeBush(builder, (float)x, y, 128, 96, 64);
                 builder->lift = 0.0f;
                 builder->shift = 0.0f;
             }
             /* Project QA Change 9 (Brennan 2026-12-12: Slateport's round bushes "these need to be 3D", Lilycove's
              * white urn on the beach "needs to be 3D"): mounds of their own drawing, as the floor rocks, taller
              * (tools/voxel3ds/add_prop_cards.py). WJPC_FLAT_PROPS=1: flat. */
+            /* (Change 14, Brennan on Lilycove's beacon - 0x240 over 0x2A2, a model of its own since Change 13, 6237: "whats
+             * behind it needs removed": no mound of its drawing under the model. WJPC_BEACON_MOUND=1: as before) */
             else if (((inst->secondaryTileset == &gTileset_Slateport && metatileId == 0x243)
-                      || (inst->secondaryTileset == &gTileset_Lilycove && (metatileId == 0x2A2 || metatileId == 0x240))
+                      || (inst->secondaryTileset == &gTileset_Lilycove && (metatileId == 0x2A2 || metatileId == 0x240)
+                          && getenv("WJPC_BEACON_MOUND") != NULL)
                       || (inst->secondaryTileset == &gTileset_EverGrande
                           && (metatileId == 0x23B || metatileId == 0x220 || metatileId == 0x23F
-                              || metatileId == 0x233 || metatileId == 0x234))
+                              /* (Change 14, Brennan on its south hedge: "this looks doubled" - the hedge is boxes of
+                               * its own since Change 13, voxel_mesh_builder.c EmitHedgeRow, and this mound of the same
+                               * drawing stood in front of it. WJPC_HEDGES_OFF=1, the boxes off: the mound) */
+                              || ((metatileId == 0x233 || metatileId == 0x234) && getenv("WJPC_HEDGES_OFF") != NULL)))
                       || (inst->secondaryTileset == &gTileset_Mossdeep && metatileId == 0x300)
                       || (inst->secondaryTileset == &gTileset_BattleFrontierOutsideEast
                           && (metatileId == 0x202 || metatileId == 0x203)))
@@ -2033,18 +2079,27 @@ void VoxelTree_EmitInstance(VoxelBuilder *builder, const VoxelMapInstance *inst,
                     /* (the Battle Frontier's round bushes, Brennan 2026-12-14, Change 9 part 4: "these bushes need to
                      * be 3D", "need to be 3D" - as Ever Grande's) */
                     sMoundCapPx = 11.0f;
-                    EmitRockMound(builder, x, y, 160u, 240u);
+                    if (getenv("WJPC_BUSH_BALL_OFF") != NULL)
+                        EmitRockMound(builder, x, y, 160u, 240u);
+                    else
+                        EmitBushBall(builder, x, y, 160u, 240u);
                 }
                 else if (inst->secondaryTileset == &gTileset_EverGrande)
                 {
                     /* (Ever Grande, Brennan 2026-12-12: "these bushes are not 3D", "these hedge bushes are not 3D") */
                     bool hedge = metatileId == 0x233 || metatileId == 0x234;
                     sMoundCapPx = hedge ? 8.0f : 11.0f;
-                    EmitRockMound(builder, x, y, metatileId == 0x233 ? 112u : metatileId == 0x234 ? 128u : 96u, 240u);
+                    if (!hedge && getenv("WJPC_BUSH_BALL_OFF") == NULL)
+                        EmitBushBall(builder, x, y, 96u, 240u);
+                    else
+                        EmitRockMound(builder, x, y, metatileId == 0x233 ? 112u : metatileId == 0x234 ? 128u : 96u, 240u);
                 }
                 else
                 {
                 sMoundCapPx = metatileId == 0x243 ? 11.0f : metatileId == 0x2A2 ? 9.0f : 7.0f;
+                if (metatileId == 0x243 && getenv("WJPC_BUSH_BALL_OFF") == NULL)
+                    EmitBushBall(builder, x, y, 0u, 192u);
+                else
                 EmitRockMound(builder, x, y, metatileId == 0x243 ? 0u : metatileId == 0x2A2 ? 16u : 32u, 192u);
                 }
                 sMoundCapPx = 0.0f;
