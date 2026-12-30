@@ -559,12 +559,56 @@
   "n": "a clean ledge",
   "s": "done"
  },
+ "P4.skypillar_top#1": {
+  "n": "the stairs come down in front of the wall; the upper floor is free all round their top",
+  "s": "done"
+ },
+ "P4.skypillar_top#2": {
+  "n": "every rock is a 3D rock of its own shape",
+  "s": "done"
+ },
+ "P4.skypillar_top#3": {
+  "n": "every rock is a 3D rock of its own shape",
+  "s": "done"
+ },
+ "P4.skypillar_top#4": {
+  "n": "every rock is a 3D rock of its own shape",
+  "s": "done"
+ },
+ "P4.skypillar_top#5": {
+  "n": "every rock is a 3D rock of its own shape",
+  "s": "done"
+ },
+ "P4.skypillar_top#6": {
+  "n": "every rock is a 3D rock of its own shape",
+  "s": "done"
+ },
  "P4.treetop_sz_sw#1": {
   "n": "the cliff goes on as a clean step",
   "s": "done"
  },
  "P4.treetop_sz_sw#2": {
   "n": "the line is gone",
+  "s": "done"
+ },
+ "P5.q_r125_rock_line#1": {
+  "n": "the rock's back row lies on the sea as drawn: no blue line",
+  "s": "done"
+ },
+ "P5.r133_07_gap#1": {
+  "n": "the long rock is one level high all along: the hole and the block are gone",
+  "s": "done"
+ },
+ "P5.r133_rock_rim#1": {
+  "n": "the same rock's other end: one height, as drawn",
+  "s": "done"
+ },
+ "P5.r134_ridge#1": {
+  "n": "the corners of the ridge are whole again",
+  "s": "done"
+ },
+ "P5.route124_seam": {
+  "n": "the rock is straight again as it was; only the little section behind it is fixed (the sea there, no rock on it)",
   "s": "done"
  },
  "P7.artisan_ridge#1": {

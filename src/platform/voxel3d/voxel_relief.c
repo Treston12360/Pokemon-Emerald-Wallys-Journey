@@ -719,7 +719,13 @@ static bool StairFlights(ReliefLayout *l)
                  * flights south of the Lanette's house path has one flat row above it, recess 0 - upright, the steps
                  * painted on a slab. As Southern Island's. WJPC_R114_STAIRS_OLD=1: as before) */
                 southern = southern || (l->layoutId == 30 && getenv("WJPC_R114_STAIRS_OLD") == NULL);
-                if ((l->layoutId == 163 || l->layoutId == 285 || Port_LayoutJaggedStairs((int)l->layoutId) || southern) && getenv("WJPC_VR_STAIRS_DEEP") == NULL)
+                /* (Sky Pillar's top, Project QA Change 14 - Brennan: "the stairs are too far up and you cant go around the top of
+                 * them to go to rayquaza": cut two rows into the upper floor. Not cut into it at all now: they come down in
+                 * front of the wall, 24 px out, the three rows of the lower floor before them drawn that much shorter - who
+                 * walks there stands before the lowest step, never in it. WJPC_SKY_PILLAR_STAIRS_IN=1: as before) */
+                if ((l->layoutId == 331 || l->layoutId == 438) && getenv("WJPC_SKY_PILLAR_STAIRS_IN") == NULL)
+                    lip = 0, sRecess = 0, sOutToo = 24, sOutRows = 3;
+                else if ((l->layoutId == 163 || l->layoutId == 285 || Port_LayoutJaggedStairs((int)l->layoutId) || southern) && getenv("WJPC_VR_STAIRS_DEEP") == NULL)
                 {
                     int bottomRow = found[f].row + found[f].rows, k = 0;
                     const int lipCut = lip > 2 ? 2 : lip;

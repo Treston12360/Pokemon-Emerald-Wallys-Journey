@@ -3029,3 +3029,8 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   - **Trainer Hill is a tall building** (Route 111: "should be a tall building").
   - **Route 104's dock is a rope bridge hovering over the lake**, ramps at both ends, posts and ropes ("make it look like a bridge with
     like rope and posts"); Route 114's bridge has posts and ropes too ("try adding posts and ropes").
+  - **Stairs up a wall leave the floor at their top free to walk round** (Sky Pillar: "the stairs are too far up and you cant go around the
+    top of them to go to rayquaza"; the same wish as Victory Road's on 2026-11-24): they come down in front of the wall.
+  - **Every drawn rock on a floor is a 3D rock** (Sky Pillar's top, "needs to be 3D").
+  - **When one small spot is wrong, only that spot changes** (Route 124: "the little section in the before needs fixed not the whole
+    rock").

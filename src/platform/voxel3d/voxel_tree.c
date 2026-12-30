@@ -10,6 +10,7 @@
 #include "voxel_thread.h"
 
 struct Tileset;
+extern const struct Tileset gTileset_Pacifidlog;
 extern const struct Tileset gTileset_Dewford;
 extern const struct Tileset gTileset_Fortree;
 extern const struct Tileset gTileset_Mauville;
@@ -396,6 +397,11 @@ int VoxelTree_GroundMetatile(const void *secondaryTileset, int metatileId)
         if (secondaryTileset == &gTileset_MirageTower && (metatileId == 0x202 || metatileId == 0x203)
          && getenv("WJPC_FLAT_FLOOR_ROCKS") == NULL)
             return 0x211;
+        /* (Change 14, Sky Pillar: "needs to be 3D") under its rock (0x20F, on the dark row 0x207, at the north rail 0x2AD) and rubble
+         * (0x21F, 0x217) the floor they are drawn on */
+        if (secondaryTileset == &gTileset_Pacifidlog && getenv("WJPC_FLAT_FLOOR_ROCKS") == NULL
+         && (metatileId == 0x20F || metatileId == 0x207 || metatileId == 0x2AD || metatileId == 0x21F || metatileId == 0x217))
+            return metatileId == 0x2AD ? 0x264 : metatileId == 0x207 || metatileId == 0x217 ? 0x235 : 0x234;
         /* C9: under Meteor Falls' floor rocks, the floor (0x21F: the darker floor) */
         if (secondaryTileset == &gTileset_MeteorFalls && (metatileId == 0x20E || metatileId == 0x20F || metatileId == 0x21F)
          && getenv("WJPC_FLAT_FLOOR_ROCKS") == NULL)
@@ -1563,6 +1569,11 @@ static VOXEL_TLS float sMoundCapPx;   /* (> 0: this mound's own height, px - kPr
 /* (a mound lit as the cave floor round it, not by its facing - the shader's flat light, shade + 4: Shoal Cave's ice
  * rocks came out a dark blue against the white ice, a cave having no sun. Set by the caller for the one mound.) */
 static VOXEL_TLS bool sMoundFloorLit;
+/* (a drawing of several stones: each a dome of its own over its middle, `cap` px high - one dome over the whole outline made a
+ * lump of Sky Pillar's rock and the two stones at its foot. Set by the caller for the one mound.) */
+typedef struct { float x, y, rx, ry, cap; } MoundStone;
+static VOXEL_TLS const MoundStone *sMoundStones;
+static VOXEL_TLS unsigned sMoundStoneCount;
 
 /* Fortree's big round bush as one card, 3 cells wide and 2 long (its 48x32 drawing at 208,208 of the trees texture),
  * standing on the south edge of its lower row and leant back 50 degrees over its upper row, as a tree's crown. */
@@ -1637,6 +1648,18 @@ static void EmitRockMound(VoxelBuilder *builder, int x, int y, unsigned tx, unsi
                     /* a rounded dome: up steeply at the outline, flattening to sCap sRound px inside */
                     float t = best < 0.0f ? 0.0f : best / sRound;
                     best = (sMoundCapPx > 0.0f ? sMoundCapPx : sCap) * sinf((t > 1.0f ? 1.0f : t) * 1.5707963f);
+                    if (sMoundStones != NULL)
+                    {
+                        float top = 0.0f;
+                        for (unsigned k = 0; k < sMoundStoneCount; k++)
+                        {
+                            const MoundStone *q = &sMoundStones[k];
+                            const float dx = ((float)i - q->x) / q->rx, dy = ((float)j - q->y) / q->ry, e = 1.0f - dx * dx - dy * dy;
+                            if (e > 0.0f)
+                                top = fmaxf(top, q->cap * sqrtf(e));
+                        }
+                        best = t <= 0.0f ? 0.0f : fminf(best * 1.6f + 0.6f, top);
+                    }
                     h[j][i] = best * p;
                 }
                 else
@@ -2177,6 +2200,28 @@ void VoxelTree_EmitInstance(VoxelBuilder *builder, const VoxelMapInstance *inst,
                 builder->lift = VoxelRelief_CellLift(inst, x, y);
                 builder->shift = VoxelRelief_CellShift(inst, x, y);
                 EmitRockMound(builder, x, y, metatileId == 0x205 ? 160u : 176u, 80u);
+                builder->lift = 0.0f;
+                builder->shift = 0.0f;
+            }
+            /* Project QA Change 14 (Brennan, Sky Pillar's top: five boxes on its rocks, "needs to be 3D"): its rock and its rubble,
+             * cards (192,80) and (208,80), on every floor of the tower; the ones on the top that stood as cards 2 px deep are
+             * out of signposts.bin (drop_signposts.py). WJPC_FLAT_FLOOR_ROCKS=1: flat. */
+            else if (inst->secondaryTileset == &gTileset_Pacifidlog && getenv("WJPC_FLAT_FLOOR_ROCKS") == NULL
+                  && (metatileId == 0x20F || metatileId == 0x207 || metatileId == 0x2AD || metatileId == 0x21F || metatileId == 0x217))
+            {
+                static const MoundStone kRock[] = { { 7.6f, 6.0f, 6.4f, 6.6f, 9.0f }, { 3.6f, 13.0f, 4.0f, 3.6f, 5.0f }, { 11.9f, 12.0f, 3.8f, 4.4f, 6.0f } };
+                static const MoundStone kRubble[] = { { 5.4f, 2.6f, 3.0f, 3.0f, 4.0f }, { 3.4f, 7.0f, 3.6f, 4.0f, 6.0f },
+                                                      { 11.0f, 6.2f, 5.0f, 5.4f, 7.5f }, { 4.0f, 12.0f, 3.6f, 3.6f, 5.0f }, { 11.4f, 12.8f, 3.8f, 3.4f, 5.0f } };
+                const bool rubble = metatileId == 0x21F || metatileId == 0x217;
+
+                builder->lift = VoxelRelief_CellLift(inst, x, y);
+                builder->shift = VoxelRelief_CellShift(inst, x, y);
+                sMoundStones = rubble ? kRubble : kRock;
+                sMoundStoneCount = rubble ? sizeof(kRubble) / sizeof(kRubble[0]) : sizeof(kRock) / sizeof(kRock[0]);
+                sMoundCapPx = rubble ? 7.5f : 9.0f;
+                EmitRockMound(builder, x, y, rubble ? 208u : 192u, 80u);
+                sMoundCapPx = 0.0f;
+                sMoundStones = NULL;
                 builder->lift = 0.0f;
                 builder->shift = 0.0f;
             }

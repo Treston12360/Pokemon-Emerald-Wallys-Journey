@@ -61,6 +61,12 @@ CARDS += [(SHOAL, 0x205, 160, False)]
 # (and its pale stones by the tide pools, 0x35B, drawn on the top layer: at (176, 80))
 CARDS_ROW.update({(SHOAL, 0x35B): 80})
 CARDS += [(SHOAL, 0x35B, 176, False)]
+# Project QA Change 14 (Brennan, Sky Pillar's top: five boxes on its rocks, "needs to be 3D"): the Pacifidlog tileset's rock
+# 0x20F at (192, 80) - 0x207 is the same rock on the dark row under the wall, 0x2AD at the north rail - and its rubble 0x21F at
+# (208, 80) (0x217 on the dark row). Sky Pillar's five floors have them too. Written with --only-new.
+SKY = 'LAYOUT_SKY_PILLAR_TOP'
+CARDS_ROW.update({(SKY, 0x20F): 80, (SKY, 0x21F): 80})
+CARDS += [(SKY, 0x20F, 192, False), (SKY, 0x21F, 208, False)]
 ROCK_COLOURS = {(ICE, 0x37D): {(0, 115, 222), (57, 148, 246), (106, 180, 255), (255, 255, 255)},
                 (ICE, 0x37E): {(0, 115, 222), (57, 148, 246), (106, 180, 255), (255, 255, 255)},
                 (SHOAL, 0x205): {(0, 0, 0), (82, 41, 49), (115, 74, 57), (255, 230, 156)}}
@@ -93,7 +99,21 @@ def tone(c):
 
 
 def main():
-    from voxel_building import LayoutArt
+    try:
+        from voxel_building import LayoutArt
+    except ImportError:             # (without the 3DS port's scripts: this repo's own tileset files, metatile_art.py)
+        import json
+        import re
+        import metatile_art
+
+        class LayoutArt:
+            def __init__(self, layout):
+                l = [q for q in json.load(open(os.path.join(ROOT, 'data/layouts/layouts.json')))['layouts'] if q.get('id') == layout][0]
+                self.sets = [re.sub(r'(?<!^)(?=[A-Z])', '_', l[k].replace('gTileset_', '')).lower()
+                             for k in ('primary_tileset', 'secondary_tileset')]
+
+            def cell_image(self, m, layers=(0, 1)):
+                return metatile_art.metatile_image(self.sets[0], self.sets[1], m, layers)
     path = sys.argv[1]
     d = bytearray(open(path, 'rb').read())
     only_new = '--only-new' in sys.argv

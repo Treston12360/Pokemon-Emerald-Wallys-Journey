@@ -514,6 +514,14 @@ bool VoxelMesh_TileUV(VoxelBuilder *builder, int x, int y,
         /* Mt Pyre summit (Brennan 2026-11-20 12:30, the green square on the ridge end east of the upper stairs:
          * "make it rock"): the ridge's west-end cells (27,15) 068 and (27,16) 078 drawn as the ridge's own rock. */
         static const struct { uint16_t layout; uint8_t x, y; uint16_t as; } kArtSwap[] = {
+            /* Routes 131 and 132, the last rows of the two rocks south of Pacifidlog Town (Change 14): a second slope and a low
+             * piece of rock drawn off the map's edge, at no height that fits the rows above them - the sea and the rock's side */
+            { 48, 67, 39, 0x170 }, { 48, 68, 39, 0x170 }, { 48, 69, 39, 0x17A }, { 48, 70, 38, 0x071 }, { 48, 70, 39, 0x071 },
+            { 47, 13, 36, 0x170 }, { 47, 13, 37, 0x170 }, { 47, 14, 37, 0x170 }, { 47, 15, 37, 0x170 },
+            /* Sky Pillar's top: the floor before the stairs, which stand on the shaded row under the wall now - plain */
+            { 331, 11, 15, 0x234 }, { 331, 12, 15, 0x234 }, { 438, 11, 15, 0x234 }, { 438, 12, 15, 0x234 },
+            /* Mossdeep City's first row: the lower half of the reef whose upper half is Route 125's last row */
+            { 7, 2, 0, 0x158 }, { 7, 3, 0, 0x159 },
             /* Route 104's dock (Change 14): the squares with its front edge's shadow drawn on the water, the plain lake */
             { 20, 24, 17, 0x20B }, { 20, 25, 17, 0x20A }, { 20, 26, 17, 0x209 }, { 20, 27, 17, 0x208 }, { 20, 28, 17, 0x20F }, { 20, 29, 17, 0x20E },
             /* Safari Zone South: the rock under the bike rail's two ends (EmitRailCell lays the bar over it) */
@@ -5340,6 +5348,27 @@ static void EdgeOverBelt(VoxelBuilder *b, const VoxelMapInstance *inst, int x, i
                     &(VoxelVertex){xa, wy, z[k],     sa, sv1, SHADE_TOP});
             }
     }
+    /* Project QA Change 14: a rock's back corner on a map's first row (Route 125's mountain) - its drawing cut along the
+     * rock's outline, the sea behind it - has no north wall: past the outline it stood out as a dark spike. Inside the
+     * maps such a corner has none either. */
+    if (overWater && d == 0)
+    {
+        float cf;
+        int cg, cw;
+        unsigned cs;
+        if (VoxelRelief_Cut(inst, x, y, &cf, &cg, &cw, &cs) >= 0)
+            return;
+    }
+    /* Project QA Change 14: a rock two levels and more over the sea (Route 131's south edge) had the shore's wet foot of the
+     * face over the sea (0x079) along every level; only the level that stands in the water has it, the others the face
+     * over rock (0x07C) - as the maps draw such cliffs */
+    float du = 0.0f, dv = 0.0f;
+    if (overWater && face == 0x079)
+    {
+        float ru0, rv0, ru1, rv1;
+        if (MetatileUV(b, 0x07C, &ru0, &rv0, &ru1, &rv1))
+            du = ru0 - u0, dv = rv0 - v0;
+    }
     for (unsigned k = 0; k < last; ++k)
     {
         float xa = d <= 1 ? (float)x + k / (float)last : d == 2 ? (float)x : (float)x + 1.0f;
@@ -5359,11 +5388,12 @@ static void EdgeOverBelt(VoxelBuilder *b, const VoxelMapInstance *inst, int x, i
                 continue;
             if (ta < b0) ta = b0, fa1 = b0 - lo;
             if (tb < b0) tb = b0, fb1 = b0 - lo;
+            const float eu = lo > beltTop + 1.5f ? du : 0.0f, ev = (lo > beltTop + 1.5f ? dv : 0.0f) + v1;
             VoxelBuilder_Quad(b,
-                &(VoxelVertex){xa, b0, z[k],     ua, v1 - (v1 - v0) * fa0, shade},
-                &(VoxelVertex){xb, b0, z[k + 1], ub, v1 - (v1 - v0) * fa0, shade},
-                &(VoxelVertex){xb, tb, z[k + 1], ub, v1 - (v1 - v0) * fb1, shade},
-                &(VoxelVertex){xa, ta, z[k],     ua, v1 - (v1 - v0) * fa1, shade});
+                &(VoxelVertex){xa, b0, z[k],     ua + eu, ev - (v1 - v0) * fa0, shade},
+                &(VoxelVertex){xb, b0, z[k + 1], ub + eu, ev - (v1 - v0) * fa0, shade},
+                &(VoxelVertex){xb, tb, z[k + 1], ub + eu, ev - (v1 - v0) * fb1, shade},
+                &(VoxelVertex){xa, ta, z[k],     ua + eu, ev - (v1 - v0) * fa1, shade});
         }
     }
 }
@@ -5893,14 +5923,27 @@ static void EmitSeamSkirt(VoxelBuilder *b, const VoxelMapInstance *inst, int x, 
                 {
                     if (!uv && !(uv = VoxelMesh_TileUV(b, x, y, &u0, &v0, &u1, &v1)))
                         return;
+                    /* Project QA Change 14 (Brennan, Route124_15: "the little section in the before needs fixed not the whole
+                     * rock"): the foot of a cliff's face runs on as the ground at that foot - the sea, by the cut record of
+                     * the square it meets -, not as the face laid flat (a dark square of rock on the water behind Route
+                     * 126's rock). */
+                    float fu0 = u0, fv0 = v0, fu1 = u1, fv1 = v1;
+                    {
+                        float cf;
+                        int cg = -1, cw;
+                        unsigned cs;
+
+                        if (fabsf(hA[0] - hA[VOXEL_RELIEF_SIDE - 1]) < 1.0f && VoxelRelief_Cut(other, nx, ny, &cf, &cg, &cw, &cs) != -1
+                         && cg >= 0 && fabsf(cf * 16.0f + rebase - hA[0]) < 2.0f && !MetatileUV(b, cg, &fu0, &fv0, &fu1, &fv1))
+                            fu0 = u0, fv0 = v0, fu1 = u1, fv1 = v1;
+                    }
                     for (unsigned k = 0; k + 1 < VOXEL_RELIEF_SIDE; ++k)
                     {
                         float xa = wx + k / (float)(VOXEL_RELIEF_SIDE - 1);
                         float xb = wx + (k + 1) / (float)(VOXEL_RELIEF_SIDE - 1);
-                        float ua = u0 + (u1 - u0) * k / (float)(VOXEL_RELIEF_SIDE - 1);
-                        float ub = u0 + (u1 - u0) * (k + 1) / (float)(VOXEL_RELIEF_SIDE - 1);
+                        float ua = fu0 + (fu1 - fu0) * k / (float)(VOXEL_RELIEF_SIDE - 1);
+                        float ub = fu0 + (fu1 - fu0) * (k + 1) / (float)(VOXEL_RELIEF_SIDE - 1);
                         float da = zB[k] - zA[k], db = zB[k + 1] - zA[k + 1];
-                        float va = v0 + (v1 - v0) * fminf(da, 1.0f), vb = v0 + (v1 - v0) * fminf(db, 1.0f);
 
                         /* (Project QA Change 13, Change 12 Route124_15 box 0 "weird box here": in those rows the other
                          * map draws its own ground too where it is low - Route 126's sea beside its rock, at Route
@@ -5912,11 +5955,19 @@ static void EmitSeamSkirt(VoxelBuilder *b, const VoxelMapInstance *inst, int x, 
                             sSink = getenv("WJPC_SEAM_FILL_LEVEL") != NULL ? 0.0f : getenv("WJPC_SEAM_FILL_SINK") ? (float)atof(getenv("WJPC_SEAM_FILL_SINK")) : 1.0f / 256.0f;
                         if (hB[k] <= hA[k] + 1.0f || hB[k + 1] <= hA[k + 1] + 1.0f || (da <= 0.02f && db <= 0.02f))
                             continue;
-                        VoxelBuilder_Quad(b,
-                            &(VoxelVertex){xa, hA[k] / 16.0f - sSink,     zA[k],     ua, v0, SHADE_TOP},
-                            &(VoxelVertex){xb, hA[k + 1] / 16.0f - sSink, zA[k + 1], ub, v0, SHADE_TOP},
-                            &(VoxelVertex){xb, hA[k + 1] / 16.0f - sSink, zB[k + 1], ub, vb, SHADE_TOP},
-                            &(VoxelVertex){xa, hA[k] / 16.0f - sSink,     zB[k],     ua, va, SHADE_TOP});
+                        /* (a tile of it a row, never one stretched over them all) */
+                        const unsigned rows = (unsigned)fmaxf(1.0f, ceilf(fmaxf(da, db) - 0.02f));
+                        for (unsigned r = 0; r < rows; ++r)
+                        {
+                            const float a0 = fminf((float)r, da), a1 = fminf(r + 1.0f, da), b0 = fminf((float)r, db), b1 = fminf(r + 1.0f, db);
+
+                            VoxelBuilder_Quad(b,
+                                /* (its first edge is our ground's own: sunk there too, light specks showed along the seam) */
+                                &(VoxelVertex){xa, hA[k] / 16.0f - (r > 0 ? sSink : 0.0f),     zA[k] + a0,     ua, fv0, SHADE_TOP},
+                                &(VoxelVertex){xb, hA[k + 1] / 16.0f - (r > 0 ? sSink : 0.0f), zA[k + 1] + b0, ub, fv0, SHADE_TOP},
+                                &(VoxelVertex){xb, hA[k + 1] / 16.0f - sSink, zA[k + 1] + b1, ub, fv0 + (fv1 - fv0) * (b1 - b0), SHADE_TOP},
+                                &(VoxelVertex){xa, hA[k] / 16.0f - sSink,     zA[k] + a1,     ua, fv0 + (fv1 - fv0) * (a1 - a0), SHADE_TOP});
+                        }
                     }
                 }
             }
@@ -7166,10 +7217,12 @@ static void EmitFlightSides(VoxelBuilder *b, const VoxelMapInstance *inst, int x
         foot = topH;   /* the band from the steps up to the top: its quads wound the other way, facing in */
     }
     face = VoxelRelief_FaceTile(inst);
+    const bool skyTop = (inst->layoutId == 331 || inst->layoutId == 438) && getenv("WJPC_SKY_PILLAR_STAIRS_IN") == NULL;
     const bool sideByZ = in && (inst->layoutId == 163 || inst->layoutId == 285 || inst->layoutId == 286 /* VR */
                                 || Port_LayoutJaggedStairs((int)inst->layoutId) /* Jagged Pass and the maps laid as it: as Victory Road 1F's */
                                 || (inst->layoutId == 290 && getenv("WJPC_SI_STAIRS_OLD") == NULL) /* Southern Island, QA C5 */
-                                || inst->layoutId == 30 /* Route 114, QA C14: "gap here in the stairs" */)
+                                || inst->layoutId == 30 /* Route 114, QA C14: "gap here in the stairs" */
+                                || skyTop /* Sky Pillar's top, QA C14 */)
                       && getenv("WJPC_VR_STAIRS_SIDES_OLD") == NULL;
     /* (there, each tread's side in 8 pieces, the ground beside read at each: where the rock beside it drops straight
      * down to the floor, one piece across the drop left a sliver open - the gap test, Victory Road 1F 22:31) */
@@ -7213,7 +7266,8 @@ static void EmitFlightSides(VoxelBuilder *b, const VoxelMapInstance *inst, int x
             continue;
         /* (Brennan 18:31: the cutout's sides "bright white/light-grey" - the stair cell's own drawing: the rock of
          * the cliff beside the flight instead, the cell next to it in its row; the map's face tile, else) */
-        if (!VoxelMesh_TileUV(b, s == 0 ? x - 1 : x + 1, y, &u0, &v0, &u1, &v1)
+        /* (Sky Pillar's stand out in front of a painted wall: their sides are their own stone) */
+        if (!VoxelMesh_TileUV(b, skyTop ? x : s == 0 ? x - 1 : x + 1, y, &u0, &v0, &u1, &v1)
          && (face < 0 || !MetatileUV(b, face, &u0, &v0, &u1, &v1)))
             continue;
         wx = s == 0 ? (float)x : (float)x + 1.0f;
@@ -7223,7 +7277,7 @@ static void EmitFlightSides(VoxelBuilder *b, const VoxelMapInstance *inst, int x
          * sky through them (gap test). A plate of the floor beside, a hair under the floor, under that edge) */
         /* (not Jagged Pass's: beside its flights the ground is ledges and slopes, not the floor - the plate stood
          * out over them as pink bands beside the steps; its gap test is clean without) */
-        if (sideByZ && (inst->layoutId == 163 || inst->layoutId == 285))
+        if (sideByZ && (inst->layoutId == 163 || inst->layoutId == 285 || skyTop))
         {
             int rows = (int)(n0 - 1) / (VOXEL_RELIEF_SIDE - 1), nx = s == 0 ? x - 1 : x + 1;
             float zF0 = (float)(y + rows) + footOut, pu0, pv0, pu1, pv1;
@@ -9977,11 +10031,11 @@ static bool ExtrudedNeighbour(int nx, int ny, int d, float *h, float *z)
     }
     for (int k = 0; k <= n; ++k)
     {
-        const float along = d == 2 ? 0.0f : k / (float)n;
+        const float along = d == 2 ? 0.0f : d == 3 ? 1.0f : k / (float)n;
 
         if (lattice)
         {
-            const int i = d == 0 ? k * VOXEL_RELIEF_SIDE + n : d == 1 ? k * VOXEL_RELIEF_SIDE : k;
+            const int i = d == 0 ? k * VOXEL_RELIEF_SIDE + n : d == 1 ? k * VOXEL_RELIEF_SIDE : d == 3 ? n * VOXEL_RELIEF_SIDE + k : k;
             h[k] = base + g[i] / 16.0f;
             z[k] = ny + along + base + s[i] / 16.0f;
         }
@@ -9996,10 +10050,10 @@ static bool ExtrudedNeighbour(int nx, int ny, int d, float *h, float *z)
         else
         {
             /* the field's ground, from corner to corner */
-            const int ax = d == 1 ? nx : d == 0 ? nx + 1 : nx, bx = d == 2 ? nx + 1 : ax;
+            const int ax = d == 1 ? nx : d == 0 ? nx + 1 : nx, bx = d >= 2 ? nx + 1 : ax;
             float h0, s0, h1, s1;
 
-            BeltField(ax, ny, &h0, &s0);
+            BeltField(ax, d == 3 ? ny + 1 : ny, &h0, &s0);
             BeltField(bx, d == 2 ? ny : ny + 1, &h1, &s1);
             h[k] = h0 + (h1 - h0) * k / n;
             z[k] = ny + along + s0 + (s1 - s0) * k / n;
@@ -10058,6 +10112,40 @@ static void EmitExtrudedSides(VoxelBuilder *b, const VoxelMapInstance *ring, int
                 continue;
             WallBands(b, d == 1 ? q : p, ceilf(fmaxf(ta, tb) - 0.01f), v0, v1, d == 2 ? 0 : d == 0 ? 1 : -1, u0, u1);
         }
+    }
+    /* Behind it, where the square north of it lies lower (two maps' land carried on, meeting along a diagonal: Route 112's rock
+     * and Route 111's): that ground runs on under it to its own edge, a level further south for each level it is higher - a
+     * camera steeper than the drawing looks into the slot between the two, which was the dark under the map. */
+    {
+        float th[VOXEL_RELIEF_SIDE], tz[VOXEL_RELIEF_SIDE];
+        float gu0, gv0, gu1, gv1;
+        static int sBackOff = -1;
+
+        if (sBackOff < 0)
+            sBackOff = getenv("WJPC_EXTRUDE_BACK_OFF") != NULL;
+        if (!sBackOff && MetatileUV(b, metatile, &gu0, &gv0, &gu1, &gv1) && ExtrudedNeighbour(x, y - 1, 3, th, tz))
+            for (int k = 0; k < n; ++k)
+            {
+                const float xa = x + k / (float)n, xb = x + (k + 1) / (float)n;
+                const float ha = th[k] - b->base, hb = th[k + 1] - b->base, za = tz[k] - b->base, zb = tz[k + 1] - b->base;
+                const float ea = y + s[k] / 16.0f, eb = y + s[k + 1] / 16.0f;
+                const float ua = gu0 + (gu1 - gu0) * k / n, ub = gu0 + (gu1 - gu0) * (k + 1) / n;
+
+                if (g[k] / 16.0f - ha < 2.0f / 16.0f && g[k + 1] / 16.0f - hb < 2.0f / 16.0f)
+                    continue;
+                /* (a tile of it a square, from its own edge back) */
+                for (float back = 0.0f; back < fmaxf(ea - za, eb - zb) - 0.01f && back < 8.0f; back += 1.0f)
+                {
+                    const float sa = fmaxf(ea - back - 1.0f, za), sb = fmaxf(eb - back - 1.0f, zb);
+                    const float ta = fmaxf(ea - back, za), tb = fmaxf(eb - back, zb);
+
+                    VoxelBuilder_Quad(b,
+                        &(VoxelVertex){ xa, ha, sa, ua, gv1 - (gv1 - gv0) * (ta - sa), SHADE_TOP },
+                        &(VoxelVertex){ xb, hb, sb, ub, gv1 - (gv1 - gv0) * (tb - sb), SHADE_TOP },
+                        &(VoxelVertex){ xb, hb, tb, ub, gv1, SHADE_TOP },
+                        &(VoxelVertex){ xa, ha, ta, ua, gv1, SHADE_TOP });
+                }
+            }
     }
 }
 

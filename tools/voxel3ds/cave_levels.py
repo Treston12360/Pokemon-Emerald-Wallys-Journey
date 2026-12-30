@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """The heights of a cave map on the Cave tile set, worked out from what the map draws, into relief.bin.
 
-usage: cave_levels.py RELIEF.bin LAYOUT [--out FILE] [--report] [--keep x0,y0,x1,y1 ...]
+usage: cave_levels.py RELIEF.bin LAYOUT [--out FILE] [--report] [--keep x0,y0,x1,y1 ...] [--only x0,y0,x1,y1 ...]
+                      [--where PX]
 
 Brennan, Change 13 pages (Victory Road, Shoal Cave): "shouldnt be like this underneath the bridges they should be hovering
 over the ground not the ground sloped up into the bottom of it"; Change 12: "weird sloping rock", "ground looks like its
@@ -328,6 +329,16 @@ def main():
         i = a.index('--keep')
         keep.append([int(v) for v in a[i + 1].split(',')])
         del a[i:i + 2]
+    only = []                       # (these squares alone are written; the rest of the map still has its say in their heights)
+    while '--only' in a:
+        i = a.index('--only')
+        only.append([int(v) for v in a[i + 1].split(',')])
+        del a[i:i + 2]
+    where = None                    # (only squares whose heights are off by PX or more, and those round them)
+    if '--where' in a:
+        i = a.index('--where')
+        where = int(a[i + 1])
+        del a[i:i + 2]
     path, lid = a[0], layout_number(a[1])
     s = Solver(lid, path)
     s.run()
@@ -337,11 +348,18 @@ def main():
         for x in range(s.w):
             if s.mt(x, y) in DECK or any(x0 <= x <= x1 and y0 <= y <= y1 for x0, y0, x1, y1 in keep):
                 continue
+            if only and not any(x0 <= x <= x1 and y0 <= y <= y1 for x0, y0, x1, y1 in only):
+                continue
             g = s.lattice(x, y)
             o = s.old.get((x, y), [0] * 25)
             d = max(abs(p - q) for p, q in zip(g, o))
             change[min(4, (d + 7) // 8)] += 1
             new[(x, y)] = g
+            if where is not None and d >= where:
+                worst.append((x, y))
+    if where is not None:
+        near = {(x + i, y + j) for x, y in worst for i in (-1, 0, 1) for j in (-1, 0, 1)}
+        new = {k: v for k, v in new.items() if k in near}
     # under a bridge: the ground and the platforms' sides, as the square south of it begins (its north edge), on both rows
     under = set()
     for x0, e, y, ends in s.decks:

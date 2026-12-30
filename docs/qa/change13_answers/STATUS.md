@@ -1,6 +1,6 @@
 # Brennan's marks on the ten Change 13 review pages, one by one
 
-Made by `tools/qa/marks_list.py`; his words are quoted as he wrote them. 329 to do: **158 done, 0 a question for him, 171 open**. (98 more only say a fix is fine.)
+Made by `tools/qa/marks_list.py`; his words are quoted as he wrote them. 329 to do: **169 done, 0 a question for him, 160 open**. (98 more only say a fix is fine.)
 
 | id | his words | state | what was done |
 |---|---|---|---|
@@ -154,23 +154,23 @@ Made by `tools/qa/marks_list.py`; his words are quoted as he wrote them. 329 to 
 | P4.q_mtpyre_summit_ridges#2 | weird line | done | the line is gone |
 | P4.q_safari_north_treeline#1 | this all needs fixed, the forest should be the same height not lowered i the back and the front of the trees are cut off and have the wrong ground beneath them | done | one forest at one height, front trees whole, bare ground under them |
 | P4.safari_south_pen_heights#1 | this needs raised up | done | the rail runs level over the rock at both ends |
-| P4.skypillar_top#1 | much better but the stairs are too far up and you cant go around the top of them to go to rayquaza | open |  |
-| P4.skypillar_top#2 | needs to be 3D | open |  |
-| P4.skypillar_top#3 | needs to be 3D | open |  |
-| P4.skypillar_top#4 | needs to be 3D | open |  |
-| P4.skypillar_top#5 | needs to be 3D | open |  |
-| P4.skypillar_top#6 | needs to be 3D | open |  |
+| P4.skypillar_top#1 | much better but the stairs are too far up and you cant go around the top of them to go to rayquaza | done | the stairs come down in front of the wall; the upper floor is free all round their top |
+| P4.skypillar_top#2 | needs to be 3D | done | every rock is a 3D rock of its own shape |
+| P4.skypillar_top#3 | needs to be 3D | done | every rock is a 3D rock of its own shape |
+| P4.skypillar_top#4 | needs to be 3D | done | every rock is a 3D rock of its own shape |
+| P4.skypillar_top#5 | needs to be 3D | done | every rock is a 3D rock of its own shape |
+| P4.skypillar_top#6 | needs to be 3D | done | every rock is a 3D rock of its own shape |
 | P4.treetop_sz_sw#1 | needs fixed | done | the cliff goes on as a clean step |
 | P4.treetop_sz_sw#2 | weird line | done | the line is gone |
 | P4.mtpyre_ext01_fragment | still not fixed | done | the piece under the rock is gone |
 | P4.mtpyre_north_spike | weird background shouldnt be brown | done | sea and sky behind the mountain, no spike |
 | P4.safari_ne_strip | needs fixed, trees look weird there | done | the rock goes on, trees whole |
 | P4.safari_sw_cliff | still needs fixed | done | a clean ledge |
-| P5.q_r125_rock_line#1 | blue line persists needs fixed. | open |  |
-| P5.r133_07_gap#1 | needs fixed | open |  |
-| P5.r133_rock_rim#1 | this one needs fixed on its height | open |  |
-| P5.r134_ridge#1 | this needs fixed its like cut off some of the corner of the rock like its missing | open |  |
-| P5.route124_seam | the after does not look good, looks to curved, the little section in the before needs fixed not the whole rock | open |  |
+| P5.q_r125_rock_line#1 | blue line persists needs fixed. | done | the rock's back row lies on the sea as drawn: no blue line |
+| P5.r133_07_gap#1 | needs fixed | done | the long rock is one level high all along: the hole and the block are gone |
+| P5.r133_rock_rim#1 | this one needs fixed on its height | done | the same rock's other end: one height, as drawn |
+| P5.r134_ridge#1 | this needs fixed its like cut off some of the corner of the rock like its missing | done | the corners of the ridge are whole again |
+| P5.route124_seam | the after does not look good, looks to curved, the little section in the before needs fixed not the whole rock | done | the rock is straight again as it was; only the little section behind it is fixed (the sea there, no rock on it) |
 | P7.artisan_ridge#1 | should not be stretched like this | done | upright cliffs in the game's own drawing |
 | P7.artisan_ridge#2 | should not be stretched like this | done | upright cliffs in the game's own drawing |
 | P7.artisan_ridge#3 | should not be stretched like this | done | upright cliffs in the game's own drawing |

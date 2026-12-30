@@ -52,5 +52,19 @@ Ground run on under a ledge: `set_relief_cut_ground.py --no-trees`.
 ## A building with the ground's drawing on its roof, or too low
 Model it: Blender's kit (tools/voxel3ds/blender, make_props.py), the drawing laid on the shape it shows. Trainer Hill took 30 faces.
 
+## A thin blue or green line across rock, along a rim
+The ground laid under the rim is a neighbouring rim's drawing, with its own strip of sea or grass on top: `plain_ground.py relief.bin`.
+A few blue points beside a back corner: the side it goes on as is the sea's; the same tool.
+
+## A rock at sea with a hole, a block on it, or a corner missing
+Its heights do not agree with its drawing: `cliff_levels.py relief.bin MAP --where 16` (tools/voxel3ds/sea_rock_levels.sh has every sea route).
+
+## Land past a map's edge in the wrong rock, with steps and slits
+`carry_edge.py relief.bin MAP EDGE`: the edge itself carried on, a rim as its floor, a corner as its side. Route 111 has two layouts
+(27, 392): both.
+
+## A small thing that is a flat card (rocks, pebbles)
+A mound of its own drawing: a card (`add_rock_cards.py`), the ground under it (VoxelTree_GroundMetatile), a dome for every stone (MoundStone).
+
 ## Find out who draws it before changing anything
 `tools/qa/whatis.py` for the map, square and height under a pixel; `WJPC_QUAD_TRACE` + `tools/qa/who_draws.sh` for the line of code.

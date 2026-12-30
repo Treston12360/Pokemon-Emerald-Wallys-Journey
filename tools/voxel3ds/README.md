@@ -788,7 +788,7 @@ guessing with WJPC_SKIP_EMIT did not.
 square says how much higher one side is than the other; all of them at once give every height. Mt. Pyre outside had its two
 upper terraces a level apart, ridges two levels high that are drawn one, a pit on the east side ("heights are very wrong on
 this section"). Used, in this order (it also moves the feet of the map's cut records):
-`cliff_levels.py relief.bin MtPyre_Exterior --anchor 10,18 --as 22,35,078 --as 0,0,073 --as 1,0,073 --as 9,0,073 --as 11,0,073 --as 13,0,070 --as 31,0,075 --as 37,0,075 --pin 33,3,-16 --pin 33,4,-16 --pin 34,4,-16 --pin 34,5,-16 --pin 35,5,-16 --pin 34,6,-16 --pin 35,6,-16 --pin 33,0,-32 --pin 33,1,-32 --pin 34,1,-32 --pin 34,2,-32 --pin 35,2,-32 --pin 35,3,-32 --pin 36,3,-32 --pin 36,4,-32 --pin 35,0,-48 --pin 36,0,-48 --pin 36,1,-48 --pin 37,2,-48 --out relief.bin`
+`cliff_levels.py relief.bin MtPyre_Exterior --anchor 10,18 --as 22,35,078 --as 0,0,073 --as 1,0,073 --as 9,0,073 --as 11,0,073 --as 13,0,070 --as 31,0,075 --as 37,0,075 --pin 33,3,-16 --pin 33,4,-16 --pin 34,4,-16 --pin 34,5,-16 --pin 35,5,-16 --pin 34,6,-16 --pin 35,6,-16 --pin 33,0,-32 --pin 33,1,-32 --pin 34,1,-32 --pin 34,2,-32 --pin 35,2,-32 --pin 35,3,-32 --pin 36,3,-32 --pin 36,4,-32 --pin 35,0,-48 --pin 36,0,-48 --pin 36,1,-48 --pin 37,2,-48 --feet --out relief.bin`
 (--as: the top row's corner squares read as plain slopes, a boulder's foot as the cliff's corner it stands for; --pin: rock
 nobody stands on, north-east corner.) Then `set_relief_cut_ground.py relief.bin 302 22,8 0x001` and `31,19 0x001` (a gravestone's
 picture ran on under the rock: "needs removed under rock").
@@ -808,3 +808,36 @@ With the sea itself as the next fill (`0x170 --top PX`).
 - Safari Zone South (241): (17,7) (17,8) and (25,3) (25,4) are plain slopes again (16..0, 0..16 west to east), their cut records dropped;
   the bike rail's ends are bars at the bank's height now (EmitRailCell), and who rides on a rail stands on its bar ("this needs raised up").
 - `set_relief_cell.py relief.bin 27 33,111 <25 x 32>` (and 392): the ledge in front of Trainer Hill level to its end.
+
+**The rocks of the sea routes** (P5 marks: "blue line persists needs fixed", "this one needs fixed on its height", "its like cut off some
+of the corner of the rock like its missing"): `sea_rock_levels.sh relief.bin` = `cliff_levels.py` over Routes 124, 125, 127-130,
+132-134 with `--where 16` (only squares a level and more off their drawing, and those round them; edges shared with another map
+stay). Mt. Pyre's command above also takes `--feet` now. Route 126 (Sootopolis's white cliffs) and Route 131 are not for it: there
+the drawing contradicts itself. By hand:
+- Route 126 (42), west of Route 124's cove, as drawn again - "the after does not look good, looks to curved, the little section in the
+  before needs fixed not the whole rock" (Change 13 had smoothed it): `set_relief_cell.py` (6,0..3) five rows of 48,44,40,36,32;
+  (7,1..3) 32,28,24,20,16; (8,2..3) 16,12,8,4,0; `set_relief_cut.py` (6,1..4) (5,0) (5,1) (7,2..4) none 0 0x170 none 0, (7,1) and (8,2)
+  320 0 0x170 none 0x0100. The little section was the engine's fill between the two maps (EmitSeamSkirt): a cliff's foot runs on
+  as the sea there now, not as its face laid flat.
+- Route 132 (48), south-west rock's last row: (69,38) as (70,37), (70,38) (70,39) level 16, (69,39) 0,4,8,12,16; cut records of (69,39)
+  (70,38) (70,39) none 0 0x170 none 0. Route 131 (47): (13,36) (13..15,37) sea at 0 (they lay sunk a level under it), the feet of row 38
+  and 39 beside them 0. What those squares are drawn as: kArtSwap (voxel_mesh_builder.c). So is the lower half of the reef on
+  Mossdeep City's first row, whose upper half is Route 125's last.
+
+**The ground under a rim is the floor behind it: `plain_ground.py relief.bin`** (new; run it after anything that makes cut records
+anew). Where the terrace behind a rim is one square deep, the generator had laid that square's own drawing - a rim with the sea, or
+the grass, along its top - under the rim in front: thin blue lines across the rocks of Routes 124, 125, 127-130, green ones on Route
+119, Ever Grande City, Route 112. And the side a back corner goes on as (`wall`) is of the corner's own kind: the sea's side under a
+corner over rock left blue points. About 780 records.
+
+**Rock carried on past a map as rock** (`carry_edge.py`: kSouth, kWest, kEast): a rim goes on as its floor, a corner as its side.
+`carry_edge.py relief.bin Route112 S`, `... LavaridgeTown S`, `... Route111 W 80 139 --period 1` and the same for 392 (Route 111 without
+the Mirage Tower - every fill of Route 111 is needed for both): the mountain between Routes 111 and 112, which was Lavaridge's red
+rock with steps and dark slits past the edges.
+
+**Sky Pillar's top** (331, and 438 once the floors are mended; "needs to be 3D" five times, "the stairs are too far up and you cant go
+around the top of them to go to rayquaza"): every rock is a mound of its own stones now (voxel_tree.c, MoundStone: a dome for the
+big one and one for each small one; cards (192,80) and (208,80), `add_rock_cards.py trees.rgba5551 --only-new`), on the tower's inner
+floors too. The 99 of them that stood as cards 2 px deep are out of signposts.bin (`drop_signposts.py signposts.bin signposts.bin
+331:X:Y ... 438:X:Y ...`, every record of the two layouts). The stairs come down in front of the wall (voxel_relief.c: recess 0,
+24 px out, the three floor rows before them drawn that much shorter).
