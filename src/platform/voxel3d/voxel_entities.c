@@ -15,6 +15,7 @@
 #include "field_player_avatar.h"
 #include "constants/field_effects.h"
 #include "constants/event_objects.h"
+#include "constants/maps.h"
 #include "event_data.h"
 #include "berry.h"
 #include "rotating_gate.h"
@@ -988,6 +989,16 @@ static bool DisguiseAsRock(void)
     if (sOn < 0)
         sOn = getenv("WJPC_ROCK_DISGUISE_CARD") == NULL;
     return sOn != 0;
+}
+
+/* Brennan 2026-12-18 (Change 13 review, Route 119's Ninja Boy shown as that boulder: "no it needs to be a ninja boy hidden
+ * behind the panel dont remove it"; what he had marked before was "ninja is going through the fake panel"): his painted
+ * rock panel stands there again and the boy is behind it - not drawn until it has flown off, so no part of him shows
+ * through it. Route 120's stays the mossy boulder he picked (Change 12 q5 A). WJPC_ROCK_DISGUISE_BOULDER=1: all of them. */
+static bool DisguiseIsBoulder(u8 mapNum, u8 mapGroup)
+{
+    return DisguiseAsRock() && ((mapGroup == MAP_GROUP(MAP_ROUTE120) && mapNum == MAP_NUM(MAP_ROUTE120))
+                             || getenv("WJPC_ROCK_DISGUISE_BOULDER") != NULL);
 }
 
 static const struct Sprite *StillRockDisguise(const struct ObjectEvent *obj)
@@ -2392,6 +2403,7 @@ bool8 CtrSprite_IsVoxelCloud(const struct Sprite *sprite);     /* sprite.c */
 typedef struct
 {
     bool drawn;
+    bool hidden;                 /* behind his rock panel (StillRockDisguise): placed, not drawn */
     float worldX, worldZ;    /* the tile, world */
     int screenX;             /* GBA screen: centre, */
     int top, base, feet;     /* top edge, bottom edge, feet (no y2) */
@@ -3045,10 +3057,15 @@ unsigned VoxelEntities_Emit(VoxelBuilder *builder, uint16_t *atlas, const VoxelC
             NoteDisguiseTree(worldX, worldZ);
             continue;
         }
+        card->hidden = false;
         if (StillRockDisguise(obj) != NULL)
         {
-            NoteDisguiseRock(worldX, worldZ);
-            continue;
+            if (DisguiseIsBoulder(obj->mapNum, obj->mapGroup))
+            {
+                NoteDisguiseRock(worldX, worldZ);
+                continue;
+            }
+            card->hidden = true; /* (behind his panel: only the panel is drawn, placed by him) */
         }
         /* Object coordinates are map-local; the mesh is in world space. */
         if (VoxelWorld_InstanceCount() > 0)
@@ -3149,8 +3166,8 @@ unsigned VoxelEntities_Emit(VoxelBuilder *builder, uint16_t *atlas, const VoxelC
         if (DisguiseAsTree() && sprite->callback == UpdateDisguiseFieldEffect && sprite->data[1] == FLDEFF_TREE_DISGUISE
          && DisguiseStateIsTree(sprite))
             continue;
-        if (DisguiseAsRock() && sprite->callback == UpdateDisguiseFieldEffect && sprite->data[1] == FLDEFF_MOUNTAIN_DISGUISE
-         && DisguiseStateIsTree(sprite))
+        if (sprite->callback == UpdateDisguiseFieldEffect && sprite->data[1] == FLDEFF_MOUNTAIN_DISGUISE
+         && DisguiseStateIsTree(sprite) && DisguiseIsBoulder((u8)sprite->data[3], (u8)sprite->data[4]))
             continue;
         cloud = CtrSprite_IsVoxelCloud(sprite);
         if (IsTemplate(sprite->template, FLDEFFOBJ_SHADOW_S, FLDEFFOBJ_SHADOW_XL)
@@ -3299,7 +3316,7 @@ unsigned VoxelEntities_Emit(VoxelBuilder *builder, uint16_t *atlas, const VoxelC
         float rise, dusk;
 
         InterpClose();
-        if (!card->drawn)
+        if (!card->drawn || card->hidden)
             continue;
         InterpOpen(0x10000u | i, (uint32_t)gObjectEvents[i].localId | (uint32_t)gObjectEvents[i].mapNum << 8
                                  | (uint32_t)gObjectEvents[i].mapGroup << 16 | (uint32_t)gObjectEvents[i].graphicsId << 24);
