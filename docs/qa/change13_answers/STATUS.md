@@ -1,0 +1,335 @@
+# Brennan's marks on the ten Change 13 review pages, one by one
+
+Made by `tools/qa/marks_list.py`; his words are quoted as he wrote them. 329 to do: **0 done, 0 a question for him, 329 open**. (98 more only say a fix is fine.)
+
+| id | his words | state | what was done |
+|---|---|---|---|
+| P1.q_verdanturf_west_woods | Give me both 1 & 2 to see which one’s best. | open |  |
+| P1.eg_flower_ledge#1 | Still black lines here | open |  |
+| P1.eg_hedges#1 | These spiked sloped walls need to be gone. | open |  |
+| P1.eg_hedges#2 | this looks doubled | open |  |
+| P1.fallarbor_doubled#1 | Floating patch of dirt ground here needs fixed | open |  |
+| P1.lilycove_beacon#1 | whats behind it needs removed | open |  |
+| P1.q_verdanturf_west_woods#1 | just doesnt look good, maybe lower the slope even with the ground, and remove the 2D trees on the ground beneath the trees | open |  |
+| P1.tree2d_fallarbor#1 | cut off tree | open |  |
+| P1.tree2d_fallarbor#2 | cut off tree | open |  |
+| P1.tree2d_fallarbor#3 | raised block of ground | open |  |
+| P1.tree2d_fallarbor#4 | cut off tree | open |  |
+| P1.tree2d_fallarbor#5 | raised block of ground and cut off trees | open |  |
+| P1.tree2d_fallarbor#6 | line  upright needs gone | open |  |
+| P1.tree2d_fallarbor#7 | shouldnt be raised | open |  |
+| P1.tree2d_fallarbor#8 | shouldnt be raised | open |  |
+| P1.treetop_sootopolis#1 | the color of the upright step needs to be the same color and texture of the surrounding, also needs to be slanted like the surrounding | open |  |
+| P1.wood_edge_line_littleroot#1 | tree line edge needs fixed | open |  |
+| P1.wood_edge_line_littleroot_e#1 | Line by tree still persists | open |  |
+| P1.eg_bush_rims | The bushes still have the 2D model on the floor. The 2D need to be removed | open |  |
+| P1.eg_west_steps_city | The after picture is black, but from looking at picture 5 box 1 it looked to be fixed. | open |  |
+| P1.slateport_bushes | These bushes still have the 2D model below them on the floor they need to be gone | open |  |
+| P2.q_r103_woods_level | (a) the trees level at the cliff top as in the test | open |  |
+| P2.q_r104_02_dock | the bridge needs to be hovering over the water, no water cells should be up with the bridge, try making the bridge hover and ramps on either end and make it look like a bridge with like rope and posts. | open |  |
+| P2.q_r112_hidden_trees | none, the 2D trees that are laying underneath the tree needs to be gone, also whatever you did in this area made spikes on the back of this mountain | open |  |
+| P2.q_drawn_trunk_rows#1 | there is a faint tree on the ground behind all the trees around here | open |  |
+| P2.q_drawn_trunk_rows#2 | there is a faint tree on the ground behind all the trees around here | open |  |
+| P2.q_drawn_trunk_rows#3 | there is a faint tree on the ground behind all the trees around here, look all over | open |  |
+| P2.q_drawn_trunk_rows#4 | shouldnt be here | open |  |
+| P2.q_drawn_trunk_rows#5 | shouldnt be here | open |  |
+| P2.q_drawn_trunk_rows#6 | all these spikes needs fixed. | open |  |
+| P2.q_drawn_trunk_rows#7 | black line appeared | open |  |
+| P2.q_drawn_trunk_rows#8 | black line appeared | open |  |
+| P2.q_drawn_trunk_rows#9 | black line appeared | open |  |
+| P2.q_r103_woods_level#1 | cut off tree | open |  |
+| P2.q_r103_woods_level#2 | idk what this is but needs to be gone | open |  |
+| P2.q_r103_woods_level#3 | trunks are cut off | open |  |
+| P2.q_r103_woods_level#4 | sea block up here shouldnt be here | open |  |
+| P2.q_r111_15_roof#1 | there is rock all the way up to where the roof is sholdnt be like this shouldnt be there, should be a tall building | open |  |
+| P2.q_r111_15_roof#2 | there is rock all the way up to where the roof is sholdnt be like this shouldnt be there, should be a tall building | open |  |
+| P2.r104_west_shore#1 | add one tree in this gap | open |  |
+| P2.r105_east_woods#1 | needs to be a rock wall like the left continuing over | open |  |
+| P2.r105_east_woods#2 | tree is too low and cut off | open |  |
+| P2.r110_pillar_trees#1 | part of a 2D tree still remains here | open |  |
+| P2.r110_pillar_trees#2 | part of a 2D tree still remains here | open |  |
+| P2.r110_pillar_trees#3 | part of a 2D tree still remains here | open |  |
+| P2.r111_ridge_end#1 | what is under the steps, should just be normal ground | open |  |
+| P2.r110_pillar_trees | there is still a strip of 2D trees on the ground floor underneath the trees, there shouldnt be any 2D trees in 3D toggled on. | open |  |
+| P2.r111_ridge_end | looks good, other than one fix | open |  |
+| P2.wood_edge_shadow_101 | line still persists | open |  |
+| P3.bush_mound_120_07 | eh revert to old keep the one before. | open |  |
+| P3.q_r113_belt_wall | use however you did route 115 norths mountain sloped stepped look | open |  |
+| P3.q_r116_wood_floor | you changed the woods heights they need to be the same tree heights so revert the tree heights like before, just add the games trunks under the trees like everywhere else, and everywhere should have no crown tree leaves on the ground, should only be ground floor beneath the trees they sit on. | open |  |
+| P3.q_r119_wood_band | the ground underneath trees need to be bare ground like before do not have the ground be leaves or tree pictures, the river going up looks good though | open |  |
+| P3.q_r120_belt_steps | NOO do not fill the ground with "drawn with the tree picture" it needs to be bare ground underneath all trees through the region, it should not be a stretched tree picture at all, revert the ground back to how it was before! | open |  |
+| P3.q_r120_pond_colour | disregard the color change keep same but fix the fixes needed in the boxes | open |  |
+| P3.q_wide_bush_120 | revert back the long bushes, i dont like them | open |  |
+| P3.r114_bridge_raised | this looks fine, try adding posts and ropes | open |  |
+| P3.r115_north_level | no this looks good, annotate a note for future help on the north rock, the slope and everything there looks perfect. | open |  |
+| P3.bush_mound_120_07#1 | i saw these trees raised they shouldnt have raised revert them back to how they were before | open |  |
+| P3.bush_mound_120_07#2 | brown line here | open |  |
+| P3.cuttree_116_01#1 | needs fixed, should be trees with its trunk all level ground | open |  |
+| P3.cuttree_116_02#1 | rock needs fixed | open |  |
+| P3.cuttree_116_02#2 | ground leaves should not be here | open |  |
+| P3.edge_trees_114#1 | this needs fixed | open |  |
+| P3.edge_trees_115#1 | trees need fixed | open |  |
+| P3.q_r113_belt_wall#1 | use however you did route 115 norths mountain sloped stepped look | open |  |
+| P3.q_r113_belt_wall#2 | needs to not be a triangle here | open |  |
+| P3.q_r114_wood#1 | continue the rock to the right from the left with same textures. | open |  |
+| P3.q_r114_wood#2 | gap here in the stairs | open |  |
+| P3.q_r114_wood#3 | this corner needs fixed | open |  |
+| P3.q_r118_ledge_heights#1 | needs fixed | open |  |
+| P3.q_r119_wood_band#1 | 2D tree laid here needs to be gone | open |  |
+| P3.q_r119_wood_band#2 | add tree line south to north on the empty ground spot | open |  |
+| P3.q_r119_wood_band#3 | remove the tree leaves from the ground floor revert back to how the ground looked before, add trees in the empty spaces along this ridge | open |  |
+| P3.q_r120_pond_colour#1 | revert back to before | open |  |
+| P3.q_r120_pond_colour#2 | the ground should not be crown tree leaves it should be bare ground. | open |  |
+| P3.q_r120_pond_colour#3 | fix this line should just be water | open |  |
+| P3.q_r121_03_tree#1 | shold be level ground witha stu,p under the tree | open |  |
+| P3.q_r121_03_tree#2 | remove the trees here, there is also 2D tree still on the ground, make this area rock | open |  |
+| P3.q_r121_03_tree#3 | this upright ground should be rock texture | open |  |
+| P3.q_wide_bush_120#1 | fix these spikes of rock | open |  |
+| P3.q_wide_bush_120#2 | fix these spikes of rock | open |  |
+| P3.q_wide_bush_120#3 | fix these spikes of rock | open |  |
+| P3.r117_01_treetop#1 | ground showing through | open |  |
+| P3.r118_dirt_edge#1 | this edge needs to come out to complete it together | open |  |
+| P3.r119_10_lines#1 | bridge is sloped and pulling away needs fixed | open |  |
+| P3.r119_water2#1 | whole bottom part of this upright wall should be rock, fill in the gap | open |  |
+| P3.r119_water2#2 | this should be upright rock fill in the gap | open |  |
+| P3.r119_water2#3 | water still is raised here this needs fixed | open |  |
+| P3.r119_water#1 | nope do not fill with tree pictures, make this section continue from right to left the rock wall | open |  |
+| P3.r119_water#2 | this needs to be a rock wall not see through. | open |  |
+| P3.r119_water#3 | top of the weather institute needs to be 3D | open |  |
+| P3.r119_water#4 | black line | open |  |
+| P3.r119_water#5 | still incorrect the water blocks here look raised, there should be no green spike to the left | open |  |
+| P3.r119_water#6 | fix shadow remove it | open |  |
+| P3.r119_water#7 | fix this | open |  |
+| P3.r120_bridge_rock#1 | fix this | open |  |
+| P3.r120_bridge_rock#2 | fix this | open |  |
+| P3.r120_corner#1 | not fixed, needs fixing | open |  |
+| P3.r120_water_shadow#1 | looks like the bridge is slivered sloped here | open |  |
+| P3.route114_spike#1 | remove spike/slanted wall | open |  |
+| P3.stairs_r114_10#1 | fix spot | open |  |
+| P3.tree2d_113_03#1 | continue the red sloped rock to the north with the ground level with the rest up top. | open |  |
+| P3.tree2d_113_04#1 | yellow trees dont need to be here overlapping | open |  |
+| P3.tree2d_114_01#1 | this needs to be gone and fixed | open |  |
+| P3.tree2d_117_00#1 | 2D tree still there | open |  |
+| P3.tree2d_120_04#1 | needs fixed | open |  |
+| P3.treetop_r115_07#1 | trees still cut off | open |  |
+| P3.wood_edge_line_120_06#1 | needs fixed | open |  |
+| P3.bush_mound_119_00 | revert back, remove the tall grass 2D picture out from underneath all of these | open |  |
+| P3.bush_mound_119_03 | revert back, remove the tall grass 2D picture out from underneath all of these | open |  |
+| P3.bush_mound_119_09 | revert back, remove the tall grass 2D picture out from underneath all of these | open |  |
+| P3.bush_mound_119_12 | revert back, remove the tall grass 2D picture out from underneath all of these | open |  |
+| P3.bush_mound_120_00 | revert back, remove the tall grass 2D picture out from underneath all of these | open |  |
+| P3.line_r120_13 | black line still there needs to be water | open |  |
+| P3.r119_02_rock_wall | not fixed | open |  |
+| P3.r119_bridge_rock | better on this side, needs fixed on otherside | open |  |
+| P3.r119_ninja_rock | wtf no it needs to be a ninja boy hidden behind the panel dont remove it what the hell | open |  |
+| P3.r119_water3 | revert the ground floor back to how it was before, should not be tree leaves on floor | open |  |
+| P3.r120_04_ground_lines | not fixed | open |  |
+| P3.r120_08_lake_corner | not fixed | open |  |
+| P3.route119_north | much better, needs trees added to left and right on the ridge of no trees | open |  |
+| P3.tree2d_117_01 | 2D tree still there | open |  |
+| P3.tree2d_120_04 | revert back and remove the 2D trees | open |  |
+| P3.woodsteep_119_05 | incorrect needs to be 3D trees not picture of trees filling in the space | open |  |
+| P3.woodsteep_119_06 | incorrect needs to be 3D trees not picture of trees filling in the space | open |  |
+| P3.woodsteep_119_07 | incorrect needs to be 3D trees not picture of trees filling in the space | open |  |
+| P3.woodsteep_119_08 | incorrect needs to be 3D trees not picture of trees filling in the space | open |  |
+| P3.woodsteep_119_10 | incorrect needs to be 3D trees not picture of trees filling in the space | open |  |
+| P3.woodsteep_119_11 | incorrect needs to be 3D trees not picture of trees filling in the space | open |  |
+| P3.woodsteep_120_10 | incorrect needs to be 3D trees not picture of trees filling in the space | open |  |
+| P4.bf_planters_07 | black picture cannot see | open |  |
+| P4.q_bf_palace | after picture is black so i cannot see, archway and surrounding walls need to be 3D | open |  |
+| P4.q_bf_tower_lobby | black picture cant see | open |  |
+| P4.q_mtpyre_ext03_heights | both boxes still need fixed in the before | open |  |
+| P4.q_southern_west | the upside down triangles need removed. | open |  |
+| P4.chimney_machine#1 | weird lines | open |  |
+| P4.chimney_machine#2 | fix coloration and weird rock | open |  |
+| P4.edge_trees_safari_ne05#1 | needs fixed | open |  |
+| P4.edge_trees_safari_se03#1 | needs fixed | open |  |
+| P4.edge_trees_safari_se03#2 | shouldnt bee seen through top of tree | open |  |
+| P4.edge_trees_safari_se03#3 | floating tree needs to be gone. | open |  |
+| P4.q_bf_palace#1 | (a box without words) | open |  |
+| P4.q_bf_palace#2 | (a box without words) | open |  |
+| P4.q_bf_palace#3 | (a box without words) | open |  |
+| P4.q_mtpyre_ext00_corner#1 | still need fixed | open |  |
+| P4.q_mtpyre_summit_ridges#1 | weird line | open |  |
+| P4.q_mtpyre_summit_ridges#2 | weird line | open |  |
+| P4.q_safari_north_treeline#1 | this all needs fixed, the forest should be the same height not lowered i the back and the front of the trees are cut off and have the wrong ground beneath them | open |  |
+| P4.safari_south_pen_heights#1 | this needs raised up | open |  |
+| P4.skypillar_top#1 | much better but the stairs are too far up and you cant go around the top of them to go to rayquaza | open |  |
+| P4.skypillar_top#2 | needs to be 3D | open |  |
+| P4.skypillar_top#3 | needs to be 3D | open |  |
+| P4.skypillar_top#4 | needs to be 3D | open |  |
+| P4.skypillar_top#5 | needs to be 3D | open |  |
+| P4.skypillar_top#6 | needs to be 3D | open |  |
+| P4.treetop_sz_sw#1 | needs fixed | open |  |
+| P4.treetop_sz_sw#2 | weird line | open |  |
+| P4.mtpyre_ext01_fragment | still not fixed | open |  |
+| P4.mtpyre_north_spike | weird background shouldnt be brown | open |  |
+| P4.safari_ne_strip | needs fixed, trees look weird there | open |  |
+| P4.safari_sw_cliff | still needs fixed | open |  |
+| P5.q_r125_rock_line#1 | blue line persists needs fixed. | open |  |
+| P5.r133_07_gap#1 | needs fixed | open |  |
+| P5.r133_rock_rim#1 | this one needs fixed on its height | open |  |
+| P5.r134_ridge#1 | this needs fixed its like cut off some of the corner of the rock like its missing | open |  |
+| P5.route124_seam | the after does not look good, looks to curved, the little section in the before needs fixed not the whole rock | open |  |
+| P7.artisan_ridge#1 | should not be stretched like this | open |  |
+| P7.artisan_ridge#2 | should not be stretched like this | open |  |
+| P7.artisan_ridge#3 | should not be stretched like this | open |  |
+| P7.cave_black_meteor1f#1 | stairs look horrible | open |  |
+| P7.magma_2f_slab#1 | revert back not correct | open |  |
+| P7.magma_3f2r_machines#1 | wall should not be angled here | open |  |
+| P7.magma_3f2r_machines#2 | wall should not be angled here | open |  |
+| P7.magma_3f2r_machines#3 | wall should not be angled here | open |  |
+| P7.q_magma_4f#1 | this needs fixed | open |  |
+| P7.q_magma_4f#2 | top of machine is gone | open |  |
+| P7.ship_deck_posts#1 | walls needs raised | open |  |
+| P7.ship_deck_posts#2 | walls needs raised | open |  |
+| P7.ship_deck_posts#3 | walls needs raised | open |  |
+| P7.ship_deck_posts#4 | pillar looks crooked | open |  |
+| P7.cave_black_meteor00 | stairs look horrible now | open |  |
+| P7.ship_desk_00 | nothing changed still needs fixed | open |  |
+| P7.ship_desk_01 | desks still needs fixed | open |  |
+| P7.stairs_artisan06 | make the stairs more prominent and not so smooth angled | open |  |
+| P7.stevens_cave_end | he looks a little to far to the right still | open |  |
+| P8.q_cave_cliffs | whatever changes yo made in the after is not good revert back to before. | open |  |
+| P8.q_vr_b1f_bridge | shouldnt be like this underneath the bridges they should be hovering over the ground not the ground sloped up into the bottom of it all stairs need fixed, needs to be reverted back to how they were actual stairs and not sloped, the ladders need to be back to how they were before | open |  |
+| P8.q_vr_b2f_falls | do the first option | open |  |
+| P8.nm_02_windows#1 | (a box without words) | open |  |
+| P8.nm_02_windows#2 | (a box without words) | open |  |
+| P8.nm_02_windows#3 | (a box without words) | open |  |
+| P8.nm_02_windows#4 | (a box without words) | open |  |
+| P8.nm_02_windows#5 | (a box without words) | open |  |
+| P8.nm_02_windows#6 | (a box without words) | open |  |
+| P8.nm_props_00#1 | needs fixed | open |  |
+| P8.nm_props_00#2 | needs fixed | open |  |
+| P8.nm_props_00#3 | needs fixed | open |  |
+| P8.nm_props_01#1 | need fixed | open |  |
+| P8.nm_props_01#2 | still cut off | open |  |
+| P8.nm_props_01#3 | needs fixed | open |  |
+| P8.nm_props_02#1 | wall and machine needs fixed | open |  |
+| P8.nm_props_02#2 | boxes not correct | open |  |
+| P8.nm_props_04#1 | should be 3D | open |  |
+| P8.nm_props_05#1 | revert the stairs back to before | open |  |
+| P8.q_cave_cliffs#1 | shouldnt be like this underneath the bridges they should be hovering over the ground not the ground sloped up into the bottom of it | open |  |
+| P8.q_cave_cliffs#2 | shouldnt be like this underneath the bridges they should be hovering over the ground not the ground sloped up into the bottom of it | open |  |
+| P8.q_nm_desks#1 | wall is laying down here | open |  |
+| P8.q_nm_desks#2 | they are morphed into the wall, needs to be 3D against the wall | open |  |
+| P8.q_nm_desks#3 | they are morphed into the wall, needs to be 3D against the wall | open |  |
+| P8.stairs_shoal_entrance#1 | needs to be 3D | open |  |
+| P8.cave_black_vrb1f | not right, the bridge texture should not be used to fill the black box | open |  |
+| P8.navel_rocks | the lower rocks needs to be same texture, the main rock formation does not look 3D, the background sky needs to be the nebula sky like sky pillar. stairs need to revert back | open |  |
+| P8.nm_02_windows | better but wall needs fixed | open |  |
+| P8.nm_wall_strip_05 | looks for the white lines in other spots in this area, there are more | open |  |
+| P8.shoal_stair_foot | fix this better | open |  |
+| P8.stairs_shoal_entrance | black box fixed, but stairs need to be not sloped but like the stairs before | open |  |
+| P8.stairs_shoal_inner04 | stairs need to be not sloped but like the stairs before | open |  |
+| P9.mays_mom | no this sprite is the ninja sprite it should only be mays mom in here noone else | open |  |
+| P9.q_aqua_rails | railing north to south should be a solid wall | open |  |
+| P9.q_bf_pc_balls | picture is black | open |  |
+| P9.q_dewford_h1_tatami | picture is black cant see | open |  |
+| P9.q_dewford_hall_line | picture is black | open |  |
+| P9.q_gamecorner_counter | lets try options a and c | open |  |
+| P9.q_mauville_gym_dark | it looks to just need to be made bigger to align with whats above it | open |  |
+| P9.q_mossdeep_gc_desk | notice board behind it on the wall | open |  |
+| P9.q_mtpyre_arch | the inside frame on the left corner needs fixed | open |  |
+| P9.q_palace_battle_room | all of this area should be 3D, the back wall looks flat upright | open |  |
+| P9.q_pc2f_line | picture is black | open |  |
+| P9.q_pike_pillar | this one pillar is different than the others it looks blocky | open |  |
+| P9.aqua_b2f03_wall#1 | top of the pillar is on the ground and the wall needs to be filled in the missing portion of wall | open |  |
+| P9.aqua_b2f_back_wall#1 | wall needs brought forward or filled in | open |  |
+| P9.aqua_b2f_machines#1 | needs realigned | open |  |
+| P9.aqua_b2f_machines#2 | tops arent lined and missing | open |  |
+| P9.aqua_doorways#1 | painted on back walls needs to be attached to the bottom 3D off of the wall | open |  |
+| P9.aqua_doorways#2 | painted on back walls needs to be attached to the bottom 3D off of the wall | open |  |
+| P9.aqua_doorways#3 | painted on back walls needs to be attached to the bottom 3D off of the wall | open |  |
+| P9.aqua_doorways#4 | fill this in | open |  |
+| P9.aqua_props_1f#1 | piece on wall needs removed | open |  |
+| P9.aqua_props_b1f00_more#1 | top portion looks ike its attached to the wall needs to be with the base and 3D | open |  |
+| P9.aqua_props_b1f00_more#2 | looks like it brought the floor beneath it up dont need that to happen | open |  |
+| P9.aqua_props_b1f00_more#3 | its cut off | open |  |
+| P9.aqua_props_b1f01#1 | not correct | open |  |
+| P9.aqua_props_b1f01_more#1 | needs to be aligned and seems to be attached to the wall | open |  |
+| P9.aqua_props_b1f01_more#2 | looks doubled and cut off | open |  |
+| P9.aqua_props_b1f02#1 | needs fixed | open |  |
+| P9.aqua_props_b1f02#2 | top part is still flat | open |  |
+| P9.aqua_props_b1f_more#1 | not 3D | open |  |
+| P9.aqua_props_b1f_more#2 | half cut off | open |  |
+| P9.aqua_props_b1f_more#3 | tops need to not lay down they need to be upright and 3D | open |  |
+| P9.aqua_props_b2f#1 | needs realigned | open |  |
+| P9.aqua_props_b2f#2 | tops are left on floor add to top of machine | open |  |
+| P9.aqua_props_b2f#3 | tops are left on floor add to top of machine | open |  |
+| P9.aqua_props_b2f#4 | tops are left on floor add to top of machine | open |  |
+| P9.aqua_props_b2f#5 | needs realigned | open |  |
+| P9.aqua_props_b2f#6 | needs realigned | open |  |
+| P9.aqua_props_b2f#7 | needs realigned | open |  |
+| P9.aqua_props_b2f#8 | wall filled in here | open |  |
+| P9.aqua_props_b2f#9 | wall filled in here | open |  |
+| P9.cable_benches#1 | portion looks extra | open |  |
+| P9.factory_counter#1 | needs to be 3D | open |  |
+| P9.factory_counter#2 | not fixed height is too high | open |  |
+| P9.fanclub_partition_ends#1 | fix this line | open |  |
+| P9.fanclub_partition_ends#2 | fix this line | open |  |
+| P9.faraway_3d#1 | needs to be 3D | open |  |
+| P9.faraway_3d#2 | needs fixed here | open |  |
+| P9.faraway_3d#3 | sign needs to be 3D | open |  |
+| P9.motel_steps#1 | weird green lines | open |  |
+| P9.motel_steps#2 | weird green lines | open |  |
+| P9.motel_steps#3 | weird green lines | open |  |
+| P9.mtpyre_5f_pillar#1 | wall needs realigned | open |  |
+| P9.palace_terminals#1 | desk is cut off fill it back in | open |  |
+| P9.palace_terminals#2 | left foot of desk is missing | open |  |
+| P9.q_aqua_unclear#1 | needs realigned | open |  |
+| P9.q_aqua_unclear#2 | needs realigned | open |  |
+| P9.q_aqua_unclear#3 | needs realigned | open |  |
+| P9.q_backwall#1 | shelving and cabinet needs to be 3D | open |  |
+| P9.q_backwall#2 | shelving and cabinet needs to be 3D | open |  |
+| P9.q_backwall#3 | weird green lines | open |  |
+| P9.q_lavaridge_pc_nook#1 | this whole sections needs fixed | open |  |
+| P9.q_mauville_gym_dark#1 | needs to be realigned together | open |  |
+| P9.aqua_b1f_generator | still needs fixed | open |  |
+| P9.aqua_tanks | tops still need fixed they arent 3D and laid back to much and cut off on the tops of the cylinder | open |  |
+| P9.bf_arena_corr | not correct | open |  |
+| P9.bf_mart_corners | black screen | open |  |
+| P9.bf_partner_bench | black screen | open |  |
+| P9.exchange_corner | black screen | open |  |
+| P9.ferry_terminal_3d | black screen | open |  |
+| P9.island_harbor_room | black screen | open |  |
+| P9.mtpyre_5f_pillar | fill in the empty space | open |  |
+| P9.mtpyre_6f_pillar | fill in the empty space | open |  |
+| P9.pc2f_black_spot | black screen | open |  |
+| P9.sofa_model | black screen | open |  |
+| P10.q_trickhouse1_walls | looks like the tops of all the walls in this area are not lined up properly and show onto the floor above it | open |  |
+| P10.q_trickhouse8_door | looks like the door is laying flat it needs to be upright | open |  |
+| P10.devon_2f_doors#1 | looks like the wall that connects to the corner is a black void, its not all the way upwards | open |  |
+| P10.devon_2f_doors#2 | looks like the wall that connects to the corner is a black void, its not all the way upwards | open |  |
+| P10.devon_2f_doors#3 | the stairs need to look like theyre going upwards | open |  |
+| P10.devon_2f_doors#4 | all computers and desks need to be 3D | open |  |
+| P10.devon_3f_door#1 | small sliver still here | open |  |
+| P10.flower_shop_counter#1 | square this out | open |  |
+| P10.flower_shop_counter#2 | square this out | open |  |
+| P10.flower_shop_counter#3 | need to be 3D | open |  |
+| P10.flower_shop_counter#4 | lady needs to be on top of chair not inside it | open |  |
+| P10.house_wall_shadow_floor#1 | floor shadow needs fixed | open |  |
+| P10.house_wall_shadow_floor#2 | floor shadow needs fixed | open |  |
+| P10.q_devon_counter#1 | weird top part of the display still on both of these needs fixed | open |  |
+| P10.q_devon_counter#2 | stairs need to be going up into the entrance like its going up then dark at top of stairs | open |  |
+| P10.q_museum_wall_case#1 | backs of display is stil on the ground | open |  |
+| P10.q_museum_wall_case#2 | pillar needs to be a cylinder and not wider on the bottom | open |  |
+| P10.q_museum_wall_case#3 | desk looks to raised in some spots | open |  |
+| P10.q_rustboro_house1_hiker#1 | needs to be 3D | open |  |
+| P10.q_rustboro_house1_hiker#2 | trim needs to continue here | open |  |
+| P10.q_rustboro_house1_hiker#3 | chairs need to be 3D | open |  |
+| P10.q_rustboro_table_line#1 | looks see through line needs to be a brown line like the rest of the table | open |  |
+| P10.q_rustboro_table_line#2 | chairs need to be 3D | open |  |
+| P10.q_trainer_hill_wall#1 | whole top of the wall is not aligned correctly | open |  |
+| P10.q_trainer_hill_wall#2 | pc bottom is on the floor | open |  |
+| P10.q_trainer_hill_wall#3 | door needs to be 3D | open |  |
+| P10.q_trainer_hill_wall#4 | top of desk is on the floor | open |  |
+| P10.q_trickhouse1_walls#1 | green line here | open |  |
+| P10.q_trickhouse8_door#1 | weird line here | open |  |
+| P10.rustboro_house2_furniture#1 | shouldnt have window here | open |  |
+| P10.tidal_bins#1 | fix model for trashcans looks deformed and partly still attached to the ground | open |  |
+| P10.tidal_bins#2 | fix model for trashcans looks deformed and partly still attached to the ground | open |  |
+| P10.tidal_bins#3 | need to be 3D | open |  |
+| P10.oceanic_museum_1f | still needs fixed | open |  |
+| P10.safari_entrance_chairs | revert back | open |  |
+| P10.slateport_fanclub_plants | couches need to be 3D, back wall pillars need to be 3D | open |  |

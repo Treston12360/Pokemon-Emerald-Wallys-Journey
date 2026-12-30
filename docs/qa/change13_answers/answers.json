@@ -1,0 +1,2120 @@
+{
+ "part1": {
+  "answers": {
+   "q_verdanturf_west_woods": "Give me both 1 & 2 to see which one’s best.",
+   "slateport_sign": "Height is good"
+  },
+  "marks": {
+   "eg_flower_ledge_a.jpg": [
+    [
+     0.2794,
+     0.6837,
+     0.0712,
+     0.1266,
+     "Still black lines here"
+    ]
+   ],
+   "eg_hedges_a.jpg": [
+    [
+     0.2295,
+     0.8423,
+     0.1514,
+     0.1577,
+     "These spiked sloped walls need to be gone."
+    ],
+    [
+     0.3836,
+     0.9305,
+     0.3084,
+     0.0336,
+     "this looks doubled"
+    ]
+   ],
+   "fallarbor_doubled_a.jpg": [
+    [
+     0.827,
+     0.1436,
+     0.1189,
+     0.0999,
+     "Floating patch of dirt ground here needs fixed"
+    ]
+   ],
+   "lilycove_beacon_a.jpg": [
+    [
+     0.4038,
+     0.5202,
+     0.0352,
+     0.0406,
+     "whats behind it needs removed"
+    ]
+   ],
+   "q_verdanturf_west_woods_a.jpg": [
+    [
+     0.0106,
+     0.2744,
+     0.251,
+     0.1866,
+     "just doesnt look good, maybe lower the slope even with the ground, and remove the 2D trees on the ground beneath the trees"
+    ]
+   ],
+   "tree2d_fallarbor_a.jpg": [
+    [
+     0.0387,
+     0.1701,
+     0.1474,
+     0.0661,
+     "cut off tree"
+    ],
+    [
+     0.3269,
+     0.1979,
+     0.0293,
+     0.0394,
+     "cut off tree"
+    ],
+    [
+     0.3536,
+     0.1794,
+     0.0378,
+     0.0371,
+     "raised block of ground"
+    ],
+    [
+     0.5871,
+     0.1666,
+     0.0711,
+     0.0591,
+     "cut off tree"
+    ],
+    [
+     0.857,
+     0.1712,
+     0.0782,
+     0.058,
+     "raised block of ground and cut off trees"
+    ],
+    [
+     0.8127,
+     0.8285,
+     0.0212,
+     0.0696,
+     "line  upright needs gone"
+    ],
+    [
+     0.3859,
+     0.3532,
+     0.0359,
+     0.0498,
+     "shouldnt be raised"
+    ],
+    [
+     0.485,
+     0.3521,
+     0.0411,
+     0.0475,
+     "shouldnt be raised"
+    ]
+   ],
+   "treetop_sootopolis_a.jpg": [
+    [
+     0,
+     0.0008,
+     0.1645,
+     0.393,
+     "the color of the upright step needs to be the same color and texture of the surrounding, also needs to be slanted like the surrounding"
+    ]
+   ],
+   "wood_edge_line_littleroot_a.jpg": [
+    [
+     0.7051,
+     0.3498,
+     0.1076,
+     0.415,
+     "tree line edge needs fixed"
+    ]
+   ],
+   "wood_edge_line_littleroot_e_a.jpg": [
+    [
+     0.6831,
+     0.3805,
+     0.1428,
+     0.3956,
+     "Line by tree still persists"
+    ]
+   ]
+  },
+  "notes": {
+   "n_bank_slateport": "Looks good",
+   "n_curbs_slateport_01": "Looks good",
+   "n_eg_bush_rims": "The bushes still have the 2D model on the floor. The 2D need to be removed",
+   "n_eg_trunk_tree": "Looks good",
+   "n_eg_west_steps_city": "The after picture is black, but from looking at picture 5 box 1 it looked to be fixed.",
+   "n_evergrande_cliff": "looks good",
+   "n_slateport_bushes": "These bushes still have the 2D model below them on the floor they need to be gone",
+   "n_stumps_oldale": "Looks good",
+   "n_tree2d_fallarbor": "Looks good",
+   "n_treetop_sootopolis": "Looks good"
+  }
+ },
+ "part2": {
+  "answers": {
+   "q_belt_slopes": "the after picture looks fine keep it that way.",
+   "q_r103_woods_level": "(a) the trees level at the cliff top as in the test",
+   "q_r104_02_dock": "the bridge needs to be hovering over the water, no water cells should be up with the bridge, try making the bridge hover and ramps on either end and make it look like a bridge with like rope and posts.",
+   "q_r112_hidden_trees": "none, the 2D trees that are laying underneath the tree needs to be gone, also whatever you did in this area made spikes on the back of this mountain"
+  },
+  "marks": {
+   "q_drawn_trunk_rows_a.jpg": [
+    [
+     0.1808,
+     0.7546,
+     0.0448,
+     0.1006,
+     "there is a faint tree on the ground behind all the trees around here"
+    ],
+    [
+     0.3588,
+     0.692,
+     0.0298,
+     0.0588,
+     "there is a faint tree on the ground behind all the trees around here"
+    ],
+    [
+     0.3927,
+     0.7581,
+     0.0279,
+     0.0542,
+     "there is a faint tree on the ground behind all the trees around here, look all over"
+    ],
+    [
+     0.6762,
+     0.7175,
+     0.0667,
+     0.0206,
+     "shouldnt be here"
+    ],
+    [
+     0.8099,
+     0.8033,
+     0.0738,
+     0.0264,
+     "shouldnt be here"
+    ],
+    [
+     0,
+     0.3535,
+     0.2967,
+     0.3069,
+     "all these spikes needs fixed."
+    ],
+    [
+     0.4164,
+     0.6399,
+     0.0517,
+     0.0275,
+     "black line appeared"
+    ],
+    [
+     0.4562,
+     0.6746,
+     0.051,
+     0.038,
+     "black line appeared"
+    ],
+    [
+     0.5951,
+     0.6352,
+     0.0549,
+     0.0287,
+     "black line appeared"
+    ]
+   ],
+   "q_r103_woods_level_a.jpg": [
+    [
+     0.1976,
+     0.2295,
+     0.0275,
+     0.0611,
+     "cut off tree"
+    ],
+    [
+     0.3822,
+     0.2353,
+     0.0458,
+     0.0519,
+     "idk what this is but needs to be gone"
+    ],
+    [
+     0.4167,
+     0.255,
+     0.3021,
+     0.0322,
+     "trunks are cut off"
+    ],
+    [
+     0.7923,
+     0.2712,
+     0.0536,
+     0.031,
+     "sea block up here shouldnt be here"
+    ]
+   ],
+   "q_r111_15_roof_a.jpg": [
+    [
+     0.6782,
+     0.5425,
+     0.0667,
+     0.0217,
+     "there is rock all the way up to where the roof is sholdnt be like this shouldnt be there, should be a tall building"
+    ],
+    [
+     0.7858,
+     0.5471,
+     0.0654,
+     0.0217,
+     "there is rock all the way up to where the roof is sholdnt be like this shouldnt be there, should be a tall building"
+    ]
+   ],
+   "r104_west_shore_a.jpg": [
+    [
+     0.1624,
+     0.0058,
+     0.0256,
+     0.0681,
+     "add one tree in this gap"
+    ]
+   ],
+   "r105_east_woods_a.jpg": [
+    [
+     0.9175,
+     0.5181,
+     0.0825,
+     0.0542,
+     "needs to be a rock wall like the left continuing over"
+    ],
+    [
+     0.9605,
+     0.3906,
+     0.0395,
+     0.1388,
+     "tree is too low and cut off"
+    ]
+   ],
+   "r110_pillar_trees_a.jpg": [
+    [
+     0.7793,
+     0.6978,
+     0.0223,
+     0.0588,
+     "part of a 2D tree still remains here"
+    ],
+    [
+     0.8251,
+     0.9514,
+     0.0344,
+     0.0432,
+     "part of a 2D tree still remains here"
+    ],
+    [
+     0.8003,
+     0.774,
+     0.0409,
+     0.1394,
+     "part of a 2D tree still remains here"
+    ]
+   ],
+   "r111_ridge_end_a.jpg": [
+    [
+     0.3913,
+     0.8392,
+     0.0341,
+     0.1365,
+     "what is under the steps, should just be normal ground"
+    ]
+   ]
+  },
+  "notes": {
+   "n_r106_edge": "looks good",
+   "n_r110_pillar_trees": "there is still a strip of 2D trees on the ground floor underneath the trees, there shouldnt be any 2D trees in 3D toggled on.",
+   "n_r111_fence_corner": "looks good",
+   "n_r111_ridge_end": "looks good, other than one fix",
+   "n_r111_seam_square": "looks good",
+   "n_tree2d_106_03": "looks good",
+   "n_tree2d_106_04": "looks good",
+   "n_wood_edge_shadow_101": "line still persists"
+  }
+ },
+ "part3": {
+  "answers": {
+   "bush_mound_120_07": "eh revert to old keep the one before.",
+   "q_r113_belt_wall": "use however you did route 115 norths mountain sloped stepped look",
+   "q_r116_wood_floor": "you changed the woods heights they need to be the same tree heights so revert the tree heights like before, just add the games trunks under the trees like everywhere else, and everywhere should have no crown tree leaves on the ground, should only be ground floor beneath the trees they sit on.",
+   "q_r118_ledge_heights": "this is fine, keep same",
+   "q_r118_sand_edge": "it looks fine",
+   "q_r118_west_bank": "keep the same",
+   "q_r119_wood_band": "the ground underneath trees need to be bare ground like before do not have the ground be leaves or tree pictures, the river going up looks good though",
+   "q_r120_belt_steps": "NOO do not fill the ground with \"drawn with the tree picture\" it needs to be bare ground underneath all trees through the region, it should not be a stretched tree picture at all, revert the ground back to how it was before!",
+   "q_r120_pond_colour": "disregard the color change keep same but fix the fixes needed in the boxes",
+   "q_wide_bush_120": "revert back the long bushes, i dont like them",
+   "r114_bridge_raised": "this looks fine, try adding posts and ropes",
+   "r115_north_level": "no this looks good, annotate a note for future help on the north rock, the slope and everything there looks perfect."
+  },
+  "marks": {
+   "bush_mound_120_07_a.jpg": [
+    [
+     0.0693,
+     0.2234,
+     0.1787,
+     0.0974,
+     "i saw these trees raised they shouldnt have raised revert them back to how they were before"
+    ],
+    [
+     0.4012,
+     0.8621,
+     0.0743,
+     0.029,
+     "brown line here"
+    ]
+   ],
+   "cuttree_116_01_a.jpg": [
+    [
+     0.2747,
+     0.2037,
+     0.1643,
+     0.0777,
+     "needs fixed, should be trees with its trunk all level ground"
+    ]
+   ],
+   "cuttree_116_02_a.jpg": [
+    [
+     0.8309,
+     0.2756,
+     0.1154,
+     0.1878,
+     "rock needs fixed"
+    ],
+    [
+     0.9685,
+     0.5619,
+     0.0315,
+     0.0823,
+     "ground leaves should not be here"
+    ]
+   ],
+   "edge_trees_114_a.jpg": [
+    [
+     0,
+     0.4819,
+     0.0882,
+     0.3768,
+     "this needs fixed"
+    ]
+   ],
+   "edge_trees_115_a.jpg": [
+    [
+     0.8564,
+     0.2524,
+     0.1436,
+     0.0846,
+     "trees need fixed"
+    ]
+   ],
+   "q_r113_belt_wall_a.jpg": [
+    [
+     0.7377,
+     0.0008,
+     0.2623,
+     0.1913,
+     "use however you did route 115 norths mountain sloped stepped look"
+    ],
+    [
+     0.8662,
+     0.2049,
+     0.0489,
+     0.0927,
+     "needs to not be a triangle here"
+    ]
+   ],
+   "q_r114_wood_a.jpg": [
+    [
+     0.2904,
+     0.8158,
+     0.7096,
+     0.1842,
+     "continue the rock to the right from the left with same textures."
+    ],
+    [
+     0.737,
+     0.4738,
+     0.0189,
+     0.0394,
+     "gap here in the stairs"
+    ],
+    [
+     0.8961,
+     0.5086,
+     0.0841,
+     0.0962,
+     "this corner needs fixed"
+    ]
+   ],
+   "q_r118_ledge_heights_a.jpg": [
+    [
+     0.3497,
+     0.4587,
+     0.0163,
+     0.0452,
+     "needs fixed"
+    ]
+   ],
+   "q_r119_wood_band_a.jpg": [
+    [
+     0.0921,
+     0.7624,
+     0.133,
+     0.0719,
+     "2D tree laid here needs to be gone"
+    ],
+    [
+     0.2604,
+     0,
+     0.0932,
+     0.3428,
+     "add tree line south to north on the empty ground spot"
+    ],
+    [
+     0.3719,
+     0.0032,
+     0.0711,
+     0.2782,
+     "remove the tree leaves from the ground floor revert back to how the ground looked before, add trees in the empty spaces along this ridge"
+    ]
+   ],
+   "q_r120_pond_colour_a.jpg": [
+    [
+     0.0713,
+     0.0692,
+     0.0939,
+     0.0846,
+     "revert back to before"
+    ],
+    [
+     0,
+     0.7474,
+     0.0954,
+     0.2353,
+     "the ground should not be crown tree leaves it should be bare ground."
+    ],
+    [
+     0.7892,
+     0.7613,
+     0.1728,
+     0.0359,
+     "fix this line should just be water"
+    ]
+   ],
+   "q_r121_03_tree_a.jpg": [
+    [
+     0.2336,
+     0.184,
+     0.073,
+     0.0464,
+     "shold be level ground witha stu,p under the tree"
+    ],
+    [
+     0.0009,
+     0.8158,
+     0.0417,
+     0.16,
+     "remove the trees here, there is also 2D tree still on the ground, make this area rock"
+    ],
+    [
+     0.0341,
+     0.8146,
+     0.0417,
+     0.0846,
+     "this upright ground should be rock texture"
+    ]
+   ],
+   "q_wide_bush_120_a.jpg": [
+    [
+     0.3321,
+     0.4495,
+     0.0815,
+     0.0313,
+     "fix these spikes of rock"
+    ],
+    [
+     0.4567,
+     0.5202,
+     0.03,
+     0.0197,
+     "fix these spikes of rock"
+    ],
+    [
+     0.1274,
+     0.4889,
+     0.0274,
+     0.0151,
+     "fix these spikes of rock"
+    ]
+   ],
+   "r117_01_treetop_a.jpg": [
+    [
+     0.7683,
+     0.2362,
+     0.0209,
+     0.0197,
+     "ground showing through"
+    ]
+   ],
+   "r118_dirt_edge_a.jpg": [
+    [
+     0.2434,
+     0.7729,
+     0.0587,
+     0.0927,
+     "this edge needs to come out to complete it together"
+    ]
+   ],
+   "r119_10_lines_a.jpg": [
+    [
+     0.3628,
+     0.81,
+     0.6372,
+     0.022,
+     "bridge is sloped and pulling away needs fixed"
+    ]
+   ],
+   "r119_water2_a.jpg": [
+    [
+     0.1261,
+     0.6848,
+     0.3032,
+     0.0348,
+     "whole bottom part of this upright wall should be rock, fill in the gap"
+    ],
+    [
+     0.4038,
+     0.7207,
+     0.0306,
+     0.0383,
+     "this should be upright rock fill in the gap"
+    ],
+    [
+     0.5401,
+     0.9236,
+     0.1441,
+     0.051,
+     "water still is raised here this needs fixed"
+    ]
+   ],
+   "r119_water_a.jpg": [
+    [
+     0,
+     0.2165,
+     0.1508,
+     0.1194,
+     "nope do not fill with tree pictures, make this section continue from right to left the rock wall"
+    ],
+    [
+     0.3927,
+     0.2698,
+     0.0333,
+     0.0754,
+     "this needs to be a rock wall not see through."
+    ],
+    [
+     0.1391,
+     0.2628,
+     0.251,
+     0.0904,
+     "top of the weather institute needs to be 3D"
+    ],
+    [
+     0.2076,
+     0.5758,
+     0.0352,
+     0.0278,
+     "black line"
+    ],
+    [
+     0.4847,
+     0.839,
+     0.1187,
+     0.0522,
+     "still incorrect the water blocks here look raised, there should be no green spike to the left"
+    ],
+    [
+     0.7348,
+     0.9468,
+     0.031,
+     0.0383,
+     "fix shadow remove it"
+    ],
+    [
+     0.3716,
+     0.1086,
+     0.0196,
+     0.0162,
+     "fix this"
+    ]
+   ],
+   "r120_bridge_rock_a.jpg": [
+    [
+     0.5629,
+     0.4553,
+     0.0835,
+     0.0243,
+     "fix this"
+    ],
+    [
+     0.694,
+     0.5109,
+     0.0535,
+     0.0278,
+     "fix this"
+    ]
+   ],
+   "r120_corner_a.jpg": [
+    [
+     0.7938,
+     0.7671,
+     0.1604,
+     0.0325,
+     "not fixed, needs fixing"
+    ]
+   ],
+   "r120_water_shadow_a.jpg": [
+    [
+     0.3608,
+     0.7752,
+     0.4382,
+     0.0174,
+     "looks like the bridge is slivered sloped here"
+    ]
+   ],
+   "route114_spike_a.jpg": [
+    [
+     0.1371,
+     0.89,
+     0.0978,
+     0.0765,
+     "remove spike/slanted wall"
+    ]
+   ],
+   "stairs_r114_10_a.jpg": [
+    [
+     0.7331,
+     0.468,
+     0.0222,
+     0.0475,
+     "fix spot"
+    ]
+   ],
+   "tree2d_113_03_a.jpg": [
+    [
+     0.4182,
+     0,
+     0.075,
+     0.2269,
+     "continue the red sloped rock to the north with the ground level with the rest up top."
+    ]
+   ],
+   "tree2d_113_04_a.jpg": [
+    [
+     0.8303,
+     0.7184,
+     0.0861,
+     0.2816,
+     "yellow trees dont need to be here overlapping"
+    ]
+   ],
+   "tree2d_114_01_a.jpg": [
+    [
+     0.3875,
+     0.2489,
+     0.1063,
+     0.0487,
+     "this needs to be gone and fixed"
+    ]
+   ],
+   "tree2d_117_00_a.jpg": [
+    [
+     0.8909,
+     0.3092,
+     0.0235,
+     0.0417,
+     "2D tree still there"
+    ]
+   ],
+   "tree2d_120_04_b.jpg": [
+    [
+     0.1958,
+     0.9155,
+     0.0959,
+     0.0232,
+     "needs fixed"
+    ]
+   ],
+   "treetop_r115_07_a.jpg": [
+    [
+     0.9301,
+     0.6187,
+     0.0699,
+     0.0788,
+     "trees still cut off"
+    ]
+   ],
+   "wood_edge_line_120_06_a.jpg": [
+    [
+     0.2858,
+     0.5422,
+     0.0998,
+     0.0348,
+     "needs fixed"
+    ]
+   ]
+  },
+  "notes": {
+   "n_auto_Route115_00": "better",
+   "n_auto_Route123_04": "looks fine",
+   "n_bank_r117_02": "edge looks good",
+   "n_bank_r117_03": "edge looks good",
+   "n_bush_mound_119_00": "revert back, remove the tall grass 2D picture out from underneath all of these",
+   "n_bush_mound_119_03": "revert back, remove the tall grass 2D picture out from underneath all of these",
+   "n_bush_mound_119_09": "revert back, remove the tall grass 2D picture out from underneath all of these",
+   "n_bush_mound_119_12": "revert back, remove the tall grass 2D picture out from underneath all of these",
+   "n_bush_mound_120_00": "revert back, remove the tall grass 2D picture out from underneath all of these",
+   "n_line_r117_01": "fixed",
+   "n_line_r120_13": "black line still there needs to be water",
+   "n_r113_wood_halves": "better",
+   "n_r114_wood_lines": "better",
+   "n_r116_mart_roof": "fine",
+   "n_r116_steps": "fine",
+   "n_r118_dirt_block": "looks fine",
+   "n_r118_north_bank": "this is fine",
+   "n_r118_tree_block": "fixed",
+   "n_r119_02_rock_wall": "not fixed",
+   "n_r119_bridge_rock": "better on this side, needs fixed on otherside",
+   "n_r119_bridge_water": "looks better",
+   "n_r119_ninja_rock": "wtf no it needs to be a ninja boy hidden behind the panel dont remove it what the hell",
+   "n_r119_water3": "revert the ground floor back to how it was before, should not be tree leaves on floor",
+   "n_r120_04_ground_lines": "not fixed",
+   "n_r120_08_lake_corner": "not fixed",
+   "n_r121_curb_corner": "looks fine",
+   "n_route119_north": "much better, needs trees added to left and right on the ridge of no trees",
+   "n_route119_river": "much better",
+   "n_stairs_r114_08": "looks fine",
+   "n_tree2d_113_05": "good",
+   "n_tree2d_117_01": "2D tree still there",
+   "n_tree2d_120_04": "revert back and remove the 2D trees",
+   "n_wi_exterior_e3ds": "corner looks fine",
+   "n_woodsteep_119_05": "incorrect needs to be 3D trees not picture of trees filling in the space",
+   "n_woodsteep_119_06": "incorrect needs to be 3D trees not picture of trees filling in the space",
+   "n_woodsteep_119_07": "incorrect needs to be 3D trees not picture of trees filling in the space",
+   "n_woodsteep_119_08": "incorrect needs to be 3D trees not picture of trees filling in the space",
+   "n_woodsteep_119_10": "incorrect needs to be 3D trees not picture of trees filling in the space",
+   "n_woodsteep_119_11": "incorrect needs to be 3D trees not picture of trees filling in the space",
+   "n_woodsteep_120_10": "incorrect needs to be 3D trees not picture of trees filling in the space"
+  }
+ },
+ "part4": {
+  "answers": {
+   "bf_planters_07": "black picture cannot see",
+   "q_bf_palace": "after picture is black so i cannot see, archway and surrounding walls need to be 3D",
+   "q_bf_tower_lobby": "black picture cant see",
+   "q_mtpyre_ext03_heights": "both boxes still need fixed in the before",
+   "q_southern_west": "the upside down triangles need removed."
+  },
+  "marks": {
+   "chimney_machine_a.jpg": [
+    [
+     0.0465,
+     0.6187,
+     0.1024,
+     0.0638,
+     "weird lines"
+    ],
+    [
+     0.1202,
+     0.4425,
+     0.0561,
+     0.0359,
+     "fix coloration and weird rock"
+    ]
+   ],
+   "edge_trees_safari_ne05_a.jpg": [
+    [
+     0.8446,
+     0,
+     0.1554,
+     0.2083,
+     "needs fixed"
+    ]
+   ],
+   "edge_trees_safari_se03_a.jpg": [
+    [
+     0.9288,
+     0.6129,
+     0.0489,
+     0.0951,
+     "needs fixed"
+    ],
+    [
+     0.949,
+     0.4008,
+     0.0385,
+     0.0707,
+     "shouldnt bee seen through top of tree"
+    ],
+    [
+     0.829,
+     0.1144,
+     0.171,
+     0.0893,
+     "floating tree needs to be gone."
+    ]
+   ],
+   "q_bf_palace_b.jpg": [
+    [
+     0,
+     0.49,
+     0.1528,
+     0.2156,
+     ""
+    ],
+    [
+     0,
+     0.359,
+     0.2428,
+     0.0638,
+     ""
+    ],
+    [
+     0.2232,
+     0.2037,
+     0.0417,
+     0.153,
+     ""
+    ]
+   ],
+   "q_mtpyre_ext00_corner_a.jpg": [
+    [
+     0.1319,
+     0.2767,
+     0.2021,
+     0.3339,
+     "still need fixed"
+    ]
+   ],
+   "q_mtpyre_summit_ridges_a.jpg": [
+    [
+     0.4038,
+     0.388,
+     0.4141,
+     0.0417,
+     "weird line"
+    ],
+    [
+     0.8009,
+     0.4332,
+     0.0522,
+     0.1275,
+     "weird line"
+    ]
+   ],
+   "q_safari_north_treeline_a.jpg": [
+    [
+     0.0015,
+     0.0008,
+     0.9985,
+     0.2921,
+     "this all needs fixed, the forest should be the same height not lowered i the back and the front of the trees are cut off and have the wrong ground beneath them"
+    ]
+   ],
+   "safari_south_pen_heights_a.jpg": [
+    [
+     0.664,
+     0.1411,
+     0.0287,
+     0.0301,
+     "this needs raised up"
+    ]
+   ],
+   "skypillar_top_a.jpg": [
+    [
+     0.3882,
+     0.6407,
+     0.1193,
+     0.1878,
+     "much better but the stairs are too far up and you cant go around the top of them to go to rayquaza"
+    ],
+    [
+     0.1391,
+     0.6883,
+     0.2295,
+     0.0649,
+     "needs to be 3D"
+    ],
+    [
+     0.0908,
+     0.8981,
+     0.2471,
+     0.0568,
+     "needs to be 3D"
+    ],
+    [
+     0.6901,
+     0.8876,
+     0.2341,
+     0.0707,
+     "needs to be 3D"
+    ],
+    [
+     0.6784,
+     0.6975,
+     0.236,
+     0.0452,
+     "needs to be 3D"
+    ],
+    [
+     0.4312,
+     0.4054,
+     0.1836,
+     0.0417,
+     "needs to be 3D"
+    ]
+   ],
+   "treetop_sz_sw_a.jpg": [
+    [
+     0.008,
+     0.3521,
+     0.0626,
+     0.1136,
+     "needs fixed"
+    ],
+    [
+     0,
+     0.2825,
+     0.0511,
+     0.0255,
+     "weird line"
+    ]
+   ]
+  },
+  "notes": {
+   "n_chimney_corner": "looks fine",
+   "n_mtpyre_ext01_fragment": "still not fixed",
+   "n_mtpyre_north_spike": "weird background shouldnt be brown",
+   "n_mtpyre_summit_shelf": "fixed",
+   "n_safari_ne_strip": "needs fixed, trees look weird there",
+   "n_safari_ne_trees": "this is fine",
+   "n_safari_sw_cliff": "still needs fixed",
+   "n_stumps_petalburg_woods": "trees fixed",
+   "n_stumps_safari_n03": "trees fixed",
+   "n_treetop_sz_ne": "trees fixed",
+   "n_treetop_sz_north": "trees fixed",
+   "n_treetop_sz_nw": "trees fixed"
+  }
+ },
+ "part5": {
+  "marks": {
+   "q_r125_rock_line_a.jpg": [
+    [
+     0.365,
+     0.6399,
+     0.0969,
+     0.0426,
+     "blue line persists needs fixed."
+    ]
+   ],
+   "r133_07_gap_a.jpg": [
+    [
+     0.0087,
+     0.022,
+     0.0296,
+     0.0554,
+     "needs fixed"
+    ]
+   ],
+   "r133_rock_rim_a.jpg": [
+    [
+     0.4452,
+     0.0289,
+     0.0363,
+     0.0461,
+     "this one needs fixed on its height"
+    ]
+   ],
+   "r134_ridge_a.jpg": [
+    [
+     0.4452,
+     0.1124,
+     0.031,
+     0.0472,
+     "this needs fixed its like cut off some of the corner of the rock like its missing"
+    ]
+   ]
+  },
+  "notes": {
+   "n_blue_route124_12": "this is fine",
+   "n_blue_route124_15": "this is fine",
+   "n_blue_route127_02": "this is fine",
+   "n_blue_route128_07": "this is fine",
+   "n_blue_route128_09": "this is fine",
+   "n_blue_route129_03": "this is fine",
+   "n_blue_route129_04": "this is fine",
+   "n_moss_overlap_tree": "fixed",
+   "n_r124_crease": "fixed",
+   "n_r126_sea_spike": "fixed",
+   "n_r127_rock_crease": "fixed",
+   "n_r129_raised_water": "fixed",
+   "n_r132_rock_ears": "fixed",
+   "n_r133_07_gap": "fixed this part",
+   "n_route124_seam": "the after does not look good, looks to curved, the little section in the before needs fixed not the whole rock",
+   "n_route127_corner": "fixed"
+  }
+ },
+ "part6": {},
+ "part7": {
+  "marks": {
+   "artisan_ridge_a.jpg": [
+    [
+     0.1958,
+     0.7627,
+     0.2291,
+     0.1411,
+     "should not be stretched like this"
+    ],
+    [
+     0.8612,
+     0.7001,
+     0.1388,
+     0.1365,
+     "should not be stretched like this"
+    ],
+    [
+     0.7034,
+     0.43,
+     0.1125,
+     0.1006,
+     "should not be stretched like this"
+    ]
+   ],
+   "cave_black_meteor1f_a.jpg": [
+    [
+     0.8116,
+     0.5842,
+     0.048,
+     0.2223,
+     "stairs look horrible"
+    ]
+   ],
+   "magma_2f_slab_a.jpg": [
+    [
+     0.2906,
+     0.6561,
+     0.0988,
+     0.1817,
+     "revert back not correct"
+    ]
+   ],
+   "magma_3f2r_machines_a.jpg": [
+    [
+     0.3311,
+     0.9192,
+     0.2873,
+     0.0438,
+     "wall should not be angled here"
+    ],
+    [
+     0.2476,
+     0.8253,
+     0.0486,
+     0.0322,
+     "wall should not be angled here"
+    ],
+    [
+     0.1628,
+     0.7836,
+     0.0806,
+     0.0299,
+     "wall should not be angled here"
+    ]
+   ],
+   "q_magma_4f_a.jpg": [
+    [
+     0.0732,
+     0.1646,
+     0.0909,
+     0.1353,
+     "this needs fixed"
+    ],
+    [
+     0.3356,
+     0.4022,
+     0.0506,
+     0.0333,
+     "top of machine is gone"
+    ]
+   ],
+   "ship_deck_posts_a.jpg": [
+    [
+     0.2685,
+     0.3848,
+     0.0349,
+     0.133,
+     "walls needs raised"
+    ],
+    [
+     0.5495,
+     0.2759,
+     0.0441,
+     0.1643,
+     "walls needs raised"
+    ],
+    [
+     0.38,
+     0.3037,
+     0.0193,
+     0.0727,
+     "walls needs raised"
+    ],
+    [
+     0.5612,
+     0.4625,
+     0.0428,
+     0.0901,
+     "pillar looks crooked"
+    ]
+   ]
+  },
+  "notes": {
+   "n_artisan_black": "this is fine",
+   "n_cave_black_artisan03": "this is fine",
+   "n_cave_black_artisan04": "this is fine",
+   "n_cave_black_artisan06": "this is fine",
+   "n_cave_black_granite": "fixed",
+   "n_cave_black_meteor00": "stairs look horrible now",
+   "n_cave_black_meteor01": "this is fine",
+   "n_magma_3f2r_machines": "models look better",
+   "n_magma_3f_grunt": "better",
+   "n_meteor_b1f_rim_spike": "fixed this spot",
+   "n_meteorfalls_ledge": "better",
+   "n_mf1_column_triangles": "better",
+   "n_mirage_rocks": "this is fine",
+   "n_ship_desk_00": "nothing changed still needs fixed",
+   "n_ship_desk_01": "desks still needs fixed",
+   "n_ship_hidden_chairs": "chairs look better",
+   "n_stairs_artisan06": "make the stairs more prominent and not so smooth angled",
+   "n_stevens_cave_end": "he looks a little to far to the right still"
+  }
+ },
+ "part8": {
+  "answers": {
+   "q_cave_cliffs": "whatever changes yo made in the after is not good revert back to before.",
+   "q_vr_b1f_bridge": "shouldnt be like this underneath the bridges they should be hovering over the ground not the ground sloped up into the bottom of it\nall stairs need fixed, needs to be reverted back to how they were actual stairs and not sloped, the ladders need to be back to how they were before",
+   "q_vr_b2f_falls": "do the first option"
+  },
+  "marks": {
+   "nm_02_windows_a.jpg": [
+    [
+     0.1915,
+     0.5541,
+     0.0447,
+     0.0762,
+     ""
+    ],
+    [
+     0.5404,
+     0.6654,
+     0.0428,
+     0.0704,
+     ""
+    ],
+    [
+     0.8553,
+     0.5436,
+     0.0493,
+     0.0635,
+     ""
+    ],
+    [
+     0.3069,
+     0.5471,
+     0.0741,
+     0.1388,
+     ""
+    ],
+    [
+     0.3399,
+     0.1623,
+     0.0492,
+     0.2478,
+     ""
+    ],
+    [
+     0.6617,
+     0.2133,
+     0.0372,
+     0.0774,
+     ""
+    ]
+   ],
+   "nm_props_00_a.jpg": [
+    [
+     0.1691,
+     0.4648,
+     0.0361,
+     0.0577,
+     "needs fixed"
+    ],
+    [
+     0.0445,
+     0.6932,
+     0.1215,
+     0.1435,
+     "needs fixed"
+    ],
+    [
+     0.0132,
+     0.8856,
+     0.102,
+     0.1052,
+     "needs fixed"
+    ]
+   ],
+   "nm_props_01_a.jpg": [
+    [
+     0.4015,
+     0.7627,
+     0.0382,
+     0.0809,
+     "need fixed"
+    ],
+    [
+     0.6565,
+     0.3292,
+     0.0226,
+     0.0855,
+     "still cut off"
+    ],
+    [
+     0.811,
+     0.3315,
+     0.0512,
+     0.0623,
+     "needs fixed"
+    ]
+   ],
+   "nm_props_02_a.jpg": [
+    [
+     0.1544,
+     0.3269,
+     0.0584,
+     0.0716,
+     "wall and machine needs fixed"
+    ],
+    [
+     0.125,
+     0.4822,
+     0.046,
+     0.0809,
+     "boxes not correct"
+    ]
+   ],
+   "nm_props_04_a.jpg": [
+    [
+     0.872,
+     0.4521,
+     0.0426,
+     0.0785,
+     "should be 3D"
+    ]
+   ],
+   "nm_props_05_a.jpg": [
+    [
+     0.6049,
+     0.4289,
+     0.0493,
+     0.0832,
+     "revert the stairs back to before"
+    ]
+   ],
+   "q_cave_cliffs_a.jpg": [
+    [
+     0.6147,
+     0.6978,
+     0.0891,
+     0.038,
+     "shouldnt be like this underneath the bridges they should be hovering over the ground not the ground sloped up into the bottom of it"
+    ],
+    [
+     0.8579,
+     0.692,
+     0.1421,
+     0.0519,
+     "shouldnt be like this underneath the bridges they should be hovering over the ground not the ground sloped up into the bottom of it"
+    ]
+   ],
+   "q_nm_desks_a.jpg": [
+    [
+     0.2313,
+     0.663,
+     0.0532,
+     0.0762,
+     "wall is laying down here"
+    ],
+    [
+     0.2946,
+     0.3443,
+     0.0499,
+     0.0739,
+     "they are morphed into the wall, needs to be 3D against the wall"
+    ],
+    [
+     0.646,
+     0.5842,
+     0.0793,
+     0.0797,
+     "they are morphed into the wall, needs to be 3D against the wall"
+    ]
+   ],
+   "stairs_shoal_entrance_a.jpg": [
+    [
+     0.228,
+     0.8462,
+     0.0532,
+     0.0507,
+     "needs to be 3D"
+    ]
+   ]
+  },
+  "notes": {
+   "n_cave_black_scorched": "fixed",
+   "n_cave_black_seafloor": "fixed",
+   "n_cave_black_vr1f": "black boxes fixed",
+   "n_cave_black_vrb1f": "not right, the bridge texture should not be used to fill the black box",
+   "n_navel_rocks": "the lower rocks needs to be same texture, the main rock formation does not look 3D, the background sky needs to be the nebula sky like sky pillar. stairs need to revert back",
+   "n_nm_02_windows": "better but wall needs fixed",
+   "n_nm_props_03": "better",
+   "n_nm_wall_strip_05": "looks for the white lines in other spots in this area, there are more",
+   "n_shoal_stair_foot": "fix this better",
+   "n_shoal_stones": "better",
+   "n_stairs_shoal_entrance": "black box fixed, but stairs need to be not sloped but like the stairs before",
+   "n_stairs_shoal_inner04": "stairs need to be not sloped but like the stairs before",
+   "n_vr_b2f_water_rocks": "rocks are better"
+  }
+ },
+ "part9": {
+  "answers": {
+   "mays_mom": "no this sprite is the ninja sprite it should only be mays mom in here noone else",
+   "q_aqua_rails": "railing north to south should be a solid wall",
+   "q_aqua_unclear": "all this is better",
+   "q_arena_stage": "kept flat",
+   "q_bf_pc_balls": "picture is black",
+   "q_cablecar_panel": "this is fine",
+   "q_dewford_h1_tatami": "picture is black cant see",
+   "q_dewford_hall_line": "picture is black",
+   "q_gamecorner_counter": "lets try options a and c",
+   "q_mauville_gc_tables": "they are fine",
+   "q_mauville_gym_dark": "it looks to just need to be made bigger to align with whats above it",
+   "q_mossdeep_gc_desk": "notice board behind it on the wall",
+   "q_mtpyre_arch": "the inside frame on the left corner needs fixed",
+   "q_palace_battle_room": "all of this area should be 3D, the back wall looks flat upright",
+   "q_pc2f_line": "picture is black",
+   "q_pike_pillar": "this one pillar is different than the others it looks blocky"
+  },
+  "marks": {
+   "aqua_b2f03_wall_a.jpg": [
+    [
+     0.6823,
+     0.7567,
+     0.09,
+     0.073,
+     "top of the pillar is on the ground and the wall needs to be filled in the missing portion of wall"
+    ]
+   ],
+   "aqua_b2f_back_wall_a.jpg": [
+    [
+     0.7416,
+     0.2454,
+     0.0841,
+     0.1124,
+     "wall needs brought forward or filled in"
+    ]
+   ],
+   "aqua_b2f_machines_a.jpg": [
+    [
+     0.6431,
+     0.5549,
+     0.0437,
+     0.0394,
+     "needs realigned"
+    ],
+    [
+     0.6862,
+     0.4912,
+     0.296,
+     0.022,
+     "tops arent lined and missing"
+    ]
+   ],
+   "aqua_doorways_a.jpg": [
+    [
+     0.3165,
+     0.2964,
+     0.0652,
+     0.0533,
+     "painted on back walls needs to be attached to the bottom 3D off of the wall"
+    ],
+    [
+     0.5597,
+     0.2906,
+     0.0867,
+     0.0591,
+     "painted on back walls needs to be attached to the bottom 3D off of the wall"
+    ],
+    [
+     0.7899,
+     0.286,
+     0.0365,
+     0.073,
+     "painted on back walls needs to be attached to the bottom 3D off of the wall"
+    ],
+    [
+     0.2226,
+     0.2501,
+     0.0456,
+     0.0707,
+     "fill this in"
+    ]
+   ],
+   "aqua_props_1f_a.jpg": [
+    [
+     0.7892,
+     0.2895,
+     0.0372,
+     0.058,
+     "piece on wall needs removed"
+    ]
+   ],
+   "aqua_props_b1f00_more_a.jpg": [
+    [
+     0.4743,
+     0.5712,
+     0.0809,
+     0.0545,
+     "top portion looks ike its attached to the wall needs to be with the base and 3D"
+    ],
+    [
+     0.6881,
+     0.6291,
+     0.0398,
+     0.0881,
+     "looks like it brought the floor beneath it up dont need that to happen"
+    ],
+    [
+     0.276,
+     0.3741,
+     0.075,
+     0.0406,
+     "its cut off"
+    ]
+   ],
+   "aqua_props_b1f01_a.jpg": [
+    [
+     0.4025,
+     0.6697,
+     0.0769,
+     0.0858,
+     "not correct"
+    ]
+   ],
+   "aqua_props_b1f01_more_a.jpg": [
+    [
+     0.2676,
+     0.5642,
+     0.1219,
+     0.0626,
+     "needs to be aligned and seems to be attached to the wall"
+    ],
+    [
+     0.4097,
+     0.6813,
+     0.0796,
+     0.0811,
+     "looks doubled and cut off"
+    ]
+   ],
+   "aqua_props_b1f02_a.jpg": [
+    [
+     0.7664,
+     0.475,
+     0.0535,
+     0.1032,
+     "needs fixed"
+    ],
+    [
+     0.799,
+     0.6268,
+     0.0906,
+     0.0742,
+     "top part is still flat"
+    ]
+   ],
+   "aqua_props_b1f_more_a.jpg": [
+    [
+     0.7573,
+     0.4784,
+     0.0483,
+     0.0591,
+     "not 3D"
+    ],
+    [
+     0.7696,
+     0.5155,
+     0.0535,
+     0.0591,
+     "half cut off"
+    ],
+    [
+     0.8055,
+     0.6303,
+     0.0782,
+     0.0591,
+     "tops need to not lay down they need to be upright and 3D"
+    ]
+   ],
+   "aqua_props_b2f_a.jpg": [
+    [
+     0.6399,
+     0.5179,
+     0.0476,
+     0.0869,
+     "needs realigned"
+    ],
+    [
+     0.6888,
+     0.4923,
+     0.0163,
+     0.0232,
+     "tops are left on floor add to top of machine"
+    ],
+    [
+     0.8153,
+     0.4958,
+     0.0222,
+     0.0197,
+     "tops are left on floor add to top of machine"
+    ],
+    [
+     0.904,
+     0.4947,
+     0.03,
+     0.0197,
+     "tops are left on floor add to top of machine"
+    ],
+    [
+     0.6608,
+     0.3672,
+     0.0724,
+     0.0661,
+     "needs realigned"
+    ],
+    [
+     0.8329,
+     0.3787,
+     0.0818,
+     0.0556,
+     "needs realigned"
+    ],
+    [
+     0.3129,
+     0.3208,
+     0.0639,
+     0.029,
+     "needs realigned"
+    ],
+    [
+     0.7798,
+     0.2593,
+     0.0339,
+     0.102,
+     "wall filled in here"
+    ],
+    [
+     0.6206,
+     0.2535,
+     0.017,
+     0.0997,
+     "wall filled in here"
+    ]
+   ],
+   "cable_benches_a.jpg": [
+    [
+     0.2141,
+     0.6709,
+     0.0483,
+     0.0359,
+     "portion looks extra"
+    ]
+   ],
+   "factory_counter_a.jpg": [
+    [
+     0.5512,
+     0.4877,
+     0.0463,
+     0.0893,
+     "needs to be 3D"
+    ],
+    [
+     0.7305,
+     0.4935,
+     0.0606,
+     0.0638,
+     "not fixed height is too high"
+    ]
+   ],
+   "fanclub_partition_ends_a.jpg": [
+    [
+     0.3569,
+     0.4808,
+     0.0196,
+     0.0638,
+     "fix this line"
+    ],
+    [
+     0.589,
+     0.4877,
+     0.0163,
+     0.0684,
+     "fix this line"
+    ]
+   ],
+   "faraway_3d_a.jpg": [
+    [
+     0.308,
+     0.2756,
+     0.0515,
+     0.0661,
+     "needs to be 3D"
+    ],
+    [
+     0.6151,
+     0.2593,
+     0.1532,
+     0.1611,
+     "needs fixed here"
+    ],
+    [
+     0.0224,
+     0.8853,
+     0.0711,
+     0.0707,
+     "sign needs to be 3D"
+    ]
+   ],
+   "motel_steps_a.jpg": [
+    [
+     0.2069,
+     0.6906,
+     0.0554,
+     0.029,
+     "weird green lines"
+    ],
+    [
+     0.2493,
+     0.6477,
+     0.0202,
+     0.0452,
+     "weird green lines"
+    ],
+    [
+     0.6862,
+     0.6477,
+     0.0313,
+     0.124,
+     "weird green lines"
+    ]
+   ],
+   "mtpyre_5f_pillar_a.jpg": [
+    [
+     0.4736,
+     0.2512,
+     0.06,
+     0.0777,
+     "wall needs realigned"
+    ]
+   ],
+   "palace_terminals_a.jpg": [
+    [
+     0.1743,
+     0.5086,
+     0.0241,
+     0.0464,
+     "desk is cut off fill it back in"
+    ],
+    [
+     0.606,
+     0.5109,
+     0.015,
+     0.051,
+     "left foot of desk is missing"
+    ]
+   ],
+   "q_aqua_unclear_a.jpg": [
+    [
+     0.8779,
+     0.5804,
+     0.1063,
+     0.0568,
+     "needs realigned"
+    ],
+    [
+     0.4795,
+     0.5793,
+     0.0802,
+     0.0498,
+     "needs realigned"
+    ],
+    [
+     0.2767,
+     0.3787,
+     0.0685,
+     0.0278,
+     "needs realigned"
+    ]
+   ],
+   "q_backwall_a.jpg": [
+    [
+     0.278,
+     0.3324,
+     0.0939,
+     0.1136,
+     "shelving and cabinet needs to be 3D"
+    ],
+    [
+     0.4801,
+     0.3324,
+     0.1206,
+     0.1078,
+     "shelving and cabinet needs to be 3D"
+    ],
+    [
+     0.1997,
+     0.5874,
+     0.0776,
+     0.0881,
+     "weird green lines"
+    ]
+   ],
+   "q_lavaridge_pc_nook_a.jpg": [
+    [
+     0.2832,
+     0.3231,
+     0.0691,
+     0.1206,
+     "this whole sections needs fixed"
+    ]
+   ],
+   "q_mauville_gym_dark_a.jpg": [
+    [
+     0.2356,
+     0.7937,
+     0.4891,
+     0.1136,
+     "needs to be realigned together"
+    ]
+   ]
+  },
+  "notes": {
+   "n_aqua_b1f_generator": "still needs fixed",
+   "n_aqua_b1f_wall_lip": "better",
+   "n_aqua_b2f_wall_lip": "better",
+   "n_aqua_dock_steps": "better",
+   "n_aqua_tanks": "tops still need fixed they arent 3D and laid back to much and cut off on the tops of the cylinder",
+   "n_bf_arena_corr": "not correct",
+   "n_bf_arena_pots": "better",
+   "n_bf_mart_corners": "black screen",
+   "n_bf_partner_bench": "black screen",
+   "n_bf_tower_bench": "better",
+   "n_bt_multi_feet": "better",
+   "n_contest_flaps": "better",
+   "n_exchange_corner": "black screen",
+   "n_factory_bins": "better",
+   "n_ferry_terminal_3d": "black screen",
+   "n_island_harbor_room": "black screen",
+   "n_motel_steps": "better",
+   "n_mtpyre_5f_pillar": "fill in the empty space",
+   "n_mtpyre_6f_pillar": "fill in the empty space",
+   "n_pc2f_black_spot": "black screen",
+   "n_pike_terminal": "better",
+   "n_sofa_model": "black screen",
+   "n_tower_lamps_corridor": "better",
+   "n_tower_lamps_room": "better"
+  }
+ },
+ "part10": {
+  "answers": {
+   "q_doorway_stairs_3d": "looks fine",
+   "q_trainer_hill_stairs": "this is fine",
+   "q_trickhouse1_walls": "looks like the tops of all the walls in this area are not lined up properly and show onto the floor above it",
+   "q_trickhouse8_door": "looks like the door is laying flat it needs to be upright"
+  },
+  "marks": {
+   "devon_2f_doors_a.jpg": [
+    [
+     0.1613,
+     0.3025,
+     0.0727,
+     0.1608,
+     "looks like the wall that connects to the corner is a black void, its not all the way upwards"
+    ],
+    [
+     0.7645,
+     0.3014,
+     0.0746,
+     0.169,
+     "looks like the wall that connects to the corner is a black void, its not all the way upwards"
+    ],
+    [
+     0.2359,
+     0.3443,
+     0.0747,
+     0.0867,
+     "the stairs need to look like theyre going upwards"
+    ],
+    [
+     0.366,
+     0.59,
+     0.044,
+     0.0646,
+     "all computers and desks need to be 3D"
+    ]
+   ],
+   "devon_3f_door_a.jpg": [
+    [
+     0.2346,
+     0.379,
+     0.0147,
+     0.0414,
+     "small sliver still here"
+    ]
+   ],
+   "flower_shop_counter_a.jpg": [
+    [
+     0.2239,
+     0.3188,
+     0.0244,
+     0.0449,
+     "square this out"
+    ],
+    [
+     0.7482,
+     0.3037,
+     0.0349,
+     0.0693,
+     "square this out"
+    ],
+    [
+     0.3103,
+     0.3674,
+     0.0323,
+     0.0739,
+     "need to be 3D"
+    ],
+    [
+     0.217,
+     0.3814,
+     0.044,
+     0.1133,
+     "lady needs to be on top of chair not inside it"
+    ]
+   ],
+   "house_wall_shadow_floor_a.jpg": [
+    [
+     0.3403,
+     0.4312,
+     0.0245,
+     0.1006,
+     "floor shadow needs fixed"
+    ],
+    [
+     0.5949,
+     0.4277,
+     0.0857,
+     0.0322,
+     "floor shadow needs fixed"
+    ]
+   ],
+   "q_devon_counter_a.jpg": [
+    [
+     0.308,
+     0.3721,
+     0.0394,
+     0.031,
+     "weird top part of the display still on both of these needs fixed"
+    ],
+    [
+     0.664,
+     0.3524,
+     0.0701,
+     0.0855,
+     "stairs need to be going up into the entrance like its going up then dark at top of stairs"
+    ]
+   ],
+   "q_museum_wall_case_a.jpg": [
+    [
+     0.6399,
+     0.4509,
+     0.0231,
+     0.0623,
+     "backs of display is stil on the ground"
+    ],
+    [
+     0.1668,
+     0.5506,
+     0.0662,
+     0.1365,
+     "pillar needs to be a cylinder and not wider on the bottom"
+    ],
+    [
+     0.2741,
+     0.5587,
+     0.0635,
+     0.162,
+     "desk looks to raised in some spots"
+    ]
+   ],
+   "q_rustboro_house1_hiker_a.jpg": [
+    [
+     0.6611,
+     0.3477,
+     0.046,
+     0.0948,
+     "needs to be 3D"
+    ],
+    [
+     0.696,
+     0.3721,
+     0.0485,
+     0.0542,
+     "trim needs to continue here"
+    ],
+    [
+     0.3048,
+     0.4602,
+     0.0629,
+     0.1597,
+     "chairs need to be 3D"
+    ]
+   ],
+   "q_rustboro_table_line_a.jpg": [
+    [
+     0.6119,
+     0.5008,
+     0.0218,
+     0.0751,
+     "looks see through line needs to be a brown line like the rest of the table"
+    ],
+    [
+     0.6816,
+     0.4857,
+     0.0479,
+     0.118,
+     "chairs need to be 3D"
+    ]
+   ],
+   "q_trainer_hill_wall_a.jpg": [
+    [
+     0.1289,
+     0.3756,
+     0.7235,
+     0.0994,
+     "whole top of the wall is not aligned correctly"
+    ],
+    [
+     0.1498,
+     0.5089,
+     0.0473,
+     0.1075,
+     "pc bottom is on the floor"
+    ],
+    [
+     0.7621,
+     0.5251,
+     0.0493,
+     0.0588,
+     "door needs to be 3D"
+    ],
+    [
+     0.7921,
+     0.5205,
+     0.0539,
+     0.0252,
+     "top of desk is on the floor"
+    ]
+   ],
+   "q_trickhouse1_walls_a.jpg": [
+    [
+     0.2092,
+     0.8775,
+     0.0251,
+     0.0681,
+     "green line here"
+    ]
+   ],
+   "q_trickhouse8_door_a.jpg": [
+    [
+     0.2144,
+     0.8149,
+     0.031,
+     0.0797,
+     "weird line here"
+    ]
+   ],
+   "rustboro_house2_furniture_a.jpg": [
+    [
+     0.3246,
+     0.3941,
+     0.0395,
+     0.0252,
+     "shouldnt have window here"
+    ]
+   ],
+   "tidal_bins_a.jpg": [
+    [
+     0.1009,
+     0.83,
+     0.0597,
+     0.1029,
+     "fix model for trashcans looks deformed and partly still attached to the ground"
+    ],
+    [
+     0.2177,
+     0.3477,
+     0.0395,
+     0.0843,
+     "fix model for trashcans looks deformed and partly still attached to the ground"
+    ],
+    [
+     0.726,
+     0.3385,
+     0.0675,
+     0.0971,
+     "need to be 3D"
+    ]
+   ]
+  },
+  "notes": {
+   "n_institute_bed": "better",
+   "n_oceanic_museum_1f": "still needs fixed",
+   "n_rustboro_house1_desk": "better",
+   "n_safari_entrance_chairs": "revert back",
+   "n_slateport_fanclub_plants": "couches need to be 3D, back wall pillars need to be 3D",
+   "n_sootopolis_h2_bookcase": "better"
+  }
+ }
+}
