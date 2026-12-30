@@ -2746,8 +2746,10 @@ void VoxelTree_EmitBorder(VoxelBuilder *builder, int x0, int y0, int x1, int y1)
                     builder->shift = -builder->base;
                 }
                 if (getenv("WJPC_TREE_DUMP") != NULL)
-                    fprintf(stderr, "BELTLEVEL %d %d part %d lift %.3f shift %.3f base %.3f%s\n", x, y, part,
-                            builder->lift, builder->shift, builder->base, mapHalf ? " maphalf" : "");
+                    fprintf(stderr, "BELTLEVEL %d %d part %d lift %.3f shift %.3f base %.3f%s ring %d r115 %d carried %d\n", x, y, part,
+                            builder->lift, builder->shift, builder->base, mapHalf ? " maphalf" : "",
+                            VoxelWorld_BeltRing(x, y) != NULL ? (int)VoxelWorld_BeltRing(x, y)->layoutId : 0,
+                            (int)VoxelMesh_R115EastWood(x, y), (int)VoxelMesh_BeltExtruded(x, y));
                 /* Project QA Change 9 (Brennan 2026-12-12, Verdanturf red box: "doubles trees here"): where a wood of
                  * small trees climbs steeply (west of Verdanturf, up to Route 117's raised woods) each row stood a
                  * level or so over the one in front, and every crown sat right on top of the next one down - two

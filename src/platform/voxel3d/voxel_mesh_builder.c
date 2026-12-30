@@ -562,6 +562,8 @@ bool VoxelMesh_TileUV(VoxelBuilder *builder, int x, int y,
             /* Route 111: the tip of Trainer Hill's roof, drawn on the rock behind it (the tower itself stands there now) */
             { 27, 31, 105, 0x071 }, { 392, 31, 105, 0x071 },
             { 302, 31, 23, 0x071 },
+            /* Route 103's cliff, the notch at the map's top row: a rock face at its back (Change 14) */
+            { 19, 47, 0, 0x07C }, { 19, 48, 0, 0x07C },
             { 303, 27, 15, 0x069 },
             { 303, 27, 16, 0x07C },
             /* Meteor Falls 1F (Brennan 2026-11-23 06:28, the dark patches by the bridge's east end: "Try redrawing
@@ -5739,6 +5741,8 @@ static bool SeamLit(void)
 }
 #define SEAM_SHADE(d) (4.0f + ((d) == 1 ? 0.88f : (d) == 2 ? 0.92f : 0.84f))
 
+static bool WoodEdgeCorner(int vx, int vy, float *h, float *south);
+static void BeltField(int vx, int vy, float *height, float *south);
 static void EmitSeamSkirt(VoxelBuilder *b, const VoxelMapInstance *inst, int x, int y)
 {
     if (DebugSkipEmit("EmitSeamSkirt"))
@@ -5839,6 +5843,24 @@ static void EmitSeamSkirt(VoxelBuilder *b, const VoxelMapInstance *inst, int x, 
             }
             if (lowest >= belt - 0.05f)
                 continue;
+            /* Project QA Change 14 (Route 103's cliff: a dark arch over the notch in its back): behind the map's north edge a wood's
+             * floor comes down to the edge by itself wherever that lies within a level of the wood (WoodEdgeCorner, as VoxelMesh_EmitBorder
+             * lays it) - no wall in front of it there */
+            if (d == 0 && !water && BeltIsTree(nx, ny))
+            {
+                const float own = VoxelRelief_Base(inst);
+                float h0, h1, s0, s1;
+                bool meets = true;
+
+                if (!WoodEdgeCorner(x, y, &h0, &s0))
+                    BeltField(x, y, &h0, &s0);
+                if (!WoodEdgeCorner(x + 1, y, &h1, &s1))
+                    BeltField(x + 1, y, &h1, &s1);
+                for (unsigned k = 0; k < VOXEL_RELIEF_SIDE && meets; ++k)
+                    meets = footH[k] >= h0 - own + (h1 - h0) * along[k] - 0.05f;
+                if (meets)
+                    continue;
+            }
             /* Brennan 2026-11-21 21:31 (21p's upright rock step on Route 111's west edge by Route 117: "Remove that
              * steep upright rock slab ... continue the horizontal stepped brown cliff tiers"; and Route 117's own
              * north-east corner cell, a wall two levels up to the ring's rock): beside the belt's plain land no wall
@@ -9528,7 +9550,9 @@ bool VoxelMesh_BorderLevel(int x, int y, float *level, float *shift)
     if (ring == NULL || ring->indoor || VoxelRelief_Belt(ring) != 0
      || VoxelWorld_GetInstanceAt(x, y) != NULL)
         return false;
-    if (R115EastFlatPoint(x + 1, y + 1) && R115EastFlatPoint(x, y))   /* (the forest past Route 115's east edge) */
+    /* (the forest past Route 115's east edge; not a wood carried out from Route 116's own edge, which stands as that edge does: its
+     * trees stood a level down inside their hill, rows of roots on bare ground above them - Change 14) */
+    if (!BeltExtruded(x, y) && R115EastFlatPoint(x + 1, y + 1) && R115EastFlatPoint(x, y))
     {
         *level = *shift = -VoxelRelief_Base(ring);
         return true;
@@ -13822,6 +13846,44 @@ bool VoxelMesh_LedgeTree(int x, int y, float *level, float *shift)
     return true;
 }
 
+/* Project QA Change 14 (the wood on Route 103's cliff, where Route 110's sea cuts across it): a corner (vx, vy) of the wood's floor on
+ * square (x, y) that has the sea beside it more than a level lower stands at the wood's own level, the wood on a cliff - it came
+ * down to the sea in one step, dark gaps where the next square's water lies flat. */
+static bool WoodOverSea(int x, int y, int vx, int vy, float *h, float *south)
+{
+    static int sOff = -1;
+    float level, shift, own;
+    bool sea = false;
+
+    if (sOff < 0)
+        sOff = getenv("WJPC_WOOD_OVER_SEA_OFF") != NULL;
+    if (sOff || !VoxelMesh_BorderLevel(x, y, &level, &shift))
+        return false;
+    own = BeltBase(x, y) + level;
+    for (int q = 0; q < 4; ++q)
+    {
+        const int cx = vx - 1 + (q & 1), cy = vy - 1 + (q >> 1);
+        float l, s;
+
+        if (VoxelWorld_GetInstanceAt(cx, cy) != NULL || !BorderAt(cx, cy))
+            return false;
+        if (BorderWaterLevel(cx, cy, &l, &s))
+            sea = sea || own - (BeltBase(cx, cy) + l) > 1.02f;
+        else if (BeltIsTree(cx, cy))
+        {
+            if (!VoxelMesh_BorderLevel(cx, cy, &l, &s) || fabsf(BeltBase(cx, cy) + l - own) > 0.51f)
+                return false;
+        }
+        else if (!BeltExtruded(cx, cy))
+            return false;
+    }
+    if (!sea)
+        return false;
+    *h = own;
+    *south = BeltBase(x, y) + shift;
+    return true;
+}
+
 #define ROUTE103_LAYOUT 19   /* LAYOUT_ROUTE103 */
 void VoxelMesh_EmitBorder(VoxelBuilder *builder, int x0, int y0, int x1, int y1)
 {
@@ -14015,7 +14077,7 @@ void VoxelMesh_EmitBorder(VoxelBuilder *builder, int x0, int y0, int x1, int y1)
 #define ZBase(cx, cy) (sWoodZOld ? 0.0f : BeltBase(cx, cy) - builder->base)
                     /* each corner the mean of the trees' levels round it (as they stand: VoxelMesh_BorderLevel) */
                     float ch[4], cs[4];
-                    bool ok = true;
+                    bool ok = true, overSea = false;
                     for (int k = 0; k < 4 && ok; ++k)
                     {
                         int vx = x + (k & 1), vy = y + (k >> 1), n = 0;
@@ -14036,7 +14098,9 @@ void VoxelMesh_EmitBorder(VoxelBuilder *builder, int x0, int y0, int x1, int y1)
                         {
                             /* the wood's edge: the field's own height there, which its neighbour meets */
                             float fh, fs;
-                            if (!WoodEdgeCorner(vx, vy, &fh, &fs))
+                            if (WoodOverSea(x, y, vx, vy, &fh, &fs))
+                                overSea = true;
+                            else if (!WoodEdgeCorner(vx, vy, &fh, &fs))
                                 BeltField(vx, vy, &fh, &fs);
                             ch[k] = fh - builder->base;
                             cs[k] = fs - (sWoodZOld ? 0.0f : builder->base);
@@ -14123,6 +14187,26 @@ void VoxelMesh_EmitBorder(VoxelBuilder *builder, int x0, int y0, int x1, int y1)
                                     (int)gapHere, builder->base, v[0].y, v[1].y, v[2].y, v[3].y, v[0].z, v[1].z, v[2].z, v[3].z);
                         VoxelBuilder_Tri(builder, &v[0], &v[3], &v[1]);
                         VoxelBuilder_Tri(builder, &v[0], &v[2], &v[3]);
+                        if (overSea)
+                        {
+                            /* (the rock it stands on, down to that sea) */
+                            int16_t g2[VOXEL_RELIEF_SIDE * VOXEL_RELIEF_SIDE], s2[VOXEL_RELIEF_SIDE * VOXEL_RELIEF_SIDE];
+                            const bool keepSideLit = builder->lighting;
+
+                            for (int r = 0; r < VOXEL_RELIEF_SIDE; ++r)
+                                for (int c = 0; c < VOXEL_RELIEF_SIDE; ++c)
+                                {
+                                    const float fr = r / (VOXEL_RELIEF_SIDE - 1.0f), fc = c / (VOXEL_RELIEF_SIDE - 1.0f);
+                                    const int i = r * VOXEL_RELIEF_SIDE + c;
+
+                                    g2[i] = (int16_t)lroundf(16.0f * ((ch[0] * (1 - fc) + ch[1] * fc) * (1 - fr) + (ch[2] * (1 - fc) + ch[3] * fc) * fr));
+                                    s2[i] = (int16_t)lroundf(16.0f * ((cs[0] * (1 - fc) + cs[1] * fc) * (1 - fr) + (cs[2] * (1 - fc) + cs[3] * fc) * fr));
+                                }
+                            if (SeamLit())
+                                builder->lighting = false;
+                            EmitExtrudedSides(builder, VoxelWorld_BeltRing(x, y), x, y, BeltTreeGround(x, y), g2, s2);
+                            builder->lighting = keepSideLit;
+                        }
 #undef ZBase
                         continue;
                     }

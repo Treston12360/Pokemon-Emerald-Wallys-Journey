@@ -922,3 +922,13 @@ with a floor of mats a height of 6 px; layouts 64, 67, 74, 102, 119, 122, 244, 2
 - **Light on slopes at a map's edge**: a slope's facing is taken from the squares round it; across a map's edge none was known and it
   counted as the bottom of the world, so the outer quarter of every map's edge squares, and every square carried on past one, was lit
   wrongly - a saw of dark patches along carried cliffs. AcrossEdge (voxel_mesh_builder.c); WJPC_EDGE_FACES_OLD=1 as before.
+- **Route 103 (19)**: the notch in the cliff's back (a dark arch in front of the woods): (47,0) and (48,0) five rows 48 44 40 36 32, (49,0) `48 48 48 48 48 /
+  44 46 46 48 48 / 40 42 44 46 48 / 36 40 42 46 48 / 32 36 40 44 48`; the first two drawn as rock face (kArtSwap). The wall in front of a wood behind a
+  map's north edge is left out where the wood's floor comes down to the edge by itself (EmitSeamSkirt).
+- **Route 105 / Petalburg's south**: the woods south of Petalburg City go with Route 105's first rows (kClaim, voxel_world.c), one straight coast.
+- **A wood on a cliff over the sea** (Route 103's woods where Route 110's sea cuts across them, black squares between them): WoodOverSea.
+- **Route 107 (23)**: (30,16) as (31,17), the corner it is drawn as.
+- **Route 115 (31)**: the side face (0x243) north of columns 16-20 and 26 also within the first five rows, before the plateau's fills with a
+  reach: `add_relief_edge.py relief.bin 31 N 0x243 16 20 --extrude --reach 5`, `... 26 26 ...`. (Fills with a reach go before those without.)
+- **Route 116's woods past its east edge**: trees stood a level inside their hill (VoxelMesh_BorderLevel, the rule for the forest east of Route 115
+  was asked before the square carried out).

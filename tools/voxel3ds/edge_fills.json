@@ -6,6 +6,8 @@
  {"map": "SkyPillar_Outside", "edge": "S", "cells": [26, 26], "tiles": "071 071 071 071", "carried": 0, "flags": 10, "top": 7200},
  {"map": "Route118", "edge": "S", "cells": [58, 79], "tiles": "087 087 087 087", "carried": 0, "flags": 2, "top": 1024},
  {"map": "Route118", "edge": "S", "cells": [58, 79], "tiles": "12C 12C 12C 12C", "carried": 0, "flags": 2, "top": 2048},
+ {"map": "Route115", "edge": "N", "cells": [16, 20], "tiles": "243 243 243 243", "carried": 1, "flags": 0, "top": 5120},
+ {"map": "Route115", "edge": "N", "cells": [26, 26], "tiles": "243 243 243 243", "carried": 1, "flags": 0, "top": 5120},
  {"map": "Route115", "edge": "N", "cells": [16, 39], "tiles": "241 241 241 241", "carried": 1, "flags": 15, "top": 4224},
  {"map": "Route115", "edge": "N", "cells": [16, 39], "tiles": "241 241 241 241", "carried": 1, "flags": 15, "top": 5232},
  {"map": "Route118", "edge": "S", "cells": [56, 56], "tiles": "123 123 123 123", "carried": 0, "flags": 2, "top": 1024},

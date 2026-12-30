@@ -702,10 +702,22 @@ static bool ShadowOf(const VoxelMapInstance *inst, int x, int y, SignShadow *s)
     return true;
 }
 
+/* Project QA Change 14 (a soft dark oval on the open grass in front of the house on Route 114): the light looks for what stands on a
+ * drawn map's raised ground with that ground's height already taken off (voxel_lighting.c ObjectAt), and the sign's own height over
+ * the map had it once more - it cast its shade from two levels up in the air, two squares away from it. */
+static bool ShadowInItsCell(const VoxelMapInstance *inst, int x, int y, SignShadow *s)
+{
+    if (!ShadowOf(inst, x, y, s))
+        return false;
+    if (VoxelRelief_IsDrawn(inst))
+        s->base -= VoxelRelief_CellShift(inst, x, y);
+    return true;
+}
+
 float VoxelSign_CasterTop(const VoxelMapInstance *inst, int x, int y)
 {
     SignShadow s;
-    if (!ShadowOf(inst, x, y, &s))
+    if (!ShadowInItsCell(inst, x, y, &s))
         return 0.0f;
     return s.base + (float)(s.low - s.high + 1) / 16.0f;
 }
@@ -716,7 +728,7 @@ bool VoxelSign_Occludes(const VoxelMapInstance *inst, int x, int y,
     SignShadow s;
     int column, row;
 
-    if (!ShadowOf(inst, x, y, &s) || pz < s.zMid - 0.125f || pz > s.zMid + 0.125f)
+    if (!ShadowInItsCell(inst, x, y, &s) || pz < s.zMid - 0.125f || pz > s.zMid + 0.125f)
         return false;
     column = (int)((px - (float)x) * 16.0f);
     row = (int)s.low - (int)((py - s.base) * 16.0f);

@@ -2347,7 +2347,12 @@ static const VoxelMapInstance *NearestBeltMapUncached(int worldX, int worldY, bo
      * Verdanturf's rock west of its Contest Hall, under Route 116's south edge (Brennan: "just doesnt look good, maybe lower the
      * slope even with the ground"). WJPC_NO_BELT_CLAIMS=1: the nearer map, as before. */
     {
-        static const struct { uint16_t layout; int16_t x0, y0, x1, y1; } kClaim[] = { { 15, -5, 0, -1, 3 } };
+        static const struct { uint16_t layout; int16_t x0, y0, x1, y1; } kClaim[] = {
+            { 15, -5, 0, -1, 3 },
+            /* (the woods south of Petalburg City go on east from Route 105's first rows, with their cliff, down to the sea: cut along the
+             * diagonal between the two maps they ended in a stair of loose ground squares and dark gaps) */
+            { 21, 40, 0, 79, 40 },
+        };
         static int sOff = -1;
 
         if (sOff < 0)
