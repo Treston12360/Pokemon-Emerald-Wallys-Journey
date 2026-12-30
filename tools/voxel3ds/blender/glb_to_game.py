@@ -29,6 +29,9 @@ PLACES.json: a list of
    "under": [[x, y, "208"]],        the floor drawn under single cells, whatever model has them (all that have, open or shut): the
                                     old ones have the room's floor there, a white line where it looks out beside their black. No
                                     "prop" and no "at"
+   "paint": [[x0, x1, "219;221"]],  the old model's own picture painted over: its columns of squares x0 to x1 (the map's) with these
+                                    metatiles, from its picture's top row down: a wall with a cupboard painted on it plain again,
+                                    or whole where it had a hole. "onto" says which; no "prop"
    "note": "why"}
 A model already put there by this tool is replaced, so it can be run again after every change. The .glb: a tile a unit, x
 east, y up, z south (what Blender writes for x east, y north, z up); the picture is its material's, read without smoothing.
@@ -412,6 +415,35 @@ class Game:
         ox, oy = struct.unpack_from('<hh', pm, 4)
         struct.pack_into('<H', rows[0], 2, self.page_model(len(self.f['models']) - 1, u16(pm, 2), ox, oy))
 
+    def paint(self, lid, x, y, size, jobs, sets):
+        """the model's picture taken from its page, painted, put back in a place of its own (others that use it keep theirs)"""
+        from wjkit import tiles
+        rows = [q for q in self.f['places'] if (u16(q, 0), u16(q, 4), u16(q, 6)) == (lid, x, y)
+                and (size is None or self.size(u16(self.f['pms'][u16(q, 2)], 0)) == tuple(size))]
+        assert len(rows) == 1, '%d models start at %d,%d on layout %d' % (len(rows), x, y, lid)
+        pm = self.f['pms'][u16(rows[0], 2)]
+        k, page = u16(pm, 0), u16(pm, 2)
+        ox, oy = struct.unpack_from('<hh', pm, 4)
+        m = self.f['models'][k]
+        fv, vc = u32(m, 4), u32(m, 8) & 0x7FFFFFFF
+        uv = [struct.unpack_from('<2f', self.f['verts'][i], 12) for i in range(fv, fv + vc)]
+        u0, v0 = (math.floor(min(q[j] for q in uv) + .01) for j in (0, 1))
+        u1, v1 = (math.ceil(max(q[j] for q in uv) - .01) for j in (0, 1))
+        w = u16(self.f['pages'][page], 0)
+        im = Image.new('RGBA', (u1 - u0, v1 - v0), (0, 0, 0, 0))
+        tex = self.f['texels'][page]
+        for j in range(im.height):
+            for i in range(im.width):
+                c = struct.unpack_from('<H', tex, 2 * spread(ox + u0 + i, oy + v0 + j, w))[0]
+                if c & 1:
+                    im.putpixel((i, j), tuple((c >> s & 31) * 255 // 31 for s in (11, 6, 1)) + (255,))
+        for x0, x1, spec in jobs:
+            one = tiles(sets, spec)
+            for cx in range(x0, x1):
+                im.paste(one, (16 * (cx - x) - u0, 0 - v0), one)
+        px, py = self.picture(page, im)
+        struct.pack_into('<H', rows[0], 2, self.page_model(k, page, px - u0, py - v0))
+
     def under(self, lid, sets, cells):
         """another floor under single cells: {(x, y): metatile}, for every model that has the cell; -> how many"""
         n = 0
@@ -601,6 +633,12 @@ def main():
                 for x, y, *size in e['onto']:
                     g.move(lid, x, y, size or None, e['move'])
                     print('the model at %d,%d on %s moved' % (x, y, e['map']))
+                    n += 1
+                continue
+            if 'paint' in e:
+                for x, y, *size in e['onto']:
+                    g.paint(lid, x, y, size or None, e['paint'], sets)
+                    print('the picture of the model at %d,%d on %s painted' % (x, y, e['map']))
                     n += 1
                 continue
             if 'under' in e:

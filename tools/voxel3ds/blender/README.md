@@ -43,9 +43,12 @@ The kit has `Prop.face()` for a front with openings (compartments, doors set bac
 `props_newmauville.py` + `newmauville_places.py` -> `places_newmauville.json`: New Mauville's boxes, tables, consoles, generators, the
 reactor, barriers and missing walls; the script finds where each is drawn (`find_pieces.py`: the drawn squares, the old models in them, the
 squares outside the rooms). The other big inside maps go the same way.
-All of `places_rooms.json`, `places_furniture.json`, `places_newmauville.json` was put in in one go, on the `buildings.bin` of commit
+`props_facility.py` + `facility_places.py` -> `places_facility.json`: the furniture of the Facility tile set (Aqua Hideout), its walls plain
+again where things were painted on them (`"paint"`: an old model's picture taken from its page, painted, put back in a place of its own),
+solid low walls in place of the railings that run north-south, the walls carried on to their end posts.
+All of `places_rooms.json`, `places_furniture.json`, `places_newmauville.json`, `places_facility.json` was put in in one go, on the `buildings.bin` of commit
 e47d350b5f: whoever changes one of them starts from that file and `placed.json` again and runs them all:
-`glb_to_game.py places_rooms.json places_furniture.json places_newmauville.json`.
+`glb_to_game.py places_rooms.json places_furniture.json places_newmauville.json places_facility.json`.
 `list_models.py LAYOUT [x0 y0 x1 y1] [--faces]` (one folder up) says what stands in a room and what it is made of.
 
 What stands on the ground outdoors besides furniture: `trainer_hill` (Route 111), `chimney_machine` (Mt. Chimney), `palace_gate` and four

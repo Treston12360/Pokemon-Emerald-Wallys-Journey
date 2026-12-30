@@ -847,6 +847,130 @@
   "n": "real steps again, one flight",
   "s": "done"
  },
+ "P9.aqua_b1f_generator": {
+  "n": "boiler made new",
+  "s": "done"
+ },
+ "P9.aqua_b2f03_wall#1": {
+  "n": "the post stands, the low wall goes through",
+  "s": "done"
+ },
+ "P9.aqua_b2f_back_wall#1": {
+  "n": "wall whole behind the machines",
+  "s": "done"
+ },
+ "P9.aqua_b2f_machines#1": {
+  "n": "made new",
+  "s": "done"
+ },
+ "P9.aqua_b2f_machines#2": {
+  "n": "made new, tanks with round tops",
+  "s": "done"
+ },
+ "P9.aqua_doorways#1": {
+  "n": "drawers and copier stand before the wall",
+  "s": "done"
+ },
+ "P9.aqua_doorways#2": {
+  "n": "drawers and copier stand before the wall",
+  "s": "done"
+ },
+ "P9.aqua_doorways#3": {
+  "n": "boards made new, the wall plain",
+  "s": "done"
+ },
+ "P9.aqua_doorways#4": {
+  "n": "the wall goes on to its post",
+  "s": "done"
+ },
+ "P9.aqua_props_1f#1": {
+  "n": "wall plain, boards made new",
+  "s": "done"
+ },
+ "P9.aqua_props_b1f00_more#1": {
+  "n": "glass cases stand on their stands",
+  "s": "done"
+ },
+ "P9.aqua_props_b1f00_more#2": {
+  "n": "armchair made new, clean floor",
+  "s": "done"
+ },
+ "P9.aqua_props_b1f00_more#3": {
+  "n": "console and copier made new",
+  "s": "done"
+ },
+ "P9.aqua_props_b1f01#1": {
+  "n": "boiler made new",
+  "s": "done"
+ },
+ "P9.aqua_props_b1f01_more#1": {
+  "n": "consoles made new",
+  "s": "done"
+ },
+ "P9.aqua_props_b1f01_more#2": {
+  "n": "boiler made new",
+  "s": "done"
+ },
+ "P9.aqua_props_b1f02#1": {
+  "n": "glass eggs stand upright",
+  "s": "done"
+ },
+ "P9.aqua_props_b1f02#2": {
+  "n": "glass eggs stand upright",
+  "s": "done"
+ },
+ "P9.aqua_props_b1f_more#1": {
+  "n": "glass eggs in 3D",
+  "s": "done"
+ },
+ "P9.aqua_props_b1f_more#2": {
+  "n": "both machines whole",
+  "s": "done"
+ },
+ "P9.aqua_props_b1f_more#3": {
+  "n": "upright and 3D",
+  "s": "done"
+ },
+ "P9.aqua_props_b2f#1": {
+  "n": "made new",
+  "s": "done"
+ },
+ "P9.aqua_props_b2f#2": {
+  "n": "tops on the machines, nothing on the floor",
+  "s": "done"
+ },
+ "P9.aqua_props_b2f#3": {
+  "n": "tops on the machines, nothing on the floor",
+  "s": "done"
+ },
+ "P9.aqua_props_b2f#4": {
+  "n": "tops on the machines, nothing on the floor",
+  "s": "done"
+ },
+ "P9.aqua_props_b2f#5": {
+  "n": "boiler made new",
+  "s": "done"
+ },
+ "P9.aqua_props_b2f#6": {
+  "n": "boiler made new",
+  "s": "done"
+ },
+ "P9.aqua_props_b2f#7": {
+  "n": "made new",
+  "s": "done"
+ },
+ "P9.aqua_props_b2f#8": {
+  "n": "wall whole",
+  "s": "done"
+ },
+ "P9.aqua_props_b2f#9": {
+  "n": "wall whole",
+  "s": "done"
+ },
+ "P9.aqua_tanks": {
+  "n": "round tanks with domed tops",
+  "s": "done"
+ },
  "P9.bf_mart_corners": {
   "n": "Right as it was, the picture was black by mistake; pictured again",
   "s": "done"
@@ -893,6 +1017,22 @@
  },
  "P9.pc2f_black_spot": {
   "n": "The dark sliver beside the first terminal is gone (partition built anew); pictured again",
+  "s": "done"
+ },
+ "P9.q_aqua_rails": {
+  "n": "solid low walls, joined to the railings at both ends",
+  "s": "done"
+ },
+ "P9.q_aqua_unclear#1": {
+  "n": "consoles made new",
+  "s": "done"
+ },
+ "P9.q_aqua_unclear#2": {
+  "n": "glass cases made new",
+  "s": "done"
+ },
+ "P9.q_aqua_unclear#3": {
+  "n": "console and copier made new",
   "s": "done"
  },
  "P9.q_backwall#1": {

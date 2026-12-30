@@ -1,6 +1,6 @@
 # Brennan's marks on the ten Change 13 review pages, one by one
 
-Made by `tools/qa/marks_list.py`; his words are quoted as he wrote them. 329 to do: **231 done, 0 a question for him, 98 open**. (98 more only say a fix is fine.)
+Made by `tools/qa/marks_list.py`; his words are quoted as he wrote them. 329 to do: **266 done, 0 a question for him, 63 open**. (98 more only say a fix is fine.)
 
 | id | his words | state | what was done |
 |---|---|---|---|
@@ -223,7 +223,7 @@ Made by `tools/qa/marks_list.py`; his words are quoted as he wrote them. 329 to 
 | P8.stairs_shoal_entrance | black box fixed, but stairs need to be not sloped but like the stairs before | done | real steps again, one flight |
 | P8.stairs_shoal_inner04 | stairs need to be not sloped but like the stairs before | done | real steps again, one flight |
 | P9.mays_mom | no this sprite is the ninja sprite it should only be mays mom in here noone else | open |  |
-| P9.q_aqua_rails | railing north to south should be a solid wall | open |  |
+| P9.q_aqua_rails | railing north to south should be a solid wall | done | solid low walls, joined to the railings at both ends |
 | P9.q_bf_pc_balls | picture is black | open |  |
 | P9.q_dewford_h1_tatami | picture is black cant see | done | The whole floor of mats is raised like a real platform, with everyone and all furniture on it, and the furniture along the wall is 3D; the same in all eight houses with such a floor |
 | P9.q_dewford_hall_line | picture is black | done | The line is gone |
@@ -234,35 +234,35 @@ Made by `tools/qa/marks_list.py`; his words are quoted as he wrote them. 329 to 
 | P9.q_palace_battle_room | all of this area should be 3D, the back wall looks flat upright | open |  |
 | P9.q_pc2f_line | picture is black | done | The counters end where they are drawn to end, no strip or line behind them any more; the partitions stand straight and the passage at the right is free |
 | P9.q_pike_pillar | this one pillar is different than the others it looks blocky | open |  |
-| P9.aqua_b2f03_wall#1 | top of the pillar is on the ground and the wall needs to be filled in the missing portion of wall | open |  |
-| P9.aqua_b2f_back_wall#1 | wall needs brought forward or filled in | open |  |
-| P9.aqua_b2f_machines#1 | needs realigned | open |  |
-| P9.aqua_b2f_machines#2 | tops arent lined and missing | open |  |
-| P9.aqua_doorways#1 | painted on back walls needs to be attached to the bottom 3D off of the wall | open |  |
-| P9.aqua_doorways#2 | painted on back walls needs to be attached to the bottom 3D off of the wall | open |  |
-| P9.aqua_doorways#3 | painted on back walls needs to be attached to the bottom 3D off of the wall | open |  |
-| P9.aqua_doorways#4 | fill this in | open |  |
-| P9.aqua_props_1f#1 | piece on wall needs removed | open |  |
-| P9.aqua_props_b1f00_more#1 | top portion looks ike its attached to the wall needs to be with the base and 3D | open |  |
-| P9.aqua_props_b1f00_more#2 | looks like it brought the floor beneath it up dont need that to happen | open |  |
-| P9.aqua_props_b1f00_more#3 | its cut off | open |  |
-| P9.aqua_props_b1f01#1 | not correct | open |  |
-| P9.aqua_props_b1f01_more#1 | needs to be aligned and seems to be attached to the wall | open |  |
-| P9.aqua_props_b1f01_more#2 | looks doubled and cut off | open |  |
-| P9.aqua_props_b1f02#1 | needs fixed | open |  |
-| P9.aqua_props_b1f02#2 | top part is still flat | open |  |
-| P9.aqua_props_b1f_more#1 | not 3D | open |  |
-| P9.aqua_props_b1f_more#2 | half cut off | open |  |
-| P9.aqua_props_b1f_more#3 | tops need to not lay down they need to be upright and 3D | open |  |
-| P9.aqua_props_b2f#1 | needs realigned | open |  |
-| P9.aqua_props_b2f#2 | tops are left on floor add to top of machine | open |  |
-| P9.aqua_props_b2f#3 | tops are left on floor add to top of machine | open |  |
-| P9.aqua_props_b2f#4 | tops are left on floor add to top of machine | open |  |
-| P9.aqua_props_b2f#5 | needs realigned | open |  |
-| P9.aqua_props_b2f#6 | needs realigned | open |  |
-| P9.aqua_props_b2f#7 | needs realigned | open |  |
-| P9.aqua_props_b2f#8 | wall filled in here | open |  |
-| P9.aqua_props_b2f#9 | wall filled in here | open |  |
+| P9.aqua_b2f03_wall#1 | top of the pillar is on the ground and the wall needs to be filled in the missing portion of wall | done | the post stands, the low wall goes through |
+| P9.aqua_b2f_back_wall#1 | wall needs brought forward or filled in | done | wall whole behind the machines |
+| P9.aqua_b2f_machines#1 | needs realigned | done | made new |
+| P9.aqua_b2f_machines#2 | tops arent lined and missing | done | made new, tanks with round tops |
+| P9.aqua_doorways#1 | painted on back walls needs to be attached to the bottom 3D off of the wall | done | drawers and copier stand before the wall |
+| P9.aqua_doorways#2 | painted on back walls needs to be attached to the bottom 3D off of the wall | done | drawers and copier stand before the wall |
+| P9.aqua_doorways#3 | painted on back walls needs to be attached to the bottom 3D off of the wall | done | boards made new, the wall plain |
+| P9.aqua_doorways#4 | fill this in | done | the wall goes on to its post |
+| P9.aqua_props_1f#1 | piece on wall needs removed | done | wall plain, boards made new |
+| P9.aqua_props_b1f00_more#1 | top portion looks ike its attached to the wall needs to be with the base and 3D | done | glass cases stand on their stands |
+| P9.aqua_props_b1f00_more#2 | looks like it brought the floor beneath it up dont need that to happen | done | armchair made new, clean floor |
+| P9.aqua_props_b1f00_more#3 | its cut off | done | console and copier made new |
+| P9.aqua_props_b1f01#1 | not correct | done | boiler made new |
+| P9.aqua_props_b1f01_more#1 | needs to be aligned and seems to be attached to the wall | done | consoles made new |
+| P9.aqua_props_b1f01_more#2 | looks doubled and cut off | done | boiler made new |
+| P9.aqua_props_b1f02#1 | needs fixed | done | glass eggs stand upright |
+| P9.aqua_props_b1f02#2 | top part is still flat | done | glass eggs stand upright |
+| P9.aqua_props_b1f_more#1 | not 3D | done | glass eggs in 3D |
+| P9.aqua_props_b1f_more#2 | half cut off | done | both machines whole |
+| P9.aqua_props_b1f_more#3 | tops need to not lay down they need to be upright and 3D | done | upright and 3D |
+| P9.aqua_props_b2f#1 | needs realigned | done | made new |
+| P9.aqua_props_b2f#2 | tops are left on floor add to top of machine | done | tops on the machines, nothing on the floor |
+| P9.aqua_props_b2f#3 | tops are left on floor add to top of machine | done | tops on the machines, nothing on the floor |
+| P9.aqua_props_b2f#4 | tops are left on floor add to top of machine | done | tops on the machines, nothing on the floor |
+| P9.aqua_props_b2f#5 | needs realigned | done | boiler made new |
+| P9.aqua_props_b2f#6 | needs realigned | done | boiler made new |
+| P9.aqua_props_b2f#7 | needs realigned | done | made new |
+| P9.aqua_props_b2f#8 | wall filled in here | done | wall whole |
+| P9.aqua_props_b2f#9 | wall filled in here | done | wall whole |
 | P9.cable_benches#1 | portion looks extra | done | The bench is built anew, nothing sticks out behind it |
 | P9.factory_counter#1 | needs to be 3D | open |  |
 | P9.factory_counter#2 | not fixed height is too high | open |  |
@@ -277,16 +277,16 @@ Made by `tools/qa/marks_list.py`; his words are quoted as he wrote them. 329 to 
 | P9.mtpyre_5f_pillar#1 | wall needs realigned | open |  |
 | P9.palace_terminals#1 | desk is cut off fill it back in | open |  |
 | P9.palace_terminals#2 | left foot of desk is missing | open |  |
-| P9.q_aqua_unclear#1 | needs realigned | open |  |
-| P9.q_aqua_unclear#2 | needs realigned | open |  |
-| P9.q_aqua_unclear#3 | needs realigned | open |  |
+| P9.q_aqua_unclear#1 | needs realigned | done | consoles made new |
+| P9.q_aqua_unclear#2 | needs realigned | done | glass cases made new |
+| P9.q_aqua_unclear#3 | needs realigned | done | console and copier made new |
 | P9.q_backwall#1 | shelving and cabinet needs to be 3D | done | The cabinet is a real one now: glass doors set back, drawers and knobs standing out |
 | P9.q_backwall#2 | shelving and cabinet needs to be 3D | done | Shelf with books standing in it, drawers standing out |
 | P9.q_backwall#3 | weird green lines | done | The green lines are gone |
 | P9.q_lavaridge_pc_nook#1 | this whole sections needs fixed | open |  |
 | P9.q_mauville_gym_dark#1 | needs to be realigned together | open |  |
-| P9.aqua_b1f_generator | still needs fixed | open |  |
-| P9.aqua_tanks | tops still need fixed they arent 3D and laid back to much and cut off on the tops of the cylinder | open |  |
+| P9.aqua_b1f_generator | still needs fixed | done | boiler made new |
+| P9.aqua_tanks | tops still need fixed they arent 3D and laid back to much and cut off on the tops of the cylinder | done | round tanks with domed tops |
 | P9.bf_arena_corr | not correct | open |  |
 | P9.bf_mart_corners | black screen | done | Right as it was, the picture was black by mistake; pictured again |
 | P9.bf_partner_bench | black screen | done | Pictured again |
