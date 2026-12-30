@@ -727,6 +727,78 @@
   "n": "cliff and floor as drawn, no black, no planks in the wall",
   "s": "done"
  },
+ "P8.nm_02_windows": {
+  "n": "walls whole, floor goes on to the walls' foot",
+  "s": "done"
+ },
+ "P8.nm_02_windows#1": {
+  "n": "the wall stands whole behind the box",
+  "s": "done"
+ },
+ "P8.nm_02_windows#2": {
+  "n": "the wall stands whole behind the box, the dark line over it gone",
+  "s": "done"
+ },
+ "P8.nm_02_windows#3": {
+  "n": "lines and the tip over the wall gone",
+  "s": "done"
+ },
+ "P8.nm_02_windows#4": {
+  "n": "line gone",
+  "s": "done"
+ },
+ "P8.nm_02_windows#5": {
+  "n": "line gone",
+  "s": "done"
+ },
+ "P8.nm_02_windows#6": {
+  "n": "line gone",
+  "s": "done"
+ },
+ "P8.nm_props_00#1": {
+  "n": "box made new in Blender, open flap",
+  "s": "done"
+ },
+ "P8.nm_props_00#2": {
+  "n": "generator made new in Blender, the wall behind it whole",
+  "s": "done"
+ },
+ "P8.nm_props_00#3": {
+  "n": "boxes made new",
+  "s": "done"
+ },
+ "P8.nm_props_01#1": {
+  "n": "generator made new",
+  "s": "done"
+ },
+ "P8.nm_props_01#2": {
+  "n": "reactor made new, round all the way",
+  "s": "done"
+ },
+ "P8.nm_props_01#3": {
+  "n": "generator made new",
+  "s": "done"
+ },
+ "P8.nm_props_02#1": {
+  "n": "wall and generator made new",
+  "s": "done"
+ },
+ "P8.nm_props_02#2": {
+  "n": "boxes and the red tool cases made new",
+  "s": "done"
+ },
+ "P8.nm_props_04#1": {
+  "n": "table made new, stands on four legs before the wall",
+  "s": "done"
+ },
+ "P8.nm_props_05#1": {
+  "n": "the three steps are back",
+  "s": "done"
+ },
+ "P8.nm_wall_strip_05": {
+  "n": "all the white lines in the black outside gone",
+  "s": "done"
+ },
  "P8.q_cave_cliffs": {
   "n": "level floors one level apart, upright cliffs, as the game draws them",
   "s": "done"
@@ -737,6 +809,18 @@
  },
  "P8.q_cave_cliffs#2": {
   "n": "the bridge hovers over level ground",
+  "s": "done"
+ },
+ "P8.q_nm_desks#1": {
+  "n": "the wall stands",
+  "s": "done"
+ },
+ "P8.q_nm_desks#2": {
+  "n": "console and box stand before the wall",
+  "s": "done"
+ },
+ "P8.q_nm_desks#3": {
+  "n": "tables stand before the wall",
   "s": "done"
  },
  "P8.q_vr_b1f_bridge": {

@@ -1,6 +1,6 @@
 # Brennan's marks on the ten Change 13 review pages, one by one
 
-Made by `tools/qa/marks_list.py`; his words are quoted as he wrote them. 329 to do: **210 done, 0 a question for him, 119 open**. (98 more only say a fix is fine.)
+Made by `tools/qa/marks_list.py`; his words are quoted as he wrote them. 329 to do: **231 done, 0 a question for him, 98 open**. (98 more only say a fix is fine.)
 
 | id | his words | state | what was done |
 |---|---|---|---|
@@ -193,32 +193,32 @@ Made by `tools/qa/marks_list.py`; his words are quoted as he wrote them. 329 to 
 | P8.q_cave_cliffs | whatever changes yo made in the after is not good revert back to before. | done | level floors one level apart, upright cliffs, as the game draws them |
 | P8.q_vr_b1f_bridge | shouldnt be like this underneath the bridges they should be hovering over the ground not the ground sloped up into the bottom of it all stairs need fixed, needs to be reverted back to how they were actual stairs and not sloped, the ladders need to be back to how they were before | done | bridges hover over level ground, real steps, ladders as before |
 | P8.q_vr_b2f_falls | do the first option | done | the water falls its three levels, upright |
-| P8.nm_02_windows#1 | (a box without words) | open |  |
-| P8.nm_02_windows#2 | (a box without words) | open |  |
-| P8.nm_02_windows#3 | (a box without words) | open |  |
-| P8.nm_02_windows#4 | (a box without words) | open |  |
-| P8.nm_02_windows#5 | (a box without words) | open |  |
-| P8.nm_02_windows#6 | (a box without words) | open |  |
-| P8.nm_props_00#1 | needs fixed | open |  |
-| P8.nm_props_00#2 | needs fixed | open |  |
-| P8.nm_props_00#3 | needs fixed | open |  |
-| P8.nm_props_01#1 | need fixed | open |  |
-| P8.nm_props_01#2 | still cut off | open |  |
-| P8.nm_props_01#3 | needs fixed | open |  |
-| P8.nm_props_02#1 | wall and machine needs fixed | open |  |
-| P8.nm_props_02#2 | boxes not correct | open |  |
-| P8.nm_props_04#1 | should be 3D | open |  |
-| P8.nm_props_05#1 | revert the stairs back to before | open |  |
+| P8.nm_02_windows#1 | (a box without words) | done | the wall stands whole behind the box |
+| P8.nm_02_windows#2 | (a box without words) | done | the wall stands whole behind the box, the dark line over it gone |
+| P8.nm_02_windows#3 | (a box without words) | done | lines and the tip over the wall gone |
+| P8.nm_02_windows#4 | (a box without words) | done | line gone |
+| P8.nm_02_windows#5 | (a box without words) | done | line gone |
+| P8.nm_02_windows#6 | (a box without words) | done | line gone |
+| P8.nm_props_00#1 | needs fixed | done | box made new in Blender, open flap |
+| P8.nm_props_00#2 | needs fixed | done | generator made new in Blender, the wall behind it whole |
+| P8.nm_props_00#3 | needs fixed | done | boxes made new |
+| P8.nm_props_01#1 | need fixed | done | generator made new |
+| P8.nm_props_01#2 | still cut off | done | reactor made new, round all the way |
+| P8.nm_props_01#3 | needs fixed | done | generator made new |
+| P8.nm_props_02#1 | wall and machine needs fixed | done | wall and generator made new |
+| P8.nm_props_02#2 | boxes not correct | done | boxes and the red tool cases made new |
+| P8.nm_props_04#1 | should be 3D | done | table made new, stands on four legs before the wall |
+| P8.nm_props_05#1 | revert the stairs back to before | done | the three steps are back |
 | P8.q_cave_cliffs#1 | shouldnt be like this underneath the bridges they should be hovering over the ground not the ground sloped up into the bottom of it | done | the bridge hovers over level ground |
 | P8.q_cave_cliffs#2 | shouldnt be like this underneath the bridges they should be hovering over the ground not the ground sloped up into the bottom of it | done | the bridge hovers over level ground |
-| P8.q_nm_desks#1 | wall is laying down here | open |  |
-| P8.q_nm_desks#2 | they are morphed into the wall, needs to be 3D against the wall | open |  |
-| P8.q_nm_desks#3 | they are morphed into the wall, needs to be 3D against the wall | open |  |
+| P8.q_nm_desks#1 | wall is laying down here | done | the wall stands |
+| P8.q_nm_desks#2 | they are morphed into the wall, needs to be 3D against the wall | done | console and box stand before the wall |
+| P8.q_nm_desks#3 | they are morphed into the wall, needs to be 3D against the wall | done | tables stand before the wall |
 | P8.stairs_shoal_entrance#1 | needs to be 3D | done | real steps in an upright cliff |
 | P8.cave_black_vrb1f | not right, the bridge texture should not be used to fill the black box | done | cliff and floor as drawn, no black, no planks in the wall |
 | P8.navel_rocks | the lower rocks needs to be same texture, the main rock formation does not look 3D, the background sky needs to be the nebula sky like sky pillar. stairs need to revert back | open |  |
-| P8.nm_02_windows | better but wall needs fixed | open |  |
-| P8.nm_wall_strip_05 | looks for the white lines in other spots in this area, there are more | open |  |
+| P8.nm_02_windows | better but wall needs fixed | done | walls whole, floor goes on to the walls' foot |
+| P8.nm_wall_strip_05 | looks for the white lines in other spots in this area, there are more | done | all the white lines in the black outside gone |
 | P8.shoal_stair_foot | fix this better | done | the flight stands on level ground |
 | P8.stairs_shoal_entrance | black box fixed, but stairs need to be not sloped but like the stairs before | done | real steps again, one flight |
 | P8.stairs_shoal_inner04 | stairs need to be not sloped but like the stairs before | done | real steps again, one flight |

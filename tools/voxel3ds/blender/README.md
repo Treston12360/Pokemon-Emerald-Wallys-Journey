@@ -35,9 +35,17 @@ drawing on a straight front, made to be looked at beside it (docs/WALLY_JOURNEY_
 all 38 rooms with the houses' tiles for them and writes `places_furniture.json` (`--base` the buildings.bin from before, for the old
 models that go). `props_rooms.py`: pieces of single rooms, their places by hand in `places_rooms.json`. Besides models a place can hold
 - `"lay"`: a piece of floor over what is there (a painted shadow, a line), `"hang"`: a piece of wall, `"move"`: an old model shifted.
+- `"without"` and no `"prop"`: some of an old model's own faces only taken out.
+- `"under"`: another floor under single squares, for every model that has them. The old walls have the room's floor under all of their
+  squares, also on the black outside: a white line or spot wherever it looks out beside their own black (New Mauville). A floor patch lies
+  0.01 over the ground, and past its edge the ground looks out as a hair: `"under"` puts the map's own drawing there.
 The kit has `Prop.face()` for a front with openings (compartments, doors set back) and `books()` for what stands in them.
-All of `places_rooms.json` and `places_furniture.json` was put in in one go, on the `buildings.bin` of commit e47d350b5f: whoever changes
-one of them starts from that file and `placed.json` again and runs both.
+`props_newmauville.py` + `newmauville_places.py` -> `places_newmauville.json`: New Mauville's boxes, tables, consoles, generators, the
+reactor, barriers and missing walls; the script finds where each is drawn (`find_pieces.py`: the drawn squares, the old models in them, the
+squares outside the rooms). The other big inside maps go the same way.
+All of `places_rooms.json`, `places_furniture.json`, `places_newmauville.json` was put in in one go, on the `buildings.bin` of commit
+e47d350b5f: whoever changes one of them starts from that file and `placed.json` again and runs them all:
+`glb_to_game.py places_rooms.json places_furniture.json places_newmauville.json`.
 `list_models.py LAYOUT [x0 y0 x1 y1] [--faces]` (one folder up) says what stands in a room and what it is made of.
 
 What stands on the ground outdoors besides furniture: `trainer_hill` (Route 111), `chimney_machine` (Mt. Chimney), `palace_gate` and four

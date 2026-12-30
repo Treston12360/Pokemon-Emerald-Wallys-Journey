@@ -14,16 +14,21 @@ PLACES.json: a list of
                                     the prop's own cells); [x, y, model] takes only that one, [x, y, w, h] the one that is
                                     w by h cells ("onto" takes [x, y, w, h] too: a wall and a shelf often start at one cell)
    "onto": [[1, 26]],               instead of "at": set on the model that starts at this cell (domes on a house's roof), which
-                                    stays; once only - to change it start again from the buildings.bin before it
+                                    stays; once only - to change it start again from the buildings.bin before it. A fifth number: the
+                                    model (list_models.py), where two of a size start at one cell
    "without": [[x0, z0, x1, z1, low, high]],   ... first take the old model's own faces out that lie wholly in these boxes (the
                                     map's tiles and heights): a new front for an old house. The floor drawn under it (flat, on
-                                    the ground) stays, unless the box has a seventh number
+                                    the ground) stays, unless the box has a seventh number. Without a "prop": they are only taken out
    "push": [dx, dy, dz],            moved, in pixels
    "move": [dx, dy, dz],            the old model itself, moved, in pixels ("onto" says which; no "prop")
    "lay": [[x0, z0, x1, z1, "223"]],  floor laid over what is there (the map's tiles; "map" for the map's own drawing; a sixth
                                     number: how high, 0.036; a seventh: on ground raised this many px): a painted shadow or a line gone
    "hang": [[x0, x1, z, low, high, from]],  a piece of wall over the old one, its drawing taken from the map's own at pixel
-                                    column `from` (rows as they are there). With "lay" and "hang" the "prop" may be left out
+                                    column `from` (rows as they are there), or `from` "237;227": the foot of these metatiles, side
+                                    by side. With "lay" and "hang" the "prop" may be left out
+   "under": [[x, y, "208"]],        the floor drawn under single cells, whatever model has them (all that have, open or shut): the
+                                    old ones have the room's floor there, a white line where it looks out beside their black. No
+                                    "prop" and no "at"
    "note": "why"}
 A model already put there by this tool is replaced, so it can be run again after every change. The .glb: a tile a unit, x
 east, y up, z south (what Blender writes for x east, y north, z up); the picture is its material's, read without smoothing.
@@ -352,12 +357,13 @@ class Game:
         """set more triangles on the model that stands at x, y (a roof's domes on its house): its own faces, cells and floor stay,
         but for those of its faces that lie wholly in one of the boxes `without`"""
         rows = [q for q in self.f['places'] if (u16(q, 0), u16(q, 4), u16(q, 6)) == (lid, x, y)
-                and (size is None or self.size(u16(self.f['pms'][u16(q, 2)], 0)) == tuple(size))]
+                and (size is None or self.size(u16(self.f['pms'][u16(q, 2)], 0)) == tuple(size[:2]))
+                and (size is None or len(size) < 3 or u16(self.f['pms'][u16(q, 2)], 0) == size[2])]
         assert len(rows) == 1, '%d models start at %d,%d on layout %d' % (len(rows), x, y, lid)
         pm = self.f['pms'][u16(rows[0], 2)]
         old, page = self.f['models'][u16(pm, 0)], u16(pm, 2)
         ox, oy = struct.unpack_from('<hh', pm, 4)
-        px, py = self.picture(page, pic)
+        px, py = self.picture(page, pic) if pic is not None else (0, 0)
         w, h, fv, vc, at = old[0], old[1], u32(old, 4), u32(old, 8), u32(old, 12)
         first = len(self.f['verts'])
         gone = 0
@@ -405,6 +411,41 @@ class Game:
         self.f['models'].append(m)
         ox, oy = struct.unpack_from('<hh', pm, 4)
         struct.pack_into('<H', rows[0], 2, self.page_model(len(self.f['models']) - 1, u16(pm, 2), ox, oy))
+
+    def under(self, lid, sets, cells):
+        """another floor under single cells: {(x, y): metatile}, for every model that has the cell; -> how many"""
+        n = 0
+        for p in self.f['places']:
+            if u16(p, 0) != lid:
+                continue
+            pm = self.f['pms'][u16(p, 2)]
+            x, y = u16(p, 4), u16(p, 6)
+            w, h = self.size(u16(pm, 0))
+            mine = {(cx, cy): cells[x + cx, y + cy] for cy in range(h) for cx in range(w) if (x + cx, y + cy) in cells}
+            if not mine:
+                continue
+            n += len(mine)
+            if len(mine) == w * h and len(set(mine.values())) == 1:      # all of it: its own ground
+                struct.pack_into('<H', p, 8, next(iter(mine.values())))
+                struct.pack_into('<HI', p, 10, 0, 0)
+                continue
+            # A patch lies a hair over the ground (0.01), which looks out past its edge as a thin line: there the ground is the map's own
+            # drawing (0xFFFF), and every cell has its patch: these, the ones it had, and what its ground was
+            old, first, had = [], u32(p, 12), set()
+            for k in range(first, first + u16(p, 10), 6):
+                v = [struct.unpack('<6f', self.f['verts'][k + j]) for j in range(6)]
+                c = math.floor(min(q[0] for q in v) + .02), math.floor(min(q[2] for q in v) + .02)
+                if c not in mine:
+                    old += self.f['verts'][k:k + 6]
+                    had.add(c)
+            was = u16(p, 8)
+            if was != 0xFFFF:
+                mine.update({(cx, cy): was for cy in range(h) for cx in range(w) if (cx, cy) not in mine and (cx, cy) not in had})
+            a, b = self.floor(u16(pm, 2), sets, [(cx, cy, mt) for (cx, cy), mt in sorted(mine.items())])
+            self.f['verts'] += old
+            struct.pack_into('<H', p, 8, 0xFFFF)
+            struct.pack_into('<HI', p, 10, a + len(old), b)
+        return n
 
     def place(self, lid, pm, x, y, ground, extra):
         row = bytearray(struct.pack('<6HI', lid, pm, x, y, ground, extra[0], extra[1]))
@@ -476,7 +517,7 @@ class Game:
 
 def patches(e, sets, name, origin):
     """the "lay" and "hang" of a place as triangles from the model's corner `origin`, with their picture"""
-    from wjkit import Art
+    from wjkit import Art, tiles
     tris, uvs, pics, y = [], [], {}, 0
 
     def put(im):
@@ -510,7 +551,14 @@ def patches(e, sets, name, origin):
     for x0, x1, z, low, high, src in e.get('hang', []):
         w = int(round(16 * (x1 - x0)))
         top, bottom = int(round(16 * (z - high))), int(round(16 * (z - low)))
-        v = put(art.cut(src, top, src + w, bottom))
+        if isinstance(src, str):
+            one = tiles(sets, src)
+            im = Image.new('RGBA', (w, bottom - top))
+            for i in range(0, w, one.width):
+                im.paste(one.crop((0, one.height - (bottom - top), one.width, one.height)), (i, 0))
+            v = put(im)
+        else:
+            v = put(art.cut(src, top, src + w, bottom))
         z += 0.01
         quad([(x0 - ox, high, z - oz), (x1 - ox, high, z - oz), (x1 - ox, low, z - oz), (x0 - ox, low, z - oz)],
              [(0, v), (w, v), (w, v + bottom - top), (0, v + bottom - top)])
@@ -555,6 +603,11 @@ def main():
                     print('the model at %d,%d on %s moved' % (x, y, e['map']))
                     n += 1
                 continue
+            if 'under' in e:
+                k = g.under(lid, sets, {(x, y): int(mt, 16) for x, y, mt in e['under']})
+                print('another floor under %d cells of models on %s (layout %d)' % (k, e['map'], lid))
+                n += 1
+                continue
             if 'lay' in e or 'hang' in e:
                 x, y, *size = e['onto'][0]
                 g.onto(lid, x, y, *patches(e, sets, e['map'], (x, y)), (), size or None)
@@ -562,6 +615,12 @@ def main():
                 n += 1
                 if not e.get('prop'):
                     continue
+            if 'prop' not in e:                      # "without" alone: only taken out
+                for x, y, *size in e['onto']:
+                    g.onto(lid, x, y, np.zeros((0, 3, 3)), np.zeros((0, 3, 2)), None, e['without'], size or None)
+                    print('  of the model at %d,%d on %s (layout %d)' % (x, y, e['map'], lid))
+                    n += 1
+                continue
             p = e['prop'] if e['prop'].endswith('.glb') else os.path.join(HERE, 'props', e['prop'] + '.glb')
             name = os.path.basename(p)[:-4]
             tris, uvs, pic, ex = read_glb(p)

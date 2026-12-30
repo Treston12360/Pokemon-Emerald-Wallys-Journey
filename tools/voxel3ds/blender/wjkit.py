@@ -288,16 +288,18 @@ class Prop:
         """a bent pipe along points [(x, y, z), ...]"""
         rings = []
         up = (0.0, 1.0, 0.0)
+        last = None                              # (carried along the pipe, so that it does not twist where it turns upright)
         for i, p in enumerate(points):
             a, b = points[max(i - 1, 0)], points[min(i + 1, len(points) - 1)]
             d = [b[k] - a[k] for k in range(3)]
             n = math.sqrt(sum(v * v for v in d)) or 1.0
             d = [v / n for v in d]
-            ref = up if abs(d[1]) < 0.95 else (0.0, 0.0, -1.0)
+            ref = last or (up if abs(d[1]) < 0.95 else (0.0, 0.0, -1.0))
             s = (d[1] * ref[2] - d[2] * ref[1], d[2] * ref[0] - d[0] * ref[2], d[0] * ref[1] - d[1] * ref[0])
             n = math.sqrt(sum(v * v for v in s)) or 1.0
             s = [v / n for v in s]
             t = (s[1] * d[2] - s[2] * d[1], s[2] * d[0] - s[0] * d[2], s[0] * d[1] - s[1] * d[0])
+            last = t
             rings.append([tuple(p[k] + r * (math.cos(2 * math.pi * j / seg) * t[k] + math.sin(2 * math.pi * j / seg) * s[k])
                                 for k in range(3)) for j in range(seg)])
         for i in range(len(rings) - 1):
