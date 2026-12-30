@@ -1403,8 +1403,14 @@ static bool CavePagesOneGrade(void)
  * ones (walls, doors, windows) and the rest (roofs, tops; ground pieces lying on the ground keep the seasoned page).
  * WJPC_WINTER_WALLS_OLD=1: one seasoned page for all, as before; WJPC_ROOF_SNOW=x: how white the snow (0..1).
  */
-enum { FACE_TOP, FACE_WALL, FACE_GROUND, FACE_KINDS };
+enum { FACE_TOP, FACE_WALL, FACE_GROUND, FACE_FLOOR, FACE_KINDS };
 static GLuint sPageTexRaw[1024], sPageTexRoof[1024];
+/* Project QA Change 14 (Brennan on Route 111's fence posts, "what is under the steps, should just be normal ground"; the
+ * pale squares under models everywhere): a model's ground patches - a quad of ground a square, on the model's page - were
+ * paler than the ground round them: the ground's pages are graded twice (their palettes, then the page), a model's once.
+ * They have their own page, graded as the ground. WJPC_PATCH_GRADED_ONCE=1: as before. */
+static GLuint sPageTexFloor[1024];
+#define FLOOR_FACE_MARK 32.0f   /* (voxel_building.c: a ground patch's vertices) */
 static bool WinterWallsOld(void)
 {
     static int sOld = -1;
@@ -1413,8 +1419,14 @@ static bool WinterWallsOld(void)
     return sOld;
 }
 #define PLANT_FACE_MARK 16.0f   /* (voxel_building.c: a prop model's triangle - every face seasoned) */
+static float WithoutFaceMark(float shade)
+{
+    return shade >= FLOOR_FACE_MARK - 4.0f ? shade - FLOOR_FACE_MARK : shade >= PLANT_FACE_MARK - 4.0f ? shade - PLANT_FACE_MARK : shade;
+}
 static int FaceKind(const VoxelVertex *t)
 {
+    if (t[0].shade >= FLOOR_FACE_MARK - 4.0f)
+        return FACE_FLOOR;
     if (t[0].shade >= PLANT_FACE_MARK - 4.0f)
         return FACE_GROUND;
     float ax = t[1].x - t[0].x, ay = t[1].y - t[0].y, az = t[1].z - t[0].z;
@@ -1455,8 +1467,7 @@ static unsigned FacesOfKind(const VoxelVertex *v, unsigned count, int kind, Voxe
             out[n++] = v[t + 1];
             out[n++] = v[t + 2];
             for (unsigned j = n - 3; j < n; ++j)
-                if (out[j].shade >= PLANT_FACE_MARK - 4.0f)
-                    out[j].shade -= PLANT_FACE_MARK;
+                out[j].shade = WithoutFaceMark(out[j].shade);
         }
     return n;
 }
@@ -1551,6 +1562,18 @@ static GLuint LoadBuildingPage(int page, bool reload)
     if (sPageTex[page] == 0)
         gVoxel3DPages++; // (stall log)
     sPageTex[page] = UploadTiled(sPageTex[page], sPageScratch, w, th);
+    if (page < 1024 && !(page < 2048 && sPageCave[page]))   /* (a cave's page is graded twice already) */
+    {
+        uint16_t *once = malloc((size_t)w * th * sizeof(uint16_t));
+        if (once != NULL)
+        {
+            memcpy(once, sPageScratch, (size_t)w * th * sizeof(uint16_t));
+            VoxelGrade_Texels(sPageScratch, (unsigned)(w * h));
+            sPageTexFloor[page] = UploadTiled(sPageTexFloor[page], sPageScratch, w, th);
+            memcpy(sPageScratch, once, (size_t)w * th * sizeof(uint16_t));
+            free(once);
+        }
+    }
     if (!WinterWallsOld())
     {
         /* the roofs' page: the seasoned one with snow over it in winter (B6) */
@@ -2352,8 +2375,7 @@ static void BuildFinish(InstanceBuild *pb, const VoxelMapInstance *inst, Instanc
         {
             memcpy(plain, pb->v[2], (size_t)pb->n[2] * sizeof(VoxelVertex));
             for (unsigned j = 0; j < pb->n[2]; ++j)
-                if (plain[j].shade >= PLANT_FACE_MARK - 4.0f)
-                    plain[j].shade -= PLANT_FACE_MARK;
+                plain[j].shade = WithoutFaceMark(plain[j].shade);
         }
         MeshSet(&m->buildings, plain != NULL ? plain : pb->v[2], pb->n[2], GL_STATIC_DRAW);
         free(plain);
@@ -3028,6 +3050,13 @@ static bool LoadTrees(void)
     }
     n = fread(texels, 1, VOXEL_TREE_TEXTURE_DIM * VOXEL_TREE_TEXTURE_DIM * sizeof(uint16_t), f);
     fclose(f);
+    uint16_t *drawn = malloc(VOXEL_TREE_TEXTURE_DIM * VOXEL_TREE_TEXTURE_DIM * sizeof(uint16_t));   /* (before the season) */
+    if (drawn == NULL)
+    {
+        free(texels);
+        return false;
+    }
+    memcpy(drawn, texels, VOXEL_TREE_TEXTURE_DIM * VOXEL_TREE_TEXTURE_DIM * sizeof(uint16_t));
     {
         /* Project QA Change 9 (kPropKeepColour): Lilycove's urn and float cards (16..47, 192..207;
          * tools/voxel3ds/add_prop_cards.py) are not foliage - the season's formula turned their white orange. Kept. */
@@ -3043,6 +3072,28 @@ static bool LoadTrees(void)
                 texels[TreeTiledIndex(KX + x, KY + y)] = keep[y * KW + x];
     }
     VoxelGrade_Texels(texels, VOXEL_TREE_TEXTURE_DIM * VOXEL_TREE_TEXTURE_DIM);
+    {
+        /* Project QA Change 14 (Brennan, Littleroot "Line by tree still persists", "tree line edge needs fixed"; Route 101
+         * "line still persists"): the ground's pages are graded twice - their palettes (voxel_atlas.c), then the composed
+         * page (AtlasFor) - but this page once, so the square of ground under every tree was paler than the ground round
+         * it: a pale strip with a hard edge all along a wood, and a pale square under each tree in the open. The page's
+         * ground squares (16x16 tiles, whole ground, no crowns) get the second one too. WJPC_TREE_GROUND_ONCE=1: as before. */
+        static const uint8_t kGround[][2] = { {2, 0}, {3, 0}, {5, 0}, {6, 0}, {7, 0}, {10, 0}, {11, 0}, {12, 0}, {13, 0},
+            {2, 1}, {3, 1}, {5, 1}, {6, 1}, {7, 1}, {10, 1}, {11, 1}, {12, 1}, {13, 1}, {3, 2}, {4, 2}, {6, 2}, {7, 2}, {3, 3},
+            {9, 3}, {0, 6}, {1, 6}, {2, 6}, {3, 6}, {4, 6}, {5, 6}, {0, 8}, {1, 8}, {2, 8}, {0, 9}, {1, 9}, {3, 10}, {4, 10},
+            {5, 10}, {8, 10}, {9, 10} };
+        for (unsigned i = 0; i < sizeof(kGround) / sizeof(kGround[0]) && getenv("WJPC_TREE_GROUND_ONCE") == NULL; i++)
+            for (unsigned y = 0; y < 16; y++)
+                for (unsigned x = 0; x < 16; x++)
+                {
+                    const unsigned at = TreeTiledIndex(kGround[i][0] * 16u + x, kGround[i][1] * 16u + y);
+                    /* (not the ring of leaves round the trunk - a green with little blue in it: it stays the crowns' colour) */
+                    const unsigned r = drawn[at] >> 11 & 31, g = drawn[at] >> 6 & 31, b = drawn[at] >> 1 & 31;
+                    if (!(g > r && 3 * g > 5 * b))
+                        VoxelGrade_Texels(&texels[at], 1);
+                }
+    }
+    free(drawn);
     sTreeTex = UploadTiled(sTreeTex, texels, VOXEL_TREE_TEXTURE_DIM, VOXEL_TREE_TEXTURE_DIM);
     VoxelTree_KeepAlpha(texels);
     free(texels);
@@ -3634,6 +3685,7 @@ static float sFieldMvp[16];
 static bool sHaveFieldMvp;
 /* Project QA test aid A3: hold the 3D world's own motion still (weather, animated tiles, cloud shadows) - qastill */
 bool gVoxelQaStill;
+bool gVoxelQaBuildOnly;
 /* Project QA test camera state (Voxel3D_TestCamera / Voxel3D_DumpCamera, below) */
 static struct { bool on; float yaw, pitch, dist, dx, dy, dz; } sTestCam;
 static float sTestCamEye[3];
@@ -4919,7 +4971,8 @@ world_drawing: // (see-through: drawn once more for the people something covers 
                 wj_glActiveTexture(GL_TEXTURE0);
                 wj_glUniform1f(sUniGlowStrength, 1.0f);
             }
-            GLuint kindTex[FACE_KINDS] = { page, page, page };
+            GLuint kindTex[FACE_KINDS] = { page, page, page, m->buildingPage >= 0 && m->buildingPage < 1024
+                                                              && sPageTexFloor[m->buildingPage] != 0 ? sPageTexFloor[m->buildingPage] : page };
             /* (#29, only under the sky: the split is for winter snow on roofs. Brennan 2026-11-24 07:36: "Caves
              * shouldn't be turning white in winter. Only stuff outside should be as caves are inside" - a cave's
              * rocks and crystals, and a house's table, chairs, sink and TV, came out with white tops in winter;
@@ -4936,7 +4989,9 @@ world_drawing: // (see-through: drawn once more for the people something covers 
                 kindTex[FACE_TOP] = sPageTexRoof[m->buildingPage];
                 kindTex[FACE_WALL] = sPageTexRaw[m->buildingPage];
             }
-            if (split)
+            /* (indoors one page serves every face but the ground patches: drawn by kind too when there are any) */
+            const bool byKind = split || (m->buildingKind[FACE_FLOOR].count != 0 && kindTex[FACE_FLOOR] != page);
+            if (byKind)
                 for (int kind = 0; kind < FACE_KINDS; kind++)
                 {
                     if (seeing)
@@ -6424,7 +6479,9 @@ bool Voxel3D_Render(unsigned colorTexture, int w, int h)
     if (fabsf(sCamCur.x - sCamPrev.x) > jump || fabsf(sCamCur.z - sCamPrev.z) > jump
      || fabsf(sCamCur.y - sCamPrev.y) > jump || sCamCur.fov != sCamPrev.fov)
         sCamPrev = sCamCur; // (a crossing's shift, a snap, a warp: not eased)
-    if (sUpdateOnly)
+    /* (test aid WJPC_QA_FAST=1, sdl2.c: a picture waiting for its maps and belt to be built does not draw the frames it
+     * waits - under the test machine's software OpenGL a drawn frame takes most of a picture's time) */
+    if (sUpdateOnly || (gVoxelQaBuildOnly && gVoxel3DUnsettled > 0))
     {
         /* the refreshes draw it (Voxel3D_Redraw); read now what a redraw may not read from the game */
         sLastDraw.backdrop = *(const uint16_t *)PLTT;

@@ -730,3 +730,26 @@ relief.bin:
 buildings.bin:
 - `drop_placements.py buildings.bin buildings.bin 2 27`, `9 4710`, `9 4711`, `9 4712`: the old bush models doubled under the
   round bushes.
+- `plain_patches.py buildings.bin buildings.bin 27 6 109 17 139 392 6 109 17 139 136 13 31 28 40 26 25 13 25 14 --ground 0x001
+  26 25 15 25 19`: the squares of ground some fences and a bridge pillar carried showed pieces of trees, rock and flowers
+  (Route 110 "part of a 2D tree still remains here", Route 111 "what is under the steps, should just be normal ground").
+
+**What stands past the maps' edges** is now kept as a list, `edge_fills.json` (`edge_fills.py dump` / `apply`): after a new
+relief.bin, `apply` puts every hand-made fill back. New way to make them, and the one to try first: **`carry_edge.py RELIEF
+MAP EDGE [FIRST LAST]`** carries the edge on past the map row by row as the map draws it - a wood as the same wood at the same
+level, a cliff as the same cliff, a river as the river. That is what made the Safari Zone's east side, Routes 105, 113, 114,
+116 and 119 fit ("floating tree needs to be gone", "needs to be a rock wall like the left continuing over", "continue the red
+sloped rock to the north", "make this section continue from right to left the rock wall"). A rock whose edge steps up and down
+along it: `add_relief_edge.py ... GROUND,SOUTH,WEST,EAST --extrude --by-slope` (Route 116's mountain). A wood set on its own
+level instead (`--top`) stands two levels under the number given: trees on ground 48 px up take `--top 80`.
+
+**Caves**: `cave_levels.py RELIEF LAYOUT` works out a cave's heights from its drawing - every drawn cliff face, stair,
+waterfall and bridge says how much higher one side is than the other, and the least-squares answer to all of them is written
+as level floors one level apart, with the ground going on level under the bridges. `cave_levels_all.sh` runs it on the sixteen
+caves it was used for (Victory Road, Shoal, Artisan, Granite Cave). Brennan: "shouldnt be like this underneath the bridges they
+should be hovering over the ground not the ground sloped up into the bottom of it". The planks themselves are drawn by
+voxel_mesh_builder.c (EmitCaveBridgeCell). Not run on the caves drawn with other tiles (Seafloor Cavern, Cave of Origin,
+Marine/Terra Cave, Sealed Chamber) nor on Meteor Falls.
+- Route 113's corner by Route 111, cells (99,1) and (99,2): the slope down to Route 111 again (48 44 40 36 32 a row).
+- `set_relief_cut_ground.py relief.bin 35 16,44 0x190` (and 16,45 16,46 16,33; 20,33 0x192): Route 119's river under its
+  bank and its bridge keeps the shore's dark band ("the water blocks here look raised").

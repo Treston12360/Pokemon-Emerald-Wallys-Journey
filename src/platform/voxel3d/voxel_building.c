@@ -1717,6 +1717,7 @@ bool VoxelBuildings_EmitSome(VoxelBuilder *builder, const VoxelMapInstance *inst
          * sides stood summer green under their autumn crowns. Marked here by shade + 16 (voxel_gl.c strips it:
          * PLANT_FACE_MARK). WJPC_PROP_SIDES_RAW=1: as before. */
         const unsigned markFrom = builder->count;
+        unsigned floorFrom = 0;   /* (the first vertex of its ground patches, + 1) */
         bool plant = false;
         {
             static int sRaw = -1;
@@ -1737,6 +1738,9 @@ bool VoxelBuildings_EmitSome(VoxelBuilder *builder, const VoxelMapInstance *inst
             unsigned r = cursor->part;
             const VoxelVertex *v = &sVertices[first[r]];
             const unsigned spanFirst = builder->count;
+
+            if (r == 1 && getenv("WJPC_PATCH_GRADED_ONCE") == NULL)
+                floorFrom = builder->count + 1u;
 
             /* The ground patches are ground: a quad a cell, lit like the
              * terrain they lie on, so a shadow falls across them too. The
@@ -1793,8 +1797,11 @@ bool VoxelBuildings_EmitSome(VoxelBuilder *builder, const VoxelMapInstance *inst
                 NoteSpan(builder, inst->originX + p[i].x, inst->originY + p[i].y, m, spanFirst);
         }
         if (plant)
-            for (unsigned k = markFrom; k < builder->count; ++k)
+            for (unsigned k = markFrom; k < (floorFrom != 0 ? floorFrom - 1u : builder->count); ++k)
                 builder->vertices[k].shade += 16.0f;
+        /* (the ground patches: + 32, FLOOR_FACE_MARK - in the ground's own colour, voxel_gl.c) */
+        for (unsigned k = floorFrom != 0 ? floorFrom - 1u : builder->count; k < builder->count; ++k)
+            builder->vertices[k].shade += 32.0f;
         builder->lift = 0.0f;
         builder->shift = 0.0f;
     }

@@ -13,8 +13,10 @@ usage: add_relief_edge.py RELIEF.bin LAYOUT_ID EDGE METATILE [FIRST LAST] [--top
   Fills are looked up first match first: a ranged fill must come before a whole-edge one of the same edge
   (this script puts ranged fills first).
   --reach N: only N cells out from the edge (a fill without one covers the cells past it).
+  --remove: take the fill of exactly FIRST LAST on that edge out (METATILE is not read, give 0).
   --top PX: where the fill's top stands, pixels over the map's base (default: water at the map's own sea level,
-            anything else as the border is).
+            anything else as the border is). A wood's trees stand two levels under it (the border block is two courses
+            high): trees on ground 48 px up take --top 80, on 16 px up --top 48.
 
 An edge fill is what the 3D view shows past a map's edge instead of the map's border block (voxel_relief.c
 VoxelRelief_EdgeFill; Emerald 3DS's relief_fixes.json "edges"). Written by the generator; this adds one without
@@ -50,6 +52,9 @@ def main():
         assert extrude, '--by-slope goes with --extrude'
         extrude |= 0x20
         args.remove('--by-slope')
+    remove = '--remove' in args   # take the fill of these cells (exactly FIRST LAST) out again
+    if remove:
+        args.remove('--remove')
     inset = None
     if '--inset' in args:     # with --extrude: copy the map cell N cells in from the edge (past an end piece)
         i = args.index('--inset')
@@ -85,6 +90,17 @@ def main():
     for k in range(4):
         if mt[k] in WATER:
             flags |= 1 << (4 + k)
+    if remove:
+        gone = [k for k in range(count) if struct.unpack_from('<H', b, i + 8 + 18 * k)[0] == lid
+                and (b[i + 10 + 18 * k] & 0x0F) == edge and struct.unpack_from('<hh', b, i + 12 + 18 * k) == (first, last)]
+        assert gone, 'no such fill'
+        for k in reversed(gone):
+            del b[i + 8 + 18 * k:i + 26 + 18 * k]
+        struct.pack_into('<H', b, i + 4, count - len(gone))
+        # (the trailer's own place is counted from the front: the table it names lies before the fills)
+        open(path, 'wb').write(b)
+        print('removed', len(gone), 'fill(s) of', lid, args[2], first, last)
+        return
     assert (top or 0) < 1024 and (reach == 0 or (top or 0) >= 0)
     rec = struct.pack('<HBBhhH4H', lid, edge | extrude, flags, first, last, ((top or 0) | reach << 10) & 0xFFFF, *mt)
     for k in range(count):

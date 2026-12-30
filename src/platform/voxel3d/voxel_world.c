@@ -2655,6 +2655,17 @@ static int BorderMetatileUncached(int worldX, int worldY)
         if (f >= 0)
             return f;
     }
+    /* Project QA Change 14: a cell carried out from the map's edge (relief.bin, --extrude; tools/voxel3ds/carry_edge.py)
+     * is drawn as that edge, whatever stands beside it - the rules below are the border's (a tree beside the Safari Zone's
+     * pond had turned into water) */
+    {
+        VoxelEdgeFill fill;
+        const VoxelMapInstance *ring = VoxelWorld_BeltRing(worldX, worldY);
+
+        if (mt >= 0 && ring != NULL && VoxelRelief_EdgeFillAt(ring, worldX, worldY, &fill) && fill.extrude
+         && fill.metatile == mt)
+            return mt;
+    }
     /* Project QA - Change 9 (Brennan, Route 123 north-east: "this portion needs to be sea"): north of Route 123's
      * sea, between its wood and Route 122's sea three cells east, the belt stood as Route 123's border - a row of
      * trees standing in the sea. A belt cell beside a map's edge that is open water, with another map within 6

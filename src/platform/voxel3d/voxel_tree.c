@@ -476,6 +476,26 @@ int VoxelTree_GroundMetatile(const void *secondaryTileset, int metatileId)
              || (metatileId >= 0x250 && metatileId <= 0x252)
              || metatileId == 0x241 || metatileId == 0x25C || metatileId == 0x273))
             return 0x001;
+        /* Project QA Change 14 (Brennan, Route 119's river: "2D tree laid here needs to be gone"): the other tiles with a
+         * small tree's crown top drawn over a cliff, water, pale grass or a path (found by their upper layer, the
+         * General's 00E): the tile without it. WJPC_CROWN_TOPS_DRAWN=1: as drawn. */
+        {
+            static const struct { const struct Tileset *set; uint16_t mt, plain; } kTops[] = {
+                { &gTileset_Fortree, 0x207, 0x206 }, { &gTileset_Fortree, 0x222, 0x078 }, { &gTileset_Fortree, 0x223, 0x07A },
+                { &gTileset_Fortree, 0x227, 0x072 }, { &gTileset_Fortree, 0x276, 0x291 }, { &gTileset_Fortree, 0x2DC, 0x078 },
+                { &gTileset_Fortree, 0x2DD, 0x079 }, { &gTileset_Fortree, 0x2DE, 0x07A }, { &gTileset_Fortree, 0x2E6, 0x001 },
+                { &gTileset_Mauville, 0x21E, 0x221 }, { &gTileset_Mauville, 0x21F, 0x079 }, { &gTileset_Mauville, 0x243, 0x171 },
+                { &gTileset_Mauville, 0x36E, 0x01C }, { &gTileset_Mauville, 0x36F, 0x35F },
+                { &gTileset_Lavaridge, 0x210, 0x271 }, { &gTileset_Lavaridge, 0x203, 0x279 }, { &gTileset_Lavaridge, 0x21A, 0x271 },
+            };
+            static int sDrawn = -1;
+
+            if (sDrawn < 0)
+                sDrawn = getenv("WJPC_CROWN_TOPS_DRAWN") != NULL;
+            for (unsigned i = 0; !sDrawn && i < sizeof(kTops) / sizeof(kTops[0]); ++i)
+                if (secondaryTileset == kTops[i].set && metatileId == kTops[i].mt)
+                    return kTops[i].plain;
+        }
         /* the crown's top over the path (the General's 00E-00F on it) */
         if (secondaryTileset == &gTileset_Fortree && (metatileId == 0x24B || metatileId == 0x24C))
             return 0x261;
@@ -920,7 +940,26 @@ static bool GeneralCliffBehind(const VoxelMapInstance *inst, int x, int yt, floa
     static int sOff = -1;
     if (sOff < 0)
         sOff = getenv("WJPC_GENERAL_TREE_ROCK_OFF") != NULL;
-    if (sOff || inst == NULL || x < inst->originX || x >= inst->originX + inst->width)
+    if (sOff)
+        return false;
+    /* Project QA Change 14 (Brennan, the Safari Zone's east edge, its cliff now carried on past the map: a tree with a flat
+     * top there): the belt's tree under a cliff carried out from the map's edge stands steep too - leant back, its crown
+     * ran into the rock */
+    if (inst == NULL)
+    {
+        int16_t g[VOXEL_RELIEF_SIDE * VOXEL_RELIEF_SIDE], sh[VOXEL_RELIEF_SIDE * VOXEL_RELIEF_SIDE];
+
+        for (int r = 1; r <= 3 && VoxelMesh_BeltExtruded(x, yt); ++r)
+            if (VoxelMesh_ExtrudedLattice(x, yt - r, g, sh)
+             && g[VOXEL_RELIEF_SIDE * VOXEL_RELIEF_SIDE / 2] / 16.0f > lift + 0.75f)
+                return true;
+        /* (and under the mountain carried on past Route 115's east edge: "trees still cut off", the first row's tops) */
+        for (int r = 1; r <= 3; ++r)
+            if (VoxelMesh_R115EastMountain(x, yt - r))
+                return true;
+        return false;
+    }
+    if (x < inst->originX || x >= inst->originX + inst->width)
         return false;
     for (int r = 1; r <= 3; ++r)
         if (yt - r >= inst->originY && yt - r < inst->originY + inst->height
@@ -2493,7 +2532,15 @@ void VoxelTree_EmitBorder(VoxelBuilder *builder, int x0, int y0, int x1, int y1)
                 {
                     static int sUnder = -1;
                     float fh, fs;
-                    const int span = (part >= 0 && part <= 3) ? 2 : 1;
+                    /* (Project QA Change 14, Brennan's boxes on the wood north of Fallarbor, "cut off tree", "raised block of
+                     * ground", "floating patch of dirt ground": such a wood's trees are drawn row by row - this cell and
+                     * its half beside it, not the row south of it. Asked two rows down, the front row's trees by the map
+                     * took the floor from inside the map: levels too high, their squares of ground cutting through the
+                     * crowns behind. WJPC_OWN_WOOD_FLOOR_2=1: as before) */
+                    static int sOwnFloor2 = -1;
+                    if (sOwnFloor2 < 0)
+                        sOwnFloor2 = getenv("WJPC_OWN_WOOD_FLOOR_2") != NULL;
+                    const int span = ownWood && !plateauOwn && !sOwnFloor2 ? 1 : (part >= 0 && part <= 3) ? 2 : 1;
                     if (sUnder < 0)
                         sUnder = getenv("WJPC_BELT_TREE_UNDER_FLOOR") != NULL;
                     if (!sUnder && !ledge && VoxelMesh_WoodFloorMean(mapHalf ? x : ox, oy, mapHalf ? 1 : span, &fh, &fs)
@@ -2520,7 +2567,7 @@ void VoxelTree_EmitBorder(VoxelBuilder *builder, int x0, int y0, int x1, int y1)
                         static const int d8[8][2] = {{1,0},{-1,0},{0,1},{0,-1},{1,1},{1,-1},{-1,1},{-1,-1}};
                         byWater = VoxelMesh_BeltWater(x + d8[k][0], y + d8[k][1]);
                     }
-                    sGroundRaise = sLevel ? 0.0f : byWater ? 1.0f / 64.0f : sRaise;
+                    sGroundRaise = sLevel || VoxelMesh_BeltExtruded(x, y) ? 0.0f : byWater ? 1.0f / 64.0f : sRaise;
                 }
                 {
                     static int sSquares = -1;
@@ -2604,8 +2651,9 @@ void VoxelTree_EmitBorder(VoxelBuilder *builder, int x0, int y0, int x1, int y1)
                  * top or meshed together"): the forest past Route 115's east edge stands on its one flat floor (0) -
                  * its trees were raised with the floor round them where it climbs to Route 114 (its first rows) and
                  * along the old woods' edge. WJPC_R115_EAST_RAMP=1: as before. */
+                /* (not a wood carried out from Route 116's own edge: that stands as the edge does) */
                 if (VoxelMesh_R115EastWood(x, y) && !ledge && getenv("WJPC_R115_EAST_RAMP") == NULL
-                 && getenv("WJPC_R115_YELLOW_WOODS") == NULL)
+                 && getenv("WJPC_R115_YELLOW_WOODS") == NULL && !VoxelMesh_BeltExtruded(x, y))
                 {
                     builder->lift = -builder->base;
                     builder->shift = -builder->base;
@@ -2694,20 +2742,23 @@ void VoxelTree_EmitBorder(VoxelBuilder *builder, int x0, int y0, int x1, int y1)
                 if (getenv("WJPC_TREE_DUMP") != NULL)
                     fprintf(stderr, "BELTDRAW %d %d part %d skip %d crown %d seam %d lift %.2f\n", x, y, part,
                             (int)steepSkip, (int)crownWithTrunk, (int)seamRight, builder->lift);
+                /* (under a cliff carried out from the map's edge: GeneralCliffBehind) */
+                const bool rock = part >= 0 && part <= 3 && !ledge
+                               && GeneralCliffBehind(NULL, x, (part >> 1) ? y : y + 1, builder->lift);
                 if (!steepSkip && crownWithTrunk)
                 {
-                    EmitCell(builder, NULL, art->secondaryTileset, x, y - 1, part - 2, metatileId - 8, false);
+                    EmitCell(builder, NULL, art->secondaryTileset, x, y - 1, part - 2, metatileId - 8, rock);
                     if (seamRight)
-                        EmitCell(builder, NULL, art->secondaryTileset, x + 1, y - 1, part - 1, metatileId - 7, false);
+                        EmitCell(builder, NULL, art->secondaryTileset, x + 1, y - 1, part - 1, metatileId - 7, rock);
                 }
                 if (!steepSkip)
                 {
-                    EmitCell(builder, NULL, art->secondaryTileset, x, y, part, metatileId, false);
-                    EmitMissingRow(builder, NULL, art->secondaryTileset, x, y, part, metatileId, false);
+                    EmitCell(builder, NULL, art->secondaryTileset, x, y, part, metatileId, rock);
+                    EmitMissingRow(builder, NULL, art->secondaryTileset, x, y, part, metatileId, rock);
                     if (seamRight)
                     {
-                        EmitCell(builder, NULL, art->secondaryTileset, x + 1, y, part + 1, metatileId + 1, false);
-                        EmitMissingRow(builder, NULL, art->secondaryTileset, x + 1, y, part + 1, metatileId + 1, false);
+                        EmitCell(builder, NULL, art->secondaryTileset, x + 1, y, part + 1, metatileId + 1, rock);
+                        EmitMissingRow(builder, NULL, art->secondaryTileset, x + 1, y, part + 1, metatileId + 1, rock);
                     }
                 }
                 if (cutWholeQa && !steepSkip)

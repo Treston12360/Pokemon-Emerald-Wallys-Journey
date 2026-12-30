@@ -2354,6 +2354,11 @@ int main(int argc, char **argv)
             {
                 // Test aid: draw exactly like a normal frame (zoom, UI layer, screen options),
                 // and with "winshot FILE" save the whole window.
+                {
+                    extern bool gVoxelQaBuildOnly;
+                    gVoxelQaBuildOnly = sTestWinShot[0] != '\0' && getenv("WJPC_WINSHOT_SETTLE") != NULL
+                                     && getenv("WJPC_QA_FAST") != NULL;
+                }
                 Uint64 vd0 = SDL_GetPerformanceCounter();
                 if (sFfDraw)
                     Voxel3D_SetDrawSpan(sTestFfSpeed > 1 ? sTestFfSpeed : 1);

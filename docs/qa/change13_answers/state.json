@@ -194,5 +194,305 @@
  "P10.q_rustboro_table_line#2": {
   "s": "done",
   "n": "the chairs modelled in Blender"
+ },
+ "P1.tree2d_fallarbor#1": {
+  "s": "done",
+  "n": "whole trees again: each row stands on its own ground"
+ },
+ "P1.tree2d_fallarbor#2": {
+  "s": "done",
+  "n": "whole trees again"
+ },
+ "P1.tree2d_fallarbor#3": {
+  "s": "done",
+  "n": "the ground under the wood is level, no slab"
+ },
+ "P1.tree2d_fallarbor#4": {
+  "s": "done",
+  "n": "whole trees again"
+ },
+ "P1.tree2d_fallarbor#5": {
+  "s": "done",
+  "n": "level ground, whole trees"
+ },
+ "P1.tree2d_fallarbor#6": {
+  "s": "done",
+  "n": "the dark band along the wood is gone"
+ },
+ "P1.tree2d_fallarbor#7": {
+  "s": "done",
+  "n": "the cliff goes on behind the Contest Hall, no raised squares"
+ },
+ "P1.tree2d_fallarbor#8": {
+  "s": "done",
+  "n": "the cliff goes on behind the Contest Hall, no raised squares"
+ },
+ "P1.fallarbor_doubled#1": {
+  "s": "done",
+  "n": "the slab of ground hung over the trees is gone"
+ },
+ "P1.wood_edge_line_littleroot#1": {
+  "s": "done",
+  "n": "the wood's floor meets the town's ground in the same light, no line"
+ },
+ "P1.wood_edge_line_littleroot_e#1": {
+  "s": "done",
+  "n": "the wood's floor meets the town's ground in the same light, no line"
+ },
+ "P2.wood_edge_shadow_101": {
+  "s": "done",
+  "n": "the wood's floor meets the route's ground in the same light, no line"
+ },
+ "P2.q_r103_woods_level": {
+  "s": "done",
+  "n": "trees level at the cliff top, every trunk whole"
+ },
+ "P2.q_r103_woods_level#1": {
+  "s": "done",
+  "n": "every tree whole, level at the cliff top"
+ },
+ "P2.q_r103_woods_level#2": {
+  "s": "done",
+  "n": "gone"
+ },
+ "P2.q_r103_woods_level#3": {
+  "s": "done",
+  "n": "whole trunks along the whole edge"
+ },
+ "P2.q_r103_woods_level#4": {
+  "s": "done",
+  "n": "no sea up there; the cliff goes on north past the last tree"
+ },
+ "P2.r104_west_shore#1": {
+  "s": "done",
+  "n": "the tree stands in the gap"
+ },
+ "P2.r105_east_woods#1": {
+  "s": "done",
+  "n": "the rock wall goes on past the edge"
+ },
+ "P2.r105_east_woods#2": {
+  "s": "done",
+  "n": "the wood goes on level with whole trees"
+ },
+ "P2.r110_pillar_trees#1": {
+  "s": "done",
+  "n": "plain grass"
+ },
+ "P2.r110_pillar_trees#2": {
+  "s": "done",
+  "n": "plain grass"
+ },
+ "P2.r110_pillar_trees#3": {
+  "s": "done",
+  "n": "plain grass"
+ },
+ "P2.r110_pillar_trees": {
+  "s": "done",
+  "n": "the ground squares of the pillar's model held pieces of trees; plain grass now"
+ },
+ "P2.r111_ridge_end#1": {
+  "s": "done",
+  "n": "plain ground under the posts"
+ },
+ "P2.r111_ridge_end": {
+  "s": "done",
+  "n": "plain ground under the posts"
+ },
+ "P3.q_r113_belt_wall#2": {
+  "s": "done",
+  "n": "the slope down to Route 111 again, no triangle"
+ },
+ "P3.q_r113_belt_wall#1": {
+  "s": "done",
+  "n": "rock steps all the way, no ash slope"
+ },
+ "P3.q_r113_belt_wall": {
+  "s": "done",
+  "n": "rock steps all the way, no ash slope"
+ },
+ "P3.cuttree_116_01#1": {
+  "s": "done",
+  "n": "the mountain goes on north past the edge; the wood beside it stands on level ground"
+ },
+ "P3.cuttree_116_02#1": {
+  "s": "done",
+  "n": "the rock goes on past the edge as the map draws it"
+ },
+ "P3.cuttree_116_02#2": {
+  "s": "done",
+  "n": "no leaves; level ground and whole trees"
+ },
+ "P3.edge_trees_114#1": {
+  "s": "done",
+  "n": "the red cliff, the ground on top and the river go on west"
+ },
+ "P3.edge_trees_115#1": {
+  "s": "done",
+  "n": "whole trees in front of the mountain"
+ },
+ "P3.treetop_r115_07#1": {
+  "s": "done",
+  "n": "whole trees in front of the mountain"
+ },
+ "P3.q_r114_wood#1": {
+  "s": "done",
+  "n": "the same rock all along the south"
+ },
+ "P3.q_r114_wood#2": {
+  "s": "done",
+  "n": "closed"
+ },
+ "P3.q_r114_wood#3": {
+  "s": "done",
+  "n": "the corner as the rock beside it"
+ },
+ "P3.stairs_r114_10#1": {
+  "s": "done",
+  "n": "closed"
+ },
+ "P3.tree2d_113_03#1": {
+  "s": "done",
+  "n": "the red slope goes on north, the ground level on top"
+ },
+ "P3.tree2d_113_04#1": {
+  "s": "done",
+  "n": "no yellow trees in the red wood"
+ },
+ "P3.tree2d_114_01#1": {
+  "s": "done",
+  "n": "gone; the red cliff goes on north"
+ },
+ "P3.q_r119_wood_band": {
+  "s": "done",
+  "n": "bare ground, trees everywhere"
+ },
+ "P3.q_r119_wood_band#1": {
+  "s": "done",
+  "n": "gone"
+ },
+ "P3.q_r119_wood_band#2": {
+  "s": "done",
+  "n": "the tree line stands"
+ },
+ "P3.q_r119_wood_band#3": {
+  "s": "done",
+  "n": "trees along the ridge, bare ground"
+ },
+ "P3.route119_north": {
+  "s": "done",
+  "n": "trees on both ridges"
+ },
+ "P3.r119_water#1": {
+  "s": "done",
+  "n": "the rock wall goes on to the left, trees in front"
+ },
+ "P3.r119_water#2": {
+  "s": "done",
+  "n": "rock wall"
+ },
+ "P3.r119_water#4": {
+  "s": "done",
+  "n": "gone"
+ },
+ "P3.r119_water#5": {
+  "s": "done",
+  "n": "the river keeps its shore up to the bank; no green spike"
+ },
+ "P3.r119_water#6": {
+  "s": "done",
+  "n": "gone"
+ },
+ "P3.r119_water#7": {
+  "s": "done",
+  "n": "gone"
+ },
+ "P3.r119_water2#1": {
+  "s": "done",
+  "n": "rock down to the ground"
+ },
+ "P3.r119_water2#2": {
+  "s": "done",
+  "n": "upright rock"
+ },
+ "P3.r119_water2#3": {
+  "s": "done",
+  "n": "the river keeps its shore up to the bridge"
+ },
+ "P3.r119_02_rock_wall": {
+  "s": "done",
+  "n": "rock wall behind and beside the Institute"
+ },
+ "P3.r120_bridge_rock#1": {
+  "s": "done",
+  "n": "the strips hung behind the rock are gone"
+ },
+ "P3.r120_bridge_rock#2": {
+  "s": "done",
+  "n": "the strips hung behind the rock are gone"
+ },
+ "P3.wood_edge_line_120_06#1": {
+  "s": "done",
+  "n": "the strips hung behind the rock are gone"
+ },
+ "P4.edge_trees_safari_ne05#1": {
+  "s": "done",
+  "n": "the rock and the wood go on past the edge as the map draws them"
+ },
+ "P4.edge_trees_safari_se03#1": {
+  "s": "done",
+  "n": "the wood goes on level"
+ },
+ "P4.edge_trees_safari_se03#2": {
+  "s": "done",
+  "n": "cliff and wood go on together"
+ },
+ "P4.edge_trees_safari_se03#3": {
+  "s": "done",
+  "n": "gone"
+ },
+ "P8.q_cave_cliffs": {
+  "s": "done",
+  "n": "level floors one level apart, upright cliffs, as the game draws them"
+ },
+ "P8.q_cave_cliffs#1": {
+  "s": "done",
+  "n": "the bridge hovers over level ground"
+ },
+ "P8.q_cave_cliffs#2": {
+  "s": "done",
+  "n": "the bridge hovers over level ground"
+ },
+ "P8.q_vr_b1f_bridge": {
+  "s": "done",
+  "n": "bridges hover over level ground, real steps, ladders as before"
+ },
+ "P8.q_vr_b2f_falls": {
+  "s": "done",
+  "n": "the water falls its three levels, upright"
+ },
+ "P8.cave_black_vrb1f": {
+  "s": "done",
+  "n": "cliff and floor as drawn, no black, no planks in the wall"
+ },
+ "P7.artisan_ridge#1": {
+  "s": "done",
+  "n": "upright cliffs in the game's own drawing"
+ },
+ "P7.artisan_ridge#2": {
+  "s": "done",
+  "n": "upright cliffs in the game's own drawing"
+ },
+ "P7.artisan_ridge#3": {
+  "s": "done",
+  "n": "upright cliffs in the game's own drawing"
+ },
+ "P8.stairs_shoal_entrance#1": {
+  "s": "done",
+  "n": "real steps in an upright cliff"
+ },
+ "P8.shoal_stair_foot": {
+  "s": "done",
+  "n": "the flight stands on level ground"
  }
 }

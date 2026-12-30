@@ -241,7 +241,14 @@ static float ObjectDeck(const struct ObjectEvent *obj, float worldX, float world
     float cx = worldX + 0.5f, cz = worldZ + 0.5f, lift;
     const VoxelMapInstance *inst = VoxelWorld_GetInstanceAt((int)floorf(cx), (int)floorf(cz));
 
-    return VoxelBuildings_DeckAt(inst, cx, cz, obj->currentElevation, &lift) ? lift : 0.0f;
+    if (VoxelBuildings_DeckAt(inst, cx, cz, obj->currentElevation, &lift))
+        return lift;
+    /* (a cave's plank bridge: whoever walks on it is at the platforms' elevation, 4; the floor's 3 and the water's 1 pass
+     * under) */
+    if (obj->currentElevation != 3 && obj->currentElevation != 1
+     && VoxelRelief_CaveDeck(inst, (int)floorf(cx), (int)floorf(cz), &lift))
+        return fmaxf(0.0f, VoxelRelief_Base(inst) + lift - VoxelRelief_LiftAt(cx, cz));
+    return 0.0f;
 }
 
 float VoxelEntities_PlayerDeck(void)

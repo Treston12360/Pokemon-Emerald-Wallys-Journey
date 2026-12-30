@@ -123,6 +123,10 @@ const int16_t *VoxelRelief_Depth(const VoxelMapInstance *inst, int x, int y);
 /* Height in tiles over the base at the centre of a cell (0 when not lifted). */
 float VoxelRelief_CellLift(const VoxelMapInstance *inst, int x, int y);
 
+/* Whether a cell is the plank of a cave's bridge with room under it (voxel_relief.c), and the planks' height in tiles
+ * over the map's base; its relief is the ground under the bridge. */
+bool VoxelRelief_CaveDeck(const VoxelMapInstance *inst, int x, int y, float *level);
+
 /* Its depth, in tiles, at the centre of a cell. */
 float VoxelRelief_CellShift(const VoxelMapInstance *inst, int x, int y);
 

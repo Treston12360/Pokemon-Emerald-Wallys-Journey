@@ -5236,6 +5236,11 @@ static void EmitSeamSkirt(VoxelBuilder *b, const VoxelMapInstance *inst, int x, 
          && nx < inst->originX + inst->width && ny < inst->originY + inst->height)
             continue;
         other = VoxelWorld_GetInstanceAt(nx, ny);
+        /* Project QA Change 14: a cave's rock ends at the map's edge, black round it as the game draws it - no wall down
+         * its front. (Its last row fell away to the floor's level before: with the platforms level, tools/voxel3ds/
+         * cave_levels.py, that fall stood out as spikes at the corners.) */
+        if (other == NULL && inst->secondaryTileset == (const void *)&gTileset_Cave)
+            continue;
         if (other == NULL && !inst->indoor)
         {
             /* (Lavaridge's join: Route 112's west edge's wall lit as the ground - LavaridgeJoinLit) */
@@ -6141,6 +6146,110 @@ static void EmitCliffWalls(VoxelBuilder *b, const VoxelMapInstance *inst, int x,
     }
 }
 
+/* Project QA Change 14 (Brennan, Victory Road: the bridges "should be hovering over the ground not the ground sloped up
+ * into the bottom of it"; voxel_relief.c VoxelRelief_CaveDeck): the drawing of the ground under a cave's bridge - a side
+ * of the platform the bridge leaves from where that ground falls across the square, else the floor it goes on into south
+ * of the bridge. */
+static int CaveUnderBridge(const VoxelMapInstance *inst, int x, int y, const int16_t *g)
+{
+    const int west = g != NULL ? g[2 * VOXEL_RELIEF_SIDE] : 0, east = g != NULL ? g[2 * VOXEL_RELIEF_SIDE + VOXEL_RELIEF_SIDE - 1] : 0;
+
+    if (west > east)
+        return 0x212;
+    if (west < east)
+        return 0x210;
+    for (int s = y + 1; s <= y + 2 && VoxelWorld_GetInstanceAt(x, s) == inst; ++s)
+    {
+        const int m = VoxelWorld_GetMetatileId(x, s);
+        if (m == 0x201 || m == 0x207 || m == 0x211 || m == 0x23C)
+            return m;
+    }
+    return g != NULL && g[0] > 16 ? 0x211 : 0x201;
+}
+
+/* One square of such a bridge: two planks a square, each a little rounded, 3 px thick, their ends drawn at the bridge's
+ * south edge; and on the floor straight under the bridge its shadow. */
+static void EmitCaveBridgeCell(VoxelBuilder *b, const VoxelMapInstance *inst, int x, int y, float h)
+{
+    static const float kX[5] = { 0.0f, 1.0f, 4.0f, 7.0f, 8.0f }, kY[5] = { -2.0f, -0.5f, 0.0f, -0.5f, -2.0f };
+    float u0, v0, u1, v1, other;
+    const bool last = !VoxelRelief_CaveDeck(inst, x, y + 1, &other);
+
+    if (!MetatileUV(b, VoxelWorld_GetMetatileId(x, y), &u0, &v0, &u1, &v1))
+        return;
+    for (int p = 0; p < 2; ++p)
+        for (int i = 0; i < 4; ++i)
+        {
+            const float a = (8.0f * p + kX[i]) / 16.0f, c = (8.0f * p + kX[i + 1]) / 16.0f;
+            const float ya = h + kY[i] / 16.0f, yc = h + kY[i + 1] / 16.0f, z0 = y + h, z1 = z0 + 1.0f;
+            const float ua = u0 + (u1 - u0) * a, uc = u0 + (u1 - u0) * c;
+            const float shade = i == 0 || i == 3 ? 0.8f : 1.0f;
+
+            VoxelBuilder_Quad(b, &(VoxelVertex){ x + a, ya, z0, ua, v0, shade }, &(VoxelVertex){ x + c, yc, z0, uc, v0, shade },
+                              &(VoxelVertex){ x + c, yc, z1, uc, v1, shade }, &(VoxelVertex){ x + a, ya, z1, ua, v1, shade });
+            if (last)   /* the plank's end */
+            {
+                const float ve = v0 + (v1 - v0) * 12.0f / 16.0f;
+                VoxelBuilder_Quad(b, &(VoxelVertex){ x + a, ya, z1, ua, ve, 0.7f }, &(VoxelVertex){ x + c, yc, z1, uc, ve, 0.7f },
+                                  &(VoxelVertex){ x + c, h - 4.0f / 16.0f, z1, uc, v1, 0.7f },
+                                  &(VoxelVertex){ x + a, h - 4.0f / 16.0f, z1, ua, v1, 0.7f });
+            }
+        }
+    if (last)
+    {
+        int first = y;
+        while (VoxelRelief_CaveDeck(inst, x, first - 1, &other))
+            --first;
+        for (int s = y + 1; s <= y + 5 && VoxelWorld_GetInstanceAt(x, s) == inst; ++s)
+        {
+            const int16_t *g = VoxelRelief_Cell(inst, x, s);
+            const float f = g != NULL ? g[0] / 16.0f : 0.0f;
+            const float a = fmaxf(first + h, s + f), c = fminf(y + 1 + h, s + 1 + f);
+            bool flat = true;
+
+            for (int k = 1; g != NULL && k < VOXEL_RELIEF_SIDE * VOXEL_RELIEF_SIDE && flat; ++k)
+                flat = g[k] == g[0];
+            if (!flat || f > h - 0.5f || c <= a || VoxelRelief_CaveDeck(inst, x, s, &other)
+             || !MetatileUV(b, VoxelWorld_GetMetatileId(x, s), &u0, &v0, &u1, &v1))
+                continue;
+            {
+                const float va = v0 + (v1 - v0) * (a - s - f), vc = v0 + (v1 - v0) * (c - s - f), yf = f + 0.02f;
+
+                VoxelBuilder_Quad(b, &(VoxelVertex){ (float)x, yf, a, u0, va, 0.6f }, &(VoxelVertex){ x + 1.0f, yf, a, u1, va, 0.6f },
+                                  &(VoxelVertex){ x + 1.0f, yf, c, u1, vc, 0.6f }, &(VoxelVertex){ (float)x, yf, c, u0, vc, 0.6f });
+            }
+        }
+    }
+}
+
+/* Project QA Change 14 (Brennan, Fallarbor, boxes on the squares of ground hovering at both sides of the Contest Hall's
+ * dome: "shouldnt be raised"): a building's square on the foot of a cliff lay flat at the middle of the slope - half a
+ * level up, beside the dome that does not cover the square's corners. These squares are the cliff itself, in its own
+ * drawing, standing on behind the building. WJPC_CLIFF_BEHIND_OFF=1: flat, as before. */
+static bool CliffBehindModel(const VoxelMapInstance *inst, int x, int y, int *art)
+{
+    static const struct { uint16_t layout; uint8_t x0, y0, x1, y1; uint16_t art; } kCliff[] = {
+        { 14, 6, 3, 10, 3, 0x269 },   /* LAYOUT_FALLARBOR_TOWN: the Contest Hall */
+        /* LAYOUT_ROUTE119, behind and beside the Weather Institute (Brennan: "whole bottom part of this upright wall should
+         * be rock, fill in the gap", "this needs to be a rock wall not see through") */
+        { 35, 1, 26, 9, 26, 0x091 }, { 35, 10, 26, 10, 26, 0x07B }, { 35, 11, 26, 11, 26, 0x07C },
+        { 35, 9, 27, 9, 27, 0x07B }, { 35, 10, 27, 11, 27, 0x091 },
+    };
+    static int sOff = -1;
+    const int lx = x - inst->originX, ly = y - inst->originY;
+
+    if (sOff < 0)
+        sOff = getenv("WJPC_CLIFF_BEHIND_OFF") != NULL;
+    for (unsigned i = 0; !sOff && i < sizeof(kCliff) / sizeof(kCliff[0]); ++i)
+        if (inst->layoutId == kCliff[i].layout && lx >= kCliff[i].x0 && lx <= kCliff[i].x1 && ly >= kCliff[i].y0
+         && ly <= kCliff[i].y1)
+        {
+            *art = kCliff[i].art;
+            return true;
+        }
+    return false;
+}
+
 int VoxelMesh_DraftSlot(const VoxelMapInstance *inst, const struct VoxelAtlasMap *atlas,
                         int x, int y, unsigned *uncovered)
 {
@@ -6791,7 +6900,8 @@ static void EmitFlightSides(VoxelBuilder *b, const VoxelMapInstance *inst, int x
     face = VoxelRelief_FaceTile(inst);
     const bool sideByZ = in && (inst->layoutId == 163 || inst->layoutId == 285 || inst->layoutId == 286 /* VR */
                                 || Port_LayoutJaggedStairs((int)inst->layoutId) /* Jagged Pass and the maps laid as it: as Victory Road 1F's */
-                                || (inst->layoutId == 290 && getenv("WJPC_SI_STAIRS_OLD") == NULL) /* Southern Island, QA C5 */)
+                                || (inst->layoutId == 290 && getenv("WJPC_SI_STAIRS_OLD") == NULL) /* Southern Island, QA C5 */
+                                || inst->layoutId == 30 /* Route 114, QA C14: "gap here in the stairs" */)
                       && getenv("WJPC_VR_STAIRS_SIDES_OLD") == NULL;
     /* (there, each tread's side in 8 pieces, the ground beside read at each: where the rock beside it drops straight
      * down to the floor, one piece across the drop left a sliver open - the gap test, Victory Road 1F 22:31) */
@@ -7737,7 +7847,7 @@ void VoxelMesh_EmitGroundRow(VoxelBuilder *builder, const VoxelMapInstance *inst
             int bare = -1;
 
             if (relief != NULL && VoxelBuildings_CellAt(inst, x, y, NULL, &modelTop)
-             && !VoxelBuildings_BareVariant(inst, x, y, &bare))
+             && !VoxelBuildings_BareVariant(inst, x, y, &bare) && !CliffBehindModel(inst, x, y, &bare))
             {
                 int lo = relief[0], hi = relief[0];
 
@@ -7792,6 +7902,19 @@ void VoxelMesh_EmitGroundRow(VoxelBuilder *builder, const VoxelMapInstance *inst
                     art = -1;
                 if (bare >= 0 && MetatileUV(builder, bare, &u0, &v0, &u1, &v1))
                     art = bare;
+                /* a cave's plank bridge: the ground on under it in its own drawing, the planks over it */
+                {
+                    float deck;
+
+                    if (VoxelRelief_CaveDeck(inst, x, y, &deck))
+                    {
+                        const int under = CaveUnderBridge(inst, x, y, relief);
+
+                        EmitCaveBridgeCell(builder, inst, x, y, deck);
+                        if (MetatileUV(builder, under, &u0, &v0, &u1, &v1))
+                            art = under;
+                    }
+                }
 
                 /* a canopy cleared: its variant on its relief, over a plate
                  * of the ground under the crown; the rest as a cell with no
@@ -8254,10 +8377,6 @@ static bool BorderAt(int x, int y)
 static bool BorderWaterLevelUncached(int x, int y, float *level, float *shift);
 static bool BorderWaterLevel(int x, int y, float *level, float *shift)
 {
-    /* Project QA Change 13: a cell carried out from the map's edge (BeltExtruded - Route 119's river on west past the
-     * edge) is the map's own cell, drawn as the map draws its water (its relief and drawing), not the belt's sea */
-    if (BeltExtruded(x, y))
-        return false;
     /* (kept per cell, as BeltField) */
     enum { N = 32768 };
     typedef struct { int x, y; unsigned gen; bool ok; float l, s; } WaterMemo;
@@ -8286,6 +8405,11 @@ static bool BorderWaterLevel(int x, int y, float *level, float *shift)
 }
 static bool BorderWaterLevelUncached(int x, int y, float *level, float *shift)
 {
+    /* Project QA Change 13: a cell carried out from the map's edge (BeltExtruded - Route 119's river on west past the
+     * edge) is the map's own cell, drawn as the map draws its water (its relief and drawing), not the belt's sea
+     * (Change 14: kept with the cell - asked again each time it was the belt's build's largest part) */
+    if (BeltExtruded(x, y))
+        return false;
     /* POL-30: over the base of the map the cell stands with (BeltBase), at that map's sea's level - it was
      * always the current map's, so the belt beside the next map moved at the crossing. */
     const VoxelMapInstance *ring = VoxelWorld_BeltRing(x, y);
@@ -9183,6 +9307,20 @@ static void EmitBorderNorth(VoxelBuilder *b, int x, int y, float low, float lowS
  * tree of a wood on its own ground (BeltTreeOwn) whose ring of cells round its 2x2 touches the belt's sea is a shore
  * tree: it stands at the sea's level (VoxelMesh_BorderLevel) on the sea itself (BeltTreeGround). (wx, wy): that sea
  * cell. WJPC_SHORE_TREES_HIGH=1: as before. */
+/* Project QA Change 14 (Brennan, the wood on Route 103's cliff top: "sea block up here shouldnt be here"): a tree of a
+ * fill with a height of its own (VoxelMesh_BorderLevel) stands up there on its own ground, not on the sea below it.
+ * WJPC_FILL_TREE_ON_SEA=1: as before. */
+static bool TreeOnFillTop(int x, int y)
+{
+    static int sOff = -1;
+    const VoxelMapInstance *ring = VoxelWorld_BeltRing(x, y);
+    VoxelEdgeFill fill;
+
+    if (sOff < 0)
+        sOff = getenv("WJPC_FILL_TREE_ON_SEA") != NULL;
+    return !sOff && VoxelRelief_EdgeFillAt(ring, x, y, &fill) && fill.hasTop && !fill.water && fill.top > 32;
+}
+
 static bool ShoreTree(int x, int y, int *wx, int *wy)
 {
     static const int kRing[12][2] = { {-1,-1},{0,-1},{1,-1},{2,-1},{-1,0},{2,0},{-1,1},{2,1},{-1,2},{0,2},{1,2},{2,2} };
@@ -9190,7 +9328,7 @@ static bool ShoreTree(int x, int y, int *wx, int *wy)
     int part, ox, oy;
     float wl, ws;
 
-    if (getenv("WJPC_SHORE_TREES_HIGH") != NULL || !BeltIsTree(x, y) || !BeltTreeOwn(x, y))
+    if (getenv("WJPC_SHORE_TREES_HIGH") != NULL || !BeltIsTree(x, y) || !BeltTreeOwn(x, y) || TreeOnFillTop(x, y))
         return false;
     art = VoxelWorld_BorderArtMap(x, y);
     part = art != NULL ? VoxelTree_Part(art->secondaryTileset, VoxelWorld_BorderMetatile(x, y)) : -1;
@@ -9212,13 +9350,39 @@ static bool ShoreTree(int x, int y, int *wx, int *wy)
 /* A large tree of a wood on its own ground with the belt's sea within SEA_WOOD_REACH cells of its 2x2: (wx, wy) the
  * nearest sea cell found. WJPC_SHORE_TREES_HIGH=1: none. */
 enum { SEA_WOOD_REACH = 10 };
+static bool SeaWoodUncached(int x, int y, int *wx, int *wy);
+/* (kept per cell, as BeltField: every square of a wood asks several times, and each answer looks at up to 484 cells) */
 static bool SeaWood(int x, int y, int *wx, int *wy)
+{
+    enum { N = 8192 };
+    typedef struct { int x, y, wx, wy; unsigned gen; bool ok; } WoodMemo;
+    VOXEL_TLS_TABLE(WoodMemo, sMemo, N);
+    unsigned gen = VoxelWorld_CellGen(), k = ((unsigned)x * 73856093u) ^ ((unsigned)y * 19349663u);
+
+    if (sMemo == NULL || gen == 0)
+        return SeaWoodUncached(x, y, wx, wy);
+    k = (k ^ (k >> 15)) & (N - 1);
+    if (sMemo[k].gen != gen || sMemo[k].x != x || sMemo[k].y != y)
+    {
+        sMemo[k].ok = SeaWoodUncached(x, y, &sMemo[k].wx, &sMemo[k].wy);
+        sMemo[k].x = x;
+        sMemo[k].y = y;
+        sMemo[k].gen = gen;
+    }
+    if (sMemo[k].ok)
+    {
+        *wx = sMemo[k].wx;
+        *wy = sMemo[k].wy;
+    }
+    return sMemo[k].ok;
+}
+static bool SeaWoodUncached(int x, int y, int *wx, int *wy)
 {
     const VoxelMapInstance *art;
     int part, ox, oy;
     float wl, ws;
 
-    if (getenv("WJPC_SHORE_TREES_HIGH") != NULL || !BeltIsTree(x, y) || !BeltTreeOwn(x, y))
+    if (getenv("WJPC_SHORE_TREES_HIGH") != NULL || !BeltIsTree(x, y) || !BeltTreeOwn(x, y) || TreeOnFillTop(x, y))
         return false;
     art = VoxelWorld_BorderArtMap(x, y);
     part = art != NULL ? VoxelTree_Part(art->secondaryTileset, VoxelWorld_BorderMetatile(x, y)) : -1;
@@ -11688,6 +11852,86 @@ static bool WoodSteepUV(VoxelBuilder *b, int x, int y, float climb, float *u0, f
     return false;
 }
 
+/* Project QA Change 14 (Brennan, the wood north of Fallarbor: "raised block of ground", and the dark slope under the
+ * trees where the town's edge meets it; Route 101 and Littleroot: "line still persists"): the floor of a wood of the belt
+ * at a corner on a map's edge. The field there is eased towards the land further along the edge (no more than a level a
+ * square), so it dipped under a map edge that falls away a few squares on, and the wood's floor sloped down into the dark
+ * with it. Where the trees stand about at the map's own height the floor meets the map's ground itself. False where open
+ * land of the belt touches the corner too (that land's rule), or no map does. WJPC_WOOD_EDGE_FIELD=1: as before. */
+static bool WoodEdgeCorner(int vx, int vy, float *h, float *south)
+{
+    static int sOff = -1;
+    const int n = VOXEL_RELIEF_SIDE - 1;
+    float most = -1e9f, mostS = 0.0f, sum = 0.0f;
+    int trees = 0;
+    bool map = false;
+
+    if (sOff < 0)
+        sOff = getenv("WJPC_WOOD_EDGE_FIELD") != NULL;
+    if (sOff)
+        return false;
+    for (int q = 0; q < 4; ++q)
+    {
+        const int cx = vx - 1 + (q & 1), cy = vy - 1 + (q >> 1);
+        const VoxelMapInstance *inst = VoxelWorld_GetInstanceAt(cx, cy);
+        float e, es;
+
+        if (inst != NULL)
+        {
+            const int k = (vy - cy) * n * VOXEL_RELIEF_SIDE + (vx - cx) * n;
+            const int16_t *g = VoxelRelief_Cell(inst, cx, cy), *s = g != NULL ? VoxelRelief_Depth(inst, cx, cy) : NULL;
+            const float base = VoxelRelief_Base(inst), v = base + (g != NULL ? g[k] / 16.0f : 0.0f);
+
+            if (inst->indoor)
+                return false;
+            if (!map || v > most)
+                most = v, mostS = base + (s != NULL ? s[k] / 16.0f : 0.0f);
+            map = true;
+        }
+        else if (BorderAt(cx, cy) && BeltIsTree(cx, cy) && VoxelMesh_BorderLevel(cx, cy, &e, &es))
+            sum += BeltBase(cx, cy) + e, ++trees;
+        else
+        {
+            /* (a cell carried out from the map's edge stands as the map does there: Route 116's rock carried on north,
+             * its woods on top - a black gap ran between the two) */
+            int16_t g[VOXEL_RELIEF_SIDE * VOXEL_RELIEF_SIDE], s[VOXEL_RELIEF_SIDE * VOXEL_RELIEF_SIDE];
+            const int k = (vy - cy) * n * VOXEL_RELIEF_SIDE + (vx - cx) * n;
+            float v;
+
+            if (!VoxelMesh_ExtrudedLattice(cx, cy, g, s))
+                return false;
+            v = BeltBase(cx, cy) + g[k] / 16.0f;
+            if (!map || v > most)
+                most = v, mostS = BeltBase(cx, cy) + s[k] / 16.0f;
+            map = true;
+        }
+    }
+    if (!map || trees == 0 || fabsf(most - sum / (float)trees) > 1.01f)
+        return false;
+    *h = most;
+    *south = mostS;
+    return true;
+}
+
+/* (the same, "black tree edge line", "line still persists": the wood's shade began right at the map's edge, a dark band in
+ * front of its first trees while their own squares of ground lay in the light. A corner with open ground within a square
+ * of it is in the light; the shade begins behind the first row. WJPC_WOOD_EDGE_LIT_1=1: only on the edge, as before) */
+static bool WoodEdgeLit(int vx, int vy)
+{
+    static int sOne = -1;
+
+    if (sOne < 0)
+        sOne = getenv("WJPC_WOOD_EDGE_LIT_1") != NULL;
+    if (sOne)
+        return false;
+    for (int dy = -2; dy <= 1; ++dy)
+        for (int dx = -2; dx <= 1; ++dx)
+            if (VoxelWorld_GetInstanceAt(vx + dx, vy + dy) != NULL ? VoxelTree_PartAt(vx + dx, vy + dy) < 0
+                                                                   : BorderAt(vx + dx, vy + dy) && !BeltIsTree(vx + dx, vy + dy))
+                return true;
+    return false;
+}
+
 static void EmitFieldCell(VoxelBuilder *b, int x, int y)
 {
     FieldPt c[4];
@@ -12059,6 +12303,12 @@ static void EmitFieldCell(VoxelBuilder *b, int x, int y)
                 }
                 if (n > 0 && !open)
                     c[k].h = sh / (float)n, c[k].s = ss / (float)n;
+                else if (n > 0)
+                {
+                    float eh, es2;
+                    if (WoodEdgeCorner(vx, vy, &eh, &es2))
+                        c[k].h = eh, c[k].s = es2;
+                }
                 if (edgeWall[k])
                     c[k].h = c[k].s = ownTop;   /* (the fill level to the map's edge: the wall above) */
                 v[k].x = c[k].x;
@@ -12074,7 +12324,7 @@ static void EmitFieldCell(VoxelBuilder *b, int x, int y)
                     /* (Change 13, as the belt's woods: a corner out where the wood meets open ground is in that
                      * ground's light, the shade running from it under the crowns - no dark line along the tree line.
                      * WJPC_BELT_WOOD_EDGE_DARK=1: as before) */
-                    if (open && getenv("WJPC_BELT_WOOD_EDGE_DARK") == NULL)
+                    if ((open || WoodEdgeLit(vx, vy)) && getenv("WJPC_BELT_WOOD_EDGE_DARK") == NULL)
                         v[k].shade = SHADE_TOP;
                 }
             }
@@ -12287,6 +12537,10 @@ bool VoxelMesh_TreeOverDrop(int x, int y)
 
     if (!FieldOn() || BeltTreeOwn(x, y) || getenv("WJPC_TREES_ON_DROPS") != NULL)
         return false;
+    /* Project QA Change 14 (Brennan, Route 104's west shore: "add one tree in this gap"): a cell carried out from the map's
+     * edge stands as that edge does, whatever the field round it does: its tree stands */
+    if (BeltExtruded(x, y))
+        return false;
     /* Brennan 2026-11-26 22:09 (Route 118 north: "Let trees wrap organically around the base of the mountain and along
      * curved riverbanks"): the trees along the river's west bank (VoxelWorld_R118North) stand on the slope down to
      * the water - a band one to three cells wide, nearly every cell of it across a ledge; with none there the band
@@ -12420,7 +12674,7 @@ bool VoxelMesh_WoodFloorMean(int x, int y, int span, float *height, float *south
             }
             if (n > 0 && !open)
                 fh = sh / (float)n, fs = s2 / (float)n;
-            else
+            else if (n == 0 || !WoodEdgeCorner(vx, vy, &fh, &fs))
                 BeltField(vx, vy, &fh, &fs);
             /* (the highest corner: on a steep climb the mean still left a tree's uphill side under the floor -
              * treefloor.py found 141 trees on Route 123's north hillside buried up to 0.8 tile) */
@@ -12755,6 +13009,11 @@ void VoxelMesh_EmitBorder(VoxelBuilder *builder, int x0, int y0, int x1, int y1)
                                 s2[r * VOXEL_RELIEF_SIDE + c] = es[k];
                             }
                         builder->base = VoxelRelief_Base(xr);
+                        /* (Project QA Change 14: under a tree a pixel lower - its own squares, trunk and shadow, lie
+                         * level with the map's beside it and with the rock's edge (voxel_tree.c): raised a pixel over
+                         * this ground they stood out from both by a dark line) */
+                        if (BeltIsTree(x, y))
+                            builder->base -= 1.0f / 16.0f;
                         if (getenv("WJPC_EXTRUDE_DUMP") != NULL) /* test aid: each extruded cell and its lattice */
                         {
                             fprintf(stderr, "EXTRUDE %d %d mt %03x base %.2f g", x, y, xf.metatile, builder->base);
@@ -12848,7 +13107,8 @@ void VoxelMesh_EmitBorder(VoxelBuilder *builder, int x0, int y0, int x1, int y1)
                         {
                             /* the wood's edge: the field's own height there, which its neighbour meets */
                             float fh, fs;
-                            BeltField(vx, vy, &fh, &fs);
+                            if (!WoodEdgeCorner(vx, vy, &fh, &fs))
+                                BeltField(vx, vy, &fh, &fs);
                             ch[k] = fh - builder->base;
                             cs[k] = fs - (sWoodZOld ? 0.0f : builder->base);
                         }
@@ -12921,6 +13181,7 @@ void VoxelMesh_EmitBorder(VoxelBuilder *builder, int x0, int y0, int x1, int y1)
                                     if (VoxelWorld_GetInstanceAt(qx, qy) != NULL && VoxelTree_PartAt(qx, qy) < 0)
                                         lit = true;
                                 }
+                                lit = lit || (!sEdgeDark && WoodEdgeLit(cxk, cyk));
                                 /* (in the light the map's ground has there - its corner's cast shadow too: at full light
                                  * a bright line stood where the crowns shade the map's last cells, Route 101's east) */
                                 if (lit)

@@ -967,6 +967,13 @@ static const uint8_t *sCutVariants, *sCutCells;
 static unsigned sCutVariantCount, sCutCellCount;
 static const uint8_t *sEdges;
 static unsigned sEdgeCount;
+/* Project QA Change 14: each map edge's fills as a list in the file's order - for layout L and edge e (1 west, 2 east,
+ * 4 north, 8 south) the first is sEdgeFirst[4 * L + bit of e] - 1, the one after record i sEdgeNext[i] - 1; 0 ends it.
+ * The belt asks about hundreds of cells round each of its trees (SeaWood), and a look through every map's fills for
+ * each of them was three quarters of the time the land past a map's edges took to build (Littleroot: 141 s of a test's
+ * 188; the profile, WJPC_PROFILE). WJPC_EDGE_SCAN=1: the scan. */
+static uint16_t *sEdgeFirst, *sEdgeNext;
+static unsigned sEdgeLayouts;
 #define EDGE_BYTES 18
 #define CUT_VARIANT_BYTES 36
 #define CUT_CELL_BYTES 14
@@ -1001,6 +1008,7 @@ static uint32_t U32(const uint8_t *p)
 }
 
 static void ForgetSeams(void);
+static void IndexEdges(void);
 
 bool VoxelRelief_Init(void)
 {
@@ -1155,6 +1163,7 @@ bool VoxelRelief_Init(void)
                 sLayoutIndex[sLayouts[i].layoutId] = (uint16_t)(i + 1u);
         }
     }
+    IndexEdges();
     PORT_LOG("[VIDEO] VOXEL relief: %u layouts\n", sLayoutCount);
     return true;
 
@@ -1188,6 +1197,10 @@ void VoxelRelief_Shutdown(void)
     sCutVariantCount = sCutCellCount = 0;
     sEdges = NULL;
     sEdgeCount = 0;
+    free(sEdgeFirst);
+    free(sEdgeNext);
+    sEdgeFirst = sEdgeNext = NULL;
+    sEdgeLayouts = 0;
 }
 
 /* Brennan 2026-11-23 12:18 (Route 114's west, "The slope mountain doesn't look natural it looks like it's falling
@@ -1196,9 +1209,49 @@ void VoxelRelief_Shutdown(void)
  * plateau further out, the cliff running on in line with the next map's instead of along the diagonal where the two
  * maps' fills meet. A record with a reach is looked at only that far out (out: 1 is the first cell past the edge;
  * 0 when the caller does not know - VoxelRelief_EdgeFills - takes any). */
+static unsigned EdgeBit(unsigned edge) { return edge == 1 ? 0u : edge == 2 ? 1u : edge == 4 ? 2u : 3u; }
+
+static void IndexEdges(void)
+{
+    unsigned most = 0;
+
+    if (sEdgeCount == 0 || getenv("WJPC_EDGE_SCAN") != NULL)
+        return;
+    for (unsigned i = 0; i < sEdgeCount; ++i)
+        if (U16(sEdges + EDGE_BYTES * i) > most)
+            most = U16(sEdges + EDGE_BYTES * i);
+    sEdgeFirst = calloc(4u * (most + 1u), sizeof(*sEdgeFirst));
+    sEdgeNext = calloc(sEdgeCount, sizeof(*sEdgeNext));
+    if (sEdgeFirst == NULL || sEdgeNext == NULL)
+    {
+        free(sEdgeFirst);
+        free(sEdgeNext);
+        sEdgeFirst = sEdgeNext = NULL;
+        return;
+    }
+    sEdgeLayouts = most + 1u;
+    for (unsigned i = sEdgeCount; i-- > 0;)     /* backwards, each put first: the list runs in the file's order */
+    {
+        const uint8_t *e = sEdges + EDGE_BYTES * i;
+        uint16_t *first = &sEdgeFirst[4u * U16(e) + EdgeBit(e[2] & 0x0Fu)];
+
+        sEdgeNext[i] = *first;
+        *first = (uint16_t)(i + 1u);
+    }
+}
+
 static bool EdgeFillOut(unsigned layoutId, unsigned edge, int along, int out, unsigned index, VoxelEdgeFill *fill)
 {
-    for (unsigned i = 0; i < sEdgeCount; ++i)
+    const bool listed = sEdgeFirst != NULL;
+    unsigned i = 0;
+
+    if (listed)
+    {
+        if (layoutId >= sEdgeLayouts)
+            return false;
+        i = (unsigned)sEdgeFirst[4u * layoutId + EdgeBit(edge)] - 1u;   /* (0: past the end) */
+    }
+    for (; i < sEdgeCount; i = listed ? (unsigned)sEdgeNext[i] - 1u : i + 1u)
     {
         const uint8_t *e = sEdges + EDGE_BYTES * i;
         int first = (int16_t)U16(e + 4), last = (int16_t)U16(e + 6);
@@ -1910,6 +1963,67 @@ float VoxelRelief_CellShift(const VoxelMapInstance *inst, int x, int y)
 }
 
 static float Sample(const int16_t *g, float worldX, float worldZ);
+
+/*
+ * Project QA Change 14 (Brennan, Victory Road 1F and B1F: "shouldnt be like this underneath the bridges they should be
+ * hovering over the ground not the ground sloped up into the bottom of it"): a plank bridge of the Cave tile set. Its
+ * squares' relief is the ground that runs on under it (tools/voxel3ds/cave_levels.py); the planks stand at the height of
+ * the floor at the bridge's ends. True for such a square of a bridge that has room under it, `level` the planks' height
+ * in tiles over the map's base. WJPC_CAVE_BRIDGE_OFF=1: none.
+ */
+extern const struct Tileset gTileset_Cave;
+
+static bool CavePlank(const VoxelMapInstance *inst, int x, int y)
+{
+    int m;
+
+    if (VoxelWorld_GetInstanceAt(x, y) != inst)
+        return false;
+    m = VoxelWorld_GetMetatileId(x, y);
+    return (m >= 0x2BB && m <= 0x2BF) || (m >= 0x2C3 && m <= 0x2C7)
+        || (m >= 0x393 && m <= 0x395) || (m >= 0x39B && m <= 0x39D);   /* (the last: over Shoal Cave's high water) */
+}
+
+bool VoxelRelief_CaveDeck(const VoxelMapInstance *inst, int x, int y, float *level)
+{
+    static int sOff = -1;
+    int x0 = x, x1 = x, top = INT16_MIN;
+    bool room = false;
+
+    if (sOff < 0)
+        sOff = getenv("WJPC_CAVE_BRIDGE_OFF") != NULL;
+    if (sOff || inst == NULL || inst->secondaryTileset != (const void *)&gTileset_Cave || !CavePlank(inst, x, y))
+        return false;
+    while (CavePlank(inst, x0 - 1, y))
+        --x0;
+    while (CavePlank(inst, x1 + 1, y))
+        ++x1;
+    for (int e = 0; e < 2; ++e)
+    {
+        const int ex = e == 0 ? x0 - 1 : x1 + 1;
+        const int16_t *g;
+
+        if (VoxelWorld_GetInstanceAt(ex, y) != inst)
+            continue;
+        g = VoxelRelief_Cell(inst, ex, y);
+        {
+            const int h = g != NULL ? g[2 * VOXEL_RELIEF_SIDE + (e == 0 ? VOXEL_RELIEF_SIDE - 1 : 0)] : 0;
+            top = h > top ? h : top;
+        }
+    }
+    if (top == INT16_MIN)
+        return false;
+    for (int c = x0; c <= x1 && !room; ++c)
+    {
+        const int16_t *g = VoxelRelief_Cell(inst, c, y);
+        for (int k = 0; k < VOXEL_RELIEF_SIDE * VOXEL_RELIEF_SIDE && !room; ++k)
+            room = (g != NULL ? g[k] : 0) < top - 8;
+    }
+    if (!room)
+        return false;
+    *level = top / 16.0f;
+    return true;
+}
 
 /*
  * POL-61 (Brennan 2026-11-28 12:57 + picture 14:17, Route 112's flight up to the cable car: "you phase through part of
