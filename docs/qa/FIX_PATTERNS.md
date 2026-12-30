@@ -129,3 +129,5 @@ the rock stays behind it (voxel_entities.c CardPush); it has to come along the l
 is nearer, or it slides off its square the further it is from the middle of the picture.
 **A machine or a house shows its own foot once more on the ground**: the ground carried on behind a raised rim (EmitReliefStitch) or the
 square under a model took the square's own drawing; the model's floor (`ground` of its placement) has to be a square the map is drawn with.
+**A summit drawn with the land far below it** (Navel Rock): the drawing shows the lower terraces small and dark round the rock; as relief they
+stand up as steep strips of the same height. One model with each drawn terrace at its own depth, in the map's own squares, and the space sky round it.

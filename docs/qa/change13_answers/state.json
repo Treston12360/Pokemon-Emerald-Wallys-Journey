@@ -791,6 +791,10 @@
   "n": "cliff and floor as drawn, no black, no planks in the wall",
   "s": "done"
  },
+ "P8.navel_rocks": {
+  "n": "The summit is one 3D rock now: two terraces on top with eight steps you walk on, rounded corners, and the green mountain below it in terraces at their own depth, all with the same rock texture. The sky is Sky Pillar's nebula.",
+  "s": "done"
+ },
  "P8.nm_02_windows": {
   "n": "walls whole, floor goes on to the walls' foot",
   "s": "done"

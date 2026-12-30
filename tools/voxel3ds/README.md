@@ -887,3 +887,7 @@ with a floor of mats a height of 6 px; layouts 64, 67, 74, 102, 119, 122, 244, 2
   leant out over the drills under them ("top of machine is gone"; two drills were not to be seen at all), its corners stood out as spikes
   ("this needs fixed"), the pools of lava came out as pink steps. The curtain down a map's edge (EdgeOverBelt) is left out round these caves
   as round the Cave set's.
+- **Navel Rock's summit** (layout 423; "the main rock formation does not look 3D, the background sky needs to be the nebula sky like sky
+  pillar. stairs need to revert back"): `navel_top_relief.py relief.bin` writes its heights: the floor level 0, the top two levels up, the
+  steps between them (x 11-13, rows 13-16) where the model's steps are. The rock itself is a model (blender/props_navel.py); of the map only the
+  lower floor is drawn (voxel_mesh_builder.c SpaceCell), and the sky is Sky Pillar's (VoxelMesh_SkyPillarSpace).

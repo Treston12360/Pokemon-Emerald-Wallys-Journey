@@ -5596,8 +5596,8 @@ static void EmitVoidCliff(VoxelBuilder *b, const VoxelMapInstance *inst, int x, 
         sOff = getenv("WJPC_VOID_CLIFF_OFF") != NULL;
     const bool south = y == inst->originY + inst->height - 1, west = x == inst->originX,
                east = x == inst->originX + inst->width - 1;
-    if (sOff || inst == NULL || inst->layoutId != 423 || !(south || west || east))
-        return;
+    if (sOff || inst == NULL || inst->layoutId != 423 || !(south || west || east) || VoxelMesh_SkyPillarSpace(inst))
+        return;   /* (Change 14: the whole mountain is a model now, SpaceCell) */
     g = VoxelRelief_Cell(inst, x, y);
     s = VoxelRelief_Depth(inst, x, y);
     /* (the summit's rock face - its cell (7, 27), 0x34C, beside the stairs on its last row: the edge cells' drawing
@@ -8023,7 +8023,22 @@ bool VoxelMesh_SkyPillarSpace(const VoxelMapInstance *inst)
     static int sOld = -1;
     if (sOld < 0)
         sOld = getenv("WJPC_SKY_PILLAR_CLOUDS") != NULL;
-    return !sOld && inst != NULL && (inst->layoutId == 331 || inst->layoutId == 438);
+    /* (Project QA Change 14, Navel Rock's summit, 423: "the background sky needs to be the nebula sky like sky pillar") */
+    return !sOld && inst != NULL && (inst->layoutId == 331 || inst->layoutId == 438 || inst->layoutId == 423);
+}
+
+/* A cell that is not drawn there: Sky Pillar's clouds (Pacifidlog 0x2C1). On Navel Rock's summit all but its lower floor: the
+ * rock itself with its stairs, its mountain and what of it lies past the map are one model
+ * (tools/voxel3ds/blender/props_navel.py); the heights are navel_top_relief.py's. */
+static bool SpaceCell(const VoxelMapInstance *inst, int x, int y)
+{
+    if (inst->layoutId == 423)
+    {
+        const int cx = x - inst->originX, cy = y - inst->originY;
+
+        return !(cx >= 10 && cx <= 14 && cy >= 16 && cy <= 21) || (cx == 12 && cy == 16);
+    }
+    return VoxelWorld_GetMetatileId(x, y) == 0x2C1;
 }
 
 /* Project QA Change 13 (Brennan, Change 12 notes on nearly every interior: "make the black background the texture and
@@ -8250,31 +8265,31 @@ void VoxelMesh_EmitGroundRow(VoxelBuilder *builder, const VoxelMapInstance *inst
 {
     const bool space = VoxelMesh_SkyPillarSpace(inst);   /* (Change 11: Sky Pillar's clouds not drawn) */
     for (int x = x0; x < x1; ++x)
-        if (!(space && VoxelWorld_GetMetatileId(x, y) == 0x2C1))
+        if (!(space && SpaceCell(inst, x, y)))
         EmitRailCell(builder, inst, x, y);
     for (int x = x0; x < x1; ++x)
-        if (!(space && VoxelWorld_GetMetatileId(x, y) == 0x2C1))
+        if (!(space && SpaceCell(inst, x, y)))
         EmitCableCell(builder, inst, x, y);
     for (int x = x0; x < x1; ++x)
-        if (!(space && VoxelWorld_GetMetatileId(x, y) == 0x2C1))
+        if (!(space && SpaceCell(inst, x, y)))
         EmitCraterRim(builder, inst, x, y);
     for (int x = x0; x < x1; ++x)
         EmitChimneyDeck(builder, inst, x, y);
     for (int x = x0; x < x1; ++x)
-        if (!(space && VoxelWorld_GetMetatileId(x, y) == 0x2C1))
+        if (!(space && SpaceCell(inst, x, y)))
         EmitSafetyFloor(builder, inst, x, y);
     for (int x = x0; x < x1; ++x)
-        if (!(space && VoxelWorld_GetMetatileId(x, y) == 0x2C1))
+        if (!(space && SpaceCell(inst, x, y)))
         if ((x == inst->originX || x == inst->originX + inst->width - 1
           || y == inst->originY || y == inst->originY + inst->height - 1) && !SPRockCell(inst, x, y))
             EmitSeamSkirt(builder, inst, x, y);
     for (int x = x0; x < x1; ++x)
         EmitVoidCliff(builder, inst, x, y);
     for (int x = x0; x < x1; ++x)
-        if (!(space && VoxelWorld_GetMetatileId(x, y) == 0x2C1))
+        if (!(space && SpaceCell(inst, x, y)))
         EmitFlightSides(builder, inst, x, y);
     for (int x = x0; x < x1; ++x)
-        if (!(space && VoxelWorld_GetMetatileId(x, y) == 0x2C1))
+        if (!(space && SpaceCell(inst, x, y)))
         EmitWalkwayRail(builder, inst, x, y);
     EmitCurbRow(builder, inst, x0, x1, y);
     EmitHedgeRow(builder, inst, x0, x1, y);
@@ -8287,19 +8302,19 @@ void VoxelMesh_EmitGroundRow(VoxelBuilder *builder, const VoxelMapInstance *inst
     }
     EmitIndoorSurround(builder, inst, x0, x1, y);
     for (int x = x0; x < x1; ++x)
-        if (!(space && VoxelWorld_GetMetatileId(x, y) == 0x2C1))
+        if (!(space && SpaceCell(inst, x, y)))
         EmitFeeder(builder, inst, x, y);
     for (int x = x0; x < x1; ++x)
-        if (!(space && VoxelWorld_GetMetatileId(x, y) == 0x2C1))
+        if (!(space && SpaceCell(inst, x, y)))
         EmitR115East(builder, inst, x, y);
     for (int x = x0; x < x1; ++x)
-        if (!(space && VoxelWorld_GetMetatileId(x, y) == 0x2C1))
+        if (!(space && SpaceCell(inst, x, y)))
         EmitSkyPillarRock(builder, inst, x, y);
     for (int x = x0; x < x1; ++x)
     {
         VoxelVisualShape shape = VoxelMesh_Classify(x, y);
 
-        if (VoxelMesh_SkyPillarSpace(inst) && VoxelWorld_GetMetatileId(x, y) == 0x2C1)
+        if (space && SpaceCell(inst, x, y))
             continue;   /* (Change 11: Sky Pillar's clouds - space shows round its top) */
         /* The tree pass supplies both the trunk's ground and its crown; a
          * step it stands on is drawn here. A trunk in water leaves the

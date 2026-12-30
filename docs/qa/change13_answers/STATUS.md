@@ -1,6 +1,6 @@
 # Brennan's marks on the ten Change 13 review pages, one by one
 
-Made by `tools/qa/marks_list.py`; his words are quoted as he wrote them. 329 to do: **282 done, 0 a question for him, 47 open**. (98 more only say a fix is fine.)
+Made by `tools/qa/marks_list.py`; his words are quoted as he wrote them. 329 to do: **283 done, 0 a question for him, 46 open**. (98 more only say a fix is fine.)
 
 | id | his words | state | what was done |
 |---|---|---|---|
@@ -216,7 +216,7 @@ Made by `tools/qa/marks_list.py`; his words are quoted as he wrote them. 329 to 
 | P8.q_nm_desks#3 | they are morphed into the wall, needs to be 3D against the wall | done | tables stand before the wall |
 | P8.stairs_shoal_entrance#1 | needs to be 3D | done | real steps in an upright cliff |
 | P8.cave_black_vrb1f | not right, the bridge texture should not be used to fill the black box | done | cliff and floor as drawn, no black, no planks in the wall |
-| P8.navel_rocks | the lower rocks needs to be same texture, the main rock formation does not look 3D, the background sky needs to be the nebula sky like sky pillar. stairs need to revert back | open |  |
+| P8.navel_rocks | the lower rocks needs to be same texture, the main rock formation does not look 3D, the background sky needs to be the nebula sky like sky pillar. stairs need to revert back | done | The summit is one 3D rock now: two terraces on top with eight steps you walk on, rounded corners, and the green mountain below it in terraces at their own depth, all with the same rock texture. The sky is Sky Pillar's nebula. |
 | P8.nm_02_windows | better but wall needs fixed | done | walls whole, floor goes on to the walls' foot |
 | P8.nm_wall_strip_05 | looks for the white lines in other spots in this area, there are more | done | all the white lines in the black outside gone |
 | P8.shoal_stair_foot | fix this better | done | the flight stands on level ground |
