@@ -3,6 +3,10 @@
   "n": "round bushes stand alone; the old flat models under them dropped",
   "s": "done"
  },
+ "P1.eg_flower_ledge#1": {
+  "n": "The flower patch on the slope has a slope of its own now, no black lines round it",
+  "s": "done"
+ },
  "P1.eg_hedges#1": {
   "n": "the dark strips hung behind the rock are gone; the ground behind runs on level",
   "s": "done"
@@ -11,12 +15,24 @@
   "n": "the mound of rock under the hedge is gone",
   "s": "done"
  },
+ "P1.eg_west_steps_city": {
+  "n": "Done, and pictured again: the corner by the League's stairs is drawn as the rock it is, nothing stands up out of it any more",
+  "s": "done"
+ },
  "P1.fallarbor_doubled#1": {
   "n": "the slab of ground hung over the trees is gone",
   "s": "done"
  },
  "P1.lilycove_beacon#1": {
   "n": "the mound behind the beacon is gone",
+  "s": "done"
+ },
+ "P1.q_verdanturf_west_woods": {
+  "n": "Both are pictured; 1 is in the game: the rock comes down behind the wood and the wood stands level with the town",
+  "s": "done"
+ },
+ "P1.q_verdanturf_west_woods#1": {
+  "n": "The slope is gone, the wood stands on the town's level and no tree pictures lie on the ground",
   "s": "done"
  },
  "P1.slateport_bushes": {
@@ -271,6 +287,10 @@
   "n": "tree heights as before, bare ground, every tree standing",
   "s": "done"
  },
+ "P3.q_r118_ledge_heights#1": {
+  "n": "The dark bar beside the rock is gone",
+  "s": "done"
+ },
  "P3.q_r119_wood_band": {
   "n": "bare ground, trees everywhere",
   "s": "done"
@@ -289,6 +309,10 @@
  },
  "P3.q_r120_belt_steps": {
   "n": "bare ground under all trees past the maps",
+  "s": "done"
+ },
+ "P3.q_r120_pond_colour": {
+  "n": "The three boxes are fixed, the water's colour is as it was",
   "s": "done"
  },
  "P3.q_r120_pond_colour#1": {
@@ -337,6 +361,10 @@
  },
  "P3.r115_north_level": {
   "n": "noted for later in docs/qa/FIX_PATTERNS.md",
+  "s": "done"
+ },
+ "P3.r117_01_treetop#1": {
+  "n": "The trees right before the higher ground stand upright, no strip of ground lies across their crowns",
   "s": "done"
  },
  "P3.r118_dirt_edge#1": {

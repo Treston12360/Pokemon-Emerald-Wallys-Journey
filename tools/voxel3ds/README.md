@@ -849,3 +849,30 @@ floors too. The 99 of them that stood as cards 2 px deep are out of signposts.bi
 - `set_relief_cell.py` (13,11) and (15,12): five rows of 176,168,160,152,144; cuts 274 144 0x271 none 0x0100. (16,10): 110 112 0x2BD
   none 0x0100.
 - the machine is a model (`tools/voxel3ds/blender`, chimney_machine), as are the Battle Palace's gate and railings (palace_*).
+
+**Ever Grande City (9), the west side** ("Still black lines here"; the heights below are 5x5 lattices, 16 px a level; `sw(b)` = the
+lattice of a south-west corner, 078: b + 0,4,8,12,16 / 0,4,8,12,12 / 0,4,8,8,8 / 0,4,4,4,4 / 0 0 0 0 0; `csw(t)` = that of an inner
+one, 089: t - 0 0 0 0 0 / 4,4,4,4,0 / 8,8,8,4,0 / 12,12,8,4,0 / 16,12,8,4,0):
+- the flower patch on the slope, (7,40)..(8,40) had no height of its own among sloping squares, so the ground stood in steps there:
+  `add_relief_cells.py relief.bin 9 -16 8 8 40 40`; (8,40) -12,-12,-10,-8,-6 / -14,-12,-10,-8,-6 / -16,-14,-12,-10,-8 /
+  -18,-16,-14,-12,-10 / -20,-18,-16,-14,-12, cut none -34 0x071 none 0; (7,37) -16,-12,-10,-6,-4 / -16,-12,-8,-6,-4 /
+  -16,-12,-8,-6,-2 / -16,-10,-6,-4,-2 / -12,-8,-4,-2,-2; (6,37) four rows of -32,-28,-24,-20,-16, the last -32,-28,-24,-20,-12;
+  (6,38) -32,-28,-24,-20,-12 / -30,-26,-22,-18,-10 / -28,-24,-22,-18,-12 / -26,-24,-20,-18,-14 / -24,-22,-20,-18,-16; (7,38)
+  -12,-8,-4,-2,-2 / -10,-8,-6,-4,-2 / -12,-10,-8,-6,-4 / -14,-12,-10,-8,-6 / -16,-14,-12,-10,-8. Drawn as rock or grass: kArtSwap.
+- the corner by the League's stairs, north-west, as drawn (a block of flowers stood up out of it, a wedge hung beside it): (6,5)
+  sw(0), (7,5) csw(16), (7,6) sw(0), (6,6) csw(0), (6,7) sw(-16), (5,5) csw(0), (5,6) sw(-16), (5,7) flat -16, (5,8) csw(-16), (4,6)
+  csw(-16), (4,8) sw(-32), (4,7) five rows of -32,-28,-24,-20,-16; (3,5) four rows of -48,-40,-32,-24,-16, the last -46,-40,-32,-24,-16;
+  (3,6) -46,-40,-32,-24,-16 / -46,-42,-34,-28,-20 / -48,-42,-36,-30,-24 / -48,-44,-38,-34,-28 / -48,-44,-40,-36,-32; (3,7)
+  -48,-44,-40,-36,-32 / -50,-46,-40,-36,-32 / -50,-46,-42,-36,-32 / -52,-48,-42,-38,-32 / -52,-48,-42,-38,-32; (3,8) -52,-48,-42,-38,-32 /
+  -54,-50,-44,-38,-32 / -56,-50,-44,-38,-32 / -58,-52,-44,-38,-32 / -58,-52,-44,-38,-32. Cuts, all 0x071 none 0 unless said: (5,5)
+  none -32; (5,6) 9 -16 0x001 none 0x0100; (5,7) none -32 0x001; (5,8) (4,6) (4,7) (4,8) none -48; (6,5) (7,5) (7,6) none -16; (6,6)
+  none -32.
+
+**The woods west of Verdanturf Town** ("Give me both 1 & 2 to see which one's best", "maybe lower the slope even with the ground, and
+remove the 2D trees on the ground beneath the trees"): the floor of the wood climbed three levels to Route 116's rock. Now (1) the
+rock comes down behind the wood and the wood stands on the town's level:
+`add_relief_edge.py relief.bin 15 W 0x07C 0 0 --extrude --reach 5`, `... 15 W 0x071 1 1 --extrude --reach 5`, `... 15 W 0x07C 2 3 --extrude
+--reach 5`, `... 15 W 0x0C6 0 19 --top 32 --flat`; `... 32 S 0x071,0x07C,0x073,0x075 74 74 --extrude --fall --top 0 --reach 2`, the same
+`73 73 ... --reach 1`, `... 32 S 0x0C6 72 79 --top 32 --flat`. Which map those squares go with: kClaim in voxel_world.c. (2), the slope
+kept and the trees packed closer, is only there to be looked at: `WJPC_NO_BELT_CLAIMS=1 WJPC_PACK_SLOPE_WOODS=1` with the relief.bin of
+commit 8fa4d62e75.

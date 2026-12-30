@@ -2342,6 +2342,23 @@ static const VoxelMapInstance *NearestBeltMapUncached(int worldX, int worldY, bo
                 return m113;
         }
     }
+    /* Project QA Change 14: squares past a map's edge that go with that map though another lies nearer - land carried on from one
+     * edge must not be cut off along the slant where a second map gets nearer. In the map's own squares (x0..x1, y0..y1).
+     * Verdanturf's rock west of its Contest Hall, under Route 116's south edge (Brennan: "just doesnt look good, maybe lower the
+     * slope even with the ground"). WJPC_NO_BELT_CLAIMS=1: the nearer map, as before. */
+    {
+        static const struct { uint16_t layout; int16_t x0, y0, x1, y1; } kClaim[] = { { 15, -5, 0, -1, 3 } };
+        static int sOff = -1;
+
+        if (sOff < 0)
+            sOff = getenv("WJPC_NO_BELT_CLAIMS") != NULL;
+        for (unsigned i = 0; !sOff && i < sInstanceCount; ++i)
+            for (unsigned k = 0; k < sizeof(kClaim) / sizeof(kClaim[0]); ++k)
+                if (sInstances[i].layout != NULL && sInstances[i].layoutId == kClaim[k].layout && (!art || BeltArtOk(&sInstances[i]))
+                 && worldX - sInstances[i].originX >= kClaim[k].x0 && worldX - sInstances[i].originX <= kClaim[k].x1
+                 && worldY - sInstances[i].originY >= kClaim[k].y0 && worldY - sInstances[i].originY <= kClaim[k].y1)
+                    return &sInstances[i];
+    }
     for (unsigned i = 0; i < sInstanceCount; ++i)
     {
         const VoxelMapInstance *m = &sInstances[i];

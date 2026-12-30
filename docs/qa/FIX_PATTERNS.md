@@ -86,5 +86,19 @@ a suspect when a fault comes and goes with the way one came.
 Blender's kit again (palace_rail, palace_gate): 1 px up the picture is 1 px high for what stands at the front; the ground under them
 plain through kArea in voxel_mesh_builder.c (areas, also under models).
 
+## Black lines in the middle of a slope
+One square among sloping ones has no height of its own (a flower patch, a sign, a path): it stands level, and its four sides show
+as steps. `relief_at.py LAYOUT x0 y0 x1 y1` shows a hole there; `add_relief_cells.py` gives it a height, `set_relief_cell.py` the
+slope between its neighbours' edges.
+
+## Ground showing through a tree at the foot of a terrace
+A small tree of the wood past an edge leans with the ground; right before land that is a level higher the ground's edge cuts through
+its crown. There it stands upright now (voxel_tree.c, BeltCliffBehind).
+
+## A wood on a slope between a town and another map's mountain
+Carry the mountain's own edge on behind the wood (`add_relief_edge.py --extrude --reach N`, falling to the ground at its end with
+`--fall`) and keep the wood on the town's level. Squares that lie nearer to a second map go with it unless kClaim (voxel_world.c)
+says otherwise.
+
 ## Find out who draws it before changing anything
 `tools/qa/whatis.py` for the map, square and height under a pixel; `WJPC_QUAD_TRACE` + `tools/qa/who_draws.sh` for the line of code.

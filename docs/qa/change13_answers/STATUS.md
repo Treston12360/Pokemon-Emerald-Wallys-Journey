@@ -1,16 +1,16 @@
 # Brennan's marks on the ten Change 13 review pages, one by one
 
-Made by `tools/qa/marks_list.py`; his words are quoted as he wrote them. 329 to do: **176 done, 0 a question for him, 153 open**. (98 more only say a fix is fine.)
+Made by `tools/qa/marks_list.py`; his words are quoted as he wrote them. 329 to do: **183 done, 0 a question for him, 146 open**. (98 more only say a fix is fine.)
 
 | id | his words | state | what was done |
 |---|---|---|---|
-| P1.q_verdanturf_west_woods | Give me both 1 & 2 to see which one’s best. | open |  |
-| P1.eg_flower_ledge#1 | Still black lines here | open |  |
+| P1.q_verdanturf_west_woods | Give me both 1 & 2 to see which one’s best. | done | Both are pictured; 1 is in the game: the rock comes down behind the wood and the wood stands level with the town |
+| P1.eg_flower_ledge#1 | Still black lines here | done | The flower patch on the slope has a slope of its own now, no black lines round it |
 | P1.eg_hedges#1 | These spiked sloped walls need to be gone. | done | the dark strips hung behind the rock are gone; the ground behind runs on level |
 | P1.eg_hedges#2 | this looks doubled | done | the mound of rock under the hedge is gone |
 | P1.fallarbor_doubled#1 | Floating patch of dirt ground here needs fixed | done | the slab of ground hung over the trees is gone |
 | P1.lilycove_beacon#1 | whats behind it needs removed | done | the mound behind the beacon is gone |
-| P1.q_verdanturf_west_woods#1 | just doesnt look good, maybe lower the slope even with the ground, and remove the 2D trees on the ground beneath the trees | open |  |
+| P1.q_verdanturf_west_woods#1 | just doesnt look good, maybe lower the slope even with the ground, and remove the 2D trees on the ground beneath the trees | done | The slope is gone, the wood stands on the town's level and no tree pictures lie on the ground |
 | P1.tree2d_fallarbor#1 | cut off tree | done | whole trees again: each row stands on its own ground |
 | P1.tree2d_fallarbor#2 | cut off tree | done | whole trees again |
 | P1.tree2d_fallarbor#3 | raised block of ground | done | the ground under the wood is level, no slab |
@@ -23,7 +23,7 @@ Made by `tools/qa/marks_list.py`; his words are quoted as he wrote them. 329 to 
 | P1.wood_edge_line_littleroot#1 | tree line edge needs fixed | done | the wood's floor meets the town's ground in the same light, no line |
 | P1.wood_edge_line_littleroot_e#1 | Line by tree still persists | done | the wood's floor meets the town's ground in the same light, no line |
 | P1.eg_bush_rims | The bushes still have the 2D model on the floor. The 2D need to be removed | done | round bushes stand alone; the old flat models under them dropped |
-| P1.eg_west_steps_city | The after picture is black, but from looking at picture 5 box 1 it looked to be fixed. | open |  |
+| P1.eg_west_steps_city | The after picture is black, but from looking at picture 5 box 1 it looked to be fixed. | done | Done, and pictured again: the corner by the League's stairs is drawn as the rock it is, nothing stands up out of it any more |
 | P1.slateport_bushes | These bushes still have the 2D model below them on the floor they need to be gone | done | round bushes stand alone; the old flat models under them dropped |
 | P2.q_r103_woods_level | (a) the trees level at the cliff top as in the test | done | trees level at the cliff top, every trunk whole |
 | P2.q_r104_02_dock | the bridge needs to be hovering over the water, no water cells should be up with the bridge, try making the bridge hover and ramps on either end and make it look like a bridge with like rope and posts. | done | a rope bridge hovering over the lake, ramps at both ends, posts and ropes, water under it |
@@ -58,7 +58,7 @@ Made by `tools/qa/marks_list.py`; his words are quoted as he wrote them. 329 to 
 | P3.q_r116_wood_floor | you changed the woods heights they need to be the same tree heights so revert the tree heights like before, just add the games trunks under the trees like everywhere else, and everywhere should have no crown tree leaves on the ground, should only be ground floor beneath the trees they sit on. | done | tree heights as before, bare ground, every tree standing |
 | P3.q_r119_wood_band | the ground underneath trees need to be bare ground like before do not have the ground be leaves or tree pictures, the river going up looks good though | done | bare ground, trees everywhere |
 | P3.q_r120_belt_steps | NOO do not fill the ground with "drawn with the tree picture" it needs to be bare ground underneath all trees through the region, it should not be a stretched tree picture at all, revert the ground back to how it was before! | done | bare ground under all trees past the maps |
-| P3.q_r120_pond_colour | disregard the color change keep same but fix the fixes needed in the boxes | open |  |
+| P3.q_r120_pond_colour | disregard the color change keep same but fix the fixes needed in the boxes | done | The three boxes are fixed, the water's colour is as it was |
 | P3.q_wide_bush_120 | revert back the long bushes, i dont like them | done | the long bushes as before |
 | P3.r114_bridge_raised | this looks fine, try adding posts and ropes | done | posts and ropes added |
 | P3.r115_north_level | no this looks good, annotate a note for future help on the north rock, the slope and everything there looks perfect. | done | noted for later in docs/qa/FIX_PATTERNS.md |
@@ -74,7 +74,7 @@ Made by `tools/qa/marks_list.py`; his words are quoted as he wrote them. 329 to 
 | P3.q_r114_wood#1 | continue the rock to the right from the left with same textures. | done | the same rock all along the south |
 | P3.q_r114_wood#2 | gap here in the stairs | done | closed |
 | P3.q_r114_wood#3 | this corner needs fixed | done | the corner as the rock beside it |
-| P3.q_r118_ledge_heights#1 | needs fixed | open |  |
+| P3.q_r118_ledge_heights#1 | needs fixed | done | The dark bar beside the rock is gone |
 | P3.q_r119_wood_band#1 | 2D tree laid here needs to be gone | done | gone |
 | P3.q_r119_wood_band#2 | add tree line south to north on the empty ground spot | done | the tree line stands |
 | P3.q_r119_wood_band#3 | remove the tree leaves from the ground floor revert back to how the ground looked before, add trees in the empty spaces along this ridge | done | trees along the ridge, bare ground |
@@ -87,7 +87,7 @@ Made by `tools/qa/marks_list.py`; his words are quoted as he wrote them. 329 to 
 | P3.q_wide_bush_120#1 | fix these spikes of rock | done | the strips hung behind the rock are gone |
 | P3.q_wide_bush_120#2 | fix these spikes of rock | done | the strips hung behind the rock are gone |
 | P3.q_wide_bush_120#3 | fix these spikes of rock | done | the strips hung behind the rock are gone |
-| P3.r117_01_treetop#1 | ground showing through | open |  |
+| P3.r117_01_treetop#1 | ground showing through | done | The trees right before the higher ground stand upright, no strip of ground lies across their crowns |
 | P3.r118_dirt_edge#1 | this edge needs to come out to complete it together | done | the shore comes out and closes |
 | P3.r119_10_lines#1 | bridge is sloped and pulling away needs fixed | done | the bridge is level and closed at both ends |
 | P3.r119_water2#1 | whole bottom part of this upright wall should be rock, fill in the gap | done | rock down to the ground |

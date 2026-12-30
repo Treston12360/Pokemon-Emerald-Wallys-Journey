@@ -765,6 +765,9 @@ static void NoteSpan(const VoxelBuilder *builder, int x, int y, unsigned first)
     spans[sSpanCount++] = (VoxelTreeSpan){ x, y, first, builder->count - first };
 }
 
+/* (the packed wood of WJPC_PACK_SLOPE_WOODS: a second tree on a square, off its place) */
+static VOXEL_TLS float sPackX, sPackZ;
+
 static void EmitSmallCell(VoxelBuilder *builder, const VoxelMapInstance *inst, int x, int y,
                           const void *secondaryTileset, int metatileId, int part, bool rock)
 {
@@ -779,7 +782,7 @@ static void EmitSmallCell(VoxelBuilder *builder, const VoxelMapInstance *inst, i
     if (ground == TRUNK_ASH) /* (the ash-covered small tree's own crown, 128,48) */
         cx = 128, cy = 48;
     int tx = ground >= 0 ? kTrunks[ground][0] : cx + 16, ty = ground >= 0 ? kTrunks[ground][1] : cy;
-    float wx = (float)x, wz = (float)y;
+    float wx = (float)x + sPackX, wz = (float)y + sPackZ;
     /* Against a mountain's face (its rock right behind the crown's cell,
      * Route 110's cave) or under higher ground right behind the trunk (a
      * terrace's edge) the crown stands up steeper, its top at the trunk
@@ -972,6 +975,45 @@ static bool GeneralCliffBehind(const VoxelMapInstance *inst, int x, int yt, floa
          && VoxelRelief_CellLift(inst, x, yt - r) > lift + 0.75f)
             return true;
     return false;
+}
+
+/* Project QA Change 14 (Brennan, the woods north of Route 117 before the terrace carried on from Route 111: "ground showing
+ * through"): does the land right behind square (x, y) of the belt, of a map or carried out from an edge, stand a level over
+ * `level` (world)? The tree there stands up steeply: leant back its crown ran into the terrace, whose edge lay across it.
+ * WJPC_BELT_TREE_LEANT=1: as before. */
+static bool BeltCliffBehind(int x, int y, float level)
+{
+    static int sOff = -1;
+    int16_t g[VOXEL_RELIEF_SIDE * VOXEL_RELIEF_SIDE], sh[VOXEL_RELIEF_SIDE * VOXEL_RELIEF_SIDE];
+    const VoxelMapInstance *inst = VoxelWorld_GetInstanceAt(x, y - 1);
+    int top = INT16_MIN;
+    float base;
+
+    if (sOff < 0)
+        sOff = getenv("WJPC_BELT_TREE_LEANT") != NULL;
+    if (sOff)
+        return false;
+    if (inst != NULL)
+    {
+        const int16_t *mg = VoxelRelief_Cell(inst, x, y - 1);
+
+        base = VoxelRelief_Base(inst);
+        for (int k = 0; k < VOXEL_RELIEF_SIDE * VOXEL_RELIEF_SIDE; ++k)
+            top = mg != NULL && mg[k] > top ? mg[k] : mg == NULL ? 0 : top;
+    }
+    else
+    {
+        if (!VoxelMesh_ExtrudedLattice(x, y - 1, g, sh))
+        {
+            /* (a wood's floor climbing there: a level in a row is an upright face) */
+            float fh, fs;
+            return VoxelMesh_WoodFloorMean(x, y - 1, 1, &fh, &fs) && fh > level + 0.4f;
+        }
+        base = VoxelRelief_Base(VoxelWorld_BeltRing(x, y - 1));
+        for (int k = 0; k < VOXEL_RELIEF_SIDE * VOXEL_RELIEF_SIDE; ++k)
+            top = g[k] > top ? g[k] : top;
+    }
+    return base + top / 16.0f > level + 0.75f;
 }
 
 static void EmitCrownCard(VoxelBuilder *builder, const LargeArt *art, int x, int y, int col, int row,
@@ -2788,14 +2830,32 @@ void VoxelTree_EmitBorder(VoxelBuilder *builder, int x0, int y0, int x1, int y1)
                     fprintf(stderr, "BELTDRAW %d %d part %d skip %d crown %d seam %d lift %.2f\n", x, y, part,
                             (int)steepSkip, (int)crownWithTrunk, (int)seamRight, builder->lift);
                 /* (under a cliff carried out from the map's edge: GeneralCliffBehind) */
-                const bool rock = part >= 0 && part <= 3 && !ledge
-                               && GeneralCliffBehind(NULL, x, (part >> 1) ? y : y + 1, builder->lift);
+                const bool rock = (part >= 0 && part <= 3 && !ledge
+                                && GeneralCliffBehind(NULL, x, (part >> 1) ? y : y + 1, builder->lift))
+                               || (part == VOXEL_TREE_SMALL && !ledge && BeltCliffBehind(x, y, builder->base + builder->lift));
                 if (!steepSkip && crownWithTrunk)
                 {
                     EmitCell(builder, NULL, art->secondaryTileset, x, y - 1, part - 2, metatileId - 8, rock);
                     if (seamRight)
                         EmitCell(builder, NULL, art->secondaryTileset, x + 1, y - 1, part - 1, metatileId - 7, rock);
                 }
+                /* (Project QA Change 14, the choice Brennan asked to see for the woods west of Verdanturf, "Give me both 1 & 2 to see
+                 * which one's best" - 2: the slope kept, the trees packed closer. Only with WJPC_PACK_SLOPE_WOODS=1) */
+                static int sPack = -1;
+                float packSpread;
+                if (sPack < 0)
+                    sPack = getenv("WJPC_PACK_SLOPE_WOODS") != NULL;
+                if (sPack && !steepSkip && part == VOXEL_TREE_SMALL && VoxelMesh_WoodFloorSpread(x, y, 1, &packSpread) && packSpread > 0.2f)
+                    for (int k = 0; k < 3; ++k)
+                    {
+                        const bool noGround = sNoGround;
+                        sPackX = k == 1 ? 0.0f : 0.5f;
+                        sPackZ = k == 0 ? 0.0f : 0.5f;
+                        sNoGround = true;
+                        EmitSmallCell(builder, NULL, x, y, art->secondaryTileset, metatileId, part, rock);
+                        sNoGround = noGround;
+                        sPackX = sPackZ = 0.0f;
+                    }
                 if (!steepSkip)
                 {
                     EmitCell(builder, NULL, art->secondaryTileset, x, y, part, metatileId, rock);

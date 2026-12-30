@@ -551,6 +551,9 @@ bool VoxelMesh_TileUV(VoxelBuilder *builder, int x, int y,
             { 136, 14, 5, 0x31C },
             /* Mossdeep City's first row: the lower half of the reef whose upper half is Route 125's last row */
             { 7, 2, 0, 0x158 }, { 7, 3, 0, 0x159 },
+            /* Ever Grande City, the flowers on the west mountain's slope (Change 14, "Still black lines here"): the rock round them
+             * is drawn with its foot on their grass, a dark blue line and a strip of grass along it - plain rock there */
+            { 9, 7, 37, 0x07B }, { 9, 8, 38, 0x073 }, { 9, 8, 39, 0x07B }, { 9, 9, 39, 0x0A9 }, { 9, 10, 40, 0x073 },
             /* Route 104's dock (Change 14): the squares with its front edge's shadow drawn on the water, the plain lake */
             { 20, 24, 17, 0x20B }, { 20, 25, 17, 0x20A }, { 20, 26, 17, 0x209 }, { 20, 27, 17, 0x208 }, { 20, 28, 17, 0x20F }, { 20, 29, 17, 0x20E },
             /* Safari Zone South: the rock under the bike rail's two ends (EmitRailCell lays the bar over it) */
