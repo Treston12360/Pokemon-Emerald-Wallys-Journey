@@ -645,6 +645,19 @@ bool VoxelMesh_TileUV(VoxelBuilder *builder, int x, int y,
          && getenv("WJPC_WALL_SHADOW_FLOOR") == NULL && builder->atlas->slotOf[0x223] != 0
          && builder->atlas->slotOf[0x223] != VOXEL_SLOT_PENDING && builder->atlas->slotOf[0x223] != VOXEL_SLOT_ABSENT)
             metatile = 0x223;
+        /* Project QA Change 14 (Brennan, Dewford's first house: "whole flooring needs to be 3D"; Petalburg: "floor shadow needs
+         * fixed"): the same for the houses with a floor of mats, which is raised now (tools/voxel3ds/raised_floors.py) - the
+         * shadow painted along its back and left walls (0x221), on its wooden edge (0x320) and on the bare floor before it
+         * (0x323). WJPC_WALL_SHADOW_FLOOR=1: as drawn. */
+        if (inst != NULL && !sNoSwap && inst->secondaryTileset == (const void *)&gTileset_GenericBuilding
+         && (metatile == 0x221 || metatile == 0x320 || metatile == 0x323) && getenv("WJPC_WALL_SHADOW_FLOOR") == NULL)
+        {
+            const int lit = metatile == 0x221 ? 0x229 : metatile == 0x320 ? 0x318 : 0x31B;
+
+            if (builder->atlas->slotOf[lit] != 0 && builder->atlas->slotOf[lit] != VOXEL_SLOT_PENDING
+             && builder->atlas->slotOf[lit] != VOXEL_SLOT_ABSENT)
+                metatile = lit;
+        }
         /* Project QA Change 13 (Change 12 q3 B, Ever Grande's west cliff in rough steps -
          * tools/voxel3ds/evergrande_west_steps.py): a step's top is the rock's top (0x071), not the cliff face it was
          * drawn as - the face's drawing laid flat read as dark slabs. Its cut record names it: the rock run on down to

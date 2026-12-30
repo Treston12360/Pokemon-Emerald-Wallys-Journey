@@ -31,6 +31,15 @@ own faces out of the boxes given (`tower_front`: the Battle Tower's front, folde
 folds were painted on). To make such a part again start from the `buildings.bin` before it. `tower_front_straight` is the same
 drawing on a straight front, made to be looked at beside it (docs/WALLY_JOURNEY_OWNER_REQUIREMENTS.md, the Tower's lobby).
 
+**Rooms** (Project QA - Change 14). `props_houses.py`: the houses' cabinet, shelves, chests, tables; `furniture_places.py` looks through
+all 38 rooms with the houses' tiles for them and writes `places_furniture.json` (`--base` the buildings.bin from before, for the old
+models that go). `props_rooms.py`: pieces of single rooms, their places by hand in `places_rooms.json`. Besides models a place can hold
+- `"lay"`: a piece of floor over what is there (a painted shadow, a line), `"hang"`: a piece of wall, `"move"`: an old model shifted.
+The kit has `Prop.face()` for a front with openings (compartments, doors set back) and `books()` for what stands in them.
+All of `places_rooms.json` and `places_furniture.json` was put in in one go, on the `buildings.bin` of commit e47d350b5f: whoever changes
+one of them starts from that file and `placed.json` again and runs both.
+`list_models.py LAYOUT [x0 y0 x1 y1] [--faces]` (one folder up) says what stands in a room and what it is made of.
+
 What stands on the ground outdoors besides furniture: `trainer_hill` (Route 111), `chimney_machine` (Mt. Chimney), `palace_gate` and four
 `palace_rail_*` (the Battle Palace). The squares they stand on are drawn plain by `ground` in the places file, by its `floors`, or -
 where the season and the shadows matter - by kArea in `voxel_mesh_builder.c`.

@@ -1,6 +1,6 @@
 # Brennan's marks on the ten Change 13 review pages, one by one
 
-Made by `tools/qa/marks_list.py`; his words are quoted as he wrote them. 329 to do: **185 done, 0 a question for him, 144 open**. (98 more only say a fix is fine.)
+Made by `tools/qa/marks_list.py`; his words are quoted as he wrote them. 329 to do: **210 done, 0 a question for him, 119 open**. (98 more only say a fix is fine.)
 
 | id | his words | state | what was done |
 |---|---|---|---|
@@ -225,14 +225,14 @@ Made by `tools/qa/marks_list.py`; his words are quoted as he wrote them. 329 to 
 | P9.mays_mom | no this sprite is the ninja sprite it should only be mays mom in here noone else | open |  |
 | P9.q_aqua_rails | railing north to south should be a solid wall | open |  |
 | P9.q_bf_pc_balls | picture is black | open |  |
-| P9.q_dewford_h1_tatami | picture is black cant see | open |  |
-| P9.q_dewford_hall_line | picture is black | open |  |
+| P9.q_dewford_h1_tatami | picture is black cant see | done | The whole floor of mats is raised like a real platform, with everyone and all furniture on it, and the furniture along the wall is 3D; the same in all eight houses with such a floor |
+| P9.q_dewford_hall_line | picture is black | done | The line is gone |
 | P9.q_gamecorner_counter | lets try options a and c | open |  |
 | P9.q_mauville_gym_dark | it looks to just need to be made bigger to align with whats above it | open |  |
 | P9.q_mossdeep_gc_desk | notice board behind it on the wall | open |  |
 | P9.q_mtpyre_arch | the inside frame on the left corner needs fixed | open |  |
 | P9.q_palace_battle_room | all of this area should be 3D, the back wall looks flat upright | open |  |
-| P9.q_pc2f_line | picture is black | open |  |
+| P9.q_pc2f_line | picture is black | done | The counters end where they are drawn to end, no strip or line behind them any more; the partitions stand straight and the passage at the right is free |
 | P9.q_pike_pillar | this one pillar is different than the others it looks blocky | open |  |
 | P9.aqua_b2f03_wall#1 | top of the pillar is on the ground and the wall needs to be filled in the missing portion of wall | open |  |
 | P9.aqua_b2f_back_wall#1 | wall needs brought forward or filled in | open |  |
@@ -263,40 +263,40 @@ Made by `tools/qa/marks_list.py`; his words are quoted as he wrote them. 329 to 
 | P9.aqua_props_b2f#7 | needs realigned | open |  |
 | P9.aqua_props_b2f#8 | wall filled in here | open |  |
 | P9.aqua_props_b2f#9 | wall filled in here | open |  |
-| P9.cable_benches#1 | portion looks extra | open |  |
+| P9.cable_benches#1 | portion looks extra | done | The bench is built anew, nothing sticks out behind it |
 | P9.factory_counter#1 | needs to be 3D | open |  |
 | P9.factory_counter#2 | not fixed height is too high | open |  |
-| P9.fanclub_partition_ends#1 | fix this line | open |  |
-| P9.fanclub_partition_ends#2 | fix this line | open |  |
+| P9.fanclub_partition_ends#1 | fix this line | done | The line is gone |
+| P9.fanclub_partition_ends#2 | fix this line | done | The line is gone |
 | P9.faraway_3d#1 | needs to be 3D | open |  |
 | P9.faraway_3d#2 | needs fixed here | open |  |
 | P9.faraway_3d#3 | sign needs to be 3D | open |  |
-| P9.motel_steps#1 | weird green lines | open |  |
-| P9.motel_steps#2 | weird green lines | open |  |
-| P9.motel_steps#3 | weird green lines | open |  |
+| P9.motel_steps#1 | weird green lines | done | The green lines are gone |
+| P9.motel_steps#2 | weird green lines | done | The green lines are gone |
+| P9.motel_steps#3 | weird green lines | done | The green lines are gone |
 | P9.mtpyre_5f_pillar#1 | wall needs realigned | open |  |
 | P9.palace_terminals#1 | desk is cut off fill it back in | open |  |
 | P9.palace_terminals#2 | left foot of desk is missing | open |  |
 | P9.q_aqua_unclear#1 | needs realigned | open |  |
 | P9.q_aqua_unclear#2 | needs realigned | open |  |
 | P9.q_aqua_unclear#3 | needs realigned | open |  |
-| P9.q_backwall#1 | shelving and cabinet needs to be 3D | open |  |
-| P9.q_backwall#2 | shelving and cabinet needs to be 3D | open |  |
-| P9.q_backwall#3 | weird green lines | open |  |
+| P9.q_backwall#1 | shelving and cabinet needs to be 3D | done | The cabinet is a real one now: glass doors set back, drawers and knobs standing out |
+| P9.q_backwall#2 | shelving and cabinet needs to be 3D | done | Shelf with books standing in it, drawers standing out |
+| P9.q_backwall#3 | weird green lines | done | The green lines are gone |
 | P9.q_lavaridge_pc_nook#1 | this whole sections needs fixed | open |  |
 | P9.q_mauville_gym_dark#1 | needs to be realigned together | open |  |
 | P9.aqua_b1f_generator | still needs fixed | open |  |
 | P9.aqua_tanks | tops still need fixed they arent 3D and laid back to much and cut off on the tops of the cylinder | open |  |
 | P9.bf_arena_corr | not correct | open |  |
-| P9.bf_mart_corners | black screen | open |  |
-| P9.bf_partner_bench | black screen | open |  |
-| P9.exchange_corner | black screen | open |  |
-| P9.ferry_terminal_3d | black screen | open |  |
-| P9.island_harbor_room | black screen | open |  |
+| P9.bf_mart_corners | black screen | done | Right as it was, the picture was black by mistake; pictured again |
+| P9.bf_partner_bench | black screen | done | Pictured again |
+| P9.exchange_corner | black screen | done | Pictured again; the wall behind the PC in the corner is filled in too |
+| P9.ferry_terminal_3d | black screen | done | Pictured again |
+| P9.island_harbor_room | black screen | done | Pictured again |
 | P9.mtpyre_5f_pillar | fill in the empty space | open |  |
 | P9.mtpyre_6f_pillar | fill in the empty space | open |  |
-| P9.pc2f_black_spot | black screen | open |  |
-| P9.sofa_model | black screen | open |  |
+| P9.pc2f_black_spot | black screen | done | The dark sliver beside the first terminal is gone (partition built anew); pictured again |
+| P9.sofa_model | black screen | done | Pictured again |
 | P10.q_trickhouse1_walls | looks like the tops of all the walls in this area are not lined up properly and show onto the floor above it | open |  |
 | P10.q_trickhouse8_door | looks like the door is laying flat it needs to be upright | open |  |
 | P10.devon_2f_doors#1 | looks like the wall that connects to the corner is a black void, its not all the way upwards | open |  |
@@ -308,17 +308,17 @@ Made by `tools/qa/marks_list.py`; his words are quoted as he wrote them. 329 to 
 | P10.flower_shop_counter#2 | square this out | open |  |
 | P10.flower_shop_counter#3 | need to be 3D | open |  |
 | P10.flower_shop_counter#4 | lady needs to be on top of chair not inside it | open |  |
-| P10.house_wall_shadow_floor#1 | floor shadow needs fixed | open |  |
-| P10.house_wall_shadow_floor#2 | floor shadow needs fixed | open |  |
+| P10.house_wall_shadow_floor#1 | floor shadow needs fixed | done | No painted shadow on the floor any more |
+| P10.house_wall_shadow_floor#2 | floor shadow needs fixed | done | No painted shadow on the floor any more |
 | P10.q_devon_counter#1 | weird top part of the display still on both of these needs fixed | open |  |
 | P10.q_devon_counter#2 | stairs need to be going up into the entrance like its going up then dark at top of stairs | open |  |
 | P10.q_museum_wall_case#1 | backs of display is stil on the ground | open |  |
 | P10.q_museum_wall_case#2 | pillar needs to be a cylinder and not wider on the bottom | open |  |
 | P10.q_museum_wall_case#3 | desk looks to raised in some spots | open |  |
-| P10.q_rustboro_house1_hiker#1 | needs to be 3D | open |  |
-| P10.q_rustboro_house1_hiker#2 | trim needs to continue here | open |  |
+| P10.q_rustboro_house1_hiker#1 | needs to be 3D | done | The green drawer is a real one now, with books in it |
+| P10.q_rustboro_house1_hiker#2 | trim needs to continue here | done | The wall's trim goes on behind the plant |
 | P10.q_rustboro_house1_hiker#3 | chairs need to be 3D | done | the chair modelled in Blender: seat, back, four legs |
-| P10.q_rustboro_table_line#1 | looks see through line needs to be a brown line like the rest of the table | open |  |
+| P10.q_rustboro_table_line#1 | looks see through line needs to be a brown line like the rest of the table | done | The table is built anew, all planks with brown lines between them |
 | P10.q_rustboro_table_line#2 | chairs need to be 3D | done | the chairs modelled in Blender |
 | P10.q_trainer_hill_wall#1 | whole top of the wall is not aligned correctly | open |  |
 | P10.q_trainer_hill_wall#2 | pc bottom is on the floor | open |  |
@@ -326,7 +326,7 @@ Made by `tools/qa/marks_list.py`; his words are quoted as he wrote them. 329 to 
 | P10.q_trainer_hill_wall#4 | top of desk is on the floor | open |  |
 | P10.q_trickhouse1_walls#1 | green line here | open |  |
 | P10.q_trickhouse8_door#1 | weird line here | open |  |
-| P10.rustboro_house2_furniture#1 | shouldnt have window here | open |  |
+| P10.rustboro_house2_furniture#1 | shouldnt have window here | done | The second window is gone |
 | P10.tidal_bins#1 | fix model for trashcans looks deformed and partly still attached to the ground | open |  |
 | P10.tidal_bins#2 | fix model for trashcans looks deformed and partly still attached to the ground | open |  |
 | P10.tidal_bins#3 | need to be 3D | open |  |

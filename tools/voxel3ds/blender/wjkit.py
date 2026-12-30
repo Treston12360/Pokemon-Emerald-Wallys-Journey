@@ -83,6 +83,39 @@ class Art:
         return self.cut(x, y, x + 1, y + 1, layers).getpixel((0, 0))
 
 
+ALL = {}
+
+
+def prop(f):
+    """@prop before a function that makes a Prop: make_props.py knows it by its name"""
+    ALL[f.__name__] = f
+    return f
+
+
+def paint(text, **pal):
+    """a little picture from letters: one line a row of pixels, pal: letter = '#rrggbb'; '.' clear"""
+    rows = [r.strip() for r in text.strip().split('\n')]
+    w = max(len(r) for r in rows)
+    im = Image.new('RGBA', (w, len(rows)), (0, 0, 0, 0))
+    for y, r in enumerate(rows):
+        for x, c in enumerate(r):
+            if c != '.':
+                v = pal[c]
+                im.putpixel((x, y), (int(v[1:3], 16), int(v[3:5], 16), int(v[5:7], 16), 255))
+    return im
+
+
+def tiles(sets, spec):
+    """metatiles of a tile set put together: sets (primary, secondary), spec '26E,26F;276,277' (rows; '-' none)"""
+    rows = [r.split(',') for r in spec.split(';')]
+    im = Image.new('RGBA', (16 * max(map(len, rows)), 16 * len(rows)))
+    for y, r in enumerate(rows):
+        for x, m in enumerate(r):
+            if m != '-':
+                im.paste(metatile_image(sets[0], sets[1], int(m, 16)), (16 * x, 16 * y))
+    return im
+
+
 class Rect:
     """a piece of the prop's picture: x0, y0 (top left) to x1, y1; .flip() mirrors it, .turn() stands it on its side"""
 
@@ -121,7 +154,7 @@ class Prop:
         """put a piece of drawing into the prop's picture"""
         im = im.convert('RGBA')
         x, y, sh = self._shelf
-        if x and x + im.width > 128:
+        if x and x + im.width > 124:             # (some of the game's pages are only 128 wide, a clear pixel round each picture)
             x, y, sh = 0, y + sh, 0
         self.pieces.append((im, x, y))
         self._shelf = (x + im.width, y, max(sh, im.height))
@@ -168,6 +201,36 @@ class Prop:
         self.quad((x1, y1, z1), (x1, y1, z0), (x1, y0, z0), (x1, y0, z1), right, shade)
         self.quad((x1, y1, z0), (x0, y1, z0), (x0, y0, z0), (x1, y0, z0), back, shade)
         self.quad((x0, y0, z1), (x1, y0, z1), (x1, y0, z0), (x0, y0, z0), bottom, shade)
+
+    def face(self, im, x0, y0, z, holes=(), inside=None):
+        """a front (looking south) at z, the picture `im` on it a pixel a pixel, its foot at height y0, its west end at x0. holes:
+        (hx0, hy0, hx1, hy1, depth, back) in the picture's pixels, y down: an opening `depth` deep - back: the picture at its
+        end (None: the picture's own piece there, set back) -, its sides in the colour `inside`"""
+        w, h = im.size
+        tex = self.add(im)
+        xs = sorted({0, w} | {v for q in holes for v in (q[0], q[2])})
+        ys = sorted({0, h} | {v for q in holes for v in (q[1], q[3])})
+        for a, b in zip(ys, ys[1:]):
+            run = None
+            for c, d in list(zip(xs, xs[1:])) + [(w, w)]:
+                solid = c < w and not any(q[0] <= c < q[2] and q[1] <= a < q[3] for q in holes)
+                if solid and run is None:
+                    run = c
+                if not solid and run is not None:
+                    self.quad((x0 + run, y0 + h - a, z), (x0 + c, y0 + h - a, z), (x0 + c, y0 + h - b, z), (x0 + run, y0 + h - b, z),
+                              tex.part(run / w, a / h, c / w, b / h))
+                    run = None
+        for q in holes:
+            l, t, r, b, deep = q[:5]
+            back = q[5] if len(q) > 5 else None
+            back = self.add(back) if isinstance(back, Image.Image) else back or tex.part(l / w, t / h, r / w, b / h)
+            X0, X1, Y0, Y1, Z = x0 + l, x0 + r, y0 + h - b, y0 + h - t, z - deep
+            self.quad((X0, Y1, Z), (X1, Y1, Z), (X1, Y0, Z), (X0, Y0, Z), back)
+            if inside is not None:
+                self.quad((X0, Y0, Z), (X1, Y0, Z), (X1, Y0, z), (X0, Y0, z), inside)          # its floor
+                self.quad((X0, Y1, z), (X1, Y1, z), (X1, Y1, Z), (X0, Y1, Z), inside)          # its ceiling
+                self.quad((X0, Y1, z), (X0, Y1, Z), (X0, Y0, Z), (X0, Y0, z), inside)          # its west side, looking east
+                self.quad((X1, Y1, Z), (X1, Y1, z), (X1, Y0, z), (X1, Y0, Z), inside)
 
     def prism(self, poly, y0, y1, side, top=None, bottom=None):
         """a post: poly [(x, z), ...] clockwise seen from above (north-west first), side: a Rect for every edge or a list"""

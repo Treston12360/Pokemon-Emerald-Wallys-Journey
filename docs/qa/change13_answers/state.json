@@ -83,12 +83,36 @@
   "n": "the wood's floor meets the town's ground in the same light, no line",
   "s": "done"
  },
+ "P10.house_wall_shadow_floor#1": {
+  "n": "No painted shadow on the floor any more",
+  "s": "done"
+ },
+ "P10.house_wall_shadow_floor#2": {
+  "n": "No painted shadow on the floor any more",
+  "s": "done"
+ },
+ "P10.q_rustboro_house1_hiker#1": {
+  "n": "The green drawer is a real one now, with books in it",
+  "s": "done"
+ },
+ "P10.q_rustboro_house1_hiker#2": {
+  "n": "The wall's trim goes on behind the plant",
+  "s": "done"
+ },
  "P10.q_rustboro_house1_hiker#3": {
   "n": "the chair modelled in Blender: seat, back, four legs",
   "s": "done"
  },
+ "P10.q_rustboro_table_line#1": {
+  "n": "The table is built anew, all planks with brown lines between them",
+  "s": "done"
+ },
  "P10.q_rustboro_table_line#2": {
   "n": "the chairs modelled in Blender",
+  "s": "done"
+ },
+ "P10.rustboro_house2_furniture#1": {
+  "n": "The second window is gone",
   "s": "done"
  },
  "P2.q_drawn_trunk_rows#1": {
@@ -737,6 +761,82 @@
  },
  "P8.stairs_shoal_inner04": {
   "n": "real steps again, one flight",
+  "s": "done"
+ },
+ "P9.bf_mart_corners": {
+  "n": "Right as it was, the picture was black by mistake; pictured again",
+  "s": "done"
+ },
+ "P9.bf_partner_bench": {
+  "n": "Pictured again",
+  "s": "done"
+ },
+ "P9.cable_benches#1": {
+  "n": "The bench is built anew, nothing sticks out behind it",
+  "s": "done"
+ },
+ "P9.exchange_corner": {
+  "n": "Pictured again; the wall behind the PC in the corner is filled in too",
+  "s": "done"
+ },
+ "P9.fanclub_partition_ends#1": {
+  "n": "The line is gone",
+  "s": "done"
+ },
+ "P9.fanclub_partition_ends#2": {
+  "n": "The line is gone",
+  "s": "done"
+ },
+ "P9.ferry_terminal_3d": {
+  "n": "Pictured again",
+  "s": "done"
+ },
+ "P9.island_harbor_room": {
+  "n": "Pictured again",
+  "s": "done"
+ },
+ "P9.motel_steps#1": {
+  "n": "The green lines are gone",
+  "s": "done"
+ },
+ "P9.motel_steps#2": {
+  "n": "The green lines are gone",
+  "s": "done"
+ },
+ "P9.motel_steps#3": {
+  "n": "The green lines are gone",
+  "s": "done"
+ },
+ "P9.pc2f_black_spot": {
+  "n": "The dark sliver beside the first terminal is gone (partition built anew); pictured again",
+  "s": "done"
+ },
+ "P9.q_backwall#1": {
+  "n": "The cabinet is a real one now: glass doors set back, drawers and knobs standing out",
+  "s": "done"
+ },
+ "P9.q_backwall#2": {
+  "n": "Shelf with books standing in it, drawers standing out",
+  "s": "done"
+ },
+ "P9.q_backwall#3": {
+  "n": "The green lines are gone",
+  "s": "done"
+ },
+ "P9.q_dewford_h1_tatami": {
+  "n": "The whole floor of mats is raised like a real platform, with everyone and all furniture on it, and the furniture along the wall is 3D; the same in all eight houses with such a floor",
+  "s": "done"
+ },
+ "P9.q_dewford_hall_line": {
+  "n": "The line is gone",
+  "s": "done"
+ },
+ "P9.q_pc2f_line": {
+  "n": "The counters end where they are drawn to end, no strip or line behind them any more; the partitions stand straight and the passage at the right is free",
+  "s": "done"
+ },
+ "P9.sofa_model": {
+  "n": "Pictured again",
   "s": "done"
  }
 }

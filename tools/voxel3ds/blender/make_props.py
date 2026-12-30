@@ -13,27 +13,7 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from wjkit import Art, Prop, Rect, PROPS  # noqa: E402
-
-ALL = {}
-
-
-def prop(f):
-    ALL[f.__name__] = f
-    return f
-
-
-def paint(text, **pal):
-    """a little picture from letters: one line a row of pixels, pal: letter = '#rrggbb'; '.' clear"""
-    rows = [r.strip() for r in text.strip().split('\n')]
-    w = max(len(r) for r in rows)
-    im = Image.new('RGBA', (w, len(rows)), (0, 0, 0, 0))
-    for y, r in enumerate(rows):
-        for x, c in enumerate(r):
-            if c != '.':
-                v = pal[c]
-                im.putpixel((x, y), (int(v[1:3], 16), int(v[3:5], 16), int(v[5:7], 16), 255))
-    return im
+from wjkit import Art, Prop, Rect, PROPS, ALL, prop, paint  # noqa: E402
 
 
 # --- the houses' chair -----------------------------------------------------------------------------------------------
@@ -127,7 +107,12 @@ def main():
         names = sys.argv[sys.argv.index('--') + 1:] or list(ALL)
     import bpy
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    for n in names:
+    if names == list(ALL) and not [a for a in sys.argv[1:] if not a.startswith('-')]:
+        names = None                           # (all of them, those of the other files too)
+    for f in sorted(os.listdir(HERE)):         # the rooms' props: props_houses.py, props_centers.py ...
+        if f.startswith('props_') and f.endswith('.py'):
+            __import__(f[:-3])
+    for n in names or list(ALL):
         ALL[n]().save()
 
 
@@ -668,6 +653,76 @@ def tower_front():
 def tower_front_straight():
     """a straight front, the drawing's frames set level (to be looked at beside the other: docs/qa)"""
     return tower('tower_front_straight', False)
+
+
+# --- The Pokemon Centers' upper floor: its counters --------------------------------------------------------------------
+@prop
+def pc2f_counter():
+    """The three counters (rows 2 and 3 of the room, set `onto` the old ones, whose own faces are taken out). Brennan, on the strip
+    behind their tops: "weird line", "weird line on flooring": the old tops went 5 px too far back and had the floor's drawing on
+    that piece, with a line at its end; and a fourth counter stood in the passage at the right where only floor is drawn."""
+    a = Art('PokemonCenter_2F')
+    p = Prop('pc2f_counter', 14, 2, 0x202)
+    pic = a.cut(0, 32, 224, 80)
+    for x in range(48, 64):                    # (the PC stands before the first one: its plain part goes on behind it)
+        for y in range(12, 32):
+            pic.putpixel((x, y), pic.getpixel((66 + (x - 48) % 12, y)))
+    dark = p.color((82, 82, 106))
+    for x0, x1 in ((0, 80), (96, 128), (160, 192)):
+        front, top = p.add(pic.crop((x0, 21, x1, 31))), p.add(pic.crop((x0, 12, x1, 21)))
+        end = Image.new('RGBA', (9, 10))
+        for x in range(9):
+            end.paste(pic.crop((66 if x0 == 0 else x0 + 24, 21, 67 if x0 == 0 else x0 + 25, 31)), (x, 0))
+        for y in range(10):
+            for x in (0, 8):
+                end.putpixel((x, y), (82, 82, 106, 255))
+        end = p.add(end)
+        p.box(x0, 0, 22, x1, 10, 31, front, top, end if x0 else None, end, dark)
+    # the floor of the passage (the old model had the room's first column on it), and the foot of the slanted wall behind the
+    # first counter's end, which was black where the old top had covered it
+    p.quad((208, 0.6, 0), (224, 0.6, 0), (224, 0.6, 32), (208, 0.6, 32), p.add(a.cut(208, 32, 224, 64)))
+    p.quad((0.4, 9, 16.4), (3.6, 7, 13.2), (3.6, 1, 13.2), (0.4, 1, 16.4), p.color((203, 88, 34)))
+    p.quad((0.4, 1, 16.4), (3.6, 1, 13.2), (3.6, 0, 13.2), (0.4, 0, 16.4), dark)
+    return p
+
+
+def pc2f_partition(name, foot, cells):
+    """A partition between the booths there: from the back wall (z 32) to `foot`, 14 px wide and 22 high, white with its orange trim."""
+    a = Art('PokemonCenter_2F')
+    p = Prop(name, 1, cells, 0x202)
+    pic = a.cut(128, 0, 144, 64)
+    H, D = 22, foot - 32
+    front = Image.new('RGBA', (14, H))
+    for y in range(H):                         # (its last four rows are the trim, y 52..55 of the drawing)
+        front.paste(pic.crop((1, 52 + y - (H - 4), 15, 53 + y - (H - 4))) if y >= H - 4 else pic.crop((1, 20, 15, 21)), (0, y))
+    top = Image.new('RGBA', (14, D))
+    for y in range(D):
+        top.paste(pic.crop((1, min(10 + y, 20), 15, min(10 + y, 20) + 1)), (0, y))
+    if D < 12:
+        top = top.crop((0, 0, 14, D))
+    side = Image.new('RGBA', (D, H), (205, 205, 197, 255))
+    for x in range(D):
+        for y in (0, H - 1):
+            side.putpixel((x, y), (82, 82, 106, 255))
+        side.putpixel((x, H - 2), (222, 123, 49, 255))
+    for y in range(H):
+        side.putpixel((0, y), (82, 82, 106, 255))
+        side.putpixel((D - 1, y), (82, 82, 106, 255))
+    s = p.add(side)
+    p.box(1, 0, 32, 15, H, foot, p.add(front), p.add(top), s, s.flip())
+    return p
+
+
+@prop
+def pc2f_partition_short():
+    """the first one, behind the PC"""
+    return pc2f_partition('pc2f_partition_short', 39, 3)
+
+
+@prop
+def pc2f_partition_long():
+    """the two beside the terminals"""
+    return pc2f_partition('pc2f_partition_long', 56, 4)
 
 if __name__ == '__main__':
     main()

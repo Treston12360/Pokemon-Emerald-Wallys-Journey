@@ -1,0 +1,13 @@
+[
+ {"prop": "pc2f_counter", "map": "PokemonCenter_2F", "onto": [[0, 2]], "without": [[-0.1, 1.9, 14.1, 4.1, -0.1, 0.6]], "note": "Brennan: \"weird line\", \"weird line on flooring\" behind the counters"},
+ {"prop": "pc2f_partition_short", "map": "PokemonCenter_2F", "at": [[3, 0]], "drop": [[3, 0, 1, 3]], "ground": "202", "floors": {"0,2": "21E"}, "note": "Brennan: \"black spot\" beside the first terminal"},
+ {"prop": "pc2f_partition_long", "map": "PokemonCenter_2F", "at": [[8, 0], [12, 0]], "drop": [[8, 0, 1, 4], [12, 0, 1, 4]], "ground": "202", "floors": {"0,2": "21E", "0,3": "202"}, "note": "the same"},
+ {"map": "HouseWithBed", "onto": [[0, 0, 10, 2]], "lay": [[0, 3, 2, 7.95, "223"]], "note": "Brennan, on the bed's painted shadow: \"floor shadow needs fixed\""},
+ {"map": "RustboroCity_House1", "onto": [[0, 0, 13, 2]], "hang": [[12, 13, 2, 0, 2, 64]], "note": "Brennan: \"trim needs to continue here\" - a second green drawer was painted on the wall behind the plant"},
+ {"map": "DewfordTown_Hall", "onto": [[0, 0, 17, 2]], "lay": [[12.9, 4.4, 13.07, 7.03, "223"]], "note": "Brennan: \"weird line\" on the floor beside the wall before the sofa"},
+ {"map": "LilycoveCity_PokemonTrainerFanClub", "onto": [[0, 0, 12, 2]], "lay": [[2.9, 6.5, 3.05, 9.05, "223"], [8.95, 6.5, 9.07, 9.05, "223"]], "note": "Brennan, on the lines on the floor beside the two walls: \"fix this line\""},
+ {"map": "LilycoveCity_CoveLilyMotel_1F", "onto": [[2, 0, 2, 3]], "move": [0, -6, -6], "note": "the stairs stand in the wall, which does not go up with the raised floor (raised_floors.py)"},
+ {"prop": "cable_bench", "map": "CableCarStation", "at": [[0, 7]], "drop": [[0, 7, 1, 3], [0, 9, 1, 3]], "ground": "2F0", "floors": {"0,0": "320", "0,1": "2F0", "0,2": "2F0"}, "note": "Brennan, behind the bench: \"portion looks extra\""},
+ {"prop": "cable_bench", "map": "CableCarStation", "at": [[0, 9]], "ground": "2F0", "floors": {"0,1": "2F0", "0,2": "2F0"}},
+ {"map": "BattleFrontier_ExchangeServiceCorner", "onto": [[0, 0, 14, 2]], "hang": [[14, 15, 2, 0, 2, 208]], "note": "the wall behind the PC in the corner was missing"}
+]

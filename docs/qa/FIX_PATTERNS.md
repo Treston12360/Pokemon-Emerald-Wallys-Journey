@@ -104,5 +104,22 @@ says otherwise.
 A drawing that folds (walls running back to a pillar and forward again, drawn 2:1) painted on a flat wall. Let every column of it down
 by as much as the fold sets it back, so that frames and window tops run level, and put it on walls that do fold (make_props.py, tower()).
 
+## A whole batch of pictures black
+One room's script holds the game (the Battle Tower's partner room waits for a challenge): every later stop of that run is black. That
+is what happened to twelve "after" pictures of Change 13. `w.sh` names black pictures now; such a stop goes alone, with its flag set.
+
+## Furniture in a room that looks flat, or like a card
+First `list_models.py LAYOUT`: is there a model at all? Some cabinets were only painted on the wall. Then build it with the kit: compartments
+and doors set back, drawers and knobs standing out, a lid that laps over, 10 px deep. If the piece is drawn in more rooms, let a script
+find them (furniture_places.py) - he sees the same cabinet in the next house.
+
+## Lines and dark patches on a room's floor
+The drawing's own contact shadows and outlines beside walls and furniture, laid flat; or the ground metatile of a wall's model showing
+between its patches (green lines: mats under a stone floor). `"lay"` in a places file puts the plain floor over them. A painted shadow
+that is a metatile of its own along the walls is drawn as the light one (voxel_mesh_builder.c, 0x224, 0x221, 0x320, 0x323).
+
+## Something of the drawing painted on the wall behind (a second cabinet, a second window)
+`"hang"` a plain piece of the same wall over it.
+
 ## Find out who draws it before changing anything
 `tools/qa/whatis.py` for the map, square and height under a pixel; `WJPC_QUAD_TRACE` + `tools/qa/who_draws.sh` for the line of code.

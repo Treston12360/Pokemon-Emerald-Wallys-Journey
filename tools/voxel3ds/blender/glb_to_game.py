@@ -11,12 +11,19 @@ PLACES.json: a list of
                                     taken away at the same cell stays
    "floors": {"0,1": "32B"},        ... another one under single cells (column, row of the model)
    "drop": [[10, 4]],               models that start at these cells are taken away first ("*": every one that starts in
-                                    the prop's own cells); [x, y, model] takes only that one
+                                    the prop's own cells); [x, y, model] takes only that one, [x, y, w, h] the one that is
+                                    w by h cells ("onto" takes [x, y, w, h] too: a wall and a shelf often start at one cell)
    "onto": [[1, 26]],               instead of "at": set on the model that starts at this cell (domes on a house's roof), which
                                     stays; once only - to change it start again from the buildings.bin before it
    "without": [[x0, z0, x1, z1, low, high]],   ... first take the old model's own faces out that lie wholly in these boxes (the
-                                    map's tiles and heights): a new front for an old house
+                                    map's tiles and heights): a new front for an old house. The floor drawn under it (flat, on
+                                    the ground) stays, unless the box has a seventh number
    "push": [dx, dy, dz],            moved, in pixels
+   "move": [dx, dy, dz],            the old model itself, moved, in pixels ("onto" says which; no "prop")
+   "lay": [[x0, z0, x1, z1, "223"]],  floor laid over what is there (the map's tiles; "map" for the map's own drawing; a sixth
+                                    number: how high, 0.036; a seventh: on ground raised this many px): a painted shadow or a line gone
+   "hang": [[x0, x1, z, low, high, from]],  a piece of wall over the old one, its drawing taken from the map's own at pixel
+                                    column `from` (rows as they are there). With "lay" and "hang" the "prop" may be left out
    "note": "why"}
 A model already put there by this tool is replaced, so it can be run again after every change. The .glb: a tile a unit, x
 east, y up, z south (what Blender writes for x east, y north, z up); the picture is its material's, read without smoothing.
@@ -217,6 +224,8 @@ class Game:
         key = (page, im.size, im.tobytes())
         if key in self.pics:
             return self.pics[key]
+        box = im.getbbox()
+        im = im.crop((0, 0, box[2], box[3]))        # (its clear right and lower edge is not packed)
         pg = self.f['pages'][page]
         w, hh = u16(pg, 0), u16(pg, 2)
         h, glow = hh & 0x7FFF, hh & 0x8000
@@ -336,10 +345,14 @@ class Game:
         self.f['places'], self.f['conds'] = keep, conds
         return gone
 
-    def onto(self, lid, x, y, tris, uvs, pic, without=()):
+    def size(self, model):
+        return tuple(self.f['models'][model][:2])
+
+    def onto(self, lid, x, y, tris, uvs, pic, without=(), size=None):
         """set more triangles on the model that stands at x, y (a roof's domes on its house): its own faces, cells and floor stay,
         but for those of its faces that lie wholly in one of the boxes `without`"""
-        rows = [q for q in self.f['places'] if (u16(q, 0), u16(q, 4), u16(q, 6)) == (lid, x, y)]
+        rows = [q for q in self.f['places'] if (u16(q, 0), u16(q, 4), u16(q, 6)) == (lid, x, y)
+                and (size is None or self.size(u16(self.f['pms'][u16(q, 2)], 0)) == tuple(size))]
         assert len(rows) == 1, '%d models start at %d,%d on layout %d' % (len(rows), x, y, lid)
         pm = self.f['pms'][u16(rows[0], 2)]
         old, page = self.f['models'][u16(pm, 0)], u16(pm, 2)
@@ -350,7 +363,9 @@ class Game:
         gone = 0
         for t in range(fv, fv + (vc & 0x7FFFFFFF), 3):
             q = [struct.unpack('<6f', self.f['verts'][t + j]) for j in range(3)]
-            if any(all(b[0] <= x + v[0] <= b[2] and b[1] <= y + v[2] <= b[3] and b[4] <= v[1] <= b[5] for v in q) for b in without):
+            flat = max(v[1] for v in q) < 0.07 and max(v[1] for v in q) - min(v[1] for v in q) < 1e-3     # its floor
+            if any(all(b[0] <= x + v[0] <= b[2] and b[1] <= y + v[2] <= b[3] and b[4] <= v[1] <= b[5] for v in q)
+                   and (not flat or len(b) > 6) for b in without):
                 gone += 1
             else:
                 self.f['verts'] += self.f['verts'][t:t + 3]
@@ -374,6 +389,22 @@ class Game:
         struct.pack_into('<III', m, 4, first, (len(self.f['verts']) - first) | (vc & STATIC), to)
         self.f['models'].append(m)
         struct.pack_into('<H', rows[0], 2, self.page_model(len(self.f['models']) - 1, page, ox, oy))
+
+    def move(self, lid, x, y, size, by):
+        """the model that stands at x, y moved within its cells (a copy: others of its kind stay)"""
+        rows = [q for q in self.f['places'] if (u16(q, 0), u16(q, 4), u16(q, 6)) == (lid, x, y)
+                and (size is None or self.size(u16(self.f['pms'][u16(q, 2)], 0)) == tuple(size))]
+        assert len(rows) == 1, '%d models start at %d,%d on layout %d' % (len(rows), x, y, lid)
+        pm = self.f['pms'][u16(rows[0], 2)]
+        m = bytearray(self.f['models'][u16(pm, 0)])
+        fv, vc, first = u32(m, 4), u32(m, 8), len(self.f['verts'])
+        for i in range(fv, fv + (vc & 0x7FFFFFFF)):
+            v = list(struct.unpack('<6f', self.f['verts'][i]))
+            self.f['verts'].append(struct.pack('<6f', v[0] + by[0] / 16.0, v[1] + by[1] / 16.0, v[2] + by[2] / 16.0, *v[3:]))
+        struct.pack_into('<I', m, 4, first)
+        self.f['models'].append(m)
+        ox, oy = struct.unpack_from('<hh', pm, 4)
+        struct.pack_into('<H', rows[0], 2, self.page_model(len(self.f['models']) - 1, u16(pm, 2), ox, oy))
 
     def place(self, lid, pm, x, y, ground, extra):
         row = bytearray(struct.pack('<6HI', lid, pm, x, y, ground, extra[0], extra[1]))
@@ -443,6 +474,58 @@ class Game:
         return write(self.f, path)
 
 
+def patches(e, sets, name, origin):
+    """the "lay" and "hang" of a place as triangles from the model's corner `origin`, with their picture"""
+    from wjkit import Art
+    tris, uvs, pics, y = [], [], {}, 0
+
+    def put(im):
+        nonlocal y
+        k = (im.size, im.tobytes())
+        if k not in pics:
+            pics[k] = (im, y)
+            y += im.height
+        return pics[k][1]
+
+    def quad(p, t):
+        for i in ((0, 1, 2), (0, 2, 3)):
+            tris.append([p[j] for j in i])
+            uvs.append([t[j] for j in i])
+    ox, oz = origin
+    art = Art(name)
+    for q in e.get('lay', []):
+        x0, z0, x1, z1, mt = q[:5]
+        h = q[5] if len(q) > 5 else 0.036
+        for cz in range(math.floor(z0), math.ceil(z1)):
+            for cx in range(math.floor(x0), math.ceil(x1)):
+                a, b, c, d = max(x0, cx), max(z0, cz), min(x1, cx + 1), min(z1, cz + 1)
+                own = art.ids[cz * art.w + cx] if mt == 'map' else int(mt, 16)
+                v = put(metatile_image(sets[0], sets[1], own))
+                up = (q[6] if len(q) > 6 else 0) / 16.0
+                k = 1.36 * h - oz + up   # (seen from the game's camera it lies over the floor `h` below only if it is moved this much)
+                t = h + up
+                quad([(a - ox, t, b + k), (c - ox, t, b + k), (c - ox, t, d + k), (a - ox, t, d + k)],
+                     [(16 * (a - cx), v + 16 * (b - cz)), (16 * (c - cx), v + 16 * (b - cz)),
+                      (16 * (c - cx), v + 16 * (d - cz)), (16 * (a - cx), v + 16 * (d - cz))])
+    for x0, x1, z, low, high, src in e.get('hang', []):
+        w = int(round(16 * (x1 - x0)))
+        top, bottom = int(round(16 * (z - high))), int(round(16 * (z - low)))
+        v = put(art.cut(src, top, src + w, bottom))
+        z += 0.01
+        quad([(x0 - ox, high, z - oz), (x1 - ox, high, z - oz), (x1 - ox, low, z - oz), (x0 - ox, low, z - oz)],
+             [(0, v), (w, v), (w, v + bottom - top), (0, v + bottom - top)])
+    pic = Image.new('RGBA', (max(im.width for im, _ in pics.values()), y), (0, 0, 0, 0))
+    for im, at in pics.values():
+        pic.paste(im, (0, at))
+    # (wound as read_glb gives them: outwards, seen from above or from the south)
+    t = np.array(tris, float)
+    n = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0])
+    flip = (n[:, 1] < -1e-9) | ((abs(n[:, 1]) < 1e-9) & (n[:, 2] < 0))
+    u = np.array(uvs, float)
+    t[flip], u[flip] = t[flip][:, ::-1], u[flip][:, ::-1]
+    return t, u, pic
+
+
 def main():
     a = sys.argv[1:]
 
@@ -462,12 +545,25 @@ def main():
     n = 0
     for path in a:
         for e in json.load(open(path)):
-            if only and e['prop'] not in only.split(','):
+            if only and e.get('prop') not in only.split(','):
                 continue
-            p = e['prop'] if e['prop'].endswith('.glb') else os.path.join(HERE, 'props', e['prop'] + '.glb')
-            name = os.path.basename(p)[:-4]
             lid, L = g.layout(e['map'])
             sets = folder(L['primary_tileset']), folder(L['secondary_tileset'])
+            if 'move' in e:
+                for x, y, *size in e['onto']:
+                    g.move(lid, x, y, size or None, e['move'])
+                    print('the model at %d,%d on %s moved' % (x, y, e['map']))
+                    n += 1
+                continue
+            if 'lay' in e or 'hang' in e:
+                x, y, *size = e['onto'][0]
+                g.onto(lid, x, y, *patches(e, sets, e['map'], (x, y)), (), size or None)
+                print('patches on the model at %d,%d on %s (layout %d)' % (x, y, e['map'], lid))
+                n += 1
+                if not e.get('prop'):
+                    continue
+            p = e['prop'] if e['prop'].endswith('.glb') else os.path.join(HERE, 'props', e['prop'] + '.glb')
+            name = os.path.basename(p)[:-4]
             tris, uvs, pic, ex = read_glb(p)
             w, h = (int(v) for v in ex.get('wj_cells', (math.ceil(tris[:, :, 0].max() - .01),
                                                        math.ceil(tris[:, :, 2].max() - .01))))
@@ -475,23 +571,27 @@ def main():
             if any(push):
                 tris = tris + np.array(push) / 16.0
             ground = e.get('ground', ex.get('wj_ground'))
-            for x, y in e.get('onto', []):
+            for x, y, *size in e.get('onto', []):
                 assert [lid, x, y, name] not in made, '%s is on the model at %d,%d already: start from the buildings.bin before it' % (name, x, y)
-                g.onto(lid, x, y, tris, uvs, pic, e.get('without', ()))
+                g.onto(lid, x, y, tris, uvs, pic, e.get('without', ()), size or None)
                 made.append([lid, x, y, name])
                 n += 1
                 print('%s set on the model at %d,%d on %s (layout %d)' % (name, x, y, e['map'], lid))
+            stood = {}                 # what stood there before anything of this entry was taken away: its floor stays
             for x, y in e.get('at', []):
                 old = [q for q in g.f['places'] if (u16(q, 0), u16(q, 4), u16(q, 6)) == (lid, x, y)]
-                old = [q for q in old if tuple(g.f['models'][u16(g.f['pms'][u16(q, 2)], 0)][:2]) == (w, h)] or old
+                stood[x, y] = [q for q in old if tuple(g.f['models'][u16(g.f['pms'][u16(q, 2)], 0)][:2]) == (w, h)] or old
+            for x, y in e.get('at', []):
+                old = stood[x, y]
                 mine = [m for m in made if m[0] == lid and m[1] == x and m[2] == y]
                 g.drop(lambda i, l, m, px, py: l == lid and [l, px, py] in [k[:3] for k in mine] and
                        i in [j for j, q in enumerate(g.f['places']) if (u16(q, 0), u16(q, 4), u16(q, 6)) == (lid, x, y)][:len(mine)])
                 made = [m for m in made if m not in mine]
-                d = e.get('drop', [])
+                d = e.get('drop', []) if e.get('drop') == '*' or [x, y] == list(e['at'][0]) else []      # (named ones once)
                 gone = g.drop(lambda i, l, m, px, py: l == lid and (
                     (d == '*' and x <= px < x + w and y <= py < y + h) or
-                    (d != '*' and any((px, py) == tuple(q[:2]) and (len(q) < 3 or q[2] == m) for q in d))))
+                    (d != '*' and any((px, py) == tuple(q[:2]) and (len(q) < 3 or (len(q) == 3 and q[2] == m) or
+                                                                    (len(q) == 4 and g.size(m) == tuple(q[2:]))) for q in d))))
                 page = g.page_of(lid)
                 ox, oy = g.picture(page, pic)
                 m = g.model((name, tuple(push)), tris, uvs, w, h)

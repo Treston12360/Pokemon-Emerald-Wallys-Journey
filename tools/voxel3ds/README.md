@@ -876,3 +876,6 @@ rock comes down behind the wood and the wood stands on the town's level:
 `73 73 ... --reach 1`, `... 32 S 0x0C6 72 79 --top 32 --flat`. Which map those squares go with: kClaim in voxel_world.c. (2), the slope
 kept and the trees packed closer, is only there to be looked at: `WJPC_NO_BELT_CLAIMS=1 WJPC_PACK_SLOPE_WOODS=1` with the relief.bin of
 commit 8fa4d62e75.
+
+**The houses' raised floors** ("whole flooring needs to be 3D", Dewford's first house): `raised_floors.py relief.bin` gives the eight rooms
+with a floor of mats a height of 6 px; layouts 64, 67, 74, 102, 119, 122, 244, 299 have records of their own in relief.bin now.
