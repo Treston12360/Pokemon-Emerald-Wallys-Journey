@@ -46,9 +46,12 @@ squares outside the rooms). The other big inside maps go the same way.
 `props_facility.py` + `facility_places.py` -> `places_facility.json`: the furniture of the Facility tile set (Aqua Hideout), its walls plain
 again where things were painted on them (`"paint"`: an old model's picture taken from its page, painted, put back in a place of its own),
 solid low walls in place of the railings that run north-south, the walls carried on to their end posts.
-All of `places_rooms.json`, `places_furniture.json`, `places_newmauville.json`, `places_facility.json` was put in in one go, on the `buildings.bin` of commit
+The Abandoned Ship's deck and Stern's Shipyard are drawn with the same tiles and got the same pieces (boards lie as stacks of planks, the low walls raised).
+`props_ship.py` + `ship_places.py` -> `places_ship.json`: the InsideShip tile set (the Abandoned Ship's hidden rooms, the S.S. Tidal's rooms and lower
+deck): the desk as one piece with its chair, the round bin wherever one is drawn, the lower deck's iron stairs up through the east wall.
+All of `places_rooms.json`, `places_furniture.json`, `places_newmauville.json`, `places_facility.json`, `places_ship.json` was put in in one go, on the `buildings.bin` of commit
 e47d350b5f: whoever changes one of them starts from that file and `placed.json` again and runs them all:
-`glb_to_game.py places_rooms.json places_furniture.json places_newmauville.json places_facility.json`.
+`glb_to_game.py places_rooms.json places_furniture.json places_newmauville.json places_facility.json places_ship.json`.
 `list_models.py LAYOUT [x0 y0 x1 y1] [--faces]` (one folder up) says what stands in a room and what it is made of.
 
 What stands on the ground outdoors besides furniture: `trainer_hill` (Route 111), `chimney_machine` (Mt. Chimney), `palace_gate` and four

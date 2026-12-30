@@ -879,3 +879,5 @@ commit 8fa4d62e75.
 
 **The houses' raised floors** ("whole flooring needs to be 3D", Dewford's first house): `raised_floors.py relief.bin` gives the eight rooms
 with a floor of mats a height of 6 px; layouts 64, 67, 74, 102, 119, 122, 244, 299 have records of their own in relief.bin now.
+- Abandoned Ship's deck, cells (14,6) rows 112 108 104 100 96 and (14,7) rows 96 92 88 84 80 (`set_relief_cell.py relief.bin 186
+  14,6 ...`): the pillar's two cells fall 16 px over a row each, so it stands upright ("pillar looks crooked").

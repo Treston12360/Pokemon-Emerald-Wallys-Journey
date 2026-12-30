@@ -115,6 +115,18 @@
   "n": "The second window is gone",
   "s": "done"
  },
+ "P10.tidal_bins#1": {
+  "n": "round bins, made new in Blender, plain floor round them",
+  "s": "done"
+ },
+ "P10.tidal_bins#2": {
+  "n": "round bins, made new in Blender, plain floor round them",
+  "s": "done"
+ },
+ "P10.tidal_bins#3": {
+  "n": "iron stairs in 3D, up through an opening in the wall",
+  "s": "done"
+ },
  "P2.q_drawn_trunk_rows#1": {
   "n": "the ground run on under the ledges was the trees' own tile; pink rock now",
   "s": "done"
@@ -717,6 +729,30 @@
  },
  "P7.cave_black_meteor1f#1": {
   "n": "the steps drawn again as in the game, one flight",
+  "s": "done"
+ },
+ "P7.ship_deck_posts#1": {
+  "n": "the low walls are as high as the railings now, solid, one piece to the end",
+  "s": "done"
+ },
+ "P7.ship_deck_posts#2": {
+  "n": "the same; both walls side by side",
+  "s": "done"
+ },
+ "P7.ship_deck_posts#3": {
+  "n": "the same; and the boards lie as stacks",
+  "s": "done"
+ },
+ "P7.ship_deck_posts#4": {
+  "n": "the pillar stands upright",
+  "s": "done"
+ },
+ "P7.ship_desk_00": {
+  "n": "one whole desk, made new in Blender, its chair before it",
+  "s": "done"
+ },
+ "P7.ship_desk_01": {
+  "n": "one whole desk, made new in Blender, its chair before it",
   "s": "done"
  },
  "P7.stairs_artisan06": {

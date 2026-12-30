@@ -26,7 +26,8 @@ PLACES.json: a list of
    "hang": [[x0, x1, z, low, high, from]],  a piece of wall over the old one, its drawing taken from the map's own at pixel
                                     column `from` (rows as they are there), or `from` "237;227": the foot of these metatiles, side
                                     by side. With "lay" and "hang" the "prop" may be left out
-   "under": [[x, y, "208"]],        the floor drawn under single cells, whatever model has them (all that have, open or shut): the
+   "under": [[x, y, "208"]],        the floor drawn under single cells ("map": the map's own drawing), whatever model has them (all
+                                    that have, open or shut): the
                                     old ones have the room's floor there, a white line where it looks out beside their black. No
                                     "prop" and no "at"
    "paint": [[x0, x1, "219;221"]],  the old model's own picture painted over: its columns of squares x0 to x1 (the map's) with these
@@ -437,10 +438,26 @@ class Game:
                 c = struct.unpack_from('<H', tex, 2 * spread(ox + u0 + i, oy + v0 + j, w))[0]
                 if c & 1:
                     im.putpixel((i, j), tuple((c >> s & 31) * 255 // 31 for s in (11, 6, 1)) + (255,))
+        # which row of the map its picture begins at (most at the model's first one): where it looks most like the map's own drawing
+        from wjkit import Art
+        art = Art(str(lid))
+        best = None
+        have = np.asarray(im.convert('RGBA')).astype(int)
+        for dy in range(-32, 33):
+            own = np.asarray(art.cut(16 * x + u0, 16 * y + v0 + dy, 16 * x + u1, 16 * y + v1 + dy).convert('RGBA')).astype(int)
+            on = (have[..., 3] > 127) & (own[..., 3] > 127)
+            if on.sum() < on.size * .4:
+                continue
+            miss = (np.abs(have - own)[..., :3].sum(2) > 24)[on].mean() + abs(dy) * 1e-4
+            if best is None or miss < best[0]:
+                best = (miss, dy)
+        dy = best[1] if best and best[0] < .6 else 0
+        if dy:
+            print('  its picture begins %d rows into the map\'s drawing' % dy)
         for x0, x1, spec in jobs:
             one = tiles(sets, spec)
             for cx in range(x0, x1):
-                im.paste(one, (16 * (cx - x) - u0, 0 - v0), one)
+                im.paste(one, (16 * (cx - x) - u0, 0 - v0 - dy), one)
         px, py = self.picture(page, im)
         struct.pack_into('<H', rows[0], 2, self.page_model(k, page, px - u0, py - v0))
 
@@ -463,6 +480,7 @@ class Game:
                 continue
             # A patch lies a hair over the ground (0.01), which looks out past its edge as a thin line: there the ground is the map's own
             # drawing (0xFFFF), and every cell has its patch: these, the ones it had, and what its ground was
+            # (a cell given "map" - 0xFFFF here - needs no patch: the ground is the map's own drawing)
             old, first, had = [], u32(p, 12), set()
             for k in range(first, first + u16(p, 10), 6):
                 v = [struct.unpack('<6f', self.f['verts'][k + j]) for j in range(6)]
@@ -473,13 +491,27 @@ class Game:
             was = u16(p, 8)
             if was != 0xFFFF:
                 mine.update({(cx, cy): was for cy in range(h) for cx in range(w) if (cx, cy) not in mine and (cx, cy) not in had})
-            a, b = self.floor(u16(pm, 2), sets, [(cx, cy, mt) for (cx, cy), mt in sorted(mine.items())])
+            a, b = self.floor(u16(pm, 2), sets, [(cx, cy, mt) for (cx, cy), mt in sorted(mine.items()) if mt != 0xFFFF])
+            if not a:
+                b = len(self.f['verts'])
             self.f['verts'] += old
             struct.pack_into('<H', p, 8, 0xFFFF)
             struct.pack_into('<HI', p, 10, a + len(old), b)
         return n
 
+    def known(self, lid, mt):
+        """the game has only the squares a map is drawn with at hand: a floor under a model that is none of them is not drawn at all"""
+        if not hasattr(self, '_drawn'):
+            self._drawn = {}
+        if lid not in self._drawn:
+            l = self.layouts[lid - 1]
+            b = open(os.path.join(ROOT, l['blockdata_filepath']), 'rb').read()
+            self._drawn[lid] = {v & 0x3FF for v in struct.unpack('<%dH' % (len(b) // 2), b[:len(b) // 2 * 2])}
+        if mt != 0xFFFF and mt < 0x400 and mt not in self._drawn[lid]:
+            print('  NOTE: the floor %03X is on no square of layout %d: the game does not draw it there' % (mt, lid))
+
     def place(self, lid, pm, x, y, ground, extra):
+        self.known(lid, ground)
         row = bytearray(struct.pack('<6HI', lid, pm, x, y, ground, extra[0], extra[1]))
         at = 0
         while at < len(self.f['places']) and u16(self.f['places'][at], 0) <= lid:
@@ -642,7 +674,7 @@ def main():
                     n += 1
                 continue
             if 'under' in e:
-                k = g.under(lid, sets, {(x, y): int(mt, 16) for x, y, mt in e['under']})
+                k = g.under(lid, sets, {(x, y): 0xFFFF if mt == 'map' else int(mt, 16) for x, y, mt in e['under']})
                 print('another floor under %d cells of models on %s (layout %d)' % (k, e['map'], lid))
                 n += 1
                 continue

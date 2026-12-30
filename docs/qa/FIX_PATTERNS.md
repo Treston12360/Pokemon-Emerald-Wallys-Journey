@@ -122,4 +122,4 @@ that is a metatile of its own along the walls is drawn as the light one (voxel_m
 `"hang"` a plain piece of the same wall over it.
 
 ## Find out who draws it before changing anything
-`tools/qa/whatis.py` for the map, square and height under a pixel; `WJPC_QUAD_TRACE` + `tools/qa/who_draws.sh` for the line of code.
+`tools/qa/whatis.py` for the map, square and height under a pixel; `tools/qa/cell_faces.py` for every face drawn for one square; `WJPC_QUAD_TRACE` + `tools/qa/who_draws.sh` for the line of code.

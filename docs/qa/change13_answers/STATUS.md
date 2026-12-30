@@ -1,6 +1,6 @@
 # Brennan's marks on the ten Change 13 review pages, one by one
 
-Made by `tools/qa/marks_list.py`; his words are quoted as he wrote them. 329 to do: **266 done, 0 a question for him, 63 open**. (98 more only say a fix is fine.)
+Made by `tools/qa/marks_list.py`; his words are quoted as he wrote them. 329 to do: **275 done, 0 a question for him, 54 open**. (98 more only say a fix is fine.)
 
 | id | his words | state | what was done |
 |---|---|---|---|
@@ -181,13 +181,13 @@ Made by `tools/qa/marks_list.py`; his words are quoted as he wrote them. 329 to 
 | P7.magma_3f2r_machines#3 | wall should not be angled here | open |  |
 | P7.q_magma_4f#1 | this needs fixed | open |  |
 | P7.q_magma_4f#2 | top of machine is gone | open |  |
-| P7.ship_deck_posts#1 | walls needs raised | open |  |
-| P7.ship_deck_posts#2 | walls needs raised | open |  |
-| P7.ship_deck_posts#3 | walls needs raised | open |  |
-| P7.ship_deck_posts#4 | pillar looks crooked | open |  |
+| P7.ship_deck_posts#1 | walls needs raised | done | the low walls are as high as the railings now, solid, one piece to the end |
+| P7.ship_deck_posts#2 | walls needs raised | done | the same; both walls side by side |
+| P7.ship_deck_posts#3 | walls needs raised | done | the same; and the boards lie as stacks |
+| P7.ship_deck_posts#4 | pillar looks crooked | done | the pillar stands upright |
 | P7.cave_black_meteor00 | stairs look horrible now | done | same |
-| P7.ship_desk_00 | nothing changed still needs fixed | open |  |
-| P7.ship_desk_01 | desks still needs fixed | open |  |
+| P7.ship_desk_00 | nothing changed still needs fixed | done | one whole desk, made new in Blender, its chair before it |
+| P7.ship_desk_01 | desks still needs fixed | done | one whole desk, made new in Blender, its chair before it |
 | P7.stairs_artisan06 | make the stairs more prominent and not so smooth angled | done | real steps again, one flight |
 | P7.stevens_cave_end | he looks a little to far to the right still | open |  |
 | P8.q_cave_cliffs | whatever changes yo made in the after is not good revert back to before. | done | level floors one level apart, upright cliffs, as the game draws them |
@@ -327,9 +327,9 @@ Made by `tools/qa/marks_list.py`; his words are quoted as he wrote them. 329 to 
 | P10.q_trickhouse1_walls#1 | green line here | open |  |
 | P10.q_trickhouse8_door#1 | weird line here | open |  |
 | P10.rustboro_house2_furniture#1 | shouldnt have window here | done | The second window is gone |
-| P10.tidal_bins#1 | fix model for trashcans looks deformed and partly still attached to the ground | open |  |
-| P10.tidal_bins#2 | fix model for trashcans looks deformed and partly still attached to the ground | open |  |
-| P10.tidal_bins#3 | need to be 3D | open |  |
+| P10.tidal_bins#1 | fix model for trashcans looks deformed and partly still attached to the ground | done | round bins, made new in Blender, plain floor round them |
+| P10.tidal_bins#2 | fix model for trashcans looks deformed and partly still attached to the ground | done | round bins, made new in Blender, plain floor round them |
+| P10.tidal_bins#3 | need to be 3D | done | iron stairs in 3D, up through an opening in the wall |
 | P10.oceanic_museum_1f | still needs fixed | open |  |
 | P10.safari_entrance_chairs | revert back | open |  |
 | P10.slateport_fanclub_plants | couches need to be 3D, back wall pillars need to be 3D | open |  |

@@ -478,9 +478,19 @@ def fac_ship():
 
 
 @prop
+def fac_desk_plain():
+    """240,242 / 248,24A: the desk alone"""
+    return desk('fac_desk_plain', False)
+
+
+@prop
 def fac_desk():
     """241,242 / 249,24A: a lilac desk on red legs, a computer on it with its keyboard before it"""
-    p = Prop('fac_desk', 2, 2, 0x202)
+    return desk('fac_desk', True)
+
+
+def desk(name, computer):
+    p = Prop(name, 2, 2, 0x202)
     pic = tiles(SETS, '241,242;249,24A')
     H, z0, z1 = 8, 18.6, 31.4
     top = flat(32, 13, PALE, DARK)
@@ -497,7 +507,8 @@ def fac_desk():
     for x in (.6, 28.4):
         for z in (z0 + .5, z1 - 3.3):
             p.box(x, 0, z, x + 3, H - 4, z + 2.8, leg, None, leg, leg, leg)
-    # the computer
+    if not computer:
+        return p
     white, pale, dark, lilac = (p.color(v) for v in (WHITE, PALE, DARK, LILAC))
     scr = pic.crop((2, 9, 15, 17))
     side = p.add(rim(flat(6, 9, PALE), DARK))
@@ -511,36 +522,50 @@ def fac_desk():
 
 
 # --- crates ------------------------------------------------------------------------------------------------------------
-def planks(name, D, H, cells):
-    """boards stacked on each other, two stacks side by side (21F, 227, 22F, 237)"""
+def planks(name, cells, H):
+    """boards stacked on each other, two stacks side by side (21F, 227, 22F, 237): the drawing `cells` squares long, its lowest H pixels
+    the boards' ends; it stands H pixels high, so its top is seen where it is drawn"""
+    D = 16 * cells - H
     p = Prop(name, 1, cells, 0x228)
     pic = tiles(SETS, '227;22F')
-    top = Image.new('RGBA', (16, D))
-    for y in range(D):
-        top.paste(pic.crop((0, 4, 16, 5)), (0, y))
-    for x in range(16):
-        top.putpixel((x, 0), hexa(LINE))
-        top.putpixel((x, D - 1), hexa(LINE))
     ends = tiles(SETS, '237').crop((0, 0, 16, 4))
     f = Image.new('RGBA', (16, H))
-    s = Image.new('RGBA', (D, H), hexa('#c55a41'))
     for y in range(0, H, 4):
         f.paste(ends, (0, y))
-        s.paste(hexa('#a4522f'), (0, y + 2, D, y + 3))
-        s.paste(hexa(LINE), (0, y + 3, D, y + 4))
-    for y in range(H):
-        s.putpixel((0, y), hexa(LINE))
-        s.putpixel((D - 1, y), hexa(LINE))
-    z1 = 16 * cells
-    sd = p.add(s)
-    p.box(.05, 0, z1 - D, 15.95, H, z1 - .05, p.add(f), p.add(top), sd, sd, p.add(f))
+    f = p.add(f)
+    z = 16 * cells - D
+    while z < 16 * cells - .01:                    # (in pieces no wider than the picture may be)
+        d = min(48, 16 * cells - z)
+        first, last = z == 16 * cells - D, z + d >= 16 * cells - .01
+        top, s = Image.new('RGBA', (16, d)), Image.new('RGBA', (d, H), hexa('#c55a41'))
+        for y in range(d):
+            top.paste(pic.crop((0, 4, 16, 5)), (0, y))
+        for y in range(0, H, 4):
+            s.paste(hexa('#a4522f'), (0, y + 2, d, y + 3))
+            s.paste(hexa(LINE), (0, y + 3, d, y + 4))
+        for on, k in ((first, 0), (last, d - 1)):
+            if on:
+                top.paste(hexa(LINE), (0, k, 16, k + 1))
+                s.paste(hexa(LINE), (k, 0, k + 1, H))
+        sd = p.add(s)
+        p.box(.05, 0, z, 15.95, H, z + d - (.05 if last else 0), f if last else None, p.add(top), sd, sd, f if first else None)
+        z += d
     return p
 
 
-@prop
-def fac_planks_32():
-    """before a wall, sixteen high: 21F / 227 / 237"""
-    return planks('fac_planks_32', 32, 16, 3)
+def planks_name(cells, H):
+    return 'fac_planks_%d_%d' % (cells, H)
+
+
+def _planks(cells, H):
+    def make():
+        return planks(planks_name(cells, H), cells, H)
+    make.__name__ = planks_name(cells, H)
+    prop(make)
+
+
+for _c, _h in ((1, 8), (2, 8), (3, 8), (4, 8), (3, 16), (4, 16), (3, 24), (4, 24)):
+    _planks(_c, _h)
 
 
 def crates(name, n):
@@ -593,7 +618,7 @@ def low_wall(name, z0, z1, x0, x1, H=12):
         for k in range(m):
             first, last = k == 0 and z == z0, k == m - 1 and z + d >= z1 - .01
             for y in range(H):
-                side.putpixel((k, y), hexa(LINE if y in (0, H - 1) or first or last else '#dedede' if y == H - 4 else '#6a7b7b' if y == H - 2 else GREY))
+                side.putpixel((k, y), hexa(LINE if y in (0, H - 1) or first or last else '#6a7b7b' if y == H - 2 else GREY))
             for x in range(w):
                 top.putpixel((x, k), hexa(LINE if x in (0, w - 1) or first or last else '#acb4bd' if x == w - 2 else WHITE if x < 3 else '#dedede'))
         s = p.add(side)
@@ -615,7 +640,7 @@ def low(name, z0, z1, side):
     prop(make)
 
 
-for _n in range(1, 7):                             # to the railing in the square after the last
+for _n in range(1, 8):                             # to the railing in the square after the last
     low('fac_low_w%d' % _n, 0, 16 * _n + 12.2, 'w')
     low('fac_low_e%d' % _n, 0, 16 * _n + 12.2, 'e')
 
@@ -660,4 +685,29 @@ def fac_rail_corner():
                 front.putpixel((x, y), (0, 0, 0, 0))
     f, t = p.add(front), p.add(pic.crop((0, 0, 9, 4)))
     p.box(0, 0, 12.5, 9, 12, 16, f, t, None, None, f.flip())
+    return p
+
+
+@prop
+def fac_wall_south():
+    """Stern's Shipyard: the wall between its two rooms, up to the map's south edge (208, 211, 20A): the old one stuck out past it"""
+    p = Prop('fac_wall_south', 1, 5, 0x229)
+    H, z0, z1 = 28, 37, 80
+    a = tiles(SETS, '20A').crop((0, 0, 16, 1))
+    top = Image.new('RGBA', (16, z1 - z0))
+    for y in range(z1 - z0):
+        top.paste(a, (0, y))
+    top.paste(hexa(LINE), (0, 0, 16, 1))
+    side = p.add(rows(z1 - z0, (1, LINE), (H - 2, '#6a7b7b'), (1, LINE)))
+    end = p.add(rim(rows(16, (6, '#dedede'), (H - 10, GREY), (1, '#dedede'), (3, GREY))))
+    p.box(0, 0, z0, 16, H, z1, end, p.add(top), side, side, end)
+    return p
+
+
+@prop
+def ship_side_wall():
+    """the Abandoned Ship's deck: the side of an upper deck's block, two squares of it, over the deck beside it"""
+    p = Prop('ship_side_wall', 1, 2, 0x228)
+    s = p.add(rows(32, (26, '#839473'), (1, '#dedec5'), (4, '#839473'), (1, '#6a7b41')))
+    p.quad((15.7, 32, 0), (15.7, 32, 32), (15.7, 0, 32), (15.7, 0, 0), s)
     return p
