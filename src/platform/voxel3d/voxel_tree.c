@@ -634,8 +634,17 @@ static void EmitGround(VoxelBuilder *builder, const VoxelMapInstance *inst, int 
             /* (but not where the floor comes down to the shore - its low side at the ground's own level: nothing
              * stands under it there, and without its square the sky showed through - Petalburg's west woods by the
              * sea, Change 9 Part 1 "blue sky here") */
-            if (hi - lo > 0.6f && lo > 0.5f && getenv("WJPC_STEEP_SQUARES") == NULL)
-                return;
+            /* (Change 14: from half a level on, and only beside the water it stays - Verdanturf's west woods, down from
+             * Route 116, showed the trunks' red rings standing on end between the crowns) */
+            if (hi - lo >= 0.5f && getenv("WJPC_STEEP_SQUARES") == NULL)
+            {
+                bool shore = false;
+                for (int dy = -1; dy <= 1 && !shore; dy++)
+                    for (int dx = -1; dx <= 1 && !shore; dx++)
+                        shore = VoxelMesh_BeltWater(x + dx, y + dy);
+                if (!shore)
+                    return;
+            }
             if (hi - lo > 1.0f / 64.0f && hi - lo < 2.0f)
             {
                 const float x0 = (float)x, x1 = (float)x + 1.0f, z0 = (float)y, z1 = (float)y + 1.0f;
@@ -2612,10 +2621,15 @@ void VoxelTree_EmitBorder(VoxelBuilder *builder, int x0, int y0, int x1, int y1)
                 bool steepSkip = false;
                 {
                     float spread;
-                    static int sFull = -1;
+                    static int sFull = -1, sThin = -1;
                     if (sFull < 0)
                         sFull = getenv("WJPC_STEEP_WOOD_FULL") != NULL;
-                    steepSkip = !sFull && part == 4 && !ledge && ((x + y) & 1)
+                    /* (Change 14, Brennan 2026-12-18: "needs to be 3D trees not picture of trees filling in the space",
+                     * "bare ground underneath all trees": every tree stands again - with half of them gone the climb
+                     * between showed as banks of ground. WJPC_STEEP_WOOD_THIN=1: every other one, as Change 9.) */
+                    if (sThin < 0)
+                        sThin = getenv("WJPC_STEEP_WOOD_THIN") != NULL;
+                    steepSkip = sThin && part == 4 && !ledge && ((x + y) & 1)
                              && VoxelMesh_WoodFloorSpread(x, y, 1, &spread) && spread > 0.35f;
                     /* (and no tree at all where the wood's floor climbs over three levels across the tree:
                      * a mountain's side - south of Route 113 the border's woods ran up onto the rock below Mt.

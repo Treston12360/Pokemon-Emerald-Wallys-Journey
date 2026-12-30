@@ -11567,6 +11567,52 @@ static void WoodFloorCrownUV(int mt, float *u0, float *v0, float *u1, float *v1)
         *v1 = vm + iv;
 }
 
+/*
+ * Project QA - Change 14 (Brennan 2026-12-18, on Change 13's crowns drawn on the steep floor of the woods past Routes 119,
+ * 120 and 116: "do not fill the ground with 'drawn with the tree picture' it needs to be bare ground underneath all trees
+ * through the region, it should not be a stretched tree picture at all", "incorrect needs to be 3D trees not picture of
+ * trees filling in the space"): a wood's floor is its ground however steep it climbs, and every tree of the wood stands on
+ * the climb (voxel_tree.c: none left out any more), so the bank is covered by real trees. Only beside a map's own cliff
+ * (its rock face a cell or two west or east, on this row) the climb carries that rock on instead of a bright bank of
+ * grass against it. TRUE with the drawing for a steep cell (`climb`: its rise, levels); FALSE: the wood's ground.
+ * WJPC_WOOD_STEEP_CROWNS=1: the crowns, as Change 13.
+ */
+static bool WoodSteepUV(VoxelBuilder *b, int x, int y, float climb, float *u0, float *v0, float *u1, float *v1)
+{
+    static int sCrowns = -1;
+
+    if (sCrowns < 0)
+        sCrowns = getenv("WJPC_WOOD_STEEP_CROWNS") != NULL;
+    if (climb < 0.5f)
+        return false;
+    if (sCrowns)
+    {
+        const int mt = VoxelWorld_BorderMetatile(x, y);
+
+        if ((mt != 0x1D4 && mt != 0x1D5 && mt != 0x1DC && mt != 0x1DD && mt != 0x0C6 && mt != 0x0C7)
+         || !MetatileUV(b, mt, u0, v0, u1, v1))
+            return false;
+        WoodFloorCrownUV(mt, u0, v0, u1, v1);
+        return true;
+    }
+    for (int d = 1; d <= 2; ++d)
+        for (int side = -1; side <= 1; side += 2)
+        {
+            const int cx = x + side * d;
+            const VoxelMapInstance *inst = VoxelWorld_GetInstanceAt(cx, y);
+            const int16_t *r = inst != NULL ? VoxelRelief_Cell(inst, cx, y) : NULL;
+            int lo = 1 << 20, hi = -(1 << 20);
+
+            if (r == NULL || VoxelTree_PartAt(cx, y) >= 0)
+                continue;
+            for (int k = 0; k < VOXEL_RELIEF_SIDE * VOXEL_RELIEF_SIDE; ++k)
+                lo = r[k] < lo ? r[k] : lo, hi = r[k] > hi ? r[k] : hi;
+            if (hi - lo >= 8 && MetatileUV(b, VoxelWorld_GetMetatileId(cx, y), u0, v0, u1, v1))
+                return true;
+        }
+    return false;
+}
+
 static void EmitFieldCell(VoxelBuilder *b, int x, int y)
 {
     FieldPt c[4];
@@ -11957,29 +12003,17 @@ static void EmitFieldCell(VoxelBuilder *b, int x, int y)
                         v[k].shade = SHADE_TOP;
                 }
             }
-            /* Project QA - Change 13 (Brennan, Route 119's woods up the slopes: "filled with trees not weird upright
-             * ground"): where this slope climbs half a level or more within the cell, its field's grass stood as a
-             * green bank between the rows of crowns: laid with the wood's crowns instead (WoodFloorCrownUV).
-             * WJPC_WOOD_STEEP_GRASS=1: the field, as before. */
             {
-                static int sSteepGrass2 = -1;
-                if (sSteepGrass2 < 0)
-                    sSteepGrass2 = getenv("WJPC_WOOD_STEEP_GRASS") != NULL;
-                int mt = VoxelWorld_BorderMetatile(x, y);
                 float cu0, cv0, cu1, cv1;
                 float ylo = fminf(fminf(v[0].y, v[1].y), fminf(v[2].y, v[3].y));
                 float yhi = fmaxf(fmaxf(v[0].y, v[1].y), fmaxf(v[2].y, v[3].y));
-                if (!sSteepGrass2 && yhi - ylo >= 0.5f
-                 && (mt == 0x1D4 || mt == 0x1D5 || mt == 0x1DC || mt == 0x1DD || mt == 0x0C6 || mt == 0x0C7)
-                 && MetatileUV(b, mt, &cu0, &cv0, &cu1, &cv1))
-                {
-                    WoodFloorCrownUV(mt, &cu0, &cv0, &cu1, &cv1);
+
+                if (WoodSteepUV(b, x, y, yhi - ylo, &cu0, &cv0, &cu1, &cv1))
                     for (int k = 0; k < 4; ++k)
                     {
                         v[k].u = k & 1 ? cu1 : cu0;
                         v[k].v = k >> 1 ? cv1 : cv0;
                     }
-                }
             }
             VoxelBuilder_Tri(b, &v[0], &v[3], &v[1]);
             VoxelBuilder_Tri(b, &v[0], &v[2], &v[3]);
@@ -12761,27 +12795,10 @@ void VoxelMesh_EmitBorder(VoxelBuilder *builder, int x0, int y0, int x1, int y1)
                                                                          VoxelMesh_WoodScatter(x, y)) : -1;
                     }
                     bool haveFloor = false;
-                    /* Project QA - Change 13 (Brennan, Route 119's woods up the slopes: "filled with trees not weird
-                     * upright ground", "needs filled in with trees"): the floor under a wood is its grass (Change 9),
-                     * and where the wood climbs a level within the cell that grass stood up as a green bank between the
-                     * rows of crowns. A cell of floor rising half a level or more is laid with the wood's crowns
-                     * (WoodFloorCrownUV, as before Change 9), so the climb reads as trees. WJPC_WOOD_STEEP_GRASS=1: grass. */
-                    static int sSteepGrass = -1;
-                    if (sSteepGrass < 0)
-                        sSteepGrass = getenv("WJPC_WOOD_STEEP_GRASS") != NULL;
-                    if (ok && !sSteepGrass && !gapHere)
-                    {
-                        float lo = fminf(fminf(ch[0], ch[1]), fminf(ch[2], ch[3]));
-                        float hi = fmaxf(fmaxf(ch[0], ch[1]), fmaxf(ch[2], ch[3]));
-                        int mt = VoxelWorld_BorderMetatile(x, y);
-                        if (hi - lo >= 0.5f && (mt == 0x1D4 || mt == 0x1D5 || mt == 0x1DC || mt == 0x1DD
-                                                || mt == 0x0C6 || mt == 0x0C7)
-                         && MetatileUV(builder, mt, &u0f, &v0f, &u1f, &v1f))
-                        {
-                            WoodFloorCrownUV(mt, &u0f, &v0f, &u1f, &v1f);
-                            haveFloor = true;
-                        }
-                    }
+                    if (ok && !gapHere)
+                        haveFloor = WoodSteepUV(builder, x, y, fmaxf(fmaxf(ch[0], ch[1]), fmaxf(ch[2], ch[3]))
+                                                               - fminf(fminf(ch[0], ch[1]), fminf(ch[2], ch[3])),
+                                                &u0f, &v0f, &u1f, &v1f);
                     if (ok && !haveFloor)
                     {
                         if (gapGround >= 0 && MetatileUV(builder, gapGround, &u0f, &v0f, &u1f, &v1f))
