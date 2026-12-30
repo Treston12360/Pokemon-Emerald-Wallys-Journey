@@ -10,6 +10,8 @@ usage: add_relief_edge.py RELIEF.bin LAYOUT_ID EDGE METATILE [FIRST LAST] [--top
             --inset N with it: copy the cell N cells in from the edge instead (past an end piece).
             --by-slope with it (edge byte 0x20): the four metatiles are the drawing where the carried-out cell lies
             level, falls south, falls west, falls east (Project QA Change 14, Sootopolis's crater).
+            --fall with it (edge byte 0x40, needs --top PX): the land goes down a level a cell from the map's edge to PX,
+            the sea's level, and ends there; the four metatiles as with --by-slope (an island's or a mountain's side).
   Fills are looked up first match first: a ranged fill must come before a whole-edge one of the same edge
   (this script puts ranged fills first).
   --reach N: only N cells out from the edge (a fill without one covers the cells past it).
@@ -52,6 +54,10 @@ def main():
         assert extrude, '--by-slope goes with --extrude'
         extrude |= 0x20
         args.remove('--by-slope')
+    if '--fall' in args:
+        assert extrude and '--top' in args, '--fall goes with --extrude and --top'
+        extrude |= 0x60
+        args.remove('--fall')
     remove = '--remove' in args   # take the fill of these cells (exactly FIRST LAST) out again
     if remove:
         args.remove('--remove')
@@ -107,7 +113,7 @@ def main():
         o = i + 8 + 18 * k
         l, e = struct.unpack_from('<HB', b, o)
         f, la, tp = struct.unpack_from('<hhH', b, o + 4)
-        if l == lid and (e & 0x0F) == edge and f == first and la == last and (0 if tp & 0x8000 else tp >> 10) == reach:
+        if l == lid and (e & 0x4F) == edge | (extrude & 0x40) and f == first and la == last and (0 if tp & 0x8000 else tp >> 10) == reach:
             b[o:o + 18] = rec
             break
     else:
@@ -130,7 +136,8 @@ def main():
     def reach_of(e):
         tp = struct.unpack_from('<H', e, 8)[0]
         return 0 if tp & 0x8000 else tp >> 10
-    ents.sort(key=lambda e: (reach_of(e) == 0, struct.unpack_from('<h', e, 4)[0] < 0))
+    # (and a side that falls before what lies past its foot)
+    ents.sort(key=lambda e: (reach_of(e) == 0, struct.unpack_from('<h', e, 4)[0] < 0 and not e[2] & 0x40))
     b[i + 8:i + 8 + 18 * count] = b''.join(ents)
     open(path, 'wb').write(b)
     print('ok', lid, args[2], [hex(m) for m in mt], first, last, top, 'reach', reach)

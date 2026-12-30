@@ -248,6 +248,9 @@ static float ObjectDeck(const struct ObjectEvent *obj, float worldX, float world
     if (obj->currentElevation != 3 && obj->currentElevation != 1
      && VoxelRelief_CaveDeck(inst, (int)floorf(cx), (int)floorf(cz), &lift))
         return fmaxf(0.0f, VoxelRelief_Base(inst) + lift - VoxelRelief_LiftAt(cx, cz));
+    /* (an Acro Bike's rail: on its bar, Route 119 and Safari Zone South) */
+    if (VoxelMesh_RailTop(inst, (int)floorf(cx), (int)floorf(cz), &lift))
+        return fmaxf(0.0f, VoxelRelief_Base(inst) + lift - VoxelRelief_LiftAt(cx, cz));
     return 0.0f;
 }
 

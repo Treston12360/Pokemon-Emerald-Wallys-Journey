@@ -103,10 +103,18 @@ typedef struct
     /* edge byte bit 0x20 (Project QA Change 14), with extrude: the record, when its drawing goes by how the cell lies
      * (voxel_relief.c EdgeFillSlope); NULL else */
     const uint8_t *bySlope;
+    /* edge byte bit 0x40 (Project QA Change 14), with both: the land falls a level a cell from the map's edge, down to
+     * `floorPx` (pixels over the base; the record's top): the side of an island or a mountain going down into the sea.
+     * Past its foot it covers nothing - the next fill of the edge (the sea) does. */
+    bool fall;
+    int floorPx;
 } VoxelEdgeFill;
 bool VoxelRelief_EdgeFill(unsigned layoutId, unsigned edge, int along, unsigned index, VoxelEdgeFill *fill);
 /* The fill past instance `ring`'s edges at a world cell outside it, if any. */
 bool VoxelRelief_EdgeFillAt(const VoxelMapInstance *ring, int worldX, int worldY, VoxelEdgeFill *fill);
+/* The heights and depths (pixels over the base, as VoxelRelief_Cell and _Depth) a fill that carries the map's edge on
+ * (extrude) stands a cell with. False for any other fill. */
+bool VoxelRelief_CarriedCell(const VoxelMapInstance *ring, int worldX, int worldY, const VoxelEdgeFill *fill, int16_t *g, int16_t *s);
 /* The i-th metatile of a map's edge fills, four a stretch (for its atlas),
  * false past the last. */
 bool VoxelRelief_EdgeFills(unsigned layoutId, unsigned i, int *metatile);

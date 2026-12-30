@@ -130,5 +130,79 @@ def main():
         ALL[n]().save()
 
 
+# --- Route 111: Trainer Hill -----------------------------------------------------------------------------------------
+@prop
+def trainer_hill():
+    """Trainer Hill on its rock (Route 111, 29..33 x 106..111). Brennan, on the two back corners of its roof: "there is rock
+    all the way up to where the roof is, shouldnt be like this, shouldnt be there, should be a tall building". The old model
+    was a box with the drawing's own rock left in the corners of its flat roof, 36 px high. This one has the drawing's outline
+    (the bay in front and behind), its glass pyramid, and four more storeys of its windows: 71 px."""
+    a = Art('Route111')
+    pic = a.cut(464, 1680, 544, 1792)          # the drawing, from row 105 on
+    H, CORNICE, OLD = 71, 6, 39                # its height, the cornice's, and how high it is drawn
+    p = Prop('trainer_hill', 5, 6, 0x071)
+
+    def drop(x):                               # how much lower the drawing's edge hangs at column x (the bay)
+        x = x if x < 40 else 79 - x
+        return 0 if x < 18 else 1 + (x - 18) // 2
+
+    def wall(x0, x1):
+        """the face over columns x0..x1 as it stands, unslanted, its storeys repeated down (8 px each)"""
+        im = Image.new('RGBA', (x1 - x0, H))
+        for x in range(x0, x1):
+            bay = 18 <= x < 62
+            for t in range(H):
+                y = 58 + t
+                if y >= 72:
+                    y = 81 if bay else 72 + (y - 72) % 8      # (81: between two of the bay's windows)
+                im.putpixel((x - x0, t), pic.getpixel((x, min(y + drop(x), 111))))
+        if x0 >= 18 and x1 <= 62:                             # the bay's windows, drawn aslant there: straight here
+            west = x1 <= 40
+            a0 = (25 if west else 46) - x0
+            frame = (74, 148, 131, 255) if west else (49, 106, 90, 255)
+            for t in range(17, H, 8):
+                for i in range(-1, 10):
+                    for j in range(-1, 4):
+                        if t + j < H:
+                            edge = i in (-1, 9) or j in (-1, 3)
+                            dark = (i if west else 8 - i) < 4 - j
+                            im.putpixel((a0 + i, t + j), frame if edge else (98, 172, 238, 255) if dark else (156, 213, 255, 255))
+        return im
+    left, bayl, bayr, right = wall(1, 18), wall(18, 40), wall(40, 62), wall(62, 79)
+    fl, fbl, fbr, fr = p.add(left), p.add(bayl), p.add(bayr), p.add(right)
+
+    def side(im):                              # a side wall, 34 px deep: the front's strip and its mirror image
+        w = Image.new('RGBA', (34, H))
+        w.paste(im, (0, 0))
+        w.paste(im.transpose(Image.FLIP_LEFT_RIGHT), (17, 0))
+        return p.add(w)
+    west, east = side(left), side(right)
+    out = [(0, 47), (18, 47), (40, 36), (62, 47), (80, 47), (80, 81), (62, 81), (40, 92), (18, 81), (0, 81)]
+    q = lambda a, b, tex: p.quad((a[0], H, a[1]), (b[0], H, b[1]), (b[0], 0, b[1]), (a[0], 0, a[1]), tex)
+    q(out[9], out[8], fl), q(out[8], out[7], fbl), q(out[7], out[6], fbr), q(out[6], out[5], fr)     # the front
+    q(out[5], out[4], east), q(out[0], out[9], west)
+    q(out[4], out[3], fr), q(out[3], out[2], fbr), q(out[2], out[1], fbl), q(out[1], out[0], fl)     # the back
+    # the roof: the drawing laid on the outline
+    roof = p.add(pic.crop((0, 12, 80, 72)))
+    uv = lambda x, y: (roof.x0 + x, roof.y0 + y - 12)       # a place of the drawing
+    top = lambda pt: uv(pt[0], pt[1] - OLD + 16)
+    for t in ((0, 1, 8), (0, 8, 9), (1, 2, 3), (1, 3, 6), (1, 6, 8), (6, 7, 8), (3, 4, 5), (3, 5, 6)):
+        tri = [out[k] for k in t]
+        p.tri(*[(x, H, z) for x, z in tri], uv=[top(v) for v in tri])
+    # the glass pyramid on its six-sided foot, 6 px, its point 16 px up
+    hexa, foot, tip = [(40, 53), (55, 60), (55, 74), (40, 81), (25, 74), (25, 60)], 6, 16
+    at = lambda v, h: uv(v[0], v[1] - 23 - h)
+    dark, mid = p.color((74, 148, 131)), p.color((98, 197, 180))
+    for k in range(6):
+        a1, b1 = hexa[k], hexa[(k + 1) % 6]
+        if k in (2, 3):                        # the two front sides, as drawn
+            tex = [at(b1, foot), at(a1, foot), at(a1, 0), at(b1, 0)]
+        else:
+            tex = dark if k in (0, 1) else mid
+        p.quad((b1[0], H + foot, b1[1]), (a1[0], H + foot, a1[1]), (a1[0], H, a1[1]), (b1[0], H, b1[1]), tex)
+        p.tri((40, H + tip, 67), (b1[0], H + foot, b1[1]), (a1[0], H + foot, a1[1]), [uv(40, 33), at(b1, foot), at(a1, foot)])
+    return p
+
+
 if __name__ == '__main__':
     main()

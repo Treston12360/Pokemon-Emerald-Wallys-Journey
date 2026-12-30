@@ -1,0 +1,4 @@
+[
+ {"prop": "trainer_hill", "map": "Route111", "at": [[29, 106]], "drop": "*", "note": "Brennan, on the rock beside its roof: \"shouldnt be like this shouldnt be there, should be a tall building\""},
+ {"prop": "trainer_hill", "map": "Route111_NoMirageTower", "at": [[29, 106]], "drop": "*", "note": "the same map after the Mirage Tower has gone"}
+]

@@ -3021,3 +3021,11 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   - **Ninja Boys hide behind their panel** (Route 119): "it needs to be a ninja boy hidden behind the panel dont remove it".
   - **Route 115's north rock is the model for a mountain past a map's edge** ("the slope and everything there looks perfect"):
     docs/qa/FIX_PATTERNS.md.
+  - **An island or a mountain past its map's edge comes down to the sea on every side** - no brown background, no cut-off rock, no
+    hanging triangles (Mt. Pyre "weird background shouldnt be brown", "both boxes still need fixed"; Southern Island "the upside
+    down triangles need removed"). `--fall`, tools/voxel3ds/README.md.
+  - **A forest past a map's edge stands on one level**, its front trees whole, with bare ground under them (Safari Zone North: "the
+    forest should be the same height not lowered i the back and the front of the trees are cut off").
+  - **Trainer Hill is a tall building** (Route 111: "should be a tall building").
+  - **Route 104's dock is a rope bridge hovering over the lake**, ramps at both ends, posts and ropes ("make it look like a bridge with
+    like rope and posts"); Route 114's bridge has posts and ropes too ("try adding posts and ropes").

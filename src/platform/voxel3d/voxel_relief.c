@@ -1240,7 +1240,10 @@ static void IndexEdges(void)
     }
 }
 
-static bool EdgeFillOut(unsigned layoutId, unsigned edge, int along, int out, unsigned index, VoxelEdgeFill *fill)
+static bool EdgeFillFalls(const VoxelMapInstance *ring, int lx, int ly, const VoxelEdgeFill *fill);
+
+static bool EdgeFillOut(const VoxelMapInstance *ring, int lx, int ly, unsigned layoutId, unsigned edge, int along, int out,
+                        unsigned index, VoxelEdgeFill *fill)
 {
     const bool listed = sEdgeFirst != NULL;
     unsigned i = 0;
@@ -1274,6 +1277,17 @@ static bool EdgeFillOut(unsigned layoutId, unsigned edge, int along, int out, un
         fill->extrude = (e[2] & 0x10u) != 0;
         fill->bySlope = (e[2] & 0x20u) != 0 ? e : NULL;
         fill->top = (raw & 0x8000u) != 0 ? (int)(int16_t)raw : (int)(raw & 0x3FFu);
+        fill->fall = fill->extrude && fill->bySlope != NULL && (e[2] & 0x40u) != 0;
+        fill->floorPx = 0;
+        if (fill->fall)
+        {
+            /* (its height is the foot it falls to, not a top; and past that foot the next fill's turn) */
+            fill->floorPx = fill->top;
+            fill->top = 0;
+            fill->hasTop = false;
+            if (ring != NULL && !EdgeFillFalls(ring, lx, ly, fill))
+                continue;
+        }
         return true;
     }
     return false;
@@ -1281,7 +1295,7 @@ static bool EdgeFillOut(unsigned layoutId, unsigned edge, int along, int out, un
 
 bool VoxelRelief_EdgeFill(unsigned layoutId, unsigned edge, int along, unsigned index, VoxelEdgeFill *fill)
 {
-    return EdgeFillOut(layoutId, edge, along, 0, index, fill);
+    return EdgeFillOut(NULL, 0, 0, layoutId, edge, along, 0, index, fill);
 }
 
 /* Project QA Change 14 (Brennan, Sootopolis's crater past its west edge: "the color of the upright step needs to be the
@@ -1291,6 +1305,22 @@ bool VoxelRelief_EdgeFill(unsigned layoutId, unsigned edge, int along, unsigned 
  * edge out as the map draws it (add_relief_edge.py --by-slope). */
 static void EdgeFillSlope(const VoxelMapInstance *ring, int lx, int ly, VoxelEdgeFill *fill)
 {
+    if (fill->fall)
+    {
+        /* (its own slope down with it: a face goes on as a face, a level edge falls away west or east) */
+        int16_t g[VOXEL_RELIEF_SIDE * VOXEL_RELIEF_SIDE], s[VOXEL_RELIEF_SIDE * VOXEL_RELIEF_SIDE];
+        const int m = VOXEL_RELIEF_SIDE - 1, sw = m * VOXEL_RELIEF_SIDE;
+        int east, south, kind = 0;
+
+        if (VoxelRelief_CarriedCell(ring, ring->originX + lx, ring->originY + ly, fill, g, s))
+        {
+            east = g[m] + g[sw + m] - g[0] - g[sw];         /* up to the east */
+            south = g[0] + g[m] - g[sw] - g[sw + m];        /* down to the south */
+            kind = south > 8 ? 1 : east > 8 ? 2 : east < -8 ? 3 : 0;
+        }
+        fill->metatile = (int)U16(fill->bySlope + 10 + 2 * kind);
+        return;
+    }
     const int n = VOXEL_RELIEF_SIDE - 1, inset = fill->hasTop ? 0 : fill->top;
     const bool side = lx < 0 || lx >= ring->width;
     int cx = lx < 0 ? 0 : lx >= ring->width ? ring->width - 1 : lx;
@@ -1316,6 +1346,91 @@ static void EdgeFillSlope(const VoxelMapInstance *ring, int lx, int ly, VoxelEdg
     fill->metatile = (int)U16(fill->bySlope + 10 + 2 * k);
 }
 
+/*
+ * The lattice of a cell carried out from the map's edge (Project QA Change 13): the map cell on its row or column, its
+ * outer line repeated across. An extrude fill's top field (no hasTop) is an inset: the cell that many cells in from the
+ * edge - past an edge cell that is an end piece (Safari Zone's west cliff ends in a cap at column 0; column 1 is the face).
+ * One that falls (Change 14): lower by a level for every cell out, both ways past a corner as far as the farther.
+ */
+bool VoxelRelief_CarriedCell(const VoxelMapInstance *ring, int worldX, int worldY, const VoxelEdgeFill *fill, int16_t *g, int16_t *s)
+{
+    static const int16_t kFlat[VOXEL_RELIEF_SIDE * VOXEL_RELIEF_SIDE];
+    const int n = VOXEL_RELIEF_SIDE - 1;
+    const int lx = worldX - ring->originX, ly = worldY - ring->originY;
+    const int inset = fill->hasTop ? 0 : fill->top;
+    const bool side = lx < 0 || lx >= ring->width;
+    int cx = lx < 0 ? 0 : lx >= ring->width ? ring->width - 1 : lx;
+    int cy = ly < 0 ? 0 : ly >= ring->height ? ring->height - 1 : ly;
+    int keep;
+    const int16_t *eg, *es;
+
+    if (!fill->extrude)
+        return false;
+    if (side)
+        cx += lx < 0 ? inset : -inset;
+    else
+        cy += ly < 0 ? inset : -inset;
+    if (cx < 0 || cy < 0 || cx >= ring->width || cy >= ring->height)
+        return false;
+    keep = side ? (lx < 0 ? 0 : n) : (ly < 0 ? 0 : n);
+    eg = VoxelRelief_Cell(ring, ring->originX + cx, ring->originY + cy);
+    es = VoxelRelief_Depth(ring, ring->originX + cx, ring->originY + cy);
+    if (eg == NULL || es == NULL)
+        eg = es = kFlat;    /* (a cell with no relief of its own is flat on the map's base - Route 119's river) */
+    /* (south of a map the face is seen from the front: all of it falls from the edge's highest, so that it has one foot;
+     * the lower squares go on level till that face passes them - Mt. Pyre's summit) */
+    int highest = INT16_MIN;
+    if (fill->fall && !side && ly >= ring->height)
+        for (int x = 0; x < ring->width; ++x)
+        {
+            const int16_t *row = VoxelRelief_Cell(ring, ring->originX + x, ring->originY + ring->height - 1);
+
+            for (int c = 0; c <= n; ++c)
+                highest = row == NULL ? (highest > 0 ? highest : 0) : row[n * VOXEL_RELIEF_SIDE + c] > highest ? row[n * VOXEL_RELIEF_SIDE + c] : highest;
+        }
+    for (int r = 0; r <= n; ++r)
+        for (int c = 0; c <= n; ++c)
+        {
+            const int i = r * VOXEL_RELIEF_SIDE + c;
+            int k = side ? r * VOXEL_RELIEF_SIDE + keep : keep * VOXEL_RELIEF_SIDE + c;
+
+            if (fill->fall)
+            {
+                /* quarters of a cell out from the map */
+                const int tx = lx < 0 ? -lx * n - c : lx >= ring->width ? (lx - ring->width) * n + c : 0;
+                const int ty = ly < 0 ? -ly * n - r : ly >= ring->height ? (ly - ring->height) * n + r : 0;
+                int down = 16 * (tx > ty ? tx : ty) / n;
+
+                if (side && (ly < 0 || ly >= ring->height))
+                    k = (ly < 0 ? 0 : n) * VOXEL_RELIEF_SIDE + keep;    /* (past a corner: the corner's own height) */
+                if (highest != INT16_MIN)
+                    down = down - 2 * (highest - eg[k]) > 0 ? down - 2 * (highest - eg[k]) : 0;
+                /* (its foot a little under the sea: level with it, it lay on the water as a strip) */
+                if (eg[k] - down < fill->floorPx - 4)
+                    down = eg[k] - fill->floorPx + 4 > 0 ? eg[k] - fill->floorPx + 4 : 0;
+                /* (straight down: as far south as the edge stands, not leaning north as it gets lower) */
+                g[i] = (int16_t)(eg[k] - down);
+                s[i] = es[k];
+            }
+            else
+                g[i] = eg[k], s[i] = es[k];
+        }
+    return true;
+}
+
+/* a fill that falls: does it still stand over its foot here? */
+static bool EdgeFillFalls(const VoxelMapInstance *ring, int lx, int ly, const VoxelEdgeFill *fill)
+{
+    int16_t g[VOXEL_RELIEF_SIDE * VOXEL_RELIEF_SIDE], s[VOXEL_RELIEF_SIDE * VOXEL_RELIEF_SIDE];
+
+    if (!VoxelRelief_CarriedCell(ring, ring->originX + lx, ring->originY + ly, fill, g, s))
+        return false;
+    for (int k = 0; k < VOXEL_RELIEF_SIDE * VOXEL_RELIEF_SIDE; ++k)
+        if (g[k] > fill->floorPx)
+            return true;
+    return false;
+}
+
 static bool EdgeFillAtRaw(const VoxelMapInstance *ring, int worldX, int worldY, VoxelEdgeFill *fill)
 {
     int lx, ly, cx, cy;
@@ -1332,13 +1447,13 @@ static bool EdgeFillAtRaw(const VoxelMapInstance *ring, int worldX, int worldY, 
     index = (unsigned)(lx & 1) | ((unsigned)(ly & 1) << 1);
     /* a corner past two edges: the west or east edge's first, then the
      * north or south one's */
-    if (lx < 0 && EdgeFillOut((unsigned)ring->layoutId, 1, cy, -lx, index, fill))
+    if (lx < 0 && EdgeFillOut(ring, lx, ly, (unsigned)ring->layoutId, 1, cy, -lx, index, fill))
         return true;
-    if (lx >= ring->width && EdgeFillOut((unsigned)ring->layoutId, 2, cy, lx - ring->width + 1, index, fill))
+    if (lx >= ring->width && EdgeFillOut(ring, lx, ly, (unsigned)ring->layoutId, 2, cy, lx - ring->width + 1, index, fill))
         return true;
-    if (ly < 0 && EdgeFillOut((unsigned)ring->layoutId, 4, cx, -ly, index, fill))
+    if (ly < 0 && EdgeFillOut(ring, lx, ly, (unsigned)ring->layoutId, 4, cx, -ly, index, fill))
         return true;
-    if (ly >= ring->height && EdgeFillOut((unsigned)ring->layoutId, 8, cx, ly - ring->height + 1, index, fill))
+    if (ly >= ring->height && EdgeFillOut(ring, lx, ly, (unsigned)ring->layoutId, 8, cx, ly - ring->height + 1, index, fill))
     {
         /* Project QA pattern 7 (Brennan 2026-12-11): Sky Pillar's south-east rock is one rounded model now
          * (voxel_mesh_builder.c EmitSkyPillarRock) - its five fills (rock 0x071, x 22-26) are the sea under it.

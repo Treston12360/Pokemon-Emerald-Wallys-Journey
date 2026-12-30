@@ -229,4 +229,7 @@ int VoxelMesh_CableArtPlain(int metatile); /* the cable car: the plain rock unde
 
 bool VoxelMesh_SkyPillarSpace(const VoxelMapInstance *inst); /* Change 11: Sky Pillar's top in space */
 
+/* how high an Acro Bike rail's bar stands over a cell, tiles over the map's base; false where there is none */
+bool VoxelMesh_RailTop(const VoxelMapInstance *inst, int x, int y, float *top);
+
 #endif

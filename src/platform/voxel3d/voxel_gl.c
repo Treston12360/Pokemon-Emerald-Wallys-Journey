@@ -2545,8 +2545,19 @@ static uint32_t sBeltCacheGen;
 // (worst belt frame 23 ms at 56 vs 36 ms at 40); it takes about twice as many frames to finish.
 // Ever Grande (layout 9, its cliffs 11 levels over the sea: the view from the top reaches further) 64 as Mt Pyre:
 // at 56 the far top-right corner still showed sky from (30,50) - 537 px at 1920x1080, 951 at 2560x1440; at 64 none.
+// Project QA Change 14: 80 on Mt Pyre outside: its sea lies 16 levels down, and at 64 the far top corner of the picture
+// from its upper terraces looked past the end of it.
 static int sBeltRadius = 56;
 #define BELT_RADIUS sBeltRadius
+static int BeltRadiusFor(int layout)
+{
+    static const char *sSet;
+    static bool sAsked;
+
+    if (!sAsked)
+        sSet = getenv("WJPC_BELT_RADIUS"), sAsked = true;
+    return sSet != NULL ? atoi(sSet) : layout == 302 ? 80 : layout == 303 || layout == 9 ? 64 : 56;
+}
 
 // The belt is made of CHUNK x CHUNK pieces in world cells (origin 0,0), so a piece is the same wherever the
 // player stands. Pieces are kept in a cache: walking on only builds the new ones, a few a frame, and the
@@ -2798,6 +2809,9 @@ static bool BeltBuildStep(const VoxelMapInstance *inst0, Atlas *atlas, int cx, i
     return ready;
 }
 
+/* (Project QA Change 14: the lowest of the belt's ground, world tiles, for the dark floor under the world) */
+static float sBeltLowest;
+
 // Put the window's pieces together and upload them (all pieces must be in the cache).
 // Ground triangles go straight into their atlas page's run of sSorted (count, then place: one pass each).
 static void BeltAssemble(Atlas *atlas, int cx, int cy)
@@ -2807,6 +2821,7 @@ static void BeltAssemble(Atlas *atlas, int cx, int cy)
 
     sTerrainCount = sTreeCount = sBuildCount = 0;
     sBeltUse++;
+    sBeltLowest = 0.0f;
     SeeRuns_Clear(&sBeltSee);
     for (int pass = 0; pass < 2; pass++)
     {
@@ -2835,6 +2850,8 @@ static void BeltAssemble(Atlas *atlas, int cx, int cy)
                     for (int k = 0; k < 3; k++)
                     {
                         sSorted[at[page]] = c->v[i + k];
+                        if (c->v[i + k].y < sBeltLowest)
+                            sBeltLowest = c->v[i + k].y;
                         sSorted[at[page]].u -= 2.0f * page;
                         at[page]++;
                     }
@@ -5541,8 +5558,10 @@ static void DrawUnderlay(const float *mvp, float cx, float cz)
             sscanf(getenv("WJPC_UNDERLAY_RGB"), "%d,%d,%d", &r, &g, &b);
         sCol[0] = r / 255.0f; sCol[1] = g / 255.0f; sCol[2] = b / 255.0f;
     }
-    const float e = 400.0f;
-    float quad[12] = { cx - e, sY, cz - e,  cx + e, sY, cz - e,  cx - e, sY, cz + e,  cx + e, sY, cz + e };
+    /* Project QA Change 14 (Brennan, Mt. Pyre outside: "weird background shouldnt be brown"): the sea round Mt. Pyre lies 16
+     * levels under the map, below this floor, which hid it. Always under the lowest of the land past the maps. */
+    const float e = 400.0f, y = fminf(sY, sBeltLowest - 2.0f);
+    float quad[12] = { cx - e, y, cz - e,  cx + e, y, cz - e,  cx - e, y, cz + e,  cx + e, y, cz + e };
     float c[3];
     for (int i = 0; i < 3; i++)
     {
@@ -6267,8 +6286,7 @@ bool Voxel3D_Render(unsigned colorTexture, int w, int h)
                 // New map, new world or new atlas: start again, a few ms a frame; no belt till it is whole
                 if (!sBeltWarpPending || sBeltWarpGen != sBeltResetGen || (sBeltAtlas != NULL && !sBeltWarpShown))
                 {
-                    sBeltRadius = getenv("WJPC_BELT_RADIUS") ? atoi(getenv("WJPC_BELT_RADIUS"))
-                                : (inst0->layoutId == 302 || inst0->layoutId == 303 || inst0->layoutId == 9) ? 64 : 56;
+                    sBeltRadius = BeltRadiusFor(inst0->layoutId);
                     BeltCache_Flush();
                     for (unsigned l = 0; l < BELT_LAYERS; l++)
                         sBeltDrawn[l] = NULL;
@@ -6312,8 +6330,7 @@ bool Voxel3D_Render(unsigned colorTexture, int w, int h)
             else if (full)
             {
                 // New map, new world or new atlas: start again and build it all now (as before).
-                sBeltRadius = getenv("WJPC_BELT_RADIUS") ? atoi(getenv("WJPC_BELT_RADIUS"))
-                            : (inst0->layoutId == 302 || inst0->layoutId == 303 || inst0->layoutId == 9) ? 64 : 56;
+                sBeltRadius = BeltRadiusFor(inst0->layoutId);
                 BeltCache_Flush();
                 BeltBuildStep(inst0, atlas0, cx, cy, -1);
                 BeltAssemble(atlas0, cx, cy);

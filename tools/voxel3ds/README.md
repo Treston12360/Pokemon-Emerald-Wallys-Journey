@@ -753,3 +753,58 @@ Marine/Terra Cave, Sealed Chamber) nor on Meteor Falls.
 - Route 113's corner by Route 111, cells (99,1) and (99,2): the slope down to Route 111 again (48 44 40 36 32 a row).
 - `set_relief_cut_ground.py relief.bin 35 16,44 0x190` (and 16,45 16,46 16,33; 20,33 0x192): Route 119's river under its
   bank and its bridge keeps the shore's dark band ("the water blocks here look raised").
+- Route 118: cells (33,6) and (50,16) flat 0 (`set_relief_cell.py relief.bin 34 33,6 <25 x 0>`, the same 50,16); its south shore
+  comes out past the edge as beside it: `add_relief_edge.py relief.bin 34 S 0x123 56 56 --reach 1 --top 0`, `S 0x12B 56 56 --reach 2
+  --top 0`, `S 0x2BB 57 57 --reach 1 --top 0`, `S 0x12C 57 57 --reach 2 --top 0` ("this edge needs to come out to complete it").
+- Route 121's north edge carried on (`carry_edge.py relief.bin Route121 N` 0-25, 27-34, 40-41, 44-79; 0x001 extruded at 26, 39,
+  42-43; `0x1D5,0x1D4,0x1E5,0x1E4` at 35-38: "make this area rock", "should be level ground with a stump under the tree").
+- Route 120: rows 8..13,42 back to 80 and (8,43) (9,43) back to 96 - the raised trees of 2026-12-15 taken back ("they shouldnt
+  have raised, revert them back"); (30,77) `32,32,32,32,32,36,36,38,40,40,40,42,44,46,48,44,48,50,52,56,48,52,56,60,64` with
+  `set_relief_cut.py relief.bin 36 30,77 none 32 0x0A1 0x073 0x100F`, (31,77) `none 32 0x0BA 0x07C 0x040F` (the lake's
+  corner); the E fill 20-79 out, `0x0C7 0-76`, `0x001 77`, `0x0C7 78-83` extruded in; the ground 0x208 of four cuts is 0x001.
+- Route 114, the rock's back slope by the bridge (row 69, x 4-7): **a back slope is laid from row to row** - its north edge takes
+  the south edge of the row behind (96/80/64/64/64), its south edge the north edge of the row in front (96,96,96 -> 80,80 -> 64) -
+  with cuts `none 64 0x241 0x241 0x1000`. That replaces every edit of 2026-12-17 to these cells ("remove spike/slanted wall").
+  Heights must be even there: set_relief_cell.py prints "set x y" for each cell it wrote and nothing if it refused.
+  The plateau west of the map: the old W fills 8-9, 10-15, 20-36, 36-79 out, `W 0x241 20 79 --extrude --scatter` in.
+- Route 119's east edge, all extruded: 0x0C7 20-32, 0x07C 33, 0x0A9 34, 0x091 35, 0x0C7 36-39, 0x07C 40, 0x091 41, 0x0C7 42-74, 0x07C 75,
+  0x0A9 76, 0x091 77, 0x0C7 78-102, 0x091 103, 0x0C7 104-139.
+- Route 104: `route104_bridge_relief.py relief.bin 12` (rewritten): the dock's deck hovers 12 px over the lake, a two-row ramp at
+  each end, the squares in front of it at the water's level ("the bridge needs to be hovering over the water, no water cells
+  should be up with the bridge, ramps on either end ... rope and posts"). Its planks, beams, posts and ropes are drawn by
+  voxel_mesh_builder.c (`kPlankBridges`, `kPosts`: Routes 104 and 114).
+- Route 115 (39,3) (39,4): the terrace's end slopes down (112..96 west to east) like Route 114's edge beside it, and (39,5) is its
+  corner: they were level to the map's last pixel - a dark slit a level deep along the seam.
+buildings.bin:
+- `blender/glb_to_game.py blender/places_outdoors.json`: Trainer Hill (Route 111, both layouts) is a tall building made in Blender
+  (blender/make_props.py trainer_hill), its roof cut to the drawing's outline ("there is rock all the way up to where the roof is
+  ... should be a tall building").
+
+**Which code lays a face** (new): run a test with `WJPC_QUAD_TRACE=x_z` (or `x_z_ylo_yhi`; the cell place whatis.py gives as "at"),
+then `tools/qa/who_draws.sh EXE RUN/out.log`: the function and line of every face over that point. It settles in one run what
+guessing with WJPC_SKIP_EMIT did not.
+
+**A mountain's heights from its drawing: `cliff_levels.py`** (new; cave_levels.py's way, for the General's cliffs). Every rock
+square says how much higher one side is than the other; all of them at once give every height. Mt. Pyre outside had its two
+upper terraces a level apart, ridges two levels high that are drawn one, a pit on the east side ("heights are very wrong on
+this section"). Used, in this order (it also moves the feet of the map's cut records):
+`cliff_levels.py relief.bin MtPyre_Exterior --anchor 10,18 --as 22,35,078 --as 0,0,073 --as 1,0,073 --as 9,0,073 --as 11,0,073 --as 13,0,070 --as 31,0,075 --as 37,0,075 --pin 33,3,-16 --pin 33,4,-16 --pin 34,4,-16 --pin 34,5,-16 --pin 35,5,-16 --pin 34,6,-16 --pin 35,6,-16 --pin 33,0,-32 --pin 33,1,-32 --pin 34,1,-32 --pin 34,2,-32 --pin 35,2,-32 --pin 35,3,-32 --pin 36,3,-32 --pin 36,4,-32 --pin 35,0,-48 --pin 36,0,-48 --pin 36,1,-48 --pin 37,2,-48 --out relief.bin`
+(--as: the top row's corner squares read as plain slopes, a boulder's foot as the cliff's corner it stands for; --pin: rock
+nobody stands on, north-east corner.) Then `set_relief_cut_ground.py relief.bin 302 22,8 0x001` and `31,19 0x001` (a gravestone's
+picture ran on under the rock: "needs removed under rock").
+
+**The side of an island or a mountain past the map's edge** (new, `add_relief_edge.py ... GROUND,SOUTH,WEST,EAST --extrude --fall --top PX`,
+edge byte 0x40): the land goes down a level a square from the map's edge to PX, the sea's level, as the map's own slopes and faces.
+With the sea itself as the next fill (`0x170 --top PX`).
+- Mt. Pyre outside (302): sea at -272 all round, sides falling west, east and north (`0x071,0x0A9,0x073,0x075`). The dark floor under
+  the world (voxel_gl.c DrawUnderlay) lay above that sea and hid it: "weird background shouldnt be brown".
+- Mt. Pyre's summit (303): sea at -64 (the map's own water; -80 left a step, the thin line over the sea), sides falling west, east, south;
+  (49,36) no lower than -64.
+- Southern Island (290): its west side falls to the sea, rows 0-12 (`0x071,0x07C,0x073,0x075 ... --top 0`): "the upside down triangles need removed".
+- Safari Zone, the wood north of its three north maps on one level: `239 N 0x1D4,0x1D5,0x1DC,0x1DD --top 96 --flat`, `238 N ... 12 39 --top 96
+  --flat`, `394 N ... --top 80 --flat` (that map stands a level higher), and rock carried on at 394 N: 0x071 32-33, 0x073 34, 0x071 35-39
+  ("the forest should be the same height").
+- Safari Zone South-west (240) W: `0x071 3 3 --extrude`, `0x079 4 4 --extrude` (the cliff's lower step goes on past the edge).
+- Safari Zone South (241): (17,7) (17,8) and (25,3) (25,4) are plain slopes again (16..0, 0..16 west to east), their cut records dropped;
+  the bike rail's ends are bars at the bank's height now (EmitRailCell), and who rides on a rail stands on its bar ("this needs raised up").
+- `set_relief_cell.py relief.bin 27 33,111 <25 x 32>` (and 392): the ledge in front of Trainer Hill level to its end.
