@@ -2889,6 +2889,23 @@ static void InterpOpen(uint32_t key, uint32_t who)
     sInterpOpen = true;
 }
 
+/* (see-through: voxel_entities.h VoxelEntities_People) */
+#define PEOPLE_MAX (OBJECT_EVENTS_COUNT + 32u)
+static VoxelPersonCard sPeople[PEOPLE_MAX];
+static unsigned sPeopleCount;
+
+static void NotePerson(const VoxelBuilder *builder, unsigned first, uint32_t key, bool player)
+{
+    if (builder->count == first + 6 && sPeopleCount < PEOPLE_MAX)
+        sPeople[sPeopleCount++] = (VoxelPersonCard){ first, key, player };
+}
+
+unsigned VoxelEntities_People(const VoxelPersonCard **people)
+{
+    *people = sPeople;
+    return sPeopleCount;
+}
+
 /* Moves the vertices of this game frame's records `back` (0..1) of their move back towards where they were. */
 void VoxelEntities_Interpolate(VoxelVertex *sprites, VoxelVertex *shadows, VoxelVertex *reflections, float back)
 {
@@ -2941,6 +2958,7 @@ unsigned VoxelEntities_Emit(VoxelBuilder *builder, uint16_t *atlas, const VoxelC
 
     /* A card tilted to face the swoop's camera is seen square on: nothing
      * to make up (upright at a top-down pose it was a hair wide, seven tall). */
+    sPeopleCount = 0;
     sDisguiseCount = 0; /* POL-48: noted again this frame */
     sDisguiseRockCount = 0;
     sInterpCur ^= 1;    /* (step 5: this frame's records; last frame's kept to measure the moves) */
@@ -3357,6 +3375,10 @@ unsigned VoxelEntities_Emit(VoxelBuilder *builder, uint16_t *atlas, const VoxelC
                       0.0f, 0.0f, rise, card->deck, rightX, rightZ, stretch, card->shade * dusk, 1.0f);
         if (i == gPlayerAvatar.objectEventId && builder->count == first + 6)
             sPlayerVertexFirst = (int)first;
+        if (!BerryPlant(gObjectEvents[i].graphicsId))
+            NotePerson(builder, first, 0x40000000u | (uint32_t)gObjectEvents[i].localId | (uint32_t)gObjectEvents[i].mapNum << 8
+                                       | (uint32_t)gObjectEvents[i].mapGroup << 16 | (uint32_t)i << 24,
+                       i == gPlayerAvatar.objectEventId);
     }
     InterpClose();
 #ifdef VOXEL_STANDIN_FIRST
@@ -3376,8 +3398,13 @@ unsigned VoxelEntities_Emit(VoxelBuilder *builder, uint16_t *atlas, const VoxelC
             EmitCastShadow(shadows, &sSlots[slot], slot, card->worldX, card->worldZ, rightX, rightZ,
                            stretch, card->shade, 0.0f, 0.0f);
 #endif
-        EmitBillboard(builder, &sSlots[slot], slot, card->worldX + 0.5f, card->worldZ + 0.5f,
-                      0.0f, 0.0f, 0.0f, 0.0f, rightX, rightZ, stretch, card->shade * dusk, 1.0f);
+        {
+            const unsigned first = builder->count;
+
+            EmitBillboard(builder, &sSlots[slot], slot, card->worldX + 0.5f, card->worldZ + 0.5f,
+                          0.0f, 0.0f, 0.0f, 0.0f, rightX, rightZ, stretch, card->shade * dusk, 1.0f);
+            NotePerson(builder, first, 0x80000000u | slot, false);
+        }
     }
 #endif
 

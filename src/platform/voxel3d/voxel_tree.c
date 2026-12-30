@@ -694,6 +694,42 @@ static void EmitGround(VoxelBuilder *builder, const VoxelMapInstance *inst, int 
  * covers all but its head. */
 static VOXEL_TLS bool sNoGround; /* POL-48: the crown alone, on ground already drawn */
 
+/* (voxel_tree.h: which vertices are whose tree, for the see-through) */
+#define TREE_SPANS 2048u
+static VOXEL_TLS unsigned sSpanCount;
+static VOXEL_TLS VoxelTreeSpan *sSpanList;
+
+void VoxelTree_SpansBegin(void)
+{
+    sSpanCount = 0;
+}
+
+const VoxelTreeSpan *VoxelTree_Spans(unsigned *count)
+{
+    *count = sSpanList != NULL ? sSpanCount : 0;
+    return sSpanList;
+}
+
+/* the builder's vertices from `first` on are the tree's at (x, y) */
+static void NoteSpan(const VoxelBuilder *builder, int x, int y, unsigned first)
+{
+    VOXEL_TLS_TABLE(VoxelTreeSpan, spans, TREE_SPANS);
+    VoxelTreeSpan *last;
+
+    sSpanList = spans;
+    if (spans == NULL || builder->count <= first)
+        return;
+    last = sSpanCount != 0 ? &spans[sSpanCount - 1] : NULL;
+    if (last != NULL && last->x == x && last->y == y && last->first + last->count == first)
+    {
+        last->count = builder->count - last->first;
+        return;
+    }
+    if (sSpanCount >= TREE_SPANS)
+        return;
+    spans[sSpanCount++] = (VoxelTreeSpan){ x, y, first, builder->count - first };
+}
+
 static void EmitSmallCell(VoxelBuilder *builder, const VoxelMapInstance *inst, int x, int y,
                           const void *secondaryTileset, int metatileId, int part, bool rock)
 {
@@ -724,6 +760,7 @@ static void EmitSmallCell(VoxelBuilder *builder, const VoxelMapInstance *inst, i
 
     if (!sNoGround)
         EmitGround(builder, inst, x, y, TEX_U(tx), TEX_V(ty), TEX_U(tx + 16), TEX_V(ty + 16));
+    const unsigned spanFirst = builder->count;
     builder->rounded = true;
     VoxelBuilder_Quad(builder,
         /* POL (Brennan 2026-11-15: "a white line going across the top of the trees", Route 111): the card's top
@@ -734,6 +771,8 @@ static void EmitSmallCell(VoxelBuilder *builder, const VoxelMapInstance *inst, i
         &(VoxelVertex){wx + 1.0f, baseHeight,        baseZ,       TEX_U(cx + 16), TEX_V(cy + 32), 1.0f},
         &(VoxelVertex){wx,        baseHeight,        baseZ,       TEX_U(cx),      TEX_V(cy + 32), 1.0f});
     builder->rounded = false;
+    if (!grass)
+        NoteSpan(builder, x, y, spanFirst);
 }
 
 /* A 2x2 tree's art: its crown (rows of `rowPx` texels), its trunk's ground,
@@ -942,6 +981,7 @@ static void EmitCrownCard(VoxelBuilder *builder, const LargeArt *art, int x, int
     float top = 1.0f - row * 0.5f, bottom = top - 0.5f;
 
     /* A crown card: lit as the rounded crown it stands for. */
+    const unsigned spanFirst = builder->count;
     builder->rounded = true;
     VoxelBuilder_Quad(builder,
         &(VoxelVertex){wx0, baseHeight + top * rise,    baseZ - top * run,    u0, v0, 1.0f},
@@ -949,6 +989,7 @@ static void EmitCrownCard(VoxelBuilder *builder, const LargeArt *art, int x, int
         &(VoxelVertex){wx1, baseHeight + bottom * rise, baseZ - bottom * run, u1, v1, 1.0f},
         &(VoxelVertex){wx0, baseHeight + bottom * rise, baseZ - bottom * run, u0, v1, 1.0f});
     builder->rounded = false;
+    NoteSpan(builder, x - col, y - row + 1, spanFirst);
 }
 
 /* Brennan 2026-11-26 22:59 (Jagged Pass: the ash trees' crowns stood in two pieces, the upper half a level over the
@@ -1027,13 +1068,21 @@ static void EmitCell(VoxelBuilder *builder, const VoxelMapInstance *inst, const 
         else
             EmitGround(builder, inst, x, y, u0, v0, u1, v1);
         if (part == 2)
+        {
+            const unsigned spanFirst = builder->count;
             EmitSolidTree(builder, art, x, y);
+            NoteSpan(builder, x, y, spanFirst);
+        }
         return;
     }
     if (art == &kLargeTree && TreeTrunksOn())
     {
         if (part == 2)
+        {
+            const unsigned spanFirst = builder->count;
             EmitTreeTrunk(builder, (float)x + 1.0f, (float)y + art->foot - 0.02f);
+            NoteSpan(builder, x, y, spanFirst);
+        }
         /* (Brennan 2026-12-14 20:03, "make sure all background trees have stumps/trunks like original" - his reference
          * the lone tree in Safari Zone North: its drawn stump and shadow ring. WJPC_TREE_TRUNK_RING=1: with the trunk
          * box, the square's drawn ground (stump, roots and ring) instead of the plain ground - a choice for him) */
@@ -1451,6 +1500,15 @@ static bool CardPixel(unsigned x, unsigned y)
 {
     unsigned i = y * VOXEL_TREE_TEXTURE_DIM + x;
     return (sCardAlpha[i / 8] >> (i % 8)) & 1;
+}
+
+bool VoxelTree_CardOpaque(float u, float v)
+{
+    int x = (int)floorf(u * VOXEL_TREE_TEXTURE_DIM), y = (int)floorf((1.0f - v) * VOXEL_TREE_TEXTURE_DIM);
+
+    if (x < 0 || y < 0 || x >= (int)VOXEL_TREE_TEXTURE_DIM || y >= (int)VOXEL_TREE_TEXTURE_DIM)
+        return false;
+    return CardPixel((unsigned)x, (unsigned)y);
 }
 
 static VOXEL_TLS float sMoundCapPx;   /* (> 0: this mound's own height, px - kPropMounds) */

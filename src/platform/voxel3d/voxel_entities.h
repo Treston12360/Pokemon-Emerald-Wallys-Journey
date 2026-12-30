@@ -96,6 +96,17 @@ void VoxelEntities_Interpolate(VoxelVertex *sprites, VoxelVertex *shadows, Voxel
 unsigned VoxelEntities_Emit(VoxelBuilder *builder, uint16_t *atlas,
                             const VoxelCamera *camera, VoxelBuilder *shadows,
                             VoxelBuilder *reflections);
+/* Brennan 2026-12-29 (see-through, voxel_see.h): the people the last Emit stood up as cards - the player, everyone on
+ * this map and the neighbouring maps' people. `first`: the card's six vertices in the builder (bottom left, bottom
+ * right, top right; bottom left, top right, top left). `key`: who, the same from frame to frame. Not the plants, balls,
+ * boulders and boats that are models. */
+typedef struct
+{
+    unsigned first;
+    uint32_t key;
+    bool player;
+} VoxelPersonCard;
+unsigned VoxelEntities_People(const VoxelPersonCard **people);
 /* POL-26b: builders for the night-light sprites' cards and their lamps' pools (NULL: with the others / none) */
 void VoxelEntities_SetLampBuilders(VoxelBuilder *glows, VoxelBuilder *pools, VoxelBuilder *glass);
 

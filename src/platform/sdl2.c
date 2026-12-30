@@ -88,6 +88,7 @@ static bool s3DAvailable, s3DInitTried;
 // DLX-5: 3D battle scenery (Settings "3D Battles"); s3DBattleFrame: this frame is a 3D battle.
 static bool s3DBattleWanted = true, s3DBattleFrame;
 static unsigned sAntiAlias = 4; // Polish option 5: "antialias" in the cfg, samples a pixel (0 off)
+static bool sSeeThrough = true; // Brennan 2026-12-29: what covers you or an NPC in 3D is see-through ("seethrough" in the cfg)
 static bool sGammaWanted; // DLX-9: Gamma Emerald's lighting ("gammaLight" in the cfg; Options > Gamma Lighting)
 static SDL_Texture *sdl3DBattleTexture;
 static char s3DDir[600];
@@ -2796,6 +2797,8 @@ static void ReadConfigFile(void)
             sGammaWanted = value != 0;
         else if (sscanf(line, "antialias=%u", &value) == 1)
             sAntiAlias = value > 8 ? 8 : value;
+        else if (sscanf(line, "seethrough=%u", &value) == 1)
+            sSeeThrough = value != 0;
         else if (TandemNet_ConfigLine(line))
             ;   /* (Project Tandem: tandemHost / tandemJoin / tandemName) */
         else if (sscanf(line, "widescreen=%u", &value) == 1)
@@ -2883,6 +2886,7 @@ static void StoreConfigFile(void)
     fprintf(configFile, "battle3d=%u\n", s3DBattleWanted ? 1 : 0);
     fprintf(configFile, "gammaLight=%u\n", sGammaWanted ? 1 : 0);
     fprintf(configFile, "antialias=%u\n", sAntiAlias);
+    fprintf(configFile, "seethrough=%u\n", sSeeThrough ? 1 : 0);
     TandemNet_WriteConfig(configFile);
     fprintf(configFile, "fastForwardToggle=%u\n", sPlatformSettings[PLATFORM_SETTING_FF_TOGGLE]);
     fprintf(configFile, "frameRate=%u\n", gPlatformFrameRates[sPlatformSettings[PLATFORM_SETTING_SMOOTH] % FRAME_RATE_COUNT]);
@@ -4312,6 +4316,7 @@ void VDraw(SDL_Texture *texture)
                 }
                 Voxel3D_SetGammaLight(sGammaWanted);
                 Voxel3D_SetAntiAlias((int)sAntiAlias);
+                Voxel3D_SetSeeThrough(sSeeThrough);
                 {
                     int rate = gPlatformFrameRates[sPlatformSettings[PLATFORM_SETTING_SMOOTH] % FRAME_RATE_COUNT];
                     static int sOff = -1, sForce = -1;

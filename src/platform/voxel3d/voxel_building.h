@@ -172,6 +172,18 @@ void VoxelBuildings_InsetTriUV(VoxelVertex *t);
 
 /* Appends every model whose top-left cell lies in [x0,x1) x [y0,y1), with
  * its placement's ground patches. */
+/* Brennan 2026-12-29 (see-through, voxel_see.h): which vertices are which building's. While a chunk is laid, every model
+ * copied into it notes its run of the builder's vertices (its body, not its ground patches), the cell it is placed at
+ * and its size: cells across and deep, tiles up. Per thread, as the other builder state. (The big models drawn from
+ * their own mesh are in the builder's `statics` already.) */
+typedef struct
+{
+    int x, y;
+    unsigned first, count;
+    float w, d, top;
+} VoxelBuildingSpan;
+void VoxelBuildings_SpansBegin(void);
+const VoxelBuildingSpan *VoxelBuildings_Spans(unsigned *count);
 void VoxelBuildings_EmitInstance(VoxelBuilder *builder, const VoxelMapInstance *inst,
                                  int x0, int y0, int x1, int y1);
 

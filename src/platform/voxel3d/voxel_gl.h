@@ -28,6 +28,8 @@ void Voxel3D_SetBattle(bool on);
 void Voxel3D_SetGammaLight(bool on);
 /* Polish option 5: anti-aliasing samples a pixel (0/1 off, 2, 4, 8; Gamma lighting's path). */
 void Voxel3D_SetAntiAlias(int samples);
+/* What covers the player or another person in the 3D view turns see-through (voxel_see.h); on by default. */
+void Voxel3D_SetSeeThrough(bool on);
 /* Effects switched off live (F1-F6 in sdl2.c; Brennan 2026-11-21 10:34): a bit each. */
 #define VOXEL_FX_CLOUDS     1u  /* F1: cloud shadows */
 #define VOXEL_FX_BLOOM      2u  /* F2: glow */

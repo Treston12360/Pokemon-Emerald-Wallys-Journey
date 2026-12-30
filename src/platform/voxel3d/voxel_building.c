@@ -1590,6 +1590,31 @@ static bool SkipModel(const VoxelMapInstance *inst, const BuildingPlacement *p, 
     return false;
 }
 
+/* (voxel_building.h: which vertices are which building's, for the see-through) */
+#define BUILDING_SPANS 1024u
+static VOXEL_TLS unsigned sSpanCount;
+static VOXEL_TLS VoxelBuildingSpan *sSpanList;
+
+void VoxelBuildings_SpansBegin(void)
+{
+    sSpanCount = 0;
+}
+
+const VoxelBuildingSpan *VoxelBuildings_Spans(unsigned *count)
+{
+    *count = sSpanList != NULL ? sSpanCount : 0;
+    return sSpanList;
+}
+
+static void NoteSpan(const VoxelBuilder *builder, int x, int y, const BuildingModel *m, unsigned first)
+{
+    VOXEL_TLS_TABLE(VoxelBuildingSpan, spans, BUILDING_SPANS);
+
+    sSpanList = spans;
+    if (spans != NULL && builder->count > first && sSpanCount < BUILDING_SPANS)
+        spans[sSpanCount++] = (VoxelBuildingSpan){ x, y, first, builder->count - first, (float)m->w, (float)m->h, m->top };
+}
+
 bool VoxelBuildings_EmitSome(VoxelBuilder *builder, const VoxelMapInstance *inst,
                              int x0, int y0, int x1, int y1, VoxelBuildingCursor *cursor,
                              unsigned triangles)
@@ -1711,6 +1736,7 @@ bool VoxelBuildings_EmitSome(VoxelBuilder *builder, const VoxelMapInstance *inst
         {
             unsigned r = cursor->part;
             const VoxelVertex *v = &sVertices[first[r]];
+            const unsigned spanFirst = builder->count;
 
             /* The ground patches are ground: a quad a cell, lit like the
              * terrain they lie on, so a shadow falls across them too. The
@@ -1763,6 +1789,8 @@ bool VoxelBuildings_EmitSome(VoxelBuilder *builder, const VoxelMapInstance *inst
                     VoxelBuilder_Tri(builder, &t[0], &t[1], &t[2]);
                 }
             }
+            if (r == 0)
+                NoteSpan(builder, inst->originX + p[i].x, inst->originY + p[i].y, m, spanFirst);
         }
         if (plant)
             for (unsigned k = markFrom; k < builder->count; ++k)

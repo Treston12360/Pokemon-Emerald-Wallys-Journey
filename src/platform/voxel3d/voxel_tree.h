@@ -47,4 +47,18 @@ void VoxelTree_EmitDisguiseRock(VoxelBuilder *builder, int x, int y);
 
 int VoxelTree_OwnWoodGround(const void *secondaryTileset, int metatileId, bool scattered);
 
+/* Brennan 2026-12-29 (see-through, voxel_see.h): which vertices are whose tree. While a chunk is laid, every crown and
+ * trunk notes its run of the builder's vertices with the tree it is part of: the tree's west cell and its trunk's row
+ * (a small tree: its cell). Long grass, bushes and ground squares are not trees and note nothing. Per thread, as the
+ * other builder state. */
+typedef struct
+{
+    int x, y;
+    unsigned first, count;
+} VoxelTreeSpan;
+void VoxelTree_SpansBegin(void);                         /* forget the last chunk's */
+const VoxelTreeSpan *VoxelTree_Spans(unsigned *count);   /* this chunk's, in the order they were laid */
+/* is the trees texture's drawing there (u, v as the vertices carry them)? */
+bool VoxelTree_CardOpaque(float u, float v);
+
 #endif

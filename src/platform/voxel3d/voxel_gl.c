@@ -89,6 +89,7 @@ void Voxel3D_Log(const char *fmt, ...);
     X(void, glUniform3fv, (GLint, GLsizei, const GLfloat *)) \
     X(void, glUniform1fv, (GLint, GLsizei, const GLfloat *)) \
     X(void, glUniform4f, (GLint, GLfloat, GLfloat, GLfloat, GLfloat)) \
+    X(void, glUniform4fv, (GLint, GLsizei, const GLfloat *)) \
     X(void, glGenBuffers, (GLsizei, GLuint *)) \
     X(void, glDeleteBuffers, (GLsizei, const GLuint *)) \
     X(void, glBindBuffer, (GLenum, GLuint)) \
@@ -386,9 +387,36 @@ static const char *sFragmentSrc =
     "uniform vec4 lamp;\n" // POL-26b: the 2D time-of-day colour (world), the haze's too
     "uniform vec3 chunky;\n" // x mode, y slice depth in sprite pixels (signed), z unused
     "uniform vec2 atlasTexel;\n"
+    // Brennan 2026-12-29 (voxel_see.h): while the part of the picture round a covered person is drawn a second time
+    // (seeN of them, 0 otherwise), what stands before them is left out: a point nearer than the person's card whose
+    // line of sight passes through the window about it. seeP: the middle of the card's foot, and its height; seeT:
+    // towards the camera along the ground; seeR: the window's half width, how far past the card it reaches, how far
+    // over the feet it begins (so the ground they stand on is never cut).
+    "uniform float seeN;\n"
+    "uniform vec4 seeP[16];\n"
+    "uniform vec2 seeT;\n"
+    "uniform vec3 seeR;\n"
+    "bool seeCut() {\n"
+    "  vec3 d = vWorld - cam;\n"
+    "  float along = dot(d.xz, seeT);\n"
+    "  bool cut = false;\n"
+    "  for (int i = 0; i < 16; i++) {\n"
+    "    if (float(i) > seeN - 0.5) break;\n"
+    "    vec3 p = seeP[i].xyz - cam;\n"
+    "    float t = dot(p.xz, seeT) / along;\n"
+    "    if (t > 1.003) {\n"
+    "      vec3 q = d * t - p;\n"
+    "      float hh = seeP[i].w * 0.5;\n"
+    "      vec2 e = vec2(dot(q.xz, vec2(seeT.y, -seeT.x)) / seeR.x, (q.y - hh) / (hh + seeR.y));\n"
+    "      if (q.y > seeR.z && dot(e, e) < 1.0) cut = true;\n"
+    "    }\n"
+    "  }\n"
+    "  return cut;\n"
+    "}\n"
     "void main() {\n"
     "  vec4 c = texture2D(tex, vUv);\n"
     "  if (c.a < alphaMin) discard;\n"
+    "  if (seeN > 0.5) { if (seeCut()) discard; }\n"
     // POL-16: a palette fade taken back off a person's colours (Gamma lighting: the screen pass fades them)
     "  if (unfade.a > 0.0) c.rgb = clamp((c.rgb - unfade.a * unfade.rgb) / max(1.0 - unfade.a, 0.004), 0.0, 1.0);\n"
     "  c.rgb = clamp(c.rgb * tintMul + tintAdd, 0.0, 1.0);\n" // POL-26b: as the 2D palettes are moved (night)
@@ -1621,6 +1649,8 @@ static const Mesh *StaticModel(unsigned pageModel, bool lit)
     return NULL;
 }
 
+#include "voxel_see.h" // (Brennan 2026-12-29, see-through: whose tree each part of a tree mesh is)
+
 // ---------------------------------------------------------------------------
 // The maps on screen: each one's whole geometry, built once, split by texture.
 
@@ -1634,6 +1664,7 @@ typedef struct
     bool used, keep;
     bool shown;               // one of this frame's maps (drawn)
     int mapGroup, mapNum, originX, originY, lift;
+    int mapW, mapH;           // its size, cells
     uint32_t signature, lastUse;
     const void *primary, *secondary; // the tile sets its atlas must still hold
     Atlas *atlas;
@@ -1644,6 +1675,8 @@ typedef struct
     int buildingPage;
     VoxelStaticDraw statics[MAX_INST_STATICS];
     unsigned staticCount;
+    SeeRuns see;             /* whose tree each part of `trees` is (voxel_see.h) */
+    SeeRuns seeModels, seeKind[FACE_KINDS]; /* the same for the buildings in `buildings` and in each `buildingKind` */
 } InstanceMesh;
 
 static InstanceMesh sInstanceMeshes[MAX_INSTANCES];
@@ -1661,6 +1694,10 @@ static void InstanceFree(InstanceMesh *m)
     MeshFree(&m->buildings);
     for (int kind = 0; kind < FACE_KINDS; kind++)
         MeshFree(&m->buildingKind[kind]);
+    SeeRuns_Free(&m->see);
+    SeeRuns_Free(&m->seeModels);
+    for (int kind = 0; kind < FACE_KINDS; kind++)
+        SeeRuns_Free(&m->seeKind[kind]);
     m->used = false;
 }
 
@@ -1706,6 +1743,7 @@ typedef struct
     VoxelVertex *pageV[VOXEL_ATLAS_PAGES];
     unsigned pageN[VOXEL_ATLAS_PAGES], pageCap[VOXEL_ATLAS_PAGES];
     bool prepared;
+    SeeRuns see, seeModels;  /* (see-through: whose tree each part of v[1] is, which building each part of v[2]) */
 } InstanceBuild;
 
 static InstanceBuild sBackBuild, sNowBuild;
@@ -1746,6 +1784,8 @@ static void BuildBegin(InstanceBuild *pb, const VoxelMapInstance *inst, Atlas *a
     pb->nextX = pb->nextY = 0;
     pb->prepared = false;
     pb->n[0] = pb->n[1] = pb->n[2] = 0;
+    SeeRuns_Clear(&pb->see);
+    SeeRuns_Clear(&pb->seeModels);
     pb->staticCount = 0;
     pb->frames = 0;
     pb->ms = 0.0;
@@ -1805,9 +1845,13 @@ static bool BuildSteps(InstanceBuild *pb, const VoxelMapInstance *inst, Uint64 d
             VoxelMesh_EmitGroundRow(&b, inst, x0, x1, y);
         terrainEnd = b.count;
         MarkLava(&b, inst, 0, terrainEnd);
+        VoxelTree_SpansBegin();
         VoxelTree_EmitInstance(&b, inst, x0, y0, x1, y1);
         treeEnd = b.count;
+        SeeRuns_AddSpans(&pb->see, terrainEnd, pb->n[1], inst->originX, inst->originY);
+        VoxelBuildings_SpansBegin();
         VoxelBuildings_EmitInstance(&b, inst, x0, y0, x1, y1);
+        SeeRuns_AddBuildings(&pb->seeModels, treeEnd, pb->n[2], inst->originX, inst->originY, inst->indoor);
         BuildPush(pb, 0, b.vertices, terrainEnd);
         BuildPush(pb, 1, b.vertices + terrainEnd, treeEnd - terrainEnd);
         BuildPush(pb, 2, b.vertices + treeEnd, b.count - treeEnd);
@@ -2380,6 +2424,19 @@ static void BuildFinish(InstanceBuild *pb, const VoxelMapInstance *inst, Instanc
             fclose(f);
         }
     }
+    SeeRuns_Copy(&pb->see, pb->v[1], pb->n[1]);
+    SeeRuns_Free(&m->see);
+    m->see = pb->see;               /* (handed over; the next build starts its own) */
+    memset(&pb->see, 0, sizeof(pb->see));
+    SeeRuns_Copy(&pb->seeModels, pb->v[2], pb->n[2]);
+    SeeRuns_Free(&m->seeModels);
+    m->seeModels = pb->seeModels;
+    memset(&pb->seeModels, 0, sizeof(pb->seeModels));
+    for (int kind = 0; kind < FACE_KINDS; kind++)
+        SeeRuns_OfKind(&m->seeModels, pb->v[2], pb->n[2], kind, &m->seeKind[kind]);
+    if (getenv("WJPC_SEE_LOG") != NULL)
+        fprintf(stderr, "[see] map %d:%d: %u runs of trees, %u of its %u tree vertices; %u buildings, %u of its %u model vertices\n",
+                inst->mapGroup, inst->mapNum, m->see.n, m->see.vn, pb->n[1], m->seeModels.n, m->seeModels.vn, pb->n[2]);
     memcpy(m->statics, pb->statics, pb->staticCount * sizeof(VoxelStaticDraw));
     m->staticCount = pb->staticCount;
     m->buildingPage = VoxelBuildings_PageOf(inst);
@@ -2393,6 +2450,8 @@ static void BuildFinish(InstanceBuild *pb, const VoxelMapInstance *inst, Instanc
     m->mapNum = inst->mapNum;
     m->originX = inst->originX;
     m->originY = inst->originY;
+    m->mapW = inst->width;
+    m->mapH = inst->height;
     m->lift = inst->lift;
     m->signature = pb->signature;
     m->lastUse = sFrame;
@@ -2413,6 +2472,7 @@ static void BuildFinish(InstanceBuild *pb, const VoxelMapInstance *inst, Instanc
 // 2 * VOXEL_ATLAS_PAGES * L more in u until BeltAssemble sorts it into its layer's page.
 #define BELT_LAYERS 16  /* POL-46: was 4 - a fifth tile set's belt was never drawn (a hole of sky north of Route 118) */
 static Mesh sBeltTerrain[BELT_LAYERS][VOXEL_ATLAS_PAGES], sBeltTrees;
+static SeeRuns sBeltSee; // (see-through: whose tree each part of sBeltTrees is)
 static Atlas *sBeltAtlas;
 static Atlas *sBeltLayer[BELT_LAYERS];        // what the pieces are built with now ([0] unused: atlas0)
 static uint32_t sBeltLayerGen[BELT_LAYERS];
@@ -2477,6 +2537,7 @@ typedef struct
     VoxelVertex *v;
     unsigned terrainN, treeN, cap, lastUse, gen;
     bool valid;
+    SeeRuns see; /* (see-through: whose tree each part of its trees is, in the belt frame's cells) */
 } BeltChunk;
 
 #define BELT_CACHE 640 // (BELT_RADIUS 64: 256 pieces in view)
@@ -2533,6 +2594,11 @@ static void BeltFrame_Move(int dx, int dz)
         {
             c->v[k].x += (float)rx;
             c->v[k].z += (float)rz;
+        }
+        for (unsigned k = 0; k < c->see.n; k++)
+        {
+            c->see.t[k].x += rx;
+            c->see.t[k].y += rz;
         }
     }
     if (sBeltX != 0x7FFFFFFF)
@@ -2607,9 +2673,12 @@ static void BeltCache_Build(const VoxelMapInstance *inst0, Atlas *atlas, int x0,
     VoxelMesh_SetBeltPass(NULL, NULL);
     VoxelBuilder_SetAtlas(&b, &atlas->map);
     terrainEnd = b.count;
+    VoxelTree_SpansBegin();
     for (int y = y0; y < y0 + CHUNK; y++)
         for (int x = x0; x < x0 + CHUNK; x++)
             VoxelTree_EmitBorder(&b, x, y, x + 1, y + 1);
+    SeeRuns_Clear(&slot->see);
+    SeeRuns_AddSpans(&slot->see, terrainEnd, 0, sBeltFrameX, sBeltFrameZ);
     if (slot->cap < b.count)
     {
         free(slot->v);
@@ -2716,6 +2785,7 @@ static void BeltAssemble(Atlas *atlas, int cx, int cy)
 
     sTerrainCount = sTreeCount = sBuildCount = 0;
     sBeltUse++;
+    SeeRuns_Clear(&sBeltSee);
     for (int pass = 0; pass < 2; pass++)
     {
         if (pass == 1)
@@ -2750,6 +2820,10 @@ static void BeltAssemble(Atlas *atlas, int cx, int cy)
                 if (pass == 1)
                 {
                     c->lastUse = sBeltUse;
+                    /* (see-through: the trees near enough to stand before someone in the picture) */
+                    if (abs(x0 - cx) <= 40 && abs(y0 - cy) <= 40)
+                        for (unsigned i = 0; i < c->see.n; i++)
+                            SeeRuns_Add(&sBeltSee, c->see.t[i].x, c->see.t[i].y, c->see.t[i].first + sTreeCount, c->see.t[i].count);
                     for (unsigned i = c->terrainN; i < c->terrainN + c->treeN && sTreeCount < SCRATCH_VERTS; i++)
                         sTreeBuf[sTreeCount++] = c->v[i];
                 }
@@ -2782,6 +2856,7 @@ static void BeltAssemble(Atlas *atlas, int cx, int cy)
         total += count[p];
     }
     MeshSetQuantised(&sBeltTrees, sTreeBuf, sTreeCount, GL_STATIC_DRAW);
+    SeeRuns_Copy(&sBeltSee, sTreeBuf, sTreeCount);
     if (getenv("WJPC_DUMP_BELT_TREES")) /* test aid: every assembly's belt trees appended: count, then the vertices */
     {
         FILE *f = fopen(getenv("WJPC_DUMP_BELT_TREES"), "ab");
@@ -4418,6 +4493,8 @@ static void DrawSandBanks(const float *proj, const float *view, const float fade
     wj_glUseProgram(sProgram);
 }
 
+#include "voxel_see.h" // (Brennan 2026-12-29, see-through: its drawing)
+
 /*
  * Audit step 5 (Brennan 2026-11-21 02:12, 240 fps): the world drawn from what the last game frame's update left
  * (meshes, belt, people), so it can be drawn again on the refreshes between game frames (Voxel3D_Redraw) with the
@@ -4445,6 +4522,10 @@ static bool DrawWorld(unsigned colorTexture, int w, int h, SavedGl *savedP, Worl
     float fadeAmount = 0.0f, fadeRgb[3] = {0, 0, 0};
     bool fieldFadeInShader = false;
     uint16_t backdrop;
+    /* (see-through, voxel_see.h: `see`, it can be used in this picture; `seeing`, the second drawing of the world, with
+     * what covers people left out; the first drawing's backdrop and tint, for it) */
+    bool see = false, seeing = false;
+    float seeClear[3], seeMul[3], seeAdd[3];
 
     // Target: the caller's texture, with a depth buffer of our own.
     if (sFbo == 0)
@@ -4523,6 +4604,9 @@ static bool DrawWorld(unsigned colorTexture, int w, int h, SavedGl *savedP, Worl
         if (gVoxelFxOff & VOXEL_FX_GAPS)
             r = 1.0f, g = 0.0f, b = 1.0f; /* F7: whatever nothing is drawn on shows magenta */
         wj_glClearColor(r, g, b, 1.0f);
+        seeClear[0] = r;
+        seeClear[1] = g;
+        seeClear[2] = b;
     }
     wj_glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     if (VoxelMesh_SkyPillarSpace(inst0) && !(gVoxelFxOff & VOXEL_FX_GAPS) && !sBattleMode)
@@ -4653,6 +4737,8 @@ static bool DrawWorld(unsigned colorTexture, int w, int h, SavedGl *savedP, Worl
         wj_glUniform3f(sUniTintMul, mul[0], mul[1], mul[2]);
         wj_glUniform3f(sUniTintAdd, add[0], add[1], add[2]);
         wj_glUniform3f(sUniHazeMul, mul[0] + add[0], mul[1] + add[1], mul[2] + add[2]);
+        memcpy(seeMul, mul, sizeof(seeMul));
+        memcpy(seeAdd, add, sizeof(seeAdd));
     }
     // the lit window colour in the Gamma path's linear light: c * c / exposure comes out of the screen pass as
     // c (as the backdrop above)
@@ -4771,11 +4857,34 @@ static bool DrawWorld(unsigned colorTexture, int w, int h, SavedGl *savedP, Worl
         wj_glUniform2f(wj_glGetUniformLocation(sProgram, "steady"), (float)(sx % 100000), (float)(sy % 100000));
     }
 
+    {
+        static int sSeeOff = -1;
+
+        if (sSeeOff < 0)
+            sSeeOff = getenv("WJPC_SEE_OFF") != NULL;
+        see = !sSeeOff && sSeeWanted && !sBattleMode && !sBattle.on && sCamera.lay <= 0.0f && !VoxelMesh_SkyPillarSpace(inst0)
+           && !(gVoxelFxOff & VOXEL_FX_GAPS) && SeeInit();
+        if (see)
+        {
+            wj_glUseProgram(sProgram);
+            SeeAnswers();
+            SeeCardsNow();
+        }
+        else
+            SeeForget();
+        if (sSeeState == 1)
+            wj_glUniform1f(sUniSeeN, 0.0f);
+    }
+
     // Ground, trees and models of every map.
+world_drawing: // (see-through: drawn once more for the people something covers - `seeing`)
     for (int i = 0; i < MAX_INSTANCES; i++)
     {
         InstanceMesh *m = &sInstanceMeshes[i];
         if (!m->used || !m->shown)
+            continue;
+        if (seeing && SeeOutside(mvp, w, h, (float)m->originX - 3.0f, (float)m->originY - 24.0f,
+                                 (float)(m->originX + m->mapW) + 3.0f, (float)(m->originY + m->mapH) + 24.0f))
             continue;
         static int sSkipEnv = -1;
         if (sSkipEnv < 0)
@@ -4785,7 +4894,12 @@ static bool DrawWorld(unsigned colorTexture, int w, int h, SavedGl *savedP, Worl
         for (unsigned p = 0; p < VOXEL_ATLAS_PAGES && !(skip & 1); p++)
             MeshDraw(&m->terrain[p], m->atlas->tex[p], (float)m->originX, 0, (float)m->originY);
         if (!(skip & 2))
-            MeshDraw(&m->trees, sTreeTex, (float)m->originX, 0, (float)m->originY);
+        {
+            if (seeing)
+                SeeDrawRuns(&m->trees, &m->see, SEE_TREE, sTreeTex, m->originX, m->originY);
+            else
+                MeshDraw(&m->trees, sTreeTex, (float)m->originX, 0, (float)m->originY);
+        }
         if (m->buildingPage >= 0 && !(skip & 4))
         {
             if (inst0->underground && m->buildingPage < 2048 && !sPageCave[m->buildingPage] && !CavePagesOneGrade())
@@ -4824,7 +4938,14 @@ static bool DrawWorld(unsigned colorTexture, int w, int h, SavedGl *savedP, Worl
             }
             if (split)
                 for (int kind = 0; kind < FACE_KINDS; kind++)
-                    MeshDraw(&m->buildingKind[kind], kindTex[kind], (float)m->originX, 0, (float)m->originY);
+                {
+                    if (seeing)
+                        SeeDrawRuns(&m->buildingKind[kind], &m->seeKind[kind], SEE_MODEL, kindTex[kind], m->originX, m->originY);
+                    else
+                        MeshDraw(&m->buildingKind[kind], kindTex[kind], (float)m->originX, 0, (float)m->originY);
+                }
+            else if (seeing)
+                SeeDrawRuns(&m->buildings, &m->seeModels, SEE_MODEL, page, m->originX, m->originY);
             else
                 MeshDraw(&m->buildings, page, (float)m->originX, 0, (float)m->originY);
             for (unsigned s = 0; s < m->staticCount; s++)
@@ -4833,6 +4954,18 @@ static bool DrawWorld(unsigned colorTexture, int w, int h, SavedGl *savedP, Worl
                 const StaticMesh *sm = StaticModelParts(d->pageModel, d->lit);
                 if (sm == NULL)
                     continue;
+                if (seeing)
+                {
+                    /* (a faint building is left out; any other stands whole, only small pieces have the windows cut) */
+                    float k;
+
+                    if (!SeeWholeModel(d->w, d->d, d->top, inst0->indoor))
+                        wj_glUniform1f(sUniSeeN, (float)sSeeWindows);
+                    else if (SeeStaticFaded(m, d, &k))
+                        continue;
+                    else
+                        wj_glUniform1f(sUniSeeN, 0.0f);
+                }
                 {
                     /* #29: a cave's models lit as its floor (WJPC_CAVE_MODELS_NORMAL_LIT: by their facing) */
                     static int sNormalLit = -1;
@@ -4849,6 +4982,8 @@ static bool DrawWorld(unsigned colorTexture, int w, int h, SavedGl *savedP, Worl
             wj_glUniform1f(sUniFlatLight, 0.0f);
             if (glow != 0)
                 wj_glUniform1f(sUniGlowStrength, 0.0f);
+            if (seeing)
+                wj_glUniform1f(sUniSeeN, (float)sSeeWindows);
         }
     }
     if (sBeltAtlas != NULL && !inst0->indoor && !inst0->underground && !(getenv("WJPC_3D_SKIP") && (atoi(getenv("WJPC_3D_SKIP")) & 8))
@@ -4883,7 +5018,10 @@ static bool DrawWorld(unsigned colorTexture, int w, int h, SavedGl *savedP, Worl
                 fclose(bf);
             }
         }
-        MeshDraw(&sBeltTrees, sTreeTex, (float)sBeltShiftX, 0, (float)sBeltShiftZ);
+        if (seeing)
+            SeeDrawRuns(&sBeltTrees, &sBeltSee, SEE_TREE, sTreeTex, sBeltShiftX, sBeltShiftZ);
+        else
+            MeshDraw(&sBeltTrees, sTreeTex, (float)sBeltShiftX, 0, (float)sBeltShiftZ);
     }
     // POL-48: Ninja Boys hidden as a tree, as the 3D small tree (voxel_entities.c noted their cells this frame)
     {
@@ -4895,12 +5033,19 @@ static bool DrawWorld(unsigned colorTexture, int w, int h, SavedGl *savedP, Worl
 
         VoxelBuilder_Init(&b, sDisguiseVerts, (unsigned)(sizeof sDisguiseVerts / sizeof sDisguiseVerts[0]));
         VoxelBuilder_SetOrigin(&b, 0, 0);
+        VoxelTree_SpansBegin();
         for (unsigned i = 0; i < n; i++)
             VoxelTree_EmitDisguise(&b, cells[i][0], cells[i][1]);
+        SeeRuns_Clear(&sDisguiseSee);
+        SeeRuns_AddSpans(&sDisguiseSee, 0, 0, 0, 0);
+        SeeRuns_Copy(&sDisguiseSee, sDisguiseVerts, b.count);
         if (b.count > 0)
         {
             MeshSetQuantised(&sDisguiseMesh, sDisguiseVerts, b.count, GL_DYNAMIC_DRAW);
-            MeshDraw(&sDisguiseMesh, sTreeTex, 0, 0, 0);
+            if (seeing)
+                SeeDrawRuns(&sDisguiseMesh, &sDisguiseSee, SEE_TREE, sTreeTex, 0, 0);
+            else
+                MeshDraw(&sDisguiseMesh, sTreeTex, 0, 0, 0);
         }
     }
     // Change 13 (Change 12 q5 A): Ninja Boys hidden as a rock, as a mossy boulder (the trees texture's boulder card)
@@ -4937,6 +5082,11 @@ static bool DrawWorld(unsigned colorTexture, int w, int h, SavedGl *savedP, Worl
         wj_glEnableVertexAttribArray(1);
         wj_glEnableVertexAttribArray(2);
     }
+
+    if (see && !seeing)
+        SeeAskNow(inst0->indoor);
+    if (seeing)
+        wj_glUniform1f(sUniSeeN, 0.0f); // (only the scenery is cut, never a person)
 
     // Shadows and reflections under the cards, then the cards.
     // As on the 3DS: blended, without writing depth.
@@ -5018,6 +5168,25 @@ static bool DrawWorld(unsigned colorTexture, int w, int h, SavedGl *savedP, Worl
         wj_glDisable(GL_BLEND);
     }
     wj_glUniform4f(sUniUnfade, 0, 0, 0, 0);
+    if (see && !seeing)
+    {
+        SeeAdvance(inst0->indoor);
+        gVoxel3DUnsettled += SeeBusy();
+        if (SeeBegin(mvp, w, h, seeClear))
+        {
+            seeing = true;
+            wj_glUniform1f(sUniMode, 0.0f);
+            wj_glUniform3f(sUniTintMul, seeMul[0], seeMul[1], seeMul[2]);
+            wj_glUniform3f(sUniTintAdd, seeAdd[0], seeAdd[1], seeAdd[2]);
+            if (fieldFadeInShader)
+                wj_glUniform4f(sUniFade, fadeRgb[0], fadeRgb[1], fadeRgb[2], fadeAmount);
+            else
+                wj_glUniform4f(sUniFade, 0, 0, 0, 0);
+            goto world_drawing;
+        }
+    }
+    if (seeing)
+        SeeEnd(sMsActive ? sMsFbo : gVoxelGammaLight ? sHdrFbo : sFbo, mvp, w, h);
 
     if (!sBattleMode && !inst0->indoor)
     {
@@ -5485,6 +5654,7 @@ bool Voxel3D_Render(unsigned colorTexture, int w, int h)
             VoxelCamera_Shift(&sCamera, (float)-ox, (float)-oz);
             sBeltShiftX -= ox;
             sBeltShiftZ -= oz;
+            SeeShift(-ox, -oz);
             if (sBeltFlushOnCross)
                 BeltCache_Flush(); // its pieces were the old map's (border, base); built again a few a frame
             else
@@ -5499,6 +5669,7 @@ bool Voxel3D_Render(unsigned colorTexture, int w, int h)
             sCameraValid = false;
             sBeltX = 0x7FFFFFFF;
             sBeltResetGen++;
+            SeeForget();
         }
         sLastGroup = group;
         sLastNum = num;
@@ -6236,6 +6407,8 @@ bool Voxel3D_Render(unsigned colorTexture, int w, int h)
         if (changed != 0 || sSpriteTex == 0) // 1024x512 now: not every frame when nothing in it changed
             sSpriteTex = UploadTiled(sSpriteTex, sSpriteAtlas, VOXEL_SPRITE_ATLAS_W, VOXEL_SPRITE_ATLAS_H);
         MeshSet(&sSpriteMesh, sSpriteVerts, sprites.count, GL_STREAM_DRAW);
+        sSeeVerts = sSpriteVerts;
+        sSeeAskDue = true;
         MeshSet(&sShadowMesh, sShadowVerts, shadows.count, GL_STREAM_DRAW);
         MeshSet(&sReflectMesh, sReflectVerts, reflections.count, GL_STREAM_DRAW);
     }
@@ -6306,12 +6479,14 @@ bool Voxel3D_Redraw(unsigned colorTexture, int w, int h, float t)
         memcpy(rf, sReflectVerts, nr * sizeof(VoxelVertex));
         VoxelEntities_Interpolate(sp, sh, rf, back);
         MeshSet(&sSpriteMesh, sp, ns, GL_STREAM_DRAW);
+        sSeeVerts = sp;
         MeshSet(&sShadowMesh, sh, nh, GL_STREAM_DRAW);
         MeshSet(&sReflectMesh, rf, nr, GL_STREAM_DRAW);
     }
     else
     {
         MeshSet(&sSpriteMesh, sSpriteVerts, sSpriteMesh.count, GL_STREAM_DRAW);
+        sSeeVerts = sSpriteVerts;
         MeshSet(&sShadowMesh, sShadowVerts, sShadowMesh.count, GL_STREAM_DRAW);
         MeshSet(&sReflectMesh, sReflectVerts, sReflectMesh.count, GL_STREAM_DRAW);
     }

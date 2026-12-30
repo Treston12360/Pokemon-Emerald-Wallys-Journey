@@ -2991,3 +2991,33 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
 - Mt. Chimney (Brennan 2026-12-17 16:24): it must read as a mountain - the lava pool is the top, the land round it lowest at the outer sides and stepping UP to the summit (ledges like the stepped rock east of the path); the rock north of the lava raised so there is no angled part; the lava must not be darkened by shadows. Engine: BeltField summit flank (WJPC_SUMMIT_FALL_OFF=1 off), lava unshaded (WJPC_LAVA_SHADOWS=1 off).
 - Mt. Chimney (Brennan 2026-12-17 16:35/16:36): the rock pieces standing in the lava must not be red (rock colour); no thin black lines along the steps or dark wedges at their ends. Engine (voxel_gl.c): lava-cell faces that are not level take the rock's colour; slanted back faces baked black keep most of the floor's light (WJPC_SLOPE_DARK=1 off).
 - Mt. Chimney (Brennan 2026-12-17 16:59 / 18:06): the walkway to the meteorite machine hovers over the lava - "the whole walkway should be hovering above the lava", no ground connecting it to below.
+
+## Project QA - Change 14 (Brennan, 2026-12-29)
+
+- **Brennan 2026-12-29 16:50 (see-through, new feature):** "a feature to add, whenever walking some trees cover NPCs and your
+  character because of 3D if you walk behind a building or trees, anything that covers your character make it shaded through,
+  picture for reference. i think this will help being able to see what you're doing whenever behind an object. some NPCs are
+  covered and you cannot see them when they are behind trees or even tall grass so you cannot find them." (His picture:
+  another game, the tree in front of the player drawn faint with the player showing through it, the trees beside it solid.)
+  Done (`src/platform/voxel3d/voxel_see.h`): whoever is covered - the player, his follower, any NPC or trainer in sight - is
+  found by asking the graphics card each game frame how much of them shows; the trees and buildings in the way turn faint
+  whole (fade in 0.16 s, out 0.28 s), anything else in the way (long grass, a cliff, a bridge, a bush) only in a soft round
+  window about the person. With nobody covered the picture is the same as before, pixel for pixel. Trainers hidden as a tree
+  or a rock and invisible Pokemon are not given away. `seethrough=0` in WallysJourney.cfg turns it off (default on);
+  WJPC_SEE_OFF=1 the same for a test run. Emerald 3DS only draws a pale blue outline of the player, so this is our own.
+- **Brennan 2026-12-29 16:50 (tools):** "look into 3D programs Godot and blender for help with 3D". What each can do for this
+  game, tried hands-on: docs/qa/BLENDER_GODOT.md.
+- **Brennan's answers on the ten Change 13 review pages (2026-12-18 to 12-29)** are kept word for word, with his red boxes, in
+  docs/qa/change13_answers/ (answers.json; STATUS.md lists every one with its state). What he repeats, so it is a rule for
+  the whole region:
+  - **The ground under trees is bare ground, everywhere, never a picture of trees or leaves**: "it needs to be bare ground
+    underneath all trees through the region, it should not be a stretched tree picture at all, revert the ground back to how
+    it was before!" Where a wood climbs, gaps are filled with real 3D trees ("needs to be 3D trees not picture of trees filling
+    in the space").
+  - **Stairs are real steps, not slopes** ("stairs need to be not sloped but like the stairs before").
+  - **Bridges hover over the ground or water with nothing sloping up into them; ramps at both ends, posts and ropes.**
+  - **The big round and long bushes stay as they were before Change 13** (no raised mounds), and no flat drawing of the
+    bush or the tall grass lies under them.
+  - **Ninja Boys hide behind their panel** (Route 119): "it needs to be a ninja boy hidden behind the panel dont remove it".
+  - **Route 115's north rock is the model for a mountain past a map's edge** ("the slope and everything there looks perfect"):
+    docs/qa/FIX_PATTERNS.md.
