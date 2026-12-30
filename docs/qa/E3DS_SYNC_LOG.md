@@ -86,3 +86,14 @@ differed from the generator's last-synced output before this run (unchanged sinc
 found), so the "ours" picture is not exactly the game, and "--apply" replaces the game's models there. 51, 127, 146,
 331, 425, 427, 428, 438: the game has no models there yet. 321, 400, 428: ours and theirs draw pixel for pixel the
 same in the --town view.
+
+Brennan 2026-12-30, on the Change 15 page: "The ours and theirs pictures look exactly the same. I feel like this is
+incorrect." What was found: the pairs differ by 0-7% of pixels (Sky Pillar top 7%, Sootopolis Gym 1F 3%, most under
+1%, 321/400/428 none), because the sync's "ours" is NOT the game: both pictures are Emerald 3DS's generator (+ our
+patch) on our maps, at the synced head and at the new head, drawn by its --town preview (building models on flat
+ground). The game's own edits (Change 13/14 fixes, Blender furniture, relief splices) and all terrain are in neither;
+relief.bin is not synced at all, and most of their 2026-12-20..29 work was terrain (relief_fixes.json +669 lines,
+gen_voxel_relief.py, voxel_terraces.py). The page's "Ours (in the game now)" label was wrong; relabelled
+"Before/After: their generator" with a correction note, and picks put on hold. Rendering our pc_data/voxel with
+their voxel_engine_view.py does not give the game either (walls missing as magenta: our files and renderer have
+moved on from theirs). A true comparison needs the game itself run both ways (tools/qa/run3d.sh, QA_VOXEL).
