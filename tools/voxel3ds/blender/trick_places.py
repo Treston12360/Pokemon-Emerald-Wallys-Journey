@@ -54,6 +54,21 @@ def main():
         tops = [[x, y] for y, r in enumerate(g) for x, m in enumerate(r) if m == 0x218]
         if tops:
             out.append({'prop': 'trick_top', 'map': name, 'at': tops, 'ground': '208'})
+        if n == 3:                                                              # its sliding doors, which the switches open and shut
+            whole = lambda x, y: next(q for q in low if q[0] == x and q[1] <= y < q[1] + q[3])
+            for color, H, V, OPEN, OUT, IN in (('red', 0x238, 0x248, 0x250, 0x23A, 0x24A), ('blue', 0x23B, 0x24B, 0x253, 0x23D, 0x24D)):
+                shut = '240' if color == 'red' else '243'
+                at = [[x, y] for y, r in enumerate(g) for x, m in enumerate(r) if m in (H, V)]
+                out.append({'prop': 'slide_%s_shut' % color, 'map': name, 'at': [[x, y - 1] for x, y in at], 'ground': 'FFFF',
+                            'floors': {'%d,%d' % (i, j): '208' for i in (0, 1) for j in (1, 2)}, 'when': [0, 2, shut]})
+                out.append({'prop': 'slide_%s_open' % color, 'map': name, 'at': at, 'ground': '208', 'when': [0, 1, '%X' % OPEN]})
+                at = [[x, y] for y, r in enumerate(g) for x, m in enumerate(r) if m in (OUT, IN)]
+                for x, y in at:                                                 # the chest it comes out of: whole, its front was only drawn
+                    old = whole(x, y - 1)
+                    out.append({'same': [3, 18, 1, 2] if old[3] == 1 else [3, 2, 1, 3], 'map': name, 'at': [old[:2]], 'drop': [old[:4]]})
+                out.append({'prop': 'slide_%s_in' % color, 'map': name, 'at': at, 'ground': '208', 'when': [0, 0, '%X' % IN]})
+                out.append({'prop': 'slide_%s_across' % color, 'map': name, 'at': [[x, y + 1] for x, y in at], 'ground': '255',
+                            'when': [0, 0, '242' if color == 'red' else '245']})
         out.append({'prop': 'trick_door_frame', 'map': name, 'at': [[12, 0]], 'ground': '208'})
         out.append({'prop': 'trick_door_shut', 'map': name, 'at': [[13, 0]], 'ground': '208', 'when': [0, 1, '277']})
         out.append({'prop': 'trick_door_open', 'map': name, 'at': [[13, 1]], 'ground': '208', 'when': [0, 0, '20B']})

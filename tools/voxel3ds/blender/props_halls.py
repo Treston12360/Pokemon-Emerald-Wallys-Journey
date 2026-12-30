@@ -5,7 +5,7 @@ Brennan's marks of Project QA Change 13, one a prop: his words stand with each.
 """
 from PIL import Image
 
-from wjkit import Art, Prop, Rect, paint, prop, tiles
+from wjkit import ALL, Art, Prop, Rect, paint, prop, tiles
 
 LINE = '#414a6a'
 
@@ -1441,14 +1441,18 @@ def trick_top():
 
 
 def trick_side(name, east):
-    """a square of the Trick House's side walls (two of the puzzles had none where a script changes the square beside it)"""
+    """a square of the Trick House's side walls (two of the puzzles had none where a script changes the square beside it); it reaches
+    behind the walls beside it, or the seam showed as a dotted line"""
     p = Prop(name, 1, 1)
     im = tiles(Art('Route110_TrickHousePuzzle3').sets, '201;209')
-    t = p.add(im)
+    wide = Image.new('RGBA', (22, 32))                            # (the old walls end a pixel short of their square)
+    for x in (-13, 3, 19):
+        wide.paste(im, (x, 0))
+    t, d = p.add(wide), .12
     if east:
-        p.quad((16, 32, 0), (16, 32, 16), (16, 0, 16), (16, 0, 0), t)
+        p.quad((16 + d, 32, -3), (16 + d, 32, 19), (16 + d, 0, 19), (16 + d, 0, -3), t)
     else:
-        p.quad((0, 32, 16), (0, 32, 0), (0, 0, 0), (0, 0, 16), t)
+        p.quad((-d, 32, 19), (-d, 32, -3), (-d, 0, -3), (-d, 0, 19), t)
     return p
 
 
@@ -1488,3 +1492,66 @@ def pier_square():
     p = Prop('pier_square', 1, 2)
     p.quad((0, 3, 0), (16, 3, 0), (16, 3, 19), (0, 3, 19), p.add(Art('FarawayIsland_Entrance').cut(224, 37 * 16 - 3, 240, 38 * 16)))
     return p
+
+
+def slide_tiles(color, state):
+    """the four squares of a sliding door of the third puzzle, 32 x 32 (its drawn height is 20 px: the six blank rows of paper go, to stand
+    between chests 12 px high)"""
+    ids = {('red', 'shut'): '238,239;240,241', ('blue', 'shut'): '23B,23C;243,244', ('red', 'open'): '248,249;250,251', ('blue', 'open'): '24B,24C;253,254'}
+    im = tiles(Art('Route110_TrickHousePuzzle3').sets, ids[color, state])
+    front = Image.new('RGBA', (32, 14))
+    front.paste(im.crop((0, 12, 32, 13)), (0, 0))
+    front.paste(im.crop((0, 19, 32, 32)), (0, 1))
+    return im.crop((0, 8, 32, 12)), front
+
+
+def slide_shut(color):
+    """The third puzzle's sliding paper doors, shut: they stand between two chests. (They lay on the floor, as the end doors did.)"""
+    p = Prop('slide_%s_shut' % color, 2, 3)                       # (from one square further north: the open ones start there)
+    top, front = slide_tiles(color, 'shut')
+    edge = p.color(rgb_of(front, 0, 13))
+    Z = 48 - 1
+    p.box(0, 0, Z - 4, 32, 14, Z, p.add(front), p.add(top), edge, edge, p.add(front.transpose(Image.FLIP_LEFT_RIGHT)))
+    return p
+
+
+def slide_open(color):
+    """... slid into the chests, their edges still out"""
+    p = Prop('slide_%s_open' % color, 2, 2)
+    top, front = slide_tiles(color, 'open')
+    edge = p.color(rgb_of(front, 0, 13))
+    Z = 32 - 1
+    for a, b in ((0, 3), (29, 32)):
+        f = p.add(front.crop((a, 0, b, 14)))
+        p.box(a, 0, Z - 4, b, 14, Z, f, p.add(top.crop((a, 0, b, 4))), edge, edge, f)
+    return p
+
+
+def slide_across(color):
+    """... the ones that come out of a chest's front and reach the next chest"""
+    p = Prop('slide_%s_across' % color, 1, 1)
+    strip = tiles(Art('Route110_TrickHousePuzzle3').sets, '23A;242' if color == 'red' else '23D;245').crop((5, 4, 11, 32))
+    front = slide_tiles(color, 'shut')[1]
+    side = Image.new('RGBA', (28, 12))
+    side.paste(front.crop((2, 0, 30, 3)), (0, 0))
+    side.paste(front.crop((2, 5, 30, 14)), (0, 3))
+    s = p.add(side)
+    p.box(5, 0, 0, 11, 12, 28, None, p.add(strip), s, s, None)
+    return p
+
+
+def slide_in(color):
+    """... and those drawn back into their chest: the edge in its front"""
+    p = Prop('slide_%s_in' % color, 1, 1)
+    im = tiles(Art('Route110_TrickHousePuzzle3').sets, '24A' if color == 'red' else '24D').crop((5, 4, 11, 16))
+    p.quad((5, 12, 16.4), (11, 12, 16.4), (11, 0, 16.4), (5, 0, 16.4), p.add(im))
+    return p
+
+
+def rgb_of(im, x, y):
+    return '#%02x%02x%02x' % im.getpixel((x, y))[:3]
+
+
+for _c in ('red', 'blue'):
+    for _f in (slide_shut, slide_open, slide_across, slide_in):
+        ALL['slide_%s_%s' % (_c, _f.__name__[6:])] = (lambda f=_f, c=_c: f(c))
