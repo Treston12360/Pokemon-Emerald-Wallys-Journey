@@ -1,6 +1,6 @@
 # Brennan's marks on the ten Change 13 review pages, one by one
 
-Made by `tools/qa/marks_list.py`; his words are quoted as he wrote them. 329 to do: **169 done, 0 a question for him, 160 open**. (98 more only say a fix is fine.)
+Made by `tools/qa/marks_list.py`; his words are quoted as he wrote them. 329 to do: **176 done, 0 a question for him, 153 open**. (98 more only say a fix is fine.)
 
 | id | his words | state | what was done |
 |---|---|---|---|
@@ -95,7 +95,7 @@ Made by `tools/qa/marks_list.py`; his words are quoted as he wrote them. 329 to 
 | P3.r119_water2#3 | water still is raised here this needs fixed | done | the river keeps its shore up to the bridge |
 | P3.r119_water#1 | nope do not fill with tree pictures, make this section continue from right to left the rock wall | done | the rock wall goes on to the left, trees in front |
 | P3.r119_water#2 | this needs to be a rock wall not see through. | done | rock wall |
-| P3.r119_water#3 | top of the weather institute needs to be 3D | open |  |
+| P3.r119_water#3 | top of the weather institute needs to be 3D | done | glass domes, round caps and sunk vents stand on the roof |
 | P3.r119_water#4 | black line | done | gone |
 | P3.r119_water#5 | still incorrect the water blocks here look raised, there should be no green spike to the left | done | the river keeps its shore up to the bank; no green spike |
 | P3.r119_water#6 | fix shadow remove it | done | gone |
@@ -136,19 +136,19 @@ Made by `tools/qa/marks_list.py`; his words are quoted as he wrote them. 329 to 
 | P3.woodsteep_119_11 | incorrect needs to be 3D trees not picture of trees filling in the space | done | every tree is a 3D tree, bare ground between |
 | P3.woodsteep_120_10 | incorrect needs to be 3D trees not picture of trees filling in the space | done | every tree is a 3D tree, bare ground between |
 | P4.bf_planters_07 | black picture cannot see | open |  |
-| P4.q_bf_palace | after picture is black so i cannot see, archway and surrounding walls need to be 3D | open |  |
+| P4.q_bf_palace | after picture is black so i cannot see, archway and surrounding walls need to be 3D | done | the gate, its two walls and roof stand in 3D, and so do the deck's railings and posts; the deck runs on round the Palace (sea showed there) |
 | P4.q_bf_tower_lobby | black picture cant see | open |  |
 | P4.q_mtpyre_ext03_heights | both boxes still need fixed in the before | done | every height worked out again from the drawing: both boxes, and the whole mountain |
 | P4.q_southern_west | the upside down triangles need removed. | done | the triangles are gone: the island comes down to the sea on its west side too |
-| P4.chimney_machine#1 | weird lines | open |  |
-| P4.chimney_machine#2 | fix coloration and weird rock | open |  |
+| P4.chimney_machine#1 | weird lines | done | the thin lines and dark smears behind the steps are gone (here and behind every rock in Hoenn): under your light the land no longer shades the ground right behind it |
+| P4.chimney_machine#2 | fix coloration and weird rock | done | the slope behind the machine is whole and in its own colour, the machine is a new 3D model |
 | P4.edge_trees_safari_ne05#1 | needs fixed | done | the rock and the wood go on past the edge as the map draws them |
 | P4.edge_trees_safari_se03#1 | needs fixed | done | the wood goes on level |
 | P4.edge_trees_safari_se03#2 | shouldnt bee seen through top of tree | done | cliff and wood go on together |
 | P4.edge_trees_safari_se03#3 | floating tree needs to be gone. | done | gone |
-| P4.q_bf_palace#1 | (a box without words) | open |  |
-| P4.q_bf_palace#2 | (a box without words) | open |  |
-| P4.q_bf_palace#3 | (a box without words) | open |  |
+| P4.q_bf_palace#1 | (a box without words) | done | the gate is a new 3D model with a whole roof |
+| P4.q_bf_palace#2 | (a box without words) | done | the front railings and posts stand up |
+| P4.q_bf_palace#3 | (a box without words) | done | the east side: railing up, the strip of sea beside the wall is deck |
 | P4.q_mtpyre_ext00_corner#1 | still need fixed | done | the corner comes down to the sea as a slope |
 | P4.q_mtpyre_summit_ridges#1 | weird line | done | the line is gone |
 | P4.q_mtpyre_summit_ridges#2 | weird line | done | the line is gone |

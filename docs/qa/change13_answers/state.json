@@ -367,6 +367,10 @@
   "n": "rock wall",
   "s": "done"
  },
+ "P3.r119_water#3": {
+  "n": "glass domes, round caps and sunk vents stand on the roof",
+  "s": "done"
+ },
  "P3.r119_water#4": {
   "n": "gone",
   "s": "done"
@@ -499,6 +503,14 @@
   "n": "every tree is a 3D tree, bare ground between",
   "s": "done"
  },
+ "P4.chimney_machine#1": {
+  "n": "the thin lines and dark smears behind the steps are gone (here and behind every rock in Hoenn): under your light the land no longer shades the ground right behind it",
+  "s": "done"
+ },
+ "P4.chimney_machine#2": {
+  "n": "the slope behind the machine is whole and in its own colour, the machine is a new 3D model",
+  "s": "done"
+ },
  "P4.edge_trees_safari_ne05#1": {
   "n": "the rock and the wood go on past the edge as the map draws them",
   "s": "done"
@@ -521,6 +533,22 @@
  },
  "P4.mtpyre_north_spike": {
   "n": "sea and sky behind the mountain, no spike",
+  "s": "done"
+ },
+ "P4.q_bf_palace": {
+  "n": "the gate, its two walls and roof stand in 3D, and so do the deck's railings and posts; the deck runs on round the Palace (sea showed there)",
+  "s": "done"
+ },
+ "P4.q_bf_palace#1": {
+  "n": "the gate is a new 3D model with a whole roof",
+  "s": "done"
+ },
+ "P4.q_bf_palace#2": {
+  "n": "the front railings and posts stand up",
+  "s": "done"
+ },
+ "P4.q_bf_palace#3": {
+  "n": "the east side: railing up, the strip of sea beside the wall is deck",
   "s": "done"
  },
  "P4.q_mtpyre_ext00_corner#1": {

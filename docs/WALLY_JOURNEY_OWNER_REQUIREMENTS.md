@@ -3034,3 +3034,5 @@ Questions are in docs/OVERNIGHT_2026-11-20.md. His words:
   - **Every drawn rock on a floor is a 3D rock** (Sky Pillar's top, "needs to be 3D").
   - **When one small spot is wrong, only that spot changes** (Route 124: "the little section in the before needs fixed not the whole
     rock").
+  - **The Battle Palace's archway, the walls beside it and the deck's railings are 3D** ("archway and surrounding walls need to be 3D"),
+    and so is the roof of the Weather Institute ("top of the weather institute needs to be 3D"): Blender models, tools/voxel3ds/blender.

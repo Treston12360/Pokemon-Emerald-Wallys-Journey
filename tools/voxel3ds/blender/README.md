@@ -25,3 +25,7 @@ it in Blender (File > Import > glTF) or with `godot --path godot_viewer -- FILE.
 button moves, L the sun; `--shot OUT.png` for a picture) to look round it, measure, or model a new piece beside what stands
 there. It is one way: the ground
 itself is not modelled in Blender but in `relief.bin` (heights) with the tools one folder up.
+
+What stands on the ground outdoors besides furniture: `trainer_hill` (Route 111), `chimney_machine` (Mt. Chimney), `palace_gate` and four
+`palace_rail_*` (the Battle Palace). The squares they stand on are drawn plain by `ground` in the places file, by its `floors`, or -
+where the season and the shadows matter - by kArea in `voxel_mesh_builder.c`.

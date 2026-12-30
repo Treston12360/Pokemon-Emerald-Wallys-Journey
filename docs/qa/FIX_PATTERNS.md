@@ -66,5 +66,25 @@ Its heights do not agree with its drawing: `cliff_levels.py relief.bin MAP --whe
 ## A small thing that is a flat card (rocks, pebbles)
 A mound of its own drawing: a card (`add_rock_cards.py`), the ground under it (VoxelTree_GroundMetatile), a dome for every stone (MoundStone).
 
+## Black lines, bands and smears behind rims and corners of rock
+Look with **his** light settings (gammaLight=1): its sun stands in the south, so everything behind a rock was in the rock's own
+shadow - thin on a step, blocks of it along a coast. The land casts nothing under that sun now (voxel_lighting.c, SunInTheSouth);
+houses, trees and boulders do. What still showed were layers under the rock seen through a crack: each takes the light of the open
+ground beside it (OpenGroundLight, EmitCutGround, the strips of EmitReliefStitch), and the ground behind a rim runs on in the lower
+half of its drawing, so that no second rim line lies on it. Test with `CFG=` his cfg as well as the plain one.
+
+## A whole field, or all the water of a map, darker than the rest - only sometimes
+It depends on the map before it: a map is placed at the height of the seam it was reached over. Ground that lay as high over its
+base as the base lay under the world was tested against the sun twice lowered, and stood in the dark (ObjectAt; Route 114 from
+Route 115). To look for such a thing shoot the place after other maps, not only first in a run.
+
+The same goes for wrong **colours** (orange grass on one visit, gold on the next): a map's palettes were read out of a ring of
+twelve that the next new tile set could overwrite (Voxel_ResolvePalettes). Anything handed out as a pointer into a small ring is
+a suspect when a fault comes and goes with the way one came.
+
+## Railings, gates, posts drawn on the ground
+Blender's kit again (palace_rail, palace_gate): 1 px up the picture is 1 px high for what stands at the front; the ground under them
+plain through kArea in voxel_mesh_builder.c (areas, also under models).
+
 ## Find out who draws it before changing anything
 `tools/qa/whatis.py` for the map, square and height under a pixel; `WJPC_QUAD_TRACE` + `tools/qa/who_draws.sh` for the line of code.

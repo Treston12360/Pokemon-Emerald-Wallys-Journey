@@ -228,29 +228,38 @@ const uint16_t *Voxel_ResolveAttributes(const void *tilesetPtr)
 }
 
 /* Wally's Journey (DLX-17): the tilesets' colours as the game shows them this season (autumn leaves,
- * winter, spring blossom), not as stored; kept for the last few tilesets. */
+ * winter, spring blossom), not as stored; kept for every tileset met.
+ * (Project QA Change 14: kept for the last twelve before, in a ring - and a map's colours are asked for its primary
+ * tileset first, then its secondary: when that one was new and its place in the ring was the primary's, the primary's
+ * colours were overwritten while they were being read. Every twelfth new tileset a map came out in another set's colours:
+ * Mt. Pyre's summit with orange grass after Routes 129 and 105, gold after Sootopolis. A pointer given stays good.) */
 const uint16_t *Voxel_ResolvePalettes(const void *tilesetPtr)
 {
-    static VOXEL_TLS struct { const void *tileset; u32 key; u16 colors[16 * 16]; } sSeasonal[12];
-    static VOXEL_TLS unsigned sNext;
+    typedef struct SeasonPalettes { struct SeasonPalettes *next; const void *tileset; u32 key; u16 colors[16 * 16]; } SeasonPalettes;
+    static VOXEL_TLS SeasonPalettes *sKept;
     const struct Tileset *tileset = tilesetPtr;
-    const u16 *raw;
+    SeasonPalettes *e;
     u32 key;
 
     if (tileset == NULL || tileset->palettes == NULL)
         return NULL;
-    raw = (const u16 *)Port_ResolveAssetPointer(tileset->palettes);
     key = WallyJourney_FoliageKey();
-    for (unsigned i = 0; i < ARRAY_COUNT(sSeasonal); i++)
-        if (sSeasonal[i].tileset == tilesetPtr && sSeasonal[i].key == key)
-            return sSeasonal[i].colors;
+    for (e = sKept; e != NULL && e->tileset != tilesetPtr; e = e->next)
+        ;
+    if (e != NULL && e->key == key)
+        return e->colors;
+    if (e == NULL)
     {
-        unsigned i = sNext++ % ARRAY_COUNT(sSeasonal);
-        WallyJourney_SeasonalTilesetPalettes(raw, sSeasonal[i].colors, !tileset->isSecondary);
-        sSeasonal[i].tileset = tilesetPtr;
-        sSeasonal[i].key = key;
-        return sSeasonal[i].colors;
+        e = calloc(1, sizeof(*e));
+        if (e == NULL)
+            return (const u16 *)Port_ResolveAssetPointer(tileset->palettes);
+        e->tileset = tilesetPtr;
+        e->next = sKept;
+        sKept = e;
     }
+    WallyJourney_SeasonalTilesetPalettes((const u16 *)Port_ResolveAssetPointer(tileset->palettes), e->colors, !tileset->isSecondary);
+    e->key = key;
+    return e->colors;
 }
 
 uint32_t VoxelWorld_SeasonKey(void)

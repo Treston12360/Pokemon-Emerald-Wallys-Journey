@@ -5,6 +5,7 @@ Run with Blender's Python (pip install bpy, or `blender -b -P make_props.py -- N
 out of the kit (wjkit.py), its colours and pieces of picture taken from the game's own drawings; it is written as
 props/NAME.glb. PLACES (places_*.json beside this file) say where each stands; glb_to_game.py puts them there.
 """
+import math
 import os
 import sys
 
@@ -201,6 +202,372 @@ def trainer_hill():
             tex = dark if k in (0, 1) else mid
         p.quad((b1[0], H + foot, b1[1]), (a1[0], H + foot, a1[1]), (a1[0], H, a1[1]), (b1[0], H, b1[1]), tex)
         p.tri((40, H + tip, 67), (b1[0], H + foot, b1[1]), (a1[0], H + foot, a1[1]), [uv(40, 33), at(b1, foot), at(a1, foot)])
+    return p
+
+
+# --- Mt. Chimney: Team Magma's machine -------------------------------------------------------------------------------
+@prop
+def chimney_machine():
+    """The machine on the walkway over the crater (Mt. Chimney 14,6): a case with a control panel, on it the meteorite in its glass,
+    held by orange clamps. The old model was the drawing folded into a box, the rock it is drawn on still round the glass
+    (Brennan, on the rock behind it: "fix coloration and weird rock")."""
+    pic = Art('MtChimney').cut(224, 80, 240, 112, (1,))      # (14,5) over (14,6), without the rock behind
+    p = Prop('chimney_machine', 1, 1, 0x271)
+    pal = dict(o='#41496a', d='#626283', g='#83838b', y='#c5c594', w='#e6dede', a='#e69452', b='#eeb48b', k='#394162')
+    front = Image.new('RGBA', (16, 8), (65, 73, 106, 255))
+    front.paste(pic.crop((0, 24, 16, 32)), (0, 0), pic.crop((0, 24, 16, 32)))
+    side = p.add(paint('''
+        oooooooooo
+        oyyyyyyyyo
+        oggggggggo
+        ogogogogdo
+        ogogogogdo
+        ogogogogdo
+        oddddddddo
+        oooooooooo''', **pal))
+    lid = p.add(paint('''
+        oooooooooooooooo
+        oyddddddddddddyo
+        oydkkkkkkkkkkdyo
+        oydkkkkkkkkkkdyo
+        oydkkkkkkkkkkdyo
+        oydkkkkkkkkkkdyo
+        oydkkkkkkkkkkdyo
+        oywddddddddddwyo
+        oywwwwwwwwwwwwyo
+        oooooooooooooooo''', **pal))
+    p.box(0.5, 0, 4, 15.5, 8, 14, p.add(front), lid, side, side.flip(), side)
+    rail = p.add(paint('''
+        ooo
+        owo
+        oyo''', **pal))
+    c = {k: p.color(v) for k, v in pal.items()}
+    for x in (0.5, 13.5):
+        p.box(x, 8, 4.5, x + 2, 9.6, 13.5, rail, c['g'], c['y'], c['y'], rail)
+    glass = pic.crop((4, 9, 12, 22))
+    under = Image.new('RGBA', glass.size)
+    for y in range(glass.height):                            # the glass the rock was seen through: its own two blues
+        for x in range(glass.width):
+            under.putpixel((x, y), (148, 180, 222, 255) if (x + y) % 2 else (123, 156, 205, 255))
+    under.paste(glass, (0, 0), glass)
+    tex = p.add(under)
+    p.lathe(8, 9, [(0.0, 23, 0.0), (1.9, 22.5, 0.03), (3.3, 21, 0.1), (4.3, 18.6, 0.27), (4.6, 15.5, 0.5), (4.6, 12, 0.76),
+                   (4.2, 9.6, 0.93), (4.0, 8, 1.0)], tex, 16)
+    p.lathe(8, 9, [(5.2, 10, 0.0), (5.6, 8, 1.0)], c['d'], 12, cap=c['o'])
+    for x, z in ((3.0, 10.6), (11.0, 10.6), (3.0, 5.4), (11.0, 5.4)):
+        p.box(x, 8, z, x + 2, 12, z + 2, c['a'], c['b'], c['a'], c['a'], c['a'])
+    return p
+
+
+# --- The Battle Palace's grounds (Battle Frontier): the gate and the railings of the deck ------------------------------
+# Brennan: "archway and surrounding walls need to be 3D"; his boxes on the gate's end, the railings lying on the deck and
+# the deck's east side. The game's own drawing, stood up: a point of a front 1 px up the picture is 1 px high.
+
+@prop
+def palace_gate():
+    """The gate (36..42, 36..40): two walls between posts, a beam over the way through, a roof of tiles with a ridge."""
+    pic = Art('BattleFrontier_OutsideEast').cut(576, 576, 688, 656)
+    p = Prop('palace_gate', 7, 5, 0x001)
+    line, wood, light, white, shade = (p.color(c) for c in ('#414a6a', '#cd9c52', '#d5b46a', '#ffffff', '#bdcde6'))
+    dark, tile, rib, grey, snow = (p.color(c) for c in ('#29315a', '#62627b', '#414a6a', '#83838b', '#dee6ee'))
+    ZC = 71                                    # the wall's middle, north to south
+    # posts, 8 px square: the drawn front, its plain length twice over up to the roof
+    front = Image.new('RGBA', (8, 60))
+    front.paste(pic.crop((0, 41, 8, 56)), (0, 0))
+    front.paste(pic.crop((0, 30, 8, 75)), (0, 15))
+    for y in range(60):                        # (the grass beside its foot)
+        for x in (0, 7):
+            front.putpixel((x, y), (65, 74, 106, 255))
+    f = p.add(front)
+    plain = Image.new('RGBA', (8, 60))
+    for y in range(60):
+        plain.paste(pic.crop((0, 44, 8, 45)), (0, y))
+    side = p.add(plain)
+    for x in (0, 24, 80, 104):
+        p.box(x, 0, ZC - 4, x + 8, 60, ZC + 4, f, None, side, side, side)
+    # the walls between them, plaster, down to the foot beam
+    for x0, x1 in ((8, 24), (88, 104)):
+        p.box(x0, 5, ZC - 2, x1, 60, ZC + 2, white, None, None, None, white)
+    # over the way through: plaster above the beam
+    p.box(32, 37, ZC - 2, 80, 60, ZC + 2, white, None, None, None, white, white)
+    # the shade the roof drops on the plaster, as drawn
+    for x0, x1 in ((8, 24), (32, 80), (88, 104)):
+        for z, a, b in ((ZC + 2.05, x0, x1), (ZC - 2.05, x1, x0)):
+            p.quad((a, 60, z), (b, 60, z), (b, 43, z), (a, 43, z), shade)
+    beam = Image.new('RGBA', (116, 5), (205, 156, 82, 255))
+    for x in range(116):
+        for y in (0, 4):
+            beam.putpixel((x, y), (65, 74, 106, 255))
+    for x in (0, 115):
+        for y in range(5):
+            beam.putpixel((x, y), (65, 74, 106, 255))
+    long_ = p.add(beam)
+    short = Image.new('RGBA', (36, 5), (205, 156, 82, 255))
+    short.paste(beam.crop((0, 0, 18, 5)), (0, 0))
+    short.paste(beam.crop((98, 0, 116, 5)), (18, 0))
+    short = p.add(short)
+    end = p.add(beam.crop((0, 0, 5, 5)))
+    top = wood
+    p.box(-2, 33, ZC - 3, 114, 38, ZC + 3, long_, top, end, end, long_, line)
+    for x in (-2, 78):
+        p.box(x, 1, ZC - 3, x + 36, 6, ZC + 3, short, top, end, end, short)
+    # the square pegs where beams and posts cross, a little proud of both
+    peg = p.add(pic.crop((1, 35, 7, 40)))
+    for x in (0, 24, 80, 104):
+        for y in (1, 33):
+            p.box(x + 1, y, ZC - 4.3, x + 7, y + 5, ZC + 4.3, peg, None, None, None, peg)
+    # the roof: from the ridge down to eaves 7 px past the posts, both ways
+    X0, X1 = -3, 115
+    ridge, eave = (62.0, 3.0), (55.0, 11.0)    # (height, distance from the middle)
+    valley, tiles = p.add(pic.crop((6, 12, 10, 27))), p.add(pic.crop((2, 12, 6, 27)))
+    cap = p.add(pic.crop((2, 25, 6, 28)))
+    for s in (1, -1):
+        def at(x, t, up=0.0):
+            h = ridge[0] + (eave[0] - ridge[0]) * t + up
+            return (x, h, ZC + s * (ridge[1] + (eave[1] - ridge[1]) * t))
+        def face(xa, xb, tex, up=0.0):
+            if s > 0:
+                p.quad(at(xa, 0, up), at(xb, 0, up), at(xb, 1, up), at(xa, 1, up), tex)
+            else:
+                p.quad(at(xb, 0, up), at(xa, 0, up), at(xa, 1, up), at(xb, 1, up), tex)
+        x = X0
+        while x < X1:                          # (the drawing's ribs stand at 2..6 of every 8 px)
+            k = (x - 2) % 8
+            n = min(X1, x + (4 - k if k < 4 else 8 - k))
+            if k < 4:
+                a = k / 4.0
+                face(x, n, tiles.part(a, 0, min(1.0, a + (n - x) / 4.0), 1), 1.2)
+                for xx, turn in ((x, 0), (n, 1)):
+                    q = [at(xx, 0, 1.2), at(xx, 1, 1.2), at(xx, 1), at(xx, 0)]
+                    p.quad(*(q if (turn == 0) == (s > 0) else [q[1], q[0], q[3], q[2]]), tex=dark)
+                z = ZC + s * eave[1]
+                q = [(x, eave[0] + 1.2, z), (n, eave[0] + 1.2, z), (n, eave[0] - 2, z), (x, eave[0] - 2, z)]
+                p.quad(*(q if s > 0 else [q[1], q[0], q[3], q[2]]), tex=cap.part(a, 0, min(1.0, a + (n - x) / 4.0), 1))
+            else:
+                face(x, n, valley.part((k - 4) / 4.0, 0, min(1.0, (k - 4) / 4.0 + (n - x) / 4.0), 1))
+                z = ZC + s * eave[1]
+                q = [(x, eave[0], z), (n, eave[0], z), (n, eave[0] - 2, z), (x, eave[0] - 2, z)]
+                p.quad(*(q if s > 0 else [q[1], q[0], q[3], q[2]]), tex=dark)
+            x = n
+        # under the eaves
+        q = [(X0, eave[0] - 2, ZC + s * eave[1]), (X1, eave[0] - 2, ZC + s * eave[1]), (X1, ridge[0] - 2, ZC), (X0, ridge[0] - 2, ZC)]
+        p.quad(*(q if s > 0 else [q[1], q[0], q[3], q[2]]), tex=line)
+    # its gable ends: the pale board along the slope, the plaster under it
+    for x, east in ((X0, False), (X1, True)):
+        o = [(x, eave[0], ZC + eave[1]), (x, ridge[0], ZC + ridge[1]), (x, ridge[0], ZC - ridge[1]), (x, eave[0], ZC - eave[1])]
+        lo = [(x, v[1] - 2.2, v[2]) for v in o]
+        for i in range(3):
+            q = [o[i + 1], o[i], lo[i], lo[i + 1]] if not east else [o[i], o[i + 1], lo[i + 1], lo[i]]
+            p.quad(*q, tex=snow)
+    # the ridge: a low band of tiles between two capped rows
+    band = Image.new('RGBA', (int(X1 - X0), 8))
+    for x in range(band.width):
+        for y in range(8):
+            band.putpixel((x, y), pic.getpixel(((x + X0) % 8 + 8, 4 + y)))
+    band = p.add(band)
+    lid = Image.new('RGBA', (8, 6))
+    for y, c in enumerate(((41, 49, 90), (131, 131, 139), (222, 230, 238), (222, 230, 238), (131, 131, 139), (41, 49, 90))):
+        for x in range(8):
+            lid.putpixel((x, y), c + (255,))
+    lid = p.add(lid)
+    p.box(X0 - 1, ridge[0] - 2, ZC - 3, X1 + 1, 70, ZC + 3, None, lid, dark, dark, None)
+    for z, a, b in ((ZC + 3, X0, X1), (ZC - 3, X1, X0)):
+        p.quad((a, 70, z), (b, 70, z), (b, 62, z), (a, 62, z), band)
+    return p
+
+
+def palace_rail(p, posts, runs, foot=0.0):
+    """The deck's railing in the prop p: posts [(x, z), ...] and runs [(x0, z0, x1, z1), ...] between them, 19 px high."""
+    a = Art('BattleFrontier_OutsideEast')
+    post = Image.new('RGBA', (8, 16))
+    src = a.cut(37 * 16 + 8, 30 * 16 + 8, 38 * 16, 31 * 16 + 8)
+    post.paste(src, (0, 0))
+    knob = p.add(paint('''
+        dgggggdd
+        dgwwwwgd
+        dggggggd
+        dddddddd''', d='#414a6a', g='#62627b', w='#83838b'))
+    lid = p.add(paint('''
+        dddddddd
+        dggggggd
+        dggwwggd
+        dgwwwwgd
+        dgwwwwgd
+        dggwwggd
+        dggggggd
+        dddddddd''', d='#414a6a', g='#62627b', w='#83838b'))
+    body = p.add(post)
+    for x, z in posts:
+        p.lathe(x, z, [(3.6, 18.5, 0.0), (3.6, 1.2, 0.93), (4.1, 0.8, 0.95), (4.1, 0.0, 1.0)], body, 12)
+        p.lathe(x, z, [(2.6, 23.0, 0.0), (4.2, 21.6, 0.3), (4.2, 18.8, 0.9), (3.4, 18.0, 1.0)], knob, 12, cap=lid)
+    c = {k: p.color(v) for k, v in dict(line='#62627b', dark='#414a6a', pale='#eee6a4', mid='#decd83', wood='#cd9c52', foot='#d5b46a').items()}
+    bar = p.add(paint('''
+        pppppppp
+        pppppppp
+        mmmmmmmm
+        dddddddd''', p='#eee6a4', m='#decd83', d='#414a6a'))
+    # the key pattern, clear between its lines: a piece of the drawing, 8 px long
+    fret = paint('''
+        .d....d.
+        .d....d.
+        .d....d.
+        .dddddd.''', d='#62627b')
+    for x0, z0, x1, z1 in runs:
+        along = x1 - x0 if z0 == z1 else z1 - z0
+        n = int(round(along))
+        im = Image.new('RGBA', (min(n, 128), 4), (0, 0, 0, 0))
+        for x in range(im.width):
+            for y in range(4):
+                im.putpixel((x, y), fret.getpixel((x % 8, y)))
+        fr = p.add(im)
+
+        def rail(y0, y1, half, front, top, end):
+            if z0 == z1:
+                p.box(x0, y0, z0 - half, x1, y1, z0 + half, front, top, end, end, front, c['dark'])
+            else:
+                p.box(x0 - half, y0, z0, x0 + half, y1, z1, end, top, front, front, end, c['dark'])
+        rail(16.4, 19, 1.5, bar, c['pale'], c['mid'])
+        rail(8.8, 11, 1.2, bar, c['pale'], c['mid'])
+        rail(foot, 4, 1.2, c['foot'], c['wood'], c['foot'])
+        if z0 == z1:                             # (the pattern's two sides on one thin sheet)
+            p.quad((x0, 8.8, z0), (x1, 8.8, z0), (x1, 4, z0), (x0, 4, z0), fr)
+            p.quad((x1, 8.8, z0), (x0, 8.8, z0), (x0, 4, z0), (x1, 4, z0), fr)
+        else:
+            p.quad((x0, 8.8, z1), (x0, 8.8, z0), (x0, 4, z0), (x0, 4, z1), fr)
+            p.quad((x0, 8.8, z0), (x0, 8.8, z1), (x0, 4, z1), (x0, 4, z0), fr)
+    return p
+
+
+@prop
+def palace_rail_front():
+    """One front railing (33..37, 30..31): two posts, the rail between them, and the side rail's last piece."""
+    return palace_rail(Prop('palace_rail_front', 5, 2, 0x286), [(4, 27), (68, 27)], [(7, 27, 65, 27), (4, 0, 4, 24)])
+
+
+@prop
+def palace_rail_front_east():
+    """The other one (41..45, 30..31)."""
+    return palace_rail(Prop('palace_rail_front_east', 5, 2, 0x286), [(12, 27), (76, 27)], [(15, 27, 73, 27), (76, 0, 76, 24)])
+
+
+@prop
+def palace_rail_side():
+    """The west side (33..34, 24..29): the corner post, the back rail as far as the Palace's middle, the side rail."""
+    return palace_rail(Prop('palace_rail_side', 2, 6, 0x286), [(4, 16)], [(7, 16, 104, 16), (4, 19, 4, 96)])
+
+
+@prop
+def palace_rail_side_east():
+    """The east side (44..45, 24..29)."""
+    return palace_rail(Prop('palace_rail_side_east', 2, 6, 0x286), [(28, 16)], [(-72, 16, 25, 16), (28, 19, 28, 96)])
+
+
+
+# --- Route 119: the Weather Institute's roof --------------------------------------------------------------------------
+@prop
+def weather_roof():
+    """What stands on the Weather Institute's roof (Brennan: "top of the weather institute needs to be 3D"): over each round end
+    a drum with the glass dome and two small round caps, and between them the roof plate with its rows of sunk vents. The old
+    model keeps its walls; this is set `onto` it (its roof lies 56 px up; a place y of the drawing is z = y + 58 there)."""
+    pic = Art('Route119').cut(16, 416, 192, 480)
+    p = Prop('weather_roof', 11, 8, 0x001)
+    C = dict(tan='#e6d5ac', brown='#bda483', pale='#f6eebd', grey='#7b7b7b', line='#414a6a')
+    c = {k: p.color(v) for k, v in C.items()}
+    rgb = {k: tuple(int(v[i:i + 2], 16) for i in (1, 3, 5)) + (255,) for k, v in C.items()}
+
+    def side(names):
+        im = Image.new('RGBA', (4, len(names)))
+        for y, n in enumerate(names):
+            for x in range(4):
+                im.putpixel((x, y), rgb[n])
+        return p.add(im)
+    # the plate: 2 px over the old roof, x 48..128, z 62..114, the vents sunk in it to the old one
+    TOP, LOW, F = 58.0, 56.05, 114.5                           # (its front edge a little past the wall)
+    rows = [(10, range(49, 129, 8)), (18, range(57, 121, 8)), (26, range(57, 121, 8)), (34, range(57, 121, 8)),
+            (42, range(57, 121, 8)), (50, range(49, 129, 8))]
+    lay = lambda x0, z0, x1, z1: x1 > x0 and p.quad((x0, TOP, z0), (x1, TOP, z0), (x1, TOP, z1), (x0, TOP, z1), c['tan'])
+    z = 62.0
+    wall_, floor_ = side(['grey', 'brown']), side(['tan', 'pale', 'pale', 'pale'])
+    for y, xs in rows:
+        z0, z1 = y + 60.0, y + 63.5
+        lay(48, z, 128, z0)
+        x = 48
+        for a in xs:
+            lay(x, z0, a, z1)
+            b = a + 7
+            p.quad((a, TOP, z0), (b, TOP, z0), (b, LOW, z0), (a, LOW, z0), wall_)                     # north wall, seen
+            p.quad((a, LOW, z0), (b, LOW, z0), (b, LOW, z1), (a, LOW, z1), floor_)
+            p.quad((a, TOP, z1), (a, TOP, z0), (a, LOW, z0), (a, LOW, z1), c['grey'])
+            p.quad((b, TOP, z0), (b, TOP, z1), (b, LOW, z1), (b, LOW, z0), c['grey'])
+            x = b
+        lay(x, z0, 128, z1)
+        z = z1
+    lay(48, z, 128, F)
+    for sx in (0, 1):                                          # its slanted ends to the towers, and its front edge
+        X = (lambda x: x) if not sx else (lambda x: 176 - x)
+        q = [(X(33), TOP, 66.0), (X(48), TOP, 62.0), (X(48), TOP, F), (X(33), TOP, 104.5)]
+        p.quad(*(q if not sx else [q[1], q[0], q[3], q[2]]), tex=c['tan'])
+        e = [(X(33), TOP, 104.5), (X(48), TOP, F), (X(48), 55.5, F), (X(33), 55.5, 104.5)]
+        p.quad(*(e if not sx else [e[1], e[0], e[3], e[2]]), tex=c['brown'])
+    p.quad((48, TOP, F), (128, TOP, F), (128, 55.5, F), (48, 55.5, F), c['brown'])
+    p.quad((128, TOP, 62), (48, TOP, 62), (48, 56, 62), (128, 56, 62), c['brown'])
+
+    def ring(cx, cz, rx, rz, y, n):
+        return [(cx + rx * math.sin(2 * math.pi * k / n), y, cz + rz * math.cos(2 * math.pi * k / n)) for k in range(n + 1)]
+
+    def drum(cx, cz, rx, rz, y0, y1, wall, lid, uv, n=24):
+        a, b = ring(cx, cz, rx, rz, y1, n), ring(cx, cz, rx, rz, y0, n)
+        for k in range(n):
+            p.quad(a[k], a[k + 1], b[k + 1], b[k], wall)
+            p.tri((cx, y1, cz), a[k + 1], a[k], [uv(cx, cz), uv(a[k + 1][0], a[k + 1][2]), uv(a[k][0], a[k][2])])
+        return lid
+    for east in (0, 1):
+        X = (lambda x: x) if not east else (lambda x: 176 - x)
+        # the tower's top: lit from the middle of the house, in the drawing's three colours and its dither
+        lid = Image.new('RGBA', (50, 40), rgb['brown'])
+        for y in range(40):
+            for x in range(50):
+                dx, dz = (x - 24.5) / 24.0, (y - 19.5) / 18.5
+                s = (dx if not east else -dx) * 0.95 - dz * 0.12
+                d = 0.07 if (x + y) % 2 else -0.07
+                lid.putpixel((x, y), rgb['pale' if s + d > 0.58 else 'tan' if s + d > 0.2 else 'brown'])
+                if dx * dx + dz * dz > 0.93:
+                    lid.putpixel((x, y), rgb['line'])
+        t = p.add(lid)
+        CX, CZ = X(32), 85.5
+        drum(CX, CZ, 24, 18.7, 56, 60, side(['line', 'brown', 'brown', 'brown']), t,
+             lambda x, z: (t.x0 + 25 + (x - CX), t.y0 + 20 + (z - CZ)), 32)
+        # the two small round caps
+        for mx, my, r, cz, h in ((18.6, 37.5, 6.6, 94.3, 63.5), (32.6, 40.6, 5.0, 98.2, 63.0)):
+            cx = X(mx)
+            im = pic.crop((int(round(cx)) - 8, int(my) - 8, int(round(cx)) + 8, int(my) + 8))
+            q = p.add(im)
+            k = 0.80
+            drum(cx, cz, r, r, 60, h, side(['line', 'tan', 'brown']), q,
+                 lambda x, z, q=q, cx=cx, cz=cz, my=my: (q.x0 + 8 + (cx - round(cx)) + (x - cx) * k, q.y0 + 8 + (my - int(my)) + (z - cz) * k), 16)
+        # the glass dome: the drawing laid on it as it is seen from the front, half the way up the picture
+        cx, cz, rx, rz, hh, y0 = X(32.0), 80.3, 13.4, 11.2, 10.5, 60.0
+        im = pic.crop((int(cx) - 15, 7, int(cx) + 15, 35))
+        g = p.add(im)
+        MY, RY = 21.0, 12.2                                    # the drawn circle's middle and half height
+
+        def gu(x, y, z):
+            u, v = (x - cx) / rx, ((z - cz) - (y - y0) * 1.0) / math.hypot(rz, hh)
+            v = v + 0.10                                       # (the drawn circle hangs a little lower than its foot's middle)
+            n = math.hypot(u, v)
+            if n > 0.90:
+                u, v = u * 0.90 / n, v * 0.90 / n
+            return (g.x0 + 15 + u * 12.6, g.y0 + (MY - 7) + v * RY)
+        up, n = [0.0, 0.28, 0.55, 0.78, 0.94], 24
+        rs = [ring(cx, cz, rx * math.sqrt(1 - t * t), rz * math.sqrt(1 - t * t), y0 + hh * t, n) for t in up]
+        for a, b in zip(rs[1:], rs):
+            for k in range(n):
+                q = [a[k], a[k + 1], b[k + 1], b[k]]
+                p.quad(*q, tex=[gu(*v) for v in q])
+        for k in range(n):
+            tr = [(cx, y0 + hh, cz), rs[-1][k + 1], rs[-1][k]]
+            p.tri(*tr, uv=[gu(*v) for v in tr])
+        drum(cx, cz, rx + 0.9, rz + 0.9, 59.8, 60.8, c['line'], c['line'], lambda x, z: (c['line'].uv[0]), 24)
     return p
 
 

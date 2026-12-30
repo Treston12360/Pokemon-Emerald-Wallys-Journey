@@ -12,6 +12,8 @@ PLACES.json: a list of
    "floors": {"0,1": "32B"},        ... another one under single cells (column, row of the model)
    "drop": [[10, 4]],               models that start at these cells are taken away first ("*": every one that starts in
                                     the prop's own cells); [x, y, model] takes only that one
+   "onto": [[1, 26]],               instead of "at": set on the model that starts at this cell (domes on a house's roof), which
+                                    stays; once only - to change it start again from the buildings.bin before it
    "push": [dx, dy, dz],            moved, in pixels
    "note": "why"}
 A model already put there by this tool is replaced, so it can be run again after every change. The .glb: a tile a unit, x
@@ -160,7 +162,7 @@ def shades(tris):
     out = np.ones((len(tris), 3))
     for i, t in enumerate(tris):
         for j in range(3):
-            near = [k for k in at[tuple(np.round(t[j] * 64).astype(int))] if n[k] @ n[i] > 0.80]
+            near = [k for k in at[tuple(np.round(t[j] * 64).astype(int))] if n[k] @ n[i] > 0.80] or [i]
             v = sum(n[k] * area[k] for k in near)
             v = v / max(np.linalg.norm(v), 1e-12)
             h = math.hypot(v[0], v[2])
@@ -332,6 +334,36 @@ class Game:
         self.f['places'], self.f['conds'] = keep, conds
         return gone
 
+    def onto(self, lid, x, y, tris, uvs, pic):
+        """set more triangles on the model that stands at x, y (a roof's domes on its house): its own faces, cells and floor stay"""
+        rows = [q for q in self.f['places'] if (u16(q, 0), u16(q, 4), u16(q, 6)) == (lid, x, y)]
+        assert len(rows) == 1, '%d models start at %d,%d on layout %d' % (len(rows), x, y, lid)
+        pm = self.f['pms'][u16(rows[0], 2)]
+        old, page = self.f['models'][u16(pm, 0)], u16(pm, 2)
+        ox, oy = struct.unpack_from('<hh', pm, 4)
+        px, py = self.picture(page, pic)
+        w, h, fv, vc, at = old[0], old[1], u32(old, 4), u32(old, 8), u32(old, 12)
+        first = len(self.f['verts'])
+        self.f['verts'] += self.f['verts'][fv:fv + (vc & 0x7FFFFFFF)]
+        sh, n = shades(tris)
+        for t, uv, s, nn in zip(tris, uvs, sh, n):
+            for j in ((0, 2, 1) if nn[1] > 0.7 else (0, 1, 2)):
+                self.f['verts'].append(struct.pack('<6f', *t[j], uv[j][0] + px - ox, uv[j][1] + py - oy, s[j]))
+        to = len(self.f['heights'])
+        for k in range(w * h):
+            cx, cy = k % w, k // w
+            over = (tris[:, :, 0].max(1) > cx + 1e-3) & (tris[:, :, 0].min(1) < cx + 1 - 1e-3) \
+                & (tris[:, :, 2].max(1) > cy + 1e-3) & (tris[:, :, 2].min(1) < cy + 1 - 1e-3)
+            top = int(round(16 * tris[over][:, :, 1].max())) if over.any() else 0
+            was = self.f['heights'][at + k]
+            self.f['heights'].append(was if was == 0xFF or was == 0 else min(max(was, top), 254))
+            self.f['foot'].append(self.f['foot'][at + k])
+            self.f['quarters'].append(self.f['quarters'][at + k])
+        m = bytearray(old)
+        struct.pack_into('<III', m, 4, first, (len(self.f['verts']) - first) | (vc & STATIC), to)
+        self.f['models'].append(m)
+        struct.pack_into('<H', rows[0], 2, self.page_model(len(self.f['models']) - 1, page, ox, oy))
+
     def place(self, lid, pm, x, y, ground, extra):
         row = bytearray(struct.pack('<6HI', lid, pm, x, y, ground, extra[0], extra[1]))
         at = 0
@@ -432,7 +464,13 @@ def main():
             if any(push):
                 tris = tris + np.array(push) / 16.0
             ground = e.get('ground', ex.get('wj_ground'))
-            for x, y in e['at']:
+            for x, y in e.get('onto', []):
+                assert [lid, x, y, name] not in made, '%s is on the model at %d,%d already: start from the buildings.bin before it' % (name, x, y)
+                g.onto(lid, x, y, tris, uvs, pic)
+                made.append([lid, x, y, name])
+                n += 1
+                print('%s set on the model at %d,%d on %s (layout %d)' % (name, x, y, e['map'], lid))
+            for x, y in e.get('at', []):
                 old = [q for q in g.f['places'] if (u16(q, 0), u16(q, 4), u16(q, 6)) == (lid, x, y)]
                 old = [q for q in old if tuple(g.f['models'][u16(g.f['pms'][u16(q, 2)], 0)][:2]) == (w, h)] or old
                 mine = [m for m in made if m[0] == lid and m[1] == x and m[2] == y]

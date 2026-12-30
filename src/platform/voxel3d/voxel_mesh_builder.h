@@ -208,6 +208,7 @@ bool VoxelMesh_R115EastWood(int x, int y);
 bool VoxelMesh_R115EastMountain(int x, int y);
 bool VoxelMesh_WoodFloorMean(int x, int y, int span, float *height, float *south); /* QA: the wood floor under a tree */
 bool VoxelMesh_WoodFloorSpread(int x, int y, int span, float *spread); /* QA Change 9: how far that floor climbs */
+bool VoxelMesh_DeckCell(const VoxelMapInstance *inst, int x, int y); /* a square whose raised ground hovers: a log bridge, a thin deck */
 float VoxelMesh_WoodFloorShade(void); /* QA: the shade the wood's floor is drawn in (WJPC_WOOD_FLOOR_SHADE, 0.35) */
 bool VoxelMesh_WoodFloorGroundAt(int x, int y); /* QA: is the wood's floor at (x, y) the ground (not its crowns)? */
 bool VoxelMesh_WoodEdgeAt(int x, int y); /* QA: a wood's cell at its edge (a cell round it not a tree's) */

@@ -1,4 +1,11 @@
 [
  {"prop": "trainer_hill", "map": "Route111", "at": [[29, 106]], "drop": "*", "note": "Brennan, on the rock beside its roof: \"shouldnt be like this shouldnt be there, should be a tall building\""},
- {"prop": "trainer_hill", "map": "Route111_NoMirageTower", "at": [[29, 106]], "drop": "*", "note": "the same map after the Mirage Tower has gone"}
+ {"prop": "trainer_hill", "map": "Route111_NoMirageTower", "at": [[29, 106]], "drop": "*", "note": "the same map after the Mirage Tower has gone"},
+ {"prop": "chimney_machine", "map": "MtChimney", "at": [[14, 6]], "ground": "271", "drop": [[14, 5]], "note": "Brennan: \"fix coloration and weird rock\" - the old one was its drawing folded into a box, the rock behind it still on it"},
+ {"prop": "palace_gate", "map": "BattleFrontier_OutsideEast", "at": [[36, 36]], "ground": "1", "drop": [[36, 36]], "note": "Brennan, the Battle Palace: \"archway and surrounding walls need to be 3D\", boxes on the gate, the railings and the deck's east side"},
+ {"prop": "palace_rail_front", "map": "BattleFrontier_OutsideEast", "at": [[33, 30]], "ground": "286", "note": "Brennan, the Battle Palace: \"archway and surrounding walls need to be 3D\", boxes on the gate, the railings and the deck's east side"},
+ {"prop": "palace_rail_front_east", "map": "BattleFrontier_OutsideEast", "at": [[41, 30]], "ground": "286", "note": "Brennan, the Battle Palace: \"archway and surrounding walls need to be 3D\", boxes on the gate, the railings and the deck's east side"},
+ {"prop": "palace_rail_side", "map": "BattleFrontier_OutsideEast", "at": [[33, 24]], "ground": "286", "note": "Brennan, the Battle Palace: \"archway and surrounding walls need to be 3D\", boxes on the gate, the railings and the deck's east side"},
+ {"prop": "palace_rail_side_east", "map": "BattleFrontier_OutsideEast", "at": [[44, 24]], "ground": "286", "note": "Brennan, the Battle Palace: \"archway and surrounding walls need to be 3D\", boxes on the gate, the railings and the deck's east side"},
+ {"prop": "weather_roof", "map": "Route119", "onto": [[1, 26]], "note": "Brennan: \"top of the weather institute needs to be 3D\""}
 ]

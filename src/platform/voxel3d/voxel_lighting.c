@@ -46,6 +46,7 @@ typedef struct
     uint32_t generation;
     int8_t crownPart; /* VoxelTree_Part when the cell is a crown, else -1 */
     bool surface;     /* a drawn map's relief: tested as a height field */
+    bool deck;        /* ... and one that hovers (VoxelMesh_DeckCell) */
     bool sign;        /* a sign or a lamp: tested against its drawing */
     bool clearKnown;  /* `clear` worked out (ShiftedClear) */
     const uint16_t *mask; /* a model over part of the cell: its footprint */
@@ -456,6 +457,7 @@ static const LightCell *Cell(int x, int z)
     cell->top = 0.0f;
     cell->crownPart = -1;
     cell->surface = false;
+    cell->deck = false;
     cell->sign = false;
     cell->clearKnown = false;
     cell->mask = NULL;
@@ -548,6 +550,11 @@ static const LightCell *Cell(int x, int z)
     {
         cell->top = VoxelRelief_SurfaceTop(inst, x, z, &cell->bottom);
         cell->surface = cell->top > 0.05f;
+        /* (a deck stands as far south of its row as it is high: whose drawing is this?) */
+        for (int k = 0; cell->surface && !cell->deck && k <= DRAWN_PAST_ROWS; ++k)
+            cell->deck = VoxelWorld_GetInstanceAt(x, z - k) == inst
+                      && fabsf(VoxelRelief_CellShift(inst, x, z - k) + cell->base - (float)k) < 1.0f
+                      && VoxelMesh_DeckCell(inst, x, z - k);
         return cell;
     }
     /* Anything else is ground: relief elsewhere (a rock band, a ledge's lip)
@@ -681,6 +688,23 @@ static float ReachCeiling(int bx0, int bz0, int bx1, int bz1)
 /* A ray this far under a drawn map's surface is under it, not grazing it. */
 #define SURFACE_BIAS 0.06f
 
+/* Project QA Change 14 (Brennan, black lines and smears behind the rims and corners of rocks all over Hoenn - "weird lines",
+ * "black line appeared"): Gamma's sun stands south, 40 degrees up, and a drawn map's land rises south at 45 degrees behind
+ * every rim: the ground just past a rim - what the camera sees over it - lay in the shadow of the rim's hidden back, a black
+ * band a sixth of the rock's height wide, cut into blocks along a coast. With the sun in the south the land itself casts
+ * nothing on the ground; houses, trees, boulders and bridges do as before, and the land's faces keep their light. (The plain light's
+ * sun stands north-west: its shadows fall in front of the cliffs, all kept.) WJPC_RELIEF_NORTH_SHADOWS=1: as before. */
+static VOXEL_TLS bool sNoRelief;
+
+static bool SunInTheSouth(void)
+{
+    static int sOld = -1;
+
+    if (sOld < 0)
+        sOld = getenv("WJPC_RELIEF_NORTH_SHADOWS") != NULL;
+    return !sOld && VOXEL_SUN_DZ < -fabsf(VOXEL_SUN_DX);
+}
+
 static bool CellOccludes(const LightCell *cell, float x, float y, float z)
 {
     /* Everything a cell casts from stands on its map's base. */
@@ -688,6 +712,8 @@ static bool CellOccludes(const LightCell *cell, float x, float y, float z)
     /* Level ground stops no sun, even for a point below it: a beach under
      * its cliff (Route 104) is lit where nothing stands over it. */
     if (cell->top <= y || (cell->top <= 0.0f && !cell->surface))
+        return false;
+    if (cell->surface && sNoRelief && !cell->deck)
         return false;
     if (cell->surface)
     {
@@ -747,8 +773,17 @@ static bool ObjectAt(int tx, float x, float y, float z, const LightCell **seen)
     *seen = cell;
     /* (a cell drawn in its own row: lifted all the same, if its relief is
      * as far under its base as the base is high) */
+    /* Project QA Change 14: ... but not a drawn map's surface, whose heights are the ground's own (its lift taken off a second
+     * time, the point lay inside the rock): on a map placed as far under the world's level as its ground is high - Route 114
+     * reached from Route 115, its field three levels up on a base three down - all of that level ground stood in the dark.
+     * WJPC_LEVEL_GROUND_DARK=1: as before. */
     if (cell->shift == 0.0f)
-        return CellOccludes(cell, x, y - cell->lift, z);
+    {
+        static int sOld = -1;
+        if (sOld < 0)
+            sOld = getenv("WJPC_LEVEL_GROUND_DARK") != NULL;
+        return CellOccludes(cell, x, cell->surface && !sOld ? y : y - cell->lift, z);
+    }
     if (cell->surface && CellOccludes(cell, x, y, z))
         return true;
     o = Cell(tx, Tile(z - cell->shift));
@@ -827,7 +862,7 @@ bool gVoxelLightingStepEveryPoint; /* the reference march, for the tests */
  * that used to take twenty-six points, with the same answer - only crowns,
  * which are round, are still tested point by point.
  */
-static bool Lit(float x, float y, float z)
+static bool LitBy(float x, float y, float z)
 {
     float ceiling;
     /* The blocks' bound is only valid for the maps it was read from: with
@@ -924,6 +959,16 @@ static bool Lit(float x, float y, float z)
         }
     }
     return true;
+}
+
+static bool Lit(float x, float y, float z)
+{
+    bool lit;
+
+    sNoRelief = SunInTheSouth();
+    lit = LitBy(x, y, z);
+    sNoRelief = false;
+    return lit;
 }
 
 /*

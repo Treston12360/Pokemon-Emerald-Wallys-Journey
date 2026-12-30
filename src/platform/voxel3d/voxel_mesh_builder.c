@@ -487,6 +487,33 @@ static int FlagPoleArt(const VoxelMapInstance *inst, int metatile)
     return metatile;
 }
 
+/* Whole areas drawn as another metatile in 3D, under models too (the ground pass asks for a model's squares): what the 2D
+ * drew there stands up as a model now. -1: none.
+ * Project QA Change 14, the Battle Palace (Brennan: "archway and surrounding walls need to be 3D"): its railings, corner posts
+ * and gate are models (tools/voxel3ds/blender, palace_*); the deck, the rock behind it and the path lie plain under them, and
+ * the deck runs on round the Palace where the sea showed under its walls. WJPC_NO_ART_SWAP=1: as drawn. */
+static int AreaArt(const VoxelMapInstance *inst, int x, int y)
+{
+    static const struct { uint16_t layout; uint8_t x0, y0, x1, y1; uint16_t as; } kArea[] = {
+        { 345, 33, 23, 33, 23, 0x170 }, { 345, 45, 23, 45, 23, 0x170 },   /* (the corner posts' knobs over the sea) */
+        { 345, 33, 24, 45, 24, 0x071 },
+        { 345, 35, 30, 43, 30, 0x2AD }, { 345, 33, 25, 45, 30, 0x286 }, { 345, 33, 31, 45, 31, 0x29E },
+        { 345, 38, 36, 38, 40, 0x1D8 }, { 345, 39, 36, 39, 40, 0x1D9 }, { 345, 40, 36, 40, 40, 0x1DA },
+    };
+    static int sOff = -1;
+
+    if (sOff < 0)
+        sOff = getenv("WJPC_NO_ART_SWAP") != NULL;
+    if (sOff || inst == NULL)
+        return -1;
+    x -= inst->originX;
+    y -= inst->originY;
+    for (unsigned i = 0; i < sizeof(kArea) / sizeof(kArea[0]); ++i)
+        if (inst->layoutId == kArea[i].layout && x >= kArea[i].x0 && x <= kArea[i].x1 && y >= kArea[i].y0 && y <= kArea[i].y1)
+            return kArea[i].as;
+    return -1;
+}
+
 bool VoxelMesh_TileUV(VoxelBuilder *builder, int x, int y,
                    float *u0, float *v0, float *u1, float *v1)
 {
@@ -520,6 +547,8 @@ bool VoxelMesh_TileUV(VoxelBuilder *builder, int x, int y,
             { 47, 13, 36, 0x170 }, { 47, 13, 37, 0x170 }, { 47, 14, 37, 0x170 }, { 47, 15, 37, 0x170 },
             /* Sky Pillar's top: the floor before the stairs, which stand on the shaded row under the wall now - plain */
             { 331, 11, 15, 0x234 }, { 331, 12, 15, 0x234 }, { 438, 11, 15, 0x234 }, { 438, 12, 15, 0x234 },
+            /* Mt. Chimney: the rock behind the meteorite's machine (its own drawing stood on it: "fix coloration and weird rock") */
+            { 136, 14, 5, 0x31C },
             /* Mossdeep City's first row: the lower half of the reef whose upper half is Route 125's last row */
             { 7, 2, 0, 0x158 }, { 7, 3, 0, 0x159 },
             /* Route 104's dock (Change 14): the squares with its front edge's shadow drawn on the water, the plain lake */
@@ -580,6 +609,12 @@ bool VoxelMesh_TileUV(VoxelBuilder *builder, int x, int y,
             if (inst->layoutId == kArtSwap[i].layout && x - inst->originX == kArtSwap[i].x
              && y - inst->originY == kArtSwap[i].y)
                 metatile = kArtSwap[i].as;
+        {
+            const int area = AreaArt(inst, x, y);
+            if (area >= 0 && builder->atlas->slotOf[area] != 0 && builder->atlas->slotOf[area] != VOXEL_SLOT_PENDING
+             && builder->atlas->slotOf[area] != VOXEL_SLOT_ABSENT)
+                metatile = area;
+        }
         if (inst != NULL)
             metatile = VoxelMesh_ShoreArt(x, y, metatile);
         if (inst != NULL)
@@ -957,6 +992,34 @@ static int CutRockPixels(const uint8_t *rows, int i, int j)
     return rock;
 }
 
+/* The light of the open ground at `level` (tiles, the map's base not counted) in square (x, y): the brightest of its points
+ * lying there - those under rock have every ray to the sun stopped -; with none, the square north of it's south side.
+ * (Project QA Change 14, the black smears and lines behind the corners of rocks.) */
+static float OpenGroundLight(VoxelBuilder *b, const VoxelMapInstance *inst, int x, int y, float level)
+{
+#if CTR_VOXEL_LIGHTING
+    const int16_t *g = VoxelWorld_GetInstanceAt(x, y) == inst ? VoxelRelief_Cell(inst, x, y) : NULL;
+    const float lift = b->lift, shift = b->shift;
+    float best = -1.0f;
+
+    if (!b->lighting)
+        return 1.0f;
+    b->lift = b->shift = level;
+    for (int k = 0; k < VOXEL_RELIEF_SIDE * VOXEL_RELIEF_SIDE; k += 2)
+        if (g == NULL || g[k] <= (int)lroundf(level * 16.0f) + 1)
+            best = fmaxf(best, VoxelLighting_VertexShade(b, &(VoxelVertex){ x + (k % VOXEL_RELIEF_SIDE) / (VOXEL_RELIEF_SIDE - 1.0f), 0.02f,
+                                                                           y + (k / VOXEL_RELIEF_SIDE) / (VOXEL_RELIEF_SIDE - 1.0f), 0, 0, 1.0f }));
+    for (int k = 0; k < VOXEL_RELIEF_SIDE && best < 0.0f; k += 2)
+        best = fmaxf(best, VoxelLighting_VertexShade(b, &(VoxelVertex){ x + k / (VOXEL_RELIEF_SIDE - 1.0f), 0.02f, y - 0.25f, 0, 0, 1.0f }));
+    b->lift = lift;
+    b->shift = shift;
+    return best;
+#else
+    (void)b; (void)inst; (void)x; (void)y; (void)level;
+    return 1.0f;
+#endif
+}
+
 /*
  * A cut tile's flat layer, at its foot. Where a block of the drawing has rock
  * in it the layer is `gu0..` - the plain ground behind it - and where it is all
@@ -984,6 +1047,52 @@ static void EmitCutGround(VoxelBuilder *b, int x, int y, float u0, float v0, flo
         if (g[k] > hi) hi = g[k];
     }
     mountain = g != NULL && hi - lo >= 16;
+    /* Project QA Change 14 (Brennan, Mt. Chimney's rocks: "weird lines"; black smears behind the corners of rocks everywhere):
+     * the points of this layer that lie under the rock itself have every ray to the sun stopped, and the ground seen between
+     * them and the rock's drawn outline ran into black. Those take the light of the nearest point beside the rock; under a
+     * rim, all of it rock, the ground just behind it. WJPC_CUT_GROUND_DARK=1: as before. */
+    float light[VOXEL_RELIEF_SIDE * VOXEL_RELIEF_SIDE];
+    bool own = false;
+    const bool lit = b->lighting;
+#if CTR_VOXEL_LIGHTING
+    static int sDark = -1;
+    if (sDark < 0)
+        sDark = getenv("WJPC_CUT_GROUND_DARK") != NULL;
+    if (lit && g != NULL && b->lightingConstant < 0.0f && !sDark)
+    {
+        const float level = b->lift * 16.0f + 2.0f;
+        bool open[VOXEL_RELIEF_SIDE * VOXEL_RELIEF_SIDE], any = false;
+
+        for (int k = 0; k < VOXEL_RELIEF_SIDE * VOXEL_RELIEF_SIDE; ++k)
+        {
+            open[k] = g[k] <= level;
+            any = any || open[k];
+        }
+        for (int k = 0; k < VOXEL_RELIEF_SIDE * VOXEL_RELIEF_SIDE; ++k)
+            if (open[k] || !any)
+            {
+                const VoxelVertex v = { x + (k % VOXEL_RELIEF_SIDE) / (float)n, 0.0f,
+                                        any ? y + (k / VOXEL_RELIEF_SIDE) / (float)n : y - 0.125f, 0, 0, 1.0f };
+                light[k] = VoxelLighting_VertexShade(b, &v);
+            }
+        for (int k = 0; any && k < VOXEL_RELIEF_SIDE * VOXEL_RELIEF_SIDE; ++k)
+            if (!open[k])
+            {
+                int best = 1 << 20;
+
+                for (int q = 0; q < VOXEL_RELIEF_SIDE * VOXEL_RELIEF_SIDE; ++q)
+                {
+                    const int dx = q % VOXEL_RELIEF_SIDE - k % VOXEL_RELIEF_SIDE, dy = q / VOXEL_RELIEF_SIDE - k / VOXEL_RELIEF_SIDE;
+
+                    if (open[q] && dx * dx + dy * dy < best)
+                        best = dx * dx + dy * dy, light[k] = light[q];
+                }
+            }
+        own = true;
+        b->lighting = false;
+    }
+#endif
+#define CUT_LIGHT(i, j) (own ? light[(j) * VOXEL_RELIEF_SIDE + (i)] : SHADE_TOP)
     for (int j = 0; j < n; ++j)
         for (int i = 0; i < n; ++i)
         {
@@ -1009,11 +1118,13 @@ static void EmitCutGround(VoxelBuilder *b, int x, int y, float u0, float v0, flo
                 va = v0 + (v1 - v0) * j / n; vb = v0 + (v1 - v0) * (j + 1) / n;
             }
 
-            VoxelBuilder_Quad(b, &(VoxelVertex){xa, 0.0f, za, ua, va, SHADE_TOP},
-                              &(VoxelVertex){xb, 0.0f, za, ub, va, SHADE_TOP},
-                              &(VoxelVertex){xb, 0.0f, zb, ub, vb, SHADE_TOP},
-                              &(VoxelVertex){xa, 0.0f, zb, ua, vb, SHADE_TOP});
+            VoxelBuilder_Quad(b, &(VoxelVertex){xa, 0.0f, za, ua, va, CUT_LIGHT(i, j)},
+                              &(VoxelVertex){xb, 0.0f, za, ub, va, CUT_LIGHT(i + 1, j)},
+                              &(VoxelVertex){xb, 0.0f, zb, ub, vb, CUT_LIGHT(i + 1, j + 1)},
+                              &(VoxelVertex){xa, 0.0f, zb, ua, vb, CUT_LIGHT(i, j + 1)});
         }
+#undef CUT_LIGHT
+    b->lighting = lit;
 }
 
 /* A cut tile cut along its diagonals (VoxelRelief_CutDiagonals). */
@@ -3601,6 +3712,23 @@ static bool LogBridgeBottom(int m)
         || m == 0x29F || m == 0x2F7 || m == 0x303 || m == 0x304 || m == 0x306 || m == 0x313 || m == 0x314;
 }
 
+/* A square whose raised ground hovers: a log bridge, a deck on nothing (voxel_lighting.c: it still shades what is under it
+ * where the land casts nothing, SunInTheSouth). */
+bool VoxelMesh_DeckCell(const VoxelMapInstance *inst, int x, int y)
+{
+    float foot;
+    int ground, wall = -1;
+    unsigned sides = 0;
+
+    if (inst->secondaryTileset == (const void *)&gTileset_Fortree)
+    {
+        const int m = VoxelWorld_GetMetatileId(x, y);
+        if (LogBridgeTop(m) || LogBridgeBottom(m))
+            return true;
+    }
+    return VoxelRelief_Cut(inst, x, y, &foot, &ground, &wall, &sides) != -1 && (sides & VOXEL_RELIEF_THIN_DECK) != 0;
+}
+
 static void SolidBoxWorld(VoxelBuilder *b, float x0, float x1, float y0, float y1, float z0, float z1, VoxelSolidColor c)
 {
     float u0, v0, u1, v1;
@@ -4520,9 +4648,14 @@ static void EmitReliefStitch(VoxelBuilder *b, int x, int y, const int16_t *g, co
             bool up = d == 0 && !sCutUpOff && gn != kPlain   /* (not over plain ground - the sea north of an
                                                                 * island: a strip lay across the water) */
                    && !ShoreWater(VoxelWorld_GetMetatileId(nx, ny));   /* (nor over water: Route 119's river) */
+            /* (Change 14: or meets at one end - Mt. Chimney's rock (15,12)/(15,13), a light line across it) */
+            bool over = false;
             for (int k = 0; k <= n && up; ++k)
-                up = g[k] > gn[n * VOXEL_RELIEF_SIDE + k];
-            if (!up)
+            {
+                up = g[k] >= gn[n * VOXEL_RELIEF_SIDE + k];
+                over = over || g[k] > gn[n * VOXEL_RELIEF_SIDE + k];
+            }
+            if (!up || !over)
                 continue;
         }
         for (int k = 0; k < n; ++k)
@@ -4559,39 +4692,65 @@ static void EmitReliefStitch(VoxelBuilder *b, int x, int y, const int16_t *g, co
              * of rock", "black line appeared"): where this cell is the higher one the step looks away from the camera, and
              * the strip down it, seen edge on, stuck out past the rock's sides as dark spikes and lay along its top as a
              * dark line. What the camera finds over that edge is the ground behind: it runs on level under this cell
-             * instead, in its own drawing, a tile of it a row. (Mt. Chimney keeps its strips: seen and approved.)
+             * instead, in its own drawing, a tile of it a row. (Mt. Chimney's too: its strips were the "weird lines" there.)
              * WJPC_STITCH_BACK_WALL=1: the strip, as before. */
             {
                 static int sBackWall = -1;
                 if (sBackWall < 0)
                     sBackWall = getenv("WJPC_STITCH_BACK_WALL") != NULL;
-                if (d == 0 && !theirsUp && !sBackWall && inst->layoutId != MT_CHIMNEY_LAYOUT)
+                if (d == 0 && !theirsUp && !sBackWall)
                 {
-                    float gu0, gv0, gu1, gv1, na[2], za[2], zb[2];
+                    float gu0, gv0, gu1, gv1, na[2], za[2], zb[2], lt[2] = { SHADE_TOP, SHADE_TOP }, nf;
+                    int ng, nw;
+                    unsigned ns;
 
                     if (!TreeBareUV(b, nx, ny, &gu0, &gv0, &gu1, &gv1))
                         continue;
+                    /* (rock north of this one: a rim's drawing has the rock's top line in its upper half, which lay on the
+                     * ground behind this rim as a second one - "weird lines" -, a corner's its rock in the lower. The
+                     * lower half, back and forth from the edge the two share) */
+                    const bool rim = gn != kPlain && VoxelRelief_Cut(inst, nx, ny, &nf, &ng, &nw, &ns) != -1;
                     for (int e = 0; e < 2; ++e)
                     {
                         na[e] = (gn[theirs[e]] - 0.5f) / 16.0f;
                         za[e] = y + sn[theirs[e]] / 16.0f;
                         zb[e] = y + s[ours[e]] / 16.0f;
+#if CTR_VOXEL_LIGHTING
+                        /* (lit as the ground at that edge: under this cell's rock every ray to the sun is stopped) */
+                        if (b->lighting && b->lightingConstant < 0.0f)
+                            lt[e] = VoxelLighting_VertexShade(b, &(VoxelVertex){ x + (k + e) / (float)n, gn[theirs[e]] / 16.0f,
+                                                                                 za[e] - 0.01f, 0, 0, 1.0f });
+#endif
                     }
+                    /* (and from a pixel north of the edge, under that ground: half a pixel lower it left a crack along
+                     * it, where the dark plate under the map showed as a thin line) */
+                    if (gn == kPlain || (gn[theirs[0] - VOXEL_RELIEF_SIDE] >= gn[theirs[0]] && gn[theirs[1] - VOXEL_RELIEF_SIDE] >= gn[theirs[1]]))
+                        za[0] -= 1.0f / 16.0f, za[1] -= 1.0f / 16.0f;
                     const float ua = gu0 + (gu1 - gu0) * k / n, ub = gu0 + (gu1 - gu0) * (k + 1) / n;
-                    const int rows = (int)ceilf(fmaxf(zb[0] - za[0], zb[1] - za[1]) - 0.01f);
+                    const float unit = rim ? 0.5f : 1.0f;
+                    const int rows = (int)ceilf((fmaxf(zb[0] - za[0], zb[1] - za[1]) - 0.01f) / unit);
+                    const bool lit = b->lighting;
+#if CTR_VOXEL_LIGHTING
+                    if (lit && b->lightingConstant < 0.0f)
+                        b->lighting = false;
+#endif
                     for (int r = 0; r < rows; ++r)
                     {
-                        const float a0 = fminf(za[0] + r, zb[0]), a1 = fminf(za[0] + r + 1.0f, zb[0]);
-                        const float b0 = fminf(za[1] + r, zb[1]), b1 = fminf(za[1] + r + 1.0f, zb[1]);
+                        const float a0 = fminf(za[0] + r * unit, zb[0]), a1 = fminf(za[0] + (r + 1) * unit, zb[0]);
+                        const float b0 = fminf(za[1] + r * unit, zb[1]), b1 = fminf(za[1] + (r + 1) * unit, zb[1]);
+                        /* (v at a depth into the strip's row) */
+#define RUN_V(t) (rim ? ((r & 1) ? gv0 + (gv1 - gv0) * (0.5f + (t)) : gv1 + (gv0 - gv1) * (t)) : gv0 + (gv1 - gv0) * (t))
 
                         if (a1 - a0 < 0.01f && b1 - b0 < 0.01f)
                             continue;
                         VoxelBuilder_Quad(b,
-                            &(VoxelVertex){ x + k / (float)n, na[0], a0, ua, gv0, SHADE_TOP },
-                            &(VoxelVertex){ x + (k + 1) / (float)n, na[1], b0, ub, gv0, SHADE_TOP },
-                            &(VoxelVertex){ x + (k + 1) / (float)n, na[1], b1, ub, gv0 + (gv1 - gv0) * (b1 - b0), SHADE_TOP },
-                            &(VoxelVertex){ x + k / (float)n, na[0], a1, ua, gv0 + (gv1 - gv0) * (a1 - a0), SHADE_TOP });
+                            &(VoxelVertex){ x + k / (float)n, na[0], a0, ua, RUN_V(0.0f), lt[0] },
+                            &(VoxelVertex){ x + (k + 1) / (float)n, na[1], b0, ub, RUN_V(0.0f), lt[1] },
+                            &(VoxelVertex){ x + (k + 1) / (float)n, na[1], b1, ub, RUN_V(b1 - b0), lt[1] },
+                            &(VoxelVertex){ x + k / (float)n, na[0], a1, ua, RUN_V(a1 - a0), lt[0] });
+#undef RUN_V
                     }
+                    b->lighting = lit;
                     continue;
                 }
             }
@@ -7073,7 +7232,18 @@ haveUV:
      * positions being kept in 1/512ths) */
     b->lift = low - 1.0f / 16.0f - (sOld ? 0.0f : 5.0f / 512.0f);
     b->shift = b->lift;
+    /* Project QA Change 14 (Brennan, Mt. Chimney: "weird lines"): under rock every ray to the sun is stopped, so where this
+     * plate shows - a sliver behind a rock's corner - it was a black smear on the ground beside it. It is lit as that ground:
+     * the brightest of the lowest square's points that lie at that level. WJPC_SAFETY_FLOOR_DARK=1: as before. */
+    static int sDark = -1;
+    if (sDark < 0)
+        sDark = getenv("WJPC_SAFETY_FLOOR_DARK") != NULL;
+#if CTR_VOXEL_LIGHTING
+    if (b->lighting && !sDark)
+        b->lightingConstant = OpenGroundLight(b, inst, x + kDir[lowDir][0], y + kDir[lowDir][1], low);
+#endif
     VoxelMesh_Top(b, (float)x, (float)y, 0.0f, 0.0f, u0, v0, u1, v1, SHADE_TOP);
+    b->lightingConstant = -1.0f;
     b->lift = 0.0f;
     b->shift = 0.0f;
 }
@@ -8451,10 +8621,13 @@ void VoxelMesh_EmitGroundRow(VoxelBuilder *builder, const VoxelMapInstance *inst
                              * on the water beside every cut tile */
                             builder->lightingConstant = 1.0f;
 #if CTR_VOXEL_LIGHTING
+                            /* (Change 14: the brightest of its open points; its middle lay under the rock itself in a
+                             * corner square - a black line behind Mt. Chimney's. WJPC_CUT_GROUND_DARK=1: as before) */
                             if (builder->lighting)
-                                builder->lightingConstant = VoxelLighting_Sample(
-                                    x + 0.5f, foot + builder->base + 0.05f,
-                                    VoxelBuilder_StretchZ(builder, y + 0.5f + foot));
+                                builder->lightingConstant = getenv("WJPC_CUT_GROUND_DARK") == NULL
+                                    ? OpenGroundLight(builder, inst, x, y, foot)
+                                    : VoxelLighting_Sample(x + 0.5f, foot + builder->base + 0.05f,
+                                                           VoxelBuilder_StretchZ(builder, y + 0.5f + foot));
 #endif
                             EmitRunOn(builder, inst, nx, ny, nu0, nv0, nu1, nv1);
                             builder->lightingConstant = -1.0f;
@@ -8585,6 +8758,12 @@ void VoxelMesh_EmitGroundRow(VoxelBuilder *builder, const VoxelMapInstance *inst
                     if (!sVariant && plain != own && plain >= 0 && builder->atlas->slotOf[plain] != 0
                      && builder->atlas->slotOf[plain] != VOXEL_SLOT_PENDING && builder->atlas->slotOf[plain] != VOXEL_SLOT_ABSENT)
                         ground = plain;
+                }
+                {
+                    const int area = AreaArt(inst, x, y);
+                    if (area >= 0 && builder->atlas->slotOf[area] != 0 && builder->atlas->slotOf[area] != VOXEL_SLOT_PENDING
+                     && builder->atlas->slotOf[area] != VOXEL_SLOT_ABSENT)
+                        ground = area;
                 }
                 bool drawn = MetatileUV(builder, ground, &u0, &v0, &u1, &v1);
 

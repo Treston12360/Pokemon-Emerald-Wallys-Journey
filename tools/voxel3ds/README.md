@@ -841,3 +841,11 @@ big one and one for each small one; cards (192,80) and (208,80), `add_rock_cards
 floors too. The 99 of them that stood as cards 2 px deep are out of signposts.bin (`drop_signposts.py signposts.bin signposts.bin
 331:X:Y ... 438:X:Y ...`, every record of the two layouts). The stairs come down in front of the wall (voxel_relief.c: recess 0,
 24 px out, the three floor rows before them drawn that much shorter).
+
+**Mt. Chimney (136), round Team Magma's machine** ("fix coloration and weird rock", "weird lines"):
+- `set_relief_cell.py` (11..14,5): 176 to 160, 160 to 144, 144 to 128, 128 to 112, west to east, as the row above; `set_relief_cut.py`
+  (11,5) none 144 0x272 none 0, (12,5) none 128 0x272 none 0, (13,5) none 112 0x272 none 0, (14,5) none 112 0x2BD none 0. (14,5) is
+  drawn as the slope beside it, 0x31C (kArtSwap): its own drawing has the machine's meteorite on it.
+- `set_relief_cell.py` (13,11) and (15,12): five rows of 176,168,160,152,144; cuts 274 144 0x271 none 0x0100. (16,10): 110 112 0x2BD
+  none 0x0100.
+- the machine is a model (`tools/voxel3ds/blender`, chimney_machine), as are the Battle Palace's gate and railings (palace_*).
