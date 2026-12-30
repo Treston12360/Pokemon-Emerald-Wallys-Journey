@@ -1,6 +1,6 @@
 # Brennan's marks on the ten Change 13 review pages, one by one
 
-Made by `tools/qa/marks_list.py`; his words are quoted as he wrote them. 329 to do: **183 done, 0 a question for him, 146 open**. (98 more only say a fix is fine.)
+Made by `tools/qa/marks_list.py`; his words are quoted as he wrote them. 329 to do: **185 done, 0 a question for him, 144 open**. (98 more only say a fix is fine.)
 
 | id | his words | state | what was done |
 |---|---|---|---|
@@ -135,9 +135,9 @@ Made by `tools/qa/marks_list.py`; his words are quoted as he wrote them. 329 to 
 | P3.woodsteep_119_10 | incorrect needs to be 3D trees not picture of trees filling in the space | done | every tree is a 3D tree, bare ground between |
 | P3.woodsteep_119_11 | incorrect needs to be 3D trees not picture of trees filling in the space | done | every tree is a 3D tree, bare ground between |
 | P3.woodsteep_120_10 | incorrect needs to be 3D trees not picture of trees filling in the space | done | every tree is a 3D tree, bare ground between |
-| P4.bf_planters_07 | black picture cannot see | open |  |
+| P4.bf_planters_07 | black picture cannot see | done | The planters stand as 3D boxes with their flowers in them; the black picture was a mistake of the picture taking, it is taken again |
 | P4.q_bf_palace | after picture is black so i cannot see, archway and surrounding walls need to be 3D | done | the gate, its two walls and roof stand in 3D, and so do the deck's railings and posts; the deck runs on round the Palace (sea showed there) |
-| P4.q_bf_tower_lobby | black picture cant see | open |  |
+| P4.q_bf_tower_lobby | black picture cant see | done | The Tower's front folds the way it is drawn now, windows, pillars and doors, with the canopy over it; a straight front is pictured beside it to choose from |
 | P4.q_mtpyre_ext03_heights | both boxes still need fixed in the before | done | every height worked out again from the drawing: both boxes, and the whole mountain |
 | P4.q_southern_west | the upside down triangles need removed. | done | the triangles are gone: the island comes down to the sea on its west side too |
 | P4.chimney_machine#1 | weird lines | done | the thin lines and dark smears behind the steps are gone (here and behind every rock in Hoenn): under your light the land no longer shades the ground right behind it |

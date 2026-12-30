@@ -531,6 +531,10 @@
   "n": "every tree is a 3D tree, bare ground between",
   "s": "done"
  },
+ "P4.bf_planters_07": {
+  "n": "The planters stand as 3D boxes with their flowers in them; the black picture was a mistake of the picture taking, it is taken again",
+  "s": "done"
+ },
  "P4.chimney_machine#1": {
   "n": "the thin lines and dark smears behind the steps are gone (here and behind every rock in Hoenn): under your light the land no longer shades the ground right behind it",
   "s": "done"
@@ -577,6 +581,10 @@
  },
  "P4.q_bf_palace#3": {
   "n": "the east side: railing up, the strip of sea beside the wall is deck",
+  "s": "done"
+ },
+ "P4.q_bf_tower_lobby": {
+  "n": "The Tower's front folds the way it is drawn now, windows, pillars and doors, with the canopy over it; a straight front is pictured beside it to choose from",
   "s": "done"
  },
  "P4.q_mtpyre_ext00_corner#1": {

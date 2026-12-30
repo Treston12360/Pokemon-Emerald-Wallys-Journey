@@ -14,6 +14,8 @@ PLACES.json: a list of
                                     the prop's own cells); [x, y, model] takes only that one
    "onto": [[1, 26]],               instead of "at": set on the model that starts at this cell (domes on a house's roof), which
                                     stays; once only - to change it start again from the buildings.bin before it
+   "without": [[x0, z0, x1, z1, low, high]],   ... first take the old model's own faces out that lie wholly in these boxes (the
+                                    map's tiles and heights): a new front for an old house
    "push": [dx, dy, dz],            moved, in pixels
    "note": "why"}
 A model already put there by this tool is replaced, so it can be run again after every change. The .glb: a tile a unit, x
@@ -334,8 +336,9 @@ class Game:
         self.f['places'], self.f['conds'] = keep, conds
         return gone
 
-    def onto(self, lid, x, y, tris, uvs, pic):
-        """set more triangles on the model that stands at x, y (a roof's domes on its house): its own faces, cells and floor stay"""
+    def onto(self, lid, x, y, tris, uvs, pic, without=()):
+        """set more triangles on the model that stands at x, y (a roof's domes on its house): its own faces, cells and floor stay,
+        but for those of its faces that lie wholly in one of the boxes `without`"""
         rows = [q for q in self.f['places'] if (u16(q, 0), u16(q, 4), u16(q, 6)) == (lid, x, y)]
         assert len(rows) == 1, '%d models start at %d,%d on layout %d' % (len(rows), x, y, lid)
         pm = self.f['pms'][u16(rows[0], 2)]
@@ -344,7 +347,15 @@ class Game:
         px, py = self.picture(page, pic)
         w, h, fv, vc, at = old[0], old[1], u32(old, 4), u32(old, 8), u32(old, 12)
         first = len(self.f['verts'])
-        self.f['verts'] += self.f['verts'][fv:fv + (vc & 0x7FFFFFFF)]
+        gone = 0
+        for t in range(fv, fv + (vc & 0x7FFFFFFF), 3):
+            q = [struct.unpack('<6f', self.f['verts'][t + j]) for j in range(3)]
+            if any(all(b[0] <= x + v[0] <= b[2] and b[1] <= y + v[2] <= b[3] and b[4] <= v[1] <= b[5] for v in q) for b in without):
+                gone += 1
+            else:
+                self.f['verts'] += self.f['verts'][t:t + 3]
+        if without:
+            print('  %d of its own triangles taken out' % gone)
         sh, n = shades(tris)
         for t, uv, s, nn in zip(tris, uvs, sh, n):
             for j in ((0, 2, 1) if nn[1] > 0.7 else (0, 1, 2)):
@@ -466,7 +477,7 @@ def main():
             ground = e.get('ground', ex.get('wj_ground'))
             for x, y in e.get('onto', []):
                 assert [lid, x, y, name] not in made, '%s is on the model at %d,%d already: start from the buildings.bin before it' % (name, x, y)
-                g.onto(lid, x, y, tris, uvs, pic)
+                g.onto(lid, x, y, tris, uvs, pic, e.get('without', ()))
                 made.append([lid, x, y, name])
                 n += 1
                 print('%s set on the model at %d,%d on %s (layout %d)' % (name, x, y, e['map'], lid))

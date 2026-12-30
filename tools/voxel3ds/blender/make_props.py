@@ -571,5 +571,103 @@ def weather_roof():
     return p
 
 
+
+# --- The Battle Tower's front (Battle Frontier) -----------------------------------------------------------------------
+def tower(name, folded):
+    """The Battle Tower's front between its two red pillars (map pixels 174..354), set `onto` the old tower (8,0), whose own is taken
+    out: Brennan, on the lobby: "Front wall is caving in here". The drawing folds it - the glass runs back to a pale pillar on
+    either side and comes forward again to the doors - and the old model had that drawing painted on a flat wall. Here every
+    column of the drawing is let down by as much as the fold sets it back, so its frames run level, and put on walls that do
+    fold (folded=True), or on a straight front (False), with a flat canopy over the lobby."""
+    a = Art('BattleFrontier_OutsideEast')
+    X0, X1 = 174, 354
+    pic = a.cut(X0, 0, X1, 256)
+    p = Prop(name, 17, 16, 0x001)
+    BACK, FRONT, UNDER, OVER, TOP = 232.0, 248.0, 32, 37, 320          # z, z, heights
+    # the plan: (from, to, set forward at either end)
+    plan = [(174, 176, 16, 16), (176, 208, 16, 0), (208, 224, 0, 0), (224, 240, 0, 8), (240, 288, 8, 8), (288, 304, 8, 0),
+            (304, 320, 0, 0), (320, 352, 0, 16), (352, 354, 16, 16)]
+
+    def foot(x, late=0):                       # the first row of the drawing under the wall at column x (late: the storeys'
+        x = x if x < 264 else 527 - x          # frames take their steps a column later than the lobby's foot)
+        if x < 176:
+            return 248
+        if x < 208:
+            return 248 - (x - 176 + late) // 2
+        if x < 224:
+            return 232
+        return min(240, 233 + (x - 224 - late) // 2)
+    line, dusk, blue, grey, tan, pale = (tuple(int(c[i:i + 2], 16) for i in (1, 3, 5)) + (255,) for c in
+                                         ('#414a6a', '#62627b', '#4a73ac', '#8b8b94', '#b4b4a4', '#cdcdc5'))
+
+    def lobby(x0, x1):                         # 32 px high; the top row is under the canopy
+        im = Image.new('RGBA', (x1 - x0, UNDER))
+        for x in range(x0, x1):
+            f = foot(x)
+            for t in range(UNDER):             # t px over the ground
+                y = f - 1 - t
+                if 208 <= x < 224 or 304 <= x < 320:         # the pale pillars: their pattern goes on, 8 px long
+                    c = pic.getpixel((x - X0, 223 + (8 - t % 8))) if t < 27 else grey
+                elif 240 <= x < 288:                         # the doors and the fluted walls beside them
+                    c = pic.getpixel((x - X0, max(y, 216)))
+                elif y >= 226:
+                    c = pic.getpixel((x - X0, min(y, 247)))
+                else:                                        # the windows: as high as the outermost one, level
+                    top = 216 + (31 - t)
+                    c = pic.getpixel((x - X0, top)) if top < 226 else pic.getpixel((x - X0, 226))
+                im.putpixel((x - x0, UNDER - 1 - t), c)
+        return p.add(im)
+
+    def glass(x0, x1):                         # one storey, 16 px, that goes on up: its frames level
+        im = Image.new('RGBA', (x1 - x0, 16))
+        for x in range(x0, x1):
+            for t in range(16):
+                y = foot(x, 1) - 1 - t
+                c = pic.getpixel((x - X0, 160 + (y - 160) % 16))
+                im.putpixel((x - x0, 15 - t), blue if t == 9 and c == dusk else c)     # (a dither along the slope: one line)
+        return p.add(im)
+    c = {k: p.color(v[:3]) for k, v in dict(line=line, dusk=dusk, grey=grey).items()}
+    brim = Image.new('RGBA', (8, 5), line)
+    for x in range(8):
+        brim.putpixel((x, 0), (131, 131, 139, 255))
+    brim = p.add(brim)
+    for x0, x1, s0, s1 in plan:
+        l0, l1 = x0 - 128, x1 - 128
+        z0, z1 = (BACK + s0, BACK + s1) if folded else (FRONT, FRONT)
+        tex = lobby(x0, x1)
+        lift = 0.0 if folded else -0.25        # (a straight one a little behind the canopy's edge)
+        p.quad((l0, UNDER, z0 + lift), (l1, UNDER, z1 + lift), (l1, 0, z1 + lift), (l0, 0, z0 + lift), tex)
+        g0, g1 = (BACK + s0, BACK + s1) if folded else (BACK, BACK)
+        tex = glass(x0, x1)
+        h = OVER - OVER % 16
+        while h < TOP:
+            p.quad((l0, h + 16, g0), (l1, h + 16, g1), (l1, max(h, OVER), g1), (l0, max(h, OVER), g0),
+                   tex if h >= OVER else tex.part(0, 0, 1, (h + 16 - OVER) / 16.0))
+            h += 16
+        if g0 < FRONT or g1 < FRONT:           # the canopy's top, its underside, and the roof over the fold
+            p.quad((l0, OVER, g0), (l1, OVER, g1), (l1, OVER, FRONT), (l0, OVER, FRONT), c['dusk'])
+        if folded and (z0 < FRONT or z1 < FRONT):
+            p.quad((l0, UNDER, FRONT), (l1, UNDER, FRONT), (l1, UNDER, z1), (l0, UNDER, z0), c['line'])
+        if folded and (s0 or s1):
+            p.quad((l0, TOP, BACK), (l1, TOP, BACK), (l1, TOP, g1), (l0, TOP, g0), c['dusk'])
+    x = X0
+    while x < X1:                              # the canopy's edge
+        n = min(X1, x + 8)
+        p.quad((x - 128, OVER, FRONT), (n - 128, OVER, FRONT), (n - 128, UNDER, FRONT), (x - 128, UNDER, FRONT), brim)
+        x = n
+    return p
+
+
+@prop
+def tower_front():
+    """folded, as drawn"""
+    return tower('tower_front', True)
+
+
+@prop
+def tower_front_straight():
+    """a straight front, the drawing's frames set level (to be looked at beside the other: docs/qa)"""
+    return tower('tower_front_straight', False)
+
 if __name__ == '__main__':
     main()

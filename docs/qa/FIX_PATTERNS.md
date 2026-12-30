@@ -100,5 +100,9 @@ Carry the mountain's own edge on behind the wood (`add_relief_edge.py --extrude 
 `--fall`) and keep the wood on the town's level. Squares that lie nearer to a second map go with it unless kClaim (voxel_world.c)
 says otherwise.
 
+## A front that "caves in"
+A drawing that folds (walls running back to a pillar and forward again, drawn 2:1) painted on a flat wall. Let every column of it down
+by as much as the fold sets it back, so that frames and window tops run level, and put it on walls that do fold (make_props.py, tower()).
+
 ## Find out who draws it before changing anything
 `tools/qa/whatis.py` for the map, square and height under a pixel; `WJPC_QUAD_TRACE` + `tools/qa/who_draws.sh` for the line of code.
