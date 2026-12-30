@@ -1259,13 +1259,38 @@ static bool EmitCaveStairs(VoxelBuilder *b, const VoxelMapInstance *inst, int x,
     if (run < 1.0f / 16.0f)
         return false;
     zs = zn + run;
-    steps = (int)lroundf(rise * 4.0f);
-    steps = steps < 1 ? 1 : steps;
+    /* Project QA Change 14 (Brennan on Change 13's one flight, at Meteor Falls, Shoal Cave, Victory Road B1F and Artisan
+     * Cave: "stairs look horrible now", "stairs need to be not sloped but like the stairs before", "make the stairs more
+     * prominent and not so smooth angled"): each cell lays its own whole drawing over its own share of the steps, as
+     * before Change 13 - one cell's drawing had been pulled over the whole flight, so its drawn steps no longer lay on
+     * the real ones, a few coarse light and dark blocks. The flight stays one; the same number of steps in every cell
+     * (four a tile climbed), the risers darker. WJPC_STAIRS_ONE_DRAWING=1: as Change 13. */
+    static int sOneDrawing = -1;
+    const int cells = bot - top + 1;
+    if (sOneDrawing < 0)
+        sOneDrawing = getenv("WJPC_STAIRS_ONE_DRAWING") != NULL;
+    const float riser = sOneDrawing ? 0.84f : 0.72f;
+    if (sOneDrawing)
+    {
+        steps = (int)lroundf(rise * 4.0f);
+        steps = steps < 1 ? 1 : steps;
+    }
+    else
+    {
+        steps = (int)lroundf(rise * 4.0f / (float)cells);
+        steps = (steps < 1 ? 1 : steps) * cells;
+    }
     /* (this cell's share of the flight's steps) */
-    k0 = steps * (y - top) / (bot - top + 1);
-    k1 = steps * (y - top + 1) / (bot - top + 1);
+    k0 = steps * (y - top) / cells;
+    k1 = steps * (y - top + 1) / cells;
     q0 = zn - hn;
     q1 = zs - hs;
+    if (!sOneDrawing)
+    {
+        const float a = q0, d = q1 - q0;
+        q0 = a + d * (float)k0 / (float)steps;
+        q1 = a + d * (float)k1 / (float)steps;
+    }
     b->lighting = false;  /* (their own shades: a cave has no sun) */
     for (int k = k0; k < k1; ++k)
     {
@@ -1280,10 +1305,10 @@ static bool EmitCaveStairs(VoxelBuilder *b, const VoxelMapInstance *inst, int x,
         StairVertex(&p[3], x, ht, zb, u0, q0, q1, v0, v1, 1.0f);
         VoxelBuilder_Quad(b, &p[0], &p[1], &p[2], &p[3]);
         /* riser */
-        StairVertex(&p[0], x, ht, zb, u0, q0, q1, v0, v1, 0.84f);
-        StairVertex(&p[1], x + 1, ht, zb, u1, q0, q1, v0, v1, 0.84f);
-        StairVertex(&p[2], x + 1, hb, zb, u1, q0, q1, v0, v1, 0.84f);
-        StairVertex(&p[3], x, hb, zb, u0, q0, q1, v0, v1, 0.84f);
+        StairVertex(&p[0], x, ht, zb, u0, q0, q1, v0, v1, riser);
+        StairVertex(&p[1], x + 1, ht, zb, u1, q0, q1, v0, v1, riser);
+        StairVertex(&p[2], x + 1, hb, zb, u1, q0, q1, v0, v1, riser);
+        StairVertex(&p[3], x, hb, zb, u0, q0, q1, v0, v1, riser);
         VoxelBuilder_Quad(b, &p[0], &p[1], &p[2], &p[3]);
         /* the sides: the step's block down to the foot's floor, in the flight's edge columns */
         for (int e = 0; e < 2; ++e)
