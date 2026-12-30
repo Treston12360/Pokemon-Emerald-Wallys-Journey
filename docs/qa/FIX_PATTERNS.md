@@ -140,3 +140,8 @@ only as big as what stands (the Palace's hall: the three rows with the wall, not
 **A door that opens** is two models with `"when"`, and the two must not start at the same square: the second would take the first one's place.
 **A wood or a town in a pit with its cliffs round it like a wall** (Faraway Island): the generated heights had stopped at the edge of what they knew
 as ground. Give cave_levels.py's solver the map's own cliff tiles and pin the sea; when no floor comes out off a whole level, the drawing agrees.
+**One rock standing out of a right slope** (Ever Grande beside the falls): lay that piece alone again from its drawing, `relay_region.py`, the
+squares round it held; the old cut records of those squares go with it.
+**Loose dark bars, slits and saw teeth past a mountain map's edges** (Mt. Chimney): carry its sides on as the map draws them,
+`add_relief_edge.py ... --extrude --by-slope --no-corner` (level rock, face south, side west, side east) with a flat fill behind; dark
+patches repeating every square are light, not shape (AcrossEdge).

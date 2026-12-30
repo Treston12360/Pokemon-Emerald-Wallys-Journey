@@ -1555,3 +1555,14 @@ def rgb_of(im, x, y):
 for _c in ('red', 'blue'):
     for _f in (slide_shut, slide_open, slide_across, slide_in):
         ALL['slide_%s_%s' % (_c, _f.__name__[6:])] = (lambda f=_f, c=_c: f(c))
+
+
+@prop
+def hall_partition():
+    """The Dewford Hall's first partition: its two long sides (they repeated the end's outline every half square: dashes all along)"""
+    p = Prop('hall_partition', 1, 7)
+    t = p.add(Art('DewfordTown_Hall').cut(166, 84, 167, 112))
+    Z0, Z1 = 27, 111
+    p.quad((0, 27, Z0), (0, 27, Z1), (0, -1, Z1), (0, -1, Z0), t)
+    p.quad((16, 27, Z1), (16, 27, Z0), (16, -1, Z0), (16, -1, Z1), t)
+    return p

@@ -12,6 +12,13 @@
  {"map": "Route118", "edge": "S", "cells": [56, 56], "tiles": "12B 12B 12B 12B", "carried": 0, "flags": 2, "top": 2048},
  {"map": "Route118", "edge": "S", "cells": [57, 57], "tiles": "2BB 2BB 2BB 2BB", "carried": 0, "flags": 2, "top": 1024},
  {"map": "Route118", "edge": "S", "cells": [57, 57], "tiles": "12C 12C 12C 12C", "carried": 0, "flags": 2, "top": 2048},
+ {"map": "VerdanturfTown", "edge": "W", "cells": [0, 0], "tiles": "07C 07C 07C 07C", "carried": 1, "flags": 0, "top": 5120},
+ {"map": "VerdanturfTown", "edge": "W", "cells": [1, 1], "tiles": "071 071 071 071", "carried": 1, "flags": 0, "top": 5120},
+ {"map": "VerdanturfTown", "edge": "W", "cells": [2, 3], "tiles": "07C 07C 07C 07C", "carried": 1, "flags": 0, "top": 5120},
+ {"map": "Route116", "edge": "S", "cells": [74, 74], "tiles": "071 07C 073 075", "carried": 7, "flags": 2, "top": 2048},
+ {"map": "Route116", "edge": "S", "cells": [73, 73], "tiles": "071 07C 073 075", "carried": 7, "flags": 2, "top": 1024},
+ {"map": "Route116", "edge": "S", "cells": [72, 79], "tiles": "0C6 0C6 0C6 0C6", "carried": 0, "flags": 10, "top": 32},
+ {"map": "VerdanturfTown", "edge": "W", "cells": [0, 19], "tiles": "0C6 0C6 0C6 0C6", "carried": 0, "flags": 10, "top": 32},
  {"map": "Route115", "edge": "N", "cells": [16, 20], "tiles": "243 243 243 243", "carried": 1, "flags": 0, "top": 0},
  {"map": "Route115", "edge": "N", "cells": [26, 26], "tiles": "243 243 243 243", "carried": 1, "flags": 0, "top": 0},
  {"map": "Route104", "edge": "W", "cells": [40, 79], "tiles": "170 170 170 170", "carried": 0, "flags": 240, "top": 0},
@@ -197,6 +204,9 @@
  {"map": "MtPyre_Summit", "edge": "W", "cells": [-1, -1], "tiles": "071 0A9 073 075", "carried": 7, "flags": 2, "top": 65472},
  {"map": "MtPyre_Summit", "edge": "E", "cells": [-1, -1], "tiles": "071 0A9 073 075", "carried": 7, "flags": 2, "top": 65472},
  {"map": "MtPyre_Summit", "edge": "S", "cells": [-1, -1], "tiles": "071 0A9 073 075", "carried": 7, "flags": 2, "top": 65472},
+ {"map": "MtChimney", "edge": "W", "cells": [0, 46], "tiles": "271 274 270 272", "carried": 11, "flags": 0, "top": 0},
+ {"map": "MtChimney", "edge": "E", "cells": [0, 46], "tiles": "271 274 270 272", "carried": 11, "flags": 0, "top": 0},
+ {"map": "MtChimney", "edge": "S", "cells": [0, 39], "tiles": "271 274 270 272", "carried": 11, "flags": 0, "top": 0},
  {"map": "MtPyre_Exterior", "edge": "E", "cells": [-1, -1], "tiles": "170 170 170 170", "carried": 0, "flags": 242, "top": 65264},
  {"map": "MtPyre_Exterior", "edge": "W", "cells": [-1, -1], "tiles": "170 170 170 170", "carried": 0, "flags": 242, "top": 65264},
  {"map": "FallarborTown", "edge": "N", "cells": [-1, -1], "tiles": "26B 26C 273 274", "carried": 0, "flags": 14, "top": 80},
@@ -278,5 +288,6 @@
  {"map": "SootopolisCity", "edge": "N", "cells": [-1, -1], "tiles": "2D9 2E1 2D8 2DA", "carried": 3, "flags": 0, "top": 0},
  {"map": "SootopolisCity", "edge": "S", "cells": [-1, -1], "tiles": "2D9 2E1 2D8 2DA", "carried": 3, "flags": 0, "top": 0},
  {"map": "SafariZone_North", "edge": "N", "cells": [-1, -1], "tiles": "1D4 1D5 1DC 1DD", "carried": 0, "flags": 10, "top": 96},
- {"map": "SafariZone_Northeast", "edge": "N", "cells": [-1, -1], "tiles": "1D4 1D5 1DC 1DD", "carried": 0, "flags": 10, "top": 80}
+ {"map": "SafariZone_Northeast", "edge": "N", "cells": [-1, -1], "tiles": "1D4 1D5 1DC 1DD", "carried": 0, "flags": 10, "top": 80},
+ {"map": "MtChimney", "edge": "N", "cells": [-1, -1], "tiles": "271 271 271 271", "carried": 0, "flags": 10, "top": 224}
 ]

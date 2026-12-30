@@ -1273,6 +1273,11 @@ static bool EdgeFillOut(const VoxelMapInstance *ring, int lx, int ly, unsigned l
             continue;
         if (reach != 0 && out > reach)
             continue;
+        /* (0x80: beside the map's own rows or columns alone, not past its corners - Mt. Chimney, whose sides go on at their own heights
+         * below the north's plateau. Project QA Change 14, add_relief_edge.py --no-corner) */
+        if ((e[2] & 0x80u) != 0 && ring != NULL
+         && (edge <= 2u ? ly < 0 || ly >= ring->height : lx < 0 || lx >= ring->width))
+            continue;
         index &= 3u;
         fill->metatile = (int)U16(e + 10 + 2 * index);
         fill->water = (e[3] >> (4u + index) & 1u) != 0;
@@ -1282,6 +1287,7 @@ static bool EdgeFillOut(const VoxelMapInstance *ring, int lx, int ly, unsigned l
         fill->scatter = (e[3] & 1) != 0;
         fill->extrude = (e[2] & 0x10u) != 0;
         fill->bySlope = (e[2] & 0x20u) != 0 ? e : NULL;
+        fill->noCorner = (e[2] & 0x80u) != 0;
         fill->top = (raw & 0x8000u) != 0 ? (int)(int16_t)raw : (int)(raw & 0x3FFu);
         fill->fall = fill->extrude && fill->bySlope != NULL && (e[2] & 0x40u) != 0;
         fill->floorPx = 0;

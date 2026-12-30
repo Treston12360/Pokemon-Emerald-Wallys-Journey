@@ -8,3 +8,4 @@ for m in VictoryRoad_1F VictoryRoad_B1F VictoryRoad_B2F ShoalCave_LowTideEntranc
  MagmaHideout_1F MagmaHideout_2F_1R MagmaHideout_2F_2R MagmaHideout_2F_3R MagmaHideout_3F_1R MagmaHideout_3F_2R MagmaHideout_3F_3R MagmaHideout_4F; do
   python3 tools/voxel3ds/cave_levels.py "$R" $m --out "$R" | tail -1 | sed "s/^/$m: /" || exit 1
 done
+python3 tools/voxel3ds/magma_ridge_relief.py "$R"   # (4F: the drawing contradicts itself east of the lava)

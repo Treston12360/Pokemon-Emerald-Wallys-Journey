@@ -771,6 +771,8 @@ Marine/Terra Cave, Sealed Chamber) nor on Meteor Falls.
   `set_relief_cut.py relief.bin 36 30,77 none 32 0x0A1 0x073 0x100F`, (31,77) `none 32 0x0BA 0x07C 0x040F` (the lake's
   corner); the E fill 20-79 out, `0x0C7 0-76`, `0x001 77`, `0x0C7 78-83` extruded in; the ground 0x208 of four cuts is 0x001.
 - `palace_pool_relief.py relief.bin`: the Battle Palace's hall, its water 8 px down between banks ("all of this area should be 3D").
+- `magma_ridge_relief.py relief.bin` after cave_levels.py on the Magma Hideout's 4F: the ridge east of the lava by hand, its drawing contradicts
+  itself (four cliffs up, three down, and the ground in the south runs onto its top).
 - `faraway_relief.py relief.bin`: Faraway Island's shore worked out from its drawing with cave_levels.py's solver (its own tiles: 07C, 0A9
   south faces, 073 / 075 west / east, 07B 07D 089 074 corners). Every drawn cliff one level: the wood is the top, five over the sea - by the
   stairs, by the cliffs south of it and by the five cliffs side by side in the west alike, not one floor off a whole level. It had lain at the
@@ -905,3 +907,18 @@ with a floor of mats a height of 6 px; layouts 64, 67, 74, 102, 119, 122, 244, 2
   pillar. stairs need to revert back"): `navel_top_relief.py relief.bin` writes its heights: the floor level 0, the top two levels up, the
   steps between them (x 11-13, rows 13-16) where the model's steps are. The rock itself is a model (blender/props_navel.py); of the map only the
   lower floor is drawn (voxel_mesh_builder.c SpaceCell), and the sky is Sky Pillar's (VoxelMesh_SkyPillarSpace).
+- **Ever Grande City (9), the rock beside the waterfall and the west foot** (seen in the round of pictures, not marked): the generated heights
+  left a pillar at (11,57), the faces beside the falls 16-130 px too high, and four steps of the old west foot sticking out to sea.
+  `relay_region.py relief.bin EverGrandeCity 8,56,14,71`, `... 10,44,10,44`, `... 0,55,5,60` (new tool: cliff_levels.py's rules for a
+  small region alone, the squares round it held). EmitEverGrandePatch (voxel_mesh_builder.c), a strip for the hole that was in (14,63),
+  is only laid while that square has its old cut record.
+- **Sootopolis (8)**: (2,15) `112 112 112 112 112 / 108 .. / 104 .. / 100 .. / 96 ..` and the cuts of (2,14) (2,15) (3,15) dropped (a face
+  turned sideways among straight ones, red rock in its slots); (56,48), a drawn corner, `16 16 16 24 48 / 16 16 22 36 48 / 16 20 30 40 48 /
+  16 26 34 42 48 / 32 36 40 44 48`, cut dropped (a red spike stood on it).
+- **Mt. Chimney (136) past its edges** (loose dark bars either side, two dark slits in the south): its terraces go on as the map draws them.
+  `add_relief_edge.py relief.bin 136 W 0x271,0x274,0x270,0x272 0 46 --extrude --by-slope --no-corner`, the same for E, `... S .. 0 39 ..`, and the
+  plateau behind the crater `... 136 N 0x271 --top 224 --flat`. New: `--no-corner` (edge byte 0x80), the squares beside the map's own rows
+  alone; past the corner the land comes down to them (CarriedPoint, voxel_mesh_builder.c). The south's scattered ash trees stand on it.
+- **Light on slopes at a map's edge**: a slope's facing is taken from the squares round it; across a map's edge none was known and it
+  counted as the bottom of the world, so the outer quarter of every map's edge squares, and every square carried on past one, was lit
+  wrongly - a saw of dark patches along carried cliffs. AcrossEdge (voxel_mesh_builder.c); WJPC_EDGE_FACES_OLD=1 as before.

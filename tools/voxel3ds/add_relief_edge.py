@@ -12,6 +12,8 @@ usage: add_relief_edge.py RELIEF.bin LAYOUT_ID EDGE METATILE [FIRST LAST] [--top
             level, falls south, falls west, falls east (Project QA Change 14, Sootopolis's crater).
             --fall with it (edge byte 0x40, needs --top PX): the land goes down a level a cell from the map's edge to PX,
             the sea's level, and ends there; the four metatiles as with --by-slope (an island's or a mountain's side).
+  --no-corner (edge byte 0x80): beside the map's own rows or columns alone, not past its corners (there the other edge's fill,
+            or what stands there without one; Project QA Change 14, Mt. Chimney's sides under the north's plateau).
   Fills are looked up first match first: a ranged fill must come before a whole-edge one of the same edge
   (this script puts ranged fills first).
   --reach N: only N cells out from the edge (a fill without one covers the cells past it).
@@ -58,6 +60,9 @@ def main():
         assert extrude and '--top' in args, '--fall goes with --extrude and --top'
         extrude |= 0x60
         args.remove('--fall')
+    if '--no-corner' in args:
+        extrude |= 0x80
+        args.remove('--no-corner')
     remove = '--remove' in args   # take the fill of these cells (exactly FIRST LAST) out again
     if remove:
         args.remove('--remove')

@@ -436,8 +436,9 @@ int VoxelMesh_ShoreArt(int x, int y, int metatile)
      * along it) - the belt's sea beside them drew a second shore line out in the water. WJPC_SHORE_SAND_EDGE=1: as before */
     if (getenv("WJPC_SHORE_SAND_EDGE") == NULL)
     {
-        /* (and its other sand shore pieces down that coast: 0x12B, 0x12C, 0x145) */
-#define SAND_SHORE(m) (((m) >= 0x123 && (m) <= 0x125) || (m) == 0x12B || (m) == 0x12C || (m) == 0x145)
+        /* (and its other sand shore pieces: along the south, the north and round the corners - Slateport's south-east corner
+         * had two pieces of quay out in the sea) */
+#define SAND_SHORE(m) (((m) >= 0x123 && (m) <= 0x125) || ((m) >= 0x12B && (m) <= 0x12D) || ((m) >= 0x11B && (m) <= 0x11D) || (m) == 0x145)
         landN = landN && !SAND_SHORE(n);
         landW = landW && !SAND_SHORE(w);
         landE = landE && !SAND_SHORE(e);
@@ -5051,6 +5052,47 @@ static void EmitReliefSpan(VoxelBuilder *b, int x, int y, const int16_t *g, cons
         EmitCutQuad(b, &p[0], &p[1], &p[2], &p[3], px, cut);
 }
 
+#if CTR_VOXEL_LIGHTING
+/* Project QA Change 14 (Mt. Chimney's sides carried on past the map: every square of a carried cliff half dark, half lit, a saw of
+ * dark patches along it): the heights of a square across a map's edge, for the light on the slope beside it - the next map's, or the
+ * land's carried on there; where there is neither, the square's own edge gone on level. None was known there and it counted as the
+ * bottom of the world: the last quarter of every map's edge squares faced away from the sun, or into it, whatever they were.
+ * WJPC_EDGE_FACES_OLD=1: as before. */
+static const int16_t *AcrossEdge(const VoxelBuilder *b, int nx, int ny, int dx, int dz, const int16_t *g, int16_t *room)
+{
+    static int sOld = -1;
+    const int n = VOXEL_RELIEF_SIDE - 1;
+    const VoxelMapInstance *m = VoxelWorld_GetInstanceAt(nx, ny), *ring;
+    int16_t depth[VOXEL_RELIEF_SIDE * VOXEL_RELIEF_SIDE];
+
+    if (sOld < 0)
+        sOld = getenv("WJPC_EDGE_FACES_OLD") != NULL;
+    if (sOld)
+        return NULL;
+    if (m != NULL && !m->indoor)
+    {
+        const int16_t *from = VoxelRelief_Cell(m, nx, ny);
+        const int up = (int)lroundf((VoxelRelief_Base(m) - b->base) * 16.0f);
+
+        for (int k = 0; k < VOXEL_RELIEF_SIDE * VOXEL_RELIEF_SIDE; ++k)
+            room[k] = (int16_t)((from != NULL ? from[k] : 0) + up);
+        return room;
+    }
+    if (m == NULL && (ring = VoxelWorld_BeltRing(nx, ny)) != NULL && VoxelMesh_ExtrudedLattice(nx, ny, room, depth))
+    {
+        const int up = (int)lroundf((VoxelRelief_Base(ring) - b->base) * 16.0f);
+
+        for (int k = 0; k < VOXEL_RELIEF_SIDE * VOXEL_RELIEF_SIDE; ++k)
+            room[k] = (int16_t)(room[k] + up);
+        return room;
+    }
+    for (int r = 0; r <= n; ++r)
+        for (int c = 0; c <= n; ++c)
+            room[r * VOXEL_RELIEF_SIDE + c] = g[(dz < 0 ? 0 : dz > 0 ? n : r) * VOXEL_RELIEF_SIDE + (dx < 0 ? 0 : dx > 0 ? n : c)];
+    return room;
+}
+#endif
+
 static void EmitReliefUV(VoxelBuilder *b, int x, int y, const int16_t *g, const int16_t *s,
                          float u0, float v0, float u1, float v1,
                          bool onFloor, int floor, const uint8_t *rows)
@@ -5078,6 +5120,7 @@ static void EmitReliefUV(VoxelBuilder *b, int x, int y, const int16_t *g, const 
 #if CTR_VOXEL_LIGHTING
     const VoxelMapInstance *inst = VoxelWorld_GetInstanceAt(x, y);
     const int16_t *cells[3][3];
+    int16_t around[3][3][VOXEL_RELIEF_SIDE * VOXEL_RELIEF_SIDE];
     float face[VOXEL_RELIEF_SIDE * VOXEL_RELIEF_SIDE];
 
     /* The face table is read only by a lit build: an unlit one (indoors)
@@ -5087,8 +5130,9 @@ static void EmitReliefUV(VoxelBuilder *b, int x, int y, const int16_t *g, const 
         for (int dz = -1; dz <= 1; ++dz)
             for (int dx = -1; dx <= 1; ++dx)
                 cells[dz + 1][dx + 1] = dx == 0 && dz == 0 ? g
-                                      : VoxelWorld_GetInstanceAt(x + dx, y + dz) == inst
-                                      ? VoxelRelief_Cell(inst, x + dx, y + dz) : NULL;
+                                      : inst != NULL && VoxelWorld_GetInstanceAt(x + dx, y + dz) == inst
+                                      ? VoxelRelief_Cell(inst, x + dx, y + dz)
+                                      : AcrossEdge(b, x + dx, y + dz, dx, dz, g, around[dz + 1][dx + 1]);
         for (int c = 0; c <= n; ++c)
             for (int a = 0; a <= n; ++a)
                 face[c * VOXEL_RELIEF_SIDE + a] = ReliefFace(cells, a, c);
@@ -7383,6 +7427,15 @@ static void EmitEverGrandePatch(VoxelBuilder *b, const VoxelMapInstance *inst, i
     if (sOff || inst == NULL || inst->layoutId != 9 /* LAYOUT_EVER_GRANDE_CITY */
      || x - inst->originX != 14 || y - inst->originY != 63)
         return;
+    /* (Project QA Change 14: that cliff is laid again from its drawing, tools/voxel3ds/relay_region.py; no cut record, no drop,
+     * and this strip hung in the air over it) */
+    {
+        float foot;
+        int g, w;
+        unsigned sd;
+        if (VoxelRelief_Cut(inst, x, y, &foot, &g, &w, &sd) < 0)
+            return;
+    }
     face = VoxelRelief_FaceTile(inst);
     if (face < 0 || !MetatileUV(b, face, &u0, &v0, &u1, &v1))
         return;
@@ -11692,8 +11745,43 @@ static bool R115NorthFlatPoint(int vx, int vy, float *height)
     return false;
 }
 
+/* Project QA Change 14 (Mt. Chimney's sides, carried on row by row as the map draws them, under the north's plateau): a point of the
+ * field on the edge of squares carried out with --no-corner (VoxelEdgeFill.noCorner) stands as they do there, so the land past the
+ * map's corner comes down to them - it stood at its own height, an open slot under it five squares long. */
+static bool CarriedPoint(int vx, int vy, float *height, float *south)
+{
+    const int n = VOXEL_RELIEF_SIDE - 1;
+    float h = 0.0f, s = 0.0f;
+    int count = 0;
+
+    for (int k = 0; k < 4; ++k)
+    {
+        const int cx = vx - 1 + (k & 1), cy = vy - 1 + (k >> 1);
+        const int i = ((k >> 1) != 0 ? 0 : n) * VOXEL_RELIEF_SIDE + ((k & 1) != 0 ? 0 : n);
+        int16_t g[VOXEL_RELIEF_SIDE * VOXEL_RELIEF_SIDE], d[VOXEL_RELIEF_SIDE * VOXEL_RELIEF_SIDE];
+        const VoxelMapInstance *ring;
+        VoxelEdgeFill fill;
+
+        if (VoxelWorld_GetInstanceAt(cx, cy) != NULL)
+            return false;   /* (on the map's own edge: that edge, as everywhere) */
+        if ((ring = VoxelWorld_BeltRing(cx, cy)) == NULL || !VoxelRelief_EdgeFillAt(ring, cx, cy, &fill) || !fill.extrude
+         || !fill.noCorner || fill.water || !VoxelRelief_CarriedCell(ring, cx, cy, &fill, g, d))
+            continue;
+        h += VoxelRelief_Base(ring) + g[i] / 16.0f;
+        s += VoxelRelief_Base(ring) + d[i] / 16.0f;
+        ++count;
+    }
+    if (count == 0)
+        return false;
+    *height = h / count;
+    *south = s / count;
+    return true;
+}
+
 static void BeltFieldUncached(int vx, int vy, float *height, float *south)
 {
+    if (CarriedPoint(vx, vy, height, south))
+        return;
     if (UnderwaterBeltPoint(vx, vy, height))
     {
         *south = *height;
@@ -13532,8 +13620,15 @@ bool VoxelMesh_LedgeTree(int x, int y, float *level, float *shift)
         const int mid = VOXEL_RELIEF_SIDE * VOXEL_RELIEF_SIDE / 2;
         int16_t g[VOXEL_RELIEF_SIDE * VOXEL_RELIEF_SIDE], south[VOXEL_RELIEF_SIDE * VOXEL_RELIEF_SIDE];
 
-        if (!VoxelMesh_PlateauTree(x, y) || !VoxelMesh_ExtrudedLattice(x, y, g, south))
+        /* (Project QA Change 14: and south of Mt. Chimney, its terraces carried on, the ash trees scattered there - Brennan 2026-11-26
+         * "scatter some trees in the south section of the mountain" - wherever its land lies level) */
+        const bool ash = VoxelWorld_ChimneySouthTree(x, y) >= 0;
+
+        if ((!ash && !VoxelMesh_PlateauTree(x, y)) || !VoxelMesh_ExtrudedLattice(x, y, g, south))
             return false;
+        for (int k = 0; ash && k < VOXEL_RELIEF_SIDE * VOXEL_RELIEF_SIDE; ++k)
+            if (g[k] != g[mid])
+                return false;
         *level = g[mid] / 16.0f;
         *shift = south[mid] / 16.0f;
         return true;

@@ -103,6 +103,9 @@ typedef struct
     /* edge byte bit 0x20 (Project QA Change 14), with extrude: the record, when its drawing goes by how the cell lies
      * (voxel_relief.c EdgeFillSlope); NULL else */
     const uint8_t *bySlope;
+    /* (edge byte 0x80, Project QA Change 14: only beside the map's own rows or columns; the land past the map's corners comes down to
+     * these squares - voxel_mesh_builder.c CarriedPoint) */
+    bool noCorner;
     /* edge byte bit 0x40 (Project QA Change 14), with both: the land falls a level a cell from the map's edge, down to
      * `floorPx` (pixels over the base; the record's top): the side of an island or a mountain going down into the sea.
      * Past its foot it covers nothing - the next fill of the edge (the sea) does. */

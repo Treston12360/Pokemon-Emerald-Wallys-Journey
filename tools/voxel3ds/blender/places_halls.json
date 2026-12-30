@@ -91,5 +91,11 @@
  {"prop": "palace_hall", "map": "BattleFrontier_BattlePalaceBattleRoom", "at": [[0, 0]], "ground": "FFFF", "floors": {"2,2": "255", "5,2": "255", "8,2": "255", "11,2": "255"}, "drop": [[0, 0, 15, 3], [0, 3, 1, 7], [14, 3, 1, 7]], "note": "the floor is the map's own; palace_pool_relief.py lowers its water"},
 
  {"prop": "shore_sign", "map": "FarawayIsland_Entrance", "at": [[3, 32]], "ground": "71", "note": "Brennan: \"sign needs to be 3D\""},
- {"prop": "pier_square", "map": "FarawayIsland_Entrance", "onto": [[12, 36, 4, 3]], "push": [32, 0, 16], "without": [[13.95, 36.95, 15.05, 38.25, -0.1, 0.2]]}
+ {"prop": "pier_square", "map": "FarawayIsland_Entrance", "onto": [[12, 36, 4, 3]], "push": [32, 0, 16], "without": [[13.95, 36.95, 15.05, 38.25, -0.1, 0.2]]},
+
+ {"prop": "hall_partition", "map": "DewfordTown_Hall", "onto": [[10, 0, 1, 7]], "without": [[9.98, 1.6, 10.02, 7, -0.1, 1.7], [10.98, 1.6, 11.02, 7, -0.1, 1.7]]},
+ {"map": "EverGrandeCity_SidneysRoom", "onto": [[0, 10, 5, 4]], "without": [[0, 13.95, 5, 14.05, -0.1, 2.1]], "hang": [[0, 5, 13.99, 0, 2, 0]], "note": "a strip of floor under the wall's foot"},
+ {"map": "EverGrandeCity_PhoebesRoom", "onto": [[0, 10, 5, 4]], "without": [[0, 13.95, 5, 14.05, -0.1, 2.1]], "hang": [[0, 5, 13.99, 0, 2, 0]]},
+ {"map": "EverGrandeCity_GlaciasRoom", "onto": [[0, 10, 5, 4]], "without": [[0, 13.95, 5, 14.05, -0.1, 2.1]], "hang": [[0, 5, 13.99, 0, 2, 0]]},
+ {"map": "EverGrandeCity_DrakesRoom", "onto": [[0, 10, 5, 4]], "without": [[0, 13.95, 5, 14.05, -0.1, 2.1]], "hang": [[0, 5, 13.99, 0, 2, 0]]}
 ]
