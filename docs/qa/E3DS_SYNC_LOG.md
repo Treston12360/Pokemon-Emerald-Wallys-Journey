@@ -43,6 +43,18 @@ Cause found the same day, on our side (their 20 commits touch no file of the 3D 
 - their commits: 20 (0 touch the 3D generator)
 - changed upstream, offered to Brennan (ours | theirs; nothing in the game changed): none
 
+## 2026-12-30 - first two tries stopped; our patch ported (nothing in the game changed)
+- 1st try: STOPPED, our generator patch no longer applied (exit 2). The one conflict: their submarine (b21d184) and our
+  Battle Frontier flowerbeds (Change 13) were both added at the end of voxel_building_specs.py. Both kept, theirs
+  first. (Also: the sync's clone is --filter=blob:none, so `git apply --3way` lacked the patch's base blobs and fell
+  back to a plain apply; fetching them with `git cat-file -p BLOB` let the 3-way merge run.)
+- 2nd try: STOPPED (exit 3), not a failed check: the generator crashed (StopIteration in LayoutArt) on their new
+  spec for LAYOUT_ABANDONED_SHIP_FLOODED_HOLD, a map of their own (their pokeemerald patch 0099, the Old Sea Map)
+  that our game does not have. Fixed in our patch: at the end of voxel_building_specs.py, specs whose layout is not
+  in our layouts.json are left out (_WJ_DROPPED: only abandoned_ship_flooded_hold). No check loosened.
+- 3rd try: every model passed --verify (exit 0); the 19 maps below are offered. The "ours" pictures are drawn from
+  3410f9312f with the patch as it was before this port (the ported one no longer applies there).
+
 ## 2026-12-30 - Emerald 3DS 3410f9312f..8d93486520
 - their commits: 56 (17 touch the 3D generator)
 - changed upstream, offered to Brennan (ours | theirs; nothing in the game changed): 51 LAYOUT_UNDERWATER_ROUTE126, 109 LAYOUT_SOOTOPOLIS_CITY_GYM_1F, 110 LAYOUT_SOOTOPOLIS_CITY_GYM_B1F, 127 LAYOUT_METEOR_FALLS_B1F_1R, 146 LAYOUT_UNDERWATER_SEAFLOOR_CAVERN, 162 LAYOUT_CAVE_OF_ORIGIN_B1F, 166 LAYOUT_SHOAL_CAVE_LOW_TIDE_STAIRS_ROOM, 167 LAYOUT_SHOAL_CAVE_LOW_TIDE_LOWER_ROOM, 285 LAYOUT_VICTORY_ROAD_B1F, 286 LAYOUT_VICTORY_ROAD_B2F, 312 LAYOUT_CAVE_OF_ORIGIN_UNUSED_B4F_LAVA, 321 LAYOUT_SKY_PILLAR_OUTSIDE, 328 LAYOUT_SHOAL_CAVE_LOW_TIDE_ICE_ROOM, 331 LAYOUT_SKY_PILLAR_TOP, 400 LAYOUT_ARTISAN_CAVE_B1F, 425 LAYOUT_NAVEL_ROCK_LADDER_ROOM1, 427 LAYOUT_NAVEL_ROCK_B1F, 428 LAYOUT_NAVEL_ROCK_FORK, 438 LAYOUT_SKY_PILLAR_TOP_CLEAN
@@ -66,3 +78,11 @@ c0e6c58 Voxel: the Sky Pillar's top, its rubble and its first-visit twin
 27e604f voxel_engine_view: the belt past the map's edges (--belt)
 b21d184 Model Team Aqua's submarine; stand the Flooded Hold's wall
 ```
+
+Review page for Brennan: "Project QA - Change 15 - Emerald 3DS models" (https://claude.ai/artifact/U1bGU3zRhgANYutGRjnxaP;
+named 15 because "Change 14" is already his request of 2026-12-29). Picks go in its db collection "picks".
+Notes on the offer: layouts 162, 166, 167, 285, 286, 312, 321, 328, 400: the game's buildings.bin records already
+differed from the generator's last-synced output before this run (unchanged since at least 2026-12-16; cause not
+found), so the "ours" picture is not exactly the game, and "--apply" replaces the game's models there. 51, 127, 146,
+331, 425, 427, 428, 438: the game has no models there yet. 321, 400, 428: ours and theirs draw pixel for pixel the
+same in the --town view.

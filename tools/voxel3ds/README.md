@@ -64,6 +64,14 @@ draws the same cells; a chair's seat ends at row 13 as in `ship_chairs`; a block
 The game's own Rustboro House 1/2, hidden floor rooms and Frontier flowerbeds were NOT respliced: pc_data still has the
 2026-12-15/16 versions, which differ slightly from what the patch now builds. Resplicing them is Brennan's choice.
 
+**Their own new maps (2026-12-30).** Emerald 3DS adds maps of its own through its pokeemerald patches (0099: the
+Old Sea Map's Flooded Hold, Engine Room, Engine Room Upper). Our game does not have them, and the generator reads our
+maps, so our patch drops every spec whose layout is not in our layouts.json (end of voxel_building_specs.py,
+`_WJ_DROPPED`); before that the generator crashed (StopIteration in LayoutArt, logged as exit 3). If Brennan wants
+those maps, that is a new feature (maps, scripts, warps), not a sync.
+The sync's clone is `--filter=blob:none`: when the patch does not apply, run `git cat-file -p BLOB` in
+~/e3ds-sync/emerald-3ds for each `index BLOB..` line of the patch so `git apply --3way` can merge, before porting by hand.
+
 ## Setup (what session 019khs4X used)
 1. Clone emerald-3ds; copy this repo's `data/ graphics/ include/ src/ tools/` next to its
    `3ds_port/` (so the scripts read OUR maps).
