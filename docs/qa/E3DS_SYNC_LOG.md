@@ -97,3 +97,11 @@ gen_voxel_relief.py, voxel_terraces.py). The page's "Ours (in the game now)" lab
 "Before/After: their generator" with a correction note, and picks put on hold. Rendering our pc_data/voxel with
 their voxel_engine_view.py does not give the game either (walls missing as magenta: our files and renderer have
 moved on from theirs). A true comparison needs the game itself run both ways (tools/qa/run3d.sh, QA_VOXEL).
+
+## 2026-12-31 - Emerald 3DS 8d93486520..41f03dbebe
+- their commits: 2 (1 touch the 3D generator)
+- changed upstream, offered to Brennan (ours | theirs; nothing in the game changed): none
+
+```
+57b7176 Sync from private development (2026-12-30)
+```
