@@ -105,3 +105,20 @@ moved on from theirs). A true comparison needs the game itself run both ways (to
 ```
 57b7176 Sync from private development (2026-12-30)
 ```
+
+## 2027-01-01 - Emerald 3DS 41f03dbebe..73cd0388a9
+- their commits: 80 (10 touch the 3D generator)
+- changed upstream, offered to Brennan (ours | theirs; nothing in the game changed): none
+
+```
+6be9d6c Sync from private development (2027-01-01)
+e4a3040 Sync from private development (2027-01-01)
+b534c98 Sync from private development (2026-12-31)
+716e067 Merge pull request #372 from mkrieger95/chore/ci-refinements
+aee1b42 Clarify interpretation of CI profiling across shared runners
+20d5ae1 Optimize room spec expansion and furniture matching
+a128159 Parallelize independent voxel model and terrain assembly
+8b17afd Clarify interpretation of overlapping CI profiler timings
+f946e97 Optimize deterministic voxel model preparation and terrain scans
+e976d8a Expose detailed CI profiles and reuse voxel proof masks
+```

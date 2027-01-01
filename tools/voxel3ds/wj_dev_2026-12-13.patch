@@ -54,10 +54,10 @@ index 8a56a66..8ae047f 100644
          for y in range(8):
              for x in range(8):
 diff --git a/3ds_port/scripts/gen_voxel_buildings.py b/3ds_port/scripts/gen_voxel_buildings.py
-index 018a398..0654b53 100644
+index 8501d68..87d52bd 100644
 --- a/3ds_port/scripts/gen_voxel_buildings.py
 +++ b/3ds_port/scripts/gen_voxel_buildings.py
-@@ -68,6 +68,9 @@ def component_specs(spec, layouts):
+@@ -70,6 +70,9 @@ def component_specs(spec, layouts):
      for entry in layouts_json:
          if "blockdata_filepath" not in entry or entry.get("id") in comp.get("skip", ()):
              continue
@@ -67,7 +67,7 @@ index 018a398..0654b53 100644
          if ("primary" in comp and entry.get("primary_tileset") != comp["primary"]) or                 ("secondary" in comp and entry.get("secondary_tileset") != comp["secondary"]):
              continue
          # and the metatiles of the secondary tileset that draw the same object
-@@ -959,7 +962,10 @@ def reuse_everywhere():
+@@ -1003,7 +1006,10 @@ def reuse_everywhere():
                  or {"0", "NULL"} & {entry.get("primary_tileset"), entry.get("secondary_tileset")}
                  or not os.path.exists(os.path.join(vb.ROOT, entry["blockdata_filepath"]))):
              continue
@@ -79,28 +79,28 @@ index 018a398..0654b53 100644
  
  
  # Where the diagnostic images go (a room's claims): main sets it when it
-@@ -3113,11 +3119,15 @@ def build_models(only=None, *, jobs=1):
-         if "art" in spec:
-             art = spec["art"]  # composed by its expander (a room's piece)
-         else:
--            art = layout.building_art(x, y, w, h, layout.ground_tiles(spec["ground"]), cells=owned,
--                                      ground_px=layout.ground_pixels(spec["ground"])
--                                      if owned or spec.get("ground_px") else None,
--                                      upper=spec.get("relief", {}).get("upper", False),
--                                      swap=spec.get("relief", {}).get("clean"))
-+            try:
-+                art = layout.building_art(x, y, w, h, layout.ground_tiles(spec["ground"]), cells=owned,
-+                                          ground_px=layout.ground_pixels(spec["ground"])
-+                                          if owned or spec.get("ground_px") else None,
-+                                          upper=spec.get("relief", {}).get("upper", False),
-+                                          swap=spec.get("relief", {}).get("clean"))
-+            except IndexError as e:   # WJ: a layout their reader cannot compose (a FireRed/RS map)
-+                print("WJTEST skipped spec %s: %s" % (spec["name"], type(e).__name__))
-+                continue
-             relief = spec.get("relief", {})
-             if relief.get("close") or relief.get("under"):
-                 drawn = layout.building_art(x, y, w, h, layout.ground_tiles(spec["ground"]),
-@@ -3428,9 +3438,9 @@ def water_metatiles(primary, secondary):
+@@ -3165,11 +3171,15 @@ def _build_model_spec(spec, layouts):
+     if "art" in spec:
+         art = spec["art"]  # composed by its expander (a room's piece)
+     else:
+-        art = layout.building_art(x, y, w, h, layout.ground_tiles(spec["ground"]), cells=owned,
+-                                  ground_px=layout.ground_pixels(spec["ground"])
+-                                  if owned or spec.get("ground_px") else None,
+-                                  upper=spec.get("relief", {}).get("upper", False),
+-                                  swap=spec.get("relief", {}).get("clean"))
++        try:
++            art = layout.building_art(x, y, w, h, layout.ground_tiles(spec["ground"]), cells=owned,
++                                      ground_px=layout.ground_pixels(spec["ground"])
++                                      if owned or spec.get("ground_px") else None,
++                                      upper=spec.get("relief", {}).get("upper", False),
++                                      swap=spec.get("relief", {}).get("clean"))
++        except IndexError as e:   # WJ: a layout their reader cannot compose (a FireRed/RS map)
++            print("WJTEST skipped spec %s: %s" % (spec["name"], type(e).__name__))
++            return models
+         relief = spec.get("relief", {})
+         if relief.get("close") or relief.get("under"):
+             drawn = layout.building_art(x, y, w, h, layout.ground_tiles(spec["ground"]),
+@@ -3601,9 +3611,9 @@ def water_metatiles(primary, secondary):
          out = set()
          for which, ts in enumerate((primary, secondary)):
              if ts in vc.ATTRIBUTES:
@@ -112,7 +112,7 @@ index 018a398..0654b53 100644
          _WATER[(primary, secondary)] = out
      return _WATER[(primary, secondary)]
  
-@@ -4762,7 +4772,10 @@ def export(models, path, *, placement_cache=None):
+@@ -4935,7 +4945,10 @@ def export(models, path, *, placement_cache=None):
          images = list(art_img.items())
          images += [(("p", key), img) for key, img in patches.items()]
          (tw, rows), spots = pack_atlas(images)
@@ -124,7 +124,7 @@ index 018a398..0654b53 100644
              big = sorted(images, key=lambda kv: -kv[1].size[0] * kv[1].size[1])[:12]
              print("  page of %s: %d texels in %d images; largest: %s" % (
                  recs[0][6], sum(i.size[0] * i.size[1] for _, i in images), len(images),
-@@ -4928,7 +4941,7 @@ def ground_variants(models, layouts_json):
+@@ -5101,7 +5114,7 @@ def ground_variants(models, layouts_json):
                  if not (0 <= x < e["width"] and 0 <= y < e["height"]):
                      continue    # across a seam: the map next door draws it
                  mt = blocks_of[lid][y * e["width"] + x] & 0x3FF
