@@ -122,3 +122,11 @@ a128159 Parallelize independent voxel model and terrain assembly
 f946e97 Optimize deterministic voxel model preparation and terrain scans
 e976d8a Expose detailed CI profiles and reuse voxel proof masks
 ```
+Note on this run (scheduled task, 2027-01-01): the first try stopped (exit 2): their commits a128159/20d5ae1 moved
+the body of build_models' per-spec loop into a new function `_build_model_spec(spec, layouts)`, so our patch's
+hunk (the try/except IndexError around `layout.building_art` that skips FireRed/RS layouts their reader can't
+compose) no longer matched. Ported by hand: the same try/except now sits in `_build_model_spec`, with `return models`
+(the empty list) in place of the loop's `continue`. The merge base blob 018a398 had to be fetched first
+(`git cat-file -p 018a3983905f46300299d2c9ec1463e0aa55317b` in ~/e3ds-sync/emerald-3ds) for `git apply --3way`.
+The rerun then built every model with `--verify` and passed; nothing changed in the game and nothing was offered.
+The committed wj_dev_2026-12-13.patch is the ported one. Change 15's offer (19 layouts) is unchanged: no picks yet.
