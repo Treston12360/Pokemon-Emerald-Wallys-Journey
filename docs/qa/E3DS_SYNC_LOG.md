@@ -141,3 +141,16 @@ f2ccbf0 Sync from private development (2027-01-02)
 a2f090c Sync from private development (2027-01-02)
 a024a88 Sync from private development (2027-01-02)
 ```
+Note on this run (scheduled task, 2027-01-02): the first two tries stopped, nothing in the game changed.
+- 1st try: STOPPED, our patch no longer applied (exit 2). The one conflict: their PLAIN_WALLS/plain_walls() (f2ccbf0)
+  and our Frontier flowerbeds + _WJ_DROPPED were both added at the end of voxel_building_specs.py. Both kept, theirs
+  first (base blobs fetched with `git cat-file -p` first so `git apply --3way` could merge).
+- 2nd try: STOPPED, a model failed its check (exit 3): "ss_tidal_rooms: piece chair_21_5_seat claims no pixel".
+  Emerald 3DS now models the S.S. Tidal cabins' chairs itself (ss_tidal_rooms' side_seats, SS_TIDAL_CHAIRS_W/E), on
+  the same cells as our SHIP_CHAIRS for LAYOUT_SS_TIDAL_ROOMS (Change 9 part 7), so our pieces were left with no
+  pixel. Fixed in our patch: ship_chairs() returns nothing for LAYOUT_SS_TIDAL_ROOMS when SS_TIDAL_CHAIRS_W exists
+  (their chairs stand there; at older heads ours are still built). The Abandoned Ship rooms keep ours. No check loosened.
+- 3rd try: every model passed --verify (exit 0); the 237 maps above are offered (Project QA - Change 16). The run drew
+  only 8 "theirs" pictures (the script's cap) and no "ours": it used the already-ported patch at 73cd0388, where it does
+  not apply. The 8 "ours" were drawn afterwards from 73cd0388 with the patch as of 1aff34f47.
+- Layout 110 (Sootopolis Gym B1F) has no models upstream any more; it is still listed as offered from Change 15.
