@@ -155,6 +155,7 @@ void VoxelWorld_SnapshotTake(VoxelWorldState *snap);
 void VoxelWorld_UseSnapshot(VoxelWorldState *snap);
 const VoxelMapInstance *VoxelWorld_BorderArtMap(int worldX, int worldY); /* POL-30 */
 void VoxelWorld_SetBeltPairs(const void *const (*pairs)[2], unsigned count); /* POL-30 */
+bool VoxelWorld_EdgeArtDrawn(const VoxelMapInstance *m);
 bool VoxelWorld_BeltOld(void); /* POL-30: WJPC_BELT_OLD=1 */
 /* True where that metatile is water: it lies flush with the map's own water,
  * not stood up as the belt (VoxelMesh_EmitBorder). */

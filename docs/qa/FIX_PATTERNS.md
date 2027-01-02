@@ -145,3 +145,113 @@ squares round it held; the old cut records of those squares go with it.
 **Loose dark bars, slits and saw teeth past a mountain map's edges** (Mt. Chimney): carry its sides on as the map draws them,
 `add_relief_edge.py ... --extrude --by-slope --no-corner` (level rock, face south, side west, side east) with a flat fill behind; dark
 patches repeating every square are light, not shape (AcrossEdge).
+**A fix that is good in the test and "still not fixed" in the game**: the world stands each map as high as the seams on the way to it ask
+(voxel_world.c: Route 115 at the world's zero from Rustboro, three levels up from the north), so anything laid at the world's zero, or
+looked up a few rows round a point, is right on one way and wrong on the other (the forest past Route 115's east edge: whole trees or cut
+ones; a house with its shadow, or a piece of it). Test every change past an edge at both: `WJPC_TEST_LIFT=0` and `=48` must give the same
+picture (tools/qa/compare_levels.py; the count of the last full run is in tools/qa/README.md).
+**A line along a wood's edge, dark or light** (Littleroot, Route 101): two grounds that meet with their light taken at different points. The
+land past the edge takes it at the very points the map's squares do (EmitEdgeLit), the trees' own ground squares over it too.
+**A strip of ground standing up through a tree's crown** on the seam of two maps: one half leans back, the other stands steep
+(voxel_tree.c, both halves ask both maps now).
+**Dark stars, blots and pieces on the ground beside rocks, in his light only**: the corner's mean face baked into the ground next to it. The
+Gamma light works faces out by itself, so only cast shadows are baked there (voxel_lighting.c PieceFaces).
+**Dark patches on the water by a bridge, a band with a hard edge that reads as raised water**: the deck's shadow in pieces. Decks throw none
+(DeckShadows). `WJPC_LIGHT_TRACE=X,Z` says what stops the sun for a point.
+A dark band the map itself draws on the water south of a bridge stands apart from the lifted deck. Dark ground under the deck closes the gap from the south, but
+shows as a dark strip north of the bridge to someone who stands there: draw the band as the plain river (kArtSwap, Route 119).
+**An upright dark square in a slope of rock** (Route 112): the drawing jumps two or three levels between two squares. Let the squares beside
+it come down as slopes (`set_relief_cell.py`), not a wall.
+**Stripes, dashes, saw teeth or a "weird line" that are there one time and gone the next, or crawl as the camera moves**: two faces in one plane,
+the graphics card takes either, pixel by pixel. `tools/qa/flicker.py` on two runs at different levels names both faces and the square. Which ones
+there were: a back wall in the plane of its own front (EmitNorthFace, a ridge without thickness: Mt. Pyre's summit), a map's edge wall and the
+land's own wall past it (EdgeOverBelt), the end of a slope or a flight lying on the next square's ground (LevelPieceOff), two fills under one rim
+(half a pixel each: now 1/2 and 5/8). Move one a tenth to a quarter of a pixel, the one that belongs behind; never both.
+**Dark strips and holes on the left side of every boulder**: a face that reads its picture exactly between two columns (`edge_columns.py`).
+**A grey block or a line beside a flag, a card with bits of something else on it**: its picture reaches into the next one on the page (`crop_card.py`).
+**A black triangle in an inside corner over a drop** (the Frontier's quay): every wall here leans as many rows north as it is high; beside a back
+that stands upright its foot stops short of the corner (NorthFaceCorners).
+**A height that changes with the way you came though nothing lies at zero**: a rule with a fixed number of levels in it ("higher than 3") has to count
+from the ground there (BeltBase), not from the world's zero.
+**An edge that is right in every test picture and wrong when he walks there** (Route 116 above Verdanturf's cave: a pale band with a wall in it):
+a map was built once and kept, so its edge stayed as it was laid before the next map came into reach. A test that warps to one place never
+sees it. A map is built again when the maps beside it change (voxel_gl.c BesideSignature; WJPC_EDGES_KEPT=1 old). Test every change at an
+edge in two orders of stops as well as at two levels (tools/qa/README.md, "two orders").
+**A dark post or thin wedge standing in a wood at a map's edge** (Route 112 seen from Route 113; two in the Safari Zone's ground): the edge's wall went
+up to the level worked out for the wood's square, which near a high mountain is the mountain's. It goes to the wood's floor where that is laid
+(EmitSeamSkirt topH; WJPC_EDGE_WALL_SQUARE_LEVEL=1 old).
+**Something he had called good has changed again** (trees back on Route 115's north, "the tree should not be there"): a new rule took a branch before the old
+one was asked. After every round compare the stops of his last review with their old pictures, also those he had not marked.
+**Loose dark blots on level ground or water beside a rock** (Route 120's pond, Mossdeep's shore): the tips of the shadows of trees and houses whose other
+half the rock hides. The land throws no shadow and its slopes show none, so what stands behind it, or half a level and more over the point,
+throws none past it either (voxel_lighting.c LandHidesShadows; WJPC_SHADOWS_THROUGH_LAND=1 old).
+**Dark splinters of sea or grass beside a rock's back corner**: a square laid with heights but without a cut record: the ground in its drawing goes up the
+slope with the rock. Give it the record its twin has elsewhere (`list_relief_cuts.py`, `set_relief_cut.py`).
+**A floor laid over a line shows as a patch, its pattern a pixel off**: take the line's own strip out of the model instead (`drop_model_tris.py`,
+`clear_texels.py`); in rooms the map's floor lies right under every model.
+**A dark polygon on a post or a wall's end**: two pieces in one plane (`same_plane.py`).
+**One square of a rock's step black among lit ones** (Route 111's north): an upright wall that runs aslant had its light worked out as if seen from
+behind, by a rounding error (voxel_lighting.c LightFace; WJPC_UPRIGHT_FLIP=1 old).
+**A straight lane of grass to the horizon through a wood past a map's north edge**: `carry_edge.py` carries each column on by itself. Lay the wood in one
+piece, half a tree off the map's own row, and leave the odd square beside a rock or a fence (Route 121).
+**Slivers of grass in the corner of a ledge** (Route 120): the ground run on behind a ledge went past the place where the square's own ground comes down
+to it, and a strip was laid for a step that is only a point (voxel_mesh_builder.c EmitReliefStitch; WJPC_STITCH_PAST_SLOPE=1 old).
+**A brown corner on a lawn over a terrace** (Ever Grande): the ground run on under a cut square was the one of a neighbour a level higher or lower. Not a
+neighbour whose foot lies a level over this one (WJPC_RUNON_TERRACE=1 old).
+**A dark triangle beside a rock's cut corner**: the wall at the side of a face was also laid where the cut leaves no rock on that side
+(NorthFaceCorners; WJPC_NCORNER_CUT=1 old).
+**A pale sliver between a rock and a flight of stairs that looks like a gap** (Route 114): the flight's side wears the rock next to it, there a corner
+with a light rim. Give it a piece of rock without a rim (EmitFlightSides).
+**A test picture without something the game does draw** (the see-through, a room after a fade): the picture was taken too early, not the game at
+fault. Look at it in motion before changing the game (WJPC_SEE_SETTLE=1, `wait 60` after a warp).
+**A dark upright square with a tip of grass at a hill's back corner** (Route 117): the corner square ends a level over the ground because a tree stands beside
+it. Let its slope run down to the ground (`set_relief_cell.py`), also a slope twice as steep as the others.
+**Plants or loose things that lie elsewhere on the next visit** (the sea floor): scattered by the world's squares, which start anew where you come in. By the
+map's own squares (`x - inst->originX`).
+**Blots of grass or rock on the foot of a building's side wall, other blots at the next step** (Lilycove's department store): the ground's own upright side
+stands in the wall's plane. All models are drawn a hair nearer now (voxel_gl.c, glPolygonOffset; WJPC_MODELS_NO_OFFSET=1 old), so between a model and
+the ground the model always wins. Two pieces of the ground, or two of one model, still have to be parted by hand (`flicker.py`).
+**A wood whose leaves shimmer along the lines between its crowns as you walk**: the crowns reach over their neighbours in one plane. Each is turned a hair
+now, so that the right one lies over the left one (EmitCrownCard; WJPC_CROWNS_IN_PLANE=1 old). Same for any row of cards that overlap.
+**Dark bars across a cliff's face in a map's first row** (Route 127): the wall down to the lower map north of it, in the face's own plane. Not laid where the
+square's own face falls a level there (EmitSeamSkirt).
+**Something that is only wrong when you come from the next map** (a dark strip across Route 119's river, coming up from Route 118): a map is laid while you
+are still far away, and the land past its edges is not known as it will be: a neighbour not there yet, or its tiles not at hand (a wood
+for a river's end). Both are in BesideSignature (voxel_gl.c): what a map's edge depends on belongs there, then it is laid again when that changes.
+To find such places: shoot a place once coming from the map beside it and once from far away.
+**A shard of floor or a dark triangle beside stairs, where two cliff faces meet** (Meteor Falls 1F): the square of the corner is one leaning plane. A corner
+that lies in is the higher of its two faces at every point (`max`), one that stands out the lower (`min`): change14_corners.py has both as functions.
+**Blocks of darker grass behind a ledge** (Route 120): the ledge's top goes up and down by 2 px from point to point, and a slope up to it faces away from the
+sun. Its top level, its back upright (the north or west edge at the top's height): nothing of it is seen from the south.
+**A black slit or triangle in the foot of a wall inside a cave, by a ledge seen from behind** (the way out of Meteor Falls): the ground beside the wall steps up,
+and the two squares' walls end each at its own ground. EmitLedgeSide closes it (WJPC_LEDGE_SIDE_DUMP=1 lists them). Test all caves at once with F7 on (what
+is not drawn is magenta) and count magenta that the scene encloses.
+**One tree with a flat top before a rock wall past the edge** (Route 117): even upright its crown ran into the wall. It stands half a square forward
+(voxel_tree.c, WJPC_BELT_TREE_FORWARD_OFF=1 old). `whatis.py` names the trees past the edges too, with WJPC_DUMP_BELT_TREES=trees.bin.
+**One flat picture of a tree on the rock past an edge** (north of Route 117): the square carried on from the map's edge wore the edge's raw tile, and the 2D
+game paints a tree's crown over that rock. It is drawn as the map draws its own such squares now (CarriedArt; WJPC_CARRIED_CROWNS=1 old). A run
+over all outdoor places with WJPC_BELT_TILES=1 names every tile used past the edges; look at them on one sheet.
+**A thin dark line on the grass along a ledge** (Route 120, Route 118): the low upright side of the ledge's lip, lit as a wall. In the light of the grass above and
+below it now (LedgeLipSide; WJPC_LEDGE_LIP_DARK=1 old).
+**A striped red-brown band in steps along an edge of the olive plateau** (Route 115): two faults at once. Route 114's plateau carried on to the south lay over the mountain
+that Route 115 carries on to the east by itself (EmitR115East): no carried squares there now. And the upright side of a carried square wore the wall its map's cut
+records name most often - for Route 114 its log bridge's planks. Fallarbor's olive rock is walled in 0x264, its orange rock in 0x269 now (EmitExtrudedSides).
+**A block of shadow in front of a door, or a hole in a house's shadow, on a map that lies high** (Lavaridge's gym; the houses of Mossdeep, Route 112's woods): the sun's
+march asked "is there a house or a tree three rows on?" and guessed the row from the height it stood at. It now knows which squares' trees and houses are really
+drawn across a row (`Drawn`, voxel_lighting.c; WJPC_LIGHT_GUESS_ROWS=1 old). Many shadows on raised maps moved with it: they fall beside what casts them now.
+**A map that was in steps is flat again** (Sky Pillar's mended top): a tool that adds a map's first heights must raise the file's count of maps, or the next tool
+cuts the last map off (cave_levels.py did not). After every edit of relief.bin compare the number of maps, not only the squares you meant.
+**A drawing on the floor that goes with a wall taken away** (the Battle Tower's mat and emblem): in the 2D art the first row of the floor hangs on the wall's foot.
+glb_to_game.py's "patch" lays such squares whole.
+**A piece of grass in the middle of a wall behind a signpost** (Ever Grande): a wall's front was read from the picture by its greys, and the sign has them too.
+gen_hedges.py takes a front only on hedge squares.
+**A strip of rock out over the water behind a building on a rim** (the Battle Palace, Mossdeep's houses from Route 125): two faults. Beside a cut corner the skirt went
+down to the corner's foot although the rock reaches the building's square at its full height (WJPC_SKIRT_CORNER_FOOT=1 old). And the building's own back leaned
+as many rows north as it is high; now it stands upright like any back (WJPC_MODEL_BACK_LEANS=1 old).
+**A paved platform in steps behind a big building** (the Battle Factory): the 2D roof reaches three rows over the sea, and the quay was laid under all of the drawing.
+The quay ends where the walls beside it end; the squares behind are sea in height (relief.bin) and in drawing (AreaArt).
+**Trees still lying on the ground** ("There are still 2D trees on the ground"): three kinds. A trunk's square the tree code does not know (Route 110 beside the Cycling
+Road, the four at the Battle Palace's gate): add it in SmallTrunkGround. A crown's upper rows drawn over a rim or the sea, seen from the next map (Mossdeep's
+big tree) or over a ledge's end (Route 112): kArtSwap. And a rim's cut record that names a tree's, a grave's or a lamp's square as the ground behind it, thin bright
+flecks along the rim (Route 114, 105 records in all): set_relief_cut_ground.py. To find them all: `tools/qa/flat_trees.py`, and all outdoor stops once with
+WJPC_3D_SKIP=14 (no trees, no buildings, no land past the edges) looked at on sheets.

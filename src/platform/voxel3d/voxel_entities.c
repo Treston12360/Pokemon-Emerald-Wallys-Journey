@@ -2253,6 +2253,23 @@ static void EmitDoor(VoxelBuilder *builder, const VoxelDoor *door)
 #define VOXEL_CAST_SHADOW_LIFT 0.03f    /* over decals (0.02) */
 #define VOXEL_CAST_SHADOW_LIT 0.70f     /* sample at or below: no sun */
 
+/* The ground a shadow's corner (x, z) lies on, for someone whose feet stand at (cx, cz). Past the last map's edge it is
+ * the land at the feet's own map's level: read there as no map's, it was the world's zero, and the ferry's shadow at the
+ * Frontier's pier came out half as long where the map stands higher (Project QA - Change 14, the test at two levels). */
+static void ShadowGround(float x, float z, float cx, float cz, float *y, float *south)
+{
+    const VoxelMapInstance *feet;
+
+    if (VoxelWorld_GetInstanceAt((int)floorf(x), (int)floorf(z)) == NULL
+     && (feet = VoxelWorld_GetInstanceAt((int)floorf(cx), (int)floorf(cz))) != NULL)
+    {
+        *y = *south = VoxelRelief_Base(feet);
+        return;
+    }
+    *y = VoxelRelief_LiftAt(x, z);
+    *south = VoxelRelief_ShiftAt(x, z);
+}
+
 static void EmitCastShadow(VoxelBuilder *shadows, const VoxelSpriteSlot *slot, unsigned index,
                            float worldX, float worldZ, float rightX, float rightZ, float stretch,
                            float light, float lift, float deck)
@@ -2280,13 +2297,16 @@ static void EmitCastShadow(VoxelBuilder *shadows, const VoxelSpriteSlot *slot, u
      * the shadow's far end is not the ground under the feet. */
     /* On a deck, on the deck: as high, and as far south (the 45-degree
      * rule, as the walker). */
-    float ya = VoxelRelief_LiftAt(ax, az) + VOXEL_CAST_SHADOW_LIFT + deck;
-    float yb = VoxelRelief_LiftAt(bx, bz) + VOXEL_CAST_SHADOW_LIFT + deck;
-    float yc = VoxelRelief_LiftAt(bx + sx, bz + sz) + VOXEL_CAST_SHADOW_LIFT + deck;
-    float yd = VoxelRelief_LiftAt(ax + sx, az + sz) + VOXEL_CAST_SHADOW_LIFT + deck;
-    float za = VoxelRelief_ShiftAt(ax, az) + deck, zb = VoxelRelief_ShiftAt(bx, bz) + deck;
-    float zc = VoxelRelief_ShiftAt(bx + sx, bz + sz) + deck;
-    float zd = VoxelRelief_ShiftAt(ax + sx, az + sz) + deck;
+    float ya, yb, yc, yd, za, zb, zc, zd;
+
+    ShadowGround(ax, az, cx, cz, &ya, &za);
+    ShadowGround(bx, bz, cx, cz, &yb, &zb);
+    ShadowGround(bx + sx, bz + sz, cx, cz, &yc, &zc);
+    ShadowGround(ax + sx, az + sz, cx, cz, &yd, &zd);
+    ya += VOXEL_CAST_SHADOW_LIFT + deck, za += deck;
+    yb += VOXEL_CAST_SHADOW_LIFT + deck, zb += deck;
+    yc += VOXEL_CAST_SHADOW_LIFT + deck, zc += deck;
+    yd += VOXEL_CAST_SHADOW_LIFT + deck, zd += deck;
     float strength = (light - VOXEL_CAST_SHADOW_LIT) / (1.0f - VOXEL_CAST_SHADOW_LIT);
 
     if (strength <= 0.0f)
@@ -2935,6 +2955,7 @@ static unsigned GatherStandIns(const VoxelCamera *camera, uint16_t *atlas, bool 
             {
                 float cx = worldX + 0.5f, cz = worldZ + 0.5f;
 
+                VoxelLighting_SetFrame(VoxelRelief_Base(VoxelWorld_Instance(0)));
                 card->shade = VoxelLighting_SampleAlone(cx, VoxelRelief_LiftAt(cx, cz) + 0.75f,
                                                         cz + VoxelRelief_ShiftAt(cx, cz));
             }
@@ -3293,6 +3314,7 @@ unsigned VoxelEntities_Emit(VoxelBuilder *builder, uint16_t *atlas, const VoxelC
             {
                 float cx = worldX + 0.5f, cz = worldZ + 0.5f;
 
+                VoxelLighting_SetFrame(VoxelRelief_Base(VoxelWorld_Instance(0)));
                 shade = VoxelLighting_SampleAlone(cx, VoxelRelief_LiftAt(cx, cz) + 0.75f + card->deck,
                                              cz + VoxelRelief_ShiftAt(cx, cz) + card->deck);
             }

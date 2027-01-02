@@ -2340,7 +2340,8 @@ static float SurfacePoint(const ReliefLayout *l, int i, int k)
     return (float)l->surfaceUnit * l->surface[k * l->surfaceW + i];
 }
 
-float VoxelRelief_SurfaceAt(float worldX, float worldZ)
+/* (frame: worldZ is counted from a world standing that many tiles high and south - voxel_lighting.c) */
+float VoxelRelief_SurfaceAt(float worldX, float worldZ, float frame)
 {
     const int n = VOXEL_RELIEF_SIDE - 1;
     int x = FloorI(worldX), z = FloorI(worldZ);
@@ -2353,7 +2354,7 @@ float VoxelRelief_SurfaceAt(float worldX, float worldZ)
         return 0.0f;
     fx = (worldX - inst->originX) * n;
     /* the table is of the drawing on its base: a lift moves it south too */
-    fz = (worldZ - inst->originY) * n - inst->lift / 4.0f;
+    fz = (worldZ + frame - inst->originY) * n - inst->lift / 4.0f;
     i = FloorI(fx);
     k = FloorI(fz);
     fx -= i;
@@ -2363,7 +2364,7 @@ float VoxelRelief_SurfaceAt(float worldX, float worldZ)
            / 16.0f;
 }
 
-float VoxelRelief_SurfaceTop(const VoxelMapInstance *inst, int x, int z, float *bottom)
+float VoxelRelief_SurfaceTop(const VoxelMapInstance *inst, int x, int z, float frame, float *bottom)
 {
     const ReliefLayout *l = LayoutOf(inst);
     const int n = VOXEL_RELIEF_SIDE - 1;
@@ -2375,7 +2376,8 @@ float VoxelRelief_SurfaceTop(const VoxelMapInstance *inst, int x, int z, float *
     x -= inst->originX;
     z -= inst->originY;
     /* (a lift is in 4-pixel steps, one of the table's rows each) */
-    for (int k = z * n - inst->lift / 4; k <= z * n + n - inst->lift / 4; ++k)
+    z = z * n + (int)lroundf(frame * n) - inst->lift / 4;
+    for (int k = z; k <= z + n; ++k)
         for (int i = x * n; i <= x * n + n; ++i)
         {
             float v = SurfacePoint(l, i, k);

@@ -1,68 +1,53 @@
 #!/usr/bin/env python3
-"""usage: flicker.py SHOTS_DIR [--min 20] [--out OUT_DIR]
+"""flicker.py RUNA/shots RUNB/shots [NAME...]: two faces in one place that show in turn (Project QA - Change 14).
 
-Project QA (Brennan 2026-11-30 09:52: "2D blinking trees ... flickering through the ground" - still pictures never
-show flicker). Flicker test for z-fighting and surfaces that swap places as the camera moves.
-
-Input: groups of four pictures NAME_f0..f3.png taken with the test camera (qacam) at offsets A, A+e, A, A+e (e a few
-thousandths of a tile), everything else frozen (qastill 1). A pixel flickers when it changes between A and A+e and
-comes back exactly when the camera comes back (f0 = f2 and f1 = f3, f0 != f1). Things that move with time (falling
-leaves, people walking) do not come back, so they are not counted. Thin one-pixel edge shimmer (a sub-pixel camera
-move shifts every edge a little) is removed with a 2x2 opening; what is left is an AREA that changes: two surfaces at
-the same depth, or a surface poking through another. Each cluster of at least --min such pixels is reported with its
-place in the picture; --out writes a marked copy (magenta) per group.
-"""
-import glob
-import os
-import sys
-
+Shoot the same stops twice with WJPC_TEST_LIFT=0 and =48 (the world three levels higher: nothing may change). Pixels that differ although
+the first face under them lies at the same place in both are two faces of one height fighting for the pixel: stripes, dashes, saw teeth
+that come and go with the way the player came. For a sample of the differing pixels this lists the two nearest faces when
+they lie within 0.03 of a tile of each other: how many pixels, the map's square and metatile, both faces' mesh and corner heights.
+Needs the runs' dump/ and the pictures' .mvp and .mvp.origins, as whatis.py."""
+import collections, glob, os, sys
+import cv2
 import numpy as np
-from PIL import Image
-from scipy import ndimage as nd
-
-
-def load(p):
-    return np.asarray(Image.open(p).convert('RGB')).astype(np.int16)
-
-
-def check(base, minpx, out):
-    f = [load(f'{base}_f{k}.png') for k in range(4)]
-    diff = lambda a, b: np.abs(a - b).sum(2) > 48
-    flick = diff(f[0], f[1]) & ~diff(f[0], f[2]) & ~diff(f[1], f[3])
-    core = nd.binary_opening(flick, np.ones((2, 2)))
-    lab, n = nd.label(nd.binary_dilation(core, np.ones((7, 7))))
-    found = []
-    if n:
-        sizes = nd.sum(core, lab, range(1, n + 1))
-        objs = nd.find_objects(lab)
-        for i, s in enumerate(sizes):
-            if s >= minpx:
-                sl = objs[i]
-                found.append((int(s), sl[1].start, sl[0].start, sl[1].stop, sl[0].stop))
-    found.sort(key=lambda t: -t[0])
-    if out and found:
-        o = (f[0] * 0.55).astype(np.uint8)
-        o[core] = (255, 0, 255)
-        Image.fromarray(o).save(os.path.join(out, os.path.basename(base) + '.flicker.png'))
-    return found
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from whatis import Shot
 
 
 def main():
-    d = sys.argv[1]
-    minpx = int(sys.argv[sys.argv.index('--min') + 1]) if '--min' in sys.argv else 20
-    out = sys.argv[sys.argv.index('--out') + 1] if '--out' in sys.argv else None
-    if out:
-        os.makedirs(out, exist_ok=True)
-    bases = sorted({p[:-7] for p in glob.glob(os.path.join(d, '*_f0.png'))})
-    total = 0
-    for b in bases:
-        if not all(os.path.exists(f'{b}_f{k}.png') for k in range(4)):
+    A, B, names = sys.argv[1], sys.argv[2], sys.argv[3:]
+    names = names or sorted(os.path.basename(f)[:-4] for f in glob.glob(A + '/*.png'))
+    for n in names:
+        a, b = cv2.imread('%s/%s.png' % (A, n)), cv2.imread('%s/%s.png' % (B, n))
+        if a is None or b is None:
             continue
-        found = check(b, minpx, out)
-        total += len(found)
-        print(f'{os.path.basename(b)}: {len(found)} flicker area(s)' +
-              ''.join(f'\n  {s} px at x {x0}-{x1} y {y0}-{y1}' for s, x0, y0, x1, y1 in found[:12]))
-    print(f'total {total}')
+        d = np.abs(a.astype(np.int16) - b.astype(np.int16)).max(2) > 40
+        share = cv2.resize(d.astype(np.float32), (120, 68), interpolation=cv2.INTER_AREA)
+        ys, xs = np.nonzero(d & (cv2.resize(share, (1920, 1088), interpolation=cv2.INTER_NEAREST)[:1080] > 0.03))
+        print('== %s: %d pixels differ' % (n, len(xs)))
+        if not len(xs):
+            continue
+        rng = np.random.default_rng(1)
+        pick = rng.choice(len(xs), min(len(xs), 60), replace=False)
+        s = Shot('%s/%s' % (A, n))
+        c, where = collections.Counter(), {}
+        for k in pick:
+            px, py = int(xs[k]), int(ys[k])
+            h = s.hits(px + .5, py + .5, 3)
+            if len(h) < 2:
+                c['one face only'] += 1
+                where.setdefault('one face only', (px, py))
+                continue
+            gap = float(np.linalg.norm(h[1][4] - h[0][4]))
+            ox, oz = s.origin.get(h[0][1], next(iter(s.origin.values())))
+
+            def face(r):
+                ys2 = sorted(set(round(float(v[1]), 2) for v in r[6]))
+                return '%s/%s y %s uv %.3f,%.3f #%d' % (r[1], r[2], ys2, r[5][0], r[5][1], r[3])
+            key = ('%s | ' % s.where(h[0][4])) + ('TWO IN ONE PLACE' if gap < 0.03 else 'apart %.2f' % gap)
+            c[key] += 1
+            where.setdefault(key, (px, py, face(h[0]), face(h[1])))
+        for key, v in c.most_common(14):
+            print('  %3d  %s  %s' % (v, key, where[key]))
 
 
 if __name__ == '__main__':

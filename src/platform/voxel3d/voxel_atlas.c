@@ -138,6 +138,18 @@ static void SourceSplits(struct AtlasSource *src, const void *primary, const voi
     src->secondaryCount = Voxel_MetatileCount(secondary, NUM_METATILES_TOTAL - src->splitMetatiles);
 }
 
+/* A metatile's eight tile entries, or NULL (test aid: WJPC_FLAT_TREE_DUMP, voxel_mesh_builder.c). */
+const uint16_t *VoxelAtlas_MetatileEntries(const void *primary, const void *secondary, unsigned id)
+{
+    const unsigned split = Voxel_PrimaryMetatiles(primary);
+    const struct Tileset *set = (const struct Tileset *)(id < split ? primary : secondary);
+
+    if (set == NULL || set->metatiles == NULL || id >= NUM_METATILES_TOTAL
+     || (id < split ? id >= Voxel_MetatileCount(primary, split) : id - split >= Voxel_MetatileCount(secondary, NUM_METATILES_TOTAL - split)))
+        return NULL;
+    return (const uint16_t *)set->metatiles + 8 * (id < split ? id : id - split);
+}
+
 static uint16_t LookupColor(const struct AtlasSource *src, unsigned paletteId, unsigned colorIdx)
 {
     const uint16_t *palette = paletteId < src->splitPals

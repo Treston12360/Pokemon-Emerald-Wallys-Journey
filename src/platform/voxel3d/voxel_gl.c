@@ -58,6 +58,7 @@ void Voxel3D_Log(const char *fmt, ...);
     X(GLboolean, glIsEnabled, (GLenum)) \
     X(void, glDepthFunc, (GLenum)) \
     X(void, glDepthMask, (GLboolean)) \
+    X(void, glPolygonOffset, (GLfloat, GLfloat)) \
     X(void, glBlendFunc, (GLenum, GLenum)) \
     X(void, glBlendFuncSeparate, (GLenum, GLenum, GLenum, GLenum)) \
     X(void, glDrawArrays, (GLenum, GLint, GLsizei)) \
@@ -462,7 +463,9 @@ static const char *sFragmentSrc =
     // shade of 0 - seen from above it is a black line along every ledge. A face that slopes no steeper than ~50 degrees
     // is ground, not wall: baked black (turned from the sun), it keeps most of a level floor's light - the ground's
     // own cast shadows (trees, rocks: a shade over 0) stay. WJPC_SLOPE_DARK=1: as before.
-    "    if (slopeLit > 0.5 && n.y < 0.95 && vShade < 0.1) shv = max(shv, 0.8 * smoothstep(0.6, 0.72, n.y));\n"
+    // (Change 14: the whole slope, not its black part alone - between that and the lit ground a dark rim was left, a star
+    // of shadow on Route 114's slope. WJPC_LATTICE_FACES=1: as before)
+    "    if (slopeLit > 0.5 && n.y < 0.95 && (slopeLit > 1.5 || vShade < 0.1)) shv = max(shv, 0.8 * smoothstep(0.6, 0.72, n.y));\n"
     "    vec3 light = sunLight * max(dot(n, sunDir), 0.0) * shv * cl + skyTint * max(skyIrr(n), 0.0);\n"
     // Project QA (Change 9: Ever Grande's west cliff "discolored", Route 128's dark wall, Mauville's "black triangle"):
     // a face turned from the sun had the sky's blue alone - warm rock read near black. It keeps at least wallFloor of
@@ -551,7 +554,7 @@ static void GammaLightUniforms(void)
                       : getenv("WJPC_LAVA_MOLTEN") != NULL ? 0.3f : 0.0f;   /* 12-14 20:36: he did not like it - off) */
         wj_glUniform1f(wj_glGetUniformLocation(sProgram, "lavaGain"), sLavaGain);
         wj_glUniform1f(wj_glGetUniformLocation(sProgram, "lavaUnshaded"), getenv("WJPC_LAVA_SHADOWS") == NULL ? 1.0f : 0.0f);
-        wj_glUniform1f(wj_glGetUniformLocation(sProgram, "slopeLit"), getenv("WJPC_SLOPE_DARK") == NULL ? 1.0f : 0.0f);
+        wj_glUniform1f(wj_glGetUniformLocation(sProgram, "slopeLit"), getenv("WJPC_SLOPE_DARK") != NULL ? 0.0f : getenv("WJPC_LATTICE_FACES") != NULL ? 1.0f : 2.0f);
     }
     wj_glUniform3fv(sUniSh, 9, &sGammaSh[0][0]);
     wj_glUniform1f(sUniSat, 1.25f); /* camera colour saturation */
@@ -1702,6 +1705,7 @@ typedef struct
     int mapGroup, mapNum, originX, originY, lift;
     int mapW, mapH;           // its size, cells
     uint32_t signature, lastUse;
+    uint32_t beside;          // the maps beside it when it was built (BesideSignature)
     const void *primary, *secondary; // the tile sets its atlas must still hold
     Atlas *atlas;
     uint32_t atlasGen;        // the atlas build it was laid on
@@ -1764,7 +1768,7 @@ typedef struct
 {
     bool active;
     int mapGroup, mapNum, originX, originY, lift;
-    uint32_t signature;
+    uint32_t signature, beside;
     Atlas *atlas;
     int nextX, nextY;            // the next chunk, cells into the map
     VoxelVertex *v[3];           // ground, trees, models
@@ -1805,6 +1809,68 @@ static void BuildPush(InstanceBuild *pb, int which, const VoxelVertex *v, unsign
     pb->n[which] += count;
 }
 
+/* Project QA Change 14: a model's side and the ground's own upright side under it in one plane (the west and east wall of Lilycove's
+ * department store, grass in yellow blots on it; a fence's foot along a cliff's edge on Route 121; the Battle Frontier's posts), or a tree's
+ * ground card and the land it lies on (the ash trees south of Mt. Chimney): they showed in turn as you walked. What stands on the
+ * ground is drawn a hair nearer, a few of the depth's own grains, and always wins: trees 8, models 16; 0 ends it.
+ * WJPC_MODELS_NO_OFFSET=1: as before. */
+static void WinOverGround(float grains)
+{
+    static int sOff = -1;
+
+    if (sOff < 0)
+        sOff = getenv("WJPC_MODELS_NO_OFFSET") != NULL;
+    if (sOff)
+        return;
+    if (grains != 0.0f)
+    {
+        wj_glEnable(GL_POLYGON_OFFSET_FILL);
+        wj_glPolygonOffset(0.0f, grains);
+    }
+    else
+        wj_glDisable(GL_POLYGON_OFFSET_FILL);
+}
+
+/* Project QA Change 14: which maps stand beside this one, and where. A map's edges are laid for what lies past them - a wall down to the
+ * land there, or none; the light and the shadows of the next map's trees and houses -, and a map built before the one beside it came
+ * into reach kept the edge it had: walking along Route 116, the mountain's end over Verdanturf's cave was a pale band with a wall
+ * in it, though every picture taken after a warp showed it right. When the maps beside one are others than at its build, it is built
+ * again: on the worker, its old mesh shown meanwhile, and only when no map is missing. WJPC_EDGES_KEPT=1: as before. */
+static uint32_t BesideSignature(const VoxelMapInstance *inst)
+{
+    enum { REACH = 2 };
+    static int sOff = -1;
+    uint32_t sum = 0;
+
+    if (sOff < 0)
+        sOff = getenv("WJPC_EDGES_KEPT") != NULL;
+    if (sOff || inst->indoor)
+        return 0;
+    for (unsigned k = 0; k < VoxelWorld_InstanceCount(); ++k)
+    {
+        const VoxelMapInstance *o = VoxelWorld_Instance(k);
+        uint32_t h;
+
+        if (o == NULL || o == inst || o->layout == NULL || o->indoor || (o->mapGroup == inst->mapGroup && o->mapNum == inst->mapNum)
+         || o->originX > inst->originX + inst->width + REACH || inst->originX > o->originX + o->width + REACH
+         || o->originY > inst->originY + inst->height + REACH || inst->originY > o->originY + o->height + REACH)
+            continue;
+        h = (uint32_t)(o->mapGroup * 257 + o->mapNum + 1) * 2654435761u;
+        h ^= (uint32_t)(o->originX - inst->originX) * 83492791u ^ (uint32_t)(o->originY - inst->originY) * 19349663u
+           ^ (uint32_t)(o->lift - inst->lift) * 73856093u;
+        if (VoxelWorld_EdgeArtDrawn(o))
+            h += 0x5bd1e995u;
+        h ^= h >> 15;
+        h *= 2246822519u;
+        sum += h ^ (h >> 13);
+    }
+    /* (and what lies past its own edges where no map does: a map laid from afar, before its tiles were at hand for the land round it, took
+     * its river's end for a wood - a dark strip across the water, no wall under it. Route 119's north, coming up from Route 118) */
+    if (VoxelWorld_EdgeArtDrawn(inst))
+        sum ^= 0x9e3779b9u;
+    return sum;
+}
+
 static void BuildBegin(InstanceBuild *pb, const VoxelMapInstance *inst, Atlas *atlas, uint32_t sig)
 {
     pb->active = true;
@@ -1814,6 +1880,7 @@ static void BuildBegin(InstanceBuild *pb, const VoxelMapInstance *inst, Atlas *a
     pb->originY = inst->originY;
     pb->lift = inst->lift;
     pb->signature = sig;
+    pb->beside = BesideSignature(inst);
     pb->atlas = atlas;
     pb->atlasGen = atlas->gen;
     pb->map = &atlas->map;
@@ -1876,6 +1943,7 @@ static bool BuildSteps(InstanceBuild *pb, const VoxelMapInstance *inst, Uint64 d
             Voxel3D_Log("[3D] %d:%d base %.2f stretch %.2f from %.2f to %.2f", inst->mapGroup, inst->mapNum, b.base, b.stretchAdd, b.stretchFrom, b.stretchTo);
         b.lighting = !inst->indoor;
         b.lightingRefine = true;
+        VoxelLighting_SetFrame(b.base);
         VoxelMesh_BeginWindow(x0 - 1, y0 - VOXEL_CHUNK_MARGIN_NORTH, x1 + 1, y1 + 1);
         for (int y = y0; y < y1; y++)
             VoxelMesh_EmitGroundRow(&b, inst, x0, x1, y);
@@ -2489,6 +2557,7 @@ static void BuildFinish(InstanceBuild *pb, const VoxelMapInstance *inst, Instanc
     m->mapH = inst->height;
     m->lift = inst->lift;
     m->signature = pb->signature;
+    m->beside = pb->beside;
     m->lastUse = sFrame;
     pb->active = false;
     Voxel3D_Log("[3D] built %d:%d (%dx%d): %u ground, %u tree, %u model vertices, %u big models; %.1f ms over %u frame%s"
@@ -2699,6 +2768,7 @@ static void BeltCache_Build(const VoxelMapInstance *inst0, Atlas *atlas, int x0,
     b.base = VoxelRelief_Base(inst0);
     b.lighting = !inst0->indoor;
     b.lightingRefine = false;
+    VoxelLighting_SetFrame(b.base);
     const int wx0 = x0, wy0 = y0; // (the piece's place in the belt frame)
     x0 += sBeltFrameX;          // (its cells in the current map's)
     y0 += sBeltFrameZ;
@@ -4977,13 +5047,16 @@ world_drawing: // (see-through: drawn once more for the people something covers 
             MeshDraw(&m->terrain[p], m->atlas->tex[p], (float)m->originX, 0, (float)m->originY);
         if (!(skip & 2))
         {
+            WinOverGround(-8.0f);
             if (seeing)
                 SeeDrawRuns(&m->trees, &m->see, SEE_TREE, sTreeTex, m->originX, m->originY);
             else
                 MeshDraw(&m->trees, sTreeTex, (float)m->originX, 0, (float)m->originY);
+            WinOverGround(0.0f);
         }
         if (m->buildingPage >= 0 && !(skip & 4))
         {
+            WinOverGround(-16.0f);
             if (inst0->underground && m->buildingPage < 2048 && !sPageCave[m->buildingPage] && !CavePagesOneGrade())
             {
                 sPageCave[m->buildingPage] = true;
@@ -5069,6 +5142,7 @@ world_drawing: // (see-through: drawn once more for the people something covers 
                 wj_glUniform1f(sUniGlowStrength, 0.0f);
             if (seeing)
                 wj_glUniform1f(sUniSeeN, (float)sSeeWindows);
+            WinOverGround(0.0f);
         }
     }
     if (sBeltAtlas != NULL && !inst0->indoor && !inst0->underground && !(getenv("WJPC_3D_SKIP") && (atoi(getenv("WJPC_3D_SKIP")) & 8))
@@ -5103,10 +5177,12 @@ world_drawing: // (see-through: drawn once more for the people something covers 
                 fclose(bf);
             }
         }
+        WinOverGround(-8.0f);
         if (seeing)
             SeeDrawRuns(&sBeltTrees, &sBeltSee, SEE_TREE, sTreeTex, sBeltShiftX, sBeltShiftZ);
         else
             MeshDraw(&sBeltTrees, sTreeTex, (float)sBeltShiftX, 0, (float)sBeltShiftZ);
+        WinOverGround(0.0f);
     }
     // POL-48: Ninja Boys hidden as a tree, as the 3D small tree (voxel_entities.c noted their cells this frame)
     {
@@ -5913,7 +5989,7 @@ bool Voxel3D_Render(unsigned colorTexture, int w, int h)
                 order[j] = i;
             }
         }
-        int unsettled = 0;
+        int unsettled = 0, edges = -1;      /* edges: the nearest map whose neighbours have changed (BesideSignature) */
         for (unsigned oi = 0; oi < count; oi++)
         {
             unsigned i = order[oi];
@@ -5927,6 +6003,12 @@ bool Voxel3D_Render(unsigned colorTexture, int w, int h)
                       || m->atlasGen != atlas->gen || atlas->grow; // (POL-15: laid again once it has grown)
             if (stale && !(i > 0 && inst->indoor))
                 unsettled++;
+            else if (!stale && !(i > 0 && inst->indoor) && m->beside != BesideSignature(inst))
+            {
+                unsettled++;
+                if (edges < 0)
+                    edges = (int)i;
+            }
 
             if (BuildIsFor(&sBackBuild, inst))
             {
@@ -6027,6 +6109,18 @@ bool Voxel3D_Render(unsigned colorTexture, int w, int h)
                 MapLateNote(inst, m);
         }
         gVoxel3DUnsettled = unsettled;
+        if (edges >= 0 && !asked && !workerBusy && !sBackBuild.active)
+        {
+            const VoxelMapInstance *inst = VoxelWorld_Instance((unsigned)edges);
+
+            BuildBegin(&sBackBuild, inst, FindAtlas(inst), VoxelBuildings_LiveSignature(inst));
+            backInst = inst;
+            if (threaded)
+            {
+                WorkerStart((unsigned)edges);
+                workerBusy = true;
+            }
+        }
         if (backInst == NULL)
             sBackBuild.active = false; // its map left the view or moved: dropped (the worker's, when it is done)
         else if (threaded ? !workerBusy : BuildSteps(&sBackBuild, backInst, deadline))

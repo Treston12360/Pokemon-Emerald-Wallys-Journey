@@ -1,0 +1,374 @@
+{
+ "intro": {
+  "all": "Every picture you marked in Change 13 is here once (%d on this page), with your red boxes and their numbers on it. Pull the slider: left is the picture you marked, right is the game now. Under it, for every box: what you wrote, what was done, and the box close up, before and now. If it is good, leave it empty. If not, write under it or draw red boxes on the picture.",
+  "part6": "You marked nothing on this page. It shows the see-through feature you asked for, with two questions about it, and places that changed along the way. Notes and red boxes work here too."
+ },
+ "questions": [
+  {
+   "id": "q14_verdanturf",
+   "part": "part1",
+   "title": "Verdanturf: the woods west of the town, 1 or 2",
+   "text": "You asked for both. Which one do you want?",
+   "pics": [
+    {
+     "file": "/home/claude/qa/c9p1/runs/QA14/shots/VerdanturfTown_00.png",
+     "cap": "1 (in the game now): the rock comes down behind the wood, the wood stands level with the town"
+    },
+    {
+     "file": "/home/claude/qa/c9p1/runs/QA14V/shots/VerdanturfTown_00.png",
+     "cap": "2: the wood climbs up the slope"
+    }
+   ],
+   "options": [
+    [
+     "1",
+     "level with the town (stays as it is)"
+    ],
+    [
+     "2",
+     "up the slope"
+    ]
+   ]
+  },
+  {
+   "id": "q14_tower",
+   "part": "part3",
+   "title": "Battle Tower: folded or straight front",
+   "text": "The picture was black last time by my mistake. Which front do you want?",
+   "pics": [
+    {
+     "file": "/home/claude/qa/c9p1/runs/QA14/shots/Tower.png",
+     "cap": "Folded (in the game now): the front bends inwards, as the game's own drawing shows it"
+    },
+    {
+     "file": "/home/claude/qa/c9p1/runs/QA14T/shots/Tower.png",
+     "cap": "Straight: one flat front"
+    }
+   ],
+   "options": [
+    [
+     "Folded",
+     "stays as it is"
+    ],
+    [
+     "Straight",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "q14_planters",
+   "part": "part3",
+   "title": "Battle Frontier: the height of the flower planters",
+   "text": "The picture was black last time by my mistake. Is the height right?",
+   "pics": [
+    {
+     "file": "/home/claude/qa/c9p1/runs/QA14/shots/Planters.png",
+     "cap": "Now: a 3D box, 6 pixels tall"
+    }
+   ],
+   "options": [
+    [
+     "Right as it is",
+     ""
+    ],
+    [
+     "Lower",
+     ""
+    ],
+    [
+     "Higher",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "q14_gamecorner",
+   "part": "part5",
+   "title": "Mauville Game Corner: behind the prize counter",
+   "text": "You wanted to try a and c. Which one stays?",
+   "pics": [
+    {
+     "file": "/home/claude/qa/c9p1/runs/QA14C/shots/MauvilleCity_GameCorner_00.png",
+     "cap": "a (in the game now): a glass prize case"
+    },
+    {
+     "file": "/home/claude/qa/c9p1/runs/QA14G/shots/MauvilleCity_GameCorner_00.png",
+     "cap": "c: the plain wall"
+    }
+   ],
+   "options": [
+    [
+     "a",
+     "the prize case (stays as it is)"
+    ],
+    [
+     "c",
+     "the plain wall"
+    ]
+   ]
+  },
+  {
+   "id": "q14_rooms",
+   "part": "part5",
+   "title": "Rooms that still have flat furniture",
+   "text": "You have not marked these. Should their furniture stand up in 3D too?",
+   "pics": [
+    {
+     "file": "/home/claude/qa/c9p1/runs/QA14/shots/BattleFrontier_RankingHall_00.png",
+     "cap": "Battle Frontier, Ranking Hall"
+    },
+    {
+     "file": "/home/claude/qa/c9p1/runs/QA14/shots/SlateportCity_OceanicMuseum_2F_00.png",
+     "cap": "Slateport, Oceanic Museum upstairs"
+    },
+    {
+     "file": "/home/claude/qa/c9p1/runs/QA14/shots/TrainerHill_1F_00.png",
+     "cap": "Trainer Hill, 1F to 4F"
+    },
+    {
+     "file": "/home/claude/qa/c9p1/runs/QA14/shots/TrainerHill_Roof_00.png",
+     "cap": "Trainer Hill, roof"
+    }
+   ],
+   "options": [
+    [
+     "Yes, all of them",
+     ""
+    ],
+    [
+     "Only some",
+     "write which ones below"
+    ],
+    [
+     "No, leave them flat",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "q14_see_switch",
+   "part": "part6",
+   "title": "See-through: a switch in the Options menu",
+   "text": "Should there be an on/off row for it in the Options menu? It is always on now.",
+   "pics": [
+    {
+     "file": "/home/claude/qa/c9p1/runs/SEN/shots/R116.png",
+     "cap": "Now, on: a tree in front of a person turns see-through (Route 116)"
+    },
+    {
+     "file": "/home/claude/qa/c9p1/runs/SEO/shots/R116.png",
+     "cap": "Off: the same moment without it"
+    }
+   ],
+   "options": [
+    [
+     "Yes, add a row",
+     ""
+    ],
+    [
+     "No, always on",
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "q14_see_items",
+   "part": "part6",
+   "title": "See-through: item balls",
+   "text": "Only people show through now. In this picture an item ball lies behind the tree and you cannot see it. Should item balls show through too, or stay something to find?",
+   "pics": [
+    {
+     "file": "/home/claude/qa/c9p1/runs/BALL/shots/Ball.png",
+     "cap": "Route 102: an item ball lies behind the tree, inside the red ring"
+    }
+   ],
+   "options": [
+    [
+     "Show item balls too",
+     ""
+    ],
+    [
+     "Only people",
+     "item balls stay hidden"
+    ]
+   ]
+  }
+ ],
+ "notes": {
+  "BattleFrontier_BattleArenaCorridor_00": [
+   "My test starts the walk to the door in the wrong place, so you stand over a wall here, as in the last picture. In the game you walk along the floor."
+  ]
+ },
+ "changed_intro": "Left is the build of your last review, right is the game now.",
+ "changed": [
+  {
+   "id": "see_rust",
+   "part": "part6",
+   "title": "See-through: behind a building (Rustboro)",
+   "text": "Left without it, right with it. A house in front of you turns faint, and full again as soon as you step out from behind it.",
+   "before": "/home/claude/qa/c9p1/runs/SEO/shots/RUST.png",
+   "after": "/home/claude/qa/c9p1/runs/SEN/shots/RUST.png"
+  },
+  {
+   "id": "see_lit",
+   "part": "part6",
+   "title": "See-through: behind a roof (Littleroot)",
+   "text": "Left without it, right with it.",
+   "before": "/home/claude/qa/c9p1/runs/SEO/shots/LIT.png",
+   "after": "/home/claude/qa/c9p1/runs/SEN/shots/LIT.png"
+  },
+  {
+   "id": "see_grass",
+   "part": "part6",
+   "title": "See-through: people in long grass (Route 119)",
+   "text": "Left without it, right with it. You and three trainers stand in the grass. Trainers who hide on purpose, like the Ninja Boys, stay hidden.",
+   "before": "/home/claude/qa/c9p1/runs/SEO/shots/R119g.png",
+   "after": "/home/claude/qa/c9p1/runs/SEN/shots/R119g.png"
+  },
+  {
+   "id": "chimney",
+   "part": "part6",
+   "title": "Mt. Chimney past the map's edges",
+   "text": "The mountain and its trees go on all round. There was a dark pattern of rock there, and a black gap at the bottom right.",
+   "before": "/home/claude/qa/c9p1/runs/AB/shots/MtChimney_05.png",
+   "after": "/home/claude/qa/c9p1/runs/AN/shots/MtChimney_05.png"
+  },
+  {
+   "id": "r116",
+   "part": "part6",
+   "title": "Route 116, the plateau in the north",
+   "text": "It goes on as plain rock with its steps. There was a chequered pattern.",
+   "before": "/home/claude/qa/c9p1/runs/AB/shots/Route116_05.png",
+   "after": "/home/claude/qa/c9p1/runs/AN/shots/Route116_05.png"
+  },
+  {
+   "id": "soot1",
+   "part": "part6",
+   "title": "Sootopolis, the crater's rim",
+   "text": "The rim goes on as rock with a plain top. There was a pattern of blocks.",
+   "before": "/home/claude/qa/c9p1/runs/AB/shots/SootopolisCity_01.png",
+   "after": "/home/claude/qa/c9p1/runs/AN/shots/SootopolisCity_01.png"
+  },
+  {
+   "id": "soot7",
+   "part": "part6",
+   "title": "Sootopolis, the rim in the south-east",
+   "text": "The same from the water.",
+   "before": "/home/claude/qa/c9p1/runs/AB/shots/SootopolisCity_07.png",
+   "after": "/home/claude/qa/c9p1/runs/AN/shots/SootopolisCity_07.png"
+  },
+  {
+   "id": "r115",
+   "part": "part6",
+   "title": "Route 115, dark blots on the cliffs",
+   "text": "They are gone. Rock no longer throws a shadow on the ground right behind it, on any map.",
+   "before": "/home/claude/qa/c9p1/runs/AB/shots/Route115_02.png",
+   "after": "/home/claude/qa/c9p1/runs/AN/shots/Route115_02.png"
+  },
+  {
+   "id": "r105",
+   "part": "part6",
+   "title": "Route 105, the long rock",
+   "text": "The black hole in it is gone.",
+   "before": "/home/claude/qa/c9p1/runs/AB/shots/Route105_03.png",
+   "after": "/home/claude/qa/c9p1/runs/AN/shots/Route105_03.png"
+  },
+  {
+   "id": "factory",
+   "part": "part6",
+   "title": "Battle Frontier, behind the Battle Factory",
+   "text": "The sea begins where the walls beside it end. The paving ran on under the building's roof, in steps out over the water.",
+   "before": "/home/claude/qa/c9p1/runs/AB3/shots/BattleFrontier_OutsideWest_02.png",
+   "after": "/home/claude/qa/c9p1/runs/AN3/shots/BattleFrontier_OutsideWest_02.png"
+  },
+  {
+   "id": "r110trees",
+   "part": "part6",
+   "title": "Route 110, trees beside the Cycling Road",
+   "text": "Three trees still lay flat on the ground here. They stand now. I looked through all outdoor maps for more and found the same at the Battle Palace's gate, in Mossdeep and on Route 112.",
+   "before": "/home/claude/qa/c9p1/runs/AB3/shots/Route110_trees.png",
+   "after": "/home/claude/qa/c9p1/runs/AN3/shots/Route110_trees.png"
+  },
+  {
+   "id": "faraway",
+   "part": "part6",
+   "title": "Faraway Island",
+   "text": "You marked parts of it. All its heights are worked out again from the game's own drawing.",
+   "before": "/home/claude/qa/c9p1/runs/AB/shots/FarawayIsland_Entrance_03.png",
+   "after": "/home/claude/qa/c9p1/runs/AN/shots/FarawayIsland_Entrance_03.png"
+  },
+  {
+   "id": "magma3",
+   "part": "part6",
+   "title": "Magma Hideout, the long stairs",
+   "text": "One flight of real steps. All cliffs in the hideout stand at the height they are drawn at.",
+   "before": "/home/claude/qa/c9p1/runs/AB/shots/MagmaHideout_2F_3R_02.png",
+   "after": "/home/claude/qa/c9p1/runs/AN/shots/MagmaHideout_2F_3R_02.png"
+  },
+  {
+   "id": "magma5",
+   "part": "part6",
+   "title": "Magma Hideout, 2F",
+   "text": "The same in the next room.",
+   "before": "/home/claude/qa/c9p1/runs/AB/shots/MagmaHideout_2F_1R_05.png",
+   "after": "/home/claude/qa/c9p1/runs/AN/shots/MagmaHideout_2F_1R_05.png"
+  },
+  {
+   "id": "pyre2",
+   "part": "part6",
+   "title": "Mt. Pyre from outside",
+   "text": "Sea and sky stand behind the mountain now. There was more rock.",
+   "before": "/home/claude/qa/c9p1/runs/AB/shots/MtPyre_Exterior_02.png",
+   "after": "/home/claude/qa/c9p1/runs/AN/shots/MtPyre_Exterior_02.png"
+  },
+  {
+   "id": "pyre5",
+   "part": "part6",
+   "title": "Mt. Pyre, the east side",
+   "text": "The mountain comes down to the sea.",
+   "before": "/home/claude/qa/c9p1/runs/AB/shots/MtPyre_Exterior_05.png",
+   "after": "/home/claude/qa/c9p1/runs/AN/shots/MtPyre_Exterior_05.png"
+  },
+  {
+   "id": "safari",
+   "part": "part6",
+   "title": "Safari Zone, north-east",
+   "text": "Rock and wood go on past the edge, the wood at one height.",
+   "before": "/home/claude/qa/c9p1/runs/AB/shots/SafariZone_Northeast_01.png",
+   "after": "/home/claude/qa/c9p1/runs/AN/shots/SafariZone_Northeast_01.png"
+  },
+  {
+   "id": "shipyard",
+   "part": "part6",
+   "title": "Stern's Shipyard",
+   "text": "The boards lie in stacks, and the end of the wall no longer hangs out of the room.",
+   "before": "/home/claude/qa/c9p1/runs/AB/shots/SlateportCity_SternsShipyard_1F_00.png",
+   "after": "/home/claude/qa/c9p1/runs/AN/shots/SlateportCity_SternsShipyard_1F_00.png"
+  },
+  {
+   "id": "trick",
+   "part": "part6",
+   "title": "Trick House, all eight puzzles",
+   "text": "The walls carry their own tops. The pieces of wall that stuck out at the right are gone.",
+   "before": "/home/claude/qa/c9p1/runs/AB/shots/Route110_TrickHousePuzzle3_00.png",
+   "after": "/home/claude/qa/c9p1/runs/AN/shots/Route110_TrickHousePuzzle3_00.png"
+  },
+  {
+   "id": "ship",
+   "part": "part6",
+   "title": "Abandoned Ship, the cabins",
+   "text": "You marked the bins on the Tidal's lower deck. The cabins of both ships had the same bins, and they are new too.",
+   "before": "/home/claude/qa/c9p1/runs/AB2/shots/AbandonedShip_Rooms_1F_00.png",
+   "after": "/home/claude/qa/c9p1/runs/AN2/shots/AbandonedShip_Rooms_1F_00.png"
+  },
+  {
+   "id": "tidal",
+   "part": "part6",
+   "title": "S.S. Tidal, the cabins",
+   "text": "The same new bins, and a new desk.",
+   "before": "/home/claude/qa/c9p1/runs/AB2/shots/SSTidalRooms_00.png",
+   "after": "/home/claude/qa/c9p1/runs/AN2/shots/SSTidalRooms_00.png"
+  }
+ ]
+}

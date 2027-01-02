@@ -33,6 +33,9 @@ extern int gVoxelGammaLight;
  * were read from changes - a live tile, the set of maps or their origins -
  * and needed at no other time: the caches outlive builds and frames. */
 void VoxelLighting_Reset(void);
+/* Before a map's chunk is built, on the thread that builds it: the base the map stands on (VoxelRelief_Base), taken off
+ * everything the light looks up, so a map has the same light wherever the world stands it. */
+void VoxelLighting_SetFrame(float base);
 bool VoxelLighting_SetSun(float dx, float dz, float strength, uint32_t key);
 uint32_t VoxelLighting_Hash(int x0, int z0, int x1, int z1);
 float VoxelLighting_Sample(float x, float y, float z);
@@ -41,6 +44,9 @@ float VoxelLighting_Sample(float x, float y, float z);
  * classifies some four hundred cells the first time a lone ray needs it. */
 float VoxelLighting_SampleAlone(float x, float y, float z);
 float VoxelLighting_VertexShade(const VoxelBuilder *builder, const VoxelVertex *v);
+/* The sun stands in the south (the Gamma light): the land itself casts nothing on the ground, so a point under a rock's own
+ * surface has the light of what stands round it alone. */
+bool VoxelLighting_LandCastsNothing(void);
 /* Ahead of the ground of cells x0..x1, z0..z1: the casters' bounds its rays
  * will read, `budget` new ones a call from `*cursor` (0 to begin). True once
  * all are read. The same shadows either way; it only spreads their cost. */

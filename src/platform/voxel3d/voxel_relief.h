@@ -164,8 +164,8 @@ float VoxelRelief_StretchZ(const VoxelMapInstance *inst, float z);
  * every SurfaceAt over the cell lies between the two); the highest of the
  * map.
  */
-float VoxelRelief_SurfaceAt(float worldX, float worldZ);
-float VoxelRelief_SurfaceTop(const VoxelMapInstance *inst, int x, int z, float *bottom);
+float VoxelRelief_SurfaceAt(float worldX, float worldZ, float frame);
+float VoxelRelief_SurfaceTop(const VoxelMapInstance *inst, int x, int z, float frame, float *bottom);
 float VoxelRelief_DrawnTop(const VoxelMapInstance *inst);
 
 /*

@@ -1,6 +1,7 @@
 #include <math.h>
 #include <stddef.h>
 #include <string.h>
+#include <stdio.h>
 #include <stdlib.h>
 
 #include "voxel_lighting.h"
@@ -148,10 +149,27 @@ static VOXEL_TLS LightBlock sBlocks[BLOCK_CACHE_SIZE];
 
 /* How far a map's drawing reaches past its cells, north or south, rows: its
  * base and, on a drawn map, SHIFT_ROWS of relief over it. */
+/*
+ * Project QA - Change 14: the frame the light is worked out in. The world stands each map as high as the seams on the way to it ask
+ * (voxel_world.c: Route 115 three levels up when it is reached from the north, at the world's zero from Rustboro), and as far south
+ * as it stands high. What casts on a point is looked up by rows here, a few rows round it (NotchAt, ObjectAt, SHIFT_ROWS), so the
+ * same house had its shadow on one way and a piece of it on the other, and stairs lay dark. A map's chunk is lit with the map's own
+ * base taken off every height and row: the same light wherever the map stands. WJPC_LIGHT_FRAME_OFF=1: as before.
+ */
+static VOXEL_TLS float sFrame;
+
+static float LightBase(const VoxelMapInstance *inst)
+{
+    return VoxelRelief_Base(inst) - sFrame;
+}
+
+static bool RowsGuessed(void);
 static int DrawnReach(const VoxelMapInstance *inst)
 {
-    float reach = fabsf(VoxelRelief_Base(inst));
+    float reach = fabsf(LightBase(inst));
 
+    if (!RowsGuessed() && VoxelRelief_IsDrawn(inst) && VoxelRelief_DrawnTop(inst) > SHIFT_ROWS)
+        return (int)ceilf(reach + VoxelRelief_DrawnTop(inst));
     return (int)ceilf(reach) + (VoxelRelief_IsDrawn(inst) ? SHIFT_ROWS : 0);
 }
 static VOXEL_TLS LightBlock sReach[BLOCK_CACHE_SIZE];
@@ -251,8 +269,8 @@ static float CasterCeiling(void)
             continue;
         if (VoxelRelief_DrawnTop(inst) > ceiling)
             ceiling = VoxelRelief_DrawnTop(inst);
-        if (VoxelRelief_Base(inst) > highest)
-            highest = VoxelRelief_Base(inst);
+        if (LightBase(inst) > highest)
+            highest = LightBase(inst);
     }
     return ceiling + highest;
 }
@@ -277,7 +295,7 @@ static void MapCeilings(void)
                 top = VoxelBuildings_LayoutTop(inst);
             if (VoxelRelief_DrawnTop(inst) > top)
                 top = VoxelRelief_DrawnTop(inst);
-            top += VoxelRelief_Base(inst);
+            top += LightBase(inst);
         }
         sMapCeiling[sMapCeilings++] = top;
     }
@@ -309,6 +327,7 @@ bool VoxelLighting_SetSun(float dx, float dz, float strength, uint32_t key)
     return true;
 }
 
+static void DrawnReset(void);
 static void LocalReset(void)
 {
     if (++sGeneration == 0)
@@ -316,6 +335,7 @@ static void LocalReset(void)
         memset(sCells, 0, sizeof(sCells));
         memset(sBlocks, 0, sizeof(sBlocks));
         memset(sReach, 0, sizeof(sReach));
+        DrawnReset();
         sGeneration = 1;
     }
     ResetSamples();
@@ -339,6 +359,19 @@ static void Sync(void)
         sSeenSun = sun;
         ResetSamples();
     }
+}
+
+void VoxelLighting_SetFrame(float base)
+{
+    static int sOff = -1;
+
+    if (sOff < 0)
+        sOff = getenv("WJPC_LIGHT_FRAME_OFF") != NULL;
+    if (sOff || base == sFrame)
+        return;
+    sFrame = base;
+    Sync();
+    LocalReset();
 }
 
 void VoxelLighting_Reset(void)
@@ -433,7 +466,7 @@ static bool BeltTreeCaster(int x, int z, LightCell *cell)
         return false;
     if (!VoxelMesh_BorderLevel(x, z, &level, &shift))
         level = shift = 0.0f;
-    cell->base = VoxelRelief_Base(ring);
+    cell->base = LightBase(ring);
     cell->lift = level;
     cell->shift = shift + cell->base;
     cell->crownPart = (int8_t)part;
@@ -462,7 +495,7 @@ static const LightCell *Cell(int x, int z)
     cell->clearKnown = false;
     cell->mask = NULL;
     inst = VoxelWorld_GetInstanceAt(x, z);
-    cell->base = VoxelRelief_Base(inst);
+    cell->base = LightBase(inst);
     cell->lift = 0.0f;
     cell->shift = 0.0f;
     if (inst == NULL)
@@ -478,11 +511,11 @@ static const LightCell *Cell(int x, int z)
 
             if (north == NULL)
                 continue;
-            reach = VoxelRelief_Base(north)
+            reach = LightBase(north)
                   + (VoxelRelief_IsDrawn(north) ? VoxelRelief_CellShift(north, x, z - k) : 0.0f);
             if (!north->indoor && reach > (float)k - 1.0f)
             {
-                cell->base = VoxelRelief_Base(north);
+                cell->base = LightBase(north);
                 cell->shift = reach;
             }
             break;
@@ -548,7 +581,7 @@ static const LightCell *Cell(int x, int z)
      * field, so a slope facing the sun is not shadowed by its own cell. */
     if (VoxelRelief_IsDrawn(inst))
     {
-        cell->top = VoxelRelief_SurfaceTop(inst, x, z, &cell->bottom);
+        cell->top = VoxelRelief_SurfaceTop(inst, x, z, sFrame, &cell->bottom);
         cell->surface = cell->top > 0.05f;
         /* (a deck stands as far south of its row as it is high: whose drawing is this?) */
         for (int k = 0; cell->surface && !cell->deck && k <= DRAWN_PAST_ROWS; ++k)
@@ -695,6 +728,20 @@ static float ReachCeiling(int bx0, int bz0, int bx1, int bz1)
  * nothing on the ground; houses, trees, boulders and bridges do as before, and the land's faces keep their light. (The plain light's
  * sun stands north-west: its shadows fall in front of the cliffs, all kept.) WJPC_RELIEF_NORTH_SHADOWS=1: as before. */
 static VOXEL_TLS bool sNoRelief;
+/* ... and what stands behind the land, or high up on it, casts nothing past it either (Change 14, Route 120: dark blots on the pond
+ * beside the rocks, tips of the shadows of trees whose other half the rock hid): since the land throws no shadow and no slope shows
+ * one, only loose pieces of those were left on level ground and water. A ray that runs into the land is in the light, and a tree or a
+ * house half a level and more over the point does not count. WJPC_SHADOWS_THROUGH_LAND=1: as before. */
+static VOXEL_TLS float sStandsAt;   /* the ground under what stopped the last ray */
+#define SHADOW_FALL 0.5f
+static bool LandHidesShadows(void)
+{
+    static int sOld = -1;
+
+    if (sOld < 0)
+        sOld = getenv("WJPC_SHADOWS_THROUGH_LAND") != NULL;
+    return sNoRelief && !sOld;
+}
 
 static bool SunInTheSouth(void)
 {
@@ -705,6 +752,36 @@ static bool SunInTheSouth(void)
     return !sOld && VOXEL_SUN_DZ < -fabsf(VOXEL_SUN_DX);
 }
 
+bool VoxelLighting_LandCastsNothing(void)
+{
+    return SunInTheSouth();
+}
+
+static bool DeckShadows(void)
+{
+    static int sOn = -1;
+
+    if (sOn < 0)
+        sOn = getenv("WJPC_DECK_SHADOWS") != NULL;
+    return sOn != 0;
+}
+
+/* test aid (Project QA Change 14): WJPC_LIGHT_TRACE=X,Z[,FAR] - what stops the sun for the ground points within a third (or FAR)
+ * of a square of (X, Z), in the world as drawn (the current map's squares, a square at height h standing h further south) */
+static void LightTrace(float x, float y, float z, float rx, float ry, float rz, const LightCell *cell)
+{
+    static float sX = 0.0f, sZ = 0.0f, sFar = 0.34f;
+    static int sOn = -1;
+
+    if (sOn < 0)
+        sOn = getenv("WJPC_LIGHT_TRACE") != NULL && sscanf(getenv("WJPC_LIGHT_TRACE"), "%f,%f,%f", &sX, &sZ, &sFar) >= 2;
+    y += sFrame, z += sFrame, ry += sFrame, rz += sFrame;
+    if (sOn != 0 && fabsf(x - sX) < sFar && fabsf(z - sZ) < sFar)
+        fprintf(stderr, "LIGHTTRACE %.2f h %.2f %.2f stopped at %.2f h %.2f %.2f square %d,%d surface %d deck %d crown %d sign %d mask %d"
+                        " top %.2f base %.2f lift %.2f\n", x, y, z, rx, ry, rz, cell->x, cell->z, (int)cell->surface, (int)cell->deck,
+                (int)cell->crownPart, (int)cell->sign, (int)(cell->mask != NULL), cell->top, cell->base, cell->lift);
+}
+
 static bool CellOccludes(const LightCell *cell, float x, float y, float z)
 {
     /* Everything a cell casts from stands on its map's base. */
@@ -713,7 +790,10 @@ static bool CellOccludes(const LightCell *cell, float x, float y, float z)
      * its cliff (Route 104) is lit where nothing stands over it. */
     if (cell->top <= y || (cell->top <= 0.0f && !cell->surface))
         return false;
-    if (cell->surface && sNoRelief && !cell->deck)
+    /* (Change 14, the bridges of Routes 119 and 120: "fix shadow remove it", "water still is raised here", "weird shadow on
+     * water": a deck neither - its shadow lay on the water in pieces, a black patch here, a dark band there that ended in a
+     * hard line at the next square's edge and read as a second sheet of water. WJPC_DECK_SHADOWS=1: as before.) */
+    if (cell->surface && sNoRelief && !(cell->deck && DeckShadows()))
         return false;
     if (cell->surface)
     {
@@ -722,7 +802,7 @@ static bool CellOccludes(const LightCell *cell, float x, float y, float z)
         if (y < cell->bottom - SURFACE_BIAS)
             return true;
         ++sSurfaceTests;
-        return y < VoxelRelief_SurfaceAt(x, z) - SURFACE_BIAS;
+        return y < VoxelRelief_SurfaceAt(x, z, sFrame) - SURFACE_BIAS;
     }
     if (cell->mask != NULL)
     {
@@ -759,6 +839,89 @@ static bool CellOccludes(const LightCell *cell, float x, float y, float z)
 }
 
 /*
+ * Project QA - Change 14 (Lavaridge Town, seen when all outdoor places were compared with the last review's: a block of shadow in front
+ * of the gym's door in the Gamma light, a hole in the gym's shadow in the plain one): what is drawn at a row. A thing h levels up is
+ * drawn h rows south of its square, so what stands at the drawn row z may come from any row; it was looked for by the height of the
+ * square that has z for its own row - right on one wide level, wrong wherever the two squares stand at different heights (the town two
+ * levels up, the rock along its south edge four: its ground asked the gym's back row). The squares whose drawing lies across a row are
+ * looked up once and kept, each at its own height. WJPC_LIGHT_GUESS_ROWS=1: as before.
+ */
+#define DRAWN_CACHE_SIZE 4096u
+#define DRAWN_MOST 6
+typedef struct
+{
+    int16_t x, z;
+    int16_t row[DRAWN_MOST];
+    uint8_t count;
+    float clear;      /* the height past which nothing drawn here can stop a ray */
+    uint32_t generation;
+} LightDrawn;
+static VOXEL_TLS LightDrawn sDrawn[DRAWN_CACHE_SIZE];
+
+static bool RowsGuessed(void)
+{
+    static int sOld = -1;
+
+    if (sOld < 0)
+        sOld = getenv("WJPC_LIGHT_GUESS_ROWS") != NULL;
+    return sOld != 0;
+}
+
+static void DrawnReset(void)
+{
+    memset(sDrawn, 0, sizeof(sDrawn));
+}
+
+static const LightDrawn *Drawn(int tx, int tz)
+{
+    unsigned key = ((uint32_t)tx * 73856093u ^ (uint32_t)tz * 19349663u) & (DRAWN_CACHE_SIZE - 1);
+    LightDrawn *d = &sDrawn[key];
+    const LightCell *own;
+    float lo = 0.0f, hi = 0.0f;
+    int first, last;
+
+    if (d->generation == sGeneration && d->x == tx && d->z == tz)
+        return d;
+    d->generation = sGeneration;
+    d->x = (int16_t)tx;
+    d->z = (int16_t)tz;
+    d->count = 0;
+    own = Cell(tx, tz);
+    d->clear = own->surface ? own->top + own->base : -1000.0f;
+    /* how far south or north of its square a thing in this column can be drawn, over the maps that may reach this row */
+    for (unsigned i = 0; i < VoxelWorld_InstanceCount(); ++i)
+    {
+        const VoxelMapInstance *inst = VoxelWorld_Instance(i);
+        const int belt = BeltCastReach();
+        float base, a, b;
+
+        if (inst == NULL || inst->indoor || tx < inst->originX - belt || tx >= inst->originX + inst->width + belt)
+            continue;
+        base = LightBase(inst);
+        a = base - SHIFT_ROWS;
+        b = base + fmaxf(SHIFT_ROWS, VoxelRelief_DrawnTop(inst));
+        if ((float)(inst->originY - belt) + a > (float)(tz + 1) || (float)(inst->originY + inst->height + belt) + b < (float)tz)
+            continue;
+        lo = fminf(lo, a);
+        hi = fmaxf(hi, b);
+    }
+    first = tz - (int)ceilf(fminf(hi, DRAWN_PAST_ROWS)) - 1;
+    last = tz + 1 + (int)ceilf(fminf(-lo, DRAWN_PAST_ROWS));
+    for (int oz = first; oz <= last; ++oz)
+    {
+        const LightCell *o = Cell(tx, oz);
+
+        if (o->surface || o->top <= 0.0f || (float)oz + o->shift >= (float)(tz + 1) || (float)(oz + 1) + o->shift <= (float)tz)
+            continue;
+        if (o->top + o->base + o->lift > d->clear)
+            d->clear = o->top + o->base + o->lift;
+        if (d->count < DRAWN_MOST)
+            d->row[d->count++] = (int16_t)oz;
+    }
+    return d;
+}
+
+/*
  * Is the world point (x, y, z) inside a caster? A drawn map's relief stands in
  * the world as it is; a tree, a model or a sign on one of its cells is drawn
  * as far south and as high as the cell is lifted (VoxelRelief_CellShift), and
@@ -771,6 +934,24 @@ static bool ObjectAt(int tx, float x, float y, float z, const LightCell **seen)
     const LightCell *cell = Cell(tx, Tile(z)), *o;
 
     *seen = cell;
+    if (!RowsGuessed())
+    {
+        const LightDrawn *d;
+
+        sStandsAt = -1000.0f;
+        if (cell->surface && CellOccludes(cell, x, y, z))
+            return true;
+        d = Drawn(tx, Tile(z));
+        for (unsigned i = 0; y < d->clear && i < d->count; ++i)
+        {
+            o = Cell(tx, d->row[i]);
+            if (Tile(z - o->shift) != o->z || !CellOccludes(o, x, y - o->lift, z - o->shift))
+                continue;
+            sStandsAt = o->base + o->lift;
+            return true;
+        }
+        return false;
+    }
     /* (a cell drawn in its own row: lifted all the same, if its relief is
      * as far under its base as the base is high) */
     /* Project QA Change 14: ... but not a drawn map's surface, whose heights are the ground's own (its lift taken off a second
@@ -782,13 +963,16 @@ static bool ObjectAt(int tx, float x, float y, float z, const LightCell **seen)
         static int sOld = -1;
         if (sOld < 0)
             sOld = getenv("WJPC_LEVEL_GROUND_DARK") != NULL;
+        sStandsAt = cell->surface ? -1000.0f : cell->base + cell->lift;
         return CellOccludes(cell, x, cell->surface && !sOld ? y : y - cell->lift, z);
     }
+    sStandsAt = -1000.0f;
     if (cell->surface && CellOccludes(cell, x, y, z))
         return true;
     o = Cell(tx, Tile(z - cell->shift));
     if (o->surface || o->shift == 0.0f)
         return false;
+    sStandsAt = o->base + o->lift;
     return CellOccludes(o, x, y - o->lift, z - o->shift);
 }
 
@@ -869,6 +1053,7 @@ static bool LitBy(float x, float y, float z)
      * maps put on screen since the last reset, the map bound alone. */
     bool blocks;
     bool stretched;
+    const bool hide = LandHidesShadows();
 
     if (gVoxelSun.strength == 0.0f)
         return true;
@@ -908,8 +1093,20 @@ static bool LitBy(float x, float y, float z)
                 break;
         }
         ++sSteps;
-        if (ObjectAt(tx, rx, ry, rz, &cell))
+        if (ObjectAt(tx, rx, ry, rz, &cell) && !(hide && sStandsAt > y + SHADOW_FALL))
+        {
+            LightTrace(x, y, z, rx, ry, rz, cell);
             return false;
+        }
+        if (hide)
+        {
+            /* (ObjectAt's second look may have reused the cell's place) */
+            if (cell->x != tx || cell->z != tz)
+                cell = Cell(tx, tz);
+            if (cell->surface && !cell->deck && ry - cell->base < cell->top && ry > y + 0.2f
+             && ry - cell->base < VoxelRelief_SurfaceAt(rx, rz, sFrame) - SURFACE_BIAS)
+                return true;
+        }
         ++step;
 #ifdef VOXEL_LIGHTING_TESTS
         if (gVoxelLightingStepEveryPoint)
@@ -922,7 +1119,13 @@ static bool LitBy(float x, float y, float z)
          * bucket: found again, or the skip reads the other cell) */
         if (cell->x != tx || cell->z != tz)
             cell = Cell(tx, tz);
-        if (cell->shift != 0.0f)
+        if (!RowsGuessed())
+        {
+            /* (what is drawn here comes from the rows Drawn found: point by point until the ray is over it all) */
+            if (Drawn(tx, tz)->clear > ry)
+                continue;
+        }
+        else if (cell->shift != 0.0f)
         {
             /* What is drawn across a shifted cell comes from the rows its
              * drawing lies over: point by point until the ray is over it
@@ -1061,6 +1264,17 @@ static bool NotchAt(float x, float z)
         if (inst != NULL && VoxelRelief_InNotch(inst, tx, Tile(zs) - k))
             return true;
     }
+    /* (Change 14: and the flights higher up on their map, drawn that much further south - by the square's own height) */
+    if (!RowsGuessed())
+        for (int k = 3; k <= DRAWN_PAST_ROWS; ++k)
+        {
+            const int row = Tile(zs) - k;
+            const VoxelMapInstance *inst = VoxelWorld_GetInstanceAt(tx, row);
+
+            if (inst != NULL && !inst->indoor && VoxelRelief_DrawnTop(inst) + LightBase(inst) > (float)k - 1.0f
+             && VoxelRelief_InNotch(inst, tx, row) && fabsf(VoxelRelief_CellShift(inst, tx, row) + LightBase(inst) - (float)k) <= 1.0f)
+                return true;
+        }
     return false;
 }
 
@@ -1209,7 +1423,17 @@ static bool WoodEdgePoint(float x, float z)
     return false;
 }
 
-float VoxelLighting_Sample(float x, float y, float z)
+/* On a map's edge line against the woods past it a ground point is at least in the wood floor's shade (below), on squares
+ * with heights too (Change 14: those ran to the full shadow there, a dark line beside the lighter floor). */
+static float WoodEdgeShade(float shade, float face, float x, float z)
+{
+    const float floor = fminf(face, VoxelMesh_WoodFloorShade());
+
+    return shade < floor && !sAlone && WoodEdgePoint(x, z) ? floor : shade;
+}
+
+/* (x, y, z: in the light's frame) */
+static float SampleAt(float x, float y, float z)
 {
     /* Brennan 2026-11-24 12:39 ("fix the dark shadows that show"): no sun in a cave - its raised rock cast the
      * sun's shadow and darkened the floor's corners. A cave's ground is all lit. WJPC_CAVE_SHADOWS=1: as before. */
@@ -1233,6 +1457,11 @@ float VoxelLighting_Sample(float x, float y, float z)
     if (shade < VoxelMesh_WoodFloorShade() && !sAlone && WoodEdgePoint(x, z))
         shade = VoxelMesh_WoodFloorShade();
     return shade;
+}
+
+float VoxelLighting_Sample(float x, float y, float z)
+{
+    return SampleAt(x, y - sFrame, z - sFrame);
 }
 
 float VoxelLighting_SampleAlone(float x, float y, float z)
@@ -1347,9 +1576,9 @@ static void WorldPoint(const VoxelBuilder *builder, const VoxelVertex *v,
                        float *x, float *y, float *z)
 {
     *x = v->x;
-    *y = v->y + builder->lift + builder->base;
+    *y = v->y + builder->lift + builder->base - sFrame;
     /* where it is drawn (VoxelBuilder_StretchZ): the rays start there */
-    *z = VoxelBuilder_StretchZ(builder, v->z + builder->shift);
+    *z = VoxelBuilder_StretchZ(builder, v->z + builder->shift) - sFrame;
 }
 
 /* The shade a ground corner takes from the sun at v (its cast shadow and contact), as LightPolygon gives a face
@@ -1358,7 +1587,7 @@ float VoxelLighting_VertexShade(const VoxelBuilder *builder, const VoxelVertex *
 {
     float px, py, pz;
     WorldPoint(builder, v, &px, &py, &pz);
-    return VoxelLighting_Sample(px, py, pz); /* (as the map's ground is lit: its refined squares) */
+    return SampleAt(px, py, pz); /* (as the map's ground is lit: its refined squares) */
 }
 
 /* ── Faces ──────────────────────────────────────────────────────────────── */
@@ -1400,7 +1629,7 @@ static void LightPolygon(VoxelBuilder *builder, const VoxelVertex *const *v, uns
             continue;
         }
         sample = CachedSample(px, py, pz);
-        out[i].shade *= (sample->lit ? face : sAmbient) * sample->contact;
+        out[i].shade *= WoodEdgeShade((sample->lit ? face : sAmbient) * sample->contact, face, px, pz);
     }
     EmitPolygon(builder, out, count);
 }
@@ -1409,13 +1638,28 @@ static void LightPolygon(VoxelBuilder *builder, const VoxelVertex *const *v, uns
  * The relief's lattice (builder->vertexFace): each corner brings its own
  * face term in its shade. A corner turned from the sun casts no ray.
  */
+/* Project QA - Change 14 (his light, Route 114: a dark star on the ground at the foot of a slope; dark blots at the corners of
+ * rocks): the lattice's corners carry the mean face of the squares round them, 0 when that is turned from the sun - so a point at a
+ * slope's foot was turned away and level ground beside every rock ran into the dark, and a rock's corner had a black piece among
+ * lit ones. The Gamma light works each face's own angle out by itself (voxel_gl.c): there only what is cast on the ground is
+ * baked. WJPC_LATTICE_FACES=1: as before. */
+static bool PieceFaces(void)
+{
+    static int sOld = -1;
+
+    if (sOld < 0)
+        sOld = getenv("WJPC_LATTICE_FACES") != NULL;
+    return gVoxelGammaLight != 0 && !sOld;
+}
+
 static void LightVertexFaces(VoxelBuilder *builder, const VoxelVertex *const *v, unsigned count)
 {
     VoxelVertex out[4];
+    const bool piece = PieceFaces();
 
     for (unsigned i = 0; i < count; ++i)
     {
-        float face = v[i]->shade, px, py, pz;
+        float face = piece ? 1.0f : v[i]->shade, px, py, pz;
 
         out[i] = *v[i];
         WorldPoint(builder, v[i], &px, &py, &pz);
@@ -1427,7 +1671,7 @@ static void LightVertexFaces(VoxelBuilder *builder, const VoxelVertex *const *v,
         {
             const LightSample *sample = CachedSample(px, py, pz);
 
-            out[i].shade = (sample->lit ? face : sAmbient) * sample->contact;
+            out[i].shade = WoodEdgeShade((sample->lit ? face : sAmbient) * sample->contact, face, px, pz);
         }
     }
     EmitPolygon(builder, out, count);
@@ -1534,6 +1778,13 @@ void VoxelLighting_LatticeShades(VoxelBuilder *builder, const VoxelVertex *latti
         WorldPoint(builder, &lattice[k], &px, &py, &pz);
         if (NotchAt(px, pz))
             shade[k] = 1.0f;
+        else if (PieceFaces())
+        {
+            /* (a flat span has one face: only what is cast on it runs across it) */
+            const LightSample *sample = CachedSample(px, py, pz);
+
+            shade[k] = (sample->lit ? 1.0f : sAmbient) * sample->contact;
+        }
         else if (face <= sAmbient + 0.001f)
             shade[k] = sAmbient * CachedContact(px, py, pz);
         else
@@ -1565,11 +1816,20 @@ static void LightFace(VoxelBuilder *builder, const VoxelVertex *a,
         LightVertexFaces(builder, points, count);
         return;
     }
-    if (ny < 0.0f)
+    /* Project QA Change 14 (Route 111's north: one square of a rock's step black among lit ones): a wall that does not run straight
+     * along the squares has no upward part but for rounding, a hair above or below nothing - below, it was turned round and stood in
+     * the dark as a wall seen from behind. An upright face keeps its winding. WJPC_UPRIGHT_FLIP=1: as before. */
     {
-        nx = -nx;
-        ny = -ny;
-        nz = -nz;
+        static int sOld = -1;
+
+        if (sOld < 0)
+            sOld = getenv("WJPC_UPRIGHT_FLIP") != NULL;
+        if (ny < (sOld ? 0.0f : -0.001f * sqrtf(nx * nx + ny * ny + nz * nz)))
+        {
+            nx = -nx;
+            ny = -ny;
+            nz = -nz;
+        }
     }
     /* A crown's card stands for a rounded crown: its light is half way
      * between the card's and the sky's. */
@@ -1634,7 +1894,7 @@ static void LightFace(VoxelBuilder *builder, const VoxelVertex *a,
                 float px, py, pz, light;
 
                 WorldPoint(builder, &v, &px, &py, &pz);
-                light = VoxelLighting_Sample(px, py, pz);
+                light = SampleAt(px, py, pz);
                 if (light < lo) lo = light;
                 if (light > hi) hi = light;
                 v.shade *= light;

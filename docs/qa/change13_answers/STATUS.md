@@ -109,7 +109,7 @@ Made by `tools/qa/marks_list.py`; his words are quoted as he wrote them. 329 to 
 | P3.tree2d_113_03#1 | continue the red sloped rock to the north with the ground level with the rest up top. | done | the red slope goes on north, the ground level on top |
 | P3.tree2d_113_04#1 | yellow trees dont need to be here overlapping | done | no yellow trees in the red wood |
 | P3.tree2d_114_01#1 | this needs to be gone and fixed | done | gone; the red cliff goes on north |
-| P3.tree2d_117_00#1 | 2D tree still there | done | no 2D tree |
+| P3.tree2d_117_00#1 | 2D tree still there | done | no 2D tree; the hill's back corners slope down to the ground |
 | P3.tree2d_120_04#1 | needs fixed | done | fixed |
 | P3.treetop_r115_07#1 | trees still cut off | done | whole trees in front of the mountain |
 | P3.wood_edge_line_120_06#1 | needs fixed | done | the strips hung behind the rock are gone |
@@ -290,7 +290,7 @@ Made by `tools/qa/marks_list.py`; his words are quoted as he wrote them. 329 to 
 | P9.bf_arena_corr | not correct | done | the planters as 3D boxes with their plants |
 | P9.bf_mart_corners | black screen | done | Right as it was, the picture was black by mistake; pictured again |
 | P9.bf_partner_bench | black screen | done | Pictured again |
-| P9.exchange_corner | black screen | done | Pictured again; the wall behind the PC in the corner is filled in too |
+| P9.exchange_corner | black screen | done | Pictured again; the wall behind the PC in the corner and the floor in the two front corners are filled in too |
 | P9.ferry_terminal_3d | black screen | done | Pictured again |
 | P9.island_harbor_room | black screen | done | Pictured again |
 | P9.mtpyre_5f_pillar | fill in the empty space | done | no gap between the stairs and the pillars |

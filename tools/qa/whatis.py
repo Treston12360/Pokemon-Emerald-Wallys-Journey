@@ -5,7 +5,8 @@ For each pixel (of the picture as saved) the faces along the camera's line, near
 height, the metatile there, which mesh it is in (terrain page 0-3, trees, models, belt = the land past the maps' edges),
 the texture place, and the face's three corners (x, height, row) in the map's cells. --box samples a grid of pixels in the box and counts
 the nearest faces' maps, cells and meshes instead (what a red box is about). Needs the run's dump/ (run3d.sh:
-WJPC_DUMP_TERRAIN_ALL) and the picture's .mvp, .mvp.origins and .belt."""
+WJPC_DUMP_TERRAIN_ALL) and the picture's .mvp, .mvp.origins and .belt; the trees past the maps' edges with
+WJPC_DUMP_BELT_TREES=trees.bin."""
 import glob
 import json
 import os
@@ -63,6 +64,14 @@ class Shot:
                 self.add(p, key, kind, ox, oz)
         if os.path.exists(base + '.belt'):
             self.add(base + '.belt', 'belt', 'belt', 0.0, 0.0)
+        if os.path.exists(base + '.trees'):  # (a run with WJPC_DUMP_BELT_TREES=trees.bin: count + vertices, each assembly)
+            d = open(base + '.trees', 'rb').read()
+            at, last = 0, b''
+            while at + 4 <= len(d):
+                n = struct.unpack_from('<I', d, at)[0]
+                last = d[at + 4:at + 4 + 24 * n]
+                at += 4 + 24 * n
+            self.add(np.frombuffer(last, np.float32), 'belt', 'belttrees', 0.0, 0.0)
         self.origin = {}
         for line in open(base + '.mvp.origins'):
             f = line.split()
@@ -70,7 +79,7 @@ class Shot:
                 self.origin['%s_%s' % (f[0], f[1])] = (int(f[2]), int(f[3]))
 
     def add(self, path, key, kind, ox, oz):
-        t = np.fromfile(path, np.float32)
+        t = path if isinstance(path, np.ndarray) else np.fromfile(path, np.float32)
         t = t[:len(t) // 18 * 18].reshape(-1, 3, 6)
         if len(t) == 0:
             return

@@ -890,8 +890,8 @@ rock comes down behind the wood and the wood stands on the town's level:
 `add_relief_edge.py relief.bin 15 W 0x07C 0 0 --extrude --reach 5`, `... 15 W 0x071 1 1 --extrude --reach 5`, `... 15 W 0x07C 2 3 --extrude
 --reach 5`, `... 15 W 0x0C6 0 19 --top 32 --flat`; `... 32 S 0x071,0x07C,0x073,0x075 74 74 --extrude --fall --top 0 --reach 2`, the same
 `73 73 ... --reach 1`, `... 32 S 0x0C6 72 79 --top 32 --flat`. Which map those squares go with: kClaim in voxel_world.c. (2), the slope
-kept and the trees packed closer, is only there to be looked at: `WJPC_NO_BELT_CLAIMS=1 WJPC_PACK_SLOPE_WOODS=1` with the relief.bin of
-commit 8fa4d62e75.
+kept and the trees packed closer, is only there to be looked at: `WJPC_NO_BELT_CLAIMS=1 WJPC_PACK_SLOPE_WOODS=1` with a relief.bin without
+the seven fills above (`add_relief_edge.py ... --remove`).
 
 **The houses' raised floors** ("whole flooring needs to be 3D", Dewford's first house): `raised_floors.py relief.bin` gives the eight rooms
 with a floor of mats a height of 6 px; layouts 64, 67, 74, 102, 119, 122, 244, 299 have records of their own in relief.bin now.
@@ -932,6 +932,55 @@ with a floor of mats a height of 6 px; layouts 64, 67, 74, 102, 119, 122, 244, 2
   reach: `add_relief_edge.py relief.bin 31 N 0x243 16 20 --extrude --reach 5`, `... 26 26 ...`. (Fills with a reach go before those without.)
 - **Route 116's woods past its east edge**: trees stood a level inside their hill (VoxelMesh_BorderLevel, the rule for the forest east of Route 115
   was asked before the square carried out).
+- **All boulders and 145 other models (213 models, 2499 placements)**: low upright sides read their picture exactly on the line between two of its columns,
+  the rock's last and the clear one beside it: dark strips and holes on the left of every boulder, changing with the camera. `edge_columns.py
+  pc_data/voxel/buildings.bin` (new tool) moves them half a pixel in. Run it again after taking models from the donor (a second run finds nothing).
+- **Rocks in the sea whose back row lies on it (Routes 124, 125, 127)**: their back corners (33B/172 and 33D/174) had been laid with heights but without
+  the cut of their twins: the sea of their drawing lay on the rock's slope, dark splinters beside it in his light. The twins' records:
+  `set_relief_cut.py pc_data/voxel/relief.bin 40 63,1 208 0 0x170 none 0x100` (67,1: 210; 69,4: 318; 71,4: 320); layout 41: 54,1 / 42,4 / 11,11: 318,
+  56,1 / 45,4 / 13,11: 320; layout 43: 70,34: 318, 72,34 and 11,57: 320, 9,57: 318 on 0x213.
+- **Aqua Hideout B2F (145)**: a dark polygon on the side of the post at 24,21: the end of the wall that runs into it lay in the same plane.
+  `drop_model_tris.py ... 145 24 21 23.98 23.0 24.02 24.05 -0.1 1.45`. `same_plane.py` (new) lists such pairs in all maps; the ones left
+  in its list are furniture against a wall (never seen) and pieces of one look.
+- **Lines on a floor beside a wall (Lilycove's Trainer Fan Club 107, Dewford Hall 66, the house with the bed 80)**: the pieces of floor laid over them had
+  their planks a pixel off. Taken out again, and the models' own strips with the line or the shadow with them: the map's floor lies right
+  under. places_rooms.json has the boxes ("without"); done with `drop_model_tris.py IN OUT 107 0 6 2.92 6.0 3.01 9.1 0.02 0.034`, `107 9 6 8.99 6.0 9.08
+  9.1 0.02 0.034`, `66 13 4 12.98 4.4 13.08 7.1 0.02 0.034`, `80 0 3 -0.01 3.0 2.01 5.1 0.01 0.034`, `80 0 2 -0.01 3.0 1.01 8.1 0.01 0.034`, the laid pieces
+  with height 0.035 to 0.05. The rest of two lines is in a picture: `clear_texels.py` (new) `107 0,6 16,51,17,64` and `66 13,4 0,40,1,53`.
+- **The islands' harbour (405), its floor**: the south railing stood on a strip of the dock's green floor, and dark squares of the wall's shade lay
+  by the two bends of the railings: the generator gives one floor to all models of a room. `set_model_floor.py pc_data/voxel/buildings.bin 405 0,12 170`
+  (the sea, as drawn), `... 405 X,Y 3A0` for 0,4 11,4 5,5 9,5 (new tool: the floor under the models that start at a cell).
+- **Route 121's north wood (37)**: carried on column by column it had straight lanes of grass to the horizon (columns 26, 39 and 42-43), where Change 13
+  had one closed wood, which Brennan had left unmarked. `add_relief_edge.py pc_data/voxel/relief.bin 37 N 0x001 6 6 --extrude`, `... 0x1D5,0x1D4,0x1DD,0x1DC
+  7 42 --extrude`, `... 0x001 43 43 --extrude`: the trees half a tree off the map's own row, the one square left over beside each rock.
+- **Fences along a cliff's edge (Route 121, Lilycove)**: their feet, sunk a pixel into the ground, stuck out of the rock's face as dark teeth.
+  `clip_feet.py pc_data/voxel/buildings.bin 37 6` (new tool; a second run finds nothing). Run it again after taking models from the donor.
+- **A room's cut-off front corners** (398, the Battle Frontier's exchange corner; no data, voxel_mesh_builder.c RoomCornerFloor): black in the 2D map, holes beside the 3D
+  side walls that run on to the front. The floor goes on there. Rooms with one such square a side (Colosseum, Trade Center, Record Corner, Union Room, Battle Tent
+  lobby) keep it: a dark corner under the wall, no hole.
+- **`change14_corners.py pc_data/voxel/relief.bin`** (new, 2026-12-30; run last, a second run changes nothing): what a last look over the review's own
+  pictures still found, all in one tool with its reasons in the file. Meteor Falls 1F's rock corners (shards of floor and dark triangles beside the stairs and
+  the crystals), the corners of the Magma Hideout 4F's lava pool, cyan specks behind Mt. Pyre's summit, Route 119's south log bridge (the banks go on under
+  it; the shadow the map draws on the river there is plain water now, kArtSwap in voxel_mesh_builder.c), Route 120's two ledges by the long grass (blocks of dark grass behind them),
+  the round east end of the ledge before Trainer Hill (Route 111, two layouts) and the last square of Route 118's ledge by the shore (a stub over the ledge that goes
+  on past the edge). Route 120's log bridge has the same strip of light water before its shadow; he saw it and left it unmarked, so it stays.
+- **Route 117's hill (33), its two back corners** ("2D tree still there"): (33,0) and (35,0) ended 16 px over the ground beside the trees, a dark upright side
+  and a tip of grass in front of it. They come down to the ground now: `set_relief_cell.py pc_data/voxel/relief.bin 33 33,0` with 0,8,16,24,32 on every
+  row, `35,0` with 32,24,16,8,0. Drawn as a rock's side that stands on grass (EdgeSlopeRock, voxel_mesh_builder.c).
+- **Route 116's east edge (32)** ("ground leaves should not be here"): the wood stood on the ledge north of (99,10) and under it to the south, and its
+  floor came down between the two as a bare slope of grass beside the rock. Now the ledge ends beside the map with the rock's own foot and corner, and the
+  whole wood stands below it. Out: the extruded fill E 0-19. In, in this order (R = pc_data/voxel/relief.bin): `add_relief_edge.py R 32 E
+  0x071,0x079,0x070,0x072 0 9 --extrude --by-slope --fall --top 0 --reach 1`, `... E 0x07A 10 10 --extrude --fall --top 0 --reach 1` (the corner),
+  `... E 0x001 11 11 --extrude --reach 1`, `... E 0x1D5,0x1D4,0x1DD,0x1DC 0 9 --top 32 --flat`, the same `10 11`, `... E 0x1D4,0x1D5,0x1DC,0x1DD 12 19
+  --extrude`. (General 070 072 078 079 07A are a rock's sides and corners standing on grass, 0A0 0A2 0A8 0A9 0AA the same over water.)
+- **The islands' harbour (405)**: a dark blue strip over the hall, the only colour in the black round the room: the wall's top.
+  `drop_faces.py pc_data/voxel/buildings.bin 405 0,0 2.0` (new tool: a model's level faces at a height out).
+- **Battle Frontier's flags (345, east half; both models)**: each flag's card showed its neighbours on the page too - a white and a dark line beside
+  the pole, a grey block on the curb, a green dash at the foot (only where the map stood raised). `crop_card.py pc_data/voxel/buildings.bin 345 23,60
+  20 31 2` and `... 345 40,2 20 31 2` (new tool: a card's picture cut to its own).
+- **Route 112 (28), (14..15,11..12) and (16..17,13..14)**: two and three levels fell between two squares there, two dark upright squares in the slope
+  (Brennan's box "all these spikes needs fixed."). `set_relief_cell.py pc_data/voxel/relief.bin 28 14,Y` with 128,120,112,104,96 on every row,
+  `15,Y` 96,88,80,72,64 (Y 11, 12); `16,Y` 112,108,104,100,96 and `17,Y` 96,92,88,84,80 (Y 13, 14): they come down as slopes.
 - **Route 112 (28), (0..3,35)**: these four squares behind the trees had no height (a pit five levels deep; the land north of Lavaridge came down to it in
   a dark bulge): the face 80 76 72 68 64 like (4,35) beside them, put in with cave_levels.py's `write()` (new squares; set_relief_cell.py only changes
   squares that have heights). Under the trees on red rock the red rock (voxel_tree.c, 0x211 / 0x20B).
@@ -939,3 +988,19 @@ with a floor of mats a height of 6 px; layouts 64, 67, 74, 102, 119, 122, 244, 2
   rim stops where the rim hides it (Navel Rock's shafts showed their ladder once more below) - EmitSeamSkirt, EmitReliefStitch.
 - **Mossdeep City (7) from the north**: what lies far below a building's square on a rim runs on under it (ModelFlatSkirts: black hole behind a house), its
   sides are rock, and behind the Space Center lies the sea (kArea).
+- **Sky Pillar's top (438, the mended one)** had lost its heights when the Battle Palace's hall got its first ones: `cave_levels.py` did not raise the file's count of
+  maps (fixed). `copy_relief_layout.py pc_data/voxel/relief.bin OUT 331 438` from the broken top, which kept them.
+- **Ever Grande's hedges**: `gen_hedges.py` reads a wall's front on hedge squares only (a signpost before one has the same greys), stands 0x273 too (a run's end on the
+  wall across it), and a box covers the pixel column a neighbour left out. After it: copy the table to src/platform/voxel3d/voxel_hedges_table.h.
+- **Route 112 (28), the notch at (14..15,11..12)**: squares drawn as level rock come down twice as steeply as the faces beside them - those faces' drawing (kArtSwap); the
+  row below stays as drawn (tried, a dark strip).
+- **Route 120's pond (36)** keeps the brown line of its south bank: the rule that takes the line off a terrace's rim does not apply under a pond (PondWater).
+- **The Battle Factory's quay (265)** ran on under all of the building's drawing, three rows out over the sea. `set_relief_flat.py pc_data/voxel/relief.bin 265
+  9,30,13,30:-48 5,31,17,31:-48 4,32,18,32:-48`, `drop_relief_cuts.py ... 265` for the same squares; drawn as the sea in AreaArt (voxel_mesh_builder.c).
+- **What lies behind a rim is a floor, not a tree, a grave, a lamp or a tower**: 105 cut records named one (`ground`), bright flecks along the rims.
+  `set_relief_cut_ground.py pc_data/voxel/relief.bin 345 0x369 0x001`, `265 0x149 0x001`, `6 0x240 0x19E`, `7 0x2FB 0x170 0x391 0x170 0x396 0x170`, `136 0x2C4 0x271 0x2C5
+  0x271`, `302 0x325 0x001`, `303 0x324 0x001 0x325 0x001`, `22 0x243 0x124`, `29 0x20A 0x218`, `30 0x31C 0x279` (and 34,27 35,27), `37 0x026 0x001`; on Route 111 (27 and 392) `5,12 5,13 6,121
+  13,122 13,123` 0x001, `21,92 21,93` 0x071, `21,96 21,97` 0x121, `0x3C0 0x109 0x3F7 0x109`.
+- **The Battle Pike's island (265)**: patches of sea between its fence and the trees: five squares with a crown over the grass named the sea as the ground under them (`265 37,18 0x001`,
+  38,17 39,17 40,18 46,18 with set_relief_cut_ground.py); water runs on a quarter of a pixel under its foot, over the grass. The two rock corners of the quay beside it are
+  whole rock now (kArtSwap; a drawing put there must be one the map itself uses, or the square is a hole).

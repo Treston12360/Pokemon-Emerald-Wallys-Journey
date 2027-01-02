@@ -464,6 +464,15 @@ static SeePerson *SeePersonOf(uint32_t key)
     return oldest;
 }
 
+static bool SeeSettle(void)
+{
+    static int sOn = -1;
+
+    if (sOn < 0)
+        sOn = getenv("WJPC_SEE_SETTLE") != NULL;   /* (test aid: SeeBusy) */
+    return sOn != 0;
+}
+
 /* The answers that have come back: how much of each person showed. */
 static void SeeAnswers(void)
 {
@@ -476,7 +485,7 @@ static void SeeAnswers(void)
             continue;
         if (a->n != 0)
             see_glGetQueryObjectuiv(a->q[a->n - 1][1], SEE_GL_QUERY_RESULT_AVAILABLE, &ready);
-        if (a->n != 0 && !ready)
+        if (a->n != 0 && !ready && !SeeSettle())
             return;
         for (unsigned i = 0; i < a->n; i++)
         {
@@ -944,19 +953,36 @@ static void SeeAdvance(bool indoor)
 }
 
 /* (test aid WJPC_SEE_SETTLE=1, with WJPC_WINSHOT_SETTLE: a picture waits until the answers are in and no fade is under
- * way) */
+ * way. With WJPC_QA_FAST the frames in which maps are laid are not drawn, so nobody has been asked about when the first one
+ * is: five frames drawn in a row at the least, and SeeAnswers waits for the answers) */
 static bool SeeBusy(void)
 {
-    static int sOn = -1;
+    static uint32_t sLast;
+    static unsigned sRow;
 
-    if (sOn < 0)
-        sOn = getenv("WJPC_SEE_SETTLE") != NULL;
-    if (!sOn)
+    if (!SeeSettle())
         return false;
-    if (sFrame - sSeeFresh < 5)
+    sRow = sFrame - sLast <= 1 ? sRow + 1 : 1;
+    sLast = sFrame;
+    if (sRow < 5)
         return true;
+    if (sFrame - sSeeFresh < 12)
+        return true;
+    /* (someone found covered in this very frame: neither their window nor what covers them is there yet) */
+    {
+        static uint32_t sAt;
+        static unsigned sCovered;
+        unsigned covered = 0;
+
+        for (unsigned i = 0; i < sSeeCardCount; i++)
+            covered += sSeeCards[i].who->covered ? sSeeCards[i].who->key | 1u : 0u;
+        if (covered != sCovered)
+            sCovered = covered, sAt = sFrame;
+        if (covered != 0 && sFrame - sAt <= SEE_TURNS + 1)
+            return true;
+    }
     for (unsigned i = 0; i < sSeeCardCount; i++)
-        if (sSeeCards[i].who->k > 0.0f && sSeeCards[i].who->k < 1.0f)
+        if (sSeeCards[i].who->covered ? sSeeCards[i].who->k < 1.0f : sSeeCards[i].who->k > 0.0f)
             return true;
     for (unsigned i = 0; i < sSeeFadedCount; i++)
         if (sSeeFaded[i].k < 1.0f)

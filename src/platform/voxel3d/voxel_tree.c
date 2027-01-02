@@ -143,7 +143,13 @@ static int SmallTrunkGround(const void *secondaryTileset, int metatileId)
      * trees at the end of the 3D rows. They stand as the General's small tree; the pillar is its own model.
      * WJPC_FLAT_PILLAR_TREES=1: flat, as before. */
     if (secondaryTileset == &gTileset_Mauville
-     && (metatileId == 0x374 || metatileId == 0x37C || metatileId == 0x375 || metatileId == 0x37D)
+     && (metatileId == 0x374 || metatileId == 0x37C || metatileId == 0x375 || metatileId == 0x37D
+      || metatileId == 0x376 || metatileId == 0x377 || metatileId == 0x386 || metatileId == 0x387)   /* (Change 14: and the three whose trunk stands in the road's shade) */
+     && getenv("WJPC_FLAT_PILLAR_TREES") == NULL)
+        return TRUNK_GENERAL;
+    /* (Change 14: and the four at the ends of the Battle Palace's gate, their trunks drawn beside its beams) */
+    if (secondaryTileset == &gTileset_BattleFrontierOutsideEast
+     && (metatileId == 0x360 || metatileId == 0x361 || metatileId == 0x368 || metatileId == 0x369)
      && getenv("WJPC_FLAT_PILLAR_TREES") == NULL)
         return TRUNK_GENERAL;
     /* (Change 12 EverGrandeCity_03: "Still 2D trees on ground in 3D mode" - Ever Grande's small trunk on its grass,
@@ -638,7 +644,7 @@ static void EmitGround(VoxelBuilder *builder, const VoxelMapInstance *inst, int 
             /* (not on a steep cell - over half a level across it, as the wood's squares: stretched there it showed as
              * striped slivers beside the crowns; the trunk is behind the crown anyway) */
             if (hi - lo <= 0.5f)
-                VoxelBuilder_Quad(builder, &v[0], &v[1], &v[3], &v[2]);
+                VoxelMesh_WoodSquare(builder, v, x, y, sGroundRaise);
         }
         return;
     }
@@ -674,11 +680,11 @@ static void EmitGround(VoxelBuilder *builder, const VoxelMapInstance *inst, int 
             if (hi - lo > 1.0f / 64.0f && hi - lo < 2.0f)
             {
                 const float x0 = (float)x, x1 = (float)x + 1.0f, z0 = (float)y, z1 = (float)y + 1.0f;
-                VoxelBuilder_Quad(builder,
-                    &(VoxelVertex){x0, hc[0] - rel + sGroundRaise, z0, u0, v0, 1.0f},
-                    &(VoxelVertex){x1, hc[1] - rel + sGroundRaise, z0, u1, v0, 1.0f},
-                    &(VoxelVertex){x1, hc[3] - rel + sGroundRaise, z1, u1, v1, 1.0f},
-                    &(VoxelVertex){x0, hc[2] - rel + sGroundRaise, z1, u0, v1, 1.0f});
+                const VoxelVertex sq[4] = {{x0, hc[0] - rel + sGroundRaise, z0, u0, v0, 1.0f},
+                                           {x1, hc[1] - rel + sGroundRaise, z0, u1, v0, 1.0f},
+                                           {x0, hc[2] - rel + sGroundRaise, z1, u0, v1, 1.0f},
+                                           {x1, hc[3] - rel + sGroundRaise, z1, u1, v1, 1.0f}};
+                VoxelMesh_WoodSquare(builder, sq, x, y, sGroundRaise);
                 /* (Change 9 Part 1, Petalburg's west woods by the sea, "blue sky here": at the wood's edge the floor
                  * stood over the lower cell beside it - the sea's shore - with nothing under its side, and the sky
                  * showed through between. A skirt of the same ground hangs from each such side, 1.5 levels down.
@@ -706,6 +712,15 @@ static void EmitGround(VoxelBuilder *builder, const VoxelMapInstance *inst, int 
                 return;
             }
         }
+    }
+    if (inst == NULL && VoxelTree_PartAt(x, y) >= 0)
+    {
+        const VoxelVertex sq[4] = {{(float)x, sGroundRaise, (float)y, u0, v0, 1.0f},
+                                   {(float)x + 1.0f, sGroundRaise, (float)y, u1, v0, 1.0f},
+                                   {(float)x, sGroundRaise, (float)y + 1.0f, u0, v1, 1.0f},
+                                   {(float)x + 1.0f, sGroundRaise, (float)y + 1.0f, u1, v1, 1.0f}};
+        VoxelMesh_WoodSquare(builder, sq, x, y, sGroundRaise);
+        return;
     }
     if (inst == NULL || !OneLevelSlope(VoxelRelief_Cell(inst, x, y)))
     {
@@ -1076,14 +1091,22 @@ static void EmitCrownCard(VoxelBuilder *builder, const LargeArt *art, int x, int
     float baseZ = wz - row + 1.0f + (sCrownCliff ? 0.825f : art->foot);
     float top = 1.0f - row * 0.5f, bottom = top - 0.5f;
 
+    /* (Change 14: the bigger crowns reach over their neighbours in the row, in one plane with them, and the leaves of the two showed in
+     * turn as you walked. Each crown is turned a hair, its west end nearer than its east end: the tree on the right always lies over
+     * the one on its left. WJPC_CROWNS_IN_PLANE=1: as before) */
+    static float sTurn = -1.0f;
+    if (sTurn < 0.0f)
+        sTurn = getenv("WJPC_CROWNS_IN_PLANE") != NULL ? 0.0f : 1.0f / 256.0f;
+    const float z0 = k > 1.0f && col == 0 ? sTurn : 0.0f, z1 = k > 1.0f && col != 0 ? -sTurn : 0.0f;
+
     /* A crown card: lit as the rounded crown it stands for. */
     const unsigned spanFirst = builder->count;
     builder->rounded = true;
     VoxelBuilder_Quad(builder,
-        &(VoxelVertex){wx0, baseHeight + top * rise,    baseZ - top * run,    u0, v0, 1.0f},
-        &(VoxelVertex){wx1, baseHeight + top * rise,    baseZ - top * run,    u1, v0, 1.0f},
-        &(VoxelVertex){wx1, baseHeight + bottom * rise, baseZ - bottom * run, u1, v1, 1.0f},
-        &(VoxelVertex){wx0, baseHeight + bottom * rise, baseZ - bottom * run, u0, v1, 1.0f});
+        &(VoxelVertex){wx0, baseHeight + top * rise,    baseZ - top * run + z0,    u0, v0, 1.0f},
+        &(VoxelVertex){wx1, baseHeight + top * rise,    baseZ - top * run + z1,    u1, v0, 1.0f},
+        &(VoxelVertex){wx1, baseHeight + bottom * rise, baseZ - bottom * run + z1, u1, v1, 1.0f},
+        &(VoxelVertex){wx0, baseHeight + bottom * rise, baseZ - bottom * run + z0, u0, v1, 1.0f});
     builder->rounded = false;
     NoteSpan(builder, x - col, y - row + 1, spanFirst);
 }
@@ -1535,7 +1558,8 @@ static void EmitSeaweedCard(VoxelBuilder *builder, int x, int y, unsigned tx)
  * looks more like a natural occurring sea floor looks like"): clumps of the seaweed's drawing (its two cards, the
  * lighter and the darker) scattered over the sea floor - about one cell in eight, one to three fronds a clump, each
  * a third to two thirds of a cell wide and half to one and a quarter cells tall, leant back as the seaweed is, placed
- * by the cell's own hash so every visit lays them alike. WJPC_ALGAE_OFF=1: none (as before). */
+ * by the cell's own hash so every visit lays them alike (Change 14: the map's own square, hx/hy - by the world's they lay
+ * elsewhere when you came from the dive area beside it). WJPC_ALGAE_OFF=1: none (as before). */
 static float AlgaeHash(int x, int y, int k)
 {
     unsigned h = (unsigned)x * 73856093u ^ (unsigned)y * 19349663u ^ (unsigned)k * 83492791u;
@@ -1543,18 +1567,18 @@ static float AlgaeHash(int x, int y, int k)
     return (float)(h & 0xFFFFu) / 65535.0f;
 }
 
-static void EmitAlgae(VoxelBuilder *builder, int x, int y)
+static void EmitAlgae(VoxelBuilder *builder, int x, int y, int hx, int hy)
 {
-    const int n = 1 + (int)(AlgaeHash(x, y, 1) * 2.99f);
+    const int n = 1 + (int)(AlgaeHash(hx, hy, 1) * 2.99f);
     const float in = 1.0f / 32.0f;
     const unsigned ty = 48;
 
     builder->rounded = true;
     for (int k = 0; k < n; k++)
     {
-        const unsigned tx = AlgaeHash(x, y, 10 + k) < 0.5f ? 96u : 112u;
-        const float w = 0.35f + 0.3f * AlgaeHash(x, y, 20 + k), len = 0.5f + 0.75f * AlgaeHash(x, y, 30 + k);
-        const float cx = (float)x + 0.15f + 0.7f * AlgaeHash(x, y, 40 + k), cz = (float)y + 0.3f + 0.6f * AlgaeHash(x, y, 50 + k);
+        const unsigned tx = AlgaeHash(hx, hy, 10 + k) < 0.5f ? 96u : 112u;
+        const float w = 0.35f + 0.3f * AlgaeHash(hx, hy, 20 + k), len = 0.5f + 0.75f * AlgaeHash(hx, hy, 30 + k);
+        const float cx = (float)x + 0.15f + 0.7f * AlgaeHash(hx, hy, 40 + k), cz = (float)y + 0.3f + 0.6f * AlgaeHash(hx, hy, 50 + k);
         const float rise = 0.766044f * len, run = 0.642788f * len, base = -0.02f;
         VoxelBuilder_Quad(builder,
             &(VoxelVertex){cx - w / 2, base + rise, cz - run, TEX_U(tx + in),      TEX_V(ty + 0.25f), 1.0f},
@@ -2008,6 +2032,14 @@ void VoxelTree_EmitInstance(VoxelBuilder *builder, const VoxelMapInstance *inst,
 
                     if (other >= inst->originX && other < inst->originX + inst->width)
                         rock = rock || AgainstRock(inst, other, y, lift);
+                    /* Project QA - Change 14 (Brennan, Fallarbor: "line upright needs gone"): a tree across two maps'
+                     * edge too - Fallarbor's half leant back, Route 113's stood steep, and between the two the ground
+                     * showed as an upright strip through the crown. WJPC_SEAM_TREES_OWN=1: each by its own map. */
+                    else if (getenv("WJPC_SEAM_TREES_OWN") == NULL && VoxelTree_PartAt(other, y) == (part ^ 1))
+                    {
+                        const VoxelMapInstance *next = VoxelWorld_GetInstanceAt(other, y);
+                        rock = rock || (next != NULL && AgainstRock(next, other, y, VoxelRelief_CellLift(next, other, y)));
+                    }
                 }
                 /* (a Lavaridge tree's two rows draw their own halves of the crown, EmitCell: both rows stand as its
                  * trunk row does - steep in one row only, its crown came apart in two) */
@@ -2084,11 +2116,11 @@ void VoxelTree_EmitInstance(VoxelBuilder *builder, const VoxelMapInstance *inst,
                       /* (not the dark trench, 0x256 - Brennan 2026-12-17 11:37, Underwater Route 125: "This algae needs
                        * removed"; it is the background round every dive area now. WJPC_ALGAE_TRENCH=1: as before) */
                       || (metatileId == 0x256 && getenv("WJPC_ALGAE_TRENCH") != NULL))
-                  && AlgaeHash(x, y, 0) < 0.125f && getenv("WJPC_ALGAE_OFF") == NULL)
+                  && AlgaeHash(x - inst->originX, y - inst->originY, 0) < 0.125f && getenv("WJPC_ALGAE_OFF") == NULL)
             {
                 builder->lift = VoxelRelief_CellLift(inst, x, y);
                 builder->shift = VoxelRelief_CellShift(inst, x, y);
-                EmitAlgae(builder, x, y);   /* (Change 11: algae scattered over the sea floor) */
+                EmitAlgae(builder, x, y, x - inst->originX, y - inst->originY);   /* (Change 11: algae scattered over the sea floor) */
                 builder->lift = 0.0f;
                 builder->shift = 0.0f;
             }
@@ -2742,8 +2774,8 @@ void VoxelTree_EmitBorder(VoxelBuilder *builder, int x0, int y0, int x1, int y1)
                 if (VoxelMesh_R115EastWood(x, y) && !ledge && getenv("WJPC_R115_EAST_RAMP") == NULL
                  && getenv("WJPC_R115_YELLOW_WOODS") == NULL && !VoxelMesh_BeltExtruded(x, y))
                 {
-                    builder->lift = -builder->base;
-                    builder->shift = -builder->base;
+                    builder->lift = VoxelMesh_R115EastLevel() - builder->base;
+                    builder->shift = builder->lift;
                 }
                 if (getenv("WJPC_TREE_DUMP") != NULL)
                     fprintf(stderr, "BELTLEVEL %d %d part %d lift %.3f shift %.3f base %.3f%s ring %d r115 %d carried %d\n", x, y, part,
@@ -2835,6 +2867,24 @@ void VoxelTree_EmitBorder(VoxelBuilder *builder, int x0, int y0, int x1, int y1)
                 const bool rock = (part >= 0 && part <= 3 && !ledge
                                 && GeneralCliffBehind(NULL, x, (part >> 1) ? y : y + 1, builder->lift))
                                || (part == VOXEL_TREE_SMALL && !ledge && BeltCliffBehind(x, y, builder->base + builder->lift));
+                /* (Project QA Change 14, the wood north of Route 117 under the terraces carried on from Route 111: a tree a row further from
+                 * the rock still ran its crown's top into it - one tree with a flat top. It stands steep, and half a square forward.
+                 * WJPC_BELT_TREE_FORWARD_OFF=1: as before) */
+                static int sForward = -1;
+                if (sForward < 0)
+                    sForward = getenv("WJPC_BELT_TREE_FORWARD_OFF") == NULL;
+                const bool forward = sForward && !rock && part == VOXEL_TREE_SMALL && !ledge && VoxelWorld_BeltRing(x, y) != NULL
+                                  && VoxelWorld_BeltRing(x, y)->layoutId == 33 /* LAYOUT_ROUTE117 */
+                                  && VoxelMesh_BeltExtruded(x, y - 2) && BeltCliffBehind(x, y - 1, builder->base + builder->lift + 0.5f);
+                if (forward && getenv("WJPC_TREE_DUMP") != NULL)
+                    fprintf(stderr, "BELTFORWARD %d %d\n", x, y);
+                if (forward)
+                {
+                    sPackZ = 0.45f;
+                    EmitCell(builder, NULL, art->secondaryTileset, x, y, part, metatileId, true);
+                    sPackZ = 0.0f;
+                    steepSkip = true;
+                }
                 if (!steepSkip && crownWithTrunk)
                 {
                     EmitCell(builder, NULL, art->secondaryTileset, x, y - 1, part - 2, metatileId - 8, rock);

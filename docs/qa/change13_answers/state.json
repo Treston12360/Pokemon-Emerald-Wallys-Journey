@@ -16,7 +16,7 @@
   "s": "done"
  },
  "P1.eg_west_steps_city": {
-  "n": "Done, and pictured again: the corner by the League's stairs is drawn as the rock it is, nothing stands up out of it any more",
+  "n": "the corner by the League's stairs is drawn as the rock it is, nothing stands up out of it any more; the picture was black last time by my mistake",
   "s": "done"
  },
  "P1.fallarbor_doubled#1": {
@@ -208,7 +208,7 @@
   "s": "done"
  },
  "P10.safari_entrance_chairs": {
-  "n": "as they were before Change 13",
+  "n": "the chairs are back as they were before Change 13",
   "s": "done"
  },
  "P10.slateport_fanclub_plants": {
@@ -228,39 +228,39 @@
   "s": "done"
  },
  "P2.q_drawn_trunk_rows#1": {
-  "n": "the ground run on under the ledges was the trees' own tile; pink rock now",
+  "n": "gone: the ground under the ledges was drawn with the trees' own picture; it is pink rock now",
   "s": "done"
  },
  "P2.q_drawn_trunk_rows#2": {
-  "n": "same",
+  "n": "gone, pink rock there now",
   "s": "done"
  },
  "P2.q_drawn_trunk_rows#3": {
-  "n": "same, on all 16 maps that had it",
+  "n": "gone, and on all 16 maps that had such trees on the ground",
   "s": "done"
  },
  "P2.q_drawn_trunk_rows#4": {
-  "n": "same",
+  "n": "gone, pink rock there now",
   "s": "done"
  },
  "P2.q_drawn_trunk_rows#5": {
-  "n": "same",
+  "n": "gone, pink rock there now",
   "s": "done"
  },
  "P2.q_drawn_trunk_rows#6": {
-  "n": "the spikes were strips Change 13 hung down the back of every step; gone",
+  "n": "the spikes were strips that Change 13 had hung down the back of every step; they are gone",
   "s": "done"
  },
  "P2.q_drawn_trunk_rows#7": {
-  "n": "same strips, seen edge on",
+  "n": "gone: it was one of those strips, seen from its edge",
   "s": "done"
  },
  "P2.q_drawn_trunk_rows#8": {
-  "n": "same strips, seen edge on",
+  "n": "gone: it was one of those strips, seen from its edge",
   "s": "done"
  },
  "P2.q_drawn_trunk_rows#9": {
-  "n": "same strips, seen edge on",
+  "n": "gone: it was one of those strips, seen from its edge",
   "s": "done"
  },
  "P2.q_r103_woods_level": {
@@ -288,11 +288,11 @@
   "s": "done"
  },
  "P2.q_r111_15_roof#1": {
-  "n": "Trainer Hill is a tall building now, modelled in Blender; no rock at its roof",
+  "n": "Trainer Hill is a tall building now, a new 3D model; no rock reaches its roof",
   "s": "done"
  },
  "P2.q_r111_15_roof#2": {
-  "n": "same",
+  "n": "no rock there any more, only the tall building",
   "s": "done"
  },
  "P2.q_r112_hidden_trees": {
@@ -312,7 +312,7 @@
   "s": "done"
  },
  "P2.r110_pillar_trees": {
-  "n": "the ground squares of the pillar's model held pieces of trees; plain grass now",
+  "n": "the squares round the bridge's pillars held pieces of trees; plain grass now",
   "s": "done"
  },
  "P2.r110_pillar_trees#1": {
@@ -464,7 +464,7 @@
   "s": "done"
  },
  "P3.q_r121_03_tree#1": {
-  "n": "level ground, stump under the tree",
+  "n": "level ground, every tree whole on its stump; the rock goes on north beside the wood",
   "s": "done"
  },
  "P3.q_r121_03_tree#2": {
@@ -496,7 +496,7 @@
   "s": "done"
  },
  "P3.r115_north_level": {
-  "n": "noted for later in docs/qa/FIX_PATTERNS.md",
+  "n": "your note is written down for later work on rocks like this one",
   "s": "done"
  },
  "P3.r117_01_treetop#1": {
@@ -504,7 +504,7 @@
   "s": "done"
  },
  "P3.r118_dirt_edge#1": {
-  "n": "the shore comes out and closes",
+  "n": "the shore comes out and closes the edge",
   "s": "done"
  },
  "P3.r119_02_rock_wall": {
@@ -616,7 +616,7 @@
   "s": "done"
  },
  "P3.tree2d_117_00#1": {
-  "n": "no 2D tree",
+  "n": "no 2D tree; the hill's back corners slope down to the ground",
   "s": "done"
  },
  "P3.tree2d_117_01": {
@@ -628,7 +628,7 @@
   "s": "done"
  },
  "P3.tree2d_120_04#1": {
-  "n": "fixed",
+  "n": "the trees are back at their old height, bare ground under them",
   "s": "done"
  },
  "P3.treetop_r115_07#1": {
@@ -668,7 +668,7 @@
   "s": "done"
  },
  "P4.bf_planters_07": {
-  "n": "The planters stand as 3D boxes with their flowers in them; the black picture was a mistake of the picture taking, it is taken again",
+  "n": "the planters stand as 3D boxes with their flowers in them; the picture was black last time by my mistake",
   "s": "done"
  },
  "P4.chimney_machine#1": {
@@ -688,7 +688,7 @@
   "s": "done"
  },
  "P4.edge_trees_safari_se03#2": {
-  "n": "cliff and wood go on together",
+  "n": "the cliff goes on beside the wood, nothing shows through the trees",
   "s": "done"
  },
  "P4.edge_trees_safari_se03#3": {
@@ -824,11 +824,11 @@
   "s": "done"
  },
  "P7.cave_black_meteor00": {
-  "n": "same",
+  "n": "the steps are drawn again as in the game, one flight",
   "s": "done"
  },
  "P7.cave_black_meteor1f#1": {
-  "n": "the steps drawn again as in the game, one flight",
+  "n": "the steps are drawn again as in the game, one flight",
   "s": "done"
  },
  "P7.magma_2f_slab#1": {
@@ -1144,11 +1144,11 @@
   "s": "done"
  },
  "P9.bf_mart_corners": {
-  "n": "Right as it was, the picture was black by mistake; pictured again",
+  "n": "the back corners end level with the wall; the picture was black last time by my mistake",
   "s": "done"
  },
  "P9.bf_partner_bench": {
-  "n": "Pictured again",
+  "n": "the benches stand in 3D; the picture was black last time by my mistake",
   "s": "done"
  },
  "P9.cable_benches#1": {
@@ -1156,7 +1156,7 @@
   "s": "done"
  },
  "P9.exchange_corner": {
-  "n": "Pictured again; the wall behind the PC in the corner is filled in too",
+  "n": "the sofas stand in 3D, the counter is one height all round, and the wall behind the PC and the floor in the two front corners are filled in; the picture was black last time by my mistake",
   "s": "done"
  },
  "P9.factory_counter#1": {
@@ -1188,11 +1188,11 @@
   "s": "done"
  },
  "P9.ferry_terminal_3d": {
-  "n": "Pictured again",
+  "n": "the hall with its roof and the steel frames beside it stand in 3D; the picture was black last time by my mistake",
   "s": "done"
  },
  "P9.island_harbor_room": {
-  "n": "Pictured again",
+  "n": "the pillars stand on their bases, every railing is whole, and the sea goes on under the south one as the game draws it; the picture was black last time by my mistake",
   "s": "done"
  },
  "P9.mays_mom": {
@@ -1232,7 +1232,7 @@
   "s": "done"
  },
  "P9.pc2f_black_spot": {
-  "n": "The dark sliver beside the first terminal is gone (partition built anew); pictured again",
+  "n": "the dark sliver beside the first terminal is gone, the partition is built anew; the picture was black last time by my mistake",
   "s": "done"
  },
  "P9.q_aqua_rails": {
@@ -1264,7 +1264,7 @@
   "s": "done"
  },
  "P9.q_bf_pc_balls": {
-  "n": "the Pokemon Center's machine shows the balls on its tray, in every Center, the League, Trainer Hill and the Hall of Fame; the picture was black because the test had been held up by another room",
+  "n": "the Pokemon Center's machine shows the balls on its tray, in every Center; the picture was black last time by my mistake",
   "s": "done"
  },
  "P9.q_dewford_h1_tatami": {
@@ -1280,7 +1280,7 @@
   "s": "done"
  },
  "P9.q_lavaridge_pc_nook#1": {
-  "n": "the spring's corner built anew: rocks, water, the wall behind",
+  "n": "the doorway to the hot springs is a real opening with its curtain, the floor goes on behind it, and a potted plant stands on each side",
   "s": "done"
  },
  "P9.q_mauville_gym_dark": {
@@ -1312,7 +1312,7 @@
   "s": "done"
  },
  "P9.sofa_model": {
-  "n": "Pictured again",
+  "n": "the sofa is a real one with seat and back; the picture was black last time by my mistake",
   "s": "done"
  }
 }

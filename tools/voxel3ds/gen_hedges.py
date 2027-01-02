@@ -30,8 +30,8 @@ PLANTER_RIM, PLANTER_CORNER, PLANTER_SOIL = (0xa4, 0x62, 0x5a), (0x6a, 0x5a, 0x5
 PLANTER_RISE = int(os.environ.get('PLANTER_RISE', '6'))
 MANUAL_BOXES = {'LAYOUT_SLATEPORT_CITY': [(161, 175, 577, 581, 590, 9)]}   # a hedge cell: at least this many light-stone pixels
 # the hedge's metatiles (Ever Grande's tileset): tops on grass 0x22A-0x22F, the runs 0x232-0x237 and 0x263, the dark
-# fronts 0x233-0x235 / 0x23A, tops under the flower beds 0x298-0x2A7
-HEDGE = set(range(0x22A, 0x230)) | set(range(0x232, 0x238)) | {0x23A, 0x263} | set(range(0x298, 0x2A8))
+# fronts 0x233-0x235 / 0x23A, tops under the flower beds 0x298-0x2A7, a run's end on the one across it 0x273
+HEDGE = set(range(0x22A, 0x230)) | set(range(0x232, 0x238)) | {0x23A, 0x263, 0x273} | set(range(0x298, 0x2A8))
 
 
 def image(L):
@@ -85,7 +85,9 @@ def main():
         allow = np.repeat(np.repeat(cell, 16, 0), 16, 1)
         for y in range(L.h - 1):
             for x in range(L.w):
-                if cell[y, x] and front[(y + 1) * 16:(y + 1) * 16 + 8, x * 16:x * 16 + 16].sum() >= 30:
+                # (a hedge's own only: the signpost before one has the same greys along its top - it was read as more of the front, and
+                # the hedge behind the sign got none: a square of grass in the wall, Project QA Change 14)
+                if cell[y, x] and L.metatile(x, y + 1) in HEDGE and front[(y + 1) * 16:(y + 1) * 16 + 8, x * 16:x * 16 + 16].sum() >= 30:
                     allow[(y + 1) * 16:(y + 2) * 16, x * 16:x * 16 + 16] = True
         hedge = (top | front | navy) & allow
         H, Wd = hedge.shape
@@ -152,6 +154,16 @@ def main():
                             cut.append((a, b, c, min(d, rt), min(d, rt), rs))
                     else:
                         cut.append((a, b, c, max(c, rt), r1, rs))
+        # (a pixel column at a cell's side whose run was not read - its outline alone at the top - though the front is drawn on it: the box
+        # beside it goes over it; a line of grass stood in the wall there, beside the run that ends on it. Change 14)
+        for i, (a, b, c, d, e, rs) in enumerate(cut):
+            if e > d and b % 16 == 15 and not any(q[0] <= b < q[1] and q[2] // 16 == c // 16 for q in cut) \
+               and hedge[d:e, b].sum() >= (e - d) - 2:
+                cut[i] = (a, b + 1, c, d, e, rs)
+        for i, (a, b, c, d, e, rs) in enumerate(cut):
+            if e > d and a % 16 == 1 and not any(q[0] <= a - 1 < q[1] and q[2] // 16 == c // 16 for q in cut) \
+               and hedge[d:e, a - 1].sum() >= (e - d) - 2:
+                cut[i] = (a - 1, b, c, d, e, rs)
         cut.sort(key=lambda b: (b[2] // 16, b[0] // 16, b))
         tables.append((num, lid, cut))
         print(lid, num, 'hedge cells', int(cell.sum()), 'boxes', len(cut), 'rise', rise)

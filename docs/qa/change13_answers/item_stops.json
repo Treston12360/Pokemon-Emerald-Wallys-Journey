@@ -1,0 +1,641 @@
+{
+"q_verdanturf_west_woods": [
+"VerdanturfTown_00"
+],
+"slateport_sign": [
+"SlateportCity_04"
+],
+"eg_flower_ledge": [
+"EverGrandeCity_04"
+],
+"eg_hedges": [
+"EverGrandeCity_03"
+],
+"fallarbor_doubled": [
+"FallarborTown_01"
+],
+"lilycove_beacon": [
+"LilycoveCity_08"
+],
+"tree2d_fallarbor": [
+"FallarborTown_00"
+],
+"treetop_sootopolis": [
+"SootopolisCity_06"
+],
+"wood_edge_line_littleroot": [
+"LittlerootTown_00"
+],
+"wood_edge_line_littleroot_e": [
+"LittlerootTown_00"
+],
+"eg_bush_rims": [
+"EverGrandeCity_01"
+],
+"eg_west_steps_city": [
+"EverGrandeCity_00"
+],
+"slateport_bushes": [
+"SlateportCity_00"
+],
+"q_belt_slopes": [
+"Route111_00",
+"Route115_00",
+"Route118_00",
+"Route111_09",
+"Route111_18",
+"Route111_19",
+"Route115_07",
+"Route113_03"
+],
+"q_r103_woods_level": [
+"Route103_02"
+],
+"q_r104_02_dock": [
+"Route104_02"
+],
+"q_r112_hidden_trees": [
+"Route112_00"
+],
+"q_drawn_trunk_rows": [
+"Route112_01",
+"Route119_19",
+"Route120_05",
+"Route123_00"
+],
+"q_r111_15_roof": [
+"Route111_15"
+],
+"r104_west_shore": [
+"Route104_08"
+],
+"r105_east_woods": [
+"Route105_01"
+],
+"r110_pillar_trees": [
+"Route110_00"
+],
+"r111_ridge_end": [
+"Route111_18"
+],
+"wood_edge_shadow_101": [
+"Route101_00"
+],
+"bush_mound_120_07": [
+"Route120_07"
+],
+"q_r113_belt_wall": [
+"Route113_05"
+],
+"q_r116_wood_floor": [
+"Route116_03"
+],
+"q_r118_ledge_heights": [
+"Route118_01",
+"Route118_02"
+],
+"q_r118_sand_edge": [
+"Route118_00"
+],
+"q_r118_west_bank": [
+"Route118_00"
+],
+"q_r119_wood_band": [
+"Route119_01"
+],
+"q_r120_belt_steps": [
+"Route120_12",
+"Route120_04",
+"Route114_07",
+"Route114_02",
+"Route114_06",
+"Route121_00",
+"Route121_01"
+],
+"q_r120_pond_colour": [
+"Route120_13"
+],
+"q_wide_bush_120": [
+"Route120_03",
+"Route120_08"
+],
+"r114_bridge_raised": [
+"Route114_02"
+],
+"r115_north_level": [
+"Route115_00"
+],
+"cuttree_116_01": [
+"Route116_01"
+],
+"cuttree_116_02": [
+"Route116_02"
+],
+"edge_trees_114": [
+"Route114_00"
+],
+"edge_trees_115": [
+"Route115_09"
+],
+"q_r114_wood": [
+"Route114_10",
+"Route114_11"
+],
+"q_r121_03_tree": [
+"Route121_03"
+],
+"r117_01_treetop": [
+"Route117_01"
+],
+"r118_dirt_edge": [
+"Route118_05"
+],
+"r119_10_lines": [
+"Route119_10"
+],
+"r119_water2": [
+"Route119_02"
+],
+"r119_water": [
+"Route119_04"
+],
+"r120_bridge_rock": [
+"Route120_02"
+],
+"r120_corner": [
+"Route120_13"
+],
+"r120_water_shadow": [
+"Route120_00"
+],
+"route114_spike": [
+"Route114_08"
+],
+"stairs_r114_10": [
+"Route114_10"
+],
+"tree2d_113_03": [
+"Route113_03"
+],
+"tree2d_113_04": [
+"Route113_04"
+],
+"tree2d_114_01": [
+"Route114_01"
+],
+"tree2d_117_00": [
+"Route117_00"
+],
+"tree2d_120_04": [
+"Route120_04"
+],
+"treetop_r115_07": [
+"Route115_07"
+],
+"wood_edge_line_120_06": [
+"Route120_06"
+],
+"bush_mound_119_00": [
+"Route119_00"
+],
+"bush_mound_119_03": [
+"Route119_03"
+],
+"bush_mound_119_09": [
+"Route119_09"
+],
+"bush_mound_119_12": [
+"Route119_12"
+],
+"bush_mound_120_00": [
+"Route120_00"
+],
+"line_r120_13": [
+"Route120_13"
+],
+"r119_02_rock_wall": [
+"Route119_02"
+],
+"r119_bridge_rock": [
+"Route119_12"
+],
+"r119_ninja_rock": [
+"Route119_06"
+],
+"r119_water3": [
+"Route119_10"
+],
+"r120_04_ground_lines": [
+"Route120_04"
+],
+"r120_08_lake_corner": [
+"Route120_08"
+],
+"route119_north": [
+"Route119_00"
+],
+"tree2d_117_01": [
+"Route117_01"
+],
+"woodsteep_119_05": [
+"Route119_05"
+],
+"woodsteep_119_06": [
+"Route119_06"
+],
+"woodsteep_119_07": [
+"Route119_07"
+],
+"woodsteep_119_08": [
+"Route119_08"
+],
+"woodsteep_119_10": [
+"Route119_10"
+],
+"woodsteep_119_11": [
+"Route119_11"
+],
+"woodsteep_120_10": [
+"Route120_10"
+],
+"bf_planters_07": [
+"BattleFrontier_OutsideWest_07"
+],
+"q_bf_palace": [
+"BattleFrontier_OutsideEast_05"
+],
+"q_bf_tower_lobby": [
+"BattleFrontier_OutsideEast_00"
+],
+"q_mtpyre_ext03_heights": [
+"MtPyre_Exterior_03"
+],
+"q_southern_west": [
+"SouthernIsland_Exterior_00"
+],
+"chimney_machine": [
+"MtChimney_01"
+],
+"edge_trees_safari_ne05": [
+"SafariZone_Northeast_05"
+],
+"edge_trees_safari_se03": [
+"SafariZone_Southeast_03"
+],
+"q_mtpyre_ext00_corner": [
+"MtPyre_Exterior_00"
+],
+"q_mtpyre_summit_ridges": [
+"MtPyre_Summit_01"
+],
+"q_safari_north_treeline": [
+"SafariZone_North_00"
+],
+"safari_south_pen_heights": [
+"SafariZone_South_02"
+],
+"skypillar_top": [
+"SkyPillar_Top_00"
+],
+"treetop_sz_sw": [
+"SafariZone_Southwest_00"
+],
+"mtpyre_ext01_fragment": [
+"MtPyre_Exterior_01"
+],
+"mtpyre_north_spike": [
+"MtPyre_Exterior_01"
+],
+"safari_ne_strip": [
+"SafariZone_Northeast_05"
+],
+"safari_sw_cliff": [
+"SafariZone_Southwest_00"
+],
+"q_r125_rock_line": [
+"Route125_00"
+],
+"r133_07_gap": [
+"Route133_07"
+],
+"r133_rock_rim": [
+"Route133_06"
+],
+"r134_ridge": [
+"Route134_08"
+],
+"route124_seam": [
+"Route124_15"
+],
+"artisan_ridge": [
+"ArtisanCave_B1F_00"
+],
+"cave_black_meteor1f": [
+"MeteorFalls_1F_1R_00"
+],
+"magma_2f_slab": [
+"MagmaHideout_2F_1R_00"
+],
+"magma_3f2r_machines": [
+"MagmaHideout_3F_2R_00"
+],
+"q_magma_4f": [
+"MagmaHideout_4F_00"
+],
+"ship_deck_posts": [
+"AbandonedShip_Deck_00"
+],
+"cave_black_meteor00": [
+"MeteorFalls_B1F_1R_00"
+],
+"meteor_b1f_rim_spike": [
+"MeteorFalls_B1F_1R_01"
+],
+"ship_desk_00": [
+"AbandonedShip_HiddenFloorRooms_00"
+],
+"ship_desk_01": [
+"AbandonedShip_HiddenFloorRooms_01"
+],
+"stairs_artisan06": [
+"ArtisanCave_B1F_06"
+],
+"stevens_cave_end": [
+"MeteorFalls_StevensCave_00"
+],
+"q_cave_cliffs": [
+"VictoryRoad_1F_00",
+"VictoryRoad_B1F_00",
+"VictoryRoad_B1F_01",
+"MeteorFalls_1F_2R_00",
+"MeteorFalls_StevensCave_01",
+"ShoalCave_HighTideEntranceRoom_00",
+"ShoalCave_LowTideEntranceRoom_00",
+"ShoalCave_LowTideStairsRoom_00",
+"ArtisanCave_B1F_00",
+"ArtisanCave_B1F_02",
+"ArtisanCave_B1F_04"
+],
+"q_vr_b1f_bridge": [
+"VictoryRoad_B1F_03"
+],
+"q_vr_b2f_falls": [
+"VictoryRoad_B2F_02"
+],
+"nm_02_windows": [
+"NewMauville_Inside_02"
+],
+"nm_props_00": [
+"NewMauville_Inside_00"
+],
+"nm_props_01": [
+"NewMauville_Inside_01"
+],
+"nm_props_02": [
+"NewMauville_Inside_02"
+],
+"nm_props_04": [
+"NewMauville_Inside_04"
+],
+"nm_props_05": [
+"NewMauville_Inside_05"
+],
+"q_nm_desks": [
+"NewMauville_Inside_03",
+"NewMauville_Inside_05",
+"NewMauville_Inside_00"
+],
+"stairs_shoal_entrance": [
+"ShoalCave_LowTideEntranceRoom_00"
+],
+"cave_black_vrb1f": [
+"VictoryRoad_B1F_02"
+],
+"navel_rocks": [
+"NavelRock_Top_01"
+],
+"nm_wall_strip_05": [
+"NewMauville_Inside_05"
+],
+"shoal_stair_foot": [
+"ShoalCave_HighTideInnerRoom_01",
+"ShoalCave_HighTideInnerRoom_05"
+],
+"stairs_shoal_inner04": [
+"ShoalCave_LowTideInnerRoom_04"
+],
+"mays_mom": [
+"LittlerootTown_MaysHouse_1F_00"
+],
+"q_aqua_rails": [
+"AquaHideout_1F_00",
+"AquaHideout_1F_01",
+"AquaHideout_B1F_02"
+],
+"q_aqua_unclear": [
+"AquaHideout_B1F_00",
+"AquaHideout_B2F_00",
+"AquaHideout_B1F_02"
+],
+"q_arena_stage": [
+"BattleFrontier_BattleArenaLobby_00"
+],
+"q_bf_pc_balls": [
+"BattleFrontier_PokemonCenter_1F_00"
+],
+"q_cablecar_panel": [
+"MtChimney_CableCarStation_00",
+"Route112_CableCarStation_00"
+],
+"q_dewford_h1_tatami": [
+"DewfordTown_House1_00"
+],
+"q_dewford_hall_line": [
+"DewfordTown_Hall_00"
+],
+"q_gamecorner_counter": [
+"MauvilleCity_GameCorner_00"
+],
+"q_mauville_gc_tables": [
+"MauvilleCity_GameCorner_00"
+],
+"q_mauville_gym_dark": [
+"MauvilleCity_Gym_01"
+],
+"q_mossdeep_gc_desk": [
+"MossdeepCity_GameCorner_1F_00"
+],
+"q_mtpyre_arch": [
+"MtPyre_1F_00",
+"MtPyre_1F_01"
+],
+"q_palace_battle_room": [
+"BattleFrontier_BattlePalaceBattleRoom_00"
+],
+"q_pc2f_line": [
+"DewfordTown_PokemonCenter_2F_00",
+"BattleFrontier_PokemonCenter_2F_00"
+],
+"q_pike_pillar": [
+"BattleFrontier_BattlePikeLobby_00"
+],
+"aqua_b2f03_wall": [
+"AquaHideout_B2F_03"
+],
+"aqua_b2f_back_wall": [
+"AquaHideout_B2F_00"
+],
+"aqua_b2f_machines": [
+"AquaHideout_B2F_00"
+],
+"aqua_doorways": [
+"AquaHideout_1F_00",
+"AquaHideout_B1F_00",
+"AquaHideout_B2F_00"
+],
+"aqua_props_1f": [
+"AquaHideout_1F_00"
+],
+"aqua_props_b1f00_more": [
+"AquaHideout_B1F_00"
+],
+"aqua_props_b1f01": [
+"AquaHideout_B1F_01"
+],
+"aqua_props_b1f01_more": [
+"AquaHideout_B1F_01"
+],
+"aqua_props_b1f02": [
+"AquaHideout_B1F_02"
+],
+"aqua_props_b1f_more": [
+"AquaHideout_B1F_02"
+],
+"aqua_props_b2f": [
+"AquaHideout_B2F_00"
+],
+"cable_benches": [
+"MtChimney_CableCarStation_00"
+],
+"factory_counter": [
+"BattleFrontier_BattleFactoryLobby_00"
+],
+"fanclub_partition_ends": [
+"LilycoveCity_PokemonTrainerFanClub_00"
+],
+"faraway_3d": [
+"FarawayIsland_Entrance_02",
+"FarawayIsland_Entrance_04"
+],
+"motel_steps": [
+"LilycoveCity_CoveLilyMotel_1F_00"
+],
+"mtpyre_5f_pillar": [
+"MtPyre_5F_00"
+],
+"palace_terminals": [
+"BattleFrontier_BattlePalaceLobby_00"
+],
+"q_backwall": [
+"LavaridgeTown_House_00",
+"Route110_TrickHouseEnd_00"
+],
+"q_lavaridge_pc_nook": [
+"LavaridgeTown_PokemonCenter_1F_00"
+],
+"aqua_b1f_generator": [
+"AquaHideout_B1F_01"
+],
+"aqua_tanks": [
+"AquaHideout_1F_01",
+"AquaHideout_1F_00"
+],
+"bf_arena_corr": [
+"BattleFrontier_BattleArenaCorridor_00"
+],
+"bf_mart_corners": [
+"BattleFrontier_Mart_00"
+],
+"bf_partner_bench": [
+"BattleFrontier_BattleTowerMultiPartnerRoom_00"
+],
+"exchange_corner": [
+"BattleFrontier_ExchangeServiceCorner_00"
+],
+"ferry_terminal_3d": [
+"BirthIsland_Exterior_01",
+"NavelRock_Exterior_01"
+],
+"island_harbor_room": [
+"BirthIsland_Harbor_00",
+"NavelRock_Harbor_00"
+],
+"mtpyre_6f_pillar": [
+"MtPyre_6F_00"
+],
+"pc2f_black_spot": [
+"DewfordTown_PokemonCenter_2F_00"
+],
+"sofa_model": [
+"DewfordTown_Hall_00",
+"LilycoveCity_PokemonTrainerFanClub_00"
+],
+"q_doorway_stairs_3d": [
+"Route119_WeatherInstitute_1F_00",
+"SSTidalCorridor_00",
+"SSTidalLowerDeck_00",
+"RustboroCity_DevonCorp_1F_00"
+],
+"q_trainer_hill_stairs": [
+"TrainerHill_1F_01"
+],
+"q_trickhouse1_walls": [
+"Route110_TrickHousePuzzle1_01"
+],
+"q_trickhouse8_door": [
+"Route110_TrickHousePuzzle8_01"
+],
+"devon_2f_doors": [
+"RustboroCity_DevonCorp_2F_00"
+],
+"devon_3f_door": [
+"RustboroCity_DevonCorp_3F_00"
+],
+"flower_shop_counter": [
+"Route104_PrettyPetalFlowerShop_00"
+],
+"house_wall_shadow_floor": [
+"PetalburgCity_House2_00"
+],
+"q_devon_counter": [
+"RustboroCity_DevonCorp_1F_00"
+],
+"q_museum_wall_case": [
+"SlateportCity_OceanicMuseum_1F_00"
+],
+"q_rustboro_house1_hiker": [
+"RustboroCity_House1_00"
+],
+"q_rustboro_table_line": [
+"RustboroCity_CuttersHouse_00",
+"RustboroCity_Flat2_1F_00"
+],
+"q_trainer_hill_wall": [
+"TrainerHill_Entrance_01"
+],
+"rustboro_house2_furniture": [
+"RustboroCity_House2_00"
+],
+"tidal_bins": [
+"SSTidalLowerDeck_00"
+],
+"oceanic_museum_1f": [
+"SlateportCity_OceanicMuseum_1F_00"
+],
+"safari_entrance_chairs": [
+"Route121_SafariZoneEntrance_00"
+],
+"slateport_fanclub_plants": [
+"SlateportCity_PokemonFanClub_00"
+]
+}

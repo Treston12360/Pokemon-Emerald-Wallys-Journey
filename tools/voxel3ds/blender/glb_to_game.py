@@ -33,6 +33,8 @@ PLACES.json: a list of
                                     that have, open or shut): the
                                     old ones have the room's floor there, a white line where it looks out beside their black. No
                                     "prop" and no "at"
+   "patch": [[x, y, "318"]],        the floor under single cells of the model that starts at "onto", the whole square of the metatile; its
+                                    ground and its other floor pieces stay (the mat before the Battle Tower's door)
    "paint": [[x0, x1, "219;221"]],  the old model's own picture painted over: its columns of squares x0 to x1 (the map's) with these
                                     metatiles, from its picture's top row down: a wall with a cupboard painted on it plain again,
                                     or whole where it had a hole. "onto" says which; no "prop"
@@ -520,6 +522,28 @@ class Game:
             struct.pack_into('<HI', p, 10, a + len(old), b)
         return n
 
+    def patch(self, lid, x, y, size, sets, cells):
+        """the whole square of these metatiles under single cells {(x, y): metatile} of the model that starts at x, y; its ground and its
+        other patches stay"""
+        n = 0
+        for p in self.f['places']:
+            if (u16(p, 0), u16(p, 4), u16(p, 6)) != (lid, x, y):
+                continue
+            pm = self.f['pms'][u16(p, 2)]
+            if size and self.size(u16(pm, 0)) != tuple(size):
+                continue
+            mine = {(cx - x, cy - y): mt for (cx, cy), mt in cells.items()}
+            old, first = [], u32(p, 12)
+            for k in range(first, first + u16(p, 10), 6):
+                v = [struct.unpack('<6f', self.f['verts'][k + j]) for j in range(6)]
+                if (math.floor(min(q[0] for q in v) + .02), math.floor(min(q[2] for q in v) + .02)) not in mine:
+                    old += self.f['verts'][k:k + 6]
+            a, b = self.floor(u16(pm, 2), sets, [(cx, cy, mt) for (cx, cy), mt in sorted(mine.items())])
+            self.f['verts'] += old
+            struct.pack_into('<HI', p, 10, a + len(old), b)
+            n += 1
+        return n
+
     def known(self, lid, mt):
         """the game has only the squares a map is drawn with at hand: a floor under a model that is none of them is not drawn at all"""
         if not hasattr(self, '_drawn'):
@@ -738,6 +762,12 @@ def main():
                 k = g.under(lid, sets, {(x, y): 0xFFFF if mt == 'map' else int(mt, 16) for x, y, mt in e['under']})
                 print('another floor under %d cells of models on %s (layout %d)' % (k, e['map'], lid))
                 n += 1
+                continue
+            if 'patch' in e:
+                for x, y, *size in e['onto']:
+                    k = g.patch(lid, x, y, size or None, sets, {(cx, cy): int(mt, 16) for cx, cy, mt in e['patch']})
+                    print('the floor of %d squares under the model at %d,%d on %s: %d' % (len(e['patch']), x, y, e['map'], k))
+                    n += 1
                 continue
             if 'lay' in e or 'hang' in e:
                 x, y, *size = e['onto'][0]

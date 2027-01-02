@@ -67,6 +67,9 @@ Model numbers in `"drop"` and `"onto"` are those of that `buildings.bin`.
 Newer keys (all in the head of glb_to_game.py): `"deck"` - who stands on a square stands so many pixels up (the shop's lady on her stool);
 `"drop"` alone - a model taken away, the squares the map's own drawing again; `"without"` with a seventh number 1 - an old model's own floor pieces
 too (Devon's dark squares on the carpet were the walls' floor with a painted shadow); `"hang"` with a seventh number - how bright.
+`"patch"` with `"onto"` - the floor under single squares of an old model, each a whole square of the metatile, its ground and other pieces kept: the
+Battle Tower's mat runs up to the door, its upper row had gone with the old flat wall it was painted on (places_outdoors.json).
+Mt. Pyre 4F's stairs are three squares wide: `pyre_stair_cheeks_wide` (props_halls.py stair_cheeks) has the wall at their real edge.
 `list_models.py LAYOUT [x0 y0 x1 y1] [--faces]` (one folder up) says what stands in a room and what it is made of.
 
 What stands on the ground outdoors besides furniture: `trainer_hill` (Route 111), `chimney_machine` (Mt. Chimney), `palace_gate` and four

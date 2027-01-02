@@ -173,7 +173,18 @@ def pyre_steps_up():
 def pyre_stair_cheeks():
     """The flight up through the wall between two levels: its walls. Brennan, on the gap between the stairs and the pillar beside them: "fill
     in the empty space"."""
-    p = Prop('pyre_stair_cheeks', 3, 2)
+    return stair_cheeks('pyre_stair_cheeks', 1)
+
+
+@prop
+def pyre_stair_cheeks_wide():
+    """... of the 4F, whose flight is three squares wide"""
+    return stair_cheeks('pyre_stair_cheeks_wide', 3)
+
+
+def stair_cheeks(name, wide):
+    p = Prop(name, 2 + wide, 2)
+    east = 16 + 16 * wide
     art = Art('MtPyre_5F')
     body, light, line, shade = (art.pixel(*v)[:3] for v in ((52, 80), (49, 80), (47, 80), (55, 80)))
     im = flat(20, 32, body)
@@ -193,7 +204,7 @@ def pyre_stair_cheeks():
     t = p.add(top)
     b = p.color(shade)
     p.box(8, 0, 12, 16, 32, 31.9, None, t, b, s, b)
-    p.box(32, 0, 12, 40, 32, 31.9, None, t, s, b, b)
+    p.box(east, 0, 12, east + 8, 32, 31.9, None, t, s, b, b)
     p.quad((14.5, 32, 31.95), (16, 32, 31.95), (16, 0, 31.95), (14.5, 0, 31.95), p.color(body))
     return p
 

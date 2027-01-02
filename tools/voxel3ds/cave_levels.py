@@ -362,6 +362,7 @@ def write(path, lid, new, out, always=()):
         p['rows'][i] = (l, r, body)
     blob = bytearray(p['head'])
     n = len(p['rows'])
+    struct.pack_into('<H', blob, 4, n)      # (a map that got its first row: without this the last map of the file, Sky Pillar's mended top, was cut off)
     blob += b'\0' * (14 * n)
     for i, (l, r, d) in enumerate(p['rows']):
         struct.pack_into('<I', r, 8, len(blob))

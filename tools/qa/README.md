@@ -64,3 +64,55 @@ the first one `skycheck.py` puts at 0% sky.
   hillside (diagonal stretch) - use treefloor.py.
 - `beltline.py OUT.log...` - the woods past a map out of line with the map's own trees (Brennan 2026-12-01: "continue to the right ... all in a line"; 08:37: "Keep how you fixed that incase there are others like this"): from a run with `WJPC_TREE_DUMP=1` (the game logs WARP / MAPRECT / MAPTREE / BELTTREE / BELTLEVEL), per place warped to, every belt tree cell beside a map's tree cell whose two halves do not make one tree (OUT-OF-LINE) or that the belt drew as a cut small tree (CUT), grouped by map edge. `BELTLINE_SHOW=n` (>40) lists cells. Fix: `tools/voxel3ds/belt_align.py` (README there, "Woods past a map out of line").
 - `seacheck.py [RELIEF.bin]` - a map whose border is the sea with its own sea along its edges at more than one level (QA E1, Sky Pillar: a dark wall along the map's edge where the step shows - a wall, so the gap test misses it). Static, no game run; connected edges and steps up to 4 px left out. Finds Sky Pillar in the old relief.bin, 0 now.
+
+## Checks added 2026-12-30 (Project QA - Change 14)
+- `WJPC_TEST_LIFT=n` (pixels, 16 = a level): every map the player comes to stands that high in the world. In the game a map's level depends on the way
+  taken to it. Shoot the same stops with 0 and with 48 and compare: a picture that differs has something laid at the world's zero.
+  `compare_levels.py DIRA DIRB` lists the places that differ, `flicker.py RUNA/shots RUNB/shots [NAME...]` which faces lie in one plane there
+  (stripes, dashes and saw teeth that come and go), with the map's square and both meshes.
+- `WJPC_FLOOR_DUMP=X_Y`: the corners of the wood's floor the trees round that square past the edge stand on; `WJPC_FIELD_TRACE=X_Y`: what made the height
+  of the land past the edges at that corner.
+- **Holes in caves**: `fxkey 7` in the script (what is not drawn is magenta), then count magenta that touches no edge of the picture. Meteor Falls' crystals are
+  purple and count too. All 234 cave stops on 2026-12-30: only slits of 1 to 4 pixels left, most at the very foot of the picture.
+- `WJPC_LIGHT_TRACE=X,Z[,FAR]`: for the ground points round (X, Z) (the current map's squares, a square at height h standing h further south) what stops the
+  sun: the square, whether relief, deck, tree, sign or model.
+- `whatis.py` also reads the trees past the maps' edges when the run had `WJPC_DUMP_BELT_TREES=trees.bin`.
+- `c14_build_review.py OUTDIR [PART...]` builds the Change 14 review pages from docs/qa/change13_answers and docs/qa/change14_review.json with
+  `review_page/template.html` (slider, red boxes, notes saved with the page).
+- **Two orders** of the same stops: a map keeps its mesh from one stop to the next, so shoot all stops once in their order and once shuffled
+  (`mk.py`-style scripts with `warp`), and compare. `WJPC_3D_NOSPRITES=1 WJPC_SEE_OFF=1` leaves the people and the see-through out, so that what still
+  differs is ground, trees or buildings. `WJPC_EDGES_KEPT=1` shows the old way (a map's edges kept as they were laid before its neighbour came).
+- `WJPC_SCRIPT_REALTIME=1` with `press RIGHT 480` in the script walks as in the game (maps built on the second thread) and writes
+  WallysJourney_stalls.txt: for changes that make more maps to build.
+- Last full run (2026-12-30, Change 14's code before its last touches): all 502 outdoor stops once in their order at level 0 and once shuffled at level 48,
+  people left out. In 11 the camera was still gliding from the stop before (not to be compared this way; the same when shot in one order, with an earlier
+  build). Of the other 491, what differs: Jagged Pass (it stands alone in the game, no map lifts it), a person's reflection on Route 120, Route 119's south
+  log bridge (changed between the two runs) and spots of 9 to 121 pixels in 14 places (two faces in one plane: a post of Route 104's bridge and a plank's end,
+  a flower bed in the Battle Frontier's east). After it came: walls beside ledges in caves (EmitLedgeSide), the trees under the rock by Route 117, Route 119's river: checked
+  with the 64 stops round Route 117 and all 234 cave stops, not with the whole run.
+- The last runs before the review (2026-12-30, evening), at level 0, people left out: all 502 outdoor stops against the morning's code (after the shadow fix only light
+  moved, but for the spots named in docs/qa/FIX_PATTERNS.md) and against 298 of them with the last review's build; all 502 in his light; all 724 inside stops with the
+  last review's build and with the new one, every one of the 285 that differed looked at. What came after it (the backs of buildings on a rim, the trees on the ground, 112
+  grounds behind rims): all 502 outdoor stops once more, 56 spots differ, all looked at; then two corners and five squares by the Battle Pike, with the five stops that
+  show them. Which maps a rule for models on slopes touches can be worked out from relief.bin and buildings.bin without the game.
+- `WJPC_BELT_TILES=1`: every tile the land past the maps' edges is drawn with, once a map (`BELTTILE carried layout 30 tile 241`: a square carried on from
+  the edge; `field`, `wood`, `under a tree`; `side of 2xx` / `Side of 0xx`: the rock on such a square's upright side). Needs a picture at each place (with
+  WJPC_QA_FAST the land is only laid for a picture). Drawn on one sheet (metatile_art.py) they show a tree's crown on the rock or a bridge's planks for a cliff at once.
+- Before a review, put every picture beside the one he marked and look at the whole of it, not at his box alone, and compare all outdoor stops with the
+  last review's build (people and shadows off, `WJPC_TEST_LIFT=0`), and all inside places too: on 2026-12-30 sixteen flaws that Change 14 itself had made
+  or left were found that way the day the review was to go out (red-brown planks along Route 115's plateau, a crown on the rock by Route 117, a dark line
+  beside Route 120's ledge, Sky Pillar's top flat again, a wall in the middle of Mt. Pyre's wide stairs, the Battle Tower's mat cut off ...).
+- **Only light, or more?** After a change to the shadows nearly every picture differs. A change of light multiplies red, green and blue alike: compare
+  log(new / old) of the three colours and keep the spots where they part by more than 0.22 - of 3300 differing spots 582 were left, and of those only 60
+  were not trees in the shade.
+- `WJPC_3D_SKIP=n` leaves parts of the world out: 1 the ground, 2 the trees, 4 the buildings and models, 8 the land past the edges. All outdoor stops with 14
+  show what is still drawn on the ground under the 3D trees and houses.
+- `WJPC_FLAT_TREE_DUMP=1` lists every square whose ground is drawn with a tree in it; `flat_trees.py out.log... -o sheet.png` draws each kind once with the
+  places that use it.
+- `WJPC_SEE_SETTLE=1` with pictures (`WJPC_WINSHOT_SETTLE`): waits until everyone found behind something shows through in full. In a script the picture
+  has to be a good second after the warp and well before the next one (`wait 200` before, `wait 100` after), or the fade of the next warp darkens it.
+  Look at the pair with and without (`WJPC_SEE_OFF=1`) before it goes into a review: on 2026-12-30 two of four showed nobody, the picture was taken before the
+  game had asked who is hidden (frames in which maps are laid are not drawn with WJPC_QA_FAST; SeeBusy waits for five drawn ones now).
+- The Battle Tower's partner room (BattleFrontier_BattleTowerMultiPartnerRoom) runs a scene by itself that holds up every stop after it: the pictures of
+  24 places came out black in Change 13. In a script put it last, with `state flag 0x152 1` before and `... 0` after it. After every picture run look for
+  black and dark pictures before anything else.

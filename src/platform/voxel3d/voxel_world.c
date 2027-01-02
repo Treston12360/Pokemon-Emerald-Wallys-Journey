@@ -881,7 +881,16 @@ static int CurrentLift(int mapGroup, int mapNum)
 {
     bool found;
     int lift;
+    /* test aid (Project QA Change 14): every map the player comes to stands this many pixels up (16 = a level). A picture
+     * must be the same with 0 and with 48 - where it is not, something is laid at the world's zero, not at the map's ground
+     * (Route 115's forest). tools/qa/README.md */
+    static const char *sTest;
+    static bool sAsked;
 
+    if (!sAsked)
+        sTest = getenv("WJPC_TEST_LIFT"), sAsked = true;
+    if (sTest != NULL)
+        return atoi(sTest);
     for (unsigned i = 0; i < sInstanceCount; ++i)
         if (sInstances[i].mapGroup == mapGroup && sInstances[i].mapNum == mapNum)
             return sInstances[i].lift;
@@ -2040,6 +2049,15 @@ static bool BeltPairDrawn(const VoxelMapInstance *m)
         if (sBeltPairs[i][0] == m->primaryTileset && sBeltPairs[i][1] == m->secondaryTileset)
             return true;
     return false;
+}
+
+/* Whether the land past this map's edges is drawn as its own fills and border say (EdgeFillAt, the border's art), or, for now, as the
+ * current map's atlas can: Route 119's river north of its edge is a wood while you stand on Route 118 (voxel_gl.c BesideSignature). */
+bool VoxelWorld_EdgeArtDrawn(const VoxelMapInstance *m)
+{
+    return sInstanceCount == 0 || m == &sInstances[0]
+        || (m->primaryTileset == sInstances[0].primaryTileset && m->secondaryTileset == sInstances[0].secondaryTileset)
+        || BeltPairDrawn(m);
 }
 
 /* WJPC_BELT_OLD=1: the belt as before POL-30 (the current map decides), to compare. */

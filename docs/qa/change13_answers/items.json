@@ -1,0 +1,2031 @@
+{
+ "q_verdanturf_west_woods": {
+  "part": "part1",
+  "title": "Verdanturf: the woods west of the town",
+  "place": [
+   "Verdanturf Town, picture 1 - box 1"
+  ],
+  "text": [
+   "You wrote: \"Needs fixed. Problem persists.\"",
+   "I looked into it: these trees are past the map's west edge, where the game has no map, so the 3D view fills the land in by itself. That fill can only be one flat height per square, but the ground here runs downhill from Route 116's rock to the town, so each square sits at a different height and green ground shows between the trees. Making it one flat level stretched the trees (tried). Which would you like: (1) the woods all at one level, like the woods along the bottom of the town, with a rock wall down from Route 116 behind them, or (2) the slope kept, with the trees packed closer so no ground shows?"
+  ]
+ },
+ "slateport_sign": {
+  "part": "part1",
+  "title": "Slateport market: the price board stands up in 3D",
+  "place": [
+   "Slateport City, picture 5 - box 1"
+  ],
+  "text": [
+   "You wrote: \"Sign needs to be 3D\"",
+   "Is this height right for the board (9 px), or should it stand taller, on legs?"
+  ]
+ },
+ "eg_flower_ledge": {
+  "part": "part1",
+  "title": "Ever Grande's slope: the flower patch no longer stands raised on a ledge - it lies on the slope",
+  "place": [
+   "Ever Grande City, picture 5 - box 1"
+  ],
+  "text": [
+   "You wrote: \"Weird height raised here.\""
+  ]
+ },
+ "eg_hedges": {
+  "part": "part1",
+  "title": "Ever Grande: every stone hedge round the flower beds now stands in 3D (raised top, its dark front as the wall's face)",
+  "place": [
+   "Ever Grande City, picture 4 - box 1, box 2"
+  ],
+  "text": [
+   "You wrote: \"All hedges need to be 3D\" / \"All hedges need to be 3D\""
+  ]
+ },
+ "fallarbor_doubled": {
+  "part": "part1",
+  "title": "Fallarbor: the wood above the ledge stands once (no doubled trees)",
+  "place": [
+   "Fallarbor Town, picture 2 - box 1"
+  ],
+  "text": [
+   "You wrote: \"Doubled trees\""
+  ]
+ },
+ "lilycove_beacon": {
+  "part": "part1",
+  "title": "Lilycove (08): the beacon on the point built whole in 3D",
+  "place": [
+   "Lilycove City, picture 9 - box 1"
+  ],
+  "text": [
+   "You wrote: \"Needs fixed and 3D reflect off of what original game shows.\""
+  ]
+ },
+ "tree2d_fallarbor": {
+  "part": "part1",
+  "title": "Fallarbor Town: the 2D trees on the ground of the wood beyond the edge are gone",
+  "place": [
+   "Fallarbor Town, picture 1 - box 1"
+  ],
+  "text": [
+   "You wrote: \"2D trees on ground need to be gone.\""
+  ]
+ },
+ "treetop_sootopolis": {
+  "part": "part1",
+  "title": "Sootopolis: cut-off tree under the ledge",
+  "place": [
+   "Sootopolis City, picture 7 - box 1"
+  ],
+  "text": [
+   "You wrote: \"Cut off tree\""
+  ]
+ },
+ "wood_edge_line_littleroot": {
+  "part": "part1",
+  "title": "Littleroot: no black line along the west tree line",
+  "place": [
+   "Littleroot Town, picture 1 - box 1"
+  ],
+  "text": [
+   "You wrote: \"Tree line has black edge\""
+  ]
+ },
+ "wood_edge_line_littleroot_e": {
+  "part": "part1",
+  "title": "Littleroot: no black line along the east tree line",
+  "place": [
+   "Littleroot Town, picture 1 - box 2"
+  ],
+  "text": [
+   "You wrote: \"Tree line has black edge\""
+  ]
+ },
+ "eg_bush_rims": {
+  "part": "part1",
+  "title": "Ever Grande: the green rims round the 3D bushes gone - the sides of every bush/rock model now take the season like their tops (region-wide), and plain ground under them",
+  "place": [
+   "Ever Grande City, picture 2 - box 1"
+  ],
+  "text": [
+   "You wrote: \"There should be no 2D models still laying on the floor throughout the whole region when 3D is toggled on. This problem persists across the region. Anything that is 2D should not be on the floor behind the same 3D object like these bushes.\""
+  ]
+ },
+ "eg_west_steps_city": {
+  "part": "part1",
+  "title": "The same steps seen from Ever Grande's north-west corner (the hollow corner you boxed is gone)",
+  "place": [
+   "Ever Grande City, picture 1 - box 1"
+  ],
+  "text": [
+   "You wrote: \"Needs fixed\""
+  ]
+ },
+ "slateport_bushes": {
+  "part": "part1",
+  "title": "Slateport: the round bushes no longer show their 2D drawing under them",
+  "place": [
+   "Slateport City, picture 1 - box 2"
+  ],
+  "text": [
+   "You wrote: \"Bushes still have 2D underneath them.\""
+  ]
+ },
+ "q_belt_slopes": {
+  "part": "part2",
+  "title": "The mountains past the map edges: terraces vs. one smooth slope (picture = smooth test)",
+  "place": [
+   "Route 111, picture 1 - box 2, Route 115, picture 1 box 1, Route 118, picture 1 box 6, Route 111, picture 10 box 1, Route 111, picture 19 box 1, Route 111, picture 20 box 1, Route 115, picture 8 box 3, Route 113, picture 4 box 1"
+  ],
+  "text": [
+   "You wrote: \"Rocke need to be sloped like the surrounding edges are like\" / \"needs to be sloped like the surrounding\" / \"rock needs sloped here to match surrounding\" / \"All these need to be sloped like the surrounding edges.\" / \"Needs to be sloped like the surrounding\" / \"Needs to be sloped like the rocks below it\" / \"should be sloped like the left\" / \"the sloped rocks needs to continue north\"",
+   "You asked for these to be \"sloped like the surrounding\". The land past the map edges is built as terraces (flat ledges with a rock wall between them). The AFTER picture is a test with that land as one smooth slope instead (Route 111's north) - it reads much flatter, the cliffs disappear. I also tried leaning each terrace wall, but it left saw-tooth gaps. Which do you want: keep the terraces, the smooth slope as in the picture, or something in between (e.g. terraces with sloped rock faces like the cliffs inside the maps)? (Also asked for at: Route111_09 box 0, Route111_18 box 0, Route111_19 box 0, Route115_07 box 2, Route113_03 box 0 - the same choice will be used there. In November you picked straight terrace walls past the maps' edges; this would change that.)"
+  ]
+ },
+ "q_r103_woods_level": {
+  "part": "part2",
+  "title": "Route 103: the woods north of the cliff",
+  "place": [
+   "Route 103, picture 3 - box 1"
+  ],
+  "text": [
+   "You wrote: \"Weird slope of land and trees here needs to be level\"",
+   "Which height should these trees stand at? Right now they come down from the cliff top to the lake's level (that drop was your 2026-11-26 ask to make the woods north of Route 103 one flat forest with the woods over the lake). The second picture is a test with the trees held level at the cliff top beside the map (one straight row, one level lower past the cliff's step at the east end); the small blue slits under them in the test would be closed before it goes in. Do you want (a) the trees level at the cliff top as in the test, (b) level at the lake's height all the way to the cliff (no trees up on the slope), or (c) something else?"
+  ]
+ },
+ "q_r104_02_dock": {
+  "part": "part2",
+  "title": "Route 104 (02): the dock",
+  "place": [
+   "Route 104, picture 3 - box 1"
+  ],
+  "text": [
+   "You wrote: \"Needs fixed\"",
+   "What should change on this dock? The middle part (planks running the other way) sits between the two longer walkways. Is it the height, the planks' direction, the blue showing under the edges, or something else?"
+  ]
+ },
+ "q_r112_hidden_trees": {
+  "part": "part2",
+  "title": "Route 112 (00): the half-hidden trees between the rocks",
+  "place": [
+   "Route 112, picture 1 - box 1"
+  ],
+  "text": [
+   "You wrote: \"Hidden 2D trees Need to be gone.\"",
+   "These are Route 112's own trees: the original game draws a clump of trees in this gully between the rocks. In 3D the rocks round them stand higher, so the trees are half hidden. Which do you want: (a) these trees removed (bare rock there), or (b) the ground under them raised, or the rocks round them lowered, so they show whole?"
+  ]
+ },
+ "q_drawn_trunk_rows": {
+  "part": "part2",
+  "title": "The dark half-circles under the front row of trees (Routes 112, 119, 120, 123)",
+  "place": [
+   "Route 112, picture 2 - box 1, box 2, Route 119, picture 20 box 1, Route 120, picture 6 box 1, Route 123, picture 1 box 1"
+  ],
+  "text": [
+   "You wrote: \"2D trees still showing\" / \"2D trees still showing\" / \"2D tree needs to not be here\" / \"2D tree on ground\" / \"2D trees on ground\"",
+   "These dark half-circles under the front row of trees are the game's own drawing of the trees' bottom row - the trunk and its shadow ring, the 'drawn stumps' you picked (B) on Dec 14. On these boxes from Change 12 you wrote \"2D trees still showing\". Do you want them kept (as your pick B), or plain ground under the front row of trees, with no drawn trunk row?"
+  ]
+ },
+ "q_r111_15_roof": {
+  "part": "part2",
+  "title": "Route 111 (15): the back of the Winstrates' house roof",
+  "place": [
+   "Route 111, picture 16 - box 1"
+  ],
+  "text": [
+   "You wrote: \"Top back of building needs fixed.\"",
+   "What's wrong with the top back of this house? I see the rock slope sitting right behind the roof's back rim, but the rim itself looks whole in the newest picture. Should the slope behind it be lower or pushed back, or is part of the roof missing? Please draw a box on the part that's wrong."
+  ]
+ },
+ "r104_west_shore": {
+  "part": "part2",
+  "title": "Route 104: west shore past the edge",
+  "place": [
+   "Route 104, picture 9 - box 1"
+  ],
+  "text": [
+   "You wrote: \"Needs fixed\""
+  ]
+ },
+ "r105_east_woods": {
+  "part": "part2",
+  "title": "Route 105: woods by Petalburg",
+  "place": [
+   "Route 105, picture 2 - box 1"
+  ],
+  "text": [
+   "You wrote: \"This needs fixed.\""
+  ]
+ },
+ "r110_pillar_trees": {
+  "part": "part2",
+  "title": "Route 110: the half trees beside the cycling road's pillars stand as 3D trees (no flat 2D tree at the end of the rows)",
+  "place": [
+   "Route 110, picture 1 - box 1"
+  ],
+  "text": [
+   "You wrote: \"Tree cut off or 2D trees still\""
+  ]
+ },
+ "r111_ridge_end": {
+  "part": "part2",
+  "title": "Route 111: dark notch at the lower ridge's end",
+  "place": [
+   "Route 111, picture 19 - box 2"
+  ],
+  "text": [
+   "You wrote: \"Black box and missing rocks\""
+  ]
+ },
+ "wood_edge_shadow_101": {
+  "part": "part2",
+  "title": "Route 101: no dark line where the tree line's shadow meets the map",
+  "place": [
+   "Route 101, picture 1 - box 1"
+  ],
+  "text": [
+   "You wrote: \"Weird shadow on tree line.\""
+  ]
+ },
+ "bush_mound_120_07": {
+  "part": "part3",
+  "title": "Route 120 (07): the big round bush raised as a 3D mound",
+  "place": [
+   "Route 120, picture 8 - box 1"
+  ],
+  "text": [
+   "You wrote: \"needs fixed and raised\"",
+   "Is this height right for the big round bushes, or do you want them taller still?"
+  ]
+ },
+ "q_r113_belt_wall": {
+  "part": "part3",
+  "title": "Route 113: the green slope up to Route 111's mountain",
+  "place": [
+   "Route 113, picture 6 - box 2"
+  ],
+  "text": [
+   "You wrote: \"wall neeeds fixed\"",
+   "How should this wall look? It is past both maps' edges: the woods north of Route 113 sit at the valley's level and the mountain north of Route 111 five levels higher, and where they meet the ground runs up as one smooth bare green slope. Do you want (a) the slope built as stepped rock terraces like Route 111's to its right, (b) the woods carried up the slope, or (c) a straight rock cliff between the woods and the mountain?"
+  ]
+ },
+ "q_r116_wood_floor": {
+  "part": "part3",
+  "title": "Route 116 (03): the background wood - drawn trunks under every tree; the floor between its rows",
+  "place": [
+   "Route 116, picture 4 - box 1"
+  ],
+  "text": [
+   "You wrote: \"forest needs ground not leaves in ground and trunks on trees\"",
+   "Every tree here now has the game's drawn trunk and shadow ring under it (your pick B). The floor between the rows of this wood, where it climbs the hill, is laid with the crowns' leaves: on Route 119 you asked for those climbing woods to be 'filled with trees, not weird upright ground' - plain ground there stands up as strips of ground between the rows. Here you wrote the forest needs ground, not leaves. Do you want plain ground under this wood (and the other climbing woods), or keep the leaves like Route 119?"
+  ]
+ },
+ "q_r118_ledge_heights": {
+  "part": "part3",
+  "title": "Route 118: the dirt ledges' heights",
+  "place": [
+   "Route 118, picture 2 - box 1, Route 118, picture 3 box 1"
+  ],
+  "text": [
+   "You wrote: \"dirt edge needs heights fixed\" / \"dirt edge needs heights fixed\"",
+   "These dirt edges are jump-down ledges. Right now every ledge is built as a low berm: the grass behind rises a few pixels to the ledge's lip, the same on every map. What heights do you want here? (a) the ground north of the ledge a whole step (a level) higher, so it's a small cliff you jump down, (b) the berm taller, or (c) the ground on both sides flat with just the edge drawn. Should the same go for every map's ledges?"
+  ]
+ },
+ "q_r118_sand_edge": {
+  "part": "part3",
+  "title": "Route 118: the sand's north edge against the water",
+  "place": [
+   "Route 118, picture 1 - box 1, box 3"
+  ],
+  "text": [
+   "You wrote: \"needs edge where land meets water like route 103\" / \"water edge like 103\"",
+   "Here the sand already has the game's own sand shore along its top (the thin water rim). The game has no bank drawing for water with land SOUTH of it, so Route 103's dark bank band can't be copied as-is. Do you want me to mirror Route 103's bank (the dark band in the water) along the sand's north edge, or should the sand slope down into the water instead, or something else?"
+  ]
+ },
+ "q_r118_west_bank": {
+  "part": "part3",
+  "title": "Route 118 (00): the lake's west shore north of the route",
+  "place": [
+   "Route 118, picture 1 - box 2"
+  ],
+  "text": [
+   "You wrote: \"water edge like 103\"",
+   "The lake north of Route 118 now has the game's own bank drawn where it meets land (its north shore is the fixed box 3/4). Along this west shore the game's bank for land to the west is a thin brown edge (that is how the game draws a west bank), not the wide dark band Route 103 has along its north shore. Which do you want here: (a) keep the game's thin west bank, (b) a wide band like Route 103's along the west shore too, or (c) the trees' ground sloping down into the water with no bank?"
+  ]
+ },
+ "q_r119_wood_band": {
+  "part": "part3",
+  "title": "Route 119: the band through the woods",
+  "place": [
+   "Route 119, picture 2 - box 1"
+  ],
+  "text": [
+   "You wrote: \"looks weird here look into it\"",
+   "I looked into it: on the map, this row of the woods is drawn with a different tree tile (the tile used at a wood's edge, with plain grass under its top and its trunks' shadows on that grass) while the rows round it are the wood's own tiles. So in 3D the grass and the dark trunk shadows show through as a band between the crowns. My plan: draw that row like the rest of the wood (same trees, same ground under them), so the band disappears. Is that right, or should those trees look different on purpose?"
+  ]
+ },
+ "q_r120_belt_steps": {
+  "part": "part3",
+  "title": "Routes 114, 120 and 121: the woods past a map's edge where the ground steps down",
+  "place": [
+   "Route 120, picture 13 - box 1, Route 120, picture 5 box 3, Route 114, picture 8 box 1, Route 114, picture 3 box 1, Route 114, picture 7 box 1, Route 121, picture 1 box 1, Route 121, picture 2 box 1"
+  ],
+  "text": [
+   "You wrote: \"needs fixed\" / \"weird slant here\" / \"trees dont look right\" / \"weird edge\" / \"weird texture\" / \"needs to be rock texture\" / \"weird slant\"",
+   "Past Route 120's west edge the woods follow the map's edge heights, and where the edge drops a level (the ledge rows near the south end, and the step west of the ponds) the woods' ground drops too. Where it drops as a step, the step's side is drawn with the tree picture, pulled into streaks (this picture). Where it drops as a slope (Route120_04 box 2), the dark ground between the trees lies slanted. In November you asked for the steps inside woods to show the tree picture rather than bright green ground squares. Which do you want here: (a) the step sides in a plain dark ground colour (no streaks, no bright green), (b) the woods' ground kept level past the map's edge (no steps or slopes; the woods meet the map's lower part with a wall of trees), or (c) something else? (The same thing shows past Route 114's edges: Route114_07 box 0, the woods drawn as big streaked steps, and Route114_02 / Route114_06 box 0, the dark slanted shapes at the left edge. Your pick will be used for all of them.) (Route 121's woods too: Route121_00 box 0 and Route121_01 box 0, the green ground lying slanted between the trees.)"
+  ]
+ },
+ "q_r120_pond_colour": {
+  "part": "part3",
+  "title": "Route 120 (13): the colour of the lake south of the woods",
+  "place": [
+   "Route 120, picture 14 - box 3"
+  ],
+  "text": [
+   "You wrote: \"water needs to be sea water color\"",
+   "This lake is Route 120's own pond water - the game draws pond and river water lighter (this teal) than the sea, which is the darker blue at the bottom right. You wrote it should be the sea's colour: do you want all pond and river water in the sea's blue, or only this lake (where it reaches the sea past the map's edge)?"
+  ]
+ },
+ "q_wide_bush_120": {
+  "part": "part3",
+  "title": "Route 120 (03, 08): the long bushes raised as low mounds",
+  "place": [
+   "Route 120, picture 4 - box 1, Route 120, picture 9 box 1"
+  ],
+  "text": [
+   "You wrote: \"needs fixed\" / \"needs fixed\"",
+   "These long bushes (4 cells wide) are now raised as low mounds of their own drawing, as on Route 119 - before they lay flat. Up close they read like a long low lump. Do you want them taller and rounder (more like the big round bushes), or as they are?"
+  ]
+ },
+ "r114_bridge_raised": {
+  "part": "part3",
+  "title": "Route 114: the plank bridge raised over the river, a ramp up at each end (as Route 104's)",
+  "place": [
+   "Route 114, picture 3 - box 2"
+  ],
+  "text": [
+   "You wrote: \"try making the bridge 3D by raising it and a ramp\"",
+   "Is 8 px (half a step) high enough for the bridge, or do you want it higher?"
+  ]
+ },
+ "r115_north_level": {
+  "part": "part3",
+  "title": "Route 115 (00): the land north of the map at the same height as the map's top",
+  "place": [
+   "Route 115, picture 1 - box 3"
+  ],
+  "text": [
+   "You wrote: \"all this needs to be same height as the south\"",
+   "The few small trees that stood on the old low shelf up there are gone now that it's raised. Do you want trees scattered back on it?"
+  ]
+ },
+ "cuttree_116_01": {
+  "part": "part3",
+  "title": "Route 116 (01): the wood's front trees stand whole at the ledge (no cut-off crowns)",
+  "place": [
+   "Route 116, picture 2 - box 2"
+  ],
+  "text": [
+   "You wrote: \"weird cut off trees here\""
+  ]
+ },
+ "cuttree_116_02": {
+  "part": "part3",
+  "title": "Route 116 (02): the wood's front trees stand whole at the ledge",
+  "place": [
+   "Route 116, picture 3 - box 1"
+  ],
+  "text": [
+   "You wrote: \"weird cut off trees here\""
+  ]
+ },
+ "edge_trees_114": {
+  "part": "part3",
+  "title": "Route 114: the trees on the map's west edge stand whole (no half trees)",
+  "place": [
+   "Route 114, picture 1 - box 2"
+  ],
+  "text": [
+   "You wrote: \"half trees\""
+  ]
+ },
+ "edge_trees_115": {
+  "part": "part3",
+  "title": "Route 115 (09): the wood's trees whole along the map's edge",
+  "place": [
+   "Route 115, picture 10 - box 1"
+  ],
+  "text": [
+   "You wrote: \"cut off trees here\""
+  ]
+ },
+ "q_r114_wood": {
+  "part": "part3",
+  "title": "Route 114: the red area past the map's edge",
+  "place": [
+   "Route 114, picture 11 - box 2, Route 114, picture 12 box 1"
+  ],
+  "text": [
+   "You wrote: \"texture needs to be like the rock beside it\" / \"not right texture\"",
+   "The red area you boxed is past the map's west edge, where the game's border is Route 114's wood - so it is drawn as that wood (its red autumn tree crowns) over the mountain's slope. You wrote the texture should be like the rock beside it. Should I make that area the mountain's rock (no wood there), or keep the wood and only fix where it meets the rock?"
+  ]
+ },
+ "q_r121_03_tree": {
+  "part": "part3",
+  "title": "Route 121 (03): the tree at the picture's bottom-left corner",
+  "place": [
+   "Route 121, picture 4 - box 1"
+  ],
+  "text": [
+   "You wrote: \"tree cut off\"",
+   "This tree is cut off because a block of rock stands in front of it (south of it, on the ledge's corner). The rock hides the tree's lower half. Which do you want: (a) the rock block in front lowered so the whole tree shows, or (b) the tree taken out there (bare rock corner)?"
+  ]
+ },
+ "r117_01_treetop": {
+  "part": "part3",
+  "title": "Route 117 (01): the tree under the rock is whole, top not cut",
+  "place": [
+   "Route 117, picture 2 - box 3"
+  ],
+  "text": [
+   "You wrote: \"cut off tree top\""
+  ]
+ },
+ "r118_dirt_edge": {
+  "part": "part3",
+  "title": "Route 118: dirt edge along the forest",
+  "place": [
+   "Route 118, picture 6 - box 1"
+  ],
+  "text": [
+   "You wrote: \"continue dirt edge here\""
+  ]
+ },
+ "r119_10_lines": {
+  "part": "part3",
+  "title": "Route 119 (10): the lines along the ground's edge by the bridge are gone",
+  "place": [
+   "Route 119, picture 11 - box 2, box 4"
+  ],
+  "text": [
+   "You wrote: \"weird lines\" / \"black lines\""
+  ]
+ },
+ "r119_water2": {
+  "part": "part3",
+  "title": "Route 119 by the log bridge: no second sheet of water under the bridge",
+  "place": [
+   "Route 119, picture 3 - box 3"
+  ],
+  "text": [
+   "You wrote: \"weird raised water\""
+  ]
+ },
+ "r119_water": {
+  "part": "part3",
+  "title": "Route 119's river: the lighter 'raised' sheets and lines of water by the log bridges, waterfalls and sand banks are gone (the water run on under them lies at the river now)",
+  "place": [
+   "Route 119, picture 5 - box 1, box 2"
+  ],
+  "text": [
+   "You wrote: \"weird raised water or lines\" / \"weird raised water or lines\""
+  ]
+ },
+ "r120_bridge_rock": {
+  "part": "part3",
+  "title": "Route 120 (02): no rock under the bridge - the water runs under it",
+  "place": [
+   "Route 120, picture 3 - box 1"
+  ],
+  "text": [
+   "You wrote: \"weird rock under bridge\""
+  ]
+ },
+ "r120_corner": {
+  "part": "part3",
+  "title": "Route 120: shore corner by Route 121",
+  "place": [
+   "Route 120, picture 14 - box 1, box 2"
+  ],
+  "text": [
+   "You wrote: \"this should not be in the water should be a straight line down with the rest\" / \"fix this\""
+  ]
+ },
+ "r120_water_shadow": {
+  "part": "part3",
+  "title": "Route 120 (00): no dark smudges on the water along the bridge",
+  "place": [
+   "Route 120, picture 1 - box 1"
+  ],
+  "text": [
+   "You wrote: \"weird shadow on water\""
+  ]
+ },
+ "route114_spike": {
+  "part": "part3",
+  "title": "Route 114: the long spike under the boulder is gone (the ledge's end face is left beside it)",
+  "place": [
+   "Route 114, picture 9 - box 1"
+  ],
+  "text": [
+   "You wrote: \"weird spike\""
+  ]
+ },
+ "stairs_r114_10": {
+  "part": "part3",
+  "title": "Route 114: the short flight below the ledge lit step by step",
+  "place": [
+   "Route 114, picture 11 - box 1"
+  ],
+  "text": [
+   "You wrote: \"not a 3D step\""
+  ]
+ },
+ "tree2d_113_03": {
+  "part": "part3",
+  "title": "Route 113 (03): the flat 2D trees are gone (both boxes)",
+  "place": [
+   "Route 113, picture 4 - box 2, box 3"
+  ],
+  "text": [
+   "You wrote: \"2D trees need gone, and trees lowered\" / \"2D trees need gone, and trees lowered\"",
+   "The flat 2D trees are gone here. You also wrote \"trees lowered\": do you mean the whole wood should sit lower (down at the ledge's height, so it doesn't stand up over the cliff), or that the trees themselves should be shorter?"
+  ]
+ },
+ "tree2d_113_04": {
+  "part": "part3",
+  "title": "Route 113 (04): the flat 2D trees between the ash wood's 3D trees are gone - plain ash ground",
+  "place": [
+   "Route 113, picture 5 - box 2"
+  ],
+  "text": [
+   "You wrote: \"2D trees need gone\""
+  ]
+ },
+ "tree2d_114_01": {
+  "part": "part3",
+  "title": "Route 114 (01): the 2D tree strip is gone - plain soil under the 3D trees",
+  "place": [
+   "Route 114, picture 2 - box 1"
+  ],
+  "text": [
+   "You wrote: \"2D tree strip here needs fixed\""
+  ]
+ },
+ "tree2d_117_00": {
+  "part": "part3",
+  "title": "Route 117 (00): the 2D tree is gone",
+  "place": [
+   "Route 117, picture 1 - box 1"
+  ],
+  "text": [
+   "You wrote: \"2D tree spotted here\""
+  ]
+ },
+ "tree2d_120_04": {
+  "part": "part3",
+  "title": "Route 120 (04): the strip of 2D trees on the ground is gone",
+  "place": [
+   "Route 120, picture 5 - box 1"
+  ],
+  "text": [
+   "You wrote: \"2D trees on ground\""
+  ]
+ },
+ "treetop_r115_07": {
+  "part": "part3",
+  "title": "Route 115: tops of the trees against the cliff",
+  "place": [
+   "Route 115, picture 8 - box 1"
+  ],
+  "text": [
+   "You wrote: \"trees cut off\""
+  ]
+ },
+ "wood_edge_line_120_06": {
+  "part": "part3",
+  "title": "Route 120 (06): no black line along the tree line",
+  "place": [
+   "Route 120, picture 7 - box 1"
+  ],
+  "text": [
+   "You wrote: \"black tree edge line needs fixed\""
+  ]
+ },
+ "bush_mound_119_00": {
+  "part": "part3",
+  "title": "Route 119 (00): the big bushes are raised 3D mounds (the wide one too, no doubled bush)",
+  "place": [
+   "Route 119, picture 1 - box 1, box 2"
+  ],
+  "text": [
+   "You wrote: \"needs to be 3D, looks to flat\" / \"needs to be 3D, looks to flat\""
+  ]
+ },
+ "bush_mound_119_03": {
+  "part": "part3",
+  "title": "Route 119 (03): the big bush in the long grass is a 3D mound where the game draws it",
+  "place": [
+   "Route 119, picture 4 - box 1"
+  ],
+  "text": [
+   "You wrote: \"needs to be 3D, looks to flat and raised up\""
+  ]
+ },
+ "bush_mound_119_09": {
+  "part": "part3",
+  "title": "Route 119 (09): the big round bush is a raised 3D mound",
+  "place": [
+   "Route 119, picture 10 - box 1"
+  ],
+  "text": [
+   "You wrote: \"needs fixed\""
+  ]
+ },
+ "bush_mound_119_12": {
+  "part": "part3",
+  "title": "Route 119 (12): the big round bush is a raised 3D mound",
+  "place": [
+   "Route 119, picture 13 - box 1"
+  ],
+  "text": [
+   "You wrote: \"needs fixed\""
+  ]
+ },
+ "bush_mound_120_00": {
+  "part": "part3",
+  "title": "Route 120 (00): the big round bush is a raised 3D mound of its drawing",
+  "place": [
+   "Route 120, picture 1 - box 2"
+  ],
+  "text": [
+   "You wrote: \"needs fixed\""
+  ]
+ },
+ "line_r120_13": {
+  "part": "part3",
+  "title": "Route 120: no black line across the pond",
+  "place": [
+   "Route 120, picture 14 - box 1"
+  ],
+  "text": [
+   "You wrote: \"black line\""
+  ]
+ },
+ "r119_02_rock_wall": {
+  "part": "part3",
+  "title": "Route 119 (02): the rock wall behind the Weather Institute filled in",
+  "place": [
+   "Route 119, picture 3 - box 1"
+  ],
+  "text": [
+   "You wrote: \"rock wall here needs filled in\""
+  ]
+ },
+ "r119_bridge_rock": {
+  "part": "part3",
+  "title": "Route 119: rock under the bridge",
+  "place": [
+   "Route 119, picture 13 - box 4"
+  ],
+  "text": [
+   "You wrote: \"weird rock formation slanted here\""
+  ]
+ },
+ "r119_ninja_rock": {
+  "part": "part3",
+  "title": "Route 119: the hiding ninja is a 3D rock mound now, no panel for him to walk through",
+  "place": [
+   "Route 119, picture 7 - box 2"
+  ],
+  "text": [
+   "You wrote: \"ninja is going through the fake panel\""
+  ]
+ },
+ "r119_water3": {
+  "part": "part3",
+  "title": "Route 119's waterfall: no raised slab at its foot",
+  "place": [
+   "Route 119, picture 11 - box 1"
+  ],
+  "text": [
+   "You wrote: \"weird raised water\""
+  ]
+ },
+ "r120_04_ground_lines": {
+  "part": "part3",
+  "title": "Route 120 (04): the two lines across the grass below the wood removed",
+  "place": [
+   "Route 120, picture 5 - box 2"
+  ],
+  "text": [
+   "You wrote: \"weird ground lines\""
+  ]
+ },
+ "r120_08_lake_corner": {
+  "part": "part3",
+  "title": "Route 120 (08): the rock wedge over the lake's corner gone",
+  "place": [
+   "Route 120, picture 9 - box 2"
+  ],
+  "text": [
+   "You wrote: \"needs fixed\""
+  ]
+ },
+ "route119_north": {
+  "part": "part3",
+  "title": "Route 119: the river goes on north past the map's edge, rock ridges on both sides",
+  "place": [
+   "Route 119, picture 1 - box 3"
+  ],
+  "text": [
+   "You wrote: \"the river needs to continue north with the ridges alongside it the whole way\""
+  ]
+ },
+ "tree2d_117_01": {
+  "part": "part3",
+  "title": "Route 117 (01): the 2D tree is gone",
+  "place": [
+   "Route 117, picture 2 - box 1"
+  ],
+  "text": [
+   "You wrote: \"2D tree spotted here\""
+  ]
+ },
+ "woodsteep_119_05": {
+  "part": "part3",
+  "title": "Route 119 (05): the wood up the slope is trees, not green banks",
+  "place": [
+   "Route 119, picture 6 - box 1"
+  ],
+  "text": [
+   "You wrote: \"filled with trees not weird upright ground\""
+  ]
+ },
+ "woodsteep_119_06": {
+  "part": "part3",
+  "title": "Route 119 (06): the wood up the slope is trees, not green banks",
+  "place": [
+   "Route 119, picture 7 - box 1"
+  ],
+  "text": [
+   "You wrote: \"needs to continue the rock texture where the green is\""
+  ]
+ },
+ "woodsteep_119_07": {
+  "part": "part3",
+  "title": "Route 119 (07): the wood up the slope is trees, not green banks",
+  "place": [
+   "Route 119, picture 8 - box 1"
+  ],
+  "text": [
+   "You wrote: \"filled with trees not weird upright ground\""
+  ]
+ },
+ "woodsteep_119_08": {
+  "part": "part3",
+  "title": "Route 119 (08): the wood up the slope is trees, not green banks",
+  "place": [
+   "Route 119, picture 9 - box 1, box 2, box 3"
+  ],
+  "text": [
+   "You wrote: \"filled with trees not upright ground\" / \"filled with trees\" / \"filled with trees\""
+  ]
+ },
+ "woodsteep_119_10": {
+  "part": "part3",
+  "title": "Route 119 (10): the wood up the slope is trees, not green banks",
+  "place": [
+   "Route 119, picture 11 - box 3"
+  ],
+  "text": [
+   "You wrote: \"needs filled in with trees, or make the green rock texture to match the rocks surrounding\""
+  ]
+ },
+ "woodsteep_119_11": {
+  "part": "part3",
+  "title": "Route 119 (11): the wood up the slope is trees, not green banks",
+  "place": [
+   "Route 119, picture 12 - box 1"
+  ],
+  "text": [
+   "You wrote: \"filled in with trees, or green rock texture to match surrounding rocks\""
+  ]
+ },
+ "woodsteep_120_10": {
+  "part": "part3",
+  "title": "Route 120 (10): the wood up the slope is trees, not green banks",
+  "place": [
+   "Route 120, picture 11 - box 1"
+  ],
+  "text": [
+   "You wrote: \"ground needs to be rock texture or fill in with trees\""
+  ]
+ },
+ "bf_planters_07": {
+  "part": "part4",
+  "title": "Battle Frontier: the flower planters stand as 3D boxes (6 px tall)",
+  "place": [
+   "Battle Frontier - Outside West, picture 8 - box 1, box 2, box 3"
+  ],
+  "text": [
+   "You wrote: \"need to be 3D\" / \"need to be 3D\" / \"need to be 3D\"",
+   "Is this height right for the planters, or do you want them taller?"
+  ]
+ },
+ "q_bf_palace": {
+  "part": "part4",
+  "title": "Battle Frontier: the Battle Palace building - Emerald 3DS check",
+  "place": [
+   "Battle Frontier - Outside East, picture 6 - box 6"
+  ],
+  "text": [
+   "You wrote: \"check on Emerald 3DS if they have made a model for this building and the walls around it and archway\"",
+   "I checked Emerald 3DS (their release 0.6.0 and their newest code, Dec 14): the Battle Palace, its wing, the porch walls and the arch are the same models we already use - they have nothing newer for it. So the building in your picture is their model. If something on it looks wrong to you, red-box that part and say what, and I will remodel it."
+  ]
+ },
+ "q_bf_tower_lobby": {
+  "part": "part4",
+  "title": "Battle Frontier (east, 00): the Battle Tower's lobby front",
+  "place": [
+   "Battle Frontier - Outside East, picture 1 - box 1"
+  ],
+  "text": [
+   "You wrote: \"Front wall is caving in here\"",
+   "In the original picture the lobby under the tower (the dark roof band and the windows and doors under it) has its two outer corners drawn at an angle, as if the lobby narrows toward the doors. In 3D the lobby is a plain box, so those angled corners are painted onto a flat front and it reads as caving in. Which do you want: (a) the lobby built with its corners cut at an angle as the picture draws them, or (b) the lobby kept a plain box with a straight, flat front (the angled corner drawing straightened)?"
+  ]
+ },
+ "q_mtpyre_ext03_heights": {
+  "part": "part4",
+  "title": "Mt Pyre outside: the east ridges",
+  "place": [
+   "Mt Pyre - Exterior, picture 4 - box 1, Mt Pyre - Exterior, picture 4 box 1"
+  ],
+  "text": [
+   "You wrote: \"heights are very wrong on this section\" / \"heights need fixed\"",
+   "Which heights should this section have? On the map it is two long rock spines running north-south (the one beside the graves and a shorter one east of it) and, at the east edge, a raised light-brown ledge with darker rock below it. In 3D they came out as low uneven ridges with cut faces and dark gaps. My plan unless you say otherwise: both spines as tall rounded rock walls (two levels) the whole length drawn on the map, and the east ledge as one flat shelf one level up with a straight rock face down to the grass. Is that right, or what should each part look like? (Your second box here, on the gap picture - the rock block at the east spine's south end with the thin yellow/blue line down its side - is the same spine's end: it would become the spine's rounded end at the same height as the rest.)"
+  ]
+ },
+ "q_southern_west": {
+  "part": "part4",
+  "title": "Southern Island: the rock terraces on the island's west edge",
+  "place": [
+   "Southern Island - Exterior, picture 1 - box 1"
+  ],
+  "text": [
+   "You wrote: \"this needs to be taken away shouldnt be out like this\"",
+   "These terraces are the map's own rock (its first two columns are drawn as the mountain's side in the game), standing out over the sea. Do you want them gone (sea there instead), or kept but sloping down into the sea like a cliff rather than as steps?"
+  ]
+ },
+ "chimney_machine": {
+  "part": "part4",
+  "title": "Mt Chimney (01): Team Magma's machine by the crater now 3D",
+  "place": [
+   "Mt Chimney, picture 2 - box 1"
+  ],
+  "text": [
+   "You wrote: \"needs to be 3D\""
+  ]
+ },
+ "edge_trees_safari_ne05": {
+  "part": "part4",
+  "title": "Safari Zone Northeast (05): the trees cut in half at the map's edge stand whole",
+  "place": [
+   "Safari Zone - Northeast, picture 6 - box 1"
+  ],
+  "text": [
+   "You wrote: \"trees cut in half\""
+  ]
+ },
+ "edge_trees_safari_se03": {
+  "part": "part4",
+  "title": "Safari Zone Southeast (03): the cut-off trees whole; a little ground still shows between some trees",
+  "place": [
+   "Safari Zone - Southeast, picture 4 - box 1"
+  ],
+  "text": [
+   "You wrote: \"cut off tree and weird ground\"",
+   "The cut-off trees are whole now. A few small patches of ground (and the pond's blue corners) still show between the trees along that line - are those fine, or should the trees close up there too?"
+  ]
+ },
+ "q_mtpyre_ext00_corner": {
+  "part": "part4",
+  "title": "Mt Pyre outside: the north-west corner",
+  "place": [
+   "Mt Pyre - Exterior, picture 1 - box 1"
+  ],
+  "text": [
+   "You wrote: \"corner needs to be slanted\"",
+   "How should this corner slant? It is the map's north-west corner: the rock there is drawn as small boulders over the whole corner, and in 3D each rock cell is a block, so the corner steps out in squares, with the sea far below past the map's edge. Should (a) the corner be cut on one straight diagonal (a sloped rock face from the corner's top down to the sea, like the mountain's sides), (b) the blocks stay but their outer edges be rounded/slanted, or (c) something else?"
+  ]
+ },
+ "q_mtpyre_summit_ridges": {
+  "part": "part4",
+  "title": "Mt Pyre summit: ridge corner and path heights",
+  "place": [
+   "Mt Pyre - Summit, picture 2 - box 2, box 3"
+  ],
+  "text": [
+   "You wrote: \"angled weird\" / \"heights are off\"",
+   "What should these two boxes look like? Box 1: where the rock ridge turns, its two straight runs meet at an angle with a lower square block between them. Box 2: the yellow paths between the ridges run down the slope while the ridges beside them keep their own height, so path and ridge drift apart. For box 1, should the ridge turn with one smooth bend at its full height (no lower block)? For box 2, should each path stay one level below the ridge tops all the way down (paths and ridges stepping down together), or should the paths be flat and the ridges stand higher where the ground drops?"
+  ]
+ },
+ "q_safari_north_treeline": {
+  "part": "part4",
+  "title": "Safari Zone North: ground under the north tree line",
+  "place": [
+   "Safari Zone - North, picture 1 - box 1, box 2"
+  ],
+  "text": [
+   "You wrote: \"needs fixed\" / \"needs fixed\"",
+   "What should change in these two boxes? The ground under the north tree line sits at two heights: the west part (left box) is one level higher than the rest, and in the middle (right box) the cliff in the map's top row pulls the trees' ground down a half level, which shows as a dark striped strip. The second picture is a test with that ground laid flat at one height from the left box's edge to the east: the dark strip is gone, but the trees there lose their round shadows and the join at the left box's edge stretches. Do you want (a) the whole north tree line at one even height, (b) only the dark strip in the middle gone, with the trees kept as they are, or (c) something else in these boxes?"
+  ]
+ },
+ "safari_south_pen_heights": {
+  "part": "part4",
+  "title": "Safari Zone South: pen wall heights",
+  "place": [
+   "Safari Zone - South, picture 3 - box 1"
+  ],
+  "text": [
+   "You wrote: \"heights need fixed\""
+  ]
+ },
+ "skypillar_top": {
+  "part": "part4",
+  "title": "Sky Pillar top: the wall, stairs and door stand in 3D, and the space is drawn in the game's pixels",
+  "place": [
+   "Sky Pillar - Top, picture 1 - box 1"
+  ],
+  "text": [
+   "You wrote: \"the wall and stairs and entrance doesn't look 3D, the background looks sick but needs to be at whatever bit the pixels are in the game to look more correct with the surrounding\""
+  ]
+ },
+ "treetop_sz_sw": {
+  "part": "part4",
+  "title": "Safari Zone Southwest: cut-off tree",
+  "place": [
+   "Safari Zone - Southwest, picture 1 - box 2"
+  ],
+  "text": [
+   "You wrote: \"cut off tree\""
+  ]
+ },
+ "mtpyre_ext01_fragment": {
+  "part": "part4",
+  "title": "Mt Pyre outside: piece under the rock",
+  "place": [
+   "Mt Pyre - Exterior, picture 2 - box 1"
+  ],
+  "text": [
+   "You wrote: \"needs removed under rock\""
+  ]
+ },
+ "mtpyre_north_spike": {
+  "part": "part4",
+  "title": "Mt Pyre outside: spike at the north edge",
+  "place": [
+   "Mt Pyre - Exterior, picture 2 - box 1"
+  ],
+  "text": [
+   "You wrote: \"needs fixed\""
+  ]
+ },
+ "safari_ne_strip": {
+  "part": "part4",
+  "title": "Safari Zone Northeast: no strip of ground between the rows of trees past the east edge",
+  "place": [
+   "Safari Zone - Northeast, picture 6 - box 2"
+  ],
+  "text": [
+   "You wrote: \"weird ground here\""
+  ]
+ },
+ "safari_sw_cliff": {
+  "part": "part4",
+  "title": "Safari Zone Southwest: the cliff carries on west past the map's edge (no green wedge)",
+  "place": [
+   "Safari Zone - Southwest, picture 1 - box 1"
+  ],
+  "text": [
+   "You wrote: \"needs fixed\""
+  ]
+ },
+ "q_r125_rock_line": {
+  "part": "part5",
+  "title": "Route 125 (00): the line across the sea rock",
+  "place": [
+   "Route 125, picture 1 - box 1"
+  ],
+  "text": [
+   "You wrote: \"weird line\"",
+   "The line is where the rock's raised half starts: the top of the rock is drawn flat on the sea and the lower half is raised 16 high, so a thin line of sea shows where they meet. The after picture is a test where the raised half slopes down to meet the flat top: the line is gone, but the slope is shaded darker (it faces away from the light). I tried three slope shapes; all show that darker band. Which do you want: (a) the sloped version shown here, (b) the whole rock flat on the sea (no raised half, no line), or (c) keep it as it was?"
+  ]
+ },
+ "r133_07_gap": {
+  "part": "part5",
+  "title": "Route 133 (07): the dark triangle where the rock's slopes met is gone",
+  "place": [
+   "Route 133, picture 8 - box 1"
+  ],
+  "text": [
+   "You wrote: \"missing texture\""
+  ]
+ },
+ "r133_rock_rim": {
+  "part": "part5",
+  "title": "Route 133 (06): the left rock's back at its own height, no raised ledge",
+  "place": [
+   "Route 133, picture 7 - box 1"
+  ],
+  "text": [
+   "You wrote: \"raised rocks wrong heights it seems\"",
+   "The right rock in this box keeps its step: its top reaches one row further south at its west column, as the original draws it. Should that step go too?"
+  ]
+ },
+ "r134_ridge": {
+  "part": "part5",
+  "title": "Route 134 (08): the rock ridge in the shallows at one height; the dark slab to the east gone",
+  "place": [
+   "Route 134, picture 9 - box 1, box 2"
+  ],
+  "text": [
+   "You wrote: \"need fixed\" / \"need fixed\""
+  ]
+ },
+ "route124_seam": {
+  "part": "part5",
+  "title": "Route 124: no flickering striped square where it meets Route 126's sea",
+  "place": [
+   "Route 124, picture 16 - box 1"
+  ],
+  "text": [
+   "You wrote: \"weird box here\""
+  ]
+ },
+ "artisan_ridge": {
+  "part": "part7",
+  "title": "Artisan Cave B1F: sand ridge height",
+  "place": [
+   "Artisan Cave - B1 F, picture 1 - box 1"
+  ],
+  "text": [
+   "You wrote: \"height is wrong here\""
+  ]
+ },
+ "cave_black_meteor1f": {
+  "part": "part7",
+  "title": "Meteor Falls 1F: no black wedge where the ledge meets the cliff - the step closed with the cliff's face",
+  "place": [
+   "Meteor Falls - 1 F - 1 R, picture 1 - box 2"
+  ],
+  "text": [
+   "You wrote: \"black box\""
+  ]
+ },
+ "magma_2f_slab": {
+  "part": "part7",
+  "title": "Magma Hideout 2F: the striped slab behind the two machines is gone",
+  "place": [
+   "Magma Hideout - 2 F - 1 R, picture 1 - box 1"
+  ],
+  "text": [
+   "You wrote: \"weird rock here\""
+  ]
+ },
+ "magma_3f2r_machines": {
+  "part": "part7",
+  "title": "Magma Hideout 3F 2R: the desk, tanks, drills and domed machines in 3D",
+  "place": [
+   "Magma Hideout - 3 F - 2 R, picture 1 - box 3, box 4, box 5, box 2"
+  ],
+  "text": [
+   "You wrote: \"weird machine overlap\" / \"should be 3D\" / \"should be 3D\" / \"cut off machines\""
+  ]
+ },
+ "q_magma_4f": {
+  "part": "part7",
+  "title": "Magma Hideout 4F: the building and machines",
+  "place": [
+   "Magma Hideout - 4 F, picture 1 - box 1, box 2"
+  ],
+  "text": [
+   "You wrote: \"cut off building and machine\" / \"fix model\"",
+   "What looks cut off here now? In the new picture the yellow building and the drill machine beside it stand whole (box 1), and the yellow building with the control machine (box 2) are two boxes side by side, both their full height. If something is still cut, is it the top of the building, the rock behind it, or the machines' backs? A red box on the new picture would help."
+  ]
+ },
+ "ship_deck_posts": {
+  "part": "part7",
+  "title": "Abandoned Ship deck: the posts' floating floor strips and the side rails' kinks gone",
+  "place": [
+   "Abandoned Ship - Deck, picture 1 - box 1, box 3, box 2, box 4"
+  ],
+  "text": [
+   "You wrote: \"looks like floor floating\" / \"looks like floor floating\" / \"missing wall\" / \"missing wall\""
+  ]
+ },
+ "cave_black_meteor00": {
+  "part": "part7",
+  "title": "Meteor Falls B1F: no black box beside the stairs",
+  "place": [
+   "Meteor Falls - B1 F - 1 R, picture 1 - box 1"
+  ],
+  "text": [
+   "You wrote: \"weird slope and black box\""
+  ]
+ },
+ "meteor_b1f_rim_spike": {
+  "part": "part7",
+  "title": "Meteor Falls B1F: spike at the rock shelf's corner",
+  "place": [
+   "Meteor Falls - B1 F - 1 R, picture 2 - box 2"
+  ],
+  "text": [
+   "You wrote: \"weird edge/spike\""
+  ]
+ },
+ "ship_desk_00": {
+  "part": "part7",
+  "title": "Hidden floor desk: one whole desk, both halves the same height and depth",
+  "place": [
+   "Abandoned Ship - Hidden Floor Rooms, picture 1 - box 2"
+  ],
+  "text": [
+   "You wrote: \"split in two needs to be one whole desk\""
+  ]
+ },
+ "ship_desk_01": {
+  "part": "part7",
+  "title": "Hidden floor desks (both rooms): one whole desk each",
+  "place": [
+   "Abandoned Ship - Hidden Floor Rooms, picture 2 - box 1, box 2"
+  ],
+  "text": [
+   "You wrote: \"split in two, one whole desk\" / \"split in two, one whole desk\""
+  ]
+ },
+ "stairs_artisan06": {
+  "part": "part7",
+  "title": "Artisan Cave B1F: the two stair tiles are one staircase now, not two flights stacked",
+  "place": [
+   "Artisan Cave - B1 F, picture 7 - box 2"
+  ],
+  "text": [
+   "You wrote: \"doubles stairs shouldn't be like this, should be one staircase\""
+  ]
+ },
+ "stevens_cave_end": {
+  "part": "part7",
+  "title": "Steven's Cave: Steven at the corridor's end",
+  "place": [
+   "Meteor Falls - Stevens Cave, picture 1 - box 1"
+  ],
+  "text": [
+   "You wrote: \"doesnt look placed correctly\""
+  ]
+ },
+ "q_cave_cliffs": {
+  "part": "part8",
+  "title": "Caves: cliffs built as slopes (Victory Road, Meteor Falls, Shoal Cave, Artisan Cave)",
+  "place": [
+   "Victory Road - 1 F, picture 1 - box 1, Victory Road - B1 F, picture 1 box 1, Victory Road - B1 F, picture 2 box 1, Meteor Falls - 1 F - 2 R, picture 1 box 1, Meteor Falls - 1 F - 2 R, picture 1 box 2, Meteor Falls - Stevens Cave, picture 2 box 1, Shoal Cave - High Tide Entrance Room, picture 1 box 1, Shoal Cave - High Tide Entrance Room, picture 1 box 2, Shoal Cave - High Tide Entrance Room, picture 1 box 3, Shoal Cave - Low Tide Entrance Room, picture 1 box 3, Shoal Cave - Low Tide Stairs Room, picture 1 box 1, Shoal Cave - Low Tide Stairs Room, picture 1 box 2, Artisan Cave - B1 F, picture 1 box 2, Artisan Cave - B1 F, picture 3 box 3, Artisan Cave - B1 F, picture 3 box 4, Artisan Cave - B1 F, picture 3 box 5, Artisan Cave - B1 F, picture 3 box 6, Artisan Cave - B1 F, picture 5 box 2"
+  ],
+  "text": [
+   "You wrote: \"weird sloping rock underneath bridges\" / \"weird sloping rocks\" / \"weird sloping\" / \"should not be sloped\" / \"should not be sloped\" / \"weird sloping here\" / \"weird slope\" / \"weird slope\" / \"weird slope\" / \"weird slope\" / \"sloping\" / \"sloping\" / \"sloped weirdly here\" / \"sloped needs fixed shouldnt be this way\" / \"sloped needs fixed\" / \"sloped needs fixed\" / \"sloped needs fixed\" / \"weird slopes\"",
+   "Every cave's cliffs are built the same way: the cliff's picture (its rock face, one row of the original per level) is laid on a steep ramp from the top down to the floor, so from the side the cliffs lean. You marked these as 'should not be sloped' in Victory Road, Meteor Falls, Shoal Cave and Artisan Cave. Making them stand straight up means rebuilding how every cave's cliffs are made (about 40 cave maps, all at once, so they stay alike), with the rock face's picture standing on an upright wall instead. Do you want that: (a) yes, rebuild all cave cliffs as upright walls, (b) only the places you boxed, or (c) keep the ramps?"
+  ]
+ },
+ "q_vr_b1f_bridge": {
+  "part": "part8",
+  "title": "Victory Road B1F: the ground under the bridge",
+  "place": [
+   "Victory Road - B1 F, picture 4 - box 1"
+  ],
+  "text": [
+   "You wrote: \"ground looks like its shooting upward\"",
+   "How should the place under this bridge look? The bridge runs east-west over the passage that goes north-south below it; in 3D the bridge stands on solid ground and that ground slopes from the bridge's top down to the passage south of it, the slope you boxed. I tried ending it straight down instead: the bridge then became a tall block with its logs stretched down its side, worse. Should I (a) make it a real bridge, open underneath, with the passage running under it at its own level, or (b) something else (for example a plain rock wall under the bridge)?"
+  ]
+ },
+ "q_vr_b2f_falls": {
+  "part": "part8",
+  "title": "Victory Road B2F: the upper pool and its waterfalls",
+  "place": [
+   "Victory Road - B2 F, picture 3 - box 1"
+  ],
+  "text": [
+   "You wrote: \"needs to be 3D\"",
+   "Is this what you want for 'needs to be 3D'? Right now the upper pool and the river below it are at the same height, so the two waterfalls between them lie flat. My plan: lift the whole upper part one level (the pool's water and the rock around it), so each waterfall drops one level from the pool to the river, with rock walls beside the falls; the ladder and the paths keep reaching where they do now. Or should only the waterfalls change (e.g. drawn standing up) and the pool stay at its height?"
+  ]
+ },
+ "nm_02_windows": {
+  "part": "part8",
+  "title": "New Mauville (02): the wall's windows and cabinets stand clean in 3D",
+  "place": [
+   "New Mauville - Inside, picture 3 - box 3"
+  ],
+  "text": [
+   "You wrote: \"bad 3D model\""
+  ]
+ },
+ "nm_props_00": {
+  "part": "part8",
+  "title": "New Mauville room 00: props remodelled",
+  "place": [
+   "New Mauville - Inside, picture 1 - box 1, box 2, box 3, box 4, box 5, box 6, box 7, box 8, box 9, box 11, box 12"
+  ],
+  "text": [
+   "You wrote: \"bad 3D model\" / \"bad 3D model\" / \"bad 3D model\" / \"bad 3D model\" / \"bad 3D model\" / \"bad 3D model\" / \"bad 3D model\" / \"bad 3D model\" / \"bad 3D model\" / \"bad 3D model\" / \"bad 3D model\"",
+   "New Mauville's props are remodelled: each machine, shelf, desk and crate is its own model now (before, a shelf and the tank machine beside it, or the generator and the computers, were one striped box). The generator is a round dome on its plate, the desk stands in front of the wall with its crate on it, every crate is its own box. If any still look wrong to you, red-box them and say what is wrong with them."
+  ]
+ },
+ "nm_props_01": {
+  "part": "part8",
+  "title": "New Mauville room 01: props remodelled",
+  "place": [
+   "New Mauville - Inside, picture 2 - box 1, box 2, box 3, box 4, box 5, box 6, box 7, box 8"
+  ],
+  "text": [
+   "You wrote: \"bad 3D model\" / \"bad 3D model\" / \"bad 3D model\" / \"bad 3D model\" / \"bad 3D model\" / \"bad 3D model\" / \"bad 3D model\" / \"bad 3D model\""
+  ]
+ },
+ "nm_props_02": {
+  "part": "part8",
+  "title": "New Mauville room 02: props remodelled",
+  "place": [
+   "New Mauville - Inside, picture 3 - box 1, box 2, box 5"
+  ],
+  "text": [
+   "You wrote: \"bad 3D model\" / \"bad 3D model\" / \"bad 3D model\""
+  ]
+ },
+ "nm_props_04": {
+  "part": "part8",
+  "title": "New Mauville room 04: props remodelled",
+  "place": [
+   "New Mauville - Inside, picture 5 - box 1, box 2, box 3"
+  ],
+  "text": [
+   "You wrote: \"bad 3D model\" / \"bad 3D model\" / \"bad 3D model\""
+  ]
+ },
+ "nm_props_05": {
+  "part": "part8",
+  "title": "New Mauville room 05: props remodelled",
+  "place": [
+   "New Mauville - Inside, picture 6 - box 1, box 2"
+  ],
+  "text": [
+   "You wrote: \"bad 3D model\" / \"bad 3D model\""
+  ]
+ },
+ "q_nm_desks": {
+  "part": "part8",
+  "title": "New Mauville: the desks and the dark doorway",
+  "place": [
+   "New Mauville - Inside, picture 4 - box 6, New Mauville - Inside, picture 6 box 3, New Mauville - Inside, picture 1 box 10, box 5"
+  ],
+  "text": [
+   "You wrote: \"bad 3D model\" / \"bad 3D model\" / \"fix this\" / \"black bar\"",
+   "What is still wrong with these? The desks against the wall (two boxes on two pictures) are now each their own model: a top, legs and a shelf, standing in front of a full wall. And on picture 1 the box is the bottom of the dark opening in the wall, where a black bar runs along its foot (on picture 4 of New Mauville there is the same bar). Should the desks be taller/deeper, or is something else wrong with them? For the black bar, should the opening's floor be lit floor up to the wall, or should the dark opening go all the way down to the floor?"
+  ]
+ },
+ "stairs_shoal_entrance": {
+  "part": "part8",
+  "title": "Shoal Cave entrance (low tide): each staircase is one flight - no second flight stacked under it, no black box beside it",
+  "place": [
+   "Shoal Cave - Low Tide Entrance Room, picture 1 - box 1, box 2"
+  ],
+  "text": [
+   "You wrote: \"not 3D, black box\" / \"should be one stairs not 2 stacked onto another\""
+  ]
+ },
+ "cave_black_vrb1f": {
+  "part": "part8",
+  "title": "Victory Road B1F: no black boxes along the ledge",
+  "place": [
+   "Victory Road - B1 F, picture 3 - box 1"
+  ],
+  "text": [
+   "You wrote: \"black boxes\""
+  ]
+ },
+ "navel_rocks": {
+  "part": "part8",
+  "title": "Navel Rock summit: the rock goes on down under its front edge and out past its sides - no black under it",
+  "place": [
+   "Navel Rock - Top, picture 2 - box 1, box 2, box 3"
+  ],
+  "text": [
+   "You wrote: \"continue rocks here\" / \"continue rocks here\" / \"continue rocks here\""
+  ]
+ },
+ "nm_wall_strip_05": {
+  "part": "part8",
+  "title": "New Mauville room 05: the L-shaped line and dots on the black floor are gone",
+  "place": [
+   "New Mauville - Inside, picture 6 - box 4"
+  ],
+  "text": [
+   "You wrote: \"weird white lines around\""
+  ]
+ },
+ "shoal_stair_foot": {
+  "part": "part8",
+  "title": "Shoal Cave: black wedge at the stairs",
+  "place": [
+   "Shoal Cave - High Tide Inner Room, picture 2 - box 1, Shoal Cave - High Tide Inner Room, picture 6 box 1"
+  ],
+  "text": [
+   "You wrote: \"black box and weird stairs\" / \"fix steps\""
+  ]
+ },
+ "stairs_shoal_inner04": {
+  "part": "part8",
+  "title": "Shoal Cave inner room (low tide): the staircases are single flights, not stacked",
+  "place": [
+   "Shoal Cave - Low Tide Inner Room, picture 5 - box 1, box 2"
+  ],
+  "text": [
+   "You wrote: \"shouldnt be stacked\" / \"shouldnt be stacked\""
+  ]
+ },
+ "mays_mom": {
+  "part": "part9",
+  "title": "May's house: the person in the kitchen is May's mom",
+  "place": [
+   "Littleroot Town - Mays House - 1 F, picture 1 - box 1"
+  ],
+  "text": [
+   "You wrote: \"this person shouldnt be here?\"",
+   "She is May's mom - the only person the game puts in that house (map LittlerootTown_MaysHouse_1F, at the kitchen counter); with the Black-White sprites on she is drawn with pink hair. The game shows or hides her as the story goes (in today's picture she isn't there). Should she stay as the game has her?"
+  ]
+ },
+ "q_aqua_rails": {
+  "part": "part9",
+  "title": "Aqua Hideout: the railings down the sides of the pools (\"fix wall\")",
+  "place": [
+   "Aqua Hideout - 1 F, picture 1 - box 6, box 7, box 8, box 9, Aqua Hideout - 1 F, picture 2 box 5, Aqua Hideout - 1 F, picture 2 box 6, Aqua Hideout - 1 F, picture 2 box 7, Aqua Hideout - 1 F, picture 2 box 8, Aqua Hideout - 1 F, picture 2 box 9, Aqua Hideout - B1 F, picture 3 box 1"
+  ],
+  "text": [
+   "You wrote: \"fix wall\" / \"fix wall\" / \"fix wall\" / \"fix wall\" / \"fix wall\" / \"fix wall\" / \"fix wall\" / \"fix wall\" / \"fix wall\" / \"fix wall\"",
+   "On the Aqua Hideout's railings you wrote \"fix wall\" (all the boxes on its railings down the sides of the pools, on 1F, B1F and B2F). I don't want to guess which part: is it that the railings running north-south look like solid walls (striped tops, a dark or green-paned side) and should be see-through bars like the railings running east-west; that their ends are separate little U-shaped frames with a gap before the long rail; or something else?"
+  ]
+ },
+ "q_aqua_unclear": {
+  "part": "part9",
+  "title": "Aqua Hideout: three boxes I can't read",
+  "place": [
+   "Aqua Hideout - B1 F, picture 1 - box 14, Aqua Hideout - B2 F, picture 1 box 7, Aqua Hideout - B1 F, picture 3 box 5"
+  ],
+  "text": [
+   "You wrote: \"fix this\" / \"wall needs fixed\" / \"3D\"",
+   "What should change in these three boxes? (1) B1F, the orange crate stacks (box 14): the stacks are now separate boxes, each its own height. (2) B2F, the white partition wall where it meets its end post (box 7): the post stands a little lower and wider than the wall. (3) B1F, the table by the computer (box 5 on that picture): it stands on four legs now. If any still looks wrong in the new pictures, please draw a red box on the exact part and say how it should look."
+  ]
+ },
+ "q_arena_stage": {
+  "part": "part9",
+  "title": "Battle Arena lobby: the staff's stage",
+  "place": [
+   "Battle Frontier - Battle Arena Lobby, picture 1 - box 1"
+  ],
+  "text": [
+   "You wrote: \"stage is not 3D\"",
+   "The stage (the tatami platform the staff stand on) is still flat because people walk on it: if I raise it as a 3D platform, the staff standing on it would look sunk a few pixels into it unless they're lifted too. Do you want it raised (and the people on it lifted), or kept flat?"
+  ]
+ },
+ "q_bf_pc_balls": {
+  "part": "part9",
+  "title": "Battle Frontier Pokemon Center: the Poke Balls on the healing machine",
+  "place": [
+   "Battle Frontier - Pokemon Center - 1 F, picture 1 - box 1"
+  ],
+  "text": [
+   "You wrote: \"make sure pokeballs are placed correctly and not too forward or behind\"",
+   "The healing machine's tray holds 6 empty slots here. The balls only appear on it while Nurse Joy heals your team. Should I check them during a heal (where they sit on the tray), or is something already wrong with the tray itself in this picture?"
+  ]
+ },
+ "q_cablecar_panel": {
+  "part": "part9",
+  "title": "Cable car stations (Mt. Chimney and Route 112): the cream panel in the railing",
+  "place": [
+   "Mt Chimney - Cable Car Station, picture 1 - box 1, Route 112 - Cable Car Station, picture 1 box 1"
+  ],
+  "text": [
+   "You wrote: \"needs fixed\" / \"needs fixed\"",
+   "On both cable car stations you boxed the cream-and-orange panel set into the railing ('needs fixed'). It stands as a low block that cuts into the railing. Should it stand in front of the railing as its own box, lie flat on the wall, or is something else wrong with it?"
+  ]
+ },
+ "q_dewford_h1_tatami": {
+  "part": "part9",
+  "title": "Dewford house 1: the raised tatami floor",
+  "place": [
+   "Dewford Town - House 1, picture 1 - box 1, box 2"
+  ],
+  "text": [
+   "You wrote: \"needs to be fixed and 3D\" / \"whole flooring needs to be 3D\"",
+   "The game draws this room's tatami as a raised floor (its front edge the strip along the bottom). I can raise the whole tatami as a platform (about 6 px) with that edge as its front, and the furniture on it - but everyone standing on it would look sunk into it unless they are lifted too (as with the Battle Arena's stage). Do you want it raised (and the people on it lifted), or kept flat? And on your other box here ('needs to be fixed and 3D', the back wall with its furniture): is it the furniture along the wall that looks flat to you?"
+  ]
+ },
+ "q_dewford_hall_line": {
+  "part": "part9",
+  "title": "Dewford Hall: the grey line on the floor left of the sofa",
+  "place": [
+   "Dewford Town - Hall, picture 1 - box 2"
+  ],
+  "text": [
+   "You wrote: \"weird line\"",
+   "This line is part of the original floor: the hall's planks have a darker seam down that column (it runs from the table's corner down to the sofa in the original too). In 3D it looks slanted because it runs away from the camera. Do you want it (a) kept as the original draws it, or (b) painted out so that stretch of floor is plain planks?"
+  ]
+ },
+ "q_gamecorner_counter": {
+  "part": "part9",
+  "title": "Mauville Game Corner: the prize counter",
+  "place": [
+   "Mauville City - Game Corner, picture 1 - box 1"
+  ],
+  "text": [
+   "You wrote: \"this needs fixed\"",
+   "What should change here? The box covers the back of the prize counter: the light blue glass panel the three clerks stand behind. In 3D it's a flat panel standing up from the counter's back edge. Should it be (a) a glass case with depth, (b) lower, (c) gone, so only the counter shows, or something else?"
+  ]
+ },
+ "q_mauville_gc_tables": {
+  "part": "part9",
+  "title": "Mauville Game Corner: the roulette tables",
+  "place": [
+   "Mauville City - Game Corner, picture 1 - box 2"
+  ],
+  "text": [
+   "You wrote: \"tables should be 3D\"",
+   "The roulette tables stand as solid blocks 7 px tall - the height the game draws their sides. Do you want them taller, or as tables on legs (open underneath), or something else?"
+  ]
+ },
+ "q_mauville_gym_dark": {
+  "part": "part9",
+  "title": "Mauville Gym (room 01): the dark blocks either side of the room",
+  "place": [
+   "Mauville City - Gym, picture 2 - box 1"
+  ],
+  "text": [
+   "You wrote: \"needs fixed\"",
+   "You boxed the whole width here ('needs fixed'). What I see: the black areas of the original (the corners and either side of the entrance hall) stand as raised blocks 24 px tall, and their tops come out dark blue rather than black. Is that what's wrong - do you want them flat and black like the original (as you said for the other rooms' black), or something else in this box?"
+  ]
+ },
+ "q_mossdeep_gc_desk": {
+  "part": "part9",
+  "title": "Mossdeep Game Corner 1F: the striped counter and the notice behind it",
+  "place": [
+   "Mossdeep City - Game Corner - 1 F, picture 1 - box 1"
+  ],
+  "text": [
+   "You wrote: \"needs fixed\"",
+   "You wrote 'needs fixed' here. Do you mean the striped wooden counter end (it stands out as a slanted block), or the notice board on the wall behind it?"
+  ]
+ },
+ "q_mtpyre_arch": {
+  "part": "part9",
+  "title": "Mt. Pyre 1F: the doorway with the stairs up",
+  "place": [
+   "Mt Pyre - 1 F, picture 1 - box 1, Mt Pyre - 1 F, picture 2 box 1"
+  ],
+  "text": [
+   "You wrote: \"needs fixed\" / \"needs fixed\"",
+   "You wrote 'needs fixed' on the doorway (here and on the other 1F picture). The stairs are drawn on the back wall inside the doorway's 3D frame. Do you want the stairs as real 3D steps going up into the wall, or is it the frame (the lintel and posts) that looks wrong?"
+  ]
+ },
+ "q_palace_battle_room": {
+  "part": "part9",
+  "title": "Battle Palace battle room: what should stand in 3D",
+  "place": [
+   "Battle Frontier - Battle Palace Battle Room, picture 1 - box 1"
+  ],
+  "text": [
+   "You wrote: \"should be all 3D\"",
+   "The red pillars already stand as 3D columns on their grey bases. The rest is flat: the white lanterns between the pillars, the battle stage (the red mat), the water round it and the stone walkways. Which of these do you want in 3D - the lanterns as round lamps, the stage raised above the water (the people on it lifted), the water lower than the walkways?"
+  ]
+ },
+ "q_pc2f_line": {
+  "part": "part9",
+  "title": "Pokemon Center 2F: the line along the counters",
+  "place": [
+   "Dewford Town - Pokemon Center - 2 F, picture 1 - box 2, Battle Frontier - Pokemon Center - 2 F, picture 1 box 1"
+  ],
+  "text": [
+   "You wrote: \"weird line\" / \"weird line on flooring\"",
+   "Along the back of the counters there's a strip of floor where the attendants stand, between the counter tops and the wall. Its edge shows as a thin dark line behind each counter top. Is that the line you mean? If so, should the counters reach back to the wall (no floor strip showing), or should the strip just be lighter?"
+  ]
+ },
+ "q_pike_pillar": {
+  "part": "part9",
+  "title": "Battle Pike lobby: the copper pillar you marked 'weird box'",
+  "place": [
+   "Battle Frontier - Battle Pike Lobby, picture 1 - box 2"
+  ],
+  "text": [
+   "You wrote: \"weird box\"",
+   "The game draws these pillars as square columns with a gold cap, so they stand as square boxes. What looks weird to you: the pale grey strip down the pillar's side, that it should be round, or something else?"
+  ]
+ },
+ "aqua_b2f03_wall": {
+  "part": "part9",
+  "title": "Aqua Hideout B2F: wall by the water",
+  "place": [
+   "Aqua Hideout - B2 F, picture 4 - box 1"
+  ],
+  "text": [
+   "You wrote: \"needs fixed\""
+  ]
+ },
+ "aqua_b2f_back_wall": {
+  "part": "part9",
+  "title": "Aqua Hideout B2F: the back wall's notch",
+  "place": [
+   "Aqua Hideout - B2 F, picture 1 - box 9"
+  ],
+  "text": [
+   "You wrote: \"wall needs fixed\""
+  ]
+ },
+ "aqua_b2f_machines": {
+  "part": "part9",
+  "title": "Aqua Hideout B2F: machines whole",
+  "place": [
+   "Aqua Hideout - B2 F, picture 1 - box 5"
+  ],
+  "text": [
+   "You wrote: \"models need fixes, all cut off\""
+  ]
+ },
+ "aqua_doorways": {
+  "part": "part9",
+  "title": "Aqua Hideout: the doorways drawn on unbroken walls",
+  "place": [
+   "Aqua Hideout - 1 F, picture 1 - box 10, Aqua Hideout - B1 F, picture 1 box 1, Aqua Hideout - B1 F, picture 1 box 8, Aqua Hideout - B1 F, picture 1 box 9, Aqua Hideout - B2 F, picture 1 box 6, Aqua Hideout - B1 F, picture 1 box 10"
+  ],
+  "text": [
+   "You wrote: \"entrance needs fixed\" / \"fix entrance\" / \"fix entrance\" / \"fix entrance\" / \"entrances need fixed\" / \"fix entrance\""
+  ]
+ },
+ "aqua_props_1f": {
+  "part": "part9",
+  "title": "Aqua Hideout 1F: containers and wall cabinets in 3D",
+  "place": [
+   "Aqua Hideout - 1 F, picture 1 - box 1, box 2, box 3, box 4"
+  ],
+  "text": [
+   "You wrote: \"needs to be 3D\" / \"needs to be 3D\" / \"needs to be 3D\" / \"needs to be 3D\""
+  ]
+ },
+ "aqua_props_b1f00_more": {
+  "part": "part9",
+  "title": "Aqua Hideout B1F (west): the glass tanks, computers and sofa stand in 3D",
+  "place": [
+   "Aqua Hideout - B1 F, picture 1 - box 12, box 13, box 15"
+  ],
+  "text": [
+   "You wrote: \"needs to be 3D\" / \"needs to be 3D, weird shadow on chair\" / \"needs to be 3D\""
+  ]
+ },
+ "aqua_props_b1f01": {
+  "part": "part9",
+  "title": "Aqua Hideout B1F: containers in 3D",
+  "place": [
+   "Aqua Hideout - B1 F, picture 2 - box 2, box 3"
+  ],
+  "text": [
+   "You wrote: \"needs to be 3D\" / \"needs to be 3D\""
+  ]
+ },
+ "aqua_props_b1f01_more": {
+  "part": "part9",
+  "title": "Aqua Hideout B1F (middle): the wall computers stand in 3D",
+  "place": [
+   "Aqua Hideout - B1 F, picture 2 - box 1"
+  ],
+  "text": [
+   "You wrote: \"needs to be 3D\""
+  ]
+ },
+ "aqua_props_b1f02": {
+  "part": "part9",
+  "title": "Aqua Hideout B1F: stools in 3D",
+  "place": [
+   "Aqua Hideout - B1 F, picture 3 - box 8"
+  ],
+  "text": [
+   "You wrote: \"3D\""
+  ]
+ },
+ "aqua_props_b1f_more": {
+  "part": "part9",
+  "title": "Aqua Hideout B1F: the capsules, wall computers, glass tanks, stools and sofa stand in 3D",
+  "place": [
+   "Aqua Hideout - B1 F, picture 3 - box 2, box 6, box 7"
+  ],
+  "text": [
+   "You wrote: \"3D\" / \"3D\" / \"3D\""
+  ]
+ },
+ "aqua_props_b2f": {
+  "part": "part9",
+  "title": "Aqua Hideout B2F: containers and wall computers in 3D",
+  "place": [
+   "Aqua Hideout - B2 F, picture 1 - box 1, box 2, box 3, box 4"
+  ],
+  "text": [
+   "You wrote: \"3D\" / \"3D\" / \"3D\" / \"3D\"",
+   "The orange containers: I made them all low boxes lying on the floor (each with its vents at the front), the same everywhere. Before, some lay flat (painted) and some stood as tall towers (the Abandoned Ship's stacks, found on the same tiles) - the ones you boxed '3D'. Do you want them low like this, or standing tall?"
+  ]
+ },
+ "cable_benches": {
+  "part": "part9",
+  "title": "Cable Car Station: benches in 3D",
+  "place": [
+   "Mt Chimney - Cable Car Station, picture 1 - box 2"
+  ],
+  "text": [
+   "You wrote: \"chairs should be 3D\""
+  ]
+ },
+ "factory_counter": {
+  "part": "part9",
+  "title": "Battle Factory lobby: the counter's end piece level with the counter",
+  "place": [
+   "Battle Frontier - Battle Factory Lobby, picture 1 - box 1"
+  ],
+  "text": [
+   "You wrote: \"this is too raised\""
+  ]
+ },
+ "fanclub_partition_ends": {
+  "part": "part9",
+  "title": "Lilycove Trainer Fan Club: the partitions' ends stand straight (no slanted grey plane)",
+  "place": [
+   "Lilycove City - Pokemon Trainer Fan Club, picture 1 - box 2, box 3"
+  ],
+  "text": [
+   "You wrote: \"wall needs fixed\" / \"wall needs fixed\""
+  ]
+ },
+ "faraway_3d": {
+  "part": "part9",
+  "title": "Faraway Island: the whole island in 3D - its rock terraces, cliffs and stairs raised (it had no relief at all)",
+  "place": [
+   "Faraway Island - Entrance, picture 3 - box 1, Faraway Island - Entrance, picture 5 box 1"
+  ],
+  "text": [
+   "You wrote: \"stairs need to be 3D\" / \"whole areas needs to be 3D\""
+  ]
+ },
+ "motel_steps": {
+  "part": "part9",
+  "title": "Cove Lily Motel 1F: the stairs up are real 3D steps in the doorway",
+  "place": [
+   "Lilycove City - Cove Lily Motel - 1 F, picture 1 - box 1"
+  ],
+  "text": [
+   "You wrote: \"stairs look weird\""
+  ]
+ },
+ "mtpyre_5f_pillar": {
+  "part": "part9",
+  "title": "Mt Pyre 5F: pillar by the stairs",
+  "place": [
+   "Mt Pyre - 5 F, picture 1 - box 1"
+  ],
+  "text": [
+   "You wrote: \"needs fixed\""
+  ]
+ },
+ "palace_terminals": {
+  "part": "part9",
+  "title": "Battle Palace lobby: both glass terminals stand in 3D on their posts",
+  "place": [
+   "Battle Frontier - Battle Palace Lobby, picture 1 - box 1, box 2"
+  ],
+  "text": [
+   "You wrote: \"needs fixed\" / \"needs fixed\""
+  ]
+ },
+ "q_backwall": {
+  "part": "part9",
+  "title": "Lavaridge house and Trick House end room: the back wall",
+  "place": [
+   "Lavaridge Town - House, picture 1 - box 1, Route 110 - Trick House End, picture 1 box 1"
+  ],
+  "text": [
+   "You wrote: \"back wall needs fixed\" / \"back wall needs fixed\"",
+   "You wrote \"back wall needs fixed\" here (and on the Trick House's last room). I can't tell what's wrong with it, and I don't want to guess: is the wall too short (should it be taller, like 2 tiles), is it the black above it (you said on Change 13 to keep interiors' black), or something on the wall itself? A red box on the exact part would help."
+  ]
+ },
+ "q_lavaridge_pc_nook": {
+  "part": "part9",
+  "title": "Lavaridge Pokemon Center 1F: the corner with the two plants",
+  "place": [
+   "Lavaridge Town - Pokemon Center - 1 F, picture 1 - box 1"
+  ],
+  "text": [
+   "You wrote: \"this needs fixed\"",
+   "You wrote 'this needs fixed' on this corner. I can't tell which part you mean: the dark table between the two plants (its thin legs show as lines down to the floor), the blue window above it, or the plants' pots? A red box on just that part would help."
+  ]
+ },
+ "aqua_b1f_generator": {
+  "part": "part9",
+  "title": "Aqua Hideout B1F: the generator in 3D, no floor seam",
+  "place": [
+   "Aqua Hideout - B1 F, picture 2 - box 4"
+  ],
+  "text": [
+   "You wrote: \"needs to be 3D, fix seam of flooring through it\""
+  ]
+ },
+ "aqua_tanks": {
+  "part": "part9",
+  "title": "Aqua Hideout: the tanks' domes now stand on their machines",
+  "place": [
+   "Aqua Hideout - 1 F, picture 2 - box 1, box 2, box 3, box 4, Aqua Hideout - 1 F, picture 1 box 5"
+  ],
+  "text": [
+   "You wrote: \"fix model\" / \"fix model\" / \"fix model\" / \"fix model\" / \"needs to be 3D, fix\""
+  ]
+ },
+ "bf_arena_corr": {
+  "part": "part9",
+  "title": "Battle Arena corridor: potted plant in 3D",
+  "place": [
+   "Battle Frontier - Battle Arena Corridor, picture 1 - box 1"
+  ],
+  "text": [
+   "You wrote: \"needs to be 3D\""
+  ]
+ },
+ "bf_mart_corners": {
+  "part": "part9",
+  "title": "Poke Mart: the back corners no longer stand up past the wall",
+  "place": [
+   "Battle Frontier - Mart, picture 1 - box 1, box 2"
+  ],
+  "text": [
+   "You wrote: \"corner needs fixed\" / \"corner needs fixed\""
+  ]
+ },
+ "bf_partner_bench": {
+  "part": "part9",
+  "title": "Battle Tower partner room: benches in 3D",
+  "place": [
+   "Battle Frontier - Battle Tower Multi Partner Room, picture 1 - box 1"
+  ],
+  "text": [
+   "You wrote: \"needs to be 3D\""
+  ]
+ },
+ "exchange_corner": {
+  "part": "part9",
+  "title": "Exchange Service Corner: the sofas stand in 3D, the counter is one height all round",
+  "place": [
+   "Battle Frontier - Exchange Service Corner, picture 1 - box 1, box 2, box 3"
+  ],
+  "text": [
+   "You wrote: \"needs to be 3D\" / \"fix this too low\" / \"fix this too low\""
+  ]
+ },
+ "ferry_terminal_3d": {
+  "part": "part9",
+  "title": "Birth Island / Navel Rock: the ferry terminal stands in 3D (hall with its roof, the steel trestles beside it)",
+  "place": [
+   "Birth Island - Exterior, picture 2 - box 1, Navel Rock - Exterior, picture 2 box 1"
+  ],
+  "text": [
+   "You wrote: \"needs to be 3D\" / \"needs to be 3D\""
+  ]
+ },
+ "island_harbor_room": {
+  "part": "part9",
+  "title": "Birth Island / Navel Rock harbour: pillars stand upright on their bases, the south railing is whole",
+  "place": [
+   "Birth Island - Harbor, picture 1 - box 1, box 2, Navel Rock - Harbor, picture 1 box 1, Navel Rock - Harbor, picture 1 box 2"
+  ],
+  "text": [
+   "You wrote: \"needs fixed\" / \"pillars bottoms are wrong\" / \"pillars need fixed\" / \"fence here is messed up\""
+  ]
+ },
+ "mtpyre_6f_pillar": {
+  "part": "part9",
+  "title": "Mt Pyre 6F: pillar by the stairs",
+  "place": [
+   "Mt Pyre - 6 F, picture 1 - box 1"
+  ],
+  "text": [
+   "You wrote: \"needs fixed\""
+  ]
+ },
+ "pc2f_black_spot": {
+  "part": "part9",
+  "title": "Pokemon Center 2F: no dark sliver beside the first terminal",
+  "place": [
+   "Dewford Town - Pokemon Center - 2 F, picture 1 - box 1"
+  ],
+  "text": [
+   "You wrote: \"black spot\""
+  ]
+ },
+ "sofa_model": {
+  "part": "part9",
+  "title": "Dewford Hall and Fan Club: the sofa as a sofa (seat, back on it)",
+  "place": [
+   "Dewford Town - Hall, picture 1 - box 1, Lilycove City - Pokemon Trainer Fan Club, picture 1 box 1"
+  ],
+  "text": [
+   "You wrote: \"chair needs fixed\" / \"need fixes\""
+  ]
+ },
+ "q_doorway_stairs_3d": {
+  "part": "part10",
+  "title": "Stairs in doorways (Weather Institute 1F, S.S. Tidal, Devon Corp 1F)",
+  "place": [
+   "Route 119 - Weather Institute - 1 F, picture 1 - box 3, SSTidal Corridor, picture 1 box 1, SSTidal Lower Deck, picture 1 box 2, Rustboro City - Devon Corp - 1 F, picture 1 box 2"
+  ],
+  "text": [
+   "You wrote: \"needs to be 3D\" / \"needs to be 3D\" / \"3D stairs\" / \"needs to be 3D\"",
+   "How should these stairs look to read as 3D? The Weather Institute's stairs up sit in a shallow recess in the back wall. I built them as three real steps inside the recess (second picture), as I did for the Cove Lily Motel, but from the game's camera real steps that shallow look exactly like the drawing, so nothing changes on screen. To see them as 3D the stairwell would have to be deeper: should I (a) push the recess back into the wall (a stairwell about one tile deep, the steps climbing into it), (b) bring the steps out into the room in front of the doorway, or (c) something else? The same answer would go for the S.S. Tidal's stairs (corridor and lower deck) and Devon Corporation 1F's red stairs (an earlier try at real steps there read as two flat slabs)."
+  ]
+ },
+ "q_trainer_hill_stairs": {
+  "part": "part10",
+  "title": "Trainer Hill 1F (01): the stairs at the back",
+  "place": [
+   "Trainer Hill - 1 F, picture 2 - box 1"
+  ],
+  "text": [
+   "You wrote: \"needs fixed\"",
+   "You wrote 'needs fixed' on the stairs at the back. Which part: the steps themselves (they are drawn flat on a slope, not as 3D steps), the black strip above them, or the dark blue top of the wall over the doorway?"
+  ]
+ },
+ "q_trickhouse1_walls": {
+  "part": "part10",
+  "title": "Trick House puzzle 1: the hedge walls",
+  "place": [
+   "Route 110 - Trick House Puzzle 1, picture 2 - box 1"
+  ],
+  "text": [
+   "You wrote: \"wall needs fixed, check whole area\"",
+   "The box runs along the top of a wall row. The light cream band on top of the walls is their drawn top, and it ends in a thin dark line at the back. What looks wrong to you: (a) the walls' height, (b) the cream top band, (c) the dark line behind them, or (d) the walls should be hedges (green) like the floor? Draw a box on one spot if it's something else."
+  ]
+ },
+ "q_trickhouse8_door": {
+  "part": "part10",
+  "title": "Trick House puzzle 8: the door",
+  "place": [
+   "Route 110 - Trick House Puzzle 8, picture 2 - box 1"
+  ],
+  "text": [
+   "You wrote: \"door looks flat not correct\"",
+   "How should this door look? It is drawn on the back wall as a doorway with grey steps in it, so in 3D it is flat on the wall. Should I (a) cut it into the wall as an open doorway with the steps going up inside it, or (b) stand a door frame out from the wall around it (the steps staying drawn)?"
+  ]
+ },
+ "devon_2f_doors": {
+  "part": "part10",
+  "title": "Devon Corp 2F: both stair doorways recessed their full width",
+  "place": [
+   "Rustboro City - Devon Corp - 2 F, picture 1 - box 1"
+  ],
+  "text": [
+   "You wrote: \"back wall needs fixed\"",
+   "The doorways in the back wall were the wrong width (a dark wedge in each); fixed. If something else on this back wall still looks wrong to you - for example the dark blue corners at each end - red-box it."
+  ]
+ },
+ "devon_3f_door": {
+  "part": "part10",
+  "title": "Devon Corp 3F: the stair doorway is recessed its full width (no dark wedge)",
+  "place": [
+   "Rustboro City - Devon Corp - 3 F, picture 1 - box 1"
+  ],
+  "text": [
+   "You wrote: \"this looks weird\""
+  ]
+ },
+ "flower_shop_counter": {
+  "part": "part10",
+  "title": "Flower shop: the counter and the back wall's pillars in 3D",
+  "place": [
+   "Route 104 - Pretty Petal Flower Shop, picture 1 - box 1, box 2"
+  ],
+  "text": [
+   "You wrote: \"desk needs fixed\" / \"pillars need fixed\""
+  ]
+ },
+ "house_wall_shadow_floor": {
+  "part": "part10",
+  "title": "Houses: the back floor row looked raised",
+  "place": [
+   "Petalburg City - House 2, picture 1 - box 1"
+  ],
+  "text": [
+   "You wrote: \"back floor looks raised\""
+  ]
+ },
+ "q_devon_counter": {
+  "part": "part10",
+  "title": "Devon Corporation 1F: the counter along the back wall",
+  "place": [
+   "Rustboro City - Devon Corp - 1 F, picture 1 - box 1"
+  ],
+  "text": [
+   "You wrote: \"needs fixed\"",
+   "What should change on this counter? It runs along the back wall behind the receptionist, its top drawn right under the windows, so in 3D its top is a thin orange ledge joined to the wall. Should it (a) stand out from the wall as a real counter about half a tile deep, with the receptionist behind it, (b) be taller, or (c) something else? A red box on the new picture would help if it is a different part."
+  ]
+ },
+ "q_museum_wall_case": {
+  "part": "part10",
+  "title": "Oceanic Museum 1F: the glass case on the back wall",
+  "place": [
+   "Slateport City - Oceanic Museum - 1 F, picture 1 - box 4"
+  ],
+  "text": [
+   "You wrote: \"should be 3D\"",
+   "How far should this case stand out? On the map the glass case (with the sign above it) is drawn entirely on the back wall, ending where the floor starts, so in 3D it stays flat on the wall. To make it 3D I can (a) stand it out from the wall as a box about a third of a tile deep, its glass top visible, its foot on the floor in front of the wall, or (b) set it into the wall as a recessed glass window. Which do you want?"
+  ]
+ },
+ "q_rustboro_house1_hiker": {
+  "part": "part10",
+  "title": "Rustboro house 1: the hiker on the sofa",
+  "place": [
+   "Rustboro City - House 1, picture 1 - box 2"
+  ],
+  "text": [
+   "You wrote: \"needs fixed\"",
+   "The hiker stands where the original game puts him: on the sofa's front row (the sofa is drawn over that cell). In 3D the sofa is solid there, so he stands on top of it. Which do you want: (a) leave him standing on the sofa, (b) the sofa made shallower so he stands just in front of it, or (c) him moved one step down (south) off the sofa?"
+  ]
+ },
+ "q_rustboro_table_line": {
+  "part": "part10",
+  "title": "Rustboro houses: the line on the table",
+  "place": [
+   "Rustboro City - Cutters House, picture 1 - box 1, Rustboro City - Flat 2 - 1 F, picture 1 box 1"
+  ],
+  "text": [
+   "You wrote: \"weird line here\" / \"weird line here\"",
+   "The line in this box is one of the tablecloth's own stripes from the original drawing (the cloth has stripes running front to back), carried down the table's front. Is it the stripes you'd like gone (a plain tablecloth top and front), or only the line down the front? Same table in the Cutter's house and Flat 2."
+  ]
+ },
+ "q_trainer_hill_wall": {
+  "part": "part10",
+  "title": "Trainer Hill entrance: the lobby's back wall height",
+  "place": [
+   "Trainer Hill - Entrance, picture 2 - box 2"
+  ],
+  "text": [
+   "You wrote: \"back wall height is wrong\"",
+   "The lobby's back wall (either side of the corridor) stands 20 px tall - the height the game draws it (its green panels, rows 112-131), lower than the corridor's 32 px walls. You wrote 'back wall height is wrong': should it be as tall as the corridor's walls (32 px), or a different height?"
+  ]
+ },
+ "rustboro_house2_furniture": {
+  "part": "part10",
+  "title": "Rustboro's second house: cabinet, desk and glass cabinet stand in 3D before the wall",
+  "place": [
+   "Rustboro City - House 2, picture 1 - box 1"
+  ],
+  "text": [
+   "You wrote: \"needs fixed\""
+  ]
+ },
+ "tidal_bins": {
+  "part": "part10",
+  "title": "S.S. Tidal lower deck: bins in 3D",
+  "place": [
+   "SSTidal Lower Deck, picture 1 - box 1"
+  ],
+  "text": [
+   "You wrote: \"trashcans need to be 3D\""
+  ]
+ },
+ "oceanic_museum_1f": {
+  "part": "part10",
+  "title": "Oceanic Museum 1F: its own 3D room - round cases are cylinders, glass cases and counters whole",
+  "place": [
+   "Slateport City - Oceanic Museum - 1 F, picture 1 - box 1, box 2, box 3"
+  ],
+  "text": [
+   "You wrote: \"needs fixed\" / \"needs fixed\" / \"needs fixed\""
+  ]
+ },
+ "safari_entrance_chairs": {
+  "part": "part10",
+  "title": "Safari Zone entrance: the three chairs stand in 3D (backs and seats)",
+  "place": [
+   "Route 121 - Safari Zone Entrance, picture 1 - box 1"
+  ],
+  "text": [
+   "You wrote: \"needs to be 3D\""
+  ]
+ },
+ "slateport_fanclub_plants": {
+  "part": "part10",
+  "title": "Slateport Fan Club: the corner plants stand whole (no cut-off tops lying on the floor)",
+  "place": [
+   "Slateport City - Pokemon Fan Club, picture 1 - box 1"
+  ],
+  "text": [
+   "You wrote: \"tops of plants cut off\""
+  ]
+ }
+}
